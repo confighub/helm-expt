@@ -8,15 +8,15 @@ bespoke per chart — see `data/catalog-promotion-wave2/variant-work-orders.yaml
 ## Headline
 
 ```text
-charts: 189
-charts needing variant work: 122
-charts already variant-complete: 67
-total variants to build: 148
+charts: 192
+charts needing variant work: 123
+charts already variant-complete: 69
+total variants to build: 149
 ```
 
 ## Build volume by dimension (highest-leverage first)
 
-- `existing-secret`: 77 charts
+- `existing-secret`: 78 charts
 - `no-crds`: 45 charts
 - `ha`: 22 charts
 - `ingress-tls`: 3 charts
@@ -72,6 +72,7 @@ total variants to build: 148
 | `elastic/eck-operator@3.4.0` | 3 | existing-secret |
 | `external-dns/external-dns@1.21.1` | 3 | existing-secret |
 | `external-secrets/external-secrets@2.10.0` | 2 | existing-secret |
+| `external-secrets/external-secrets@2.15.0` | 2 | existing-secret |
 | `external-secrets/external-secrets@2.5.0` | 2 | existing-secret |
 | `external-secrets/external-secrets@2.7.0` | 2 | existing-secret |
 | `external-secrets/external-secrets@2.8.0` | 2 | existing-secret |

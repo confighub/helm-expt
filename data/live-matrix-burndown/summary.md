@@ -19,28 +19,28 @@ For the cell-level completion count, use
 
 | Metric | Rows |
 | --- | ---: |
-| Matrix variant rows | 626 |
-| Variants needing at least one live command | 254 |
-| Live commands remaining | 458 |
-| GitOps/OCI + live Helm-vs-ConfigHub commands | 231 |
-| Two-cluster kind parity commands | 227 |
-| Watch/blocked/review rows | 204 |
-| Ready-to-run todo rows | 254 |
+| Matrix variant rows | 637 |
+| Variants needing at least one live command | 262 |
+| Live commands remaining | 474 |
+| GitOps/OCI + live Helm-vs-ConfigHub commands | 239 |
+| Two-cluster kind parity commands | 235 |
+| Watch/blocked/review rows | 214 |
+| Ready-to-run todo rows | 260 |
 
 ## By Work Type
 
 | Work type | Rows |
 | --- | ---: |
-| `kind-parity` | 227 |
-| `live-parity` | 231 |
+| `kind-parity` | 235 |
+| `live-parity` | 239 |
 
 ## By Current Status
 
 | Status | Rows |
 | --- | ---: |
-| `blocked` | 69 |
-| `todo` | 333 |
-| `watch` | 56 |
+| `blocked` | 71 |
+| `todo` | 346 |
+| `watch` | 57 |
 
 ## By Run Readiness
 
@@ -48,9 +48,9 @@ For the cell-level completion count, use
 | --- | ---: |
 | `inspect-diff-first` | 16 |
 | `inspect-receipt-first` | 2 |
-| `model-or-stage-first` | 130 |
-| `ready-to-run` | 254 |
-| `review-target-first` | 56 |
+| `model-or-stage-first` | 137 |
+| `ready-to-run` | 260 |
+| `review-target-first` | 59 |
 
 Rows marked `model-or-stage-first` are not safe copy-paste commands yet. For
 example, a two-cluster kind row may need a versioned receipt path before rerun
