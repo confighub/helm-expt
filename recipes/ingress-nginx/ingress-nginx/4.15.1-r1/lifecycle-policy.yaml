@@ -28,9 +28,9 @@ spec:
             - "admission-webhook-observation-receipt"
             - "secret-preflight-receipt"
           receipts:
-            - "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/lifecycle-operation-receipt.yaml"
-            - "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/admission-webhook-observation-receipt.yaml"
-            - "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/secret-preflight-receipt.yaml"
+            - "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/lifecycle-operation.yaml"
+            - "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/admission-webhook-observation.yaml"
+            - "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/secret-preflight.yaml"
         -
           route: "use-target-certificate-provider"
           description: "Use a target-approved certificate provider, such as cert-manager, and record the Secret, CA bundle, and webhook readiness evidence."

@@ -191,9 +191,9 @@ const scanPolicy = {
 
 // The receipts from a run that synced the default base of 4.15.1-r1 with Argo CD.
 const observationReceipts = [
-  "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/lifecycle-operation-receipt.yaml",
-  "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/admission-webhook-observation-receipt.yaml",
-  "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/secret-preflight-receipt.yaml",
+  "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/lifecycle-operation.yaml",
+  "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/admission-webhook-observation.yaml",
+  "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/secret-preflight.yaml",
 ];
 
 function ingressLifecyclePolicy() {
