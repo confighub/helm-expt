@@ -237,7 +237,7 @@ function ingressLifecyclePolicy() {
               route: "run-equivalent-webhook-cert-lifecycle",
               description:
                 "Create and patch the admission webhook certificate Secret before or during apply, then observe the webhook Service and ValidatingWebhookConfiguration.",
-              requiredReceipts: [
+              evidenceNeeded: [
                 "lifecycle-operation-receipt",
                 "admission-webhook-observation-receipt",
                 "secret-preflight-receipt",
@@ -247,7 +247,7 @@ function ingressLifecyclePolicy() {
               route: "use-target-certificate-provider",
               description:
                 "Use a target-approved certificate provider, such as cert-manager, and record the Secret, CA bundle, and webhook readiness evidence.",
-              requiredReceipts: [
+              evidenceNeeded: [
                 "target-fact-receipt",
                 "admission-webhook-observation-receipt",
               ],
@@ -256,7 +256,7 @@ function ingressLifecyclePolicy() {
               route: "choose-non-webhook-base",
               description:
                 "Use admission-disabled or internal-clusterip when the target does not need the ingress-nginx admission webhook.",
-              requiredReceipts: [
+              evidenceNeeded: [
                 "variant-selection-receipt",
               ],
             },
@@ -272,7 +272,7 @@ function ingressLifecyclePolicy() {
           status: "webhook-not-rendered",
           renderedObjects: [],
           note: "This base deliberately removes the admission Service and ValidatingWebhookConfiguration.",
-          requiredReceipts: [
+          evidenceNeeded: [
             "variant-selection-receipt",
           ],
         },
@@ -280,7 +280,7 @@ function ingressLifecyclePolicy() {
           status: "webhook-not-rendered",
           renderedObjects: [],
           note: "This base deliberately removes the admission webhook and changes the controller Service to ClusterIP for local or internal targets.",
-          requiredReceipts: [
+          evidenceNeeded: [
             "variant-selection-receipt",
           ],
         },
