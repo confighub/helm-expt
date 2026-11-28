@@ -14,26 +14,26 @@ supported, that choice must be tracked as its own chart-recipe-variant row in `d
 ## Headline
 
 ```text
-charts: 189
+charts: 192
 supported (Level 2, all 6): 176
-not yet supported: 13
-variant-rich (enhancement, >1 variant): 123
+not yet supported: 16
+variant-rich (enhancement, >1 variant): 126
 ```
 
 ## Per-criterion coverage (the 6 support criteria)
 
-- `render_equivalent`: 189/189
-- `behaviorally_complete`: 184/189
-- `readable`: 181/189
-- `usable`: 189/189
-- `verifiable`: 189/189
-- `honestly_scoped`: 189/189
-- _enhancement_ `variant_complete`: 123/189  (not a support criterion)
+- `render_equivalent`: 192/192
+- `behaviorally_complete`: 186/192
+- `readable`: 181/192
+- `usable`: 192/192
+- `verifiable`: 192/192
+- `honestly_scoped`: 192/192
+- _enhancement_ `variant_complete`: 126/192  (not a support criterion)
 
 ## Gap by criterion (how many charts each one blocks)
 
-- `readable`: 8
-- `behaviorally_complete`: 5
+- `readable`: 11
+- `behaviorally_complete`: 6
 
 ## Not yet supported (the work queue)
 
@@ -48,10 +48,13 @@ variant-rich (enhancement, >1 variant): 123
 | `cloudnative-pg/cloudnative-pg@0.29.2` | 5/6 | readable |
 | `coredns/coredns@1.50.8` | 5/6 | readable |
 | `external-secrets/external-secrets@2.10.0` | 5/6 | behaviorally_complete |
+| `external-secrets/external-secrets@2.15.0` | 4/6 | behaviorally_complete, readable |
 | `external-secrets/external-secrets@2.5.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.7.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.8.0` | 5/6 | behaviorally_complete |
+| `ingress-nginx/ingress-nginx@4.15.1-r1` | 5/6 | readable |
 | `jetstack/cert-manager@v1.20.2` | 5/6 | behaviorally_complete |
+| `jetstack/cert-manager@v1.21.3` | 5/6 | readable |
 
 ## Notes
 

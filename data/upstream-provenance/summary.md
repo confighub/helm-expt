@@ -15,8 +15,8 @@ Surveyed **2026-11-28**. For each retained chart, the upstream repository index 
 
 ## The answer
 
-**46 of 189 retained charts** publish a Helm provenance file, which is
-24% of the catalog. 93 publish none, and 50 could not be asked, mostly
+**48 of 192 retained charts** publish a Helm provenance file, which is
+25% of the catalog. 93 publish none, and 51 could not be asked, mostly
 because their charts are hosted in a way this convention does not cover.
 
 That number is the ceiling on any provenance claim the catalog could make by
@@ -37,10 +37,10 @@ never done it.
 | https://charts.bitnami.com/bitnami | 25 | 0 | OCI-hosted, no provenance convention |
 | https://charts.crossplane.io/stable | 1 | 0 | publishes none |
 | https://charts.dexidp.io | 1 | 0 | publishes none |
-| https://charts.external-secrets.io | 4 | 4 | signs every retained chart |
+| https://charts.external-secrets.io | 5 | 5 | signs every retained chart |
 | https://charts.fairwinds.com/stable | 2 | 0 | could not be asked |
 | https://charts.gitlab.io | 1 | 1 | signs every retained chart |
-| https://charts.jetstack.io | 5 | 3 | signs some |
+| https://charts.jetstack.io | 6 | 4 | signs some |
 | https://charts.longhorn.io | 3 | 0 | publishes none |
 | https://charts.rook.io/release | 2 | 0 | publishes none |
 | https://cloudnative-pg.github.io/charts | 3 | 3 | signs every retained chart |
@@ -67,7 +67,7 @@ never done it.
 | https://kubernetes-sigs.github.io/node-feature-discovery/charts | 1 | 1 | signs every retained chart |
 | https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts | 1 | 0 | publishes none |
 | https://kubernetes.github.io/autoscaler | 2 | 0 | publishes none |
-| https://kubernetes.github.io/ingress-nginx | 1 | 0 | publishes none |
+| https://kubernetes.github.io/ingress-nginx | 2 | 0 | publishes none |
 | https://kyverno.github.io/kyverno | 6 | 0 | publishes none |
 | https://kyverno.github.io/policy-reporter | 2 | 2 | signs every retained chart |
 | https://metallb.github.io/metallb | 1 | 0 | publishes none |
@@ -116,11 +116,13 @@ never done it.
 | `cert-manager` | v1.20.2 | https://charts.jetstack.io |
 | `cert-manager` | v1.21.0 | https://charts.jetstack.io |
 | `cert-manager` | v1.21.1 | https://charts.jetstack.io |
+| `cert-manager` | v1.21.3 | https://charts.jetstack.io |
 | `cloudnative-pg` | 0.28.2 | https://cloudnative-pg.github.io/charts |
 | `cloudnative-pg` | 0.29.0 | https://cloudnative-pg.github.io/charts |
 | `cloudnative-pg` | 0.29.2 | https://cloudnative-pg.github.io/charts |
 | `consul` | 2.0.0 | https://helm.releases.hashicorp.com |
 | `external-secrets` | 2.10.0 | https://charts.external-secrets.io |
+| `external-secrets` | 2.15.0 | https://charts.external-secrets.io |
 | `external-secrets` | 2.5.0 | https://charts.external-secrets.io |
 | `external-secrets` | 2.7.0 | https://charts.external-secrets.io |
 | `external-secrets` | 2.8.0 | https://charts.external-secrets.io |
@@ -165,7 +167,7 @@ check at the point they pull the chart.
 - **25** are listed in an HTTP index that points at an OCI reference rather than a tarball, which is the migration that followed one publisher's repricing.
 - **21** sit in an OCI repository, which has no index and no provenance convention.
 - **2** answered with a refusal rather than an answer.
-- **1** name a version the current index no longer lists.
+- **2** name a version the current index no longer lists.
 - **1** sit in a repository whose index could not be read.
 
 An unanswered question is not a negative answer, so none of these count as
