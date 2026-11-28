@@ -1378,6 +1378,7 @@ spec:
             topChecks: "liveness-port:1;no-read-only-root-fs:1;readiness-port:1;unset-memory-requirements:1"
             renderedPath: "recipes/ingress-nginx/ingress-nginx/4.15.1/revisions/internal-clusterip/r001/rendered/release-objects.yaml"
         liveE2EReceipts:
+          - "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/admission-webhook-observation-receipt.yaml"
           - "runs/next80-local-kind/ingress-nginx-ingress-nginx-4.15.1-default/observation-receipt.yaml"
           - "runs/top20-local-kind/ingress-nginx-admission-disabled/observation-receipt.json"
           - "runs/top20-local-kind/ingress-nginx-internal-clusterip/observation-receipt.json"

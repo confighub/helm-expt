@@ -23,7 +23,7 @@ Accepted disposition receipts recorded: 105
 | `grafana/tempo@1.24.4` | local-persistent, s3-query-observability | production-review-ready | 4 | 0 | 0 | none | 2 |
 | `hashicorp/consul@2.0.0` | default-control-plane, secure-mesh-existing-secrets | production-review-ready | 8 | 0 | 0 | recipe-lifecycle-policy | 2 |
 | `hashicorp/vault@0.32.0` | dev-mode, default, ha-raft-ui | production-review-ready | 6 | 0 | 0 | none | 3 |
-| `ingress-nginx/ingress-nginx@4.15.1` | default, admission-disabled, internal-clusterip | production-review-ready | 5 | 0 | 0 | recipe-hook-policy:no-hooks | 3 |
+| `ingress-nginx/ingress-nginx@4.15.1` | default, admission-disabled, internal-clusterip | production-review-ready | 5 | 0 | 0 | recipe-hook-policy:no-hooks | 4 |
 | `jetstack/cert-manager@v1.20.2` | default, crds-enabled | production-blocked | 6 | 1 | 0 | recipe-hook-policy:no-hooks; lifecycle-observations:2/2 | 2 |
 | `longhorn/longhorn@1.11.2` | default, ui-ingress | production-review-ready | 5 | 0 | 0 | recipe-hook-policy:no-hooks | 2 |
 | `metrics-server/metrics-server@3.13.0` | default, external-tls-ca | production-review-ready | 5 | 0 | 0 | recipe-hook-policy:no-hooks | 2 |

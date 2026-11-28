@@ -1,0 +1,29 @@
+{
+  "name": "ingress-nginx-admission",
+  "webhook": "validate.nginx.ingress.kubernetes.io",
+  "failurePolicy": "Fail",
+  "service": {
+    "name": "ingress-nginx-controller-admission",
+    "namespace": "ingress-nginx",
+    "path": "/networking/v1/ingresses",
+    "port": 443
+  },
+  "rules": [
+    {
+      "apiGroups": [
+        "networking.k8s.io"
+      ],
+      "apiVersions": [
+        "v1"
+      ],
+      "operations": [
+        "CREATE",
+        "UPDATE"
+      ],
+      "resources": [
+        "ingresses"
+      ],
+      "scope": "*"
+    }
+  ]
+}

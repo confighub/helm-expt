@@ -34316,7 +34316,7 @@
       "recipe_path": "recipes/ingress-nginx/ingress-nginx/4.15.1",
       "package_path": "packages/ingress-nginx/ingress-nginx/4.15.1",
       "confighub_proof_receipt": "runs/ingress-nginx-default-confighub-proof/latest/confighub-proof-receipt.yaml",
-      "live_e2e_receipts": "runs/next80-local-kind/ingress-nginx-ingress-nginx-4.15.1-default/observation-receipt.yaml;runs/top20-local-kind/ingress-nginx-admission-disabled/observation-receipt.json;runs/top20-local-kind/ingress-nginx-internal-clusterip/observation-receipt.json"
+      "live_e2e_receipts": "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/admission-webhook-observation-receipt.yaml;runs/next80-local-kind/ingress-nginx-ingress-nginx-4.15.1-default/observation-receipt.yaml;runs/top20-local-kind/ingress-nginx-admission-disabled/observation-receipt.json;runs/top20-local-kind/ingress-nginx-internal-clusterip/observation-receipt.json"
     },
     {
       "chart": "jetstack/cert-manager",
@@ -34912,7 +34912,7 @@
       "productionDispositionReceipt": "",
       "owner": "security-review",
       "productionState": "production-review-ready",
-      "liveE2EReceipts": "3"
+      "liveE2EReceipts": "4"
     },
     {
       "chart": "grafana/tempo",
