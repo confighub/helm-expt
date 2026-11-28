@@ -680,8 +680,19 @@ async function refreshViews({ jobs = defaultJobs(), maxPasses = 6 } = {}) {
   for (let pass = 1; pass <= maxPasses; pass += 1) {
     const failing = await failingGates(gates, jobs, env);
     if (!failing.length) {
-      console.log(`catalog views are current (${gates.length} derived-view gates pass)`);
-      return;
+      // The site is regenerated after a pass rather than found stale, so a
+      // run whose other views were already current must still regenerate it.
+      const snapshot = () => git(["diff", "HEAD"], { maxBuffer: 1024 * 1024 * 200 }) + git(["ls-files", "--others", "--exclude-standard"]);
+      const before = snapshot();
+      const site = spawnSync("sh", ["-c", "npm run site:generate"], { cwd: repoRoot, env: { ...process.env, ...env }, encoding: "utf8", maxBuffer: 1024 * 1024 * 200 });
+      check(site.status === 0, `npm run site:generate failed:\n${site.stderr || site.stdout}`);
+      if (snapshot() === before) {
+        console.log(`catalog views are current (${gates.length} derived-view gates pass)`);
+        return;
+      }
+      console.log(`pass ${pass}: the site was stale; regenerated it`);
+      previous = "";
+      continue;
     }
     const commands = [];
     for (const gate of failing) {
