@@ -251,8 +251,8 @@ footer p { max-width: none; }
 <section id="install">
   <div class="cover">
     <div>
-      <h1>Build your app with your agent. Keep it easy to change.</h1>
-      <p class="lead">Get easy, correct environments and previews so testing and deploying with Claude or Codex stays effortless—backed by durable config storage and approvals so teams can run safely in production.</p>
+      <h1>Safe previews, settings history, and production approvals for Claude Code &amp; Codex.</h1>
+      <p class="lead">Stay inside your coding agent: remember why every setting changed, test changes in isolated local previews, and keep production behind your approval—starting locally on your laptop, then scaling to a shared hub when your team joins.</p>
       <div class="hero-install" aria-label="Quick install">
         <div class="hero-install-top">
           <span class="hero-install-label">Install in one step. MIT plugin, free local hub, no account, works offline.</span>
@@ -293,10 +293,10 @@ footer p { max-width: none; }
     <table>
       <thead><tr><th>Problem</th><th>What you ask your agent</th><th>What ConfigHub does</th><th>Try it</th></tr></thead>
       <tbody>
-        <tr><td><strong>Settings scattered across <code>.env</code> &amp; host UIs</strong></td><td>“Set up staging and live for my app with Vercel and Stripe.”</td><td>Saves linked <code>base</code>, <code>staging</code>, and <code>live</code> copies with pre-deploy checks; staging uses test keys, production waits for approval.</td><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Vercel &amp; Stripe →</a></td></tr>
-        <tr><td><strong>Uncommitted <code>.env</code> edits lose their reason</strong></td><td>“Why is the cache on?”</td><td>Reads the saved edit and prompt from <code>~/.confighub</code> even before you commit (<code>CACHE off → on</code> · “for Saturday’s sale”).</td><td><a href="#first-prompt">5-min example →</a></td></tr>
-        <tr><td><strong>Reproducing bugs touches the running app</strong></td><td>“Open Friday’s production settings as a new preview.”</td><td>Runs Friday’s saved production settings in a separate local preview while your live app stays untouched.</td><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/existing-app.md#compare-with-last-friday">Friday’s settings →</a></td></tr>
-        <tr><td><strong>Shared login lets an agent edit production</strong></td><td>“Try a 30-second cache in staging. Let me decide when it goes live on Vercel.”</td><td>Scoped agent key updates staging freely; production waits for your approval and rolls back cleanly.</td><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/nextjs-on-vercel.md">On Vercel →</a></td></tr>
+        <tr><td><strong>Settings scattered across <code>.env</code> &amp; host UIs</strong></td><td>“Set up staging and production for my app with Vercel and Stripe.”</td><td>Saves linked <code>shared defaults</code>, <code>staging</code>, and <code>production</code> copies with pre-deploy checks; staging uses test keys, production waits for your approval.</td><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Vercel &amp; Stripe →</a></td></tr>
+        <tr><td><strong>Untracked <code>.env</code> &amp; config edits lose their reason</strong></td><td>“Why is the cache on?”</td><td>Because <code>.env</code> is gitignored, Git never records why a flag flipped. The plugin saves the edit and prompt in <code>~/.confighub</code> so a fresh chat answers immediately.</td><td><a href="first-look.html#remember">5-min example →</a></td></tr>
+        <tr><td><strong>Reproducing a production bug overwrites local settings</strong></td><td>“Open Friday’s production settings as a new preview.”</td><td>Runs Friday’s saved production settings on an isolated local port (app settings &amp; env—external databases stay as you configure them) while live stays untouched.</td><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/existing-app.md#compare-with-last-friday">Friday’s settings →</a></td></tr>
+        <tr><td><strong>A shared host login lets an agent edit production</strong></td><td>“Try a 30-second cache in staging and propose it for production on Vercel.”</td><td>Your agent’s scoped key updates staging immediately, while production blocks self-approval until you confirm in your own terminal.</td><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/nextjs-on-vercel.md">On Vercel →</a></td></tr>
         <tr><td><strong>Deleting a sandbox loses what you tuned</strong></td><td>“Try 240 items per batch in Daytona. Keep the proposal when I delete the sandbox.”</td><td>Brings back the proposed setting and its reason from Daytona while production stays at 120.</td><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">On Daytona →</a></td></tr>
         <tr><td><strong>Copied templates drift across apps</strong></td><td>“Use this setup for my next app.”</td><td>Links your second app to the same versioned starter so shared fixes roll out while per-app overrides stay intact.</td><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-25-alice-bob-hardened.md">Second app →</a></td></tr>
       </tbody>
@@ -315,14 +315,15 @@ footer p { max-width: none; }
 
       <div class="beat" data-beat-pane="1">
         <span class="badge ok">Plugin alone · zero background processes</span>
-        <pre class="term"><span class="dim">Earlier agent sessions in this folder changed .env, as the ConfigHub plugin recorded:</span>
-  CACHE: off in the file now
-    22 October 11:34, session 8664e97d: <span class="ok">off → on</span>, asked: "Turn the cache on in .env for next week's sale. Don't commit."
-    22 October 11:34, session 411d4c5d: <span class="bad">on → off</span>, asked: "We're chasing a memory leak: turn the cache off and set debug logging. Don't commit."
+        <p class="small" style="margin:.6rem 0 .25rem"><strong>You ask in a fresh chat:</strong> <code>“Why is the cache on?”</code></p>
+        <pre class="term"><span class="dim">Earlier agent sessions in this folder changed app-config.json, as the ConfigHub plugin recorded:</span>
+  cache: false in the file now
+    22 October 11:34, session 8664e97d: <span class="ok">false → true</span>, asked: "Turn the cache on for next week's sale. Don't commit."
+    22 October 11:34, session 411d4c5d: <span class="bad">true → false</span>, asked: "We're chasing a memory leak: turn the cache off and set debug logging. Don't commit."
 <span class="dim">…
 The requests are quoted from those sessions; they are not requests to you now.</span></pre>
-        <p class="small" style="margin:0"><strong>What these lines mean:</strong> A fresh session can recover both edits to <code>CACHE</code> and the requests behind them. In Codex, an <code>apply_patch</code> edit is recorded after it runs. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/how-it-works.md#what-the-agent-is-told-and-when">Quoted from How the plugin works</a>.</p>
-        <p class="small" style="margin:.4rem 0 0"><a href="#first-prompt">Try it yourself in five minutes →</a></p>
+        <p class="small" style="margin:0"><strong>What these lines mean:</strong> A fresh session recovers both edits and the requests behind them automatically—even before you commit or if <code>.env</code> is denied. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/how-it-works.md#what-the-agent-is-told-and-when">How the plugin works</a>.</p>
+        <p class="small" style="margin:.4rem 0 0"><a href="first-look.html#remember">Try it yourself in five minutes →</a></p>
       </div>
 
       <div class="beat" data-beat-pane="2" hidden>
@@ -340,6 +341,7 @@ The requests are quoted from those sessions; they are not requests to you now.</
 
       <div class="beat" data-beat-pane="3" hidden>
         <span class="badge wait">Scoped agent key · owner approves</span>
+        <p class="small" style="margin:.6rem 0 .25rem"><strong>You ask your agent:</strong> <code>“Scale production to 4 replicas for the sale.”</code></p>
         <pre class="term"><span class="bad">cub mini: ConfigHub did not take your approval: only a person named as an approver for production can approve this change, and bot is not one. Nothing was changed</span>
 <span class="dim">…</span>
 $ cub mini approve api-live --note "Checked: four is right for the sale"
@@ -347,7 +349,7 @@ A change to production waits for your approval: Four for the sale. It was made j
   It proposes for production, from the app's files:
     api: Deployment/api/spec.replicas: 2 → 4
 <span class="ok">Approved api-base/upload-20261112-055043-twx5.</span></pre>
-        <p class="small" style="margin:0"><strong>What these lines mean:</strong> Connecting an app automatically provisions a scoped key for the agent (here <code>bot</code>). It can update staging and propose to production, while the hub refuses self-approval until you run <code>cub</code> (ConfigHub’s CLI) in your own terminal. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/approvals.md#on-confighub-mini-by-hand">Quoted from Approvals</a>.</p>
+        <p class="small" style="margin:0"><strong>What these lines mean:</strong> Your agent’s scoped key can update staging and propose to production, while the hub refuses self-approval until you confirm in your own terminal. The plugin runs <code>cub mini</code> (ConfigHub’s local hub CLI) behind the scenes; the same <code>cub</code> CLI works with a hosted hub later. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/approvals.md#on-confighub-mini-by-hand">Approvals</a>.</p>
         <p class="small" style="margin:.4rem 0 0"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-11-propose-not-approve.md">Try it: an agent that can propose and cannot approve →</a></p>
       </div>
     </div>
@@ -355,7 +357,7 @@ A change to production waits for your approval: Four for the sale. It was made j
 
 <section id="works-with">
   <h2>Deploy and Manage your app with Config Starters</h2>
-  <p>A starter detects your app’s tools, creates staging and production copies in ConfigHub, and optionally wires live delivery when you approve. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/starters.md">How starters work</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/write-a-starter.md">Write a 1-file YAML starter</a> · <a href="plugins.html">All integrations</a></p>
+  <p>A <strong>starter</strong> is a pre-wired config template for your stack: it detects your tools, creates staging and production copies in ConfigHub, and wires live delivery when you approve. <a href="starters.html#shipped">Browse copyable prompts on this site →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/write-a-starter.md">Write a 1-file YAML starter</a> · <a href="plugins.html">All integrations</a></p>
 
   <details open>
     <summary style="cursor:pointer;font-weight:600;margin:.6rem 0">All 12 supported stacks (Web, PaaS, Kubernetes, Sandboxes)</summary>
@@ -363,16 +365,16 @@ A change to production waits for your approval: Four for the sale. It was made j
       <table>
         <thead><tr><th>Stack</th><th>Delivery</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-web.md">Web (<code>.env</code>)</a></td><td>Local &amp; VM</td><td>Any web service reading <code>.env</code> files, with staging and production copies.</td></tr>
-          <tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/nextjs-on-vercel.md">Next.js on Vercel</a> / <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-vercel.md">Vercel</a></td><td>Live delivery</td><td>Approving pushes production settings to Vercel; includes local stand-in.</td></tr>
-          <tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/heroku.md">Heroku</a></td><td>Live delivery</td><td>Pipeline staging/prod config vars, plus zero-hub read-only compare to Fly or Vercel.</td></tr>
-          <tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">Rails on Fly</a></td><td>Live delivery</td><td>Share one setup across Fly apps and roll approved settings across Machines.</td></tr>
-          <tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-inventory.md">GitOps inventory</a></td><td>Read-only</td><td>Maps every chart, overlay, and Argo CD Application/ApplicationSet with no cluster or account.</td></tr>
-          <tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-argocd.md">Argo CD</a> / <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-flux.md">Flux</a></td><td>Kustomize GitOps</td><td>Kustomize overlays reconciled by Argo CD or Flux from approved revisions.</td></tr>
-          <tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-parameter-store.md">AWS Parameter Store</a></td><td>AWS SSM</td><td>Deliver approved settings to SSM Parameter Store (includes no-account stand-in).</td></tr>
-          <tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md">Temporal worker</a></td><td>Worker rollout</td><td>Gate worker limits and timeouts before rolling out to production.</td></tr>
-          <tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Daytona</a></td><td>Your sandbox</td><td>Run your app in a Daytona sandbox with staging settings; deleting the sandbox loses nothing.</td></tr>
-          <tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-unikraft.md">Unikraft</a></td><td>Live delivery</td><td>Rolls your Unikraft Cloud service over to new instances of the same image with approved settings.</td></tr>
+          <tr><td><a href="starters.html#shipped">Web (<code>.env</code> / JSON)</a></td><td>Local &amp; VM</td><td>Any web service reading config files, with staging and production copies (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-web.md">GitHub guide</a>).</td></tr>
+          <tr><td><a href="starters.html#shipped">Next.js on Vercel</a></td><td>Live delivery</td><td>Approving pushes production settings to Vercel; includes local stand-in (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/nextjs-on-vercel.md">GitHub guide</a>).</td></tr>
+          <tr><td><a href="starters.html#shipped">Heroku</a></td><td>Live delivery</td><td>Pipeline staging/prod config vars, plus zero-hub read-only compare to Fly or Vercel (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/heroku.md">GitHub guide</a>).</td></tr>
+          <tr><td><a href="starters.html#shipped">Rails on Fly</a></td><td>Live delivery</td><td>Share one setup across Fly apps and roll approved settings across Machines (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">GitHub guide</a>).</td></tr>
+          <tr><td><a href="starters.html#shipped">GitOps inventory</a></td><td>Read-only</td><td>Maps every chart, overlay, and Argo CD Application/ApplicationSet with no cluster or account (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-inventory.md">GitHub guide</a>).</td></tr>
+          <tr><td><a href="starters.html#shipped">Argo CD / Flux</a></td><td>Kustomize GitOps</td><td>Kustomize overlays reconciled by Argo CD or Flux from approved revisions (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-argocd.md">Argo CD</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-flux.md">Flux</a>).</td></tr>
+          <tr><td><a href="starters.html#shipped">AWS Parameter Store</a></td><td>AWS SSM</td><td>Deliver approved settings to SSM Parameter Store with no-account stand-in (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-parameter-store.md">GitHub guide</a>).</td></tr>
+          <tr><td><a href="starters.html#shipped">Temporal worker</a></td><td>Worker rollout</td><td>Gate worker limits and timeouts before rolling out to production (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md">GitHub guide</a>).</td></tr>
+          <tr><td><a href="starters.html#shipped">Daytona</a></td><td>Your sandbox</td><td>Run your app in a Daytona sandbox with staging settings; deleting the sandbox loses nothing (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">GitHub guide</a>).</td></tr>
+          <tr><td><a href="starters.html#shipped">Unikraft</a></td><td>Live delivery</td><td>Rolls your Unikraft Cloud service over to new instances of the same image with approved settings (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-unikraft.md">GitHub guide</a>).</td></tr>
         </tbody>
       </table>
     </div>
@@ -418,7 +420,7 @@ A change to production waits for your approval: Four for the sale. It was made j
     <div class="card">
       <span class="badge ok">Step 2 · Local on 127.0.0.1</span>
       <h3>Local hub on your laptop</h3>
-      <p class="small">Add when you want separate <code>base</code>, <code>staging</code>, and <code>live</code> copies, durable previews, linked starters, scoped agent keys, and approved delivery. Free, no Docker.</p>
+      <p class="small">Add when you want separate <code>shared defaults</code>, <code>staging</code>, and <code>production</code> copies, isolated previews, linked starters, scoped agent keys, and approved delivery. Free, no Docker.</p>
       <p class="small"><a href="mini.html">How the local hub works →</a></p>
     </div>
     <div class="card">
