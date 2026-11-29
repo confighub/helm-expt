@@ -288,7 +288,7 @@ footer p { max-width: none; }
 
 <section id="problem">
   <h2>How ConfigHub fits with Git, Claude, and your host</h2>
-  <p><strong>Git</strong> tracks committed code. <strong>Claude or Codex</strong> edits files and runs commands. <strong>ConfigHub</strong> remembers <em>why</em> every untracked setting changed, runs isolated previews, and enforces production approvals your agent cannot bypass.</p>
+  <p><strong>Git</strong> tracks committed code. <strong>Claude or Codex</strong> edits files and runs commands. <strong>ConfigHub</strong> remembers <em>why</em> every untracked setting changed, runs isolated previews, and enforces production approvals your agent cannot bypass. Secret values stay on your host or secret store—never printed in terminal history or sent to third-party servers.</p>
 
   <pre class="term" style="margin:1rem 0 1.25rem"><span class="dim">Git (your code)          ConfigHub (your settings + reasons)</span>
 ─────────────────────    ──────────────────────────────────────────────────
@@ -313,7 +313,7 @@ package.json                              ├─▶ <strong>staging</strong>    
       <span class="badge wait">Platform &amp; GitOps teams</span>
       <h3>Argo CD, Flux &amp; self-hosted SSO</h3>
       <p class="small">Keep Git for code and Argo/Flux for delivery. Start read-only with <code>/confighub:inventory</code>, PR review comments, and an auditable hub.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-inventory.md">GitOps inventory →</a></p>
+      <p class="small"><a href="guides.html#helm-sso">Platform &amp; GitOps guide →</a></p>
     </div>
   </div>
 
@@ -355,7 +355,7 @@ package.json                              ├─▶ <strong>staging</strong>    
 <span class="ok">├───────────────────────────────────────────────────────────────────────┤</span>
 │ <span class="dim">recorded locally in ~/.confighub (offline, no hub needed)</span>             │
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
-        <p class="small" style="margin:0"><strong>What this gives you:</strong> A fresh session recovers the exact edit and original request automatically—even before you commit or if <code>.env</code> is blocked by permissions. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/how-it-works.md#what-the-agent-is-told-and-when">How the plugin works</a>.</p>
+        <p class="small" style="margin:0"><strong>What this gives you:</strong> A fresh session recovers the exact edit and original request automatically—even before you commit or if <code>.env</code> is blocked by permissions. <a href="plugin.html">How the plugin works →</a></p>
         <p class="small" style="margin:.4rem 0 0"><a href="first-look.html#remember">Try it yourself in five minutes →</a></p>
       </div>
 
@@ -369,7 +369,7 @@ package.json                              ├─▶ <strong>staging</strong>    
 <span class="ok">├───────────────────────────────────────────────────────────────────────┤</span>
 │ <span class="dim">repo files untouched · tomorrow’s chat still finds the preview URL</span>    │
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
-        <p class="small" style="margin:0"><strong>What this gives you:</strong> One clear tree showing what each copy serves. The preview runs on its own local port reading from the local hub while your repo files, staging, and production stay untouched. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/existing-app.md#run-a-preview-of-my-app">Run a preview of an existing app</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/codex.md#try-a-change-and-start-a-second-app">Try in Codex</a>.</p>
+        <p class="small" style="margin:0"><strong>What this gives you:</strong> One clear tree showing what each copy serves. The preview runs on its own local port reading from the local hub while your repo files, staging, and production stay untouched. <a href="first-look.html#preview">Try previewing an app →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/codex.md#try-a-change-and-start-a-second-app">Try in Codex</a>.</p>
       </div>
 
       <div class="beat" data-beat-pane="3" hidden>
@@ -409,6 +409,8 @@ package.json                              ├─▶ <strong>staging</strong>    
           <tr><td><a href="starters.html#starter-temporal">Temporal worker</a></td><td>Worker rollout</td><td>Gate worker limits and timeouts before rolling out to production (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md">GitHub guide</a>).</td></tr>
           <tr><td><a href="guides.html#daytona">Daytona</a></td><td>Cloud sandbox</td><td>Run your app in a disposable Daytona sandbox with staging settings; deleting the sandbox loses nothing (<a href="guides.html#daytona">Quick guide</a>).</td></tr>
           <tr><td><a href="guides.html#unikraft">Unikraft</a></td><td>Live delivery</td><td>Rolls your Unikraft Cloud service over to new instances of the same image with approved settings (<a href="guides.html#unikraft">Quick guide</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-openai">OpenAI</a> &amp; <a href="starters.html#starter-nono"><code>nono</code> OS sandbox</a></td><td>Add-ons &amp; guardrails</td><td>Keep model/budget defaults explicit in staging and block live production keys in test sandboxes.</td></tr>
+          <tr><td><a href="starters.html#starter-stripe">Stripe</a>, <a href="starters.html#starter-supabase">Supabase</a> &amp; <a href="starters.html#starter-resend">Resend</a></td><td>Service add-ons</td><td>Keep test payment keys, Postgres pool/TLS limits, and sandbox email safe before production approval.</td></tr>
         </tbody>
       </table>
     </div>
@@ -435,7 +437,7 @@ package.json                              ├─▶ <strong>staging</strong>    
       <div class="card">
         <span class="badge ok">Connected production app</span>
         <h3>Ship a change you tried</h3>
-        <p class="small">Ask your agent to show the setting and current production value, approve in your terminal, then verify live. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-vercel.md">Vercel</a> · <a href="first-look.html#starter">Second app</a></p>
+        <p class="small">Ask your agent to show the setting and current production value, approve in your terminal, then verify live. <a href="guides.html#vercel">Vercel</a> · <a href="first-look.html#starter">Second app</a></p>
       </div>
     </div>
   </details>
@@ -539,7 +541,7 @@ defaults:
         <li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#who-acted-give-the-agent-a-key-of-its-own">Scoped key per agent</a> &amp; <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#stopping-an-agent">instant revocation</a> (<code>cub mini revoke-agent</code>)</li>
         <li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/approvals.md">Exact-revision approvals</a>, <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/signed-records.md">signed records</a>, and <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/from-plugin-to-confighub.md">shared hub / self-hosted Helm</a></li>
       </ul>
-      <p class="small">Direct host commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>unikraft instances run -e</code>) are held once by the plugin before running (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-27-production-waits.md">See it →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#limiting-what-an-agent-can-reach">boundaries</a>).</p>
+      <p class="small">Direct host commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>unikraft instances run -e</code>) are paused once for your confirmation before running (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-27-production-waits.md">See it →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#limiting-what-an-agent-can-reach">Boundaries</a>).</p>
     </div>
   </div>
 </section>

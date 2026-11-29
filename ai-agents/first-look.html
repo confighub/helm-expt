@@ -236,7 +236,7 @@ footer > a:first-child { font-weight: 650; }
       <li><a href="#remember">1. Remember one setting (5 min)</a></li>
       <li><a href="#preview">2. Run a preview (or Friday’s settings)</a></li>
       <li><a href="#starter">3. Reuse a setup in a second app</a></li>
-      <li><a href="#hosted-tries"><strong>Skip to a real host (Vercel, Fly, Daytona, Unikraft) →</strong></a></li>
+      <li><a href="#hosted-tries"><strong>Skip to a real host (Vercel, Fly, Heroku, Daytona, Unikraft) →</strong></a></li>
       <li><a href="#operations">Where next</a></li>
     </ul>
   </header>
@@ -309,7 +309,7 @@ footer > a:first-child { font-weight: 650; }
     <h2>Try a change in a running preview before shipping it</h2>
     <p class="problem">Testing a setting or reproducing a bug usually means touching the running app you already rely on. With the local hub, previews run on their own settings and tomorrow’s chat still knows where to find them.</p>
     <div class="mini-note">
-      <p><strong>What’s added in Exercises 2 &amp; 3:</strong> Your agent runs <code>cub mini</code> behind the scenes (a free local ConfigHub server + PostgreSQL on <code>127.0.0.1</code>—no Docker, no account). Three plain environments: <strong>preview</strong> (temporary test copy on its own port), <strong>staging</strong> (shared test copy your agent can update freely), and <strong>production</strong> (protected copy that waits for your approval).</p>
+      <p><strong>What’s added in Exercises 2 &amp; 3:</strong> Your agent runs <code>cub mini</code> behind the scenes (an auto-managed, free local store on <code>127.0.0.1</code>—no Docker, no account). Three plain environments: <strong>preview</strong> (temporary test copy on its own port), <strong>staging</strong> (shared test copy your agent can update freely), and <strong>production</strong> (protected copy that waits for your approval).</p>
     </div>
 
     <div class="story-body">
@@ -450,12 +450,17 @@ footer > a:first-child { font-weight: 650; }
       <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>The queue spiked. In a disposable Daytona sandbox, run the same jobs at 120 and 240 per batch. Show me the difference and save the change and its reason for review before you delete the sandbox.</code></pre></div>
       <p>Daytona runs the job. ConfigHub brings the winning setting and its reason home for review. After the test sandbox was deleted, the hub held the proposal with 240 in staging and 120 in production. <a href="guides.html#daytona">Daytona quick guide →</a></p>
     </details>
+    <details id="try-heroku" class="host-try">
+      <summary>Heroku · Compare config vars with Fly or Vercel before moving anything</summary>
+      <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>Compare my Heroku app HEROKU_APP with Fly app FLY_APP without changing anything, and show me the safe secret copy command.</code></pre></div>
+      <p>Runs a zero-hub read-only comparison across Heroku and Fly/Vercel and builds a secret copy command whose credential values stay off your terminal and off third-party servers. <a href="guides.html#heroku">Heroku quick guide →</a></p>
+    </details>
     <details id="try-unikraft" class="host-try">
       <summary>Unikraft · Rehearse an incident notice</summary>
       <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>Checkout is delayed. Show me our incident notice on Unikraft staging using the same image as production. Read both notices back to me. I’ll decide whether to publish it.</code></pre></div>
       <p>Unikraft runs two instances on the exact same image. ConfigHub keeps the proposed notice behind your approval before rolling production over. In the example, staging warned of a checkout delay while production still said “Orders ship as usual.” <a href="guides.html#unikraft">Unikraft quick guide →</a></p>
     </details>
-    <p class="story-foot">Wiring payments, databases, AI, email, or sandboxes? See <strong>Stripe</strong>, <strong>Supabase</strong>, <strong>OpenAI</strong>, <strong>Resend Mail</strong>, and <strong>nono</strong> starters alongside Fly, Argo CD, and Flux on <a href="starters.html#shipped">Config Starters &amp; recipes →</a></p>
+    <p class="story-foot">Wiring payments, databases, AI, email, or sandboxes? See <strong>Stripe</strong>, <strong>Supabase</strong>, <strong>OpenAI</strong>, <strong>Resend Mail</strong>, and <strong><code>nono</code> OS sandbox</strong> starters alongside Fly, Argo CD, and Flux on <a href="starters.html#shipped">Config Starters &amp; recipes →</a></p>
   </section>
 
   <section class="more" id="same-hub">
@@ -470,7 +475,7 @@ footer > a:first-child { font-weight: 650; }
     <div class="next-grid">
       <article class="ops-card">
         <h3>Starters &amp; add-ons</h3>
-        <p>Wire hosting and add-ons cleanly—Vercel, Fly, Daytona, Unikraft, plus <strong>Stripe</strong>, <strong>Supabase</strong>, <strong>OpenAI</strong>, <strong>Resend Mail</strong>, and <strong>nono</strong>—or write your own 1-file YAML starter.</p>
+        <p>Wire hosting and add-ons cleanly—Vercel, Fly, Daytona, Unikraft, plus <strong>Stripe</strong>, <strong>Supabase</strong>, <strong>OpenAI</strong>, <strong>Resend Mail</strong>, and the <strong><code>nono</code> OS sandbox</strong>—or write your own 1-file YAML starter.</p>
         <p><a href="starters.html">Browse Starters &amp; recipes →</a></p>
       </article>
       <article class="ops-card">

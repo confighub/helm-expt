@@ -45,7 +45,7 @@
 │                 ├── <span class="dim">live host target: Vercel production (fra1)</span>   │
 │                 └── <span class="dim">your gate: cub mini approve APP</span>              │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Prerequisites:</strong> <code>vercel link</code> in your app folder, then <code>/confighub:staging</code> in Claude Code. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-vercel.md">Full walkthrough on GitHub →</a></p>
+  <p class="small"><strong>Prerequisites:</strong> <code>vercel link</code> in your app folder, then <code>/confighub:staging</code> in Claude Code. (<a href="starters.html#starter-stripe">Stripe payment defaults</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-vercel.md">Full walkthrough on GitHub →</a>)</p>
 </section>
 
 <section id="fly">
@@ -75,8 +75,8 @@
 
 <section id="daytona">
   <h2>4. Daytona &amp; Ephemeral Sandboxes (guard boot &amp; keep what worked)</h2>
-  <p class="small">Wrap any Daytona, local, or <code>nono</code> sandbox command with <code>confighub mini exec --mode test --capture</code>: it refuses to boot if live production keys leaked in, injects only test connections (<code>--conn</code>), and saves tuned settings before the sandbox is deleted.</p>
-  <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>confighub mini exec --app shop --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture --reason "Queue spike load test" -- daytona exec -- npm run load-test</code></div>
+  <p class="small">Let your agent run load tests and tune settings inside a disposable Daytona or <code>nono</code> OS sandbox while keeping tuned settings after teardown and blocking live production keys before boot.</p>
+  <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Run my queue load test inside a Daytona test sandbox with Stripe test mode only, block any live production keys, and save any batch-size change before deleting it.</code></div>
   <pre class="term"><span class="ok">╭─ ConfigHub · Sandbox handoff · shop ───────────────────────────╮</span>
 │ ├── boot check  <span class="ok">✓ --mode test</span>       stripe=test (live keys blocked)│
 │ ├── teardown    <span class="dim">✗ sandbox deleted</span>   container &amp; local disk wiped  │
@@ -84,7 +84,7 @@
 │ └── saved       <span class="wait">⏳ waiting for you</span>  staging=240 · prod=120        │
 │                 └── <span class="dim">review anytime: confighub mini exec --list</span>    │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Prerequisites:</strong> <code>DAYTONA_API_KEY</code> (or use the no-account local sandbox stand-in). <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Full Daytona walkthrough on GitHub →</a></p>
+  <p class="small"><strong>Under the hood:</strong> Claude runs <code>confighub mini exec --app shop --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- daytona exec -- npm run load-test</code> (<code>confighub mini</code> and <code>cub mini</code> invoke the same CLI). <strong>Prerequisites:</strong> <code>DAYTONA_API_KEY</code> or the no-account local sandbox stand-in. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Full Daytona walkthrough on GitHub →</a></p>
 </section>
 
 <section id="unikraft">
@@ -102,7 +102,7 @@
 
 <section id="helm-sso">
   <h2>6. Platform &amp; GitOps Teams: Self-Hosted Helm + OIDC/SSO</h2>
-  <p class="small">Keep Git for source code and Argo CD / Flux for cluster delivery. Start read-only with <code>/confighub:inventory</code>, then deploy a self-hosted hub with OIDC/SSO to gate signed OCI config bundles and record verified GitHub approvers.</p>
+  <p class="small">Keep Git for source code and Argo CD / Flux for cluster delivery. Start read-only with <code>/confighub:inventory</code>, then add a self-hosted hub with OIDC/SSO to audit PR diffs and gate releases—either keeping your existing Git sync or pulling signed OCI config bundles once approved.</p>
   <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Map what this GitOps repository deploys with /confighub:inventory, then propose raising ORDER_LIMIT from 100 to 250 for approval.</code></div>
   <pre class="term"><span class="ok">╭─ ConfigHub · Argo CD signed OCI bundle &amp; PR audit ─────────────╮</span>
 │ ├── Git → Hub   <span class="ok">✓ uploaded + reason</span>  ORDER_LIMIT: 100 → 250    │
