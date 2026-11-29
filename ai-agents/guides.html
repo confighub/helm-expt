@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="On-site quick guides for Vercel, Fly.io, Heroku migration, Daytona sandboxes, Unikraft microVMs, and self-hosted Helm + SSO — stay inside Claude Code with compact ASCII cards.">
+<title>Quick Guides · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="./">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="first-look.html">Try first</a>
+    <a href="./#why-how">How it works</a>
+    <a href="starters.html">Starters</a>
+    <a href="guides.html" aria-current="page">Guides</a>
+    <a href="stories.html">Stories</a>
+    <a href="reference.html">Docs</a>
+  </nav>
+</header>
+
+<section>
+  <div class="cover">
+    <div>
+      <p class="kicker">On-site quick guides · Stay inside Claude Code · No raw GitHub detours</p>
+      <h1>Six real-host guides, one screen each</h1>
+      <p class="lead">Every guide below follows the same pattern: <strong>one prompt to paste in Claude Code</strong>, the <strong>ASCII topology &amp; gate card</strong> you'll see, and <strong>your single human gate</strong>. Full CLI transcripts remain one click away on GitHub.</p>
+    </div>
+    <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <p class="small" style="margin-top:1rem">Jump to: <a href="#vercel">Vercel &amp; Stripe</a> · <a href="#fly">Rails on Fly</a> · <a href="#heroku">Moving off Heroku</a> · <a href="#daytona">Daytona Sandbox</a> · <a href="#unikraft">Unikraft MicroVM</a> · <a href="#helm-sso">Self-Hosted Helm + SSO</a></p>
+</section>
+
+<section id="vercel">
+  <h2>1. Next.js on Vercel (with Stripe test vs. live keys)</h2>
+  <p class="small">Connect a linked Vercel project so Claude updates preview &amp; staging freely while production waits (<code>⏳</code>) for your approval.</p>
+  <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Try a 30-second price cache in Vercel preview and staging for the sale. Keep production at 60s until I approve it.</code></div>
+  <pre class="term"><span class="ok">╭─ ConfigHub · Vercel 1:1 live mapping ──────────────────────────╮</span>
+│ ├── preview     <span class="ok">● Vercel preview</span>     EDGE_CACHE_SECONDS=30 ✓   │
+│ ├── staging     <span class="ok">✓ updated by agent</span>   EDGE_CACHE_SECONDS=30 ✓   │
+│ └── production  <span class="wait">⏳ waiting for you</span>   EDGE_CACHE_SECONDS=60     │
+│                 ├── <span class="dim">1:1 live target: Vercel prod (fra1 kept)</span>   │
+│                 └── <span class="dim">your gate: cub mini approve ORDER</span>          │
+<span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
+  <p class="small"><strong>Prerequisites:</strong> <code>vercel link</code> in your app folder, then <code>/confighub:staging</code> in Claude Code. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-vercel.md">Full walkthrough on GitHub →</a></p>
+</section>
+
+<section id="fly">
+  <h2>2. Rails on Fly.io (1:1 Machine rollover, zero image rebuilds)</h2>
+  <p class="small">Roll approved production settings across Fly Machines one at a time while keeping stopped standbys stopped and keeping secrets on Fly.</p>
+  <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set APP_SUPPORT_HOURS to Daily in staging on Fly. Propose the same change for production and show me the approval command.</code></div>
+  <pre class="term"><span class="ok">╭─ ConfigHub · Fly 1:1 Machine rollover ─────────────────────────╮</span>
+│ ├── staging     <span class="ok">✓ updated by agent</span>   APP_SUPPORT_HOURS="Daily" │
+│ └── production  <span class="wait">⏳ waiting for you</span>   APP_SUPPORT_HOURS="Wkdays"│
+│                 ├── <span class="dim">1:1 live target: Fly app (digest pinned)</span>   │
+│                 └── <span class="dim">your gate: cub mini approve APP</span>            │
+<span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
+  <p class="small"><strong>No Fly app yet?</strong> Ask Claude to deploy a 1-endpoint Rails app with <code>APP_SUPPORT_HOURS = "Weekdays"</code> under <code>[env]</code> in <code>fly.toml</code>, then run <code>/confighub:staging</code>. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">Full Fly guide on GitHub →</a></p>
+</section>
+
+<section id="heroku">
+  <h2>3. Moving off Heroku to Fly or Vercel (zero-hub compare first)</h2>
+  <p class="small">Diff Heroku config vars against Fly or Vercel without installing a hub or touching either host, and get a safe credential-copy command that never prints secret values.</p>
+  <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Compare my Heroku app HEROKU_APP with Fly app FLY_APP without changing anything, and show me the safe secret copy command.</code></div>
+  <pre class="term"><span class="ok">╭─ ConfigHub · 1:1 compare · Heroku ↔ Fly ───────────────────────╮</span>
+│ ├── APP_SUPPORT_HOURS   Heroku: "Daily" · Fly: missing  <span class="wait">⚠ diff</span> │
+│ ├── WEB_CONCURRENCY     Heroku: "4"     · Fly: "4"      <span class="ok">✓ match</span>│
+│ └── secrets (3)         <span class="ok">✓ safe copy line generated (unprinted)</span> │
+<span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
+  <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/heroku.md">Full Heroku move guide on GitHub →</a></p>
+</section>
+
+<section id="daytona">
+  <h2>4. Daytona Cloud Sandbox (keep what worked after deletion)</h2>
+  <p class="small">Let your agent run load tests and tune settings inside a disposable Daytona container. When the sandbox is deleted, the winning setting, reason, and pending production proposal stay durable in ConfigHub.</p>
+  <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Try a batch limit of 240 in my Daytona sandbox because the queue spiked, verify it, and propose it for production before deleting the sandbox.</code></div>
+  <pre class="term"><span class="ok">╭─ ConfigHub · Daytona sandbox handoff ──────────────────────────╮</span>
+│ ├── 1. sandbox  <span class="ok">● daytona/dev-box</span>  BATCH_SIZE: 120 → 240 ✓     │
+│ ├── 2. teardown <span class="dim">✗ sandbox deleted</span>  container &amp; local disk wiped│
+│ └── 3. durable  <span class="wait">⏳ prod waiting</span>    staging=240 · prod=120 (1:1)│
+│                 └── <span class="dim">your gate: cub mini approve APP</span>            │
+<span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
+  <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Full Daytona walkthrough on GitHub →</a></p>
+</section>
+
+<section id="unikraft">
+  <h2>5. Unikraft Cloud MicroVM (same image, gated config rollover)</h2>
+  <p class="small">Rehearse an incident notice or flag in staging on the exact same immutable image digest; approving rolls Unikraft production instances over without rebuilding the image.</p>
+  <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Turn on the incident banner in Unikraft staging on the same image digest and propose it for production.</code></div>
+  <pre class="term"><span class="ok">╭─ ConfigHub · Unikraft 1:1 rollover ────────────────────────────╮</span>
+│ ├── staging     <span class="ok">✓ updated by agent</span>   INCIDENT_BANNER="Delayed" │
+│ └── production  <span class="wait">⏳ waiting for you</span>   INCIDENT_BANNER="Normal"  │
+│                 ├── <span class="dim">1:1 live target: Unikraft service (digest)</span> │
+│                 └── <span class="dim">your gate: cub mini approve APP</span>            │
+<span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
+  <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-unikraft.md">Full Unikraft walkthrough on GitHub →</a></p>
+</section>
+
+<section id="helm-sso">
+  <h2>6. Platform &amp; GitOps Teams: Self-Hosted Helm + OIDC/SSO</h2>
+  <p class="small">Keep Git for source code and Argo CD / Flux for delivery. Start read-only with <code>/confighub:inventory</code>, then deploy a self-hosted hub with OIDC/SSO to record every PR's rendered diff and verified GitHub approvers.</p>
+  <pre class="term"><span class="ok">╭─ ConfigHub · Argo CD Gated-OCI &amp; PR Audit ─────────────────────╮</span>
+│ ├── Git → Hub   <span class="ok">✓ uploaded + reason</span>  ORDER_LIMIT: 100 → 250    │
+│ ├── OCI gate    <span class="wait">⏳ waiting for you</span>   prod stays at 100         │
+│ │               └── <span class="dim">OIDC/SSO named approver signs release</span>      │
+│ └── Argo CD     <span class="ok">✓ 1:1 cluster sync</span>   zero pod restarts on cut  │
+<span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
+  <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/self-hosted-helm.md">Self-hosted Helm chart guide →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/security-hub.md">Hub security review →</a> · <a href="hub.html">Shared Hub overview →</a></p>
+</section>
+
+<footer>
+  <p><a href="./">Overview</a> · <a href="first-look.html">Try first</a> · <a href="starters.html">Starters</a> · <a href="stories.html">Stories</a> · <a href="hub.html">Shared Hub</a> · <a href="reference.html">Docs</a></p>
+</footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>
