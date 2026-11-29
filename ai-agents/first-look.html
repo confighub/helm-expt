@@ -278,6 +278,28 @@ footer > a:first-child { font-weight: 650; }
         <p class="small">Works offline with zero servers; delete <code>app-config.json</code> whenever you finish.</p>
       </aside>
     </div>
+    <div class="friday-box" id="card-legend" style="margin-top:1.25rem">
+      <h3>How to read every ConfigHub card</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:.92rem;margin-top:.45rem">
+        <tbody>
+          <tr style="border-top:1px solid var(--line)">
+            <td style="padding:.45rem .75rem .45rem 0;white-space:nowrap;font-family:var(--mono)"><strong>⏳ waiting</strong></td>
+            <td style="padding:.45rem .75rem .45rem 0">Paused safely for <strong>your decision</strong> (prod approval, sandbox promotion, starter v2, upgrade).</td>
+            <td style="padding:.45rem 0;color:var(--muted);white-space:nowrap"><code>cub mini waiting --card</code></td>
+          </tr>
+          <tr style="border-top:1px solid var(--line)">
+            <td style="padding:.45rem .75rem .45rem 0;white-space:nowrap;font-family:var(--mono)"><strong>↻ syncing / ⚠ drifted</strong></td>
+            <td style="padding:.45rem .75rem .45rem 0">Live host runtime state or 1:1 mismatch against your approved config.</td>
+            <td style="padding:.45rem 0;color:var(--muted);white-space:nowrap"><code>cub mini deliver --compare --card</code></td>
+          </tr>
+          <tr style="border-top:1px solid var(--line)">
+            <td style="padding:.45rem .75rem .45rem 0;white-space:nowrap;font-family:var(--mono)"><strong>✓ recorded</strong></td>
+            <td style="padding:.45rem .75rem .45rem 0">Saved to cross-session memory (<code>~/.confighub</code> or hub) — no action needed.</td>
+            <td style="padding:.45rem 0;color:var(--muted);white-space:nowrap"><code>/confighub:why</code> · <code>/confighub:changes</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     <p class="story-foot">More detail: <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-the-plugin.md#try-it-in-five-minutes">Five-minute plugin guide</a> · <a href="stories.html#first-experiences">Audited first-use stories</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/evidence.md">Measured runs with and without the plugin</a></p>
   </section>
 
