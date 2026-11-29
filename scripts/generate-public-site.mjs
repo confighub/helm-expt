@@ -8076,7 +8076,7 @@ function packagesHtml() {
     cells: [
       `<span id="package-${escapeHtml(entry.name)}"></span><strong>${escapeHtml(entry.name)}</strong>`,
       `${escapeHtml(entry.what)} Built by <a href="https://github.com/${escapeHtml(entry.builtBy)}">${escapeHtml(entry.builtBy)}</a>.`,
-      `<a href="https://github.com/orgs/confighub/packages/container/package/packages%2F${escapeHtml(entry.name)}">In the registry</a>`,
+      `<a href="https://github.com/orgs/confighub/packages/container/package/packages%2F${escapeHtml(entry.name)}">Versions in the registry</a>`,
       `<code>${escapeHtml(packageInstallCommand(entry.name, entry.namespace))}</code>`,
       "",
     ],
@@ -8106,14 +8106,14 @@ function packagesHtml() {
   <header class="hero human-hero hub-cover">
     ${topNav(".")}
     <h1>Install a package</h1>
-    <p class="lead">A package is a Kubernetes app, such as cert-manager, made ready for ConfigHub: all the Kubernetes objects it needs, the options it offers (for example a version without CRDs), and the questions it asks when you install it (for example which namespace). Every ConfigHub package is listed here: one for every chart in this site's <a href="./charts/index.html">Catalog</a>, and the ones other ConfigHub repositories build, such as Argo CD, Flux and Sveltos from their own manifests.</p>
+    <p class="lead">A package is a Kubernetes app, such as cert-manager, made ready for ConfigHub: all the Kubernetes objects it needs, the variants it offers, called bases (for example one without CRDs), and the inputs it asks for when you install it (for example which namespace). Every ConfigHub package is listed here: one for every chart in this site's <a href="./charts/index.html">Catalog</a>, and the ones other ConfigHub repositories build, such as Argo CD, Flux and Sveltos from their own manifests.</p>
     <p>ConfigHub keeps your Kubernetes configuration with its history, lets you review, change and approve it, and hands it to Argo CD or Flux to deploy. Five steps take cert-manager from here to a running cluster.</p>
     <ul>
       <li>To see what a package holds first, with no account and no cluster: <a href="#look-before-you-install">look before you install</a>.</li>
       <li>To keep it in ConfigHub, where you can review and change it: steps 1 to 3.</li>
-      <li>To run it on a cluster: <a href="#run-it">step 5</a>.</li>
+      <li>To run it on a cluster: <a href="#run-it">step 4</a>.</li>
     </ul>
-    ${agentNote(`The same list as data: <a href="${GITHUB_BLOB_BASE_URL}data/ghcr-packages/packages.csv">data/ghcr-packages/packages.csv</a>, one row per package with its chart, every published version and its registry address.`)}
+    ${agentNote(`The same list as data: <a href="${GITHUB_BLOB_BASE_URL}data/ghcr-packages/packages.csv">data/ghcr-packages/packages.csv</a> for the packages built here from Helm charts, one row per package with its chart, every published version and its registry address; <a href="${GITHUB_BLOB_BASE_URL}data/ghcr-packages/built-elsewhere.yaml">data/ghcr-packages/built-elsewhere.yaml</a> for the ones other ConfigHub repositories build.`)}
   </header>
   <main>
     <section aria-labelledby="install-cub">
@@ -8130,22 +8130,24 @@ export PATH="$HOME/.confighub/bin:$PATH"</code></pre>
     <section aria-labelledby="install">
       <h2 id="install">3. Install</h2>
       <pre><code>${escapeHtml(packageInstallCommand("cert-manager"))}</code></pre>
-      <p>This creates the Space cert-manager if it does not exist (a Space is a folder for configuration in ConfigHub), works out every object cert-manager needs, and stores each one there as a Unit (one Kubernetes object kept in ConfigHub) that you can read, change and approve. Nothing reaches a cluster until you release it to one, in step 5.</p>
-      <p>If the package asks a question the command does not answer, cub asks it. Kubernetes Secrets the package would create are never uploaded to ConfigHub.</p>
-    </section>
-    <section aria-labelledby="upgrade">
-      <h2 id="upgrade">4. Upgrade later</h2>
-      <pre><code>cub package show --space cert-manager
-cub package install cert-manager --space cert-manager</code></pre>
-      <p><code>cub package show</code> says which version is in the Space. When a newer one is published, run the install again into the same Space: it upgrades the Space and keeps the answers you gave the first time. To install a particular version, write it after the name, as <code>cert-manager:${escapeHtml(certManager.newest_tag)}</code>; without one, cub installs the newest${revisionRows.length ? ` (except a fixed rebuild such as <code>${escapeHtml(revisionRows[0].name)}:${escapeHtml(revisionRows[0].newest_tag)}</code>, which you name; see <a href="#every-package">Every package</a>)` : ""}.</p>
+      <p>This creates the Space cert-manager if it does not exist (a Space is a folder for configuration in ConfigHub), works out every object cert-manager needs, and stores each one there as a Unit (one Kubernetes object kept in ConfigHub) that you can read, change and approve. Nothing reaches a cluster until you release it to one, in step 4.</p>
+      <p>If the package needs an input the command does not give, cub asks for it. Kubernetes Secrets the package would create are never uploaded to ConfigHub: cub writes them to a folder on your computer, and you apply the ones the package needs to the cluster yourself.</p>
     </section>
     <section aria-labelledby="run-it">
-      <h2 id="run-it">5. Run it on a cluster</h2>
+      <h2 id="run-it">4. Run it on a cluster</h2>
       <p>ConfigHub does not run anything itself. Argo CD or Flux on your cluster pulls the released configuration from ConfigHub and applies it. To try it on your own computer:</p>
       <pre><code>cub cluster up demo
 cub variant create dev cert-manager --target demo/target
 cub release publish cert-manager/dev</code></pre>
-      <p><code>cub cluster up demo</code> creates a local Kubernetes cluster with kind, installs Argo CD in it and connects it to ConfigHub; it needs Docker and takes about two minutes. <code>cub variant create</code> copies the cert-manager Space into a new Space, <code>cert-manager-dev</code>, aimed at that cluster, so you can change the copy without touching what you installed. <code>cub release publish</code> sends it, and Argo CD applies it. <code>cub cluster down demo --delete-config</code> removes it all again. <a href="./d/docs/user/app-to-live-walkthrough.html">Your first app to live</a> does the same for a cluster you already have.</p>
+      <p><code>cub cluster up demo</code> creates a local Kubernetes cluster with kind, installs Argo CD in it and connects it to ConfigHub; it needs Docker and takes about two minutes. <code>cub variant create</code> copies the cert-manager Space into a new Space, <code>cert-manager-dev</code>, aimed at that cluster, so you can change the copy without touching what you installed. <code>cub release publish</code> sends it, and Argo CD applies it. <code>cub cluster down demo --delete-config</code> deletes the cluster and the <code>cert-manager-dev</code> Space, and keeps the <code>cert-manager</code> Space you installed into. <a href="./d/docs/user/app-to-live-walkthrough.html">Your first app to live</a> does the same for a cluster you already have.</p>
+    </section>
+    <section aria-labelledby="upgrade">
+      <h2 id="upgrade">5. Upgrade later</h2>
+      <pre><code>cub package show --space cert-manager
+cub package install cert-manager --space cert-manager
+cub variant promote cert-manager-dev
+cub release publish cert-manager/dev</code></pre>
+      <p><code>cub package show</code> says which version is in the Space. When a newer one is published, running the install again into the same Space upgrades it and keeps the inputs you gave the first time. <code>cub variant promote</code> brings the <code>cert-manager-dev</code> copy up to the upgraded Space, keeping any change you made to the copy, and <code>cub release publish</code> sends it to the cluster. To install a particular version, write it after the name, as <code>cert-manager:${escapeHtml(certManager.newest_tag)}</code>; without one, cub installs the newest${revisionRows.length ? ` (except a fixed rebuild such as <code>${escapeHtml(revisionRows[0].name)}:${escapeHtml(revisionRows[0].newest_tag)}</code>, which you name; see <a href="#every-package">Every package</a>)` : ""}.</p>
     </section>
     <section aria-labelledby="look-before-you-install">
       <h2 id="look-before-you-install">Look before you install (no account needed)</h2>
@@ -8160,12 +8162,13 @@ ls cert-manager/out/manifests</code></pre>
       <p>Each package is signed when it is published. <a href="https://github.com/sigstore/cosign">cosign</a>, the Sigstore signing tool, checks the signature:</p>
       <pre><code>${escapeHtml(cosignCommand)}</code></pre>
       <p>This checks the package was built and signed by this repository's <a href="https://github.com/confighub/helm-expt/blob/main/.github/workflows/packages-publish.yml">publish workflow</a>, and by nothing else.</p>
-      <p>A package built in another ConfigHub repository is signed by that repository's own workflow. To check one, put that repository in the pattern, for example <code>'^https://github.com/confighub/packages/'</code> for <code>argocd</code>, <code>flux</code> and <code>sveltos</code>.</p>
+      <p>A package built in another ConfigHub repository is signed by that repository's own workflow. For <code>argocd</code>, <code>flux</code> and <code>sveltos</code>, use <code>--certificate-identity https://github.com/confighub/packages/.github/workflows/publish.yml@refs/heads/main</code> in place of the pattern above.</p>
     </section>
     <section aria-labelledby="where-packages-come-from">
       <h2 id="where-packages-come-from">Where packages come from</h2>
-      <p>Each package is built in this repository from the chart's own upstream release. Its objects are checked against what Helm renders from the same chart, and it is then published to <code>ghcr.io/confighub/packages/&lt;name&gt;</code>. A published version is never overwritten, and older versions stay published.</p>
+      <p>Each package made from a Helm chart is built in this repository from the chart's own upstream release. Its objects are checked against what Helm renders from the same chart, and it is then published to <code>ghcr.io/confighub/packages/&lt;name&gt;</code>. A published version is never overwritten, and older versions stay published.</p>
       <p>Every night a job checks each chart for a new upstream release. For each chart it can update on its own, it builds and checks the new package and adds it to one pull request; merging that pull request publishes the new version. A chart it cannot update is listed in an issue for a person. <a href="./d/docs/reference/package-updates.html">Nightly package updates</a> says what a night does.</p>
+      <p>The other ${elsewhere.length} packages are built and updated by the repository named in their row. <code>argocd</code>, <code>flux</code> and <code>sveltos</code> come from <a href="https://github.com/confighub/packages">github.com/confighub/packages</a>, which builds each one from its project's own install manifests.</p>
     </section>
     <section aria-labelledby="two-argo-cd-packages">
       <h2 id="two-argo-cd-packages">Two packages for Argo CD</h2>
