@@ -2088,6 +2088,25 @@ const ENTRY_STEPS_COMMENT_MAX = 88;
   if (boxes < 300) failures.push(`the skim test found the answer-first box on ${boxes} page(s), and it expects it on every entry page`);
 }
 
+// Pages outside site/ are written by hand, so a count typed into them goes stale as the Catalog grows.
+// They may say "more than 500"; an exact count must match the one the Workshop generates.
+{
+  const workshopHome = fs.readFileSync(path.join(root, "site/index.html"), "utf8");
+  const configCount = Number(/(\d+) configurations across/.exec(workshopHome)?.[1]);
+  const stackCount = JSON.parse(fs.readFileSync(path.join(root, "site/stacks.json"), "utf8")).rows.length;
+  if (!configCount) failures.push("site/index.html: no \"<N> configurations across\" sentence to read the Catalog count from");
+  const handWritten = ["index.html", "llms.txt", ...fs.readdirSync(path.join(root, "ai-agents")).filter((name) => /\.(html|md|txt|json)$/.test(name)).map((name) => `ai-agents/${name}`)];
+  for (const rel of handWritten) {
+    const text = fs.readFileSync(path.join(root, rel), "utf8");
+    for (const match of text.matchAll(/(?<!more than )\b(\d{3,})(?:-entry Catalog| (?:tested |pre-rendered |Catalog )?configs\b)/g)) {
+      if (configCount && Number(match[1]) !== configCount) failures.push(`${rel}: says "${match[0]}", and the Catalog has ${configCount} configs; write "more than ${Math.floor(configCount / 100) * 100}" or the exact count`);
+    }
+    for (const match of text.matchAll(/\b(\d+) checked stacks\b/g)) {
+      if (Number(match[1]) !== stackCount) failures.push(`${rel}: says "${match[0]}", and the Workshop has ${stackCount} stacks`);
+    }
+  }
+}
+
 if (failures.length) {
   console.error("site UX contract failed:");
   for (const failure of failures) console.error(`- ${failure}`);
