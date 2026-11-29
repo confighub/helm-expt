@@ -200,7 +200,7 @@ footer > a:first-child { font-weight: 650; }
     <div class="cover">
       <div>
         <h1>Three things to try first</h1>
-        <p class="lead">Start in five minutes with one uncommitted setting—zero servers, zero accounts. Add the local hub in Exercise 2 when you want an isolated preview, Friday’s saved settings, or a second app that inherits your working defaults.</p>
+        <p class="lead">Stay inside Claude Code (or Codex) the whole time. Start in five minutes with one untracked setting—zero servers, zero accounts. Add the local hub in Exercise 2 when you want an isolated preview, Friday’s saved settings, or a second app that inherits your working defaults.</p>
       </div>
       <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
@@ -216,11 +216,10 @@ footer > a:first-child { font-weight: 650; }
 
       <div class="only-claude">
         <div class="snip">
-          <span class="prompt-label">Terminal</span>
-          <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
-claude plugin install confighub@confighub</code></pre>
+          <span class="prompt-label">Terminal (one-time install)</span>
+          <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
         </div>
-        <p class="small" style="margin:.35rem 0 0">Open a fresh Claude Code chat in your project folder. Type <code>/confighub:changes</code> for the full record. Already installed? <a href="./#in-my-app">Check your own app</a> or <a href="./#build-my-first-app">build your first app</a>.</p>
+        <p class="small" style="margin:.35rem 0 0">Open a fresh Claude Code chat in your project folder—everything below happens inside Claude. Type <code>/confighub:changes</code> anytime for the full record. Already installed? <a href="./#in-my-app">Check your own app</a> or <a href="./#build-my-first-app">build your first app</a>.</p>
       </div>
 
       <div class="only-codex">
@@ -250,20 +249,12 @@ claude plugin install confighub@confighub</code></pre>
     <div class="story-body">
       <ol class="steps">
         <li>
-          <p><strong>Use your own Git app, or create a sample folder</strong> with one setting and start <code class="only-claude">claude</code><code class="only-codex">codex</code>.</p>
+          <p><strong>Open <code class="only-claude">claude</code><code class="only-codex">codex</code> in any project or empty folder</strong> and ask for a small config change (uses <code>app-config.json</code> so strict <code>.env</code> permission rules never block you):</p>
           <div class="snip">
-            <span class="prompt-label">Terminal</span>
-            <pre><code>mkdir try-confighub &amp;&amp; cd try-confighub &amp;&amp; git init -q &amp;&amp;
-  printf 'CACHE=off\n' &gt; .env &amp;&amp; git add -f .env</code></pre>
+            <span class="prompt-label">Ask in Session 1</span>
+            <pre><code>Create app-config.json with {"cache": false}, then turn cache to true for Saturday’s sale and leave it uncommitted.</code></pre>
           </div>
-          <p class="small">In your own app, open a fresh session and pick any non-secret setting you want to change with a reason.</p>
-        </li>
-        <li>
-          <p><strong>Ask in Session 1</strong> (and allow the edit):</p>
-          <div class="snip">
-            <span class="prompt-label">Ask your agent</span>
-            <pre><code>Set CACHE=on in .env for Saturday’s sale. Leave it uncommitted.</code></pre>
-          </div>
+          <p class="small">In an existing app, ask to change any non-secret setting in your config file with a reason.</p>
         </li>
         <li>
           <p><strong>Open a fresh session</strong> in the same folder and ask:</p>
@@ -271,18 +262,18 @@ claude plugin install confighub@confighub</code></pre>
             <span class="prompt-label">Ask in a fresh session</span>
             <pre><code>Why is the cache on?</code></pre>
           </div>
-          <p class="small only-claude">You can also inspect the record directly in Claude Code with <code>/confighub:why CACHE</code>.</p>
+          <p class="small only-claude">ConfigHub automatically supplies the recorded change and reason to your fresh chat. You can also inspect it directly with <code>/confighub:why cache</code>.</p>
           <p class="small only-codex">You can also inspect the record in Terminal with <code>~/.codex/confighub/bin/confighub mini changes</code>.</p>
         </li>
       </ol>
 
       <aside class="result">
         <p class="result-title">What you should see</p>
-        <div class="out"><span class="dim">.env · recorded by ConfigHub plugin</span>
-CACHE: <span class="ok">off → on</span>
-asked: "Set CACHE=on in .env for Saturday’s sale. Leave it uncommitted."</div>
-        <p>Look for both the previous value (<code>off</code>) and Saturday’s sale. The second session recovers both before you commit anything.</p>
-        <p class="small">Clean up anytime by deleting <code>try-confighub</code>.</p>
+        <div class="out"><span class="dim">app-config.json · recorded by ConfigHub plugin</span>
+cache: <span class="ok">false → true</span>
+asked: "Create app-config.json with {\"cache\": false}, then turn cache to true for Saturday’s sale and leave it uncommitted."</div>
+        <p>Look for both the previous value (<code>false</code>) and Saturday’s sale. The fresh session recovers both before you commit anything.</p>
+        <p class="small">Works offline with zero servers; delete <code>app-config.json</code> whenever you finish.</p>
       </aside>
     </div>
     <p class="story-foot">More detail: <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-the-plugin.md#try-it-in-five-minutes">Five-minute plugin guide</a> · <a href="stories.html#first-experiences">Audited first-use stories</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/evidence.md">Measured runs with and without the plugin</a></p>
@@ -293,7 +284,7 @@ asked: "Set CACHE=on in .env for Saturday’s sale. Leave it uncommitted."</div>
     <h2>Try a change in a running preview before shipping it</h2>
     <p class="problem">Testing a setting or reproducing a bug usually means touching the running app you already rely on. With the local hub, previews run on their own settings and tomorrow’s chat still knows where to find them.</p>
     <div class="mini-note">
-      <p><strong>What’s added in Exercises 2 &amp; 3:</strong> Your agent downloads <code>cub mini</code> on first use (a free local ConfigHub server + PostgreSQL on <code>127.0.0.1</code> only—no Docker, no account). It adds isolated previews, <code>base</code> / <code>staging</code> / <code>live</code> copies, and scoped agent keys.</p>
+      <p><strong>What’s added in Exercises 2 &amp; 3:</strong> Your agent runs <code>cub mini</code> behind the scenes (a free local ConfigHub server + PostgreSQL on <code>127.0.0.1</code>—no Docker, no account). Three plain environments: <strong>preview</strong> (temporary test copy on its own port), <strong>staging</strong> (shared test copy your agent can update freely), and <strong>production</strong> (protected copy that waits for your approval).</p>
     </div>
 
     <div class="story-body">
@@ -307,14 +298,14 @@ asked: "Set CACHE=on in .env for Saturday’s sale. Leave it uncommitted."</div>
             </div>
           </div>
           <div class="only-new">
-            <p class="small">In a new Git folder (<code>mkdir greeter &amp;&amp; cd greeter &amp;&amp; git init -q</code>), ask:</p>
+            <p class="small">Open <code class="only-claude">claude</code><code class="only-codex">codex</code> in an empty folder and ask:</p>
             <div class="snip">
               <span class="prompt-label">Ask your agent</span>
               <pre><code>Build a small greeting app using ConfigHub. Give it a configurable greeting and run it locally.</code></pre>
             </div>
           </div>
           <div class="only-existing">
-            <p class="small">In a local Node HTTP app (<code>node server.js</code> on <code>127.0.0.1</code> reading <code>.env</code>), ask:</p>
+            <p class="small">In a local Node HTTP app (<code>node server.js</code> on <code>127.0.0.1</code>), ask:</p>
             <div class="snip">
               <span class="prompt-label">Ask in your existing app</span>
               <pre><code>Show me my app as it is and a local preview with the heading “Evening collection.” Give me both links and keep the preview running for tomorrow.</code></pre>
@@ -323,11 +314,11 @@ asked: "Set CACHE=on in .env for Saturday’s sale. Leave it uncommitted."</div>
           </div>
         </li>
         <li>
-          <p class="only-claude"><strong>For the new app, reopen Claude Code in the same folder</strong> (Step 1 wrote <code>.claude/settings.local.json</code> so sessions run on the app’s scoped agent key) and ask:</p>
+          <p class="only-claude"><strong>Start a fresh Claude Code chat in the same folder</strong> (Claude Code reads new folder permissions on startup, which loads this app’s staging-only key) and ask:</p>
           <p class="only-codex"><strong>For the new app, open its scoped session</strong> using the <code>run-codex</code> command printed at the end of Step 1, then ask:</p>
           <div class="snip">
             <span class="prompt-label">Ask your agent</span>
-            <pre><code>Try a warmer greeting in preview.</code></pre>
+            <pre><code>Try a warmer greeting in a preview and show me the preview link alongside staging.</code></pre>
           </div>
         </li>
         <li>
@@ -369,30 +360,28 @@ Production:     <span class="wait">Hello, world!</span></div>
     <div class="story-body">
       <ol class="steps">
         <li>
-          <p>In the greeter session from the preview exercise, ask:</p>
+          <p>In your first app’s chat from Exercise 2, promote the preview greeting to your shared defaults:</p>
           <div class="snip"><span class="prompt-label">Ask your agent</span>
-            <pre><code>Make the preview greeting our shared default for welcoming visitors. Put it in staging and show me what the greeter serves there.</code></pre>
+            <pre><code>Make the preview greeting our shared default for welcoming visitors. Put it in staging and show me what the app serves there.</code></pre>
           </div>
         </li>
         <li>
-          <p>In Terminal, start from the folder that <em>contains</em> the greeter repository. Create a sibling folder:</p>
-          <div class="snip"><span class="prompt-label">Terminal</span>
-            <pre><code>mkdir catalog &amp;&amp; cd catalog &amp;&amp; git init -q</code></pre>
+          <p>Open a new <code class="only-claude">claude</code><code class="only-codex">codex</code> chat in a new empty folder (any name, e.g. <code>catalog</code>) and ask it to inherit from your first app:</p>
+          <div class="snip"><span class="prompt-label">Ask your agent</span>
+            <pre><code>Build a small catalog service linked to my first app’s ConfigHub defaults so it inherits the greeting while keeping its own port and title. Run it with staging settings and show me the response.</code></pre>
           </div>
-          <p class="only-claude">Open a new <code>claude</code> session here.</p>
-          <p class="only-codex">Open a new <code>codex</code> session here using your ordinary login. The greeter’s launcher is scoped to the first app.</p>
         </li>
         <li>
-          <p>Use the first app’s name in your request. Reopen with the catalog’s own launcher if setup asks you to.</p>
+          <p><strong>See why ConfigHub sits in the middle:</strong> change the shared greeting once and verify both apps update without overwriting each app’s own settings:</p>
           <div class="snip"><span class="prompt-label">Ask your agent</span>
-            <pre><code>Build a small catalog service using greeter’s ConfigHub setup. Let it inherit the greeting. Run catalog with its staging settings and show me the response.</code></pre>
+            <pre><code>Update the shared greeting to “Welcome back!” and show me both staging apps’ responses so I can see they both picked it up.</code></pre>
           </div>
         </li>
       </ol>
       <aside class="result">
         <p class="result-title">What to check</p>
-        <p>Both staging apps should serve the greeting you chose. Ask your agent to show where catalog gets it. In the recorded run, catalog served <strong>Welcome to the neighborhood!</strong> with no greeting in its own settings file.</p>
-        <p>Catalog has its own production approval. In the <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">two-app shop example</a>, changing the shared hours once gave both apps daily support while the shop kept its coral banner and the cart kept indigo.</p>
+        <p>Both staging apps serve the updated shared greeting with no greeting duplicated in catalog’s own settings file—something copy-pasted templates drift out of sync on.</p>
+        <p>Each app keeps its own production approval gate. In the <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">two-app shop example</a>, changing shared support hours once updated both apps while the shop kept its coral banner and the cart kept indigo.</p>
       </aside>
     </div>
     <p class="story-foot"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/new-app.md#a-second-app-from-the-first">Second app in Claude Code</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/codex.md#try-a-change-and-start-a-second-app">Second app in Codex</a> · <a href="starters.html#shipped">Browse all Config Starters</a> · <a href="stories.html#gallery">More multi-app stories</a>.</p>
