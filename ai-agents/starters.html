@@ -141,91 +141,91 @@
   </div>
 
   <div class="grid4" data-filter-target="starters">
-    <div class="card" data-tags="web">
+    <div class="card" id="starter-web" data-tags="web">
       <span class="badge ok">Local &amp; VM</span>
-      <h3>Web (<code>.env</code>)</h3>
-      <p class="small">Any Node, Python, or Go service reading <code>.env</code>, with preview, staging, and production copies.</p>
+      <h3>Web (<code>.env</code> / JSON)</h3>
+      <p class="small">Any Node, Python, or Go service reading <code>.env</code> or config files, with preview, staging, and production copies.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-web.md">Walkthrough</a></p>
     </div>
-    <div class="card" data-tags="web">
+    <div class="card" id="starter-vercel" data-tags="web">
       <span class="badge ok">Live delivery</span>
       <h3>Next.js on Vercel</h3>
       <p class="small">Connect a linked Vercel project so staging updates quickly and approving pushes production.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/nextjs-on-vercel.md">Guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-vercel.md">Starter</a></p>
     </div>
-    <div class="card" data-tags="web">
+    <div class="card" id="starter-fly" data-tags="web">
       <span class="badge ok">Live delivery</span>
       <h3>Rails on Fly</h3>
       <p class="small">Share one hardened setup across two Rails apps and deliver approved settings to Fly Machines.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">Guide</a></p>
     </div>
-    <div class="card" data-tags="cloud">
+    <div class="card" id="starter-ssm" data-tags="cloud">
       <span class="badge ok">Live or local</span>
       <h3>AWS Parameter Store</h3>
       <p class="small">Deliver approved production values to AWS SSM Parameter Store (includes a no-account stand-in).</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-parameter-store.md">Walkthrough</a></p>
     </div>
-    <div class="card" data-tags="cloud">
+    <div class="card" id="starter-temporal" data-tags="cloud">
       <span class="badge ok">Worker rollout</span>
       <h3>Temporal worker</h3>
-      <p class="small">Gate activity retry limits and timeouts before rolling out to live workers, then verify after restart.</p>
+      <p class="small">Gate activity retry limits and timeouts before rolling out to production workers, then verify after restart.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md">Walkthrough</a></p>
     </div>
-    <div class="card" data-tags="sandbox">
+    <div class="card" id="starter-daytona" data-tags="sandbox">
       <span class="badge ok">Cloud sandbox</span>
       <h3>Daytona</h3>
       <p class="small">Run agent experiments in a disposable Daytona sandbox and bring reviewed settings back.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Walkthrough</a></p>
     </div>
-    <div class="card" data-tags="sandbox">
+    <div class="card" id="starter-unikraft" data-tags="sandbox">
       <span class="badge ok">MicroVM</span>
       <h3>Unikraft</h3>
       <p class="small">Change and roll back service settings locally or on Unikraft Cloud behind owner approval.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-unikraft.md">Walkthrough</a></p>
     </div>
-    <div class="card" data-tags="sandbox">
+    <div class="card" id="starter-vm" data-tags="sandbox">
       <span class="badge ok">File pull</span>
       <h3>Service on a VM</h3>
       <p class="small">Write a VM service's config folder strictly from approved hub revisions; the agent never touches the host.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/vm.md">VM guide</a></p>
     </div>
-    <div class="card" data-tags="gitops">
+    <div class="card" id="starter-argocd" data-tags="gitops">
       <span class="badge ok">Kustomize GitOps</span>
       <h3>Argo CD</h3>
       <p class="small">Kustomize overlays reconciled by Argo CD from approved hub revisions.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-argocd.md">Walkthrough</a></p>
     </div>
-    <div class="card" data-tags="gitops">
+    <div class="card" id="starter-flux" data-tags="gitops">
       <span class="badge ok">Kustomize GitOps</span>
       <h3>Flux</h3>
       <p class="small">Kustomize repository reconciled by Flux with production approval gating.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-flux.md">Walkthrough</a></p>
     </div>
-    <div class="card" data-tags="gitops">
+    <div class="card" id="starter-helm" data-tags="gitops">
       <span class="badge soft">Helm values</span>
       <h3>Your own Helm chart</h3>
       <p class="small">Keep your values and their reasons cleanly across upstream chart upgrades.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/your-own-chart.md">Helm values guide</a> · <a href="../site/charts/index.html">124 Catalog charts</a></p>
     </div>
-    <div class="card" data-tags="sandbox">
+    <div class="card" id="starter-bundled" data-tags="sandbox">
       <span class="badge soft">Embedded</span>
       <h3>Bundled software hub</h3>
       <p class="small">Ship an application or platform with ConfigHub Mini embedded inside.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/bundled.md">Bundled hub notes</a></p>
     </div>
-    <div class="card" data-tags="addons">
+    <div class="card" id="starter-stripe" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Stripe payments</h3>
-      <p class="small">Keeps <code>STRIPE_MODE=test</code>, webhook tolerance, and currency explicit in staging and preview; switching to live requires owner approval.</p>
+      <p class="small">Keeps <code>STRIPE_MODE=test</code>, webhook tolerance, and currency explicit in staging and preview; switching to production requires owner approval.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/stripe.yaml">stripe.yaml</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Add-on walkthrough</a> · <a href="plugins.html#connector-guardrails">Risky-call guardrails</a></p>
     </div>
-    <div class="card" data-tags="addons">
+    <div class="card" id="starter-supabase" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Supabase / Postgres</h3>
-      <p class="small">Keeps <code>SUPABASE_POOL_MAX</code>, <code>SUPABASE_SSL_MODE=require</code>, and statement timeouts explicit across staging, preview, and live.</p>
+      <p class="small">Keeps <code>SUPABASE_POOL_MAX</code>, <code>SUPABASE_SSL_MODE=require</code>, and statement timeouts explicit across preview, staging, and production.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/supabase.yaml">supabase.yaml</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Add-on walkthrough</a></p>
     </div>
-    <div class="card" data-tags="addons">
+    <div class="card" id="starter-resend" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Resend / transactional mail</h3>
       <p class="small">Keeps <code>MAIL_DELIVERY_MODE=sandbox</code> and rate caps in staging and preview so test runs never email real customers.</p>
