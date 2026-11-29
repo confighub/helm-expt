@@ -8041,8 +8041,14 @@ function ghcrPackageRows() {
   return rows.sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0));
 }
 
-function packageInstallCommand(name, namespace = name) {
-  return `cub package install ${name} --space ${name} --namespace ${namespace}`;
+function packageInstallCommand(name, namespace = name, version = "") {
+  return `cub package install ${name}${version ? `:${version}` : ""} --space ${name} --namespace ${namespace}`;
+}
+
+// A tag such as v4.15.1-r1 is a rebuild of the same chart version with a fix.
+// cub does not pick one when no version is named, so its command names it.
+function isPackageRevisionTag(tag) {
+  return /-r\d+$/.test(String(tag));
 }
 
 function packagesHtml() {
@@ -8052,14 +8058,16 @@ function packagesHtml() {
   const certManager = rows.find((row) => row.name === "cert-manager");
   check(certManager, "packages.html: its examples use cert-manager, and data/ghcr-packages/packages.csv has no cert-manager row");
   check(String(certManager.tags).split(/\s+/).includes("v1.21.1"), "packages.html: its examples were checked with cert-manager v1.21.1, which data/ghcr-packages/packages.csv no longer lists");
+  check(!isPackageRevisionTag(certManager.newest_tag), "packages.html: step 4 installs cert-manager's newest version without naming it, which cub does not do for a package revision");
   const elsewhere = builtElsewhere();
+  const revisionRows = rows.filter((row) => isPackageRevisionTag(row.newest_tag));
   const ourRows = rows.map((row) => ({
     name: row.name,
     cells: [
       `<span id="package-${escapeHtml(row.name)}"></span><strong>${escapeHtml(row.name)}</strong>`,
       `Helm chart ${escapeHtml(row.chart)}`,
       escapeHtml(row.newest_tag),
-      `<code>${escapeHtml(packageInstallCommand(row.name))}</code>`,
+      `<code>${escapeHtml(packageInstallCommand(row.name, row.name, isPackageRevisionTag(row.newest_tag) ? row.newest_tag : ""))}</code>`,
       chartPages.has(row.chart) ? `<a href="./charts/${escapeHtml(chartPages.get(row.chart))}" aria-label="${escapeHtml(row.chart)} chart page">Chart page</a>` : "",
     ],
   }));
@@ -8068,7 +8076,7 @@ function packagesHtml() {
     cells: [
       `<span id="package-${escapeHtml(entry.name)}"></span><strong>${escapeHtml(entry.name)}</strong>`,
       `${escapeHtml(entry.what)} Built by <a href="https://github.com/${escapeHtml(entry.builtBy)}">${escapeHtml(entry.builtBy)}</a>.`,
-      "the newest",
+      `<a href="https://github.com/orgs/confighub/packages/container/package/packages%2F${escapeHtml(entry.name)}">In the registry</a>`,
       `<code>${escapeHtml(packageInstallCommand(entry.name, entry.namespace))}</code>`,
       "",
     ],
@@ -8127,13 +8135,17 @@ export PATH="$HOME/.confighub/bin:$PATH"</code></pre>
     </section>
     <section aria-labelledby="upgrade">
       <h2 id="upgrade">4. Upgrade later</h2>
-      <pre><code>cub package install cert-manager:v1.21.1 --space cert-manager
-cub package show --space cert-manager</code></pre>
-      <p>A version is written after the name, as <code>cert-manager:v1.21.1</code>; without one, cub installs the newest. Installing a newer version into the same Space upgrades it and keeps the answers you gave the first time. <code>cub package show</code> says what is installed in the Space.</p>
+      <pre><code>cub package show --space cert-manager
+cub package install cert-manager --space cert-manager</code></pre>
+      <p><code>cub package show</code> says which version is in the Space. When a newer one is published, run the install again into the same Space: it upgrades the Space and keeps the answers you gave the first time. To install a particular version, write it after the name, as <code>cert-manager:${escapeHtml(certManager.newest_tag)}</code>; without one, cub installs the newest${revisionRows.length ? ` (except a fixed rebuild such as <code>${escapeHtml(revisionRows[0].name)}:${escapeHtml(revisionRows[0].newest_tag)}</code>, which you name; see <a href="#every-package">Every package</a>)` : ""}.</p>
     </section>
     <section aria-labelledby="run-it">
       <h2 id="run-it">5. Run it on a cluster</h2>
-      <p>ConfigHub does not run anything itself. Argo CD or Flux on your cluster pulls the released configuration from ConfigHub and applies it. Connect a cluster once (<code>cub cluster up</code> creates a local test cluster with kind and connects it), then release the Space to it. <a href="./d/docs/user/app-to-live-walkthrough.html">Your first app to live</a> walks through both, with every command.</p>
+      <p>ConfigHub does not run anything itself. Argo CD or Flux on your cluster pulls the released configuration from ConfigHub and applies it. To try it on your own computer:</p>
+      <pre><code>cub cluster up demo
+cub variant create dev cert-manager --target demo/target
+cub release publish cert-manager/dev</code></pre>
+      <p><code>cub cluster up demo</code> creates a local Kubernetes cluster with kind, installs Argo CD in it and connects it to ConfigHub; it needs Docker and takes about two minutes. <code>cub variant create</code> copies the cert-manager Space into a new Space, <code>cert-manager-dev</code>, aimed at that cluster, so you can change the copy without touching what you installed. <code>cub release publish</code> sends it, and Argo CD applies it. <code>cub cluster down demo --delete-config</code> removes it all again. <a href="./d/docs/user/app-to-live-walkthrough.html">Your first app to live</a> does the same for a cluster you already have.</p>
     </section>
     <section aria-labelledby="look-before-you-install">
       <h2 id="look-before-you-install">Look before you install (no account needed)</h2>
@@ -8148,6 +8160,7 @@ ls cert-manager/out/manifests</code></pre>
       <p>Each package is signed when it is published. <a href="https://github.com/sigstore/cosign">cosign</a>, the Sigstore signing tool, checks the signature:</p>
       <pre><code>${escapeHtml(cosignCommand)}</code></pre>
       <p>This checks the package was built and signed by this repository's <a href="https://github.com/confighub/helm-expt/blob/main/.github/workflows/packages-publish.yml">publish workflow</a>, and by nothing else.</p>
+      <p>A package built in another ConfigHub repository is signed by that repository's own workflow. To check one, put that repository in the pattern, for example <code>'^https://github.com/confighub/packages/'</code> for <code>argocd</code>, <code>flux</code> and <code>sveltos</code>.</p>
     </section>
     <section aria-labelledby="where-packages-come-from">
       <h2 id="where-packages-come-from">Where packages come from</h2>
@@ -8164,7 +8177,7 @@ ls cert-manager/out/manifests</code></pre>
     </section>
     <section aria-labelledby="every-package">
       <h2 id="every-package">Every package</h2>
-      <p>All ${rows.length + elsewhere.length} packages in <code>ghcr.io/confighub/packages</code>: ${rows.length} built by this site from Helm charts (${versionCount} versions in all), and ${elsewhere.length} built by other ConfigHub repositories, each named in its row. Each command installs the newest version into a Space named after the package; change the Space or namespace to suit you. The last column links to the chart's page in the Catalog. <a href="./d/docs/user/model-and-vocabulary.html#installer-packages">Installer packages</a> explains how packages are named, versioned and checked.</p>
+      <p>All ${rows.length + elsewhere.length} packages in <code>ghcr.io/confighub/packages</code>: ${rows.length} built by this site from Helm charts (${versionCount} versions in all), and ${elsewhere.length} built by other ConfigHub repositories, each named in its row. Each command installs the newest version into a Space named after the package; change the Space or namespace to suit you.${revisionRows.length ? ` A version ending in <code>-r1</code> is a rebuild of the same chart version with a fix; cub does not yet pick it on its own, so its command names it.` : ""} The last column links to the chart's page in the Catalog. <a href="./d/docs/user/model-and-vocabulary.html#installer-packages">Installer packages</a> explains how packages are named, versioned and checked.</p>
       ${markdownLikeTable([["Package", "What it is", "Newest version", "Install command", "Chart page"], ...tableRows], { rawColumns: [0, 1, 2, 3, 4] })}
     </section>
   </main>

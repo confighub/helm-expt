@@ -68,7 +68,7 @@ const checks = [
   },
   {
     file: "site/packages.html",
-    terms: ["Install a package", "A package is a Kubernetes app", "curl -fsSL https://hub.confighub.com/cub/install.sh | bash", "cub auth login", "cub package install cert-manager --space cert-manager --namespace cert-manager", "Nothing reaches a cluster until you release it", "cub package install cert-manager:v1.21.1 --space cert-manager", "cub package show --space cert-manager", 'id="look-before-you-install"', "cub installer setup --pull oci://ghcr.io/confighub/packages/cert-manager:v1.21.1", "cub plugin install confighub/installer", "cosign verify ghcr.io/confighub/packages/cert-manager:v1.21.1", "packages-publish\\.yml@refs/heads/main", "Where packages come from", "Two packages for Argo CD", 'id="every-package"', "model-and-vocabulary.html#installer-packages"],
+    terms: ["Install a package", "A package is a Kubernetes app", "curl -fsSL https://hub.confighub.com/cub/install.sh | bash", "cub auth login", "cub package install cert-manager --space cert-manager --namespace cert-manager", "Nothing reaches a cluster until you release it", "cub package show --space cert-manager", "cub cluster up demo", "cub variant create dev cert-manager --target demo/target", "cub release publish cert-manager/dev", 'id="look-before-you-install"', "cub installer setup --pull oci://ghcr.io/confighub/packages/cert-manager:v1.21.1", "cub plugin install confighub/installer", "cosign verify ghcr.io/confighub/packages/cert-manager:v1.21.1", "packages-publish\\.yml@refs/heads/main", "Where packages come from", "Two packages for Argo CD", 'id="every-package"', "model-and-vocabulary.html#installer-packages"],
   },
   {
     file: "site/plugins.html",
@@ -949,8 +949,9 @@ const packagesPagePath = path.join(root, "site/packages.html");
 if (fs.existsSync(packagesPagePath)) {
   const packagesPage = fs.readFileSync(packagesPagePath, "utf8");
   const packages = fs.readFileSync(path.join(root, "data/ghcr-packages/packages.csv"), "utf8").trim().split(/\r?\n/).slice(1).map((line) => {
-    const name = line.split(",")[0];
-    return { name, namespace: name };
+    const [name, , , newestTag] = line.split(",");
+    // A package revision (a tag ending -r1) is not picked without a version, so its command names it.
+    return { name, namespace: name, version: /-r\d+$/.test(newestTag) ? newestTag : "" };
   });
   const elsewhereText = fs.readFileSync(path.join(root, "data/ghcr-packages/built-elsewhere.yaml"), "utf8");
   for (const block of elsewhereText.split(/\n\s*- name: /).slice(1)) {
@@ -960,8 +961,8 @@ if (fs.existsSync(packagesPagePath)) {
   }
   const rowCount = (packagesPage.match(/<span id="package-/g) ?? []).length;
   if (rowCount !== packages.length) failures.push(`site/packages.html: the Every package table has ${rowCount} rows, and the package lists hold ${packages.length} packages`);
-  for (const { name, namespace } of packages) {
-    if (!packagesPage.includes(`<code>cub package install ${name} --space ${name} --namespace ${namespace}</code>`)) failures.push(`site/packages.html: no install command for the package ${name}`);
+  for (const { name, namespace, version } of packages) {
+    if (!packagesPage.includes(`<code>cub package install ${name}${version ? `:${version}` : ""} --space ${name} --namespace ${namespace}</code>`)) failures.push(`site/packages.html: no install command for the package ${name}`);
   }
 }
 

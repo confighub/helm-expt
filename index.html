@@ -90,6 +90,8 @@
     }
     .cover h1 { margin: 0; max-width: 24ch; font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.06; letter-spacing: -.045em; }
     .cover p { margin: .9rem 0 0; max-width: 62ch; color: #d5e2ef; font-size: 1.05rem; }
+    .cover .packages-line code { overflow-wrap: anywhere; }
+    .cover .packages-line a { color: #fff; font-weight: 600; }
     .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; margin-top: 1.4rem; }
     .door {
       display: flex;
@@ -146,6 +148,7 @@
     <header class="topbar">
       <a class="brand" href="./">ConfigHub</a>
       <nav class="topnav" aria-label="Primary doors">
+        <a href="site/packages.html">Packages</a>
         <a href="ai-agents/">Door A: Coding Agents</a>
         <a href="site/">Door B: Kubernetes Workshop</a>
         <a href="site/charts/index.html">Catalog</a>
@@ -161,6 +164,7 @@
     <section class="cover">
       <h1>One configuration model. Two front doors.</h1>
       <p>Start with your app in Claude Code or Codex without touching Kubernetes, or open the ConfigHub AI Workshop for Kubernetes to manage GPU fleets, sandboxes, operations, platforms, and the 528-entry Catalog.</p>
+      <p class="packages-line">Need a Kubernetes app such as cert-manager, Argo CD or ingress-nginx? Each one is a ConfigHub package that installs with one command, <code>cub package install cert-manager --space cert-manager --namespace cert-manager</code>. <a href="site/packages.html">Install a package</a>.</p>
     </section>
 
     <main class="doors">
@@ -186,6 +190,7 @@
         <h2>ConfigHub AI Workshop for Kubernetes</h2>
         <p>Public Kubernetes configuration catalog, stacks, and worked examples for Helm, NVIDIA AICR, Timoni, OCI, Argo CD, Flux, Sveltos, and Kubara.</p>
         <ul>
+          <li><a href="site/packages.html"><strong>Install a package</strong></a>: every Kubernetes app in the Catalog, one command each</li>
           <li><strong>GPU Fleets</strong> and NVIDIA AICR / NVKE cluster configurations</li>
           <li><strong>AI Sandbox on K8s</strong> and <strong>AI Operations for K8s</strong></li>
           <li><strong>Agentic Platform</strong> stacks composed and checked offline</li>
@@ -195,7 +200,7 @@
           <a class="btn primary" href="site/">Open Door B: Kubernetes Workshop</a>
           <a class="btn" href="site/charts/index.html">Browse Catalog</a>
         </div>
-        <p class="quicklinks"><a href="site/stack.html">Stacks</a> · <a href="site/ai.html">AI on K8s</a> · <a href="site/guides.html">Guides</a> · <a href="site/proof.html">Proof</a> · <a href="site/llms.txt">llms.txt</a></p>
+        <p class="quicklinks"><a href="site/packages.html">Packages</a> · <a href="site/stack.html">Stacks</a> · <a href="site/ai.html">AI on K8s</a> · <a href="site/guides.html">Guides</a> · <a href="site/proof.html">Proof</a> · <a href="site/llms.txt">llms.txt</a></p>
       </article>
     </main>
 
