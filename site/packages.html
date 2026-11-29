@@ -873,14 +873,34 @@ ls cert-manager/out/manifests</code></pre>
       <p>A package built in another ConfigHub repository is signed by that repository's own workflow. For <code>argocd</code>, <code>flux</code> and <code>sveltos</code>, use <code>--certificate-identity https://github.com/confighub/packages/.github/workflows/publish.yml@refs/heads/main</code> in place of the pattern above.</p>
     </section>
     <section aria-labelledby="one-form">
-      <h2 id="one-form">What is inside a package, and what reaches a cluster</h2>
-      <p>Everything ConfigHub stores and delivers is flattened configuration: the exact Kubernetes objects, with no template left to run. A package is that too. When a package is built, Helm renders the chart once, and each base is the rendered objects plus a few small patches (for example, the ingress-nginx certificate Jobs become Argo CD Sync hooks). Installing a package picks a base, applies its patches, sets the namespace and stores the objects. Helm does not run when you install.</p>
-      <p>There are two ways to put configuration into a Space, and both store the same thing, one Unit per object:</p>
+      <h2 id="one-form">Packages, bundles, and the two ways to upload</h2>
+      <p>Everything ConfigHub stores and delivers is flattened configuration: the exact Kubernetes objects, with no template left to run. There is really one format, seen at two stages:</p>
       <ul>
-        <li><code>cub package install</code> for a package. It also records which base and inputs you chose, so installing a newer version later upgrades the Space.</li>
-        <li><code>cub variant upload</code> for flattened objects you already have, as files or as an OCI bundle: your own YAML, the output of <code>helm template</code> or <code>kustomize build</code>, a bundle from <code>cub config check --out oci://…</code>, or a release another ConfigHub published. <code>cub variant upload oci://…</code> pulls the bundle by digest and records that digest on the Space. It has nothing else to record, because nothing was chosen.</li>
+        <li>A <strong>bundle</strong> is the finished objects for one cluster, with nothing left to decide. <code>cub release publish</code> makes one from a Space, and Argo CD or Flux pulls it.</li>
+        <li>A <strong>package</strong> is the same kind of objects with a few choices still open.</li>
       </ul>
-      <p><code>cub release publish</code> then turns a Space into an OCI bundle of only those objects, and that bundle is what Argo CD or Flux pulls. It is the same kind of bundle <code>cub variant upload oci://…</code> takes in, so a release from one Space or one hub can be uploaded into another. So there are two OCI forms, used at different stages: the package, which is flattened objects plus the choice of base and inputs, is what you install from, with <code>cub package install</code>; the bundle, which is only the flattened objects, is what a cluster runs and what <code>cub variant upload</code> reads.</p>
+      <h3>What is still open in a package</h3>
+      <p>A chart cannot be reduced to one fixed set of objects, because some things are not decided yet:</p>
+      <ul>
+        <li><strong>Which base.</strong> ingress-nginx comes with its admission webhook (<code>default</code>), without it (<code>admission-disabled</code>), or with an internal-only Service (<code>internal-clusterip</code>). Each is a different set of objects.</li>
+        <li><strong>Which namespace.</strong> It is written into almost every object, so it has to be chosen before the objects are final.</li>
+        <li><strong>Other inputs</strong>, such as the EKS cluster name Karpenter needs.</li>
+      </ul>
+      <p>So a package holds one flattened set of objects per base, plus the list of questions still open. Helm renders the chart once, when the package is built, and a base adds a few small patches (for example, the ingress-nginx certificate Jobs become Argo CD Sync hooks). Helm does not run when you install.</p>
+      <h3>What <code>cub package install</code> does</h3>
+      <p>It is two steps you could run yourself, plus a record:</p>
+      <ol>
+        <li><code>cub installer setup --pull oci://ghcr.io/confighub/packages/cert-manager:v1.21.1 --namespace cert-manager</code> picks a base, sets the namespace and writes plain YAML files on your computer.</li>
+        <li><code>cub variant upload</code> with those files stores them in a Space, one Unit per object.</li>
+        <li>It records in the Space which base and inputs you chose.</li>
+      </ol>
+      <p>The record is the reason it is a separate command. When a newer version comes out, <code>cub package install</code> reads your earlier answers and repeats steps 1 and 2 for it. If you upload the files by hand, you have to remember your choices and run everything again yourself.</p>
+      <h3>Which command to use</h3>
+      <ul>
+        <li><code>cub package install</code> when you start from a package. ConfigHub makes the choices with you and remembers them for upgrades.</li>
+        <li><code>cub variant upload</code> when you start from objects that are already final, so there is nothing to choose: your own YAML, the output of <code>helm template</code> or <code>kustomize build</code>, a bundle from <code>cub config check --out oci://…</code>, or a release another ConfigHub published. <code>cub variant upload oci://…</code> pulls the bundle by digest and records that digest on the Space.</li>
+      </ul>
+      <p>Because a release is a bundle, a release from one Space or one hub can be uploaded into another with <code>cub variant upload oci://…</code>.</p>
     </section>
     <section aria-labelledby="where-packages-come-from">
       <h2 id="where-packages-come-from">Where packages come from</h2>
