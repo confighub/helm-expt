@@ -209,9 +209,9 @@
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/your-own-chart.md">Helm values guide</a> · <a href="../site/charts/index.html">124 Catalog charts</a></p>
     </div>
     <div class="card" id="starter-bundled" data-tags="sandbox">
-      <span class="badge soft">Embedded</span>
-      <h3>Bundled software hub</h3>
-      <p class="small">Ship an application or platform with ConfigHub Mini embedded inside.</p>
+      <span class="badge ok">Local hub</span>
+      <h3>Embedded app hub</h3>
+      <p class="small">Ship an application or platform with ConfigHub’s local hub embedded inside.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/bundled.md">Bundled hub notes</a></p>
     </div>
     <div class="card" id="starter-stripe" data-tags="addons">
@@ -219,20 +219,34 @@
       <h3>Stripe payments</h3>
       <p class="small">Keeps <code>STRIPE_MODE=test</code>, webhook tolerance, and currency explicit in staging and preview; switching to production requires owner approval.</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set up staging and production for my Next.js app with Stripe test mode in staging and approval required before live keys.</code></div>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/stripe.yaml">stripe.yaml</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Add-on walkthrough</a> · <a href="plugins.html#connector-guardrails">Risky-call guardrails</a></p>
+      <p class="small"><a href="guides.html#vercel">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/starters/stripe.yaml">stripe.yaml</a> · <a href="plugins.html#connector-guardrails">Risky-call guardrails</a></p>
     </div>
     <div class="card" id="starter-supabase" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Supabase / Postgres</h3>
       <p class="small">Keeps <code>SUPABASE_POOL_MAX</code>, <code>SUPABASE_SSL_MODE=require</code>, and statement timeouts explicit across preview, staging, and production.</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Wire Supabase pool limits and SSL mode for staging and production with ConfigHub, keeping secrets out of the hub.</code></div>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/supabase.yaml">supabase.yaml</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Add-on walkthrough</a></p>
+      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/supabase.yaml">supabase.yaml</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Full walkthrough</a></p>
+    </div>
+    <div class="card" id="starter-openai" data-tags="addons">
+      <span class="badge wait">New · Starter YAML</span>
+      <h3>OpenAI API</h3>
+      <p class="small">Keeps <code>OPENAI_MODEL=gpt-4o-mini</code>, timeout, retry, and temperature defaults explicit across staging and preview while blocking live production keys in test sandboxes.</p>
+      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Run my AI test with confighub mini exec --mode test --conn openai=test:env://OPENAI_API_KEY --capture and keep tuned settings.</code></div>
+      <p class="small"><a href="guides.html#daytona">Sandbox wrapper guide</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/starters/openai.yaml">openai.yaml</a></p>
+    </div>
+    <div class="card" id="starter-nono" data-tags="sandbox addons">
+      <span class="badge wait">New · Starter YAML</span>
+      <h3>OS agent sandbox (<code>nono</code>)</h3>
+      <p class="small">Pairs restricted OS/network isolation with test-mode live-key blocking and automatic teardown handoff capture (<code>NONO_CAPTURE_HANDOFF=true</code>).</p>
+      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set up nono sandbox defaults in staging so live keys are refused at boot and tuned settings are captured before teardown.</code></div>
+      <p class="small"><a href="guides.html#daytona">Sandbox wrapper guide</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/starters/nono.yaml">nono.yaml</a></p>
     </div>
     <div class="card" id="starter-resend" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Resend / transactional mail</h3>
       <p class="small">Keeps <code>MAIL_DELIVERY_MODE=sandbox</code> and rate caps in staging and preview so test runs never email real customers.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/resend-mail.yaml">resend-mail.yaml</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Add-on walkthrough</a></p>
+      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/resend-mail.yaml">resend-mail.yaml</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Full walkthrough</a></p>
     </div>
   </div>
 </section>
@@ -286,16 +300,16 @@ wires:
       <p class="small"><a href="../site/bring-argo-into-confighub.html">Bring in Argo CD</a> · <a href="../site/bring-flux-into-confighub.html">Bring in Flux</a> · <a href="../site/bring-sveltos-into-confighub.html">Bring in Sveltos</a></p>
     </div>
     <div class="card">
-      <span class="badge ok">Workshop · 138 AICR recipes</span>
-      <h3>GPU Fleets &amp; NVIDIA AICR / NIM</h3>
-      <p class="small">Compare GPU node recipes, check <code>gpu-operator</code> upgrades, and sandbox an 8-component EKS GPU inference stack offline before touching AWS.</p>
+      <span class="badge ok">Workshop · GPU cluster configs</span>
+      <h3>GPU Fleets &amp; NVIDIA Inference Stacks</h3>
+      <p class="small">Compare NVIDIA AICR GPU infrastructure recipes, check <code>gpu-operator</code> upgrades, and test an 8-component EKS GPU inference stack offline before touching AWS.</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Use https://confighub.github.io/helm-expt/site/llms.txt to inspect the eks-inference GPU stack and check for conflicts offline.</code></div>
-      <p class="small"><a href="../site/try-aicr.html">NVIDIA AICR</a> · <a href="../site/eks-inference.html">EKS GPU stack</a> · <a href="../site/nvke.html">NVKE lab</a></p>
+      <p class="small"><a href="../site/try-aicr.html">NVIDIA AICR guide</a> · <a href="../site/eks-inference.html">EKS GPU stack</a> · <a href="../site/nvke.html">NVKE Kubernetes engine lab</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Workshop · 12 checked stacks</span>
-      <h3>Agentic Platforms &amp; Kubara Stacks</h3>
-      <p class="small">Compose multi-component platforms from tested Catalog entries and Kubara add-ons, catching CRD, namespace, and RBAC clashes before apply.</p>
+      <h3>Multi-Component Platform Stacks</h3>
+      <p class="small">Compose multi-component platforms from tested Workshop catalog entries and Kubara add-ons, catching CRD, namespace, and RBAC clashes before apply.</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Use https://confighub.github.io/helm-expt/site/llms.txt to compose a local stack.yaml and check it for CRD or RBAC conflicts.</code></div>
       <p class="small"><a href="../site/stack.html">12 checked stacks</a> · <a href="../site/compose-a-stack.html">Compose a stack</a> · <a href="../site/bring-kubara-into-confighub.html">Bring in Kubara</a></p>
     </div>
