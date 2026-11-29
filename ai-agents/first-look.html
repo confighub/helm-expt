@@ -392,7 +392,25 @@ footer > a:first-child { font-weight: 650; }
   </section>
 
   <section class="more" id="hosted-tries">
-    <h2>Try it on your host or with an add-on starter</h2>
+    <h2>Try it on a sandbox or real host</h2>
+    <p>Not all “sandboxes” do the same job. Pick the isolation level you actually want—ConfigHub is the durable layer that outlives ephemeral chats, deleted sandboxes, and redeployed containers, with a <strong>1:1 mapping</strong> to your live production target:</p>
+    <div class="tablewrap" style="margin:.9rem 0 1rem">
+      <table>
+        <thead><tr><th>Pattern</th><th>What is isolated</th><th>What ConfigHub makes durable</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Local settings preview</strong></td><td>App settings &amp; local port only <em>(not your external DB)</em></td><td>Preview settings + reason survive across fresh chats</td></tr>
+          <tr><td><strong>Daytona cloud sandbox</strong></td><td>Full disposable cloud container/VM</td><td>Winning setting + reason survive <strong>after the sandbox is deleted</strong></td></tr>
+          <tr><td><strong>Unikraft microVM</strong></td><td>Same immutable image in staging &amp; prod</td><td>1:1 gated config rollover from staging → approved production</td></tr>
+          <tr><td><strong><code>nono</code> + scoped keys</strong></td><td>OS files/commands &amp; API blast radius</td><td>Agent edits staging freely; hub blocks self-approval of production</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="out" style="margin:0 0 1.15rem"><span class="ok">╭─ ConfigHub · Daytona sandbox handoff ──────────────────────────╮</span>
+│ 1. Daytona sandbox   <span class="ok">● tuned BATCH_SIZE: 120 → 240 (tested)</span>    │
+│ 2. Sandbox deleted   <span class="dim">✗ container gone, local disk wiped</span>        │
+│ 3. ConfigHub hub     <span class="wait">⏳ proposal kept (staging=240, prod=120)</span>   │
+│                      └── <span class="dim">reason: "Queue spike load test"</span>       │
+<span class="ok">╰────────────────────────────────────────────────────────────────╯</span></div>
     <p>Open your app folder, choose your provider, and copy the prompt. Each guide lists the sample app and sign-in you’ll need.</p>
     <details id="try-fly" class="host-try">
       <summary>Fly.io · Share settings across Machines and gate production</summary>
