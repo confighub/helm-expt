@@ -38,24 +38,24 @@
   <h2>1. Next.js on Vercel (with Stripe test vs. live keys)</h2>
   <p class="small">Connect a linked Vercel project so Claude updates preview &amp; staging freely while production waits (<code>⏳</code>) for your approval.</p>
   <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Try a 30-second price cache in Vercel preview and staging for the sale. Keep production at 60s until I approve it.</code></div>
-  <pre class="term"><span class="ok">╭─ ConfigHub · Vercel 1:1 live mapping ──────────────────────────╮</span>
+  <pre class="term"><span class="ok">╭─ ConfigHub · Vercel preview, staging &amp; live prod ──────────────╮</span>
 │ ├── preview     <span class="ok">● Vercel preview</span>     EDGE_CACHE_SECONDS=30 ✓   │
 │ ├── staging     <span class="ok">✓ updated by agent</span>   EDGE_CACHE_SECONDS=30 ✓   │
 │ └── production  <span class="wait">⏳ waiting for you</span>   EDGE_CACHE_SECONDS=60     │
-│                 ├── <span class="dim">1:1 live target: Vercel prod (fra1 kept)</span>   │
-│                 └── <span class="dim">your gate: cub mini approve ORDER</span>          │
+│                 ├── <span class="dim">live host target: Vercel production</span>        │
+│                 └── <span class="dim">your gate: cub mini approve APP</span>            │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><strong>Prerequisites:</strong> <code>vercel link</code> in your app folder, then <code>/confighub:staging</code> in Claude Code. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-vercel.md">Full walkthrough on GitHub →</a></p>
 </section>
 
 <section id="fly">
-  <h2>2. Rails on Fly.io (1:1 Machine rollover, zero image rebuilds)</h2>
+  <h2>2. Rails on Fly.io (Machine rollover, zero image rebuilds)</h2>
   <p class="small">Roll approved production settings across Fly Machines one at a time while keeping stopped standbys stopped and keeping secrets on Fly.</p>
   <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set APP_SUPPORT_HOURS to Daily in staging on Fly. Propose the same change for production and show me the approval command.</code></div>
-  <pre class="term"><span class="ok">╭─ ConfigHub · Fly 1:1 Machine rollover ─────────────────────────╮</span>
+  <pre class="term"><span class="ok">╭─ ConfigHub · Fly Machine rollover ─────────────────────────────╮</span>
 │ ├── staging     <span class="ok">✓ updated by agent</span>   APP_SUPPORT_HOURS="Daily" │
 │ └── production  <span class="wait">⏳ waiting for you</span>   APP_SUPPORT_HOURS="Wkdays"│
-│                 ├── <span class="dim">1:1 live target: Fly app (digest pinned)</span>   │
+│                 ├── <span class="dim">live host target: Fly app (same image)</span>     │
 │                 └── <span class="dim">your gate: cub mini approve APP</span>            │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><strong>No Fly app yet?</strong> Ask Claude to deploy a 1-endpoint Rails app with <code>APP_SUPPORT_HOURS = "Weekdays"</code> under <code>[env]</code> in <code>fly.toml</code>, then run <code>/confighub:staging</code>. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">Full Fly guide on GitHub →</a></p>
@@ -65,7 +65,7 @@
   <h2>3. Moving off Heroku to Fly or Vercel (compare settings before moving anything)</h2>
   <p class="small">Diff Heroku config vars against Fly or Vercel without installing a hub or touching either host, and get a safe credential-copy command that never prints secret values.</p>
   <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Compare my Heroku app HEROKU_APP with Fly app FLY_APP without changing anything, and show me the safe secret copy command.</code></div>
-  <pre class="term"><span class="ok">╭─ ConfigHub · 1:1 compare · Heroku ↔ Fly ───────────────────────╮</span>
+  <pre class="term"><span class="ok">╭─ ConfigHub · Compare · Heroku ↔ Fly ───────────────────────────╮</span>
 │ ├── APP_SUPPORT_HOURS   Heroku: "Daily" · Fly: missing  <span class="wait">⚠ diff</span> │
 │ ├── WEB_CONCURRENCY     Heroku: "4"     · Fly: "4"      <span class="ok">✓ match</span>│
 │ └── secrets (3)         <span class="ok">✓ safe copy line generated (unprinted)</span> │
@@ -75,12 +75,12 @@
 
 <section id="daytona">
   <h2>4. Daytona Cloud Sandbox (keep what worked after deletion)</h2>
-  <p class="small">Let your agent run load tests and tune settings inside a disposable Daytona container. When the sandbox is deleted, the winning setting, reason, and pending production proposal stay durable in ConfigHub.</p>
+  <p class="small">Let your agent run load tests and tune settings inside a disposable Daytona container. When the sandbox is deleted, the winning setting, reason, and pending production proposal stay saved in ConfigHub.</p>
   <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Try a batch limit of 240 in my Daytona sandbox because the queue spiked, verify it, and propose it for production before deleting the sandbox.</code></div>
   <pre class="term"><span class="ok">╭─ ConfigHub · Daytona sandbox handoff ──────────────────────────╮</span>
 │ ├── 1. sandbox  <span class="ok">● daytona/dev-box</span>  BATCH_SIZE: 120 → 240 ✓     │
 │ ├── 2. teardown <span class="dim">✗ sandbox deleted</span>  container &amp; local disk wiped│
-│ └── 3. durable  <span class="wait">⏳ prod waiting</span>    staging=240 · prod=120 (1:1)│
+│ └── 3. saved    <span class="wait">⏳ prod waiting</span>    staging=240 · prod=120      │
 │                 └── <span class="dim">your gate: cub mini approve APP</span>            │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Full Daytona walkthrough on GitHub →</a></p>
@@ -88,12 +88,12 @@
 
 <section id="unikraft">
   <h2>5. Unikraft Cloud MicroVM (same image, gated config rollover)</h2>
-  <p class="small">Rehearse an incident notice or flag in staging on the exact same immutable image digest; approving rolls Unikraft production instances over without rebuilding the image.</p>
-  <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Turn on the incident banner in Unikraft staging on the same image digest and propose it for production.</code></div>
-  <pre class="term"><span class="ok">╭─ ConfigHub · Unikraft 1:1 rollover ────────────────────────────╮</span>
+  <p class="small">Rehearse an incident notice or flag in staging on the exact same immutable image; approving rolls Unikraft production instances over without rebuilding the image.</p>
+  <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Turn on the incident banner in Unikraft staging on the same image and propose it for production.</code></div>
+  <pre class="term"><span class="ok">╭─ ConfigHub · Unikraft live rollover ───────────────────────────╮</span>
 │ ├── staging     <span class="ok">✓ updated by agent</span>   INCIDENT_BANNER="Delayed" │
 │ └── production  <span class="wait">⏳ waiting for you</span>   INCIDENT_BANNER="Normal"  │
-│                 ├── <span class="dim">1:1 live target: Unikraft service (digest)</span> │
+│                 ├── <span class="dim">live host target: Unikraft production</span>      │
 │                 └── <span class="dim">your gate: cub mini approve APP</span>            │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-unikraft.md">Full Unikraft walkthrough on GitHub →</a></p>
@@ -101,12 +101,13 @@
 
 <section id="helm-sso">
   <h2>6. Platform &amp; GitOps Teams: Self-Hosted Helm + OIDC/SSO</h2>
-  <p class="small">Keep Git for source code and Argo CD / Flux for delivery. Start read-only with <code>/confighub:inventory</code>, then deploy a self-hosted hub with OIDC/SSO to record every PR's rendered diff and verified GitHub approvers.</p>
-  <pre class="term"><span class="ok">╭─ ConfigHub · Argo CD Gated-OCI &amp; PR Audit ─────────────────────╮</span>
+  <p class="small">Keep Git for source code and Argo CD / Flux for cluster delivery. Start read-only with <code>/confighub:inventory</code>, then deploy a self-hosted hub with OIDC/SSO to gate signed OCI config bundles and record verified GitHub approvers.</p>
+  <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Map what this GitOps repository deploys with /confighub:inventory, then propose raising ORDER_LIMIT from 100 to 250 for approval.</code></div>
+  <pre class="term"><span class="ok">╭─ ConfigHub · Argo CD signed OCI bundle &amp; PR audit ─────────────╮</span>
 │ ├── Git → Hub   <span class="ok">✓ uploaded + reason</span>  ORDER_LIMIT: 100 → 250    │
-│ ├── OCI gate    <span class="wait">⏳ waiting for you</span>   prod stays at 100         │
-│ │               └── <span class="dim">OIDC/SSO named approver signs release</span>      │
-│ └── Argo CD     <span class="ok">✓ 1:1 cluster sync</span>   zero pod restarts on cut  │
+│ ├── Approval    <span class="wait">⏳ waiting for you</span>   prod stays at 100         │
+│ │               └── <span class="dim">your gate: cub approve APP (OIDC/SSO)</span>      │
+│ └── Argo CD     <span class="ok">✓ cluster sync</span>       pulls approved OCI bundle │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/self-hosted-helm.md">Self-hosted Helm chart guide →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/security-hub.md">Hub security review →</a> · <a href="hub.html">Shared Hub overview →</a></p>
 </section>
