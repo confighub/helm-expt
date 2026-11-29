@@ -6,7 +6,8 @@
 //        --verify-proof|--verify-proof-self-test|--verify-package|--compare
 
 import { runProofCli } from "./lib/proof-kit.mjs";
-import { identityFor, parseDocs } from "./lib/proof-common.mjs";
+import { existsSync } from "node:fs";
+import { identityFor, parseDocs, repoRoot } from "./lib/proof-common.mjs";
 
 // 4.15.1 is the last ingress-nginx chart version: the upstream repository is
 // archived. Its published default base cannot start the controller under
@@ -188,6 +189,13 @@ const scanPolicy = {
   ],
 };
 
+// The receipts from a run that synced the default base of 4.15.1-r1 with Argo CD.
+const observationReceipts = [
+  "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/lifecycle-operation.yaml",
+  "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/admission-webhook-observation.yaml",
+  "runs/lifecycle-observations/ingress-nginx-4.15.1-r1-default/secret-preflight.yaml",
+];
+
 function ingressLifecyclePolicy() {
   return {
     apiVersion: "helm-expt.confighub.com/v1alpha1",
@@ -200,13 +208,13 @@ function ingressLifecyclePolicy() {
     },
     spec: {
       summary: keepsAdmissionJobs
-        ? "The default ingress-nginx base keeps the admission webhook objects and the Helm hook Jobs that create and patch the webhook certificate. Argo CD runs the Jobs as Sync hooks. Production use still needs a fresh observation receipt."
+        ? "The default ingress-nginx base keeps the admission webhook objects and the Helm hook Jobs that create and patch the webhook certificate. Argo CD runs the Jobs as Sync hooks, and a run on Kubernetes v1.35 observed the certificate Secret, the webhook caBundle and a working webhook."
         : "The default ingress-nginx base preserves the admission webhook objects rendered by Helm, but Helm hook Jobs that create and patch the webhook certificate are not part of the rendered object set. Production use needs an explicit lifecycle route and fresh observation receipt.",
       bases: {
         default: {
           ...(keepsAdmissionJobs
             ? {
-                status: "certificate-jobs-kept-observation-needed",
+                status: "certificate-jobs-kept-observed",
                 selectedLiveParityRoute:
                   "The default base keeps the chart's create and patch Jobs. Argo CD runs them as Sync hooks on every sync; a tool that applies them as ordinary Jobs runs them once.",
                 renderedObjects: [
@@ -237,11 +245,22 @@ function ingressLifecyclePolicy() {
               route: "run-equivalent-webhook-cert-lifecycle",
               description:
                 "Create and patch the admission webhook certificate Secret before or during apply, then observe the webhook Service and ValidatingWebhookConfiguration.",
-              evidenceNeeded: [
-                "lifecycle-operation-receipt",
-                "admission-webhook-observation-receipt",
-                "secret-preflight-receipt",
-              ],
+              ...(keepsAdmissionJobs
+                ? {
+                    requiredReceipts: [
+                      "lifecycle-operation-receipt",
+                      "admission-webhook-observation-receipt",
+                      "secret-preflight-receipt",
+                    ],
+                    receipts: observationReceipts,
+                  }
+                : {
+                    evidenceNeeded: [
+                      "lifecycle-operation-receipt",
+                      "admission-webhook-observation-receipt",
+                      "secret-preflight-receipt",
+                    ],
+                  }),
             },
             {
               route: "use-target-certificate-provider",
@@ -262,7 +281,9 @@ function ingressLifecyclePolicy() {
             },
           ],
           mustObserve: [
-            "Secret ingress-nginx/ingress-nginx-admission exists with tls.crt, tls.key, and ca",
+            keepsAdmissionJobs
+              ? "Secret ingress-nginx/ingress-nginx-admission exists with ca, cert, and key"
+              : "Secret ingress-nginx/ingress-nginx-admission exists with tls.crt, tls.key, and ca",
             "ValidatingWebhookConfiguration ingress-nginx-admission has caBundle populated",
             "Service ingress-nginx/ingress-nginx-controller-admission has ready endpoints",
             "controller Deployment is available after the webhook certificate route runs",
@@ -490,10 +511,12 @@ ${process.env.HELM_EXPT_PROOF_COMMANDS}
     decision: "warn",
     reasons: [
       `Helm equivalence passed for ${variant.name}`,
-      "Admission webhook availability needs a fresh observation receipt after apply",
-      keepsAdmissionJobs
-        ? "Admission certificate Jobs run as Argo CD Sync hooks; the webhook caBundle needs observation after apply"
-        : "Helm admission hook jobs need explicit lifecycle policy before production",
+      ...(keepsAdmissionJobs
+        ? ["Admission certificate Jobs run as Argo CD Sync hooks; the Secret, caBundle and webhook were observed working on Kubernetes v1.35 with Argo CD"]
+        : [
+            "Admission webhook availability needs a fresh observation receipt after apply",
+            "Helm admission hook jobs need explicit lifecycle policy before production",
+          ]),
       "Cluster-scoped RBAC needs production review",
       variant.targetFactNote,
     ],
@@ -525,7 +548,7 @@ ${process.env.HELM_EXPT_PROOF_COMMANDS}
     check(lifecyclePolicy.kind === "LifecyclePolicy", "lifecycle-policy.yaml must be a LifecyclePolicy");
     check(
       lifecyclePolicy.spec.bases.default?.status ===
-        (keepsAdmissionJobs ? "certificate-jobs-kept-observation-needed" : "route-selected-observation-needed"),
+        (keepsAdmissionJobs ? "certificate-jobs-kept-observed" : "route-selected-observation-needed"),
       "default lifecycle status mismatch",
     );
     check(
@@ -536,6 +559,13 @@ ${process.env.HELM_EXPT_PROOF_COMMANDS}
       lifecyclePolicy.spec.bases.default?.supportedRoutes?.some((route) => route.route === "run-equivalent-webhook-cert-lifecycle"),
       "webhook cert lifecycle route missing",
     );
+    if (keepsAdmissionJobs) {
+      for (const receipt of observationReceipts) {
+        const path = join(repoRoot, receipt);
+        check(existsSync(path), `${receipt} is missing`);
+        if (existsSync(path)) check(readYaml(path).spec?.result === "pass", `${receipt} does not record a pass`);
+      }
+    }
     check(
       lifecyclePolicy.spec.bases.default?.selectedLiveParityRoute?.includes(keepsAdmissionJobs ? "Sync hooks" : "target fact"),
       "default lifecycle selected live parity route missing",

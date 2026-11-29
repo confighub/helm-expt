@@ -1,0 +1,52 @@
+[
+  {
+    "name": "ingress-nginx-admission-create",
+    "image": "registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.6.9@sha256:01038e7de14b78d702d2849c3aad72fd25903c4765af63cf16aa3398f5d5f2dd",
+    "args": [
+      "create",
+      "--host=ingress-nginx-controller-admission,ingress-nginx-controller-admission.$(POD_NAMESPACE).svc",
+      "--namespace=$(POD_NAMESPACE)",
+      "--secret-name=ingress-nginx-admission"
+    ],
+    "hook": "Sync",
+    "succeeded": 1,
+    "startTime": "2026-11-28T13:09:06Z",
+    "completionTime": "2026-11-28T13:09:09Z",
+    "conditions": [
+      {
+        "type": "SuccessCriteriaMet",
+        "status": "True"
+      },
+      {
+        "type": "Complete",
+        "status": "True"
+      }
+    ]
+  },
+  {
+    "name": "ingress-nginx-admission-patch",
+    "image": "registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.6.9@sha256:01038e7de14b78d702d2849c3aad72fd25903c4765af63cf16aa3398f5d5f2dd",
+    "args": [
+      "patch",
+      "--webhook-name=ingress-nginx-admission",
+      "--namespace=$(POD_NAMESPACE)",
+      "--patch-mutating=false",
+      "--secret-name=ingress-nginx-admission",
+      "--patch-failure-policy=Fail"
+    ],
+    "hook": "Sync",
+    "succeeded": 1,
+    "startTime": "2026-11-28T13:09:06Z",
+    "completionTime": "2026-11-28T13:09:09Z",
+    "conditions": [
+      {
+        "type": "SuccessCriteriaMet",
+        "status": "True"
+      },
+      {
+        "type": "Complete",
+        "status": "True"
+      }
+    ]
+  }
+]
