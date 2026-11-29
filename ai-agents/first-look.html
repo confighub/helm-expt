@@ -192,6 +192,7 @@ footer > a:first-child { font-weight: 650; }
         <a href="first-look.html" aria-current="page">Try first</a>
         <a href="./#why-how">How it works</a>
         <a href="starters.html">Starters</a>
+        <a href="guides.html">Guides</a>
         <a href="stories.html">Stories</a>
         <a href="reference.html">Docs</a>
         <a href="../site/">K8s Workshop</a>
@@ -283,19 +284,19 @@ footer > a:first-child { font-weight: 650; }
       <table style="width:100%;border-collapse:collapse;font-size:.92rem;margin-top:.45rem">
         <tbody>
           <tr style="border-top:1px solid var(--line)">
+            <td style="padding:.45rem .75rem .45rem 0;white-space:nowrap;font-family:var(--mono)"><strong>✓ recorded</strong></td>
+            <td style="padding:.45rem .75rem .45rem 0">Saved to cross-session memory (<code>~/.confighub</code> or hub) — no action needed.</td>
+            <td style="padding:.45rem 0;color:var(--muted);white-space:nowrap"><code>/confighub:why</code> · <code>/confighub:changes</code></td>
+          </tr>
+          <tr style="border-top:1px solid var(--line)">
             <td style="padding:.45rem .75rem .45rem 0;white-space:nowrap;font-family:var(--mono)"><strong>⏳ waiting</strong></td>
             <td style="padding:.45rem .75rem .45rem 0">Paused safely for <strong>your decision</strong> (production approval, sandbox changes, or shared-default updates).</td>
-            <td style="padding:.45rem 0;color:var(--muted);white-space:nowrap"><code>cub mini waiting --card</code></td>
+            <td style="padding:.45rem 0;color:var(--muted);white-space:nowrap">Review &amp; approve (Exercises 2–3)</td>
           </tr>
           <tr style="border-top:1px solid var(--line)">
             <td style="padding:.45rem .75rem .45rem 0;white-space:nowrap;font-family:var(--mono)"><strong>↻ syncing / ⚠ drifted</strong></td>
             <td style="padding:.45rem .75rem .45rem 0">Your live host (Vercel, Fly, Unikraft) is syncing or differs from your approved settings.</td>
-            <td style="padding:.45rem 0;color:var(--muted);white-space:nowrap"><code>cub mini deliver --compare --card</code></td>
-          </tr>
-          <tr style="border-top:1px solid var(--line)">
-            <td style="padding:.45rem .75rem .45rem 0;white-space:nowrap;font-family:var(--mono)"><strong>✓ recorded</strong></td>
-            <td style="padding:.45rem .75rem .45rem 0">Saved to cross-session memory (<code>~/.confighub</code> or hub) — no action needed.</td>
-            <td style="padding:.45rem 0;color:var(--muted);white-space:nowrap"><code>/confighub:why</code> · <code>/confighub:changes</code></td>
+            <td style="padding:.45rem 0;color:var(--muted);white-space:nowrap">Compare against live host (Real hosts)</td>
           </tr>
         </tbody>
       </table>
@@ -422,8 +423,8 @@ footer > a:first-child { font-weight: 650; }
         <tbody>
           <tr><td><strong>Local settings preview</strong></td><td>App settings &amp; local port only <em>(not your external DB)</em></td><td>Preview settings + reason survive across fresh chats</td></tr>
           <tr><td><strong>Daytona cloud sandbox</strong></td><td>Full disposable cloud container/VM</td><td>Winning setting + reason survive <strong>after the sandbox is deleted</strong></td></tr>
-          <tr><td><strong>Unikraft microVM</strong></td><td>Same immutable image in staging &amp; prod</td><td>1:1 gated config rollover from staging → approved production</td></tr>
-          <tr><td><strong><code>nono</code> + scoped keys</strong></td><td>OS files/commands &amp; API blast radius</td><td>Agent edits staging freely; hub blocks self-approval of production</td></tr>
+          <tr><td><strong>Unikraft microVM</strong></td><td>Same immutable image in staging &amp; prod</td><td>Gated config rollover directly from staging to approved production</td></tr>
+          <tr><td><strong>OS agent sandbox (<code>nono</code>) + restricted keys</strong></td><td>Local files, shell commands &amp; API access</td><td>Agent edits staging freely; hub blocks self-approval of production</td></tr>
         </tbody>
       </table>
     </div>
