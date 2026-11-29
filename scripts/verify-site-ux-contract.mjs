@@ -71,7 +71,7 @@ const checks = [
     terms: ["Install a package", "A package is a Kubernetes app", "curl -fsSL https://hub.confighub.com/cub/install.sh | bash", "cub auth login", "cub package install cert-manager --space cert-manager --namespace cert-manager", "Nothing reaches a cluster until you release it", "cub package show --space cert-manager", "cub cluster up demo",
       "cub variant create dev cert-manager --target demo/target",
       "cub release publish cert-manager/dev", "cub variant promote cert-manager-dev",
-      'id="look-before-you-install"', "cub installer setup --pull oci://ghcr.io/confighub/packages/cert-manager:v1.21.1", "cub plugin install confighub/installer", "cosign verify ghcr.io/confighub/packages/cert-manager:v1.21.1", "packages-publish\\.yml@refs/heads/main", "Where packages come from", "Two packages for Argo CD", 'id="every-package"', "model-and-vocabulary.html#installer-packages"],
+      'id="look-before-you-install"', "cub installer setup --pull oci://ghcr.io/confighub/packages/cert-manager:v1.21.1", "cub plugin install confighub/installer", "cosign verify ghcr.io/confighub/packages/cert-manager:v1.21.1", "packages-publish\\.yml@refs/heads/main", "Where packages come from", 'id="one-form"', "Helm does not run when you install", "Two packages for Argo CD", 'id="every-package"', "model-and-vocabulary.html#installer-packages"],
   },
   {
     file: "site/plugins.html",

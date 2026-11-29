@@ -4280,7 +4280,7 @@ ${homeJourneyLinks()}
               <a class="btn primary" href="./ask.html">Check my charts and values</a>
               <a class="btn ghost" href="./guides.html#guides-existing-apps">I have an existing app</a>
             </div>
-            <p>Ready for shared history and approvals? There are two ways to put configuration into ConfigHub. For an app in the catalog, such as cert-manager, use <code>cub package install</code>: <a href="./packages.html">Install a package</a>. For Kubernetes YAML you already have, from <code>helm template</code>, <code>kustomize build</code> or your own files, use <code>cub variant upload</code>, as in step 3 here. Either way, Argo CD or Flux delivers it with your existing setup.</p>
+            <p>Ready for shared history and approvals? There are two ways to put configuration into ConfigHub. For an app in the catalog, such as cert-manager, use <code>cub package install</code>: <a href="./packages.html">Install a package</a>. For Kubernetes YAML you already have, from <code>helm template</code>, <code>kustomize build</code> or your own files, use <code>cub variant upload</code>, as in step 3 here. Both store the same flattened Kubernetes objects (<a href="./packages.html#one-form">what that means</a>), and Argo CD or Flux delivers them with your existing setup.</p>
             <div class="cta-row">
               <a class="btn ghost" href="./ai.html">Set up my AI agent</a>
               <a class="btn ghost" href="./guides.html#guides-platforms-fleets">Build a platform or fleet</a>
@@ -8163,6 +8163,16 @@ ls cert-manager/out/manifests</code></pre>
       <pre><code>${escapeHtml(cosignCommand)}</code></pre>
       <p>This checks the package was built and signed by this repository's <a href="https://github.com/confighub/helm-expt/blob/main/.github/workflows/packages-publish.yml">publish workflow</a>, and by nothing else.</p>
       <p>A package built in another ConfigHub repository is signed by that repository's own workflow. For <code>argocd</code>, <code>flux</code> and <code>sveltos</code>, use <code>--certificate-identity https://github.com/confighub/packages/.github/workflows/publish.yml@refs/heads/main</code> in place of the pattern above.</p>
+    </section>
+    <section aria-labelledby="one-form">
+      <h2 id="one-form">What is inside a package, and what reaches a cluster</h2>
+      <p>Everything ConfigHub stores and delivers is flattened configuration: the exact Kubernetes objects, with no template left to run. A package is that too. When a package is built, Helm renders the chart once, and each base is the rendered objects plus a few small patches (for example, the ingress-nginx certificate Jobs become Argo CD Sync hooks). Installing a package picks a base, applies its patches, sets the namespace and stores the objects. Helm does not run when you install.</p>
+      <p>There are two ways to put configuration into a Space, and both store the same thing, one Unit per object:</p>
+      <ul>
+        <li><code>cub package install</code> for a package. It also records which base and inputs you chose, so installing a newer version later upgrades the Space.</li>
+        <li><code>cub variant upload</code> for flattened objects you already have, as files or as an OCI bundle: your own YAML, the output of <code>helm template</code> or <code>kustomize build</code>, a bundle from <code>cub config check --out oci://…</code>, or a release another ConfigHub published. <code>cub variant upload oci://…</code> pulls the bundle by digest and records that digest on the Space. It has nothing else to record, because nothing was chosen.</li>
+      </ul>
+      <p><code>cub release publish</code> then turns a Space into an OCI bundle of only those objects, and that bundle is what Argo CD or Flux pulls. It is the same kind of bundle <code>cub variant upload oci://…</code> takes in, so a release from one Space or one hub can be uploaded into another. So there are two OCI forms, used at different stages: the package, which is flattened objects plus the choice of base and inputs, is what you install from, with <code>cub package install</code>; the bundle, which is only the flattened objects, is what a cluster runs and what <code>cub variant upload</code> reads.</p>
     </section>
     <section aria-labelledby="where-packages-come-from">
       <h2 id="where-packages-come-from">Where packages come from</h2>
