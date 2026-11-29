@@ -200,14 +200,14 @@ footer > a:first-child { font-weight: 650; }
     <div class="cover">
       <div>
         <h1>Three things to try first</h1>
-        <p class="lead">Stay inside Claude Code (or Codex) the whole time. Start in five minutes with one untracked setting—zero servers, zero accounts. Add the local hub in Exercise 2 when you want an isolated preview, Friday’s saved settings, or a second app that inherits your working defaults.</p>
+        <p class="lead">Stay inside Claude Code (or Codex) the whole time. Start in five minutes with one uncommitted setting—zero servers, zero accounts. Exercises 2 and 3 add a free local background store on your laptop for isolated previews, Friday’s saved settings, or sharing defaults with a second app.</p>
       </div>
       <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
 
     <div class="setup-box" id="setup">
       <div class="setup-head">
-        <p class="setup-title">Install the plugin (free, open-source · zero background processes)</p>
+        <p class="setup-title">Add ConfigHub to Claude Code or Codex (free, open-source, runs locally)</p>
         <div class="tabs" role="group" aria-label="Choose your coding agent">
           <button type="button" data-set-client="claude" aria-pressed="true">Claude Code</button>
           <button type="button" data-set-client="codex" aria-pressed="false">Codex CLI</button>
@@ -268,7 +268,7 @@ footer > a:first-child { font-weight: 650; }
       </ol>
 
       <aside class="result">
-        <p class="result-title">What you should see (ASCII card in Claude)</p>
+        <p class="result-title">What Claude prints</p>
         <div class="out"><span class="ok">╭─ ConfigHub · Why cache changed ───────────╮</span>
 │ └── app-config.json                       │
 │     ├── cache: false <span class="ok">→ true</span>               │
@@ -284,12 +284,12 @@ footer > a:first-child { font-weight: 650; }
         <tbody>
           <tr style="border-top:1px solid var(--line)">
             <td style="padding:.45rem .75rem .45rem 0;white-space:nowrap;font-family:var(--mono)"><strong>⏳ waiting</strong></td>
-            <td style="padding:.45rem .75rem .45rem 0">Paused safely for <strong>your decision</strong> (prod approval, sandbox promotion, starter v2, upgrade).</td>
+            <td style="padding:.45rem .75rem .45rem 0">Paused safely for <strong>your decision</strong> (production approval, sandbox changes, or shared-default updates).</td>
             <td style="padding:.45rem 0;color:var(--muted);white-space:nowrap"><code>cub mini waiting --card</code></td>
           </tr>
           <tr style="border-top:1px solid var(--line)">
             <td style="padding:.45rem .75rem .45rem 0;white-space:nowrap;font-family:var(--mono)"><strong>↻ syncing / ⚠ drifted</strong></td>
-            <td style="padding:.45rem .75rem .45rem 0">Live host runtime state or 1:1 mismatch against your approved config.</td>
+            <td style="padding:.45rem .75rem .45rem 0">Your live host (Vercel, Fly, Unikraft) is syncing or differs from your approved settings.</td>
             <td style="padding:.45rem 0;color:var(--muted);white-space:nowrap"><code>cub mini deliver --compare --card</code></td>
           </tr>
           <tr style="border-top:1px solid var(--line)">
@@ -334,11 +334,11 @@ footer > a:first-child { font-weight: 650; }
               <span class="prompt-label">Ask in your existing app</span>
               <pre><code>Show me my app as it is and a local preview with the heading “Evening collection.” Give me both links and keep the preview running for tomorrow.</code></pre>
             </div>
-            <p class="small">Say yes to local setup. Your agent downloads mini on first use and shows both links—go straight to Step 3.</p>
+            <p class="small">Say yes to local setup. Your agent sets up the local store on first use and shows both links—go straight to Step 3.</p>
           </div>
         </li>
         <li>
-          <p class="only-claude"><strong>Start a fresh Claude Code chat in the same folder</strong> (Claude Code reads new folder permissions on startup, which loads this app’s staging-only key) and ask:</p>
+          <p class="only-claude"><strong>Start a fresh Claude Code chat in the same folder</strong> (Claude Code reads new folder permissions on startup, loading a restricted key that lets it edit staging without touching production) and ask:</p>
           <p class="only-codex"><strong>For the new app, open its scoped session</strong> using the <code>run-codex</code> command printed at the end of Step 1, then ask:</p>
           <div class="snip">
             <span class="prompt-label">Ask your agent</span>
@@ -356,13 +356,13 @@ footer > a:first-child { font-weight: 650; }
       </ol>
 
       <aside class="result">
-        <p class="result-title">What you should see (ASCII card in Claude)</p>
+        <p class="result-title">What Claude prints</p>
         <div class="out"><span class="ok">╭─ ConfigHub · greeter ─────────────────────╮</span>
 │ ├── preview    <span class="ok">● Welcome to neighborhood!</span> │
 │ ├── staging    <span class="dim">✓ Hello, world!</span>            │
 │ └── production <span class="dim">✓ Hello, world!</span>            │
 <span class="ok">╰───────────────────────────────────────────╯</span></div>
-        <p>Your wording may differ. The preview leaves your repo files, staging, and production untouched—and a brand-new local app starts in sync with no bogus first-approval ceremony.</p>
+        <p>Your wording may differ. The preview leaves your repo files, staging, and production untouched—and a brand-new local app starts in sync and ready to use right away.</p>
         <p class="small">When you later connect a real host or propose a production change, the agent’s scoped key updates staging while the hub refuses self-approval.</p>
       </aside>
     </div>
@@ -380,7 +380,7 @@ footer > a:first-child { font-weight: 650; }
   <section class="story" id="starter">
     <p class="tag">03 · Multi-app inheritance · Keep per-app overrides</p>
     <h2>Give a second app the greeting you just tried</h2>
-    <p class="problem">A copied template gives you today’s settings. With mini, the new app stays linked to shared defaults. A later fix can reach both apps while each keeps its own values.</p>
+    <p class="problem">A copied template gives you today’s settings. With ConfigHub, the new app stays linked to shared defaults, so a later fix can reach both apps while each keeps its own values.</p>
     <p><strong>You</strong> choose the greeting to share and open a new Git folder. <strong>Your agent</strong> runs both apps with their staging settings and checks that the second app inherited the greeting.</p>
 
     <div class="story-body">
@@ -415,7 +415,7 @@ footer > a:first-child { font-weight: 650; }
 
   <section class="more" id="hosted-tries">
     <h2>Try it on a sandbox or real host</h2>
-    <p>Not all “sandboxes” do the same job. Pick the isolation level you actually want—ConfigHub is the durable layer that outlives ephemeral chats, deleted sandboxes, and redeployed containers, with a <strong>1:1 mapping</strong> to your live production target:</p>
+    <p>Not all “sandboxes” do the same job. Pick the isolation level you need—ConfigHub keeps your winning settings and reasons after a chat closes or a sandbox is deleted, and ties production settings directly to your live host:</p>
     <div class="tablewrap" style="margin:.9rem 0 1rem">
       <table>
         <thead><tr><th>Pattern</th><th>What is isolated</th><th>What ConfigHub makes durable</th></tr></thead>
@@ -437,22 +437,22 @@ footer > a:first-child { font-weight: 650; }
     <details id="try-fly" class="host-try">
       <summary>Fly.io · Share settings across Machines and gate production</summary>
       <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>Set APP_SUPPORT_HOURS to Daily in staging on Fly. Propose the same change for production and show me the approval command.</code></pre></div>
-      <p>Don’t have a Fly app yet? Ask Claude to deploy a tiny 1-endpoint Rails app with <code>APP_SUPPORT_HOURS = "Weekdays"</code> under <code>[env]</code> in <code>fly.toml</code>, then run <code>/confighub:staging</code>. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">Rails on Fly guide</a></p>
+      <p>Don’t have a Fly app yet? Ask Claude to deploy a tiny 1-endpoint Rails app with <code>APP_SUPPORT_HOURS = "Weekdays"</code> under <code>[env]</code> in <code>fly.toml</code>, then run <code>/confighub:staging</code>. <a href="guides.html#fly">Fly quick guide →</a></p>
     </details>
     <details id="try-vercel" class="host-try">
       <summary>Vercel · Try a shorter cache for a sale</summary>
       <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>Prices change more often during the sale. Try a 30-second price cache in a Vercel preview. Show me the cache headers from the preview and the live shop. Leave the production change for me to approve.</code></pre></div>
-      <p>Vercel runs the preview. Mini keeps the proposed value and reason, and its delivery add-on checks your approval. In the sale example, the preview served a 30-second cache header while the live shop still served 60. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-vercel.md">Vercel guide</a></p>
+      <p>Vercel runs the preview. ConfigHub keeps the proposed value and reason, and checks your approval before updating production. In the sale example, the preview served a 30-second cache header while the live shop still served 60. <a href="guides.html#vercel">Vercel quick guide →</a></p>
     </details>
     <details id="try-daytona" class="host-try">
       <summary>Daytona · Keep the experiment after deleting the sandbox</summary>
       <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>The queue spiked. In a disposable Daytona sandbox, run the same jobs at 120 and 240 per batch. Show me the difference and save the change and its reason for review before you delete the sandbox.</code></pre></div>
-      <p>Daytona runs the job. Mini lets you bring the setting and its reason home for review. After the test sandbox was deleted, a new hub held the proposal with 240 in staging and 120 in its production settings. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Daytona guide</a></p>
+      <p>Daytona runs the job. ConfigHub brings the winning setting and its reason home for review. After the test sandbox was deleted, the hub held the proposal with 240 in staging and 120 in production. <a href="guides.html#daytona">Daytona quick guide →</a></p>
     </details>
     <details id="try-unikraft" class="host-try">
       <summary>Unikraft · Rehearse an incident notice</summary>
       <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>Checkout is delayed. Show me our incident notice on Unikraft staging using the same image as production. Read both notices back to me. I’ll decide whether to publish it.</code></pre></div>
-      <p>Unikraft can run two instances on one image. Mini keeps the proposed notice behind owner approval on its delivery path. In the example, staging warned of a checkout delay while production still said “Orders ship as usual.” <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-unikraft.md">Unikraft guide</a></p>
+      <p>Unikraft runs two instances on the exact same image. ConfigHub keeps the proposed notice behind your approval before rolling production over. In the example, staging warned of a checkout delay while production still said “Orders ship as usual.” <a href="guides.html#unikraft">Unikraft quick guide →</a></p>
     </details>
     <p class="story-foot">Wiring payments, database, or email? See the new <strong>Stripe</strong>, <strong>Supabase</strong>, and <strong>Resend Mail</strong> add-on starters alongside Fly, Argo CD, and Flux on <a href="starters.html#shipped">Config Starters &amp; recipes →</a></p>
   </section>
