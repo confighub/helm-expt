@@ -466,7 +466,7 @@
               <a class="btn primary" href="./ask.html">Check my charts and values</a>
               <a class="btn ghost" href="./guides.html#guides-existing-apps">I have an existing app</a>
             </div>
-            <p>Ready for shared history and approvals? Upload an OCI bundle as a ConfigHub base, create variants, and publish a digest. Argo CD or Flux still delivers it using your existing setup.</p>
+            <p>Ready for shared history and approvals? There are two ways to put configuration into ConfigHub. For an app in the catalog, such as cert-manager, use <code>cub package install</code>: <a href="./packages.html">Install a package</a>. For Kubernetes YAML you already have, from <code>helm template</code>, <code>kustomize build</code> or your own files, use <code>cub variant upload</code>, as in step 3 here. Either way, Argo CD or Flux delivers it with your existing setup.</p>
             <div class="cta-row">
               <a class="btn ghost" href="./ai.html">Set up my AI agent</a>
               <a class="btn ghost" href="./guides.html#guides-platforms-fleets">Build a platform or fleet</a>
@@ -484,11 +484,11 @@
 <span class="pr">$</span> cub stack sandbox eks-inference
 =&gt; <span class="verdict">CHECKED</span>  130 objects, no conflicts across 8 components
 
-<span class="cmt"># 3. load as a ConfigHub base, create a prod variant, publish OCI</span>
+<span class="cmt"># 3. keep YAML you already have in ConfigHub, copy it for prod, release it</span>
 <span class="pr">$</span> cub variant upload <span class="k">--component</span> redis <span class="k">--variant</span> base redis.yaml
 <span class="pr">$</span> cub variant create prod redis-base <span class="k">--target</span> prod/target
-<span class="pr">$</span> cub release publish redis-prod
-<span class="cmt"># note: your Argo CD or Flux pulls that digest and deploys it</span></code></pre>
+<span class="pr">$</span> cub release publish redis/prod
+<span class="cmt"># note: your Argo CD or Flux pulls that release and deploys it</span></code></pre>
           </div>
           </div>
         </div>
