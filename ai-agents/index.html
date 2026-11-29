@@ -255,7 +255,7 @@ footer p { max-width: none; }
       <p class="lead">Stay inside your coding agent: remember why every setting changed, test changes in isolated local previews, and keep production behind your approval—starting locally on your laptop, then scaling to a shared hub when your team joins.</p>
       <div class="hero-install" aria-label="Quick install">
         <div class="hero-install-top">
-          <span class="hero-install-label">Install in one step. MIT plugin, free local hub, no account, works offline.</span>
+          <span class="hero-install-label">Install the MIT plugin once—works offline right away. Local hub auto-downloads only when you ask for previews or staging.</span>
           <div class="tabs" role="tablist" aria-label="Choose your coding agent (quick install)">
             <button type="button" role="tab" aria-selected="true" data-client-tab="claude">Claude Code</button>
             <button type="button" role="tab" aria-selected="false" data-client-tab="codex">Codex CLI</button>
@@ -442,25 +442,25 @@ package.json                              ├─▶ <strong>staging</strong>    
 
 <section id="why-how">
   <h2>How it works</h2>
-  <p>ConfigHub implements <strong>durable config</strong> by keeping a setting’s value and the reason it changed together. Start with the plugin. Add a <strong>hub</strong>—a ConfigHub server and PostgreSQL database on your laptop (<code>confighub mini</code>), on confighub.com, or self-hosted in your cluster—when you want shared defaults, overrides, or production approvals.</p>
+  <p>Install the plugin once. It records setting changes and reasons offline right away. When you ask for previews, staging, or production gates, it auto-starts a lightweight local hub on your laptop (no Docker, no account). When a team joins—or from day 1 for teams—connect a shared hub on <code>confighub.com</code> or self-hosted via Helm + SSO. <em>(<code>cub mini</code> is simply the local-hub helper subcommand of ConfigHub’s <code>cub</code> CLI.)</em></p>
   <div class="grid3">
     <div class="card">
       <span class="badge ok">Step 1 · Zero servers</span>
       <h3>Plugin in your app folder</h3>
-      <p class="small">MIT-licensed hooks for Claude Code and Codex. Keeps requests for supported setting changes locally in <code>~/.confighub</code> with no account.</p>
+      <p class="small">MIT-licensed hooks for Claude Code and Codex. Keeps requests for supported setting changes locally in <code>~/.confighub</code> with no account and no background server.</p>
       <p class="small"><a href="plugin.html">How the Plugin works →</a></p>
     </div>
     <div class="card">
-      <span class="badge ok">Step 2 · Local on 127.0.0.1</span>
+      <span class="badge ok">Step 2 · Auto-managed local store</span>
       <h3>Local hub on your laptop</h3>
-      <p class="small">Add when you want separate <code>shared defaults</code>, <code>staging</code>, and <code>production</code> copies, isolated previews, linked starters, scoped agent keys, and approved delivery. Free, no Docker.</p>
+      <p class="small">Starts on demand when you want separate <code>shared defaults</code>, <code>staging</code>, and <code>production</code> copies, isolated previews, linked starters, scoped agent keys, and approved delivery. Free, no Docker.</p>
       <p class="small"><a href="mini.html">How the local hub works →</a></p>
     </div>
     <div class="card">
-      <span class="badge soft">Step 3 · Team &amp; CI</span>
-      <h3>Shared Hub &amp; Cloud</h3>
-      <p class="small">Move current settings and their reasons to a hub teammates and CI can reach. Earlier revisions stay on the original hub.</p>
-      <p class="small"><a href="hub.html">How Shared Hub works →</a></p>
+      <span class="badge soft">Step 3 · Team, CI &amp; SSO</span>
+      <h3>Shared Hub &amp; Self-Hosted</h3>
+      <p class="small">Already a team? Start directly on a shared hub (<code>confighub.com</code> or self-hosted Helm + OIDC/SSO) for full audit history from day 1, or copy current laptop settings when teammates join.</p>
+      <p class="small"><a href="hub.html">How Shared Hub &amp; SSO work →</a></p>
     </div>
   </div>
 </section>
@@ -512,11 +512,11 @@ defaults:
     </div>
     <div class="first-prompt-box" id="first-prompt" style="margin-top:0">
       <h3 id="why-is-the-cache-on">Five-minute example: why is the cache on?</h3>
-      <p class="small">In a test app with <code>CACHE=off</code> in <code>.env</code> (<a href="first-look.html#remember">sample folder</a>), paste:</p>
-      <div class="snip"><button type="button" class="copy-btn" data-copy aria-label="Copy the example edit">Copy</button><pre><code>Set CACHE=on in .env for Saturday’s sale. Leave it uncommitted.</code></pre></div>
+      <p class="small">In any folder in Claude Code (uses <code>app-config.json</code> so strict <code>.env</code> rules never block you; <a href="first-look.html#remember">full exercise</a>), paste:</p>
+      <div class="snip"><button type="button" class="copy-btn" data-copy aria-label="Copy the example edit">Copy</button><pre><code>Create app-config.json with {"cache": false}, then turn cache to true for Saturday’s sale and leave it uncommitted.</code></pre></div>
       <p class="small">Open a fresh chat in the same folder and ask:</p>
       <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the cache question">Copy</button><code>Why is the cache on?</code></div>
-      <p class="small">It recovers “for Saturday’s sale” before you commit.</p>
+      <p class="small">ConfigHub supplies “for Saturday’s sale” automatically before you commit.</p>
     </div>
   </div>
 </section>
