@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ConfigHub · Two Doors for Apps and Kubernetes</title>
-  <meta name="description" content="Choose your starting door: ConfigHub for Coding Agents (apps-first, no Kubernetes required) or ConfigHub AI Workshop for Kubernetes (GPU fleets, AI sandboxes, AI operations, agentic platforms, and the 528-entry Catalog).">
+  <title>ConfigHub for apps and Kubernetes</title>
+  <meta name="description" content="Two places to start: ConfigHub for Coding Agents (apps-first, no Kubernetes required) or ConfigHub AI Workshop for Kubernetes (GPU fleets, AI sandboxes, AI operations, agentic platforms, and the 528-entry Catalog).">
   <link rel="canonical" href="https://confighub.github.io/helm-expt/">
   <link rel="sitemap" type="application/xml" href="https://confighub.github.io/helm-expt/site/sitemap.xml">
   <link rel="describedby" href="https://confighub.github.io/helm-expt/ai-agents/llms.txt">
-  <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/ai-agents/llms.txt" title="Door A: ConfigHub for Coding Agents LLM index">
-  <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="Door B: ConfigHub AI Workshop for Kubernetes LLM index">
-  <meta property="og:title" content="ConfigHub · Two Doors for Apps and Kubernetes">
+  <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/ai-agents/llms.txt" title="ConfigHub for Coding Agents LLM index">
+  <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub AI Workshop for Kubernetes LLM index">
+  <meta property="og:title" content="ConfigHub for apps and Kubernetes">
   <meta property="og:description" content="Apps-first configuration for Claude Code and Codex, or the ConfigHub AI Workshop for Kubernetes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://confighub.github.io/helm-expt/">
@@ -90,6 +90,8 @@
     }
     .cover h1 { margin: 0; max-width: 24ch; font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.06; letter-spacing: -.045em; }
     .cover p { margin: .9rem 0 0; max-width: 62ch; color: #d5e2ef; font-size: 1.05rem; }
+    .cover .packages-line code { overflow-wrap: anywhere; }
+    .cover .packages-line a { color: #fff; font-weight: 600; }
     .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; margin-top: 1.4rem; }
     .door {
       display: flex;
@@ -145,9 +147,10 @@
   <div class="wrap">
     <header class="topbar">
       <a class="brand" href="./">ConfigHub</a>
-      <nav class="topnav" aria-label="Primary doors">
-        <a href="ai-agents/">Door A: Coding Agents</a>
-        <a href="site/">Door B: Kubernetes Workshop</a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="site/packages.html">Packages</a>
+        <a href="ai-agents/">Coding Agents</a>
+        <a href="site/">Kubernetes Workshop</a>
         <a href="site/charts/index.html">Catalog</a>
         <a href="ai-agents/starters.html">Starters</a>
         <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
@@ -159,13 +162,14 @@
     </header>
 
     <section class="cover">
-      <h1>One configuration model. Two front doors.</h1>
+      <h1>ConfigHub for your apps and your Kubernetes clusters</h1>
       <p>Start with your app in Claude Code or Codex without touching Kubernetes, or open the ConfigHub AI Workshop for Kubernetes to manage GPU fleets, sandboxes, operations, platforms, and the 528-entry Catalog.</p>
+      <p class="packages-line">Need a Kubernetes app such as cert-manager, Argo CD or ingress-nginx? Each one is a ConfigHub package that installs with one command, <code>cub package install cert-manager --space cert-manager --namespace cert-manager</code>. <a href="site/packages.html">Install a package</a>.</p>
     </section>
 
     <main class="doors">
       <article class="door">
-        <p class="kicker">Door A · Apps First · No Platform to Build First</p>
+        <p class="kicker">For app builders · No Kubernetes needed</p>
         <h2>ConfigHub for Coding Agents</h2>
         <p>Build your app with Claude or Codex and keep it easy to change. ConfigHub remembers which settings worked, why you chose them, and which ones each app keeps for itself.</p>
         <ul>
@@ -175,32 +179,33 @@
           <li>Start on your laptop with zero background processes and no Kubernetes</li>
         </ul>
         <div class="actions">
-          <a class="btn primary" href="ai-agents/">Open Door A: Coding Agents</a>
+          <a class="btn primary" href="ai-agents/">Start with your app</a>
           <a class="btn" href="ai-agents/first-look.html">Try first</a>
         </div>
         <p class="quicklinks"><a href="ai-agents/plugin.html">Plugin</a> · <a href="ai-agents/mini.html">Mini Hub</a> · <a href="ai-agents/hub.html">Shared Hub</a> · <a href="ai-agents/starters.html">Starters</a> · <a href="ai-agents/llms.txt">llms.txt</a></p>
       </article>
 
       <article class="door">
-        <p class="kicker">Door B · Kubernetes &amp; Infrastructure</p>
+        <p class="kicker">For Kubernetes and infrastructure teams</p>
         <h2>ConfigHub AI Workshop for Kubernetes</h2>
         <p>Public Kubernetes configuration catalog, stacks, and worked examples for Helm, NVIDIA AICR, Timoni, OCI, Argo CD, Flux, Sveltos, and Kubara.</p>
         <ul>
+          <li><a href="site/packages.html"><strong>Install a package</strong></a>: every Helm chart in the Catalog, plus Argo CD, Flux and Sveltos, one command each</li>
           <li><strong>GPU Fleets</strong> and NVIDIA AICR / NVKE cluster configurations</li>
           <li><strong>AI Sandbox on K8s</strong> and <strong>AI Operations for K8s</strong></li>
           <li><strong>Agentic Platform</strong> stacks composed and checked offline</li>
           <li><strong>Browse &amp; Use the Catalog</strong> across 528 tested configs and receipts</li>
         </ul>
         <div class="actions">
-          <a class="btn primary" href="site/">Open Door B: Kubernetes Workshop</a>
+          <a class="btn primary" href="site/">Open the Kubernetes Workshop</a>
           <a class="btn" href="site/charts/index.html">Browse Catalog</a>
         </div>
-        <p class="quicklinks"><a href="site/stack.html">Stacks</a> · <a href="site/ai.html">AI on K8s</a> · <a href="site/guides.html">Guides</a> · <a href="site/proof.html">Proof</a> · <a href="site/llms.txt">llms.txt</a></p>
+        <p class="quicklinks"><a href="site/packages.html">Packages</a> · <a href="site/stack.html">Stacks</a> · <a href="site/ai.html">AI on K8s</a> · <a href="site/guides.html">Guides</a> · <a href="site/proof.html">Proof</a> · <a href="site/llms.txt">llms.txt</a></p>
       </article>
     </main>
 
     <aside class="agents" aria-label="For coding agents">
-      <strong>For coding agents:</strong> Use <a href="ai-agents/llms.txt"><code>ai-agents/llms.txt</code></a>, <a href="ai-agents/AGENTS.md"><code>ai-agents/AGENTS.md</code></a>, and <a href="ai-agents/catalog.json"><code>ai-agents/catalog.json</code></a> for apps-first workflows (Door A), or <a href="site/llms.txt"><code>site/llms.txt</code></a>, <a href="site/AGENTS.md"><code>site/AGENTS.md</code></a>, and <a href="site/catalog.json"><code>site/catalog.json</code></a> for Kubernetes configurations and stacks (Door B). Skill index: <a href=".well-known/agent-skills/index.json"><code>.well-known/agent-skills/index.json</code></a>.
+      <strong>For coding agents:</strong> Use <a href="ai-agents/llms.txt"><code>ai-agents/llms.txt</code></a>, <a href="ai-agents/AGENTS.md"><code>ai-agents/AGENTS.md</code></a>, and <a href="ai-agents/catalog.json"><code>ai-agents/catalog.json</code></a> for building apps, or <a href="site/llms.txt"><code>site/llms.txt</code></a>, <a href="site/AGENTS.md"><code>site/AGENTS.md</code></a>, and <a href="site/catalog.json"><code>site/catalog.json</code></a> for Kubernetes configurations and stacks. Skill index: <a href=".well-known/agent-skills/index.json"><code>.well-known/agent-skills/index.json</code></a>.
     </aside>
 
     <footer>

@@ -1,16 +1,16 @@
-# ConfigHub for Coding Agents (Door A)
+# ConfigHub for Coding Agents
 
 > Build your app with Claude Code or Codex and keep it easy to change. Durable config for environments, previews, linked starters, and production approvals with no platform to build first.
 
 Base URL: https://confighub.github.io/helm-expt/ai-agents/
 Machine-readable catalog: https://confighub.github.io/helm-expt/ai-agents/catalog.json
 
-## When to use this door vs Door B
+## When to use this site or the Kubernetes Workshop
 
-- Use **Door A (`ai-agents/`)** when the user is building or deploying an app with Claude Code or Codex (envs, `.env` files, previews, Vercel, Fly, Unikraft, AWS SSM, Daytona, Stripe/Supabase/Resend add-ons, Kustomize Argo CD/Flux app starters, nono sandbox, or reusing working settings across apps).
-- Use **Door B (`site/`)** when the user is working with Helm charts, full Kubernetes clusters, NVIDIA AICR, GPU fleets, Sveltos, Kubara, or multi-component cluster stacks:
+- Use **this site (`ai-agents/`)** when the user is building or deploying an app with Claude Code or Codex (envs, `.env` files, previews, Vercel, Fly, Unikraft, AWS SSM, Daytona, Stripe/Supabase/Resend add-ons, Kustomize Argo CD/Flux app starters, nono sandbox, or reusing working settings across apps).
+- Use **the Kubernetes Workshop (`site/`)** when the user is working with Helm charts, full Kubernetes clusters, NVIDIA AICR, GPU fleets, Sveltos, Kubara, or multi-component cluster stacks:
   https://confighub.github.io/helm-expt/site/llms.txt
-- Cross-door handoff: for an app using the Kubernetes Workshop Redis package, its Workshop catalog ID is `bitnami-redis-25-5-3-reuse-existing-secret` (`https://confighub.github.io/helm-expt/site/listings/bitnami-redis-25-5-3-reuse-existing-secret.json`), and the [Redis handoff](https://confighub.github.io/helm-expt/site/redis-walkthrough.html#local-to-shared) follows it into mini and a shared hub (mini Story 18.02). Workshop catalog IDs and mini story numbers identify different records.
+- Handoff between the two: for an app using the Kubernetes Workshop Redis package, its Workshop catalog ID is `bitnami-redis-25-5-3-reuse-existing-secret` (`https://confighub.github.io/helm-expt/site/listings/bitnami-redis-25-5-3-reuse-existing-secret.json`), and the [Redis handoff](https://confighub.github.io/helm-expt/site/redis-walkthrough.html#local-to-shared) follows it into mini and a shared hub (mini Story 18.02). Workshop catalog IDs and mini story numbers identify different records.
 
 ## First after install
 
@@ -18,7 +18,7 @@ Machine-readable catalog: https://confighub.github.io/helm-expt/ai-agents/catalo
 - Empty folder: open `index.html#build-my-first-app`. Ask for the app normally. For a runnable local example: “Build a small Node app for my neighborhood market. Give it a heading I can change in .env, run it locally and give me the link.”
 - Five-minute sample: open `index.html#first-prompt`. Start with CACHE=off, change it for Saturday’s sale, then ask “Why is the cache on?” in a new chat.
 - Kept preview: open `index.html#try-a-change-in-my-app`. For a direct-start Node web app, the agent can offer local setup, run the preview after consent and find it in a new chat in the same folder. With history on this hub, ask “Open Friday’s production settings as a new preview.” The current code runs with the saved settings.
-- Reuse: open `first-look.html#starter` when the user asks for another app like the first. Introduce the shared hub when a colleague or CI needs access. An app request for Daytona uses the app starter; follow the Kubernetes door when the user actually wants cluster operations.
+- Reuse: open `first-look.html#starter` when the user asks for another app like the first. Introduce the shared hub when a colleague or CI needs access. An app request for Daytona uses the app starter; go to the Kubernetes Workshop when the user actually wants cluster operations.
 
 ## Progression ladder
 
