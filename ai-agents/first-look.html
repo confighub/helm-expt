@@ -235,7 +235,7 @@ footer > a:first-child { font-weight: 650; }
       <li><a href="#remember">1. Remember one setting (5 min)</a></li>
       <li><a href="#preview">2. Run a preview (or Friday’s settings)</a></li>
       <li><a href="#starter">3. Reuse a setup in a second app</a></li>
-      <li><a href="#hosted-tries">Try on Vercel, Daytona, Unikraft &amp; add-ons</a></li>
+      <li><a href="#hosted-tries"><strong>Skip to a real host (Vercel, Fly, Daytona, Unikraft) →</strong></a></li>
       <li><a href="#operations">Where next</a></li>
     </ul>
   </header>
@@ -268,10 +268,12 @@ footer > a:first-child { font-weight: 650; }
       </ol>
 
       <aside class="result">
-        <p class="result-title">What you should see</p>
-        <div class="out"><span class="dim">app-config.json · recorded by ConfigHub plugin</span>
-cache: <span class="ok">false → true</span>
-asked: "Create app-config.json with {\"cache\": false}, then turn cache to true for Saturday’s sale and leave it uncommitted."</div>
+        <p class="result-title">What you should see (ASCII card in Claude)</p>
+        <div class="out"><span class="ok">╭─ ConfigHub · Why cache changed ───────────╮</span>
+│ └── app-config.json                       │
+│     ├── cache: false <span class="ok">→ true</span>               │
+│     └── <span class="dim">asked: "...Saturday’s sale..."</span>    │
+<span class="ok">╰───────────────────────────────────────────╯</span></div>
         <p>Look for both the previous value (<code>false</code>) and Saturday’s sale. The fresh session recovers both before you commit anything.</p>
         <p class="small">Works offline with zero servers; delete <code>app-config.json</code> whenever you finish.</p>
       </aside>
@@ -332,12 +334,14 @@ asked: "Create app-config.json with {\"cache\": false}, then turn cache to true 
       </ol>
 
       <aside class="result">
-        <p class="result-title">From the recorded greeter run</p>
-        <div class="out">Preview URL:    <span class="ok">Welcome to the neighborhood!</span>
-Staging copy:   <span class="dim">Hello, world!</span>
-Production:     <span class="wait">Hello, world!</span></div>
-        <p>Your wording may differ. The preview leaves your repo files, staging, and production untouched.</p>
-        <p class="small">The agent’s scoped key can change staging and propose for production, while the hub refuses self-approval.</p>
+        <p class="result-title">What you should see (ASCII card in Claude)</p>
+        <div class="out"><span class="ok">╭─ ConfigHub · greeter ─────────────────────╮</span>
+│ ├── preview    <span class="ok">● Welcome to neighborhood!</span> │
+│ ├── staging    <span class="dim">✓ Hello, world!</span>            │
+│ └── production <span class="dim">✓ Hello, world!</span>            │
+<span class="ok">╰───────────────────────────────────────────╯</span></div>
+        <p>Your wording may differ. The preview leaves your repo files, staging, and production untouched—and a brand-new local app starts in sync with no bogus first-approval ceremony.</p>
+        <p class="small">When you later connect a real host or propose a production change, the agent’s scoped key updates staging while the hub refuses self-approval.</p>
       </aside>
     </div>
 
@@ -390,6 +394,11 @@ Production:     <span class="wait">Hello, world!</span></div>
   <section class="more" id="hosted-tries">
     <h2>Try it on your host or with an add-on starter</h2>
     <p>Open your app folder, choose your provider, and copy the prompt. Each guide lists the sample app and sign-in you’ll need.</p>
+    <details id="try-fly" class="host-try">
+      <summary>Fly.io · Share settings across Machines and gate production</summary>
+      <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>Set APP_SUPPORT_HOURS to Daily in staging on Fly. Propose the same change for production and show me the approval command.</code></pre></div>
+      <p>Don’t have a Fly app yet? Ask Claude to deploy a tiny 1-endpoint Rails app with <code>APP_SUPPORT_HOURS = "Weekdays"</code> under <code>[env]</code> in <code>fly.toml</code>, then run <code>/confighub:staging</code>. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">Rails on Fly guide</a></p>
+    </details>
     <details id="try-vercel" class="host-try">
       <summary>Vercel · Try a shorter cache for a sale</summary>
       <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>Prices change more often during the sale. Try a 30-second price cache in a Vercel preview. Show me the cache headers from the preview and the live shop. Leave the production change for me to approve.</code></pre></div>
