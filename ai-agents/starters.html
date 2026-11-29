@@ -82,14 +82,14 @@
       <tbody>
         <tr><td><strong>What comes first</strong></td><td>The platform, built by a team ahead of the apps</td><td>The app. Its setup becomes the base for the next one</td></tr>
         <tr><td><strong>How an app gets its setup</strong></td><td>A template, copied once when the app is created</td><td>A starter the app stays linked to</td></tr>
-        <tr><td><strong>Where the knowledge lives</strong></td><td>Docs, tickets and the platform team’s heads</td><td>With each value, as its reason</td></tr>
-        <tr><td><strong>Who it is built for</strong></td><td>People: portals, forms and golden-path guides</td><td>Agents and people</td></tr>
-        <tr><td><strong>How a change spreads</strong></td><td>One pull request in each repository</td><td>One change, read across every app</td></tr>
-        <tr><td><strong>Where you can start</strong></td><td>With a platform team</td><td>With one app on your computer</td></tr>
+        <tr><td><strong>Where the knowledge lives</strong></td><td>Docs, wikis, and PR comments separate from live values</td><td>Stored right beside each setting value, as its reason</td></tr>
+        <tr><td><strong>Who it is built for</strong></td><td>People: portals, forms and golden-path guides</td><td>Agents and platform engineers working together</td></tr>
+        <tr><td><strong>How a change spreads</strong></td><td>One pull request in each repository</td><td>One shared default update, propagated across every linked app</td></tr>
+        <tr><td><strong>Where you can start</strong></td><td>With a platform team</td><td>With one app on your laptop—or directly on a shared team hub</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small" style="margin-top:.9rem">ConfigHub does not run your app. Your hosting service, VM or cluster still does, and Argo CD or Flux still deliver to your clusters. Starters replace the templates, the portal and the scattered settings files above them.</p>
+  <p class="small" style="margin-top:.9rem">ConfigHub does not run your app or replace your platform team. Your hosting service, VM or cluster still runs workloads, and Argo CD or Flux still deliver to your clusters. Starters complement your portal and golden paths by keeping live defaults linked across apps and readable by coding agents.</p>
 </section>
 
 <section id="recipes">
@@ -217,12 +217,14 @@
       <span class="badge wait">New · Starter YAML</span>
       <h3>Stripe payments</h3>
       <p class="small">Keeps <code>STRIPE_MODE=test</code>, webhook tolerance, and currency explicit in staging and preview; switching to production requires owner approval.</p>
+      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set up staging and production for my Next.js app with Stripe test mode in staging and approval required before live keys.</code></div>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/stripe.yaml">stripe.yaml</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Add-on walkthrough</a> · <a href="plugins.html#connector-guardrails">Risky-call guardrails</a></p>
     </div>
     <div class="card" id="starter-supabase" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Supabase / Postgres</h3>
       <p class="small">Keeps <code>SUPABASE_POOL_MAX</code>, <code>SUPABASE_SSL_MODE=require</code>, and statement timeouts explicit across preview, staging, and production.</p>
+      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Wire Supabase pool limits and SSL mode for staging and production with ConfigHub, keeping secrets out of the hub.</code></div>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/supabase.yaml">supabase.yaml</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Add-on walkthrough</a></p>
     </div>
     <div class="card" id="starter-resend" data-tags="addons">
