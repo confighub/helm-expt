@@ -64,10 +64,20 @@
         <li><code>cub mini lock KEY --reason "Why"</code> / <code>undo</code> / <code>card</code> — personal field locks, config-only undo, and folder status card.</li>
         <li><code>cub mini exec --mode test --connections .confighub/connections.yaml --capture -- CMD</code> (or <code>confighub env exec ...</code>) — pull hub staging defaults at boot (<code>--pull</code>/<code>--no-pull</code>), block live keys, and capture surviving diff handoffs (including on <code>SIGTERM</code>).</li>
         <li><code>eval "$(confighub env shell --app APP --mode test --capture-on-exit)"</code> (or <code>cub mini shell</code>) — export test/staging connections in a persistent shell and arm an <code>EXIT</code>/<code>TERM</code> diff trap.</li>
-        <li><code>cub mini changes --export-html diff.html</code> / <code>cub mini agent-auth --server URL</code> — shareable redacted diffs and zero-install Ed25519 agent bootstrap.</li>
+        <li><code>cub mini changes --export-html diff.html</code> — shareable secret-redacted HTML/Markdown diffs (<code>--export-md</code>).</li>
+        <li><code>confighub mini changes --upload-diff URL</code> / <code>confighub mini agent-auth --server URL</code> — upload TTL diff link and zero-install Ed25519 agent bootstrap <strong>(Provisional — preview hosted endpoint not yet live on confighub.com)</strong>.</li>
       </ul>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/cub-mini-and-cub.md">How each <code>cub mini</code> verb maps to plain <code>cub</code></a></p>
     </div>
+  </div>
+  <div class="card" style="margin-top:1.1rem">
+    <span class="badge soft">Teams &amp; Kubernetes</span>
+    <h3>Fleet &amp; governance (<code>cub</code>) commands for Kubernetes &amp; teams</h3>
+    <ul class="tight">
+      <li><code>cub resource list --where ...</code> — query live resources, drift, and configuration fields across Spaces and Kubernetes clusters.</li>
+      <li><code>cub unit blame</code> — trace which shared base, per-environment override, revision, and reason supplied each field in a Unit.</li>
+      <li><code>cub unit set-guard</code> — attach field-level guards on a Unit so protected or high-risk settings require policy or approval checks before promotion.</li>
+    </ul>
   </div>
 </section>
 

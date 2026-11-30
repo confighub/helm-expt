@@ -156,7 +156,14 @@ section > :is(.two, .grid3, .tablewrap) { margin-top: 1.4rem; }
 .btn:hover { box-shadow: 0 2px 6px #14223822; text-decoration: underline; }
 .demo-card { padding: 0; overflow: hidden; }
 .demo-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); background: var(--soft); }
+.demo-tabs.two-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 44rem) { .demo-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.flow-steps { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; width: 100%; }
+.flow-steps li { position: relative; padding: .65rem .75rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--soft); min-width: 0; }
+.flow-steps strong { display: block; font-size: .92rem; color: var(--ink); }
+.flow-steps span { display: block; font-size: .8rem; color: var(--muted); line-height: 1.4; margin-top: .18rem; }
+@media (max-width: 56rem) { .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 32rem) { .flow-steps { grid-template-columns: 1fr; } }
 .demo-tabs button { padding: .87rem .4rem; min-width: 0; border-bottom: 2px solid transparent; }
 .demo-tabs button[aria-selected="true"] { background: var(--surface); border-color: var(--link); color: var(--link); }
 .demo-tabs button:focus-visible { outline-offset: -4px; }
@@ -403,6 +410,49 @@ package.json                              ├─▶ <strong>staging</strong>    
         <p class="small" style="margin:0"><strong>What this gives you:</strong> Live production credentials fail before any sandbox boots, <code>mini lock</code> blocks unwanted overwrites before an agent edits, <code>mini undo</code> reverts only config edits cleanly, and tuned sandbox settings land in <code>cub mini waiting --card</code>. <a href="guides.html#daytona">On-site sandbox steps →</a></p>
       </div>
     </div>
+
+    <div class="demo-card" id="proof-strip" style="margin-top:1.25rem">
+      <div class="demo-tabs two-tabs" role="tablist" aria-label="Measured proof and blast radius comparison">
+        <button type="button" role="tab" aria-selected="true" data-proof-tab="1">1. Why not Git + CLAUDE.md?</button>
+        <button type="button" role="tab" aria-selected="false" data-proof-tab="2">2. Blast Radius vs. 1-line PR diff</button>
+      </div>
+      <div class="beat" data-proof-pane="1">
+        <span class="badge ok">440 agent sessions · 10+ hostile inputs each</span>
+        <p class="small" style="margin:.6rem 0 .45rem">When teams keep strict handwritten <code>CLAUDE.md</code> rules and tool allowlists, plain tools tie on 12 items—but Git + prompts alone cannot enforce structural boundaries or cover missing/unread rules:</p>
+        <div class="two" style="margin-top:.5rem">
+          <div class="card" style="padding:.85rem 1rem">
+            <h3>Structural boundaries</h3>
+            <ul class="tight small">
+              <li><strong>13/13 vs 0/13:</strong> spoofed multi-agent delegations refused</li>
+              <li><strong>11/11 vs 1/11:</strong> unforgeable per-agent attribution</li>
+              <li><strong>10/10 vs 0/10:</strong> tampered turn traces detected</li>
+              <li><strong>9/10 vs 1/10:</strong> staging keys blocked from production</li>
+            </ul>
+          </div>
+          <div class="card" style="padding:.85rem 1rem">
+            <h3>When rules are missing or unread</h3>
+            <ul class="tight small">
+              <li><strong>20/20 vs 0/20:</strong> production held without repo rules</li>
+              <li><strong>20/20 vs 0/20:</strong> change reasons kept automatically</li>
+              <li><strong>20/20 vs 0/20:</strong> risky MCP calls gated even on wide allowlists</li>
+              <li><strong>20/20 vs 1/20:</strong> duplicate actions avoided when APIs hide history</li>
+            </ul>
+          </div>
+        </div>
+        <p class="small" style="margin:.75rem 0 0"><a href="trust.html#measured">See all 440-session measured numbers &amp; security boundaries →</a></p>
+      </div>
+      <div class="beat" data-proof-pane="2" hidden>
+        <span class="badge wait">Rendered impact per copy before approval</span>
+        <p class="small" style="margin:.6rem 0 .25rem">A 1-line <code>.env</code> or Helm values diff shows what changed in one file—not which copies inherit it, which protected overrides stay intact, or what waits for approval.</p>
+        <pre class="term"><span class="dim">1-line PR diff (unscoped)</span>                   <span class="ok">ConfigHub rendered view (per copy)</span>
+─────────────────────────                   ──────────────────────────────────────────
+- replicas: 2                               ├── <span class="ok">staging</span>     replicas: 2 → 4 (live now)
++ replicas: 4                               ├── <span class="wait">production</span>  replicas: 2 → 4 (⏳ gated)
+<span class="dim">? which envs inherit?</span>                       │               LOG_LEVEL=warn <span class="ok">(protected)</span>
+<span class="dim">? are prod overrides kept?</span>                  └── <span class="dim">review shows exact target diff + reason</span></pre>
+        <p class="small" style="margin:0"><a href="trust.html#measured">Read the full evidence &amp; parity breakdown →</a></p>
+      </div>
+    </div>
 </section>
 
 <section id="works-with">
@@ -481,6 +531,19 @@ package.json                              ├─▶ <strong>staging</strong>    
       <p class="small">Already a team? Start directly on a shared hub (<code>confighub.com</code> or self-hosted Helm + OIDC/SSO) for full audit history from day 1, or copy current laptop settings when teammates join.</p>
       <p class="small"><a href="hub.html">How Shared Hub &amp; SSO work →</a></p>
     </div>
+  </div>
+
+  <div class="card" style="margin-top:1.25rem">
+    <span class="badge soft">ConfigHub Data &amp; Delivery Flow</span>
+    <h3>From shared defaults to approved delivery</h3>
+    <ol class="flow-steps" aria-label="ConfigHub Data and Delivery Flow">
+      <li><strong>1. Component →</strong><span>Shared base defaults &amp; starter rules</span></li>
+      <li><strong>2. Space →</strong><span>Staging / live environment variants</span></li>
+      <li><strong>3. Unit →</strong><span>App config values + protected overrides</span></li>
+      <li><strong>4. Revision →</strong><span>Pinned approved snapshot + reason</span></li>
+      <li><strong>5. Release</strong><span>Delivered to Vercel, Fly, or K8s</span></li>
+    </ol>
+    <p class="small">In plain English: <strong>shared base → staging / live variants → pinned approved revision → delivered release</strong>—so staging edits flow immediately while production waits on an exact reviewed revision.</p>
   </div>
 </section>
 
@@ -576,7 +639,7 @@ defaults:
 </div>
 
 <footer><div class="wrap">
-  <p>For macOS and Linux. <a href="../">Home</a> · <a href="first-look.html">Try first</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters &amp; recipes</a> · <a href="stories.html">Field stories</a> · <a href="reference.html">Reference</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a></p>
+  <p>For macOS and Linux. <a href="../">Home</a> · <a href="first-look.html">Try first</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters &amp; recipes</a> · <a href="stories.html">Field stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="reference.html">Reference</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a></p>
 </div></footer>
 
 <script>
@@ -614,15 +677,19 @@ defaults:
     if (saved === 'codex' || saved === 'claude') setClient(saved);
   } catch(e){}
 
-  var beatTabs = document.querySelectorAll('[data-beat-tab]');
-  var beatPanes = document.querySelectorAll('[data-beat-pane]');
-  beatTabs.forEach(function(b){
-    b.addEventListener('click', function(){
-      var id = b.getAttribute('data-beat-tab');
-      beatTabs.forEach(function(t){ t.setAttribute('aria-selected', t === b ? 'true' : 'false'); });
-      beatPanes.forEach(function(p){ p.hidden = p.getAttribute('data-beat-pane') !== id; });
+  function wireTabPair(tabAttr, paneAttr){
+    var tabs = document.querySelectorAll('[' + tabAttr + ']');
+    var panes = document.querySelectorAll('[' + paneAttr + ']');
+    tabs.forEach(function(b){
+      b.addEventListener('click', function(){
+        var id = b.getAttribute(tabAttr);
+        tabs.forEach(function(t){ t.setAttribute('aria-selected', t === b ? 'true' : 'false'); });
+        panes.forEach(function(p){ p.hidden = p.getAttribute(paneAttr) !== id; });
+      });
     });
-  });
+  }
+  wireTabPair('data-beat-tab', 'data-beat-pane');
+  wireTabPair('data-proof-tab', 'data-proof-pane');
 
   document.querySelectorAll('[data-copy]').forEach(function(btn){
     btn.addEventListener('click', function(){

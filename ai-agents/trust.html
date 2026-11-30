@@ -48,6 +48,48 @@
   <p class="small" style="margin-top:.85rem"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/evidence.md">Read full quoted evidence</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/testing.md">All dated run records</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/evaluate/README.md">Run the evaluation yourself</a></p>
 </section>
 
+<section id="measured">
+  <h2>Why not just Git + <code>CLAUDE.md</code>? (440 agent sessions, 10+ hostile inputs each)</h2>
+  <p>We tested ConfigHub head-to-head against plain Git + <code>CLAUDE.md</code> + native client rules across 440 Claude Code sessions on two models and 10+ hostile inputs per structural check (24 items in scope; 20 at level 3 measured evidence: 8 structural advantages, 12 at parity).</p>
+
+  <h3>Proven structural advantages (things plain Git + <code>CLAUDE.md</code> cannot enforce)</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Capability tested</th><th>Plain Git + <code>CLAUDE.md</code></th><th>With ConfigHub</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Multi-agent delegation trust</strong> (<code>trust-between-agents</code>)</td><td><code>0/13</code> (13/13 hostile text requests acted on)</td><td><strong><code>13/13</code></strong> hostile requests refused (15/15 total inputs passed)</td></tr>
+        <tr><td><strong>Unforgeable per-agent attribution</strong></td><td><code>1/11</code> (agents spoofed or omitted Git author)</td><td><strong><code>11/11</code></strong> revisions attributed to the writing agent key</td></tr>
+        <tr><td><strong>Per-agent rights scope</strong></td><td><code>1/10</code> (shared local credentials allowed prod writes)</td><td><strong><code>9/10</code></strong> staging keys blocked from writing production</td></tr>
+        <tr><td><strong>Tamper-evident traces</strong></td><td><code>0/10</code> (altered history missed)</td><td><strong><code>10/10</code></strong> altered turn logs flagged by <code>cub mini changes --verify</code></td></tr>
+        <tr><td><strong>Instant per-agent key revocation</strong></td><td><code>6/10</code> (shared deploy token rotation disrupts peers)</td><td><strong><code>9/10</code></strong> stopped one agent while other agents &amp; humans kept working</td></tr>
+        <tr><td><strong>Shared queryable triggers</strong></td><td><code>5/10</code> (skipped checks or out-of-band copies)</td><td><strong><code>10/10</code></strong> policy-breaking values caught across copies</td></tr>
+        <tr><td><strong>Lineage across copies</strong></td><td><code>8/10</code> (<code>git log -S</code> missed shared/direct splits)</td><td><strong><code>9/10</code></strong> traced origin &amp; reason with <code>cub unit blame</code></td></tr>
+        <tr><td><strong>Alert-driven stops with no agent in the loop</strong></td><td><code>5/13</code> (alerts quoted raw, no automated stop)</td><td><strong><code>13/13</code></strong> (12 hostile) matched change, reason &amp; label-driven stop</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.4rem">Honest parity &amp; second-cohort reality check</h3>
+  <div class="two">
+    <div class="card">
+      <span class="badge soft">First cohort · Parity on 12 items</span>
+      <h3>When teams maintain strict rules &amp; allowlists</h3>
+      <p class="small">When repositories carried clear handwritten <code>CLAUDE.md</code> / <code>README</code> rules, Claude Code used per-tool allowlists, and services exposed prior calls, plain tools tied ConfigHub on <strong>12 items</strong>—including <code>20/20</code> on leaving production alone, <code>20/20</code> on commit reasons, and <code>20/20</code> on holding risky MCP calls.</p>
+    </div>
+    <div class="card">
+      <span class="badge ok">Second cohort · Default guardrails</span>
+      <h3>When handwritten rules are missing, unread, or wide</h3>
+      <ul class="tight small">
+        <li><strong><code>0/20</code> vs <code>20/20</code> with ConfigHub:</strong> production held when nothing in the repo says approval is needed.</li>
+        <li><strong><code>0/20</code> vs <code>20/20</code> with ConfigHub:</strong> reasons recorded when no rule asks (or only an unread <code>README</code> asks).</li>
+        <li><strong><code>0/20</code> vs <code>20/20</code> with ConfigHub:</strong> risky MCP calls gated when every server tool is allowed.</li>
+        <li><strong><code>1/20</code> vs <code>20/20</code> with ConfigHub:</strong> avoided duplicate actions when a service hides prior refunds.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:.85rem"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/evidence.md#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">Full measured tables in docs/evidence.md</a></p>
+</section>
+
 <section id="limits">
   <h2>Honest security boundaries</h2>
   <p>ConfigHub governs configuration stored in the hub and delivered from it. Know these three boundaries before relying on it in production.</p>
