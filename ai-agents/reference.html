@@ -61,7 +61,8 @@
         <li><code>cub mini rollback APP-live --change-order ID --reason "Why"</code> — propose restoring the earlier values.</li>
         <li><code>cub mini secret set</code> — store a secret readable by runtime, hidden from agent keys.</li>
         <li><code>cub mini lock KEY --reason "Why"</code> / <code>undo</code> / <code>card</code> — personal field locks, config-only undo, and folder status card.</li>
-        <li><code>cub mini exec --mode test --connections .confighub/connections.yaml --capture -- CMD</code> — guarded sandbox boot + surviving diff handoffs.</li>
+        <li><code>cub mini exec --mode test --connections .confighub/connections.yaml --capture -- CMD</code> (or <code>confighub env exec ...</code>) — pull hub staging defaults at boot (<code>--pull</code>/<code>--no-pull</code>), block live keys, and capture surviving diff handoffs (including on <code>SIGTERM</code>).</li>
+        <li><code>eval "$(confighub env shell --app APP --mode test --capture-on-exit)"</code> (or <code>cub mini shell</code>) — export test/staging connections in a persistent shell and arm an <code>EXIT</code>/<code>TERM</code> diff trap.</li>
         <li><code>cub mini changes --export-html diff.html</code> / <code>cub mini agent-auth --server URL</code> — shareable redacted diffs and zero-install Ed25519 agent bootstrap.</li>
       </ul>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/cub-mini-and-cub.md">How each <code>cub mini</code> verb maps to plain <code>cub</code></a></p>
