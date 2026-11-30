@@ -41,10 +41,10 @@
 <div class="tablewrap"><table>
 <thead><tr><th>What</th><th>Version</th></tr></thead>
 <tbody>
-<tr><td>the local hub</td><td>0.11.24-mini.52</td></tr>
+<tr><td>the local hub</td><td>0.11.24-mini.53</td></tr>
 <tr><td>The ConfigHub server inside it</td><td>v0.11.24</td></tr>
 <tr><td><code>cub</code>, ConfigHub's command-line tool, inside it</td><td>v0.11.24</td></tr>
-<tr><td>The download</td><td>Choose your platform in the <a href="https://github.com/confighubai/confighub-mini-plugin/releases/tag/mini-v0.11.24-mini.52">release assets</a> to see its download size</td></tr>
+<tr><td>The download</td><td>Choose your platform in the <a href="https://github.com/confighubai/confighub-mini-plugin/releases/tag/mini-v0.11.24-mini.53">release assets</a> to see its download size</td></tr>
 </tbody>
 </table></div>
 <p>The Claude plugin's own version is on the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>. <code>bin/confighub mini get</code> always gets the newest local hub.</p>
@@ -74,7 +74,7 @@
 <p>On Linux you need <code>curl</code> and <code>xz</code>. On Debian or Ubuntu, install them with <code>apt-get install curl xz-utils</code>.</p>
 <ol class="tight">
 <li>Set the version, and work out the package name for your machine. Run the next steps in the same shell, since they use <code>V</code> and <code>P</code>:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>V=0.11.24-mini.52
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>V=0.11.24-mini.53
 P=$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')</code></pre></div></li>
 <li>Download the package and the release's checksums:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>curl -fLO https://github.com/confighubai/confighub-mini-plugin/releases/download/mini-v$V/confighub-mini-$V-$P.tar.xz
@@ -126,7 +126,7 @@ RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends ca-cert
 RUN useradd -m agent
 USER agent
 WORKDIR /home/agent
-ARG V=0.11.24-mini.52
+ARG V=0.11.24-mini.53
 RUN P=linux-$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/') \
  &amp;&amp; curl -fsSLO https://github.com/confighubai/confighub-mini-plugin/releases/download/mini-v$V/confighub-mini-$V-$P.tar.xz \
  &amp;&amp; curl -fsSLO https://github.com/confighubai/confighub-mini-plugin/releases/download/mini-v$V/SHA256SUMS \
@@ -153,7 +153,7 @@ docker run --rm --network none agent-sandbox sh -c 'cub mini install &amp;&amp; 
 <h2 id="report-a-problem">Report a problem</h2>
 <p>Open an issue in <a href="https://github.com/confighubai/confighub-mini-plugin/issues">confighubai/confighub-mini-plugin</a>. It helps to include:</p>
 <ul class="tight">
-<li>the package folder's name, which gives its version and platform, such as <code>confighub-mini-0.11.24-mini.52-darwin-arm64</code>;</li>
+<li>the package folder's name, which gives its version and platform, such as <code>confighub-mini-0.11.24-mini.53-darwin-arm64</code>;</li>
 <li>what <code>cub version</code> prints, which names the hub's server version too;</li>
 <li>the command you ran, and what it printed.</li>
 </ul>
