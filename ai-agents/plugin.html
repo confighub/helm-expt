@@ -19,6 +19,12 @@
     <a href="guides.html">Guides</a>
     <a href="stories.html">Stories</a>
     <a href="reference.html">Docs</a>
+    <a href="../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
   </nav>
 </header>
 
@@ -106,14 +112,14 @@
       <p class="small">Lock personal keys (like <code>STRIPE_WEBHOOK_SECRET</code> or <code>PORT</code>) before an AI edits, and undo config-only changes without touching app code.</p>
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>bin/confighub mini lock PORT
 bin/confighub mini undo --dry-run</code></pre></div>
-      <p class="small">Also run <code>bin/confighub mini card</code> for a 10-line ASCII posture card or export redacted diffs with <code>--export-html</code> / <code>--export-md</code> / <code>--upload-diff</code>.</p>
+      <p class="small">Also run <code>bin/confighub mini card</code> for a 10-line ASCII posture card or export redacted diffs with <code>--export-html</code> / <code>--export-md</code> / <code>--upload-diff</code> <strong>(Provisional — preview hosted endpoint not yet live on confighub.com)</strong>.</p>
     </div>
     <div class="card">
       <h3>Safe sandbox boot &amp; agent keys</h3>
       <p class="small">Gate sandbox startup in test mode with <code>.confighub/connections.yaml</code> (including <code>1password://</code> and <code>vault://</code> resolvers) and mint scoped keys.</p>
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>bin/confighub mini exec --mode test --capture -- npm test
-bin/confighub mini agent-auth --agent claude-code</code></pre></div>
-      <p class="small"><a href="docs/examples/walkthroughs/tool-nono-daytona.html">Nono + Daytona walkthrough</a> · <a href="docs/ci-and-sandboxes.html">Sandboxes &amp; CI</a></p>
+bin/confighub mini agent-auth --server https://confighub.com --agent claude-code</code></pre></div>
+      <p class="small"><code>agent-auth --server https://confighub.com</code> <strong>(Provisional — preview hosted endpoint not yet live on confighub.com)</strong> · <a href="docs/examples/walkthroughs/tool-nono-daytona.html">Nono + Daytona walkthrough</a> · <a href="docs/ci-and-sandboxes.html">Sandboxes &amp; CI</a></p>
     </div>
     <div class="card">
       <h3>Emergency stop, PR review &amp; Git sharing</h3>

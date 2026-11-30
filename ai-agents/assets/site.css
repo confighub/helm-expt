@@ -71,6 +71,9 @@ section { scroll-margin-block-start: 1rem; }
 .topnav a[aria-current="page"] { color: var(--ink); font-weight: 650; border-bottom: 2px solid var(--link); }
 .topnav a.nav-cta { gap: .55rem; padding: .42rem .82rem; border-radius: .4rem; background: var(--primary); color: var(--on-primary); border-bottom: 0; }
 .topnav a.nav-cta:hover { color: var(--on-primary); text-decoration: underline; }
+.themesw { display: inline-flex; gap: .12rem; padding: .16rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--soft); }
+.themesw button { border: 0; background: transparent; color: var(--muted); font: 600 .74rem/1 var(--sans); padding: .3rem .48rem; border-radius: .3rem; }
+.themesw button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.16); }
 
 .cover {
   position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center;

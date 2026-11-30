@@ -20,6 +20,12 @@
     <a href="../stories.html">Stories</a>
     <a href="../trust.html">Proof &amp; limits</a>
     <a href="../reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
   </nav>
 </header>
 
@@ -36,7 +42,7 @@
 <ol class="tight">
 <li><p><strong>Connect:</strong> Run <code>/confighub:staging</code> in Claude Code (or <code>/confighub:staging --heroku APP</code> if there is no Git remote).</p>
 <ul class="tight">
-<li>First run downloads and starts the local hub (~65 MB, two processes on <code>127.0.0.1</code>; remove anytime with <code>cub mini uninstall --delete-data</code>).</li>
+<li>First run downloads and starts the local hub (~60 MB, two processes on <code>127.0.0.1</code>; remove anytime with <code>cub mini uninstall --delete-data</code>).</li>
 <li>Reads production (and pipeline staging, if present) config vars into the hub. Writes nothing to Heroku.</li>
 </ul></li>
 <li><strong>Propose:</strong> Open a fresh Claude Code session (scoped agent key) and ask for a change, e.g. <code>Raise WEB_CONCURRENCY to 8 in production. Checkout times out under load.</code> Staging updates at once; production waits.</li>
@@ -100,7 +106,7 @@ cub mini deliver APP --vercel PROJECT --compare</code></pre></div>
 <li><code>cub mini rollback APP --reason &quot;Why&quot;</code> — propose undoing the last approved change.</li>
 </ul>
 <details>
-<summary><strong>Limits &amp;amp; testing</strong></summary>
+<summary><strong>Limits &amp; testing</strong></summary>
 <h3 id="what-it-does-not-do-yet">What it does not do yet</h3>
 <ul class="tight">
 <li>An app outside a pipeline has no staging app, so staging stays in the hub.</li>

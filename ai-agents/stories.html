@@ -19,13 +19,19 @@
     <a href="guides.html">Guides</a>
     <a href="stories.html" aria-current="page">Stories</a>
     <a href="reference.html">Docs</a>
+    <a href="../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
   </nav>
 </header>
 
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">25 first-use stories + 24 field walkthroughs · Every run &amp; ID on GitHub</p>
+      <p class="kicker">25 first-use stories + 24 field walkthroughs · Audited transcripts &amp; IDs</p>
       <h1>User stories, from your first five minutes to team fleets</h1>
       <p class="lead">Start with the 25 audited first-use stories for a new or existing app, or filter the 24 full field walkthroughs below. Mini stories keep their own IDs and link cleanly to Workshop catalog listings where the two meet.</p>
     </div>
@@ -41,46 +47,46 @@
       <span class="badge ok">Plugin · mini 13.05 &amp; 13.06</span>
       <h3>See your first change and ask why</h3>
       <p class="small">Set <code>CACHE=on</code> for Saturday’s sale, see <code>off → on</code> on Turn 1, and ask a fresh chat “Why is the cache on?” without touching other edits.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/stories/runs/2026-11-21/homepage-cache/README.md">Published cache run</a> · <a href="./#first-prompt">Try prompt</a></p>
+      <p class="small"><a href="docs/evidence.html#before-changing-a-setting-back">Published cache run</a> · <a href="./#first-prompt">Try prompt</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Mini · mini 20.01 &amp; 20.03</span>
       <h3>Keep a preview and find it tomorrow</h3>
       <p class="small">Compare a new heading beside your running app while files stay untouched; a fresh chat finds the same preview process without the URL.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/stories/runs/2026-11-18/first-actions/preview.md">Isolated preview run</a> · <a href="first-look.html#preview">Try preview</a></p>
+      <p class="small"><a href="docs/evidence.html#the-preview-in-the-chat-that-said-yes">Isolated preview run</a> · <a href="first-look.html#preview">Try preview</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Friday replay · Verified run</span>
       <h3>Reopen Friday’s production settings</h3>
       <p class="small">Run today’s app with Friday’s saved live settings in a preview: Friday’s two-retry setting queued after 3 attempts while live kept delivering on attempt 4.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/stories/runs/2026-11-21/friday-preview-mini29/README.md">Friday replay transcript</a> · <a href="mini.html#saved-production">See details</a></p>
+      <p class="small"><a href="docs/evidence.html#opening-fridays-production-settings">Friday replay transcript</a> · <a href="mini.html#saved-production">See details</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Vercel · Verified run</span>
       <h3>Try a shorter sale cache on Vercel</h3>
       <p class="small"><code>preview 30s ✓ · staging 30s ✓ · prod 60s ⏳</code></p>
       <p class="small">Vercel Hobby preview returned <code>max-age=30</code> while production kept <code>max-age=60</code> and ConfigHub refused pending production delivery.</p>
-      <p class="small"><a href="guides.html#vercel">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">GitHub transcript</a></p>
+      <p class="small"><a href="guides.html#vercel">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">Recorded transcript →</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Daytona · Verified run</span>
       <h3>Throw away the sandbox, keep what worked</h3>
       <p class="small"><code>sandbox 240 ✓ → deleted ✗ → hub ⏳ (prod 120)</code></p>
       <p class="small">Processed 360 items at 120 vs 240 per batch in Daytona Cloud, deleted the sandbox, and kept the reason, staging value, and pending production change on a fresh hub.</p>
-      <p class="small"><a href="guides.html#daytona">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-daytona.html">GitHub transcript</a></p>
+      <p class="small"><a href="guides.html#daytona">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-daytona.html">Recorded transcript →</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Unikraft · Verified run</span>
       <h3>Rehearse an incident banner on the same image</h3>
       <p class="small"><code>staging "Delayed" ✓ · prod "Normal" ⏳ (same image)</code></p>
       <p class="small">Unikraft staging served the incident notice while production kept serving normal copy on the exact same image digest until approved.</p>
-      <p class="small"><a href="guides.html#unikraft">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">GitHub transcript</a></p>
+      <p class="small"><a href="guides.html#unikraft">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">Recorded transcript →</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Two apps · mini 25.01</span>
       <h3>Second app inherits fixes, keeps its overrides</h3>
       <p class="small">Shared support hours updated to Daily across both staging apps on Fly while shop stayed coral and cart stayed indigo.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/stories/runs/2026-11-15/rails-fly-hosted/README.md">Two Rails apps on Fly</a> · <a href="starters.html#why-starters">Starters</a></p>
+      <p class="small"><a href="docs/rails-on-fly.html#testing">Two Rails apps on Fly</a> · <a href="starters.html#why-starters">Starters</a></p>
     </div>
     <div class="card">
       <span class="badge wait">Workshop + Mini · mini 18.02</span>
@@ -116,7 +122,7 @@
 
 <section id="gallery">
   <h2>24 field walkthroughs, filtered by job</h2>
-  <p>Each card shows which rung it uses (<code>Plugin</code>, <code>Mini</code>, or <code>Shared Hub</code>) and links to the full transcript on GitHub.</p>
+  <p>Each card shows which rung it uses (<code>Plugin</code>, <code>Mini</code>, or <code>Shared Hub</code>) and links to the full walkthrough.</p>
   <div class="filter-bar" data-filter-group="stories" role="group" aria-label="Filter stories">
     <button type="button" class="chip" data-filter="all" aria-pressed="true">All 24 stories</button>
     <button type="button" class="chip" data-filter="first-hour" aria-pressed="false">First hour &amp; previews</button>
@@ -308,7 +314,7 @@
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="starters.html">Starters &amp; recipes</a> · <a href="starters.html#k8s-and-gpu">K8s &amp; GPU stacks</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="docs/examples/walkthroughs/README.html">All walkthroughs on GitHub</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p><a href="./">Overview</a> · <a href="starters.html">Starters &amp; recipes</a> · <a href="starters.html#k8s-and-gpu">K8s &amp; GPU stacks</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="docs/examples/walkthroughs/README.html">All walkthroughs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

@@ -20,6 +20,12 @@
     <a href="../../stories.html">Stories</a>
     <a href="../../trust.html">Proof &amp; limits</a>
     <a href="../../reference.html" aria-current="page">Docs</a>
+    <a href="../../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
   </nav>
 </header>
 
@@ -94,7 +100,7 @@
 <hr>
 <h2 id="under-the-hood--edge-cases">Under the hood &amp; edge cases</h2>
 <details>
-<summary><strong>What the agent runs during setup (<code>adopt --dry-run</code> &amp;amp; <code>pattern-web</code>)</strong></summary>
+<summary><strong>What the agent runs during setup (<code>adopt --dry-run</code> &amp; <code>pattern-web</code>)</strong></summary>
 <p>The agent starts the local hub if none is running (auto-start in other folders stays off unless you opt in: <a href="../agent-workflow.html#a-hub-that-starts-by-itself-only-if-you-say-yes">details</a>). It previews with <code>cub mini adopt --dry-run</code> before writing anything:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Nothing was changed. Without --dry-run, ConfigHub would keep app's settings, from common.tfvars, with staging.tfvars for staging and prod.tfvars for production:
   It would keep three copies of them: app-base, the shared settings that staging and production start from; app-staging; and app-live, for production.

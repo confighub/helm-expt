@@ -20,6 +20,12 @@
     <a href="../stories.html">Stories</a>
     <a href="../trust.html">Proof &amp; limits</a>
     <a href="../reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
   </nav>
 </header>
 
@@ -41,8 +47,8 @@
 <tr><td>OpenAI API</td><td><code>OPENAI_MODEL=gpt-4o-mini</code>, retry/timeout defaults (<code>openai.yaml</code>), plus <code>mini exec --mode test --conn openai=test:env://OPENAI_API_KEY</code></td><td><a href="examples/walkthroughs/tool-nono-daytona.html">nono + Daytona safe sandbox guide</a> · <a href="examples/walkthroughs/starter-addons-stripe-supabase-resend.html">Add-on starters walkthrough</a></td><td>Starter YAML and <code>mini exec --capture</code> guardrails tested</td></tr>
 <tr><td>Entire</td><td>The reason for a value, with the checkpoint of each session</td><td><a href="entire.html">If you use Entire</a></td><td>Works</td></tr>
 <tr><td>Vercel</td><td>Recorded reasons beside current project settings and local env files, plus <code>--compare --card</code> drift checks</td><td><code>confighub mini changes --why NAME --vercel production</code>, with a linked project and signed-in CLI; live delivery via <code>/confighub:staging</code></td><td>Works with real Vercel accounts (delivery, updates, rollbacks, and live link checks tested)</td></tr>
-<tr><td>Fly.io</td><td>Machine rollover of approved settings (<code>APP_SUPPORT_HOURS</code>) and read-only <code>--compare --card</code> diffs without rebuilding images</td><td><code>/confighub:staging</code> with <code>fly.toml</code> and <code>flyctl</code>, or <code>cub mini deliver --compare --card --from heroku:... --to fly:...</code></td><td>Adapter and Machine-count checks verified; live account deploy requires billing-active Fly account</td></tr>
-<tr><td>Heroku</td><td>Read-only config comparison against Fly, Vercel, or Unikraft with unprinted credential copy commands</td><td><code>cub mini deliver --compare --card --from heroku:APP --to fly:FLY_APP</code> (see <a href="heroku.html">Heroku guide</a>)</td><td>Verified against stand-in and live compare checks</td></tr>
+<tr><td>Fly.io</td><td>Machine rollover of approved settings (<code>APP_SUPPORT_HOURS</code>) and read-only <code>--compare --card</code> diffs without rebuilding images</td><td><code>/confighub:staging</code> with <code>fly.toml</code> and <code>flyctl</code>, <code>cub mini deliver --compare --heroku HEROKU_APP --fly FLY_APP</code> (zero-hub host compare), or <code>cub mini deliver APP --fly FLY_APP --compare --card</code> (hub-backed compare)</td><td>Adapter and Machine-count checks verified; live account deploy requires billing-active Fly account</td></tr>
+<tr><td>Heroku</td><td>Read-only config comparison against Fly, Vercel, or Unikraft with unprinted credential copy commands</td><td><code>cub mini deliver --compare --heroku HEROKU_APP --fly FLY_APP</code> (or <code>--vercel PROJECT</code> / <code>--unikraft SERVICE</code>), or <code>cub mini deliver APP --fly FLY_APP --compare --card</code> (see <a href="heroku.html">Heroku guide</a>)</td><td>Verified against stand-in and live compare checks</td></tr>
 <tr><td>Unikraft Cloud</td><td>Same immutable digest-pinned image rolled across instances on approval (<code>INCIDENT_BANNER</code>)</td><td><code>/confighub:staging</code> with signed-in <code>unikraft</code> CLI (see <a href="examples/walkthroughs/starter-unikraft.html">Unikraft walkthrough</a>)</td><td>Verified instance lifecycle and rollover flows</td></tr>
 <tr><td>Daytona</td><td>Disposable cloud sandboxes that pull staging defaults at boot and save captured diffs (including <code>SIGTERM</code>) into <code>waiting</code></td><td><code>confighub env exec --app shop --mode test --capture -- daytona exec -- CMD</code> (see <a href="examples/walkthroughs/tool-nono-daytona.html">nono + Daytona guide</a>)</td><td>Verified end-to-end against live EU Daytona sandboxes</td></tr>
 <tr><td>OpenTelemetry</td><td>Each change sent separately to your collector</td><td><code>CUB_MINI_OTEL=1</code>: <a href="how-it-works.html#settings">settings</a></td><td>Works with OpenTelemetry Collector Contrib 0.111.0, including redaction and a retry after the collector is down. Authentication, TLS and retention not tried</td></tr>

@@ -19,6 +19,12 @@
     <a href="guides.html">Guides</a>
     <a href="stories.html">Stories</a>
     <a href="reference.html" aria-current="page">Docs</a>
+    <a href="../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
   </nav>
 </header>
 
@@ -75,8 +81,8 @@
     <h3>Fleet &amp; governance (<code>cub</code>) commands for Kubernetes &amp; teams</h3>
     <ul class="tight">
       <li><code>cub resource list --where ...</code> — query live resources, drift, and configuration fields across Spaces and Kubernetes clusters.</li>
-      <li><code>cub unit blame</code> — trace which shared base, per-environment override, revision, and reason supplied each field in a Unit.</li>
-      <li><code>cub unit set-guard</code> — attach field-level guards on a Unit so protected or high-risk settings require policy or approval checks before promotion.</li>
+      <li><code>cub unit blame UNIT --space SPACE</code> — trace which shared base, per-environment override, revision, and reason supplied each field in a Unit.</li>
+      <li><code>cub unit set-guard UNIT --space SPACE --guard "RESOURCE_TYPE:RESOURCE_NAME:PATH=KEY=VALUE"</code> — attach path-level guards on a Unit (for example <code>--guard ":api:spec.template.spec.containers.*.image=Compliance=Locked"</code>) so protected fields require clearance before edits or merges overwrite them.</li>
     </ul>
   </div>
 </section>
@@ -88,14 +94,18 @@
       <thead><tr><th>Word</th><th>What it means</th></tr></thead>
       <tbody>
         <tr><td><strong>Hub</strong></td><td>The ConfigHub server that holds revisions, reasons, and approvals: either a free local hub on <code>127.0.0.1</code> or a shared team hub.</td></tr>
+        <tr><td><strong>Component</strong></td><td>One app or service (such as <code>shop</code>), grouping its shared base, environment variants (<code>staging</code>, <code>live</code>), and linked settings.</td></tr>
+        <tr><td><strong>Space</strong></td><td>A folder in a hub (such as <code>shop-base</code>, <code>shop-staging</code>, or <code>shop-live</code>) that holds configuration Units and their revision history.</td></tr>
+        <tr><td><strong>Unit</strong></td><td>One configuration file or resource inside a Space (for example <code>app</code> or <code>web-service</code>), tracked by numbered revisions as changes are made.</td></tr>
         <tr><td><strong>Base</strong></td><td>The shared settings an app starts from. Make a shared change once in the base so staging and live inherit it cleanly.</td></tr>
         <tr><td><strong>Copy (Variant)</strong></td><td>One environment's settings (<code>preview</code>, <code>staging</code>, or <code>live</code>) derived from the base while keeping its own overrides.</td></tr>
         <tr><td><strong>Starter</strong></td><td>A versioned YAML file of team defaults, rules, and written reasons that multiple apps stay linked to.</td></tr>
+        <tr><td><strong>ChangeSet</strong></td><td>A named batch of Unit revisions grouped together for bulk upload, diff comparison, or rollback (distinct from a human-approved Change order).</td></tr>
         <tr><td><strong>Change order</strong></td><td>A proposed change to production created by an agent's scoped key that waits for a named human owner's approval.</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small" style="margin-top:.8rem"><a href="docs/README.html#words">Full glossary on GitHub</a></p>
+  <p class="small" style="margin-top:.8rem"><a href="docs/README.html#words">Full glossary</a></p>
 </section>
 
 <section id="agents">

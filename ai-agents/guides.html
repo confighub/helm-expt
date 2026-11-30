@@ -19,6 +19,12 @@
     <a href="guides.html" aria-current="page">Guides</a>
     <a href="stories.html">Stories</a>
     <a href="reference.html">Docs</a>
+    <a href="../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
   </nav>
 </header>
 
@@ -45,13 +51,13 @@
 │                 ├── <span class="dim">live host target: Vercel production (fra1)</span>   │
 │                 └── <span class="dim">your gate: cub mini approve APP</span>              │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Prerequisites:</strong> <code>vercel link</code> in your app folder, then <code>/confighub:staging</code> in Claude Code. (<a href="starters.html#starter-stripe">Stripe payment defaults</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">Full walkthrough on GitHub →</a>)</p>
+  <p class="small"><strong>Prerequisites:</strong> <code>vercel link</code> in your app folder, then <code>/confighub:staging</code> in Claude Code. (<a href="starters.html#starter-stripe">Stripe payment defaults</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">Full walkthrough →</a>)</p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>vercel link &amp;&amp; cub mini adopt . --name shop
 cub mini set shop CACHE=30 STRIPE_MODE=test --variant staging --change-desc "Sale preview + test keys"
 cub mini set shop CACHE=30 --variant base --fleet --change-desc "Promote to staging and queue production approval"
 cub mini waiting --card &amp;&amp; cub mini approve shop-base/upload-...
-cub mini deliver shop --variant live &amp;&amp; cub mini deliver shop --variant live --compare --card</code></pre>
+cub mini deliver shop &amp;&amp; cub mini deliver shop --compare --card</code></pre>
   </details>
 </section>
 
@@ -65,12 +71,12 @@ cub mini deliver shop --variant live &amp;&amp; cub mini deliver shop --variant 
 │                 ├── <span class="dim">live host target: Fly app (same image)</span>     │
 │                 └── <span class="dim">your gate: cub mini approve APP</span>            │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>No Fly app yet?</strong> Ask Claude to deploy a 1-endpoint Rails app with <code>APP_SUPPORT_HOURS = "Weekdays"</code> under <code>[env]</code> in <code>fly.toml</code>, then run <code>/confighub:staging</code>. <a href="docs/rails-on-fly.html">Full Fly guide on GitHub →</a></p>
+  <p class="small"><strong>No Fly app yet?</strong> Ask Claude to deploy a 1-endpoint Rails app with <code>APP_SUPPORT_HOURS = "Weekdays"</code> under <code>[env]</code> in <code>fly.toml</code>, then run <code>/confighub:staging</code>. <a href="docs/rails-on-fly.html">Full guide →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>cub mini adopt . --name support-api
 cub mini set support-api APP_SUPPORT_HOURS=Daily --variant staging --change-desc "Weekend support hours"
 cub mini set support-api APP_SUPPORT_HOURS=Daily --variant base --fleet --change-desc "Promote to staging + wait on prod"
-cub mini approve support-api-base/upload-... &amp;&amp; cub mini deliver support-api --variant live --compare --card</code></pre>
+cub mini approve support-api-base/upload-... &amp;&amp; cub mini deliver support-api --compare --card</code></pre>
   </details>
 </section>
 
@@ -83,11 +89,12 @@ cub mini approve support-api-base/upload-... &amp;&amp; cub mini deliver support
 │ ├── WEB_CONCURRENCY     Heroku: "4"     · Fly: "4"      <span class="ok">✓ match</span>│
 │ └── secrets (3)         <span class="ok">✓ safe copy line generated (unprinted)</span> │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><a href="docs/heroku.html">Full Heroku move guide on GitHub →</a></p>
+  <p class="small"><a href="docs/heroku.html">Full Heroku move guide →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
-    <pre class="term"><code>cub mini deliver --compare --card --from heroku:HEROKU_APP --to fly:FLY_APP
-cub mini deliver --compare --card --from heroku:HEROKU_APP --to vercel:VERCEL_PROJECT
-cub mini deliver --compare --card --from heroku:HEROKU_APP --to unikraft:UK_SERVICE
+    <pre class="term"><code>cub mini deliver --compare --heroku HEROKU_APP --fly FLY_APP
+cub mini deliver --compare --heroku HEROKU_APP --vercel VERCEL_PROJECT
+# Hub-backed Unikraft move compare:
+cub mini deliver HEROKU_APP --unikraft UK_SERVICE --compare --card
 # Link multiple migrated apps to one shared base pattern:
 cub mini adopt . --name migrated-api --pattern base-api &amp;&amp; cub mini waiting --card</code></pre>
   </details>
@@ -104,7 +111,7 @@ cub mini adopt . --name migrated-api --pattern base-api &amp;&amp; cub mini wait
 │ └── saved       <span class="wait">⏳ waiting for you</span>  staging=240 · prod=120        │
 │                 └── <span class="dim">review anytime: cub mini waiting --card</span>       │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Under the hood:</strong> Attached folders pull non-secret settings from <code>&lt;app&gt;-staging</code> at boot (<code>--pull</code>/<code>--no-pull</code>), resolve <code>.confighub/connections.yaml</code> in test mode, and capture diffs even on <code>SIGTERM</code> preemption—both via <code>confighub env exec</code> (alias of <code>confighub mini exec</code>) and persistent shells (<code>eval "$(confighub env shell --capture-on-exit)"</code>). Verified live on a real EU Daytona sandbox syncing directly into <code>cub mini waiting --card</code>. <a href="docs/examples/walkthroughs/tool-nono-daytona.html">Safe <code>nono</code> + Daytona guide →</a> · <a href="docs/ci-and-sandboxes.html#partner-runtime-templates">Daytona / Unikraft / Google AX templates →</a> · <a href="docs/examples/walkthroughs/starter-daytona.html">Full Daytona walkthrough on GitHub →</a></p>
+  <p class="small"><strong>Under the hood:</strong> Attached folders pull non-secret settings from <code>&lt;app&gt;-staging</code> at boot (<code>--pull</code>/<code>--no-pull</code>), resolve <code>.confighub/connections.yaml</code> in test mode, and capture diffs even on <code>SIGTERM</code> preemption—both via <code>confighub env exec</code> (alias of <code>confighub mini exec</code>) and persistent shells (<code>eval "$(confighub env shell --capture-on-exit)"</code>). Verified live on a real EU Daytona sandbox syncing directly into <code>cub mini waiting --card</code>. <a href="docs/examples/walkthroughs/tool-nono-daytona.html">Safe <code>nono</code> + Daytona guide →</a> · <a href="docs/ci-and-sandboxes.html#partner-runtime-templates">Daytona / Unikraft / Google AX templates →</a> · <a href="docs/examples/walkthroughs/starter-daytona.html">Full Daytona walkthrough →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>confighub mini lock STRIPE_MODE --reason "Keep test mode"
 nono run -- confighub env exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm run load-test
@@ -125,12 +132,12 @@ confighub mini undo --dry-run   # revert only config if needed</code></pre>
 │                 ├── <span class="dim">live host target: Unikraft production</span>      │
 │                 └── <span class="dim">your gate: cub mini approve APP</span>            │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><a href="docs/examples/walkthroughs/starter-unikraft.html">Full Unikraft walkthrough on GitHub →</a></p>
+  <p class="small"><a href="docs/examples/walkthroughs/starter-unikraft.html">Full Unikraft walkthrough →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>cub mini adopt . --name shop-uk --live
 cub mini set shop-uk INCIDENT_BANNER=Delayed --variant staging --change-desc "Incident notice"
 cub mini set shop-uk INCIDENT_BANNER=Delayed --variant base --fleet --change-desc "Promote notice"
-cub mini approve shop-uk-base/upload-... &amp;&amp; cub mini deliver shop-uk --variant live --compare --card</code></pre>
+cub mini approve shop-uk-base/upload-... &amp;&amp; cub mini deliver shop-uk --compare --card</code></pre>
   </details>
 </section>
 
@@ -165,8 +172,8 @@ cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre>
     <div data-cliui-pane="cli" style="width:100%">
       <p class="small">Query live resources, inspect field lineage, guard sensitive settings, and approve or publish ChangeOrders from Terminal:</p>
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub resource list --where "Labels.cluster = 'prod-eu'"
-cub unit blame APP-live
-cub unit set-guard APP-live --field ORDER_LIMIT --require-approval
+cub unit blame app --space APP-live
+cub unit set-guard app --space APP-live --guard ":app:spec.template.spec.containers.*.image=Compliance=Locked"
 cub variant approve APP-base --change-order APP-base/ORDER --note "Approved under OIDC/SSO"
 cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre></div>
     </div>
@@ -183,7 +190,7 @@ cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre><
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="first-look.html">Try first</a> · <a href="starters.html">Starters</a> · <a href="stories.html">Stories</a> · <a href="hub.html">Shared Hub</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p><a href="./">Overview</a> · <a href="first-look.html">Try first</a> · <a href="plugin.html">Plugin</a> · <a href="mini.html">Local hub</a> · <a href="hub.html">Shared Hub</a> · <a href="starters.html">Starters</a> · <a href="stories.html">Stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>
