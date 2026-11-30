@@ -20,6 +20,12 @@
     <a href="../stories.html">Stories</a>
     <a href="../trust.html">Proof &amp; limits</a>
     <a href="../reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
   </nav>
 </header>
 
@@ -70,8 +76,8 @@
 <p>When working across shared hubs, teams, and Kubernetes fleets, plain <code>cub</code> adds fleet query, lineage, and field-guard commands alongside the <code>cub mini</code> helpers above:</p>
 <ul class="tight">
 <li><code>cub resource list --where ...</code> — query live resources, drift, and configuration fields across Spaces and clusters.</li>
-<li><code>cub unit blame</code> — trace which base, environment override, revision, and reason supplied each field in a Unit.</li>
-<li><code>cub unit set-guard</code> — attach field-level guards on a Unit so protected or high-risk keys require policy or approval checks before promotion.</li>
+<li><code>cub unit blame UNIT --space SPACE</code> — trace which base, environment override, revision, and reason supplied each field in a Unit.</li>
+<li><code>cub unit set-guard UNIT --space SPACE --guard &quot;RESOURCE_TYPE:RESOURCE_NAME:PATH=KEY=VALUE&quot;</code> — attach path-level guards on a Unit (for example <code>--guard &quot;:api:spec.template.spec.containers.*.image=Compliance=Locked&quot;</code>) so protected fields require clearance before edits or merges overwrite them.</li>
 </ul>
 <p>The words on this page, such as <em>hub</em>, <em>base</em> and <em>change order</em>, are explained in <a href="README.html#words">the glossary</a>.</p>
 </section>

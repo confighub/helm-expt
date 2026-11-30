@@ -430,7 +430,8 @@ function parseDetailsBlock(lines, startIdx, ctx) {
   let summaryHtml = "Details";
   const summaryMatch = /^\s*<summary\b[^>]*>([\s\S]*?)<\/summary>/i.exec(inner);
   if (summaryMatch) {
-    summaryHtml = renderInline(summaryMatch[1].trim(), ctx);
+    // Decode pre-encoded &amp; in raw HTML <summary> before renderInline() re-escapes entities.
+    summaryHtml = renderInline(summaryMatch[1].trim().replace(/&amp;/g, "&"), ctx);
     inner = inner.slice(summaryMatch[0].length);
   }
 
@@ -693,6 +694,12 @@ function renderDocPage({ repoRel, outRel, markdown, renderedSet }) {
     <a href="${prefix}stories.html">Stories</a>
     <a href="${prefix}trust.html">Proof &amp; limits</a>
     <a href="${prefix}reference.html" aria-current="page">Docs</a>
+    <a href="${prefix}../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
   </nav>
 </header>
 

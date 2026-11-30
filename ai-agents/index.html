@@ -346,7 +346,7 @@ package.json                              ├─▶ <strong>staging</strong>    
 </section>
 
 <section>
-  <h2>What you’ll see right inside Claude</h2>
+  <h2>What you’ll see right inside your coding agent</h2>
   <p>No dashboard to learn—ConfigHub prints clear status cards right inside your chat so you can always see what it remembered, isolated, or held for your approval.</p>
   <div class="demo-card" id="preview">
       <div class="demo-tabs" role="tablist" aria-label="Real outputs at each stage">
@@ -466,14 +466,14 @@ package.json                              ├─▶ <strong>staging</strong>    
       <table>
         <thead><tr><th>Stack</th><th>Delivery</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td><a href="starters.html#starter-web">Web (<code>.env</code> / JSON)</a></td><td>Local &amp; VM</td><td>Any web service reading config files, with staging and production copies (<a href="docs/examples/walkthroughs/starter-web.html">GitHub guide</a>).</td></tr>
-          <tr><td><a href="guides.html#vercel">Next.js on Vercel</a></td><td>Live delivery</td><td>Approving pushes production settings to Vercel; includes a local test mode (<a href="guides.html#vercel">Quick guide</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-web">Web (<code>.env</code> / JSON)</a></td><td>Local &amp; VM</td><td>Any web service reading config files, with staging and production copies (<a href="docs/examples/walkthroughs/starter-web.html">Walkthrough →</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-vercel">Next.js on Vercel</a></td><td>Live delivery</td><td>Approving pushes production settings to Vercel; includes a local test mode (<a href="guides.html#vercel">Quick guide</a>).</td></tr>
           <tr><td><a href="guides.html#heroku">Heroku</a></td><td>Live delivery</td><td>Compare Heroku config vars against Fly or Vercel before moving anything (<a href="guides.html#heroku">Quick guide</a>).</td></tr>
           <tr><td><a href="guides.html#fly">Rails on Fly</a></td><td>Live delivery</td><td>Share one setup across Fly apps and roll approved settings across Machines (<a href="guides.html#fly">Quick guide</a>).</td></tr>
           <tr><td><a href="docs/examples/walkthroughs/tool-inventory.html">GitOps inventory</a></td><td>Read-only</td><td>Maps every chart, overlay, and Argo CD Application/ApplicationSet with no cluster or account.</td></tr>
           <tr><td><a href="starters.html#starter-argocd">Argo CD</a> / <a href="starters.html#starter-flux">Flux</a></td><td>Kustomize GitOps</td><td>Kustomize overlays reconciled by Argo CD or Flux from approved revisions (<a href="docs/examples/walkthroughs/starter-kustomize-argocd.html">Argo CD</a> · <a href="docs/examples/walkthroughs/starter-kustomize-flux.html">Flux</a>).</td></tr>
-          <tr><td><a href="starters.html#starter-ssm">AWS Parameter Store</a></td><td>AWS SSM</td><td>Deliver approved settings to SSM Parameter Store with no-account stand-in (<a href="docs/examples/walkthroughs/starter-parameter-store.html">GitHub guide</a>).</td></tr>
-          <tr><td><a href="starters.html#starter-temporal">Temporal worker</a></td><td>Worker rollout</td><td>Gate worker limits and timeouts before rolling out to production (<a href="docs/examples/walkthroughs/starter-temporal-worker.html">GitHub guide</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-ssm">AWS Parameter Store</a></td><td>AWS SSM</td><td>Deliver approved settings to SSM Parameter Store with no-account stand-in (<a href="docs/examples/walkthroughs/starter-parameter-store.html">Walkthrough →</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-temporal">Temporal worker</a></td><td>Worker rollout</td><td>Gate worker limits and timeouts before rolling out to production (<a href="docs/examples/walkthroughs/starter-temporal-worker.html">Walkthrough →</a>).</td></tr>
           <tr><td><a href="guides.html#daytona">Daytona</a></td><td>Cloud sandbox</td><td>Run your app in a disposable Daytona sandbox with staging settings; deleting the sandbox loses nothing (<a href="guides.html#daytona">Quick guide</a>).</td></tr>
           <tr><td><a href="guides.html#unikraft">Unikraft</a></td><td>Live delivery</td><td>Rolls your Unikraft Cloud service over to new instances of the same image with approved settings (<a href="guides.html#unikraft">Quick guide</a>).</td></tr>
           <tr><td><a href="starters.html#starter-openai">OpenAI</a>, <a href="starters.html#starter-nono"><code>nono</code></a> &amp; <a href="starters.html#starter-google-ax">Google AX</a></td><td>Add-ons &amp; guardrails</td><td>Keep model/budget/step defaults explicit in staging, pull staging config at boot, and capture diffs on exit or <code>SIGTERM</code> (<a href="docs/examples/walkthroughs/tool-nono-daytona.html">Safe sandbox guide</a>).</td></tr>
@@ -640,7 +640,7 @@ defaults:
 </div>
 
 <footer><div class="wrap">
-  <p>For macOS and Linux. <a href="../">Home</a> · <a href="first-look.html">Try first</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters &amp; recipes</a> · <a href="stories.html">Field stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="reference.html">Reference</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p>For macOS and Linux. <a href="../">Home</a> · <a href="first-look.html">Try first</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters &amp; recipes</a> · <a href="guides.html">Guides</a> · <a href="stories.html">Field stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="reference.html">Reference</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </div></footer>
 
 <script>

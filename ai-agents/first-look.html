@@ -129,6 +129,9 @@ header { padding-top: 0; }
 .topnav a { display: inline-flex; align-items: center; text-decoration: none; color: var(--muted); font-size: .86rem; font-weight: 550; padding: .22rem .1rem; }
 .topnav a:hover { color: var(--link); text-decoration: underline; }
 .topnav a[aria-current="page"] { color: var(--ink); font-weight: 650; border-bottom: 2px solid var(--link); }
+.themesw { display: inline-flex; gap: .12rem; padding: .16rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--soft); }
+.themesw button { border: 0; background: transparent; color: var(--muted); font: 600 .74rem/1 var(--sans); padding: .3rem .48rem; border-radius: .3rem; }
+.themesw button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.16); }
 header .cover h1 { max-width: 16ch; }
 .arch-grid, .ops-grid, .story-body, .next-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.45rem); }
 .next-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.25rem; }
@@ -196,6 +199,11 @@ footer > a:first-child { font-weight: 650; }
         <a href="stories.html">Stories</a>
         <a href="reference.html">Docs</a>
         <a href="../site/">K8s Workshop</a>
+        <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+          <button type="button" data-th="light" aria-pressed="false">Light</button>
+          <button type="button" data-th="system" aria-pressed="true">Auto</button>
+          <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+        </span>
       </nav>
     </div>
     <div class="cover">
@@ -269,7 +277,7 @@ footer > a:first-child { font-weight: 650; }
       </ol>
 
       <aside class="result">
-        <p class="result-title">What Claude prints</p>
+        <p class="result-title">What the agent prints</p>
         <div class="out"><span class="ok">╭─ ConfigHub · Why cache changed ───────────╮</span>
 │ └── app-config.json                       │
 │     ├── cache: false <span class="ok">→ true</span>               │
@@ -357,7 +365,7 @@ footer > a:first-child { font-weight: 650; }
       </ol>
 
       <aside class="result">
-        <p class="result-title">What Claude prints</p>
+        <p class="result-title">What the agent prints</p>
         <div class="out"><span class="ok">╭─ ConfigHub · greeter ─────────────────────╮</span>
 │ ├── preview    <span class="ok">● Welcome to neighborhood!</span> │
 │ ├── staging    <span class="dim">✓ Hello, world!</span>            │
@@ -532,6 +540,33 @@ footer > a:first-child { font-weight: 650; }
 <script>
   (function () {
     var root = document.documentElement;
+    function readTheme() {
+      try {
+        var v = localStorage.getItem("confighub-theme");
+        return v === "light" || v === "dark" ? v : "system";
+      } catch (e) { return "system"; }
+    }
+    function applyTheme(mode) {
+      if (mode === "system") root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", mode);
+      document.querySelectorAll("[data-theme-switch] button[data-th]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-th") === mode));
+      });
+    }
+    document.querySelectorAll("[data-theme-switch]").forEach(function (sw) {
+      sw.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-th]");
+        if (!btn) return;
+        var mode = btn.getAttribute("data-th");
+        try {
+          if (mode === "system") localStorage.removeItem("confighub-theme");
+          else localStorage.setItem("confighub-theme", mode);
+        } catch (err) {}
+        applyTheme(mode);
+      });
+    });
+    applyTheme(readTheme());
+
     var buttons = document.querySelectorAll("[data-set-client]");
     function setClient(client) {
       if (client !== "claude" && client !== "codex") return;

@@ -20,6 +20,12 @@
     <a href="../../../../../../stories.html">Stories</a>
     <a href="../../../../../../trust.html">Proof &amp; limits</a>
     <a href="../../../../../../reference.html" aria-current="page">Docs</a>
+    <a href="../../../../../../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
   </nav>
 </header>
 
@@ -51,6 +57,8 @@ kubectl -n flux-system delete kustomization APP-live
 kubectl -n flux-system delete ocirepository APP-live</code></pre></div>
 <p>Delete the suspended Git Kustomization while it is still suspended, so that it does not apply the app again; a suspended Kustomization removes nothing when deleted. Before a cutover, the Git Kustomization is the one that deploys: if its <code>spec.prune</code> is false, turn it on the same way before deleting it. Check with <code>kubectl get</code> that the app's workloads are gone. Then delete the app from the hub as a whole: <code>cub component delete --recursive --detach APP</code>, which removes the Component and its Spaces, then <code>cub space delete --recursive APP-file-proposals</code> when that Space exists. Deleting only the Spaces leaves the Component, so the app still shows in <code>cub component get APP</code>. Leave the cluster, the person's repository and the shared hub as they are unless asked. Say what remains: the app's approval rules in the <code>workflows</code> Space, and the folder's <code>.confighub-app</code>.</p>
 <p>Check before you hand it over, with your own commands: <code>cub mini adopt APP-FOLDER --kube-context CONTEXT --source NAME --dry-run</code> shows the starter's plan and needs no hub. After the adopt line, read with the key it made for you, using the <code>CUB_CONFIG</code> and <code>CUB_CONTEXT</code> it printed: <code>cub space list</code>, <code>cub mini waiting</code>, <code>cub mini status</code>, <code>cub unit data</code>, <code>cub mini deploy-from-hub ... --dry-run</code> and <code>kubectl get</code> answer you as they answer the person. Do not hand the person a command that only reads; the approval is the only command that has to be theirs.</p>
+<h3 id="shared--team-fleet-inspection">Shared / team fleet inspection</h3>
+<p>When working against a shared team hub or multi-cluster Kubernetes fleet, use plain <code>cub</code> for cross-Space queries, field lineage, and path guards (without bypassing local-hub approval rules): <code>cub resource list --space &quot;*&quot; --where &quot;Data.spec.template.spec.containers.*.image LIKE '%...%'&quot;</code> to query live resources and drift across Spaces, <code>cub unit blame UNIT --space SPACE</code> to trace which base or override set a field and why, and <code>cub unit set-guard UNIT --space SPACE --guard &quot;RESOURCE_TYPE:RESOURCE_NAME:PATH=KEY=VALUE&quot;</code> (for example <code>--guard &quot;:api:spec.template.spec.containers.*.image=Compliance=Locked&quot;</code>) to attach path-level guards on protected fields.</p>
 <h2 id="1-find-a-hub-or-start-one">1. Find a hub, or start one</h2>
 <p>For a Claude plugin, derive the absolute program path from this reference's installed location: <code>skills/app-with-confighub/references/</code> is inside the plugin, whose program is <code>bin/confighub</code>. Use that absolute path if the plugin-root shell variables below are not set; do not guess a repository-relative path. Codex setup renders the command below with the installed program's absolute path.</p>
 <p>Inspect the current cub context and <code>.confighub-app</code> before choosing a target. A reachable hub is not necessarily the hub for this app. Use an explicitly chosen context; do not redirect writes to another hub when a command fails. If no suitable hub answers, explain the local download (about 60 MB) and two local processes. Start it only if the person already asked for ConfigHub, or accepted this setup. Then run:</p>
