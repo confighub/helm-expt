@@ -98,23 +98,27 @@
 
 <section id="guardrails">
   <h2>Guardrails that work before you add a hub</h2>
-  <p>You can adopt three practical safeguards before you ever start a hub.</p>
+  <p>You can adopt practical local safeguards before you ever start a hub.</p>
   <div class="grid3">
     <div class="card">
-      <h3>Emergency stop</h3>
-      <p class="small">Pause every Claude Code session at its next tool call with one file on disk.</p>
+      <h3>Personal field locks &amp; config-only undo</h3>
+      <p class="small">Lock personal keys (like <code>STRIPE_WEBHOOK_SECRET</code> or <code>PORT</code>) before an AI edits, and undo config-only changes without touching app code.</p>
+      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>bin/confighub mini lock PORT
+bin/confighub mini undo --dry-run</code></pre></div>
+      <p class="small">Also run <code>bin/confighub mini card</code> for a 10-line ASCII posture card or export redacted diffs with <code>--export-html</code> / <code>--export-md</code> / <code>--upload-diff</code>.</p>
+    </div>
+    <div class="card">
+      <h3>Safe sandbox boot &amp; agent keys</h3>
+      <p class="small">Gate sandbox startup in test mode with <code>.confighub/connections.yaml</code> (including <code>1password://</code> and <code>vault://</code> resolvers) and mint scoped keys.</p>
+      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>bin/confighub mini exec --mode test --capture -- npm test
+bin/confighub mini agent-auth --agent claude-code</code></pre></div>
+      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Nono + Daytona walkthrough</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/ci-and-sandboxes.md">Sandboxes &amp; CI</a></p>
+    </div>
+    <div class="card">
+      <h3>Emergency stop, PR review &amp; Git sharing</h3>
+      <p class="small">Pause every Claude Code run at its next tool call with <code>touch ~/.confighub/halt</code>, post AI config diffs on PRs via GitHub Actions, and share via <code>.claude/settings.json</code>.</p>
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>touch ~/.confighub/halt</code></pre></div>
-      <p class="small">Remove the file to resume. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-19-recovery.md">Incident recovery walkthrough</a>.</p>
-    </div>
-    <div class="card">
-      <h3>Pull-request review comments</h3>
-      <p class="small">Set <code>CUB_MINI_RECORD_IN_REPO=1</code> and add the GitHub Action so every PR lists changed settings and why they changed.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/review/README.md">PR review Action</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/entire.md">Entire session checkpoints</a></p>
-    </div>
-    <div class="card">
-      <h3>Share plugin setup via Git</h3>
-      <p class="small">Commit <code>extraKnownMarketplaces</code> and <code>enabledPlugins</code> in <code>.claude/settings.json</code> so teammates get the plugin automatically.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-the-plugin.md">Five-minute guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/inventory.md">Repo inventory</a></p>
+      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-19-recovery.md">Incident recovery</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/review/README.md">PR review Action</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-the-plugin.md">Five-minute guide</a></p>
     </div>
   </div>
 
