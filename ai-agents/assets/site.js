@@ -47,6 +47,25 @@
     if (saved === "codex" || saved === "claude") setClient(saved);
   } catch (e) {}
 
+  function wireTabPair(tabAttr, paneAttr) {
+    var tabs = document.querySelectorAll("[" + tabAttr + "]");
+    var panes = document.querySelectorAll("[" + paneAttr + "]");
+    if (!tabs.length || !panes.length) return;
+    tabs.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute(tabAttr);
+        tabs.forEach(function (t) {
+          t.setAttribute("aria-selected", t === b ? "true" : "false");
+        });
+        panes.forEach(function (p) {
+          p.hidden = p.getAttribute(paneAttr) !== id;
+        });
+      });
+    });
+  }
+  wireTabPair("data-beat-tab", "data-beat-pane");
+  wireTabPair("data-proof-tab", "data-proof-pane");
+
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var code = btn.parentElement.querySelector("code");
