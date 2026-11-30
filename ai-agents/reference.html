@@ -55,10 +55,14 @@
         <li><code>cub mini adopt FOLDER</code> — connect an app's settings without modifying files.</li>
         <li><code>cub mini upload FOLDER --variant V</code> — push changes (staging updates, live proposes).</li>
         <li><code>cub mini set</code> — set one value in one copy with a written reason.</li>
-        <li><code>cub mini waiting</code> — inspect pending production orders and exact diffs.</li>
+        <li><code>cub mini waiting [--card]</code> — inspect pending production orders, captured sandbox handoffs, and exact diffs.</li>
         <li><code>cub mini approve ID --note "Why"</code> / <code>cub mini refuse ID --reason "Why"</code> — owner decision.</li>
+        <li><code>cub mini deliver --compare --card</code> — inspect 1:1 live host state vs. approved hub revision (host secrets hidden).</li>
         <li><code>cub mini rollback APP-live --change-order ID --reason "Why"</code> — propose restoring the earlier values.</li>
         <li><code>cub mini secret set</code> — store a secret readable by runtime, hidden from agent keys.</li>
+        <li><code>cub mini lock KEY --reason "Why"</code> / <code>undo</code> / <code>card</code> — personal field locks, config-only undo, and folder status card.</li>
+        <li><code>cub mini exec --mode test --connections .confighub/connections.yaml --capture -- CMD</code> — guarded sandbox boot + surviving diff handoffs.</li>
+        <li><code>cub mini changes --export-html diff.html</code> / <code>cub mini agent-auth --server URL</code> — shareable redacted diffs and zero-install Ed25519 agent bootstrap.</li>
       </ul>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/cub-mini-and-cub.md">How each <code>cub mini</code> verb maps to plain <code>cub</code></a></p>
     </div>

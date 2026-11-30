@@ -27,7 +27,7 @@
     <div>
       <p class="kicker">Six real-host guides · Stay inside Claude Code</p>
       <h1>Six real-host guides, one screen each</h1>
-      <p class="lead">Every guide below follows the same pattern: <strong>one prompt to paste in Claude Code</strong>, the <strong>status card you'll see in chat</strong>, and <strong>your single approval command</strong>. Full CLI transcripts remain one click away on GitHub.</p>
+      <p class="lead">Every guide below follows the same pattern: <strong>one prompt to paste in Claude Code</strong>, the <strong>status card you'll see in chat</strong>, <strong>your single approval command</strong>, and <strong>complete on-site step-by-step commands</strong> so you never need to bounce to raw GitHub files.</p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -46,6 +46,13 @@
 │                 └── <span class="dim">your gate: cub mini approve APP</span>              │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><strong>Prerequisites:</strong> <code>vercel link</code> in your app folder, then <code>/confighub:staging</code> in Claude Code. (<a href="starters.html#starter-stripe">Stripe payment defaults</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-vercel.md">Full walkthrough on GitHub →</a>)</p>
+  <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
+    <pre class="term"><code>vercel link &amp;&amp; cub mini adopt . --name shop
+cub mini set shop CACHE=30 STRIPE_MODE=test --variant staging --change-desc "Sale preview + test keys"
+cub mini set shop CACHE=30 --variant base --fleet --change-desc "Promote sale cache to production"
+cub mini waiting --card &amp;&amp; cub mini approve shop-base/upload-...
+cub mini deliver shop --variant live &amp;&amp; cub mini deliver shop --variant live --compare --card</code></pre>
+  </details>
 </section>
 
 <section id="fly">
@@ -59,6 +66,12 @@
 │                 └── <span class="dim">your gate: cub mini approve APP</span>            │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><strong>No Fly app yet?</strong> Ask Claude to deploy a 1-endpoint Rails app with <code>APP_SUPPORT_HOURS = "Weekdays"</code> under <code>[env]</code> in <code>fly.toml</code>, then run <code>/confighub:staging</code>. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">Full Fly guide on GitHub →</a></p>
+  <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
+    <pre class="term"><code>cub mini adopt . --name support-api
+cub mini set support-api APP_SUPPORT_HOURS=Daily --variant staging --change-desc "Weekend support hours"
+cub mini set support-api APP_SUPPORT_HOURS=Daily --variant base --fleet --change-desc "Roll out weekend support hours"
+cub mini approve support-api-base/upload-... &amp;&amp; cub mini deliver support-api --variant live --compare --card</code></pre>
+  </details>
 </section>
 
 <section id="heroku">
@@ -71,6 +84,11 @@
 │ └── secrets (3)         <span class="ok">✓ safe copy line generated (unprinted)</span> │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/heroku.md">Full Heroku move guide on GitHub →</a></p>
+  <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
+    <pre class="term"><code>cub mini deliver --compare --card --from heroku:HEROKU_APP --to fly:FLY_APP
+cub mini deliver --compare --card --from heroku:HEROKU_APP --to vercel:VERCEL_PROJECT
+cub mini adopt . --name migrated-api &amp;&amp; cub mini waiting --card</code></pre>
+  </details>
 </section>
 
 <section id="daytona">
@@ -85,6 +103,12 @@
 │                 └── <span class="dim">review anytime: cub mini waiting --card</span>       │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><strong>Under the hood:</strong> Pair <code>nono</code> OS sandboxing with ConfigHub’s test-mode credential guardrail and <code>.confighub/connections.yaml</code>: <code>nono run -- confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm run load-test</code> (syncs captured changes straight into <code>cub mini waiting --card</code> when attached). <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe <code>nono</code> + Daytona guide →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Full Daytona walkthrough on GitHub →</a></p>
+  <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
+    <pre class="term"><code>confighub mini lock STRIPE_MODE --reason "Keep test mode"
+nono run -- confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm run load-test
+cub mini waiting --card   # or: confighub mini exec --list
+confighub mini undo --dry-run   # revert only config if needed</code></pre>
+  </details>
 </section>
 
 <section id="unikraft">
@@ -98,6 +122,12 @@
 │                 └── <span class="dim">your gate: cub mini approve APP</span>            │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-unikraft.md">Full Unikraft walkthrough on GitHub →</a></p>
+  <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
+    <pre class="term"><code>CUB_MINI_STARTERS=on cub mini adopt . --name shop-uk
+cub mini set shop-uk INCIDENT_BANNER=Delayed --variant staging --change-desc "Incident notice"
+cub mini set shop-uk INCIDENT_BANNER=Delayed --variant base --fleet --change-desc "Promote notice"
+cub mini approve shop-uk-base/upload-... &amp;&amp; cub mini deliver shop-uk --variant live --compare --card</code></pre>
+  </details>
 </section>
 
 <section id="helm-sso">
@@ -111,6 +141,12 @@
 │ └── Argo CD     <span class="ok">✓ cluster sync</span>       pulls approved OCI bundle │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><strong>Self-hosted Helm + OIDC/SSO (zero outbound data):</strong> Install <code>charts/confighub-hub</code> with your Okta/Entra/GitHub OIDC issuer, then approve production changes via <code>cub approve APP</code> (every approval binds to an exact revision hash). <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/self-hosted-helm.md">Self-hosted Helm chart guide →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/security-hub.md">Hub security review →</a> · <a href="hub.html">Shared Hub overview →</a></p>
+  <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
+    <pre class="term"><code>helm upgrade --install confighub-hub ./charts/confighub-hub -n confighub --create-namespace -f values-oidc.yaml
+cub auth login --server https://confighub.internal.example.com
+cub mini record-pr --space platform-audit --repo ORG/REPO --pr 412 --base main --head HEAD --from-github
+cub mini changes --export-html pr-412-diff.html</code></pre>
+  </details>
 </section>
 
 <footer>

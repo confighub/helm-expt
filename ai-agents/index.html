@@ -253,7 +253,7 @@ footer p { max-width: none; }
   <div class="cover">
     <div>
       <h1>Safe previews, settings history, and production approvals for Claude Code &amp; Codex.</h1>
-      <p class="lead">Stay inside your coding agent: remember why every setting changed, test changes in isolated local previews, and keep production behind your approval—starting locally on your laptop, then scaling to a shared hub when your team joins.</p>
+      <p class="lead">Stay inside your coding agent: remember why every setting changed, lock keys or undo config cleanly, boot test sandboxes without exposing live production keys, and keep production behind your approval—from offline laptop hooks to a shared hub.</p>
       <div class="hero-install" aria-label="Quick install">
         <div class="hero-install-top">
           <span class="hero-install-label">Add ConfigHub to Claude Code or Codex (free, open-source, runs locally):</span>
@@ -344,6 +344,7 @@ package.json                              ├─▶ <strong>staging</strong>    
         <button type="button" role="tab" aria-selected="true" data-beat-tab="1">1. Why did this change?</button>
         <button type="button" role="tab" aria-selected="false" data-beat-tab="2">2. Preview vs. staging vs. prod</button>
         <button type="button" role="tab" aria-selected="false" data-beat-tab="3">3. Gate production</button>
+        <button type="button" role="tab" aria-selected="false" data-beat-tab="4">4. Safe sandboxes &amp; locks</button>
       </div>
 
       <div class="beat" data-beat-pane="1">
@@ -386,6 +387,19 @@ package.json                              ├─▶ <strong>staging</strong>    
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
         <p class="small" style="margin:0"><strong>What this gives you:</strong> Your agent’s scoped key updates staging and proposes to production, while the hub refuses self-approval until you confirm in your own terminal. The plugin runs <code>cub mini</code> behind the scenes; the same <code>cub</code> CLI works with a hosted hub later. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/approvals.md#on-confighub-mini-by-hand">Approvals</a>.</p>
         <p class="small" style="margin:.4rem 0 0"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-11-propose-not-approve.md">Try it: an agent that can propose and cannot approve →</a></p>
+      </div>
+
+      <div class="beat" data-beat-pane="4" hidden>
+        <span class="badge ok">PreToolUse locks + test-mode boot guardrail</span>
+        <p class="small" style="margin:.6rem 0 .25rem"><strong>You run:</strong> <code>nono run -- confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm test</code></p>
+        <pre class="term"><span class="ok">╭─ ConfigHub · Safe sandbox mode · shop ────────────────────────────────╮</span>
+│ ├── locks       <span class="ok">✓ mini lock STRIPE_MODE</span>   PreToolUse blocks overwrites │
+│ ├── boot check  <span class="ok">✓ --mode test</span>             sk_live_* &amp; prod blocked     │
+│ ├── teardown    <span class="dim">✗ sandbox exited</span>          container &amp; local disk wiped │
+│ └── captured    <span class="wait">⏳ waiting (BATCH_SIZE: 120 → 240)</span>                     │
+│                 └── <span class="dim">review: cub mini waiting --card · or: mini undo</span>    │
+<span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
+        <p class="small" style="margin:0"><strong>What this gives you:</strong> Live production credentials fail before any sandbox boots, <code>mini lock</code> blocks accidental edits in <code>PreToolUse</code>, <code>mini undo</code> reverts only config changes cleanly, and tuned sandbox settings land in <code>cub mini waiting --card</code>. <a href="guides.html#daytona">On-site sandbox steps →</a></p>
       </div>
     </div>
 </section>
