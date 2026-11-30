@@ -155,7 +155,8 @@ section > :is(.two, .grid3, .tablewrap) { margin-top: 1.4rem; }
 .btn.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
 .btn:hover { box-shadow: 0 2px 6px #14223822; text-decoration: underline; }
 .demo-card { padding: 0; overflow: hidden; }
-.demo-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); background: var(--soft); }
+.demo-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); background: var(--soft); }
+@media (max-width: 44rem) { .demo-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .demo-tabs button { padding: .87rem .4rem; min-width: 0; border-bottom: 2px solid transparent; }
 .demo-tabs button[aria-selected="true"] { background: var(--surface); border-color: var(--link); color: var(--link); }
 .demo-tabs button:focus-visible { outline-offset: -4px; }
@@ -390,16 +391,16 @@ package.json                              ├─▶ <strong>staging</strong>    
       </div>
 
       <div class="beat" data-beat-pane="4" hidden>
-        <span class="badge ok">PreToolUse locks + test-mode boot guardrail</span>
+        <span class="badge ok">Pre-edit locks + test-mode boot guardrail</span>
         <p class="small" style="margin:.6rem 0 .25rem"><strong>You run:</strong> <code>nono run -- confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm test</code></p>
         <pre class="term"><span class="ok">╭─ ConfigHub · Safe sandbox mode · shop ────────────────────────────────╮</span>
-│ ├── locks       <span class="ok">✓ mini lock STRIPE_MODE</span>   PreToolUse blocks overwrites │
+│ ├── locks       <span class="ok">✓ mini lock STRIPE_MODE</span>   pre-edit check blocks changes │
 │ ├── boot check  <span class="ok">✓ --mode test</span>             sk_live_* &amp; prod blocked     │
 │ ├── teardown    <span class="dim">✗ sandbox exited</span>          container &amp; local disk wiped │
 │ └── captured    <span class="wait">⏳ waiting (BATCH_SIZE: 120 → 240)</span>                     │
 │                 └── <span class="dim">review: cub mini waiting --card · or: mini undo</span>    │
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
-        <p class="small" style="margin:0"><strong>What this gives you:</strong> Live production credentials fail before any sandbox boots, <code>mini lock</code> blocks accidental edits in <code>PreToolUse</code>, <code>mini undo</code> reverts only config changes cleanly, and tuned sandbox settings land in <code>cub mini waiting --card</code>. <a href="guides.html#daytona">On-site sandbox steps →</a></p>
+        <p class="small" style="margin:0"><strong>What this gives you:</strong> Live production credentials fail before any sandbox boots, <code>mini lock</code> blocks unwanted overwrites before an agent edits, <code>mini undo</code> reverts only config edits cleanly, and tuned sandbox settings land in <code>cub mini waiting --card</code>. <a href="guides.html#daytona">On-site sandbox steps →</a></p>
       </div>
     </div>
 </section>
@@ -409,7 +410,7 @@ package.json                              ├─▶ <strong>staging</strong>    
   <p>A <strong>starter</strong> is a pre-wired config template for your stack: it detects your tools, creates staging and production copies in ConfigHub, and wires live delivery when you approve. <a href="starters.html#shipped">Browse copyable prompts on this site →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/write-a-starter.md">Write a 1-file YAML starter</a> · <a href="plugins.html">All integrations</a></p>
 
   <details>
-    <summary style="cursor:pointer;font-weight:600;margin:.6rem 0">Browse all 16 supported starters &amp; stacks (Web, Vercel, Fly, Heroku, K8s, Sandboxes)</summary>
+    <summary style="cursor:pointer;font-weight:600;margin:.6rem 0">Browse all supported stacks, add-ons &amp; 16 starter templates (Web, Vercel, Fly, Heroku, K8s, Sandboxes)</summary>
     <div class="tablewrap" style="margin:.6rem 0 0">
       <table>
         <thead><tr><th>Stack</th><th>Delivery</th><th>What it does</th></tr></thead>
@@ -554,18 +555,18 @@ defaults:
     <div class="card">
       <h3>Multi-agent &amp; sandbox guardrails</h3>
       <ul class="tight">
-        <li><strong>Personal field locks &amp; test-mode boot:</strong> <code>mini lock</code> blocks agent edits in <code>PreToolUse</code>; <code>mini exec --mode test</code> refuses <code>sk_live_*</code> &amp; <code>prod</code> refs before boot (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe <code>nono</code> + Daytona guide →</a>)</li>
+        <li><strong>Multi-agent &amp; sandbox guardrails:</strong> <code>mini lock</code> blocks agent edits before file writes; <code>mini exec --mode test</code> refuses <code>sk_live_*</code> &amp; <code>prod</code> refs before boot (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe <code>nono</code> + Daytona guide →</a>)</li>
         <li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#who-acted-give-the-agent-a-key-of-its-own">Scoped key per agent</a> &amp; <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#stopping-an-agent">instant revocation</a> (<code>cub mini revoke-agent</code>)</li>
         <li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/approvals.md">Exact-revision approvals</a>, <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/signed-records.md">signed records</a>, and <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/from-plugin-to-confighub.md">shared hub / self-hosted Helm</a></li>
       </ul>
-      <p class="small">Direct host commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>unikraft instances run -e</code>) are paused once for your confirmation before running (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-27-production-waits.md">See it →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#limiting-what-an-agent-can-reach">Boundaries</a>).</p>
+      <p class="small">Direct host commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>unikraft instances run -e</code>) are paused once for your confirmation before running. Note: <code>cub mini</code>, <code>confighub mini</code>, and <code>confighub env</code> invoke the same CLI (from the plugin’s <code>bin/</code> directory or <code>~/.confighub/bin</code> once a local hub is installed). (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-27-production-waits.md">See it →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#limiting-what-an-agent-can-reach">Boundaries</a>)</p>
     </div>
   </div>
 </section>
 
 <section id="open">
   <h2>Open source &amp; downloads</h2>
-  <p class="small"><strong>MIT-licensed plugin, hooks &amp; starters:</strong> <a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a> · <a href="https://github.com/confighub/ui">UI</a> · <a href="https://github.com/confighub/sdk">Go SDK</a> · <a href="https://github.com/confighub/js-sdk">JS SDK</a> · <a href="plugin.html#what-it-records">Privacy</a>. <strong>Free local hub binary (macOS/Linux):</strong> <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/install-mini.md#the-current-release">download with SHA-256 checksums</a> (no account or Docker). Agent indexes: <a href="llms.txt">llms.txt</a> · <a href="catalog.json">catalog.json</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/AGENTS.md">AGENTS.md</a>.</p>
+  <p class="small"><strong>MIT-licensed plugin, hooks &amp; starters:</strong> <a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a> · <a href="https://github.com/confighub/ui">UI</a> · <a href="https://github.com/confighub/sdk">Go SDK</a> · <a href="https://github.com/confighub/js-sdk">JS SDK</a> · <a href="plugin.html#what-it-records">Privacy</a>. <strong>Free closed-source local hub binary (macOS/Linux):</strong> <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/install-mini.md#the-current-release">download with SHA-256 checksums</a> (no account or Docker). Agent indexes: <a href="llms.txt">llms.txt</a> · <a href="catalog.json">catalog.json</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/AGENTS.md">AGENTS.md</a>.</p>
   <p class="buttons">
     <a class="btn primary" href="first-look.html">Try 3 guided examples →</a>
     <a class="btn" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/install-mini.md#the-current-release">Standalone local hub download</a>
