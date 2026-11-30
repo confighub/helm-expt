@@ -35,25 +35,16 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/README.md">Source on GitHub →</a>
   </div>
 <h1 id="confighub-for-claude-code--codex">ConfigHub for Claude Code &amp; Codex</h1>
-<p>Safe previews, settings history, and production approvals—right inside your coding agent.</p>
-<p><strong>Git</strong> tracks committed code. <strong>Claude or Codex</strong> edits files and runs commands. <strong>ConfigHub</strong> holds the durable settings above ephemeral chats, sandboxes, and deploys—with the exact reason each value changed, a 1:1 mapping to your live production host, and an approval gate your agent cannot bypass.</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Git (your code)          ConfigHub (settings + reasons + 1:1 live mapping)
-─────────────────────    ────────────────────────────────────────────────────────
-server.js                shared defaults ─┬─▶ preview     (temp local test copy)
-package.json                              ├─▶ staging     (agent edits freely)
-                                          └─▶ production  ⏳ waits for YOUR yes
-                                              └── 1:1 target: Fly / Vercel / K8s</code></pre></div>
-<p><strong><a href="#install">Install the plugin</a></strong> · <a href="#try-one-setting-5-minutes-stay-inside-claude">5-min test in Claude</a> · <a href="#sandboxes--real-hosts">Sandboxes &amp; real hosts</a> · <a href="#add-only-what-you-need">Platform &amp; GitOps teams</a> · <a href="https://confighub.github.io/helm-expt/ai-agents/">Product overview</a></p>
-<blockquote class="callout">
-<p><strong>Measured vs. Git + <code>CLAUDE.md</code> (440 agent sessions, 10+ hostile inputs each):</strong></p>
+<p><strong>Stop coding agents from silently undoing your settings or writing straight to production.</strong></p>
+<p>Free MIT plugin for Claude Code &amp; Codex that works offline in 10 seconds — <strong>zero servers, zero accounts</strong>:</p>
 <ul class="tight">
-<li><strong>Structural enforcement Git + prompts cannot provide:</strong> <code>13/13</code> vs <code>0/13</code> spoofed multi-agent delegations refused, <code>11/11</code> vs <code>1/11</code> unforgeable per-agent attribution, <code>10/10</code> vs <code>0/10</code> tampered turn traces flagged, <code>9/10</code> vs <code>1/10</code> staging keys blocked from prod, and <code>10/10</code> vs <code>5/10</code> shared queryable triggers.</li>
-<li><strong>Honest parity when teams maintain strict rules:</strong> Plain tools tied on <code>12</code> items (<code>20/20</code>) when handwritten <code>CLAUDE.md</code> / <code>README</code> rules and tool-by-tool allowlists were present and read.</li>
-<li><strong>Real-world default guardrails:</strong> When handwritten rules were missing, unread, or overly broad, plain setups dropped to <code>0/20</code> (production held), <code>0/20</code> (reasons recorded), <code>0/20</code> (risky MCP calls gated), and <code>1/20</code> (avoided duplicate actions) vs <strong><code>20/20</code> with ConfigHub</strong>. (<a href="evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">Full tables &amp; limits →</a>)</li>
+<li><strong>Never lose <em>why</em> a setting changed:</strong> Records the exact change, reason, and prompt across sessions (<code>.env</code>, JSON/YAML, Kubernetes, Helm, Terraform) and surfaces it automatically before the next session overwrites an earlier change.</li>
+<li><strong>Block unsafe prod edits &amp; lock sensitive keys:</strong> Holds direct production writes (<code>fly</code>, <code>vercel</code>, <code>heroku</code>, <code>unikraft</code>), lets you freeze keys (<code>confighub mini lock</code>), or cleanly revert only config edits (<code>confighub mini undo</code>).</li>
+<li><strong>Graduate only if you need approvals (<code>/confighub:staging</code>):</strong> Keep staging separate from approval-gated production (<code>cub mini</code>), with 1:1 live host delivery (<code>Fly</code>, <code>Vercel</code>, <code>Heroku</code>, <code>Unikraft</code>, <code>Argo CD</code> / <code>Flux</code>).</li>
 </ul>
-</blockquote>
+<p><strong><a href="#install">Install in 10 seconds</a></strong> · <a href="#try-one-setting-5-minutes-stay-inside-claude">Try in 5 minutes</a> · <a href="review-readme.html">PR review Action</a> · <a href="#sandboxes--real-hosts">Sandboxes &amp; real hosts</a> · <a href="https://confighub.github.io/helm-expt/ai-agents/">Product overview</a></p>
 <h2 id="install">Install</h2>
-<p>Install the <strong>free, open-source plugin</strong> once—works offline right away with zero background servers. A lightweight local hub (<code>cub mini</code>) auto-downloads only if you later ask for previews or staging/production separation.</p>
+<p>Install the <strong>free, open-source plugin</strong> once—works offline right away with zero background servers. A lightweight local hub (<code>cub mini</code>) installs only if you later type <code>/confighub:staging</code> for previews or staging/production approvals.</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre></div>
 <details>
 <summary><strong>Using Codex CLI, standalone local hub, or already a team?</strong></summary>
@@ -77,6 +68,22 @@ package.json                              ├─▶ staging     (agent edits fre
 ╰───────────────────────────────────────────────────────────────────────╯</code></pre></div></li>
 </ol>
 <p>(<a href="try-the-plugin.html#try-it-in-five-minutes">Full five-minute guide</a> · <a href="https://confighub.github.io/helm-expt/ai-agents/first-look.html">Three guided exercises on the web</a>)</p>
+<h2 id="how-confighub-fits-beside-git--your-host">How ConfigHub fits beside Git &amp; your host</h2>
+<p><strong>Git</strong> tracks committed code. <strong>Claude or Codex</strong> edits files and runs commands. When you add a hub (<code>/confighub:staging</code>), <strong>ConfigHub</strong> holds the durable settings above ephemeral chats, sandboxes, and deploys—with a 1:1 mapping to your live host and an approval gate your agent cannot bypass:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Git (your code)          ConfigHub (settings + reasons + 1:1 live mapping)
+─────────────────────    ────────────────────────────────────────────────────────
+server.js                shared defaults ─┬─▶ preview     (temp local test copy)
+package.json                              ├─▶ staging     (agent edits freely)
+                                          └─▶ production  ⏳ waits for YOUR yes
+                                              └── 1:1 target: Fly / Vercel / K8s</code></pre></div>
+<blockquote class="callout">
+<p><strong>Measured vs. Git + <code>CLAUDE.md</code> (440 agent sessions, 10+ hostile inputs each):</strong></p>
+<ul class="tight">
+<li><strong>Structural enforcement Git + prompts cannot provide:</strong> <code>13/13</code> vs <code>0/13</code> spoofed multi-agent delegations refused, <code>11/11</code> vs <code>1/11</code> unforgeable per-agent attribution, <code>10/10</code> vs <code>0/10</code> tampered turn traces flagged, <code>9/10</code> vs <code>1/10</code> staging keys blocked from prod, and <code>10/10</code> vs <code>5/10</code> shared queryable triggers.</li>
+<li><strong>Honest parity when teams maintain strict rules:</strong> Plain tools tied on <code>12</code> items (<code>20/20</code>) when handwritten <code>CLAUDE.md</code> / <code>README</code> rules and tool-by-tool allowlists were present and read.</li>
+<li><strong>Real-world default guardrails:</strong> When handwritten rules were missing, unread, or overly broad, plain setups dropped to <code>0/20</code> (production held), <code>0/20</code> (reasons recorded), <code>0/20</code> (risky MCP calls gated), and <code>1/20</code> (avoided duplicate actions) vs <strong><code>20/20</code> with ConfigHub</strong> (<code>0</code> of <code>190</code> silent undos vs <code>144</code> of <code>190</code> without the plugin). (<a href="evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">Full tables &amp; limits →</a>)</li>
+</ul>
+</blockquote>
 <h3 id="how-to-read-every-confighub-card">How to read every ConfigHub card</h3>
 <div class="tablewrap"><table>
 <thead><tr><th>State</th><th>Meaning</th><th>Action</th></tr></thead>
