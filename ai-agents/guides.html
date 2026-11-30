@@ -49,7 +49,7 @@
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>vercel link &amp;&amp; cub mini adopt . --name shop
 cub mini set shop CACHE=30 STRIPE_MODE=test --variant staging --change-desc "Sale preview + test keys"
-cub mini set shop CACHE=30 --variant base --fleet --change-desc "Promote sale cache to production"
+cub mini set shop CACHE=30 --variant base --fleet --change-desc "Promote to staging and queue production approval"
 cub mini waiting --card &amp;&amp; cub mini approve shop-base/upload-...
 cub mini deliver shop --variant live &amp;&amp; cub mini deliver shop --variant live --compare --card</code></pre>
   </details>
@@ -69,7 +69,7 @@ cub mini deliver shop --variant live &amp;&amp; cub mini deliver shop --variant 
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>cub mini adopt . --name support-api
 cub mini set support-api APP_SUPPORT_HOURS=Daily --variant staging --change-desc "Weekend support hours"
-cub mini set support-api APP_SUPPORT_HOURS=Daily --variant base --fleet --change-desc "Roll out weekend support hours"
+cub mini set support-api APP_SUPPORT_HOURS=Daily --variant base --fleet --change-desc "Promote to staging + wait on prod"
 cub mini approve support-api-base/upload-... &amp;&amp; cub mini deliver support-api --variant live --compare --card</code></pre>
   </details>
 </section>
@@ -87,7 +87,9 @@ cub mini approve support-api-base/upload-... &amp;&amp; cub mini deliver support
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>cub mini deliver --compare --card --from heroku:HEROKU_APP --to fly:FLY_APP
 cub mini deliver --compare --card --from heroku:HEROKU_APP --to vercel:VERCEL_PROJECT
-cub mini adopt . --name migrated-api &amp;&amp; cub mini waiting --card</code></pre>
+cub mini deliver --compare --card --from heroku:HEROKU_APP --to unikraft:UK_SERVICE
+# Link multiple migrated apps to one shared base pattern:
+cub mini adopt . --name migrated-api --pattern base-api &amp;&amp; cub mini waiting --card</code></pre>
   </details>
 </section>
 
@@ -102,7 +104,7 @@ cub mini adopt . --name migrated-api &amp;&amp; cub mini waiting --card</code></
 │ └── saved       <span class="wait">⏳ waiting for you</span>  staging=240 · prod=120        │
 │                 └── <span class="dim">review anytime: cub mini waiting --card</span>       │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Under the hood:</strong> Attached folders pull non-secret settings from <code>&lt;app&gt;-staging</code> at boot (<code>--pull</code>/<code>--no-pull</code>), resolve <code>.confighub/connections.yaml</code> in test mode, and capture diffs even on <code>SIGTERM</code> preemption—both via <code>confighub env exec</code> and persistent shells (<code>eval "$(confighub env shell --capture-on-exit)"</code>). Verified live on a real EU Daytona sandbox with <code>0.11.24-mini.51</code> syncing directly into <code>cub mini waiting --card</code>. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe <code>nono</code> + Daytona guide →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/ci-and-sandboxes.md#partner-runtime-templates">Daytona / Unikraft / Google AX templates →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Full Daytona walkthrough on GitHub →</a></p>
+  <p class="small"><strong>Under the hood:</strong> Attached folders pull non-secret settings from <code>&lt;app&gt;-staging</code> at boot (<code>--pull</code>/<code>--no-pull</code>), resolve <code>.confighub/connections.yaml</code> in test mode, and capture diffs even on <code>SIGTERM</code> preemption—both via <code>confighub env exec</code> (alias of <code>confighub mini exec</code>) and persistent shells (<code>eval "$(confighub env shell --capture-on-exit)"</code>). Verified live on a real EU Daytona sandbox syncing directly into <code>cub mini waiting --card</code>. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe <code>nono</code> + Daytona guide →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/ci-and-sandboxes.md#partner-runtime-templates">Daytona / Unikraft / Google AX templates →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Full Daytona walkthrough on GitHub →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>confighub mini lock STRIPE_MODE --reason "Keep test mode"
 nono run -- confighub env exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm run load-test
@@ -125,7 +127,7 @@ confighub mini undo --dry-run   # revert only config if needed</code></pre>
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-unikraft.md">Full Unikraft walkthrough on GitHub →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
-    <pre class="term"><code>CUB_MINI_STARTERS=on cub mini adopt . --name shop-uk
+    <pre class="term"><code>cub mini adopt . --name shop-uk --live
 cub mini set shop-uk INCIDENT_BANNER=Delayed --variant staging --change-desc "Incident notice"
 cub mini set shop-uk INCIDENT_BANNER=Delayed --variant base --fleet --change-desc "Promote notice"
 cub mini approve shop-uk-base/upload-... &amp;&amp; cub mini deliver shop-uk --variant live --compare --card</code></pre>
@@ -147,6 +149,7 @@ cub mini approve shop-uk-base/upload-... &amp;&amp; cub mini deliver shop-uk --v
     <pre class="term"><code>helm upgrade --install confighub-hub ./charts/confighub-hub -n confighub --create-namespace -f values-oidc.yaml
 cub auth login --server https://confighub.internal.example.com
 cub mini record-pr --space platform-audit --repo ORG/REPO --pr 412 --base main --head HEAD --from-github
+cub approve APP --revision REV --note "Approved under OIDC/SSO"   # triggers signed OCI release for Argo CD / Flux
 cub mini changes --export-html pr-412-diff.html</code></pre>
   </details>
 </section>
