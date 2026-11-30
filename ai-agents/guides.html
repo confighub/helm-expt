@@ -82,9 +82,9 @@
 │ ├── teardown    <span class="dim">✗ sandbox deleted</span>   container &amp; local disk wiped  │
 │ ├── changed     <span class="ok">✓ captured diff</span>     BATCH_SIZE: 120 → 240         │
 │ └── saved       <span class="wait">⏳ waiting for you</span>  staging=240 · prod=120        │
-│                 └── <span class="dim">review anytime: confighub mini exec --list</span>    │
+│                 └── <span class="dim">review anytime: cub mini waiting --card</span>       │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Under the hood:</strong> Claude runs <code>confighub mini exec --app shop --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- daytona exec -- npm run load-test</code> (<code>confighub mini</code> and <code>cub mini</code> invoke the same CLI). <strong>Prerequisites:</strong> <code>DAYTONA_API_KEY</code> or the no-account local sandbox stand-in. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Full Daytona walkthrough on GitHub →</a></p>
+  <p class="small"><strong>Under the hood:</strong> Pair <code>nono</code> OS sandboxing with ConfigHub’s test-mode credential guardrail and <code>.confighub/connections.yaml</code>: <code>nono run -- confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm run load-test</code> (syncs captured changes straight into <code>cub mini waiting --card</code> when attached). <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe <code>nono</code> + Daytona guide →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Full Daytona walkthrough on GitHub →</a></p>
 </section>
 
 <section id="unikraft">
