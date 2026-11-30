@@ -395,7 +395,7 @@ package.json                              ├─▶ <strong>staging</strong>    
   <p>A <strong>starter</strong> is a pre-wired config template for your stack: it detects your tools, creates staging and production copies in ConfigHub, and wires live delivery when you approve. <a href="starters.html#shipped">Browse copyable prompts on this site →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/write-a-starter.md">Write a 1-file YAML starter</a> · <a href="plugins.html">All integrations</a></p>
 
   <details>
-    <summary style="cursor:pointer;font-weight:600;margin:.6rem 0">Browse all 12 supported stacks (Web, Vercel, Fly, Heroku, K8s, Sandboxes)</summary>
+    <summary style="cursor:pointer;font-weight:600;margin:.6rem 0">Browse all 15 supported starters &amp; stacks (Web, Vercel, Fly, Heroku, K8s, Sandboxes)</summary>
     <div class="tablewrap" style="margin:.6rem 0 0">
       <table>
         <thead><tr><th>Stack</th><th>Delivery</th><th>What it does</th></tr></thead>
@@ -410,7 +410,7 @@ package.json                              ├─▶ <strong>staging</strong>    
           <tr><td><a href="starters.html#starter-temporal">Temporal worker</a></td><td>Worker rollout</td><td>Gate worker limits and timeouts before rolling out to production (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md">GitHub guide</a>).</td></tr>
           <tr><td><a href="guides.html#daytona">Daytona</a></td><td>Cloud sandbox</td><td>Run your app in a disposable Daytona sandbox with staging settings; deleting the sandbox loses nothing (<a href="guides.html#daytona">Quick guide</a>).</td></tr>
           <tr><td><a href="guides.html#unikraft">Unikraft</a></td><td>Live delivery</td><td>Rolls your Unikraft Cloud service over to new instances of the same image with approved settings (<a href="guides.html#unikraft">Quick guide</a>).</td></tr>
-          <tr><td><a href="starters.html#starter-openai">OpenAI</a> &amp; <a href="starters.html#starter-nono"><code>nono</code> OS sandbox</a></td><td>Add-ons &amp; guardrails</td><td>Keep model/budget defaults explicit in staging and block live production keys in test sandboxes.</td></tr>
+          <tr><td><a href="starters.html#starter-openai">OpenAI</a> &amp; <a href="starters.html#starter-nono"><code>nono</code> OS sandbox</a></td><td>Add-ons &amp; guardrails</td><td>Keep model/budget defaults explicit in staging and block live production keys in test sandboxes (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe sandbox guide</a>).</td></tr>
           <tr><td><a href="starters.html#starter-stripe">Stripe</a>, <a href="starters.html#starter-supabase">Supabase</a> &amp; <a href="starters.html#starter-resend">Resend</a></td><td>Service add-ons</td><td>Keep test payment keys, Postgres pool/TLS limits, and sandbox email safe before production approval.</td></tr>
         </tbody>
       </table>
@@ -531,14 +531,16 @@ defaults:
     <div class="card">
       <h3>Commands</h3>
       <ul class="tight">
-        <li><strong>Plugin only:</strong> <code>/confighub:why LOG_LEVEL</code>, <code>/confighub:changes</code>, <code>/confighub:inventory</code></li>
-        <li><strong>With a hub:</strong> <code>cub mini waiting</code>, <code>cub mini approve APP</code>, <code>cub mini refuse APP --reason "Why"</code>, <code>cub mini rollback APP --reason "Why"</code></li>
+        <li><strong>Plugin only (offline):</strong> <code>/confighub:why LOG_LEVEL</code>, <code>/confighub:changes</code>, <code>/confighub:inventory</code>, <code>confighub mini lock KEY</code>, <code>confighub mini undo</code>, <code>confighub mini card</code>, <code>confighub mini changes --export-html</code></li>
+        <li><strong>Sandboxes &amp; connections:</strong> <code>confighub mini exec --mode test --connections .confighub/connections.yaml --capture -- CMD</code> (resolves <code>env://</code>, <code>1password://</code>, <code>vault://</code>; blocks live keys; syncs into <code>waiting</code>)</li>
+        <li><strong>With a hub:</strong> <code>cub mini waiting --card</code>, <code>cub mini approve APP</code>, <code>cub mini deliver --compare --card</code>, <code>cub mini refuse APP --reason "Why"</code>, <code>cub mini rollback APP --reason "Why"</code></li>
       </ul>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/cub-mini-and-cub.md">Full command reference →</a></p>
     </div>
     <div class="card">
-      <h3>Multi-agent guardrails</h3>
+      <h3>Multi-agent &amp; sandbox guardrails</h3>
       <ul class="tight">
+        <li><strong>Personal field locks &amp; test-mode boot:</strong> <code>mini lock</code> blocks agent edits in <code>PreToolUse</code>; <code>mini exec --mode test</code> refuses <code>sk_live_*</code> &amp; <code>prod</code> refs before boot (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe <code>nono</code> + Daytona guide →</a>)</li>
         <li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#who-acted-give-the-agent-a-key-of-its-own">Scoped key per agent</a> &amp; <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#stopping-an-agent">instant revocation</a> (<code>cub mini revoke-agent</code>)</li>
         <li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/approvals.md">Exact-revision approvals</a>, <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/signed-records.md">signed records</a>, and <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/from-plugin-to-confighub.md">shared hub / self-hosted Helm</a></li>
       </ul>
