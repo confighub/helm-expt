@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Self-hosting the ConfigHub hub in Kubernetes (Helm) — ConfigHub for coding agents documentation (docs/self-hosted-helm.md).">
+<title>Self-hosting the ConfigHub hub in Kubernetes (Helm) · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/self-hosted-helm.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/self-hosted-helm.md">Source on GitHub →</a>
+  </div>
+<h1 id="self-hosting-the-confighub-hub-in-kubernetes-helm">Self-hosting the ConfigHub hub in Kubernetes (Helm)</h1>
+<p>For a platform team that wants to run a ConfigHub hub inside their own Kubernetes cluster behind corporate OIDC/SAML single sign-on (Dex, Okta, Microsoft Entra ID, or Keycloak) with persistent PostgreSQL storage, in-place Helm upgrades, and clean teardown.</p>
+<p>A <strong>hub</strong> is a ConfigHub server and PostgreSQL database that stores configuration, the reason for each value, and an immutable record of who approved each change.</p>
+<h2 id="install-with-helm">Install with Helm</h2>
+<p>The Helm chart is packaged in <a href="charts/confighub-hub/README.html"><code>charts/confighub-hub/</code></a>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>helm install confighub ./charts/confighub-hub \
+  --namespace confighub --create-namespace \
+  --set oidc.issuer=https://idp.internal.example.com/dex \
+  --set oidc.audience=confighub-cli \
+  --set ingress.enabled=true \
+  --set ingress.hosts[0].host=confighub.internal.example.com</code></pre></div>
+<p>Key chart defaults:</p>
+<ul class="tight">
+<li><strong>Storage:</strong> 10 Gi <code>PersistentVolumeClaim</code> mounted at <code>/var/lib/confighub</code> for PostgreSQL data and hub state (<code>persistence.enabled: true</code>).</li>
+<li><strong>Security:</strong> Runs non-root (<code>runAsUser: 1000</code>, <code>allowPrivilegeEscalation: false</code>), listens on cluster-internal port <code>8080</code> behind your Ingress and TLS termination.</li>
+<li><strong>SSO:</strong> Sets <code>CONFIGHUB_AUTH_ISSUER</code>, <code>CONFIGHUB_TOKEN_EXCHANGE_AUDIENCE</code>, and optional <code>CONFIGHUB_AUTH_JWKS_URL</code> for corporate OIDC token exchange.</li>
+</ul>
+<h2 id="upgrade-back-up-and-remove">Upgrade, back up, and remove</h2>
+<ul class="tight">
+<li><p><strong>Upgrade in place (preserves PostgreSQL data and audit history):</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>helm upgrade confighub ./charts/confighub-hub \
+  --namespace confighub --reuse-values \
+  --set image.tag=&lt;NEW_TAG&gt;</code></pre></div>
+<p>The Deployment uses <code>strategy.type: Recreate</code> so the old pod releases the single-writer PostgreSQL PVC cleanly before the new pod starts and runs schema migrations.</p></li>
+<li><strong>Back up or export:</strong> Snapshot the PVC, run <code>pg_dump</code> in the pod, or export any app to plain files with <code>cub mini copy APP --variant live --to-dir DIR</code>.</li>
+<li><p><strong>Remove everything:</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>helm uninstall confighub -n confighub
+kubectl -n confighub delete pvc confighub-confighub-hub-data</code></pre></div></li>
+</ul>
+<h2 id="security-review-and-pr-audit-trail">Security review and PR audit trail</h2>
+<ul class="tight">
+<li>For network surface, stored PostgreSQL tables, credential redaction, and binary verification, see <a href="security-hub.html">For a security review: the ConfigHub hub</a>.</li>
+<li>To record every pull request's rendered diff, reasons, and GitHub-API-verified approvers into this self-hosted hub without changing Argo CD or Flux, see <a href="examples/walkthroughs/tool-record-pr-hub.html">Record your existing pull-request flow in a self-hosted hub with SSO</a>.</li>
+<li><strong>Where this grows (1:46 video):</strong> Once your team trusts the self-hosted hub for PR audit trails, watch the <a href="https://youtu.be/H7xtSqMZrao">ConfigHub Trailer</a> to see multi-cluster fleet promotion, field guards, and <code>cub unit blame</code> alongside Argo CD, Flux, and Sveltos.</li>
+</ul>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/self-hosted-helm.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

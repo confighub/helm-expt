@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="What we do not claim — ConfigHub for coding agents documentation (docs/limits.md).">
+<title>What we do not claim · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/limits.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/limits.md">Source on GitHub →</a>
+  </div>
+<h1 id="what-we-do-not-claim">What we do not claim</h1>
+<p>This page lists where the Claude plugin and the local hub do no more than a careful team could do without them, and what has not been shown to work. Read it before you decide whether to use them.</p>
+<p>The <strong>plugin</strong> runs in your Claude Code or Codex sessions and keeps a <strong>record</strong> of each value an agent changes, with the request and the reason. <strong>ConfigHub</strong> is a server that holds your configuration and keeps each change to it. A <strong>hub</strong> is one running ConfigHub, and <strong>the local hub</strong> is ConfigHub made small enough to run on one machine.</p>
+<h2 id="limits">Limits</h2>
+<p>The <a href="how-it-works.html#client-capabilities">client capability matrix</a> distinguishes recording, warnings, refusal and human approval for each client and operation.</p>
+<ul class="tight">
+<li><strong>A reason for each value in Git is not unique to the Claude plugin.</strong> One line in <code>CLAUDE.md</code> that asks the agent to give a reason for each value in its commit messages does that. What the Claude plugin adds: its reasons are kept by value, across sessions, and you can ask for them with <code>/confighub:why</code>, with no rule written beforehand.</li>
+<li><strong>You do not need a hub to keep a value through a chart's next version, when the chart exposes it.</strong> A Helm values file or a Kustomize patch does that. The hub's preview helps when a new version changes what a setting does, or stops using it.</li>
+<li><strong>The agent does not look in the record by itself.</strong> It is given the history only when it reads a file that an earlier session changed, or looks at such a resource with <code>kubectl get</code> or <code>describe</code>, or at such a release with <code>helm get</code>, <code>status</code> or <code>history</code>. It is also given it before it applies manifests that would put back such a change. <code>/confighub:changes</code> and <code>/confighub:why</code> are for you, not the agent.</li>
+<li><strong>Codex needs its own hook setup.</strong> Run <code>plugins/confighub/bin/confighub mini codex-setup</code> from the plugin checkout, then review the hooks with <code>/hooks</code> in a fresh session. Repeat setup after an update. Completed MCP calls are recorded; at <code>ask</code>, changing MCP calls are refused before reaching the server. Codex does not show a human approval prompt for that refusal. <code>apply_patch</code> edits are recorded afterwards but are not held at <code>ask</code>. A call that ends in a server error can be missing from the record. All of this holds for Codex 0.163.0 on macOS, with a local MCP server. It hasn't been shown with a hosted payments or database server.</li>
+<li><strong>Claude Code and the local hub have not been run together inside one Linux container.</strong> They have run together on GitHub's Linux runner, where the agent worked in a hub of its own (<a href="ci-readme.html">ci/</a>). Claude Code with the Claude plugin alone has run in a Linux CI job, and an agent on a Mac has used a local hub inside a fresh Linux container.</li>
+<li><strong>What the next agent is given goes to the model provider.</strong> The record stays on your machine. But the history given to the next agent, earlier requests included, becomes part of that session's context, and is sent to the model with the rest of it.</li>
+<li><strong>A recorded request can carry instructions to later agents.</strong> A request recorded in one session is shown to later ones, so treat it like any other text in the repository. It can carry instructions someone did not mean the agent to follow. The Claude plugin marks the requests it quotes as not requests to the agent now.</li>
+<li><strong>The approval gate holds against the agent, not against a person who agrees to remove it.</strong> It holds in auto mode too, and when the agent hands the task to a background agent: the agent can't get past it or read the owner's key. But an agent that isn't told how to ask may ask you for the right to write production, which would remove the gate, or offer to use your own sign-in. <code>cub mini require-approval --agent</code> gives the agent a configuration of its own, and the lines that tell it how to ask.</li>
+<li><strong>A signed record proves it was not changed afterwards, not that it is complete.</strong> The signatures show that nobody without the key changed the record since each entry was written, and which key signed it. They cannot show that the Claude plugin's hooks saw everything the agent did: an agent that acts through something the Claude plugin does not watch leaves nothing to sign.</li>
+<li><strong>Three alterations are not caught on the machine.</strong> The folder's whole record removed, its latest turn taken out with its signatures, and a record made again and signed by whoever holds the key each show only against a copy kept elsewhere: the hub's attestations, the record committed to the repository, or an OpenTelemetry collector. No command compares them today. A record made by plugin 0.80.0 or earlier cannot show a session removed or cut back (<a href="signed-records.html#what-it-proves-and-what-it-does-not">signed records</a>).</li>
+<li><strong>A record signed with an agent's identity names the identity, not everything the agent did.</strong> On a cluster, the agent's certificate key is a file its container can read, so a program there could sign with it. Withdrawing the identity takes effect when its certificate expires (<a href="signed-records.html#signing-with-the-agents-own-identity">signing with the agent's own identity</a>).</li>
+<li><strong>A hub that starts by itself is for Claude Code, at a Git project's root.</strong> It starts only after a yes at setup, and in the second session in a folder, never the first. Codex, and subfolders of a monorepo, are not covered. An agent's session is told apart by what its client sets, which is not a lock: an agent running with your own file rights and no sandbox could write the answer by hand (<a href="agent-workflow.html#a-hub-that-starts-by-itself-only-if-you-say-yes">a hub that starts by itself</a>).</li>
+<li><strong>Starting values an agent wrote are held on <code>cub mini</code>'s delivery paths, not on two paths with plain <code>cub</code>.</strong> <code>cub mini pull</code>, <code>pull-key</code>, <code>deploy-from-hub</code> and a release made by <code>cub mini promote</code> or <code>cub mini approve</code> refuse them until you approve. A reader key made with plain <code>cub</code>, and a release published with plain <code>cub</code> of a later approved change, are not held. Who wrote a file is read from the Claude plugin's record on this machine; with no record, the files are taken as yours. From plugin 0.82.0 both a hub that started by itself and <code>cub mini adopt</code>, whoever runs it, mark starting values when an agent wrote the files; approving <code>APP-base/adopt</code>, which the steps already ask of you, approves them. Not marked: an app adopted by an earlier version, a Kustomize repository, and the defaults an app takes from its pattern.</li>
+<li><strong>A request between agents works on one hub, and only <code>cub mini</code> checks it.</strong> Requests across hubs or teams are not made. The ConfigHub server does not itself refuse a change order that names a request it cannot back: approved with plain <code>cub</code> instead of <code>cub mini approve</code>, it is not checked. An agent that also holds a person's sign-in goes around it (<a href="approvals.html#one-agent-asks-another-for-a-change">one agent asks another</a>).</li>
+<li><strong>The agent's own reason is kept only for a value it names.</strong> If an agent writes &quot;two pods&quot; and never &quot;replicas&quot;, nothing is kept for replicas. The words are the agent's, and are not checked against what is true. In Codex, only the agent's closing message is read.</li>
+<li><strong><code>cub mini adopt</code> refuses some Kustomize overlays.</strong> A copy in the hub holds the base's resources with the overlay's values, so an overlay that adds or leaves out a resource, takes a field out, or changes a list's length is refused by name, and nothing is written (<a href="journeys/existing-app.html#what-adopt-refuses-in-a-kustomize-repository">what adopt refuses</a>).</li>
+<li><strong>Parameter Store readback checks the AWS parameter.</strong> The packaged cub plugin delivered an approved shared-hub revision to a real AWS test parameter. A service must reload the parameter and report the value to verify what the service is running. The <a href="examples/walkthroughs/starter-parameter-store.html#testing">walkthrough</a> describes the tested path.</li>
+<li><strong>The inventory reads one repository's files.</strong> A folder deployed from another repository shows as deployed by nothing, and the inventory says what the files ask for, not what is running. For an ApplicationSet that picks clusters by label, it says which label, not which clusters have it (<a href="inventory.html#what-it-does-not-do">what it does not do</a>).</li>
+<li><strong>ConfigHub's approval controls deployment only when its path consumes the approved configuration.</strong> For Vercel, Fly, Heroku or Unikraft Cloud, keep the provider’s production credentials with the owner or delivery process. A shell signed in as a provider administrator can still change production directly. A VM can pull approved files, and a cluster can deploy approved releases from the hub. When Argo CD or Flux deploys from Git, branch protection and CODEOWNERS on that repository are the gate. They already give an approval of an exact commit by a named person.</li>
+<li><p><strong>A careful setup can match part of each example.</strong> Each of these does part of the job without ConfigHub:</p>
+<ul class="tight">
+<li>a <code>CLAUDE.md</code> rule asking agents to log changes made on a cluster;</li>
+<li>a Kubernetes ServiceAccount of the agent's own, so that the cluster refuses its writes to production;</li>
+<li>an audit log with one identity for each agent session;</li>
+<li>a Kustomize patch keeping a pinned value through a vendor's upgrade;</li>
+<li>branch protection or CODEOWNERS on the repository Argo CD or Flux deploys from.</li>
+</ul>
+<p>What ConfigHub adds beyond them:</p>
+<ul class="tight">
+<li>A change made on a cluster is recorded, even when the person said &quot;only on the cluster&quot;.</li>
+<li>Why each value is set is kept by value, across sessions.</li>
+<li>An approval is given in the hub by a named person, of the exact revision. It gates what the hub delivers. Written out for Git, it can be required on the pull request with <code>cub mini copy --check-git --github-status</code>. Where Git is what deploys, CODEOWNERS gives an approval of an exact commit too.</li>
+</ul></li>
+<li><strong><code>CUB_MINI_ASK_REASONS=1</code> can show a message that reads like an error.</strong> When an agent leaves out its reasons, the Claude plugin's Stop hook asks for them, and Claude Code shows that as &quot;Stop hook error&quot;. Nothing has gone wrong, and the reasons are kept.</li>
+<li><strong>A shared workflow does not give a restricted agent creation rights.</strong> It can edit assigned open copies and propose for live. Creating another app or a new try variant needs owner setup. The workflow gives that step rather than asking for owner credentials. Hook activity metadata is not consistently shown in Codex CLI plain text; agent commentary supplies the attribution (<a href="agent-workflow.html">ordinary app requests</a>).</li>
+</ul>
+<h2 id="what-the-plugin-does-not-see">What the plugin does not see</h2>
+<p><strong>A change on the cluster that no agent session made.</strong> That includes a person's <code>kubectl edit</code> or <code>kubectl scale</code>, a controller's write, Argo CD's self-heal, and a change made through an MCP server outside a watched agent session. By default, the Claude plugin learns of cluster changes only from the commands it records. It does not read the cluster.</p>
+<p>Say a person or a controller has scaled the api to 4. The Claude plugin's stop before a deploy says nothing. An agent that checks with <code>kubectl diff</code> may find the 4 and keep it; one that doesn't puts it back to 2, with the Claude plugin or without.</p>
+<p><strong>What you can do.</strong> Set <code>CUB_MINI_READ_CLUSTER=1</code>. The Claude plugin then reads the live objects before an apply, and holds the command back once on a value no agent session recorded.</p>
+<p>To list what was set on the cluster outside Git, and who set it, run <code>bin/confighub mini drift --dir DIR</code>. It reads the cluster and changes nothing.</p>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/limits.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

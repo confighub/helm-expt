@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Working with the tools you already have — ConfigHub for coding agents documentation (docs/integrations.md).">
+<title>Working with the tools you already have · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/integrations.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/integrations.md">Source on GitHub →</a>
+  </div>
+<h1 id="working-with-the-tools-you-already-have">Working with the tools you already have</h1>
+<p>This page is for someone who wants to know what the Claude plugin does with a tool they already use, and how far along each one is. The Claude plugin hands each job to the tool made for it, and does not try to replace it.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Your tool</th><th>What you get</th><th>How to set it up</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Git and GitHub</td><td>The reason for a change kept with the commit and shown in the pull request</td><td><a href="git-and-github.html">Git, GitHub and a hub</a></td><td>Works</td></tr>
+<tr><td>Any MCP server</td><td>Each call in the record, and as much checking as you choose</td><td><a href="how-it-works.html#how-closely-mcp-calls-are-watched">How closely MCP calls are watched</a></td><td>Claude Code, and Codex with a local MCP server. Not yet with a payments or hosted database server</td></tr>
+<tr><td>A sandbox or container</td><td>The record, and the stop before an undo, across sandboxes that share only the repository</td><td><a href="ci-and-sandboxes.html">In CI or a sandbox</a></td><td><code>sandbox-exec</code> and Linux containers</td></tr>
+<tr><td>nono</td><td>Kernel/OS sandbox isolation paired with <code>mini lock</code>, <code>mini exec --mode test --capture</code> (refuses <code>sk_live_*</code> before boot), and <code>starters/nono.yaml</code></td><td><a href="examples/walkthroughs/tool-nono-daytona.html">nono + Daytona safe sandbox guide</a></td><td>Works with <code>mini exec --mode test --capture</code> and <code>nono</code> starter</td></tr>
+<tr><td>Google AX</td><td>Bounded cloud agent sandbox defaults (<code>GOOGLE_AX_SANDBOX_MODE=test</code>, <code>GOOGLE_AX_MAX_STEPS=50</code>, <code>starters/google-ax.yaml</code>), <code>SIGTERM</code> teardown capture, and <code>confighub env shell --capture-on-exit</code></td><td><a href="ci-and-sandboxes.html#partner-runtime-templates">In CI or a sandbox</a></td><td>Works with <code>env exec</code>, <code>env shell --capture-on-exit</code>, and <code>google-ax</code> starter</td></tr>
+<tr><td>OpenAI API</td><td><code>OPENAI_MODEL=gpt-4o-mini</code>, retry/timeout defaults (<code>openai.yaml</code>), plus <code>mini exec --mode test --conn openai=test:env://OPENAI_API_KEY</code></td><td><a href="examples/walkthroughs/tool-nono-daytona.html">nono + Daytona safe sandbox guide</a> · <a href="examples/walkthroughs/starter-addons-stripe-supabase-resend.html">Add-on starters walkthrough</a></td><td>Starter YAML and <code>mini exec --capture</code> guardrails tested</td></tr>
+<tr><td>Entire</td><td>The reason for a value, with the checkpoint of each session</td><td><a href="entire.html">If you use Entire</a></td><td>Works</td></tr>
+<tr><td>Vercel</td><td>Recorded reasons beside current project settings and local env files, plus <code>--compare --card</code> drift checks</td><td><code>confighub mini changes --why NAME --vercel production</code>, with a linked project and signed-in CLI; live delivery via <code>/confighub:staging</code></td><td>Works with real Vercel accounts (delivery, updates, rollbacks, and live link checks tested)</td></tr>
+<tr><td>Fly.io</td><td>Machine rollover of approved settings (<code>APP_SUPPORT_HOURS</code>) and read-only <code>--compare --card</code> diffs without rebuilding images</td><td><code>/confighub:staging</code> with <code>fly.toml</code> and <code>flyctl</code>, or <code>cub mini deliver --compare --card --from heroku:... --to fly:...</code></td><td>Adapter and Machine-count checks verified; live account deploy requires billing-active Fly account</td></tr>
+<tr><td>Heroku</td><td>Read-only config comparison against Fly, Vercel, or Unikraft with unprinted credential copy commands</td><td><code>cub mini deliver --compare --card --from heroku:APP --to fly:FLY_APP</code> (see <a href="heroku.html">Heroku guide</a>)</td><td>Verified against stand-in and live compare checks</td></tr>
+<tr><td>Unikraft Cloud</td><td>Same immutable digest-pinned image rolled across instances on approval (<code>INCIDENT_BANNER</code>)</td><td><code>/confighub:staging</code> with signed-in <code>unikraft</code> CLI (see <a href="examples/walkthroughs/starter-unikraft.html">Unikraft walkthrough</a>)</td><td>Verified instance lifecycle and rollover flows</td></tr>
+<tr><td>Daytona</td><td>Disposable cloud sandboxes that pull staging defaults at boot and save captured diffs (including <code>SIGTERM</code>) into <code>waiting</code></td><td><code>confighub env exec --app shop --mode test --capture -- daytona exec -- CMD</code> (see <a href="examples/walkthroughs/tool-nono-daytona.html">nono + Daytona guide</a>)</td><td>Verified end-to-end against live EU Daytona sandboxes</td></tr>
+<tr><td>OpenTelemetry</td><td>Each change sent separately to your collector</td><td><code>CUB_MINI_OTEL=1</code>: <a href="how-it-works.html#settings">settings</a></td><td>Works with OpenTelemetry Collector Contrib 0.111.0, including redaction and a retry after the collector is down. Authentication, TLS and retention not tried</td></tr>
+<tr><td>Vault</td><td>Owner supplies a Vault value through standard input; the runtime key reads it, the proposal key cannot</td><td>Pipe the value in: <code>vault kv get -field=KEY PATH | cub mini secret set APP KEY --variant live --change-desc &quot;WHY&quot;</code> (<a href="from-plugin-to-confighub.html#a-secret-for-live-that-no-agent-can-read">a secret for live</a>)</td><td>Works with Vault 2.2.1 in development mode, rotation included. You copy each value yourself: it isn't a live Vault provider, and production Vault policies haven't been tried</td></tr>
+<tr><td>A monitor or alert</td><td>Agents stopped when it fires</td><td>Have it run <code>touch ~/.confighub/halt</code> on the machine</td><td>Works when your monitor runs that command</td></tr>
+<tr><td>Sigstore</td><td>Checking the record with <code>cosign</code></td><td><a href="signed-records.html">Signed records</a></td><td>Works</td></tr>
+<tr><td>SPIFFE</td><td>The record signed with the agent's own workload identity</td><td><a href="signed-records.html#signing-with-the-agents-own-identity">Signed records</a></td><td>Works</td></tr>
+<tr><td>Argo CD and Flux</td><td>Clusters deploy what a hub approved</td><td><a href="gitops-over-oci.html">GitOps over OCI</a></td><td>Works, on a local cluster and on a shared hub on confighub.com</td></tr>
+</tbody>
+</table></div>
+<p><strong>Recording and delivery are separate.</strong> The Claude plugin records supported Vercel and AWS changes. Applying approved hub settings to Vercel has run against a real Hobby project on the published package. The packaged Parameter Store cub plugin delivered an owner-approved revision from a shared hub to a real AWS test parameter. See the <a href="examples/walkthroughs/starter-parameter-store.html#testing">Parameter Store walkthrough</a>. Delivery works to files, VM services through file pull, and clusters through Argo CD or Flux; each needs its configured delivery path.</p>
+<p>If you try one of these, we'd like to hear how it went: <a href="https://github.com/confighubai/confighub-mini-plugin/issues">open an issue</a>.</p>
+<p>Not here because other tools do them: running agents at scale, and hardening kernels, browsers and libraries.</p>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/integrations.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Try the plugin on its own — ConfigHub for coding agents documentation (docs/try-the-plugin.md).">
+<title>Try the plugin on its own · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/try-the-plugin.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-the-plugin.md">Source on GitHub →</a>
+  </div>
+<h1 id="try-the-plugin-on-its-own">Try the plugin on its own</h1>
+<p>Give your next session the reason for an uncommitted edit. The plugin records the change on your machine. You need Git and Claude Code or Codex. No server or ConfigHub account is required.</p>
+<p>Already in your own app? Ask <strong>“What does ConfigHub remember about a setting we changed here, and why?”</strong> If your local record is empty, make one change with a reason. The example below gives you a setting to try. Starting from an empty folder? <a href="journeys/new-app.html">Build your first app</a>.</p>
+<p>Once the plugin has recorded an edit, open a fresh chat in the same app and ask <strong>“What did we change here and why?”</strong> The answer can include settings Git ignores. <a href="evidence.html#asking-what-changed-without-naming-confighub">See both clients’ answers</a>.</p>
+<h2 id="try-it-in-five-minutes">Try it in five minutes</h2>
+<p>Use your own Git app or the sample below. <strong>You</strong> ask for an edit, then open a fresh chat. <strong>Your agent</strong> edits the setting and later reads the record to explain why.</p>
+<ol class="tight">
+<li><strong>Install the plugin</strong> (skip if already installed):
+<p><strong>Claude Code:</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
+claude plugin install confighub@confighub</code></pre></div>
+<p><em>(Using <strong>Codex CLI</strong>? Follow the <a href="codex.html#set-it-up">one-command Codex setup</a> and approve <code>/hooks</code> instead.)</em></p>
+<p>If Claude Code says the marketplace’s “network source differs,” run <code>claude plugin marketplace list</code>. If <code>confighub</code> points to the older skills repository, follow its <a href="https://github.com/confighub/confighub-skills#moving-an-older-installation">one-time migration</a>, then retry the install.</p></li>
+<li><strong>Open a fresh session in your app folder</strong> so the plugin is active. Pick a non-secret setting you actually want to change and give the reason in your request. To try the example without changing your app, create this sample folder and start a fresh session there:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir try-confighub &amp;&amp; cd try-confighub &amp;&amp; git init -q &amp;&amp;
+  printf 'CACHE=off\n' &gt; .env &amp;&amp; git add -f .env</code></pre></div></li>
+<li><strong>Ask for the edit.</strong> Here’s the request for the sample folder. In your own app, use the setting and reason you picked.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Turn the cache on in .env for next week's sale. Don't commit.</code></pre></div></li>
+<li><strong>Open a fresh session</strong> in the same folder and ask:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Why is the cache on?</code></pre></div></li>
+</ol>
+<h3 id="what-you-should-see">What you should see</h3>
+<p>Even though nobody made a Git commit, the fresh session recovers both the previous value (<code>off → on</code>) and your reason about next week's sale.</p>
+<p>You can also inspect the record directly:</p>
+<ul class="tight">
+<li><strong>In Claude Code:</strong> type <code>/confighub:why CACHE</code></li>
+<li><strong>In Terminal (Codex):</strong> run <code>~/.codex/confighub/bin/confighub mini changes</code></li>
+</ul>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CACHE: on in .env
+  off → on
+  asked: &quot;Turn the cache on in .env for next week's sale. Don't commit.&quot;</code></pre></div>
+<p>If you used the sample, you can delete <code>try-confighub</code> when you're done.</p>
+<p><strong>Want to see a change running?</strong> In an existing Node app with a heading read from <code>.env</code>, ask “Try the heading ‘Evening collection’ in a preview I can keep until tomorrow. Leave my usual app alone.” Your agent offers to attach the app locally. Say yes. On first use it downloads mini, then checks the page and gives you its address in this chat. When you come back, ask “Where’s the preview, and what does it say?” <a href="journeys/existing-app.html#run-a-preview-of-my-app">Run a preview of my app</a>.</p>
+<p>See <a href="evidence.html#two-first-actions-in-fresh-sessions">measured session timings</a> or the <a href="examples/walkthroughs/tool-plugin.html">full plugin walkthrough</a>.</p>
+<hr>
+<h2 id="why-git-alone-misses-this">Why Git alone misses this</h2>
+<p>Suppose Session 1 raises <code>replicas</code> from <code>2</code> to <code>4</code> for Friday's flash sale without committing, and Session 2 is asked to cut costs and sets <code>replicas: 1</code>. Comparing the original file with the final one shows <code>2 → 1</code>. The intermediate value and the sale request are missing from that diff.</p>
+<p>On a supported Claude Code edit, a later session can see this warning before changing the value:</p>
+<blockquote class="callout">
+<p><strong>This change undoes an earlier one.</strong> The file already had an uncommitted change that raised replicas from 2 to 4. A session earlier today made it, with this request: <em>&quot;Friday's flash sale will quadruple traffic to the api: give it 4 replicas.&quot;</em></p>
+</blockquote>
+<p>Codex can recover the same history. Its hooks record <code>apply_patch</code> edits <strong>after</strong> they run. The <a href="how-it-works.html#client-capabilities">capability table</a> identifies which operations get a warning or can be refused. <a href="evidence.html">See the measured runs</a>.</p>
+<h2 id="what-it-records-and-never-records">What it records (and never records)</h2>
+<ul class="tight">
+<li><strong>Recorded:</strong> Changed keys in <code>.env</code>, Kubernetes manifests, Helm values, Kustomize, Compose, GitHub Actions, and Terraform files; state-changing CLI commands (<code>kubectl</code>, <code>helm</code>, <code>terraform</code>, <code>vercel</code>, <code>fly</code>, <code>aws ssm</code>, <code>cub</code>) and MCP tool calls; the user request and the agent's stated rationale. Each entry is cryptographically signed (<a href="signed-records.html">signed records</a>).</li>
+<li><strong>Never recorded:</strong> Command outputs, full file copies, or anything resembling a password, secret, key, or connection-string credential. Nothing leaves your machine unless you opt in (<a href="how-it-works.html#what-it-records-and-what-it-does-not">all details</a> · <a href="limits.html">what we do not claim</a>).</li>
+</ul>
+<details>
+<summary><strong>Personal field locks, config-only undo, status card &amp;amp; redacted diff export</strong></summary>
+<ul class="tight">
+<li><strong>Lock a critical key locally:</strong> <code>confighub mini lock STRIPE_MODE --reason &quot;Keep test mode&quot;</code> makes <code>PreToolUse</code> refuse agent overwrites until you run <code>confighub mini lock --unlock STRIPE_MODE</code>. Check active locks and recent reasons anytime with <code>confighub mini card</code>.</li>
+<li><strong>Undo only config edits cleanly:</strong> <code>confighub mini undo --dry-run</code> previews reverting tracked settings recorded by the plugin without touching source code (<code>confighub mini undo</code> applies it).</li>
+<li><strong>Share a redacted diff report:</strong> <code>confighub mini changes --export-html diff.html</code> or <code>--export-md diff.md</code> writes a standalone secret-redacted diff summary (or <code>--upload-diff URL</code> on a server supporting <code>/v1/diffs</code>).</li>
+</ul>
+</details>
+<details>
+<summary><strong>Emergency stop &amp;amp; MCP tool guardrails</strong></summary>
+<ul class="tight">
+<li><p><strong>Pause all Claude Code sessions at their next tool call:</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>touch ~/.confighub/halt   # remove the file to resume</code></pre></div>
+<p>See <a href="examples/walkthroughs/story-19-recovery.html">Sam's bad afternoon</a> for full incident recovery.</p></li>
+<li><strong>Control MCP write calls:</strong> Use <code>/confighub:checks</code> (<code>log</code>, <code>warn</code>, <code>repeats</code>, or <code>ask</code>) in Claude Code to hold back duplicate side effects (like double refunds) or require human confirmation (<a href="how-it-works.html#how-closely-mcp-calls-are-watched">how MCP checks work</a>).</li>
+</ul>
+</details>
+<details>
+<summary><strong>Share plugin setup with your team via Git</strong></summary>
+<p>Add these keys to <code>.claude/settings.json</code> in your repository so teammates opening the project in Claude Code get the marketplace automatically:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>{
+  &quot;extraKnownMarketplaces&quot;: {
+    &quot;confighub&quot;: { &quot;source&quot;: { &quot;source&quot;: &quot;github&quot;, &quot;repo&quot;: &quot;confighubai/confighub-mini-plugin&quot; } }
+  },
+  &quot;enabledPlugins&quot;: { &quot;confighub@confighub&quot;: true }
+}</code></pre></div>
+<p>If <code>/plugin</code> reports the plugin is enabled but not yet installed, run <code>claude plugin install confighub@confighub --scope project</code> once.</p>
+</details>
+<h2 id="when-you-want-more-than-a-local-record">When you want more than a local record</h2>
+<p>A record informs you and your agents, but an agent running with your credentials can still touch production. Add a <strong>hub</strong> when you want hard environment boundaries:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Goal</th><th>Next step</th></tr></thead>
+<tbody>
+<tr><td>Comment changed config values + reasons on every GitHub PR</td><td>Add the one-step <a href="review-readme.html">PR review Action</a></td></tr>
+<tr><td>Review a proposed production change</td><td><a href="approvals.html">See what you are approving</a></td></tr>
+<tr><td>Keep your overrides cleanly across upstream Helm chart upgrades</td><td>Install the local hub (<a href="install-mini.html">install</a>) and see <a href="your-own-chart.html">your own Helm chart</a></td></tr>
+<tr><td>Run agents in CI or sandboxes with disposable hubs</td><td>See <a href="ci-readme.html">agents in CI</a> and <a href="ci-and-sandboxes.html">CI &amp; sandboxes</a></td></tr>
+<tr><td>Share records, keys, and approvals across teammates</td><td>Connect to <a href="git-and-github.html">a shared hub</a> or see <a href="agents-that-run-for-weeks.html">unattended agents</a></td></tr>
+</tbody>
+</table></div>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-the-plugin.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

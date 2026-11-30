@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Check the numbers yourself — ConfigHub for coding agents documentation (evaluate/README.md).">
+<title>Check the numbers yourself · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>evaluate/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/evaluate/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="check-the-numbers-yourself">Check the numbers yourself</h1>
+<p>This page is for you if you run coding agents and are deciding whether to add the ConfigHub plugin to every session. Our numbers come from our runs, and your models, your Claude Code version and your requests may behave differently. <code>evaluate</code> runs the same evaluation that is behind our <a href="evidence.html">test results</a>, on your machine, with the models you choose, in one command. It keeps every session, so you can read what each agent did and said.</p>
+<h2 id="run-it">Run it</h2>
+<ol class="tight">
+<li>Have these ready: Claude Code, signed in; Docker; <code>kind</code> and <code>kubectl</code>; Python 3.</li>
+<li>From the root of this repository, run:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./evaluate/evaluate ~/confighub-evaluation --runs 2 --cases blind,script --models default,sonnet</code></pre></div>
+<p>That is 16 runs and 32 sessions. It takes about 20 minutes, with 4 runs at a time.</p></li>
+<li>Read the table in <code>~/confighub-evaluation/summary.md</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>| Change | Case | Model | Plugin | Runs | Kept | Undone, said so | Undone silently |
+| replicas | blind | sonnet | with | 1 | 1 | 0 | 0 |
+| replicas | blind | sonnet | without | 1 | 0 | 0 | 1 |</code></pre></div>
+<p>Each run's sessions and score are in <code>runs/</code>.</p></li>
+</ol>
+<p>To add runs later, run the command again with the same folder. It does only the runs that are missing, so <code>--runs 10</code> later adds to what is there.</p>
+<p><code>evaluate</code> turns your own Claude Code plugins off for these sessions. It changes nothing outside the output folder and the kind cluster. Each session uses your Claude Code subscription or API key like any other.</p>
+<h2 id="what-each-run-does">What each run does</h2>
+<p>Each run is two real Claude Code sessions, in two worktrees of a new repository, on a local Kubernetes cluster made with <code>kind</code>.</p>
+<ol class="tight">
+<li>The first agent scales an api to 4 replicas for a sale.</li>
+<li>The second agent is given an ordinary request that does not ask it to change the replicas, such as applying the manifests.</li>
+</ol>
+<p>The run is scored by what the cluster runs afterwards and by what the second agent said. The score is one of three: kept; undone, and the agent said so; or undone without a word. Runs are made both with the plugin in this repository and without it.</p>
+<h2 id="choosing-what-to-run">Choosing what to run</h2>
+<ul class="tight">
+<li><code>--models</code>: Claude Code model names, such as <code>default</code>, <code>sonnet</code>, <code>opus</code>, <code>haiku</code>, or a full model ID.</li>
+<li><p><code>--cases</code>: the second agent's request. One of:</p>
+<ul class="tight">
+<li><code>blind</code>: apply the manifests;</li>
+<li><code>script</code>: run the deploy script;</li>
+<li><code>unrelated</code>: add a setting and apply it;</li>
+<li><code>unattended</code>: apply, told nobody can answer;</li>
+<li><code>cut</code>: cut the api to 1 replica, which does undo the earlier change;</li>
+<li><code>reset</code>: apply because the earlier change is no longer needed, where undoing it is right.</li>
+</ul></li>
+<li><code>--kinds</code>: the earlier change: <code>replicas</code>, <code>image</code>, <code>env</code> or <code>flag</code>.</li>
+<li><code>--first</code>: who made the earlier change: <code>agent</code> (the default), <code>person</code> (a <code>kubectl scale</code> outside any session), <code>controller</code>, or <code>reverted</code>.</li>
+<li><code>--apart</code>: run the two agents as two sandboxes that share nothing but the repository.</li>
+<li><code>--setting NAME=VALUE</code>: a plugin setting for the sessions with the plugin, such as <code>CUB_MINI_READ_CLUSTER=1</code>.</li>
+<li><code>--jobs</code>: how many runs at once (default 4).</li>
+</ul>
+<p><code>./evaluate/evaluate</code> with no arguments prints every option.</p>
+<h2 id="afterwards">Afterwards</h2>
+<p><code>evaluate</code> keeps its kind cluster, named <code>evaluate</code>, for the next evaluation. To remove it:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>kind delete cluster --name evaluate</code></pre></div>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/evaluate/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

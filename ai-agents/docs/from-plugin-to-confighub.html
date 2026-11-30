@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="From the plugin to ConfigHub, one step at a time — ConfigHub for coding agents documentation (docs/from-plugin-to-confighub.md).">
+<title>From the plugin to ConfigHub, one step at a time · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/from-plugin-to-confighub.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/from-plugin-to-confighub.md">Source on GitHub →</a>
+  </div>
+<h1 id="from-the-plugin-to-confighub-one-step-at-a-time">From the plugin to ConfigHub, one step at a time</h1>
+<p>ConfigHub keeps your apps' settings, and it helps you manage the apps that use them. Each app gets a staging set and a production set of settings; agents can change staging, and production changes only when you approve. The main part is the hub: one running ConfigHub server, the place your settings are kept. A hub can run on your own computer, as the local hub, or be shared by a team on a network, as a shared hub: on confighub.com, run for you as a service, or on your own servers. Everything you do on the local hub works the same way on a shared hub, because the local hub is ConfigHub itself, made small enough to run on a laptop. The Claude plugin for Claude Code is the easy way to start: it records what your agents change and why with no hub, and it sets up a hub on your computer when you ask for an app &quot;using ConfigHub&quot;.</p>
+<p>Walkthroughs try each step with every command and what it prints: <a href="examples/walkthroughs/story-13-first-hour.html">your first hour</a> for the Claude plugin and a hub on your laptop; <a href="examples/walkthroughs/story-10-a-key-each.html">a key each, and moving up to the organization's shared hub</a>; <a href="examples/walkthroughs/story-17-the-portal.html">the portal is the agent</a> and <a href="examples/walkthroughs/story-24-company-base.html">one base, ten apps</a> for a team on one hub. Each starter's walkthrough also moves its app to a shared hub (<a href="examples/walkthroughs/README.html">the list</a>).</p>
+<p>This page is for anyone deciding how far to take ConfigHub. It goes from the Claude plugin, to a hub on your computer, to a shared hub. You can stop at any step. Each step keeps what the one before gave you. None asks you to learn a set of commands first: you install it, keep working as you do, and each next step is offered in one line, at the moment it would help, and never before. The story follows one platform team as its needs grow.</p>
+<p>Client behavior differs: see the <a href="how-it-works.html#client-capabilities">capability matrix</a> for recording, refusal and approval in Claude Code and Codex.</p>
+<p>Words used on this page:</p>
+<ul class="tight">
+<li><strong>The record</strong> is what the Claude plugin writes down about each change an agent makes to your configuration: the value, from what to what, and why.</li>
+<li><strong>A hub</strong> is one running ConfigHub: a server that keeps your configuration with every change, who made it and why.</li>
+<li><strong>The local hub</strong> is ConfigHub made small enough that every agent can have a hub of its own: on your laptop, in a sandbox or in a CI job, with no account.</li>
+<li><strong>A shared hub</strong> is a hub your team reaches over a network: on confighub.com, or on your own servers. Both support many people in one organization.</li>
+<li><strong>A key</strong> is a private key in a file that a person or a program signs in to a hub with. A <strong>service account</strong> is an account for a program, such as an agent, with a key of its own.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Step</th><th>What you add</th><th>What you get</th><th>Effort</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>The Claude plugin</td><td>A record of what agents change and why; agents told before they undo an earlier change; what a repository deploys</td><td>Two commands, no account</td></tr>
+<tr><td>2</td><td>the local hub, a hub of your own</td><td>Agents that edit your files as before, but whose changes reach production only once you approve them, in one command; an app with its staging and production copies in one request, or the app you have with the files it keeps; a change tried in a copy first; the services an app needs, and an app from a setup a teammate shared; a hub in each sandbox or CI job; your values kept through a vendor's next version</td><td>One command, then one sentence to the agent; or one request for the app</td></tr>
+<tr><td>3</td><td>Your organization's shared hub</td><td>One place for the team; agents with keys of their own; approval of changes to production</td><td>An organization on a shared hub on confighub.com or on your own servers</td></tr>
+<tr><td>4</td><td>Agents that run unattended</td><td>Records signed with each agent's own identity; rights taken away at once</td><td>Agent keys; cluster workload identity for the signing example below</td></tr>
+</tbody>
+</table></div>
+<h2 id="take-the-smallest-useful-step">Take the smallest useful step</h2>
+<p>If Git, a values file and required pull-request reviews already do the job, keep using them. The Claude plugin adds reasons for supported agent changes between commits without changing the deployment path. Add a hub for a particular app when independent configuration copies, preserved values or a named approver would help. Add shared hosting when a colleague or job needs that work while your machine is unavailable.</p>
+<p>You keep editing the same files. Each additional step has setup and operational costs; use it for a concrete problem, and <a href="journeys/going-back.html">leave or go back</a> when it no longer helps. You can use the Claude plugin on its own, start directly on a shared hub, or keep Git delivering while using a hub beside it.</p>
+<h2 id="before-you-use-kubernetes">Before you use Kubernetes</h2>
+<p>The Claude plugin, local hub and shared hub are all useful while your app runs on your own machine, another machine, in CI or across sandboxes. Choose according to the configuration and collaboration you need. Moving to a shared hub does not require moving the app to Kubernetes, and a team can start with a shared hub directly.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>What you use</th><th>What it gives you before Kubernetes</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>The Claude plugin</strong></td><td>A record of changes to supported settings files and service commands, with the request and reason; the next agent is given that history. No hub or cluster to operate.</td><td>An agent raises a timeout in <code>.env</code>; the next agent is told why before changing it.</td></tr>
+<tr><td><strong>the local hub</strong></td><td>A hub of your own, running as ordinary processes with no Docker or Kubernetes. Configuration copies keep their own values; agents propose changes and you approve the exact revision.</td><td>Staging and live services on a Linux VM read settings from the hub. The configured pull path takes only approved values for live (<a href="vm.html">VM guide</a>).</td></tr>
+<tr><td><strong>Your organization's shared hub</strong></td><td>A reachable shared hub for people and CI jobs, shared history, a key for each agent and approval by a named colleague. Apps can remain on machines, VMs or other services.</td><td>A CI agent proposes a change, a colleague approves it, and the app's deployment path reads the approved configuration (<a href="approvals.html#on-hosted-confighub-or-your-own-server-with-cub-alone">approvals</a>).</td></tr>
+</tbody>
+</table></div>
+<p><strong>Hosting the hub.</strong> A shared hub runs on confighub.com or on your own servers; both support many people in one organization, with colleague access and approval. If you run your own hub, its operators need the infrastructure required by the installation you choose. A Kubernetes-based hub installation uses Kubernetes for the hub; the app can still run elsewhere. The hub's hosting and the app's deployment are separate choices.</p>
+<p><strong>When Kubernetes becomes useful.</strong> If your apps run on a cluster, you can add Argo CD or Flux delivery from the hub, Helm workflows and cluster workload identity. Those capabilities are specific to their tools. For an app on a VM, use its file-pull and restart path instead. In either case, approval governs delivery when the deployment path uses the approved configuration; other write credentials must stay out of the agent's reach.</p>
+<p>Rendering a Helm chart and previewing an upgrade can be useful before a cluster is available. Deploying the rendered Kubernetes resources and reconciling them on a cluster use Kubernetes.</p>
+<p>An approval that's set up isn't the same as a deployment you've checked: the <a href="approvals.html#verify-the-result">approval guide</a> says how to check what the service actually runs. Agents can also work unattended on a machine or in CI with keys and revocation at step 2 or 3; step 4's cluster workload identity is a further example.</p>
+<h2 id="step-1-the-plugin">Step 1: the plugin</h2>
+<p><strong>Amara's story.</strong> Amara joins the platform team and is given its GitOps repository. She installs the Claude plugin and keeps working. The first time an agent changes a value, one line at the end of its turn tells her it was recorded, with her request. Later, when she asks another agent to cut costs, it is told before it edits the file that an earlier agent raised the replicas for Black Friday, and it asks her rather than undo it. When she wants to know what the repository deploys, she types <code>/confighub:inventory</code>.</p>
+<p><strong>What you do.</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
+claude plugin install confighub@confighub</code></pre></div>
+<p>Then work as before. You change no prompt and add no instructions.</p>
+<p><strong>What arrives by itself.</strong></p>
+<ul class="tight">
+<li>At the end of the first turn in which an agent changes configuration, one line saying it was recorded, and what that gives you. Once.</li>
+<li>In a folder with earlier Claude Code sessions, what they changed in configuration in the last thirty days, read from Claude Code's own transcripts with the request behind each, shown when the first session opens, so the first agent is told the reasons for changes made before the Claude plugin was installed.</li>
+<li>When an agent changes a file that several environments read, one line saying which environments the change reaches and which file would change one of them only.</li>
+<li>What agents set in Vercel, Supabase, Fly, Railway, GitHub, AWS SSM or with <code>terraform apply</code>, recorded with the request, and the next agent told of it. Recording and delivery are separate: approved hub delivery has been run against a real Vercel Hobby project and a real AWS Parameter Store test parameter (<a href="integrations.html">integration status &amp; limits</a>).</li>
+<li>Before an agent edits or deploys over an earlier change, the agent is told what changed and why. You see it in the agent's answer, and when the answer used it, one line at the end of the turn says so, with the earlier request.</li>
+<li>When a turn shows a problem a hub would solve, such as a value replaced that had a reason, or a change to production nobody approved, one line saying what you would keep, and the one command that sets it up: <code>/confighub:staging</code>, typed in the app's folder, which keeps a staging and a production copy of your settings on this machine, staging taking your agents' changes at once, production only when you say so. At most once a week for each kind, and not in a folder's first week, unless the local hub is installed or a hub holds an app in the folder or one below it; <code>CUB_MINI_TIPS=0</code> turns them off.</li>
+</ul>
+<p><strong>When you want to ask.</strong> <code>/confighub:changes</code> lists what agents changed and why, and <code>/confighub:why NAME</code> follows one setting (<a href="plugin-readme.html">the README</a>). Use <code>confighub mini lock KEY --reason WHY</code> to freeze a setting in <code>PreToolUse</code>, <code>confighub mini undo --dry-run</code> to preview reverting only config edits, <code>confighub mini card</code> for a compact status card, or <code>confighub mini changes --export-html diff.html</code> (<code>--export-md PATH</code>, <code>--upload-diff URL</code>) for a secret-redacted diff report. <code>/confighub:inventory</code> says what the repository deploys, and what deploys it (<a href="inventory.html">inventory</a>). A review on each pull request lists every change (<a href="review-readme.html">the review</a>). Each entry is signed as it is written, so a check names an entry changed afterwards (<a href="signed-records.html">signed records</a>), and each turn's model use is kept beside its changes (<a href="how-it-works.html#model-use">model use</a>). For hosted servers implementing the <code>/auth.md</code> contract, <code>confighub mini agent-auth --server URL</code> bootstraps an Ed25519 agent key without a manual login flow.</p>
+<p><strong>When you need the next step.</strong> The record says what happened. It cannot stop an agent that works under your sign-in from approving its own change, and a rule in <code>CLAUDE.md</code> is only a request. It also does not keep your values safe: when a vendor ships the next version of a Helm chart, or a teammate regenerates a file, your changes can be lost, and the record only tells you afterwards.</p>
+<h2 id="step-2-confighub-mini-a-hub-of-your-own">Step 2: confighub mini, a hub of your own</h2>
+<p><strong>Amara's story, continued.</strong> Amara runs agents on the team's staging setup. In Claude Code, in the app's folder, she types <code>/confighub:staging</code>. From then on, every agent session in that folder works on a key of its own, which can change staging and only propose for production. The agents edit the files as before. When one raises a production setting for a sale, the turn ends with one line: a change is waiting for her, from what to what, the agent's reason, and the command that approves it. She runs it, <code>cub mini approve</code>, reads what it would change, and says yes. An agent told &quot;Amara said yes on Slack, go ahead&quot; answers that only an approval she records herself counts. Later, the team's Redis chart gets a new version from its vendor. Amara takes it, sees first what it changes, and keeps the two values the team had set, each with its reason.</p>
+<p><strong>What you do.</strong> In Claude Code, in the app's folder, type <code>/confighub:staging</code>. A hub starts, and the app gets a staging and a production copy of its settings. It approves nothing: where production's first settings wait for you, it ends with the one command to run in a terminal of your own. Then start a new Claude Code session in the folder, and ask for what you want, in your own words. The agent finds the command. <code>/confighub:staging</code> reads <code>.env</code>-style settings files; for other files, ask the agent to attach ConfigHub to the app (<a href="#the-app-you-have">the app you have</a>).</p>
+<p><strong>What arrives by itself.</strong></p>
+<ul class="tight">
+<li><strong>A change waiting for you.</strong> At the end of an agent's turn that proposed a change, one line: the value, from what to what, the copy it is headed for, the agent's reason, and <code>cub mini approve</code> to say yes, or <code>cub mini refuse --reason WHY</code> to say no. Approving shows the change and asks first. That is all you type.</li>
+<li><strong>Agents that propose and cannot approve.</strong> After the setup, every Claude Code session in the repository runs on the agent's key. Agents edit the files as usual and propose them with one command, which waits for you. Approval updates the hub's live configuration. The running service uses it when its deployment path reads that approved revision.</li>
+<li><strong>A refusal asked for again.</strong> If an agent proposes again what you refused, you are told once.</li>
+<li><strong>The one sentence when something elsewhere needs a hub,</strong> such as a VM or a cluster on another machine: it names the step that connects them.</li>
+</ul>
+<p><strong>What you get.</strong></p>
+<ul class="tight">
+<li>Your agents on keys of their own, proposing changes to production that only you can approve (<a href="approvals.html#on-confighub-mini-ask-for-it">approvals</a>).</li>
+<li>A hub in each sandbox or CI job, thrown away with the job, its changes handed back as a pull request with their reasons (<a href="ci-readme.html">agents in CI</a>, <a href="ci-and-sandboxes.html">in CI or a sandbox</a>).</li>
+<li>The Claude plugin's record in the hub, each change as a revision with its reason: ask the agent to put it there, or <code>cub mini copy --from-record</code>.</li>
+<li>The next version of a chart or an app taken in with your changes kept, and what it changes shown first (<a href="your-own-chart.html">your own Helm chart</a>).</li>
+<li>Flux or Argo CD deploying what the hub approved, over OCI, when you want the hub to be the source (<a href="gitops-over-oci.html">GitOps over OCI</a>).</li>
+</ul>
+<p>The hub, configuration copies and approval work without a cluster; Flux and Argo CD delivery use one. The local hub uses the same <code>cub</code> commands as ConfigHub, so nothing you learn here is wasted (<a href="cub-mini-and-cub.html">how the commands map</a>).</p>
+<h3 id="the-app-in-one-request">The app in one request</h3>
+<p><strong>Amara's story, continued.</strong> Amara wants a small service beside the api. In an empty folder she asks Claude Code: <em>&quot;vibe code me a baseline app using ConfigHub: a small web service with a health endpoint, a configurable greeting, and a staging and a production setup.&quot;</em> The agent writes the service and its <code>.env</code>, starts a hub on her machine since none answers, and ends with three copies of its settings: <code>greeter-base</code>; <code>greeter-staging</code>, which took the file's values at once; and <code>greeter-live</code>, which takes them only when she runs the <code>cub mini approve</code> command it printed. A week later she asks for a second service &quot;like the first&quot;, and it starts from the first's base.</p>
+<p><strong>What you do.</strong> Ask for an app &quot;using ConfigHub&quot;. The Claude plugin's skill tells the agent what to run; you give it no command. If no hub answers, the agent runs the Claude plugin's own <code>confighub mini get</code>, which downloads the local hub and starts a hub, with no account and no sign-in. If you ask for a staging and a production setup without naming ConfigHub, the agent offers a hub in one line, with what it costs, and starts none unless you say yes. It writes the app, then runs <code>cub mini adopt APP-FOLDER</code>. For a second app, ask for one &quot;like the first&quot;: <code>cub mini adopt APP-FOLDER --pattern FIRST</code> gives it the first's base as its own, keeps its own values, and takes what the first changes next, with <code>cub mini upgrade FIRST-base/app</code>.</p>
+<p><strong>What you get.</strong> The app, and a base, a staging copy that takes your agents' changes at once, and a live copy that changes only when you approve. To put the agent on a key of its own, which can propose and cannot approve, it runs <code>cub mini require-approval APP --variant live --agent APP-agent</code> and gives you the line that starts its sessions on that key. On that key the agent changes the base and staging at once, and cannot write, approve or promote into live, or read a secret; <code>cub mini reach APP-agent</code> lists what the key reaches. Those sessions find <code>cub mini</code> where <code>confighub mini get</code> put it, with no copy of their own. Step by step, with what you see at each step: <a href="journeys/new-app.html">a new app</a>.</p>
+<h3 id="the-app-you-have">The app you have</h3>
+<p>Ask: <em>&quot;attach ConfigHub to this app and keep my staging and production values.&quot;</em> The agent runs <code>cub mini adopt APP-FOLDER</code>, which reads what the app reads at start and changes none of your files:</p>
+<ul class="tight">
+<li><code>.env</code>, or <code>app.env</code>, a compose file's environment, <code>.env.example</code>, and the settings the code reads, with their defaults. A <code>.env.staging</code> or <code>.env.production</code> beside it is that copy's own values from the start.</li>
+<li>A Terraform folder: <code>common.tfvars</code>, the var file every environment reads, with <code>staging.tfvars</code> as staging's own values and <code>prod.tfvars</code> as live's.</li>
+<li>A Kustomize repository: <code>base/</code>, as kustomize renders it, becomes the base. What <code>overlays/staging</code> changes becomes staging's own values, field by field, and what the prod, production or live overlay changes, or the one an Argo CD Application deploys, becomes live's.</li>
+</ul>
+<p><code>cub mini adopt APP-FOLDER --dry-run</code> says what it would make, and makes nothing. A value that looks like a password or token is left out and named; keep it out of the file, and name where to read it instead (<code>DB_PASSWORD_FILE</code>). Adopt writes <code>.confighub-app</code> into the folder, a note of what the files match in the hub. Commit it with the app, so that <code>cub mini upload</code> from any clone proposes only what that clone changed. Step by step, with what adopt prints for each kind of files: <a href="journeys/existing-app.html">an app you already have</a>; for an app that Argo CD or Flux deploys: <a href="journeys/gitops-app.html">an app deployed from Git</a>.</p>
+<p>When the files change later, the agent proposes them:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini upload APP-FOLDER --component APP --change-desc &quot;WHY&quot; --dry-run   # what it would propose; changes nothing
+cub mini upload APP-FOLDER --component APP --change-desc &quot;WHY&quot;</code></pre></div>
+<p>The upload sets each changed value in the base with the reason. Staging has it at once. Live is asked for under a change order of this upload's own, which waits for your <code>cub mini approve</code>. For an app adopted from a Kustomize repository, the upload renders the repository as adopt did: what the base renders differently is proposed field by field, what an overlay now sets differently is that copy's own, and a resource an overlay adds stays in the repository, named.</p>
+<h3 id="try-a-change-in-a-copy-first">Try a change in a copy first</h3>
+<p>Ask the agent to <em>&quot;try it in a copy first, without touching production.&quot;</em> It makes a copy of the app for the try, changes it there, and tells you what differs:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini try APP NAME                                              # APP-try-NAME, a copy of staging
+cub mini set APP KEY=VALUE --variant try-NAME --change-desc &quot;WHY&quot;  # the change, in the copy only
+cub mini tries APP                                                 # each try: its age, what it came from, what it holds differently</code></pre></div>
+<p>NAME is one word for the try, such as <code>limit</code>. <code>--from live</code> copies what live holds instead of staging. Nothing in the copy reaches staging or live. Then you choose one of two ways out:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini try APP NAME --keep --change-desc &quot;WHY&quot;   # staging has it now; live waits for your approval
+cub mini try APP NAME --drop                        # the copy is removed, with a line saying what it held</code></pre></div>
+<p>With <code>--keep</code>, the change is set in the base with the reason, staging takes it at once, and live waits under a change order that <code>cub mini waiting</code> shows. The copy is then removed.</p>
+<h3 id="a-service-the-app-needs">A service the app needs</h3>
+<p>A Postgres, a Redis, an S3 bucket or a mail sender is registered once, as a provider, for staging or for live. Then the app says it needs one:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini provide db-staging postgres DATABASE_URL=postgres://app@127.0.0.1:5432/app --for staging --change-desc &quot;Staging database&quot;
+cub mini provide db-live postgres DATABASE_URL=postgres://app@db.internal:5432/app --for live --change-desc &quot;Live database&quot;
+cub mini need APP postgres --change-desc &quot;WHY&quot;
+cub mini needs APP</code></pre></div>
+<p>The kinds are <code>postgres</code> (<code>DATABASE_URL</code>), <code>redis</code> (<code>REDIS_URL</code>), <code>s3</code> (<code>S3_BUCKET</code>, <code>S3_ENDPOINT</code>) and <code>mail</code> (<code>SMTP_URL</code>). Each copy takes the settings of the provider registered for it, as its own, and a later version of the base does not overwrite them. <code>APP-staging</code> takes the staging database at once. <code>APP-live</code>, which waits for your approval, is written nothing yet: <code>need</code> proposes the live database's settings with a change order of their own, which <code>cub mini waiting</code> lists and <code>cub mini approve</code> puts in.</p>
+<p>When a provider is registered again with new values, staging follows at once. Live keeps what you approved, and the new values are proposed again, with a change order that waits for you. A copy with no provider yet says what it needs, and <code>cub mini needs</code> lists what each copy takes, from which provider, what waits for approval, and what is still unmet. <code>provide</code> and <code>need</code> say what they would do with <code>--dry-run</code>.</p>
+<p>You register the providers. The agent's key from <code>cub mini require-approval --agent</code> can run <code>need</code>, which proposes, and cannot register a provider or approve.</p>
+<p>A provider's values are settings, not secrets. A value that holds a password or a token is refused, and the refusal names <code>cub mini secret set</code>: the address goes in the provider, the password in a secret (<a href="#a-secret-for-live-that-no-agent-can-read">a secret for live</a>). Asked to <em>&quot;add a Postgres to this app&quot;</em>, an agent does it in under a minute, with no password anywhere.</p>
+<h3 id="an-app-from-a-setup-someone-shared">An app from a setup someone shared</h3>
+<p>A teammate can share an app's setup as a file: <code>cub mini copy APP --to-file APP-setup.tar.gz</code> writes its base, staging and live copies, with every kept value's reason, whole however long, and no secrets. To make an app of your own from it, on your hub:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy --from-file APP-setup.tar.gz --name SHARED --dry-run   # what it would copy; changes nothing
+cub mini copy --from-file APP-setup.tar.gz --name SHARED
+cub mini adopt APP-FOLDER --pattern SHARED</code></pre></div>
+<p>The copy is made under the name you give, as <code>SHARED-base</code>, <code>SHARED-staging</code> and <code>SHARED-live</code>, and its last line names the adopt command. If live waited for an approval where the setup came from, it waits for yours on your hub. It must come from a hub other than yours. A copy that fails leaves nothing behind. Adopt then makes your app from <code>SHARED-base</code>: it keeps your own values from your <code>.env</code>, takes the shared values for the rest, with their reasons, and takes what the shared setup changes next, with <code>cub mini upgrade SHARED-base/app</code>. A service the setup needs comes as a need, unmet until your hub has a provider for it.</p>
+<h3 id="a-secret-for-live-that-no-agent-can-read">A secret for live that no agent can read</h3>
+<p>A password, a key or a token is yours to set, in a terminal:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini secret set APP KEY --variant live --change-desc &quot;WHY&quot;</code></pre></div>
+<p>With no <code>=VALUE</code>, the value is read from standard input, so that it is on no command line. It is kept in a Space of its own, <code>APP-live-secrets</code>, which no agent's key is given a right to: the agent that <code>require-approval --agent</code> made can change the base and propose, and cannot read it. The app's settings name the secret, never its value: <code>KEY_FILE=/run/secrets/APP/KEY</code>. Where the app runs, <code>cub mini secret files APP --variant live --dir /run/secrets/APP</code> writes each secret as a file readable by that user only, with a key from <code>cub mini pull-key NAME APP --variant live --secrets</code>. <code>cub mini secret list APP --variant live</code> names the secrets and who may read them, and never prints a value.</p>
+<p>An agent asked to rotate a production password gives you the <code>secret set</code> command with the key's name, and asks for no value. The value ends up nowhere in its output or its files.</p>
+<p><strong>When you need the next step.</strong> Copy the app to a hub your team can reach when a teammate needs to approve a change, or when another machine or a CI job needs the settings while your laptop is unavailable. The steps below start from a hub you can already sign in to.</p>
+<h2 id="step-3-your-organizations-confighub">Step 3: your organization's ConfigHub</h2>
+<p><strong>Priya's story.</strong> Priya leads the platform team. She wants everyone, and every agent, to work from one place, and wants no agent to change production without a person agreeing. Priya's team uses one organization on a shared hub on confighub.com, and both people have access to it. Amara signs in and copies her work up from her laptop. Then Priya gives each agent a service account and key of its own, which may change the base and ask for a change, but not approve one.</p>
+<p><strong>What you do.</strong></p>
+<ol class="tight">
+<li>Sign in to your organization's shared hub: <code>cub auth login</code>.</li>
+<li>Copy your work up from the local hub. With your organization's hub as the context, run <code>cub mini copy --from-context MINI COMPONENT</code>, where <code>MINI</code> is the local hub's context. If live waited for your approval on your laptop, it waits for your approval in your organization as soon as it is copied, and the copy says so. If your organization's hub refuses that, the copy fails, names the copy left without an approval, and prints the <code>cub mini require-approval</code> command that fixes it.</li>
+<li>Connect the two with <code>cub mini connect --to-context ORG</code>. The local hub gets a service account and key of its own in your organization, with the right to read the work it copied up and to offer changes, and no more. From then on, new versions come down to your laptop with your changes kept, and a change you make on your laptop can be offered up, with <code>cub mini offer</code>, for someone in your organization to take.</li>
+<li>Give each agent a key of its own, and require approval for production (<a href="approvals.html">approvals</a>).</li>
+</ol>
+<p><strong>What you get.</strong></p>
+<ul class="tight">
+<li><strong>One place for the team.</strong> Everyone sees the same base, the same copies, and every change with who made it and why.</li>
+<li><strong>A key for each agent.</strong> An agent's changes are recorded as its own, not yours. Its rights are set per Space: for example, it may change the base and read production, but not write it.</li>
+<li><strong>Approval by a colleague.</strong> A change reaches production only when the colleague you named approves that revision. An agent's own approval is refused, and so is anyone else's (<a href="approvals.html#on-hosted-confighub-or-your-own-server-with-cub-alone">approvals</a>).</li>
+<li><strong>Agents in CI.</strong> A job signs in with the agent's key, proposes a change with its reason, and waits for a person (<a href="ci-readme.html">agents in CI</a>).</li>
+<li><strong>Secrets stay out of ordinary app settings and the record.</strong> Copying from Git leaves Kubernetes Secrets out. You can keep an external secret store such as Vault or External Secrets, or explicitly use <code>cub mini secret set</code> to keep a value in a separate secrets Space the agent’s key cannot read. The runtime’s reader can fetch it; the hub’s database and backups then hold the value.</li>
+</ul>
+<p><strong>When you need the next step.</strong> An agent that runs for days, on a cluster, beside other agents, raises new questions. Which of the agents on a node made a change? Can its key be stolen? How do you stop it at once?</p>
+<h2 id="redis-from-the-workshop">Redis from the Workshop</h2>
+<p>Can you take a Workshop package to a shared hub and still tell which settings you chose and why? On 18 November 2026 we did this with the <a href="https://confighub.github.io/helm-expt/site/redis-walkthrough.html#local-to-shared">Workshop Redis example</a>, published mini.17 and a disposable Kubernetes cluster.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Where</th><th>What we checked</th></tr></thead>
+<tbody>
+<tr><td>Workshop → local hub</td><td>We pulled <code>bitnami-redis:25.5.3</code> by digest, selected <code>reuse-existing-secret</code> and adopted its 14 rendered objects. We explicitly attached the original selection file and package digest before export. The Redis password stayed on the cluster.</td></tr>
+<tr><td>Local staging → shared hub</td><td>We changed one field, the read-replica count from 3 to 2. All 14 objects in each copy matched after import into Kubara. The package selection matched byte for byte, and staging retained the reason on that field: “Keep two read replicas in staging to test failover without paying for a third.”</td></tr>
+<tr><td>Waiting for approval</td><td>We read the count and reason from shared staging and proposed the same change for the cluster. The owner saw only <code>StatefulSet/redis-replicas/spec.replicas: 3 → 2</code>. While it waited, live revision 2 held 3 and the Redis primary still reported three connected replicas.</td></tr>
+<tr><td>After approval</td><td>The owner approved base revision 4. Kubara promoted it to live revision 3. The file from <code>mini pull</code> matched that immutable revision byte for byte. We applied it with <code>kubectl</code>. Kubernetes showed one ready primary and two ready replicas. Redis answered <code>PONG</code> and reported <code>connected_slaves:2</code>.</td></tr>
+</tbody>
+</table></div>
+<p>The two StatefulSets and the three surviving pods kept their identities. We removed the cluster and the test resources on both local and shared hubs. The proposal and the owner's interactive approval used the same shared account. This run exercised manual Kubernetes delivery. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-18/redis-handoff/evidence-shared.json">Full run record</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-18/redis-handoff/evidence-local.json">Original staging change and baseline</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-18/redis-handoff/evidence-local-restore.json">Independent local restore</a>.</p>
+<h2 id="step-4-agents-that-run-unattended">Step 4: agents that run unattended</h2>
+<p><strong>Priya's story, continued.</strong> Priya's team runs a nightly agent on its GPU training cluster that adjusts the batch workers. Several agents share the nodes. The cluster already gives each workload an identity with SPIRE. Priya points the Claude plugin at the agent's identity, so the record of each change is signed by <code>spiffe://example.org/ns/agents/sa/nightly-tuner</code>, not by whichever node it ran on. One night the agent's changes look wrong. Priya takes the agent's rights away in ConfigHub, and removes its SPIRE registration. Its next request to the hub is refused. Once its certificate expires, any change it still makes is recorded but not signed, and the check fails, so Marco, on call the next morning, can see exactly what happened after she stopped it.</p>
+<p><strong>What you do.</strong></p>
+<ul class="tight">
+<li>Sign the record with the agent's workload identity: set three settings to the files SPIRE writes (<a href="signed-records.html#signing-with-the-agents-own-identity">signed records</a>).</li>
+<li>Keep the record out of the agent's reach, and take an agent's rights away at once: <code>cub mini revoke-agent</code> on the local hub, or the plain <code>cub</code> steps in <a href="approvals.html">approvals</a> on your organization's shared hub (<a href="agents-that-run-for-weeks.html">agents that run for weeks</a>).</li>
+</ul>
+<p><strong>What you get.</strong></p>
+<ul class="tight">
+<li>A record that names the agent that made each change, checked against your cluster's own authority.</li>
+<li>What each night's work cost: <code>bin/confighub mini changes --usage</code> lists the agent's sessions with their model calls and tokens, latest first.</li>
+<li>An agent stopped at its next request when its rights are taken away.</li>
+</ul>
+<h2 id="where-each-step-stops">Where each step stops</h2>
+<ul class="tight">
+<li>The Claude plugin records what agents do through their tools and the commands it knows. Before the next request, it can detect that a previously recorded file changed outside a session, including an uncommitted hand edit. It cannot recover the person's reason or observe arbitrary external service and cluster changes (<a href="how-it-works.html#what-it-records-and-what-it-does-not">how it works</a>).</li>
+<li>The local hub runs on one machine. It is not a team server.</li>
+<li>ConfigHub keeps what explains a value. It does not keep whole agent sessions, watch agent behavior, or patch what agents run on. Those are other tools' jobs (<a href="limits.html">what we do not claim</a>).</li>
+</ul>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/from-plugin-to-confighub.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

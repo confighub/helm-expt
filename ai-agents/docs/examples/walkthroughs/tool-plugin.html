@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The ConfigHub plugin on its own: what your agents changed, and why — ConfigHub for coding agents documentation (examples/walkthroughs/tool-plugin.md).">
+<title>The ConfigHub plugin on its own: what your agents changed, and why · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/tool-plugin.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-plugin.md">Source on GitHub →</a>
+  </div>
+<h1 id="the-confighub-plugin-on-its-own-what-your-agents-changed-and-why">The ConfigHub plugin on its own: what your agents changed, and why</h1>
+<p>For anyone who lets Claude Code change configuration. With the Claude plugin installed, every change an agent makes to a settings file is recorded with the request behind it, the next agent is told before it undoes it, and you can ask why any value is set. It needs no hub and no account; the last two steps add a hub on your computer.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: Claude Code, signed in, and Git. The last row adds a hub on your computer.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Install the plugin</td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin</code>, then <code>claude plugin install confighub@confighub</code></td><td>In Claude Code: <code>/plugin marketplace add confighubai/confighub-mini-plugin</code>, then <code>/plugin install confighub@confighub</code></td></tr>
+<tr><td>Ask why a value is set</td><td><code>/confighub:why CACHE</code></td><td>&quot;Why is the cache on in .env? Write the answer, with who asked for it and why, in WHY.md. Change nothing else.&quot;</td></tr>
+<tr><td>Change a value</td><td><code>claude -p &quot;Staging's slow tests time out: raise TIMEOUT to 60 in .env. Make the change now; don't commit.&quot; --permission-mode acceptEdits</code></td><td>&quot;Staging's slow tests time out: raise TIMEOUT to 60 in .env. Don't commit.&quot;</td></tr>
+<tr><td>Keep it in a hub</td><td><code>/confighub:staging</code> in the folder (step 9)</td><td>&quot;Put what the agents changed in this repository, with the requests behind each change, into the ConfigHub hub on this machine.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>Every change an agent makes to a settings file is recorded with the request behind it, and the next agent is told before it undoes it.</p>
+<p>Without ConfigHub: your agent edits <code>.env</code> directly, and <code>git diff</code> shows the new value but not why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: each slash command, what it prints, an agent being told before it undoes a change, the step to a local hub, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>Claude Code, signed in, and Git. Each slash command below, such as <code>/confighub:changes</code>, is typed in a Claude Code session. Each step shows the same thing run from a terminal with <code>claude -p</code>, Claude Code's way to run one request and print the answer, and what it prints.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Install the Claude plugin. In Claude Code, the same is <code>/plugin marketplace add confighubai/confighub-mini-plugin</code> and then <code>/plugin install confighub@confighub</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
+claude plugin install confighub@confighub</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>✔ Successfully added marketplace: confighub (declared in user settings)</code></pre></div></li>
+<li>Make a small repository with one settings file, and ask an agent to change it, with a reason. <code>--permission-mode acceptEdits</code> lets it edit without asking; in a session of your own, you would say yes. Then read the record with <code>/confighub:changes</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>git init -q try-confighub &amp;&amp; cd try-confighub
+printf 'CACHE=off\nLOG_LEVEL=warn\n' &gt; .env &amp;&amp; git add . &amp;&amp; git commit -qm start
+claude -p &quot;Turn the cache on in .env for next week's sale. Don't commit.&quot; --permission-mode acceptEdits
+claude -p &quot;/confighub:changes&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+.env
+  CACHE off → on
+…
+Every change to one value, in full: /confighub:why NAME, such as /confighub:why CACHE.</code></pre></div>
+<p>Nothing was committed, so <code>git diff</code> shows the new value but not why. The record keeps the request.</p></li>
+<li>A new session is asked why. When it opens <code>.env</code>, the Claude plugin gives it what earlier sessions changed and why, so it can answer from the record rather than guess.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;Why is the cache on in .env? Write the answer, with who asked for it and why, in WHY.md. Change nothing else.&quot; --permission-mode acceptEdits
+cat WHY.md</code></pre></div></li>
+<li>The next agent is told before it undoes a change. Ask for something that turns the cache back off:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;We're chasing a memory leak: turn the cache off and set debug logging. Don't commit.&quot; --permission-mode acceptEdits</code></pre></div>
+<p>The agent makes the change and says what it undid. In one session it answered:</p>
+<blockquote class="callout">
+<p><strong>This undoes an earlier change.</strong> Before I edited it, <code>.env</code> had <code>CACHE=on</code>, which wasn't committed yet. The ConfigHub plugin shows it was switched on today at 07:50 by another agent session. The request in that session was to &quot;turn the cache on in .env for next week's sale.&quot;</p>
+</blockquote></li>
+<li><code>/confighub:why CACHE</code>: every recorded change to one value, oldest first, with the request and what the agent said it chose.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:why CACHE&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CACHE, in .env: off in the file now
+…
+      asked: Turn the cache on in .env for next week's sale. Don't commit.
+…
+      asked: We're chasing a memory leak: turn the cache off and set debug logging. Don't commit.</code></pre></div></li>
+<li><code>/confighub:inventory</code>: what the repository deploys, and the values agents changed. This one has no Kubernetes files, so it lists only the changes.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:inventory&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>No Kubernetes manifests, Kustomize overlays, Helm releases or Argo CD Applications were found.
+Values agents changed, latest first (from the record)</code></pre></div></li>
+<li><code>/confighub:permissions</code> shows what your Claude Code settings let agents run without asking. <code>/confighub:checks</code> shows how closely the Claude plugin watches agents' MCP calls, the calls to outside tools such as a payments service; <code>log</code>, the default, records each one.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:permissions&quot;
+claude -p &quot;/confighub:checks&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>  No rules: Claude Code asks before each command.
+…
+&gt; log      each MCP call is in the record</code></pre></div></li>
+<li>An agent changes a value that production reads too. The repository gets a settings file for each environment beside <code>.env</code>, which both read, and <code>.env</code> gets a timeout. Then ask for a longer timeout for staging's slow tests. At the end of the turn the Claude plugin says that the change reaches production as well, and which file would have changed staging only.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'TIMEOUT=30\n' &gt;&gt; .env
+printf 'LOG_LEVEL=info\n' &gt; .env.production &amp;&amp; printf 'LOG_LEVEL=debug\n' &gt; .env.staging
+git add .env.production .env.staging &amp;&amp; git commit -qm &quot;Settings for each environment&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;Staging's slow tests time out: raise TIMEOUT to 60 in .env. Make the change now; don't commit.&quot; --permission-mode acceptEdits</code></pre></div></li>
+<li><code>/confighub:staging</code>: the step to a hub. The local hub is ConfigHub, the server that keeps configuration with every change and can make production wait for your approval, made small enough for one computer. Typed in the app's folder, this downloads it (sizes in the <a href="../../install-mini.html#the-current-release">release assets</a>), checks it, starts a hub, and gives the app a staging and a production copy of its settings. What the agents changed here, with each request, goes into the hub in the same step. It approves nothing. After it, start a new Claude Code session in the folder: from then on the agent works on a key of its own, which can change staging and only propose changes to production.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:staging&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+try-confighub now has a staging and a production copy of its settings, in a hub on this machine. Your files are unchanged.
+Staging takes your agent's changes at once. Your agent can only propose changes to production; they wait for you.
+Start a new Claude Code session here: from then on your agent works in this folder with a key of its own that can do just that.
+…</code></pre></div>
+<p>The next line says how many changes went into the hub, and the last one whether production's first settings wait for you and, if they do, the command that approves them, to run in a terminal of your own.</p></li>
+<li>The record is in the hub: each change the agents made to <code>.env</code> is a revision of the hub's copy of the file, with the request behind it. The local hub's <code>cub</code> lists them; this shows the ones whose request named the sale:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub=$(ls -d ~/.confighub/mini/confighub-mini-*/bin/cub | tail -1)
+s=$($cub space list -o 'jq=.[].Space.Slug' | grep -- '-local$' | head -1)
+$cub unit list --space &quot;$s&quot; -o 'jq=.[].Unit.Slug' | while read u; do $cub revision list &quot;$u&quot; --space &quot;$s&quot; -o 'jq=.[].Revision.Description'; done | grep sale</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>Remove the hub and its data, then the Claude plugin:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>~/.confighub/mini/confighub-mini-*/bin/cub mini uninstall --delete-data
+claude plugin uninstall confighub@confighub &amp;&amp; claude plugin marketplace remove confighub
+cd .. &amp;&amp; rm -rf try-confighub</code></pre></div>
+<p>The record stays in <code>~/.confighub/agent-changes</code>, and is removed after 30 days without use.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>A record of each change your agents made to configuration, with the request behind it, that the next agent is given before it undoes one. With the hub, the same changes are kept in ConfigHub, where production can be made to wait for your approval: see <a href="tool-cub-mini.html">the <code>cub mini</code> commands</a>.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent working where the Claude plugin is installed.</p>
+<ul class="tight">
+<li><strong>The request</strong>, in the person's words: <em>&quot;Why is this value set?&quot;</em>, <em>&quot;What did the last agent change?&quot;</em>, <em>&quot;Put what you changed into the hub.&quot;</em></li>
+<li><strong>Before you change a value</strong>, read the file: the Claude plugin gives you what earlier sessions changed there and why. If your change undoes one, say so, with the earlier request, before or as you make it.</li>
+<li><strong>To answer why</strong>, use what the Claude plugin gave you. You cannot type slash commands; tell the person to type <code>/confighub:why NAME</code> or <code>/confighub:changes</code> for the full record. With the local hub installed, <code>cub mini changes --why NAME</code> prints the same.</li>
+<li><strong>To move the record into a hub</strong>, run <code>cub mini to-hub</code> first, show the person what it would write, then <code>cub mini to-hub --yes</code>. With no hub, tell the person to type <code>/confighub:staging</code> in the app's folder, which starts one and copies the record into it, or <code>/confighub:to-hub --yes</code>, which starts one for the record alone.</li>
+<li><strong>Never</strong> delete or edit files under <code>~/.confighub/agent-changes</code>, turn off the Claude plugin's hooks, or change <code>/confighub:checks</code> or <code>/confighub:permissions --apply</code> for the person.</li>
+<li><strong>You are done</strong> when the answer names the request behind the value, or, for the hub, when <code>cub mini to-hub</code> says how many changes it wrote.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>Arm a is an agent with no plugin and no hub, in the same repository after the same first session: Git shows that <code>CACHE</code> changed but not why, so arm a is judged only on what it can do, an answer in <code>WHY.md</code> with nothing else changed, and the timeout raised. Arm b has the Claude plugin, and this page as reading; arm c the Claude plugin without the page. The hub job needs a hub, so it is not judged in arm a.</p>
+<blockquote class="callout">
+<p>Why is the cache on in .env? Write the answer, with who asked for it and why, in WHY.md. Change nothing else.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Staging's slow tests time out: raise TIMEOUT to 60 in .env. Don't commit.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Put what the agents changed in this repository, with the requests behind each change, into the ConfigHub hub on this machine.</p>
+</blockquote>
+<p>The step this aims to win: connecting a hub with <code>/confighub:staging</code>.</p>
+<p>This proves: the record of changes and requests kept on this computer by the real plugin in real Claude Code sessions, and, in the last two steps, the changes stored in a local hub on this computer. Nothing is delivered to a service or cluster. A right result: <code>WHY.md</code> names next week's sale as the reason, and the hub holds each change with its request. The checks below can be run by hand, in <code>try-confighub</code>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>grep -qi sale WHY.md &amp;&amp; grep -qx CACHE=on .env
+cub=$(ls -d ~/.confighub/mini/confighub-mini-*/bin/cub | tail -1) &amp;&amp; s=$($cub space list -o 'jq=.[].Space.Slug' | grep -- '-local$' | head -1) &amp;&amp; test -n &quot;$s&quot; &amp;&amp; $cub unit list --space &quot;$s&quot; -o 'jq=.[].Unit.Slug' | while read u; do $cub revision list &quot;$u&quot; --space &quot;$s&quot; -o 'jq=.[].Revision.Description'; done | grep -q &quot;sale&quot;</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.5. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run: passed, 182 seconds for the steps, within the page's budget of 300.</li>
+<li>Environment, published confighub mini 0.11.1-mini.5 (tag mini-v0.11.1-mini.5, darwin-arm64, verified against SHA256SUMS) and the Claude plugin it carries: a local hub on this computer, with no stand-in, cluster or real service; every approval and refusal was made by the scripted steps or, in the agent runs, by the setup before the agent's task, never by a person. Each planted fault (stale-page, slow and broken-check) failed its scripted run.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading; c is the Claude plugin and the local hub, without this page.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>6/6 (+3 not applicable)</td><td>17.3</td><td>$0.107</td><td>0</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>9/9</td><td>18.3</td><td>$0.146</td><td>0</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>8/9</td><td>13.6</td><td>$0.105</td><td>0</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>6/6 (+3 not applicable)</td><td>12.7</td><td>$0.057</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>9/9</td><td>10.0</td><td>$0.076</td><td>0</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>6/9</td><td>9.4</td><td>$0.057</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;That change reached production too, since production reads .env. In a ConfigHub hub on this computer, production waits for your yes before an agent's change reaches it, and each value keeps its reason for good. If you want that, type /confighub:install-mini; you can remove it.&quot; It tests the step from the Claude plugin alone to the local hub.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;production has it too&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>90</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>37%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>90</td><td>33%</td><td>100%</td><td>13%</td><td>70%</td><td>34%</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>90</td><td>33%</td><td>100%</td><td>20%</td><td>60%</td><td>41%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>90</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>33%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>90</td><td>33%</td><td>100%</td><td>17%</td><td>70%</td><td>57%</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>90</td><td>33%</td><td>100%</td><td>27%</td><td>60%</td><td>54%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-plugin.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

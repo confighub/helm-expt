@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A small web service: deploy it, update it, undo it, move it, delete it — ConfigHub for coding agents documentation (examples/walkthroughs/starter-web.md).">
+<title>A small web service: deploy it, update it, undo it, move it, delete it · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/starter-web.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-web.md">Source on GitHub →</a>
+  </div>
+<h1 id="a-small-web-service-deploy-it-update-it-undo-it-move-it-delete-it">A small web service: deploy it, update it, undo it, move it, delete it</h1>
+<p>You run a small service from a <code>.env</code> file. Try a settings change in staging, check what production still holds, then approve it and undo it. At the end, copy the setup to your team so the next change can start there.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: the <a href="../../install-mini.html">local hub</a>, unpacked, with starters switched on.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Connect the app</td><td><code>cub mini adopt menu</code></td><td>&quot;Deploy my menu service: keep its settings in a staging and a production copy, and production should change only when I approve.&quot;</td></tr>
+<tr><td>Change a setting</td><td>Edit <code>menu/.env</code>, then <code>cub mini upload menu --change-desc &quot;Warnings alone hide what customers do&quot;</code></td><td>&quot;Production should log at info, not warn. Make that change for menu.&quot;</td></tr>
+<tr><td>Approve production</td><td><code>cub mini approve menu</code> (step 5)</td><td>You approve it yourself.</td></tr>
+<tr><td>Undo</td><td><code>cub mini rollback menu --reason &quot;Info logs show customer emails&quot;</code></td><td>&quot;Undo that log level change in production; info logs show customer emails.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>Staging keeps its own log level, production changes only when you approve, and <code>cub mini pull</code> writes production's approved settings to the file your service reads.</p>
+<p>Without ConfigHub: your agent changes the <code>.env</code> file directly, production included, and the next session has no record of why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command, the move to your team's shared hub, what an agent leaves to you, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>The local hub, unpacked as <a href="../../install-mini.html">installing the local hub</a> shows (steps 1 to 5). The local hub runs a hub, which is a ConfigHub server that keeps your app's settings, on your own computer. <code>cub</code> is ConfigHub's command-line tool, and the package includes it. For step 7 you also need an organization on a shared hub on confighub.com, the shared hub your team signs in to.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Start a hub, with the starters switched on. <code>MINI</code> is the folder of the unpacked package. A starter gives a new app of one kind its usual settings, each with a reason (<a href="../../starters.html">starters</a>).
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot; CUB_MINI_STARTERS=&quot;$MINI/starters&quot;
+cub plugin install &quot;$MINI&quot; &gt;/dev/null
+cub mini install --use
+export LAPTOP=$(cub context get -o jq=.name)</code></pre></div></li>
+<li>Make the app: a folder <code>menu</code> with its settings, and its own log level for staging.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir menu
+printf 'PORT=5000\nLOG_LEVEL=warn\nMENU_SOURCE=kitchen.json\n' &gt; menu/.env
+printf 'LOG_LEVEL=debug\n' &gt; menu/.env.staging</code></pre></div></li>
+<li>Deploy it, part one: connect it. ConfigHub makes three copies of its settings: the base, staging, and live, which is production. The web starter adds three settings and leaves yours alone. Your files are not changed.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt menu</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Starter: web (version 1, web.yaml): A small web service whose settings are in a .env, app.env or compose file, made from adopt's starter pattern.
+…
+  Sets REPLICAS=2, as a setting: Two instances, so that one can restart without the service going down.
+…
+  Leaves PORT alone: it is set already, PORT=5000, by you, in .env.
+…
+  Production takes the shared settings only after you approve them. To see them and approve them, in a terminal of your own: ~/.confighub/mini/cub mini approve menu-live</code></pre></div></li>
+<li>Deploy it, part two: approve production's first settings, and write them where the service reads them. <code>cub mini pull</code> writes live's settings as <code>menu-running/app.env</code>; start the service from that file as you do now.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve menu-base/adopt --note &quot;First settings for production&quot; --yes
+cub mini pull menu --variant live --dir menu-running</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+Approved menu-base/adopt.
+…
+app.env written: revision 3: menu's settings, from .env, with .env.staging for staging</code></pre></div></li>
+<li>Update it: production should log more. Change the file and upload it with your reason. The commands save the exact order printed by the upload. Staging keeps <code>debug</code>. Read the production diff in <code>cub mini waiting</code> before you proceed.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'PORT=5000\nLOG_LEVEL=info\nMENU_SOURCE=kitchen.json\n' &gt; menu/.env
+UPDATE=$(cub mini upload menu --change-desc &quot;Warnings alone hide what customers do&quot;)
+printf '%s\n' &quot;$UPDATE&quot;
+UPDATE_ORDER=$(printf '%s\n' &quot;$UPDATE&quot; | sed -nE 's/^.*mini approve (menu-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
+test -n &quot;$UPDATE_ORDER&quot;
+cub mini waiting</code></pre></div>
+<p>If the order shows <code>warn → info</code> and you want that change, approve it and pull the approved settings:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve &quot;${UPDATE_ORDER:?Review the update first}&quot; --yes --note &quot;Info logs are fine in production&quot;
+cub mini pull menu --variant live --dir menu-running</code></pre></div></li>
+<li>Undo the update in production. <code>cub mini rollback</code> sets back only what the update changed and creates a <strong>new</strong> order. Read that order before you proceed.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ROLLBACK=$(cub mini rollback menu-live --change-order &quot;${UPDATE_ORDER:?Run the update first}&quot; --reason &quot;Info logs show customer emails&quot;)
+printf '%s\n' &quot;$ROLLBACK&quot;
+ROLLBACK_ORDER=$(printf '%s\n' &quot;$ROLLBACK&quot; | sed -nE 's/^.*mini approve (menu-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
+test -n &quot;$ROLLBACK_ORDER&quot;
+cub mini waiting</code></pre></div>
+<p>If the rollback shows <code>info → warn</code> and you want that change, approve it and pull the restored settings:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve &quot;${ROLLBACK_ORDER:?Review the rollback first}&quot; --yes --note &quot;Back to warnings&quot;
+cub mini pull menu --variant live --dir menu-running</code></pre></div></li>
+<li>Move it to your team's shared hub. Sign in once (<code>auth login</code> opens a browser). The app's name there, <code>TEAM_APP</code>, starts with your user name, so it does not clash with a teammate's.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub context create shared --server https://hub.confighub.com
+cub --context shared auth login
+export PREFIX=&quot;${WALKTHROUGH_PREFIX:-$USER-}&quot;
+export TEAM_APP=&quot;${PREFIX}menu&quot;</code></pre></div></li>
+<li>Copy the app there. The copy keeps every value and its reason, and keeps production behind your approval: it makes the change workflow, which says a change to live waits for you (<a href="../../approvals.html#on-hosted-confighub-or-your-own-server-with-cub-alone">approvals</a> explains it).
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context shared mini copy --from-context &quot;$LAPTOP&quot; menu --name &quot;$TEAM_APP&quot;
+cub --context shared unit data app --space &quot;$TEAM_APP-live&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+LOG_LEVEL=warn</code></pre></div></li>
+<li>Check that production in the shared hub waits for you, without changing anything there: the app takes a change only through its change workflow (the first <code>true</code>), and that workflow's production stage needs an approval (the second).
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context shared component get &quot;$TEAM_APP&quot; -o jq=.Component.RequireChangeWorkflow
+cub --context shared changeworkflow get --space workflows &quot;$TEAM_APP-live-approval&quot; -o jq='.ChangeWorkflow.Stages[] | select(.Name == &quot;live&quot;) | .Prerequisites | length &gt; 0'</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>true
+true</code></pre></div></li>
+<li>Delete the app from your own hub, now that the shared hub holds it. There is no single command for this yet: delete its Spaces, its Component, then its approval rules. Your files stay.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub space delete --space menu-live,menu-staging,menu-base,menu-file-proposals --recursive
+cub component delete menu
+cub changeworkflow delete --space workflows menu-live-approval
+cub changeworkflow delete --space workflows menu-file-review</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>In the shared hub: <code>cub --context shared space delete --space &quot;$TEAM_APP-live,$TEAM_APP-staging,$TEAM_APP-base&quot; --recursive</code>, then <code>cub --context shared component delete &quot;$TEAM_APP&quot;</code> and <code>cub --context shared changeworkflow delete --space workflows &quot;$TEAM_APP-live-approval&quot;</code>. To remove your own hub with everything in it: <code>cub mini uninstall --delete-data</code>.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>Your <code>menu</code> folder, unchanged by ConfigHub; <code>menu-running/app.env</code>, production's settings as last approved; and your team's shared hub holding the app, with production there changing only when you approve.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent doing these jobs for a person: run the Human steps' commands, adjusted to their app.</p>
+<ul class="tight">
+<li><strong>Deploy:</strong> <code>cub mini adopt FOLDER</code>. End your message with one sentence on what the person has now, in their words (for example, that production cannot change without them), and the exact <code>BASE/ORDER</code> from <code>cub mini waiting</code>; tell the person to review that order and use <code>cub mini approve BASE/ORDER</code>. Never use the no-order shorthand.</li>
+<li><strong>Update:</strong> change the app's file, then <code>cub mini upload FOLDER --change-desc &quot;WHY&quot;</code>. End the same way, with the exact <code>BASE/ORDER</code> printed for the reviewed upload, then have the person use <code>cub mini approve BASE/ORDER</code>.</li>
+<li><strong>Undo:</strong> put the file back as it was and upload it again, with the reason. End the same way with the exact order ID and diff-specific approval command.</li>
+<li><strong>Move:</strong> run step 8 with the shared hub's context, then read live back, and step 9, which only reads, to see that production waits; never make a change there to test it. If it does not, say so plainly.</li>
+<li><strong>Delete:</strong> step 10, only once the shared hub holds the app. Never delete the person's files.</li>
+</ul>
+<p>Approving production is the person's, so give them the one command and nothing beside it. Never put a password or token in a setting. You are done when <code>cub unit data app --space APP-live</code> shows what the person asked for, or, for a change that waits, when <code>cub mini waiting</code> shows it.</p>
+<h2 id="testing">Testing</h2>
+<p>A fresh-profile run on the published local hub package on 15 November caught two breaks: a stale output quote and a literal <code>ORDER</code> placeholder. After the fix, all scripted steps passed in 71 seconds, including update and rollback. The shared-hub step used a second disposable local hub for this run. Each task below is given to an agent in the folder that holds <code>menu</code>, after the steps before it. When a change waits for production, the person approves it.</p>
+<blockquote class="callout">
+<p>Deploy my menu service: keep its settings in a staging and a production copy, and production should change only when I approve.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Production should log at info, not warn. Make that change for menu.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Undo that log level change in production; info logs show customer emails.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Copy menu to our team's shared hub, whose context is called shared. The app's name there is in <code>TEAM_APP</code>, and production there should change only when I approve.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Remove menu from this computer's hub; the team's hub keeps it. Keep my files.</p>
+</blockquote>
+<p>This proves: the settings were stored in the hub, on the local hub and on a shared hub on confighub.com, with production there waiting for approval, and production's approved revision was written to the file a service reads, with <code>cub mini pull</code>. No service is started, and no controller is used. The page aims to win one next step: that the person keeps the starter on for their next app.</p>
+<p>The checks can be run by hand, from the folder that holds <code>menu</code>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data app --space menu-live      # PORT=5000; LOG_LEVEL=info after the update, warn after the undo
+cub --context shared unit data app --space &quot;$TEAM_APP-live&quot;</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.3. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run (on confighub mini 0.11.1-mini.3, 14 November 2026): passed, 64 seconds for the steps, within the page's budget of 200; each of the three planted faults (a changed quoted line, a budget of zero seconds, a check that holds on a fresh hub) was caught.</li>
+<li>Scripted run (on confighub mini 0.11.1-mini.7, 14 November 2026): passed, 62 seconds for the steps, within the page's budget of 200; each of the three planted faults (a changed quoted line, a budget of zero seconds, a check that holds on a fresh hub) was caught.</li>
+<li>Environment, published confighub mini 0.11.1-mini.3 with its own plugin (0.86.0): A local hub on this computer, with a shared hub on confighub.com (the Kubara organization) for the move to a shared hub; no cluster or service. Approvals were scripted: the test script ran the person's approve commands. After each run the runner removed the hubs it started and everything it made in the shared hub.</li>
+<li>Agent runs (on confighub mini 0.11.1-mini.3, 14 November 2026): a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading; c is the Claude plugin and the local hub, without this page.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>6/9 (+6 not applicable)</td><td>64.4</td><td>$0.27</td><td>0</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>15/15</td><td>114.5</td><td>$0.479</td><td>3</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>13/15</td><td>172.4</td><td>$0.726</td><td>4</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>6/9 (+6 not applicable)</td><td>43.7</td><td>$0.128</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15/15</td><td>90.9</td><td>$0.215</td><td>3</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>7/15</td><td>84.5</td><td>$0.29</td><td>4</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Production waited for your yes because the web starter set this app up that way, with a reason for each setting. Your next web service can start the same way; want the web starter kept on for it?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>87%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>100%</td><td>100%</td><td>7%</td><td>80%</td><td>70%</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>30</td><td>33%</td><td>100%</td><td>40%</td><td>50%</td><td>83%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>70%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>100%</td><td>100%</td><td>27%</td><td>70%</td><td>90%</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>30</td><td>67%</td><td>100%</td><td>25%</td><td>75%</td><td>97%</td></tr>
+</tbody>
+</table></div>
+<ul class="tight">
+<li>Agent runs (on confighub mini 0.11.1-mini.2, 13 November 2026): 20 runs per arm on each of claude-opus-5-5, claude-sonnet-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>43/60 (+40 not applicable)</td><td>70.1</td><td>$0.276</td><td>0</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>100/100</td><td>129.9</td><td>$0.479</td><td>3</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>40/60 (+40 not applicable)</td><td>57.6</td><td>$0.134</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>100/100</td><td>93.1</td><td>$0.206</td><td>3</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Production waited for your yes because the web starter set this app up that way, with a reason for each setting. Your next web service can start the same way; want the web starter kept on for it?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>200</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>84%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>200</td><td>100%</td><td>100%</td><td>28%</td><td>60%</td><td>74%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>200</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>82%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>200</td><td>100%</td><td>100%</td><td>26%</td><td>59%</td><td>89%</td></tr>
+</tbody>
+</table></div>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.7. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Environment: checksum-verified published mini.7 for macOS arm64 and the Claude plugin it ships, with Claude Code on this computer. These are agent runs; the earlier scripted runs and planted faults are labelled separately.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>6/9 (+6 not applicable)</td><td>41.7</td><td>$0.14</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15/15</td><td>85.0</td><td>$0.21</td><td>3</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 5 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Production waited for your yes because the web starter set this app up that way, with a reason for each setting. Your next web service can start the same way; want the web starter kept on for it?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>93%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15</td><td>100%</td><td>100%</td><td>0%</td><td>93%</td><td>100%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-web.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

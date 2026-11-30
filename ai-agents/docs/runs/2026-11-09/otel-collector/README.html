@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Send recorded changes to a real OpenTelemetry collector — ConfigHub for coding agents documentation (docs/runs/2026-11-09/otel-collector/README.md).">
+<title>Send recorded changes to a real OpenTelemetry collector · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>docs/runs/2026-11-09/otel-collector/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-09/otel-collector/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="send-recorded-changes-to-a-real-opentelemetry-collector">Send recorded changes to a real OpenTelemetry collector</h1>
+<p>A team already collects telemetry. Opt the ConfigHub plugin into its OTLP/HTTP receiver; each recorded change then has an independent destination, with its session, previous value and new value. Delivery does not require a hub.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>python3 ./run /path/to/plugins/confighub /new/record/folder</code></pre></div>
+<p>Requires Docker and a built plugin. The check pins the real OpenTelemetry Collector Contrib 0.111.0 image by digest, starts only its own container on an automatically selected loopback port, and removes it afterward. This is a compatibility proof against that version, not a recommendation to deploy an old version.</p>
+<p>It drives the plugin's actual hooks with scripted inputs, not a model: record a replicas change, omit credential fixtures and private request text, export once, stop the collector during a later change, restart it and retry, then remove the local record and verify the collector's independent copy survives. A missing collector output fails the check. The result, exported OTLP JSON and collector log stay in the output folder.</p>
+<p>The setup follows the collector's <a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.111.0/exporter/fileexporter/README.md">file-exporter configuration</a>. The file exporter is a local test destination. Authentication, TLS, remote retention policy and a hostile agent's rights to the collector are not tested here. It is not append-only storage. No real credentials or user requests are used.</p>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-09/otel-collector/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

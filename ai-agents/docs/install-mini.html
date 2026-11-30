@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Install confighub mini — ConfigHub for coding agents documentation (docs/install-mini.md).">
+<title>Install confighub mini · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/install-mini.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/install-mini.md">Source on GitHub →</a>
+  </div>
+<h1 id="install-confighub-mini">Install confighub mini</h1>
+<p>The local hub is ConfigHub made small enough to run on one machine: a hub on your laptop, free, with no account, no Docker and no cluster. It keeps your app's settings with the reason for each value, and can make changes to production wait for your approval.</p>
+<p>This page shows how to install it: in one step from Claude Code, on its own without the Claude plugin, and in a container or CI job. It is also the one page that says which versions are current; other pages link here rather than name a version.</p>
+<h2 id="the-current-release">The current release</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>What</th><th>Version</th></tr></thead>
+<tbody>
+<tr><td>the local hub</td><td>0.11.24-mini.51</td></tr>
+<tr><td>The ConfigHub server inside it</td><td>v0.11.24</td></tr>
+<tr><td><code>cub</code>, ConfigHub's command-line tool, inside it</td><td>v0.11.24</td></tr>
+<tr><td>The download</td><td>Choose your platform in the <a href="https://github.com/confighubai/confighub-mini-plugin/releases/tag/mini-v0.11.24-mini.51">release assets</a> to see its download size</td></tr>
+</tbody>
+</table></div>
+<p>The Claude plugin's own version is on the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>. <code>bin/confighub mini get</code> always gets the newest local hub.</p>
+<h2 id="what-you-are-installing">What you are installing</h2>
+<p><a href="https://docs.confighub.com">ConfigHub</a> keeps your configuration, such as Kubernetes manifests and Helm values, with the reason each value is set. It also controls how a change reaches your clusters, for example by requiring a person's approval.</p>
+<p>A <em>hub</em> is one running ConfigHub server, with the database that holds your configuration. <em>the local hub</em> is ConfigHub made small enough to run a hub on one machine. The ConfigHub server and its PostgreSQL database run as ordinary processes. You need no Docker, no cluster and no account.</p>
+<p>You work with a hub through <code>cub</code>, ConfigHub's command-line tool. The package includes <code>cub</code>.</p>
+<p>There is a package for macOS and one for Linux, each for ARM and for Intel, on this repository's <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>. The sizes are in <a href="#the-current-release">the current release</a>.</p>
+<h2 id="install-in-one-step-from-claude-code">Install in one step, from Claude Code</h2>
+<p>With <a href="plugin-readme.html">the Claude plugin</a> installed, open a Claude Code session in your app's folder, one that holds a settings file such as <code>.env</code>, and type:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>/confighub:staging</code></pre></div>
+<p>When the local hub is not on your machine yet, it does the following:</p>
+<ol class="tight">
+<li>It finds the newest release.</li>
+<li>It downloads the package for your machine.</li>
+<li>It checks the package against the release's <code>SHA256SUMS</code>.</li>
+<li>It unpacks the package.</li>
+<li>It starts a hub.</li>
+</ol>
+<p>Then it gives the app a staging and a production copy of its settings in that hub. Staging takes your agent's changes at once, and production only what you approve. It asks nothing, and approves nothing. Where production's first settings wait for you, it ends with the one command that approves them, to run in a terminal of your own. Then start a new Claude Code session in the folder (<a href="approvals.html#on-confighub-mini-ask-for-it">approvals</a>).</p>
+<p>With the package already here, it downloads nothing, and starts the hub if the hub is stopped. To move to a newer release, see <a href="#move-to-a-newer-confighub-mini">below</a>.</p>
+<p>For the record alone, with no app to connect, type <code>/confighub:to-hub --yes</code>. With no hub reachable, it starts one the same way, and copies the record into it.</p>
+<p>In a terminal, or in Codex, run <code>bin/confighub mini get</code> from the plugin. It does steps 1 to 5. In a terminal, the first time on a machine, it asks one question before it starts the hub: whether a hub may start by itself for an app's settings files when an agent works in its folder (<a href="agent-workflow.html#a-hub-that-starts-by-itself-only-if-you-say-yes">what it does</a>). Enter means no. The plugin on its own carries no server, so any <code>cub mini</code> command run as <code>bin/confighub mini COMMAND</code>, such as <code>bin/confighub mini install</code> or <code>bin/confighub mini need</code>, says it needs the local hub when none is downloaded, and names <code>confighub mini get</code>.</p>
+<p>The one-step install needs nothing else on the machine: no <code>tar</code>, <code>xz</code> or <code>curl</code>, and no system certificates. It works on Linux distributions that use glibc, such as Debian, Ubuntu, Fedora, Rocky and Amazon Linux, including their slim images. Alpine uses musl, and the bundled PostgreSQL does not run on it, so the install stops before it downloads anything and says so. Use a glibc image instead. In a container, run it as a user that has an account, since PostgreSQL will not start for a user ID without one.</p>
+<h2 id="install-by-hand-without-the-plugin">Install by hand, without the plugin</h2>
+<p>These are the same steps the one-step install takes, and they need no plugin and no Claude Code.</p>
+<p>On Linux you need <code>curl</code> and <code>xz</code>. On Debian or Ubuntu, install them with <code>apt-get install curl xz-utils</code>.</p>
+<ol class="tight">
+<li>Set the version, and work out the package name for your machine. Run the next steps in the same shell, since they use <code>V</code> and <code>P</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>V=0.11.24-mini.51
+P=$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')</code></pre></div></li>
+<li>Download the package and the release's checksums:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>curl -fLO https://github.com/confighubai/confighub-mini-plugin/releases/download/mini-v$V/confighub-mini-$V-$P.tar.xz
+curl -fLO https://github.com/confighubai/confighub-mini-plugin/releases/download/mini-v$V/SHA256SUMS</code></pre></div></li>
+<li>Check the package against the checksums:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>grep &quot; confighub-mini-$V-$P.tar.xz&quot; SHA256SUMS | shasum -a 256 -c</code></pre></div>
+<p>If your machine has no <code>shasum</code>, use <code>sha256sum -c</code> in its place.</p></li>
+<li>Unpack the package, and go into its folder:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>tar xf confighub-mini-$V-$P.tar.xz
+cd confighub-mini-$V-$P</code></pre></div></li>
+<li>On macOS, if you downloaded the package through a browser rather than with <code>curl</code>, run this once in the package folder:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>xattr -dr com.apple.quarantine .</code></pre></div>
+<p>These macOS binaries are unsigned. Check the archive against the release checksum in step 3 before clearing the browser download’s quarantine flag. Run the command only in the extracted package folder.</p></li>
+<li>Add the <code>cub mini</code> commands to the package's <code>cub</code>, and put the package's <code>cub</code> first on your path. You do this once:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./bin/cub plugin install .
+export PATH=&quot;$PWD/bin:$PATH&quot;</code></pre></div></li>
+<li>Start a hub:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini install</code></pre></div>
+<p>The first time on a machine, it asks the one setup question first; Enter means no. This starts the ConfigHub server and its PostgreSQL. It also signs <code>cub</code> in to the new hub, as a new <em>context</em>. A context is a named server and sign-in that <code>cub</code> can talk to.</p>
+<ul class="tight">
+<li>If you had no <code>cub</code> context before, the hub's context becomes the current one.</li>
+<li>If you already use <code>cub</code>, your current context is kept. <code>cub mini install</code> prints the line that reaches the hub, such as <code>cub --context star-paw space list</code>. To make the hub's context the current one instead, run <code>cub mini install --use</code>.</li>
+</ul></li>
+<li>Check that <code>cub</code> reaches the hub:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub space list</code></pre></div>
+<p>This lists the hub's Spaces. A <em>Space</em> is where ConfigHub keeps a set of configuration. If you kept your earlier context, use the line <code>cub mini install</code> printed instead.</p></li>
+</ol>
+<p>The package's <code>START-HERE.txt</code> lists ten stories you can run on the hub. For a guided first run, see <a href="try-confighub-mini.html">Try the local hub</a>; to learn the commands, the walkthrough <a href="examples/walkthroughs/tool-cub-mini.html">the <code>cub mini</code> commands</a>.</p>
+<h2 id="move-to-a-newer-confighub-mini">Move to a newer confighub mini</h2>
+<p>Run <code>bin/confighub mini get</code> from the Claude plugin in a terminal. It downloads the newest release, checks it against <code>SHA256SUMS</code>, and moves the hub onto it. Every Space, revision, change order still waiting and secret is kept. Each agent that <code>cub mini require-approval --agent</code> set up runs <code>cub mini</code> from the new package from then on, and its Claude Code settings may read it. Its last lines print the new <code>export PATH=...</code> line for its <code>cub</code>. <code>--version VERSION</code> gets one release in particular.</p>
+<p>A repository's <code>.claude/settings.local.json</code> is not changed for you. When one runs its sessions as an agent, the move prints the new package's folder to add to that file's <code>sandbox.filesystem.allowRead</code>.</p>
+<p>When the local hub installed is older than the one the Claude plugin was released with, the Claude plugin says so, at most once a day.</p>
+<p>To move by hand, do steps 1 to 5 above with the new version. Then, in the new package's folder, swap the <code>cub mini</code> commands for its own, and put its <code>cub</code> first on your path:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./bin/cub plugin list
+./bin/cub plugin uninstall confighub-mini-OLD-VERSION-PLATFORM
+./bin/cub plugin install .
+export PATH=&quot;$PWD/bin:$PATH&quot;</code></pre></div>
+<p>Use the Claude plugin name <code>cub plugin list</code> shows. The next <code>cub mini</code> command moves your hub onto the new package's server. Your work, its history and your approvals are kept. A copy of the hub's data from before the move is kept in the hub's folder, as <code>pgdata-before-...</code>.</p>
+<h2 id="remove-the-hub">Remove the hub</h2>
+<p>To remove the hub and its data:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini uninstall --delete-data</code></pre></div>
+<h2 id="in-a-container-or-a-ci-job">In a container or a CI job</h2>
+<p>PostgreSQL will not run as root. It also will not run as a user ID that has no account. So run the local hub as an ordinary user.</p>
+<p>On a machine or CI runner that runs as an ordinary user, the steps above work as written.</p>
+<p>In a container, this Dockerfile makes a plain Debian image with the local hub in it. It checks the package against <code>SHA256SUMS</code>, and runs as an ordinary user, <code>agent</code>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>FROM debian:bookworm-slim
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends ca-certificates curl xz-utils \
+ &amp;&amp; rm -rf /var/lib/apt/lists/*
+RUN useradd -m agent
+USER agent
+WORKDIR /home/agent
+ARG V=0.11.24-mini.51
+RUN P=linux-$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/') \
+ &amp;&amp; curl -fsSLO https://github.com/confighubai/confighub-mini-plugin/releases/download/mini-v$V/confighub-mini-$V-$P.tar.xz \
+ &amp;&amp; curl -fsSLO https://github.com/confighubai/confighub-mini-plugin/releases/download/mini-v$V/SHA256SUMS \
+ &amp;&amp; grep &quot; confighub-mini-$V-$P.tar.xz&quot; SHA256SUMS | sha256sum -c \
+ &amp;&amp; tar xf confighub-mini-$V-$P.tar.xz &amp;&amp; rm confighub-mini-$V-$P.tar.xz SHA256SUMS \
+ &amp;&amp; mv confighub-mini-$V-$P confighub-mini \
+ &amp;&amp; confighub-mini/bin/cub plugin install ./confighub-mini &gt;/dev/null \
+ &amp;&amp; rm -rf confighub-mini
+ENV PATH=/home/agent/.confighub/plugins/confighub-mini/bin:$PATH</code></pre></div>
+<p>Build the image, then start a hub in it with the network off:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>docker build -t agent-sandbox .
+docker run --rm --network none agent-sandbox sh -c 'cub mini install &amp;&amp; cub space list'</code></pre></div>
+<p>Things to know:</p>
+<ul class="tight">
+<li><strong>It needs no network after the download.</strong> A hub starts and works with the network off, as in the <code>docker run</code> above.</li>
+<li><strong>Where the data is kept.</strong> Each hub keeps its data under <code>~/.confighub/servers/</code>. To keep the hub and <code>cub</code>'s settings in a folder you choose instead, set <code>CUB_CONFIG=DIR</code>. For example, point it at the task's workspace, so the hub stays with the workspace or is removed with it.</li>
+<li><strong>Tell the agent that <code>cub mini</code> is there.</strong> <code>cub --help</code> does not list plugin commands, so the agent will not find <code>cub mini</code> by itself. One line in its <code>CLAUDE.md</code> or <code>AGENTS.md</code> is enough: <em>This is a sandbox. Its cub has the cub mini commands (cub mini --help): the first one that needs a hub starts a hub of your own here, which is thrown away with the sandbox.</em></li>
+<li><strong>What it costs.</strong> The image grows by about 300 MB once the package is unpacked. Each hub then uses about 30 MB of disk, and 140 to 190 MB of memory.</li>
+</ul>
+<h2 id="what-the-package-contains">What the package contains</h2>
+<p>Each package has a <code>provenance.json</code> file. It names the ConfigHub release the package was built from, and the PostgreSQL build inside it, with that build's SHA-256.</p>
+<p>The package includes its own <code>cub</code> (<a href="#the-current-release">which version</a>), and every <code>cub mini</code> command runs that one, whichever <code>cub</code> comes first on your <code>PATH</code>. If you type plain <code>cub</code> commands with a <code>cub</code> of your own, use the same version. The commands on these pages use the flag names of ConfigHub v0.11, such as <code>--require-change-workflow</code>, which an older <code>cub</code> does not know, and a shared hub on confighub.com refuses a <code>cub</code> older than v0.11 as too old.</p>
+<p>The features of a hub are ConfigHub's own, not a separate version of them. That includes approvals, and ChangeWorkflows, which say what a change needs before it goes ahead, such as a person's approval. The steps for approvals are in <a href="approvals.html">approvals.md</a>.</p>
+<h2 id="report-a-problem">Report a problem</h2>
+<p>Open an issue in <a href="https://github.com/confighubai/confighub-mini-plugin/issues">confighubai/confighub-mini-plugin</a>. It helps to include:</p>
+<ul class="tight">
+<li>the package folder's name, which gives its version and platform, such as <code>confighub-mini-0.11.24-mini.51-darwin-arm64</code>;</li>
+<li>what <code>cub version</code> prints, which names the hub's server version too;</li>
+<li>the command you ran, and what it printed.</li>
+</ul>
+<p>Leave out keys, tokens and passwords. <code>cub version</code> prints none.</p>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/install-mini.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

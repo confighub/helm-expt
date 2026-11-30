@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A first run of confighub mini — ConfigHub for coding agents documentation (docs/try-confighub-mini.md).">
+<title>A first run of confighub mini · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/try-confighub-mini.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-confighub-mini.md">Source on GitHub →</a>
+  </div>
+<h1 id="a-first-run-of-confighub-mini">A first run of confighub mini</h1>
+<p>This page is for someone trying the local hub for the first time, on their own machine. A <strong>hub</strong> is a ConfigHub server and database that stores your app's settings, the reason for each value, and who approved each change. The local hub (<code>confighub mini</code>) is ConfigHub made small enough to run on one machine, with no Docker, no cluster and no account. You install it, try one short story, put your agents' record into the hub if you have one, and tell us how it went.</p>
+<p>The words on this page are explained in <a href="README.html#words">the glossary</a>.</p>
+<h2 id="install-it">Install it</h2>
+<p>In a terminal, run <code>bin/confighub mini get</code> from the Claude plugin, or follow <a href="install-mini.html">the install steps</a> up to and including <code>cub space list</code>. In Claude Code, <code>/confighub:staging</code>, typed in an app's folder, installs and starts the hub too, and also gives that app a staging and a production copy of its settings. To type <code>cub</code> yourself, put the package's folder first on your path: <code>export PATH=&quot;$HOME/.confighub/mini/confighub-mini-VERSION-OS-ARCH/bin:$PATH&quot;</code>.</p>
+<h2 id="try-one-story">Try one story</h2>
+<p>Each walkthrough shows every command and what it prints, and removes what it made at the end:</p>
+<ul class="tight">
+<li><a href="examples/walkthroughs/story-02-keep-your-changes.html">Run my app, and keep my changes when George updates it</a>: you change a start page someone else made, with a reason each time, and keep your changes through their next version. It is the package's <code>examples/startpage</code>.</li>
+<li><a href="examples/walkthroughs/tool-cub-mini.html">The <code>cub mini</code> commands</a>: the dozen commands a newcomer needs, on one small app.</li>
+<li><a href="examples/walkthroughs/story-13-first-hour.html">Your first hour</a>: production behind your approval, and an agent's own approval refused.</li>
+</ul>
+<p>The package's <code>START-HERE.txt</code> lists more stories, and its <code>./verify</code> checks, on your machine, the size and speed claimed for the local hub.</p>
+<h2 id="put-your-agents-record-into-the-hub">Put your agents' record into the hub</h2>
+<p>If you have used the Claude plugin in a repository, its record of what agents changed can go into the hub. Each recorded change becomes a revision, with the request or reason behind it. If you typed <code>/confighub:staging</code> in the repository, it is there already.</p>
+<ol class="tight">
+<li>Go to the repository, and see what would be written, without writing it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy --from-record --dry-run</code></pre></div>
+<p>In the repository from the <a href="try-the-plugin.html#try-it-in-five-minutes">five-minute try</a>, it printed:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>.env, as try-confighub-env:
+  would make try-confighub-env-base, the file as it was before the first recorded change, and try-confighub-env-local
+  would set CACHE off → on: Asked: Turn the cache on in .env for next week's sale. Don't commit. (agent session e7a0a61a, 27 October 2026 14:31)
+  would set CACHE on → off: Asked: We're chasing a memory leak: turn the cache off and set debug logging. Don't commit. (agent session f3e8ff28, 27 October 2026 14:32)
+  would set LOG_LEVEL warn → debug: Asked: We're chasing a memory leak: turn the cache off and set debug logging. Don't commit. (agent session f3e8ff28, 27 October 2026 14:32)</code></pre></div></li>
+<li>Write it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy --from-record</code></pre></div>
+<p>Each file becomes a Component. Its base is the file as it was before the first recorded change, and each recorded change is a revision of its local copy. Running it again writes only what was recorded since.</p></li>
+</ol>
+<h2 id="remove-it">Remove it</h2>
+<p>This removes the hub and its data:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini uninstall --delete-data</code></pre></div>
+<h2 id="what-to-send-back">What to send back</h2>
+<ul class="tight">
+<li>Your machine: the output of <code>uname -sm</code>, and the package you downloaded.</li>
+<li>The last lines <code>./verify</code> printed, if you ran it.</li>
+<li>Where you got stuck, had to guess, or read something twice.</li>
+<li>Anything that surprised you, good or bad.</li>
+</ul>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-confighub-mini.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

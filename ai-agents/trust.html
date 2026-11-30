@@ -16,6 +16,7 @@
     <a class="nav-cta" href="first-look.html">Try first</a>
     <a href="./#why-how">How it works</a>
     <a href="starters.html">Starters</a>
+    <a href="guides.html">Guides</a>
     <a href="stories.html">Stories</a>
     <a href="reference.html">Docs</a>
   </nav>
@@ -45,7 +46,7 @@
       </tbody>
     </table>
   </div>
-  <p class="small" style="margin-top:.85rem"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/evidence.md">Read full quoted evidence</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/testing.md">All dated run records</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/evaluate/README.md">Run the evaluation yourself</a></p>
+  <p class="small" style="margin-top:.85rem"><a href="docs/evidence.html">Read full quoted evidence</a> · <a href="docs/testing.html">All dated run records</a> · <a href="docs/evaluate-readme.html">Run the evaluation yourself</a></p>
 </section>
 
 <section id="measured">
@@ -87,7 +88,7 @@
       </ul>
     </div>
   </div>
-  <p class="small" style="margin-top:.85rem"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/evidence.md#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">Full measured tables in docs/evidence.md</a></p>
+  <p class="small" style="margin-top:.85rem"><a href="docs/evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">Full measured tables in docs/evidence.md</a></p>
 </section>
 
 <section id="limits">
@@ -98,25 +99,25 @@
       <span class="badge wait">Boundary 1</span>
       <h3>Direct cloud credentials bypass the hub</h3>
       <p class="small">If an agent also holds direct write credentials to your cluster, Vercel, Fly, or AWS account, it can bypass the hub. Keep production write keys out of the agent's environment.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#limiting-what-an-agent-can-reach">Limiting what an agent can reach</a></p>
+      <p class="small"><a href="docs/agents-that-run-for-weeks.html#limiting-what-an-agent-can-reach">Limiting what an agent can reach</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Boundary 2</span>
       <h3>Tamper-evident signed records</h3>
       <p class="small">Journal entries are cryptographically signed and verifiable with <code>cosign</code> or SPIFFE workload identities. Lock down writes to <code>~/.confighub/agent-changes</code> in sandbox settings.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/signed-records.md">Signed records guide</a></p>
+      <p class="small"><a href="docs/signed-records.html">Signed records guide</a></p>
     </div>
     <div class="card">
       <span class="badge soft">Boundary 3</span>
       <h3>What we do not claim</h3>
       <p class="small">Recording is local and offline; the hub is not a secret vault or OS kernel sandbox (pair with Vault or <code>nono</code>/containers for those layers).</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/limits.md">Full limits document</a></p>
+      <p class="small"><a href="docs/limits.html">Full limits document</a></p>
     </div>
   </div>
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="plugin.html">Plugin</a> · <a href="mini.html">Local hub</a> · <a href="hub.html">Shared Hub</a> · <a href="reference.html">Reference</a></p>
+  <p><a href="./">Overview</a> · <a href="plugin.html">Plugin</a> · <a href="mini.html">Local hub</a> · <a href="hub.html">Shared Hub</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="reference.html">Reference</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

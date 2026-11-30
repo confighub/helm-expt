@@ -16,6 +16,7 @@
     <a class="nav-cta" href="first-look.html">Try first</a>
     <a href="./#why-how" aria-current="page">How it works</a>
     <a href="starters.html">Starters</a>
+    <a href="guides.html">Guides</a>
     <a href="stories.html">Stories</a>
     <a href="reference.html">Docs</a>
   </nav>
@@ -53,7 +54,7 @@
       <span class="badge ok">Daytona sandbox</span>
       <h3>Throw away the sandbox. Keep what you learned.</h3>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>The queue spiked. In a disposable Daytona sandbox, run the same jobs at 120 and 240 per batch. Show me the difference and save the change and its reason for review before you delete the sandbox.</code></div>
-      <p class="small"><strong>Observed result:</strong> 360 items ran in three batches of 120, then two batches of 240 and 120. After deleting the sandbox, a fresh local hub still held the reason, 240 in staging, and 120 in production waiting for approval. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Daytona guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/evidence.md#trying-a-larger-batch-before-shipping-it">Preview result</a></p>
+      <p class="small"><strong>Observed result:</strong> 360 items ran in three batches of 120, then two batches of 240 and 120. After deleting the sandbox, a fresh local hub still held the reason, 240 in staging, and 120 in production waiting for approval. <a href="docs/examples/walkthroughs/starter-daytona.html">Daytona guide</a> · <a href="docs/evidence.html#trying-a-larger-batch-before-shipping-it">Preview result</a></p>
     </div>
   </div>
 </section>
@@ -94,7 +95,7 @@
       <h3>Ask for a preview you can reopen tomorrow</h3>
       <p class="small">In a local Node app reading <code>.env</code>, ask in plain words:</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Try "Evening collection" as the heading. Keep the usual app as it is. I'd like to open the preview again tomorrow.</code></div>
-      <p class="small">Say yes when the plugin offers to attach the app. First use downloads the <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/install-mini.md#the-current-release">package for your machine</a> and starts the local hub on <code>127.0.0.1</code>. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/existing-app.md#run-a-preview-of-my-app">Existing app preview guide</a>.</p>
+      <p class="small">Say yes when the plugin offers to attach the app. First use downloads the <a href="docs/install-mini.html#the-current-release">package for your machine</a> and starts the local hub on <code>127.0.0.1</code>. <a href="docs/journeys/existing-app.html#run-a-preview-of-my-app">Existing app preview guide</a>.</p>
     </div>
     <div class="card">
       <span class="badge soft">Explicit CLI</span>
@@ -104,7 +105,7 @@
 cub mini adopt . --name myapp
 cub mini require-approval myapp --variant live --agent myapp-agent
 cub mini waiting</code></pre></div>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/install-mini.md">Install Mini &amp; checksums</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/ci-and-sandboxes.md">CI &amp; sandboxes</a></p>
+      <p class="small"><a href="docs/install-mini.html">Install Mini &amp; checksums</a> · <a href="docs/ci-and-sandboxes.html">CI &amp; sandboxes</a></p>
     </div>
   </div>
 </section>
@@ -116,7 +117,7 @@ cub mini waiting</code></pre></div>
   <p>Review the proposed values. To approve one, run <code>cub mini approve BASE/ORDER</code> with the exact ID shown. To decline it, run <code>cub mini refuse BASE/ORDER --reason "Why"</code>. You can leave it pending and come back later.</p>
   <p>To undo an approved change, run <code>cub mini rollback APP-live --change-order BASE/ORDER --reason "Why"</code> with your app and order. Review the new proposal before production changes.</p>
   <div class="callout">
-    <strong>No lock-in and a clean exit ramp.</strong> Your original files are never modified during adopt. At any point you can export every setting back to plain files and stop or remove the local hub. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/going-back.md">Going back and uninstalling</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/approvals.md">Approvals detail</a>.
+    <strong>No lock-in and a clean exit ramp.</strong> Your original files are never modified during adopt. At any point you can export every setting back to plain files and stop or remove the local hub. <a href="docs/journeys/going-back.html">Going back and uninstalling</a> · <a href="docs/approvals.html">Approvals detail</a>.
   </div>
 
   <div class="rung-next">
@@ -129,7 +130,7 @@ cub mini waiting</code></pre></div>
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="plugin.html">Plugin</a> · <a href="hub.html">Shared Hub</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Command reference</a></p>
+  <p><a href="./">Overview</a> · <a href="plugin.html">Plugin</a> · <a href="hub.html">Shared Hub</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="reference.html">Command reference</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

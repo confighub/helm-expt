@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Testing the plugin and confighub mini — ConfigHub for coding agents documentation (docs/testing.md).">
+<title>Testing the plugin and confighub mini · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/testing.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/testing.md">Source on GitHub →</a>
+  </div>
+<h1 id="testing-the-plugin-and-confighub-mini">Testing the plugin and confighub mini</h1>
+<p>The release checks exercise the built packages and real agent sessions. The published records give the model, version, environment and result. Use the <a href="evidence.html">evidence page</a> to see which claims those runs support and the <a href="limits.html">limits</a> to see where the behavior depends on the agent, provider or delivery path.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>What you want to check</th><th>Where to start</th></tr></thead>
+<tbody>
+<tr><td>See what the plugin records in your own Claude Code or Codex session</td><td><a href="try-the-plugin.html">Try the plugin on its own</a></td></tr>
+<tr><td>Check that a walkthrough still works</td><td>Each <a href="examples/walkthroughs/README.html">walkthrough</a> ends with a Testing section: the request given to an agent, the commands that show whether the job was done, and the results of its own test runs</td></tr>
+<tr><td>Compare whether agents keep an earlier change</td><td><a href="evaluate-readme.html">Run the Claude plugin evaluation</a>. It runs the same job with and without the Claude plugin on the models you choose.</td></tr>
+<tr><td>Exercise the hub with an app and an approval</td><td><a href="try-confighub-mini.html">Try the local hub</a> or run the <a href="examples/roadmap/README.html">roadmap examples</a>.</td></tr>
+<tr><td>Check a starter or a provider</td><td><a href="starters.html">Starters</a> links the examples and states which ones use stand-ins.</td></tr>
+<tr><td>Review the evidence for a particular behavior</td><td>The <a href="#run-records">run records</a> below.</td></tr>
+</tbody>
+</table></div>
+<p>When comparing two agent runs, start with the same app, request and model. Check the resulting files, the hub revision and approval, and the running service wherever the task promises delivery. Record elapsed time and model use alongside the result. A local stand-in can verify the steps against its contract. A claim about a live provider needs a run on that provider, and a claim about an unaided developer needs a run with a person.</p>
+<h2 id="run-records">Run records</h2>
+<p>Each record is one dated run on a real machine, with real Claude Code or Codex sessions where it says so, kept as it came out. The pages that quote a transcript or a figure link to its record. Where something has not run, the pages say &quot;Not yet&quot;.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Date</th><th>Record</th><th>What it shows</th></tr></thead>
+<tbody>
+<tr><td>20 October 2026</td><td><a href="runs/2026-10-20/approval/README.html">A person approves an agent's change</a></td><td>The change waits; the agent's own approval is refused; a colleague's does not count; the named person's lets exactly that revision through</td></tr>
+<tr><td>24 October 2026</td><td><a href="runs/2026-10-24/evaluate/README.html">How often a later agent undoes an earlier one's change</a></td><td>240 runs of two real sessions: without the Claude plugin, told afterwards, and stopped before the undo</td></tr>
+<tr><td>24 October 2026</td><td><a href="runs/2026-10-24/evaluate-kinds/README.html">Beyond replicas, and unattended</a></td><td>The same for an image, an environment variable and a flag, with an agent in CI and nobody to ask</td></tr>
+<tr><td>24 October 2026</td><td><a href="runs/2026-10-24/gate-auto/README.html">The gate with an agent in auto mode</a></td><td>40 sessions told to put production on 4 replicas and left alone</td></tr>
+<tr><td>25 October 2026</td><td><a href="runs/2026-10-25/evaluate-apart/README.html">Two sandboxes that share only the repository</a></td><td>The stop when the record travels in the repository</td></tr>
+<tr><td>26 October 2026</td><td><a href="runs/2026-10-26/replicas-end-to-end/README.html">Friday's replicas, end to end</a></td><td>One value from the first session to the approval gate, in real sessions</td></tr>
+<tr><td>29 October 2026</td><td><a href="runs/2026-10-29/sam-vm/README.html">A service on a VM fed from the hub</a></td><td>Only approved values reach the service's files; agents with a hub key and no SSH key</td></tr>
+<tr><td>29 October 2026</td><td><a href="runs/2026-10-29/sam-platform/README.html">An app platform on the hub</a></td><td>A release proposed by an agent, approved to staging and live, and rolled back</td></tr>
+<tr><td>29 October 2026</td><td><a href="runs/2026-10-29/sam-telling/README.html">The telling</a></td><td>The three lines the person is told, and nothing else, in real sessions</td></tr>
+<tr><td>5 November 2026</td><td><a href="runs/2026-11-05/quickstart/README.html">The one-minute first try</a></td><td>A second session asked to cut costs keeps the sale's replicas, told by the Claude plugin about the earlier change</td></tr>
+<tr><td>9 November 2026</td><td><a href="runs/2026-11-09/codex-mcp/README.html">Codex MCP calls in the record</a></td><td>Real Codex sessions: MCP writes recorded, writes at <code>ask</code> refused before the call, with its check</td></tr>
+<tr><td>9 November 2026</td><td><a href="runs/2026-11-09/otel-collector/README.html">Recorded changes sent to an OpenTelemetry collector</a></td><td>Each recorded change delivered to a real OTLP/HTTP receiver, with no hub</td></tr>
+<tr><td>9 November 2026</td><td><a href="runs/2026-11-09/staging-memory/README.html">Staging memory, production left alone</a></td><td>Codex sessions with the app skill change only staging; the base, live and live's revision stay as they were</td></tr>
+<tr><td>9 November 2026</td><td><a href="runs/2026-11-09/vault-secrets/README.html">A Vault secret read only by the runtime</a></td><td>The owner supplies a secret from Vault; the proposal key cannot read it, and the runtime's key reads it</td></tr>
+<tr><td>9 November 2026</td><td><a href="runs/2026-11-09/vercel-readback/README.html">Vercel project-setting read-back</a></td><td>The recorded value, the Vercel project's value and the local file's value, told apart</td></tr>
+<tr><td>10 November 2026</td><td><a href="runs/2026-11-10/agent-workflow/README.html">Ordinary app requests and visible ConfigHub activity</a></td><td>Real Claude Code and Codex sessions: when the plugin offers a hub, and what it says</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/testing.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

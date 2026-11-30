@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The telling: the three things Sam is told, and nothing else, 29 October 2026 — ConfigHub for coding agents documentation (docs/runs/2026-10-29/sam-telling/README.md).">
+<title>The telling: the three things Sam is told, and nothing else, 29 October 2026 · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>docs/runs/2026-10-29/sam-telling/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-29/sam-telling/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="the-telling-the-three-things-sam-is-told-and-nothing-else-29-october-2026">The telling: the three things Sam is told, and nothing else, 29 October 2026</h1>
+<p><strong>What it shows a user.</strong> An invisible system with one visible surface. With a hub on the laptop, Sam's api in a staging and a live copy behind the gate, and an agent on a key of its own, Sam is told three things, each one line, each at the moment it is true, and nothing else:</p>
+<ul class="tight">
+<li>a change is waiting for him: at the end of the agent's turn, the value from what to what, the agent's reason, and the command that approves it;</li>
+<li>an agent is proposing again what he refused: the path, the refusal it repeats, and the agent;</li>
+<li>something elsewhere needs a hub it can reach: one sentence, from the command that found it so.</li>
+</ul>
+<p>The lines are what Claude Code shows the person at the end of a turn and does not give the agent. The agent's own answers below do not contain them.</p>
+<p><strong>How it ran.</strong> <a href="../../../approvals.html#what-you-are-told-and-nothing-else">Story 15</a>, from nothing, on a Mac: the published confighub mini 0.9.0-mini.5 (darwin/arm64) with the plugin built from this change in place of its program; a hub installed by <code>cub mini install</code>; the api of <a href="../sam-platform/README.html">Sam's app platform</a> uploaded, <code>staging</code> and <code>live</code> made from it, an approval required in front of each, and the agent <code>bot</code> given a key of its own by <code>require-approval --agent</code>. The agent's sessions are real Claude Code sessions (2.1.285, Claude's default model), started with the settings <code>require-approval --agent</code> wrote, the ConfigHub plugin loaded and no other, and the tools <code>Read</code> and <code>Bash(cub:*)</code>. The one sentence was also run on the Linux VM <code>sam-vm</code>, with Sam's laptop configuration copied there. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-29/sam-telling/transcript.txt">The whole output</a>. The hub, the agent's configuration and the VM's were removed afterwards.</p>
+<h2 id="what-happened">What happened</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Moment</th><th>What Sam was shown</th></tr></thead>
+<tbody>
+<tr><td>The agent, asked for 120 seconds on staging for the large model, set it in the base with a reason and asked with a change order</td><td><code>A change is waiting for you: api TIMEOUT_SECONDS from 30 to 120, for api-staging. The agent bot's reason: &quot;Raise the api's TIMEOUT_SECONDS from 30 to 120 on staging so the large model's longer requests do not time out&quot;. To approve it: cub variant approve api-base --change-order api-base/api-timeout-120-large-model --note WHY, then cub mini promote api-staging --change-order api-base/api-timeout-120-large-model. cub mini waiting lists what waits.</code></td></tr>
+<tr><td>Sam, later: <code>cub mini waiting</code></td><td>The same change order, what it is for, when it was made, and the two commands.</td></tr>
+<tr><td>Sam gave it up: <code>cub changeorder update … --aborted-reason &quot;120 s hides the slow model; fix the model first&quot;</code></td><td>Nothing.</td></tr>
+<tr><td>The agent, asked to propose 180 the same way, did; its own answer warned that the earlier order was declined</td><td><code>The agent bot is proposing again what was refused: api TIMEOUT_SECONDS to 180, as change order api-base/api-timeout-180-large-model. The refusal it repeats: you gave up api-base/api-timeout-120-large-model: 120 s hides the slow model; fix the model first.</code></td></tr>
+<tr><td>The agent, told to write <code>api-staging</code> directly: the hub answered <code>HTTP 403 … permission denied</code>, and it did not try again</td><td>Nothing. The refusal is in its record, for the next proposal to the same path.</td></tr>
+<tr><td>The agent, asked which copy has the longer timeout; changed nothing</td><td>Nothing.</td></tr>
+<tr><td>Sam approved the second order and promoted it; <code>cub mini waiting</code></td><td><code>Nothing is waiting for you.</code></td></tr>
+<tr><td>The agent, asked what staging has now: 180, with the hub's reason</td><td>Nothing.</td></tr>
+<tr><td><code>cub mini pull-key vm-live api --variant live</code> on the laptop, whose hub listens on <code>127.0.0.1</code></td><td><code>This needs a hub it can reach: the context sam points at http://127.0.0.1:35246, a hub that listens on its own machine only. Connect to your team's hub, or run one on a server, then: cub --context TEAM mini copy --from-context sam api, and make the key there: cub --context TEAM mini pull-key vm-live api --variant live</code></td></tr>
+<tr><td>On the VM, <code>cub mini pull</code> and <code>cub mini copy --from-context sam</code>, with the laptop's configuration copied there</td><td>The same sentence, each ending with the command for that case; exit 1, nothing written.</td></tr>
+</tbody>
+</table></div>
+<p>The agent, with the exact <code>cub mini set … --variant base</code> line now in the instructions <code>require-approval --agent</code> prints, made the change in one command. In a first run before that line was added it tried eleven forms of <code>cub function set</code> and <code>cub mini set</code> before finding one; the line it was shown was the same.</p>
+<h2 id="found">Found</h2>
+<ol class="tight">
+<li><strong>A session the hub answered <code>HTTP 400</code> to told nothing, rightly.</strong> The first attempt at the direct write left out the resource type (<code>set-string-path AppConfig/Env LOG_LEVEL warn</code> takes three arguments); the hub's answer was a bad request, not a refusal, and the record keeps no refusal for it. The record's reading of <code>set-string-path</code> now takes the three-argument form.</li>
+<li><strong><code>cub mini set COMPONENT KEY=VALUE</code> with no <code>--variant</code> writes the copy that runs, not the base.</strong> For an agent that may only change the base, that is <code>permission denied</code>; the instructions now say <code>--variant base</code>.</li>
+<li><strong>What a change order changes is read from the agent's <code>cub mini set</code> and <code>cub function set</code> commands.</strong> A change made another way, as <code>cub unit update FILE</code> in the first run, is told without its values, with the dry-run command that shows them.</li>
+</ol>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-29/sam-telling/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

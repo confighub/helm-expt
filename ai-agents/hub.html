@@ -41,18 +41,45 @@
     <div class="card">
       <h3>One key per agent, instant revocation</h3>
       <p class="small">Issue a scoped key for each unattended agent or CI job. Agents propose in parallel without clobbering each other, and revoking a key cuts off access on its next request.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md">Agents that run for weeks</a></p>
+      <p class="small"><a href="docs/agents-that-run-for-weeks.html">Agents that run for weeks</a></p>
     </div>
     <div class="card">
       <h3>SSO / OIDC, RBAC &amp; named approvers</h3>
       <p class="small">Authenticate teammates with OIDC/SSO (Okta, Entra ID, Dex, GitHub) and require named owners to approve production changes from Terminal, GitHub PRs, or Slack. Approving revision 3 never pre-approves revision 4.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-22-priya-slack.md">Approve from Slack</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-record-pr-hub.md">PR audit hub with SSO</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-22-priya-slack.html">Approve from Slack</a> · <a href="docs/examples/walkthroughs/tool-record-pr-hub.html">PR audit hub with SSO</a></p>
     </div>
     <div class="card">
       <h3>Share defaults across ten apps</h3>
       <p class="small">Hardening a timeout, image rule, or log policy in starter version 2 propagates cleanly to every linked service while preserving each app's own production overrides.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-24-company-base.md">One shared default, ten apps walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-24-company-base.html">One shared default, ten apps walkthrough</a></p>
     </div>
+  </div>
+
+  <div class="card" style="margin-top:1.15rem">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem;width:100%">
+      <h3>Work in the CLI or inspect in the Web UI</h3>
+      <div class="tabs" role="tablist" aria-label="Shared hub interface view">
+        <button type="button" role="tab" aria-selected="true" data-cliui-tab="cli">CLI</button>
+        <button type="button" role="tab" aria-selected="false" data-cliui-tab="ui">Web UI</button>
+      </div>
+    </div>
+    <div data-cliui-pane="cli" style="width:100%">
+      <p class="small">Engineers query fleets, trace lineage, attach guards, and approve or publish exact revisions directly from Terminal:</p>
+      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub resource list --where "Labels.env = 'prod'"
+cub unit blame shop-live
+cub unit set-guard shop-live --field ORDER_LIMIT --require-approval
+cub variant approve shop-base --change-order shop-base/ORDER --note "Verified in staging"
+cub release publish shop-live --revision ChangeOrder:shop-base/ORDER</code></pre></div>
+    </div>
+    <div data-cliui-pane="ui" hidden style="width:100%">
+      <p class="small">Teammates and reviewers inspect the same shared hub state in the <a href="https://github.com/confighub/ui">ConfigHub Web UI</a> (hosted on <a href="https://confighub.com">confighub.com</a> or self-hosted via Helm):</p>
+      <ul class="tight small">
+        <li><strong>Spaces tree:</strong> Browse <code>company-base</code>, staging, and production Spaces together with inherited defaults and per-app overrides.</li>
+        <li><strong>Rendered diff &amp; approval ChangeOrder card:</strong> Review side-by-side field changes, the agent’s recorded prompt and reason, and exact revision hashes before clicking approve.</li>
+        <li><strong>Live target status:</strong> Inspect connected delivery targets (OCI digests for Argo CD/Flux, Vercel, Fly, or AWS Parameter Store) and roll back to an earlier revision.</li>
+      </ul>
+    </div>
+    <p class="small muted"><strong>Note:</strong> Local <code>127.0.0.1</code> mini hubs stay CLI-first (<code>cub mini</code>); shared hubs (hosted or self-hosted) add the Web UI alongside the same <code>cub</code> CLI.</p>
   </div>
 </section>
 
@@ -64,10 +91,10 @@
       <h3>Hosted or self-hosted (Helm + SSO)</h3>
       <ul class="tight">
         <li><strong>Hosted:</strong> Sign in to <a href="https://docs.confighub.com/get-started/tutorial/">confighub.com</a> and connect with <code>cub</code>.</li>
-        <li><strong>Self-hosted Helm + OIDC/SSO:</strong> Deploy <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/self-hosted-helm.md"><code>charts/confighub-hub</code></a> in your own cluster with OIDC/SSO and zero outbound data (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/security-hub.md">hub security review</a>).</li>
+        <li><strong>Self-hosted Helm + OIDC/SSO:</strong> Deploy <a href="docs/self-hosted-helm.html"><code>charts/confighub-hub</code></a> in your own cluster with OIDC/SSO and zero outbound data (<a href="docs/security-hub.html">hub security review</a>).</li>
         <li><strong>Licensing:</strong> Plugin, hooks, starters, the <code>charts/confighub-hub</code> Helm chart, <a href="https://github.com/confighub/ui">Web UI</a>, and <a href="https://github.com/confighub/sdk">Go</a>/<a href="https://github.com/confighub/js-sdk">JS</a> SDKs are MIT open source; the local hub binary is free; self-hosted Enterprise / SaaS plans cover commercial fleet governance and support.</li>
       </ul>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/from-plugin-to-confighub.md">Full laptop-to-shared-hub guide</a></p>
+      <p class="small"><a href="docs/from-plugin-to-confighub.html">Full laptop-to-shared-hub guide</a></p>
     </div>
     <div class="card">
       <h3>Live delivery stays with your existing tools</h3>
@@ -76,7 +103,7 @@
         <li><strong>GitOps over OCI:</strong> Publish immutable signed OCI digests that Argo CD, Flux, or Sveltos reconcile automatically—no cluster credentials in CI or agents.</li>
         <li><strong>Git beside the hub:</strong> Keep signed change records in commits and PR review comments alongside hub approvals.</li>
       </ul>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/gitops-over-oci.md">GitOps over OCI</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/git-and-github.md">Git &amp; GitHub</a></p>
+      <p class="small"><a href="docs/gitops-over-oci.html">GitOps over OCI</a> · <a href="docs/git-and-github.html">Git &amp; GitHub</a></p>
     </div>
   </div>
 
@@ -90,7 +117,7 @@
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="plugin.html">Plugin</a> · <a href="mini.html">Local hub</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters</a> · <a href="stories.html">Stories</a> · <a href="https://docs.confighub.com">ConfigHub docs</a></p>
+  <p><a href="./">Overview</a> · <a href="plugin.html">Plugin</a> · <a href="mini.html">Local hub</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters</a> · <a href="stories.html">Stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="https://docs.confighub.com">ConfigHub docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

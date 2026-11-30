@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Run autonomous sandboxes safely with nono, Daytona, and mini exec — ConfigHub for coding agents documentation (examples/walkthroughs/tool-nono-daytona.md).">
+<title>Run autonomous sandboxes safely with nono, Daytona, and mini exec · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/tool-nono-daytona.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Source on GitHub →</a>
+  </div>
+<h1 id="run-autonomous-sandboxes-safely-with-nono-daytona-and-mini-exec">Run autonomous sandboxes safely with <code>nono</code>, Daytona, and <code>mini exec</code></h1>
+<p>Run agents autonomously inside <code>nono</code> or Daytona without exposing live production secrets, and keep every winning setting change after the sandbox exits or is deleted.</p>
+<p><code>nono</code> enforces the kernel and OS filesystem/network boundary (blocking access to <code>~/.aws</code>, <code>~/.ssh</code>, and local production files), ConfigHub enforces the test-mode credential boundary (<code>confighub mini exec --mode test</code> refuses any <code>sk_live_</code>, <code>rk_live_</code>, <code>pk_live_</code>, or <code>prod</code> reference before boot), and <code>--capture</code> saves scrubbed diffs into <code>~/.confighub</code> and <code>cub mini waiting --card</code> so nothing disappears when the sandbox is torn down.</p>
+<p><strong>1-Screen Claude Code Card</strong> — paste in Claude Code: <em>&quot;Lock <code>STRIPE_MODE=test</code>, boot my test suite inside a test-mode sandbox with <code>.confighub/connections.yaml</code>, block any live keys before execution, and propose any tuned batch settings into <code>waiting</code>.&quot;</em></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub · Safe sandbox mode (nono + Daytona) ──────────────────────╮
+│ ├── 1. locks    ✓ mini lock STRIPE_MODE   (before-edit guard keeps it test) │
+│ ├── 2. boot     ✓ --mode test             sk_live_* &amp; prod blocked    │
+│ ├── 3. OS box   ✓ nono + Daytona          host prod files unreadable  │
+│ └── 4. capture  ⏳ waiting for you        tuned diffs saved on exit   │
+│                 └── review: cub mini waiting --card                   │
+╰───────────────────────────────────────────────────────────────────────╯</code></pre></div>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: the <a href="../../plugin-readme.html#install">ConfigHub plugin</a> installed, an app folder with <code>.env</code> or <code>app-config.json</code>, and optionally <code>nono</code> or the <code>daytona</code> CLI (<code>daytona login</code>).</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Lock a safety key</td><td><code>confighub mini lock STRIPE_MODE --reason &quot;Keep test mode&quot;</code></td><td>&quot;Lock <code>STRIPE_MODE</code> in this folder so no agent can change it.&quot;</td></tr>
+<tr><td>Boot a guarded test sandbox</td><td><code>confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture --reason &quot;Queue spike load test&quot; -- npm test</code></td><td>&quot;Boot my tests in <code>--mode test</code> using <code>.confighub/connections.yaml</code>, refuse any live key, and capture tuned settings.&quot;</td></tr>
+<tr><td>Pair with <code>nono</code> &amp; Daytona</td><td><code>nono run -- confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm test</code></td><td>&quot;Wrap my Daytona test run in <code>nono</code> with <code>--mode test</code> and save tuned diffs before exit.&quot;</td></tr>
+<tr><td>Inspect surviving handoffs</td><td><code>cub mini waiting --card</code> (or <code>confighub mini exec --list</code>)</td><td>&quot;Show any waiting sandbox handoffs or pending production changes.&quot;</td></tr>
+<tr><td>Undo config or export diff</td><td><code>confighub mini undo --dry-run</code> · <code>cub mini changes --export-html diff.html</code></td><td>&quot;Preview a config-only undo or export a secret-redacted HTML diff report.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>Without ConfigHub: a sandbox run can read real host secrets unless manually isolated, live keys only fail after booting against real APIs, and any tuned settings vanish when the container is deleted.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page shows the exact five steps to declare typed test connections, lock keys, verify that live production keys are blocked before boot, capture non-secret diffs across sandbox exit, and revert or export safely.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a developer or platform engineer running high-autonomy agent work locally under <code>nono</code> or in cloud Daytona containers.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>The ConfigHub plugin binary (<code>confighub</code> on your plugin <code>bin</code> path), <code>jq</code> or <code>python3</code> for inspecting JSON, and a scratch folder containing <code>.env</code> or <code>app-config.json</code>.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Initialize a clean app folder and declare typed service connections in <code>.confighub/connections.yaml</code> with <code>env://</code>, <code>1password://</code>, or <code>vault://</code> references:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p sandbox-demo/.confighub &amp;&amp; cd sandbox-demo
+printf '{&quot;BATCH_SIZE&quot;:&quot;120&quot;,&quot;STRIPE_MODE&quot;:&quot;test&quot;}\n' &gt; app-config.json
+cat &gt; .confighub/connections.yaml &lt;&lt;'YAML'
+app: sandbox-demo
+connections:
+  stripe:
+    sandbox:
+      mode: test
+      secret_ref: env://STRIPE_TEST_KEY
+    prod:
+      mode: live
+      secret_ref: env://STRIPE_LIVE_KEY
+YAML</code></pre></div></li>
+<li>Lock critical safety settings locally so coding-agent before-edit hooks block any overwrite until you explicitly unlock them:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>confighub mini lock STRIPE_MODE --reason &quot;Keep sandbox runs in Stripe test mode&quot;
+confighub mini card</code></pre></div></li>
+<li>Verify the test-mode guardrail refuses to boot when a test slot accidentally holds a live credential (<code>sk_live_*</code>):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>STRIPE_TEST_KEY=sk_live_should_fail confighub mini exec --app sandbox-demo --mode test --capture -- sh -c 'echo should-not-run' || true</code></pre></div></li>
+<li>Boot with a real test key (<code>sk_test_*</code>) and capture tuned configuration changes when the sandbox command exits:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>STRIPE_TEST_KEY=sk_test_safe_key confighub mini exec --app sandbox-demo --env sandbox --mode test --file app-config.json --capture --reason &quot;Queue spike load test&quot; -- sh -c 'printf &quot;{\&quot;BATCH_SIZE\&quot;:\&quot;240\&quot;,\&quot;STRIPE_MODE\&quot;:\&quot;test\&quot;}\n&quot; &gt; app-config.json'
+confighub mini exec --list</code></pre></div></li>
+<li>Review, export a redacted report, or undo only configuration changes (leaving code edits intact), and unlock when ready:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>confighub mini changes --export-html sandbox-diff.html
+confighub mini undo --dry-run
+confighub mini lock --unlock STRIPE_MODE</code></pre></div>
+<p>To pair with OS isolation or cloud sandboxes, prefix step 4 with <code>nono run --</code> and run <code>daytona exec -- &lt;cmd&gt;</code> after <code>--</code> (or run <code>eval &quot;$(confighub env shell --app sandbox-demo --env sandbox --mode test --capture-on-exit)&quot;</code> inside a persistent sandbox shell). When the folder is attached to a hub via <code>.confighub-app</code>, boot automatically pulls non-secret staging settings and <code>--capture</code> (including on <code>SIGTERM</code>) proposes tuned non-secret keys straight into <code>cub mini waiting --card</code>.</p></li>
+</ol>
+<h2 id="agent">Agent</h2>
+<p>Never pass a <code>prod</code> secret reference or <code>sk_live_</code>, <code>rk_live_</code>, or <code>pk_live_</code> credential into a sandbox run. When asked to lock a key, capture sandbox changes, or export diffs, run the corresponding <code>confighub mini lock</code>, <code>confighub mini exec --mode test --capture</code>, or <code>confighub mini changes --export-html</code> command, and never unlock a personal field lock without the person asking.</p>
+<h2 id="testing">Testing</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Check</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr><td><code>TestSandboxExecTestModeBlocksLiveKey</code></td><td>Verifies <code>--mode test</code> and <code>--env sandbox|staging</code> refuse <code>sk_live_*</code> credentials and <code>prod</code> refs before spawning any child process.</td></tr>
+<tr><td><code>TestDeclarativeConnectionsManifestLoadAndGuardrail</code></td><td>Verifies <code>.confighub/connections.yaml</code>, <code>env://</code>, <code>1password://</code>, and <code>vault://</code> resolution into child env only.</td></tr>
+<tr><td><code>TestSandboxExecCaptureSyncCallbackAndPendingQueue</code></td><td>Verifies scrubbed diff capture, secret redaction, pending queue, and hub sync handoff into <code>waiting</code>.</td></tr>
+</tbody>
+</table></div>
+<blockquote class="callout">
+<p>Run <code>confighub mini exec --mode test</code> with a <code>sk_live_blocked</code> <code>STRIPE_TEST_KEY</code> and verify it refuses before booting.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Boot <code>sh -c 'printf &quot;{\&quot;BATCH_SIZE\&quot;:\&quot;240\&quot;}\n&quot; &gt; app-config.json'</code> under <code>confighub mini exec --mode test --capture</code> and verify <code>confighub mini exec --list</code> shows <code>BATCH_SIZE: 120 → 240</code>.</p>
+</blockquote>
+<p>This proves: a developer can lock safety keys before edits, resolve typed service connections from <code>.confighub/connections.yaml</code>, block live production credentials before sandbox boot, and retain scrubbed configuration diffs after an ephemeral sandbox exits without sending credentials to the hub.</p>
+<details>
+<summary>Test results</summary>
+<p>30 November 2026: Go unit and hook tests (<code>TestSandboxExec*</code>, <code>TestDeclarativeConnections*</code>, <code>TestFieldLocks*</code>, <code>TestUndo*</code>, <code>TestRenderWaitingCard*</code>, <code>TestPullSandboxConfig</code>) pass on <code>0.11.24-mini.51</code> and plugin <code>0.99.34</code> (plus <code>#1044</code> for boot-pull, <code>SIGTERM</code> capture, <code>confighub env shell --capture-on-exit</code>, and <code>google-ax</code>). A live EU Daytona sandbox run (<code>daytona create</code> + <code>confighub mini exec --app shop --env sandbox --mode test --file app.env --capture -- daytona exec ...</code>) verified pre-boot <code>sk_live_</code> blocking, auto-proposed <code>BATCH_SIZE: 120 → 240</code> into <code>shop-base</code> (<code>shop-staging updated</code>, <code>shop-live waiting</code>), displayed it in <code>cub mini waiting --card</code>, and deleted the sandbox cleanly.</p>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

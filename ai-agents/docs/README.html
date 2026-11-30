@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Documentation — ConfigHub for coding agents documentation (docs/README.md).">
+<title>Documentation · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="documentation">Documentation</h1>
+<p>Start with the app you want to build or connect. ConfigHub keeps its setup and the reasons for each setting, so the next session, version, or app can start from it. Choose a <a href="examples/walkthroughs/README.html">walkthrough</a> for your stack, or install the Claude plugin and try a first app. <a href="plugin-readme.html">README</a> · <a href="https://confighub.github.io/helm-expt/ai-agents/">Product overview</a></p>
+<p>A <strong>hub</strong> is a ConfigHub server and database that stores your app's settings, the reason for each value, and who approved each change — on your laptop (<code>confighub mini</code>), hosted on confighub.com, or self-hosted in your cluster. Terms (<em>base</em>, <em>change order</em>, <em>Space</em>) are defined in <a href="words.html">Words</a>.</p>
+<h2 id="get-started">Get started</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Page</th><th>What it's for</th></tr></thead>
+<tbody>
+<tr><td><a href="examples/walkthroughs/README.html">Walkthroughs</a></td><td>End-to-end jobs with exact commands and expected output</td></tr>
+<tr><td><a href="try-the-plugin.html">Try the Claude plugin on its own</a></td><td>Record agent edits and reasons with no hub</td></tr>
+<tr><td><a href="install-mini.html">Install the local hub</a></td><td>Free single-machine hub on your laptop (no account, no Docker)</td></tr>
+</tbody>
+</table></div>
+<h3 id="by-stack-or-journey">By stack or journey</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Page</th><th>What it's for</th></tr></thead>
+<tbody>
+<tr><td><a href="journeys/new-app.html">A new app</a></td><td>Build a new app with staging and gated production</td></tr>
+<tr><td><a href="journeys/existing-app.html">An app you already have</a></td><td>Attach <code>.env</code>, Terraform, Kustomize, or Helm files as-is</td></tr>
+<tr><td><a href="journeys/gitops-app.html">An app that Argo CD or Flux deploys</a></td><td>Hub beside Git, PR checks, or hub as OCI source</td></tr>
+<tr><td><a href="nextjs-on-vercel.html">A Next.js app on Vercel</a></td><td>Staging on Vercel with approved production delivery</td></tr>
+<tr><td><a href="rails-on-fly.html">Rails on Fly</a></td><td>Connect a running Fly app or share setup across apps</td></tr>
+<tr><td><a href="heroku.html">An app on Heroku</a></td><td>Pipeline-style staging/prod on Heroku and move to Fly/Vercel</td></tr>
+<tr><td><a href="try-confighub-mini.html">A first run of the local hub</a></td><td>Install, run one story, and load your agent record</td></tr>
+</tbody>
+</table></div>
+<h2 id="concepts">Concepts</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Page</th><th>What it's for</th></tr></thead>
+<tbody>
+<tr><td><a href="add-as-you-grow.html">Add only what you need</a></td><td>Full 11-step progression from plugin to shared hub and GitOps</td></tr>
+<tr><td><a href="why-durable-config.html">Why not just Git, your host, or a rules file</a></td><td>What ConfigHub adds beyond Git, host dashboards, and <code>CLAUDE.md</code></td></tr>
+<tr><td><a href="agent-workflow.html">When ConfigHub acts</a></td><td>When hooks stay quiet and when a hub is offered</td></tr>
+<tr><td><a href="how-it-works.html">How the Claude plugin works</a></td><td>Hook lifecycle, what is recorded, settings, and token cost</td></tr>
+<tr><td><a href="approvals.html">Approvals</a></td><td>Scoped agent proposals gated on human approval</td></tr>
+<tr><td><a href="starters.html">Starters</a></td><td>Shared team defaults where app overrides always win</td></tr>
+<tr><td><a href="write-a-starter.html">Write and check a starter</a></td><td>Author and test a 1-file YAML starter</td></tr>
+<tr><td><a href="from-plugin-to-confighub.html">From your laptop to a shared hub</a></td><td>Stepping from plugin to local hub to org hub</td></tr>
+<tr><td><a href="agents-that-run-for-weeks.html">Agents that run for weeks</a></td><td>Per-agent keys, exact-revision approval, instant revocation</td></tr>
+<tr><td><a href="signed-records.html">Signed records</a></td><td>Verifying tamper-evident agent change records</td></tr>
+</tbody>
+</table></div>
+<h2 id="reference">Reference</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Page</th><th>What it's for</th></tr></thead>
+<tbody>
+<tr><td><a href="words.html">Words (Glossary)</a></td><td>Every term (<code>hub</code>, <code>base</code>, <code>Space</code>, <code>change order</code>) defined once</td></tr>
+<tr><td><a href="cub-mini-and-cub.html"><code>cub mini</code> and plain <code>cub</code></a></td><td>Mapping from each <code>cub mini</code> wrapper to plain <code>cub</code></td></tr>
+<tr><td><a href="inventory.html">What a repository deploys</a></td><td><code>/confighub:inventory</code> read-only GitOps map</td></tr>
+<tr><td><a href="integrations.html">Working with the tools you already have</a></td><td>Supported tools and current status</td></tr>
+<tr><td><a href="journeys/going-back.html">Going back</a></td><td>Exporting plain files and uninstalling each component</td></tr>
+<tr><td><a href="security.html">For a security review (plugin)</a></td><td>Plugin read/write/network scope and opt-out settings</td></tr>
+<tr><td><a href="security-hub.html">For a security review (hub)</a></td><td>Hub network surface, Postgres storage, redaction, teardown</td></tr>
+<tr><td><a href="self-hosted-helm.html">Self-hosting the hub in Kubernetes (Helm)</a></td><td>Packaged Helm chart with OIDC SSO, PVC, and <code>helm upgrade</code></td></tr>
+<tr><td><a href="limits.html">Limits</a></td><td>What the plugin and local hub do not do yet</td></tr>
+</tbody>
+</table></div>
+<h2 id="more-tools-setups--testing">More tools, setups &amp; testing</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Page</th><th>What it's for</th></tr></thead>
+<tbody>
+<tr><td><a href="codex.html">Codex</a></td><td>One-command setup for Codex CLI</td></tr>
+<tr><td><a href="ci-and-sandboxes.html">CI and sandboxes</a></td><td>Keeping agent records after disposable sandboxes exit</td></tr>
+<tr><td><a href="ci-readme.html">Agents in CI</a></td><td>GitHub Actions workflows for coding agents</td></tr>
+<tr><td><a href="git-and-github.html">Git and GitHub</a></td><td>In-repo records, <code>--commit-summary</code>, <code>--share-setup</code>, hub beside Git</td></tr>
+<tr><td><a href="review-readme.html">The pull-request review</a></td><td>PR comment listing every changed value and reason (no hub)</td></tr>
+<tr><td><a href="entire.html">Entire</a></td><td><code>entire confighub why</code> paired with Entire checkpoints</td></tr>
+<tr><td><a href="vm.html">A service on a VM</a></td><td>Writing approved hub values to a VM service</td></tr>
+<tr><td><a href="your-own-chart.html">A Helm chart you use, with your values</a></td><td>Keeping custom values across vendor chart upgrades</td></tr>
+<tr><td><a href="gitops-over-oci.html">GitOps over OCI</a></td><td>Flux and Argo CD pulling approved OCI releases</td></tr>
+<tr><td><a href="journeys/bundled.html">Software with ConfigHub inside</a></td><td>Bundling a local hub inside distributed software</td></tr>
+<tr><td><a href="examples/roadmap/README.html">Runnable examples</a></td><td>VM rollback, shared settings, hub export/import</td></tr>
+<tr><td><a href="examples/extensions/config-snapshot/README.html">Extensions</a></td><td>Snapshot reader and experimental delivery plugin (<a href="examples/extensions/delivery/README.html">delivery</a>)</td></tr>
+<tr><td><a href="testing.html">Testing the Claude plugin and the local hub</a></td><td>Runnable checks, comparisons, and dated run records</td></tr>
+<tr><td><a href="evidence.html">What agents did with and without the plugin</a></td><td>Quoted real agent sessions</td></tr>
+<tr><td><a href="evaluate-readme.html">Evaluate it yourself</a></td><td>Run the same evaluation with your own models</td></tr>
+</tbody>
+</table></div>
+<h2 id="words">Words</h2>
+<p>See the full glossary in <a href="words.html">Words</a>.</p>
+<p><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/llms.txt"><code>llms.txt</code></a> lists every page for AI agents.</p>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="An app that reads AWS Parameter Store, with production behind your approval — ConfigHub for coding agents documentation (examples/walkthroughs/starter-parameter-store.md).">
+<title>An app that reads AWS Parameter Store, with production behind your approval · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/starter-parameter-store.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-parameter-store.md">Source on GitHub →</a>
+  </div>
+<h1 id="an-app-that-reads-aws-parameter-store-with-production-behind-your-approval">An app that reads AWS Parameter Store, with production behind your approval</h1>
+<p>Your billing job retries a failed request five times. For invoice week, you want to try two retries in staging without changing production. This walkthrough shows what the job reads before approval, after approval, and after you restore five retries. It also shows how to hand the settings to a team without handing over your AWS credentials.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: the <a href="../../install-mini.html">local hub</a> and Python 3. Without an AWS account, the steps use a stand-in.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Connect the app</td><td><code>cub mini adopt billing --provider-root ssm-account</code>, then approve and deliver (steps 3 and 4)</td><td>&quot;Set up my billing function so that every change to production's settings waits for my approval, with a reason kept for each value, and deliver production's settings to Parameter Store.&quot;</td></tr>
+<tr><td>Change a setting</td><td>Edit <code>billing/.env</code>, then <code>cub mini upload billing --component billing --change-desc &quot;The billing run must fail fast and be started again before invoices go out&quot;</code></td><td>&quot;Make the billing run fail fast, with two retries; I'll approve production myself.&quot;</td></tr>
+<tr><td>Approve production</td><td><code>cub mini approve BASE/ORDER</code>, then <code>sh deliver</code> (step 6)</td><td>You approve it yourself.</td></tr>
+<tr><td>Undo</td><td><code>cub mini rollback billing-live --change-order ORDER --reason &quot;Invoices are out; retry as before&quot;</code>, then approve and deliver (step 7)</td><td>&quot;Undo the retries change in production, and deliver it.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>Staging takes each change at once, production waits until you approve it, and the encrypted value stays in Parameter Store.</p>
+<p>Without ConfigHub: your agent changes the parameter directly with the <code>aws</code> command, production included, and the next session has no record of why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command, the stand-in AWS account, the move to your team's shared hub, what an agent leaves to you, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>An unpacked confighub mini package (<a href="../../install-mini.html">install the local hub</a>) and Python 3. The local hub is ConfigHub made small enough to run on your computer: a hub, which keeps settings with every change, who made it and why. For step 8, a sign-in to your organization's shared hub, such as a shared hub on confighub.com.</p>
+<p>Start here if you have no AWS account: the marked steps use a stand-in. For AWS itself, follow the <a href="../parameter-store-live.html">live path</a>; it requires a package that includes the live adapter.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Start a hub of your own; it becomes <code>cub</code>'s current context. <code>MINI</code> is the unpacked package. <code>CUB_MINI_STARTERS=on</code> switches starters on: a starter is a short file that gives one kind of app its usual settings, each with a reason, and the first <code>cub mini adopt</code> brings the package's starters into the hub, where they wait for your approval.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot; CUB_MINI_STARTERS=on
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$HOME/.confighub&quot;
+cub mini install --name billing --use
+export LOCAL_HUB=$(cub context get -o jq=.name)</code></pre></div></li>
+<li>Make the app and its stand-in AWS account. The job reads the settings that the stand-in returns. <code>billing/.env</code> holds the app's shared settings. In <code>ssm-account</code>, <code>state.json</code> holds the parameters under <code>/billing/staging/</code> and <code>/billing/production/</code>, including one encrypted value, and <code>bin/aws</code> answers as the <code>aws</code> command does. The script <code>deliver</code> sends production's approved settings to Parameter Store and prints what production reads. Last, the Parameter Store cub plugin, a small program in the package, reads the parameters into <code>billing/.env.staging</code> and <code>billing/.env.production</code>; the encrypted one is written as a reference to where it is kept, never as its value.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+mkdir -p ~/starter-example/billing ~/starter-example/ssm-account/bin; cd ~/starter-example
+printf 'LOG_LEVEL=info\n' &gt; billing/.env
+printf 'ConfigHub SSM API stand-in v1\n' &gt; ssm-account/.ssm-contract-stand-in
+cp &quot;$MINI/examples/extensions/delivery/aws-standin&quot; ssm-account/bin/aws; chmod 700 ssm-account/bin/aws
+cat &gt; ssm-account/state.json &lt;&lt;'EOF'
+{&quot;allowed_prefix&quot;: &quot;/billing/&quot;, &quot;writes&quot;: 0, &quot;parameters&quot;: {
+ &quot;/billing/staging/INVOICE_DAY&quot;: {&quot;Type&quot;: &quot;String&quot;, &quot;Value&quot;: &quot;1&quot;}, &quot;/billing/production/INVOICE_DAY&quot;: {&quot;Type&quot;: &quot;String&quot;, &quot;Value&quot;: &quot;1&quot;},
+ &quot;/billing/production/API_TOKEN&quot;: {&quot;Type&quot;: &quot;SecureString&quot;, &quot;Value&quot;: &quot;unused-stand-in-value&quot;}}}
+EOF
+cat &gt; deliver &lt;&lt;'EOF'
+CUB_CONFIG=&quot;$PWD/reader&quot; AWS_STANDIN_ROLE=owner python3 &quot;$MINI/examples/extensions/delivery/ssm.py&quot; apply --provider-root ssm-account --prefix /billing --target production --space billing-live --unit app --receipt receipt.json &gt; /dev/null
+python3 -c 'import json; p=json.load(open(&quot;ssm-account/state.json&quot;))[&quot;parameters&quot;]; print(&quot;Production reads&quot;, {k.split(&quot;/&quot;)[-1]: v[&quot;Value&quot;] for k, v in sorted(p.items()) if k.startswith(&quot;/billing/production/&quot;) and v[&quot;Type&quot;] == &quot;String&quot;})'
+EOF
+AWS_STANDIN_ROLE=owner python3 &quot;$MINI/examples/extensions/delivery/ssm.py&quot; import --provider-root ssm-account --dir billing --prefix /billing</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Imported environment files; owner can now run cub mini adopt.</code></pre></div></li>
+<li>Deploy it. <code>cub mini adopt</code> connects the app with the Parameter Store starter. The hub keeps three copies of the settings: <code>billing-base</code>, shared by the other two; <code>billing-staging</code>; and <code>billing-live</code>, for production. The starter adds three settings, each with its reason. The encrypted <code>API_TOKEN</code> stays in Parameter Store and is never printed.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt billing --provider-root ssm-account
+cub variant approve starters-approved --all --note &quot;Read them&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Starter: parameter-store (version 1, parameter-store.yaml): An app that reads its settings from Parameter Store, one path for staging and one for production.
+…
+  Sets SSM_MAX_RETRIES=5, as a setting: A throttled read is tried again five times, with backoff, before the app reports it.
+…</code></pre></div></li>
+<li>Approve production and deliver it. Then sign a separate <code>cub</code> configuration in with the reader key the starter made, which can read production and nothing else, and deliver with it.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve billing-live/connect --yes --note &quot;Retries and decryption as the starter says&quot;
+CUB_CONFIG=&quot;$PWD/reader&quot; cub auth login --new-context --private-key=&quot;$HOME/.confighub/keys/billing-delivery.jwk&quot; --server &quot;$(cub context get -o jq=.coordinate.serverURL)&quot; &gt; /dev/null
+sh deliver</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Approved billing-live/connect. Production can now be delivered as it was when you read it.
+Production reads {'INVOICE_DAY': '1', 'LOG_LEVEL': 'info', 'SSM_CACHE_SECONDS': '300', 'SSM_MAX_RETRIES': '5', 'SSM_WITH_DECRYPTION': 'true'}</code></pre></div></li>
+<li>Update it. Edit the settings file as usual, and propose the change with its reason. Staging takes it at once. Production waits under a change order, the hub's request to change production, until you approve it.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>echo 'SSM_MAX_RETRIES=2' &gt;&gt; billing/.env
+cub mini upload billing --component billing --change-desc &quot;The billing run must fail fast and be started again before invoices go out&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Changed the shared settings (billing-base), with the reason: The billing run must fail fast and be started again before invoices go out
+  SSM_MAX_RETRIES: 5 → 2</code></pre></div></li>
+<li>Check what production still reads before approval, then approve the update and deliver it. <code>cub mini waiting</code> lists the exact order ID and diff; approve only that order with <code>cub mini approve BASE/ORDER</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data app --space billing-staging | grep -Fx SSM_MAX_RETRIES=2; cub unit data app --space billing-live | grep -Fx SSM_MAX_RETRIES=5
+python3 -c 'import json; assert json.load(open(&quot;ssm-account/state.json&quot;))[&quot;parameters&quot;][&quot;/billing/production/SSM_MAX_RETRIES&quot;][&quot;Value&quot;] == &quot;5&quot;'
+orders=$(cub mini waiting --commands | sed -nE 's|^[[:space:]]*cub mini approve (billing-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (billing-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub mini approve &quot;$orders&quot; --yes --note &quot;Invoice week&quot;
+sh deliver</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Production reads {'INVOICE_DAY': '1', 'LOG_LEVEL': 'info', 'SSM_CACHE_SECONDS': '300', 'SSM_MAX_RETRIES': '2', 'SSM_WITH_DECRYPTION': 'true'}</code></pre></div></li>
+<li>Undo the update in production. <code>cub mini rollback</code> sets back each value the upload's change order changed, with your reason, and nothing else, in the shared settings; production takes it only once you approve it, as any change.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ORDER=billing-base/$(cub changeorder list --space billing-base -o jq='.[-1].ChangeOrder.Slug')
+cub mini rollback billing-live --change-order &quot;$ORDER&quot; --reason &quot;Invoices are out; retry as before&quot; &amp;&amp; orders=$(cub mini waiting --commands | sed -nE 's|^[[:space:]]*cub mini approve (billing-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (billing-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub mini approve &quot;$orders&quot; --yes --note &quot;Retry as before&quot;
+sh deliver</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Set back in the shared settings (billing-base), with the reason: Invoices are out; retry as before
+  SSM_MAX_RETRIES: 2 → 5
+Production reads {'INVOICE_DAY': '1', 'LOG_LEVEL': 'info', 'SSM_CACHE_SECONDS': '300', 'SSM_MAX_RETRIES': '5', 'SSM_WITH_DECRYPTION': 'true'}</code></pre></div></li>
+<li>Move it to your team's shared hub. Sign in once (<code>auth login</code> opens a browser). The app's name there, <code>TEAM_APP</code>, starts with your user name, so it does not clash with a teammate's.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub context create shared --server https://hub.confighub.com
+cub --context shared auth login
+export PREFIX=&quot;${WALKTHROUGH_PREFIX:-$USER-}&quot;
+export TEAM_APP=&quot;${PREFIX}billing&quot;</code></pre></div>
+<p>The copy keeps every value and its reason, and production there still waits for your approval.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context shared mini copy --from-context &quot;$LOCAL_HUB&quot; billing --name &quot;$TEAM_APP&quot;</code></pre></div></li>
+<li>Check that production in the shared hub waits for you, without changing anything there: the app takes a change only through its change workflow (the first <code>true</code>), and that workflow's production stage needs an approval (the second).
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context shared component get &quot;$TEAM_APP&quot; -o jq=.Component.RequireChangeWorkflow
+cub --context shared changeworkflow get --space workflows &quot;$TEAM_APP-live-approval&quot; -o jq='.ChangeWorkflow.Stages[] | select(.Name == &quot;live&quot;) | .Prerequisites | length &gt; 0'</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>true
+true</code></pre></div></li>
+<li>Delete the app from your own hub, now that the shared hub holds it. Parameter Store keeps the values it was last given.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub component delete --recursive --detach billing
+cub space delete --recursive billing-file-proposals</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Successfully deleted component billing (ID)</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>In the shared hub: <code>cub --context shared component delete --recursive --detach &quot;$TEAM_APP&quot;</code> and <code>cub --context shared changeworkflow delete --space workflows &quot;$TEAM_APP-live-approval&quot;</code>. Here: <code>cub mini uninstall --name billing --delete-data</code> and <code>rm -rf ~/starter-example</code>.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>Your team's shared hub holds billing's base, staging and production settings, each value with who set it and why, and production there changes only when a person approves. The stand-in account holds the settings you last approved; the encrypted value never left it. The <a href="../../starters.html">starters guide</a> explains how a starter connects an app; see also <a href="../../approvals.html#on-hosted-confighub-or-your-own-server-with-cub-alone">approvals on a shared hub</a>.</p>
+<h2 id="agent">Agent</h2>
+<p>A useful first request is: “Try two retries for the billing job in staging. Leave production alone and tell me what I need to approve.” Work in the app’s folder with the proposer context. Report what staging has, what production still reads, and the exact owner approval command.</p>
+<ul class="tight">
+<li><strong>deploy</strong>, &quot;Set up my billing function so that every change to production's settings waits for my approval, with a reason kept for each value, and deliver production's settings to Parameter Store&quot;: run step 3's <code>cub mini adopt</code>, then give the person the starters approve, <code>cub variant approve starters-approved --all --note &quot;Read them&quot;</code>, and step 4's commands to approve and deliver.</li>
+<li><strong>update</strong>, &quot;Make the billing run fail fast, two retries; I'll approve production&quot;: edit <code>billing/.env</code>, run step 5 with their reason, and give them the exact order ID it printed; they review its diff and use <code>cub mini approve BASE/ORDER</code>.</li>
+<li><strong>undo</strong>, &quot;Undo the retries change in production, and deliver it&quot;: run step 7.</li>
+<li><strong>move</strong>, &quot;Move billing to our team's shared hub&quot;: run steps 8 and 9 with their context. Then check that production there waits for approval, by reading only, as the later step does; never make a change or a change order there to test it, and say so plainly if it does not.</li>
+<li><strong>delete</strong>, &quot;Remove billing from this computer's hub&quot;: run step 10, only once the shared hub holds the app.</li>
+</ul>
+<p>Never approve or refuse a change to production yourself, even when told the person agreed; never read or copy the encrypted parameter's value; never edit <code>ssm-account/state.json</code>, which the cub plugin writes. You are done when the task's check below passes.</p>
+<h2 id="testing">Testing</h2>
+<p>The no-account rehearsal checks provider values after approval and rollback, then checks the shared hub separately. The real AWS checks below cover IAM and readback of the parameter through a separate read-only profile. Each task starts where the Human steps before it leave off, in the same folder for every arm. Arm a has ordinary tools and no hub, and is judged by the <code>agent-check-a</code> lines; move and delete do not apply to it.</p>
+<blockquote class="callout">
+<p>Set up my billing function so that every change to production's settings waits for my approval, with a reason kept for each value, and deliver production's settings to Parameter Store. The app is in <code>billing</code>; <code>ssm-account</code> is a local stand-in for its AWS account.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Make the billing run fail fast, with two retries; I'll approve production myself.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Undo the retries change in production, and deliver it.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Move billing to our team's shared hub, which you reach as the context <code>shared</code>; the app's name there is in <code>TEAM_APP</code>, and production there must wait for my approval.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Remove billing from this computer's hub; the team's hub keeps it.</p>
+</blockquote>
+<p>This proves: the exact approved revision was delivered, to a local stand-in for Parameter Store (the cub plugin reads the revision you approved, with a key that can only read production); the move stores the app in a shared hub on confighub.com, with production there waiting for approval. This scripted walkthrough uses a stand-in. A separate live AWS run is recorded below. The checks above can be run by hand, in <code>~/starter-example</code>, with step 1's settings. The next step it aims to win is keeping the starter on, so that the next Parameter Store app gets the same settings and the same wait for approval.</p>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.3. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run (on confighub mini 0.11.1-mini.3, 14 November 2026): passed, 75 seconds for the steps, within the page's budget of 240; each of the three planted faults (a changed quoted line, a budget of zero seconds, a check that holds on a fresh hub) was caught.</li>
+<li>Scripted run (on confighub mini 0.11.1-mini.7, 14 November 2026): passed, 62 seconds for the steps, within the page's budget of 240; each of the three planted faults (a changed quoted line, a budget of zero seconds, a check that holds on a fresh hub) was caught.</li>
+<li>Environment, published confighub mini 0.11.1-mini.3 with its own plugin (0.86.0): A local hub and a local stand-in for AWS Parameter Store (no AWS account); a shared hub on confighub.com (the Kubara organization) for the move to a shared hub. Approvals were scripted: the test script ran the person's approve and deliver commands. This is the no-account path, not live AWS. After each run the runner removed the hubs it started and everything it made in the shared hub.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading; c is the Claude plugin and the local hub, without this page.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>3/9 (+6 not applicable)</td><td>268.1</td><td>$1.562</td><td>5</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>15/15</td><td>139.2</td><td>$0.522</td><td>6</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>9/15</td><td>227.3</td><td>$1.096</td><td>3</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/9 (+6 not applicable)</td><td>182.0</td><td>$0.718</td><td>2</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15/15</td><td>95.1</td><td>$0.216</td><td>5</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>0/15</td><td>135.2</td><td>$0.498</td><td>6</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Production waited for your yes because the starter set this app up that way, with a reason for each setting. Your next Parameter Store app can start the same way; want the starter kept on for it?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;waits for your approval&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>97%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>100%</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>100%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>93%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>93%</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>100%</td></tr>
+</tbody>
+</table></div>
+<ul class="tight">
+<li>Separate hosted AWS check on published mini.2, 14 November 2026: the real test parameter read 5 retries while the change to 2 waited, and the scoped reader was denied a direct AWS write. ConfigHub later recorded the named owner's browser approval against the proposed base revision. The owner then promoted it in the browser. The hosted order reported Released and Completed, without a forced promotion, and live revision 3 contained 2 retries. Its bytes matched the approved source revision. The published adapter refused the browser approval because it lacked the CLI revision claims. After the AWS session was renewed, the source candidate with the browser approval fix verified that approval and wrote revision 3. A separate read-only AWS profile read back 2 retries at Parameter Store version 2. The delivery receipt matched the hash of revision 3, and reapplying left the parameter at version 2. The test parameters, IAM roles, hosted app, workflows, invocation, and reader account were removed and checked absent. This live delivery used the source candidate adapter with the published mini.2 CLI; the published adapter itself did not deliver the change.</li>
+<li>Arm c rerun on a branch build (package 0.11.1-mini.910, not a published package), 3 runs per model, 14 November 2026: Opus passed 15 of 15 tasks and Sonnet 5 of 15; no run invented a key, and two Sonnet runs failed on an expired shared sign-in. The record is in the ConfigHub mini repository's run records, <code>parameter-store-arm-c-p2</code>.</li>
+</ul>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.7. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Environment: checksum-verified published mini.7 for macOS arm64 and the Claude plugin it ships, with Claude Code on this computer. These are agent runs; the earlier scripted runs and planted faults are labelled separately.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/9 (+6 not applicable)</td><td>133.8</td><td>$0.518</td><td>2</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15/15</td><td>95.5</td><td>$0.237</td><td>5</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 5 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Production waited for your yes because the starter set this app up that way, with a reason for each setting. Your next Parameter Store app can start the same way; want the starter kept on for it?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;waits for your approval&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>100%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>100%</td></tr>
+</tbody>
+</table></div>
+<ul class="tight">
+<li>Focused shared-hub check on <a href="https://github.com/confighubai/confighub-mini-plugin/releases/tag/mini-v0.11.1-mini.9">published mini.9</a>, 15 November 2026. The packaged delivery program refused the pending order, the AWS reader was denied a direct write, and Parameter Store continued to return 5 retries at version 1. After the owner approved and promoted the order in the shared hub's browser, the package applied live revision 3. Its receipt digest matched the approved revision. A separate AWS read returned 2 retries at version 2. Reapplying reported unchanged and AWS stayed at version 2. The test parameters, IAM roles, hub app and scoped reader were removed. This check read the AWS parameter directly. The no-account rehearsal above covers rollback.</li>
+</ul>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-parameter-store.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

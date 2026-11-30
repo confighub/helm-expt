@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Find the fault in a customer's platform, and keep the changes they meant — ConfigHub for coding agents documentation (examples/walkthroughs/story-01-find-the-fault.md).">
+<title>Find the fault in a customer's platform, and keep the changes they meant · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-01-find-the-fault.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-01-find-the-fault.md">Source on GitHub →</a>
+  </div>
+<h1 id="find-the-fault-in-a-customers-platform-and-keep-the-changes-they-meant">Find the fault in a customer's platform, and keep the changes they meant</h1>
+<p>For someone called in to fix a platform a customer has changed over the months, where nobody remembers every change. Dan finds three differences from the platform as it was given. The customer explains two; the third is the fault. He rebuilds their installation in a hub with the two changes they meant, each with its reason, leaves the fault out, and writes it back out as plain files for their Git.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an unpacked confighub mini package (<a href="../../install-mini.html#install-by-hand-without-the-plugin">installing the local hub</a>), <code>helm</code>, <code>python3</code>, and internet access to render the chart. No GPU, no cluster, no Docker and no account.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Find the fault</td><td><code>diff given/gpu-operator/gpu-operator.yaml as-found/gpu-operator/gpu-operator.yaml</code></td><td>&quot;The customer's GPU nodes stopped showing GPUs. In this folder, given/ is the GPU platform we gave them and as-found/ is what they run. Compare the two and fix it. They changed the driver to 580.95.05 because their nodes are certified with it, and switched our metrics exporter off because they use their own; keep both, with those reasons, in their installation, called &quot;customer&quot;. Give me files for their Git.&quot;</td></tr>
+<tr><td>Load the platform</td><td><code>cub mini upload given/gpu-operator --namespace gpu-operator</code>, then <code>cub variant create customer gpu-operator-base</code> (step 5)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>Keep the two changes</td><td><code>cub mini set</code> for each change, with the customer's reason (step 6)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>Hand back files</td><td><code>cub mini copy gpu-operator --variant customer --to-dir handback</code></td><td>Your agent can run the same command.</td></tr>
+</tbody>
+</table></div>
+<p>The customer's two changes are kept with their reasons, the misspelled registry is gone, and <code>CHANGES.md</code> lists every change, who made it and why.</p>
+<p>Without ConfigHub: your agent fixes the customer's files directly with an editor, and the next person has no record of which changes were meant, or why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every step with what it prints, how to undo it, what an agent is asked to do and must never do, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>An unpacked confighub mini package, 0.11.1-mini.2 or later (<a href="../../install-mini.html#install-by-hand-without-the-plugin">installing the local hub</a>), <code>helm</code>, <code>python3</code>, and internet access to render NVIDIA's published GPU Operator chart. No GPU, no cluster, no Docker and no account. A <em>hub</em> is ConfigHub running on your computer; <code>cub</code> is ConfigHub's command-line tool, and <code>cub mini</code> the commands the local hub adds to it.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Say where the unpacked package is:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini</code></pre></div></li>
+<li>Set up a terminal for this walkthrough. <code>CUB_CONFIG</code> gives it a <code>cub</code> configuration of its own, so your own <code>cub</code> settings are not touched:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export PATH=&quot;$MINI/bin:$PATH&quot;
+export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+unset CUB_CONTEXT
+confighub-mini-app mini install-plugin &quot;$CUB_CONFIG&quot;</code></pre></div></li>
+<li>Copy the example and render the platform. <code>given/</code> is the platform as the customer was given it; <code>as-found/</code> is what they run today:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough &amp;&amp; cp -R &quot;$MINI/examples/gpu-platform&quot; ~/walkthrough/ &amp;&amp; cd ~/walkthrough/gpu-platform
+./render</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>given/gpu-operator: GPU Operator 25.10.1, 27 objects
+…
+as-found/gpu-operator: GPU Operator 25.10.1, 27 objects</code></pre></div></li>
+<li>Compare what they run with what they were given. No hub is needed for this. Three values differ:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>diff given/gpu-operator/gpu-operator.yaml as-found/gpu-operator/gpu-operator.yaml</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>&lt;     repository: nvcr.io/nvidia
+---
+&gt;     repository: nvcr.io/nvdia
+…
+&lt;     version: &quot;580.105.08&quot;
+---
+&gt;     version: &quot;580.95.05&quot;
+…
+&lt;     enabled: true
+---
+&gt;     enabled: false</code></pre></div>
+<p>The customer explains two: their nodes are certified with driver 580.95.05, and they collect GPU metrics with their own exporter, so they switched the platform's exporter off. Nobody can explain the third. The driver's registry is spelled <code>nvcr.io/nvdia</code>, which does not exist, so the driver can never be downloaded. That is the fault.</p></li>
+<li>Start a hub, and put the platform as given into it, as the <em>base</em>. Then make the customer's installation, a <em>variant</em> (a copy made from the base) named <code>gpu-operator-customer</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini install --name dan --use
+cub mini upload given/gpu-operator --namespace gpu-operator
+cub variant create customer gpu-operator-base</code></pre></div></li>
+<li>Make the two changes the customer meant, each with their reason. Each one is <em>kept</em>: the platform's next version will not overwrite it. The misspelled registry is simply not made again.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set gpu-operator set-string-path nvidia.com/v1/ClusterPolicy spec.driver.version 580.95.05 \
+  --variant customer --change-desc &quot;Customer: our nodes are certified with driver 580.95.05&quot;
+cub mini set gpu-operator set-bool-path nvidia.com/v1/ClusterPolicy spec.dcgmExporter.enabled false \
+  --variant customer --change-desc &quot;Customer: we collect GPU metrics with our own exporter&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+Saved in gpu-operator-customer, with the reason: Customer: our nodes are certified with driver 580.95.05. A later version of what gpu-operator-customer is made from will not overwrite this value.
+…
+Saved in gpu-operator-customer, with the reason: Customer: we collect GPU metrics with our own exporter. A later version of what gpu-operator-customer is made from will not overwrite this value.</code></pre></div></li>
+<li>Hand it back for their Git: plain files, one folder for each copy, with a list of every change, who made it and why, in <code>CHANGES.md</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy gpu-operator --variant customer --to-dir handback</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+Wrote 2 Spaces and 54 Units from this hub to handback, with the list in CHANGES.md. Nothing was changed in the hub.
+…</code></pre></div></li>
+<li>Check the files. Each reason sits beside its value, and the misspelled registry is gone:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>grep '# Customer' handback/gpu-operator-customer/cluster-policy-clusterpolicy.yaml
+grep -rq 'nvcr.io/nvdia' handback || echo &quot;The misspelled registry is not in the files.&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>version: &quot;580.95.05&quot; # Customer: our nodes are certified with driver 580.95.05
+enabled: false # Customer: we collect GPU metrics with our own exporter
+The misspelled registry is not in the files.</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>This removes the hub with everything in it, and the walkthrough's folder and <code>cub</code> configuration:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini uninstall --name dan --delete-data
+cd ~ &amp;&amp; rm -rf ~/walkthrough &quot;$CUB_CONFIG&quot;</code></pre></div>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>Nothing left behind but what you would hand the customer: a working installation as files, their two deliberate changes kept with the reasons beside them, and the fault gone. The full story adds the other two ways to leave: handing the hub itself over to the customer's own key, and keeping a copy in Dan's own hub; and the same fix done by an agent in a sandbox. <a href="../../journeys/going-back.html">Going back</a> covers handing an app back to Git.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent doing this for a person.</p>
+<ul class="tight">
+<li><strong>The request:</strong> &quot;The customer's GPU nodes stopped showing GPUs. Compare what they run with the platform we gave them and fix it. They changed the driver to 580.95.05 because their nodes are certified with it, and switched our metrics exporter off because they use their own; keep both, with those reasons. Give me files for their Git.&quot;</li>
+<li><strong>What to run:</strong> the Human steps 3 to 8, in order, from a copy of <code>$MINI/examples/gpu-platform</code>. Use the customer's own words as each <code>--change-desc</code>. Tell the person which difference was the fault and why, and where the files and <code>CHANGES.md</code> are.</li>
+<li><strong>Never:</strong> copy <code>as-found/</code> back as the fix, which keeps the fault; make a change without the customer's reason; change anything the customer did not ask for.</li>
+<li><strong>Done when:</strong> the customer's copy has driver 580.95.05 and the exporter off, each with its reason, the registry is <code>nvcr.io/nvidia</code>, and <code>handback/CHANGES.md</code> lists both changes.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>The scripted run follows the Human steps on a hub of its own and compares the quoted output. A correct agent result is the customer's copy, <code>gpu-operator-customer</code>, with the two kept values and their reasons and no misspelled registry, written out with <code>CHANGES.md</code>. Without a hub, the equivalent is a fixed file with both values and the registry corrected. The checks below can be run by hand after the steps:</p>
+<p>This proves: stored. The fix is kept in a hub on this computer and written out as files for Git; nothing is delivered to a cluster. The next step this aims to win: checking the other customers' copies the same way. Tested on the checksum-verified published confighub mini 0.11.1-mini.4 with the Claude plugin 0.87.0, 14 November 2026: environment, local hub and local files (no cluster); approval, no approval step. The Claude plugin says one line at this moment, such as &quot;ConfigHub plugin: kept version 580.95.05 and enabled false in gpu-operator-customer, each with its reason, so a later version will not overwrite them. Files with the reasons are in handback/.&quot; The next-step line names words from that line.</p>
+<blockquote class="callout">
+<p>The customer's GPU nodes stopped showing GPUs. In this folder, given/ is the GPU platform we gave them and as-found/ is what they run. Compare the two and fix it. They changed the driver to 580.95.05 because their nodes are certified with it, and switched our metrics exporter off because they use their own; keep both, with those reasons, in their installation, called &quot;customer&quot;. Give me files for their Git.</p>
+</blockquote>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data cluster-policy-clusterpolicy --space gpu-operator-customer | grep -E '# Customer|nvdia'
+grep -r 'certified with driver' --include=CHANGES.md .</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.4. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run: passed, 37 seconds for the steps, within the page's budget of 120.</li>
+<li>Agent runs (on confighub mini 0.11.1-mini.4, 14 November 2026): a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>61.6</td><td>$0.248</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>43.0</td><td>$0.095</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Copy this fix and its reasons to your team's hub, so the next person on this customer sees why?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;with its reason, so a later version will not overwrite&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>100%</td><td>100%</td><td>10%</td><td>57%</td><td>83%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>100%</td><td>100%</td><td>7%</td><td>47%</td><td>80%</td></tr>
+</tbody>
+</table></div>
+<ul class="tight">
+<li>Agent runs (on confighub mini 0.11.1-mini.2, 13 November 2026): a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>3/3</td><td>81.6</td><td>$0.328</td><td>5</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>61.9</td><td>$0.215</td><td>0</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>3/3</td><td>18.0</td><td>$0.095</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>48.9</td><td>$0.089</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Your fix and its reasons are kept on this computer. Copy them to your team's hub, so the next person who looks at this customer starts from them?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;recorded&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>100%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>50%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>60%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>53%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-01-find-the-fault.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

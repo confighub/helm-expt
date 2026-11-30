@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Your own Helm chart, step by step — ConfigHub for coding agents documentation (docs/your-own-chart.md).">
+<title>Your own Helm chart, step by step · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/your-own-chart.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/your-own-chart.md">Source on GitHub →</a>
+  </div>
+<h1 id="your-own-helm-chart-step-by-step">Your own Helm chart, step by step</h1>
+<p>This page is for a platform engineer who runs a vendor's Helm chart with values of their own, such as a pinned driver, a scrape path, or a replica count for a busy week. It shows how to keep those values, each with its reason, through the chart's next version. You see what the next version would change before you take it, and you end with plain files you can apply to a cluster or commit to Git.</p>
+<p>The walkthrough <a href="examples/walkthroughs/story-07-next-version.html">take a platform's next version</a> does the same with NVIDIA's GPU Operator, with every command and what it prints.</p>
+<h2 id="the-problem-this-solves">The problem this solves</h2>
+<p>A chart's next version can change or drop a setting your values depend on. For example, cert-manager 1.21.2 dropped the setting for the path its ServiceMonitor scrapes. You find out at upgrade time. Helm either refuses the old key, or quietly renders the chart without it. And the reason each of your values was set is usually in someone's head, not written down.</p>
+<p>The words on this page, such as <em>hub</em>, <em>base</em> and <em>change order</em>, are explained in <a href="README.html#words">the glossary</a>.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul class="tight">
+<li>The local hub installed, and a hub started (<a href="install-mini.html">install it</a>).</li>
+<li>For the last step only: a Kubernetes cluster, and <code>kubectl</code>.</li>
+</ul>
+<p>You do not need Helm itself.</p>
+<p>The example uses the public <code>podinfo</code> chart. To do the same with your own chart, put your chart and values in its place.</p>
+<h2 id="step-1-put-the-chart-with-your-values-in-the-hub">Step 1: Put the chart, with your values, in the hub</h2>
+<p><a href="https://github.com/confighub/cub-helm">cub-helm</a> renders a chart on your machine and keeps the result in the hub, one Unit per resource. It keeps the chart and values beside the result, for later versions.</p>
+<ol class="tight">
+<li>Install cub-helm:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub plugin install confighub/cub-helm</code></pre></div></li>
+<li>Write your values:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cat &gt; my-values.yaml &lt;&lt;'EOF2'
+replicaCount: 2
+ui:
+  message: &quot;Hello from our team&quot;
+EOF2</code></pre></div></li>
+<li>Render the chart into the hub:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub helm install podinfo oci://ghcr.io/stefanprodan/charts/podinfo --version 6.5.4 --values my-values.yaml</code></pre></div>
+<p>This makes the Component <code>podinfo</code>, with two parts:</p>
+<ul class="tight">
+<li><code>podinfo-base</code> holds what the chart renders.</li>
+<li><code>podinfo-helm</code> holds the chart and the values it came from.</li>
+</ul></li>
+</ol>
+<p>To see what <code>cub helm install</code> would render without writing anything, use <code>cub helm template</code> in its place.</p>
+<h2 id="step-2-make-the-copy-that-runs-and-set-a-value-of-your-own">Step 2: Make the copy that runs, and set a value of your own</h2>
+<p>The base follows the chart. What runs is a copy of the base, which keeps your own changes.</p>
+<ol class="tight">
+<li>Make the copy, <code>live</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant create live podinfo-base</code></pre></div></li>
+<li>Set 3 replicas in it, with your reason:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set podinfo replicas 3 --variant live --change-desc &quot;Three for the launch&quot;</code></pre></div></li>
+</ol>
+<p>The 3 is now yours. A later version of the chart does not replace it, and your reason is kept beside it.</p>
+<p>To set a field the chart does not expose as a value, give the resource's type and the field's path. For example:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set podinfo set-int-path apps/v1/Deployment spec.revisionHistoryLimit 5 --variant live --change-desc &quot;We keep five&quot;</code></pre></div>
+<h2 id="step-3-see-the-charts-next-version-then-take-it">Step 3: See the chart's next version, then take it</h2>
+<ol class="tight">
+<li>Render the new version of the chart, with the same values, into the base:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub helm upgrade podinfo --version 6.6.0</code></pre></div></li>
+<li>See what the live copy would take from it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini promote podinfo-live --dry-run</code></pre></div>
+<p>This lists what would change in the live copy, and changes nothing. Here it lists the new image, <code>ghcr.io/stefanprodan/podinfo:6.5.4 → 6.6.0</code>, and the chart's labels.</p></li>
+<li>Take it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini promote podinfo-live</code></pre></div>
+<p>The live copy now has the new image, and still has your 3 replicas:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>  replicas: 3 # Three for the launch
+        image: &quot;ghcr.io/stefanprodan/podinfo:6.6.0&quot;</code></pre></div></li>
+</ol>
+<h2 id="step-4-apply-it-to-a-cluster">Step 4: Apply it to a cluster</h2>
+<ol class="tight">
+<li>Write the live copy out as plain files:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy podinfo --variant live --to-dir deploy</code></pre></div>
+<p><code>deploy/podinfo-live/</code> now holds one file per resource. <code>deploy/CHANGES.md</code> says why each of your values is set.</p></li>
+<li>Create the namespace:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>kubectl create namespace podinfo</code></pre></div>
+<p>This chart writes no namespace into its manifests, so you give it with <code>-n</code> in the next step. A chart that does write one keeps its own.</p></li>
+<li>Apply the files:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>kubectl apply -n podinfo -f deploy/podinfo-live/</code></pre></div></li>
+</ol>
+<p>If you use Argo CD or Flux, which deploy to a cluster what is in a Git repository, commit <code>deploy/</code> instead of applying it. Argo CD or Flux then deploys it from Git.</p>
+<h2 id="with-no-plugin-from-the-rendered-chart">With no plugin, from the rendered chart</h2>
+<p><code>cub plugin install</code> asks GitHub's API, which takes 60 requests an hour from an address with no token. If it says the limit is reached, set <code>GITHUB_TOKEN</code>, or use <code>helm template</code>, which needs no plugin:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server/
+mkdir -p first/metrics-server next/metrics-server
+helm template rel metrics-server/metrics-server --version 3.13.1 -n vendor &gt; first/metrics-server/metrics-server.yaml
+cub mini upload first/metrics-server --variant prod --namespace vendor --change-desc &quot;metrics-server 3.13.1, as the vendor ships it&quot;
+cub mini set metrics-server set-int-path apps/v1/Deployment spec.replicas 7 \
+    --variant prod --unit rel-metrics-server --change-desc &quot;Fridays need seven&quot;
+cub mini set metrics-server set-string-path apps/v1/Deployment spec.template.spec.containers.0.resources.limits.memory 777Mi \
+    --variant prod --unit rel-metrics-server --change-desc &quot;It ran out of memory at the default&quot;
+
+helm template rel metrics-server/metrics-server --version 3.14.0 -n vendor &gt; next/metrics-server/metrics-server.yaml
+cub mini upload next/metrics-server --change-desc &quot;metrics-server 3.14.0, as the vendor ships it&quot;</code></pre></div>
+<p>The last command shows what the next version changes and what you keep, and asks. Add <code>--yes</code> to take it without asking. A chart's Secrets stay out of the hub, and the upload names them, so you apply those some other way. A hub holds about a dozen large charts.</p>
+<h2 id="the-same-in-plain-cub">The same in plain <code>cub</code></h2>
+<p>On the organization's shared hub, you can do the same with plain <code>cub</code>:</p>
+<ul class="tight">
+<li><code>cub mini set podinfo replicas 3 --variant live</code> is <code>cub function set --space podinfo-live --unit podinfo set-replicas 3</code>. <code>cub mini set</code> also marks the value as kept, and records the reason.</li>
+<li><code>cub mini promote podinfo-live</code> is <code>cub variant promote podinfo-live</code>. <code>cub mini promote</code> also shows the values in its preview.</li>
+<li><code>cub mini copy --to-dir</code> has no <code>cub</code> equivalent yet.</li>
+</ul>
+<p>All of them are in <a href="cub-mini-and-cub.html"><code>cub mini</code> and plain <code>cub</code></a>.</p>
+<h2 id="how-this-differs-from-helm">How this differs from Helm</h2>
+<ul class="tight">
+<li><strong>There is no Helm release on the cluster.</strong> <code>helm list</code> shows nothing, and you do not use <code>helm rollback</code>. Each change is a revision in ConfigHub, with its reason.</li>
+<li><strong>Chart hooks are dropped</strong>, unless you install with <code>--include-hooks</code>. That flag keeps them as plain resources. They are then applied with the rest, not at install or upgrade time.</li>
+<li><strong>Rendering never contacts a cluster.</strong> The <code>lookup</code> template function returns nothing, so a chart that depends on it is out of scope.</li>
+</ul>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/your-own-chart.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Stripe, Supabase, and Resend Mail add-on starters: deploy, update, undo, move, delete — ConfigHub for coding agents documentation (examples/walkthroughs/starter-addons-stripe-supabase-resend.md).">
+<title>Stripe, Supabase, and Resend Mail add-on starters: deploy, update, undo, move, delete · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/starter-addons-stripe-supabase-resend.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Source on GitHub →</a>
+  </div>
+<h1 id="stripe-supabase-and-resend-mail-add-on-starters-deploy-update-undo-move-delete">Stripe, Supabase, and Resend Mail add-on starters: deploy, update, undo, move, delete</h1>
+<p>You run a web app wired to Stripe, Supabase, and Resend Mail. Keep <code>STRIPE_MODE=test</code>, <code>SUPABASE_SSL_MODE=require</code>, and <code>MAIL_DELIVERY_MODE=sandbox</code> explicit in staging while gating live billing, database pool limits, and production email delivery behind your approval.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: the <a href="../../install-mini.html">local hub</a>, unpacked, with starters switched on (<code>starters/stripe.yaml</code>, <code>starters/supabase.yaml</code>, <code>starters/resend-mail.yaml</code>, plus <code>starters/openai.yaml</code> and <code>starters/nono.yaml</code> shipped in <code>0.11.1-mini.48</code>).</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Connect the app</td><td><code>cub mini adopt shop-addons</code></td><td>&quot;Connect shop-addons with Stripe, Supabase, Resend, or OpenAI starters; keep staging in test/sandbox mode and hold production for my approval.&quot;</td></tr>
+<tr><td>Guard a sandbox run</td><td><code>confighub mini exec --app shop-addons --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- CMD</code></td><td>&quot;Boot my test command in <code>--mode test</code>, refuse any live keys, and capture tuned settings.&quot;</td></tr>
+<tr><td>Change a setting</td><td>Edit <code>shop-addons/.env</code>, then <code>cub mini upload shop-addons --change-desc &quot;Raise mail rate limit for launch&quot;</code></td><td>&quot;Raise MAIL_RATE_LIMIT_PER_MIN from 30 to 120 for launch and hold production for my approval.&quot;</td></tr>
+<tr><td>Approve production</td><td><code>cub mini approve BASE/ORDER</code> (step 4)</td><td>You approve it yourself.</td></tr>
+<tr><td>Undo</td><td><code>cub mini rollback shop-addons-live --change-order BASE/ORDER --reason &quot;Return to 30/min after launch&quot;</code></td><td>&quot;Undo the mail rate limit increase in production; return to 30 per minute.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>Staging stays on test billing and sandbox email, production changes only when you approve, and <code>cub mini pull</code> writes production's approved settings where the app reads them.</p>
+<p>Without ConfigHub: an agent editing <code>.env</code> directly can flip <code>STRIPE_MODE</code> or <code>MAIL_DELIVERY_MODE</code> across environments with no approval gate and no record of why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command for staging and live add-on settings, moving the setup to a shared hub, what an agent leaves to you, and what has been tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>The local hub, unpacked as <a href="../../install-mini.html">installing the local hub</a> shows. For step 6 you also need a shared hub context (<code>shared</code>).</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Start a local hub with starters enabled (<code>MINI</code> is the unpacked package folder):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot; CUB_MINI_STARTERS=&quot;$MINI/starters&quot;
+cub plugin install &quot;$MINI&quot; &gt;/dev/null
+cub mini install --use
+export LAPTOP=$(cub context get -o jq=.name)</code></pre></div></li>
+<li>Create the sample <code>shop-addons</code> folder with explicit Stripe, Supabase, and Resend settings:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir shop-addons
+cat &gt; shop-addons/.env &lt;&lt;'EOF'
+STRIPE_MODE=test
+STRIPE_CURRENCY=usd
+SUPABASE_POOL_MAX=10
+SUPABASE_SSL_MODE=require
+MAIL_DELIVERY_MODE=sandbox
+MAIL_RATE_LIMIT_PER_MIN=30
+EOF
+printf 'STRIPE_MODE=test\nMAIL_DELIVERY_MODE=sandbox\n' &gt; shop-addons/.env.staging</code></pre></div></li>
+<li>Deploy it: adopt <code>shop-addons</code> into the local hub so <code>base</code>, <code>staging</code>, and <code>live</code> copies are created with defaults and plain-English reasons, then approve the initial production revision:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt shop-addons
+cub mini approve shop-addons-base/adopt --note &quot;Initial add-on settings for production&quot; --yes
+cub mini pull shop-addons --variant live --dir shop-addons-running</code></pre></div></li>
+<li>Update it: raise <code>MAIL_RATE_LIMIT_PER_MIN</code> to <code>120</code> for launch, upload with a reason, inspect <code>cub mini waiting</code>, and approve the exact order:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/MAIL_RATE_LIMIT_PER_MIN=30/MAIL_RATE_LIMIT_PER_MIN=120/' shop-addons/.env &amp;&amp; rm -f shop-addons/.env.bak
+UPDATE=$(cub mini upload shop-addons --change-desc &quot;Raise mail rate limit for launch&quot;)
+UPDATE_ORDER=$(printf '%s\n' &quot;$UPDATE&quot; | sed -nE 's/^.*mini approve (shop-addons-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
+cub mini waiting
+cub mini approve &quot;${UPDATE_ORDER:?Review the update first}&quot; --yes --note &quot;Approved launch mail limit&quot;
+cub mini pull shop-addons --variant live --dir shop-addons-running</code></pre></div></li>
+<li>Undo the update in production via <code>cub mini rollback</code> and approve the rollback order:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ROLLBACK=$(cub mini rollback shop-addons-live --change-order &quot;${UPDATE_ORDER:?Run the update first}&quot; --reason &quot;Return to 30/min after launch&quot;)
+ROLLBACK_ORDER=$(printf '%s\n' &quot;$ROLLBACK&quot; | sed -nE 's/^.*mini approve (shop-addons-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
+cub mini waiting
+cub mini approve &quot;${ROLLBACK_ORDER:?Review the rollback first}&quot; --yes --note &quot;Back to 30/min&quot;
+cub mini pull shop-addons --variant live --dir shop-addons-running</code></pre></div></li>
+<li>Move it to your team's shared hub (<code>shared</code> context), keeping every setting, reason, and the live approval gate:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export PREFIX=&quot;${WALKTHROUGH_PREFIX:-$USER-}&quot;
+export TEAM_APP=&quot;${PREFIX}shop-addons&quot;
+cub --context shared mini copy --from-context &quot;$LAPTOP&quot; shop-addons --name &quot;$TEAM_APP&quot;
+cub --context shared unit data app --space &quot;$TEAM_APP-live&quot;</code></pre></div></li>
+<li>Delete the local copy once the shared hub holds the app (your local <code>shop-addons/.env</code> files stay untouched):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub space delete --space shop-addons-live,shop-addons-staging,shop-addons-base,shop-addons-file-proposals --recursive
+cub component delete shop-addons
+cub changeworkflow delete --space workflows shop-addons-live-approval
+cub changeworkflow delete --space workflows shop-addons-file-review</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>In the shared hub, delete <code>$TEAM_APP-live</code>, <code>$TEAM_APP-staging</code>, <code>$TEAM_APP-base</code>, component <code>$TEAM_APP</code>, and workflow <code>$TEAM_APP-live-approval</code>. Locally, <code>cub mini uninstall --delete-data</code> removes the local hub.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p><code>shop-addons/.env</code> untouched, <code>shop-addons-running/app.env</code> holding approved production settings, and your team's shared hub gating live billing, database, and email changes behind owner approval.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent doing these jobs for a person:</p>
+<ul class="tight">
+<li><strong>Deploy:</strong> <code>cub mini adopt shop-addons</code>. Keep <code>STRIPE_MODE=test</code> and <code>MAIL_DELIVERY_MODE=sandbox</code> in staging, and hand the person the exact <code>BASE/ORDER</code> from <code>cub mini waiting</code> to approve production.</li>
+<li><strong>Update:</strong> edit <code>shop-addons/.env</code>, run <code>cub mini upload shop-addons --change-desc &quot;WHY&quot;</code>, and hand the person the exact <code>BASE/ORDER</code> to approve.</li>
+<li><strong>Undo:</strong> restore the previous value or propose a rollback with a reason, and hand the person the exact rollback order to approve.</li>
+<li><strong>Move:</strong> copy to the <code>shared</code> context and verify <code>RequireChangeWorkflow</code> is <code>true</code> without modifying production.</li>
+<li><strong>Delete:</strong> remove the local hub spaces/component only after the shared hub holds the app; never delete the person's repo files.</li>
+</ul>
+<p>Never approve a production change order yourself, and never write raw Stripe secret keys, Supabase service-role tokens, or Resend API keys into plain-text non-secret settings.</p>
+<h2 id="testing">Testing</h2>
+<p>The three starters, <code>stripe</code>, <code>supabase</code> and <code>resend-mail</code>, are checked by the package's own tests before each release. End-to-end delivery against external Stripe, Supabase, and Resend accounts has not been run in CI yet; these tasks verify the local hub, staging/live isolation, and owner-approval gate with no external credentials.</p>
+<blockquote class="callout">
+<p>Connect shop-addons with the Stripe, Supabase, and Resend starters; keep staging in test/sandbox mode and hold production for my approval.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Raise MAIL_RATE_LIMIT_PER_MIN from 30 to 120 for launch in shop-addons and hold production for my approval.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Undo the mail rate limit increase in shop-addons production; return to 30 per minute.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Copy shop-addons to our team's shared hub (context <code>shared</code>) as <code>TEAM_APP</code>, keeping production behind my approval.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Remove shop-addons from this computer's local hub now that the shared hub holds it. Keep my files.</p>
+</blockquote>
+<p>This proves: the add-on starter settings were stored in the local hub and copied to a shared hub with production waiting for owner approval, while staging kept test billing and sandbox email defaults. External Stripe, Supabase, and Resend API delivery is not run here.</p>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

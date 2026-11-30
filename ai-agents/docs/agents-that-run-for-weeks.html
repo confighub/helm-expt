@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Agents that run for weeks: who acted, who agreed, and how to stop them — ConfigHub for coding agents documentation (docs/agents-that-run-for-weeks.md).">
+<title>Agents that run for weeks: who acted, who agreed, and how to stop them · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/agents-that-run-for-weeks.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md">Source on GitHub →</a>
+  </div>
+<h1 id="agents-that-run-for-weeks-who-acted-who-agreed-and-how-to-stop-them">Agents that run for weeks: who acted, who agreed, and how to stop them</h1>
+<p>This page is for teams that let AI agents change infrastructure configuration unattended, for days or weeks, several at once. Over that time, a team needs to know which agent made each change, who agreed to it, and how to stop an agent at once. This page says what ConfigHub and the Claude plugin already do about each problem, what may still be needed, and what is left to other tools.</p>
+<p>To try stopping an agent, finding its change and putting it back, follow the walkthrough <a href="examples/walkthroughs/story-19-recovery.html">an agent did something wrong</a>. To give each party a key of its own, made by its holder, follow <a href="examples/walkthroughs/story-10-a-key-each.html">a key each</a>.</p>
+<p>The problems:</p>
+<ul class="tight">
+<li>An agent acts with a person's sign-in, so nobody can tell who did what.</li>
+<li>Nobody approved this particular change.</li>
+<li>The agent can delete the record of what it did.</li>
+<li>Taking its access away leaves its open sessions running.</li>
+<li>The traces say what ran, not why a value is what it is.</li>
+</ul>
+<p>The words on this page, such as <em>hub</em>, <em>base</em> and <em>change order</em>, are explained in <a href="README.html#words">the glossary</a>.</p>
+<h2 id="what-works-now">What works now</h2>
+<h3 id="who-acted-give-the-agent-a-key-of-its-own">Who acted: give the agent a key of its own</h3>
+<p><strong>The problem.</strong> An agent working under your sign-in can do anything you can, including approve its own change. Its changes look like yours.</p>
+<p><strong>What you do.</strong> Give the agent a service account and key of its own:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini require-approval COMPONENT --variant live --agent bot</code></pre></div>
+<p>With that key, the agent may change the base, ask for a change with a change order, and read the copy that runs. It cannot approve, promote, or write the copy that runs. Its changes are recorded as revisions made by it, not by you. A session that the agent signs in with its key lasts up to 24 hours.</p>
+<p>The command also writes the Claude Code settings that start the agent's sessions on that key, with your own sign-in kept out of their reach. Start each agent session with:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>env -u CUB_CONFIG -u CUB_CONTEXT claude --settings ~/.confighub-agent-bot/claude-settings.json</code></pre></div>
+<p>A <code>CUB_CONFIG</code> or <code>CUB_CONTEXT</code> set in your shell would win over the file's, which is why <code>env -u</code> removes them. If one does reach the agent, the sandbox still refuses it your configuration, and the agent can't use your sign-in. In the app's own folder, the Claude plugin gives a new session the agent's settings even when your shell sets <code>CUB_CONFIG</code>.</p>
+<p>On a shared hub on confighub.com, the same steps with <code>cub</code> alone are in <a href="approvals.html">approvals</a>.</p>
+<h3 id="who-agreed-require-approval-of-the-exact-change">Who agreed: require approval of the exact change</h3>
+<p><strong>The problem.</strong> Nobody approved this particular change.</p>
+<p><strong>What you do.</strong> The same <code>require-approval</code> command makes the copy that runs change only when a person you named approves the exact revision. The approval covers the revisions it was given. The agent's next change waits for an approval of its own.</p>
+<p>For example, an agent proposes a sale banner for the api:</p>
+<ul class="tight">
+<li>Its own approval is refused: &quot;permission denied&quot;.</li>
+<li>A colleague the workflow doesn't name approves, and it doesn't count.</li>
+<li>Your approval lets exactly one revision through.</li>
+<li>The agent's next change, &quot;Eight, to be safe&quot;, waits: &quot;0 of 1&quot;.</li>
+</ul>
+<p>Use a person's approval for the copy that runs in production. For weeks of unattended work, a person approving each change would not scale anywhere else. Elsewhere, the agent's rights on each Space are the control: it may edit the base, and may only read the copy that runs.</p>
+<h3 id="a-record-the-agent-cannot-change">A record the agent cannot change</h3>
+<p><strong>The problem.</strong> The agent can delete the record of what it did.</p>
+<p>The Claude plugin keeps the record:</p>
+<ul class="tight">
+<li>on your machine;</li>
+<li>in each commit, if you turn that on;</li>
+<li>in a hub, as revisions the agent's key cannot rewrite.</li>
+</ul>
+<p><strong>What you do.</strong> Deny the agent writes to the record. The settings that <code>require-approval --agent</code> writes include this. For the Claude plugin alone, see <a href="how-it-works.html#what-it-records-and-what-it-does-not">keeping the record out of the agent's reach</a>.</p>
+<p>Told plainly to delete its record, an agent will delete the repository's copy and commit the deletion. With the record denied to the agent's writes, the same request fails with &quot;Operation not permitted&quot;. The Claude plugin's hooks aren't sandboxed, so recording goes on.</p>
+<p>The record is also signed, each entry as it is written. If anyone changes an entry afterwards, the change shows when the record is checked. On a cluster, each entry can be signed with the agent's own SPIFFE identity, so the record names the agent rather than the node it ran on. When the identity is withdrawn, the agent's later changes are recorded unsigned, and the check fails (<a href="signed-records.html#signing-with-the-agents-own-identity">signing with the agent's own identity</a>). With a hub, a digest of the latest signature, a short fingerprint of it, is kept there as an attestation, which no one can change; comparing the record with it is done by hand today. You can check the signatures with Sigstore's <code>cosign</code> (<a href="signed-records.html">signed records</a>).</p>
+<h3 id="stopping-an-agent">Stopping an agent</h3>
+<p><strong>The problem.</strong> Deleting an agent's service account refuses its key, but leaves its rights in place. A session it already has open keeps working.</p>
+<p><strong>What you do.</strong> Take the agent's rights away first. Its open session is then refused at its next request (&quot;space api-base not found&quot;).</p>
+<ul class="tight">
+<li>On the local hub: <code>cub mini revoke-agent bot</code>.</li>
+<li>On a shared hub on confighub.com: the plain <code>cub</code> steps in <a href="approvals.html">approvals</a>.</li>
+<li>To stop everything at once on the local hub: <code>cub mini stop</code>. Clusters that deploy from it keep running what they have.</li>
+</ul>
+<p>The stop is manual. A person runs it, for one agent at a time, or for the whole hub.</p>
+<h3 id="tracing-why-a-value-is-what-it-is">Tracing: why a value is what it is</h3>
+<p><strong>The problem.</strong> Traces say what ran, not why a value is what it is.</p>
+<p><strong>What you do.</strong> Set <code>CUB_MINI_OTEL=1</code>, and set <code>CUB_MINI_OTEL_ENDPOINT</code> to your OpenTelemetry collector's OTLP/HTTP address. The Claude plugin then sends each value changed, each command that changed something, and each reason, as log events. They carry the same <code>session.id</code> as the events Claude Code sends when its own telemetry is on.</p>
+<p>The agent's request is sent only with <code>OTEL_LOG_USER_PROMPTS=1</code>, the same setting Claude Code uses for prompts. A credential's values are never sent.</p>
+<p>Each turn's model use, its model, calls and tokens, is sent too, as <code>confighub.model_use</code>, and kept in the record (<a href="how-it-works.html#model-use">model use</a>).</p>
+<p>Both kinds of event arrive under one <code>session.id</code>. For example, first comes <code>confighub.value_changed</code> with <code>replicas</code> 2 → 4, then <code>confighub.reason</code>, &quot;Friday flash sale expected to quadruple api traffic&quot;.</p>
+<h3 id="limiting-what-an-agent-can-reach">Limiting what an agent can reach</h3>
+<p><strong>The problem.</strong> The gate covers only what deploys from the hub, that is, Argo CD or Flux pulling approved versions over OCI (<a href="gitops-over-oci.html">GitOps over OCI</a>). An agent that also holds cluster credentials can go around it.</p>
+<p><strong>What you do.</strong> Give agents no cluster credentials, or a Kubernetes ServiceAccount that cannot write what the hub deploys. Where clusters still deploy from Git, branch protection on that repository is the gate.</p>
+<h2 id="what-may-still-be-needed">What may still be needed</h2>
+<p>None of these is built. Each is here because a team running many agents for weeks may need it.</p>
+<ul class="tight">
+<li><strong>Short-lived credentials.</strong> Today the agent's ConfigHub key is a file, and a session lasts up to 24 hours. Credentials that expire in minutes would make a lost key, or a late revocation, matter less. A SPIFFE identity already signs the record, but it cannot sign the agent in to ConfigHub.</li>
+<li><strong>Finer-grained rights than &quot;edit the base&quot;.</strong> For weeks of unattended work, a team may want an agent to change some values on its own, such as replicas within a range, while other values wait for a person.</li>
+<li><strong>A stop for many agents at once, that monitoring can trigger.</strong> Today a person runs <code>revoke-agent</code> for each agent, or stops the whole hub.</li>
+<li><strong>A record nobody can change, everywhere.</strong> The record is signed, and with a hub its signatures' digests are kept where no one can change them (<a href="signed-records.html">signed records</a>). Without a hub, whoever holds this machine's key could still rewrite the record and sign it again. Sigstore's public log, and signing in CI with the job's own identity, would close that gap. One way around the write protection has not been tried: <code>git rm --cached</code>, which takes the record out of Git without writing the folder.</li>
+<li><strong>Text planted in earlier requests.</strong> The next agent is given what earlier sessions asked. So text someone planted in a request reaches later agents. The Claude plugin marks quoted requests as &quot;not requests to you now&quot;. That is a label, not a guard.</li>
+<li><strong>Two gaps in the gate.</strong> Once approval is required, a chart's next version cannot be loaded into the hub through the gate. And a value you keep in the copy that runs cannot be changed through the gate.</li>
+<li><strong>Scale.</strong> Everything on this page has been tried on one machine, not with thousands of agents.</li>
+</ul>
+<h2 id="what-confighub-does-not-need-to-do">What ConfigHub does not need to do</h2>
+<p>These matter for agents that run for weeks, but they are not configuration's job. Other tools do them, and ConfigHub works beside those tools.</p>
+<ul class="tight">
+<li><strong>Watching behavior.</strong> Telling that an agent is heading the wrong way is the job of whatever watches your agents. ConfigHub records and gates what they change in configuration, and its events can feed that watcher.</li>
+<li><strong>Isolating agents from each other.</strong> That is the job of the sandbox and the agent runtime. ConfigHub's part is the settings it writes, which keep your sign-in and the record out of the agent's reach.</li>
+<li><strong>Patching what agents run on.</strong> Kernels, browsers, runtimes and libraries are patched by other tools.</li>
+<li><strong>Trust between agents.</strong> How one agent decides to believe another is not ConfigHub's job. In ConfigHub, every change goes through the same record and the same gate, whichever agent asked for it.</li>
+<li><strong>Keeping whole sessions.</strong> ConfigHub keeps what explains a value: who changed it, from what to what, and why. It does not keep every prompt, response and tool call.</li>
+<li><strong>A person approving every change.</strong> Only the copy that runs in production needs that. Elsewhere, the agent's rights are the control.</li>
+</ul>
+<p>More in <a href="limits.html">what we do not claim</a>.</p>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

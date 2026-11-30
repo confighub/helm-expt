@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Attach an existing app: try previews while keeping staging and production safe — ConfigHub for coding agents documentation (docs/journeys/existing-app.md).">
+<title>Attach an existing app: try previews while keeping staging and production safe · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../first-look.html">Try first</a>
+    <a href="../../index.html#why-how">How it works</a>
+    <a href="../../starters.html">Starters</a>
+    <a href="../../guides.html">Guides</a>
+    <a href="../../stories.html">Stories</a>
+    <a href="../../trust.html">Proof &amp; limits</a>
+    <a href="../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../reference.html">Docs</a> / <code>docs/journeys/existing-app.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/existing-app.md">Source on GitHub →</a>
+  </div>
+<h1 id="attach-an-existing-app-try-previews-while-keeping-staging-and-production-safe">Attach an existing app: try previews while keeping staging and production safe</h1>
+<p>Connect an app you already have without rewriting its config files or changing how it deploys. ConfigHub keeps separate <code>base</code>, <code>staging</code>, and <code>live</code> (production) copies in a local hub, lets your agent experiment in a preview or staging, and holds production changes for your approval.</p>
+<hr>
+<h2 id="run-a-preview-of-my-app">Run a preview of my app</h2>
+<p>To see staging and production in the app as it already runs, step by step with a small Python app, follow <a href="../examples/walkthroughs/story-26-staging-in-your-own-app.html">the walkthrough</a>.</p>
+<p><strong>You</strong> choose the app, ask for a change and open the address. <strong>Your agent</strong> changes the preview setting, checks the response and leaves it running. Your working files and both staging and production settings stay as they were.</p>
+<p><strong>Prerequisites:</strong> The <a href="../plugin-readme.html#install">Claude Code plugin</a> or <a href="../codex.html#set-it-up">Codex setup</a>, an app that reads a setting from <code>.env</code>, <code>.env.local</code> or <code>.env.development</code>, and <code>lsof</code> installed. The preview runs your app the way it already runs: the <code>dev</code> or <code>start</code> script in <code>package.json</code>, the <code>web:</code> line of a <code>Procfile</code>, or a command you give. Next.js, Vite and Python apps work this way, and your files are not changed. The app has to listen on <code>127.0.0.1</code> or take the address and port it is given; a command that listens on every network address is refused, and you can give it after <code>--</code> with an option that keeps it on this machine. No app yet? Ask your agent to make a small sample app first.</p>
+<ol class="tight">
+<li><p>In the app folder, ask for the change you want:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Try “Evening collection” as the heading. Keep the usual board as it is. I’d like to open the preview again tomorrow.</code></pre></div>
+<p>Pick a setting your app already reads. Say <strong>yes</strong> when your agent offers to attach the app locally. The first download can take a minute (<a href="../install-mini.html#the-current-release">package size</a>); it runs two local <code>127.0.0.1</code> processes (ConfigHub and PostgreSQL, no Docker), and <code>cub mini uninstall --delete-data</code> removes them and their data cleanly.</p></li>
+<li>Open the address your agent gives you in this chat. It has checked the page with the app’s preview settings. Codex may ask for permission to run the setup command or read the local address.</li>
+<li>Later, open a fresh chat in the same app folder and ask <strong>“Where’s the preview, and what does it say?”</strong> Your agent checks the running process and reads the page. You can ask it to stop the preview when you’re finished.</li>
+</ol>
+<p>You can try a change you care about the same way. For example, ask a queue app to try a larger batch before a busy weekend. With 360 sample jobs, our usual app returned three batches of 120. The preview returned one batch of 240 and one of 120. <a href="../evidence.html#trying-a-larger-batch-before-shipping-it">What we checked</a>.</p>
+<p><a href="../evidence.html#the-preview-in-the-chat-that-said-yes">See what Claude Code and Codex returned</a>.</p>
+<h3 id="compare-with-last-friday">Compare with last Friday</h3>
+<p>Once the hub has saved production settings from Friday or earlier, ask <strong>“Open Friday’s production settings as a new preview.”</strong> Your agent runs the current checkout with the settings the hub held for production at the end of the most recent completed Friday in your timezone. If you attached the app on Saturday, its history starts on Saturday. You can still preview a change to today’s settings. Otherwise, open the historical preview and compare it with your usual app. In a fresh chat in the same folder, ask <strong>“Where’s the preview I left running, and what does it show?”</strong> <a href="../evidence.html#opening-fridays-production-settings">What the two-starter app served</a>.</p>
+<hr>
+<h2 id="what-you-do">What you do</h2>
+<p>Works with any <code>.env</code>, Compose, Terraform, or Kustomize repository:</p>
+<ol class="tight">
+<li><strong>Install the plugin</strong> (<a href="../plugin-readme.html#install">README</a>).</li>
+<li><p><strong>Open Claude Code in your app’s repository</strong> and ask:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Attach ConfigHub to this existing app: keep my staging and production values as they are, and require my approval before production changes.</code></pre></div></li>
+<li><strong>Review production’s starting settings</strong> when you want to use them. Paste the exact approval command the agent gives you into your own terminal. Check the named order and values before you confirm. With a Kustomize overlay that defines every production value, there may be no pending change.</li>
+<li><strong>Commit <code>.confighub-app</code></strong> (the pointer linking your repo to the hub).</li>
+</ol>
+<h3 id="supported-configuration-files">Supported configuration files</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Your app keeps settings in</th><th>Shared <code>base</code></th><th><code>staging</code> overrides</th><th><code>live</code> (production) overrides</th></tr></thead>
+<tbody>
+<tr><td>Env / Compose</td><td><code>.env.local</code>, <code>.env.development</code>, <code>.env</code>, <code>app.env</code>, <code>compose.yaml</code>, or <code>.env.example</code></td><td><code>.env.staging</code></td><td><code>.env.production</code> <em>(non-secret values only)</em></td></tr>
+<tr><td>Terraform</td><td><code>common.tfvars</code></td><td><code>staging.tfvars</code></td><td><code>prod.tfvars</code></td></tr>
+<tr><td>Kustomize</td><td><code>base/</code></td><td><code>overlays/staging</code></td><td><code>overlays/prod</code>, <code>production</code>, <code>live</code>, or Argo CD target</td></tr>
+<tr><td>Helm chart values</td><td>Use <a href="../your-own-chart.html"><code>cub helm install</code></a> instead of <code>adopt</code> (see <a href="#helm-values">Helm values</a>)</td><td>—</td><td>—</td></tr>
+</tbody>
+</table></div>
+<blockquote class="callout">
+<p><strong>Never put secrets or passwords in <code>.env.production</code>.</strong> Values that look like credentials are automatically skipped. Store secrets in your host (Vercel, Fly, Vault) or via <code>cub mini secret set</code> in your own terminal so no agent key can read them (<a href="../from-plugin-to-confighub.html#a-secret-for-live-that-no-agent-can-read">secrets guide</a>).</p>
+</blockquote>
+<h2 id="what-it-takes">What it takes</h2>
+<ul class="tight">
+<li><strong>Local hub download:</strong> Downloaded once into <code>~/.confighub/mini</code> (<a href="../install-mini.html#the-current-release">package size</a>); runs ConfigHub and PostgreSQL as two local <code>127.0.0.1</code> processes. No Docker, no account.</li>
+<li><strong>Repository footprint:</strong> Your existing config files are <strong>not modified</strong>. Only <code>.confighub-app</code> is tracked in Git; <code>.claude/settings.local.json</code> (which scopes Claude sessions to the agent key) is added to <code>.git/info/exclude</code>.</li>
+<li><strong>Kustomize requirement:</strong> Needs <code>kubectl</code> or <code>kustomize</code> on <code>PATH</code> to render overlays.</li>
+</ul>
+<h2 id="changing-the-app-later">Changing the app later</h2>
+<p>Edit files with your agent as usual. Your agent uploads changes with <code>cub mini upload APP-FOLDER --component APP --change-desc &quot;WHY&quot;</code>:</p>
+<ul class="tight">
+<li><strong><code>staging</code></strong> updates immediately.</li>
+<li><strong><code>live</code> (production)</strong> stays unchanged and creates a pending change order. Run <code>cub mini waiting</code> in your terminal to inspect, then <code>cub mini approve</code> or <code>cub mini refuse APP-base/ORDER --reason &quot;WHY&quot;</code>.</li>
+<li><strong>Connected deployment:</strong> Running services read approved <code>live</code> values once you connect delivery (<a href="../agent-workflow.html#where-the-app-runs">where the app runs</a> · <a href="gitops-app.html">Argo CD / Flux repos</a> · <a href="../approvals.html#verify-the-result">verify live state</a>).</li>
+</ul>
+<h2 id="what-you-have-now--what-to-try-next">What you have now &amp; what to try next</h2>
+<p>You have unchanged source files, <code>base</code> / <code>staging</code> / <code>live</code> copies in your local hub, a scoped <code>APP-agent</code> key that can propose but never approve production, and a local prompt history record.</p>
+<p>Try next in the same repo:</p>
+<ol class="tight">
+<li>Ask the agent to raise a limit for production → run <code>cub mini waiting</code> in your terminal to approve or refuse it.</li>
+<li>Type <code>/confighub:why SETTING_NAME</code> in Claude Code to see every change and prompt behind it.</li>
+<li>Run <code>cub mini receipts APP --setup</code> to inspect copies, keys, rules, and overrides.</li>
+</ol>
+<p>More walkthroughs: <a href="../examples/walkthroughs/story-13-first-hour.html">Your first hour</a> · <a href="../examples/walkthroughs/story-20-noors-staging.html">Staging-only memory bump</a> · <a href="../examples/walkthroughs/starter-web.html">Web starter</a> · <a href="../examples/walkthroughs/starter-kustomize-argocd.html">Argo CD</a> · <a href="../examples/walkthroughs/starter-kustomize-flux.html">Flux</a> · <a href="going-back.html">Going back / uninstall</a> · <a href="../README.html#words">Glossary</a>.</p>
+<hr>
+<h2 id="under-the-hood--edge-cases">Under the hood &amp; edge cases</h2>
+<details>
+<summary><strong>What the agent runs during setup (<code>adopt --dry-run</code> &amp;amp; <code>pattern-web</code>)</strong></summary>
+<p>The agent starts the local hub if none is running (auto-start in other folders stays off unless you opt in: <a href="../agent-workflow.html#a-hub-that-starts-by-itself-only-if-you-say-yes">details</a>). It previews with <code>cub mini adopt --dry-run</code> before writing anything:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Nothing was changed. Without --dry-run, ConfigHub would keep app's settings, from common.tfvars, with staging.tfvars for staging and prod.tfvars for production:
+  It would keep three copies of them: app-base, the shared settings that staging and production start from; app-staging; and app-live, for production.
+  First it would make a starter pattern, pattern-web: default settings for a small web service, and rules that each change must pass (replicas-limit, not-public, log-level, no-secret-values).
+  Your settings that differ from the defaults in pattern-web/web-service: cpu=512, log_retention_days=14, memory_mb=2048. A new version of those defaults will not overwrite them.
+  Staging would have the shared settings at once, with its own settings from staging.tfvars: desired_count=1, env=staging.
+  Production would have its own settings from prod.tfvars at once: desired_count=3, env=prod. It would take the shared settings only after you approve them.</code></pre></div>
+<p>It then runs <code>cub mini adopt</code> and <code>cub mini require-approval APP --variant live --agent APP-agent</code>. <code>pattern-web</code> provides baseline rules (like blocking secret-shaped values) without overwriting any value you already set; it is separate from optional <a href="../starters.html">starters</a>.</p>
+</details>
+<h2 id="what-adopt-refuses-in-a-kustomize-repository">What adopt refuses in a Kustomize repository</h2>
+<details>
+<summary><strong>Supported vs. refused Kustomize overlay fields</strong></summary>
+<p>Each hub copy holds <code>base/</code> resources with overlay value overrides. Overlays that alter resource structure rather than values are refused cleanly before anything is written:</p>
+<ul class="tight">
+<li><strong>Carried:</strong> <code>namespace</code>, labels, annotations, <code>images</code>, <code>replicas</code>, scalar/element value patches, <code>namePrefix</code>/<code>nameSuffix</code> (including references), fractional values (<code>cpu: 0.5</code>), and type changes.</li>
+<li><strong>Refused (with exact file and field named):</strong> Adding or omitting resources (<code>resources</code>, <code>components</code>, <code>configMapGenerator</code>), deleting fields, changing list lengths, adding empty maps, <code>helmCharts</code>, <code>generators</code>, <code>transformers</code>, <code>validators</code>, and remote URL bases.</li>
+</ul>
+<p><code>adopt</code> renders each overlay with <code>kustomize</code> and verifies byte-level parity with the hub copy, rolling back cleanly if anything differs.</p>
+</details>
+<h2 id="helm-values">Helm values</h2>
+<details>
+<summary><strong>Managing third-party or custom Helm charts</strong></summary>
+<p><code>cub mini adopt</code> does not import Helm <code>values.yaml</code> directly. Use <a href="https://github.com/confighub/cub-helm">cub-helm</a> (<code>cub helm install NAME CHART --version V --values my-values.yaml</code>) in your terminal to preserve custom values and reasons across upstream chart upgrades (<a href="../your-own-chart.html">your own Helm chart</a> · <a href="../examples/walkthroughs/story-07-next-version.html">Story 7 walkthrough</a>).</p>
+</details>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<details>
+<summary><strong>Troubleshooting common messages</strong></summary>
+<ul class="tight">
+<li><strong><code>reads no settings adopt can find</code>:</strong> Your env file uses a custom name (like <code>api.env</code>). Either rename it to <code>.env</code> or run <code>cub mini upload FOLDER --variant live --target none</code>.</li>
+<li><strong>A secret-looking value was skipped:</strong> Keep secrets out of <code>.env</code> and set them with <code>cub mini secret set</code> in your own terminal.</li>
+<li><strong>Values in the hub don't match files:</strong> Re-run <code>cub mini adopt APP-FOLDER --dry-run</code> or export hub copies with <code>cub mini copies APP --to DIR</code>.</li>
+<li><strong>Agent asks for production write access or your login:</strong> Say <strong>no</strong>—that would bypass the approval gate. Paste the <code>CLAUDE.md</code> / <code>AGENTS.md</code> instructions printed by <code>cub mini require-approval</code> so the agent proposes via change orders instead.</li>
+<li><strong>Undo everything:</strong> Your original files were never modified. Follow <a href="going-back.html">going back</a> and delete <code>.confighub-app</code>.</li>
+</ul>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../index.html">Overview</a> · <a href="../../first-look.html">Try first</a> · <a href="../../starters.html">Starters</a> · <a href="../../guides.html">Guides</a> · <a href="../../stories.html">Stories</a> · <a href="../../trust.html">Proof &amp; limits</a> · <a href="../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/existing-app.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

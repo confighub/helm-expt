@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ConfigHub Ops Skill — ConfigHub for coding agents documentation (examples/skills/confighub-ops/SKILL.md).">
+<title>ConfigHub Ops Skill · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>examples/skills/confighub-ops/SKILL.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/skills/confighub-ops/SKILL.md">Source on GitHub →</a>
+  </div>
+<h1 id="confighub-ops-skill">ConfigHub Ops Skill</h1>
+<p>Use this skill whenever you inspect, change, harden, or debug application configuration managed in a ConfigHub hub (local <code>confighub mini</code>, hosted <code>hub.confighub.com</code>, or self-hosted behind SSO).</p>
+<h2 id="rules">Rules</h2>
+<ol class="tight">
+<li><strong>Keep your assigned identity.</strong> Always run with your own scoped <code>CUB_CONFIG</code> and <code>CUB_CONTEXT</code> (for example <code>claude-dev</code>, <code>codex-ops</code>, or <code>agy-oncall</code>). Never reuse another person's or another agent's sign-in.</li>
+<li><p><strong>Inspect ConfigHub before changing anything.</strong> Do not guess from Git alone or rely on another agent's chat history. Read live values and reasons first:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space APP-staging app
+cub revision list --space APP-base app</code></pre></div></li>
+<li><strong>Never bypass the hub.</strong> Do not run <code>kubectl apply</code>, <code>kubectl edit</code>, <code>kubectl patch</code>, <code>fly secrets set</code>, or <code>vercel env add</code> directly against production. Propose changes through ConfigHub so every value keeps its reason and waits for human approval.</li>
+<li><p><strong>Always explain why.</strong> Every write must carry <code>--change-desc</code> naming what changed and why, so the next agent or on-call engineer waking up cold can trace the decision in seconds:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set APP KEY=VALUE --variant staging --change-desc &quot;Reason for change&quot;</code></pre></div></li>
+<li><strong>Respect production approvals and guards.</strong> You may update <code>staging</code> and propose changes to <code>live</code>, and you must never approve your own production change or bypass a guarded key. Leave the approve command for the human owner.</li>
+<li><strong>Make surgical forward fixes.</strong> During an incident, read prior agents' <code>--change-desc</code> history, fix the colliding setting cleanly with a new revision, and preserve earlier HA/rate-limit/pricing settings rather than blindly reverting.</li>
+</ol>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/skills/confighub-ops/SKILL.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

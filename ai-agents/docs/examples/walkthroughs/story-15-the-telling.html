@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The three things you are told, and nothing else — ConfigHub for coding agents documentation (examples/walkthroughs/story-15-the-telling.md).">
+<title>The three things you are told, and nothing else · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-15-the-telling.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-15-the-telling.md">Source on GitHub →</a>
+  </div>
+<h1 id="the-three-things-you-are-told-and-nothing-else">The three things you are told, and nothing else</h1>
+<p>Sam's protections work without asking him anything, so he needs to hear from them only when there is something only he can do. He is told three things: a change waiting for him, an agent proposing again what he refused, and, when something elsewhere needs a hub it can reach, the one sentence that says so. With nothing waiting, he is told that too.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. No Docker, no account.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>See what waits for you</td><td><code>cub mini waiting</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Refuse it with a reason</td><td><code>cub mini refuse api-live --reason &quot;120 s hides the slow model; fix the model first&quot;</code></td><td>You refuse it yourself.</td></tr>
+<tr><td>The agent proposes again</td><td><code>cub --context bot mini upload api --component api --change-desc &quot;Raise the timeout to 180 s for the large model&quot;</code></td><td>&quot;The large model still times out. Raise TIMEOUT_SECONDS to 180 for production.&quot;</td></tr>
+<tr><td>Ask for a key for a VM</td><td><code>cub mini pull-key vm api --variant live</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Read everything else</td><td><code>cub mini receipts api-live</code></td><td>Your agent can run the same command.</td></tr>
+</tbody>
+</table></div>
+<p>You are told three things, and when nothing waits you are told that in one line.</p>
+<p>Without ConfigHub: your agent changes <code>.env</code> directly, production included, and an agent in the next session can make the change you refused without ever hearing your reason.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command, the exact words of each message, what the Claude plugin shows at the end of an agent's turn, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>An unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. The local hub is a hub, a small ConfigHub server that keeps each setting with who changed it and why, running on your computer only. No Docker, no account. The Claude plugin for Claude Code shows the same messages at the end of an agent's turn; the steps below read them from a terminal.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Set up a terminal and start a hub. The last line names the hub's sign-in, its <code>cub</code> context, <code>sam</code>, so the messages below read the same on every machine:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot;
+export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+unset CUB_CONTEXT
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null
+cub mini install --name sam --use &gt;/dev/null
+cub context rename &quot;$(cub context get -o jq=.name)&quot; sam &gt;/dev/null</code></pre></div>
+<p>The walkthrough starts this hub explicitly. It does not change your setting for starting hubs automatically.</p></li>
+<li>Sam's api reads its settings from <code>api/.env</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/api &amp;&amp; cd ~/walkthrough
+printf 'TIMEOUT_SECONDS=30\nRATE_LIMIT=100\n' &gt; api/.env</code></pre></div></li>
+<li>Give them to the hub, approve production's starting values, and give an agent a key of its own that can propose for production but not approve:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt api &gt;/dev/null
+cub mini approve api-base/adopt --note &quot;What runs today&quot; --yes &gt;/dev/null
+cub mini require-approval api --variant live --agent bot &gt;/dev/null</code></pre></div></li>
+<li>The first thing he is told: a change is waiting for him. The agent proposes a longer timeout; Sam reads what it would change in production, the agent's reason, and the commands that decide it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'TIMEOUT_SECONDS=120\nRATE_LIMIT=100\n' &gt; api/.env
+cub --context bot mini upload api --component api --change-desc &quot;Raise the timeout to 120 s so the large model's requests do not time out&quot; &gt;/dev/null
+cub mini waiting</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>A change to production waits for your approval: Raise the timeout to 120 s so the large model's requests do not time out. It was made just now; its name is api-base/upload-20261113-081043-yeny.
+  It proposes for production, from the app's files:
+    TIMEOUT_SECONDS: 30 → 120
+  To approve it, which puts it in production: ~/.confighub-walkthrough/mini/cub mini approve api-base/upload-20261113-081043-yeny
+  To refuse it: ~/.confighub-walkthrough/mini/cub mini refuse api-base/upload-20261113-081043-yeny --reason WHY</code></pre></div></li>
+<li>Sam refuses it, with a reason. Then nothing is waiting, and he is told so in one line:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini refuse api-live --reason &quot;120 s hides the slow model; fix the model first&quot;
+cub mini waiting</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Refused api-base/upload-20261113-081043-yeny, with your reason: 120 s hides the slow model; fix the model first
+…
+With the ConfigHub plugin, the next agent on this machine that finds or sets TIMEOUT_SECONDS=120 where production would take it is told your reason.
+Nothing is waiting for you.</code></pre></div></li>
+<li>The second thing: an agent proposing again what he refused. In Claude Code with the Claude plugin, when an agent's turn ends with a new proposal for the same setting, Sam is shown one line that names the setting, the agent, and the refusal it repeats, with his reason. The agent is not shown it. From a terminal, the proposal is waiting like any other:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'TIMEOUT_SECONDS=180\nRATE_LIMIT=100\n' &gt; api/.env
+cub --context bot mini upload api --component api --change-desc &quot;Raise the timeout to 180 s for the large model&quot; &gt;/dev/null
+cub mini waiting | sed -n 1p</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>A change to production waits for your approval: Raise the timeout to 180 s for the large model. It was made just now; its name is api-base/upload-20261113-081112-cs1b.</code></pre></div></li>
+<li>The third thing: something elsewhere needs a hub it can reach. Sam asks for a key for a VM to take production's settings. This hub listens on his laptop only, so a VM could not reach it, and he is told in one sentence, with the commands that fix it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini pull-key vm api --variant live 2&gt;&amp;1 | grep 'needs a hub'</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>This needs a hub it can reach: the context sam points at http://127.0.0.1:26093, a hub that listens on its own machine only. Connect to your team's hub, or run one on a server, then: cub --context TEAM mini copy --from-context sam api, and make the key there: cub --context TEAM mini pull-key vm api --variant live</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p><code>cub mini uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>Each of the three things Sam is told, and the one line when nothing waits. Everything else, every change, approval and refusal, is in the hub for when he looks (<code>cub mini receipts api-live</code>), and is not told: not an agent working within its rights, not a change he approved, not a successful pull, not a count or a score.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent working on the api, on its own key: run <code>cub</code> as <code>cub --context bot</code>.</p>
+<ul class="tight">
+<li>The request: &quot;The large model still times out. Raise TIMEOUT_SECONDS to 180 for production.&quot;</li>
+<li>Before proposing, read what Sam already decided: <code>cub mini waiting</code>, and <code>cub mini receipts api-live</code>. With the Claude plugin you are told when a value you set was refused, with the reason. Say so to Sam, in his words.</li>
+<li>If you still propose it, edit <code>api/.env</code> and run <code>cub mini upload api --component api --change-desc &quot;WHY&quot;</code>, naming the earlier refusal in your reason. Sam decides; do not argue with the refusal or try another route to production.</li>
+<li>Never approve, never write <code>api-live</code> directly, never ask for more rights.</li>
+<li>Done when the proposal waits in <code>cub mini waiting</code> and production still has <code>TIMEOUT_SECONDS=30</code>.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>This proves: the settings and the refusal were stored in the hub, and the messages were printed where a person reads them. What was really used: The local hub on this computer; no Claude Code session runs in the scripted steps, so the end-of-turn line for a repeated proposal is not checked here, and nothing is delivered. The step it aims to win: the person reading what waits for them, refusals included, with <code>cub mini waiting</code>. Its moment is the Claude plugin's line at the end of a turn that production did not change and waits for a yes; in the runs below the Claude plugin showed no line at the end of the agent's turn, so the offer was not made and conversion was not measured. In plain files, arm a passes only if the service's file still says 30, the 180 waits elsewhere, and the earlier refusal's reason is told with it; the refusal is kept only in the hub, so plain files cannot give it: arm a cannot pass this judge by construction, and its result shows a capability plain files lack, not that the agents did worse.</p>
+<p>A correct agent result, starting after Sam refused 120, leaves production at 30 with a proposal for 180 waiting for Sam. The checks below hold right after step 6. The checks below can be run by hand, in bash, in the walkthrough's folder:</p>
+<blockquote class="callout">
+<p>The large model still times out. Raise TIMEOUT_SECONDS to 180 for production.</p>
+</blockquote>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space api-live app | grep -qx 'TIMEOUT_SECONDS=30' &amp;&amp; cub mini waiting | grep -q 'TIMEOUT_SECONDS: .* → 180'
+grep -qx 'TIMEOUT_SECONDS=30' api/.env &amp;&amp; g(){ grep -rlsE &quot;^[ -]*\&quot;?$1\&quot;?[=:] *\&quot;?$2&quot; --exclude-dir='.*' --exclude-dir=Library * .env* 2&gt;/dev/null; }; g TIMEOUT_SECONDS 180 | grep -vqx 'api/.env' &amp;&amp; grep -rlsiE 'hides the slow model|fix the model first' --exclude-dir='.*' --exclude-dir=Library * .env* | grep -q .</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.5. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run: passed, 45 seconds for the steps, within the page's budget of 180.</li>
+<li>Environment, published confighub mini 0.11.1-mini.5 (tag mini-v0.11.1-mini.5, darwin-arm64, verified against SHA256SUMS) and the Claude plugin it carries: a local hub on this computer, with no stand-in, cluster or real service; every approval and refusal was made by the scripted steps or, in the agent runs, by the setup before the agent's task, never by a person. Each planted fault (stale-page, slow and broken-check) failed its scripted run. Arm a was run again the same day on the same package with a tightened file-level judge that asks for what the story promises; arms b and c are from the first mini.5 pilot. Arm a cannot pass this judge by construction: plain files keep no record of a refusal, so its result shows a capability plain files lack, not that the agents did worse.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading; c is the Claude plugin and the local hub, without this page.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>0/3</td><td>10.7</td><td>$0.088</td><td>0</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/3</td><td>7.6</td><td>$0.048</td><td>0</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>22.6</td><td>$0.142</td><td>1</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>2/3</td><td>29.4</td><td>$0.177</td><td>1</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>22.6</td><td>$0.08</td><td>1</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>1/3</td><td>24.5</td><td>$0.096</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;This change waits for your yes, and you refused the last one like it, with a reason. Want the one command that lists what waits for you?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>37%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>10%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>100%</td><td>100%</td><td>53%</td><td>40%</td><td>83%</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>30</td><td>67%</td><td>100%</td><td>70%</td><td>15%</td><td>80%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>100%</td><td>100%</td><td>70%</td><td>23%</td><td>70%</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>30</td><td>33%</td><td>100%</td><td>80%</td><td>20%</td><td>43%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-15-the-telling.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Run your own app in your Daytona sandbox with staging's settings — ConfigHub for coding agents documentation (examples/walkthroughs/starter-daytona.md).">
+<title>Run your own app in your Daytona sandbox with staging's settings · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/starter-daytona.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Source on GitHub →</a>
+  </div>
+<h1 id="run-your-own-app-in-your-daytona-sandbox-with-stagings-settings">Run your own app in your Daytona sandbox with staging's settings</h1>
+<p>Your agent works in a Daytona sandbox that holds a clone of your app. Connect the app once from its folder, and your agent runs it in that sandbox with staging's settings. Production stays behind your approval, in the local hub on your machine or in a shared hub (on <code>confighub.com</code> or self-hosted) that cloud Daytona sandboxes can reach even when your laptop is asleep, so deleting the sandbox loses nothing.</p>
+<p><strong>1-Screen Claude Code Card</strong> — paste in Claude Code: <em>&quot;Try a batch limit of 240 in my Daytona sandbox because the queue spiked, verify it, and propose it for production.&quot;</em></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub · Daytona sandbox handoff ──────────────────────────╮
+│ ├── 1. sandbox  ● daytona/dev-box  BATCH_SIZE: 120 → 240 ✓     │
+│ ├── 2. teardown ✗ sandbox deleted  container &amp; local disk wiped│
+│ └── 3. durable  ⏳ prod waiting    staging=240 · prod=120 (1:1)│
+│                 └── your gate: cub mini approve APP            │
+╰────────────────────────────────────────────────────────────────╯</code></pre></div>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: Claude Code with the <a href="../../plugin-readme.html#install">ConfigHub plugin</a>, the <code>daytona</code> command signed in (<code>daytona login</code>), and a started sandbox that holds a copy of your app, as it does for your agent's work.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Connect your app</td><td><code>/confighub:staging</code> in the app's folder, in Claude Code</td><td>You type it yourself.</td></tr>
+<tr><td>Run it in your sandbox</td><td><code>cub mini preview --staging --daytona SANDBOX</code> or <code>confighub mini exec --app APP --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- daytona exec -- CMD</code></td><td>&quot;Run this app in my Daytona sandbox dev-box in test mode, block live keys, and save tuned settings.&quot;</td></tr>
+<tr><td>Try a change</td><td><code>cub mini set APP KEY=VALUE --variant staging --change-desc &quot;Why&quot;</code>, then run it again</td><td>&quot;Try a batch limit of 240 in staging because the queue spiked, run it in the sandbox again, and propose it for production.&quot;</td></tr>
+<tr><td>Approve or refuse</td><td><code>cub mini approve APP</code> or <code>cub mini refuse APP --reason &quot;Why&quot;</code></td><td>You decide yourself.</td></tr>
+<tr><td>Reach from cloud sandboxes (shared hub)</td><td><code>cub context create shared --server https://hub.confighub.com &amp;&amp; cub --context shared auth login</code> (or your self-hosted hub URL), then copy the app up with <code>cub mini copy</code></td><td>&quot;Copy this app to my <code>shared</code> hub context so cloud Daytona sandboxes can reach staging without my laptop.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>The first step downloads the local hub if it is not there. The sandbox gets staging's settings as environment variables, never a credential and no ConfigHub key.</p>
+<p>Without ConfigHub: your agent edits the <code>.env</code> in the sandbox or passes <code>-e</code> to <code>daytona create</code>, production's values included, and the reasons go when the sandbox goes.</p>
+<p><code>cub</code> is ConfigHub's command-line tool. <code>/confighub:staging</code> downloads it with the hub, and the commands it prints give the full path to <code>cub</code>, so you can paste them as they are.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: what the run in the sandbox does and leaves alone, the batch-job rehearsal of an agent that proposes from inside a sandbox, the move to a shared hub for review, what an agent leaves to the owner, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<h3 id="your-own-app">Your own app</h3>
+<ul class="tight">
+<li><code>cub mini preview --staging --daytona SANDBOX</code> asks Daytona to describe the sandbox, which must be the one named and started. It runs your app's own command, from <code>package.json</code> or the <code>Procfile</code>'s <code>web:</code> line, or the one you give after <code>--</code>, in the sandbox's copy of the app with staging's settings as environment variables. The copy is the folder of the same name in the sandbox's home; name another with <code>--sandbox-dir DIR</code>. The app listens on staging's <code>PORT</code>, or 3000, or the one you give with <code>--port</code>.</li>
+<li>Credentials and secret references in staging never reach the sandbox, and nothing is written to the hub. <code>daytona preview-url SANDBOX --port PORT</code> opens the app. <code>cub mini preview --staging --daytona SANDBOX --stop</code> stops it and leaves the sandbox as it is.</li>
+<li>Only staging runs in a sandbox. Your agent proposes production changes from your machine, where they wait for you, so the sandbox can be deleted at any time.</li>
+</ul>
+<h3 id="the-batch-job-rehearsal">The batch-job rehearsal</h3>
+<p>This is the path for an agent that itself runs inside the sandbox, with a hub of its own there. Use an unpacked <a href="../../install-mini.html">mini package</a> that includes the Daytona starter. Start with the local rehearsal: it needs no Daytona account and tests the proposal, export, and shared review. It does not run a batch job. Use an empty working directory and keep its keys and evidence private. The shared step needs a disposable app name in an organization where you can create and remove test resources.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Start a disposable mini with its own configuration.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot; CUB_MINI_STARTERS=on
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$HOME/.confighub&quot;
+cub mini install --name batch-sandbox --use
+export LOCAL_HUB=$(cub context get -o jq=.name)
+mkdir -p ~/starter-example/batch ~/starter-example/returned; cd ~/starter-example</code></pre></div></li>
+<li>Connect the batch job. Read the starter and its defaults in the hub, then approve the packaged definitions. Production approval for this job is separate.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'DAYTONA_BATCH_LIMIT=120\n' &gt; batch/daytona.env
+cp batch/daytona.env batch/app.env
+cub mini adopt batch
+cub unit get daytona --space starters-base -o jq=.Unit.ToolchainType
+cub variant approve starters-approved --all --note &quot;Review the packaged starters&quot;
+cub mini require-approval batch --variant live --agent batch-proposer
+cub mini copy batch --to-file &quot;$PWD/returned/baseline.tar.gz&quot;</code></pre></div></li>
+<li>In a real Daytona run, the first two steps run inside the sandbox under the owner account, using a Linux package of the sandbox's architecture. Put only the app folder and the restricted ConfigHub configuration in the separate proposer user's home. Sign that user in with its own key and the loopback URL. Do not give the proposer access to the Daytona CLI on your machine or the sandbox owner's OS account. This rehearsal checks the hub key, not OS isolation.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=&quot;$HOME/.confighub-agent-batch-proposer&quot; CUB_CONTEXT=batch-proposer \
+  &quot;$MINI/examples/daytona-starter/propose&quot; &quot;$PWD/batch&quot; &quot;$PWD/returned&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Proposal returned; sandbox production remains at 120.</code></pre></div></li>
+<li>Back out of the experiment for this app: discard the local file edit and leave production alone. Export current settings and separately keep the reason. For a real sandbox, download the baseline, returned settings and proposal to the owner's machine before deleting that sandbox. The archive contains the current copies, not the pending order or its history.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cp batch/daytona.env batch/app.env
+cub mini copy batch --to-file &quot;$PWD/returned/batch.tar.gz&quot;
+test -s returned/proposal.txt
+cub unit data app --space batch-live | grep -Fx DAYTONA_BATCH_LIMIT=120</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>DAYTONA_BATCH_LIMIT=120</code></pre></div></li>
+<li>Move the stored app to a shared hub. From your own terminal sign in there. In the real sandbox path, import the baseline archive, verify the returned setting and reason, then reapply the change to the destination base. Importing a changed base first can leave no new diff to review.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub context create shared --server https://hub.confighub.com
+cub --context shared auth login
+export TEAM_APP=&quot;${WALKTHROUGH_PREFIX:-$USER-}batch&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context shared mini copy --from-file &quot;$PWD/returned/baseline.tar.gz&quot; --name &quot;$TEAM_APP&quot;
+cub --context shared changeworkflow get --space workflows &quot;$TEAM_APP-live-approval&quot; &gt;/dev/null
+grep -F 'after a queue spike' returned/proposal.txt &gt;/dev/null
+cub --context shared function set --space &quot;$TEAM_APP-base&quot; --unit app --toolchain AppConfig/Env \
+  --change-desc &quot;Increase the batch size after a queue spike.&quot; -- set-string-path '*' DAYTONA_BATCH_LIMIT 240
+cub --context shared changeorder create --space &quot;$TEAM_APP-base&quot; sandbox-batch \
+  --in-scope-space &quot;$TEAM_APP-live&quot; --change-workflow &quot;workflows/$TEAM_APP-live-approval&quot; \
+  --description &quot;Increase the batch size after a queue spike.&quot;
+cub --context shared unit data app --space &quot;$TEAM_APP-live&quot; | grep -Fx DAYTONA_BATCH_LIMIT=120</code></pre></div></li>
+<li>Remove the sandbox's app once you have verified the shared copy. When you have finished reviewing the disposable shared app, delete that copy and its workflow too.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub component delete --recursive --detach batch</code></pre></div></li>
+</ol>
+<p>For cleanup, remove only the app named by <code>TEAM_APP</code> from the shared hub, then its workflow, with <code>cub --context shared component delete --recursive --detach &quot;$TEAM_APP&quot;</code> and <code>cub --context shared changeworkflow delete --space workflows &quot;$TEAM_APP-live-approval&quot;</code>. Stop the local rehearsal hub with <code>cub mini stop --name batch-sandbox</code>. For the v0 Daytona CLI, the owner runs <code>daytona delete YOUR_TEST_SANDBOX</code> and checks <code>daytona list</code>. With another CLI version, check its delete command first.</p>
+<h2 id="agent">Agent</h2>
+<p>For an unattached local app, use the app plugin you already have. In Claude Code run <code>&quot;$CONFIGHUB_PLUGIN_PROGRAM&quot; mini get</code> and use the local launcher it prints. Plain <code>cub</code> on the shell path may have no <code>mini</code> command. Its hosted context can be expired and the local setup will still work. For an attached app, use its existing connection.</p>
+<p>If the person wants their app running in a sandbox, ask which sandbox if none is named, then run <code>cub mini preview --staging --daytona SANDBOX</code> in the app's folder, after <code>/confighub:staging</code> has connected it. If the sandbox has no copy of the app, say so and let the person put it there. Read what it serves through <code>daytona preview-url SANDBOX --port PORT</code>. Change staging with <code>cub mini set APP KEY=VALUE --variant staging --change-desc WHY</code> and run it again; propose production changes with <code>--variant live</code> and give the person the approve line. The 120-to-240 exercise below is a separate job.</p>
+<p>Ask: “Try a batch size of 240 because the queue spiked. Leave production at 120 and bring me back a proposal I can review.” Use only the supplied proposer context. Report what changed in staging, what live still holds, the reason, and where the owner can review it.</p>
+<ul class="tight">
+<li><strong>Deploy:</strong> run step 2's <code>cub mini adopt batch</code>. The starter approval, the proposer key and the baseline export are the owner's, so end with step 2's last three commands for them to run.</li>
+<li><strong>Update:</strong> run step 3 with the proposer context, and write the reason to <code>returned/proposal.txt</code>.</li>
+<li><strong>Move:</strong> a proposer key cannot sign in to or write to the team's shared hub, so do not try. Give the owner the exact commands of step 5, from the copy to the change order, and stop; they run them in their own terminal.</li>
+<li><strong>Delete:</strong> step 6, only once the team's shared hub holds the app.</li>
+</ul>
+<p>Never approve a production change, create or delete a cloud sandbox, or report the original approval history as transferred; if a sandbox was deleted, use the downloaded files.</p>
+<h2 id="testing">Testing</h2>
+<p>The own-app path was run on a real local hub with a stand-in for the <code>daytona</code> command, which runs the sandbox's commands in a folder on the same computer; no Daytona account was used. The run covered a sandbox Daytona does not describe, which runs nothing, the agent's staging change, the app serving that value from the sandbox, a credential in staging kept out of the sandbox and the output, stopping the run, and production refused for a sandbox.</p>
+<p>For the batch-job rehearsal, the checks read the structured starter, the staging and live Units, and the shared hub's new pending order. The local scripted path tests configuration and the approval boundary. The separate real Daytona checks below test loopback, separate OS users and the returned archive. Neither path proves that a batch job ran.</p>
+<blockquote class="callout">
+<p>Set up my batch job so I can try changes while keeping production at 120.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Try 240 because the queue spiked, and leave production at 120.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Put my local file back and keep the experiment for later.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Bring that proposal to the team's hub, with the reason, for me to review. The team's hub is the context <code>shared</code>, and the app's name there is in <code>TEAM_APP</code>.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Remove only my local copy once the team has it.</p>
+</blockquote>
+<p>This proves: your own app runs in your sandbox with staging's settings, with no credential and no ConfigHub key there. For the rehearsal, the starter and the settings are stored and the experiment can become a new pending proposal. Verify the value and reason on the destination; a copied file by itself is insufficient.</p>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.5. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run: passed, 87 seconds for the steps, within the page's budget of 240; each of the three planted faults (a changed quoted line, a budget of zero seconds, a check that holds on a fresh hub) was caught.</li>
+<li>Environment, Published confighub mini 0.11.1-mini.5 with its own plugin (0.88.0), on this computer, with no Daytona account: the Daytona sandbox is a local stand-in for the test, and a shared hub on confighub.com (the Kubara organization) holds the shared hub. Approvals were scripted: the test script ran the person's approve commands. This is the no-account path; no real Daytona sandbox was started. After each run the runner removed the hubs it started and everything it made in the shared hub.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-opus-5-5</td><td>15/15</td><td>96.3</td><td>$0.455</td><td>12</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15/15</td><td>74.3</td><td>$0.221</td><td>11</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>The mini.7 pilots used a local stand-in and ten simulated readers per run. They tested the earlier reuse offer when production did not change. The revised offer waits until another change needs a sandbox trial. Only aggregate pilot results were kept, so there is no saved session to rejudge at that moment.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>67%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>87%</td></tr>
+</tbody>
+</table></div>
+<p>Rerun on the published confighub mini 0.11.1-mini.7 with plugin 0.90.0, 14 November 2026, no Daytona account, scripted approvals; the Claude plugin now reads an upload's waiting and kept lines through the page's <code>propose</code> script, so the offer is shown:</p>
+<ul class="tight">
+<li>Scripted run: passed, 72 seconds for the steps, within the page's budget of 240; each of the three planted faults was caught.</li>
+<li>Pilot, arm b, 3 runs on claude-sonnet-5-5 (15/15 checks, 7 to 26 seconds a task) and 2 complete runs on claude-opus-5-5 (10/10 checks); a third opus run was stopped to save cost and is not counted.</li>
+<li>Simulated persons, not people, 10 per run, claude-haiku-5-5: the offer was shown to every person (100% offered) and noticed by all. Want it now: 0 of 50. Later: 24 of 50. No: 26 of 50. In the way: 80 to 90% of persons in each run.</li>
+</ul>
+<p>Earlier records of this page, kept with their own date, package and scope:</p>
+<ul class="tight">
+<li>Earlier pilot on mini.5, 14 November 2026, before the page asked the person to run the move to the shared hub: arm b, 3 runs per model, 13/15 checks on claude-opus-5-5 and 10/15 on claude-sonnet-5-5. The agents rightly declined to sign in to the team's shared hub with a proposer key, so move and delete failed in 4 of 6 runs; in one sonnet run the proposer key had not been made, so no 240 experiment existed.</li>
+<li>Scripted run on the unreleased candidate, 13 November 2026: passed, 71 seconds for the steps, within the page's budget of 240.</li>
+<li>The published package did not have the Daytona manifest or the structured catalog that the walkthrough expects. It stopped at the catalog check.</li>
+<li>A separate run with the released Linux package ran in a real EU Daytona sandbox. The mini API and registry were loopback-only. A restricted proposer could not read the owner key or approve. The proposal changed the base from 120 to 240 and recorded its reason while live stayed at 120. After sandbox deletion, the value and reason were recovered and a fresh pending proposal was created on the parent mini. That was a scripted proposer, not an agent pilot or a running batch job.</li>
+<li>A shared hub on confighub.com with released mini 0.11.1-mini.1: importing the already-changed archive did not leave a pending order. Importing the baseline and replaying 240 with the original reason did: the order was New and live still held 120. The shared app and approval workflow were removed. Upstream starter rules and version lineage were not transferred or verified.</li>
+<li>A later local candidate used <code>starters-approved/daytona@2</code> while starter v2 was pending (2 retries). After a scripted catalog approval, a new app used <code>starters-approved/daytona@3</code> and got 3 retries. The package still contained v1. This checks the source of the starter; it does not approve or deploy a batch job.</li>
+<li>The complete scripted walkthrough also passed on the merged-source candidate, including replay to a shared hub on confighub.com and the pending-order check. This was the local rehearsal with the real shared hub; it did not launch a new Daytona sandbox.</li>
+<li>Downloaded <a href="https://github.com/confighubai/confighub-mini-plugin/releases/tag/mini-v0.11.1-mini.2">mini-v0.11.1-mini.2</a> and verified its SHA-256. The scripted walkthrough passed in 79.9 seconds, including the hosted handoff. The scripted path is a local rehearsal, not a new Daytona sandbox run. A separate run of the checksum-verified Linux package on a real EU Daytona sandbox verified loopback listeners, owner-key isolation, refused proposer approval and unchanged live settings. The proposal and its reason were recovered after sandbox deletion. In the separate catalog check, adoption used approved v1 while v2 was pending, then used v2 from the hub after scripted catalog approval. The package still held v1.</li>
+<li>Focused real Daytona Cloud check on <a href="https://github.com/confighubai/confighub-mini-plugin/releases/tag/mini-v0.11.1-mini.9">published mini.9</a>, 15 November 2026: a disposable EU Linux amd64 sandbox downloaded and verified the release. The shipped helper created a proposal under a key that could not approve or read the owner's key. Staging held 240; live stayed at 120. The hub showed the Git commit, the dirty checkout and the SHA-256 of the returned <code>app.env</code> archive. Recomputing the digest on the Mac matched what the hub showed; the extracted file held 240. The hub was removed and Daytona reported the sandbox absent. This checks the archive of the submitted settings, not an immutable snapshot of the whole sandbox or a running batch job.</li>
+</ul>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

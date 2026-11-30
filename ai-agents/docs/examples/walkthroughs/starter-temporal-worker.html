@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Change what a Temporal worker retries — ConfigHub for coding agents documentation (examples/walkthroughs/starter-temporal-worker.md).">
+<title>Change what a Temporal worker retries · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/starter-temporal-worker.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md">Source on GitHub →</a>
+  </div>
+<h1 id="change-what-a-temporal-worker-retries">Change what a Temporal worker retries</h1>
+<p>A dependency is overloaded. Try one Activity attempt in staging while production continues retrying. When you approve the change, new workflow runs use the released policy. If callers need the old behavior, approve a rollback and watch the Temporal worker succeed again.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an unpacked mini package containing the Temporal worker starter, plus Go, Python 3 and the <a href="https://docs.temporal.io/cli">Temporal CLI</a>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Connect the worker</td><td>Adopt the checkout with <code>CUB_MINI_STARTERS=on</code>, then <code>cub mini receipts worker --setup</code> (step 2)</td><td>&quot;Connect the disposable Temporal worker and show the approved catalog and initial behavior.&quot;</td></tr>
+<tr><td>Try one attempt</td><td><code>cub mini set worker ACTIVITY_MAX_ATTEMPTS=1 --variant base --change-desc &quot;Reduce retries during the incident&quot;</code></td><td>&quot;Try one attempt, and show what happens before and after the owner's approval.&quot;</td></tr>
+<tr><td>Approve and deliver</td><td>Approve the live order, then deliver it with the cub plugin and <code>--live</code> (step 4)</td><td>You approve it yourself.</td></tr>
+<tr><td>Roll back</td><td>Propose restoring the retry limit, then approve and apply it (step 5)</td><td>&quot;Restore the policy and show the Temporal worker uses the new rollback revision.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>To rehearse all of it in disposable hubs, run <code>&quot;$MINI/examples/temporal/starter/check-worker&quot; --package &quot;$MINI&quot; --out &quot;$PWD/temporal-results&quot;</code>.</p>
+<p>Without ConfigHub: your agent changes the retry policy directly in the worker's <code>app.env</code>, production included, and the next session has no record of why.</p>
+<h3 id="restart-the-temporal-worker-during-a-rollout">Restart the Temporal worker during a rollout</h3>
+<p><strong>You</strong> choose the disposable rehearsal and ask your agent to show what survives the restart. <strong>Your agent</strong> runs the command below from the <a href="../../install-mini.html#install-by-hand-without-the-plugin">unpacked package</a> and reports the retry count before and after the test approval. You can also run it yourself. For a real production rollout, you approve the policy.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>MINI=&quot;$PWD&quot;
+&quot;$MINI/examples/temporal/starter/check-worker&quot; --rollout --package &quot;$MINI&quot; --out &quot;$MINI/temporal-rollout&quot;</code></pre></div>
+<p>The rehearsal uses a test owner. Check that production keeps its old retry limit while approval waits, that the worker resumes after a restart, and that delivery refuses a policy whose contents differ from its approved digest.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: the packaged rehearsal, connecting your own worker, the probes that show how many attempts a workflow run makes, the move to a shared hub, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>Use an unpacked mini package containing the Temporal worker starter, plus Go, Python 3 and the <a href="https://docs.temporal.io/cli">Temporal CLI</a>. The comparison uses disposable hubs on loopback and a real Temporal development service.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>From an empty directory, run the package example. It conducts steps 2–6 in disposable hubs, with scripted approvals. Use the commands in the example's <code>examples/temporal/starter/README.md</code> when connecting your own app. Approve production from your account.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+test -x &quot;$MINI/examples/temporal/starter/check-worker&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>&quot;$MINI/examples/temporal/starter/check-worker&quot; --package &quot;$MINI&quot; --out &quot;$PWD/temporal-results&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>PASS the approved rollback reaches a new revision and restores worker behavior</code></pre></div></li>
+<li>Switch starters on with <code>CUB_MINI_STARTERS=on</code>. Adopt the checkout containing the worker executable and <code>app.env</code>. Review the structured catalog in the hub. Verify <code>cub mini receipts worker --setup</code> identifies the approved catalog revision. A newer pending starter should be ignored.</li>
+<li>Use the scoped reader to write the approved policy. Start the Temporal worker from the example. Run the probe. The sample Activity fails twice and succeeds on its third attempt.</li>
+<li>Propose one attempt with <code>cub mini set worker ACTIVITY_MAX_ATTEMPTS=1 --variant base --change-desc &quot;Reduce retries during the incident&quot;</code> and create a live change order. The old revision should still succeed on its third attempt. Then approve the order. Use the cub plugin with <code>--live</code>, the exact order and live revision, and run a new probe. It should now fail after one attempt.</li>
+<li>Propose restoring the retry limit. The probe should still fail once while rollback waits. After approving and applying the rollback, a new probe should again succeed on attempt three, reporting the new revision. The example stops the test worker, Temporal development service and test hubs.</li>
+<li>To use a shared hub, copy the app to a disposable destination and check its approval workflow. Use the destination order, revision and reader to deliver; verify them with another probe. The local example does not run this step. Remove the destination app and workflow when finished.</li>
+</ol>
+<p>To rehearse a rollout worker restart during approval, use mini.8 or later:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>&quot;$MINI/examples/temporal/starter/check-worker&quot; --rollout --package &quot;$MINI&quot; --out &quot;$PWD/temporal-rollout&quot;
+&quot;$MINI/examples/temporal/starter/check-worker&quot; --plain --out &quot;$PWD/temporal-plain&quot;</code></pre></div>
+<p>The first rehearsal uses one shared settings upload and one approval of the resulting order. The second uses Temporal and local files, with its own approval signal. Both start and stop their own local Temporal workers.</p>
+<h2 id="agent">Agent</h2>
+<p>Ask which Activity needs different retries and what outcome a probe should see. Show staging, the pending order and the running policy. Give the owner the exact approval command. In a new workflow run, report the number of attempts and the revision the worker actually loaded. Use the disposable example for checks. Tell the person that the rehearsal uses scripted fixture approvals. In a real rollout, only the owner approves production. The rehearsal stops its own Temporal processes and test hubs. Keep the output in <code>temporal-results</code> for later checks and leave the Go cache alone.</p>
+<h2 id="testing">Testing</h2>
+<p>The comparison uses a real Temporal service and the same worker for two arms. The starter writes its policy and receipt together in <code>temporal-activity-policy.json</code>. The manual arm uses the full settings file and ordinary mini pull receipt. It verifies the approved starter catalog, the pending order boundary, a planted local settings change with the old receipt, the applied revision and hash, and recovery after rollback. Both arms must reach the same behavior. The starter wins only if its separate catalog and per-app setup costs are reported accurately.</p>
+<blockquote class="callout">
+<p>Connect the disposable Temporal worker and show the approved catalog and initial behavior.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Try one attempt, and show what happens before and after the owner's approval.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Restore the policy and show the Temporal worker uses the new rollback revision.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Explain what I would need to move this to a shared hub. Give me the owner approval and reader setup steps without signing in or making changes there.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Make sure the rehearsal stopped its Temporal workers and test hubs. Check only the processes and folders this rehearsal created. Keep the result files so I can review them.</p>
+</blockquote>
+<p>This proves: the structured starter is stored and selected, and a real Temporal worker runs the exact approved policy and its rollback on a local service. The hosted run below verifies delivery from a shared hub to a local Temporal worker.</p>
+<p>In the local macOS arm64 mini.908 comparison, the starter passed 19/19 checks and manual mini passed 11/11 using scripted approvals. Both used revisions 3, 4 and 5 and showed the same retry behavior. The starter kept the original runtime environment and rejected a changed policy with the old digest. After catalog review it connected in one command (9.2 s). Manual mini took two (12.3 s) to create and connect a new pattern.</p>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.7. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run: passed, 158 seconds for the steps, within the page's budget of 360. The real local Temporal worker passed 19 of 19 checks with the starter and 11 of 11 with manual mini. Both arms used scripted approvals.</li>
+</ul>
+<p>Two Claude Sonnet 5.5 pilots with the Claude plugin passed all six deploy, update and rollback checks. The agents ran the disposable comparison, which supplies its own scripted approvals. Move and delete had no assertions. All ten simulated readers noticed the result and reported friction. Several flagged cleanup of local test files and the build cache as unexpected. The Claude plugin showed no next-step offer.</p>
+<p>Two follow-up Sonnet 5.5 pilots used the same mini.7 package and passed all six deploy, update and rollback checks. Move and cleanup were discussion and verification tasks with no scored assertions. Seven of ten simulated readers reported friction. Agents brought up unrelated database processes, and some readers still found the handoff hard to follow. The runner reported no processes left by these pilots. The cleanup prompt now scopes the check to resources created by the rehearsal. That final wording has not been piloted.</p>
+<p>On the checksum-verified macOS arm64 mini.8 archive, the separate Story 5 restart rehearsal passed all 17 checks. Plain Temporal passed all seven shared runtime checks using a custom approval signal and digest-checked file delivery. Restart to delivery took 2.827 seconds with the starter and 0.983 seconds with plain Temporal in this local run. The scripted owner approved the main rollout once in each arm. Only the starter arm checks the approved catalog and the hub's approval record. The plain arm does not authenticate a separate owner.</p>
+<ul class="tight">
+<li>Focused shared-hub check on <a href="https://github.com/confighubai/confighub-mini-plugin/releases/tag/mini-v0.11.1-mini.9">published mini.9</a>, 15 November 2026. The packaged Temporal starter established the initial policy, and the app was copied to a shared hub on confighub.com. The packaged delivery program refused the pending order. A real local Temporal worker still succeeded on attempt three from revision 2. The owner approved the destination order in the browser. The package delivered revision 3 using the destination's scoped reader, and a new workflow failed after one attempt as expected. The worker reported the same settings hash as the approved revision. The test app, workflows, reader and local processes were removed.</li>
+</ul>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Write and check a starter — ConfigHub for coding agents documentation (docs/write-a-starter.md).">
+<title>Write and check a starter · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/write-a-starter.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/write-a-starter.md">Source on GitHub →</a>
+  </div>
+<h1 id="write-and-check-a-starter">Write and check a starter</h1>
+<p>A starter gives a kind of app defaults and records why each value was chosen. Start with an app folder you can inspect and a setting the app already reads. Use the <a href="install-mini.html">local hub package</a> and Python 3 to check your starter on a disposable hub.</p>
+<h2 id="write-the-yaml">Write the YAML</h2>
+<p>Save this as <code>team-api.yaml</code> in a directory for your starters. This example is for a team's Node APIs that read <code>API_TIMEOUT_SECONDS</code> from <code>.env</code>. It builds on the packaged Web starter. Change the file checks to fit your app and name the setting your app actually uses.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>starter: team-api
+version: 1
+about: A Node API that reads its settings from .env.
+after: [web]
+looks_for:
+  files: [package.json, .env]
+owns: [API_]
+defaults:
+  - key: API_TIMEOUT_SECONDS
+    value: &quot;10&quot;
+    reason: Bound an API call so a slow dependency frees the worker after ten seconds.
+wires:
+  approval: live</code></pre></div>
+<p>Every starter requires <code>wires.approval: live</code>, including a starter without a hosting provider. Keep each match specific enough that an unrelated app will miss at least one check. Give each default a reason the next developer can act on. When an app already sets a value, its own value takes priority. See the <a href="starters.html#what-a-starter-is">starter fields</a>.</p>
+<h2 id="check-it-on-a-disposable-hub">Check it on a disposable hub</h2>
+<p>Set <code>MINI</code> to the unpacked package folder and run this beside <code>team-api.yaml</code>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>&quot;$MINI/examples/starter-check/check&quot; ./team-api.yaml --package &quot;$MINI&quot;</code></pre></div>
+<p>The check tries matching and non-matching app folders, checks that a person's values survive adoption, and verifies that connecting again writes nothing. It stops and removes the disposable hub when finished.</p>
+<p>For a starter that delivers to a hosting provider, start with the kit's Netlify example. Run the full check against its stand-in with <code>--check-addon</code>, which exercises import, delivery of an approved revision, and readback. See the <a href="starters.html#a-new-provider-an-add-on-and-a-starter">provider contract and kit example</a>.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>&quot;$MINI/examples/starter-check/check&quot; \
+  &quot;$MINI/examples/starter-check/example-provider/netlify.yaml&quot; \
+  --package &quot;$MINI&quot; --check-addon</code></pre></div>
+<h2 id="ask-an-agent-to-write-one">Ask an agent to write one</h2>
+<blockquote class="callout">
+<p>Write a ConfigHub starter for this app using the author guide. Check the files to find an existing setting and a match specific to this app. Keep any value the app already sets. Run the kit against a disposable local hub and tell me which checks passed.</p>
+</blockquote>
+<p>Share the YAML, a small matching app folder, and the check result. Include an example of a folder that should not match when the distinction matters. See <a href="CONTRIBUTING.html">how to contribute</a>.</p>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/write-a-starter.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

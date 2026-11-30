@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="An app on Heroku — ConfigHub for coding agents documentation (docs/heroku.md).">
+<title>An app on Heroku · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/heroku.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/heroku.md">Source on GitHub →</a>
+  </div>
+<h1 id="an-app-on-heroku">An app on Heroku</h1>
+<p>If your app runs on Heroku, ConfigHub gives you what a Heroku pipeline gives you, with your coding agent doing the work: a staging copy of the app's config vars that your agent changes at once, and a production copy that changes only when you approve. Approving puts the change live on your Heroku app.</p>
+<p>Moving off Heroku to Fly or Vercel right now? Jump straight to the <a href="#read-only-compare-first-no-hub-installed">zero-hub read-only compare</a>. To try staging + approval locally with a stand-in and no account, follow <a href="examples/walkthroughs/starter-heroku.html">the Heroku walkthrough</a>.</p>
+<h2 id="connect-and-approve-with-two-commands">Connect and approve with two commands</h2>
+<p>You need Claude Code or Codex CLI with the <a href="plugin-readme.html#install">ConfigHub plugin</a>, <code>heroku login</code>, and a folder with a Heroku Git remote (<code>heroku git:remote -a APP</code>).</p>
+<ol class="tight">
+<li><p><strong>Connect:</strong> Run <code>/confighub:staging</code> in Claude Code (or <code>/confighub:staging --heroku APP</code> if there is no Git remote).</p>
+<ul class="tight">
+<li>First run downloads and starts the local hub (~65 MB, two processes on <code>127.0.0.1</code>; remove anytime with <code>cub mini uninstall --delete-data</code>).</li>
+<li>Reads production (and pipeline staging, if present) config vars into the hub. Writes nothing to Heroku.</li>
+</ul></li>
+<li><strong>Propose:</strong> Open a fresh Claude Code session (scoped agent key) and ask for a change, e.g. <code>Raise WEB_CONCURRENCY to 8 in production. Checkout times out under load.</code> Staging updates at once; production waits.</li>
+<li><strong>Approve:</strong> In your terminal, run <code>cub mini approve APP</code> (full path printed by step 1). Confirm once that approved settings go to Heroku; ConfigHub sets the changed vars (Heroku restarts the app on change).</li>
+</ol>
+<h2 id="send-staging-to-your-staging-app">Send staging to your staging app</h2>
+<p>Run <code>cub mini deliver APP --staging</code> once in your terminal and answer <code>y</code>. After that, every staging change your agent makes goes to the pipeline's staging app automatically:</p>
+<ul class="tight">
+<li>Needs no approval and never targets production.</li>
+<li>Verifies with Heroku that the target is the staging app of your production app's pipeline (refuses any other app, production included).</li>
+<li>Sends only non-secret app config vars (never credentials or add-on vars).</li>
+<li>Skips writing when staging already matches, avoiding unnecessary restarts.</li>
+</ul>
+<h2 id="what-stays-on-heroku">What stays on Heroku</h2>
+<ul class="tight">
+<li><strong>Credentials:</strong> Passwords, tokens, and keys are never read into the hub or sent.</li>
+<li><strong>Add-on settings:</strong> Managed add-on vars (<code>DATABASE_URL</code>, <code>REDIS_URL</code>, etc.) stay on Heroku.</li>
+<li><strong>Heroku's own settings:</strong> <code>HEROKU_*</code> vars stay untouched.</li>
+</ul>
+<p>Step 1 reports how many settings it left on Heroku.</p>
+<h2 id="moving-production-to-fly-or-vercel">Moving production to Fly or Vercel</h2>
+<h3 id="read-only-compare-first-no-hub-installed">Read-only compare first (no hub installed)</h3>
+<p>Diff Heroku against Fly or Vercel without installing or starting a local hub, and without changing either host. Uses the <code>confighub</code> binary bundled with the <a href="plugin-readme.html#install">Claude Code / Codex plugin</a> (or <code>cub</code> if you already have the CLI installed):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code># In Claude Code, simply ask:
+# &quot;Compare my Heroku app HEROKU_APP with Fly app FLY_APP without changing anything.&quot;
+# Or run directly in Terminal:
+cub mini deliver --compare --heroku HEROKU_APP --fly FLY_APP
+# or, after `vercel link` in the app's folder:
+cub mini deliver --compare --heroku HEROKU_APP --vercel PROJECT</code></pre></div>
+<p>Writes nothing, never prints credential values, and prints missing/differing non-secret vars plus a safe credential copy command.</p>
+<h3 id="moving-staging-off-heroku-too">Moving staging off Heroku too</h3>
+<p>Once production is live on Fly or Vercel, connect a separate staging app on the new host (e.g., <code>FLY_STAGING_APP</code> or Vercel Preview environment) and run <code>/confighub:staging</code> in that folder—or copy the same staging vars via <code>cub mini deliver --compare --heroku HEROKU_STAGING_APP --fly FLY_STAGING_APP</code> before retiring your Heroku pipeline.</p>
+<h3 id="managed-move-with-approvals-with-the-hub">Managed move with approvals (with the hub)</h3>
+<p>From a connected app (<code>APP</code>), preview the move plan first (writes nothing):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini deliver APP --fly FLYAPP --compare
+# or, after `vercel link`:
+cub mini deliver APP --vercel PROJECT --compare</code></pre></div>
+<p>The plan lists:</p>
+<ol class="tight">
+<li>Non-secret settings to send, noting which are missing or differ on the target host.</li>
+<li>Settings left on Heroku by name only (credentials, add-on vars, <code>HEROKU_*</code>).</li>
+<li><p>One terminal command to copy credentials directly from Heroku to the new host before cutover:</p>
+<ul class="tight">
+<li>Reads each value via <code>heroku config:get</code> and passes it to <code>fly secrets set</code> or <code>vercel env add --sensitive</code>.</li>
+<li>Stops immediately if any read fails so no credential is set empty.</li>
+<li>Excludes add-on vars (<code>DATABASE_URL</code>, etc.) since the new host needs its own database.</li>
+</ul></li>
+<li>Confirmation that the Heroku app stays running until you remove it.</li>
+</ol>
+<p>Run the same command without <code>--compare</code> in your terminal and confirm <code>y</code>:</p>
+<ul class="tight">
+<li><strong>Fly:</strong> updates every Machine one at a time; stopped standby Machines stay stopped.</li>
+<li><strong>Vercel:</strong> sets production env vars and deploys the folder's code to production.</li>
+<li>Future approved production changes go to the new host (agents cannot name the new host or confirm); staging stays on the Heroku staging app.</li>
+</ul>
+<h2 id="other-commands">Other commands</h2>
+<ul class="tight">
+<li><code>cub mini deliver APP --compare</code> — read-only drift check against Heroku.</li>
+<li><code>cub mini deliver APP</code> — re-apply last approved settings (no-op if unchanged).</li>
+<li><code>cub mini deliver APP --staging --compare</code> — read-only drift check against staging.</li>
+<li><code>cub mini rollback APP --reason &quot;Why&quot;</code> — propose undoing the last approved change.</li>
+</ul>
+<details>
+<summary><strong>Limits &amp;amp; testing</strong></summary>
+<h3 id="what-it-does-not-do-yet">What it does not do yet</h3>
+<ul class="tight">
+<li>An app outside a pipeline has no staging app, so staging stays in the hub.</li>
+<li>Removing a setting in the hub does not delete it from Heroku.</li>
+</ul>
+<h3 id="testing">Testing</h3>
+<p><strong>Never run against a real Heroku or Fly account.</strong> Each release runs the full path against CLI stand-ins:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Path</th><th>Covered against stand-ins</th></tr></thead>
+<tbody>
+<tr><td>Pipeline connect &amp; approval</td><td>Read-only connect, staging edit, production wait, approve, idempotent re-deliver, manual drift, rollback</td></tr>
+<tr><td>Staging delivery</td><td>Agent refused first confirmation; auto-delivery on staging edits</td></tr>
+<tr><td>Move to Fly / Vercel</td><td>Heroku + <code>flyctl</code> stand-ins with 2-Machine Fly app; read-only <code>--compare</code> + safe copy line</td></tr>
+</tbody>
+</table></div>
+</details>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/heroku.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

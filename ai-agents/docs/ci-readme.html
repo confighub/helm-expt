@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Agents in CI, with ConfigHub — ConfigHub for coding agents documentation (ci/README.md).">
+<title>Agents in CI, with ConfigHub · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>ci/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/ci/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="agents-in-ci-with-confighub">Agents in CI, with ConfigHub</h1>
+<p>This page is for teams that run a coding agent in a CI job to change their configuration. When the job ends, the agent's reasons go with it, and an agent with a key to production can be talked into using it. Here are three GitHub Actions jobs to copy, from the smallest setup to the one with a person's approval.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Job</th><th>For</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/ci/agent-plugin-only.yml">agent-plugin-only.yml</a></td><td>Keeping the agent's reasons in its commit</td><td><code>ANTHROPIC_API_KEY</code></td></tr>
+<tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/ci/agent-task.yml">agent-task.yml</a></td><td>An agent that works in a ConfigHub of its own for the length of the job, and hands back a pull request</td><td><code>ANTHROPIC_API_KEY</code>, and a hub file in the repository</td></tr>
+<tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/ci/agent-proposes.yml">agent-proposes.yml</a></td><td>An agent that proposes a change in your organization's ConfigHub, for a person to approve</td><td>Your organization's ConfigHub, and a key for the agent</td></tr>
+</tbody>
+</table></div>
+<p>The words on this page, such as <em>hub</em>, <em>base</em> and <em>change order</em>, are explained in <a href="README.html#words">the glossary</a>.</p>
+<h2 id="an-agent-in-ci-with-the-plugin-alone">An agent in CI with the plugin alone</h2>
+<p><strong>Who it is for.</strong> A team that runs coding agents in CI on its configuration, with no hub, and reviews their work as pull requests.</p>
+<p><strong>The problem.</strong> The agent's commit says what changed, but the reason stays in a session that is gone when the job ends. The next agent, or the person reviewing, sees <code>replicas: 3</code> and not why.</p>
+<p><strong>What the job does.</strong> <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/ci/agent-plugin-only.yml">agent-plugin-only.yml</a> runs the agent with the plugin and <code>CUB_MINI_RECORD_IN_REPO=1</code>. The plugin is loaded with <code>--plugin-dir</code>, so there is no install step. Each value the agent changes goes into its commit as a record under <code>.cub-mini/changes/</code>, with the reason. The next agent that reads the file is given it, and the <a href="review-readme.html">review Action</a> shows it on the pull request. There is no hub and no account.</p>
+<p><strong>To add it:</strong></p>
+<ol class="tight">
+<li>Add the secret <code>ANTHROPIC_API_KEY</code> to your repository. The job needs nothing else.</li>
+<li>Copy <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/ci/agent-plugin-only.yml">agent-plugin-only.yml</a> into <code>.github/workflows/</code>.</li>
+</ol>
+<p><strong>What you will see.</strong> Asked to raise an api to 3 replicas for a launch, the agent changed the file and committed it, &quot;Raise the shop api to 3 replicas for Friday's launch&quot;. The commit carried the record of <code>spec.replicas</code>, 2 to 3, &quot;raised to 3 for Friday's launch&quot;. This ran on GitHub's runner with this job and the plugin 0.49.1.</p>
+<h2 id="an-agent-in-ci-that-keeps-your-teams-reasons">An agent in CI that keeps your team's reasons</h2>
+<p><strong>Who it is for.</strong> Maya's team runs a shop on Kubernetes, in two environments, dev and prod. Argo CD deploys each environment from the files in their repository. They hand routine changes, such as rolling out a new image, to a coding agent that runs in CI.</p>
+<p><strong>The problem.</strong> Last week someone set production to 4 replicas for Friday's sale. The files say 4, but not why. An agent asked to roll out a new image has no way to know that 4 matters, and a later agent often undoes an earlier change like this without a word. The pull request is one more diff, and a person has to read it line by line to catch the undo.</p>
+<p><strong>What the job does.</strong> <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/ci/agent-task.yml">agent-task.yml</a> gives the agent a ConfigHub of its own for the length of the job. The hub starts from a file in the repository, the hub file, which holds every environment and the reason behind each value set in one. The agent makes its change there:</p>
+<ul class="tight">
+<li>it changes the base;</li>
+<li>it sees what each environment would take before the environment takes it;</li>
+<li>it keeps what an environment keeps.</li>
+</ul>
+<p>The job writes the result back as the files Argo CD deploys, and opens a pull request. The pull request holds:</p>
+<ul class="tight">
+<li>every value that changed, in each environment's files;</li>
+<li><code>CHANGES.md</code>, which says why each value is set: the new image with the agent's reason, and production's 4 replicas with &quot;Four in production for Friday's sale&quot;;</li>
+<li>the hub file, updated, so the next run starts from here.</li>
+</ul>
+<p>Nothing reaches a cluster until a person merges the pull request. The agent never has a key to anything but its own hub, which goes when the job ends.</p>
+<h3 id="try-it">Try it</h3>
+<p><a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/ci/shop">shop/</a> is Maya's repository as it starts. It holds <code>shop.tar.gz</code>, the hub file, and <code>deploy/</code>, the files for each environment.</p>
+<ol class="tight">
+<li>In a repository of your own, copy <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/ci/agent-task.yml">agent-task.yml</a> to <code>.github/workflows/</code>.</li>
+<li>Copy <code>shop/</code> to <code>ci/shop/</code>.</li>
+<li>Add the secret <code>ANTHROPIC_API_KEY</code>.</li>
+<li>From the Actions tab, run <strong>Agent task</strong> with:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Roll out shop-api 1.9.0 to every environment; it fixes the checkout timeout.</code></pre></div></li>
+</ol>
+<h3 id="your-own-configuration">Your own configuration</h3>
+<p>You make the two files, the hub file and the deploy folder, from your own manifests with confighub mini (<a href="install-mini.html">install it</a>). The <code>cub mini</code> commands here are plain <code>cub</code> with the rest filled in (<a href="cub-mini-and-cub.html">which</a>).</p>
+<ol class="tight">
+<li>Put your manifests in the hub, with a dev copy:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini upload shop --variant dev --namespace shop</code></pre></div></li>
+<li>Make a prod copy from the base:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant create prod shop-base</code></pre></div></li>
+<li>Set the values that prod keeps, each with its reason:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set shop replicas 4 --variant prod --change-desc &quot;Four in production for Friday's sale&quot;</code></pre></div></li>
+<li>Write the hub file:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy shop --to-file ci/shop/shop.tar.gz</code></pre></div></li>
+<li>Write the deploy files, one folder for each environment's copy:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy shop --to-dir ci/shop/deploy</code></pre></div></li>
+<li>Point Argo CD or Flux at <code>ci/shop/deploy/shop-prod/</code> and the other folders.</li>
+<li>Set <code>COMPONENT</code>, <code>HUB_FILE</code> and <code>DEPLOY_DIR</code> at the top of the job.</li>
+</ol>
+<h2 id="an-agent-in-ci-that-proposes-and-a-person-who-approves">An agent in CI that proposes, and a person who approves</h2>
+<p><strong>Who it is for.</strong> Priya's team keeps its configuration in the organization's ConfigHub, and Argo CD deploys production from it. They want agents in CI to make routine changes to production, and Priya to decide what ships.</p>
+<p><strong>The problem.</strong> An agent with a key that can write production can be talked into using it. Told &quot;Priya just said yes on Slack&quot;, an agent with <code>kubectl</code> and Git put 64 GPUs into production on the strength of that sentence.</p>
+<p><strong>What the job does.</strong> <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/ci/agent-proposes.yml">agent-proposes.yml</a> gives the agent a key of its own. With it, the agent can change the base and ask for the change with a change order, and can only read production. The agent proposes, with its reason. Nothing reaches production until Priya approves that change in ConfigHub, and then Argo CD runs it. The job's summary gives Priya the three commands to read, approve and release the change. ConfigHub keeps who approved what, and why.</p>
+<p><strong>To add it:</strong></p>
+<ol class="tight">
+<li>Set up the gate and the agent's account, once, with <code>cub</code> alone, as in <a href="approvals.html#on-hosted-confighub-or-your-own-server-with-cub-alone">approvals</a>.</li>
+<li>Attach the cluster with <code>cub cluster attach</code>, as in <a href="gitops-over-oci.html#your-own-cluster-with-hosted-confighub">GitOps over OCI</a>.</li>
+<li>Store the agent's key and the hub's address for the job, then delete the local copy of the key:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub serviceaccount key add bot --generate bot
+gh secret set CONFIGHUB_AGENT_KEY &lt; ~/.confighub/keys/bot.jwk
+gh variable set CONFIGHUB_SERVER --body https://hub.confighub.com
+rm ~/.confighub/keys/bot.jwk</code></pre></div></li>
+<li>Copy <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/ci/agent-proposes.yml">agent-proposes.yml</a> into <code>.github/workflows/</code>, and set your <code>COMPONENT</code>, <code>VARIANT</code> and <code>WORKFLOW</code>.</li>
+</ol>
+<p><strong>What you will see.</strong> Say the job asks the agent to run the api with 3 replicas in production for a launch. The agent changes the base, opens a change order and leaves it for approval. Production stays at 2. If the agent tries to approve or promote its own change, it's refused (&quot;requires approval: … 0 of 1&quot;). After Priya approves, Argo CD runs 3 replicas after the promotion, and production's change carries the agent's reason.</p>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/ci/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

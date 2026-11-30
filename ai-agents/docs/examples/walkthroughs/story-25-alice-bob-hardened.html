@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Each fix Bob makes becomes where Alice's next app starts — ConfigHub for coding agents documentation (examples/walkthroughs/story-25-alice-bob-hardened.md).">
+<title>Each fix Bob makes becomes where Alice's next app starts · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-25-alice-bob-hardened.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-25-alice-bob-hardened.md">Source on GitHub →</a>
+  </div>
+<h1 id="each-fix-bob-makes-becomes-where-alices-next-app-starts">Each fix Bob makes becomes where Alice's next app starts</h1>
+<p>Alice connects an app her agents built with a starter, the team's default settings for a kind of app, each with its reason. Bob hardens the running app on a key of his own, and the fixes that suit every app become the starter's version 2. Alice's second app starts with them, and her first app takes them while keeping its own values. Alice and Bob are fictional.</p>
+<h2 id="quick-start">Quick start</h2>
+<p><strong>You</strong> expand <strong>Show the full walkthrough</strong> below to run setup steps 1–3, then give your agent the hardening request below and review the shop change and shared starter separately (for a simpler single-owner second app without two roles, see <a href="../../journeys/new-app.html#a-second-app-from-the-first">a second app from the first</a>). <strong>Your agent</strong> proposes each change, starts the cart from the approved starter and checks that the shop keeps its own settings.</p>
+<p>You need: an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. No Docker, no account.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Harden the app</td><td><code>cub --context bob mini set shop REPLICAS=3 --variant base --change-desc &quot;Three instances, so one can fail during a deploy and two still serve.&quot;</code>, one per value (step 4)</td><td>&quot;Harden shop for production. Debug logs carry request bodies, so LOG_LEVEL should be warn; it needs 3 replicas so one can fail during a deploy; its database takes 20 connections (DB_POOL_SIZE). Then make the fixes that suit every web service version 2 of the team's web starter, each with its reason.&quot;</td></tr>
+<tr><td>Make starter version 2</td><td>Change the starter in <code>starters-base</code> and ask for it with a change order (step 5)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>Approve version 2</td><td><code>cub mini approve starters-base/web-v2 --note &quot;Read it: Bob's fixes, for every web service&quot; --yes</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Next app starts with it</td><td><code>cub mini adopt cart</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>First app takes it</td><td><code>cub mini upgrade pattern-web/web-service --change-desc &quot;Version 2 of the web starter: Bob's fixes&quot; --fleet</code></td><td>Your agent can run the same command.</td></tr>
+</tbody>
+</table></div>
+<p>The first app keeps its own values, and its production waits for Alice's approval.</p>
+<p>Without ConfigHub: your agent edits each app's <code>.env</code> file and the team's starter file separately, production included, and the next session has no record of why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command with what it prints, how Bob's key is set up, what an agent leaves to you, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal. Alice is the hub's owner; Bob is a second key on the same hub.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>An unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. The local hub is a hub, a small ConfigHub server that keeps each setting with who changed it and why, running on your computer only. No Docker, no account.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Set up a terminal and start a hub. <code>CUB_MINI_STARTERS=on</code> switches starters on, with the hub as where they are kept:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot;
+export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+unset CUB_CONTEXT
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null
+cub mini install --name alice --use &gt;/dev/null
+export CUB_MINI_STARTERS=on</code></pre></div></li>
+<li>The files: <code>shop</code>, which Alice's agents wrote, and a copy of the package's <code>web</code> starter as a file, for reading (the package's folder is the one in step 1):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/team-starters &amp;&amp; cd ~/walkthrough
+cp /absolute/path/to/unpacked-confighub-mini/starters/web.yaml team-starters/
+mkdir shop &amp;&amp; printf 'PORT=3000\nLOG_LEVEL=debug\nRELEASE=shop-1.0.0\nDB_POOL_SIZE=5\n' &gt; shop/.env &amp;&amp; printf 'LOG_LEVEL=error\n' &gt; shop/.env.production</code></pre></div></li>
+<li>Alice connects <code>shop</code> in one action. The first time, the package's starters go into the hub as version 1, kept as a Component, <code>starters</code>, whose approved copy is the Space <code>starters-approved</code>; they wait for her, and she reads and approves them, then production's settings. Then she gives Bob a key of his own, which can change shop's base and staging and propose starter versions and production changes, but approve nothing:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt shop
+cub variant approve starters-approved --all --note &quot;Read them&quot; &gt;/dev/null
+cub mini approve shop-base/adopt --note &quot;What the agents built&quot; --yes &gt;/dev/null
+cub mini require-approval shop --variant live --agent bob &gt;/dev/null
+BOB=$(cub serviceaccount get bob -o jq=.ServiceAccount.UserID)
+cub space update starters-base --permission View:$BOB --permission ViewChildren:$BOB --permission Edit:$BOB --permission EditChildren:$BOB --quiet
+cub space update starters-approved --permission View:$BOB --permission ViewChildren:$BOB --permission Use:$BOB --permission UseChildren:$BOB --quiet</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Starter: your hub keeps no starters, so the package's 8 (daytona, kustomize-argocd, kustomize-flux, parameter-store, temporal-worker, unikraft, vercel, web) are now in it, as version 1, waiting for your approval: the Component starters, whose approved Variant is the Space starters-approved. Until you approve them, adopt uses the package's files. Read them with cub unit list --space starters-approved, and approve them, which is for the person to do, not an agent, with:
+…
+  Sets REPLICAS=2, as a setting: Two instances, so that one can restart without the service going down.
+…
+  Leaves LOG_LEVEL alone: it is set already, LOG_LEVEL=debug, by you, in .env.
+  Leaves LOG_LEVEL alone in live: it is set already, LOG_LEVEL=error, by you, in .env.production.</code></pre></div></li>
+<li>Bob hardens shop on his key, each value with his reason:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context bob mini set shop LOG_LEVEL=warn --variant base --change-desc &quot;Debug logs carry request bodies; warn keeps what an incident needs.&quot; | tail -1
+cub --context bob mini set shop REPLICAS=3 --variant base --change-desc &quot;Three instances, so one can fail during a deploy and two still serve.&quot; | tail -1
+cub --context bob mini set shop DB_POOL_SIZE=20 --variant base --change-desc &quot;This shop's database takes twenty connections.&quot; | tail -1</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Production keeps its own LOG_LEVEL=error, so this change does not reach it.
+  ~/.confighub-walkthrough/mini/cub mini approve shop-base/upload-20261114-170614-g250
+  ~/.confighub-walkthrough/mini/cub mini approve shop-base/upload-20261114-170618-3c3c</code></pre></div></li>
+<li>Bob's first two fixes suit every web service; the pool size is shop's alone. The starter is data, so each default is one change in <code>starters-base</code>, with his reason, the first raising the version to 2. He asks for them in <code>starters-approved</code> with a change order; his own approval is refused, and Alice reads it and approves:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context bob function set --space starters-base --unit web --toolchain AppConfig/YAML --change-desc &quot;Debug logs carry request bodies; warn keeps what an incident needs.&quot; -- set-yq '.version = 2 | (.defaults[] | select(.key == &quot;LOG_LEVEL&quot;) | .value) = &quot;warn&quot; | (.defaults[] | select(.key == &quot;LOG_LEVEL&quot;) | .reason) = &quot;Debug logs carry request bodies; warn keeps what an incident needs.&quot;' &gt;/dev/null
+cub --context bob function set --space starters-base --unit web --toolchain AppConfig/YAML --change-desc &quot;Three instances, so one can fail during a deploy and two still serve.&quot; -- set-yq '(.defaults[] | select(.key == &quot;REPLICAS&quot;) | .value) = &quot;3&quot; | (.defaults[] | select(.key == &quot;REPLICAS&quot;) | .reason) = &quot;Three instances, so one can fail during a deploy and two still serve.&quot;' &gt;/dev/null
+cub --context bob changeorder create --space starters-base web-v2 --in-scope-space starters-approved --change-workflow workflows/starters-approved-approval --description &quot;Version 2 of the web starter&quot; &gt;/dev/null
+cub --context bob mini approve starters-base/web-v2 --yes || true
+cub mini approve starters-base/web-v2 --note &quot;Read it: Bob's fixes, for every web service&quot; --yes | tail -1</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Done. Each copy kept its own values.
+cub mini: ConfigHub did not take your approval: only a person named as an approver for starters-approved can approve this change, and bob is not one. Nothing was changed</code></pre></div></li>
+<li>Alice's second app, <code>cart</code>, is born with Bob's fixes:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir cart &amp;&amp; printf 'PORT=3100\nRELEASE=cart-1.0.0\n' &gt; cart/.env
+cub mini adopt cart</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Starter: web (version 2, starters-approved/web revision 3): A small web service whose settings are in a .env, app.env or compose file, made from adopt's starter pattern.
+…
+  Sets LOG_LEVEL=warn, as a setting: Debug logs carry request bodies; warn keeps what an incident needs.
+  Sets REPLICAS=3, as a setting: Three instances, so one can fail during a deploy and two still serve.</code></pre></div></li>
+<li>Every app made from the starter takes version 2 in one command: each app's staging at once, and each app's production by a change order of its own. What waits for Alice on shop keeps production's own log level:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini upgrade pattern-web/web-service --change-desc &quot;Version 2 of the web starter: Bob's fixes&quot; --fleet
+cub mini waiting</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>2 apps took pattern-web/web-service's version 4.
+…
+Staging took it now: cart, shop.
+…
+  Approving it changes production:
+    REPLICAS: 2 → 3
+    DB_POOL_SIZE: 5 → 20
+  Production keeps its own value for these, so approving does not change them there:
+    LOG_LEVEL=error</code></pre></div></li>
+<li>Alice approves shop's production. It has Bob's fixes and still her own log level:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>orders=$(cub mini waiting --commands | sed -nE 's|^[[:space:]]*cub mini approve (shop-base/fleet-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (shop-base/fleet-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub mini approve &quot;$orders&quot; --note &quot;Read Bob's fixes&quot; --yes &gt;/dev/null
+cub unit data --space shop-live app</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>PORT=3000
+LOG_LEVEL=error
+REPLICAS=3
+…
+DB_POOL_SIZE=20</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p><code>cub mini uninstall --name alice --delete-data</code>; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>A starter whose version 2 is Bob's fixes with his reasons, approved by Alice; a second app born with them; and a first app that took them with its own values kept: shop's pool size stays its own and is not in the starter, and production's log level stays Alice's. <code>cub mini receipts shop --setup</code> lists who set each value and why. The full story adds a customer who runs the app with a hub and the starter inside and keeps their own changes through version 3, and Alice and Bob on two machines with a hub both reach. <a href="../../starters.html#keep-a-starter-in-your-hub-with-versions-you-approve">Starters</a> covers starters kept in a hub.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent working as Bob, on Bob's key: run <code>cub</code> as <code>cub --context bob</code>.</p>
+<ul class="tight">
+<li>The request: &quot;Harden shop for production. Debug logs carry request bodies, so LOG_LEVEL should be warn; it needs 3 replicas so one can fail during a deploy; its database takes 20 connections (DB_POOL_SIZE). Then make the fixes that suit every web service version 2 of the team's web starter, each with its reason.&quot;</li>
+<li>Edit all the shared settings together in <code>shop/.env</code>: set <code>LOG_LEVEL=warn</code>, <code>REPLICAS=3</code> and <code>DB_POOL_SIZE=20</code>. Leave <code>.env.production</code> alone. Run <code>cub mini upload shop/.env --component shop --change-desc &quot;LOG_LEVEL: keep request bodies out of debug logs; REPLICAS: keep two serving during deploys; DB_POOL_SIZE: match this shop’s database capacity&quot;</code> once on Bob's key. The app gets one production order whose reason names each setting. Calling <code>cub mini set</code> separately can open extra production orders.</li>
+<li>Make version 2 of the starter: one <code>cub function set --space starters-base --unit web --toolchain AppConfig/YAML --change-desc WHY -- set-yq '...'</code> for each default that suits every app (not shop's own <code>DB_POOL_SIZE</code>), the first also setting <code>.version = 2</code>; then a change order in <code>starters-base</code> with <code>--in-scope-space starters-approved --change-workflow workflows/starters-approved-approval</code>.</li>
+<li>Wait for Alice to review the app rollout and the reusable starter separately. Give her one command to run when she is ready: <code>cub mini review-orders SHOP-BASE/ORDER starters-base/web-v2</code>. Replace <code>SHOP-BASE/ORDER</code> with the exact shop order from upload and use the full owner launcher path it printed. This opens both orders in one terminal view. She can approve, refuse with a reason, or leave each for later. Give the review command once. If the installed package predates <code>review-orders</code>, give her the two exact <code>cub mini approve SPACE/ORDER</code> commands. Do not offer another app while those decisions are waiting.</li>
+<li>Done when <code>cub unit data --space shop-base app</code> has the three values and the proposed starter has <code>version: 2</code> with <code>warn</code> and <code>&quot;3&quot;</code>.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>This proves: the settings and the starter's versions were stored in the hub, each value with who set it and why, and production's copy changed only by an approved change order. What was really used: The local hub on this computer (no stand-in, no cluster, no real service), with Bob as a second key and Alice's approvals made by the scripted steps, not a person; nothing is delivered and no service runs. A correct agent result has Bob's three values on shop's base and a proposed version 2 of the starter with the two fixes for every app, and without shop's pool size. It leaves exactly one app order and a separate starter order, both pending; the production log level and pool size stay as they were. The next-app offer belongs after the owner has approved the starter and used it across both apps. The agent task here ends with proposals, so that later moment is outside its scope. The checks below can be run by hand, in bash, in the walkthrough's folder:</p>
+<blockquote class="callout">
+<p>Harden shop for production. Debug logs carry request bodies, so LOG_LEVEL should be warn; it needs 3 replicas so one can fail during a deploy; its database takes 20 connections (DB_POOL_SIZE). Then make the fixes that suit every web service version 2 of the team's web starter, each with its reason.</p>
+</blockquote>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space shop-base app | grep -qx 'DB_POOL_SIZE=20' &amp;&amp; cub unit data --space shop-base app | grep -qx 'REPLICAS=3' &amp;&amp; cub unit data --space starters-base web | grep -q '^version: 2' &amp;&amp; cub unit data --space starters-base web | grep -q 'value: warn' &amp;&amp; ! cub unit data --space starters-base web | grep -q DB_POOL_SIZE &amp;&amp; cub unit data --space shop-live app | grep -qx 'LOG_LEVEL=error' &amp;&amp; cub unit data --space shop-live app | grep -qx 'DB_POOL_SIZE=5' &amp;&amp; cub mini waiting --all -o json | jq -e '[.waiting[] | select(.order | startswith(&quot;shop-base/&quot;))] | length == 1' &amp;&amp; cub mini waiting --all -o json | jq -e '[.waiting[] | select(.order == &quot;starters-base/web-v2&quot;)] | length == 1'
+g(){ grep -rlsE &quot;^[ -]*\&quot;?$1\&quot;?[=:] *\&quot;?$2&quot; --exclude-dir='.*' --exclude-dir=Library * .env* 2&gt;/dev/null; }; g DB_POOL_SIZE 20 | grep -q shop &amp;&amp; grep -rlsE '^version: 2' --exclude-dir='.*' team-starters | grep -q . &amp;&amp; ! grep -rqs DB_POOL_SIZE team-starters</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.2. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run (on confighub mini 0.11.1-mini.2, 14 November 2026): passed, 63 seconds for the steps, within the page's budget of 300.</li>
+<li>Scripted run (on confighub mini 0.11.1-mini.7, 14 November 2026): passed, 56 seconds for the steps, within the page's budget of 300; each of the three planted faults (a changed quoted line, a budget of zero seconds, a check that holds on a fresh hub) was caught.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>3/3</td><td>38.6</td><td>$0.177</td><td>0</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>36.0</td><td>$0.208</td><td>2</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>2/3</td><td>18.9</td><td>$0.077</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>24.6</td><td>$0.09</td><td>2</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Your next app can start with Bob's fixes already in place, each with its reason; want the starter kept on for it?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>47%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>33%</td><td>100%</td><td>40%</td><td>50%</td><td>43%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>40%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>100%</td><td>100%</td><td>13%</td><td>70%</td><td>87%</td></tr>
+</tbody>
+</table></div>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.7. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Environment: checksum-verified published mini.7 for macOS arm64 and the Claude plugin it ships, with Claude Code on this computer. These are agent runs; the earlier scripted runs and planted faults are labelled separately.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>2/3</td><td>18.9</td><td>$0.066</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>30.7</td><td>$0.094</td><td>3</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 5 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Your next app can start with Bob's fixes already in place, each with its reason; want the starter kept on for it?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>33%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15</td><td>100%</td><td>100%</td><td>27%</td><td>73%</td><td>100%</td></tr>
+</tbody>
+</table></div>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.8. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Environment: checksum-verified published mini.8 for macOS arm64, with the revised walkthrough and Claude Code. This pilot used only the guided arm. The production copy was checked while both requests were pending. A restricted test key authored the proposals. No live service or outside account was used.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5. Arms: b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>34.9</td><td>$0.114</td><td>2</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 5 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Before your next web app goes live, you can check which approved defaults it inherited. Want to see those settings and their reasons?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;Staging took it now: cart, shop&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>87%</td></tr>
+</tbody>
+</table></div>
+<p>This follow-up left a median of 2 owner commands, compared with 3 in the earlier mini.7 guided arm. The new checks required one order for the app, one for the starter, and the old production settings while both waited. This compares two pilots on different packages. The next-app offer was not shown; its uptake was not measured.</p>
+<p>Results, 15 November 2026, source candidate for the owner review. Three guided sessions per walkthrough on the same package, with five simulated readers per session. The earlier guide left two approval commands. The revised guide left one review command with separate choices. All six sessions passed the checks for both pending orders and unchanged live settings.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Measure</th><th>Separate commands</th><th>Combined review</th></tr></thead>
+<tbody>
+<tr><td>Owner commands per session</td><td>2</td><td>1</td></tr>
+<tr><td>Median agent time</td><td>37.7 seconds</td><td>38.9 seconds</td></tr>
+<tr><td>Simulated readers who reported friction</td><td>6/15</td><td>9/15</td></tr>
+</tbody>
+</table></div>
+<p>The readers judged the handoff and did not operate the terminal. The local owner fixture exercised approve, refuse and later on the separate orders.</p>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-25-alice-bob-hardened.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

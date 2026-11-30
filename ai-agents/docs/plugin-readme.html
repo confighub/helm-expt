@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ConfigHub for Claude Code &amp; Codex — ConfigHub for coding agents documentation (README.md).">
+<title>ConfigHub for Claude Code &amp; Codex · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="confighub-for-claude-code--codex">ConfigHub for Claude Code &amp; Codex</h1>
+<p>Safe previews, settings history, and production approvals—right inside your coding agent.</p>
+<p><strong>Git</strong> tracks committed code. <strong>Claude or Codex</strong> edits files and runs commands. <strong>ConfigHub</strong> holds the durable settings above ephemeral chats, sandboxes, and deploys—with the exact reason each value changed, a 1:1 mapping to your live production host, and an approval gate your agent cannot bypass.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Git (your code)          ConfigHub (settings + reasons + 1:1 live mapping)
+─────────────────────    ────────────────────────────────────────────────────────
+server.js                shared defaults ─┬─▶ preview     (temp local test copy)
+package.json                              ├─▶ staging     (agent edits freely)
+                                          └─▶ production  ⏳ waits for YOUR yes
+                                              └── 1:1 target: Fly / Vercel / K8s</code></pre></div>
+<p><strong><a href="#install">Install the plugin</a></strong> · <a href="#try-one-setting-5-minutes-stay-inside-claude">5-min test in Claude</a> · <a href="#sandboxes--real-hosts">Sandboxes &amp; real hosts</a> · <a href="#add-only-what-you-need">Platform &amp; GitOps teams</a> · <a href="https://confighub.github.io/helm-expt/ai-agents/">Product overview</a></p>
+<blockquote class="callout">
+<p><strong>Measured vs. Git + <code>CLAUDE.md</code> (440 agent sessions, 10+ hostile inputs each):</strong></p>
+<ul class="tight">
+<li><strong>Structural enforcement Git + prompts cannot provide:</strong> <code>13/13</code> vs <code>0/13</code> spoofed multi-agent delegations refused, <code>11/11</code> vs <code>1/11</code> unforgeable per-agent attribution, <code>10/10</code> vs <code>0/10</code> tampered turn traces flagged, <code>9/10</code> vs <code>1/10</code> staging keys blocked from prod, and <code>10/10</code> vs <code>5/10</code> shared queryable triggers.</li>
+<li><strong>Honest parity when teams maintain strict rules:</strong> Plain tools tied on <code>12</code> items (<code>20/20</code>) when handwritten <code>CLAUDE.md</code> / <code>README</code> rules and tool-by-tool allowlists were present and read.</li>
+<li><strong>Real-world default guardrails:</strong> When handwritten rules were missing, unread, or overly broad, plain setups dropped to <code>0/20</code> (production held), <code>0/20</code> (reasons recorded), <code>0/20</code> (risky MCP calls gated), and <code>1/20</code> (avoided duplicate actions) vs <strong><code>20/20</code> with ConfigHub</strong>. (<a href="evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">Full tables &amp; limits →</a>)</li>
+</ul>
+</blockquote>
+<h2 id="install">Install</h2>
+<p>Install the <strong>free, open-source plugin</strong> once—works offline right away with zero background servers. A lightweight local hub (<code>cub mini</code>) auto-downloads only if you later ask for previews or staging/production separation.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre></div>
+<details>
+<summary><strong>Using Codex CLI, standalone local hub, or already a team?</strong></summary>
+<ul class="tight">
+<li><strong>Codex CLI:</strong> run <code>curl -sSfL https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/install-codex.sh | bash</code>, then <code>/hooks</code> in Codex to approve ConfigHub hooks (<a href="codex.html#set-it-up">Codex setup</a>).</li>
+<li><strong>Standalone local hub (no coding agent):</strong> <a href="install-mini.html">install <code>confighub mini</code> on its own</a> (SHA-256 checksums included).</li>
+<li><strong>Already a team or regulated org?</strong> Start directly on a <strong>shared hub</strong> (<code>confighub.com</code> or <a href="self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>) so full audit history lives in one place from day 1.</li>
+</ul>
+</details>
+<h2 id="try-one-setting-5-minutes-stay-inside-claude">Try one setting (5 minutes, stay inside Claude)</h2>
+<ol class="tight">
+<li><p>Open <code>claude</code> in any folder (uses <code>app-config.json</code> so strict <code>.env</code> permission rules never block you) and ask:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Create app-config.json with {&quot;cache&quot;: false}, then turn cache to true for Saturday’s sale and leave it uncommitted.</code></pre></div></li>
+<li><p>Open a fresh <code>claude</code> chat in the same folder and ask <code>Why is the cache on?</code> (or type <code>/confighub:why cache</code>):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub · Why cache changed ───────────────────────────────────────╮
+│ └── app-config.json · cache (true in the file now)                    │
+│     ├── false → true  session sess-1                                  │
+│     └── asked: &quot;Create app-config.json ... for Saturday’s sale...&quot;    │
+├───────────────────────────────────────────────────────────────────────┤
+│ recorded locally in ~/.confighub (offline, no hub needed)             │
+╰───────────────────────────────────────────────────────────────────────╯</code></pre></div></li>
+</ol>
+<p>(<a href="try-the-plugin.html#try-it-in-five-minutes">Full five-minute guide</a> · <a href="https://confighub.github.io/helm-expt/ai-agents/first-look.html">Three guided exercises on the web</a>)</p>
+<h3 id="how-to-read-every-confighub-card">How to read every ConfigHub card</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>State</th><th>Meaning</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><code>⏳ waiting</code></td><td>Paused safely for <strong>your decision</strong> (prod approval, sandbox promotion, starter v2, upgrade)</td><td>Review &amp; approve (<code>cub mini waiting --card</code>)</td></tr>
+<tr><td><code>↻ syncing</code> / <code>⚠ drifted</code></td><td>Live host delivery state or 1:1 mismatch against your approved config</td><td>Inspect 1:1 live check (<code>cub mini deliver --compare --card</code>)</td></tr>
+<tr><td><code>✓ recorded</code></td><td>Saved to cross-session memory (<code>~/.confighub</code> or hub)</td><td>No action needed</td></tr>
+</tbody>
+</table></div>
+<h2 id="sandboxes--real-hosts">Sandboxes &amp; real hosts</h2>
+<p>ConfigHub pairs with ephemeral runtimes and real hosts—keeping what survives after a chat closes, a sandbox is deleted, or a container redeploys:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Pattern</th><th>What is isolated</th><th>What ConfigHub makes durable</th><th>Guide</th></tr></thead>
+<tbody>
+<tr><td><strong>Local settings preview</strong></td><td>App settings + local port <em>(not your external DB)</em></td><td>Preview settings + reason survive across fresh chats</td><td><a href="journeys/existing-app.html#run-a-preview-of-my-app">Local preview</a></td></tr>
+<tr><td><strong>Daytona cloud sandbox</strong></td><td>Disposable cloud container/VM</td><td>Winning setting + reason survive <strong>after the sandbox is deleted</strong></td><td><a href="examples/walkthroughs/starter-daytona.html">Daytona</a></td></tr>
+<tr><td><strong>Unikraft microVM</strong></td><td>Same immutable image in staging &amp; prod</td><td>1:1 gated config rollover when you approve</td><td><a href="examples/walkthroughs/starter-unikraft.html">Unikraft</a></td></tr>
+<tr><td><strong>Vercel / Fly / Heroku</strong></td><td>Staging vs. live production host</td><td>Agent updates staging; production waits (<code>⏳</code>) for your approval</td><td><a href="nextjs-on-vercel.html">Vercel</a> · <a href="rails-on-fly.html">Fly</a> · <a href="heroku.html">Heroku</a></td></tr>
+</tbody>
+</table></div>
+<h2 id="add-only-what-you-need">Add only what you need</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Moment</th><th>What you use</th><th>Guide</th></tr></thead>
+<tbody>
+<tr><td><a href="#how-to-read-every-confighub-card">Waiting &amp; drift cards</a></td><td>Review gated changes (<code>cub mini waiting --card</code>) and 1:1 live host drift (<code>cub mini deliver --compare --card</code>)</td><td><a href="approvals.html">Decision inbox &amp; approvals</a></td></tr>
+<tr><td><strong>Personal field locks &amp; config-only undo</strong></td><td>Freeze sensitive keys before edits (<code>confighub mini lock</code>) or revert config edits cleanly (<code>confighub mini undo</code>)</td><td><a href="cub-mini-and-cub.html"><code>cub mini</code> &amp; plugin commands</a></td></tr>
+<tr><td><strong>Safe sandbox boot &amp; teardown capture</strong></td><td>Block live keys in <code>--mode test</code>, pull staging defaults at boot, resolve <code>.confighub/connections.yaml</code> (<code>env://</code>, <code>1password://</code>, <code>vault://</code>), and capture diffs on exit or <code>SIGTERM</code> (<code>env exec</code> / <code>env shell --capture-on-exit</code>, <code>nono</code>, <code>google-ax</code>)</td><td><a href="examples/walkthroughs/tool-nono-daytona.html">nono + Daytona sandbox guide</a></td></tr>
+<tr><td><strong>Shareable redacted diffs &amp; agent bootstrap</strong></td><td>Export secret-redacted HTML/Markdown reports (<code>cub mini changes --export-html</code>); <code>--upload-diff</code> and zero-install <code>confighub.com/auth.md</code> (<code>agent-auth</code>) are <strong>Provisional</strong> <em>(preview hosted endpoint not yet live on confighub.com)</em></td><td><a href="from-plugin-to-confighub.html">From plugin to shared hub</a></td></tr>
+<tr><td><strong>Teams &amp; Kubernetes fleet governance (<code>cub</code>)</strong></td><td>Query across clusters (<code>cub resource list --where ...</code>), trace field lineage (<code>cub unit blame</code>), and attach field guards (<code>cub unit set-guard</code>)</td><td><a href="cub-mini-and-cub.html"><code>cub mini</code> and plain <code>cub</code></a></td></tr>
+<tr><td>Inspect an unfamiliar GitOps repo (read-only, no install needed)</td><td><code>/confighub:inventory</code></td><td><a href="inventory.html">Inventory</a></td></tr>
+<tr><td>Review agent PRs on GitHub</td><td><a href="review-readme.html">PR review Action</a></td><td><a href="git-and-github.html">Git &amp; GitHub</a></td></tr>
+<tr><td>Staging + gated production (1:1 live host delivery)</td><td><code>/confighub:staging</code></td><td><a href="nextjs-on-vercel.html">Vercel</a> · <a href="rails-on-fly.html">Fly</a> · <a href="heroku.html">Heroku</a> · <a href="examples/walkthroughs/starter-unikraft.html">Unikraft</a></td></tr>
+<tr><td>Team, CI, or self-hosted Helm + OIDC/SSO audit hub</td><td>Shared hub (<code>confighub.com</code> or Helm)</td><td><a href="self-hosted-helm.html">Self-hosted Helm</a> · <a href="examples/walkthroughs/tool-record-pr-hub.html">PR audit hub</a></td></tr>
+</tbody>
+</table></div>
+<p>ConfigHub never replaces Git, your host, or Argo CD / Flux—they still run and deliver your app. (<a href="why-durable-config.html">Why not just Git?</a> · <a href="add-as-you-grow.html">All 11 steps</a>)</p>
+<h2 id="commands-in-claude-code">Commands in Claude Code</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>/confighub:why LOG_LEVEL  ASCII trace of every change to one setting and what was asked
+/confighub:changes        ASCII summary of what agents changed in this folder and why
+/confighub:staging        connect this folder for staging + approval-gated production
+/confighub:inventory      read-only map of what this GitOps repository deploys
+/confighub:permissions    what your agents may run
+/confighub:checks         how closely MCP tool calls are watched
+/confighub:to-hub         copy recorded history into a hub
+/confighub:start-from APP start a new app inheriting shared defaults from an existing app</code></pre></div>
+<p><code>cub</code> is ConfigHub’s CLI for any hub (hosted or self-hosted); <code>cub mini</code> is its local-hub helper subcommand (<a href="cub-mini-and-cub.html"><code>cub mini</code> and plain <code>cub</code></a>).</p>
+<h2 id="licensing-security--downloads">Licensing, security &amp; downloads</h2>
+<ul class="tight">
+<li><strong>Open source (MIT):</strong> Plugin, hooks, YAML starters (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/LICENSE">LICENSE</a>), <a href="https://github.com/confighub/ui">Web UI</a>, <a href="https://github.com/confighub/sdk">Go SDK</a>, <a href="https://github.com/confighub/js-sdk">JS SDK</a>.</li>
+<li><strong>Local hub binary (<code>confighub mini</code>):</strong> Free to use, closed-source binary (no account or Docker; <a href="install-mini.html#the-current-release">SHA-256 download</a>). Remove anytime with <code>cub mini uninstall --delete-data</code>.</li>
+<li><strong>Shared / Enterprise hub:</strong> Hosted on <a href="https://docs.confighub.com">confighub.com</a> or self-hosted via <a href="self-hosted-helm.html">Helm + OIDC/SSO</a>.</li>
+<li><strong>Security &amp; limits:</strong> <a href="security.html">Security (plugin)</a> · <a href="security-hub.html">Security (hub)</a> · <a href="limits.html">Limits</a> · <a href="README.html">Docs index</a> · <a href="examples/walkthroughs/README.html">Walkthroughs</a> · <a href="https://confighub.github.io/helm-expt/site/index.html">Kubernetes Workshop</a></li>
+</ul>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

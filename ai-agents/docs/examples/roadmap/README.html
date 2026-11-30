@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Four examples you can run — ConfigHub for coding agents documentation (examples/roadmap/README.md).">
+<title>Four examples you can run · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/roadmap/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/roadmap/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="four-examples-you-can-run">Four examples you can run</h1>
+<p>Four short examples of what a hub on your laptop does for an app's settings, each run with one command:</p>
+<ul class="tight">
+<li><strong><code>r1</code>:</strong> a service on a Linux VM. Staging takes a change at once, live waits for your approval, and you roll it back the same way.</li>
+<li><strong><code>r2</code>:</strong> a second app that reuses the first app's settings and keeps its own values when the first changes.</li>
+<li><strong><code>r3</code>:</strong> copying an app from one hub to another, and back out to plain files.</li>
+<li><strong><code>r4</code>:</strong> a small program that reads one approved version of an app's settings, with a key that can do nothing else.</li>
+</ul>
+<p>None of them needs Kubernetes. Each makes hubs of its own on your machine and removes them when it's done. Each prints <code>PASS</code> for each thing it checks, or stops with an error; <code>--out FILE</code> saves the result as JSON. They run on confighub mini, and <code>r4</code> also works with your organization's ConfigHub.</p>
+<h2 id="what-you-need">What you need</h2>
+<p>Python 3.12 or newer, Git, and a confighub mini package (the next step gets it). For <code>r1</code>, you also need a Mac with OrbStack and a Linux machine in it with Python 3 and user systemd. The examples make their own hub configurations and keys, and leave your own sign-in alone.</p>
+<h2 id="run-it">Run it</h2>
+<ol class="tight">
+<li>Get the packages, as below.</li>
+<li>Run the command for <code>r1</code>, <code>r2</code>, <code>r3</code> or <code>r4</code>.</li>
+</ol>
+<h3 id="get-the-packages">Get the packages</h3>
+<p>From this folder:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>python3 get-packages.py --vm my-vm
+. ./.confighub-example-env</code></pre></div>
+<p>Replace <code>my-vm</code> with the name of your Linux machine in OrbStack. To run only <code>r2</code> to <code>r4</code>, leave out <code>--vm</code>. The downloader checks the published SHA-256 hashes and writes only quoted local package paths. It refuses to replace an existing environment file; choose another <code>--env PATH</code> for another run. You can instead set <code>CONFIGHUB_MINI_PACKAGE</code> and <code>VM_SERVICE_LINUX_PACKAGE</code> to unpacked packages yourself.</p>
+<h2 id="r1-change-approve-recover-and-roll-back-a-running-service">r1: change, approve, recover and roll back a running service</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>python3 run.py r1 --vm my-vm --out &quot;$HOME/r1-result.json&quot;</code></pre></div>
+<p>The example starts isolated staging and live HTTP services on that VM. Staging takes a smaller request limit while live keeps answering the original request. The proposer cannot approve or write live. You review and approve the hardening in your terminal, then separately approve its rollback. The initial baseline is a scripted setup fixture.</p>
+<p>The checks include a deliberate restart failure, an outstanding-restart receipt that survives a file-only pull, successful recovery, and the service's loaded revision and content hash. Rollback needs a new approval. Declining approval leaves live at its previous behavior until the example cleans up. Approval is in your terminal; there is no approval prompt inside the coding agent's chat.</p>
+<p>For an automated check, explicitly select scripted approval:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>python3 run.py r1 --vm my-vm --scripted --out &quot;$HOME/r1-scripted.json&quot;</code></pre></div>
+<p>With <code>--scripted</code>, the script approves, not you. This VM example creates its own service copies; it does not attach to or modify your existing application.</p>
+<h2 id="r2-use-a-setup-again-without-losing-your-own-values">r2: use a setup again without losing your own values</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>python3 run.py r2 --out &quot;$HOME/r2-result.json&quot;</code></pre></div>
+<p>The first app supplies a logging setting and reason. The second keeps its own port, region and local credential. An upstream update changes the inherited setting while those choices survive. Live stays unchanged until a separate change order is approved; the exported setup excludes the credential.</p>
+<p>This checks the stored configuration, and the script approves. It doesn't start a second service, or carry reasons into newly generated Kubernetes manifests.</p>
+<h2 id="r3-copy-between-hubs-and-return-to-plain-files">r3: copy between hubs and return to plain files</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>python3 run.py r3 --out &quot;$HOME/r3-result.json&quot;</code></pre></div>
+<p>Two local hubs exercise the copy/connect path. The app keeps its values, protection and reasons; a parent update leaves the local port choice intact. Returning to plain files produces native settings files and <code>CHANGES.md</code>, with no owner key.</p>
+<p>This uses one owner and two local hubs. It doesn't cover signing up for hosted ConfigHub, two people sharing one hub, full historical revision/cost replay, or a service running after the move. For a team, use a shared hub: hosted ConfigHub or the enterprise edition, where many people share one organization.</p>
+<h2 id="r4-read-a-pinned-revision-from-a-small-extension">r4: read a pinned revision from a small extension</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>python3 run.py r4 --out &quot;$HOME/r4-result.json&quot;</code></pre></div>
+<p>The <a href="../extensions/config-snapshot/README.html">snapshot extension</a> uses a key limited to the app's live variant. It writes a versioned JSON snapshot and checks that retrying the same revision gives the same bytes. The check also tries, and is refused, reading base, writing live and approving.</p>
+<p>The reader needs no owner key. It signs in the ordinary <code>cub</code> way; it isn't a new SDK.</p>
+<h2 id="inspect-and-clean-up">Inspect and clean up</h2>
+<p>By default every example removes its own hubs, keys and workspace on success or failure. <code>r1</code> also removes its own systemd services and timers; it leaves the existing VM running. Result files remain where you requested them.</p>
+<p>For <code>r2</code> to <code>r4</code>, add <code>--keep</code> to retain the workspace. The runner prints its exact inspection and cleanup commands:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>python3 run.py r2 --keep
+python3 run.py cleanup &quot;$HOME/.confighub-roadmap-PRINTED-ID&quot;</code></pre></div>
+<p>Cleanup accepts only a workspace created by this runner and removes only the hubs in its marker. A failed cleanup retains the workspace, returns failure and records an incomplete result. Use a new <code>--out</code> filename for each run.</p>
+<h2 id="what-you-see-when-it-passes">What you see when it passes</h2>
+<p>Lines such as:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>PASS new pattern revision waits for its own approval
+PASS approved pattern reaches live with recipient values kept
+PASS retrying the same revision is idempotent</code></pre></div>
+<h2 id="what-it-checks">What it checks</h2>
+<p>Each section above names its assertions and limits. A failed assertion stops the example, exits nonzero and attempts cleanup.</p>
+<p>The words on this page, such as <em>hub</em>, <em>base</em> and <em>change order</em>, are explained in <a href="../../README.html#words">the glossary</a>.</p>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/roadmap/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

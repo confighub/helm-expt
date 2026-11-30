@@ -47,7 +47,7 @@
       <span class="badge soft">Observed result</span>
       <h3>Both apps picked up daily support hours</h3>
       <p class="small"><strong>The shop stayed coral. The cart stayed indigo.</strong> Production waited for approval; both apps served the approved change on Fly and rolled back cleanly.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md#testing">Two-app result on Fly</a> · <a href="first-look.html#starter">Reuse across apps</a></p>
+      <p class="small"><a href="docs/rails-on-fly.html#testing">Two-app result on Fly</a> · <a href="first-look.html#starter">Reuse across apps</a></p>
     </div>
   </div>
 
@@ -57,19 +57,19 @@
       <span class="badge ok">Daytona</span>
       <h3>Keep an experiment after the sandbox is gone</h3>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>The queue spiked. In a disposable Daytona sandbox, run the same jobs at 120 and 240 per batch. Show me the difference and save the change and its reason for review before you delete the sandbox.</code></div>
-      <p class="small"><strong>Observed:</strong> 360 items ran in batches of 120, 120, 120, then 240, 120. After deleting the sandbox, a fresh hub still held the reason, 240 in staging, and 120 in production. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Daytona guide</a></p>
+      <p class="small"><strong>Observed:</strong> 360 items ran in batches of 120, 120, 120, then 240, 120. After deleting the sandbox, a fresh hub still held the reason, 240 in staging, and 120 in production. <a href="docs/examples/walkthroughs/starter-daytona.html">Daytona guide</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Vercel</span>
       <h3>Try a sale cache while live stays at 60s</h3>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Prices change more often during the sale. Try a 30-second price cache in a Vercel preview. Show me the cache headers from the preview and the live shop. Leave the production change for me to approve.</code></div>
-      <p class="small"><strong>Observed:</strong> Preview served <code>max-age=30</code> while production still served <code>max-age=60</code>; ConfigHub recorded the reason and refused pending production delivery. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-vercel.md">Vercel guide</a></p>
+      <p class="small"><strong>Observed:</strong> Preview served <code>max-age=30</code> while production still served <code>max-age=60</code>; ConfigHub recorded the reason and refused pending production delivery. <a href="docs/examples/walkthroughs/starter-vercel.html">Vercel guide</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Unikraft</span>
       <h3>Rehearse an incident notice on the same image</h3>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Checkout is delayed. Show me our incident notice on Unikraft staging using the same image as production. Read both notices back to me. I'll decide whether to publish it.</code></div>
-      <p class="small"><strong>Observed:</strong> Staging served "Checkout is delayed. Your cart is saved." Production served "Orders ship as usual." Same image digest; production waited for approval. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-unikraft.md">Unikraft guide</a></p>
+      <p class="small"><strong>Observed:</strong> Staging served "Checkout is delayed. Your cart is saved." Production served "Orders ship as usual." Same image digest; production waited for approval. <a href="docs/examples/walkthroughs/starter-unikraft.html">Unikraft guide</a></p>
     </div>
   </div>
 </section>
@@ -125,7 +125,7 @@
     </div>
     <p class="small" data-r-summary>Keeps the request with supported settings edits. Try the prompt in a local Node app with a heading it reads from .env.</p>
     <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code data-r-prompt>Try "Evening collection" as the heading. Keep the usual app as it is. I'd like to open the preview again tomorrow.</code></div>
-    <p class="small"><a data-r-link href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/existing-app.md#run-a-preview-of-my-app">Local preview guide</a> · <a href="plugins.html">See all integrations</a></p>
+    <p class="small"><a data-r-link href="docs/journeys/existing-app.html#run-a-preview-of-my-app">Local preview guide</a> · <a href="plugins.html">See all integrations</a></p>
   </div>
 </section>
 
@@ -146,73 +146,73 @@
       <span class="badge ok">Local &amp; VM</span>
       <h3>Web (<code>.env</code> / JSON)</h3>
       <p class="small">Any Node, Python, or Go service reading <code>.env</code> or config files, with preview, staging, and production copies.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-web.md">Walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-web.html">Walkthrough</a></p>
     </div>
     <div class="card" id="starter-vercel" data-tags="web">
       <span class="badge ok">Live delivery</span>
       <h3>Next.js on Vercel</h3>
       <p class="small">Connect a linked Vercel project so staging updates quickly and approving pushes production.</p>
-      <p class="small"><a href="guides.html#vercel">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-vercel.md">Full walkthrough</a></p>
+      <p class="small"><a href="guides.html#vercel">Quick guide</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">Full walkthrough</a></p>
     </div>
     <div class="card" id="starter-fly" data-tags="web">
       <span class="badge ok">Live delivery</span>
       <h3>Rails on Fly</h3>
       <p class="small">Share one hardened setup across two Rails apps and deliver approved settings to Fly Machines.</p>
-      <p class="small"><a href="guides.html#fly">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">Full walkthrough</a></p>
+      <p class="small"><a href="guides.html#fly">Quick guide</a> · <a href="docs/rails-on-fly.html">Full walkthrough</a></p>
     </div>
     <div class="card" id="starter-ssm" data-tags="cloud">
       <span class="badge ok">Live or local</span>
       <h3>AWS Parameter Store</h3>
       <p class="small">Deliver approved production values to AWS SSM Parameter Store (includes a no-account stand-in).</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-parameter-store.md">Walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-parameter-store.html">Walkthrough</a></p>
     </div>
     <div class="card" id="starter-temporal" data-tags="cloud">
       <span class="badge ok">Worker rollout</span>
       <h3>Temporal worker</h3>
       <p class="small">Gate activity retry limits and timeouts before rolling out to production workers, then verify after restart.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md">Walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-temporal-worker.html">Walkthrough</a></p>
     </div>
     <div class="card" id="starter-daytona" data-tags="sandbox">
       <span class="badge ok">Cloud sandbox</span>
       <h3>Daytona</h3>
       <p class="small">Run agent experiments in a disposable Daytona sandbox and bring reviewed settings back.</p>
-      <p class="small"><a href="guides.html#daytona">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Full walkthrough</a></p>
+      <p class="small"><a href="guides.html#daytona">Quick guide</a> · <a href="docs/examples/walkthroughs/starter-daytona.html">Full walkthrough</a></p>
     </div>
     <div class="card" id="starter-unikraft" data-tags="sandbox">
       <span class="badge ok">MicroVM</span>
       <h3>Unikraft</h3>
       <p class="small">Change and roll back service settings locally or on Unikraft Cloud behind owner approval.</p>
-      <p class="small"><a href="guides.html#unikraft">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-unikraft.md">Full walkthrough</a></p>
+      <p class="small"><a href="guides.html#unikraft">Quick guide</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">Full walkthrough</a></p>
     </div>
     <div class="card" id="starter-vm" data-tags="sandbox">
       <span class="badge ok">File pull</span>
       <h3>Service on a VM</h3>
       <p class="small">Write a VM service's config folder strictly from approved hub revisions; the agent never touches the host.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/vm.md">VM guide</a></p>
+      <p class="small"><a href="docs/vm.html">VM guide</a></p>
     </div>
     <div class="card" id="starter-argocd" data-tags="gitops">
       <span class="badge ok">Kustomize GitOps</span>
       <h3>Argo CD</h3>
       <p class="small">Kustomize overlays reconciled by Argo CD from approved hub revisions.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-argocd.md">Walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-kustomize-argocd.html">Walkthrough</a></p>
     </div>
     <div class="card" id="starter-flux" data-tags="gitops">
       <span class="badge ok">Kustomize GitOps</span>
       <h3>Flux</h3>
       <p class="small">Kustomize repository reconciled by Flux with production approval gating.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-flux.md">Walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-kustomize-flux.html">Walkthrough</a></p>
     </div>
     <div class="card" id="starter-helm" data-tags="gitops">
       <span class="badge soft">Helm values</span>
       <h3>Your own Helm chart</h3>
       <p class="small">Keep your values and their reasons cleanly across upstream chart upgrades.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/your-own-chart.md">Helm values guide</a> · <a href="../site/charts/index.html">124 Catalog charts</a></p>
+      <p class="small"><a href="docs/your-own-chart.html">Helm values guide</a> · <a href="../site/charts/index.html">124 Catalog charts</a></p>
     </div>
     <div class="card" id="starter-bundled" data-tags="sandbox">
       <span class="badge ok">Local hub</span>
       <h3>Embedded app hub</h3>
       <p class="small">Ship an application or platform with ConfigHub’s local hub embedded inside.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/bundled.md">Bundled hub notes</a></p>
+      <p class="small"><a href="docs/journeys/bundled.html">Bundled hub notes</a></p>
     </div>
     <div class="card" id="starter-stripe" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
@@ -226,7 +226,7 @@
       <h3>Supabase / Postgres</h3>
       <p class="small">Keeps <code>SUPABASE_POOL_MAX</code>, <code>SUPABASE_SSL_MODE=require</code>, and statement timeouts explicit across preview, staging, and production.</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Wire Supabase pool limits and SSL mode for staging and production with ConfigHub, keeping secrets out of the hub.</code></div>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/supabase.yaml">supabase.yaml</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Full walkthrough</a></p>
+      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/supabase.yaml">supabase.yaml</a> · <a href="docs/examples/walkthroughs/starter-addons-stripe-supabase-resend.html">Full walkthrough</a></p>
     </div>
     <div class="card" id="starter-openai" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
@@ -240,20 +240,20 @@
       <h3>OS agent sandbox (<code>nono</code>)</h3>
       <p class="small">Pairs restricted OS/network isolation with test-mode live-key blocking and automatic teardown handoff capture (<code>NONO_CAPTURE_HANDOFF=true</code>).</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set up nono sandbox defaults in staging so live keys are refused at boot and tuned settings are captured before teardown.</code></div>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe <code>nono</code> + Daytona walkthrough</a> · <a href="guides.html#daytona">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/starters/nono.yaml">nono.yaml</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/tool-nono-daytona.html">Safe <code>nono</code> + Daytona walkthrough</a> · <a href="guides.html#daytona">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/starters/nono.yaml">nono.yaml</a></p>
     </div>
     <div class="card" id="starter-google-ax" data-tags="sandbox addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Google AX cloud sandbox</h3>
       <p class="small">Bounds autonomous cloud agent runs (<code>GOOGLE_AX_SANDBOX_MODE=test</code>, <code>GOOGLE_AX_MAX_STEPS=50</code>, <code>GOOGLE_AX_TIMEOUT_SECONDS=300</code>) and pairs with boot-pull and <code>SIGTERM</code> teardown capture.</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Run my cloud agent with eval "$(confighub env shell --app shop --env sandbox --mode test --capture-on-exit)" and save tuned settings before exit.</code></div>
-      <p class="small"><a href="guides.html#daytona">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/starters/google-ax.yaml">google-ax.yaml</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/ci-and-sandboxes.md#partner-runtime-templates">Runtime templates</a></p>
+      <p class="small"><a href="guides.html#daytona">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/starters/google-ax.yaml">google-ax.yaml</a> · <a href="docs/ci-and-sandboxes.html#partner-runtime-templates">Runtime templates</a></p>
     </div>
     <div class="card" id="starter-resend" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Resend / transactional mail</h3>
       <p class="small">Keeps <code>MAIL_DELIVERY_MODE=sandbox</code> and rate caps in staging and preview so test runs never email real customers.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/resend-mail.yaml">resend-mail.yaml</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-addons-stripe-supabase-resend.md">Full walkthrough</a></p>
+      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/resend-mail.yaml">resend-mail.yaml</a> · <a href="docs/examples/walkthroughs/starter-addons-stripe-supabase-resend.html">Full walkthrough</a></p>
     </div>
   </div>
 </section>
@@ -278,12 +278,12 @@ defaults:
     reason: Bound an API call so a slow dependency frees the worker after ten seconds.
 wires:
   approval: live</code></pre></div>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/write-a-starter.md">Write and check a starter</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/starters.md">How starters work</a></p>
+      <p class="small"><a href="docs/write-a-starter.html">Write and check a starter</a> · <a href="docs/starters.html">How starters work</a></p>
     </div>
     <div class="card">
       <h3>Write a custom delivery plugin</h3>
       <p class="small">Connect any hosting platform, secrets store, or internal service by reading a pinned ConfigHub snapshot and applying only owner-approved revisions.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/extensions/delivery/README.md">Delivery plugin example</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/extensions/config-snapshot/README.md">Config snapshot example</a></p>
+      <p class="small"><a href="docs/examples/extensions/delivery/README.html">Delivery plugin example</a> · <a href="docs/examples/extensions/config-snapshot/README.html">Config snapshot example</a></p>
     </div>
   </div>
 </section>
@@ -324,7 +324,7 @@ wires:
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="plugins.html">Integrations</a> · <a href="stories.html">Field stories</a> · <a href="../site/">Kubernetes Workshop</a></p>
+  <p><a href="./">Overview</a> · <a href="plugins.html">Integrations</a> · <a href="stories.html">Field stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

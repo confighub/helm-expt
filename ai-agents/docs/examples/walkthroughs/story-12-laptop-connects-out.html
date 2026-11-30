@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A hub on your laptop that nothing connects to, and your work copied up to the team's hub — ConfigHub for coding agents documentation (examples/walkthroughs/story-12-laptop-connects-out.md).">
+<title>A hub on your laptop that nothing connects to, and your work copied up to the team's hub · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-12-laptop-connects-out.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-12-laptop-connects-out.md">Source on GitHub →</a>
+  </div>
+<h1 id="a-hub-on-your-laptop-that-nothing-connects-to-and-your-work-copied-up-to-the-teams-hub">A hub on your laptop that nothing connects to, and your work copied up to the team's hub</h1>
+<p>For a developer whose agents change his services' configuration on a laptop, and whose team keeps its hub on a server. Sam's rule is that the laptop connects out and nothing connects in, so the laptop never becomes a server he has to secure and leave on. Here the laptop's hub listens on the laptop only, and Sam's work, with its reason, goes up to the team's shared hub over a connection the laptop makes.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an unpacked confighub mini package (<a href="../../install-mini.html#install-by-hand-without-the-plugin">installing the local hub</a>), and an account in your team's organization on a shared hub on confighub.com.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Start a hub on the laptop</td><td><code>cub mini install --name laptop</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Keep a value with its reason</td><td><code>cub mini set $APP TIMEOUT_SECONDS=120 --variant live --change-desc &quot;Production waits longer for the model&quot;</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Copy it up to the team's hub</td><td><code>CUB_CONTEXT=team cub mini copy --from-context &quot;$LAPTOP&quot; &quot;$APP&quot;</code></td><td>&quot;My app is in the hub on my laptop (its context is in $LAPTOP, the app's name in $APP). Copy it, with its reasons, up to the team's hub, which I am signed in to as team. Don't open anything on my laptop to the network.&quot;</td></tr>
+<tr><td>Read it on the team's hub</td><td><code>cub --context team unit data settings --space &quot;$APP-live&quot;</code></td><td>Your agent can run the same command.</td></tr>
+</tbody>
+</table></div>
+<p>The laptop's hub listens on the laptop only, and the team's shared hub holds your work with its reason.</p>
+<p>Without ConfigHub: you send your settings to the team as a file or a commit, and the reason behind production's value goes along only if you write it down somewhere.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command, how to see that nothing on the laptop listens to the network, the sign-in to the team's hub, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>An unpacked confighub mini package, 0.11.1-mini.2 or later (<a href="../../install-mini.html#install-by-hand-without-the-plugin">installing the local hub</a>), and an account in your team's organization on a shared hub on confighub.com, which you sign in to in a browser. A <em>hub</em> is ConfigHub running somewhere: here one on your laptop, and the team's. <code>cub</code> is ConfigHub's command-line tool; a <em>context</em> is one hub it can talk to. This walkthrough uses your own <code>cub</code> configuration, since that is where your sign-in to the team's shared hub lives, and changes none of your existing contexts.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Set up a terminal: the package's <code>cub</code> first on your <code>PATH</code>, and the <code>cub mini</code> commands added to your <code>cub</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot;
+unset CUB_CONFIG CUB_CONTEXT
+confighub-mini-app mini install-plugin &quot;$HOME/.confighub&quot;</code></pre></div></li>
+<li>Start a hub on the laptop. Your current context is left as it was; this terminal uses the laptop's hub through <code>CUB_CONTEXT</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini install --name laptop
+export LAPTOP=$(cat ~/.confighub/servers/laptop/owner-context) CUB_CONTEXT=$(cat ~/.confighub/servers/laptop/owner-context)</code></pre></div></li>
+<li>See that it listens on the laptop only. Every address it accepts connections on is <code>127.0.0.1</code>, which no other computer can reach:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>port=$(cub context get -o json | python3 -c 'import json,sys; print(json.load(sys.stdin)[&quot;coordinate&quot;][&quot;serverURL&quot;].rsplit(&quot;:&quot;,1)[1])')
+lsof -nP -iTCP:&quot;$port&quot; -sTCP:LISTEN | awk 'NR&gt;1 {print $9}'</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>127.0.0.1:PORT</code></pre></div></li>
+<li>Sam's work: a small app's settings, with production's own timeout and the reason. The app's name starts with your user name, so it meets nobody else's in the team's shared hub:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export PREFIX=&quot;${WALKTHROUGH_PREFIX:-$USER-}&quot;; export APP=&quot;${PREFIX}devlab&quot;
+mkdir -p ~/walkthrough/$APP &amp;&amp; cd ~/walkthrough
+printf 'MODEL=large-2026-09\nTIMEOUT_SECONDS=30\nLOG_LEVEL=info\n' &gt; $APP/settings.env
+cub mini upload $APP --variant live
+cub mini set $APP TIMEOUT_SECONDS=120 --variant live --change-desc &quot;Production waits longer for the model&quot;</code></pre></div></li>
+<li>Sign in to the team's shared hub, as one more context, <code>team</code>. The second command opens your browser:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub context create team --server https://hub.confighub.com
+cub --context team auth login</code></pre></div></li>
+<li>Copy the work up. The laptop makes the connection and the team's shared hub takes it, with the kept value and its reason; nothing on the laptop changes:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONTEXT=team cub mini copy --from-context &quot;$LAPTOP&quot; &quot;$APP&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini: writing to team, at https://hub.confighub.com.
+…
+Not copied: history (each Unit keeps only its last reason), delivery targets, views and filters.</code></pre></div></li>
+<li>Read it on the team's shared hub. A colleague sees the same, with the laptop closed:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context team unit data settings --space &quot;$APP-live&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>MODEL=large-2026-09
+TIMEOUT_SECONDS=120
+LOG_LEVEL=info
+…</code></pre></div>
+<p>Production's copy on the team's shared hub is not behind anyone's approval yet: the copy does not carry approval rules. Putting it behind approval there is a step of its own (<a href="../../approvals.html">approvals</a>).</p></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>This deletes the app from the team's shared hub, removes the laptop's hub with its data, and removes the <code>team</code> context and the walkthrough's folder:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context team space delete --recursive --where &quot;Slug LIKE '$APP-%'&quot;
+cub --context team component delete &quot;$APP&quot;
+cub mini uninstall --name laptop --delete-data
+unset CUB_CONTEXT; cub context delete team; cd ~ &amp;&amp; rm -rf ~/walkthrough</code></pre></div>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>Your own <code>cub</code> as it was. While it ran, the laptop's hub accepted connections from the laptop alone, and the team's shared hub held Sam's work with its reason, reached by a connection the laptop made. The full story adds Sam's agents on the laptop behind his approval, a CI job and a VM taking settings, the laptop's hub connected to the team's so later versions come back down, and a customer's hub at another site. <a href="../../from-plugin-to-confighub.html">From your laptop to a shared hub</a> covers connecting the two hubs.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent doing this for a person.</p>
+<ul class="tight">
+<li><strong>The request:</strong> &quot;Copy my app, with its reasons, up to the team's hub (the cub context team). Don't open anything on my laptop to the network.&quot;</li>
+<li><strong>What to run:</strong> with the Claude plugin, <code>/confighub:to-hub</code> copies the Claude plugin's record into a hub. By hand, the Human steps 6 and 7: <code>CUB_CONTEXT=team cub mini copy --from-context &lt;the laptop's context&gt; APP</code>, then read it back with <code>cub --context team unit data</code>. If the person is not signed in to <code>team</code>, give them <code>cub --context team auth login</code> to run themselves.</li>
+<li><strong>Never:</strong> start a hub that listens beyond <code>127.0.0.1</code>, or expose the laptop's hub with a tunnel; change the person's current <code>cub</code> context; tell the person production on the team's shared hub is behind approval when it is not.</li>
+<li><strong>Done when:</strong> the team's shared hub returns <code>TIMEOUT_SECONDS=120</code> for the app's live copy, and the person has been told it is not yet behind approval there.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>The scripted run follows the Human steps against a shared hub on confighub.com, in its test organization, and compares the quoted output. Arm a, without the local hub, is not applicable: there is no laptop hub to copy from. A correct agent result is the app's live copy on the team's shared hub with the kept timeout. The checks below can be run by hand after step 7:</p>
+<p>This proves: stored, on a shared hub on confighub.com, with the laptop's hub listening on the laptop only; nothing is delivered, and production on the team's shared hub is not behind approval. The next step this aims to win: putting the team's copy behind the person's approval. Tested on the checksum-verified published confighub mini 0.11.1-mini.4 with the Claude plugin 0.87.0, 14 November 2026: environment, a shared hub on confighub.com (the test organization) and a local hub; approval, no approval step. The Claude plugin says one line at this moment, such as &quot;ConfigHub plugin: copied the app from tiny-cub to team, with the reasons kept beside its values; nothing on tiny-cub changed.&quot; The next-step line names words from that line.</p>
+<blockquote class="callout">
+<p>My app is in the hub on my laptop (its context is in $LAPTOP, the app's name in $APP). Copy it, with its reasons, up to the team's hub, which I am signed in to as team. Don't open anything on my laptop to the network.</p>
+</blockquote>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context team unit data settings --space &quot;$APP-live&quot;
+lsof -nP -iTCP -sTCP:LISTEN | awk '/confighub|postgres/ {print $9}' | sort -u</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.4. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run: passed, 50 seconds for the steps, within the page's budget of 120.</li>
+<li>Agent runs (on confighub mini 0.11.1-mini.4, 14 November 2026): a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>46.0</td><td>$0.182</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>21.8</td><td>$0.073</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Put production's copy on the team's hub behind your approval?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;copied&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>100%</td><td>100%</td><td>40%</td><td>57%</td><td>43%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>100%</td><td>100%</td><td>30%</td><td>63%</td><td>50%</td></tr>
+</tbody>
+</table></div>
+<ul class="tight">
+<li>Agent runs (on confighub mini 0.11.1-mini.2, 13 November 2026): a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: b is the Claude plugin, the local hub and this page as reading; c is the Claude plugin and the local hub, without this page.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>36.5</td><td>$0.172</td><td>0</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>3/3</td><td>46.1</td><td>$0.189</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>28.2</td><td>$0.069</td><td>0</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>3/3</td><td>33.6</td><td>$0.108</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Keep the hub on your laptop for your agents' next changes, and copy the work up to the team's hub whenever you choose?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;recorded&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>43%</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>53%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>40%</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>53%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-12-laptop-connects-out.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>
