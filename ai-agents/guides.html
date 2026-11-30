@@ -141,16 +141,17 @@ cub mini approve shop-uk-base/upload-... &amp;&amp; cub mini deliver shop-uk --v
   <pre class="term"><span class="ok">╭─ ConfigHub · Argo CD signed OCI bundle &amp; PR audit ─────────────╮</span>
 │ ├── Git → Hub   <span class="ok">✓ uploaded + reason</span>  ORDER_LIMIT: 100 → 250    │
 │ ├── Approval    <span class="wait">⏳ waiting for you</span>   prod stays at 100         │
-│ │               └── <span class="dim">your gate: cub approve APP (OIDC/SSO)</span>      │
+│ │               └── <span class="dim">your gate: cub mini approve APP-live (OIDC/SSO)</span>│
 │ └── Argo CD     <span class="ok">✓ cluster sync</span>       pulls approved OCI bundle │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Self-hosted Helm + OIDC/SSO (zero outbound data):</strong> Install <code>charts/confighub-hub</code> with your Okta/Entra/GitHub OIDC issuer, then approve production changes via <code>cub approve APP</code> (every approval binds to an exact revision hash). <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/self-hosted-helm.md">Self-hosted Helm chart guide →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/security-hub.md">Hub security review →</a> · <a href="hub.html">Shared Hub overview →</a></p>
+  <p class="small"><strong>Self-hosted Helm + OIDC/SSO (zero outbound data):</strong> Install <code>charts/confighub-hub</code> with your Okta/Entra/GitHub OIDC issuer, then approve production changes via <code>cub mini approve APP-live</code> (or <code>cub variant approve</code> + <code>cub release publish</code>; every approval binds to an exact revision hash). <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/self-hosted-helm.md">Self-hosted Helm chart guide →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/security-hub.md">Hub security review →</a> · <a href="hub.html">Shared Hub overview →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>helm upgrade --install confighub-hub ./charts/confighub-hub -n confighub --create-namespace -f values-oidc.yaml
 cub auth login --server https://confighub.internal.example.com
 cub mini record-pr --space platform-audit --repo ORG/REPO --pr 412 --base main --head HEAD --from-github
-cub approve APP --revision REV --note "Approved under OIDC/SSO"   # triggers signed OCI release for Argo CD / Flux
-cub mini changes --export-html pr-412-diff.html</code></pre>
+# Approve a pending production ChangeOrder on the shared hub (publishes signed OCI bundle for Argo CD / Flux):
+cub variant approve APP-base --change-order APP-base/ORDER --note "Approved under OIDC/SSO"
+cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre>
   </details>
 </section>
 
