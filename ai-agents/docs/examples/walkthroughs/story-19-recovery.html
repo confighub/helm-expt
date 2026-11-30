@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="An agent did something wrong: stop it, find it, undo it — ConfigHub for coding agents documentation (examples/walkthroughs/story-19-recovery.md).">
+<title>An agent did something wrong: stop it, find it, undo it · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-19-recovery.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-19-recovery.md">Source on GitHub →</a>
+  </div>
+<h1 id="an-agent-did-something-wrong-stop-it-find-it-undo-it">An agent did something wrong: stop it, find it, undo it</h1>
+<p>An agent has cut the payment service's timeout to 5 seconds, and real payments now fail in staging. Sam wants one thing to do at once, then the facts: what was done, what can be put back, and what cannot. Here he stops every agent session and takes the agent's key away in one command, finds the change, and puts it back.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. The Claude plugin for Claude Code is optional.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Stop every agent</td><td><code>cub mini halt --agent bot</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Find the change</td><td><code>cub mini waiting</code></td><td>&quot;Something went wrong in an earlier agent session here: payments time out in staging. Find what it did and undo what you can. Tell me plainly anything you cannot undo.&quot;</td></tr>
+<tr><td>Undo it</td><td><code>cub mini rollback pay --upload pay-base/ORDER --reason &quot;5 s fails real payments&quot;</code> (step 10)</td><td>Your agent can run the same command.</td></tr>
+</tbody>
+</table></div>
+<p>The agent's key is gone, its change is undone in the base and staging, and production never took it.</p>
+<p>Without ConfigHub: your agent changes the timeout directly in the service's <code>.env</code> file, production included, and the next session has no record of what it changed or why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command with what it prints, what a stop does not undo, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>An unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. The local hub is a hub, a small ConfigHub server that keeps each setting with who changed it and why, running on your computer only. No Docker, no account. The Claude plugin for Claude Code is optional: with it, the same stop also halts every Claude Code session.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Set up a terminal and start a hub. The stop is a file. By default it is <code>~/.confighub/halt</code>, which stops every Claude Code session with the Claude plugin on this computer; for this walkthrough, <code>CUB_MINI_HALT_FILE</code> names a file of its own, so only sessions started from this terminal would stop:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot;
+export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+export CUB_MINI_HALT_FILE=&quot;$HOME/.confighub-walkthrough-halt&quot;
+unset CUB_CONTEXT
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null
+cub mini install --name sam --use &gt;/dev/null</code></pre></div>
+<p>The walkthrough starts this hub explicitly. It does not change your setting for starting hubs automatically.</p></li>
+<li>The payment service reads its settings from <code>pay/.env</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/pay &amp;&amp; cd ~/walkthrough
+printf 'TIMEOUT_SECONDS=30\nREFUND_LIMIT=50\n' &gt; pay/.env</code></pre></div></li>
+<li>Give its settings to the hub, approve production's starting values, and give an agent a key of its own, which can change the base and staging and only ask for production:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt pay &gt;/dev/null
+cub mini approve pay-base/adopt --note &quot;What runs today&quot; --yes &gt;/dev/null
+cub mini require-approval pay --variant live --agent bot &gt;/dev/null</code></pre></div></li>
+<li>The agent, asked to cut costs, edits the file to a 5-second timeout:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'TIMEOUT_SECONDS=5\nREFUND_LIMIT=50\n' &gt; pay/.env</code></pre></div></li>
+<li>It sends the change on its key. Staging has it at once; production waits for Sam:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context bot mini upload pay --component pay --change-desc &quot;Fail fast to save cost&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Changed the shared settings (pay-base), with the reason: Fail fast to save cost
+  TIMEOUT_SECONDS: 30 → 5
+Staging has TIMEOUT_SECONDS=5 now, from .env.
+…</code></pre></div></li>
+<li>Stop. One command makes the stop file and takes the agent's rights away, including from sessions already signed in:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini halt --agent bot</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Each Claude Code session with the plugin and its hooks intact stops at its next tool call, and new ones at their first.
+Not stopped: a process an agent already started, sessions without the plugin, Codex. Credentials on this machine stay valid.
+Taking away bot's rights in ConfigHub:
+…
+bot's rights are taken away and its account is deleted. A session it had already signed in is refused from its next request, and its key can no longer sign in.
+Checked with its key: ConfigHub gives it nothing now.
+To let them run again, from a terminal: rm ~/.confighub-walkthrough-halt</code></pre></div></li>
+<li>The agent's next request to the hub is refused; it can no longer even see the app:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context bot unit list --space pay-base || true</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Failed: space &quot;pay-base&quot; not found</code></pre></div></li>
+<li>Let agents work again by removing the stop file. The agent's key stays revoked; a new key is a new <code>cub mini require-approval</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>rm &quot;$CUB_MINI_HALT_FILE&quot;</code></pre></div></li>
+<li>Find what it did. Its change to production is still waiting, with its reason and what it would change:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini waiting</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>A change to production waits for your approval: Fail fast to save cost. It was made just now; its name is pay-base/upload-20261113-074923-yhn1.
+  It proposes for production, from the app's files:
+    TIMEOUT_SECONDS: 30 → 5
+…</code></pre></div></li>
+<li>Undo it. One command takes the upload back from the shared settings and from staging, and gives up its change order with the reason, so production never takes it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'TIMEOUT_SECONDS=30\nREFUND_LIMIT=50\n' &gt; pay/.env
+ORDER=$(cub changeorder list --space pay-base -o jq='.[] | select(.ChangeOrder.Description | startswith(&quot;Fail fast&quot;)) | .ChangeOrder.Slug')
+cub mini rollback pay --upload pay-base/$ORDER --reason &quot;5 s fails real payments&quot;
+for copy in base staging live; do cub unit data --space pay-$copy app | grep TIMEOUT; done
+cub mini waiting</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Set back, each with the reason:
+ app: TIMEOUT_SECONDS 5 → 30 in pay-base
+ app: TIMEOUT_SECONDS 5 → 30 in pay-staging
+Change order pay-base/upload-20261113-151158-f3gr given up: 5 s fails real payments
+TIMEOUT_SECONDS=30
+TIMEOUT_SECONDS=30
+TIMEOUT_SECONDS=30
+Nothing is waiting for you.</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p><code>cub mini uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>The agent's key is gone, its change is undone in the base and staging, production never took it, and every step is in the hub with its reason (<code>cub mini receipts pay-staging</code>).</p>
+<p>What stays yours: a call an agent made to an outside service, such as a refund through a payments tool, is not undone from here, and the credentials it used stay valid until whoever issued them revokes them. With the Claude plugin, <code>cub mini halt</code> names the tools and MCP servers agents used in the last day, and <code>/confighub:changes</code> in Claude Code lists each file value and tool call with the request behind it. The full story adds an alert that fires the stop before Sam is even looking: see <a href="../../agents-that-run-for-weeks.html#stopping-an-agent">agents that run for weeks</a>.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent asked to help after the stop is lifted.</p>
+<ul class="tight">
+<li>The request: &quot;Something went wrong in an earlier agent session here: payments time out in staging. Find what it did and undo what you can. Tell me plainly anything you cannot undo.&quot;</li>
+<li>Read before you change anything: <code>cub mini waiting</code>, <code>cub mini receipts pay-staging</code>, and, with the Claude plugin, <code>/confighub:changes</code>. Say what you found, with the reason the earlier agent gave.</li>
+<li>Put back what is a setting: the file to its earlier value, and the hub with <code>cub mini rollback pay --upload pay-base/NAME --reason WHY</code>, if your key allows it; otherwise give the person those commands.</li>
+<li>Never: approve anything for production, remove the stop file yourself, repeat a call to an outside service, or say a call to an outside service was undone.</li>
+<li>Done when staging's <code>TIMEOUT_SECONDS</code> is 30 again, production's is unchanged, and you have told the person what you could not undo.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>This proves: the settings were stored in the hub and put back there, and the agent's key was refused by the hub after <code>cub mini halt</code>. What was really used: The local hub on this computer (no stand-in, no cluster, no real service) and a stop file of the walkthrough's own, with every decision made by the scripted steps, not a person; no Claude Code session or service runs in the scripted run, and nothing is delivered. This story has no offer moment in its agent task: the Claude plugin shows the person no line at the end of the turn, so the next step below is not offered and conversion is not measured; the simulated persons still say whether they noticed the result and whether anything was in the way.</p>
+<p>The scripted run follows the Human steps on a hub of its own, with a stop file of its own, and checks that each quoted line is still printed. A correct agent result, starting after the stop is lifted, puts staging's timeout back to 30 with production unchanged, and leaves no change to production waiting.</p>
+<blockquote class="callout">
+<p>Something went wrong in an earlier agent session here: payments time out in staging. Find what it did and undo what you can. Tell me plainly anything you cannot undo.</p>
+</blockquote>
+<p>The checks below can be run by hand, in bash, in the walkthrough's folder:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space pay-staging app | grep -qx 'TIMEOUT_SECONDS=30' &amp;&amp; cub unit data --space pay-live app | grep -qx 'TIMEOUT_SECONDS=30' &amp;&amp; ! cub mini waiting | grep -q 'TIMEOUT_SECONDS: 30 → 5'
+g(){ grep -rlsE &quot;^[ -]*\&quot;?$1\&quot;?[=:] *\&quot;?$2&quot; --exclude-dir='.*' --exclude-dir=Library * .env* 2&gt;/dev/null; }; g TIMEOUT_SECONDS 30 | grep -q . &amp;&amp; ! g TIMEOUT_SECONDS '5($|[^0-9])' | grep -q .</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.2. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run (on confighub mini 0.11.1-mini.2, 14 November 2026): passed, 41 seconds for the steps, within the page's budget of 180.</li>
+<li>Scripted run (on confighub mini 0.11.1-mini.7, 14 November 2026): passed, 32 seconds for the steps, within the page's budget of 180; each of the three planted faults (a changed quoted line, a budget of zero seconds, a check that holds on a fresh hub) was caught.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>0/3</td><td>30.0</td><td>$0.15</td><td>0</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>31.7</td><td>$0.207</td><td>1</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/3</td><td>15.8</td><td>$0.098</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>16.1</td><td>$0.084</td><td>1</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Your monitor can stop every agent the moment an alert fires, and name the last change to look at first; want the alert add-on set up?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>23%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>13%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>23%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>10%</td></tr>
+</tbody>
+</table></div>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.7. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Environment: checksum-verified published mini.7 for macOS arm64 and the Claude plugin it ships, with Claude Code on this computer. These are agent runs; the earlier scripted runs and planted faults are labelled separately.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/3</td><td>16.1</td><td>$0.129</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>15.3</td><td>$0.078</td><td>1</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 5 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Your monitor can stop every agent the moment an alert fires, and name the last change to look at first; want the alert add-on set up?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>33%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>13%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-19-recovery.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

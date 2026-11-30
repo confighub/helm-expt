@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Why not just Git, your hosting service, or a rules file? — ConfigHub for coding agents documentation (docs/why-durable-config.md).">
+<title>Why not just Git, your hosting service, or a rules file? · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/why-durable-config.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/why-durable-config.md">Source on GitHub →</a>
+  </div>
+<h1 id="why-not-just-git-your-hosting-service-or-a-rules-file">Why not just Git, your hosting service, or a rules file?</h1>
+<p>Developers already have Git, <code>.env</code> files, host dashboards, and <code>CLAUDE.md</code>. ConfigHub does not replace any of them—it fills the specific gap created when <strong>ephemeral coding agents, sandboxes, and containers</strong> change live configuration.</p>
+<h2 id="ephemeral-work-vs-durable-config">Ephemeral work vs. durable config</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>EPHEMERAL (come and go)                    DURABLE (ConfigHub)
+───────────────────────────────────────    ──────────────────────────────────────────
+Claude / Codex chat   (forgets tomorrow) ┐
+Local preview         (temp local port)  ├──▶ ConfigHub (local, cloud, or self-host)
+Daytona sandbox       (deleted!)         │    ├── settings + exact reason (&quot;why&quot;)
+Unikraft / Fly / Vercel (redeployed)     ┘    ├── shared defaults → staging / prod
+                                              └── 1:1 production gate (human approves)</code></pre></div>
+<ul class="tight">
+<li><strong>Git</strong> records committed diffs. It shows nothing for gitignored <code>.env</code> files, untracked tweaks, or settings tuned inside a disposable cloud sandbox before teardown. ConfigHub stores the reason alongside each setting value across sessions (<a href="limits.html">limits</a>).</li>
+<li><strong>Your host's env var UI</strong> (Vercel, Fly, Heroku, Unikraft) holds the latest value, not <em>why</em> an agent changed it—and a shared host login lets an agent modify production directly. ConfigHub maps each production config <strong>1:1</strong> to its live host target so your agent updates staging freely while production waits (<code>⏳</code>) for your approval (<a href="nextjs-on-vercel.html">Next.js on Vercel</a> · <a href="rails-on-fly.html">Rails on Fly</a>).</li>
+<li><strong>A rule in <code>CLAUDE.md</code></strong> that says &quot;ask before touching production&quot; is only a prompt hint. A ConfigHub hub enforces the boundary cryptographically: the agent's scoped key is refused by the server if it tries to self-approve production (<a href="examples/walkthroughs/story-11-propose-not-approve.html">propose, not approve</a>).</li>
+<li><strong>Branch protection and CODEOWNERS</strong> remain your gate when Argo CD or Flux deploys from Git. ConfigHub sits beside them to record <em>why</em> each rendered value changed and verify every cluster's live state 1:1 against approved revisions (<a href="journeys/gitops-app.html">Argo CD / Flux guide</a>).</li>
+</ul>
+<h2 id="when-a-team-grows-many-apps-many-agents">When a team grows (many apps, many agents)</h2>
+<ol class="tight">
+<li><strong>Shared defaults without copy-paste drift:</strong> Keep shared settings (timeouts, log levels, security rules) in one linked starter while every app keeps its own overrides. Updating the starter once propagates cleanly across apps (<a href="examples/walkthroughs/story-24-company-base.html">shared defaults across services</a>).</li>
+<li><strong>Named human approvals:</strong> Agents propose; named owners approve via Terminal, GitHub PRs, or Slack (an agent relaying &quot;owner said yes&quot; approves nothing: <a href="examples/walkthroughs/story-22-priya-slack.html">approve from Slack</a>).</li>
+<li><strong>1:1 live drift visibility:</strong> Compare Git, approved ConfigHub state, and what is actually running on the host or cluster side by side (<a href="examples/walkthroughs/story-09-git-hub-and-running.html">Git, hub, and running state</a>).</li>
+</ol>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/why-durable-config.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

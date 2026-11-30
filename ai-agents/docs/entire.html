@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="If you use Entire — ConfigHub for coding agents documentation (docs/entire.md).">
+<title>If you use Entire · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/entire.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/entire.md">Source on GitHub →</a>
+  </div>
+<h1 id="if-you-use-entire">If you use Entire</h1>
+<p>This page is for teams that use both <a href="https://entire.io">Entire</a> and the Claude plugin. Entire keeps each agent session with the commit it made. The Claude plugin keeps why each configuration value is what it is. <code>entire confighub</code> lets you ask the Claude plugin from Entire's CLI, and tells you which of Entire's checkpoints holds each session.</p>
+<h2 id="set-it-up">Set it up</h2>
+<ol class="tight">
+<li>Install the Claude plugin into Entire:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>entire plugin install https://github.com/confighubai/confighub-mini-plugin</code></pre></div>
+<p>Entire asks you to confirm the install, because this repository is not in its plugin index.</p></li>
+<li>Turn on <code>CUB_MINI_RECORD_IN_REPO=1</code> in the Claude plugin's <a href="how-it-works.html#settings">settings</a>. This keeps the Claude plugin's record in each commit, and the checkpoint is found through that record.</li>
+<li>Ask about a value:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>entire confighub why replicas</code></pre></div></li>
+</ol>
+<h2 id="the-commands">The commands</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Command</th><th>What it answers</th></tr></thead>
+<tbody>
+<tr><td><code>entire confighub why VALUE</code></td><td>Every recorded change to a value, and why, with the Entire checkpoint of each session</td></tr>
+<tr><td><code>entire confighub changes</code></td><td>What an agent changed in its latest session (<code>--all</code> for every session)</td></tr>
+<tr><td><code>entire confighub review</code></td><td>Each configuration value this branch changes, and why</td></tr>
+</tbody>
+</table></div>
+<h2 id="using-both-in-one-repository">Using both in one repository</h2>
+<p>The two work side by side: every hook of each tool runs and exits cleanly, and each commit keeps both tools' trailers.</p>
+<p>The Claude plugin's <a href="review-readme.html">pull-request review</a> shows Entire's hooks in <code>.claude/settings.json</code> as one line, not one value each.</p>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/entire.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

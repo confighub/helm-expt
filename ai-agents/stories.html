@@ -60,21 +60,21 @@
       <h3>Try a shorter sale cache on Vercel</h3>
       <p class="small"><code>preview 30s ✓ · staging 30s ✓ · prod 60s ⏳</code></p>
       <p class="small">Vercel Hobby preview returned <code>max-age=30</code> while production kept <code>max-age=60</code> and ConfigHub refused pending production delivery.</p>
-      <p class="small"><a href="guides.html#vercel">On-site guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-vercel.md">GitHub transcript</a></p>
+      <p class="small"><a href="guides.html#vercel">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">GitHub transcript</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Daytona · Verified run</span>
       <h3>Throw away the sandbox, keep what worked</h3>
       <p class="small"><code>sandbox 240 ✓ → deleted ✗ → hub ⏳ (prod 120)</code></p>
       <p class="small">Processed 360 items at 120 vs 240 per batch in Daytona Cloud, deleted the sandbox, and kept the reason, staging value, and pending production change on a fresh hub.</p>
-      <p class="small"><a href="guides.html#daytona">On-site guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">GitHub transcript</a></p>
+      <p class="small"><a href="guides.html#daytona">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-daytona.html">GitHub transcript</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Unikraft · Verified run</span>
       <h3>Rehearse an incident banner on the same image</h3>
       <p class="small"><code>staging "Delayed" ✓ · prod "Normal" ⏳ (same image)</code></p>
       <p class="small">Unikraft staging served the incident notice while production kept serving normal copy on the exact same image digest until approved.</p>
-      <p class="small"><a href="guides.html#unikraft">On-site guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-unikraft.md">GitHub transcript</a></p>
+      <p class="small"><a href="guides.html#unikraft">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">GitHub transcript</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Two apps · mini 25.01</span>
@@ -130,148 +130,148 @@
       <span class="badge ok">Mini · Story 13</span>
       <h3>First hour: from page to approval gate</h3>
       <p class="small">Plugin plus a laptop hub with no account: production waits for your approval and self-approval is refused.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-13-first-hour.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-13-first-hour.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="first-hour">
       <span class="badge ok">Plugin · Story 23</span>
       <h3>Setup travels from the first prompt</h3>
       <p class="small">Keep the reason for each setting an agent writes from the very first file and trace where the app came from.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-23-theo-first-app.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-23-theo-first-app.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="first-hour">
       <span class="badge ok">Mini · Story 20</span>
       <h3>More memory in staging, prod untouched</h3>
       <p class="small">An agent updates staging's own settings freely while production changes only with your approval.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-20-noors-staging.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-20-noors-staging.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="first-hour">
       <span class="badge ok">Mini · Story 04</span>
       <h3>Preview a branch on its own hub</h3>
       <p class="small">See what a branch would do to production, run it locally with Argo CD, and leave nothing behind.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-04-preview-a-change.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-04-preview-a-change.html">Read walkthrough</a></p>
     </div>
 
     <div class="card" data-tags="approvals">
       <span class="badge wait">Hub · Story 22</span>
       <h3>Approve from Slack and make it count</h3>
       <p class="small">Approve inside the Slack thread where work started; only the named owner's command approves the order.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-22-priya-slack.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-22-priya-slack.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="approvals">
       <span class="badge wait">Plugin + Mini · Story 19</span>
       <h3>Bad afternoon: stop it, find it, undo it</h3>
       <p class="small">One command pauses every agent session, revokes a key, finds its change, and rolls back cleanly.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-19-recovery.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-19-recovery.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="approvals">
       <span class="badge wait">Mini · Story 11</span>
       <h3>Propose, never self-approve</h3>
       <p class="small">An agent proposes a production change and is refused when it tries to approve its own order.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-11-propose-not-approve.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-11-propose-not-approve.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="approvals">
       <span class="badge ok">Mini · Story 15</span>
       <h3>The three things you are told</h3>
       <p class="small">A pending order, an agent retrying a refused value, and an unreachable hub, with zero noise otherwise.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-15-the-telling.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-15-the-telling.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="approvals">
       <span class="badge ok">Mini · Story 16</span>
       <h3>App platform release and rollback</h3>
       <p class="small">Agent proposes a release, owner approves, runtime takes it, and one approved command rolls it back.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-16-app-platform.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-16-app-platform.html">Read walkthrough</a></p>
     </div>
 
     <div class="card" data-tags="bases">
       <span class="badge ok">Mini + Hub · Story 25</span>
       <h3>Ship it, harden it, inherit it</h3>
       <p class="small">Reviewer fixes become starter version 2: new apps start hardened and existing apps keep their overrides.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-25-alice-bob-hardened.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-25-alice-bob-hardened.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="bases">
       <span class="badge wait">Hub · Story 24</span>
       <h3>One base, ten apps, one bump</h3>
       <p class="small">Update a shared platform base once and roll the fix across ten services while preserving per-app overrides.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-24-company-base.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-24-company-base.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="bases">
       <span class="badge ok">Mini · Story 18</span>
       <h3>New app fits the team pattern</h3>
       <p class="small">Rules block out-of-range values before reaching the service, and a second app inherits from the first.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-18-dev-intent.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-18-dev-intent.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="bases">
       <span class="badge ok">Mini · Story 02</span>
       <h3>Keep your changes across upstream updates</h3>
       <p class="small">Customize an app someone else built, record each reason, and survive their next release without losing edits.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-02-keep-your-changes.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-02-keep-your-changes.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="bases">
       <span class="badge ok">Hub · Story 07</span>
       <h3>Take 100 platform updates, keep your 1 fix</h3>
       <p class="small">Upgrade a platform months later while preserving the deliberate value you set and its written reason.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-07-next-version.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-07-next-version.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="bases">
       <span class="badge ok">Hub · Story 08</span>
       <h3>Manage an AI assistant's own config</h3>
       <p class="small">Give every team a shared AI assistant while letting each team keep its own evaluated customizations.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-08-agent-config.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-08-agent-config.html">Read walkthrough</a></p>
     </div>
 
     <div class="card" data-tags="fleets">
       <span class="badge ok">Mini · Story 09</span>
       <h3>Git, hub, and cluster side by side</h3>
       <p class="small">Compare what Git says, what the hub approved, and what runs on the cluster, then hand back to Git without restarts.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-09-git-hub-and-running.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-09-git-hub-and-running.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="fleets">
       <span class="badge ok">Mini · Story 03</span>
       <h3>A disposable hub per agent run</h3>
       <p class="small">A sandbox agent boots its own hub, outputs fixes as files for review, and throws the hub away.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-03-a-hub-per-agent-run.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-03-a-hub-per-agent-run.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="fleets">
       <span class="badge ok">Mini · Story 14</span>
       <h3>A VM service pulling approved settings</h3>
       <p class="small">The VM writes its config folder only from approved hub revisions while the agent holds no host access.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-14-sam-vm.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-14-sam-vm.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="fleets">
       <span class="badge ok">Mini · Story 21</span>
       <h3>Size a service from measured load</h3>
       <p class="small">Measure CPU and memory under real load and propose the new limits with the measurement as the reason.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-21-ana-sized.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-21-ana-sized.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="fleets">
       <span class="badge wait">Hub · Story 10</span>
       <h3>A key each across three parties</h3>
       <p class="small">Issue separate keys per party on a shared hub so every write outside a key's scope is refused.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-10-a-key-each.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-10-a-key-each.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="fleets">
       <span class="badge wait">Hub · Story 12</span>
       <h3>Devlab laptop connecting up to shared hub</h3>
       <p class="small">Work locally with zero inbound ports, then copy approved work and its reasons up to the team hub.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-12-laptop-connects-out.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-12-laptop-connects-out.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="fleets">
       <span class="badge wait">Hub · Story 01</span>
       <h3>Find the fault and hand back clean files</h3>
       <p class="small">Diagnose a broken platform, preserve intentional fixes with reasons, and export clean Git files.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-01-find-the-fault.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-01-find-the-fault.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="fleets">
       <span class="badge wait">Hub · Story 06</span>
       <h3>Query what runs and who changed what</h3>
       <p class="small">Audit every customer deployment in one command: who changed what, whether they gave a reason, and rule violations.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-06-what-runs-and-why.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-06-what-runs-and-why.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="fleets">
       <span class="badge wait">Hub · Story 17</span>
       <h3>The portal is the agent</h3>
       <p class="small">Ask the hub directly what runs, what breaks a rule, what a key may change, and how to clone a tested service.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-17-the-portal.md">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-17-the-portal.html">Read walkthrough</a></p>
     </div>
   </div>
 </section>
@@ -284,7 +284,7 @@
       <span class="badge ok">Mini → GitOps</span>
       <h3>From local <code>.env</code> app to Argo CD or Flux</h3>
       <p class="small">Keep Kustomize overlays in ConfigHub so staging reconciles automatically while production waits for owner approval—without replacing Argo CD or Flux.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-argocd.md">Argo CD starter</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-flux.md">Flux starter</a> · <a href="../site/deploy-with-flux-or-argo.html">GitOps guide</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-kustomize-argocd.html">Argo CD starter</a> · <a href="docs/examples/walkthroughs/starter-kustomize-flux.html">Flux starter</a> · <a href="../site/deploy-with-flux-or-argo.html">GitOps guide</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Verified · Story 18.02</span>
@@ -308,7 +308,7 @@
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="starters.html">Starters &amp; recipes</a> · <a href="starters.html#k8s-and-gpu">K8s &amp; GPU stacks</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/README.md">All walkthroughs on GitHub</a></p>
+  <p><a href="./">Overview</a> · <a href="starters.html">Starters &amp; recipes</a> · <a href="starters.html#k8s-and-gpu">K8s &amp; GPU stacks</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="docs/examples/walkthroughs/README.html">All walkthroughs on GitHub</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A Next.js app on Vercel — ConfigHub for coding agents documentation (docs/nextjs-on-vercel.md).">
+<title>A Next.js app on Vercel · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/nextjs-on-vercel.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/nextjs-on-vercel.md">Source on GitHub →</a>
+  </div>
+<h1 id="a-nextjs-app-on-vercel">A Next.js app on Vercel</h1>
+<p>Connect an app that already runs on Vercel. Give your agent a staging copy of its settings and review what goes to production.</p>
+<h2 id="connect-and-approve-with-two-commands">Connect and approve with two commands</h2>
+<p>You need Claude Code or Codex CLI with the <a href="plugin-readme.html#install">ConfigHub plugin</a>, a signed-in Vercel CLI, and an app folder already linked to a running Vercel project with <code>vercel link</code>. It works on your real app: connecting only reads from Vercel, and nothing changes there until you approve a production change. Approving deploys the app from this folder as it is, with the approved settings, so commit or set aside any work you do not want in production first. For a first try, pick a readable, non-secret setting such as <code>APP_BANNER</code>.</p>
+<ol class="tight">
+<li><p><strong>Connect.</strong></p>
+<ul class="tight">
+<li><strong>Claude Code:</strong> In the app folder, run <code>/confighub:staging</code> (or ask <code>Attach ConfigHub to this Vercel app so production settings wait for my approval</code>), then <strong>open a fresh Claude Code session</strong> in the same folder to pick up the agent’s scoped key.</li>
+<li><strong>Codex CLI:</strong> Ask <code>Attach ConfigHub to this Vercel app so production settings wait for my approval.</code> Then open a fresh session with the printed <code>run-codex</code> launcher.</li>
+</ul></li>
+<li><strong>Ask for a change.</strong> Ask: <code>Set APP_BANNER to coral in staging. Propose the same change for production and show me the approval command.</code> This updates the hub’s staging settings while production waits.</li>
+<li><p><strong>Review and deliver.</strong> In your own terminal, paste the exact command your agent printed, including the name of the change order. On the first delivery you’ll confirm two things:</p>
+<ul class="tight">
+<li><strong>Approve the change:</strong> verify the old and new values.</li>
+<li><strong>Authorize delivery:</strong> confirm the Vercel project name once for future approved deliveries (every production change still requires its own approval).</li>
+</ul></li>
+</ol>
+<p>When the command reports <strong>Live on Vercel</strong>, check your running app or its settings endpoint for the new value. See <a href="examples/walkthroughs/starter-vercel.html#testing">what ran on a real Hobby project</a>.</p>
+<h2 id="use-the-nextjs-starter-and-try-vercel-preview">Use the Next.js starter and try Vercel Preview</h2>
+<p>Use this path when building a Next.js app from scratch, testing on a Vercel Preview deployment before approving production, or sharing the setup with a second app.</p>
+<details>
+<summary><strong>Step-by-step manual starter &amp;amp; Vercel Preview setup</strong></summary>
+<p>You’ll need a <a href="install-mini.html">local hub</a> on your <code>PATH</code>.</p>
+<ol class="tight">
+<li>Create a Next.js app with <code>next</code> in <code>package.json</code> and an <code>/api/settings</code> route that reads a non-secret setting such as <code>APP_BANNER</code> at request time.</li>
+<li>Link a disposable Vercel project: <code>vercel link --yes --scope SCOPE --project APP</code>. Vercel requires a project’s first deployment to use Production; you can stage a placeholder build with <code>vercel deploy --prod --skip-domain</code> (<a href="https://vercel.com/docs/deployments/promoting-a-deployment">Vercel staged deployments</a>).</li>
+<li>Put <code>APP_BANNER=preview-coral</code> in <code>.env.staging</code> and <code>APP_BANNER=baseline</code> in <code>.env.production</code>. Keep secrets in your existing secret store and exclude <code>.env.local</code> from deployment uploads.</li>
+<li>Enable starters (<code>export CUB_MINI_STARTERS=on</code>) and run <code>cub mini adopt . --name APP --live</code>. The plan applies <code>nextjs-vercel</code> after <code>vercel</code> and leaves values you already set untouched.</li>
+<li>Update staging when needed: <code>cub mini set APP APP_BANNER=preview-coral --variant staging --change-desc &quot;Show the coral banner in Preview&quot;</code> (inspect with <code>cub unit data app --space APP-staging</code>).</li>
+<li>Test on a Vercel Preview URL: <code>vercel deploy --environment preview --env APP_BANNER=preview-coral</code>, then verify with <code>vercel curl /api/settings --deployment PREVIEW_URL</code>.</li>
+<li>Inspect pending production changes with <code>cub mini waiting</code>, then review the exact production order in your own terminal. Check the proposed value and the Vercel project before authorizing delivery. A staging-only edit creates no production proposal. Ask for that proposal when you want to ship it. Run <code>cub mini deliver APP --compare</code> at any time to check for drift (<a href="examples/walkthroughs/starter-vercel.html">Vercel production delivery</a>).</li>
+</ol>
+<p><strong>Second app from the same setup:</strong> Run <code>cub mini adopt ./second-app --name SECOND --pattern APP</code> to reuse the shared settings while giving the second app its own <code>APP_BANNER</code> and approval gate.</p>
+</details>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/nextjs-on-vercel.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

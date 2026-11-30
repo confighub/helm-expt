@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="GitOps over OCI: Flux and Argo CD deploying from ConfigHub — ConfigHub for coding agents documentation (docs/gitops-over-oci.md).">
+<title>GitOps over OCI: Flux and Argo CD deploying from ConfigHub · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/gitops-over-oci.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/gitops-over-oci.md">Source on GitHub →</a>
+  </div>
+<h1 id="gitops-over-oci-flux-and-argo-cd-deploying-from-confighub">GitOps over OCI: Flux and Argo CD deploying from ConfigHub</h1>
+<p>This page is for a platform team that runs Flux or Argo CD, and whose agents now propose changes to what those tools deploy. It shows how to make the cluster deploy only changes a named person has approved, with the reason for each value kept. To move an app that Argo CD or Flux already deploys from your Git, and hand it back, see <a href="journeys/gitops-app.html">an app that Argo CD or Flux deploys</a>.</p>
+<p>The walkthroughs <a href="examples/walkthroughs/starter-kustomize-argocd.html">a Kustomize app that Argo CD deploys</a> and <a href="examples/walkthroughs/starter-kustomize-flux.html">a Kustomize app that Flux deploys</a> do this on a kind cluster with a starter, with every command and what it prints.</p>
+<h2 id="what-deploying-from-the-hub-over-oci-means">What &quot;deploying from the hub over OCI&quot; means</h2>
+<p>Today, your cluster's Flux or Argo CD deploys whatever reaches the Git branch it watches. A person has to read every agent's diff to know whether it should ship. Nothing in Git says why a value is what it is.</p>
+<p>With this setup, your cluster's Flux or Argo CD pulls the approved configuration from ConfigHub instead of from Git:</p>
+<ol class="tight">
+<li>An agent proposes a change in ConfigHub. The change waits.</li>
+<li>A person you name approves it.</li>
+<li>ConfigHub publishes the approved configuration as a <em>release</em>.</li>
+<li>Flux or Argo CD pulls the release from ConfigHub and applies it.</li>
+</ol>
+<p>A change someone makes by hand on the cluster is put back. Going back to an earlier value is an approved change like any other. For every release, ConfigHub shows what the cluster reported about it.</p>
+<p>You can keep writing and reviewing changes in Git. What the cluster runs is what was approved in ConfigHub. Flux calls this Gitless GitOps.</p>
+<h2 id="from-git-to-the-hub-one-step-at-a-time-and-back">From Git to the hub, one step at a time, and back</h2>
+<p>You do not have to move delivery off Git to get anything on this page. Each step below is reversible, and you can stop at any of them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Step</th><th>What changes</th><th>What you get</th><th>To go back</th></tr></thead>
+<tbody>
+<tr><td>1. The Claude plugin</td><td>the record in agent sessions; <a href="review-readme.html">the review</a> on pull requests</td><td>every configuration value a pull request changes, per cluster, and why; the next agent told before it undoes an earlier change; Git still delivers</td><td>uninstall the Claude plugin</td></tr>
+<tr><td>2. A hub beside Git</td><td><code>cub mini copy --from-git</code> takes the repository's rendered configuration into a hub, which keeps each value's reason and protects the ones you choose; the hub's approval appears on each pull request as a status, and your branch rule requires that status</td><td>approvals of exact values; values kept through a chart's next version; Git still delivers. The branch rule requiring the status is what makes the approval one that Git cannot bypass</td><td>stop the hub; Git is untouched</td></tr>
+<tr><td>3. The hub as the source for one app</td><td>that app's Flux source or Argo CD Application is pointed at the hub's OCI gateway instead of the Git path; Git keeps everything else</td><td>the hub's approval is the only way a change reaches that app; an agent's <code>kubectl</code> change is set back by the next sync, and the hub says what differed</td><td><code>cub mini copy --to-dir</code> writes plain files and a <code>CHANGES.md</code>; commit them, point the source back at Git, stop the hub</td></tr>
+<tr><td>4. The hub as the source for everything</td><td>the clusters deploy from the hub; Git holds rendered files written back for people to read and diff</td><td>one source, with Git still legible</td><td>as step 3, app by app</td></tr>
+</tbody>
+</table></div>
+<p>Steps 1 to 3 have run; the rest of this page is step 3. Step 4's write-back to Git is not built. Nothing on this page is a migration: a GitOps team meets the hub as the source for one app, beside its Git, and goes back by committing files.</p>
+<p>The words on this page, such as <em>hub</em>, <em>base</em> and <em>change order</em>, are explained in <a href="README.html#words">the glossary</a>.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul class="tight">
+<li>The local hub (<a href="install-mini.html">install it</a>).</li>
+<li>Docker, <code>kind</code> (Kubernetes in Docker) and <code>kubectl</code>.</li>
+<li>For Flux, the <code>flux</code> CLI.</li>
+</ul>
+<p>The steps below set this up on the local hub and a local kind cluster. Then they show the four things a GitOps team asks about: a change that waits for a person's approval, self-heal, going back, and the cluster's status in ConfigHub.</p>
+<p>The <code>cub mini</code> commands on this page are plain <code>cub</code> with the rest of the request filled in (<a href="cub-mini-and-cub.html">which commands</a>). For your own cluster with a shared hub on confighub.com, <a href="#your-own-cluster-with-hosted-confighub">further down</a>, the same is shown with <code>cub</code> alone.</p>
+<p>The example follows Dan's platform team, which runs Flux and Argo CD with self-heal on.</p>
+<h2 id="step-1-make-the-cluster-with-flux-and-k8sbot">Step 1: Make the cluster, with Flux and k8sbot</h2>
+<ol class="tight">
+<li>Make the cluster:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub cluster up shop --controller flux</code></pre></div>
+<p>This makes a kind cluster named <code>shop</code>, installs Flux in it, and connects it to the hub. It adds:</p>
+<ul class="tight">
+<li>an <code>OCIRepository</code> and a <code>Kustomization</code>, which pull the cluster's apps from ConfigHub;</li>
+<li>k8sbot.</li>
+</ul>
+<p>To install Argo CD in place of Flux, use <code>--controller argo</code> (<a href="#with-argo-cd">With Argo CD</a>).</p></li>
+<li>Point your shell at the cluster:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>source ~/.confighub/clusters/shop.env</code></pre></div>
+<p>This sets <code>KUBECONFIG</code>, and the <code>cub</code> context for the cluster.</p></li>
+</ol>
+<p><strong>On OrbStack</strong>, put <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/gitops/docker">gitops/docker</a> first on your <code>PATH</code> for this step. Otherwise <code>cub</code> points the cluster at an address that does not reach a hub listening on 127.0.0.1. With Docker Desktop you do not need this.</p>
+<h2 id="step-2-deploy-an-app-from-the-hub">Step 2: Deploy an app from the hub</h2>
+<ol class="tight">
+<li>Make a folder for the app, with its Namespace:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir api
+cat &gt; api/namespace.yaml &lt;&lt;'EOF2'
+apiVersion: v1
+kind: Namespace
+metadata: {name: shop}
+EOF2</code></pre></div>
+<p>The Namespace belongs with the app, since Flux creates nothing it is not given.</p></li>
+<li>Add the Deployment:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cat &gt; api/api.yaml &lt;&lt;'EOF2'
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: api, namespace: shop}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: api}}
+  template:
+    metadata: {labels: {app: api}}
+    spec:
+      containers:
+      - {name: api, image: registry.k8s.io/pause:3.10}
+EOF2</code></pre></div></li>
+<li>Put the app in the hub, as the Component <code>api</code> with a <code>live</code> copy:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini upload api --variant live --namespace shop --yes</code></pre></div></li>
+</ol>
+<p>Flux now runs 2 replicas of <code>api</code>, pulled from the hub.</p>
+<p>This is what Flux pulls from, as <code>cub cluster up</code> and <code>cub mini upload</code> set it up:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata: {name: api-live, namespace: flux-system}
+spec:
+  url: oci://host.docker.internal:PORT/space/api-live   # the hub's OCI registry, one repository per Space
+  ref: {tag: latest}
+  secretRef: {name: confighub-oci}                      # the cluster's own key to the hub
+  interval: 10m
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata: {name: api-live, namespace: flux-system}
+spec:
+  sourceRef: {kind: OCIRepository, name: api-live}
+  path: .
+  interval: 10m
+  prune: false
+  wait: true</code></pre></div>
+<h2 id="step-3-a-change-that-waits-for-a-person">Step 3: A change that waits for a person</h2>
+<ol class="tight">
+<li>Require approval for the live copy, and make an agent named <code>bot</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini require-approval api --variant live --agent bot</code></pre></div>
+<p><code>--agent bot</code> gives the agent a key of its own, in a <code>cub</code> configuration of its own, <code>~/.confighub-agent-bot</code>. The next two commands run <code>cub</code> as the agent, by pointing <code>CUB_CONFIG</code> and <code>CUB_CONTEXT</code> at that configuration.</p></li>
+<li>As the agent, change the base to 4 replicas:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=~/.confighub-agent-bot CUB_CONTEXT=bot cub function set --space api-base --unit api --change-desc &quot;Four for the sale&quot; set-replicas 4</code></pre></div></li>
+<li>As the agent, ask for the change to reach the live copy, with a change order:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=~/.confighub-agent-bot CUB_CONTEXT=bot cub changeorder create --space api-base sale-4 --component api --change-workflow workflows/api-live-approval --description &quot;Four for the sale&quot;</code></pre></div>
+<p>The agent's change waits. Nothing is released, and the cluster still runs 2 replicas.</p></li>
+<li>As yourself, approve the change and promote it to the live copy:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve api-live --note &quot;Checked: four is right for the sale&quot;</code></pre></div>
+<p>It shows the change and asks first. ConfigHub releases the change, and k8sbot asks Flux to deploy it. Shortly after, the cluster runs 4 replicas.</p></li>
+</ol>
+<h2 id="step-4-self-heal">Step 4: Self-heal</h2>
+<ol class="tight">
+<li>Change the cluster by hand:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>kubectl -n shop scale deploy api --replicas=7</code></pre></div></li>
+<li>Ask Flux to apply the release again now:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>flux reconcile kustomization api-live -n flux-system --with-source</code></pre></div>
+<p>Flux applies the approved release again, and the cluster is back at 4 replicas.</p></li>
+</ol>
+<p>Without the <code>flux reconcile</code>, Flux does the same at its next interval, which is 10 minutes here. Argo CD, with self-heal on as <code>cub cluster up</code> sets it, put the approved value back by itself.</p>
+<h2 id="step-5-go-back">Step 5: Go back</h2>
+<p>Going back is a change like any other, so it waits for an approval too.</p>
+<ol class="tight">
+<li>Change the base back to 2 replicas:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub function set --space api-base --unit api --change-desc &quot;The sale is over&quot; set-replicas 2</code></pre></div></li>
+<li>Ask for it with a change order:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder create --space api-base back-to-2 --component api --change-workflow workflows/api-live-approval --description &quot;The sale is over&quot;</code></pre></div></li>
+<li>Approve and promote it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve api-base/back-to-2 --note &quot;Back to two&quot;</code></pre></div>
+<p>Shortly after, the cluster runs 2 replicas again.</p></li>
+</ol>
+<p><code>cub variant demote</code> restores the earlier revision in the hub, but it is not the way back here. Where approval is required, ConfigHub releases only what an approved change order covers. So the way back is a change order, as above.</p>
+<h2 id="step-6-see-what-runs-in-confighub">Step 6: See what runs, in ConfigHub</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>$ cub release list --space api-live
+NUM    TAG                              CHANGEORDER           PUBLISHED    SYNC         HEALTH
+3      api-base/back-to-2-co-publish    api-base/back-to-2    true         Synced       Healthy
+2      api-base/sale-4-co-publish       api-base/sale-4       true         OutOfSync    Unknown
+1      release-1                                              true         OutOfSync    Unknown</code></pre></div>
+<p>Each line is one release. It shows the change order that made the release, and what k8sbot last reported from the cluster. Only the release running now reads Synced. Earlier releases read OutOfSync once a later one has replaced them.</p>
+<h2 id="with-argo-cd">With Argo CD</h2>
+<p><code>cub cluster up shop --controller argo</code> installs Argo CD in place of Flux. Each deployment is an Argo CD Application that reads the hub's OCI registry, with auto-sync and self-heal on:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: {name: api-live, namespace: argocd}
+spec:
+  project: default
+  source:
+    repoURL: oci://host.docker.internal:PORT/space/api-live
+    targetRevision: latest
+    path: .
+  destination: {server: https://kubernetes.default.svc}
+  syncPolicy:
+    automated: {selfHeal: true, allowEmpty: true}</code></pre></div>
+<p>The other steps are the same, except that step 4 needs no <code>flux reconcile</code>. Argo CD's UI is at the address <code>cub cluster up</code> prints.</p>
+<p>With Argo CD, the approved change runs a few seconds after the promotion, and so does going back. Every release reads Synced and Healthy.</p>
+<h2 id="your-own-cluster-with-hosted-confighub">Your own cluster, with hosted ConfigHub</h2>
+<p>The same works with a cluster you already have and a shared hub on confighub.com, or a ConfigHub server of your own.</p>
+<ol class="tight">
+<li>Sign in to ConfigHub with <code>cub auth login</code>, and point <code>kubectl</code> at your cluster.</li>
+<li>Connect the cluster to ConfigHub:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub cluster attach my-cluster</code></pre></div>
+<p><code>cub cluster attach</code> connects the cluster your kubeconfig points at to ConfigHub. It creates no cluster. It adds:</p>
+<ul class="tight">
+<li>a credential Argo CD pulls with: a token of a service account made for the cluster;</li>
+<li>a root Application;</li>
+<li>k8sbot.</li>
+</ul>
+<p>An Argo CD already in the <code>argocd</code> namespace is left as it is. Otherwise Argo CD is installed. You need Argo CD v3.1 or later, for <code>oci://</code> sources.</p>
+<p>For Flux, run <code>cub cluster attach my-cluster --controller flux</code> instead. A Flux already in <code>flux-system</code> is left as it is.</p></li>
+<li>Put the app in ConfigHub, make its live copy aimed at the cluster, and publish its first release:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub component create api
+cub space create api-base --component api --variant base
+cub unit create --space api-base namespace api/namespace.yaml
+cub unit create --space api-base api api/api.yaml
+cub variant create live api-base --target my-cluster/target
+cub release publish api-live</code></pre></div>
+<p>Argo CD pulls the release from <code>oci://oci.hub.confighub.com:443/space/api-live</code>.</p></li>
+<li>Set up the approval gate with <code>cub</code> alone, as in <a href="approvals.html#on-hosted-confighub-or-your-own-server-with-cub-alone">approvals</a>.</li>
+<li>After the approval, promote the change and release it, by its change order:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve api-base --change-order api-base/sale-4 --note &quot;Checked: four is right for the sale&quot;
+cub variant promote api-live --change-order api-base/sale-4
+cub release publish api-live --revision ChangeOrder:api-base/sale-4</code></pre></div></li>
+</ol>
+<p><strong>What you see with Argo CD</strong> already on the cluster, here v3.1.9:</p>
+<ul class="tight">
+<li><code>cub cluster attach</code> leaves that Argo CD in place.</li>
+<li>The first release runs 2 replicas.</li>
+<li>Before the approval, the promotion is refused (&quot;requires approval: … 0 of 1&quot;), and the cluster still runs 2.</li>
+<li>After the approval, the cluster runs 4 within seconds of the promotion.</li>
+<li>A scale to 7 made by hand is put back by Argo CD within seconds.</li>
+<li><code>cub release list</code> shows the running release Synced and Healthy.</li>
+</ul>
+<p><strong>What you see with Flux</strong> already on the cluster (<code>flux install</code>):</p>
+<ul class="tight">
+<li><code>cub cluster attach</code> leaves Flux in place.</li>
+<li>Flux pulls the release from <code>oci.hub.confighub.com</code>.</li>
+<li>A released change runs within seconds.</li>
+<li>A scale made by hand is put back.</li>
+</ul>
+<p><strong>To remove it:</strong></p>
+<ul class="tight">
+<li><code>cub cluster detach my-cluster</code> disconnects the cluster from ConfigHub, and leaves the cluster as it is.</li>
+<li>Delete the Spaces <code>my-cluster</code>, <code>my-cluster-argo-apps</code>, <code>argobot-my-cluster</code> and <code>argobot-base</code> with <code>cub space delete --recursive</code>.</li>
+<li>Delete the Component <code>argobot</code> with <code>cub component delete</code>.</li>
+<li>Delete the service account <code>argo-my-cluster</code> with <code>cub serviceaccount delete</code>.</li>
+</ul>
+<h2 id="a-change-made-in-git">A change made in Git</h2>
+<p>Dan's team still reviews some changes as pull requests. The hub's copy can live in a Git repository of its own, written by the hub. A change merged there comes back into the hub, with the pull request's reason.</p>
+<ol class="tight">
+<li>Write the hub's copy to the root of a new folder. You do this once:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy api --variant live --to-dir shop-config     # once: the hub's copy, at the root of a new repository</code></pre></div></li>
+<li>Make the folder a Git repository:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd shop-config &amp;&amp; git init -b main &amp;&amp; git add -A &amp;&amp; git commit -m &quot;The hub's copy&quot; &amp;&amp; cd ..</code></pre></div></li>
+<li>A pull request changes <code>shop-config/api-live/api.yaml</code>, is reviewed, and is merged.</li>
+<li>Bring the merged change into the hub:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy --from-git shop-config --variant live --since FIRST-COMMIT</code></pre></div>
+<p>The value is kept in the hub. Its reason is the commit's message, the commit, and its author. The cluster then runs it.</p></li>
+</ol>
+<p>Replace <code>FIRST-COMMIT</code> with the hash of the commit made in step 2, &quot;The hub's copy&quot; (right after step 2, <code>git -C shop-config log --format=%h -1</code> prints it). <code>--since</code> takes in every change committed after it. The commit taken in is recorded on the copy, so you need <code>--since</code> only the first time.</p>
+<p>Each top-level folder of the repository is a Space. So the copy must be at the root of the repository, not in a subfolder.</p>
+<p>For example, with Flux and no approval required for live, a merged change from 2 to 3 replicas is kept in the hub as &quot;Three for the launch, reviewed in a pull request (Git, commit bb2beb3, by Dan)&quot;, and the cluster runs 3 replicas a few seconds later.</p>
+<h2 id="when-the-hub-is-down">When the hub is down</h2>
+<p>What runs keeps running. The controller holds the last release it pulled.</p>
+<p>With Flux, while the hub is stopped:</p>
+<ul class="tight">
+<li>The app keeps its 2 replicas.</li>
+<li>Scaled to 7 by hand, it's put back to 2 by Flux, from its last release.</li>
+<li>New releases wait.</li>
+<li>When the hub starts again, Flux fetches from it straight away.</li>
+</ul>
+<p>We haven't tried this with Argo CD yet.</p>
+<h2 id="what-k8sbot-may-do-in-your-cluster">What k8sbot may do in your cluster</h2>
+<p>k8sbot reads, and makes one kind of write.</p>
+<p>On the cluster <code>cub cluster up --controller flux</code> makes, k8sbot's service account has two ClusterRoles:</p>
+<ul class="tight">
+<li>One to get, list and watch pods and their logs, services, endpoints, configmaps, events, namespaces, nodes, volumes, and the workload, networking and Flux resources. It does not include Secrets.</li>
+<li>One to get, list, watch and patch Flux <code>OCIRepository</code> objects. Patching one is how k8sbot asks Flux to deploy.</li>
+</ul>
+<p>With Argo CD, k8sbot patches an Application's refresh annotation instead, as <a href="https://github.com/confighub/k8sbot">its own README</a> describes.</p>
+<h2 id="remove-the-cluster">Remove the cluster</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub cluster down shop --delete-config</code></pre></div>
+<p>This deletes the cluster, and its setup in the hub.</p>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/gitops-over-oci.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

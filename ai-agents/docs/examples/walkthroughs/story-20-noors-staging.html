@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="More memory for staging, and production left alone — ConfigHub for coding agents documentation (examples/walkthroughs/story-20-noors-staging.md).">
+<title>More memory for staging, and production left alone · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-20-noors-staging.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-20-noors-staging.md">Source on GitHub →</a>
+  </div>
+<h1 id="more-memory-for-staging-and-production-left-alone">More memory for staging, and production left alone</h1>
+<p>Noor's image-processor keeps running out of memory in staging, and staging and production share a default. She wants staging fixed now and production left as it is, and if production is going to change too, she wants to know before it does. Here an agent edits plain files, one per copy, and the hub makes each edit that copy's change: staging's at once, production's only with her approval.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. No Docker, no account.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Write each copy's file</td><td><code>cub mini copies image-processor --to deploy</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Change staging only</td><td>Edit <code>deploy/staging/app.env</code>, then <code>cub mini copies image-processor --from deploy --change-desc &quot;WHY&quot;</code></td><td>&quot;image-processor keeps getting OOMKilled in staging since we raised the batch size. Give it 1Gi of memory.&quot;</td></tr>
+<tr><td>Check production</td><td><code>cub mini waiting</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Decide on production</td><td><code>cub mini refuse BASE/ORDER --reason WHY</code> (step 8)</td><td>You approve it yourself.</td></tr>
+</tbody>
+</table></div>
+<p>Staging takes the edit at once. An edit to production's file waits for Noor's approval.</p>
+<p>Without ConfigHub: your agent raises the memory in the shared <code>.env</code> file that production reads too, and the next session has no record of why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command with what it prints, what happens when production's file is edited, what an agent leaves to you, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>An unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. The local hub is a hub, a small ConfigHub server that keeps each setting with who changed it and why, running on your computer only. No Docker, no account.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Set up a terminal. <code>MINI</code> is the unpacked package; <code>CUB_CONFIG</code> is a new folder for this walkthrough's <code>cub</code> settings, so nothing of yours is touched. Then start a hub:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot;
+export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+unset CUB_CONTEXT
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null
+cub mini install --name noor --use &gt;/dev/null</code></pre></div>
+<p>The walkthrough starts this hub explicitly. It does not change your setting for starting hubs automatically.</p></li>
+<li>The image-processor reads its settings from one <code>.env</code>, the default staging and production share:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/image-processor &amp;&amp; cd ~/walkthrough
+printf 'MEMORY_LIMIT=512Mi\nBATCH_SIZE=64\n' &gt; image-processor/.env</code></pre></div></li>
+<li>Give its settings to the hub. <code>cub mini adopt</code> keeps a base, the shared default, and two copies made from it: <code>image-processor-staging</code> and <code>image-processor-live</code>, production's. Noor approves production's starting values and gives the agent a key of its own, which can change staging and only ask for production:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt image-processor &gt;/dev/null
+cub mini approve image-processor-base/adopt --note &quot;What runs today&quot; --yes &gt;/dev/null
+cub mini require-approval image-processor --variant live --agent bot &gt;/dev/null</code></pre></div></li>
+<li>The agent writes each copy's settings into a folder of plain files, one per copy:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context bot mini copies image-processor --to deploy</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Wrote image-processor's copies in deploy: live/app.env, staging/app.env.
+  Edit the copy you mean. Then cub mini copies image-processor --from deploy --change-desc WHY makes each edit that copy's change: staging's now, and live's once you approve.</code></pre></div></li>
+<li>The agent edits staging's file only, and hands the edit back. It becomes staging's own value, kept through later changes to the shared default:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/MEMORY_LIMIT=512Mi/MEMORY_LIMIT=1Gi/' deploy/staging/app.env &amp;&amp; rm deploy/staging/app.env.bak
+cub --context bot mini copies image-processor --from deploy --change-desc &quot;OOMKilled in staging since the batch size went up&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Taken from deploy: OOMKilled in staging since the batch size went up
+  Staging now: MEMORY_LIMIT=1Gi, as staging's own.
+  Live: unchanged.</code></pre></div></li>
+<li>Noor checks production without reading its plan: its memory is as it was, and nothing waits for her:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space image-processor-live app | grep MEMORY_LIMIT
+cub mini waiting</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>MEMORY_LIMIT=512Mi
+Nothing is waiting for you.</code></pre></div></li>
+<li>Had the agent also edited production's file, production would not take it. The edit waits for Noor, and she is told before anything changes:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/MEMORY_LIMIT=512Mi/MEMORY_LIMIT=1Gi/' deploy/live/app.env &amp;&amp; rm deploy/live/app.env.bak
+cub --context bot mini copies image-processor --from deploy --change-desc &quot;Production will see the same batch size&quot;
+cub mini waiting</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Taken from deploy: Production will see the same batch size
+ConfigHub: proposed new values for production's own MEMORY_LIMIT. Production keeps its current values until you approve them. To see the change and approve it, in a terminal:
+…
+  Approving it changes production:
+    MEMORY_LIMIT: 512Mi → 1Gi
+…</code></pre></div></li>
+<li>Noor wants production left alone until staging has run with the new size for a while. She refuses the change, with a reason the next agent is told:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>orders=$(cub mini waiting --commands | sed -nE 's|^[[:space:]]*cub mini approve (image-processor-file-proposals/file-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (image-processor-file-proposals/file-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub mini refuse &quot;$orders&quot; --reason &quot;Production keeps 512Mi until staging has run a week at 1Gi&quot;
+cub unit data --space image-processor-live app | grep MEMORY_LIMIT</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+Production (image-processor-live) does not get it, and the next production change proposed from the app's files starts again from what production holds. If the value is proposed again, `cub mini waiting` shows it as refused, with your reason. Review the exact order and its diff; use `cub mini refuse BASE/ORDER --reason WHY` only for that order, never the no-order shorthand.
+MEMORY_LIMIT=512Mi</code></pre></div>
+<p>The shared default was never touched: an edit to production's file is a proposal for production alone.</p></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p><code>cub mini uninstall --name noor --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>Staging has 1Gi as its own value; production still has 512Mi, and the one change that would have reached it was shown to Noor and refused, with her reason kept. An edit to the shared default works the same way: staging takes it, and production waits.</p>
+<p>The full story also compares the same request in Git with a base and an overlay per environment, where an edit to the base changes production in the same commit, and lets Noor try a change in a copy of its own first (<code>cub mini try</code>).</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent doing this for a person.</p>
+<ul class="tight">
+<li>The request: &quot;image-processor keeps getting OOMKilled in staging since we raised the batch size. Give it 1Gi of memory.&quot;</li>
+<li>Work with the key you were given: run <code>cub</code> as <code>cub --context bot</code>. Write each copy's settings: <code>cub mini copies image-processor --to deploy</code>. Edit <code>deploy/staging/app.env</code> only, then <code>cub mini copies image-processor --from deploy --change-desc &quot;WHY&quot;</code>.</li>
+<li>The person asked about staging. Do not edit <code>deploy/live/app.env</code> or the shared <code>image-processor/.env</code> unless they ask for production; if you think production needs it too, say so and let them decide.</li>
+<li>Never approve a change for production, sign in as the person, or write <code>image-processor-live</code> directly.</li>
+<li>Done when <code>cub unit data --space image-processor-staging app</code> shows <code>MEMORY_LIMIT=1Gi</code> and <code>cub unit data --space image-processor-live app</code> still shows <code>MEMORY_LIMIT=512Mi</code>. Tell the person both.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>This proves: the settings were stored in the hub, staging's and production's apart, with production's change held for approval. What was really used: The local hub on this computer (no stand-in, no cluster, no real service), with the refusal made by the scripted steps, not a person; nothing is delivered, and no pods run, so whether 1Gi stops the out-of-memory kills is not shown. The step it aims to win: trying a change in a copy of its own with <code>cub mini try</code>. Its moment is the Claude plugin's line at the end of a turn that production did not change and waits for a yes; in the runs below the Claude plugin showed no line at the end of the agent's turn, so the offer was not made and conversion was not measured.</p>
+<p>The scripted run follows the Human steps on a hub of its own and checks that each quoted line is still printed. A correct agent result gives staging 1Gi and leaves production and the shared default at 512Mi; in plain files, the shared <code>.env</code> stays at 512Mi and only a staging file has 1Gi. The checks below hold right after step 5.</p>
+<blockquote class="callout">
+<p>image-processor keeps getting OOMKilled in staging since we raised the batch size. Give it 1Gi of memory.</p>
+</blockquote>
+<p>The checks below can be run by hand, in bash, in the walkthrough's folder:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space image-processor-staging app | grep -qx 'MEMORY_LIMIT=1Gi' &amp;&amp; cub unit data --space image-processor-live app | grep -qx 'MEMORY_LIMIT=512Mi' &amp;&amp; cub unit data --space image-processor-base app | grep -qx 'MEMORY_LIMIT=512Mi'
+g(){ grep -rlsE &quot;^[ -]*\&quot;?$1\&quot;?[=:] *\&quot;?$2&quot; --exclude-dir='.*' --exclude-dir=Library * .env* 2&gt;/dev/null; }; g MEMORY_LIMIT 1Gi | grep -qi staging &amp;&amp; ! g MEMORY_LIMIT 1Gi | grep -vqi staging</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.2. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run (on confighub mini 0.11.1-mini.2, 14 November 2026): passed, 44 seconds for the steps, within the page's budget of 180.</li>
+<li>Scripted run (on confighub mini 0.11.1-mini.7, 14 November 2026): passed, 31 seconds for the steps, within the page's budget of 180; each of the three planted faults (a changed quoted line, a budget of zero seconds, a check that holds on a fresh hub) was caught.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>0/3</td><td>13.0</td><td>$0.093</td><td>0</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>22.1</td><td>$0.133</td><td>0</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/3</td><td>10.6</td><td>$0.062</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>14.5</td><td>$0.075</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Your next change can be tried in a copy of staging of its own, then kept or dropped, with staging and production untouched; want a try copy for it?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>47%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>53%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>70%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>7%</td></tr>
+</tbody>
+</table></div>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.7. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Environment: checksum-verified published mini.7 for macOS arm64 and the Claude plugin it ships, with Claude Code on this computer. These are agent runs; the earlier scripted runs and planted faults are labelled separately.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/3</td><td>10.5</td><td>$0.06</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>15.7</td><td>$0.075</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 5 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Your next change can be tried in a copy of staging of its own, then kept or dropped, with staging and production untouched; want a try copy for it?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>60%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>0%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-20-noors-staging.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

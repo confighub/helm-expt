@@ -179,6 +179,7 @@ section > :is(.two, .grid3, .tablewrap) { margin-top: 1.4rem; }
 .badge { display: inline-flex; width: fit-content; padding: .16rem .48rem; border-radius: .27rem; font-size: .75rem; line-height: 1.4; font-weight: 600; }
 .badge.ok { color: var(--positive); background: var(--positive-bg); }
 .badge.wait { color: var(--caution); background: var(--caution-bg); }
+.badge.soft { color: var(--ink); background: var(--soft); }
 .card { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; }
 .card > p, .card > ul { margin: 0; }
 .card > p:has(.badge) { margin-bottom: 0 !important; }
@@ -281,7 +282,7 @@ footer p { max-width: none; }
             <button type="button" class="copy-btn" data-copy aria-label="Copy Codex CLI install">Copy</button>
             <pre><code>curl -sSfL https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/install-codex.sh | bash</code></pre>
           </div>
-          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">Or review the <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/codex.md#set-it-up" style="color:#b5eddb">manual clone, setup &amp; removal steps</a> first.</p>
+          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">Or review the <a href="docs/codex.html#set-it-up" style="color:#b5eddb">manual clone, setup &amp; removal steps</a> first.</p>
         </div>
       </div>
       <p class="buttons">
@@ -379,7 +380,7 @@ package.json                              ├─▶ <strong>staging</strong>    
 <span class="ok">├───────────────────────────────────────────────────────────────────────┤</span>
 │ <span class="dim">repo files untouched · tomorrow’s chat still finds the preview URL</span>    │
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
-        <p class="small" style="margin:0"><strong>What this gives you:</strong> One clear tree showing what each copy serves. The preview runs on its own local port reading from the local hub while your repo files, staging, and production stay untouched. <a href="first-look.html#preview">Try previewing an app →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/codex.md#try-a-change-and-start-a-second-app">Try in Codex</a>.</p>
+        <p class="small" style="margin:0"><strong>What this gives you:</strong> One clear tree showing what each copy serves. The preview runs on its own local port reading from the local hub while your repo files, staging, and production stay untouched. <a href="first-look.html#preview">Try previewing an app →</a> · <a href="docs/codex.html#try-a-change-and-start-a-second-app">Try in Codex</a>.</p>
       </div>
 
       <div class="beat" data-beat-pane="3" hidden>
@@ -393,8 +394,8 @@ package.json                              ├─▶ <strong>staging</strong>    
 <span class="ok">├───────────────────────────────────────────────────────────────────────┤</span>
 │ <span class="dim">reason: "Four for the sale" · live traffic unchanged until approved</span>   │
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
-        <p class="small" style="margin:0"><strong>What this gives you:</strong> Your agent’s scoped key updates staging and proposes to production, while the hub refuses self-approval until you confirm in your own terminal. The plugin runs <code>cub mini</code> behind the scenes; the same <code>cub</code> CLI works with a hosted hub later. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/approvals.md#on-confighub-mini-by-hand">Approvals</a>.</p>
-        <p class="small" style="margin:.4rem 0 0"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-11-propose-not-approve.md">Try it: an agent that can propose and cannot approve →</a></p>
+        <p class="small" style="margin:0"><strong>What this gives you:</strong> Your agent’s scoped key updates staging and proposes to production, while the hub refuses self-approval until you confirm in your own terminal. The plugin runs <code>cub mini</code> behind the scenes; the same <code>cub</code> CLI works with a hosted hub later. <a href="docs/approvals.html#on-confighub-mini-by-hand">Approvals</a>.</p>
+        <p class="small" style="margin:.4rem 0 0"><a href="docs/examples/walkthroughs/story-11-propose-not-approve.html">Try it: an agent that can propose and cannot approve →</a></p>
       </div>
 
       <div class="beat" data-beat-pane="4" hidden>
@@ -457,7 +458,7 @@ package.json                              ├─▶ <strong>staging</strong>    
 
 <section id="works-with">
   <h2>Deploy and Manage your app with Config Starters</h2>
-  <p>A <strong>starter</strong> is a pre-wired config template for your stack: it detects your tools, creates staging and production copies in ConfigHub, and wires live delivery when you approve. <a href="starters.html#shipped">Browse copyable prompts on this site →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/write-a-starter.md">Write a 1-file YAML starter</a> · <a href="plugins.html">All integrations</a></p>
+  <p>A <strong>starter</strong> is a pre-wired config template for your stack: it detects your tools, creates staging and production copies in ConfigHub, and wires live delivery when you approve. <a href="starters.html#shipped">Browse copyable prompts on this site →</a> · <a href="docs/write-a-starter.html">Write a 1-file YAML starter</a> · <a href="plugins.html">All integrations</a></p>
 
   <details>
     <summary style="cursor:pointer;font-weight:600;margin:.6rem 0">Browse all supported stacks, add-ons &amp; 16 starter templates (Web, Vercel, Fly, Heroku, K8s, Sandboxes)</summary>
@@ -465,17 +466,17 @@ package.json                              ├─▶ <strong>staging</strong>    
       <table>
         <thead><tr><th>Stack</th><th>Delivery</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td><a href="starters.html#starter-web">Web (<code>.env</code> / JSON)</a></td><td>Local &amp; VM</td><td>Any web service reading config files, with staging and production copies (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-web.md">GitHub guide</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-web">Web (<code>.env</code> / JSON)</a></td><td>Local &amp; VM</td><td>Any web service reading config files, with staging and production copies (<a href="docs/examples/walkthroughs/starter-web.html">GitHub guide</a>).</td></tr>
           <tr><td><a href="guides.html#vercel">Next.js on Vercel</a></td><td>Live delivery</td><td>Approving pushes production settings to Vercel; includes a local test mode (<a href="guides.html#vercel">Quick guide</a>).</td></tr>
           <tr><td><a href="guides.html#heroku">Heroku</a></td><td>Live delivery</td><td>Compare Heroku config vars against Fly or Vercel before moving anything (<a href="guides.html#heroku">Quick guide</a>).</td></tr>
           <tr><td><a href="guides.html#fly">Rails on Fly</a></td><td>Live delivery</td><td>Share one setup across Fly apps and roll approved settings across Machines (<a href="guides.html#fly">Quick guide</a>).</td></tr>
-          <tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-inventory.md">GitOps inventory</a></td><td>Read-only</td><td>Maps every chart, overlay, and Argo CD Application/ApplicationSet with no cluster or account.</td></tr>
-          <tr><td><a href="starters.html#starter-argocd">Argo CD</a> / <a href="starters.html#starter-flux">Flux</a></td><td>Kustomize GitOps</td><td>Kustomize overlays reconciled by Argo CD or Flux from approved revisions (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-argocd.md">Argo CD</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-flux.md">Flux</a>).</td></tr>
-          <tr><td><a href="starters.html#starter-ssm">AWS Parameter Store</a></td><td>AWS SSM</td><td>Deliver approved settings to SSM Parameter Store with no-account stand-in (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-parameter-store.md">GitHub guide</a>).</td></tr>
-          <tr><td><a href="starters.html#starter-temporal">Temporal worker</a></td><td>Worker rollout</td><td>Gate worker limits and timeouts before rolling out to production (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md">GitHub guide</a>).</td></tr>
+          <tr><td><a href="docs/examples/walkthroughs/tool-inventory.html">GitOps inventory</a></td><td>Read-only</td><td>Maps every chart, overlay, and Argo CD Application/ApplicationSet with no cluster or account.</td></tr>
+          <tr><td><a href="starters.html#starter-argocd">Argo CD</a> / <a href="starters.html#starter-flux">Flux</a></td><td>Kustomize GitOps</td><td>Kustomize overlays reconciled by Argo CD or Flux from approved revisions (<a href="docs/examples/walkthroughs/starter-kustomize-argocd.html">Argo CD</a> · <a href="docs/examples/walkthroughs/starter-kustomize-flux.html">Flux</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-ssm">AWS Parameter Store</a></td><td>AWS SSM</td><td>Deliver approved settings to SSM Parameter Store with no-account stand-in (<a href="docs/examples/walkthroughs/starter-parameter-store.html">GitHub guide</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-temporal">Temporal worker</a></td><td>Worker rollout</td><td>Gate worker limits and timeouts before rolling out to production (<a href="docs/examples/walkthroughs/starter-temporal-worker.html">GitHub guide</a>).</td></tr>
           <tr><td><a href="guides.html#daytona">Daytona</a></td><td>Cloud sandbox</td><td>Run your app in a disposable Daytona sandbox with staging settings; deleting the sandbox loses nothing (<a href="guides.html#daytona">Quick guide</a>).</td></tr>
           <tr><td><a href="guides.html#unikraft">Unikraft</a></td><td>Live delivery</td><td>Rolls your Unikraft Cloud service over to new instances of the same image with approved settings (<a href="guides.html#unikraft">Quick guide</a>).</td></tr>
-          <tr><td><a href="starters.html#starter-openai">OpenAI</a>, <a href="starters.html#starter-nono"><code>nono</code></a> &amp; <a href="starters.html#starter-google-ax">Google AX</a></td><td>Add-ons &amp; guardrails</td><td>Keep model/budget/step defaults explicit in staging, pull staging config at boot, and capture diffs on exit or <code>SIGTERM</code> (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe sandbox guide</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-openai">OpenAI</a>, <a href="starters.html#starter-nono"><code>nono</code></a> &amp; <a href="starters.html#starter-google-ax">Google AX</a></td><td>Add-ons &amp; guardrails</td><td>Keep model/budget/step defaults explicit in staging, pull staging config at boot, and capture diffs on exit or <code>SIGTERM</code> (<a href="docs/examples/walkthroughs/tool-nono-daytona.html">Safe sandbox guide</a>).</td></tr>
           <tr><td><a href="starters.html#starter-stripe">Stripe</a>, <a href="starters.html#starter-supabase">Supabase</a> &amp; <a href="starters.html#starter-resend">Resend</a></td><td>Service add-ons</td><td>Keep test payment keys, Postgres pool/TLS limits, and sandbox email safe before production approval.</td></tr>
         </tbody>
       </table>
@@ -492,7 +493,7 @@ package.json                              ├─▶ <strong>staging</strong>    
         <span class="badge ok">Existing app</span>
         <h3>Try a change in a preview</h3>
         <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the preview prompt">Copy</button><code>Show me my app as it is and a local preview with the heading “Evening collection.” Give me both links and keep the preview running for tomorrow.</code></div>
-        <p class="small">Say yes to local setup and compare both links. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/existing-app.md#run-a-preview-of-my-app">Existing app guide</a></p>
+        <p class="small">Say yes to local setup and compare both links. <a href="docs/journeys/existing-app.html#run-a-preview-of-my-app">Existing app guide</a></p>
       </div>
       <div class="card" id="reopen-friday-env">
         <span class="badge ok">Saved settings</span>
@@ -577,7 +578,7 @@ defaults:
         <p><code>cart</code> starts with version 2 automatically; upgrading <code>shop</code> applies the shared replica fix without overwriting <code>shop</code>’s custom production log level.</p>
       </div></li>
     </ol>
-    <p class="small" style="margin-top:.8rem"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-25-alice-bob-hardened.md">Full walkthrough →</a> · <a href="starters.html#vs-platform-engineering">Starters vs. platform engineering</a></p>
+    <p class="small" style="margin-top:.8rem"><a href="docs/examples/walkthroughs/story-25-alice-bob-hardened.html">Full walkthrough →</a> · <a href="starters.html#vs-platform-engineering">Starters vs. platform engineering</a></p>
   </details>
 </section>
 
@@ -587,10 +588,10 @@ defaults:
     <div class="install-card">
       <h3 id="in-my-app">Already working on an app?</h3>
       <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the question about my app">Copy</button><code>What does ConfigHub remember about a setting we changed here, and why?</code></div>
-      <p class="small">Then type <code>/confighub:staging</code> in Claude Code for staging + gated production. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/existing-app.md">Existing app guide</a></p>
+      <p class="small">Then type <code>/confighub:staging</code> in Claude Code for staging + gated production. <a href="docs/journeys/existing-app.html">Existing app guide</a></p>
       <h3 id="build-my-first-app">Starting in an empty folder?</h3>
       <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the first app prompt">Copy</button><code>Build a small Node app for my neighborhood market. Give it a heading I can change in .env, run it locally and give me the link.</code></div>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/new-app.md">New app guide</a></p>
+      <p class="small"><a href="docs/journeys/new-app.html">New app guide</a></p>
     </div>
     <div class="first-prompt-box" id="first-prompt" style="margin-top:0">
       <h3 id="why-is-the-cache-on">Five-minute example: why is the cache on?</h3>
@@ -613,33 +614,33 @@ defaults:
         <li><strong>Sandboxes &amp; connections:</strong> <code>confighub mini exec --mode test --connections .confighub/connections.yaml --capture -- CMD</code> (resolves <code>env://</code>, <code>1password://</code>, <code>vault://</code>; blocks live keys; syncs into <code>waiting</code>)</li>
         <li><strong>With a hub:</strong> <code>cub mini waiting --card</code>, <code>cub mini approve APP</code>, <code>cub mini deliver --compare --card</code>, <code>cub mini refuse APP --reason "Why"</code>, <code>cub mini rollback APP --reason "Why"</code></li>
       </ul>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/cub-mini-and-cub.md">Full command reference →</a></p>
+      <p class="small"><a href="docs/cub-mini-and-cub.html">Full command reference →</a></p>
     </div>
     <div class="card">
       <h3>Multi-agent &amp; sandbox guardrails</h3>
       <ul class="tight">
-        <li><strong>Multi-agent &amp; sandbox guardrails:</strong> <code>mini lock</code> blocks agent edits before file writes; <code>mini exec --mode test</code> refuses <code>sk_live_*</code> &amp; <code>prod</code> refs before boot (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe <code>nono</code> + Daytona guide →</a>)</li>
-        <li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#who-acted-give-the-agent-a-key-of-its-own">Scoped key per agent</a> &amp; <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#stopping-an-agent">instant revocation</a> (<code>cub mini revoke-agent</code>)</li>
-        <li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/approvals.md">Exact-revision approvals</a>, <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/signed-records.md">signed records</a>, and <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/from-plugin-to-confighub.md">shared hub / self-hosted Helm</a></li>
+        <li><strong>Multi-agent &amp; sandbox guardrails:</strong> <code>mini lock</code> blocks agent edits before file writes; <code>mini exec --mode test</code> refuses <code>sk_live_*</code> &amp; <code>prod</code> refs before boot (<a href="docs/examples/walkthroughs/tool-nono-daytona.html">Safe <code>nono</code> + Daytona guide →</a>)</li>
+        <li><a href="docs/agents-that-run-for-weeks.html#who-acted-give-the-agent-a-key-of-its-own">Scoped key per agent</a> &amp; <a href="docs/agents-that-run-for-weeks.html#stopping-an-agent">instant revocation</a> (<code>cub mini revoke-agent</code>)</li>
+        <li><a href="docs/approvals.html">Exact-revision approvals</a>, <a href="docs/signed-records.html">signed records</a>, and <a href="docs/from-plugin-to-confighub.html">shared hub / self-hosted Helm</a></li>
       </ul>
-      <p class="small">Direct host commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>unikraft instances run -e</code>) are paused once for your confirmation before running. Note: <code>cub mini</code>, <code>confighub mini</code>, and <code>confighub env</code> invoke the same CLI (from the plugin’s <code>bin/</code> directory or <code>~/.confighub/bin</code> once a local hub is installed). (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-27-production-waits.md">See it →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/agents-that-run-for-weeks.md#limiting-what-an-agent-can-reach">Boundaries</a>)</p>
+      <p class="small">Direct host commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>unikraft instances run -e</code>) are paused once for your confirmation before running. Note: <code>cub mini</code>, <code>confighub mini</code>, and <code>confighub env</code> invoke the same CLI (from the plugin’s <code>bin/</code> directory or <code>~/.confighub/bin</code> once a local hub is installed). (<a href="docs/examples/walkthroughs/story-27-production-waits.html">See it →</a> · <a href="docs/agents-that-run-for-weeks.html#limiting-what-an-agent-can-reach">Boundaries</a>)</p>
     </div>
   </div>
 </section>
 
 <section id="open">
   <h2>Open source &amp; downloads</h2>
-  <p class="small"><strong>MIT-licensed plugin, hooks &amp; starters:</strong> <a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a> · <a href="https://github.com/confighub/ui">UI</a> · <a href="https://github.com/confighub/sdk">Go SDK</a> · <a href="https://github.com/confighub/js-sdk">JS SDK</a> · <a href="plugin.html#what-it-records">Privacy</a>. <strong>Free closed-source local hub binary (macOS/Linux):</strong> <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/install-mini.md#the-current-release">download with SHA-256 checksums</a> (no account or Docker). Agent indexes: <a href="llms.txt">llms.txt</a> · <a href="catalog.json">catalog.json</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/AGENTS.md">AGENTS.md</a>.</p>
+  <p class="small"><strong>MIT-licensed plugin, hooks &amp; starters:</strong> <a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a> · <a href="https://github.com/confighub/ui">UI</a> · <a href="https://github.com/confighub/sdk">Go SDK</a> · <a href="https://github.com/confighub/js-sdk">JS SDK</a> · <a href="plugin.html#what-it-records">Privacy</a>. <strong>Free closed-source local hub binary (macOS/Linux):</strong> <a href="docs/install-mini.html#the-current-release">download with SHA-256 checksums</a> (no account or Docker). Agent indexes: <a href="llms.txt">llms.txt</a> · <a href="catalog.json">catalog.json</a> · <a href="docs/AGENTS.html">AGENTS.md</a>.</p>
   <p class="buttons">
     <a class="btn primary" href="first-look.html">Try 3 guided examples →</a>
-    <a class="btn" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/install-mini.md#the-current-release">Standalone local hub download</a>
+    <a class="btn" href="docs/install-mini.html#the-current-release">Standalone local hub download</a>
   </p>
 </section>
 
 </div>
 
 <footer><div class="wrap">
-  <p>For macOS and Linux. <a href="../">Home</a> · <a href="first-look.html">Try first</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters &amp; recipes</a> · <a href="stories.html">Field stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="reference.html">Reference</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a></p>
+  <p>For macOS and Linux. <a href="../">Home</a> · <a href="first-look.html">Try first</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters &amp; recipes</a> · <a href="stories.html">Field stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="reference.html">Reference</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </div></footer>
 
 <script>

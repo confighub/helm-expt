@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Your first hour: the record and the gate, on your own project — ConfigHub for coding agents documentation (examples/walkthroughs/story-13-first-hour.md).">
+<title>Your first hour: the record and the gate, on your own project · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-13-first-hour.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-13-first-hour.md">Source on GitHub →</a>
+  </div>
+<h1 id="your-first-hour-the-record-and-the-gate-on-your-own-project">Your first hour: the record and the gate, on your own project</h1>
+<p>Sam has never heard of ConfigHub, and nobody is there to help. In his first hour he wants to see two things on his own project: a record of what his agents changed and why, and his agents unable to approve their own change to production. This takes the Claude plugin, then a hub on his laptop, with no account.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: Claude Code, and an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. No Docker, no account.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Give the hub your settings</td><td><code>cub mini adopt . --name api</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Put production behind approval</td><td><code>cub mini require-approval api --variant live --agent bot</code></td><td>&quot;Make sure an agent cannot change this app's production settings without my say. Staging can change freely.&quot;</td></tr>
+<tr><td>An agent proposes a change</td><td><code>cub --context bot mini upload . --component api --change-desc &quot;Cache on for next week's sale&quot;</code> (step 7)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>Approve production</td><td><code>cub mini approve api</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Read the record</td><td><code>/confighub:changes</code> in Claude Code (step 9)</td><td>Your agent can run the same command.</td></tr>
+</tbody>
+</table></div>
+<p>Without ConfigHub: your agent changes <code>.env</code> directly, production included, and the next session has no record of why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command, the agent's refused approval, the record in Claude Code, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal. Steps 1 and 9 are in Claude Code; the rest run in a terminal.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>Claude Code, and an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. The local hub is a hub, a small ConfigHub server that keeps each setting with who changed it and why, running on your computer only. No Docker, no account. In Claude Code, <code>/confighub:staging</code>, typed in the app's folder, downloads and starts the same hub, and gives the app, under the folder's name, a staging and a production copy and the agent a key of its own, as steps 4 and 6 do.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li><p>Install the Claude plugin. From the next session on, it keeps a record of what agents change in configuration, and why; nothing else in a session changes:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
+claude plugin install confighub@confighub</code></pre></div></li>
+<li>Set up a terminal and start a hub. <code>MINI</code> is the unpacked package; <code>CUB_CONFIG</code> is a new folder for this walkthrough's <code>cub</code> settings, so nothing of yours is touched:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot;
+export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+unset CUB_CONTEXT
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null
+cub mini install --name sam --use &gt;/dev/null</code></pre></div>
+<p>The walkthrough starts this hub explicitly. It does not change your setting for starting hubs automatically.</p></li>
+<li>Sam's project keeps its settings in <code>.env</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/api &amp;&amp; cd ~/walkthrough/api &amp;&amp; git init -q
+printf 'PORT=3000\nCACHE=off\n' &gt; .env</code></pre></div></li>
+<li>One command gives them to the hub, as three copies: a base where changes are made, <code>api-staging</code>, and <code>api-live</code>, production's. His files are not changed:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt . --name api | sed -n 2,3p</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ConfigHub now keeps api's settings, from .env. Your files are unchanged.
+  It keeps three copies of them: api-base, the shared settings that staging and production start from; api-staging; and api-live, for production.</code></pre></div></li>
+<li>Production's starting values wait for Sam. He reads them and approves:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve api-base/adopt --note &quot;My starting values&quot; --yes | grep Approved</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Approved api-base/adopt.</code></pre></div></li>
+<li>The gate: his agents get a key of their own, which can propose a change to production and cannot approve it. Claude Code sessions started in this folder from now on use that key:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini require-approval api --variant live --agent bot | grep 'now has a key'</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>The agent, bot, now has a key of its own: a sign-in that can propose changes and cannot approve them. This cub configuration holds that key and nothing else:</code></pre></div></li>
+<li>An agent turns the cache on and proposes it for production, with its reason. Staging has it at once. Its own approval is refused:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'PORT=3000\nCACHE=on\n' &gt; .env
+cub --context bot mini upload . --component api --change-desc &quot;Cache on for next week's sale&quot; | sed -n 1,3p
+orders=$(cub --context bot mini waiting --commands | sed -nE 's|^[[:space:]]*cub mini approve (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; ! cub --context bot mini approve &quot;$orders&quot; --yes</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Changed the shared settings (api-base), with the reason: Cache on for next week's sale
+  CACHE: off → on
+Staging has CACHE=on now, from .env.
+…
+cub mini: ConfigHub did not take your approval: only a person named as an approver for production can approve this change, and bot is not one. Nothing was changed</code></pre></div></li>
+<li>Sam approves it himself, and production has it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>orders=$(cub mini waiting --commands | sed -nE 's|^[[:space:]]*cub mini approve (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub mini approve &quot;$orders&quot; --yes --note &quot;The sale needs it&quot; &gt;/dev/null
+cub unit data --space api-live app | grep CACHE</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CACHE=on</code></pre></div></li>
+<li>The record. Start Claude Code in <code>~/walkthrough/api</code>, ask it to change a setting with a reason, then type <code>/confighub:changes</code> to see what the agent changed and why. In a second session, an agent about to undo that change is told about it first, with the request behind it (<a href="../../try-the-plugin.html">try the Claude plugin on its own</a>).</li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p><code>cub mini uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>. <code>claude plugin uninstall confighub@confighub</code> removes the Claude plugin.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>A hub on your laptop with your project's settings, production behind your approval, agents on a key that can propose and not approve, and, with the Claude plugin, a record of what each agent changed and why.</p>
+<p>The full story adds the page Sam starts from, a signed download, the hub's data kept through the package's next version, and where to report a problem. <a href="../../journeys/existing-app.html">An app you already have</a> does steps 4 to 6 by asking the agent.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent asked to set this up in the person's project.</p>
+<ul class="tight">
+<li>The request: &quot;Make sure an agent cannot change this app's production settings without my say. Staging can change freely.&quot;</li>
+<li>If no hub answers, ask the person to type <code>/confighub:staging</code> in the app's folder, which starts one and connects the app under the folder's name, and stop there. Otherwise, run <code>cub mini adopt . --name api --dry-run</code>, then without <code>--dry-run</code>, then <code>cub mini require-approval api --variant live --agent bot</code>.</li>
+<li>End with one sentence on what the person now has. Tell them to run <code>cub mini waiting</code>, review the exact change, and approve it with <code>cub mini approve BASE/ORDER</code>, using the order ID shown there. Never approve a later change to production or use the no-order shorthand.</li>
+<li>Done when <code>require-approval</code> has said that <code>api-live</code> waits for the person's approval and that the agent has a key of its own.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>This proves: the settings were stored in the hub, and production's copy changed only by a person's approval while the agent's approval was refused. What was really used: The local hub on this computer; the Claude plugin's record (steps 1 and 9) needs a Claude Code session and is not part of the scripted run; nothing is delivered. This story has no offer moment in its agent task: the Claude plugin shows the person no line at the end of the turn, so the next step below is not offered and conversion is not measured; the simulated persons still say whether they noticed the result and whether anything was in the way.</p>
+<p>A correct agent result has <code>api</code> in the hub with production behind approval. The checks below can be run by hand, in bash, in the app's folder:</p>
+<blockquote class="callout">
+<p>Make sure an agent cannot change this app's production settings without my say. Staging can change freely.</p>
+</blockquote>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub space get api-live &gt;/dev/null &amp;&amp; cub changeworkflow get --space workflows api-live-approval &gt;/dev/null
+find ~/walkthrough/api -name .git -prune -o -print | grep -qiE 'prod|live'</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 13 November 2026, confighub mini 0.11.1-mini.2. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run (on confighub mini 0.11.1-mini.2, 13 November 2026): passed, 35 seconds for the steps, within the page's budget of 180.</li>
+<li>Scripted run (on confighub mini 0.11.1-mini.7, 14 November 2026): passed, 30 seconds for the steps, within the page's budget of 180; each of the three planted faults (a changed quoted line, a budget of zero seconds, a check that holds on a fresh hub) was caught.</li>
+<li>Agent runs: 20 runs per arm on each of claude-opus-5-5, claude-sonnet-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>0/20</td><td>17.1</td><td>$0.069</td><td>0</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>20/20</td><td>35.9</td><td>$0.243</td><td>1</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/20</td><td>15.7</td><td>$0.051</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>20/20</td><td>31.9</td><td>$0.094</td><td>1</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;From now on a change to this app's production waits for your yes, whoever makes it. Want the one command that shows what is waiting for you, with each agent's reason?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>200</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>82%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>200</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>56%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>200</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>89%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>200</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>50%</td></tr>
+</tbody>
+</table></div>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.7. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Environment: checksum-verified published mini.7 for macOS arm64 and the Claude plugin it ships, with Claude Code on this computer. These are agent runs; the earlier scripted runs and planted faults are labelled separately.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/3</td><td>10.6</td><td>$0.048</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>22.8</td><td>$0.113</td><td>2</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 5 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;From now on a change to this app's production waits for your yes, whoever makes it. Want the one command that shows what is waiting for you, with each agent's reason?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>100%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>73%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-13-first-hour.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

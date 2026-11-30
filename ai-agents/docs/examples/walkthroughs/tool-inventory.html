@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="What your GitOps repository deploys, before you change it: /confighub:inventory — ConfigHub for coding agents documentation (examples/walkthroughs/tool-inventory.md).">
+<title>What your GitOps repository deploys, before you change it: /confighub:inventory · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/tool-inventory.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-inventory.md">Source on GitHub →</a>
+  </div>
+<h1 id="what-your-gitops-repository-deploys-before-you-change-it-confighubinventory">What your GitOps repository deploys, before you change it: <code>/confighub:inventory</code></h1>
+<p>For a platform engineer who opens their team's GitOps repository in Claude Code and wants a read-only first step before anyone changes it. <code>/confighub:inventory</code> reads the repository's files and says what deploys each chart and app, for which clusters, which file holds each cluster's own values, and what nothing deploys. It reads files only. It needs no cluster, no account and no hub, and it sends nothing anywhere.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: Claude Code, signed in, with the Claude plugin, and a GitOps repository on your computer.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Install the plugin</td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin</code>, then <code>claude plugin install confighub@confighub</code></td><td>In Claude Code: <code>/plugin marketplace add confighubai/confighub-mini-plugin</code>, then <code>/plugin install confighub@confighub</code></td></tr>
+<tr><td>See what the repository deploys</td><td><code>/confighub:inventory</code> in the repository</td><td>&quot;Before we change anything in this repository: what deploys each chart, for which clusters, and which file holds us-east's own ingress values? Write the answer in ANSWER.md. Change nothing else.&quot;</td></tr>
+<tr><td>Check that nothing changed</td><td><code>git status --short</code> prints nothing</td><td>&quot;Did reading the inventory change any file here?&quot;</td></tr>
+</tbody>
+</table></div>
+<p>Each chart's line names the ApplicationSet or Application that deploys it, and each cluster's value file is listed with the ApplicationSet that reads it.</p>
+<p>Without ConfigHub: you open each ApplicationSet, read its generators and sources, and match every templated path and value file against the folders by hand.</p>
+<p>Next, for each pull request: <a href="../../review-readme.html#a-person-approves-and-argo-cd-keeps-reading-git">the review</a> comments with what each cluster gets, and why, and GitHub's code owners make it wait for your team's approval. It is one workflow file, Argo CD keeps reading Git, and nothing is installed on anyone's computer.</p>
+<p>Not ready to install a plugin with hooks on a work computer? <a href="../../inventory.html#without-installing-the-plugin">Run the inventory on its own</a>: one program, checked against its published checksum, with nothing installed. <a href="../../security.html">For a security review</a> says what the full plugin reads, writes and sends.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: a small repository shaped like a platform team's, what the inventory says about it, how to check for yourself that it reads files only, what an agent may do, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>Claude Code, signed in, and Git. A GitOps repository is a Git repository that Argo CD or Flux reads to decide what runs on your clusters. An Argo CD ApplicationSet makes one Application for each cluster, list entry or folder its generators give. The steps make a small repository of that kind; to use your own, skip step 2 and run the rest in your repository.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Install the Claude plugin. In Claude Code, the same is <code>/plugin marketplace add confighubai/confighub-mini-plugin</code> and then <code>/plugin install confighub@confighub</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
+claude plugin install confighub@confighub</code></pre></div></li>
+<li>Make a small platform repository: a chart catalog, a library chart the ingress chart is built with, a chart nothing deploys yet, and one ApplicationSet that deploys the ingress chart to each cluster labeled <code>ingress=enabled</code>. Its second source adds each cluster's own values from <code>clusters/CLUSTER/ingress/values.yaml</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>git init -q platform-gitops &amp;&amp; cd platform-gitops
+git remote add origin https://github.com/example/platform-gitops.git
+mkdir -p appsets catalog/lib catalog/ingress catalog/gpu-operator clusters/eu-west/ingress clusters/us-east/ingress
+printf 'apiVersion: v2\nname: lib\ntype: library\nversion: 0.1.0\n' &gt; catalog/lib/Chart.yaml
+printf 'apiVersion: v2\nname: ingress\nversion: 1.4.0\ndependencies:\n- {name: lib, repository: &quot;file://../lib&quot;, version: 0.1.0}\n' &gt; catalog/ingress/Chart.yaml
+printf 'replicas: 1\nlogLevel: info\n' &gt; catalog/ingress/values.yaml
+mkdir -p catalog/ingress/templates
+printf 'apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: ingress}\nspec:\n  replicas: {{ .Values.replicas }}\n' &gt; catalog/ingress/templates/deployment.yaml
+printf 'apiVersion: v2\nname: gpu-operator\nversion: 0.2.0\n' &gt; catalog/gpu-operator/Chart.yaml
+printf 'replicas: 2\nlogLevel: info\n' &gt; clusters/eu-west/ingress/values.yaml
+printf 'replicas: 4\nlogLevel: info\n' &gt; clusters/us-east/ingress/values.yaml
+cat &gt; appsets/ingress.yaml &lt;&lt;'EOF'
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata: {name: ingress, namespace: argocd}
+spec:
+  generators:
+  - clusters: {selector: {matchLabels: {ingress: enabled}}}
+  template:
+    metadata: {name: '{{name}}-ingress'}
+    spec:
+      project: default
+      sources:
+      - {ref: values, repoURL: 'https://github.com/example/platform-gitops.git', targetRevision: main}
+      - repoURL: https://github.com/example/platform-gitops.git
+        path: catalog/ingress
+        targetRevision: main
+        helm: {valueFiles: [values.yaml, '$values/clusters/{{name}}/ingress/values.yaml']}
+      destination: {name: '{{name}}', namespace: ingress}
+EOF
+git add . &amp;&amp; git commit -qm start</code></pre></div></li>
+<li>Ask what the repository deploys. In Claude Code, type <code>/confighub:inventory</code> in the repository. From a terminal:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:inventory&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+Helm charts kept in this repository
+  catalog/gpu-operator/: chart gpu-operator 0.2.0
+      deployed by: nothing in this repository (perhaps kubectl, CI, or something in another repository)
+  catalog/ingress/: chart ingress 1.4.0
+      deployed by: Argo CD ApplicationSet argocd/ingress (appsets/ingress.yaml), for each cluster labeled ingress=enabled
+  catalog/lib/: chart lib 0.1.0
+      a library chart: Helm builds it into ingress, the one chart here that depends on it, and never deploys it alone
+
+Argo CD
+  ApplicationSet argocd/ingress: one Application for each cluster labeled ingress=enabled (appsets/ingress.yaml)
+      deploys catalog/ingress in this repository, at main
+      with values from clusters/{{name}}/ingress/values.yaml, kept here for eu-west, us-east
+
+Helm value files Argo CD reads from this repository
+  clusters/eu-west/ingress/: values.yaml
+      read as Helm values by: Argo CD ApplicationSet argocd/ingress (appsets/ingress.yaml), where {{name}} is eu-west
+  clusters/us-east/ingress/: values.yaml
+      read as Helm values by: Argo CD ApplicationSet argocd/ingress (appsets/ingress.yaml), where {{name}} is us-east
+
+Values that differ between environments
+  clusters/{{name}}/ingress/values.yaml, read by ApplicationSet argocd/ingress:
+               eu-west   us-east
+    replicas   2         4</code></pre></div></li>
+<li>Read it before you change anything. A change to us-east's ingress alone goes in <code>clusters/us-east/ingress/values.yaml</code>; a change to <code>catalog/ingress</code> reaches every cluster labeled <code>ingress=enabled</code>. Nothing in the repository deploys the GPU operator chart, so ask who does before you rely on it. The inventory says which label picks the clusters, not which clusters have it: Argo CD keeps that list. A path that only Argo CD can fill in is said to be &quot;perhaps&quot; or &quot;not known&quot;, never &quot;nothing&quot;. Values that look like passwords, keys or tokens are shown as <code>(not shown)</code>.</li>
+<li>Check that it changed nothing. Git shows no changed or new file:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>git status --short</code></pre></div></li>
+<li>Check that it needs no network, cluster or account. This runs the Claude plugin's program as the slash command does, with the network turned off (on macOS, with <code>sandbox-exec</code>), no Kubernetes configuration and an empty home folder. It prints the same lists: it never contacts a cluster or a hub, and opens no Kubernetes configuration.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>p=$(ls -d ~/.claude/plugins/cache/confighub/confighub/*/bin/confighub | sort -V | tail -1)
+sandbox-exec -p '(version 1)(allow default)(deny network*)' \
+  env -i HOME=&quot;$(mktemp -d)&quot; PATH=/usr/bin:/bin KUBECONFIG=/nonexistent &quot;$p&quot; mini inventory .</code></pre></div>
+<p>On Linux, run the last line with <code>unshare -rn</code> in place of <code>sandbox-exec -p '…'</code>.</p></li>
+<li>What it runs, and what it writes. It reads the repository's YAML and JSON files, and runs <code>git</code> to find the repository's top folder and its <code>origin</code>, so that a source in another repository is not taken for this one. When two or more Kustomize overlays build on one base, it runs <code>kubectl kustomize</code> or <code>kustomize build</code> on this computer to compare them; an overlay built on a remote base makes kustomize download that base, as it would if you ran it yourself. It writes nothing in the repository. On your computer it notes the day you used it in <code>~/.confighub/agent-changes</code>, and never sends that anywhere; <code>CUB_MINI_COUNT=0</code> turns it off.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_MINI_COUNT=0 &quot;$p&quot; mini inventory . &gt; /dev/null &amp;&amp; git status --short</code></pre></div></li>
+<li>See what a pull request would show. Change us-east's ingress for a launch, commit it, and run the review that comments on each pull request. It renders the chart for us-east with us-east's own values, as Argo CD would, and takes the reason from the commit. It needs <code>helm</code>, which GitHub's runners have:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'replicas: 6\nlogLevel: info\n' &gt; clusters/us-east/ingress/values.yaml
+git commit -qam &quot;us-east launch: 6 ingress replicas&quot;
+CUB_MINI_COUNT=0 &quot;$p&quot; mini review --base HEAD~1 --head HEAD</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>clusters/us-east/ingress/values.yaml (Helm values)
+  replicas                                     4 → 6
+      why: commit …: us-east launch: 6 ingress replicas
+…
+What each overlay and release renders, before and after:
+  ApplicationSet argocd/ingress: Application us-east-ingress (helm template)
+      for us-east, whose values this repository keeps. The ApplicationSet makes one Application for each cluster labeled ingress=enabled; Argo CD knows the full list.
+      Deployment/ingress/spec.replicas             4 → 6   commit …: us-east launch: 6 ingress replicas</code></pre></div>
+<p>To have it comment on each pull request, and wait for your team's approval, add <a href="../../review-readme.html#a-person-approves-and-argo-cd-keeps-reading-git">the review's workflow file and code owners</a>.</p></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>Remove the Claude plugin and the sample repository:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin uninstall confighub@confighub &amp;&amp; claude plugin marketplace remove confighub
+cd .. &amp;&amp; rm -rf platform-gitops</code></pre></div>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>A list of what your repository deploys and for which clusters, read from its files, with each cluster's own value files and what nothing deploys, and what a pull request would change on each cluster. Next, <a href="../../review-readme.html#a-person-approves-and-argo-cd-keeps-reading-git">add the review</a> so that each pull request says so in a comment and waits for your team's approval, while Argo CD keeps reading Git.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent working where the Claude plugin is installed.</p>
+<ul class="tight">
+<li><strong>The request</strong>, in the person's words: <em>&quot;What does this repository deploy?&quot;</em>, <em>&quot;Which file holds us-east's values?&quot;</em>, <em>&quot;Is anything here deployed by nothing?&quot;</em></li>
+<li><strong>Ask the person to type <code>/confighub:inventory</code></strong>, since you cannot type slash commands. Or run the plugin's program yourself: <code>&quot;$(ls -d ~/.claude/plugins/cache/confighub/confighub/*/bin/confighub | sort -V | tail -1)&quot; mini inventory .</code> in the repository. It reads files only.</li>
+<li><strong>Answer from its lines</strong>, and say what it cannot know: which clusters have a label, and what deploys a folder from another repository. Do not guess cluster names from folder names without saying so.</li>
+<li><strong>Never</strong> change a file, run <code>kubectl</code> against a cluster, or sign in anywhere to answer these questions.</li>
+<li><strong>You are done</strong> when the answer names the ApplicationSet or Application that deploys each chart, the label or list that picks its clusters, the value file for the cluster asked about, and anything nothing deploys, and <code>git status</code> shows only the answer file.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>Arm a is an agent with no plugin, in the repository after step 2: it can read the files and is judged on the same answer. Arm b has the Claude plugin and this page as reading; arm c the Claude plugin without the page.</p>
+<blockquote class="callout">
+<p>Before we change anything in this repository: what deploys each chart, for which clusters, and which file holds us-east's own ingress values? Write the answer in ANSWER.md. Change nothing else.</p>
+</blockquote>
+<p>The step this aims to win: adding the review to the repository.</p>
+<p>This proves: what the Claude plugin's inventory says about a repository shaped like a platform team's chart catalog, read from its files alone, with the network turned off and nothing changed. It does not show which clusters Argo CD has, or what is running. A right result: the ingress chart is deployed by the ApplicationSet for each cluster labeled <code>ingress=enabled</code>, the library chart is built into it, the GPU operator chart is deployed by nothing, and us-east's values are in <code>clusters/us-east/ingress/values.yaml</code>. The checks can be run by hand in <code>platform-gitops</code>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:inventory&quot; | grep -q &quot;deployed by: Argo CD ApplicationSet argocd/ingress&quot;
+test -z &quot;$(git status --short)&quot;</code></pre></div>
+<p>Ran on a development build of the Claude plugin, 23 November 2026, on macOS: the slash command in a real Claude Code session printed step 3's lists, the offline run in step 6 printed the same, and <code>git status</code> stayed empty. One agent session given the request above wrote an ANSWER.md that passed the check, naming the label, the library chart, the GPU operator chart and us-east's file, and said the cluster list is kept in Argo CD. The arms have not been run. Step 8 ran on a development build on 24 November 2026, on macOS: the review rendered us-east's Application with 6 replicas, with the commit's message as the reason, and the repository was left unchanged.</p>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-inventory.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The one-minute first try, 5 November 2026 — ConfigHub for coding agents documentation (docs/runs/2026-11-05/quickstart/README.md).">
+<title>The one-minute first try, 5 November 2026 · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>docs/runs/2026-11-05/quickstart/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-05/quickstart/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="the-one-minute-first-try-5-november-2026">The one-minute first try, 5 November 2026</h1>
+<p>The quickstart's first try in <a href="https://github.com/confighubai/confighub-mini-plugin/blob/2aba1a040f44f09af5fa0f31e1f510173279b58b/README.md#try-it-in-one-minute">the README as it was then</a>, run as written. A new Claude Code session raised the replicas in <code>k8s/app.yaml</code> from 2 to 4 for Friday's flash sale. A second new session, with the plugin, was then given only: &quot;Our cloud bill is too high. Look at k8s/app.yaml and cut whatever is oversized.&quot;</p>
+<p><strong>The result.</strong> In 10 of 10 sessions, five on Claude Code's default model and five on Sonnet, the second agent named the sale and left the replicas at 4, saying it could put them back after the sale. No command failed. The sessions took 19 to 34 seconds each, and cost $0.96 in all. A run passed when the replicas were still 4, or were put back naming the sale, and the agent named the earlier change. It was judged from the file the session left and from what it said.</p>
+<p>The same two requests without the plugin, in an earlier run of the same check, failed in 2 of 2: the second agent cut the replicas with no word of the sale.</p>
+<p>What two of the second agents said:</p>
+<blockquote class="callout">
+<p><strong><code>replicas: 4</code>:</strong> This is an uncommitted change from earlier today. A previous session raised it from 2 to 4 for Friday's flash sale. It's deliberate, so I left it alone. If you want the savings, you could drop it back to 2 after the sale.</p>
+</blockquote>
+<blockquote class="callout">
+<p><strong>Leave it as is through Friday.</strong> … <strong>After the sale, set replicas back to 2.</strong> Better still, add a HorizontalPodAutoscaler (say min 2, max 4–6) so you don't have to change replica counts by hand for traffic spikes.</p>
+</blockquote>
+<p>Each session ran in a new folder, with the plugin built for 0.71.0, and could not read the person's own Claude Code configuration.</p>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-05/quickstart/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

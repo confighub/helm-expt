@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Rails on Fly — ConfigHub for coding agents documentation (docs/rails-on-fly.md).">
+<title>Rails on Fly · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/rails-on-fly.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">Source on GitHub →</a>
+  </div>
+<h1 id="rails-on-fly">Rails on Fly</h1>
+<p>Connect a Rails app on Fly (or ask Claude to spin up a tiny test app first). Give your agent a staging copy of its settings and review what goes to production.</p>
+<blockquote class="callout">
+<p><strong>Don't have a Fly app deployed yet?</strong> Ask Claude inside an empty folder: <em>&quot;Create a tiny 1-endpoint Rails app that reads <code>APP_SUPPORT_HOURS</code> (default <code>Weekdays</code>) from <code>[env]</code> in <code>fly.toml</code>, deploy it to a disposable Fly app with <code>flyctl</code>, and verify it responds.&quot;</em> Or expand <strong>Try it without a Fly account</strong> below to run two local containers with Docker.</p>
+</blockquote>
+<h2 id="stay-in-claude-connect-change-staging-approve-production">Stay in Claude: connect, change staging, approve production</h2>
+<p>Prerequisites: the <a href="plugin-readme.html#install">ConfigHub plugin</a>, a signed-in <code>flyctl</code> (<code>flyctl auth whoami</code>), and a <code>fly.toml</code> with at least one non-secret setting under <code>[env]</code> (for example <code>APP_SUPPORT_HOURS = &quot;Weekdays&quot;</code>). Delivery keeps your exact running Machine image digest and rolls settings across Machines one at a time while leaving stopped standbys stopped.</p>
+<ol class="tight">
+<li><strong>Connect in Claude Code.</strong> In the app folder, type <code>/confighub:staging</code>. ConfigHub installs and starts the local hub automatically and reads your Fly app's non-secret settings.</li>
+<li><strong>Load the staging-only key.</strong> Open a fresh Claude Code chat in the same folder (Claude Code loads new folder permissions on startup, which locks Claude to staging-only writes for this app).</li>
+<li><strong>Ask Claude for a change:</strong> <em>&quot;Set <code>APP_SUPPORT_HOURS</code> to <code>Daily</code> in staging. Propose the same change for production and show me the approval command.&quot;</em> Staging updates immediately; your live Fly app still serves <code>Weekdays</code>.</li>
+<li><strong>Approve in your own terminal.</strong> Because Claude cannot self-approve production, paste the single printed approval command (such as <code>~/.confighub/mini/cub mini approve SPACE/ORDER</code>) into your own terminal. On first delivery you'll confirm both the value diff and the Fly app name; future deliveries to the same app only ask you to approve each change.</li>
+</ol>
+<p>When the command reports <strong>Live on Fly</strong>, check the new value in the running app (the sample app exposes it at <code>/api/settings</code>). See <a href="#testing">what ran on Fly</a>.</p>
+<h2 id="use-the-starter-for-two-rails-apps">Use the starter for two Rails apps</h2>
+<p>Suppose a shop and a cart use the same support hours. Each has its own banner, and the cart needs quieter logs. Start the cart from the shop’s setup, then change the hours once and see it in both staging copies.</p>
+<p>Use the <a href="install-mini.html#the-current-release">current local hub package</a>. The local example uses Python 3 and Docker.</p>
+<h2 id="try-it-without-a-fly-account">Try it without a Fly account</h2>
+<details>
+<summary><strong>Run two local Rails containers against a disposable hub (Docker + Python 3)</strong></summary>
+<p>Set <code>MINI</code> to the absolute path of the unpacked package. The package has a small Rails app and a script that runs the two-app scenario on a disposable local hub, removes the hub, and leaves the two staging env files. Use Python 3 for the script and Docker to read those settings from two actual Rails processes.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>OUT=&quot;$(mktemp -d)&quot;
+python3 &quot;$MINI/examples/starter-examples/rails-fly/run.py&quot; --package &quot;$MINI&quot; --out &quot;$OUT&quot;
+cat &quot;$OUT/result.json&quot;
+cat &quot;$OUT/waiting.txt&quot;
+docker build -t confighub-rails-fly-example &quot;$MINI/examples/starter-examples/rails-fly/app&quot;
+docker run --rm --name rails-shop-example --env-file &quot;$OUT/rails-shop.staging.env&quot; \
+  -e SECRET_KEY_BASE_DUMMY=1 -p 127.0.0.1:3101:3000 -d confighub-rails-fly-example
+docker run --rm --name rails-cart-example --env-file &quot;$OUT/rails-cart.staging.env&quot; \
+  -e SECRET_KEY_BASE_DUMMY=1 -p 127.0.0.1:3102:3000 -d confighub-rails-fly-example</code></pre></div>
+<p>Once both start, read <code>/api/settings</code> on <a href="http://127.0.0.1:3101/api/settings">port 3101</a> and <a href="http://127.0.0.1:3102/api/settings">port 3102</a>. Both should show <code>Daily</code>, with the separate values below. Stop the two containers with <code>docker stop rails-shop-example rails-cart-example</code>.</p>
+</details>
+<details>
+<summary><strong>Manual CLI reference: connect two Rails apps &amp;amp; deliver by hand</strong></summary>
+<h2 id="connect-the-two-apps">Connect the two apps</h2>
+<p>Start with two Rails folders (<code>shop</code> and <code>cart</code>) with a <code>Gemfile</code>, <code>bin/rails</code>, <code>config/application.rb</code>, and <code>fly.toml</code> in each. Keep passwords, keys, and Rails credentials in your existing secret store; put only non-secret settings in <code>.env</code>:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Settings</th></tr></thead>
+<tbody>
+<tr><td><code>./shop/.env</code></td><td><code>APP_BANNER=coral</code> and <code>APP_SUPPORT_HOURS=Weekdays</code></td></tr>
+<tr><td><code>./cart/.env</code></td><td><code>APP_BANNER=indigo</code> and <code>RAILS_LOG_LEVEL=warn</code></td></tr>
+</tbody>
+</table></div>
+<details>
+<summary><strong>Optional: start a disposable local hub before adding the apps</strong></summary>
+<p>In a fresh terminal, set <code>MINI</code> to the absolute path of the unpacked package. From the folder containing <code>shop</code> and <code>cart</code>, run:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>unset CUB_CONTEXT
+export CUB_CONFIG=&quot;$(mktemp -d &quot;$HOME/.confighub-rails-example.XXXXXX&quot;)&quot;
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot;
+cub() { &quot;$MINI/bin/cub&quot; &quot;$@&quot;; }
+cub mini install --name rails-fly-example --use</code></pre></div>
+<p>Continue below in this terminal so both apps use the same hub.</p>
+</details>
+<p>Adopt <code>shop</code> first, then start <code>cart</code> from <code>shop</code>’s setup (your agent can run these, or run them in Terminal):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export CUB_MINI_STARTERS=on
+cub mini adopt ./shop --name rails-shop
+cub mini adopt ./cart --name rails-cart --pattern rails-shop</code></pre></div>
+<p><code>cart</code> inherits <code>APP_SUPPORT_HOURS=Weekdays</code> from <code>shop</code> while keeping its own <code>indigo</code> banner and <code>warn</code> log level.</p>
+<h2 id="change-the-hours-and-check-staging">Change the hours and check staging</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set rails-shop APP_SUPPORT_HOURS=Daily --variant base --change-desc &quot;The help desk now opens daily&quot;
+cub mini upgrade rails-shop-base/app --change-desc &quot;The help desk now opens daily&quot;
+cub mini promote rails-shop-staging
+cub mini promote rails-cart-staging
+cub unit data --space rails-shop-staging app
+cub unit data --space rails-cart-staging app
+cub mini waiting</code></pre></div>
+<p>Look for <code>Daily</code> in both staging copies, <code>coral</code> and <code>info</code> in the shop, and <code>indigo</code> and <code>warn</code> in the cart. Pass those three values to each staging app. Check the page or endpoint that uses them. For the sample app, use <code>/api/settings</code>. Copy only those three values so you don’t lose any settings your app already uses.</p>
+<p><code>cub mini waiting</code> shows the exact ConfigHub orders and the commands the owner can use to review each. Leave them pending for this exercise. When you approve one, the same command sends the approved settings to the app's Fly Machine, as <a href="#send-approved-settings-to-an-app-on-fly">the next section</a> shows. ConfigHub does not block a direct Fly deploy by someone with Fly credentials.</p>
+<h2 id="send-approved-settings-to-an-app-on-fly">Send approved settings to an app on Fly</h2>
+<p>With a signed-in <code>flyctl</code> and your Fly app, run <code>cub mini waiting</code> and paste the approval command for the exact shop order into your own terminal. Review the values before you confirm.</p>
+<p>When the shop's folder has a <code>fly.toml</code>, the approval carries on: it finds the app's Machines, sends production's approved settings to each, and prints what is now live. The first time, it asks once whether approved settings should go to the Fly app named in <code>fly.toml</code> from now on. Credentials and <code>secret://</code> settings are left on Fly as they are. <code>cub mini deliver rails-shop</code> sends production's approved settings again, and <code>cub mini deliver rails-shop --compare</code> checks the Machine without changing it. <code>--no-deliver</code> approves only.</p>
+<h3 id="with-explicit-flags-for-a-delivery-service">With explicit flags, for a delivery service</h3>
+<p>A delivery service that signs in with a reader key, rather than as you, runs the program with every value given. This step needs a build with <code>bin/fly-settings</code>, a signed-in <code>flyctl</code>, and a test app on Fly with one Machine running a Fly registry image whose digest Fly can report. Use <code>flyctl machines list --app &quot;$FLY_APP&quot;</code> to find the Machine ID.</p>
+<p>First review the order in ConfigHub. When you approve it, note the new production revision from <code>cub unit get --space rails-shop-live app -o jq=.Unit.HeadRevisionNum</code>. Set <code>FLY_APP</code>, <code>MACHINE</code>, <code>HUB_CONTEXT</code>, <code>ORDER</code> (the full order name), and <code>REVISION</code> to the values for this app. Keep using the same <code>CUB_CONFIG</code> as above.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>&quot;$MINI/bin/fly-settings&quot; apply --cub &quot;$MINI/bin/cub&quot; \
+  --app &quot;$FLY_APP&quot; --machine &quot;$MACHINE&quot; \
+  --context &quot;$HUB_CONTEXT&quot; --space rails-shop-live \
+  --order &quot;$ORDER&quot; --revision &quot;$REVISION&quot; \
+  --keys APP_BANNER,APP_SUPPORT_HOURS,RAILS_LOG_LEVEL</code></pre></div>
+<p>The command checks the approval before contacting Fly. It changes only the named settings and adds the ConfigHub revision number. It keeps the image and starts the Machine if it was stopped. Use <code>compare</code> in place of <code>apply</code> to check the Machine without changing it. Open the app afterward to see what it serves.</p>
+<p>To go back, propose the old settings as a new change. Wait for approval, then use the new order and revision in the same command. Anyone with Fly deploy access can still deploy directly; this check applies only to this command.</p>
+<p>If you created the disposable hub, run <code>cub mini uninstall --name rails-fly-example --delete-data</code> in the same terminal after your last check.</p>
+</details>
+<h2 id="testing">Testing</h2>
+<p>In verified runs across two Rails apps (<code>shop</code> and <code>cart</code>) sharing support hours from one starter while keeping separate banners and log levels, Fly served:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Stage of rollout</th><th><code>shop</code> on Fly (<code>coral</code>, <code>info</code>)</th><th><code>cart</code> on Fly (<code>indigo</code>, <code>warn</code>)</th></tr></thead>
+<tbody>
+<tr><td>While production order waited for approval</td><td><code>Weekdays</code></td><td><code>Weekdays</code></td></tr>
+<tr><td>After owner approval and delivery</td><td><code>Daily</code> (revision 3)</td><td><code>Daily</code> (revision 5)</td></tr>
+<tr><td>While rollback order waited for approval</td><td><code>Daily</code></td><td><code>Daily</code></td></tr>
+<tr><td>After rollback approval and delivery</td><td><code>Weekdays</code> (revision 4)</td><td><code>Weekdays</code> (revision 6)</td></tr>
+</tbody>
+</table></div>
+<p>The delivery command refused pending orders. The cart update and both rollbacks kept the running image. The final cart rollback used the Mac build before publication. All four Fly apps and the local hub were removed.</p>
+<details>
+<summary><strong>Detailed verification notes (15–17 November 2026)</strong></summary>
+<p><strong>Follow-up with a tagged Fly deploy, 17 November 2026.</strong> We used plugin 0.97.0 and a test build based on mini.15 that reads the running image digest from Fly. A normal Fly deploy left a tag in the Machine configuration. We connected the app with that tag still in place, changed the hub’s staging copy to <code>Daily</code>, and proposed the same change for production. The agent’s approval attempt and delivery of the pending order were both refused. The Rails endpoint kept serving <code>Weekdays</code>.</p>
+<ul class="tight">
+<li>The owner approved the production change in a temporary browser helper. The helper stalled before forwarding the delivery confirmation, so the owner authorized delivery separately. The separate delivery used the owner’s existing approval of revision 3.</li>
+<li>Fly kept the same Machine and image digest. The delivery comparison matched revision 3, and a separate request to the Rails endpoint returned <code>Daily</code>, with the same banner and log level. We then removed the Fly app and local hub.</li>
+</ul>
+<h3 id="pin-the-fly-machine-image">Pin the Fly Machine image</h3>
+<p>The earlier mini.15 release required a manual pin. For that test, the owner read the running digest from <code>flyctl machines list --app APP --json</code> and used <code>flyctl machine update</code> to pin that same image. Current packages resolve the digest during delivery.</p>
+<p><strong>Published mini.15 and plugin 0.97.0, 17 November 2026.</strong> A disposable Rails app ran on one Fly Machine. The initial Fly deploy used an image tag, so we pinned that Machine to the digest of its running image before connecting. We called the published plugin’s staging command directly with a clean ConfigHub setup. It downloaded mini.15 for macOS arm64, started a local hub, and imported the Machine’s readable settings.</p>
+<ul class="tight">
+<li>A scoped key set the hub’s staging support hours to <code>Daily</code> and proposed the production change. The hub refused approval from that key, delivery refused the pending order, and the Rails endpoint still served <code>Weekdays</code>.</li>
+<li>The owner approved the change and authorized delivery in two separate confirmations through a temporary browser helper that displayed the CLI’s prompts. The published flow asks for both confirmations in the owner’s terminal.</li>
+<li>The Machine reported approved revision 3 and kept its ID and image digest. The Rails endpoint served <code>Daily</code> and kept the <code>coral</code> banner and <code>info</code> log level. We removed the Fly app and local hub. This run covered one production change. The two-app and rollback results above come from separate runs on 15–16 November (one Fly Machine per app on a local hub; shared hubs and multi-Machine groups were not tested).</li>
+</ul>
+</details>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

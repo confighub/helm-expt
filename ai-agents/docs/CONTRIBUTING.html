@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Contribute to ConfigHub for coding agents — ConfigHub for coding agents documentation (CONTRIBUTING.md).">
+<title>Contribute to ConfigHub for coding agents · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>CONTRIBUTING.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/CONTRIBUTING.md">Source on GitHub →</a>
+  </div>
+<h1 id="contribute-to-confighub-for-coding-agents">Contribute to ConfigHub for coding agents</h1>
+<p>The quickest contribution is to try a <a href="examples/walkthroughs/README.html">walkthrough</a> and tell us where you got stuck. <a href="https://github.com/confighubai/confighub-mini-plugin/issues/new">Open an issue</a> with your operating system, agent and plugin versions, the guide you followed, what you expected, and the smallest example that shows what happened. Remove credentials, private settings and customer data from commands and output before posting.</p>
+<ul class="tight">
+<li><strong>Fix a guide or example.</strong> Open a pull request. If a command changes, run it on the released package and say which version you used. A stand-in, a simulated reader and a real provider run are different kinds of evidence.</li>
+<li><strong>Share a starter.</strong> Start from <a href="write-a-starter.html">the starter author guide</a>. It shows the example and the command that checks detection, protects existing values and tests the cub plugin, if there is one. Include the YAML, a small app or fixture, and the check result in an issue. You don't need a provider account to start.</li>
+<li><strong>Propose a plugin change.</strong> Open an issue with the behavior you want and a small example. The release generates <code>plugins/confighub/</code>; edits to that directory here won't carry into the next release.</li>
+</ul>
+<p>For documentation changes, run these checks from the repository root. They use Python 3 and don't start a hub:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>python3 -I .github/tools/check-links.py .
+python3 -I .github/tools/lint-walkthroughs.py examples/walkthroughs
+python3 -I .github/tools/llms-txt.py . | diff -u llms.txt -</code></pre></div>
+<h2 id="whats-in-this-repository">What's in this repository</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Folder</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td><code>plugins/confighub/</code></td><td>The Claude plugin. Each release builds it, so please don't edit it here</td></tr>
+<tr><td><code>.claude-plugin/</code>, <code>.agents/</code></td><td>The marketplace files Claude Code and Codex read</td></tr>
+<tr><td><code>docs/</code></td><td>The guides</td></tr>
+<tr><td><code>review/</code></td><td>A GitHub Action that comments on each pull request with every setting it changes, and why</td></tr>
+<tr><td><code>approval-check/</code></td><td>A pull-request check that the settings match what the hub approved, for branch protection</td></tr>
+<tr><td><code>ci/</code></td><td>GitHub Actions jobs that run a coding agent in CI</td></tr>
+<tr><td><code>examples/</code></td><td>Runnable examples, such as a service on a Linux VM</td></tr>
+<tr><td><code>gitops/</code></td><td>A small <code>docker</code> wrapper for kind clusters on OrbStack</td></tr>
+<tr><td><code>evaluate/</code></td><td>Runs our evaluation of the Claude plugin with your own models</td></tr>
+<tr><td><code>entire-plugin.yml</code></td><td>Installs the Claude plugin into the CLI of <a href="https://entire.io">Entire</a>, if you use it</td></tr>
+<tr><td><code>AGENTS.md</code>, <code>llms.txt</code></td><td>What an AI agent should read first, and every page listed for AI agents</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/CONTRIBUTING.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

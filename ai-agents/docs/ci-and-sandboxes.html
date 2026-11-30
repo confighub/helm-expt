@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="In CI or a sandbox — ConfigHub for coding agents documentation (docs/ci-and-sandboxes.md).">
+<title>In CI or a sandbox · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/ci-and-sandboxes.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/ci-and-sandboxes.md">Source on GitHub →</a>
+  </div>
+<h1 id="in-ci-or-a-sandbox">In CI or a sandbox</h1>
+<p>This page is for running the Claude plugin in a CI job, a container, or any machine that is thrown away afterwards. The problem is that the Claude plugin's record lives on the machine, so it goes when the machine goes. This page shows how to load the Claude plugin, how to keep its record, and what it does there.</p>
+<p>The <strong>record</strong> is the Claude plugin's list of what agents changed, with the request that caused each change and the reason given (<a href="how-it-works.html">how it works</a>).</p>
+<h2 id="loading-the-plugin">Loading the plugin</h2>
+<p>From a checkout of this repository, this loads the Claude plugin for one session, with no install step:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude --plugin-dir plugins/confighub</code></pre></div>
+<p>Each <a href="how-it-works.html#settings">setting</a> is an environment variable, so a job sets them in its environment.</p>
+<h2 id="keeping-the-record">Keeping the record</h2>
+<p>The record is kept in <code>~/.confighub/agent-changes</code>, which goes when the sandbox goes. To keep it, turn on one of these:</p>
+<ul class="tight">
+<li><code>CUB_MINI_RECORD_IN_REPO=1</code> puts the record in each commit the agent makes.</li>
+<li><code>CUB_MINI_PULL_REQUEST=1</code> puts it in each pull request the agent opens.</li>
+</ul>
+<p>An agent in a fresh checkout has no record of its own. When it reads a file that the records in the repository cover, it is told the history from those records.</p>
+<h2 id="the-stop-across-sandboxes">The stop across sandboxes</h2>
+<p>The Claude plugin stops a deploy that would undo an earlier agent's change, once, and gives the reason (<a href="how-it-works.html#the-stop-before-a-deploy-that-would-undo-a-change">the stop</a>). This works in a new sandbox with an empty configuration too. The records in the repository are enough to hold the agent back, with the reason the earlier sandbox gave.</p>
+<p>For this, turn on <code>CUB_MINI_ASK_REASONS=1</code> with <code>CUB_MINI_RECORD_IN_REPO=1</code>. This is because a record kept in the repository has reasons, and never requests.</p>
+<p>Without the Claude plugin, a second sandbox often undoes the first sandbox's change without a word. With it, the second sandbox is told the earlier change and its reason before it deploys.</p>
+<h2 id="in-a-github-actions-job">In a GitHub Actions job</h2>
+<p>The same works in a GitHub Actions job on <code>ubuntu-latest</code>, with a kind cluster (Kubernetes in Docker) in the runner. An agent with the Claude plugin is told about the earlier change before it applies the manifests, whether or not there's anyone to ask.</p>
+<h2 id="reviewing-pull-requests">Reviewing pull requests</h2>
+<p>The <a href="review-readme.html">pull-request review</a> Action needs neither the Claude plugin nor a hub (a ConfigHub server).</p>
+<h2 id="an-agent-in-ci-that-keeps-your-teams-reasons">An agent in CI that keeps your team's reasons</h2>
+<p>See <a href="ci-readme.html">ci/</a>. The agent makes its change in a local hub of its own. The local hub is ConfigHub, small, for one machine (<a href="install-mini.html">install the local hub</a>). The agent's local hub is started from a file in the repository. The job hands back a pull request with each changed value, and a <code>CHANGES.md</code> that says why each is set.</p>
+<p>For example, asked to roll out a new image to every environment, the agent took the image into dev and prod after a dry run of each, and kept production's 4 replicas for a sale. The branch it handed back said why in <code>CHANGES.md</code>.</p>
+<h2 id="an-agent-in-ci-that-proposes-and-a-person-who-approves">An agent in CI that proposes, and a person who approves</h2>
+<p>See <a href="ci-readme.html#an-agent-in-ci-that-proposes-and-a-person-who-approves">ci/agent-proposes.yml</a>. This runs on the organization's shared hub. The agent has a key of its own. With it, the agent can change the base, which is the version of the configuration you change, and ask for approval. It can never approve. The person you name approves in ConfigHub, and Argo CD or Flux deploys the change. The words are explained in <a href="approvals.html">approvals</a>.</p>
+<p>It works from GitHub against a shared hub on confighub.com. For example, the agent proposes 3 replicas, production stays at 2 until the approval, and runs 3 a few seconds after it.</p>
+<h2 id="guarding-sandbox-boot-with-mini-exec-and-confighubconnectionsyaml">Guarding sandbox boot with <code>mini exec</code> and <code>.confighub/connections.yaml</code></h2>
+<p>For local <code>nono</code> containers, Daytona sandboxes, Google AX cloud agents, Unikraft microVMs, or CI test runners where live production credentials must never enter the environment:</p>
+<ul class="tight">
+<li>Declare typed connections in <code>.confighub/connections.yaml</code> (<code>env://VAR</code>, <code>1password://vault/item</code>, <code>vault://path#field</code>, or host-only <code>host://...</code>) and pass <code>--mode test</code> or <code>--env sandbox|staging</code>: <code>confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture -- CMD</code> (or the equivalent <code>confighub env exec ...</code>).</li>
+<li>When attached to a hub via <code>.confighub-app</code>, <code>mini exec</code> pulls approved staging settings (<code>&lt;app&gt;-staging</code> falling back to <code>&lt;app&gt;-base</code>) into the sandbox process at boot before resolving typed connections (pass <code>--no-pull</code> to skip or <code>--pull</code> to require it).</li>
+<li>Any resolved credential starting with <code>sk_live_</code>, <code>rk_live_</code>, <code>pk_live_</code>, or pointing at <code>mode: prod</code>, fails before the child process boots.</li>
+<li>With <code>--capture</code> (including on <code>SIGTERM</code> / <code>SIGINT</code> preemption) or persistent-shell mode (<code>eval &quot;$(confighub env shell --app shop --mode test --capture-on-exit)&quot;</code>), tuned non-secret changes survive sandbox teardown: they propose into <code>cub mini waiting --card</code> when attached, or save locally in <code>~/.confighub</code> (<code>confighub mini exec --list</code>). See the <a href="examples/walkthroughs/tool-nono-daytona.html">nono + Daytona safe sandbox guide</a>.</li>
+</ul>
+<h3 id="partner-runtime-templates">Partner runtime templates</h3>
+<p><strong>Daytona (<code>.devcontainer/devcontainer.json</code>):</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>{
+  &quot;name&quot;: &quot;shop-sandbox&quot;,
+  &quot;postStartCommand&quot;: &quot;confighub env exec --app shop --env sandbox --mode test --capture -- npm run test:smoke&quot;
+}</code></pre></div>
+<p><strong>Unikraft (<code>Kraftfile</code> / entrypoint wrapper):</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>confighub env exec --app shop --env sandbox --mode test --connections .confighub/connections.yaml --capture -- ./server</code></pre></div>
+<p><strong><code>nono</code> / Google AX interactive shell (<code>starters/nono.yaml</code> &amp; <code>starters/google-ax.yaml</code>):</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>nono run -- sh -c 'eval &quot;$(confighub env shell --app shop --env sandbox --mode test --capture-on-exit)&quot; &amp;&amp; claude'</code></pre></div>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/ci-and-sandboxes.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

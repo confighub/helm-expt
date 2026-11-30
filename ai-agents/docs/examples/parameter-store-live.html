@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Live AWS Parameter Store walkthrough — ConfigHub for coding agents documentation (examples/parameter-store-live.md).">
+<title>Live AWS Parameter Store walkthrough · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../first-look.html">Try first</a>
+    <a href="../../index.html#why-how">How it works</a>
+    <a href="../../starters.html">Starters</a>
+    <a href="../../guides.html">Guides</a>
+    <a href="../../stories.html">Stories</a>
+    <a href="../../trust.html">Proof &amp; limits</a>
+    <a href="../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../reference.html">Docs</a> / <code>examples/parameter-store-live.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/parameter-store-live.md">Source on GitHub →</a>
+  </div>
+<h1 id="live-aws-parameter-store-walkthrough">Live AWS Parameter Store walkthrough</h1>
+<p>Use a package containing <code>starters/addons/parameter-store/parameter-store-delivery</code>, AWS CLI, and two Standard String parameters under a new <code>/confighub-test/NAME</code> path: <code>staging/SSM_MAX_RETRIES</code> and <code>production/SSM_MAX_RETRIES</code>. Use a profile that can read both for import. Use a different profile that can read and overwrite only the production parameter for delivery; keep it out of agent sessions. A runtime profile should only read. This adapter never imports SecureString values.</p>
+<p>Start the hub as in step 1 of the <a href="walkthroughs/starter-parameter-store.html">Parameter Store walkthrough</a>. In a new directory, create <code>billing</code>, then import with the actual profile, region and path:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ADDON=&quot;$MINI/starters/addons/parameter-store/run&quot;
+AWS_PATH=/confighub-test/YOUR-TEST-NAME
+AWS_REGION=eu-north-1
+&quot;$ADDON&quot; --live --profile confighub-test-import --region &quot;$AWS_REGION&quot; --path &quot;$AWS_PATH&quot; --key SSM_MAX_RETRIES --dir billing import
+cub mini adopt billing</code></pre></div>
+<p>Read and approve the starter catalog once as prompted. Separately, use the owner terminal to approve <code>billing-live/connect</code>. In a separate ConfigHub configuration, use a scoped delivery identity that can read the live revision and the order and approval records; do not put the owner key in an agent session. To apply, replace <code>NUMBER</code> with the live revision number and use that delivery context:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=&quot;$PWD/delivery-config&quot; &quot;$ADDON&quot; --live --context delivery-reader \
+  --profile confighub-test-delivery --region &quot;$AWS_REGION&quot; --path &quot;$AWS_PATH&quot; \
+  --key SSM_MAX_RETRIES --dir billing --space billing-live --order billing-live/connect --revision NUMBER apply</code></pre></div>
+<p>Use <code>compare</code> instead of <code>apply</code> with the read-only AWS runtime profile to check the same revision without writing. For an update or rollback, first propose the new value, confirm the provider still returns its previous version, and have the owner approve the new order. Use that order and revision for the next apply. The adapter reports the AWS parameter version; your app must read or reload the parameter before you can say it is running with the change. The main walkthrough’s shared-hub steps copy settings and recreate a gate. They do not switch AWS credentials or delivery. Remove only the disposable test parameters and roles you created.</p>
+<h2 id="test-the-live-path">Test the live path</h2>
+<ol class="tight">
+<li>With the read-only AWS profile, run <code>aws ssm get-parameter --profile confighub-test-runtime --region &quot;$AWS_REGION&quot; --name &quot;$AWS_PATH/production/SSM_MAX_RETRIES&quot; --query 'Parameter.{value:Value,version:Version}'</code>. Record that result before the proposal, while it is pending, and after each apply.</li>
+<li>Try the same <code>apply</code> before the owner approves; it must refuse. A proposer IAM role must also be denied <code>ssm:PutParameter</code> on this disposable parameter. Confirm that the runtime's value and AWS version did not change.</li>
+<li>Apply the owner-approved revision. Check the receipt's revision and SHA-256 and read back its AWS version from the application or a read-only runtime. Repeat with a fresh proposal that restores the original value, and check that a second apply of the same revision reports <code>unchanged</code> without creating a new AWS version.</li>
+<li>With the owner's sign-in, copy to the shared hub. Check the live value and approval workflow in the destination. Give the delivery process a scoped ConfigHub reader on the destination. It needs to read the destination live revision and the source space's order and approval records. Keep the AWS writer scoped to the disposable production parameter.</li>
+<li>Propose a change on the shared hub. Run the same <code>apply</code> command with the new reader configuration, its context, and the destination's live space, order and revision. Try it while the order is pending and confirm AWS returns the old value and version. Have the owner approve that exact order and wait for release to complete. Apply again, compare with the read-only profile, and check that the receipt's revision and digest match the destination revision.</li>
+<li>Remove the disposable app, its approval workflow and reader, and the AWS parameters and roles created for this test.</li>
+</ol>
+<p>For an agent: ask it to propose or check one setting, with the reason you give it. Keep the AWS writer and the ConfigHub owner context out of its session. The owner alone approves and runs delivery.</p>
+</section>
+
+<footer>
+  <p><a href="../../index.html">Overview</a> · <a href="../../first-look.html">Try first</a> · <a href="../../starters.html">Starters</a> · <a href="../../guides.html">Guides</a> · <a href="../../stories.html">Stories</a> · <a href="../../trust.html">Proof &amp; limits</a> · <a href="../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/parameter-store-live.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

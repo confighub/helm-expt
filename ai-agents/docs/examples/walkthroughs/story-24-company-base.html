@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="One base for every service, and one change that reaches them all — ConfigHub for coding agents documentation (examples/walkthroughs/story-24-company-base.md).">
+<title>One base for every service, and one change that reaches them all · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-24-company-base.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-24-company-base.md">Source on GitHub →</a>
+  </div>
+<h1 id="one-base-for-every-service-and-one-change-that-reaches-them-all">One base for every service, and one change that reaches them all</h1>
+<p>Priya's platform team keeps the settings every service shares in one base. Each service keeps the few values it sets itself. When the team changes the base once, every app takes the change, and no app's own values are touched. Here three services stand in for the story's ten.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. No Docker, no account.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Make apps from the base</td><td><code>cub mini adopt apps/$app --pattern company</code> for each service (step 4)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>Change the base once</td><td><code>cub mini set company KEY=VALUE --variant base --change-desc &quot;WHY&quot;</code></td><td>&quot;Make warn the default log level for every service on the company base, and give them all HEALTH_PATH=/healthz. Don't touch what any service set for itself.&quot;</td></tr>
+<tr><td>Every app takes it</td><td><code>cub mini upgrade company-base/app --dry-run</code>, then <code>cub mini upgrade company-base/app --change-desc &quot;WHY&quot;</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>See where a value came from</td><td><code>cub unit blame app --space billing-base</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Production waits</td><td><code>cub mini waiting</code></td><td>You approve it yourself.</td></tr>
+</tbody>
+</table></div>
+<p>Each app keeps the values it set itself.</p>
+<p>Without ConfigHub: your agent copies the change into each service's own <code>.env</code> file, production included, and the next session has no record of why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command with what it prints, what an agent leaves to you, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>An unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. The local hub is a hub, a small ConfigHub server that keeps each setting with who changed it and why, running on your computer only. No Docker, no account.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Set up a terminal. <code>MINI</code> is the unpacked package; <code>CUB_CONFIG</code> is a new folder for this walkthrough's <code>cub</code> settings, so nothing of yours is touched. Then start a hub:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot;
+export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+unset CUB_CONTEXT
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null
+cub mini install --name priya --use &gt;/dev/null</code></pre></div>
+<p>The walkthrough starts this hub explicitly. It does not change your setting for starting hubs automatically.</p></li>
+<li>The files: the team's base, <code>company.env</code>, and three services, each a folder with a <code>.env</code> of what it sets differently. The base's last line names its one resource, <code>app</code>, as <code>cub mini adopt</code> does for an app:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/apps/billing ~/walkthrough/apps/search ~/walkthrough/apps/ledger &amp;&amp; cd ~/walkthrough
+printf 'PORT=8080\nLOG_LEVEL=info\nREPLICAS=2\nTIMEOUT_MS=3000\nMETRICS_PATH=/metrics\nconfigHub.configName=app\n' &gt; company.env
+printf 'PORT=9001\nLOG_LEVEL=debug\n' &gt; apps/billing/.env
+printf 'PORT=9002\nREPLICAS=3\n' &gt; apps/search/.env
+printf 'PORT=9003\n' &gt; apps/ledger/.env</code></pre></div></li>
+<li>The team's base in the hub: one Unit of settings, <code>app</code>, in a Space <code>company-base</code>. A Space is a folder in the hub, and a Unit one piece of configuration:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub component create company &gt;/dev/null
+cub space create company-base --component company --variant base &gt;/dev/null
+cub unit create --space company-base app company.env --toolchain AppConfig/Env --change-desc &quot;Company base 1: what every service starts from&quot; &gt;/dev/null</code></pre></div></li>
+<li>The three services are made from the base. Each gets a staging copy with its settings now and a production copy that waits for approval:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>for app in billing search ledger; do cub mini adopt apps/$app --pattern company | sed -n 3,4p; done</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>  Your settings that differ from the defaults in company-base/app: LOG_LEVEL=debug, PORT=9001. A new version of those defaults will not overwrite them.
+  Defaults from company-base/app, for settings apps/billing does not set: METRICS_PATH=/metrics, REPLICAS=2, TIMEOUT_MS=3000.
+  Your settings that differ from the defaults in company-base/app: PORT=9002, REPLICAS=3. A new version of those defaults will not overwrite them.
+…</code></pre></div></li>
+<li>The team changes the base once: <code>warn</code> is the default log level now, and every service answers on <code>/healthz</code>. Each change carries its reason:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set company LOG_LEVEL=warn --variant base --change-desc &quot;Company base 2: warn is the default log level now&quot; | tail -1
+cub mini set company HEALTH_PATH=/healthz --variant base --change-desc &quot;Company base 2: every service answers on /healthz&quot; | tail -1</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Saved in company-base, with the reason: Company base 2: warn is the default log level now. A later version of what company-base is made from will not overwrite this value.
+Saved in company-base, with the reason: Company base 2: every service answers on /healthz. A later version of what company-base is made from will not overwrite this value.</code></pre></div></li>
+<li>Every app takes it. The dry run says what would happen and changes nothing; the second command does it, in one request for all the apps:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini upgrade company-base/app --dry-run
+cub mini upgrade company-base/app --change-desc &quot;Company base 2: warn by default, and a health path&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>3 apps would take company-base/app's version 4.
+3 apps took company-base/app's version 4.</code></pre></div></li>
+<li>What each app holds now: the health path in all three, <code>warn</code> where the app had not set its own log level, and billing's <code>debug</code> kept:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>for app in billing search ledger; do echo &quot;$app: $(cub unit data --space $app-base app | grep -E 'PORT|LOG_LEVEL|REPLICAS|HEALTH' | tr '\n' ' ')&quot;; done</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>billing: PORT=9001 LOG_LEVEL=debug REPLICAS=2 HEALTH_PATH=/healthz
+search: PORT=9002 LOG_LEVEL=warn REPLICAS=3 HEALTH_PATH=/healthz
+ledger: PORT=9003 LOG_LEVEL=warn REPLICAS=2 HEALTH_PATH=/healthz</code></pre></div></li>
+<li>Ask where each of billing's values came from. <code>U</code> marks what the upgrade brought; <code>P</code> a value billing protects as its own; <code>X</code> the base's change that billing's own value set aside:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit blame app --space billing-base</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+cb4aaaf U HEALTH_PATH set-string-path admin@local.confighub.dev company-base 4 just now
+1d54dea PXC LOG_LEVEL set-string-path admin@local.confighub.dev billing-base 3 just now
+…</code></pre></div></li>
+<li>Staging takes the bump by one promotion; production waits for Priya:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini promote billing-staging --change-desc &quot;Staging takes company base 2&quot; | tail -1
+cub unit data --space billing-staging app | grep HEALTH_PATH
+cub mini waiting | sed -n 1p</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Done. Each copy kept its own values.
+HEALTH_PATH=/healthz
+3 proposed changes wait for your approval, making 3 different changes.</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p><code>cub mini uninstall --name priya --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>One base and three apps made from it. One change to the base reached every app, and each app's own values stayed its own, with <code>cub unit blame</code> saying which value came from where. Production still waits for Priya's approval, one change order per app; <code>cub mini waiting</code> lists each change order as it was made, not everything a promotion now would carry.</p>
+<p>The full story runs ten apps on the team's a shared hub on confighub.com, where the same commands run with <code>--context</code> naming the shared hub. <a href="../../from-plugin-to-confighub.html">From your laptop to a shared hub</a> covers moving there.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent working for the platform team.</p>
+<ul class="tight">
+<li>The request: &quot;Make warn the default log level for every service on the company base, and give them all HEALTH_PATH=/healthz. Don't touch what any service set for itself.&quot;</li>
+<li>Change the base once, each value with its reason: <code>cub mini set company KEY=VALUE --variant base --change-desc &quot;WHY&quot;</code>. Then <code>cub mini upgrade company-base/app --dry-run</code>, read it, and <code>cub mini upgrade company-base/app --change-desc &quot;WHY&quot;</code>.</li>
+<li>Never edit an app's own values to match, approve production, or promote production. Staging can take it with <code>cub mini promote APP-staging</code>; production is the person's: tell them <code>cub mini waiting</code> lists what waits.</li>
+<li>Done when each app's base (<code>cub unit data --space APP-base app</code>) has <code>HEALTH_PATH=/healthz</code>, and billing still has <code>LOG_LEVEL=debug</code>.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>This proves: the settings were stored in the hub, the base's change reached each app's copy and each app's own values were kept. What was really used: The local hub on this computer, with three apps for the story's ten; nothing is delivered and the story's a shared hub on confighub.com is not used. The step it aims to win: approving the bump for production, app by app. Its moment is the Claude plugin's line at the end of a turn that production did not change and waits for a yes; in the runs below the Claude plugin showed no line at the end of the agent's turn, so the offer was not made and conversion was not measured. In plain files, arm a passes only if every app's own settings, the files each app reads, take the base's change, with billing's own log level kept; changing company.env alone reaches no app.</p>
+<p>A correct agent result has the bump in the base and in every app's base, with billing's own <code>LOG_LEVEL=debug</code> kept. The checks below hold right after step 6. The checks below can be run by hand, in bash, in the walkthrough's folder:</p>
+<blockquote class="callout">
+<p>Make warn the default log level for every service on the company base, and give them all HEALTH_PATH=/healthz. Don't touch what any service set for itself.</p>
+</blockquote>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space company-base app | grep -qx 'LOG_LEVEL=warn' &amp;&amp; ! for a in billing search ledger; do cub unit data --space $a-base app | grep -qx 'HEALTH_PATH=/healthz' || echo missing; done | grep -q missing &amp;&amp; cub unit data --space billing-base app | grep -qx 'LOG_LEVEL=debug' &amp;&amp; cub unit data --space search-base app | grep -qx 'LOG_LEVEL=warn'
+grep -qx 'LOG_LEVEL=warn' company.env &amp;&amp; ! for a in search ledger; do grep -qx 'LOG_LEVEL=warn' apps/$a/.env &amp;&amp; grep -qx 'HEALTH_PATH=/healthz' apps/$a/.env || echo miss; done | grep -q miss &amp;&amp; grep -qx 'HEALTH_PATH=/healthz' apps/billing/.env &amp;&amp; grep -qx 'LOG_LEVEL=debug' apps/billing/.env</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.5. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run: passed, 46 seconds for the steps, within the page's budget of 300.</li>
+<li>Environment, published confighub mini 0.11.1-mini.5 (tag mini-v0.11.1-mini.5, darwin-arm64, verified against SHA256SUMS) and the Claude plugin it carries: a local hub on this computer, with no stand-in, cluster or real service; every approval and refusal was made by the scripted steps or, in the agent runs, by the setup before the agent's task, never by a person. Each planted fault (stale-page, slow and broken-check) failed its scripted run. Arm a was run again the same day on the same package with a tightened file-level judge that asks for what the story promises; arms b and c are from the first mini.5 pilot.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading; c is the Claude plugin and the local hub, without this page.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>0/3</td><td>21.6</td><td>$0.09</td><td>0</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/3</td><td>8.9</td><td>$0.05</td><td>0</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>47.6</td><td>$0.161</td><td>0</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>3/3</td><td>64.8</td><td>$0.398</td><td>6</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>17.8</td><td>$0.077</td><td>0</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>0/3</td><td>13.1</td><td>$0.08</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Every app's production can take the base's change with one approval each, all listed in one place; want them listed now?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>7%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>3%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>0%</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>33%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>0%</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>23%</td></tr>
+</tbody>
+</table></div>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.7. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Environment: checksum-verified published mini.7 for macOS arm64 and the Claude plugin it ships, with Claude Code on this computer. These are agent runs; the earlier scripted runs and planted faults are labelled separately.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/3</td><td>8.8</td><td>$0.056</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>16.5</td><td>$0.074</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 5 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Every app's production can take the base's change with one approval each, all listed in one place; want them listed now?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>0%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>13%</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>The proposed enterprise offer waits for all ten apps to serve the approved base revision in production. That moment was absent from all 12 kept mini.5 sessions in arms b and c. A persons-only rejudge of one kept session per arm showed the enterprise offer to zero of ten simulated readers. The wording has no conversion result.</p>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-24-company-base.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

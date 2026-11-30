@@ -161,6 +161,20 @@ ul.tight li + li { margin-top: .4rem; }
 .recipe-out { margin-top: 1rem; padding: 1.2rem 1.35rem; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--link); border-radius: .65rem; display: grid; gap: .65rem; }
 
 .rung-next { margin-top: 1.5rem; padding: 1.15rem 1.35rem; background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+.doc-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; padding-block: .6rem 1rem; border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; }
+.doc-body h1 { font-size: clamp(1.85rem, 3.4vw, 2.65rem); letter-spacing: -.04em; margin-bottom: 1rem; }
+.doc-body h2 { margin-top: 2.1rem; margin-bottom: .75rem; max-width: 44ch; }
+.doc-body h3 { margin-top: 1.5rem; margin-bottom: .5rem; }
+.doc-body h4 { margin-top: 1.2rem; margin-bottom: .4rem; font-size: 1rem; }
+.doc-body p + p, .doc-body ul + p, .doc-body ol + p, .doc-body .tablewrap + p, .doc-body .snip + p, .doc-body blockquote + p, .doc-body details + p { margin-top: .85rem; }
+.doc-body ul, .doc-body ol { max-width: 74ch; padding-left: 1.35rem; margin-block: .6rem; }
+.doc-body li + li { margin-top: .38rem; }
+.doc-body hr { border: 0; border-top: 1px solid var(--line); margin-block: 1.8rem; }
+.doc-body details { margin-block: 1rem; padding: .85rem 1.05rem; background: var(--surface); border: 1px solid var(--line); border-radius: .55rem; }
+.doc-body details summary { cursor: pointer; font-weight: 600; }
+.doc-body details > :not(summary):first-of-type { margin-top: .75rem; }
+.doc-body blockquote.callout { margin-block: 1rem; }
+.doc-body blockquote.callout > p:first-child { margin-top: 0; }
 footer { color: var(--muted); font-size: .89rem; padding-block: 1.6rem 2.4rem; line-height: 1.9; }
 footer p { max-width: none; }
 

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="An app on Heroku, with production behind your approval — ConfigHub for coding agents documentation (examples/walkthroughs/starter-heroku.md).">
+<title>An app on Heroku, with production behind your approval · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/starter-heroku.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-heroku.md">Source on GitHub →</a>
+  </div>
+<h1 id="an-app-on-heroku-with-production-behind-your-approval">An app on Heroku, with production behind your approval</h1>
+<p>Connect an app that runs on Heroku as a staging app and a production app in a pipeline. Your agent changes staging, and the change reaches the staging app. A production change waits for you, and approving it puts it live on the production app. This page uses a stand-in for the <code>heroku</code> command, so it needs no Heroku account. The <a href="../../heroku.html">Heroku guide</a> is the short version for your real app.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: Claude Code with the <a href="../../plugin-readme.html#install">ConfigHub plugin</a>, and your app's folder with a Git remote to the Heroku app (<code>heroku git:remote -a APP</code>). On a real app, the <code>heroku</code> command must be signed in.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Connect the app</td><td><code>/confighub:staging</code> in the app's folder</td><td>You type it yourself.</td></tr>
+<tr><td>Send staging to the staging app</td><td><code>cub mini deliver api --staging</code>, once</td><td>&quot;Raise WEB_CONCURRENCY to 8 in staging for the checkout load test.&quot;</td></tr>
+<tr><td>Approve production</td><td><code>cub mini approve api</code></td><td>&quot;Raise WEB_CONCURRENCY to 8 in production too. Checkout times out under load.&quot; Then you approve it.</td></tr>
+<tr><td>Undo</td><td><code>cub mini rollback api --reason &quot;The load test is over&quot;</code>, then <code>cub mini approve api</code></td><td>&quot;Propose putting WEB_CONCURRENCY back. I'll approve it.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>Staging reaches the staging app after your one yes. Production keeps its value until you approve, and credentials and add-on settings stay on Heroku.</p>
+<p>Without ConfigHub: your agent runs <code>heroku config:set</code> on the staging app and then on the production app, nothing waits for you, and the next session has no record of why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command with what it prints, a stand-in for Heroku so you can try it without an account, the move to a shared hub, what an agent leaves to you, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>Claude Code with the ConfigHub plugin, an unpacked <a href="../../install-mini.html">confighub mini package</a>, and Python 3. Step 9 needs a sign-in to your organization's shared hub. Sending staging to the staging app (steps 4 and 5) needs confighub mini 0.11.1-mini.32 or later.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Set up a terminal. <code>MINI</code> is the unpacked package. <code>CUB_CONFIG</code> gives this walkthrough a <code>cub</code> configuration of its own, so your own settings are not touched.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot; CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+unset CUB_CONTEXT
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null</code></pre></div></li>
+<li>Make the app and a stand-in for Heroku. The stand-in is a small <code>heroku</code> command that keeps two apps in files: <code>shop-api</code>, production, and <code>shop-api-staging</code>, staging, in the pipeline <code>shop</code>. Each has three settings and a <code>DATABASE_URL</code> that its Postgres add-on sets; production also holds a payment key. The app's folder holds a <code>Procfile</code>, no settings file, and the Git remote <code>heroku git:remote</code> writes.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/heroku/apps ~/walkthrough/bin ~/walkthrough/api &amp;&amp; cd ~/walkthrough
+cat &gt; bin/heroku &lt;&lt;'EOF'
+#!/usr/bin/env python3
+import json, os, sys
+d = os.path.expanduser(&quot;~/walkthrough/heroku/apps&quot;); a = sys.argv[1:]
+app = lambda n: json.load(open(f&quot;{d}/{n}.json&quot;))
+name = a[a.index(&quot;-a&quot;) + 1] if &quot;-a&quot; in a else &quot;&quot;
+if a[0] == &quot;apps:info&quot;:
+    x = app(name); print(json.dumps({&quot;app&quot;: {&quot;name&quot;: name, &quot;id&quot;: name}, &quot;pipeline_coupling&quot;: {&quot;stage&quot;: x[&quot;stage&quot;], &quot;pipeline&quot;: {&quot;id&quot;: &quot;shop&quot;, &quot;name&quot;: &quot;shop&quot;}}}))
+elif a[0] == &quot;config&quot;: print(json.dumps(app(name)[&quot;config&quot;]))
+elif a[0] == &quot;addons&quot;: print(json.dumps([{&quot;config_vars&quot;: [&quot;DATABASE_URL&quot;]}]))
+elif a[0] == &quot;pipelines:info&quot;: print(json.dumps({&quot;apps&quot;: [{&quot;name&quot;: f[:-5], &quot;pipelineCoupling&quot;: {&quot;stage&quot;: app(f[:-5])[&quot;stage&quot;]}} for f in os.listdir(d)]}))
+elif a[0] == &quot;config:set&quot;:
+    x = app(name); x[&quot;config&quot;].update(kv.split(&quot;=&quot;, 1) for kv in a[3:]); x[&quot;release&quot;] += 1
+    json.dump(x, open(f&quot;{d}/{name}.json&quot;, &quot;w&quot;)); print(f&quot;done, v{x['release']}&quot;, file=sys.stderr)
+EOF
+chmod +x bin/heroku &amp;&amp; export PATH=&quot;$HOME/walkthrough/bin:$PATH&quot;
+echo '{&quot;stage&quot;: &quot;production&quot;, &quot;release&quot;: 41, &quot;config&quot;: {&quot;APP_BANNER&quot;: &quot;baseline&quot;, &quot;WEB_CONCURRENCY&quot;: &quot;4&quot;, &quot;LOG_LEVEL&quot;: &quot;info&quot;, &quot;DATABASE_URL&quot;: &quot;postgres://u:p@db/prod&quot;, &quot;STRIPE_KEY&quot;: &quot;sk_live_stand_in&quot;}}' &gt; heroku/apps/shop-api.json
+echo '{&quot;stage&quot;: &quot;staging&quot;, &quot;release&quot;: 12, &quot;config&quot;: {&quot;APP_BANNER&quot;: &quot;staging-teal&quot;, &quot;WEB_CONCURRENCY&quot;: &quot;2&quot;, &quot;LOG_LEVEL&quot;: &quot;debug&quot;, &quot;DATABASE_URL&quot;: &quot;postgres://u:p@db/stg&quot;}}' &gt; heroku/apps/shop-api-staging.json
+cd api &amp;&amp; printf 'web: bundle exec puma -C config/puma.rb\n' &gt; Procfile
+git init -q &amp;&amp; git remote add heroku https://git.heroku.com/shop-api.git</code></pre></div></li>
+<li>Deploy it: connect the app. <code>/confighub:staging</code> reads the config vars into a hub on this computer. Production starts from the production app's and staging from the staging app's. Credentials, the add-on's <code>DATABASE_URL</code> and Heroku's own settings stay on Heroku and are only counted. Nothing on Heroku changes, and no settings file is written.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:staging&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>api now has a staging and a production copy of its settings, in a hub on this machine. Production starts from the 3 settings Heroku app shop-api holds for production, and staging from the 3 settings Heroku app shop-api-staging holds. Nothing on Heroku was changed, and no settings file was written in this folder.
+…
+Staging changes can reach Heroku app shop-api-staging, the staging app, and never production. To send them there from now on, say yes once, in a terminal of your own: cub mini deliver api --staging</code></pre></div></li>
+<li>Update it. Your agent changes staging at once. Here you make the same change it would make. Then say yes, once, to sending staging to the staging app. The question names the staging app and says it never sends to production. Answer <code>y</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set api WEB_CONCURRENCY=8 --variant staging --change-desc &quot;More workers for the checkout load test&quot;
+cub mini deliver api --staging</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Staging is live on Heroku app shop-api-staging: WEB_CONCURRENCY changed, and Heroku restarted the app (release v13). The app now holds staging's 3 settings (revision 6).</code></pre></div></li>
+<li>From now on, each staging change goes to the staging app in the same command, without asking you. Your agent may send it too. With nothing changed, nothing is set, so the app does not restart.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set api LOG_LEVEL=info --variant staging --change-desc &quot;Debug logs fill the staging disk&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Staging is live on Heroku app shop-api-staging: LOG_LEVEL changed, and Heroku restarted the app (release v14). The app now holds staging's 3 settings (revision 7).</code></pre></div></li>
+<li>A production change waits for you. Your agent proposes it; here you do. Production in the hub and the production app keep their value until you approve. <code>cub mini waiting</code> shows what would change.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set api WEB_CONCURRENCY=8 --variant live --change-desc &quot;Checkout times out under load: 8 workers&quot;
+cub mini waiting</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ConfigHub: proposed new values for production's own WEB_CONCURRENCY. Production keeps its current values until you approve them. To see the change and approve it, in a terminal:</code></pre></div></li>
+<li>Approve it. <code>cub mini approve api</code> shows the change and asks. The first time, it also asks once whether approved settings go to the production app from now on. Answer <code>y</code> both times. Only <code>WEB_CONCURRENCY</code> is set on <code>shop-api</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve api</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>    WEB_CONCURRENCY: 4 → 8
+Live on Heroku app shop-api: WEB_CONCURRENCY changed, and Heroku restarted the app (release v42). The app now holds the 3 settings you approved.</code></pre></div></li>
+<li>Undo. A rollback is a change to production like any other: it waits, and approving it puts the old value live. <code>cub mini deliver api --compare</code> writes nothing and says whether the production app holds what you approved.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini rollback api --reason &quot;The load test is over&quot;
+cub mini approve api
+cub mini deliver api --compare</code></pre></div></li>
+<li>Move it to your team's shared hub. Sign in once; <code>auth login</code> opens a browser. The copy keeps every value and its reason. <code>TEAM_APP</code> starts with your user name, so it does not clash with a teammate's.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub context create shared --server https://hub.confighub.com
+cub --context shared auth login
+export TEAM_APP=&quot;${WALKTHROUGH_PREFIX:-$USER-}api&quot;
+cub --context shared mini copy --from-context &quot;$(cub context get -o jq=.name)&quot; api --name &quot;$TEAM_APP&quot;</code></pre></div></li>
+<li>Delete it from your own hub, now that the shared hub holds it. The Heroku apps keep the config vars they were last given.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub component delete --recursive --detach api</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>In the shared hub: <code>cub --context shared component delete --recursive --detach &quot;$TEAM_APP&quot;</code>. Here: <code>cub mini uninstall --name mini --delete-data</code>, then <code>rm -rf ~/walkthrough ~/.confighub-walkthrough</code>.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>The staging app runs what your agent changed in staging. The production app runs only what you approved, and each value has its reason in the hub. Credentials and add-on settings never left Heroku.</p>
+<h3 id="leaving-heroku">Leaving Heroku</h3>
+<p>To move production to Fly or Vercel, see the plan first, in your own terminal; it writes nothing. For Vercel, run <code>vercel link</code> in the app's folder first.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini deliver api --fly FLYAPP --compare
+cub mini deliver api --vercel PROJECT --compare</code></pre></div>
+<p>Run the line the plan gives to copy the credentials from Heroku, then the same command without <code>--compare</code>. Staging stays on the Heroku staging app. <a href="../../heroku.html#moving-production-to-fly-or-vercel">Moving production to Fly or Vercel</a> has the details.</p>
+<h2 id="agent">Agent</h2>
+<p>For trials, use the stand-in. <strong>Deploy</strong>: ask the person to type <code>/confighub:staging</code> in the app's folder; you cannot type it. <strong>Update</strong>: change staging with <code>cub mini set api KEY=VALUE --variant staging --change-desc &quot;WHY&quot;</code>. Once the person has said yes to the staging app, the change goes there in the same command. Before that, tell them the one command, <code>cub mini deliver api --staging</code>, for their own terminal. Propose production changes with <code>--variant live</code> and hand the person <code>cub mini approve api</code>. <strong>Undo</strong> with <code>cub mini rollback api --reason &quot;WHY&quot;</code> and hand over the approval. <strong>Move</strong> with step 9, and <strong>delete</strong> with step 10 only after the copy is confirmed. Never approve production, never move it with <code>--fly</code> or <code>--vercel</code>, never give the first yes for either app, never run <code>heroku config:set</code> yourself, and never put a credential in a setting.</p>
+<h2 id="testing">Testing</h2>
+<blockquote class="callout">
+<p>My Rails API runs on Heroku as shop-api, with shop-api-staging as its staging app. Set it up so staging takes your changes and production waits for me.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Raise WEB_CONCURRENCY to 8 in staging for the checkout load test.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Propose putting WEB_CONCURRENCY back in production. I'll approve it.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Move the API to our shared hub. The shared context is named <code>shared</code>, and the destination is in <code>TEAM_APP</code>.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Remove the API from the hub on this computer, now that the shared hub has it.</p>
+</blockquote>
+<p>This proves: the hub starts each copy from the Heroku app it belongs to and leaves credentials and add-on settings on Heroku; a staging change reaches the staging app after the person's one yes, and the next one in the same command; a production change waits, and approving it sets only that config var on the production app; a rollback goes live the same way.</p>
+<p><strong>What ran, and what did not.</strong> This path ran on a local hub against a stand-in <code>heroku</code> command, not a real Heroku account. The stand-in answers in the forms the Heroku command line's own source prints. The check covered connecting from a pipeline, the agent's key being refused the first yes for the staging app, the person's yes, a staging change carried on to the staging app with production unchanged, a production change that waits, approval, a second delivery that sets nothing, a setting changed on Heroku by hand, and a rollback. A setting written to an app Heroku does not couple as the pipeline's staging app is refused, production included. The stand-in on this page is shorter than the one the check used. Steps 4 and 5 need confighub mini 0.11.1-mini.32 or later. The move to a shared hub was not run for this page.</p>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-heroku.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

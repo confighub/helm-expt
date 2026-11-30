@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Read one revision from a small extension — ConfigHub for coding agents documentation (examples/extensions/config-snapshot/README.md).">
+<title>Read one revision from a small extension · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>examples/extensions/config-snapshot/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/extensions/config-snapshot/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="read-one-revision-from-a-small-extension">Read one revision from a small extension</h1>
+<p><code>read.sh</code> is an executable example of an extension using the existing <code>cub</code> interface, in POSIX shell: it needs <code>cub</code> and standard utilities, and nothing else. It reads one unit in one space and writes a JSON snapshot. It does not deploy an app or approve a change.</p>
+<p>An experimental <a href="../delivery/README.html">delivery add-on contract</a> extends this read with import, apply and compare, tried against a directory stand-in only.</p>
+<p>Run the complete setup, access checks and cleanup from <a href="../../roadmap/README.html#r4-read-a-pinned-revision-from-a-small-extension">R4</a>. To use a previously provisioned reader context:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=/path/to/reader-config CUB_CONTEXT=reader \
+  sh read.sh --space notes-live --unit app --out snapshot.json</code></pre></div>
+<p><code>read.py</code> is the same reader in Python. It remains for those who use it.</p>
+<p>The owner provisions a scoped reader with <code>cub mini pull-key extension-reader notes --variant live</code> and gives the extension only that reader's key. Keep owner credentials outside the extension's environment. A reader has no permission to propose, write or approve. An extension that needs to propose changes needs a separately scoped proposer; it must not receive approval rights.</p>
+<h2 id="contract-v1">Contract v1</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>{
+  &quot;contract&quot;: &quot;confighub.config-snapshot/v1&quot;,
+  &quot;space&quot;: &quot;notes-live&quot;,
+  &quot;unit&quot;: &quot;app&quot;,
+  &quot;revision&quot;: 7,
+  &quot;sha256&quot;: &quot;SHA-256 of the UTF-8 content bytes&quot;,
+  &quot;content&quot;: &quot;PORT=3000\n&quot;
+}</code></pre></div>
+<p>The fields above are required. <code>revision</code> is a positive integer. <code>content</code> is the exact UTF-8 data returned by <code>cub revision data</code>, including ConfigHub metadata if present. The hash covers those bytes, not the JSON representation. There is no timestamp, so the same coordinates and revision produce identical bytes.</p>
+<p>Consumers must check <code>contract</code>, validate required fields and verify the content hash. Additive fields may appear within v1; an incompatible field or meaning needs a new contract identifier. This snapshot carries configuration content and coordinates. It does not include blame/history or certify that a revision is approved. The owner's workflow must gate updates to the variant the extension reads.</p>
+<p>With no <code>--revision</code>, the extension reads the listed head once, validates it and fetches that pinned revision. A concurrent update cannot change which revision is fetched. Use <code>--revision 7</code> to retry a known revision. An unknown revision fails; no unversioned fallback is used.</p>
+<p>Reads retry at most twice for the listed transient transport/server errors (429, 502, 503, connection refused/reset). Access denial and missing objects fail immediately. Timeouts fail. Errors do not echo potentially private command output.</p>
+<p>The output has mode 0600. An identical existing snapshot is an idempotent retry. A different file, symlink or racing writer is never overwritten. Remove the output when no longer needed; it can contain private configuration. The extension creates no hub or credential and has nothing else to uninstall.</p>
+<h2 id="compatibility-and-checks">Compatibility and checks</h2>
+<p>The example uses <code>cub unit get -o jq=...</code>, which prints the listed head as one plain line, and <code>cub revision data</code>; the enclosing R4 run checks these against its pinned package. It parses no JSON itself. Run the contract boundary tests with:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>python3 -m unittest discover -s .</code></pre></div>
+<p>The tests are the only part that needs Python. <code>test_contract.py</code> runs the same tests against <code>read.sh</code> and <code>read.py</code>, with a stand-in for <code>cub</code> on the PATH that needs <code>jq</code>; <code>READ_PROGRAM=/path/to/program</code> tests one program alone. <code>read.sh</code> refuses two things <code>read.py</code> accepts: content with a NUL byte, and a space or unit that starts with <code>-</code>.</p>
+<p>The R4 integration additionally checks that the provisioned key cannot read base, write live or approve, and that the output contains no owner credentials or configuration-directory paths. These checks apply to this example and key, not to every external add-on.</p>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/extensions/config-snapshot/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

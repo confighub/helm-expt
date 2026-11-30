@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Apply one configuration revision through a delivery add-on — ConfigHub for coding agents documentation (examples/extensions/delivery/README.md).">
+<title>Apply one configuration revision through a delivery add-on · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>examples/extensions/delivery/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/extensions/delivery/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="apply-one-configuration-revision-through-a-delivery-add-on">Apply one configuration revision through a delivery add-on</h1>
+<p><strong>Experimental.</strong> This page proposes a contract for a small program, an add-on, that takes one approved configuration revision from a hub to a provider outside Kubernetes. It is not part of any release and is not provider support. It has been tried only against stand-ins: the reference add-on here uses a directory of files as its provider. No real provider, such as Vercel, AWS or Daytona, has been used with it.</p>
+<p>The add-on extends the <a href="../config-snapshot/README.html">snapshot contract</a>, which reads one pinned revision with a scoped reader key. It adds no server feature and no <code>cub mini</code> command.</p>
+<h2 id="the-contract">The contract</h2>
+<p>An add-on is one program with three commands:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Command</th><th>What it reads</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>import</code></td><td>the provider</td><td>Writes <code>.env.staging</code> and <code>.env.production</code>, for an ordinary <code>cub mini adopt</code>.</td></tr>
+<tr><td><code>apply</code></td><td>the hub copy it is given</td><td>Reads the copy's head once, fetches that pinned revision, applies it to the provider and writes a local receipt. <code>--revision N</code> retries a known revision.</td></tr>
+<tr><td><code>compare</code></td><td>the hub copy and the provider</td><td>Prints the names of the settings that differ, never their values. Exits 1 when any differ.</td></tr>
+</tbody>
+</table></div>
+<p>The owner's approval workflow decides what the copy holds. A snapshot does not certify that a revision was approved, and the add-on does not claim it. Approval controls this delivery path only: anyone who can write to the provider directly can bypass it, and <code>compare</code> then finds the difference.</p>
+<h2 id="run-the-contract-tests">Run the contract tests</h2>
+<p>The reference add-on, <code>delivery.sh</code>, is POSIX shell: it needs <code>cub</code> and the standard utilities of macOS or Linux, and nothing else. The tests are the only part that needs Python, its standard library alone, and <code>jq</code>, which their stand-in for <code>cub</code> uses. They use a directory as the provider and that stand-in as the hub:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd examples/extensions/delivery
+python3 -m unittest discover -s . -v</code></pre></div>
+<p>To test an add-on of your own with the same three commands, name it: <code>DELIVERY_PROGRAM=/path/to/add-on python3 -m unittest discover -s . -v</code>. The tests also try inputs written to break a shell program: values with spaces, quotes, <code>$</code>, backticks or a newline inside quotes, a value or path that starts with <code>-</code>, a name with <code>=</code>, a path with spaces, and a provider folder that is a symbolic link.</p>
+<p>Each test passes on the reference add-on. Each was also seen to fail with a small fault planted in a copy of the add-on, such as &quot;apply writes to the provider every time&quot; or &quot;a setting named twice is taken&quot;.</p>
+<h2 id="use-the-reference-add-on">Use the reference add-on</h2>
+<p>The owner gives the add-on a reader key for one copy, never an owner or proposer key:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sh delivery.sh import --provider-root /private/provider --dir /private/app
+# Owner: cub mini adopt /private/app --name api
+# Owner: cub mini pull-key delivery-reader api --variant live
+CUB_CONFIG=/private/reader-config CUB_CONTEXT=delivery-reader \
+  sh delivery.sh apply --provider-root /private/provider \
+  --target production --space api-live --unit app --receipt /private/receipt.json
+CUB_CONFIG=/private/reader-config CUB_CONTEXT=delivery-reader \
+  sh delivery.sh compare --provider-root /private/provider \
+  --target production --space api-live --unit app</code></pre></div>
+<p>The add-on parses no JSON itself. It reads each value it needs from the hub with <code>cub ... -o jq=...</code>, which prints it as one plain line, and reads the revision with <code>cub revision data</code> through the <a href="../config-snapshot/README.html">snapshot reader</a>, <code>read.sh</code>, which it loads from beside it. The stand-in provider keeps one JSON file per target. <code>compare</code> and <code>import</code> read that file only in the layout <code>apply</code> writes, and refuse any other layout, even valid JSON, rather than guess at it.</p>
+<p>Run <code>apply</code> as the owner, in CI, or on a timer on the owner's machine. There is no daemon. For a hub on your laptop, the add-on runs on that same machine. A real integration would receive its provider credential only in its own process environment: never in configuration, a receipt, a transcript or an agent session.</p>
+<h2 id="settings-and-secrets">Settings and secrets</h2>
+<p>Each line of the input is a unique name and one shell-quoted value. Blank lines and comments are allowed. Values over several lines are not part of v1.</p>
+<p>A secret is written <code>NAME=secret://STORE/REFERENCE</code> and carried only as that reference. A setting with a secret-like name, or a value shaped like a credential, is refused unless it is a reference. The stand-in stores references, never resolves them, and compares secrets by presence only. A provider that cannot accept a reference must refuse it rather than copy a secret's value. A sensitive value that the provider cannot read back cannot be imported.</p>
+<h2 id="what-each-command-promises">What each command promises</h2>
+<ul class="tight">
+<li><strong>Import</strong> writes files with mode 0600. It never overwrites a different file or a symbolic link. Writing the same files again is a retry and changes nothing.</li>
+<li><strong>Apply</strong> is idempotent: when the provider already holds the pinned revision, it makes no provider write. A change made on the provider directly is repaired on the next apply.</li>
+<li><strong>Apply</strong> never reads the head a second time. An update that races it belongs to the next run.</li>
+<li><strong>A failed read, an unknown revision or an invalid snapshot</strong> makes no provider change. A transient hub error is retried, within the snapshot contract's limit. A denied read is not retried, and its error output is not repeated.</li>
+<li><strong>A provider write</strong> must be safe to retry after a lost response.</li>
+</ul>
+<h2 id="the-receipt">The receipt</h2>
+<p>Each successful apply writes a private local receipt:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>{
+  &quot;contract&quot;: &quot;confighub.delivery-receipt/v1&quot;,
+  &quot;provider&quot;: &quot;directory-stand-in&quot;,
+  &quot;target&quot;: &quot;production&quot;,
+  &quot;space&quot;: &quot;api-live&quot;,
+  &quot;unit&quot;: &quot;app&quot;,
+  &quot;revision&quot;: 7,
+  &quot;sha256&quot;: &quot;hash of the exact snapshot content&quot;,
+  &quot;result&quot;: &quot;applied&quot;
+}</code></pre></div>
+<p><code>result</code> is <code>applied</code> or <code>unchanged</code>. The receipt carries no values and no credential, and it is not an authenticated attestation. It is not written in one step with the provider: if writing the receipt fails after the provider was written, run the same pinned revision again to recover it. Keep the provider state and the receipt outside a public checkout.</p>
+<p>The reader key cannot attach the receipt to the hub's revision, so the receipt stays a local file. That keeps the reader read-only.</p>
+<h2 id="what-has-not-been-shown">What has not been shown</h2>
+<ul class="tight">
+<li><strong>A real provider.</strong> Only a directory stand-in. A real integration has to state its own credential boundary and use its provider's CLI or API.</li>
+<li><strong>A running service.</strong> The stand-in holds settings; nothing restarts or reloads.</li>
+<li><strong>A person.</strong> In the trials so far, the owner's approval was scripted.</li>
+</ul>
+<p>The words on this page, such as <em>hub</em>, <em>base</em> and <em>change order</em>, are explained in <a href="../../../README.html#words">the glossary</a>.</p>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/extensions/delivery/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

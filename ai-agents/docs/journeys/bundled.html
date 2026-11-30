@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Software that comes with ConfigHub inside it — ConfigHub for coding agents documentation (docs/journeys/bundled.md).">
+<title>Software that comes with ConfigHub inside it · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../first-look.html">Try first</a>
+    <a href="../../index.html#why-how">How it works</a>
+    <a href="../../starters.html">Starters</a>
+    <a href="../../guides.html">Guides</a>
+    <a href="../../stories.html">Stories</a>
+    <a href="../../trust.html">Proof &amp; limits</a>
+    <a href="../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../reference.html">Docs</a> / <code>docs/journeys/bundled.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/bundled.md">Source on GitHub →</a>
+  </div>
+<h1 id="software-that-comes-with-confighub-inside-it">Software that comes with ConfigHub inside it</h1>
+<p>When an app or Helm chart comes with a hub, you can change its settings to suit how you run it. ConfigHub keeps each of your values with its reason, so the next version can take the vendor's updates and keep what you set yourself.</p>
+<p>The words on this page, such as <em>hub</em>, <em>base</em> and <em>change order</em>, are explained in <a href="../README.html#words">the glossary</a>. The local hub, a hub on one machine, is small enough to travel inside an app's download (<a href="../install-mini.html#the-current-release">its size</a>).</p>
+<h2 id="what-exists-today">What exists today</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>What you were given</th><th>What you can do today</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>An app that starts its own hub</td><td>Change it, including things its author never meant to be changed, each with a reason, and take the author's next version with your changes kept. You see first what you would take and what you keep</td><td>An example in the confighub mini package, <code>examples/startpage</code>; <a href="#an-app-that-starts-its-own-hub">below</a></td></tr>
+<tr><td>A platform given to customers</td><td>Each customer keeps a value they had to pin, such as a GPU driver, through the platform's next version, and sees what the new version would change first</td><td>An example in the confighub mini package, <code>examples/gpu-platform</code> (<a href="#a-platform-given-to-customers">below</a>)</td></tr>
+<tr><td>A vendor's Helm chart</td><td>You add the hub yourself: your values kept through the chart's next version, with what it changes shown first</td><td><a href="../your-own-chart.html">Your own Helm chart</a></td></tr>
+<tr><td>An app's setup someone shared as a file</td><td>Make your own app from it, with its staging and live copies and the reason for each value</td><td><a href="../from-plugin-to-confighub.html#an-app-from-a-setup-someone-shared">An app from a setup someone shared</a></td></tr>
+</tbody>
+</table></div>
+<h2 id="what-does-not-exist-yet">What does not exist yet</h2>
+<ul class="tight">
+<li><strong>No published way for a vendor to put a hub inside their software.</strong> The two examples above build it in themselves. There is no contract or library a host program can use to do the same.</li>
+<li><strong>No hub that starts when it is first needed and stops when it is idle,</strong> with no step for the person. The examples start their hub on first run.</li>
+</ul>
+<p>If your vendor's software has none of this, the second and third ways in still work for it: <a href="existing-app.html">an app you already have</a> and <a href="../your-own-chart.html">your own Helm chart</a>.</p>
+<h2 id="an-app-that-starts-its-own-hub">An app that starts its own hub</h2>
+<p>George made a start page for his team. You run your own copy. The example carries no setup of its own: it uses the local hub it came in, and starts a hub the first time you run it. You never type a <code>cub</code> command.</p>
+<ol class="tight">
+<li>Install the local hub, if you have not: run <code>bin/confighub mini get</code> from the Claude plugin in a terminal (<a href="../install-mini.html">install</a>).</li>
+<li>From the package's folder, <code>~/.confighub/mini/confighub-mini-VERSION-PLATFORM</code>, go to the example and open your page:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd examples/startpage
+./startpage</code></pre></div>
+<p>The page opens in your browser.</p></li>
+<li>Change it, with a reason each time:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./startpage set theme dark &quot;Easier on my eyes&quot;
+./startpage remove links.wiki &quot;We do not use the wiki&quot;</code></pre></div></li>
+<li>George publishes his next version. In the example, you stand in for him:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cp georges-next-version/startpage.yaml published/</code></pre></div></li>
+<li>Take it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./startpage update</code></pre></div>
+<p>Before anything changes, you see what George changed, what you take, and what you keep, with his new value beside each thing you keep. The example's own README shows:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>  George changed   columns: 3 -&gt; 4
+  George added     links.status: https://status.example.com
+  You keep         links.wiki taken out   (George now has: https://wiki.example.com/new-home)
+  You keep         title: Support start page   (George now has: Team start page 2)
+
+Take George's update? [y/N]</code></pre></div>
+<p>Say no, and nothing changes.</p></li>
+<li>See what you changed, and why:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./startpage why</code></pre></div></li>
+</ol>
+<p>The walkthrough <a href="../examples/walkthroughs/story-02-keep-your-changes.html">run my app, and keep my changes</a> shows every command and what it prints, and the example's <code>README.md</code> tells the whole story.</p>
+<h2 id="a-platform-given-to-customers">A platform given to customers</h2>
+<p>Three walkthroughs show it with every command: <a href="../examples/walkthroughs/story-07-next-version.html">take a platform's next version and keep your change</a>, <a href="../examples/walkthroughs/story-01-find-the-fault.html">find the fault in a customer's platform</a> and <a href="../examples/walkthroughs/story-06-what-runs-and-why.html">what each customer runs, and why</a>. For an AI assistant given to several teams, see <a href="../examples/walkthroughs/story-08-agent-config.html">an agent's own configuration</a>.</p>
+<p>The package's <code>START-HERE.txt</code> lists <code>examples/gpu-platform</code>: a platform team gives customers NVIDIA's GPU Operator. A customer keeps the driver version they pinned, with the reason &quot;A driver change drains every GPU node. We change it only in a maintenance window.&quot;, and takes the operator's next version, shown first what it would take and keep. It needs no GPU, no cluster and no Docker, and Helm only to render the chart. Its README, sections 1 to 4, takes about three minutes.</p>
+<h2 id="how-to-go-back">How to go back</h2>
+<p>The start page's hub is one more context in your own <code>cub</code>, and your current context is not changed. To remove it and its data, run <code>cub mini uninstall --delete-data</code>, then delete the package folder (<a href="going-back.html">going back</a>).</p>
+</section>
+
+<footer>
+  <p><a href="../../index.html">Overview</a> · <a href="../../first-look.html">Try first</a> · <a href="../../starters.html">Starters</a> · <a href="../../guides.html">Guides</a> · <a href="../../stories.html">Stories</a> · <a href="../../trust.html">Proof &amp; limits</a> · <a href="../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/bundled.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

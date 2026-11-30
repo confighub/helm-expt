@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Vercel project-setting read-back — ConfigHub for coding agents documentation (docs/runs/2026-11-09/vercel-readback/README.md).">
+<title>Vercel project-setting read-back · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>docs/runs/2026-11-09/vercel-readback/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-09/vercel-readback/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="vercel-project-setting-read-back">Vercel project-setting read-back</h1>
+<p>The plugin can show three distinct facts: an agent recorded <code>RATE_LIMIT_PER_MIN</code> set to 600 for Tuesday’s launch, the Vercel project setting now says 900, and <code>.env.local</code> says 60. The <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-09/vercel-readback/production.txt">retained output</a> and <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-09/vercel-readback/result.json">ten passing contract checks</a> show this distinction.</p>
+<p>In your linked app, request it explicitly:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>/path/to/plugins/confighub/bin/confighub mini changes --why RATE_LIMIT_PER_MIN --vercel production</code></pre></div>
+<p>With confighub mini 0.10.7-mini.14 or later, <code>cub mini changes</code> accepts the same flags. Use <code>--dir APP</code> from elsewhere, or choose <code>preview</code> or <code>development</code>. Your installed, signed-in Vercel CLI supplies access; the nearest <code>.vercel/project.json</code> within the Git repository supplies explicit project and organization IDs. Normal history and hooks make no service request.</p>
+<p>The read-back calls <code>vercel env ls --environment ENV --json --project ID --scope ORG</code>. It withholds credentials, values marked secret and their known aliases, compares the linked app’s top-level env files, and retains no downloaded file or snapshot. CLI responses are bounded to 1 MiB in memory and the request to 20 seconds. Errors return no inferred or cached value, and do not repeat raw CLI output. Values in local files use the existing parser, without shell expansion; inaccessible or oversized local files are omitted.</p>
+<p>Reproduce the contract check without an account:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>python3 docs/runs/2026-11-09/vercel-readback/run /path/to/plugins/confighub /new/record/folder</code></pre></div>
+<p>It runs the actual plugin with scripted hooks and a local CLI fixture. It checks project/environment selection, different history/current/local values, redaction, preview isolation, refetch, error handling and unchanged files and recorded entries. Only its disposable files are removed. The <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-09/vercel-readback/check.txt">check output</a> and <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-09/vercel-readback/redacted.txt">withheld fields</a> are retained.</p>
+<p>The installed Vercel CLI inspected was 65.12.1; <code>whoami</code> reported logged out. The fixture follows the <a href="https://github.com/vercel/vercel/blob/84878e532142f0ac584953695658b324eb9e5b80/packages/cli/src/commands/env/ls.ts">official CLI JSON output</a> and <a href="https://github.com/vercel/vercel/blob/84878e532142f0ac584953695658b324eb9e5b80/packages/cli/src/util/env/env-var-config-secret-ui.ts">secret metadata</a>. This is not a signed-in service proof, a model session or outside-user evidence. It reads project settings, not the environment of a running deployment. Custom environments, branch-specific preview settings and other hosted providers are not read back. Earlier history is not rewritten by read-back.</p>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-09/vercel-readback/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

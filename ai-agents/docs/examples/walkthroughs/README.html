@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Walkthroughs — ConfigHub for coding agents documentation (examples/walkthroughs/README.md).">
+<title>Walkthroughs · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="walkthroughs">Walkthroughs</h1>
+<p>Each walkthrough shows one job, the commands to run, and what to expect. The tables say what you need to start.</p>
+<p>Each walkthrough has three parts:</p>
+<ul class="tight">
+<li><strong>Human</strong>, for you: the steps to follow in a terminal, what each one prints, and how to undo it.</li>
+<li><strong>Agent</strong>, for an AI agent doing the job for you: what you would ask, what it runs, and what it must never do, such as approve a change to production.</li>
+<li><strong>Testing</strong>, for checking that the walkthrough still works: the request given to an agent, and the commands that show whether the job was done.</li>
+</ul>
+<p>Start with your app’s starter or pick one of the six examples below. <a href="../../install-mini.html">Install the local hub</a> if the walkthrough calls for it.</p>
+<h2 id="start-here-starters">Start here: starters</h2>
+<p>A starter gives a new app of one kind its usual settings, each with a reason (<a href="../../starters.html">starters</a>). Start with the walkthrough for your stack. Its Testing section says which steps ran on a real service, which ran locally and what still needs to be tried.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Starter</th><th>What you get</th><th>Starts with</th></tr></thead>
+<tbody>
+<tr><td><a href="starter-web.html">web: a small web service with a <code>.env</code></a></td><td>Try a change in staging, approve it for production, then undo it</td><td>the local hub</td></tr>
+<tr><td><a href="starter-kustomize-argocd.html">kustomize-argocd: a Kustomize app that Argo CD deploys</a></td><td>Try sending approved settings to Argo CD on a local cluster</td><td>the local hub</td></tr>
+<tr><td><a href="starter-parameter-store.html">parameter-store: an app that reads AWS Parameter Store</a></td><td>Try the local example. Testing also records delivery to real AWS from a shared hub</td><td>the local hub</td></tr>
+<tr><td><a href="starter-vercel.html">vercel: an app on Vercel</a></td><td>Send approved settings to a Hobby project, or try it locally without a Vercel account</td><td>the local hub</td></tr>
+<tr><td><a href="starter-heroku.html">heroku: an app on Heroku in a pipeline</a></td><td>Connect from the apps' config vars, send staging to the staging app, and approve production onto the production app, with a stand-in for Heroku</td><td>both</td></tr>
+<tr><td><a href="starter-kustomize-flux.html">kustomize-flux: a Kustomize app that Flux deploys</a></td><td>Try sending approved settings to Flux on a local cluster</td><td>the local hub</td></tr>
+<tr><td><a href="starter-daytona.html">daytona: your app in your sandbox</a></td><td>Run your own app in your Daytona sandbox with staging's settings, with production behind your approval</td><td><code>/confighub:staging</code></td></tr>
+<tr><td><a href="starter-temporal-worker.html">temporal-worker: Activity retries</a></td><td>See a local Temporal worker use a new retry limit, then go back to the old one</td><td>the local hub</td></tr>
+<tr><td><a href="starter-unikraft.html">unikraft: your service on Unikraft Cloud</a></td><td>Connect the service your app already runs as, and approve each production change there</td><td><code>/confighub:staging</code></td></tr>
+<tr><td><a href="starter-addons-stripe-supabase-resend.html">stripe, supabase &amp; resend: add-on starters</a></td><td>Keep Stripe test mode, Supabase pool/SSL limits, and Resend mail sandbox explicit in staging while gating live behind approval</td><td>the local hub</td></tr>
+</tbody>
+</table></div>
+<p>For framework-specific guides, see <a href="../../nextjs-on-vercel.html">Next.js on Vercel</a>, <a href="../../rails-on-fly.html">Rails on Fly</a> and <a href="../../heroku.html">an app on Heroku</a>. Each guide says what ran and what you need to try it.</p>
+<h2 id="then-these-six">Then these six</h2>
+<p>The clearest place to see what a hub adds: in each, an agent with ordinary tools fails or does more work where ConfigHub keeps production safe.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Walkthrough</th><th>What you get</th><th>Starts with</th></tr></thead>
+<tbody>
+<tr><td><a href="tool-cub-mini.html"><code>cub mini</code></a></td><td>The dozen <code>cub mini</code> commands a newcomer needs, on one small app, each next to the plain <code>cub</code> commands it stands for</td><td>the local hub</td></tr>
+<tr><td><a href="story-13-first-hour.html">13. Sam's first hour: from the page to a gate</a></td><td>The Claude plugin and a hub on your laptop, with no account: production behind your approval, and an agent's own approval refused</td><td>both</td></tr>
+<tr><td><a href="story-22-priya-slack.html">22. Priya approves from Slack, and it counts</a></td><td>Told in the Slack thread where the work was asked for; your Approve there hands you one command that records the approval as yours, and anyone else's press approves nothing (local Slack stand-in)</td><td>both</td></tr>
+<tr><td><a href="story-21-ana-sized.html">21. Ana's service, sized by what it used</a></td><td>A new service measured as it runs, at a stated load, and its CPU and memory proposed from that, with the measurement as the reason; production changes only with your approval</td><td>the local hub</td></tr>
+<tr><td><a href="story-09-git-hub-and-running.html">9. Dan at ACME: &quot;What is where, and what is running?&quot;</a></td><td>Git, the hub and the cluster side by side, each difference sorted, and the app handed back to Git without a restart</td><td>the local hub</td></tr>
+<tr><td><a href="story-24-company-base.html">24. Priya's platform team's base: one base, ten apps, one bump</a></td><td>One change to a shared base reaches every app, and each app keeps the values it set itself</td><td>the local hub</td></tr>
+</tbody>
+</table></div>
+<h2 id="more-tools">More tools</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Tool</th><th>What you get</th><th>Starts with</th></tr></thead>
+<tbody>
+<tr><td><a href="tool-plugin.html">The Claude plugin</a></td><td>What your agents changed in configuration and why, the warning before one undoes another, and each <code>/confighub:</code> command; then the step to a hub</td><td>the Claude plugin</td></tr>
+<tr><td><a href="tool-inventory.html">What your GitOps repository deploys</a></td><td>Before you change a platform team's repository: what deploys each chart and app, for which clusters, which file holds each cluster's values, and what nothing deploys. It reads files only, with no cluster, account or hub</td><td>the Claude plugin</td></tr>
+<tr><td><a href="tool-record-pr-hub.html">Record pull requests in a self-hosted hub with SSO</a></td><td>Keep Git and Argo CD/Flux deploying from pull requests, and record each PR's rendered configuration diff, reasons, and GitHub approvers as immutable attestations in a self-hosted hub behind corporate SSO</td><td>the review Action or <code>cub mini</code></td></tr>
+<tr><td><a href="tool-nono-daytona.html">Safe autonomous sandboxes with <code>nono</code>, Daytona &amp; Google AX</a></td><td>Lock critical keys (<code>mini lock</code>), block live keys before boot (<code>mini exec --mode test</code> / <code>env shell --capture-on-exit</code>), pull staging defaults at boot, and capture tuned settings (including on <code>SIGTERM</code>) into <code>waiting</code> before teardown</td><td>the Claude plugin</td></tr>
+</tbody>
+</table></div>
+<h2 id="more-user-stories">More user stories</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Story</th><th>What you get</th><th>Starts with</th></tr></thead>
+<tbody>
+<tr><td><a href="story-01-find-the-fault.html">1. Dan: &quot;I don't know what's wrong. Please fix it.&quot;</a></td><td>Find the fault in a customer's platform, keep the two changes they meant with their reasons, and hand it back as files for their Git</td><td>the local hub</td></tr>
+<tr><td><a href="story-02-keep-your-changes.html">2. George's colleague: &quot;Run my app, and keep my changes when George updates it&quot;</a></td><td>Change an app someone else made, with a reason each time, and keep every change through their update</td><td>the local hub</td></tr>
+<tr><td><a href="starter-temporal-worker.html#testing">5. Steve's agent and Temporal: &quot;Roll this out, and wait for me before production&quot;</a></td><td>The Temporal rollout rehearsal waits for approval and verifies the approved policy after the worker restarts</td><td>the local hub</td></tr>
+<tr><td><a href="story-03-a-hub-per-agent-run.html">3. Ivan's agents: &quot;Give each run a hub of its own, and throw it away afterwards&quot;</a></td><td>An agent run in a sandbox starts a hub of its own from a file, leaves its fix as files for review, and the hub is deleted; the team's shared hub never changes</td><td>the local hub</td></tr>
+<tr><td><a href="story-04-preview-a-change.html">4. A preview on a hub of its own: &quot;Show me what this branch would do to production, and let me see it running&quot;</a></td><td>What a new version would do to production, then seen running with Argo CD on a local cluster, with nothing left behind</td><td>the local hub</td></tr>
+<tr><td><a href="story-06-what-runs-and-why.html">6. Ivan: &quot;Show me what is actually running, and who changed what&quot;</a></td><td>Which customer changed what, whether anyone said why, and who breaks the image rule, one command each across every customer</td><td>the local hub</td></tr>
+<tr><td><a href="story-07-next-version.html">7. The customer, months later: &quot;Take the platform's next version, and keep the change we had to make&quot;</a></td><td>Take a platform's next version, about a hundred changes, and keep the one value you set on purpose, with its reason</td><td>the local hub</td></tr>
+<tr><td><a href="story-08-agent-config.html">8. An agent's own configuration: &quot;Give every team the assistant, and let each keep what it changed&quot;</a></td><td>Each team keeps its own changes to a shared AI assistant through the next version, with the evaluation that explains them</td><td>the local hub</td></tr>
+<tr><td><a href="story-10-a-key-each.html">10. Each person on a key of their own, and moving up to the organization's shared hub</a></td><td>Three parties, a key each made by its holder, and everything outside each one's part refused</td><td>the local hub</td></tr>
+<tr><td><a href="story-11-propose-not-approve.html">11. The whole path: from an agent in Claude Code to a bank's fleet</a></td><td>An agent proposes a change to production and is refused when it tries to approve it; production changes only with your yes</td><td>both</td></tr>
+<tr><td><a href="story-12-laptop-connects-out.html">12. The devlab: one developer, a laptop, agents, and the hubs it connects to</a></td><td>A laptop hub that nothing connects to, and your work copied up to the team's hosted hub with its reasons</td><td>both</td></tr>
+<tr><td><a href="story-14-sam-vm.html">14. Sam's VM: a service that takes its settings from the hub</a></td><td>A service's folder written only from approved settings; the agent holds a hub key and nothing that reaches the service</td><td>the local hub</td></tr>
+<tr><td><a href="story-15-the-telling.html">15. The telling: the three things you are told</a></td><td>A change waiting for you, an agent proposing again what you refused, and a hub something elsewhere cannot reach: and nothing else</td><td>both</td></tr>
+<tr><td><a href="story-16-app-platform.html">16. Sam's app platform on one hub</a></td><td>An agent proposes a release, you approve it, the runtime takes it, and you roll it back with one command and your approval</td><td>the local hub</td></tr>
+<tr><td><a href="story-17-the-portal.html">17. The portal is the agent</a></td><td>What runs and why, what breaks a rule, what a key may change, and a new service from a tested one, each one question to the hub</td><td>both</td></tr>
+<tr><td><a href="story-18-dev-intent.html">18. Ana asks for an app, and it fits the pattern</a></td><td>A new app on the team's pattern, with rules that keep a value over the limit from reaching the service, and a second app made from the first</td><td>the local hub</td></tr>
+<tr><td><a href="story-19-recovery.html">19. Sam's bad afternoon: stop it, find it, undo it</a></td><td>One command stops every agent session and takes an agent's key away; then find its change and put it back</td><td>both</td></tr>
+<tr><td><a href="story-20-noors-staging.html">20. Noor's staging: more memory, and production left alone</a></td><td>An agent changes staging's own file; production changes only with your approval</td><td>the local hub</td></tr>
+<tr><td><a href="story-23-theo-first-app.html">23. Theo's first app: the setup travels with it from the first prompt</a></td><td>The reason for each setting an agent writes, kept with it from the first file, and where the app came from</td><td>the Claude plugin</td></tr>
+<tr><td><a href="story-25-alice-bob-hardened.html">25. Alice ships it, Bob hardens it</a></td><td>A reviewer's fixes become the starter's next version: the next app starts with them, the first app takes them</td><td>the local hub</td></tr>
+<tr><td><a href="story-26-staging-in-your-own-app.html">26. Staging and production, seen in the app on your laptop</a></td><td>Your agent's staging change, then a production change you approved, each seen in the app as it already runs, with its files unchanged</td><td>both</td></tr>
+<tr><td><a href="story-27-production-waits.html">27. When your agent reaches for production with your own sign-in</a></td><td>Your agent's <code>fly secrets set</code> on production held once before it runs, with what it would change and how to make production wait for your yes; a change you asked for goes ahead</td><td>plugin</td></tr>
+<tr><td><a href="story-28-multi-agent-handoff.html">28. Three agents, zero shared chat history, one operational memory</a></td><td>Claude Code, Codex, and Antigravity each use a scoped service account and one thin skill to ship, harden, and recover <code>fx-api</code> at 2 AM with zero shared chat transcripts</td><td>both</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

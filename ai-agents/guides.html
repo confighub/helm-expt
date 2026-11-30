@@ -45,7 +45,7 @@
 │                 ├── <span class="dim">live host target: Vercel production (fra1)</span>   │
 │                 └── <span class="dim">your gate: cub mini approve APP</span>              │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Prerequisites:</strong> <code>vercel link</code> in your app folder, then <code>/confighub:staging</code> in Claude Code. (<a href="starters.html#starter-stripe">Stripe payment defaults</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-vercel.md">Full walkthrough on GitHub →</a>)</p>
+  <p class="small"><strong>Prerequisites:</strong> <code>vercel link</code> in your app folder, then <code>/confighub:staging</code> in Claude Code. (<a href="starters.html#starter-stripe">Stripe payment defaults</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">Full walkthrough on GitHub →</a>)</p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>vercel link &amp;&amp; cub mini adopt . --name shop
 cub mini set shop CACHE=30 STRIPE_MODE=test --variant staging --change-desc "Sale preview + test keys"
@@ -65,7 +65,7 @@ cub mini deliver shop --variant live &amp;&amp; cub mini deliver shop --variant 
 │                 ├── <span class="dim">live host target: Fly app (same image)</span>     │
 │                 └── <span class="dim">your gate: cub mini approve APP</span>            │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>No Fly app yet?</strong> Ask Claude to deploy a 1-endpoint Rails app with <code>APP_SUPPORT_HOURS = "Weekdays"</code> under <code>[env]</code> in <code>fly.toml</code>, then run <code>/confighub:staging</code>. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md">Full Fly guide on GitHub →</a></p>
+  <p class="small"><strong>No Fly app yet?</strong> Ask Claude to deploy a 1-endpoint Rails app with <code>APP_SUPPORT_HOURS = "Weekdays"</code> under <code>[env]</code> in <code>fly.toml</code>, then run <code>/confighub:staging</code>. <a href="docs/rails-on-fly.html">Full Fly guide on GitHub →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>cub mini adopt . --name support-api
 cub mini set support-api APP_SUPPORT_HOURS=Daily --variant staging --change-desc "Weekend support hours"
@@ -83,7 +83,7 @@ cub mini approve support-api-base/upload-... &amp;&amp; cub mini deliver support
 │ ├── WEB_CONCURRENCY     Heroku: "4"     · Fly: "4"      <span class="ok">✓ match</span>│
 │ └── secrets (3)         <span class="ok">✓ safe copy line generated (unprinted)</span> │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/heroku.md">Full Heroku move guide on GitHub →</a></p>
+  <p class="small"><a href="docs/heroku.html">Full Heroku move guide on GitHub →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>cub mini deliver --compare --card --from heroku:HEROKU_APP --to fly:FLY_APP
 cub mini deliver --compare --card --from heroku:HEROKU_APP --to vercel:VERCEL_PROJECT
@@ -104,7 +104,7 @@ cub mini adopt . --name migrated-api --pattern base-api &amp;&amp; cub mini wait
 │ └── saved       <span class="wait">⏳ waiting for you</span>  staging=240 · prod=120        │
 │                 └── <span class="dim">review anytime: cub mini waiting --card</span>       │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Under the hood:</strong> Attached folders pull non-secret settings from <code>&lt;app&gt;-staging</code> at boot (<code>--pull</code>/<code>--no-pull</code>), resolve <code>.confighub/connections.yaml</code> in test mode, and capture diffs even on <code>SIGTERM</code> preemption—both via <code>confighub env exec</code> (alias of <code>confighub mini exec</code>) and persistent shells (<code>eval "$(confighub env shell --capture-on-exit)"</code>). Verified live on a real EU Daytona sandbox syncing directly into <code>cub mini waiting --card</code>. <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe <code>nono</code> + Daytona guide →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/ci-and-sandboxes.md#partner-runtime-templates">Daytona / Unikraft / Google AX templates →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md">Full Daytona walkthrough on GitHub →</a></p>
+  <p class="small"><strong>Under the hood:</strong> Attached folders pull non-secret settings from <code>&lt;app&gt;-staging</code> at boot (<code>--pull</code>/<code>--no-pull</code>), resolve <code>.confighub/connections.yaml</code> in test mode, and capture diffs even on <code>SIGTERM</code> preemption—both via <code>confighub env exec</code> (alias of <code>confighub mini exec</code>) and persistent shells (<code>eval "$(confighub env shell --capture-on-exit)"</code>). Verified live on a real EU Daytona sandbox syncing directly into <code>cub mini waiting --card</code>. <a href="docs/examples/walkthroughs/tool-nono-daytona.html">Safe <code>nono</code> + Daytona guide →</a> · <a href="docs/ci-and-sandboxes.html#partner-runtime-templates">Daytona / Unikraft / Google AX templates →</a> · <a href="docs/examples/walkthroughs/starter-daytona.html">Full Daytona walkthrough on GitHub →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>confighub mini lock STRIPE_MODE --reason "Keep test mode"
 nono run -- confighub env exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm run load-test
@@ -125,7 +125,7 @@ confighub mini undo --dry-run   # revert only config if needed</code></pre>
 │                 ├── <span class="dim">live host target: Unikraft production</span>      │
 │                 └── <span class="dim">your gate: cub mini approve APP</span>            │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-unikraft.md">Full Unikraft walkthrough on GitHub →</a></p>
+  <p class="small"><a href="docs/examples/walkthroughs/starter-unikraft.html">Full Unikraft walkthrough on GitHub →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>cub mini adopt . --name shop-uk --live
 cub mini set shop-uk INCIDENT_BANNER=Delayed --variant staging --change-desc "Incident notice"
@@ -144,7 +144,7 @@ cub mini approve shop-uk-base/upload-... &amp;&amp; cub mini deliver shop-uk --v
 │ │               └── <span class="dim">your gate: cub mini approve APP-live (OIDC/SSO)</span>│
 │ └── Argo CD     <span class="ok">✓ cluster sync</span>       pulls approved OCI bundle │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Self-hosted Helm + OIDC/SSO (zero outbound data):</strong> Install <code>charts/confighub-hub</code> with your Okta/Entra/GitHub OIDC issuer, then approve production changes via <code>cub mini approve APP-live</code> (or <code>cub variant approve</code> + <code>cub release publish</code>; every approval binds to an exact revision hash). <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/self-hosted-helm.md">Self-hosted Helm chart guide →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/security-hub.md">Hub security review →</a> · <a href="hub.html">Shared Hub overview →</a></p>
+  <p class="small"><strong>Self-hosted Helm + OIDC/SSO (zero outbound data):</strong> Install <code>charts/confighub-hub</code> with your Okta/Entra/GitHub OIDC issuer, then approve production changes via <code>cub mini approve APP-live</code> (or <code>cub variant approve</code> + <code>cub release publish</code>; every approval binds to an exact revision hash). <a href="docs/self-hosted-helm.html">Self-hosted Helm chart guide →</a> · <a href="docs/security-hub.html">Hub security review →</a> · <a href="hub.html">Shared Hub overview →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>helm upgrade --install confighub-hub ./charts/confighub-hub -n confighub --create-namespace -f values-oidc.yaml
 cub auth login --server https://confighub.internal.example.com
@@ -153,10 +153,37 @@ cub mini record-pr --space platform-audit --repo ORG/REPO --pr 412 --base main -
 cub variant approve APP-base --change-order APP-base/ORDER --note "Approved under OIDC/SSO"
 cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre>
   </details>
+
+  <div class="card" style="margin-top:1.15rem">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem;width:100%">
+      <h3>Platform team workflow: CLI vs. Web UI</h3>
+      <div class="tabs" role="tablist" aria-label="Shared hub interface view">
+        <button type="button" role="tab" aria-selected="true" data-cliui-tab="cli">CLI</button>
+        <button type="button" role="tab" aria-selected="false" data-cliui-tab="ui">Web UI</button>
+      </div>
+    </div>
+    <div data-cliui-pane="cli" style="width:100%">
+      <p class="small">Query live resources, inspect field lineage, guard sensitive settings, and approve or publish ChangeOrders from Terminal:</p>
+      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub resource list --where "Labels.cluster = 'prod-eu'"
+cub unit blame APP-live
+cub unit set-guard APP-live --field ORDER_LIMIT --require-approval
+cub variant approve APP-base --change-order APP-base/ORDER --note "Approved under OIDC/SSO"
+cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre></div>
+    </div>
+    <div data-cliui-pane="ui" hidden style="width:100%">
+      <p class="small">Reviewers and platform leads inspect the same OIDC/SSO-protected hub in the <a href="https://github.com/confighub/ui">ConfigHub Web UI</a>:</p>
+      <ul class="tight small">
+        <li><strong>Spaces tree:</strong> Navigate base, staging, and cluster Spaces with inherited defaults and per-environment overrides.</li>
+        <li><strong>Rendered diff &amp; approval ChangeOrder card:</strong> Inspect the rendered manifest/setting diff, recorded prompt reason, and revision hash before approving.</li>
+        <li><strong>Live target status:</strong> Check Argo CD / Flux signed OCI digest sync and delivery health across targets.</li>
+      </ul>
+    </div>
+    <p class="small muted"><strong>Note:</strong> Local <code>127.0.0.1</code> mini hubs stay CLI-first (<code>cub mini</code>); shared hubs (hosted on <code>confighub.com</code> or self-hosted via <code>charts/confighub-hub</code>) add the Web UI.</p>
+  </div>
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="first-look.html">Try first</a> · <a href="starters.html">Starters</a> · <a href="stories.html">Stories</a> · <a href="hub.html">Shared Hub</a> · <a href="reference.html">Docs</a></p>
+  <p><a href="./">Overview</a> · <a href="first-look.html">Try first</a> · <a href="starters.html">Starters</a> · <a href="stories.html">Stories</a> · <a href="hub.html">Shared Hub</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

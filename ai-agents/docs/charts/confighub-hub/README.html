@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ConfigHub Hub Helm Chart (confighub-hub) — ConfigHub for coding agents documentation (charts/confighub-hub/README.md).">
+<title>ConfigHub Hub Helm Chart (confighub-hub) · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>charts/confighub-hub/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/charts/confighub-hub/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="confighub-hub-helm-chart-confighub-hub">ConfigHub Hub Helm Chart (<code>confighub-hub</code>)</h1>
+<p>Self-host a ConfigHub hub inside your own Kubernetes cluster with persistent PostgreSQL storage (<code>PersistentVolumeClaim</code>), optional Ingress/TLS, and corporate OIDC/SAML single sign-on (Dex, Okta, Microsoft Entra ID, or Keycloak).</p>
+<h2 id="quick-start">Quick start</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>helm install confighub ./charts/confighub-hub \
+  --namespace confighub --create-namespace \
+  --set oidc.issuer=https://idp.internal.example.com/dex \
+  --set oidc.audience=confighub-cli \
+  --set ingress.enabled=true \
+  --set ingress.hosts[0].host=confighub.internal.example.com</code></pre></div>
+<h2 id="key-values">Key values</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Value</th><th>Default</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>image.repository</code> / <code>image.tag</code></td><td><code>confighub-selfhosted</code> / <code>v0.11.1</code></td><td>ConfigHub server image</td></tr>
+<tr><td><code>persistence.enabled</code> / <code>persistence.size</code></td><td><code>true</code> / <code>10Gi</code></td><td>PVC mounted at <code>/var/lib/confighub</code> (PostgreSQL data and hub state)</td></tr>
+<tr><td><code>oidc.issuer</code></td><td><code>&quot;&quot;</code></td><td>Corporate OIDC issuer URL (<code>CONFIGHUB_AUTH_ISSUER</code>)</td></tr>
+<tr><td><code>oidc.audience</code></td><td><code>&quot;&quot;</code></td><td>Expected OIDC audience (<code>CONFIGHUB_TOKEN_EXCHANGE_AUDIENCE</code>)</td></tr>
+<tr><td><code>oidc.jwksUrl</code></td><td><code>&quot;&quot;</code></td><td>Optional internal JWKS URL when split-horizon DNS is used</td></tr>
+<tr><td><code>ingress.enabled</code></td><td><code>false</code></td><td>Expose behind your cluster Ingress controller and TLS termination</td></tr>
+</tbody>
+</table></div>
+<h2 id="upgrades-and-backups">Upgrades and backups</h2>
+<ul class="tight">
+<li><p><strong>Upgrade in place (preserves PVC and PostgreSQL history):</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>helm upgrade confighub ./charts/confighub-hub -n confighub --reuse-values --set image.tag=&lt;NEW_TAG&gt;</code></pre></div>
+<p>The Deployment uses <code>strategy.type: Recreate</code> so the old pod releases the single-writer PostgreSQL PVC cleanly before the new pod starts and runs any schema migrations.</p></li>
+<li><strong>Export / backup:</strong> Snapshot the PVC, run <code>pg_dump</code> inside the pod, or export any app to plain files with <code>cub mini copy APP --variant live --to-dir DIR</code>.</li>
+<li><strong>Full teardown:</strong> <code>helm uninstall confighub -n confighub &amp;&amp; kubectl -n confighub delete pvc confighub-confighub-hub-data</code>.</li>
+</ul>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/charts/confighub-hub/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

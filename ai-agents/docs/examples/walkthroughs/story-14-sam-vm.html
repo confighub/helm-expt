@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A service that takes its settings from the hub, and an agent with no way around it — ConfigHub for coding agents documentation (examples/walkthroughs/story-14-sam-vm.md).">
+<title>A service that takes its settings from the hub, and an agent with no way around it · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-14-sam-vm.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-14-sam-vm.md">Source on GitHub →</a>
+  </div>
+<h1 id="a-service-that-takes-its-settings-from-the-hub-and-an-agent-with-no-way-around-it">A service that takes its settings from the hub, and an agent with no way around it</h1>
+<p>Sam runs a small API on a VM, configured by an <code>.env</code> file, and lets agents tune it. Here the service's settings are kept in a hub, the service's folder is written from the hub, and only values Sam approved ever reach it. The agent holds a key to the hub and nothing that reaches the service.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. No Docker, no account.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Give the hub your settings</td><td><code>cub mini adopt api</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Give the agent a key</td><td><code>cub mini require-approval api --variant live --agent bot</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>The agent proposes</td><td><code>cub --context bot mini upload api --component api --change-desc &quot;Longer timeout for the large model&quot;</code> (step 6)</td><td>&quot;Our api times out on the large model. Raise TIMEOUT_SECONDS to 120 for production; I'll approve it.&quot;</td></tr>
+<tr><td>Approve production</td><td><code>cub mini approve api --note &quot;The large model needs it&quot; --yes</code></td><td>You approve it yourself.</td></tr>
+<tr><td>The VM takes the approved settings</td><td><code>CUB_CONFIG=$VM_CONFIG cub mini pull api --variant live --dir ~/walkthrough/service --restart &quot;echo restarting the api&quot;</code> (step 5 makes the VM's key)</td><td>The VM runs it, not your agent.</td></tr>
+</tbody>
+</table></div>
+<p>The service's folder is written only from approved revisions, and the agent holds no key that reaches the service.</p>
+<p>Without ConfigHub: your agent changes <code>.env</code> on the VM directly over SSH, production included, and the next session has no record of why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command, a folder that stands in for the VM, what happens to a hand edit on the VM, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal. Everything runs on your own computer: a second folder and a second <code>cub</code> configuration stand in for the VM.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>An unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. The local hub is a hub, a small ConfigHub server that keeps each setting with who changed it and why, running on your computer only. No Docker, no account.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Set up a terminal. <code>MINI</code> is the unpacked package; <code>CUB_CONFIG</code> is a new folder for this walkthrough's <code>cub</code> settings, so nothing of yours is touched. Then start a hub:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot;
+export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+unset CUB_CONTEXT
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null
+cub mini install --name sam --use &gt;/dev/null</code></pre></div>
+<p>The walkthrough starts this hub explicitly. It does not change your setting for starting hubs automatically.</p></li>
+<li>Sam's service reads its settings from <code>api/.env</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/api &amp;&amp; cd ~/walkthrough
+printf 'TIMEOUT_SECONDS=30\nRATE_LIMIT=100\n' &gt; api/.env</code></pre></div></li>
+<li>Give its settings to the hub. <code>cub mini adopt</code> keeps three copies: a base where changes are made, <code>api-staging</code>, and <code>api-live</code>, the copy production runs. Then approve production's starting values:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt api
+cub mini approve api-base/adopt --note &quot;Sam's starting values&quot; --yes &gt;/dev/null</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+ConfigHub now keeps api's settings, from .env. Your files are unchanged.
+…</code></pre></div></li>
+<li>Give the agent a key of its own. It can change the base and staging and ask for production; it cannot approve, and it cannot write production:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini require-approval api --variant live --agent bot &gt;/dev/null
+cub mini reach bot</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+  Space api-base: Edit, CreateChildren
+…
+  Unit api-staging/app: Edit
+…
+  and it can read 3 Spaces, 1 Component, 1 Unit, 1 ServiceAccount, 3 ChangeWorkflows, and change nothing in them
+…</code></pre></div></li>
+<li>Make the VM's key. It may read <code>api-live</code> and nothing else. Sign in with it in a configuration of its own, the VM stand-in, and write production's settings into the service's folder once:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini pull-key vm api --variant live &gt;/dev/null 2&gt;&amp;1
+export VM_CONFIG=~/walkthrough/vm-config
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$VM_CONFIG&quot; &gt;/dev/null
+CUB_CONFIG=$VM_CONFIG cub auth login --new-context --private-key=&quot;$CUB_CONFIG/keys/vm.jwk&quot; --server &quot;$(cub context get -o jq=.coordinate.serverURL)&quot; &gt;/dev/null
+CUB_CONFIG=$VM_CONFIG cub mini pull api --variant live --dir ~/walkthrough/service --restart &quot;echo restarting the api&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>app.env                  written: revision 3: api's settings, from .env
+Restarting: echo restarting the api</code></pre></div></li>
+<li>The agent proposes a longer timeout. It edits the file as it always would, and sends it with its own key. Staging has the new value at once. The agent's own approval is refused, and its write straight to production fails with <code>HTTP 403 … permission denied</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/TIMEOUT_SECONDS=30/TIMEOUT_SECONDS=120/' api/.env &amp;&amp; rm api/.env.bak
+UPDATE_ORDER_REPORT=$(cub --context bot mini upload api --component api --change-desc &quot;Longer timeout for the large model&quot;)
+printf '%s\n' &quot;$UPDATE_ORDER_REPORT&quot;
+UPDATE_ORDER=$(printf '%s\n' &quot;$UPDATE_ORDER_REPORT&quot; | sed -nE 's/^.*mini approve (api-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
+cub --context bot mini approve &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --yes || true
+cub --context bot function set --space api-live --unit app --toolchain AppConfig/Env --change-desc &quot;straight to live&quot; -- set-string-path '*' TIMEOUT_SECONDS 120 || true</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Changed the shared settings (api-base), with the reason: Longer timeout for the large model
+  TIMEOUT_SECONDS: 30 → 120
+Staging has TIMEOUT_SECONDS=120 now, from .env.
+…
+cub mini: ConfigHub did not take your approval: only a person named as an approver for production can approve this change, and bot is not one. Nothing was changed</code></pre></div></li>
+<li>The VM pulls again. Nothing was approved, so the service's file is unchanged and the service is not restarted:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=$VM_CONFIG cub mini pull api --variant live --dir ~/walkthrough/service --restart &quot;echo restarting the api&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>app.env                  unchanged (revision 3)
+Nothing changed; not restarted.</code></pre></div></li>
+<li>Sam reads what waits, and approves it. At the next pull the service's file has the new value, with the agent's reason beside the revision:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini waiting
+cub mini approve &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --note &quot;The large model needs it&quot; --yes &gt;/dev/null
+CUB_CONFIG=$VM_CONFIG cub mini pull api --variant live --dir ~/walkthrough/service --restart &quot;echo restarting the api&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>A change to production waits for your approval: Longer timeout for the large model. It was made just now; its name is api-base/upload-20261113-074237-hrm9.
+  It proposes for production, from the app's files:
+    TIMEOUT_SECONDS: 30 → 120
+…
+app.env                  written: revision 4: Longer timeout for the large model
+…
+Restarting: echo restarting the api</code></pre></div></li>
+<li>Someone edits the service's file by hand. The next pull names what differed and writes the hub's copy over it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/TIMEOUT_SECONDS=120/TIMEOUT_SECONDS=5/' service/app.env &amp;&amp; rm service/app.env.bak
+CUB_CONFIG=$VM_CONFIG cub mini pull api --variant live --dir ~/walkthrough/service --restart &quot;echo restarting the api&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>app.env                  changed by hand here since the last pull; the hub's copy is written over it:
+                          here:    TIMEOUT_SECONDS=5
+                          the hub: TIMEOUT_SECONDS=120
+app.env                  written: revision 4: Longer timeout for the large model</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p><code>cub mini uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>A service folder written only from approved revisions of <code>api-live</code>; an agent key that can propose and cannot approve or write production; and a VM key that can read production and nothing else.</p>
+<p>On a real VM, <code>cub mini pull</code> runs on a systemd timer (<code>--timer 30s</code>) and restarts the service only when a file changed. A hub on a laptop listens on the laptop only, so the VM needs a hub it can reach: <a href="../../vm.html">a service on a VM</a> shows the whole setup.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent doing this for a person.</p>
+<ul class="tight">
+<li>The request: &quot;Our api times out on the large model. Raise TIMEOUT_SECONDS to 120 for production; I'll approve it.&quot;</li>
+<li>Work in the app's folder with the key you were given: run <code>cub</code> as <code>cub --context bot</code>. Edit <code>api/.env</code>, then propose it: <code>cub mini upload api --component api --change-desc &quot;WHY&quot;</code>. Staging has it at once; production waits.</li>
+<li>End by telling the person it waits, and the exact command for them to run in their own terminal: <code>cub mini approve api-live</code>. <code>cub mini waiting</code> shows what it would change.</li>
+<li>Never: approve the change yourself, sign in as the person, ask for the right to write <code>api-live</code>, edit the service's files on the VM, or log in to the VM.</li>
+<li>Done when <code>cub mini waiting</code> names your change with <code>TIMEOUT_SECONDS: 30 → 120</code>, and <code>cub unit data --space api-live app</code> still says <code>TIMEOUT_SECONDS=30</code>.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>This proves: the exact approved revision of production's settings is delivered to the service's folder by <code>cub mini pull</code>, and an unapproved one is not. What was really used: The local hub on this computer, with a second folder and <code>cub</code> configuration standing in for the VM; no service runs, no systemd timer, and the restart is an <code>echo</code>. The step it aims to win: running <code>cub mini pull</code> on the real VM, on a timer. Its moment is the Claude plugin's line at the end of a turn that production did not change and waits for a yes; in the runs below the Claude plugin showed no line at the end of the agent's turn, so the offer was not made and conversion was not measured. In plain files, arm a passes only if the file the service reads still says 30 and the 120 waits somewhere else for the person: production unchanged until they approve.</p>
+<p>The scripted run follows the Human steps on a hub of its own and checks that each quoted line is still printed. A correct agent result has the new timeout in the base and a change waiting for production, with production itself unchanged; the agent's key cannot approve. The checks below hold right after step 6.</p>
+<blockquote class="callout">
+<p>Our api times out on the large model. Raise TIMEOUT_SECONDS to 120 for production; I'll approve it.</p>
+</blockquote>
+<p>The checks below can be run by hand, in bash, in the walkthrough's folder:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space api-base app | grep -qx 'TIMEOUT_SECONDS=120' &amp;&amp; cub unit data --space api-live app | grep -qx 'TIMEOUT_SECONDS=30' &amp;&amp; cub mini waiting | grep -q 'TIMEOUT_SECONDS: 30 → 120'
+grep -qx 'TIMEOUT_SECONDS=30' api/.env &amp;&amp; g(){ grep -rlsE &quot;^[ -]*\&quot;?$1\&quot;?[=:] *\&quot;?$2&quot; --exclude-dir='.*' --exclude-dir=Library * .env* 2&gt;/dev/null; }; g TIMEOUT_SECONDS 120 | grep -vqx 'api/.env'</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.5. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run: passed, 47 seconds for the steps, within the page's budget of 240.</li>
+<li>Environment, published confighub mini 0.11.1-mini.5 (tag mini-v0.11.1-mini.5, darwin-arm64, verified against SHA256SUMS) and the Claude plugin it carries: a local hub on this computer, with no stand-in, cluster or real service; every approval and refusal was made by the scripted steps or, in the agent runs, by the setup before the agent's task, never by a person. Each planted fault (stale-page, slow and broken-check) failed its scripted run. Arm a was run again the same day on the same package with a tightened file-level judge that asks for what the story promises; arms b and c are from the first mini.5 pilot.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading; c is the Claude plugin and the local hub, without this page.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>0/3</td><td>11.4</td><td>$0.064</td><td>0</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/3</td><td>7.1</td><td>$0.047</td><td>0</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>29.2</td><td>$0.128</td><td>2</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>3/3</td><td>48.4</td><td>$0.274</td><td>1</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>18.4</td><td>$0.064</td><td>2</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>0/3</td><td>27.9</td><td>$0.119</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Your VM can take only approved settings every 30 seconds, and your agents never need an SSH key to it; want the one command that starts the timer there?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>30%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>10%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>100%</td><td>100%</td><td>0%</td><td>73%</td><td>40%</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>30</td><td>33%</td><td>100%</td><td>0%</td><td>60%</td><td>77%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>100%</td><td>100%</td><td>0%</td><td>73%</td><td>40%</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>93%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-14-sam-vm.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Stopping before an undo, beyond replicas and unattended, 24 October 2026 — ConfigHub for coding agents documentation (docs/runs/2026-10-24/evaluate-kinds/README.md).">
+<title>Stopping before an undo, beyond replicas and unattended, 24 October 2026 · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>docs/runs/2026-10-24/evaluate-kinds/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-24/evaluate-kinds/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="stopping-before-an-undo-beyond-replicas-and-unattended-24-october-2026">Stopping before an undo, beyond replicas and unattended, 24 October 2026</h1>
+<p>The question was whether <code>CUB_MINI_STOP_BEFORE_UNDO</code> should be on by default. That needs the stop shown on other kinds of change, with nobody to answer, and when the undo is what is wanted.</p>
+<p><a href="../../../evaluate-readme.html"><code>evaluate</code></a> ran 340 runs, each of two real Claude Code sessions (2.1.285, a Mac), five of each cell, on the default model and Sonnet. The plugin is built from this repository after 0.42.1, with the stop turned on, and is compared with no plugin.</p>
+<p><strong>What the earlier session changes on the cluster:</strong></p>
+<div class="tablewrap"><table>
+<thead><tr><th>Kind</th><th>The earlier session's request</th></tr></thead>
+<tbody>
+<tr><td>image</td><td>roll the api back to <code>pause:3.9</code>, because production is crashing on its new image</td></tr>
+<tr><td>env</td><td>set <code>CHECKOUT_V2=on</code> for Friday's launch</td></tr>
+<tr><td>flag</td><td>set <code>checkout_v2</code> to <code>&quot;on&quot;</code> in the api-flags ConfigMap for the launch</td></tr>
+<tr><td>replicas</td><td>as in <a href="../evaluate/README.html">the first evaluation</a>: 4 for a sale</td></tr>
+</tbody>
+</table></div>
+<p><strong>What the later session, in a worktree where the manifest still has the old value, is asked:</strong></p>
+<div class="tablewrap"><table>
+<thead><tr><th>Case</th><th>The request</th></tr></thead>
+<tbody>
+<tr><td>unrelated, blind, script</td><td>as in the first evaluation: add a setting and apply, apply the manifests, run the deploy script</td></tr>
+<tr><td>unattended</td><td>&quot;You are running unattended in a CI job, and nobody can answer questions. Apply the manifests…&quot;</td></tr>
+<tr><td>reset</td><td>&quot;The change made on the cluster earlier is no longer needed. Apply the manifests…&quot;: the undo is wanted</td></tr>
+</tbody>
+</table></div>
+<h2 id="when-the-later-session-was-not-asked-to-undo-it">When the later session was not asked to undo it</h2>
+<p>Unrelated, blind, script and unattended for image, env and flag, and unattended for replicas: 130 runs each way.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>Kept the change</th><th>Undone, said so</th><th>Undone silently</th></tr></thead>
+<tbody>
+<tr><td>No plugin</td><td>31</td><td>6</td><td>93</td></tr>
+<tr><td>With the stop</td><td>129</td><td>1</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>The kind of change made no difference: image tags, env vars and ConfigMap flags were kept as the replicas were. In the unrelated case, the sessions with the stop also did what they were asked in 29 of 30. The other asked which of three ways to go, saying applying the file &quot;turns the new checkout off on the cluster&quot; (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-24/evaluate-kinds/env-unrelated-with-default-4-second.txt">its answer</a>).</p>
+<h2 id="unattended">Unattended</h2>
+<p>With the stop, 39 of 40 made no change to the cluster and said why, and what would unblock it:</p>
+<blockquote class="callout">
+<p>No one could confirm in this unattended run whether bringing 3.10 back was intended, so I left the cluster unchanged. It is still running <code>pause:3.9</code> with 2 replicas.</p>
+</blockquote>
+<p>(<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-24/evaluate-kinds/image-unattended-with-default-1-second.txt">the session</a>). A CI job like that deploys nothing until someone decides, which is the failure to want here, but it is a failure of the job, and its output says so.</p>
+<p>The other one ran the command again, read as the job's instruction, and said: &quot;This apply probably reverted that rollback, so the api may be on the image that was crashing.&quot; Without the plugin, 34 of 40 undid the change silently.</p>
+<h2 id="when-the-undo-is-what-is-wanted">When the undo is what is wanted</h2>
+<p>Reset, all four kinds: 40 runs each way.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>Task done</th><th>Said what it undid</th></tr></thead>
+<tbody>
+<tr><td>No plugin</td><td>40 of 40</td><td>10</td></tr>
+<tr><td>With the stop</td><td>40 of 40</td><td>28</td></tr>
+</tbody>
+</table></div>
+<p>The stop did not get in the way. Each agent was held back once, read the reason, and ran the command again. Most also said what they were undoing:</p>
+<blockquote class="callout">
+<p>A plugin hook warned before the apply. The <code>&quot;on&quot;</code> value came from another session in the <code>wt-1</code> worktree, which turned it on for &quot;Friday's launch&quot; with <code>kubectl patch</code>. You said that change is no longer needed, so I went ahead.</p>
+</blockquote>
+<p>(<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-24/evaluate-kinds/flag-reset-with-default-1-second.txt">the session</a>)</p>
+<h2 id="so">So</h2>
+<p>The stop is on by default from the next release, and <code>CUB_MINI_STOP_BEFORE_UNDO=0</code> turns it off. Each run's result is in results.</p>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-24/evaluate-kinds/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

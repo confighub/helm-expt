@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Git, GitHub and a hub, with the plugin — ConfigHub for coding agents documentation (docs/git-and-github.md).">
+<title>Git, GitHub and a hub, with the plugin · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/git-and-github.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/git-and-github.md">Source on GitHub →</a>
+  </div>
+<h1 id="git-github-and-a-hub-with-the-plugin">Git, GitHub and a hub, with the plugin</h1>
+<p>This page is for someone who uses the Claude plugin in a Git repository and wants to know what it does with Git and GitHub, whether they need the local hub, and how to add a hub later.</p>
+<p>The walkthrough <a href="examples/walkthroughs/tool-plugin.html">the Claude plugin</a> ends with <code>/confighub:to-hub</code>, copying the record into a hub.</p>
+<p><strong>What goes wrong without it.</strong> Git keeps the latest value of each setting and the commit message, not why an agent set it. A teammate's agent, or a CI job's, starts from the files and undoes a change it was never told about. A pull request shows changed lines, not which values change and why.</p>
+<p><strong>What you get.</strong> The record of what agents changed, and why, kept with your commits. A comment on each pull request that lists every changed value. And a hub when you want approvals, whether it is your organization's shared hub or a hub of your own.</p>
+<h2 id="git-there-is-nothing-to-connect">Git: there is nothing to connect</h2>
+<p>The Claude plugin works in any folder and any repository. It keeps its record on your machine, in <code>~/.confighub/agent-changes</code>. Nothing leaves your machine unless you turn on a setting that sends it somewhere.</p>
+<p>To keep the record with your commits, set <code>CUB_MINI_RECORD_IN_REPO=1</code>. Each commit an agent makes then carries <code>.cub-mini/changes/SESSION.record</code>, with its signature beside it. Anyone who checks the repository out gets it: a teammate, a CI job, or a sandbox with an empty home folder. Their agent is told what earlier agents changed in a file, and why, before it changes the file (<a href="ci-and-sandboxes.html">in CI or a sandbox</a>).</p>
+<h2 id="where-the-app-started">Where the app started</h2>
+<p>Before the first recorded request in a project, the Claude plugin keeps the repository and full Git revision present then, and whether uncommitted files existed. If Git or its history is unavailable, it records that no revision was available. <code>bin/confighub mini changes</code> shows <strong>Starting point</strong>, marked <strong>first observed</strong>. It is not proof of the app's creation date or the commit it was originally forked from.</p>
+<p>The metadata is signed separately and checked by <code>bin/confighub mini changes --verify</code>. Repository URLs lose passwords, query strings and fragments. No private request or file contents go into it. It stays when old sessions expire; <code>bin/confighub mini changes --forget</code> removes it. With <code>CUB_MINI_RECORD_IN_REPO=1</code>, the signed record in Git carries it to a colleague's checkout. From plugin 0.79.8, after a successful standalone <code>git clone</code> or <code>gh repo create --template … --clone</code>, supported shell hooks also record the inspected checkout's remote and HEAD as a separate <strong>Selected source</strong>. A nested checkout keeps this observation when opened directly. A requested template name is recorded without guessing its revision. Compound shell commands, expressions, failed commands and checkouts outside the project are not inferred.</p>
+<h2 id="github-with-no-hub">GitHub, with no hub</h2>
+<ul class="tight">
+<li><strong>A comment on each pull request.</strong> The <a href="review-readme.html">review</a> is one step in a workflow file. It lists every configuration value the pull request changes, what each becomes on each cluster, and the reason from the record. Nobody installs anything, and no account is needed.</li>
+<li><strong>Any Git host, with no CI job.</strong> <code>cub mini review --commit-summary</code> prints a short 3–6 line plain-text summary (credentials redacted) for any commit message or PR/MR description on GitHub, GitLab, Gitea, or Bitbucket.</li>
+<li><strong>Bring the next teammate and agent on board.</strong> <code>cub mini to-hub --share-setup --yes</code> adds the plugin offer to <code>.claude/settings.json</code> and an idempotent ConfigHub section to <code>AGENTS.md</code> (preserving existing rules) so the next person or agent who clones the repository starts with the same workflow.</li>
+<li><strong>An agent in a GitHub Actions job.</strong> <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/ci/agent-plugin-only.yml">agent-plugin-only.yml</a> runs Claude Code with the Claude plugin on a task and hands the result back as a pull request, with the record in it (<a href="ci-readme.html">agents in CI</a>).</li>
+</ul>
+<h2 id="a-hub-with-no-confighub-mini">A hub, with no confighub mini</h2>
+<p>You need a hub for approvals: agents that propose, and a person who approves. If your organization has a ConfigHub, use it. You do not need the local hub.</p>
+<ol class="tight">
+<li>Install <code>cub</code>, ConfigHub's command-line tool, and sign in: <code>cub auth login</code>.</li>
+<li>In Claude Code, in the repository, type <code>/confighub:to-hub</code>. It names the hub your <code>cub</code> is signed in to, and lists what it would write: each file the record covers, and each change with its reason.</li>
+<li>Type <code>/confighub:to-hub --yes</code> to write it. Each file becomes a Component, and each recorded change a revision with its reason. Running it again writes only what was recorded since.</li>
+</ol>
+<p>Then require approval for production, and give each agent a key of its own (<a href="approvals.html#on-hosted-confighub-or-your-own-server-with-cub-alone">approvals</a>).</p>
+<p>For a hub of your own, on your machine, type <code>/confighub:to-hub --yes</code> with no hub signed in: it starts one on this machine, downloading the local hub first if it is not here, and writes the record into it (<a href="install-mini.html">install the local hub</a>). To give an app a staging and a production copy of its settings too, type <code>/confighub:staging</code> in the app's folder instead. The other <code>cub mini</code> commands that move work between hubs, <code>copy</code>, <code>connect</code> and <code>offer</code>, come with the local hub (<a href="cub-mini-and-cub.html">how the commands map</a>).</p>
+<h2 id="a-hub-beside-git-with-git-still-delivering">A hub beside Git, with Git still delivering</h2>
+<p>If Argo CD or Flux deploys from Git, the hub can hold the approved copy while Git keeps delivering it:</p>
+<ol class="tight">
+<li><strong>Take the repository in.</strong> <code>cub mini copy --from-git</code> takes a commit's values into the hub, each with the commit's message as its reason.</li>
+<li><strong>Change it in the hub.</strong> Agents propose, and the person you name approves.</li>
+<li><strong>Write the approved copy out for Git.</strong> <code>cub mini copy COMPONENT --variant live --to-dir deploy/api</code> writes a folder for each copy and a <code>CHANGES.md</code> that says why each value is set. Commit it on a branch, as a pull request.</li>
+<li><strong>Check each pull request against the hub.</strong> The check compares the pull request's files with the hub's approved copy, value by value, and sets the status &quot;ConfigHub: api-live&quot; on the commit, named after the copy. A value nobody approved fails, and is named. Branch protection that requires the status lets only the approved copy merge (<a href="approvals.html#when-a-cluster-deploys-from-git-a-check-on-each-pull-request">the check</a>).</li>
+</ol>
+<p>GitHub's runners must reach the hub to run the check in the pull request's own job, so that needs your organization's shared hub or a server of your own. With the local hub on a laptop, run the same check from the laptop, and it sets the same status: <code>cub mini copy COMPONENT --variant live --check-git deploy/api --github-status</code>.</p>
+<p>Or let the clusters deploy from the hub itself, over OCI, and keep Git for people to read (<a href="gitops-over-oci.html">GitOps over OCI</a>).</p>
+<h2 id="what-branch-protection-then-lets-through">What branch protection then lets through</h2>
+<p>When <code>main</code> requires &quot;ConfigHub: api-live&quot;, for administrators too, and the check runs from the approver's laptop:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Pull request</th><th>Its status</th><th>The merge</th></tr></thead>
+<tbody>
+<tr><td>The approved copy, written out from the hub</td><td>success</td><td>merged</td></tr>
+<tr><td>The same, with 6 replicas typed in by hand</td><td>failure: <code>Deployment/api/spec.replicas is 6 here, 4 in the hub</code></td><td>refused</td></tr>
+<tr><td>A change the check never ran on</td><td>none</td><td>refused</td></tr>
+<tr><td>The 6 replicas again, merged by the repository's owner with administrator rights</td><td>failure</td><td>refused: <code>Required status check &quot;ConfigHub: api-live&quot; is failing.</code></td></tr>
+</tbody>
+</table></div>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/git-and-github.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

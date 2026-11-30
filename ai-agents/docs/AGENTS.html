@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="For AI agents: read this first — ConfigHub for coding agents documentation (AGENTS.md).">
+<title>For AI agents: read this first · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>AGENTS.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/AGENTS.md">Source on GitHub →</a>
+  </div>
+<h1 id="for-ai-agents-read-this-first">For AI agents: read this first</h1>
+<p>This page teaches an AI agent what this project is, so it can help a person use it or explain it. It is written for agents, but people may read it too. Every page it names is listed, with a line on each, in <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/llms.txt">llms.txt</a>.</p>
+<h2 id="what-the-project-is">What the project is</h2>
+<p>Start with the person's app. ConfigHub keeps its setup as durable config in a <strong>hub</strong>, with the reason for each change. The next session can use it, and the next app can start from it. Change staging as the person asks. Propose production changes for an owner to approve, and verify what the running service reads.</p>
+<p>A local hub runs on the person's own computer. A shared hub runs on confighub.com or the organization's own servers. Use <code>cub</code> on either, and move an app to a shared hub when other people or agents need it. <a href="from-plugin-to-confighub.html">From your laptop to a shared hub</a>.</p>
+<p>Start with the walkthrough for the app: <a href="examples/walkthroughs/starter-web.html">Web</a>, <a href="examples/walkthroughs/starter-kustomize-argocd.html">Argo CD</a>, <a href="examples/walkthroughs/starter-parameter-store.html">AWS Parameter Store</a>, <a href="examples/walkthroughs/starter-vercel.html">Vercel</a>, <a href="nextjs-on-vercel.html">Next.js on Vercel</a>, <a href="examples/walkthroughs/starter-heroku.html">Heroku</a>, <a href="examples/walkthroughs/starter-kustomize-flux.html">Flux</a>, <a href="examples/walkthroughs/starter-daytona.html">Daytona</a>, <a href="examples/walkthroughs/starter-temporal-worker.html">Temporal worker</a>, and <a href="examples/walkthroughs/starter-unikraft.html">Unikraft</a>. Read its Agent section before doing the job for a person. For <a href="rails-on-fly.html">Rails on Fly</a>, check staging first. Use the delivery command only after the owner approves the exact production order.</p>
+<p>Then use <a href="examples/walkthroughs/tool-cub-mini.html">the cub mini tour</a>, <a href="examples/walkthroughs/story-13-first-hour.html">your first hour</a>, <a href="examples/walkthroughs/story-22-priya-slack.html">approve from Slack</a>, <a href="examples/walkthroughs/story-21-ana-sized.html">size a service from real use</a>, <a href="examples/walkthroughs/story-09-git-hub-and-running.html">Git, the hub and what is running</a>, and <a href="examples/walkthroughs/story-24-company-base.html">one base for ten apps</a>, and <a href="examples/walkthroughs/story-26-staging-in-your-own-app.html">staging and production in the app on your laptop</a>. The <a href="examples/walkthroughs/README.html">walkthrough index</a> has the remaining tools and stories.</p>
+<p>The <strong>Claude plugin</strong> records settings without a hub. Codex has its own <a href="codex.html">setup</a>. On its own, with no hub, it records supported settings changes and the reasons the agent gives. What the next agent is told and which actions can be held depend on the client and operation; read the <a href="how-it-works.html#client-capabilities">capability matrix</a>. When the person asks for an app &quot;using ConfigHub&quot;, it sets up the local hub.</p>
+<h2 id="how-an-app-lives-in-a-hub">How an app lives in a hub</h2>
+<p>An app connected to a hub has three copies of its settings:</p>
+<ul class="tight">
+<li><strong>the base</strong>, the shared settings, where a change is made once;</li>
+<li><strong>staging</strong>, which takes a change to the base at once;</li>
+<li><strong>live</strong>, the copy for production, which takes a change only through a <strong>change order</strong> a person approves.</li>
+</ul>
+<p>A value one copy keeps as its own, such as production's database address, is never overwritten by a change to the base.</p>
+<h2 id="what-you-the-agent-may-and-may-not-do">What you, the agent, may and may not do</h2>
+<ul class="tight">
+<li>Change staging and the base freely, and always give the reason (<code>--change-desc</code>).</li>
+<li>Propose a production change. You cannot approve one, and you should not try: your key does not allow it, and the person's yes is the point.</li>
+<li>When something waits for the person, show the exact order and the command to review and approve it, such as <code>cub mini approve BASE/ORDER</code>. Use the full launcher path printed by ConfigHub when it gives one. <code>cub mini waiting</code> lists the orders and what would change.</li>
+<li>If the person refused a value, you are told their reason. Do not propose the same value again without new information.</li>
+<li>Never put a password or token in a setting. <code>cub mini secret set</code> keeps it where the app can read it and your key cannot.</li>
+</ul>
+<h2 id="the-commands">The commands</h2>
+<p><code>cub mini</code> adds a few commands to <code>cub</code> that each do a whole job in one step. Plain <code>cub</code> can do all of it on any hub; <a href="cub-mini-and-cub.html"><code>cub mini</code> and plain <code>cub</code></a> shows both.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>cub mini install</code></td><td>Starts the local hub on this computer</td></tr>
+<tr><td><code>cub mini adopt FOLDER</code></td><td>Connects an app from its settings files and makes its three copies. The files are not changed</td></tr>
+<tr><td><code>cub mini upload FOLDER --variant V</code></td><td>Brings changed files into the hub: staging at once, production as a change order</td></tr>
+<tr><td><code>cub mini set</code></td><td>Sets one value in one copy, with the reason</td></tr>
+<tr><td><code>cub mini require-approval</code></td><td>Puts production behind the person's approval and gives an agent a key that can propose but not approve</td></tr>
+<tr><td><code>cub mini waiting</code>, <code>approve</code>, <code>refuse</code></td><td>What waits for the person, and their decision. These are the person's commands</td></tr>
+<tr><td><code>cub mini try</code>, <code>tries</code></td><td>A copy of the app for one try, kept or dropped</td></tr>
+<tr><td><code>cub mini secret set</code></td><td>A secret the app reads and no agent's key can</td></tr>
+</tbody>
+</table></div>
+<p>In Claude Code, the Claude plugin adds eight slash commands. The person types them; an agent cannot, so tell the person which one to type.</p>
+<ul class="tight">
+<li><code>/confighub:changes</code>: what agents changed, and why.</li>
+<li><code>/confighub:why NAME</code>: every change to one setting, with what was asked each time.</li>
+<li><code>/confighub:inventory</code>: what the repository deploys, and what deploys it.</li>
+<li><code>/confighub:permissions</code>: what agents may run without asking.</li>
+<li><code>/confighub:checks</code>: how closely MCP tool calls are watched.</li>
+<li><code>/confighub:to-hub</code>: copy the record into a hub; with <code>--yes</code> and no hub reachable, it starts a local one.</li>
+<li><code>/confighub:staging</code>: in an app's folder, give the app a staging and a production copy in a local hub, with production behind the person's approval.</li>
+<li><code>/confighub:start-from APP</code>: in a new app's folder, start the app from APP, an app already in the hub.</li>
+</ul>
+<h2 id="starters">Starters</h2>
+<p>A starter gives apps of one kind the team's defaults, each with a reason. Use <code>CUB_MINI_STARTERS=on</code> to start with the packaged starters, or name a folder of your own. Once the owner approves a starter in the hub, the hub supplies it to new apps. An existing app can take an approved upgrade and keep its own values. To make a second app from the first app's setup, use <code>cub mini adopt FOLDER --pattern FIRST_APP</code>. See <a href="starters.html">starters</a>.</p>
+<h2 id="which-page-answers-which-question">Which page answers which question</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>The person asks</th><th>Read</th></tr></thead>
+<tbody>
+<tr><td>Show me how to do X, step by step</td><td><a href="examples/walkthroughs/README.html">walkthroughs</a>: one page for each tool and for most starters and user stories</td></tr>
+<tr><td>How do I start?</td><td><a href="plugin-readme.html">README</a>, then <a href="journeys/new-app.html">a new app</a> or <a href="journeys/existing-app.html">an app you already have</a></td></tr>
+<tr><td>My app is deployed by Argo CD or Flux</td><td><a href="journeys/gitops-app.html">an app Argo CD or Flux deploys</a></td></tr>
+<tr><td>How do approvals work?</td><td><a href="approvals.html">approvals</a></td></tr>
+<tr><td>What does the Claude plugin record, and where?</td><td><a href="how-it-works.html">how it works</a></td></tr>
+<tr><td>How do I stop or limit an agent?</td><td><a href="agents-that-run-for-weeks.html">agents that run for weeks</a></td></tr>
+<tr><td>How do I undo something, or remove it all?</td><td><a href="journeys/going-back.html">going back</a></td></tr>
+<tr><td>Does it work with my tools?</td><td><a href="integrations.html">integrations</a></td></tr>
+<tr><td>What doesn't it do?</td><td><a href="limits.html">limits</a></td></tr>
+</tbody>
+</table></div>
+<p>The Claude plugin's own instructions for an agent at work are the skill <a href="plugins/confighub/skills/app-with-confighub/SKILL.html">app-with-confighub</a>.</p>
+<h2 id="if-you-are-changing-this-repository">If you are changing this repository</h2>
+<p><code>plugins/confighub/</code> is built by each release, so do not edit it here; describe the change in an issue instead. The guides are in <code>docs/</code>, and fixes to them and to <code>examples/</code> are welcome as pull requests. Commands and output in the guides come from released versions, so run a command before you quote its output.</p>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/AGENTS.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

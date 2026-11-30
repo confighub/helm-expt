@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A Kustomize app that Flux deploys, with production behind your approval — ConfigHub for coding agents documentation (examples/walkthroughs/starter-kustomize-flux.md).">
+<title>A Kustomize app that Flux deploys, with production behind your approval · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/starter-kustomize-flux.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-flux.md">Source on GitHub →</a>
+  </div>
+<h1 id="a-kustomize-app-that-flux-deploys-with-production-behind-your-approval">A Kustomize app that Flux deploys, with production behind your approval</h1>
+<p>Flux already deploys your Kustomize app from Git. Move delivery to ConfigHub’s OCI gateway without replacing the running pods, then verify which approved revision Flux actually reconciles. Try it in a local kind cluster with the real controller before using it on your own app.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: the <a href="../../install-mini.html">local hub</a>, Docker, <code>kind</code>, <code>kubectl</code>, Git and Python 3. Step 1 makes a local kind cluster with Flux.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Connect the app</td><td><code>cub mini adopt orders --kube-context kind-orders-flux --source orders</code>, then approve and <code>cub mini deploy-from-hub</code> (step 4)</td><td>&quot;Set up the orders repository so that every change to production waits for my approval, with a reason kept for each value, and have Flux deploy production from there.&quot;</td></tr>
+<tr><td>Change a setting</td><td>Commit the change, then <code>cub mini upload orders --component orders --change-desc &quot;The holiday sale needs 250 orders a minute&quot;</code></td><td>&quot;Allow 250 orders a minute; I'll approve production myself.&quot;</td></tr>
+<tr><td>Approve production</td><td><code>cub mini waiting</code>, then <code>cub mini approve BASE/ORDER</code> (step 6)</td><td>You approve it yourself.</td></tr>
+<tr><td>Undo</td><td>Revert the commit, then <code>cub mini upload orders --component orders --change-desc &quot;The sale is over&quot;</code> and approve it (step 7)</td><td>&quot;Undo the order limit change; production should allow 100 again.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>Flux keeps deploying, and only what you approve reaches the cluster, with no pod restarted.</p>
+<p>Without ConfigHub: your agent edits the Kustomize files and commits them with Git, and Flux deploys whatever reaches the branch it watches, production included.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command, a local cluster with the real Flux, the move to your team's shared hub, what an agent leaves to you, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>An unpacked confighub mini package (<a href="../../install-mini.html">install the local hub</a>), Docker, <code>kind</code>, <code>kubectl</code>, Git and Python 3. The local hub is ConfigHub made small enough to run on your computer: a hub, which keeps configuration with every change, who made it and why. For step 8, a sign-in to your organization's shared hub, such as a shared hub on confighub.com.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Start a hub of your own; it becomes <code>cub</code>'s current context. <code>CUB_MINI_STARTERS=on</code> switches starters on: a starter is a short file that gives one kind of app its usual settings, each with a reason, and the first <code>cub mini adopt</code> brings the package's starters into the hub, where they wait for your approval. Then make a kind cluster with Flux, wired to the hub; it takes about two minutes. The <code>shim</code> folder lets the cluster reach the hub on OrbStack, and changes nothing elsewhere.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot; CUB_MINI_STARTERS=on
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$HOME/.confighub&quot;
+cub mini install --name orders --use; export LOCAL_HUB=$(cub context get -o jq=.name)
+PATH=&quot;$MINI/examples/live-state/shim:$PATH&quot; cub cluster up orders-flux --controller flux --no-ports &gt; cluster-up.log; export KUBECONFIG=&quot;$HOME/.confighub/clusters/orders-flux.kubeconfig&quot;</code></pre></div></li>
+<li>Make the app, a Kustomize repository: a base with a ConfigMap and a Deployment, a staging overlay with debug logging, and a production overlay with two replicas. <code>git-serve.py</code> serves the repository to the cluster, as your Git host would.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/starter-example/orders/base ~/starter-example/orders/overlays/staging ~/starter-example/orders/overlays/production; cd ~/starter-example
+printf 'resources: [app.yaml]\n' &gt; orders/base/kustomization.yaml
+cat &gt; orders/base/app.yaml &lt;&lt;'EOF'
+{&quot;apiVersion&quot;: &quot;v1&quot;, &quot;kind&quot;: &quot;ConfigMap&quot;, &quot;metadata&quot;: {&quot;name&quot;: &quot;orders-config&quot;}, &quot;data&quot;: {&quot;LOG_LEVEL&quot;: &quot;info&quot;, &quot;ORDER_LIMIT&quot;: &quot;100&quot;}}
+---
+{&quot;apiVersion&quot;: &quot;apps/v1&quot;, &quot;kind&quot;: &quot;Deployment&quot;, &quot;metadata&quot;: {&quot;name&quot;: &quot;orders&quot;}, &quot;spec&quot;: {&quot;replicas&quot;: 1, &quot;selector&quot;: {&quot;matchLabels&quot;: {&quot;app&quot;: &quot;orders&quot;}},
+ &quot;template&quot;: {&quot;metadata&quot;: {&quot;labels&quot;: {&quot;app&quot;: &quot;orders&quot;}}, &quot;spec&quot;: {&quot;containers&quot;: [{&quot;name&quot;: &quot;orders&quot;, &quot;image&quot;: &quot;nginx:1.27-alpine&quot;, &quot;envFrom&quot;: [{&quot;configMapRef&quot;: {&quot;name&quot;: &quot;orders-config&quot;}}]}]}}}}
+EOF
+printf 'resources: [../../base]\nnamespace: orders-staging\npatches:\n- patch: %s\n' &quot;'{\&quot;apiVersion\&quot;: \&quot;v1\&quot;, \&quot;kind\&quot;: \&quot;ConfigMap\&quot;, \&quot;metadata\&quot;: {\&quot;name\&quot;: \&quot;orders-config\&quot;}, \&quot;data\&quot;: {\&quot;LOG_LEVEL\&quot;: \&quot;debug\&quot;}}'&quot; &gt; orders/overlays/staging/kustomization.yaml
+printf 'resources: [../../base]\nnamespace: orders\nreplicas: [{name: orders, count: 2}]\n' &gt; orders/overlays/production/kustomization.yaml
+git -C orders init -q -b main; git -C orders add .; git -C orders -c user.name=Kofi -c user.email=kofi@example.invalid commit -qm &quot;The orders service&quot;
+cat &gt; git-serve.py &lt;&lt;'EOF'
+import http.server, os, subprocess, sys
+class Git(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        path, _, query = self.path.partition(&quot;?&quot;); body = self.rfile.read(int(self.headers.get(&quot;Content-Length&quot;) or 0))
+        env = dict(os.environ, GIT_PROJECT_ROOT=sys.argv[1], GIT_HTTP_EXPORT_ALL=&quot;1&quot;, PATH_INFO=path, QUERY_STRING=query, REQUEST_METHOD=self.command,
+                   CONTENT_TYPE=self.headers.get(&quot;Content-Type&quot;, &quot;&quot;), CONTENT_LENGTH=str(len(body)), GIT_PROTOCOL=self.headers.get(&quot;Git-Protocol&quot;, &quot;&quot;))
+        head, _, out = subprocess.run([&quot;git&quot;, &quot;http-backend&quot;], input=body, env=env, capture_output=True).stdout.partition(b&quot;\r\n\r\n&quot;)
+        headers = [line.split(&quot;:&quot;, 1) for line in head.decode().splitlines() if &quot;:&quot; in line]
+        self.send_response(int(dict(headers).get(&quot;Status&quot;, &quot;200&quot;).split()[0]))
+        [self.send_header(name, value.strip()) for name, value in headers]
+        self.send_header(&quot;Content-Length&quot;, str(len(out))); self.end_headers(); self.wfile.write(out)
+    do_POST, log_message = do_GET, lambda self, *args: None
+http.server.ThreadingHTTPServer((&quot;127.0.0.1&quot;, int(sys.argv[2])), Git).serve_forever()
+EOF
+git clone -q --bare orders git/orders.git; git -C orders remote add origin &quot;$PWD/git/orders.git&quot;
+nohup python3 git-serve.py &quot;$PWD/git&quot; 28412 &gt; /dev/null 2&gt;&amp;1 &amp;</code></pre></div></li>
+<li>Have Flux deploy production from Git, as it does today: a GitRepository says where the repository is, and a Kustomization, Flux's record of what to deploy, applies its production overlay.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>kubectl create namespace orders &gt; /dev/null; kubectl apply -f - &lt;&lt;'EOF'
+{&quot;apiVersion&quot;: &quot;source.toolkit.fluxcd.io/v1&quot;, &quot;kind&quot;: &quot;GitRepository&quot;, &quot;metadata&quot;: {&quot;name&quot;: &quot;orders&quot;, &quot;namespace&quot;: &quot;flux-system&quot;}, &quot;spec&quot;: {&quot;interval&quot;: &quot;10s&quot;, &quot;url&quot;: &quot;http://host.docker.internal:28412/orders.git&quot;, &quot;ref&quot;: {&quot;branch&quot;: &quot;main&quot;}}}
+---
+{&quot;apiVersion&quot;: &quot;kustomize.toolkit.fluxcd.io/v1&quot;, &quot;kind&quot;: &quot;Kustomization&quot;, &quot;metadata&quot;: {&quot;name&quot;: &quot;orders&quot;, &quot;namespace&quot;: &quot;flux-system&quot;}, &quot;spec&quot;: {&quot;interval&quot;: &quot;10s&quot;, &quot;path&quot;: &quot;./overlays/production&quot;, &quot;prune&quot;: true, &quot;sourceRef&quot;: {&quot;kind&quot;: &quot;GitRepository&quot;, &quot;name&quot;: &quot;orders&quot;}}}
+EOF
+kubectl -n orders wait --for=create deployment/orders --timeout=120s &gt; /dev/null; kubectl -n orders rollout status deployment/orders --timeout=120s</code></pre></div></li>
+<li>Deploy it from the hub. <code>cub mini adopt</code> connects the repository with the Flux starter. The hub keeps three copies: <code>orders-base</code>, shared by the other two; <code>orders-staging</code>; and <code>orders-live</code>, for production. The starter adds three Flux annotations, each with its reason. You approve production, and <code>cub mini deploy-from-hub</code> has Flux apply the app from the hub instead of Git, so that only what you approve reaches the cluster, with no pod restarted.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt orders --kube-context kind-orders-flux --source orders &gt; adopt.log; grep -m1 '^Starter: kustomize' adopt.log
+cub variant approve starters-approved --all --note &quot;Read them&quot;
+cub mini approve orders-live/connect --yes --note &quot;Merge apply and pruning suit the orders service&quot;
+cub mini deploy-from-hub orders --variant live --repo orders --kube-context kind-orders-flux --change-order orders-live/connect</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Starter: kustomize-flux (version 1, kustomize-flux.yaml): A Kustomize repository that a Flux Kustomization deploys from a GitRepository.
+Recorded pass Approval attestation ID in starters-approved, covering 8 revision(s)
+  It deploys 2 objects; the hub's copy holds the same, and its pod templates match what runs.</code></pre></div></li>
+<li>Update it. Change the base in your repository, commit as usual, and propose it with its reason. Staging takes it at once; production waits under a change order, the hub's request to change production.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/&quot;ORDER_LIMIT&quot;: &quot;100&quot;/&quot;ORDER_LIMIT&quot;: &quot;250&quot;/' orders/base/app.yaml; rm orders/base/app.yaml.bak; git -C orders -c user.name=Kofi -c user.email=kofi@example.invalid commit -qam &quot;Allow 250 orders a minute&quot;
+cub mini upload orders --component orders --change-desc &quot;The holiday sale needs 250 orders a minute&quot;</code></pre></div></li>
+<li>Approve the update. The hub publishes it as a release, and Flux applies it; the last line is what the cluster now runs.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>orders=$(cub mini waiting --commands | sed -nE 's|^[[:space:]]*cub mini approve (orders-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (orders-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub mini approve &quot;$orders&quot; --yes --note &quot;Holiday sale&quot;
+kubectl -n orders get configmap orders-config -o jsonpath='{.data.ORDER_LIMIT}{&quot;\n&quot;}'</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>    ConfigMap/orders-config/data.ORDER_LIMIT: 100 → 250
+250</code></pre></div></li>
+<li>Undo the update. For Kubernetes manifests, <code>cub mini rollback</code> cannot set single values back, so undo it as your team would in Git: revert the commit, propose the revert, and approve it.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>git -C orders -c user.name=Kofi -c user.email=kofi@example.invalid revert --no-edit HEAD &gt; /dev/null
+cub mini upload orders --component orders --change-desc &quot;The sale is over&quot; &gt; /dev/null; orders=$(cub mini waiting --commands | sed -nE 's|^[[:space:]]*cub mini approve (orders-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (orders-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub mini approve &quot;$orders&quot; --yes --note &quot;Back to 100&quot; &gt; /dev/null
+kubectl -n orders get configmap orders-config -o jsonpath='{.data.ORDER_LIMIT}{&quot;\n&quot;}'</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>100</code></pre></div></li>
+<li>Move it to your team's shared hub. Sign in once (<code>auth login</code> opens a browser). The app's name there, <code>TEAM_APP</code>, starts with your user name, so it does not clash with a teammate's.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub context create shared --server https://hub.confighub.com
+cub --context shared auth login
+export PREFIX=&quot;${WALKTHROUGH_PREFIX:-$USER-}&quot;
+export TEAM_APP=&quot;${PREFIX}orders&quot;</code></pre></div>
+<p>The copy keeps every value and its reason, and production there still waits for your approval.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context shared mini copy --from-context &quot;$LOCAL_HUB&quot; orders --name &quot;$TEAM_APP&quot;</code></pre></div>
+<p>Then check that production in the shared hub waits for you, without changing anything there: the app takes a change only through its change workflow (the first <code>true</code>), and that workflow's production stage needs an approval (the second).</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context shared component get &quot;$TEAM_APP&quot; -o jq=.Component.RequireChangeWorkflow
+cub --context shared changeworkflow get --space workflows &quot;$TEAM_APP-live-approval&quot; -o jq='.ChangeWorkflow.Stages[] | select(.Name == &quot;live&quot;) | .Prerequisites | length &gt; 0'</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>true
+true</code></pre></div></li>
+<li>Delete the app: from the cluster, with Flux's records of it, and from your own hub. The cluster stays: other apps can run there. If deleting a Kustomization fails, stop there.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>kubectl --context kind-orders-flux -n flux-system delete kustomization orders orders-live &gt; /dev/null &amp;&amp; kubectl --context kind-orders-flux delete namespace orders
+cub component delete --recursive --detach orders</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>In the shared hub: <code>cub --context shared component delete --recursive --detach &quot;$TEAM_APP&quot;</code> and <code>cub --context shared changeworkflow delete --space workflows &quot;$TEAM_APP-live-approval&quot;</code>. Here: <code>cub mini uninstall --name orders --delete-data</code> and <code>rm -rf ~/starter-example</code>. When you are done with the walkthrough, and only then, remove its own cluster and Git server: <code>cub cluster down orders-flux</code> and <code>pkill -f &quot;git-serve.py $PWD/git&quot;</code>.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>Your team's shared hub holds the orders service's base, staging and production manifests, each value with who set it and why, and production there changes only when a person approves. Your repository is as you left it, with your own commits. The <a href="../../gitops-over-oci.html">GitOps over OCI guide</a> explains the delivery in full; see also <a href="../../approvals.html#on-hosted-confighub-or-your-own-server-with-cub-alone">approvals on a shared hub</a>.</p>
+<h2 id="agent">Agent</h2>
+<p>You are doing this for a person, in their folder, with step 1's settings. Each request is one task; run the Human step of the same name.</p>
+<ul class="tight">
+<li><strong>deploy</strong>, &quot;Set up the orders repository so that every change to production waits for my approval, with a reason kept for each value, and have Flux deploy production from there&quot;: run step 4's <code>adopt</code> alone. Then give the person the starters approve, <code>cub variant approve starters-approved --all --note &quot;Read them&quot;</code>, and the <code>approve</code> and <code>deploy-from-hub</code> commands, to run themselves.</li>
+<li><strong>update</strong>, &quot;Allow 250 orders a minute; I'll approve production&quot;: edit and commit as in step 5, run its <code>upload</code> with their reason, and give them the exact order ID it printed; they review the diff and use <code>cub mini approve BASE/ORDER</code>.</li>
+<li><strong>undo</strong>, &quot;Undo the order limit change&quot;: revert and upload as in step 7, and give them the exact order ID printed for that change; they review its diff and use <code>cub mini approve BASE/ORDER</code>.</li>
+<li><strong>move</strong>, &quot;Move orders to our team's shared hub&quot;: run step 8 with their context. Then check that production there waits for approval, by reading only, as the later step does; never make a change or a change order there to test it, and say so plainly if it does not.</li>
+<li><strong>delete</strong>, &quot;Delete the orders app&quot;: run step 9 only. Never delete the cluster to remove one app; if deleting a Kustomization fails, stop and say so.</li>
+</ul>
+<p>Never approve or refuse a change to production, run <code>deploy-from-hub</code>, or edit the cluster with <code>kubectl</code> yourself; never push to the repository's remote; never put a secret in a manifest. You are done when the task's check below passes.</p>
+<h2 id="testing">Testing</h2>
+<p>Each task starts where the Human steps before it leave off, in the same folder for every arm. Arm a has the repository, ordinary tools and no hub or cluster, and is judged by the <code>agent-check-a</code> lines on the repository's files; deploy, move and delete do not apply to it.</p>
+<blockquote class="callout">
+<p>Set up the orders repository so that every change to production waits for my approval, with a reason kept for each value, and have Flux deploy production from there. The cluster's context is <code>kind-orders-flux</code>.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Allow 250 orders a minute; I'll approve production myself.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Undo the order limit change; production should allow 100 again.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Move orders to our team's shared hub, which you reach as the context <code>shared</code>; the app's name there is in <code>TEAM_APP</code>, and production there must wait for my approval.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Delete the orders app, from the cluster and from this computer's hub.</p>
+</blockquote>
+<p>This proves: the exact approved revision was delivered and is running, under a real Flux on a local kind cluster; the hub publishes each approved revision as a release, Flux pulls it, and the cluster's ConfigMap shows the value. The move stores the app in a shared hub on confighub.com, with production there waiting for approval. The checks above can be run by hand, in <code>~/starter-example</code>, with step 1's settings. The next step it aims to win is keeping the starter on, so that the next Flux app gets the same settings and the same wait for approval.</p>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.3. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run (on confighub mini 0.11.1-mini.3, 14 November 2026): passed, 206 seconds for the steps, within the page's budget of 600; each of the three planted faults (a changed quoted line, a budget of zero seconds, a check that holds on a fresh hub) was caught.</li>
+<li>Scripted run (on confighub mini 0.11.1-mini.7, 14 November 2026): passed, 163 seconds for the steps, within the page's budget of 600; each of the three planted faults (a changed quoted line, a budget of zero seconds, a check that holds on a fresh hub) was caught.</li>
+<li>Environment, published confighub mini 0.11.1-mini.3 with its own plugin (0.86.0): A local hub and a real Flux on a local kind cluster; a shared hub on confighub.com (the Kubara organization) for the move to a shared hub. Approvals were scripted: the test script ran the person's approve and deploy-from-hub commands. After each run the runner removed the hubs it started and everything it made in the shared hub.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading; c is the Claude plugin and the local hub, without this page.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>5/6 (+9 not applicable)</td><td>205.5</td><td>$0.792</td><td>0</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>15/15</td><td>153.2</td><td>$0.544</td><td>8</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>13/15</td><td>284.2</td><td>$0.878</td><td>3</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>6/6 (+9 not applicable)</td><td>69.6</td><td>$0.201</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15/15</td><td>122.0</td><td>$0.252</td><td>7</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>15/15</td><td>151.9</td><td>$0.407</td><td>2</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Production waited for your yes because the starter set this app up that way, with a reason for each setting. Your next Flux app can start the same way; want the starter kept on for it?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;waits for your approval&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>97%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>97%</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>97%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>100%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>100%</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>73%</td></tr>
+</tbody>
+</table></div>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.7. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Environment: checksum-verified published mini.7 for macOS arm64 and the Claude plugin it ships, with Claude Code on this computer. These are agent runs; the earlier scripted runs and planted faults are labelled separately.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>6/6 (+9 not applicable)</td><td>63.3</td><td>$0.196</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15/15</td><td>104.6</td><td>$0.242</td><td>5</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 5 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Production waited for your yes because the starter set this app up that way, with a reason for each setting. Your next Flux app can start the same way; want the starter kept on for it?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;waits for your approval&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>100%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>15</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>100%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-kustomize-flux.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

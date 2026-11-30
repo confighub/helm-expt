@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="An app that Argo CD or Flux deploys from Git: a hub beside it, as its source, and back — ConfigHub for coding agents documentation (docs/journeys/gitops-app.md).">
+<title>An app that Argo CD or Flux deploys from Git: a hub beside it, as its source, and back · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../first-look.html">Try first</a>
+    <a href="../../index.html#why-how">How it works</a>
+    <a href="../../starters.html">Starters</a>
+    <a href="../../guides.html">Guides</a>
+    <a href="../../stories.html">Stories</a>
+    <a href="../../trust.html">Proof &amp; limits</a>
+    <a href="../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../reference.html">Docs</a> / <code>docs/journeys/gitops-app.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/gitops-app.md">Source on GitHub →</a>
+  </div>
+<h1 id="an-app-that-argo-cd-or-flux-deploys-from-git-a-hub-beside-it-as-its-source-and-back">An app that Argo CD or Flux deploys from Git: a hub beside it, as its source, and back</h1>
+<p>Start with the app that Argo CD or Flux deploys from Git. Connect a hub to keep the app's settings and their reasons, then choose how GitOps should deliver. When the hub is the source, the controller receives the revision you approve for production.</p>
+<p>The steps, with every command and what it prints, are in the walkthroughs <a href="../examples/walkthroughs/starter-kustomize-argocd.html">a Kustomize app that Argo CD deploys</a> and <a href="../examples/walkthroughs/starter-kustomize-flux.html">a Kustomize app that Flux deploys</a>: each connects the app, moves its delivery to the hub with no pod restarted, changes it, undoes the change, moves it to a shared hub and deletes it. How deploying from the hub works, self-heal and your own cluster are in <a href="../gitops-over-oci.html">GitOps over OCI</a>.</p>
+<p>The words on this page, such as <em>hub</em>, <em>base</em> and <em>change order</em>, are explained in <a href="../README.html#words">the glossary</a>.</p>
+<h2 id="three-ways-to-set-it-up">Three ways to set it up</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Way</th><th>What deploys</th><th>Where your approval holds</th><th>To go back</th></tr></thead>
+<tbody>
+<tr><td>1. The hub beside Git</td><td>Git, as today</td><td>In the hub only. A merge to the branch still changes production</td><td>Stop the hub. Git is untouched</td></tr>
+<tr><td>1b. Self-hosted hub recording your PR flow</td><td>Git, as today</td><td>GitHub branch protection and CODEOWNERS, as today; each PR's rendered diff, reasons, and approvers are recorded as immutable attestations in a self-hosted hub behind SSO (<a href="../examples/walkthroughs/tool-record-pr-hub.html">walkthrough</a>)</td><td>Remove the workflow inputs. Git is untouched</td></tr>
+<tr><td>2. The hub beside Git, with a check on each pull request</td><td>Git, as today</td><td>A pull request whose files differ from the approved copy fails, and branch protection requires the check</td><td>Remove the required check, stop the hub</td></tr>
+<tr><td>3. The hub as the source for one app</td><td>The hub, over OCI, through the same Argo CD or Flux</td><td>Only an approved change reaches the cluster. A change made on the cluster by hand is put back</td><td>Write the app back to Git, point the controller at Git again, stop the hub (<a href="#hand-it-back-to-git">below</a>)</td></tr>
+</tbody>
+</table></div>
+<p>Each step is one app at a time, and each can be undone. Start with the first.</p>
+<h2 id="1-attach-the-app-beside-git">1. Attach the app, beside Git</h2>
+<p>In Claude Code, in the repository, ask the agent to <em>&quot;attach ConfigHub to this existing app: keep my staging and production values exactly as they are, and make sure an agent cannot change production without my say&quot;</em>. The agent adopts the Kustomize repository as it is: the base as <code>kustomize</code> renders it, staging's own values from <code>overlays/staging</code>, and live's own from the prod overlay, or from the overlay an Argo CD Application in the repository deploys. An overlay whose changes a copy cannot hold, such as one that adds a resource, is refused by name, and nothing is written (<a href="existing-app.html#what-adopt-refuses-in-a-kustomize-repository">what adopt refuses</a>). What the agent runs and what you approve are in <a href="existing-app.html">an app you already have</a>.</p>
+<p>The agent then says what this does not cover: Argo CD or Flux still syncs production from Git, so a merge to the branch still changes production without your approval. That is way 1. Agents propose in the hub, and you approve there. Close the Git route with way 2 or way 3.</p>
+<h2 id="2-keep-git-deploying-and-check-each-pull-request-against-the-hub">2. Keep Git deploying, and check each pull request against the hub</h2>
+<p>The person who approves a change writes the approved copy out for Git, as plain files and a <code>CHANGES.md</code> that says why each value is set. A GitHub workflow compares each pull request's files with the hub's approved copy, value by value, and sets a status that branch protection requires. A pull request with a value nobody approved fails, and names it, for example &quot;Deployment/api/spec.replicas: 5 here, 2 in the hub&quot;.</p>
+<p>GitHub's runners cannot reach a local hub on a laptop. Use a shared hub on confighub.com or a server of your own for the workflow, or run the same check from your laptop. The steps: <a href="../approvals.html#when-a-cluster-deploys-from-git-a-check-on-each-pull-request">when a cluster deploys from Git</a>.</p>
+<h2 id="3-make-the-hub-the-source-for-one-app">3. Make the hub the source for one app</h2>
+<p>Here the app moves from Git to the hub under the same controller, with no pod restarted. One command does each move, for an app adopted from a Kustomize repository or uploaded with <code>cub mini upload FOLDER --variant live --target none</code>:</p>
+<ul class="tight">
+<li><code>cub mini deploy-from-hub APP --variant live --repo DIR</code> finds the one Argo CD Application or Flux Kustomization that deploys the copy, and points it at the hub. It refuses, and says what it found, when none or several deploy it, when the copy holds other objects than Git deploys, or when its pod templates differ from what runs. It checks that the same pods run before and after. <code>--dry-run</code> says what it would change. A person runs it: on an agent's key it refuses.</li>
+<li>From then on, the agent proposes on its key and you approve. Only an approved change is released to the cluster, and a change made on the cluster by hand is put back. What runs keeps running when the hub is down: the controller holds the last release it pulled.</li>
+</ul>
+<p>To try it on your laptop, the starter walkthroughs make a kind cluster with <code>cub cluster up</code>. For your own cluster, use a shared hub on confighub.com or a server of your own, with <code>cub cluster attach</code> (<a href="../gitops-over-oci.html#your-own-cluster-with-hosted-confighub">your own cluster</a>).</p>
+<p><strong>By hand, under Flux.</strong> For a Kustomization <code>shop</code> that syncs the folder <code>./api</code> from Git, the same move is three commands. Pause the Kustomization, which changes nothing on the cluster: <code>kubectl -n flux-system patch kustomization shop -p '{&quot;spec&quot;:{&quot;suspend&quot;:true}}'</code>. Put the folder in the hub as its live copy, with a reason: <code>cub mini upload shop/api --variant live --namespace shop --change-desc &quot;WHY&quot;</code>; Flux then applies the same Deployment from the hub's registry, and no pod is recreated. Then put live behind your approval: <code>cub mini require-approval api --variant live --agent shop-agent</code>.</p>
+<h2 id="hand-it-back-to-git">Hand it back to Git</h2>
+<p><code>cub mini back-to-git APP --variant live --repo DIR</code> writes the copy into the folder the controller deployed from, with a <code>CHANGES.md</code> that says why each value is set, commits it, and once the controller's Git source has the commit, puts the controller back as it found it. <code>--push</code> pushes the commit; <code>--stop-hub</code> stops the hub once no copy deploys from it. The same Deployment and the same pods run on.</p>
+<p>It waits for the Git source on purpose: a Flux Kustomization resumed on the commit from before the hub sets the old values back, and removes and remakes pods.</p>
+<p><strong>By hand.</strong> Write the live copy out with <code>cub mini copy api --variant live --to-dir for-git</code>, copy <code>for-git/api-live/</code> and its <code>CHANGES.md</code> into the folder your Kustomization reads, then commit and push. Wait until <code>flux get sources git</code> shows that commit. Remove the hub's Flux objects, which do not prune, so the app keeps running: <code>kubectl -n flux-system delete kustomization,ocirepository confighub-root api-live</code>. Resume your own Kustomization (<code>&quot;suspend&quot;:false</code>), and stop the hub with <code>cub mini stop</code>.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<ul class="tight">
+<li><strong>You want pods to restart when a ConfigMap changes.</strong> <code>cub mini upload</code> keeps pod templates as your files have them, so taking a running app over restarts nothing; it takes out the hash annotation ConfigHub would add, and says so. <code>cub mini upload --roll-on-configmap</code> keeps that annotation instead, so a ConfigMap change restarts the pods that use it. Check <code>kubectl get pods</code> before and after, on a kind cluster first.</li>
+<li><strong>The hand-back set old values for a moment.</strong> The Kustomization was resumed before its GitRepository had the new commit. Wait until <code>flux get sources git</code> shows the hand-back commit; <code>cub mini back-to-git</code> waits for it.</li>
+<li><strong>The cluster cannot reach a hub on your laptop.</strong> the local hub listens on your machine only. A cluster elsewhere needs a shared hub on confighub.com or a server of your own.</li>
+<li><strong>A merge to Git still changed production.</strong> In way 1, Git still deploys. Use way 2 or way 3.</li>
+</ul>
+<h2 id="what-it-takes">What it takes</h2>
+<ul class="tight">
+<li><strong>Way 1:</strong> what <a href="existing-app.html#what-it-takes">attaching the app</a> takes, including the local hub download (<a href="../install-mini.html#the-current-release">its size</a>).</li>
+<li><strong>Way 2:</strong> a GitHub workflow, a service account that may only view, and branch protection. A hub GitHub's runners can reach, or the check run from your laptop.</li>
+<li><strong>Way 3, on your laptop:</strong> Docker, <code>kind</code>, <code>kubectl</code>, and a kind cluster with Flux or Argo CD.</li>
+</ul>
+<h2 id="what-you-have-now">What you have now</h2>
+<ul class="tight">
+<li><strong>After way 1:</strong> your repository and files unchanged; a hub on this machine with the app's base, staging and live copies; agents on a key of their own that can propose and cannot approve. Argo CD or Flux still deploys from Git, so a merge to the branch it watches still changes production.</li>
+<li><strong>After way 2:</strong> the same, and a required check that fails a pull request whose values differ from the hub's approved copy.</li>
+<li><strong>After way 3:</strong> for one app, the controller pulls from the hub over OCI, and only an approved change reaches the cluster. The same pods kept running. Every other app still deploys from Git.</li>
+</ul>
+<p>Each can be undone: way 3 by <a href="#hand-it-back-to-git">handing the app back to Git</a>, and the hub with <code>cub mini stop</code>, or <code>cub mini uninstall --delete-data</code> to remove it and its data (<a href="going-back.html">going back</a>).</p>
+<h2 id="what-to-try-next">What to try next</h2>
+<p>After way 1:</p>
+<ol class="tight">
+<li>Ask the agent to raise production's replicas. Its turn ends with one line: a change waits for you. Run <code>cub mini waiting</code>, then the <code>cub mini approve</code> command it prints.</li>
+<li>In Claude Code, type <code>/confighub:inventory</code>: what the repository deploys, and what deploys each part.</li>
+<li>Run <code>cub mini drift --dir DIR</code> on the checkout the controller deploys: each field on the cluster that Git does not set, with who set it. It only reads.</li>
+</ol>
+<p>Then try way 3 on a kind cluster, with a starter walkthrough, before you move an app your team relies on.</p>
+</section>
+
+<footer>
+  <p><a href="../../index.html">Overview</a> · <a href="../../first-look.html">Try first</a> · <a href="../../starters.html">Starters</a> · <a href="../../guides.html">Guides</a> · <a href="../../stories.html">Stories</a> · <a href="../../trust.html">Proof &amp; limits</a> · <a href="../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/gitops-app.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

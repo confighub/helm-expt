@@ -49,7 +49,7 @@
       <span class="badge soft">Observed result</span>
       <h3>Recovered reason + exact code line</h3>
       <p class="small">In the catalog example, a fresh chat found that <code>CACHE</code> went from off to on for Friday's sale and pointed straight to the code reading <code>CACHE</code>, even while the edit was untracked by Git.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/evidence.md">Read the recorded run</a> · <a href="first-look.html#remember">Try it in a sample folder</a></p>
+      <p class="small"><a href="docs/evidence.html">Read the recorded run</a> · <a href="first-look.html#remember">Try it in a sample folder</a></p>
     </div>
   </div>
 </section>
@@ -71,7 +71,7 @@
       <span class="badge wait">Redacted, skipped &amp; easy to wipe</span>
       <h3>Credentials, off switches &amp; deletion</h3>
       <ul class="tight">
-        <li><strong>Credential redaction:</strong> Values matching password, API key, token, or credential connection-string patterns are redacted rather than stored in plain text (pattern-based—see <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/how-it-works.md">how it works</a>).</li>
+        <li><strong>Credential redaction:</strong> Values matching password, API key, token, or credential connection-string patterns are redacted rather than stored in plain text (pattern-based—see <a href="docs/how-it-works.html">how it works</a>).</li>
         <li><strong>No raw dumps:</strong> Full file copies and raw command stdout are not stored; ordinary code edits outside config files are skipped.</li>
         <li><strong>Turn off or delete anytime:</strong> Pause hooks with <code>touch ~/.confighub/halt</code>, silence hub tips with <code>CUB_MINI_TIPS=0</code>, wipe a folder’s record with <code>confighub mini changes --forget</code>, or uninstall in one command.</li>
       </ul>
@@ -86,9 +86,9 @@
     <table>
       <thead><tr><th>Capability</th><th>Claude Code</th><th>Codex CLI</th></tr></thead>
       <tbody>
-        <tr><td><strong>Install</strong></td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin</code> then <code>claude plugin install confighub@confighub</code></td><td>One-line <code>codex-setup</code> script, then approve <code>/hooks</code> once (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/codex.md#set-it-up">Codex setup</a>)</td></tr>
+        <tr><td><strong>Install</strong></td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin</code> then <code>claude plugin install confighub@confighub</code></td><td>One-line <code>codex-setup</code> script, then approve <code>/hooks</code> once (<a href="docs/codex.html#set-it-up">Codex setup</a>)</td></tr>
         <tr><td><strong>Record edit and prompt</strong></td><td>Recorded on edit; fresh session sees prior reasons automatically</td><td><code>apply_patch</code> edits recorded right after they run; fresh session recovers them</td></tr>
-        <tr><td><strong>Warn before undoing an edit</strong></td><td>Warns before overwriting an earlier uncommitted change</td><td>Recovers the history after the turn; see <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/how-it-works.md#client-capabilities">capability matrix</a></td></tr>
+        <tr><td><strong>Warn before undoing an edit</strong></td><td>Warns before overwriting an earlier uncommitted change</td><td>Recovers the history after the turn; see <a href="docs/how-it-works.html#client-capabilities">capability matrix</a></td></tr>
         <tr><td><strong>Inspect directly</strong></td><td><code>/confighub:why NAME</code> and <code>/confighub:changes</code></td><td><code>~/.codex/confighub/bin/confighub mini changes</code></td></tr>
         <tr><td><strong>MCP tool checks</strong></td><td><code>/confighub:checks</code> (log calls, warn once, catch repeats, or ask before running)</td><td>Supported with a local MCP server</td></tr>
       </tbody>
@@ -99,6 +99,7 @@
 <section id="guardrails">
   <h2>Guardrails that work before you add a hub</h2>
   <p>You can adopt practical local safeguards before you ever start a hub (run from the installed plugin <code>bin/confighub</code> folder, or directly via <code>cub mini</code> / <code>confighub mini</code> / <code>confighub env</code> once the free closed-source local hub package is downloaded):</p>
+  <p class="small"><strong>How the CLI paths relate:</strong> Claude Code plugin hooks invoke the helper via <code>$CONFIGHUB_PLUGIN_PROGRAM</code> (defaulting to the plugin’s <code>bin/confighub</code> launcher), while installing the local hub links <code>~/.confighub/bin/cub</code> (and <code>confighub</code>) on your <code>$PATH</code>—so <code>cub mini</code>, <code>confighub mini</code>, and <code>bin/confighub mini</code> all run the same binary.</p>
   <div class="grid3">
     <div class="card">
       <h3>Personal field locks &amp; config-only undo</h3>
@@ -112,13 +113,13 @@ bin/confighub mini undo --dry-run</code></pre></div>
       <p class="small">Gate sandbox startup in test mode with <code>.confighub/connections.yaml</code> (including <code>1password://</code> and <code>vault://</code> resolvers) and mint scoped keys.</p>
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>bin/confighub mini exec --mode test --capture -- npm test
 bin/confighub mini agent-auth --agent claude-code</code></pre></div>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Nono + Daytona walkthrough</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/ci-and-sandboxes.md">Sandboxes &amp; CI</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/tool-nono-daytona.html">Nono + Daytona walkthrough</a> · <a href="docs/ci-and-sandboxes.html">Sandboxes &amp; CI</a></p>
     </div>
     <div class="card">
       <h3>Emergency stop, PR review &amp; Git sharing</h3>
       <p class="small">Pause every Claude Code run at its next tool call with <code>touch ~/.confighub/halt</code>, post AI config diffs on PRs via GitHub Actions, and share via <code>.claude/settings.json</code>.</p>
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>touch ~/.confighub/halt</code></pre></div>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-19-recovery.md">Incident recovery</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/review/README.md">PR review Action</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-the-plugin.md">Five-minute guide</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-19-recovery.html">Incident recovery</a> · <a href="docs/review-readme.html">PR review Action</a> · <a href="docs/try-the-plugin.html">Five-minute guide</a></p>
     </div>
   </div>
 
@@ -132,7 +133,7 @@ bin/confighub mini agent-auth --agent claude-code</code></pre></div>
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="first-look.html">Try first</a> · <a href="mini.html">Local hub</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters</a> · <a href="../site/">Kubernetes Workshop</a></p>
+  <p><a href="./">Overview</a> · <a href="first-look.html">Try first</a> · <a href="mini.html">Local hub</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

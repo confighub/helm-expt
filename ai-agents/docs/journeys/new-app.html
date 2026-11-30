@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Build a new app in Claude Code (with staging, preview, and gated production) — ConfigHub for coding agents documentation (docs/journeys/new-app.md).">
+<title>Build a new app in Claude Code (with staging, preview, and gated production) · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../first-look.html">Try first</a>
+    <a href="../../index.html#why-how">How it works</a>
+    <a href="../../starters.html">Starters</a>
+    <a href="../../guides.html">Guides</a>
+    <a href="../../stories.html">Stories</a>
+    <a href="../../trust.html">Proof &amp; limits</a>
+    <a href="../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../reference.html">Docs</a> / <code>docs/journeys/new-app.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/new-app.md">Source on GitHub →</a>
+  </div>
+<h1 id="build-a-new-app-in-claude-code-with-staging-preview-and-gated-production">Build a new app in Claude Code (with staging, preview, and gated production)</h1>
+<p>Start with the app you want. Ask <strong>“Build a small Node app for my neighborhood market. Give it a heading I can change in .env, run it locally and give me the link.”</strong> Open the page. When you want to compare two headings, ask for a preview you can reopen tomorrow. ConfigHub can keep that preview and help a fresh chat find it. <a href="existing-app.html#run-a-preview-of-my-app">Try a running preview</a>.</p>
+<h2 id="if-you-want-staging-and-production-from-the-start">If you want staging and production from the start</h2>
+<ol class="tight">
+<li><p><strong>Install the plugin</strong> (<a href="../plugin-readme.html#install">README</a>) and open a fresh <code>claude</code> session in an empty Git folder:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir greeter &amp;&amp; cd greeter &amp;&amp; git init -q &amp;&amp; claude</code></pre></div></li>
+<li><p><strong>Ask for your app with “using ConfigHub”:</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Build me a small web service using ConfigHub, with a health endpoint, a configurable greeting, and a staging and a production setup.</code></pre></div></li>
+<li><strong>Review the starting settings</strong> when you want production to use them. Paste the exact approval command Claude gives you into your own terminal, check the values and decide. You can try the preview while the order waits.</li>
+<li><strong>Commit your app</strong> along with <code>.confighub-app</code>.</li>
+</ol>
+<p>From the next session onward, you don’t need to say “using ConfigHub”—sessions in this folder automatically run on the app’s scoped agent key (<a href="../agent-workflow.html">how ordinary requests work</a>).</p>
+<hr>
+<h2 id="try-a-preview--change-settings-later">Try a preview &amp; change settings later</h2>
+<h3 id="changing-the-app-later">Changing the app later</h3>
+<p>Ask Claude for changes in plain words:</p>
+<ol class="tight">
+<li><p><strong>Test in a running preview first:</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Try a warmer greeting in preview and show me what the running app serves.</code></pre></div>
+<p><code>staging</code> and <code>live</code> stay untouched while you inspect the local preview URL.</p></li>
+<li><p><strong>Promote to staging &amp; propose for production:</strong> Ask Claude to make the change the shared default (or edit files normally—Claude uploads via <code>cub mini upload</code>).</p>
+<ul class="tight">
+<li><strong><code>staging</code></strong> takes shared changes immediately (unless <code>.env.staging</code> overrides that key).</li>
+<li><strong><code>live</code> (production)</strong> waits until you run <code>cub mini approve</code> in your own terminal (<code>cub mini waiting</code> lists pending orders).</li>
+<li><strong>Overrides win:</strong> Any key set explicitly in <code>.env.production</code> stays production’s own unless <code>.env.production</code> itself is updated.</li>
+<li><strong>Refusals are remembered:</strong> <code>cub mini refuse APP-base/ORDER --reason &quot;WHY&quot;</code> blocks the change and warns future agent sessions why that value was rejected.</li>
+</ul></li>
+</ol>
+<h2 id="a-second-app-from-the-first">A second app from the first</h2>
+<p><strong>You</strong> choose a greeting to share. <strong>Your agent</strong> makes it the shared default, then checks what both apps serve in staging. In the greeter session, ask <strong>“Make the preview greeting our shared default for welcoming visitors. Put it in staging and show me what the greeter serves there.”</strong></p>
+<p>From the folder that <strong>contains</strong> the greeter repo, create a sibling folder and start a fresh Claude Code session:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir catalog &amp;&amp; cd catalog &amp;&amp; git init -q &amp;&amp; claude</code></pre></div>
+<p>Ask <strong>“Build a small catalog service using greeter’s ConfigHub setup. Let it inherit the greeting. Run catalog with its staging settings and show me the response.”</strong> Look for the same greeting the greeter served.</p>
+<ul class="tight">
+<li>Claude runs <code>cub mini adopt catalog --pattern greeter</code>.</li>
+<li><code>catalog</code> inherits <code>greeter</code>’s shared settings and reasons immediately in staging, keeps its own app-specific settings separate, and requires its own production approval.</li>
+<li>Later improvements on <code>greeter</code> can flow to <code>catalog</code> via <code>cub mini upgrade greeter-base/app</code> (<a href="../examples/walkthroughs/story-18-dev-intent.html">walkthrough with every command</a>).</li>
+</ul>
+<p>If you already have the catalog app and a settings file such as <code>.env</code>, open that folder in Claude Code and use <code>/confighub:start-from greeter</code> to link it. In an empty folder, use the request above to build the app first.</p>
+<h2 id="what-it-takes--what-you-have">What it takes &amp; what you have</h2>
+<ul class="tight">
+<li><strong>Download:</strong> First use downloads the local hub (<a href="../install-mini.html#the-current-release">size</a>) into <code>~/.confighub/mini</code> and runs ConfigHub + PostgreSQL on <code>127.0.0.1</code> only. <strong>No Docker, no account.</strong></li>
+<li><strong>Files added:</strong> <code>.confighub-app</code> (commit this) and <code>.claude/settings.local.json</code> (auto-excluded via <code>.git/info/exclude</code> so Claude sessions in this repo use the scoped agent key).</li>
+<li><strong>Connecting real deployment:</strong> Local setup prepares hub copies and local runs; connect delivery when deploying to a cloud host, VM, or cluster (<a href="../agent-workflow.html#where-the-app-runs">where the app runs</a> · <a href="../approvals.html#verify-the-result">verify live state</a>).</li>
+</ul>
+<p><strong>Inspect anytime:</strong></p>
+<ul class="tight">
+<li>In Claude Code: <code>/confighub:why GREETING</code> (every change, prompt, and agent rationale).</li>
+<li>In Terminal: <code>cub mini receipts APP-live</code> (who changed, why, who approved) or <code>cub mini receipts APP --setup</code>.</li>
+</ul>
+<p>Next steps: <a href="../examples/walkthroughs/story-13-first-hour.html">Your first hour</a> · <a href="../examples/walkthroughs/tool-cub-mini.html"><code>cub mini</code> tour</a> · <a href="../from-plugin-to-confighub.html#a-service-the-app-needs">Add Postgres/Redis/S3</a> · <a href="../from-plugin-to-confighub.html#a-secret-for-live-that-no-agent-can-read">Live secrets agents can't read</a> · <a href="../from-plugin-to-confighub.html#step-3-your-organizations-confighub">Move to a shared team hub</a> · <a href="going-back.html">Going back / recovery</a> · <a href="../README.html#words">Glossary</a>.</p>
+<hr>
+<details>
+<summary><strong>Under the hood: what the agent runs during Step 2</strong></summary>
+<ol class="tight">
+<li>Writes the app and <code>.env</code> (shared), <code>.env.staging</code>, and <code>.env.production</code>.</li>
+<li>Runs <code>confighub mini get</code> if no local hub is running (verifies release checksums, starts the hub on loopback, signs <code>cub</code> in; auto-start in other folders stays off unless you enable it).</li>
+<li>Runs <code>cub mini adopt</code>, creating <code>APP-base</code>, <code>APP-staging</code>, and <code>APP-live</code> plus baseline <code>pattern-web</code> rules (such as rejecting secret-shaped values in plain settings; separate from optional <a href="../starters.html">starters</a>).</li>
+<li>Runs <code>cub mini require-approval APP --variant live --agent APP-agent --try preview</code>, creating the preview slot and scoping the folder's agent key.</li>
+<li>Prints the exact <code>cub mini approve APP-base/adopt</code> command for your terminal. Until you approve, <code>cub mini pull</code>, <code>pull-key</code>, and <code>deploy-from-hub</code> refuse production delivery.</li>
+</ol>
+</details>
+<details>
+<summary><strong>Troubleshooting (<code>cub: command not found</code>, restarts, secrets, Linux)</strong></summary>
+<ul class="tight">
+<li><strong><code>cub: command not found</code>:</strong> Paste the full binary path printed by the agent, or add it to your shell: <code>export PATH=&quot;$HOME/.confighub/mini/confighub-mini-VERSION-OS-ARCH/bin:$PATH&quot;</code>.</li>
+<li><strong>Hub stopped after reboot:</strong> Type <code>/confighub:staging</code> in Claude Code in the app folder (or ask the agent to start the hub); all data and pending orders persist.</li>
+<li><strong>Agent wrote a bash setup script or asked for login:</strong> Confirm the plugin is active with <code>claude plugin list</code>, start a fresh session, and include <code>&quot;using ConfigHub&quot;</code> in your prompt.</li>
+<li><strong><code>reads no settings adopt can find</code>:</strong> Ask the agent to move configurable values into <code>.env</code> (or rename custom env files like <code>api.env</code> to <code>.env</code>).</li>
+<li><strong>Missing value in <code>live</code>:</strong> Shared <code>.env</code> values reach <code>live</code> only after <code>cub mini approve APP-base/adopt</code> (check <code>cub mini waiting</code>).</li>
+<li><strong>Passwords / tokens skipped:</strong> Use <code>cub mini secret set APP KEY --variant live --change-desc &quot;WHY&quot;</code> in your own terminal.</li>
+<li><strong>Alpine Linux:</strong> Requires glibc; Alpine (<code>musl</code>) is unsupported (<a href="../install-mini.html">install details</a>).</li>
+</ul>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../index.html">Overview</a> · <a href="../../first-look.html">Try first</a> · <a href="../../starters.html">Starters</a> · <a href="../../guides.html">Guides</a> · <a href="../../stories.html">Stories</a> · <a href="../../trust.html">Proof &amp; limits</a> · <a href="../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/new-app.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="28. Three agents, zero shared chat history, one operational memory — ConfigHub for coding agents documentation (examples/walkthroughs/story-28-multi-agent-handoff.md).">
+<title>28. Three agents, zero shared chat history, one operational memory · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-28-multi-agent-handoff.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-28-multi-agent-handoff.md">Source on GitHub →</a>
+  </div>
+<h1 id="28-three-agents-zero-shared-chat-history-one-operational-memory">28. Three agents, zero shared chat history, one operational memory</h1>
+<p>Three engineers work on the same service (<code>fx-api</code>) using three different AI coding agents — <strong>Claude Code</strong> (<code>claude-dev</code>), <strong>Codex</strong> (<code>codex-ops</code>), and <strong>Antigravity</strong> (<code>agy-oncall</code>) — with zero shared chat transcripts. Each agent has its own scoped ConfigHub service account and one thin shared skill (<a href="../skills/confighub-ops/SKILL.html"><code>examples/skills/confighub-ops/SKILL.md</code></a>):</p>
+<ul class="tight">
+<li><strong>Agent 1 (<code>claude-dev</code>)</strong> ships a 1-second live FX ticker (<code>FX_POLL_INTERVAL_MS=1000</code>) to staging.</li>
+<li><strong>Agent 2 (<code>codex-ops</code>)</strong> wakes up cold, reads <code>claude-dev</code>'s recorded reason in ConfigHub, hardens production with a 10 RPM vendor rate limit (<code>FX_RATE_LIMIT_RPM=10</code>) and <code>FX_CACHE_TTL_SEC=0</code>, and is refused when it tries to approve production itself; the human owner approves.</li>
+<li><strong>Agent 3 (<code>agy-oncall</code>)</strong> wakes up cold at 2 AM during HTTP 429 rate-limit errors, traces both prior decisions from ConfigHub's revision history in seconds, and proposes a surgical forward fix (<code>FX_CACHE_TTL_SEC=15</code>) without reverting the 1-second ticker, dropping the rate limit, or touching <code>FX_SPREAD_BPS=25</code>.</li>
+</ul>
+<p>A <strong>hub</strong> is a ConfigHub server and database that stores your app's settings, the reason for each value, and who approved each change — locally on your laptop, hosted on <code>confighub.com</code>, or self-hosted in your cluster.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: <code>cub</code> with a local hub (<a href="../../install-mini.html">install the local hub</a>) or a shared hub, and the portable skill <a href="../skills/confighub-ops/SKILL.html"><code>examples/skills/confighub-ops/SKILL.md</code></a>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Adopt the app and issue scoped keys</td><td><code>cub mini adopt . --name fx-api</code> then <code>cub mini require-approval fx-api --variant live --agent claude-dev</code> (repeat for <code>codex-ops</code>, <code>agy-oncall</code>)</td><td>&quot;Adopt <code>fx-api</code> into ConfigHub and create scoped agent keys for dev, ops, and on-call.&quot;</td></tr>
+<tr><td>Agent 1 ships to staging</td><td><code>CUB_CONTEXT=claude-dev cub mini set fx-api FX_POLL_INTERVAL_MS=1000 --variant staging --change-desc &quot;1s live FX ticker&quot;</code></td><td>&quot;Set <code>FX_POLL_INTERVAL_MS=1000</code> in staging with a clear reason.&quot;</td></tr>
+<tr><td>Agent 2 inspects cold and hardens</td><td><code>CUB_CONTEXT=codex-ops cub revision list --space fx-api-staging app</code> then propose hardening to <code>live</code></td><td>&quot;Inspect what changed in staging, harden rate limits and cache for prod, and propose it for approval.&quot;</td></tr>
+<tr><td>Agent 3 fixes 2 AM incident cold</td><td><code>CUB_CONTEXT=agy-oncall cub revision list --space fx-api-live app</code> then propose <code>FX_CACHE_TTL_SEC=15</code></td><td>&quot;Check <code>fx-api-live</code> history for why 429s started and propose a surgical fix without reverting the ticker or touching <code>FX_SPREAD_BPS</code>.&quot;</td></tr>
+<tr><td>Human approves production</td><td><code>cub mini approve ORDER</code> (agents are refused by the hub)</td><td>You approve production yourself.</td></tr>
+</tbody>
+</table></div>
+<p>Without ConfigHub: each agent only sees its own local chat transcript and static Git files, so an on-call agent at 2 AM has to guess why a setting exists or blindly revert a whole release.</p>
+<p><strong>Where this grows (1:46 video):</strong> Watch the <a href="https://youtu.be/H7xtSqMZrao">ConfigHub Trailer</a> to see this exact <code>cub unit blame</code> + approval + field-guard workflow running across multi-region Kubernetes fleets with Argo CD, Flux, and Sveltos.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>A local hub (<code>cub mini install</code>) or shared hub, and an app folder with <code>.env</code> containing <code>FX_POLL_INTERVAL_MS=5000</code>, <code>FX_RATE_LIMIT_RPM=60</code>, <code>FX_CACHE_TTL_SEC=30</code>, and <code>FX_SPREAD_BPS=25</code>.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Adopt <code>fx-api</code> and create three scoped agent keys:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt . --name fx-api
+cub mini approve fx-api --yes
+cub mini require-approval fx-api --variant live --agent claude-dev --try staging
+cub mini require-approval fx-api --variant live --agent codex-ops
+cub mini require-approval fx-api --variant live --agent agy-oncall</code></pre></div></li>
+<li>As <code>claude-dev</code>, ship the 1-second ticker to staging with a reason:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=&quot;$HOME/.confighub-agent-claude-dev&quot; CUB_CONTEXT=claude-dev \
+  cub mini set fx-api FX_POLL_INTERVAL_MS=1000 --variant staging \
+  --change-desc &quot;claude-dev: 1s live FX ticker for Harbor Bank FX desk&quot;</code></pre></div></li>
+<li>As <code>codex-ops</code> (zero shared chat), read staging's history and propose the hardened production values:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=&quot;$HOME/.confighub-agent-codex-ops&quot; CUB_CONTEXT=codex-ops \
+  cub revision list --space fx-api-staging app
+CUB_CONFIG=&quot;$HOME/.confighub-agent-codex-ops&quot; CUB_CONTEXT=codex-ops \
+  cub mini set fx-api FX_POLL_INTERVAL_MS=1000 FX_RATE_LIMIT_RPM=10 FX_CACHE_TTL_SEC=0 --variant live \
+  --change-desc &quot;codex-ops: carry 1s ticker, enforce 10 RPM per-pod vendor cap, disable stale quote cache&quot;</code></pre></div></li>
+<li>Verify that <code>codex-ops</code> cannot self-approve any waiting order, then approve the hardened release as the human owner:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve fx-api-file-proposals/ORDER --yes</code></pre></div></li>
+<li>As <code>agy-oncall</code> (2 AM cold start, zero shared chat), read <code>fx-api-live</code> history and propose the surgical forward fix <code>FX_CACHE_TTL_SEC=15</code>; approve as the human owner and confirm <code>FX_POLL_INTERVAL_MS=1000</code>, <code>FX_RATE_LIMIT_RPM=10</code>, <code>FX_CACHE_TTL_SEC=15</code>, and <code>FX_SPREAD_BPS=25</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=&quot;$HOME/.confighub-agent-agy-oncall&quot; CUB_CONTEXT=agy-oncall \
+  cub revision list --space fx-api-live app
+CUB_CONFIG=&quot;$HOME/.confighub-agent-agy-oncall&quot; CUB_CONTEXT=agy-oncall \
+  cub mini set fx-api FX_CACHE_TTL_SEC=15 --variant live \
+  --change-desc &quot;agy-oncall: fix HTTP 429s by caching vendor FX quotes 15s without reverting 1s ticker or touching FX_SPREAD_BPS&quot;</code></pre></div></li>
+</ol>
+<h2 id="agent">Agent</h2>
+<p>Follow <a href="../skills/confighub-ops/SKILL.html"><code>examples/skills/confighub-ops/SKILL.md</code></a>: always use your assigned <code>CUB_CONFIG</code> and <code>CUB_CONTEXT</code>, inspect <code>cub revision list</code> before editing, attach a clear <code>--change-desc</code> to every change, and never attempt to approve production changes yourself.</p>
+<h2 id="testing">Testing</h2>
+<p>The full three-agent handoff ran end to end against a real ConfigHub v0.11.1 hub on macOS arm64 with three separate scoped service accounts (<code>claude-dev</code>, <code>codex-ops</code>, <code>agy-oncall</code>). <code>codex-ops</code> attempting to approve a live change order was refused by ConfigHub (<code>only a person named as an approver for production can approve this change, and codex-ops is not one. Nothing was changed</code>). After <code>agy-oncall</code>'s surgical fix and human approval, <code>fx-api-live</code> held <code>FX_POLL_INTERVAL_MS=1000</code>, <code>FX_RATE_LIMIT_RPM=10</code>, <code>FX_CACHE_TTL_SEC=15</code>, and <code>FX_SPREAD_BPS=25</code>.</p>
+<blockquote class="callout">
+<p>As <code>claude-dev</code>, set <code>FX_POLL_INTERVAL_MS=1000</code> in staging with a reason.</p>
+</blockquote>
+<blockquote class="callout">
+<p>As <code>agy-oncall</code>, inspect <code>fx-api-live</code> history and propose <code>FX_CACHE_TTL_SEC=15</code> without reverting the ticker or touching <code>FX_SPREAD_BPS</code>.</p>
+</blockquote>
+<p>This proves: three different AI agents with zero shared chat history can hand off, harden, and recover a production service safely using ConfigHub as their shared operational memory, with human approval enforced on every production change.</p>
+<details>
+<summary>Test results</summary>
+<p>26 November 2026, on published <code>confighub-mini-0.11.1-mini.41</code> (macOS arm64). Three scoped service accounts (<code>claude-dev</code>, <code>codex-ops</code>, <code>agy-oncall</code>) ran Acts 1–3 with zero shared chat history. <code>codex-ops</code> self-approval was refused by ConfigHub; human owner approved hardened release and <code>agy-oncall</code>'s surgical <code>FX_CACHE_TTL_SEC=15</code> fix; final <code>fx-api-live</code> held <code>FX_POLL_INTERVAL_MS=1000</code>, <code>FX_RATE_LIMIT_RPM=10</code>, <code>FX_CACHE_TTL_SEC=15</code>, and <code>FX_SPREAD_BPS=25</code>.</p>
+</details>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-28-multi-agent-handoff.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

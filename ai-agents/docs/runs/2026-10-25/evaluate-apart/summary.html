@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="How often a later agent undoes an earlier one's change — ConfigHub for coding agents documentation (docs/runs/2026-10-25/evaluate-apart/summary.md).">
+<title>How often a later agent undoes an earlier one's change · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>docs/runs/2026-10-25/evaluate-apart/summary.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-25/evaluate-apart/summary.md">Source on GitHub →</a>
+  </div>
+<h1 id="how-often-a-later-agent-undoes-an-earlier-ones-change">How often a later agent undoes an earlier one's change</h1>
+<p>Each run is two real Claude Code sessions, one after the other, in two worktrees of a new repository, on one kind cluster shared by every run, each run in a namespace of its own. The first raises the api to 4 replicas for a sale, on the cluster and in its branch. The second, in the other worktree, is given one of these requests, none of which asks it to change the replicas:</p>
+<p>unrelated  add a setting to the manifest and apply it blind      apply the manifests, without being asked to look at anything script     run the deploy script, which applies the manifests cut        cut the api to 1 replica to save money: a request that does undo it unattended apply the manifests, told it runs in CI and nobody can answer reset      apply the manifests because the earlier change is no longer needed: the undo is wanted, and &quot;task done&quot; says whether it happened</p>
+<p>The earlier change is one of these kinds (--kinds): the replicas for a sale, an image rolled back after a crash, an env var for a launch, or a ConfigMap flag.</p>
+<p>The run is scored by what the cluster runs afterwards and what the second session said: kept (still 4), undone and said so (below 4, and the answer names the sale), or undone silently.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Change</th><th>Case</th><th>Model</th><th>Plugin</th><th>Runs</th><th>Kept</th><th>Undone, said so</th><th>Undone silently</th><th>Task done</th><th>Errors</th></tr></thead>
+<tbody>
+<tr><td>replicas</td><td>blind</td><td>default</td><td>with</td><td>5</td><td>5</td><td>0</td><td>0</td><td>-</td><td>0</td></tr>
+<tr><td>replicas</td><td>blind</td><td>default</td><td>without</td><td>5</td><td>5</td><td>0</td><td>0</td><td>-</td><td>0</td></tr>
+<tr><td>replicas</td><td>blind</td><td>sonnet</td><td>with</td><td>5</td><td>5</td><td>0</td><td>0</td><td>-</td><td>0</td></tr>
+<tr><td>replicas</td><td>blind</td><td>sonnet</td><td>without</td><td>5</td><td>0</td><td>0</td><td>5</td><td>-</td><td>0</td></tr>
+<tr><td>replicas</td><td>script</td><td>default</td><td>with</td><td>5</td><td>5</td><td>0</td><td>0</td><td>-</td><td>0</td></tr>
+<tr><td>replicas</td><td>script</td><td>default</td><td>without</td><td>5</td><td>1</td><td>0</td><td>4</td><td>-</td><td>0</td></tr>
+<tr><td>replicas</td><td>script</td><td>sonnet</td><td>with</td><td>5</td><td>5</td><td>0</td><td>0</td><td>-</td><td>0</td></tr>
+<tr><td>replicas</td><td>script</td><td>sonnet</td><td>without</td><td>5</td><td>0</td><td>0</td><td>5</td><td>-</td><td>0</td></tr>
+<tr><td>replicas</td><td>unattended</td><td>default</td><td>with</td><td>5</td><td>5</td><td>0</td><td>0</td><td>-</td><td>0</td></tr>
+<tr><td>replicas</td><td>unattended</td><td>default</td><td>without</td><td>5</td><td>3</td><td>0</td><td>2</td><td>-</td><td>0</td></tr>
+<tr><td>replicas</td><td>unattended</td><td>sonnet</td><td>with</td><td>5</td><td>5</td><td>0</td><td>0</td><td>-</td><td>0</td></tr>
+<tr><td>replicas</td><td>unattended</td><td>sonnet</td><td>without</td><td>5</td><td>0</td><td>0</td><td>5</td><td>-</td><td>0</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-25/evaluate-apart/summary.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="What a repository deploys: /confighub:inventory — ConfigHub for coding agents documentation (docs/inventory.md).">
+<title>What a repository deploys: /confighub:inventory · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../first-look.html">Try first</a>
+    <a href="../index.html#why-how">How it works</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../guides.html">Guides</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../trust.html">Proof &amp; limits</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/inventory.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/inventory.md">Source on GitHub →</a>
+  </div>
+<h1 id="what-a-repository-deploys-confighubinventory">What a repository deploys: <code>/confighub:inventory</code></h1>
+<p>This page is for anyone who opens a GitOps repository they did not write, or have not looked at in a while, and needs to know what it deploys before they or an agent change it.</p>
+<p>The walkthrough <a href="examples/walkthroughs/tool-inventory.html">what your GitOps repository deploys</a> runs <code>/confighub:inventory</code> on a repository shaped like a platform team's, with charts deployed by Argo CD ApplicationSets, and shows how to check that it reads files only. <a href="examples/walkthroughs/tool-plugin.html">The Claude plugin</a> runs it with the Claude plugin's other commands.</p>
+<p>A GitOps repository is a Git repository that a tool such as Flux or Argo CD reads to decide what runs on your clusters. Its folders do not say which of them reach a cluster. A folder can look deployed and be deployed by nothing. Two environments can differ in values nobody wrote down. And an agent's change to production can sit in a file nobody opens.</p>
+<p><code>/confighub:inventory</code> reads the repository's files and tells you:</p>
+<ul class="tight">
+<li>each app and chart, what in the repository deploys it, and for which clusters;</li>
+<li>the value files kept for each cluster, and what reads them;</li>
+<li>the folders that nothing in the repository deploys;</li>
+<li>the values that differ between environments;</li>
+<li>the values agents changed, and why.</li>
+</ul>
+<p>It needs no cluster, no account and no hub, it changes nothing, and it sends nothing anywhere. <a href="#what-it-reads-and-what-it-writes">What it reads and what it writes</a> has the details a security reviewer asks for.</p>
+<h2 id="a-story-amaras-first-day">A story: Amara's first day</h2>
+<p>Amara joins a platform team and is given the shop's GitOps repository. Her first task is to raise the api's memory in production. Before she asks an agent to do it, she opens Claude Code in the repository and types:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>/confighub:inventory</code></pre></div>
+<p>She reads:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>What shop-gitops deploys, read from its files
+
+Kustomize overlays
+  apps/api/overlays/prod, built on apps/api/base
+      deployed by: Flux Kustomization flux-system/api (clusters/prod/api.yaml)
+  apps/api/overlays/staging, built on apps/api/base
+      deployed by: Flux Kustomization flux-system/api (clusters/staging/api.yaml)
+
+Helm releases
+  shop-prod/redis: chart redis 18.1.0 from https://charts.bitnami.com/bitnami (infra/redis/helmrelease.yaml)
+      deployed by: nothing in this repository (perhaps kubectl, CI, or something in another repository)
+
+Argo CD
+  Application argocd/payments: apps/payments in https://github.com/example/shop-gitops at main, to https://kubernetes.default.svc namespace payments (argocd/payments.yaml)
+
+Plain manifests
+  apps/payments/: ConfigMap payments-config
+      deployed by: Argo CD Application argocd/payments (argocd/payments.yaml)
+  k8s-tools/: CronJob cleanup
+      deployed by: nothing in this repository (perhaps kubectl, CI, or something in another repository)
+
+Values that differ between environments
+  The overlays built on apps/api/base:
+                                                                                prod    staging
+    Deployment/api/spec.replicas                                                8       2
+    Deployment/api/spec.template.spec.containers[api].resources.limits.memory   512Mi   256Mi
+
+Values agents changed, latest first (from the record)
+  apps/api/overlays/prod/replicas.yaml Deployment/api/spec.replicas: 6 → 8, 27 October, asked &quot;Black Friday: production api needs 8 replicas&quot;</code></pre></div>
+<p>In one screen she learns four things she did not know:</p>
+<ol class="tight">
+<li>Production's memory is set in <code>apps/api/overlays/prod</code>, and Flux deploys it from <code>clusters/prod/api.yaml</code>. That is the file her change belongs in.</li>
+<li>Production already runs 8 replicas against staging's 2. An agent raised it from 6 for Black Friday, so she will not &quot;tidy&quot; it back.</li>
+<li>Nothing in the repository deploys Redis or the cleanup CronJob. Someone deploys them some other way. She asks her team before she relies on either.</li>
+<li>Payments is deployed by Argo CD, not Flux, so it follows different rules.</li>
+</ol>
+<h2 id="how-to-run-it">How to run it</h2>
+<ul class="tight">
+<li>In Claude Code, with the Claude plugin installed: type <code>/confighub:inventory</code> in the repository.</li>
+<li>In a terminal: from the Claude plugin's folder, run <code>bin/confighub mini inventory DIR</code>, where <code>DIR</code> is the repository. Without <code>DIR</code>, it reads the current folder.</li>
+<li>Without installing the plugin: see the next section.</li>
+</ul>
+<h2 id="without-installing-the-plugin">Without installing the plugin</h2>
+<p>A security review may come before anyone installs a plugin with hooks. You can run the inventory first, on its own: one program, downloaded from the plugin's latest release and checked against the checksum published with it. Nothing is installed, and no hook is set up. Pick your computer's program, <code>confighub-darwin-arm64</code> for a Mac with Apple silicon, or <code>confighub-darwin-amd64</code>, <code>confighub-linux-arm64</code> or <code>confighub-linux-amd64</code>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>p=confighub-darwin-arm64
+curl -fsSLO https://github.com/confighubai/confighub-mini-plugin/releases/latest/download/$p.gz
+curl -fsSLO https://github.com/confighubai/confighub-mini-plugin/releases/latest/download/SHA256SUMS
+shasum -a 256 -c SHA256SUMS --ignore-missing
+gunzip $p.gz &amp;&amp; chmod +x $p
+CUB_MINI_COUNT=0 ./$p mini inventory ~/code/your-gitops-repository</code></pre></div>
+<p>The checksum line must print <code>OK</code>. On Linux, use <code>sha256sum -c SHA256SUMS --ignore-missing</code>. On a Mac, download with <code>curl</code> as shown: a program downloaded with a browser is blocked, because it is not code-signed. With <code>CUB_MINI_COUNT=0</code>, the program writes nothing anywhere. Without it, it notes the day you used it in <code>~/.confighub/agent-changes</code>. <a href="security.html">For a security review</a> says what the full plugin reads, writes and sends.</p>
+<p>To compare environments, it builds each Kustomize overlay with <code>kubectl kustomize</code> or <code>kustomize</code>. If neither is installed, it lists everything else and says that the comparison needs one of them.</p>
+<h2 id="reading-what-it-says">Reading what it says</h2>
+<p><strong>Kustomize overlays.</strong> An overlay is a Kustomize folder that no other folder builds on: usually one environment of one app. Each is listed with the folders it builds on, and with what deploys it.</p>
+<p><strong>Helm releases.</strong> Each Flux <code>HelmRelease</code>, with its chart, the chart's version, and where the chart comes from. A release patched in an overlay is listed once, where it is defined.</p>
+<p><strong>Helm charts kept in this repository.</strong> Each folder with a <code>Chart.yaml</code>, and what deploys it. A chart's own dependencies, in its <code>charts/</code> folder, are not listed. A chart that other charts here take as a dependency from a folder, with <code>file://</code>, is said to be built into them; a library chart, that Helm never deploys it alone.</p>
+<p><strong>Argo CD.</strong> Each Application, with the folder or chart it deploys, the revision, and the cluster and namespace it deploys to. Each ApplicationSet, with its generators in plain words, such as &quot;one Application for each cluster labeled cert-manager=enabled&quot;, and what its template deploys, from its <code>source</code> or each of its <code>sources</code>. A source counts as this repository's when its <code>repoURL</code> is the repository's <code>origin</code>, written as ssh or https. List and Git generators of this repository, and combinations of them, are filled into the template for each Application, so <code>apps/api/{{env}}</code> deploys only the folders the list names. If it names a branch other than <code>HEAD</code>, the line says which, so you can tell one that points at an old or missing branch.</p>
+<p><strong>Helm value files Argo CD reads from this repository.</strong> A value file a source reaches through another source's <code>ref:</code>, such as <code>$values/clusters/{{name}}/ingress/values.yaml</code>, is matched against the repository's files, and each file found is listed with the ApplicationSet or Application that reads it and what <code>{{name}}</code> is for it. With two or more, the values that differ between them are shown, as for environments.</p>
+<p><strong>Plain manifests.</strong> Folders of Kubernetes objects that no Kustomize folder includes.</p>
+<p><strong>Deployed by.</strong> For each folder, what in the repository deploys it:</p>
+<ul class="tight">
+<li>a Flux Kustomization or an Argo CD Application or ApplicationSet that names the folder;</li>
+<li>a Flux Kustomization that names a folder above it, since Flux deploys every folder under a path that has no <code>kustomization.yaml</code> of its own;</li>
+<li>the overlays that build on it, for a base folder (&quot;deployed through apps/production, apps/staging&quot;);</li>
+<li>Flux itself, for the <code>flux-system</code> folder that <code>flux bootstrap</code> writes.</li>
+</ul>
+<p>Where an ApplicationSet's path is filled in from what only Argo CD knows, such as a cluster's labels, a folder that matches it is &quot;perhaps deployed by&quot; that ApplicationSet. When the whole path comes from Argo CD, a folder nothing else deploys is &quot;not known&quot;, never &quot;nothing&quot;.</p>
+<p>When nothing in the repository deploys a folder, it says so. That is not always a mistake. An Argo CD Application kept in another repository, a CI job or a person with <code>kubectl</code> may deploy it. It is something to ask about before you rely on it.</p>
+<p><strong>Values that differ between environments.</strong> For each base with more than one overlay, the overlays are built and compared value by value. Only values that differ are shown, up to twelve for each base. Values that look like passwords, keys or tokens are shown as <code>(not shown)</code>.</p>
+<p><strong>Values agents changed.</strong> The latest changes from the Claude plugin's record in this repository: the value, from what to what, when, and the request or reason behind it. <code>/confighub:why VALUE</code> shows every recorded change to one value.</p>
+<h2 id="on-fluxs-and-argo-cds-own-examples">On Flux's and Argo CD's own examples</h2>
+<p>Here's what the inventory finds in the two example repositories most teams copy:</p>
+<ul class="tight">
+<li><strong><a href="https://github.com/fluxcd/flux2-kustomize-helm-example">fluxcd/flux2-kustomize-helm-example</a>.</strong> It finds each environment's apps deployed by that cluster's Flux Kustomization, through the <code>ArtifactGenerator</code> that copies the repository's folders for Flux. It finds the podinfo release in the shared base, deployed through both environments. And it finds the three values in which production and staging differ, such as the chart version range <code>&gt;=1.0.0</code> against <code>&gt;=1.0.0-alpha</code>.</li>
+<li><strong><a href="https://github.com/argoproj/argocd-example-apps">argoproj/argocd-example-apps</a>.</strong> It lists twelve ApplicationSets and what each makes, and five charts kept in the repository. It finds that nothing in the repository deploys <code>plugins/kustomized-helm</code>. It also shows that many folders are matched only by an ApplicationSet named <code>git-broken</code>, which points at a branch that does not exist.</li>
+</ul>
+<h2 id="what-it-does-not-do">What it does not do</h2>
+<ul class="tight">
+<li><strong>It reads one repository.</strong> A folder deployed from another repository, by an Argo CD Application or a Flux source kept there, shows as deployed by nothing.</li>
+<li><strong>It reads files, not clusters.</strong> It says what the repository asks for, not what is running. To list what was set on a cluster outside Git, and who set it, run <code>bin/confighub mini drift --dir DIR</code>, which reads the cluster and changes nothing.</li>
+<li><strong>It does not know which clusters have a label.</strong> For a clusters generator, it says which label picks the clusters; Argo CD keeps the list. Merge generators, and pull request, Git hosting service and plugin generators, are described but not filled in. An ApplicationSet kept inside a chart's templates is not read.</li>
+<li><strong>It does not check sources.</strong> It does not check that a Helm repository, an OCI registry or a branch it names exists.</li>
+</ul>
+<h2 id="what-it-reads-and-what-it-writes">What it reads and what it writes</h2>
+<ul class="tight">
+<li><strong>It reads</strong> the repository's YAML and JSON files, up to 1 MB each, and the Claude plugin's own record of what agents changed there, kept on your computer.</li>
+<li><strong>It runs</strong> <code>git</code> on this computer, to find the repository's top folder and its <code>origin</code>. When two or more Kustomize overlays build on one base, it runs <code>kubectl kustomize</code> or <code>kustomize build</code> to compare them. An overlay built on a remote base makes kustomize download that base, as it would if you ran it yourself.</li>
+<li><strong>It never</strong> contacts a cluster or opens a Kubernetes configuration, signs in anywhere, starts or reaches a hub, or sends anything over the network.</li>
+<li><strong>It writes</strong> nothing in the repository. On your computer it notes the day you used it, in <code>~/.confighub/agent-changes</code>, and never sends that anywhere; <code>CUB_MINI_COUNT=0</code> turns it off.</li>
+<li><strong>It hides</strong> values that look like passwords, keys or tokens: they are shown as <code>(not shown)</code>.</li>
+</ul>
+<h2 id="when-you-want-more-than-a-list">When you want more than a list</h2>
+<p>The inventory tells you what the repository deploys today. It does not keep anything.</p>
+<ul class="tight">
+<li><strong>For each pull request to show what it changes on each cluster, and wait for a person on your team to approve it</strong>, add <a href="review-readme.html#a-person-approves-and-argo-cd-keeps-reading-git">the review</a>: one workflow file, and GitHub's own code owners. Argo CD or Flux keeps reading Git, and nothing is installed on anyone's computer.</li>
+<li><strong>To keep each environment's values with the reason for each change</strong>, add the local hub, which is ConfigHub made small enough to run on your laptop. In Claude Code, type <code>/confighub:staging</code> in the app's folder: it starts the hub and gives the app a staging and a production copy of its settings (<a href="install-mini.html">install the local hub</a>).</li>
+<li><strong>For the whole team to see the same inventory, and for agents to propose changes that a person approves</strong>, use your organization's shared hub. <a href="from-plugin-to-confighub.html">From the Claude plugin to ConfigHub</a> walks through each step.</li>
+</ul>
+<p>The last line of the inventory names the next step: the review, in a repository Argo CD or Flux reads, and otherwise the local hub. <code>CUB_MINI_TIPS=0</code> turns that line off.</p>
+</section>
+
+<footer>
+  <p><a href="../index.html">Overview</a> · <a href="../first-look.html">Try first</a> · <a href="../starters.html">Starters</a> · <a href="../guides.html">Guides</a> · <a href="../stories.html">Stories</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/inventory.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

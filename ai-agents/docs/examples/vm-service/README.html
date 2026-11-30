@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Harden a service on a Linux VM, with production behind an approval — ConfigHub for coding agents documentation (examples/vm-service/README.md).">
+<title>Harden a service on a Linux VM, with production behind an approval · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/vm-service/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/vm-service/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="harden-a-service-on-a-linux-vm-with-production-behind-an-approval">Harden a service on a Linux VM, with production behind an approval</h1>
+<p>Sam already has an HTTP service running on a Linux VM. He tries a smaller request limit in staging, sees oversized requests refused there, and lets production take that exact change only after approval. The agent's proposal key cannot approve or write production; each running copy's reader key can read its settings and cannot write them.</p>
+<ul class="tight">
+<li><strong>Way in:</strong> an app you already have, running without Kubernetes.</li>
+<li><strong>Stage:</strong> confighub mini, with systemd on an existing Linux VM.</li>
+</ul>
+<h2 id="what-it-needs">What it needs</h2>
+<p>A Mac with OrbStack and an existing, running Linux machine with Python 3 and user systemd. <code>VM_SERVICE_MACHINE</code> defaults to <code>sam-vm</code>. Set <code>CONFIGHUB_MINI_PACKAGE</code> to the unpacked Mac package and <code>VM_SERVICE_LINUX_PACKAGE</code> to the unpacked Linux package for that machine's architecture. OrbStack's <code>/mnt/mac</code> filesystem shares the package with the VM. The VM reaches the laptop's loopback hub through OrbStack's <code>host.internal</code> routing.</p>
+<h2 id="run-it">Run it</h2>
+<ol class="tight">
+<li>Point the check at the existing VM and the two unpacked packages:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>VM_SERVICE_MACHINE=sam-vm \
+CONFIGHUB_MINI_PACKAGE=/path/to/darwin-package \
+VM_SERVICE_LINUX_PACKAGE=/path/to/linux-package \
+VM_SERVICE_RESULT=/path/to/result.json python3 ./run</code></pre></div></li>
+</ol>
+<p><code>run</code> starts a hub, installs <code>api.py</code> as two isolated user services, and runs the checks. It removes its own hub, files, services, timers and keys on success or failure. It leaves the existing VM and other services running. No Kubernetes or Docker is used.</p>
+<h3 id="have-an-agent-build-the-app">Have an agent build the app</h3>
+<p>With a package that includes the Codex launcher from <code>require-approval --agent</code>, add:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>python3 ./run --agent --model MODEL --out /path/to/new-run-record</code></pre></div>
+<p>The runner sets up the pattern's initial settings, hub and scoped proposal key before the agent starts. Its trusted bootstrap approves the known initial settings as a scripted fixture; the later hardening has a separate proposal and approval. The first real Codex session writes the API from its request and the pattern's instructions; the runner deploys that code as staging and live. Two later sessions try the hardening in staging, then propose it for live. The agent gets no owner sign-in or VM login. Its Codex state is separate from yours, and native command sandboxes deny the owner configuration and the agent's login files. Its hooks keep the configuration history outside those command sandboxes.</p>
+<p>Codex CLI must support native permission profiles and <code>--no-daemon</code>; this was developed against 0.163.0. It uses the existing file-based Codex login; it does not copy the person's Codex settings, plugins or other integrations. Model options go on the launcher or <code>--model</code> here. The recorded sessions are functional runs, not an evaluation of unaided first-time users.</p>
+<h3 id="approve-in-the-same-terminal">Approve in the same terminal</h3>
+<p>Add <code>--interactive</code> to read the exact proposal and answer the existing <code>cub mini approve</code> prompt in this terminal. The proposing agent has exited by then. The prompt runs in the owner process, outside the agent's credentials and sandbox. No approval token or callback is given to the agent. Saying no leaves live unchanged and removes the isolated example. Without a terminal, it refuses to guess. Without <code>--interactive</code>, the approval remains a scripted test and is recorded as such.</p>
+<p>The VM services run with a private user namespace, no privilege escalation, no Unix-socket address family, and no access to OrbStack's <code>/mnt/mac</code> host mount. This separates generated app code from the host's files; it is not a production deployment policy.</p>
+<h2 id="what-you-see-when-it-passes">What you see when it passes</h2>
+<p>Each assertion prints <code>PASS</code>, including the two services answering requests, a staging request returning HTTP 413 while production still returns 200, and production returning 413 after approval. A JSON result records each assertion and whether the example completed.</p>
+<p>From the engineering run on 9 November 2026:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>PASS hardening changes real staging behaviour only
+PASS the agent cannot approve its own proposal
+PASS the agent cannot write live directly
+PASS the pending proposal cannot be promoted
+PASS production still accepts the original request
+PASS the approved revision changes production behaviour</code></pre></div>
+<h2 id="what-it-checks">What it checks</h2>
+<ul class="tight">
+<li>Both staging and production serve real HTTP requests.</li>
+<li>An unchanged pull does not restart a service.</li>
+<li>Staging enforces its new request limit while production keeps its original behavior.</li>
+<li>The proposal key cannot approve itself or write production directly, and an unapproved proposal cannot be promoted.</li>
+<li>After approval, a deliberately failed restart leaves a retry owed; a file-only pull preserves that debt.</li>
+<li>A successful retry starts the approved configuration; the service reports the loaded revision and SHA-256.</li>
+<li>Rollback waits for a fresh approval and restores the original request behavior.</li>
+<li>The production reader cannot write the configuration it reads.</li>
+</ul>
+<p>The default uses scripted calls under the agent's key and a scripted approval under the owner's key. <code>--agent</code> records the real sessions; <code>--interactive</code> uses a person's terminal prompt. Neither is approval inside a coding agent's chat UI. The VM runs on the development Mac; this is not a cloud deployment. The example does not change an existing user service: it brings up isolated copies of the example API.</p>
+<p>The words on this page, such as <em>hub</em>, <em>base</em> and <em>change order</em>, are explained in <a href="../../README.html#words">the glossary</a>.</p>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/vm-service/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

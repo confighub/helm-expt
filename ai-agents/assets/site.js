@@ -65,6 +65,7 @@
   }
   wireTabPair("data-beat-tab", "data-beat-pane");
   wireTabPair("data-proof-tab", "data-proof-pane");
+  wireTabPair("data-cliui-tab", "data-cliui-pane");
 
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -108,13 +109,13 @@
       ci: { name: "GitHub Actions CI", status: "Works", role: "Runs an ephemeral local hub per pull request and comments changed settings with their reasons." }
     };
     var STARTERS = {
-      vercel: { name: "Vercel / Next.js starter", cmd: "Try a warmer banner in staging on Vercel, and hold production for my approval.", url: "https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/nextjs-on-vercel.md", label: "Next.js on Vercel guide" },
-      web: { name: "Web (.env) starter", hint: "Try the prompt in a local Node app with a heading it reads from .env.", cmd: "Try \"Evening collection\" as the heading. Keep the usual app as it is. I'd like to open the preview again tomorrow.", url: "https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/existing-app.md#run-a-preview-of-my-app", label: "Local preview guide" },
-      daytona: { name: "Daytona settings experiment", cmd: "Try a batch size of 240 in my Daytona sandbox because the queue is backing up. Keep production at 120 and bring the change back for review.", url: "https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-daytona.md", label: "Daytona experiment guide" },
-      fly: { name: "Rails on Fly starter", cmd: "Connect this Rails app with staging and production copies, and hold Fly production for my approval.", url: "https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rails-on-fly.md", label: "Rails on Fly guide" },
-      ssm: { name: "AWS Parameter Store starter", cmd: "Keep our app settings in ConfigHub and deliver approved production values to AWS Parameter Store.", url: "https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-parameter-store.md", label: "Parameter Store walkthrough" },
-      temporal: { name: "Temporal worker starter", cmd: "Rehearse raising the activity retry limit in staging and hold production until I approve.", url: "https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md", label: "Temporal worker walkthrough" },
-      gitops: { name: "Argo CD / Flux starter", cmd: "Keep our Kustomize overlays in ConfigHub so staging syncs and production waits for approval.", url: "https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/gitops-app.md", label: "Argo CD & Flux guide" }
+      vercel: { name: "Vercel / Next.js starter", cmd: "Try a warmer banner in staging on Vercel, and hold production for my approval.", url: "docs/nextjs-on-vercel.html", label: "Next.js on Vercel guide" },
+      web: { name: "Web (.env) starter", hint: "Try the prompt in a local Node app with a heading it reads from .env.", cmd: "Try \"Evening collection\" as the heading. Keep the usual app as it is. I'd like to open the preview again tomorrow.", url: "docs/journeys/existing-app.html#run-a-preview-of-my-app", label: "Local preview guide" },
+      daytona: { name: "Daytona settings experiment", cmd: "Try a batch size of 240 in my Daytona sandbox because the queue is backing up. Keep production at 120 and bring the change back for review.", url: "docs/examples/walkthroughs/starter-daytona.html", label: "Daytona experiment guide" },
+      fly: { name: "Rails on Fly starter", cmd: "Connect this Rails app with staging and production copies, and hold Fly production for my approval.", url: "docs/rails-on-fly.html", label: "Rails on Fly guide" },
+      ssm: { name: "AWS Parameter Store starter", cmd: "Keep our app settings in ConfigHub and deliver approved production values to AWS Parameter Store.", url: "docs/examples/walkthroughs/starter-parameter-store.html", label: "Parameter Store walkthrough" },
+      temporal: { name: "Temporal worker starter", cmd: "Rehearse raising the activity retry limit in staging and hold production until I approve.", url: "docs/examples/walkthroughs/starter-temporal-worker.html", label: "Temporal worker walkthrough" },
+      gitops: { name: "Argo CD / Flux starter", cmd: "Keep our Kustomize overlays in ConfigHub so staging syncs and production waits for approval.", url: "docs/journeys/gitops-app.html", label: "Argo CD & Flux guide" }
     };
     function renderRecipe() {
       var p = PLUGINS[pSel.value] || PLUGINS.claude;

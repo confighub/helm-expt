@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Codex MCP calls in the record and release check — ConfigHub for coding agents documentation (docs/runs/2026-11-09/codex-mcp/README.md).">
+<title>Codex MCP calls in the record and release check · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>docs/runs/2026-11-09/codex-mcp/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-09/codex-mcp/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="codex-mcp-calls-in-the-record-and-release-check">Codex MCP calls in the record and release check</h1>
+<p>On macOS ARM64 with Codex CLI 0.163.0, twelve real sessions on gpt-6.1-sol and gpt-6-sol passed <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-09/codex-mcp/result.json">35 checks</a>. A local MCP stdio server stores fixture notes in disposable SQLite. Four ordinary writes reached the server and were recorded; four at ask were refused before the write call; two server errors made no database change; two controls using the old ask reply permitted writes and were rejected by the ask judge. This is a transport and hook test, not a hosted database, payments integration, outside user or human approval.</p>
+<p>Update the hooks after upgrading:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>/path/to/plugins/confighub/bin/confighub mini codex-setup</code></pre></div>
+<p>Review changed definitions with <code>/hooks</code> in Codex. Existing custom hooks stay in place; older ConfigHub definitions are replaced rather than duplicated.</p>
+<p>At log, completed MCP reads and writes enter the ordinary record, with their server, arguments and request. At ask, the adapter refuses changing MCP calls and supported shell-file undos with an explanation: it cannot request that approval prompt in this client. A refusal does not permit a later retry. Claude Code retains its existing prompt behavior.</p>
+<p>To reproduce:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>python3 docs/runs/2026-11-09/codex-mcp/check-codex-mcp /path/to/plugins/confighub /new/output/folder --legacy-ask-control</code></pre></div>
+<p>The check defaults to two rounds at log and ask on each model, plus an error case. The optional flag adds the two unsafe controls. Each run has its own configuration, database and authentication link; nothing in the personal configuration changes. The fixture tools alone receive native approval, so the client’s own approval policy cannot mask a broken plugin guard. Filesystem sandboxing remains workspace-write. Calls and database state are checked independently of the agent’s answer. All temporary homes, links and fixture files are removed. The standard release check also rejects a client that only says done or exits unsuccessfully, and any MCP-check failure blocks publication.</p>
+<p>The <a href="https://learn.chatgpt.com/docs/hooks#pretooluse">official hook contract</a> describes the unsupported ask reply; <a href="https://learn.chatgpt.com/docs/config-file/config-reference">per-tool native approval</a> is independent of this plugin. These tests use the CLI setup, not native desktop plugin installation. The twelve candidate sessions preceded a final help-text edit; the release profile checks its final programs separately.</p>
+<p>Limits: Codex apply_patch edits are recorded afterwards and are not held before an undo. In these Codex 0.163 error cases, no completion callback reached the configured hooks, so failed calls are missing from the plugin’s structured command record; use the native session transcript for those attempts. If a client reports an error result, it is marked failed and omitted from applied changes. Native approval in the coding-agent chat, failed-call callbacks, real payment/database providers and semantic-repeat evaluation in Codex remain open.</p>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-11-09/codex-mcp/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>
