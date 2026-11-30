@@ -242,6 +242,13 @@
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set up nono sandbox defaults in staging so live keys are refused at boot and tuned settings are captured before teardown.</code></div>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe <code>nono</code> + Daytona walkthrough</a> · <a href="guides.html#daytona">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/starters/nono.yaml">nono.yaml</a></p>
     </div>
+    <div class="card" id="starter-google-ax" data-tags="sandbox addons">
+      <span class="badge wait">New · Starter YAML</span>
+      <h3>Google AX cloud sandbox</h3>
+      <p class="small">Bounds autonomous cloud agent runs (<code>GOOGLE_AX_SANDBOX_MODE=test</code>, <code>GOOGLE_AX_MAX_STEPS=50</code>, <code>GOOGLE_AX_TIMEOUT_SECONDS=300</code>) and pairs with boot-pull and <code>SIGTERM</code> teardown capture.</p>
+      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Run my cloud agent with eval "$(confighub env shell --app shop --env sandbox --mode test --capture-on-exit)" and save tuned settings before exit.</code></div>
+      <p class="small"><a href="guides.html#daytona">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/starters/google-ax.yaml">google-ax.yaml</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/ci-and-sandboxes.md#partner-runtime-templates">Runtime templates</a></p>
+    </div>
     <div class="card" id="starter-resend" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Resend / transactional mail</h3>

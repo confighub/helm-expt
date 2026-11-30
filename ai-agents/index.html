@@ -409,7 +409,7 @@ package.json                              ├─▶ <strong>staging</strong>    
   <p>A <strong>starter</strong> is a pre-wired config template for your stack: it detects your tools, creates staging and production copies in ConfigHub, and wires live delivery when you approve. <a href="starters.html#shipped">Browse copyable prompts on this site →</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/write-a-starter.md">Write a 1-file YAML starter</a> · <a href="plugins.html">All integrations</a></p>
 
   <details>
-    <summary style="cursor:pointer;font-weight:600;margin:.6rem 0">Browse all 15 supported starters &amp; stacks (Web, Vercel, Fly, Heroku, K8s, Sandboxes)</summary>
+    <summary style="cursor:pointer;font-weight:600;margin:.6rem 0">Browse all 16 supported starters &amp; stacks (Web, Vercel, Fly, Heroku, K8s, Sandboxes)</summary>
     <div class="tablewrap" style="margin:.6rem 0 0">
       <table>
         <thead><tr><th>Stack</th><th>Delivery</th><th>What it does</th></tr></thead>
@@ -424,7 +424,7 @@ package.json                              ├─▶ <strong>staging</strong>    
           <tr><td><a href="starters.html#starter-temporal">Temporal worker</a></td><td>Worker rollout</td><td>Gate worker limits and timeouts before rolling out to production (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md">GitHub guide</a>).</td></tr>
           <tr><td><a href="guides.html#daytona">Daytona</a></td><td>Cloud sandbox</td><td>Run your app in a disposable Daytona sandbox with staging settings; deleting the sandbox loses nothing (<a href="guides.html#daytona">Quick guide</a>).</td></tr>
           <tr><td><a href="guides.html#unikraft">Unikraft</a></td><td>Live delivery</td><td>Rolls your Unikraft Cloud service over to new instances of the same image with approved settings (<a href="guides.html#unikraft">Quick guide</a>).</td></tr>
-          <tr><td><a href="starters.html#starter-openai">OpenAI</a> &amp; <a href="starters.html#starter-nono"><code>nono</code> OS sandbox</a></td><td>Add-ons &amp; guardrails</td><td>Keep model/budget defaults explicit in staging and block live production keys in test sandboxes (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe sandbox guide</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-openai">OpenAI</a>, <a href="starters.html#starter-nono"><code>nono</code></a> &amp; <a href="starters.html#starter-google-ax">Google AX</a></td><td>Add-ons &amp; guardrails</td><td>Keep model/budget/step defaults explicit in staging, pull staging config at boot, and capture diffs on exit or <code>SIGTERM</code> (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Safe sandbox guide</a>).</td></tr>
           <tr><td><a href="starters.html#starter-stripe">Stripe</a>, <a href="starters.html#starter-supabase">Supabase</a> &amp; <a href="starters.html#starter-resend">Resend</a></td><td>Service add-ons</td><td>Keep test payment keys, Postgres pool/TLS limits, and sandbox email safe before production approval.</td></tr>
         </tbody>
       </table>
