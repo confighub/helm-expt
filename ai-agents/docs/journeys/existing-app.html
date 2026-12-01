@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Attach an existing app: try previews while keeping staging and production safe — ConfigHub for coding agents documentation (docs/journeys/existing-app.md).">
-<title>Attach an existing app: try previews while keeping staging and production safe · ConfigHub for coding agents</title>
+<meta name="description" content="Bring your own app: change settings safely, preview live, and deploy anywhere — ConfigHub for coding agents documentation (docs/journeys/existing-app.md).">
+<title>Bring your own app: change settings safely, preview live, and deploy anywhere · ConfigHub for coding agents</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
@@ -34,8 +34,8 @@
     <span class="small muted"><a href="../../reference.html">Docs</a> / <code>docs/journeys/existing-app.md</code></span>
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/existing-app.md">Source on GitHub →</a>
   </div>
-<h1 id="attach-an-existing-app-try-previews-while-keeping-staging-and-production-safe">Attach an existing app: try previews while keeping staging and production safe</h1>
-<p>Connect an app you already have without rewriting its config files or changing how it deploys. ConfigHub keeps separate <code>base</code>, <code>staging</code>, and <code>live</code> (production) copies in a local hub, lets your agent experiment in a preview or staging, and holds production changes for your approval.</p>
+<h1 id="bring-your-own-app-change-settings-safely-preview-live-and-deploy-anywhere">Bring your own app: change settings safely, preview live, and deploy anywhere</h1>
+<p>Connect an app you already have without rewriting its config files, fighting fiddly env variables, or changing how it deploys. ConfigHub keeps separate <code>base</code>, <code>staging</code>, and <code>live</code> (production) copies in a local hub so your agent can make changes without breaking things, you can deploy to any service easily, and you can always go back cleanly (<a href="../learn.html">Learn in 8 tiny steps</a> · <a href="going-back.html">Going back</a>).</p>
 <hr>
 <h2 id="run-a-preview-of-my-app">Run a preview of my app</h2>
 <p>To see staging and production in the app as it already runs, step by step with a small Python app, follow <a href="../examples/walkthroughs/story-26-staging-in-your-own-app.html">the walkthrough</a>.</p>
@@ -133,9 +133,11 @@
 <li><strong>A secret-looking value was skipped:</strong> Keep secrets out of <code>.env</code> and set them with <code>cub mini secret set</code> in your own terminal.</li>
 <li><strong>Values in the hub don't match files:</strong> Re-run <code>cub mini adopt APP-FOLDER --dry-run</code> or export hub copies with <code>cub mini copies APP --to DIR</code>.</li>
 <li><strong>Agent asks for production write access or your login:</strong> Say <strong>no</strong>—that would bypass the approval gate. Paste the <code>CLAUDE.md</code> / <code>AGENTS.md</code> instructions printed by <code>cub mini require-approval</code> so the agent proposes via change orders instead.</li>
-<li><strong>Undo everything:</strong> Your original files were never modified. Follow <a href="going-back.html">going back</a> and delete <code>.confighub-app</code>.</li>
+<li><strong>Undo everything:</strong> Your original files were never modified. Run <code>confighub mini undo</code> to revert only config edits, or follow <a href="going-back.html">going back</a> to export plain files and delete <code>.confighub-app</code>.</li>
 </ul>
 </details>
+<h2 id="deploy-to-any-service-next">Deploy to any service next</h2>
+<p>Ready to deliver approved settings 1:1 to your live host (or move between services keeping your config)? Pick your platform: <a href="../nextjs-on-vercel.html">Vercel</a> · <a href="../rails-on-fly.html">Fly.io</a> · <a href="../heroku.html">Heroku</a> · <a href="../examples/walkthroughs/starter-unikraft.html">Unikraft</a> · <a href="../examples/walkthroughs/starter-daytona.html">Daytona sandbox</a> · <a href="gitops-app.html">Argo CD / Flux</a> · <a href="../starters.html">Starters</a>.</p>
 </section>
 
 <footer>
