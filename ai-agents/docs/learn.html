@@ -187,8 +187,17 @@
 <li><strong>Map any unfamiliar GitOps repo (read-only):</strong> Run <code>/confighub:inventory</code> to see everything a repository deploys before anyone edits a file (<a href="inventory.html">Inventory</a>).</li>
 <li><strong>Put recorded reasons on every GitHub PR:</strong> Add the <a href="review-readme.html">GitHub PR review Action</a> so teammates automatically see every changed setting and *why*—even without a hub.</li>
 <li><strong>Take upstream updates while keeping your overrides:</strong> When a starter or <a href="your-own-chart.html">Helm chart</a> updates, ConfigHub previews the incoming change while preserving your custom values and reasons.</li>
-<li><strong>Graduate from laptop to team:</strong> Run <code>/confighub:to-hub</code> to copy your local history into a <strong>shared hub</strong> (<a href="https://docs.confighub.com">confighub.com</a> or <a href="self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>). From there, you get per-agent keys, instant revocation, named human approvers, and fleet-wide queries with plain <code>cub</code> (<code>cub resource list --where ...</code>, <code>cub unit blame</code>, <code>cub unit set-guard</code>).</li>
+<li><strong>Graduate from laptop to team:</strong> Run <code>/confighub:to-hub</code> to copy your local history into a <strong>shared hub</strong> (<a href="https://docs.confighub.com">confighub.com</a> or <a href="self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>). From there, the exact same durable config you used on one app becomes <strong>shared operational truth</strong> across your whole team and fleet:</li>
 </ol>
+<div class="tablewrap"><table>
+<thead><tr><th>Same durable config</th><th>1 app today (plugin + local hub)</th><th>1,000 apps tomorrow (shared hub + <code>cub</code>)</th></tr></thead>
+<tbody>
+<tr><td><strong>Operational truth</strong></td><td>No fiddly <code>.env</code> files—settings &amp; reasons survive chats, sandboxes, and host switches</td><td>Query across every app, cloud, and cluster (<code>cub resource list --where ...</code>, <code>cub unit blame</code>)</td></tr>
+<tr><td><strong>Creation &amp; reuse</strong></td><td>Start a second app or let a colleague fork yours keeping their overrides</td><td>Golden bases across a fleet: push one fix to 50 services while each app’s overrides stay intact</td></tr>
+<tr><td><strong>Built-in guardrails</strong></td><td>Agents update staging, production waits for your yes, keys lock, easy <code>undo</code></td><td>Named human approvers, per-agent keys, instant revocation, signed audit trail, OIDC/SSO</td></tr>
+<tr><td><strong>Sandboxes to hand</strong></td><td>Local port previews, Friday replays, disposable Daytona sandboxes</td><td>Unattended CI agents running for weeks, plus OCI delivery to Argo CD / Flux</td></tr>
+</tbody>
+</table></div>
 <p><strong>What you just learned:</strong> You never have to start over. The same 10-second plugin grows smoothly from one developer’s laptop to a full team and Kubernetes fleet.</p>
 <blockquote class="callout">
 <p><strong>Always easy to go back — zero lock-in.</strong> Made a change you don’t like? Run <code>confighub mini undo</code> to revert only config edits while keeping your code, or roll back to any earlier approved setting. Want to stop using ConfigHub completely? Export your settings as plain files and run <code>cub mini uninstall --delete-data</code>—your repo, Git history, and hosting platform keep working as normal (<a href="journeys/going-back.html">Going back</a>).</p>
