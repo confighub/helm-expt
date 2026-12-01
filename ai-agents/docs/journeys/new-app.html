@@ -63,7 +63,7 @@
 </ul></li>
 </ol>
 <h2 id="a-second-app-from-the-first">A second app from the first</h2>
-<p><strong>You</strong> choose a greeting to share. <strong>Your agent</strong> makes it the shared default, then checks what both apps serve in staging. In the greeter session, ask <strong>“Make the preview greeting our shared default for welcoming visitors. Put it in staging and show me what the greeter serves there.”</strong></p>
+<p><strong>You</strong> choose a greeting to share. <strong>Your agent</strong> makes it the shared default, then checks what both apps serve in staging. <strong>Your colleague can also fork your app</strong> the exact same way—customizing their own overrides with reasons while still taking your future updates without losing their changes (<a href="../examples/walkthroughs/story-02-keep-your-changes.html">Colleague fork walkthrough</a>). In the greeter session, ask <strong>“Make the preview greeting our shared default for welcoming visitors. Put it in staging and show me what the greeter serves there.”</strong></p>
 <p>From the folder that <strong>contains</strong> the greeter repo, create a sibling folder and start a fresh Claude Code session:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir catalog &amp;&amp; cd catalog &amp;&amp; git init -q &amp;&amp; claude</code></pre></div>
 <p>Ask <strong>“Build a small catalog service using greeter’s ConfigHub setup. Let it inherit the greeting. Run catalog with its staging settings and show me the response.”</strong> Look for the same greeting the greeter served.</p>
