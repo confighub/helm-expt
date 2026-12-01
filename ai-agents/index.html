@@ -3,13 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Build your app with Claude or Codex. Try a change in a preview, decide what goes live, and reuse the setup that worked for your first app.">
+<meta name="description" content="Durable config for Claude Code and Codex. Remember why every setting changed, test in isolated previews, and keep production behind your approval.">
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="describedby" href="llms.txt">
 <link rel="alternate" type="application/json" href="catalog.json" title="ConfigHub for Coding Agents catalog">
-<title>ConfigHub for coding agents</title>
-</head>
-<body>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>ConfigHub · Durable config for coding agents</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root {
@@ -54,32 +52,43 @@ body {
   margin: 0; background: var(--paper); color: var(--ink);
   font: 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased;
 }
-.wrap, main, footer > .wrap, body > footer:not(:has(.wrap)) {
+.wrap {
   width: min(100% - 2 * var(--gutter), 74rem); margin-inline: auto;
 }
 h1, h2, h3, h4, p, pre { margin: 0; }
 h1, h3, h4 { text-wrap: balance; line-height: 1.16; }
-h2 { line-height: 1.16; max-width: none; font-size: clamp(1.4rem, 2.2vw, 2.05rem); letter-spacing: -.035em; }
-h3 { font-size: 1.17rem; letter-spacing: -.02em; }
-p { max-width: 74ch; }
-p + p { margin-top: .72rem; }
+h2 { line-height: 1.16; max-width: none; font-size: clamp(1.38rem, 2.15vw, 1.95rem); letter-spacing: -.03em; }
+h3 { font-size: 1.12rem; letter-spacing: -.018em; }
+p { max-width: 72ch; }
+p + p { margin-top: .7rem; }
 a { color: var(--link); text-underline-offset: .19em; text-decoration-thickness: .075em; }
 a:hover { text-decoration-thickness: .13em; }
 :where(a, button):focus-visible { outline: 3px solid #688ffd; outline-offset: 3px; }
 button { font: inherit; cursor: pointer; }
 code, pre, samp { font-family: var(--mono); }
 code, samp { font-size: .89em; overflow-wrap: anywhere; }
-p code, li code, th code, td code, h2 code, h3 code, h4 code, strong code {
+p code, li code, th code, td code, h2 code, h3 code, summary code {
   color: inherit; background: var(--soft); border-radius: .24em; padding: .06em .29em;
 }
 pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
 .small, .muted { color: var(--muted); }
 .small { font-size: .89rem; line-height: 1.52; }
 section { scroll-margin-block-start: 1rem; }
+.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .65rem 1.25rem; padding-block: 1.05rem; }
+.eyebrow { display: inline-flex; align-items: center; gap: .65rem; font-size: .91rem; font-weight: 600; letter-spacing: -.015em; }
+.eyebrow::before { content: ""; width: 1.6rem; height: 1.6rem; border-radius: .4rem; background: linear-gradient(150deg, transparent 32%, #99e9ca 32% 42%, transparent 42% 52%, #9ae7cf 52% 62%, transparent 62%), #18354d; }
+.topnav, .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .95rem; }
+.topnav a { display: inline-flex; align-items: center; text-decoration: none; color: var(--muted); font-size: .89rem; font-weight: 550; }
+.topnav a:hover { color: var(--link); text-decoration: underline; }
+.topnav a[href="first-look.html"] { gap: .6rem; padding: .44rem .85rem; border-radius: .4rem; background: var(--primary); color: var(--on-primary); }
+.topnav a[href="first-look.html"]::after { content: ""; width: .4rem; height: .4rem; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.themesw { display: inline-flex; gap: .12rem; padding: .16rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--soft); }
+.themesw button { border: 0; background: transparent; color: var(--muted); font: 600 .74rem/1 var(--sans); padding: .3rem .48rem; border-radius: .3rem; }
+.themesw button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.16); }
 .cover {
   position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center;
-  grid-template-columns: minmax(0, 1fr) minmax(10rem, 26%);
-  gap: clamp(1rem, 3.7vw, 3.8rem); padding: clamp(1.6rem, 4.2vw, 3.8rem);
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 23%);
+  gap: clamp(1rem, 3.4vw, 3.2rem); padding: clamp(1.6rem, 3.8vw, 3.3rem);
   color: #fff; background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
   border-radius: .85rem;
 }
@@ -88,166 +97,111 @@ section { scroll-margin-block-start: 1rem; }
   background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
   background-size: 24px 24px; mask-image: linear-gradient(90deg, transparent, #000 52%);
 }
-.cover h1 { max-width: 19ch; font-size: clamp(2.35rem, 4.6vw, 4.35rem); line-height: 1.02; letter-spacing: -.055em; font-weight: 600; }
-.cover .lead { max-width: 65ch; color: #d5e2ef; font-size: clamp(1rem, 1.35vw, 1.18rem); line-height: 1.55; margin-top: 1.1rem; }
-.layers { position: relative; width: min(100%, 15rem); height: 9.9rem; justify-self: center; }
+.cover h1 { max-width: 18ch; font-size: clamp(2.25rem, 4.3vw, 3.9rem); line-height: 1.04; letter-spacing: -.048em; font-weight: 600; }
+.cover .lead { max-width: 62ch; color: #d9e6f3; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55; margin-top: .95rem; }
+.layers { position: relative; width: min(100%, 14rem); height: 9.2rem; justify-self: center; }
 .layers i {
   position: absolute; left: 50%; top: 50%; width: 69%; height: 69%; border-radius: 12px;
   transform: translate(-50%, -50%) rotate(-32deg) skewX(22deg) scaleY(.7);
   border: 1.5px solid #769bba; background: #26425b; box-shadow: 0 8px 12px #07132338;
 }
-.layers i:first-child { margin-top: 1.8rem; }
-.layers i:nth-child(2) { margin-top: .45rem; background: #336478; border-color: #77b3bf; }
+.layers i:first-child { margin-top: 1.7rem; }
+.layers i:nth-child(2) { margin-top: .4rem; background: #336478; border-color: #77b3bf; }
 .layers i:last-child {
-  margin-top: -.95rem; border-color: #a5f0dc;
+  margin-top: -.9rem; border-color: #a5f0dc;
   background: repeating-linear-gradient(0deg, transparent 0 17px, #b7f9de3d 17px 18px), linear-gradient(115deg, #368a89, #285a73);
 }
 .layers i:last-child::after { content: ""; position: absolute; inset: 16% 59% 16% 14%; border: 1.5px solid #c3f6e8; background: #95e8d055; border-radius: 3px; }
-.tabs { display: inline-flex; gap: .16rem; padding: .2rem; background: var(--soft); border-radius: .5rem; }
-.tabs button, .demo-tabs button { border: 0; background: transparent; color: var(--muted); font-size: .85rem; font-weight: 600; line-height: 1.25; }
-.tabs button { border-radius: .35rem; padding: .55rem .9rem; }
-.tabs button:is([aria-selected="true"], [aria-pressed="true"]) { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px #0b22352b; }
-.copy-btn { background: #253a53; color: #f1f6ff; border: 1px solid #526780; border-radius: .3rem; padding: .3rem .55rem; font: 550 .75rem/1.25 var(--sans); }
+.hero-install { margin-top: 1.15rem; max-width: 44rem; background: rgba(9, 17, 30, .58); border: 1px solid #486b82; border-radius: .6rem; padding: .75rem .9rem; }
+.hero-install-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+.hero-install-label { font-size: .74rem; font-weight: 650; letter-spacing: .055em; text-transform: uppercase; color: #93e9c9; }
+.tabs { display: inline-flex; gap: .16rem; padding: .2rem; background: rgba(255,255,255,.1); border-radius: .5rem; }
+.tabs button, .demo-tabs button { border: 0; background: transparent; font-size: .85rem; font-weight: 600; line-height: 1.25; }
+.hero-install .tabs button { color: #d5e2ef; padding: .32rem .62rem; font-size: .78rem; border-radius: .35rem; }
+.hero-install .tabs button[aria-selected="true"] { background: #fff; color: #142238; }
+.copy-btn { background: #253a53; color: #f1f6ff; border: 1px solid #526780; border-radius: .3rem; padding: .28rem .55rem; font: 550 .75rem/1.25 var(--sans); }
 .copy-btn:hover { background: #354f6d; }
 .snip { position: relative; min-width: 0; border-radius: .48rem; background: var(--terminal); color: var(--terminal-ink); }
-.snip pre, pre.term, .out { font: .84rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
-.snip pre { padding: .9rem 1rem; }
-.snip .copy-btn { position: absolute; right: .55rem; top: .55rem; }
+.snip pre, pre.term { font: .84rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.snip pre { padding: .85rem 1rem; }
+.snip .copy-btn { position: absolute; right: .5rem; top: .48rem; }
 .snip:has(.copy-btn) pre { padding-right: 4.1rem; }
-table { width: 100%; border-collapse: collapse; font-size: .94rem; }
-th, td { text-align: start; vertical-align: top; padding: .9rem 1rem; border-bottom: 1px solid var(--line); }
-th { background: var(--soft); color: var(--muted); font-size: .77rem; letter-spacing: .05em; text-transform: uppercase; }
-tr:last-child td { border-bottom: 0; }
-footer { color: var(--muted); font-size: .9rem; padding-block: 1.7rem 2.6rem; line-height: 2; }
-@media (max-width: 44rem) {
-  .cover { grid-template-columns: 1fr; }
-  .layers { display: none; }
-  .cover h1 { max-width: 19ch; }
-  th, td { padding: .65rem .55rem; }
-}
-
-.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .65rem 1.5rem; padding-block: 1.05rem; }
-.eyebrow { display: inline-flex; align-items: center; gap: .7rem; font-size: .91rem; font-weight: 600; letter-spacing: -.015em; }
-.eyebrow::before { content: ""; width: 1.65rem; height: 1.65rem; border-radius: .42rem; background: linear-gradient(150deg, transparent 32%, #99e9ca 32% 42%, transparent 42% 52%, #9ae7cf 52% 62%, transparent 62%), #18354d; }
-.topnav, .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
-.topnav a { display: inline-flex; align-items: center; text-decoration: none; color: var(--muted); font-size: .89rem; font-weight: 550; }
-.topnav a:hover { color: var(--link); text-decoration: underline; }
-.topnav a[href="first-look.html"] { gap: .75rem; padding: .48rem .9rem; border-radius: .4rem; background: var(--primary); color: var(--on-primary); }
-.topnav a[href="first-look.html"]::after { content: ""; width: .42rem; height: .42rem; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
-.wrap > section { padding-block: clamp(2.4rem, 4.2vw, 4.1rem); border-bottom: 1px solid var(--line); }
+.hero-install .snip { background: #0d1829; border: 1px solid #2b445f; }
+.hero-install .snip pre { padding: .6rem 4rem .6rem .75rem; font-size: .8rem; }
+.hero-install .snip .copy-btn { top: .4rem; right: .4rem; }
+.cover .buttons { margin-top: 1.15rem; margin-bottom: 0; gap: .6rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: .62rem .92rem; border: 1px solid var(--line); border-radius: .38rem; color: var(--ink); background: var(--surface); text-decoration: none; font-weight: 600; font-size: .92rem; }
+.btn.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.cover .btn { background: rgba(255,255,255,.1); border-color: #63808e; color: #fff; }
+.cover .btn.primary { background: #fff; border-color: #fff; color: #142238; }
+.btn:hover { box-shadow: 0 2px 6px #14223822; text-decoration: underline; }
+.wrap > section { padding-block: clamp(2rem, 3.6vw, 3.2rem); border-bottom: 1px solid var(--line); }
 .wrap > #install { padding-top: 0; }
-section > h2 + p { margin-top: .7rem; color: var(--muted); }
-.hero, .two, .grid3, .grid4 { display: grid; gap: clamp(.8rem, 1.6vw, 1.35rem); }
-.hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 1.35rem; align-items: start; }
+section > h2 + p { margin-top: .6rem; color: var(--muted); }
+.two, .grid3 { display: grid; gap: clamp(.85rem, 1.6vw, 1.35rem); }
 .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
-section > :is(.two, .grid3, .tablewrap) { margin-top: 1.4rem; }
-.hero > *, .body { min-width: 0; }
-.install-card, .demo-card, .card, .tablewrap { background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; }
-.install-card, .card { padding: clamp(1.05rem, 1.7vw, 1.5rem); }
-#first-prompt { margin-top: 1rem; }
-.install-card h3:not(:first-child) { margin-top: 1.3rem; }
-.install-card .snip { margin-block: .8rem; }
-.hero > div:first-child > .small { margin-inline: .15rem; }
-.buttons { margin-block: 1.15rem .65rem; gap: .6rem; max-width: none; }
-.btn { display: inline-flex; align-items: center; justify-content: center; padding: .65rem .92rem; border: 1px solid var(--line); border-radius: .38rem; color: var(--ink); background: var(--surface); text-decoration: none; font-weight: 600; font-size: .92rem; }
-.btn.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
-.btn:hover { box-shadow: 0 2px 6px #14223822; text-decoration: underline; }
+section > :is(.two, .grid3, .tablewrap, .demo-card) { margin-top: 1.25rem; }
+.card, .demo-card, .tablewrap, .prompt-panel { background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; }
+.card, .prompt-panel { padding: clamp(1rem, 1.6vw, 1.35rem); }
+.card { display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; min-width: 0; }
+.card > p, .card > ul { margin: 0; }
+.card p, .card ul { overflow-wrap: anywhere; }
+.grid3 .card { border-top: 3px solid color-mix(in srgb, var(--link) 45%, var(--line)); }
 .demo-card { padding: 0; overflow: hidden; }
 .demo-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); background: var(--soft); }
-.demo-tabs.two-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 44rem) { .demo-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.flow-steps { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; width: 100%; }
-.flow-steps li { position: relative; padding: .65rem .75rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--soft); min-width: 0; }
-.flow-steps strong { display: block; font-size: .92rem; color: var(--ink); }
-.flow-steps span { display: block; font-size: .8rem; color: var(--muted); line-height: 1.4; margin-top: .18rem; }
-@media (max-width: 56rem) { .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 32rem) { .flow-steps { grid-template-columns: 1fr; } }
-.demo-tabs button { padding: .87rem .4rem; min-width: 0; border-bottom: 2px solid transparent; }
+.demo-tabs button { padding: .82rem .4rem; min-width: 0; color: var(--muted); border-bottom: 2px solid transparent; }
 .demo-tabs button[aria-selected="true"] { background: var(--surface); border-color: var(--link); color: var(--link); }
 .demo-tabs button:focus-visible { outline-offset: -4px; }
-.beat { padding: 1.05rem 1.15rem 1.15rem; }
+.beat { padding: 1rem 1.15rem 1.15rem; }
 [hidden] { display: none !important; }
-.term, .preview-dl { background: var(--terminal); color: var(--terminal-ink); padding: 1rem; border-radius: .45rem; margin: .68rem 0 .85rem; }
-.term .dim, .preview-dl dt { color: var(--terminal-muted); }
-.term .ok, .preview-dl .ok { color: var(--mint); }
+.term { background: var(--terminal); color: var(--terminal-ink); padding: 1rem; border-radius: .45rem; margin: .65rem 0 .8rem; }
+.term .dim { color: var(--terminal-muted); }
+.term .ok { color: var(--mint); }
+.term .wait { color: #f8d791; }
 .term .bad { color: #ffb5ac; }
-.preview-dl { font: .84rem/1.55 var(--mono); }
-.preview-dl dt:not(:first-child) { margin-top: .65rem; }
-.preview-dl dd { margin: .15rem 0 0; overflow-wrap: anywhere; }
 .badge { display: inline-flex; width: fit-content; padding: .16rem .48rem; border-radius: .27rem; font-size: .75rem; line-height: 1.4; font-weight: 600; }
 .badge.ok { color: var(--positive); background: var(--positive-bg); }
 .badge.wait { color: var(--caution); background: var(--caution-bg); }
 .badge.soft { color: var(--ink); background: var(--soft); }
-.card { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; }
-.card > p, .card > ul { margin: 0; }
-.card > p:has(.badge) { margin-bottom: 0 !important; }
-.card p, .card ul { overflow-wrap: anywhere; }
-.grid3 .card { border-top: 3px solid color-mix(in srgb, var(--link) 45%, var(--line)); }
-.say { position: relative; width: 100%; background: var(--soft); color: var(--ink); border-radius: .36rem; padding: .8rem 3.9rem .8rem .85rem; margin-block: .35rem; font: .85rem/1.55 var(--mono); overflow-wrap: anywhere; }
-.say .copy-btn { position: absolute; right: .45rem; top: .5rem; }
-.walk { list-style: none; margin: 1.4rem 0 0; padding: 0; border-top: 1px solid var(--line); }
-.walk li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
-.walk .num { display: grid; place-items: center; height: 2rem; background: var(--soft); color: var(--link); border-radius: .35rem; font: 600 .95rem var(--mono); }
-.walk .body { max-width: 57rem; } .walk .body p { margin-block: .45rem; }
+.say { position: relative; width: 100%; background: var(--soft); color: var(--ink); border-radius: .36rem; padding: .75rem 3.9rem .75rem .85rem; margin-block: .4rem; font: .85rem/1.55 var(--mono); overflow-wrap: anywhere; }
+.say .copy-btn { position: absolute; right: .45rem; top: .45rem; }
+.prompt-panel { border-left: 3px solid var(--link); }
+.flow-steps { list-style: none; margin: .25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; width: 100%; }
+.flow-steps li { padding: .6rem .7rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--soft); min-width: 0; }
+.flow-steps strong { display: block; font-size: .9rem; color: var(--ink); }
+.flow-steps span { display: block; font-size: .8rem; color: var(--muted); line-height: 1.38; margin-top: .16rem; }
+.callout { margin-top: 1.1rem; padding: .9rem 1.1rem; border-left: 3px solid var(--link); background: var(--soft); border-radius: 0 .45rem .45rem 0; }
 .tablewrap { overflow-x: auto; }
-.callout { margin-top: 1.1rem; padding: .9rem 1.1rem; border-left: 3px solid var(--link); background: var(--soft); }
-.stack-group { margin-top: 1.55rem; }
-.stack-group > h3 { margin-bottom: .68rem; color: var(--muted); font: 600 .8rem/1.5 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
-.grid4 .card { padding: 1.05rem; gap: .5rem; }
-.grid4 h4 { font-size: 1.03rem; }
-.grid4 p { color: var(--muted); font-size: .92rem; line-height: 1.5; }
-ul.tight { padding-left: 1.2rem; } ul.tight li + li { margin-top: .45rem; }
+table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+th, td { text-align: start; vertical-align: top; padding: .8rem .95rem; border-bottom: 1px solid var(--line); }
+th { background: var(--soft); color: var(--muted); font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.walk { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.walk li { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: .9rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.walk .num { display: grid; place-items: center; height: 2rem; background: var(--soft); color: var(--link); border-radius: .35rem; font: 600 .92rem var(--mono); }
+.walk pre { max-width: 100%; padding: .9rem 1rem; border-radius: .45rem; background: var(--terminal); color: var(--terminal-ink); white-space: pre-wrap; overflow-wrap: anywhere; font: .84rem/1.6 var(--mono); margin-top: .5rem; }
+ul.tight { padding-left: 1.2rem; } ul.tight li + li { margin-top: .4rem; }
+details { margin-top: .95rem; }
+details summary { cursor: pointer; font-weight: 600; }
+footer { color: var(--muted); font-size: .9rem; padding-block: 1.6rem 2.4rem; line-height: 1.9; }
 footer p { max-width: none; }
-@media (max-width: 60rem) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 49rem) { .topbar { align-items: flex-start; } .hero, .grid3, .two { grid-template-columns: 1fr; } }
-@media (max-width: 32rem) { .topnav { gap: .45rem .7rem; } .topnav a { font-size: .81rem; } .grid4 { grid-template-columns: 1fr; } .demo-tabs button { font-size: .75rem; } }
-.problems { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: .95rem; margin-top: 1.15rem; }
-.problems .card { padding: 1.15rem 1.25rem; gap: .45rem; border-top: 3px solid color-mix(in srgb, var(--link) 45%, var(--line)); }
-.problems p { font-size: .94rem; line-height: 1.52; }
-.problems .pain { color: var(--muted); }
-.cover .buttons { margin-top: 1.15rem; margin-bottom: 0; }
-.cover .btn { background: rgba(255,255,255,.1); border-color: #63808e; color: #fff; }
-.cover .btn.primary { background: #fff; border-color: #fff; color: #142238; }
-.themesw { display: inline-flex; gap: .12rem; padding: .16rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--soft); }
-.themesw button { border: 0; background: transparent; color: var(--muted); font: 600 .74rem/1 var(--sans); padding: .3rem .48rem; border-radius: .3rem; }
-.themesw button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.16); }
-.hero-install { margin-top: 1.15rem; max-width: 44rem; background: rgba(9, 17, 30, .58); border: 1px solid #486b82; border-radius: .6rem; padding: .7rem .85rem; }
-.hero-install-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
-.hero-install-label { font-size: .74rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: #93e9c9; }
-.hero-install .tabs { background: rgba(255,255,255,.1); }
-.hero-install .tabs button { color: #d5e2ef; padding: .32rem .62rem; font-size: .78rem; }
-.hero-install .tabs button[aria-selected="true"] { background: #fff; color: #142238; }
-.hero-install .snip { background: #0d1829; border: 1px solid #2b445f; }
-.hero-install .snip pre { padding: .6rem 4rem .6rem .75rem; font-size: .8rem; }
-.hero-install .snip .copy-btn { top: .4rem; right: .4rem; }
-#start .card[id] { scroll-margin-block-start: 1rem; }
-#start .card:target { outline: 2px solid var(--link); outline-offset: 3px; }
-.first-prompt-box { margin: 0; padding: 1rem 1.15rem; border: 1px solid var(--line); border-left: 3px solid var(--link); border-radius: .55rem; background: var(--soft); }
-.first-prompt-box h3 { font-size: 1rem; margin-bottom: .35rem; }
-.first-prompt-box .snip { margin: .55rem 0; }
-.walk pre { max-width: 100%; padding: 1rem; border-radius: .45rem; background: var(--terminal); color: var(--terminal-ink); white-space: pre-wrap; overflow-wrap: anywhere; font: .84rem/1.6 var(--mono); }
-.welcome { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-.first-action { padding: 1.15rem 1.25rem; border: 1px solid #63808e; border-radius: .7rem; background: #142d42; }
-.first-action h2 { font-size: clamp(1.2rem, 2.1vw, 1.6rem); letter-spacing: -.025em; }
-.first-action p { margin: .55rem 0; color: #e3eff4; font-size: .94rem; }
-.first-action p:last-child { margin-bottom: 0; }
-.first-action p code { background: #263f55; }
-.first-action a { color: #b5eddb; }
-@media (max-width: 48rem) { .welcome { grid-template-columns: 1fr; } }
+@media (max-width: 56rem) { .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 49rem) { .topbar { align-items: flex-start; } .two, .grid3 { grid-template-columns: 1fr; } }
+@media (max-width: 44rem) { .cover { grid-template-columns: 1fr; } .layers { display: none; } .demo-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } th, td { padding: .65rem .55rem; } }
+@media (max-width: 32rem) { .flow-steps { grid-template-columns: 1fr; } .demo-tabs button { font-size: .78rem; } }
 </style>
-
+</head>
+<body>
 <div class="wrap">
 
 <header class="topbar">
-  <p class="eyebrow">ConfigHub · For Claude Code and Codex</p>
+  <p class="eyebrow">ConfigHub · Durable config for coding agents</p>
   <nav class="topnav" aria-label="Page navigation">
     <a href="first-look.html">Try first</a>
     <a href="#why-how">How it works</a>
     <a href="starters.html">Starters</a>
     <a href="guides.html">Guides</a>
-    <a href="stories.html">Stories</a>
     <a href="reference.html">Docs</a>
     <a href="../site/">K8s Workshop</a>
     <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
@@ -261,11 +215,11 @@ footer p { max-width: none; }
 <section id="install">
   <div class="cover">
     <div>
-      <h1>Safe previews, settings history, and production approvals for Claude Code &amp; Codex.</h1>
-      <p class="lead">Stay inside your coding agent: remember why every setting changed, lock keys or undo config cleanly, boot test sandboxes without exposing live production keys, and keep production behind your approval—from offline laptop hooks to a shared hub.</p>
+      <h1>Durable config for Claude Code &amp; Codex.</h1>
+      <p class="lead">Stop coding agents from silently undoing settings or touching production. ConfigHub gives your apps <strong>durable config</strong>—keeping every setting’s value, why it changed, isolated previews, and human-approved live rollouts across chats, sandboxes, and hosts.</p>
       <div class="hero-install" aria-label="Quick install">
         <div class="hero-install-top">
-          <span class="hero-install-label">Add ConfigHub to Claude Code or Codex (free, open-source, runs locally):</span>
+          <span class="hero-install-label">Install free MIT plugin (works offline, zero servers):</span>
           <div class="tabs" role="tablist" aria-label="Choose your coding agent (quick install)">
             <button type="button" role="tab" aria-selected="true" data-client-tab="claude">Claude Code</button>
             <button type="button" role="tab" aria-selected="false" data-client-tab="codex">Codex CLI</button>
@@ -286,79 +240,54 @@ footer p { max-width: none; }
         </div>
       </div>
       <p class="buttons">
-        <a class="btn primary" href="first-look.html">Try 3 guided examples →</a>
-        <a class="btn" href="#in-my-app">Start in my app</a>
-        <a class="btn" href="#build-my-first-app">Build my first app</a>
+        <a class="btn primary" href="first-look.html">Try 5-minute examples →</a>
+        <a class="btn" href="#first-prompt">Start right in your chat</a>
       </p>
-      <p class="small" style="margin-top:.85rem;color:#c7d8e8"><strong>Using Kubernetes or Argo CD?</strong> <a href="guides.html#helm-sso" style="color:#b5eddb">Platform &amp; GitOps guide</a> · <a href="../site/" style="color:#b5eddb">Kubernetes Workshop →</a> &nbsp;|&nbsp; <strong>Moving off Heroku?</strong> <a href="guides.html#heroku" style="color:#b5eddb">Compare &amp; move guide →</a></p>
+      <p class="small" style="margin-top:.85rem;color:#c7d8e8"><strong>Using Kubernetes or Argo CD?</strong> <a href="guides.html#helm-sso" style="color:#b5eddb">Platform &amp; GitOps guide</a> · <a href="../site/" style="color:#b5eddb">Kubernetes Workshop →</a> &nbsp;|&nbsp; <strong>Moving off Heroku?</strong> <a href="guides.html#heroku" style="color:#b5eddb">Compare &amp; move →</a></p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
 </section>
 
-<section id="problem">
-  <h2>How ConfigHub fits with Git, Claude, and your host</h2>
-  <p><strong>Git</strong> tracks committed code. <strong>Claude or Codex</strong> edits files and runs commands. <strong>ConfigHub</strong> remembers <em>why</em> every untracked setting changed, runs isolated previews, and enforces production approvals your agent cannot bypass. Secret values stay on your host or secret store—never printed in terminal history or sent to third-party servers.</p>
+<section id="preview">
+  <h2>Try your first prompt—and see what ConfigHub stops</h2>
+  <p>Zero background servers to start. Try one setting below in any folder, then see the cards ConfigHub prints right inside your coding agent.</p>
 
-  <pre class="term" style="margin:1rem 0 1.25rem"><span class="dim">Git (your code)          ConfigHub (your settings + reasons)</span>
-─────────────────────    ──────────────────────────────────────────────────
-server.js                <span class="ok">shared defaults</span> ─┬─▶ <strong>preview</strong>    <span class="dim">(temporary test copy)</span>
-package.json                              ├─▶ <strong>staging</strong>    <span class="ok">(Claude edits freely)</span>
-                                          └─▶ <strong>production</strong> <span class="wait">(waits for YOUR yes)</span></pre>
+  <div class="two" style="margin-top:1.2rem;align-items:start">
+    <div class="prompt-panel" id="first-prompt">
+      <span class="badge ok">5-minute test · works offline</span>
+      <h3 style="margin-top:.55rem">1. Flip a setting and ask why later</h3>
+      <p class="small" style="margin-top:.35rem">In any folder in Claude Code or Codex (uses <code>app-config.json</code> so strict <code>.env</code> rules never block you; <a href="first-look.html#remember">full exercise →</a>), paste:</p>
+      <div class="snip" style="margin:.5rem 0"><button type="button" class="copy-btn" data-copy aria-label="Copy the example edit">Copy</button><pre><code>Create app-config.json with {"cache": false}, then turn cache to true for Saturday’s sale and leave it uncommitted.</code></pre></div>
+      <p class="small">Open a fresh chat in the same folder and ask:</p>
+      <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the cache question">Copy</button><code>Why is the cache on?</code></div>
+      <p class="small" style="margin-top:.35rem">ConfigHub recovers “for Saturday’s sale” automatically before you commit—and warns the next session before it silently undoes your change.</p>
 
-  <div class="grid3" style="margin:0 0 1.25rem">
-    <div class="card">
-      <span class="badge ok">Start in 5 minutes</span>
-      <h3>Stay inside Claude or Codex</h3>
-      <p class="small">Zero servers, zero accounts, works offline. Ask <em>“Why is the cache on?”</em> in a fresh chat and get the exact diff and original request right in your chat.</p>
-      <p class="small"><a href="first-look.html#remember">5-minute exercise →</a></p>
+      <details style="margin-top:.85rem">
+        <summary>More starting prompts (your existing app, empty folder, or local preview)</summary>
+        <div style="margin-top:.7rem">
+          <p class="small" id="in-my-app"><strong>Already working on an app?</strong> Ask:</p>
+          <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the question about my app">Copy</button><code>What does ConfigHub remember about a setting we changed here, and why?</code></div>
+          <p class="small">Then type <code>/confighub:staging</code> for staging + approval-gated production (<a href="docs/journeys/existing-app.html">existing app guide</a>).</p>
+          <p class="small" id="build-my-first-app" style="margin-top:.65rem"><strong>Starting in an empty folder?</strong> Ask:</p>
+          <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the first app prompt">Copy</button><code>Build a small Node app for my neighborhood market. Give it a heading I can change in .env, run it locally and give me the link.</code></div>
+          <p class="small" id="try-a-change-in-my-app" style="margin-top:.65rem"><strong>Compare a live preview cleanly:</strong> Ask:</p>
+          <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the preview prompt">Copy</button><code>Show me my app as it is and a local preview with the heading “Evening collection.” Give me both links and keep the preview running for tomorrow.</code></div>
+        </div>
+      </details>
     </div>
-    <div class="card">
-      <span class="badge ok">Real hosts · Vercel, Fly, Heroku</span>
-      <h3>Safe staging, gated production</h3>
-      <p class="small">Your agent updates staging freely and proposes production changes; you approve before live delivery—no shared admin keys.</p>
-      <p class="small"><a href="first-look.html#hosted-tries">Jump straight to a real host →</a></p>
-    </div>
-    <div class="card">
-      <span class="badge wait">Platform &amp; GitOps teams</span>
-      <h3>Argo CD, Flux &amp; self-hosted SSO</h3>
-      <p class="small">Keep Git for code and Argo/Flux for delivery. Start read-only with <code>/confighub:inventory</code>, PR review comments, and an auditable hub.</p>
-      <p class="small"><a href="guides.html#helm-sso">Platform &amp; GitOps guide →</a></p>
-    </div>
-  </div>
 
-  <details>
-    <summary style="cursor:pointer;font-weight:600;margin:.4rem 0">See all 6 everyday problems ConfigHub solves (with copyable prompts)</summary>
-    <div class="tablewrap" style="margin:.8rem 0 0">
-      <table>
-        <thead><tr><th>Problem</th><th>What you ask your agent</th><th>What ConfigHub does</th><th>Try it</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Settings scattered across <code>.env</code> &amp; host UIs</strong></td><td>“Set up staging and production for my app with Vercel and Stripe.”</td><td>Saves linked <code>shared defaults</code>, <code>staging</code>, and <code>production</code> copies with pre-deploy checks; staging uses test keys, production waits for your approval.</td><td><a href="starters.html#starter-stripe">Vercel &amp; Stripe →</a></td></tr>
-          <tr><td><strong>Untracked <code>.env</code> &amp; config edits lose their reason</strong></td><td>“Why is the cache on?”</td><td>Because <code>.env</code> is gitignored, Git never records why a flag flipped. The plugin saves the edit and prompt in <code>~/.confighub</code> so a fresh chat answers immediately.</td><td><a href="first-look.html#remember">5-min example →</a></td></tr>
-          <tr><td><strong>Reproducing a production bug overwrites local settings</strong></td><td>“Open Friday’s production settings as a new preview.”</td><td>Runs Friday’s saved production settings on an isolated local port (app settings &amp; env—external databases stay as you configure them) while live stays untouched.</td><td><a href="first-look.html#friday-preview">Friday’s settings →</a></td></tr>
-          <tr><td><strong>A shared host login lets an agent edit production</strong></td><td>“Try a 30-second cache in staging and propose it for production on Vercel.”</td><td>Your agent’s scoped key updates staging immediately, while production blocks self-approval until you confirm in your own terminal.</td><td><a href="starters.html#starter-vercel">On Vercel →</a></td></tr>
-          <tr><td><strong>Deleting a sandbox loses what you tuned</strong></td><td>“Try 240 items per batch in Daytona. Keep the proposal when I delete the sandbox.”</td><td>Brings back the proposed setting and its reason from Daytona while production stays at 120.</td><td><a href="starters.html#starter-daytona">On Daytona →</a></td></tr>
-          <tr><td><strong>Copied templates drift across apps</strong></td><td>“Use this setup for my next app.”</td><td>Links your second app to the same versioned starter so shared fixes roll out while per-app overrides stay intact.</td><td><a href="first-look.html#starter">Second app →</a></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </details>
-</section>
-
-<section>
-  <h2>What you’ll see right inside your coding agent</h2>
-  <p>No dashboard to learn—ConfigHub prints clear status cards right inside your chat so you can always see what it remembered, isolated, or held for your approval.</p>
-  <div class="demo-card" id="preview">
+    <div class="demo-card">
       <div class="demo-tabs" role="tablist" aria-label="Real outputs at each stage">
-        <button type="button" role="tab" aria-selected="true" data-beat-tab="1">1. Why did this change?</button>
-        <button type="button" role="tab" aria-selected="false" data-beat-tab="2">2. Preview vs. staging vs. prod</button>
-        <button type="button" role="tab" aria-selected="false" data-beat-tab="3">3. Gate production</button>
-        <button type="button" role="tab" aria-selected="false" data-beat-tab="4">4. Safe sandboxes &amp; locks</button>
+        <button type="button" role="tab" aria-selected="true" data-beat-tab="1">1. Why it changed</button>
+        <button type="button" role="tab" aria-selected="false" data-beat-tab="2">2. Preview vs. prod</button>
+        <button type="button" role="tab" aria-selected="false" data-beat-tab="3">3. Gate live changes</button>
+        <button type="button" role="tab" aria-selected="false" data-beat-tab="4">4. Sandbox &amp; locks</button>
       </div>
 
       <div class="beat" data-beat-pane="1">
         <span class="badge ok">Plugin alone · zero background processes</span>
-        <p class="small" style="margin:.6rem 0 .25rem"><strong>You ask in a fresh chat:</strong> <code>“Why is the cache on?”</code> (or run <code>/confighub:why cache</code>)</p>
+        <p class="small" style="margin:.6rem 0 .25rem"><strong>You ask in a fresh chat:</strong> <code>“Why is the cache on?”</code> (or <code>/confighub:why cache</code>)</p>
         <pre class="term"><span class="ok">╭─ ConfigHub · Why cache changed ───────────────────────────────────────╮</span>
 │ <span class="ok">└──</span> <strong>app-config.json</strong>                                                   │
 │     ├── <strong>cache</strong>: false <span class="ok">→ true</span>                                           │
@@ -366,12 +295,11 @@ package.json                              ├─▶ <strong>staging</strong>    
 <span class="ok">├───────────────────────────────────────────────────────────────────────┤</span>
 │ <span class="dim">recorded locally in ~/.confighub (offline, no hub needed)</span>             │
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
-        <p class="small" style="margin:0"><strong>What this gives you:</strong> A fresh session recovers the exact edit and original request automatically—even before you commit or if <code>.env</code> is blocked by permissions. <a href="plugin.html">How the plugin works →</a></p>
-        <p class="small" style="margin:.4rem 0 0"><a href="first-look.html#remember">Try it yourself in five minutes →</a></p>
+        <p class="small" style="margin:0">Every edit keeps its reason locally before you commit, so fresh chats don’t overwrite earlier decisions. <a href="plugin.html">How the plugin works →</a></p>
       </div>
 
       <div class="beat" data-beat-pane="2" hidden>
-        <span class="badge ok">Local hub · isolated copy on 127.0.0.1</span>
+        <span class="badge ok">Local hub · isolated preview on 127.0.0.1</span>
         <p class="small" style="margin:.6rem 0 .25rem"><strong>You ask your agent:</strong> <code>“Try a warmer greeting in preview.”</code></p>
         <pre class="term"><span class="ok">╭─ ConfigHub · greeter ─────────────────────────────────────────────────╮</span>
 │ ├── preview     <span class="ok">● http://127.0.0.1:49210</span>  GREETING="Welcome!"         │
@@ -380,7 +308,7 @@ package.json                              ├─▶ <strong>staging</strong>    
 <span class="ok">├───────────────────────────────────────────────────────────────────────┤</span>
 │ <span class="dim">repo files untouched · tomorrow’s chat still finds the preview URL</span>    │
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
-        <p class="small" style="margin:0"><strong>What this gives you:</strong> One clear tree showing what each copy serves. The preview runs on its own local port reading from the local hub while your repo files, staging, and production stay untouched. <a href="first-look.html#preview">Try previewing an app →</a> · <a href="docs/codex.html#try-a-change-and-start-a-second-app">Try in Codex</a>.</p>
+        <p class="small" style="margin:0">Runs the preview on its own port from durable config while staging, production, and files on disk stay untouched. <a href="first-look.html#preview">Try previewing an app →</a></p>
       </div>
 
       <div class="beat" data-beat-pane="3" hidden>
@@ -390,17 +318,16 @@ package.json                              ├─▶ <strong>staging</strong>    
 │ ├── staging     <span class="ok">✓ updated by agent</span>        replicas: 2 → 4             │
 │ ├── agent key   <span class="bad">✗ self-approval blocked</span>   only a named approver signs │
 │ └── production  <span class="wait">⏳ waiting for your yes</span>   replicas: 2 → 4             │
-│                 └── <span class="dim">in your terminal: cub mini approve api-live</span>       │
+│                 └── <span class="dim">in your terminal: cub mini approve api</span>            │
 <span class="ok">├───────────────────────────────────────────────────────────────────────┤</span>
 │ <span class="dim">reason: "Four for the sale" · live traffic unchanged until approved</span>   │
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
-        <p class="small" style="margin:0"><strong>What this gives you:</strong> Your agent’s scoped key updates staging and proposes to production, while the hub refuses self-approval until you confirm in your own terminal. The plugin runs <code>cub mini</code> behind the scenes; the same <code>cub</code> CLI works with a hosted hub later. <a href="docs/approvals.html#on-confighub-mini-by-hand">Approvals</a>.</p>
-        <p class="small" style="margin:.4rem 0 0"><a href="docs/examples/walkthroughs/story-11-propose-not-approve.html">Try it: an agent that can propose and cannot approve →</a></p>
+        <p class="small" style="margin:0">Your agent updates staging freely, while the hub refuses agent self-approval until you confirm in your own terminal. <a href="docs/approvals.html#on-confighub-mini-by-hand">Approvals →</a></p>
       </div>
 
       <div class="beat" data-beat-pane="4" hidden>
         <span class="badge ok">Pre-edit locks + test-mode boot guardrail</span>
-        <p class="small" style="margin:.6rem 0 .25rem"><strong>You run:</strong> <code>nono run -- confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm test</code></p>
+        <p class="small" style="margin:.6rem 0 .25rem"><strong>You run:</strong> <code>confighub mini exec --app shop --mode test --capture -- daytona exec -- npm test</code></p>
         <pre class="term"><span class="ok">╭─ ConfigHub · Safe sandbox mode · shop ────────────────────────────────╮</span>
 │ ├── locks       <span class="ok">✓ mini lock STRIPE_MODE</span>   pre-edit check blocks changes │
 │ ├── boot check  <span class="ok">✓ --mode test</span>             sk_live_* &amp; prod blocked     │
@@ -408,239 +335,162 @@ package.json                              ├─▶ <strong>staging</strong>    
 │ └── captured    <span class="wait">⏳ waiting (BATCH_SIZE: 120 → 240)</span>                     │
 │                 └── <span class="dim">review: cub mini waiting --card · or: mini undo</span>    │
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
-        <p class="small" style="margin:0"><strong>What this gives you:</strong> Live production credentials fail before any sandbox boots, <code>mini lock</code> blocks unwanted overwrites before an agent edits, <code>mini undo</code> reverts only config edits cleanly, and tuned sandbox settings land in <code>cub mini waiting --card</code>. <a href="guides.html#daytona">On-site sandbox steps →</a></p>
+        <p class="small" style="margin:0">Test mode blocks live credentials before boot, locks protect key edits, and sandbox changes land cleanly in your inbox. <a href="guides.html#daytona">Sandbox guide →</a></p>
       </div>
     </div>
-
-    <div class="demo-card" id="proof-strip" style="margin-top:1.25rem">
-      <div class="demo-tabs two-tabs" role="tablist" aria-label="Measured proof and blast radius comparison">
-        <button type="button" role="tab" aria-selected="true" data-proof-tab="1">1. Why not Git + CLAUDE.md?</button>
-        <button type="button" role="tab" aria-selected="false" data-proof-tab="2">2. Blast Radius vs. 1-line PR diff</button>
-      </div>
-      <div class="beat" data-proof-pane="1">
-        <span class="badge ok">440 agent sessions · 10+ hostile inputs each</span>
-        <p class="small" style="margin:.6rem 0 .45rem">When teams keep strict handwritten <code>CLAUDE.md</code> rules and tool allowlists, plain tools tie on 12 items—but Git + prompts alone cannot enforce structural boundaries or cover missing/unread rules:</p>
-        <div class="two" style="margin-top:.5rem">
-          <div class="card" style="padding:.85rem 1rem">
-            <h3>Structural boundaries</h3>
-            <ul class="tight small">
-              <li><strong>13/13 vs 0/13:</strong> spoofed multi-agent delegations refused</li>
-              <li><strong>11/11 vs 1/11:</strong> unforgeable per-agent attribution</li>
-              <li><strong>10/10 vs 0/10:</strong> tampered turn traces detected</li>
-              <li><strong>9/10 vs 1/10:</strong> staging keys blocked from production</li>
-            </ul>
-          </div>
-          <div class="card" style="padding:.85rem 1rem">
-            <h3>When rules are missing or unread</h3>
-            <ul class="tight small">
-              <li><strong>20/20 vs 0/20:</strong> production held without repo rules</li>
-              <li><strong>20/20 vs 0/20:</strong> change reasons kept automatically</li>
-              <li><strong>20/20 vs 0/20:</strong> risky MCP calls gated even on wide allowlists</li>
-              <li><strong>20/20 vs 1/20:</strong> duplicate actions avoided when APIs hide history</li>
-            </ul>
-          </div>
-        </div>
-        <p class="small" style="margin:.75rem 0 0"><a href="trust.html#measured">See all 440-session measured numbers &amp; security boundaries →</a></p>
-      </div>
-      <div class="beat" data-proof-pane="2" hidden>
-        <span class="badge wait">Rendered impact per copy before approval</span>
-        <p class="small" style="margin:.6rem 0 .25rem">A 1-line <code>.env</code> or Helm values diff shows what changed in one file—not which copies inherit it, which protected overrides stay intact, or what waits for approval.</p>
-        <pre class="term"><span class="dim">1-line PR diff (unscoped)</span>                   <span class="ok">ConfigHub rendered view (per copy)</span>
-─────────────────────────                   ──────────────────────────────────────────
-- replicas: 2                               ├── <span class="ok">staging</span>     replicas: 2 → 4 (live now)
-+ replicas: 4                               ├── <span class="wait">production</span>  replicas: 2 → 4 (⏳ gated)
-<span class="dim">? which envs inherit?</span>                       │               LOG_LEVEL=warn <span class="ok">(protected)</span>
-<span class="dim">? are prod overrides kept?</span>                  └── <span class="dim">review shows exact target diff + reason</span></pre>
-        <p class="small" style="margin:0"><a href="trust.html#measured">Read the full evidence &amp; parity breakdown →</a></p>
-      </div>
-    </div>
+  </div>
 </section>
 
-<section id="works-with">
-  <h2>Deploy and Manage your app with Config Starters</h2>
-  <p>A <strong>starter</strong> is a pre-wired config template for your stack: it detects your tools, creates staging and production copies in ConfigHub, and wires live delivery when you approve. <a href="starters.html#shipped">Browse copyable prompts on this site →</a> · <a href="docs/write-a-starter.html">Write a 1-file YAML starter</a> · <a href="plugins.html">All integrations</a></p>
+<section id="problem">
+  <h2>Why durable config matters once agents edit your apps</h2>
+  <p><strong>Git</strong> tracks committed code. <strong>Claude or Codex</strong> edits files and runs CLIs across chats and sandboxes. <strong>ConfigHub</strong> keeps durable config above them—holding every setting’s value, why it was chosen, and which environment owns it (secrets stay on your host or secret store).</p>
+
+  <pre class="term" style="margin:1rem 0 1.2rem"><span class="dim">Git (your code)          ConfigHub (durable config: values + reasons)</span>
+─────────────────────    ──────────────────────────────────────────────────
+server.js                <span class="ok">shared defaults</span> ─┬─▶ <strong>preview</strong>    <span class="dim">(temporary test copy)</span>
+package.json                              ├─▶ <strong>staging</strong>    <span class="ok">(agent updates freely)</span>
+                                          └─▶ <strong>production</strong> <span class="wait">(waits for YOUR yes)</span></pre>
+
+  <div class="grid3">
+    <div class="card">
+      <span class="badge ok">1. Never lose context</span>
+      <h3>Keep the reason beside the setting</h3>
+      <p class="small">Stop silent overwrites across sessions (<code>0</code> of <code>190</code> silent undos with the plugin vs. <code>144</code> of <code>190</code> without it), even before you commit or on gitignored <code>.env</code> files.</p>
+      <p class="small"><a href="first-look.html#remember">Try it in 5 minutes →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">2. Protect live production</span>
+      <h3>Staging stays fast; live waits for you</h3>
+      <p class="small">Paused direct writes to Fly, Vercel, Heroku, and Unikraft—or type <code>/confighub:staging</code> so agents update staging while live waits on <code>cub mini approve</code>.</p>
+      <p class="small"><a href="first-look.html#hosted-tries">See live host guides →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge wait">3. GitOps &amp; team audit</span>
+      <h3>Keep Git, Argo CD, and Flux</h3>
+      <p class="small">Start read-only with <code>/confighub:inventory</code>, get per-value PR review comments, and step up to a shared hub or self-hosted Helm + OIDC/SSO anytime.</p>
+      <p class="small"><a href="guides.html#helm-sso">Platform &amp; GitOps guide →</a></p>
+    </div>
+  </div>
 
   <details>
-    <summary style="cursor:pointer;font-weight:600;margin:.6rem 0">Browse all supported stacks, add-ons &amp; 16 starter templates (Web, Vercel, Fly, Heroku, K8s, Sandboxes)</summary>
-    <div class="tablewrap" style="margin:.6rem 0 0">
+    <summary>All 6 everyday failures this solves (with copyable prompts)</summary>
+    <div class="tablewrap" style="margin:.75rem 0 0">
       <table>
-        <thead><tr><th>Stack</th><th>Delivery</th><th>What it does</th></tr></thead>
+        <thead><tr><th>Problem</th><th>Prompt to try</th><th>What durable config does</th><th>Guide</th></tr></thead>
         <tbody>
-          <tr><td><a href="starters.html#starter-web">Web (<code>.env</code> / JSON)</a></td><td>Local &amp; VM</td><td>Any web service reading config files, with staging and production copies (<a href="docs/examples/walkthroughs/starter-web.html">Walkthrough →</a>).</td></tr>
-          <tr><td><a href="starters.html#starter-vercel">Next.js on Vercel</a></td><td>Live delivery</td><td>Approving pushes production settings to Vercel; includes a local test mode (<a href="guides.html#vercel">Quick guide</a>).</td></tr>
-          <tr><td><a href="guides.html#heroku">Heroku</a></td><td>Live delivery</td><td>Compare Heroku config vars against Fly or Vercel before moving anything (<a href="guides.html#heroku">Quick guide</a>).</td></tr>
-          <tr><td><a href="guides.html#fly">Rails on Fly</a></td><td>Live delivery</td><td>Share one setup across Fly apps and roll approved settings across Machines (<a href="guides.html#fly">Quick guide</a>).</td></tr>
-          <tr><td><a href="docs/examples/walkthroughs/tool-inventory.html">GitOps inventory</a></td><td>Read-only</td><td>Maps every chart, overlay, and Argo CD Application/ApplicationSet with no cluster or account.</td></tr>
-          <tr><td><a href="starters.html#starter-argocd">Argo CD</a> / <a href="starters.html#starter-flux">Flux</a></td><td>Kustomize GitOps</td><td>Kustomize overlays reconciled by Argo CD or Flux from approved revisions (<a href="docs/examples/walkthroughs/starter-kustomize-argocd.html">Argo CD</a> · <a href="docs/examples/walkthroughs/starter-kustomize-flux.html">Flux</a>).</td></tr>
-          <tr><td><a href="starters.html#starter-ssm">AWS Parameter Store</a></td><td>AWS SSM</td><td>Deliver approved settings to SSM Parameter Store with no-account stand-in (<a href="docs/examples/walkthroughs/starter-parameter-store.html">Walkthrough →</a>).</td></tr>
-          <tr><td><a href="starters.html#starter-temporal">Temporal worker</a></td><td>Worker rollout</td><td>Gate worker limits and timeouts before rolling out to production (<a href="docs/examples/walkthroughs/starter-temporal-worker.html">Walkthrough →</a>).</td></tr>
-          <tr><td><a href="guides.html#daytona">Daytona</a></td><td>Cloud sandbox</td><td>Run your app in a disposable Daytona sandbox with staging settings; deleting the sandbox loses nothing (<a href="guides.html#daytona">Quick guide</a>).</td></tr>
-          <tr><td><a href="guides.html#unikraft">Unikraft</a></td><td>Live delivery</td><td>Rolls your Unikraft Cloud service over to new instances of the same image with approved settings (<a href="guides.html#unikraft">Quick guide</a>).</td></tr>
-          <tr><td><a href="starters.html#starter-openai">OpenAI</a>, <a href="starters.html#starter-nono"><code>nono</code></a> &amp; <a href="starters.html#starter-google-ax">Google AX</a></td><td>Add-ons &amp; guardrails</td><td>Keep model/budget/step defaults explicit in staging, pull staging config at boot, and capture diffs on exit or <code>SIGTERM</code> (<a href="docs/examples/walkthroughs/tool-nono-daytona.html">Safe sandbox guide</a>).</td></tr>
-          <tr><td><a href="starters.html#starter-stripe">Stripe</a>, <a href="starters.html#starter-supabase">Supabase</a> &amp; <a href="starters.html#starter-resend">Resend</a></td><td>Service add-ons</td><td>Keep test payment keys, Postgres pool/TLS limits, and sandbox email safe before production approval.</td></tr>
+          <tr><td><strong>Settings scattered across <code>.env</code> &amp; host UIs</strong></td><td>“Set up staging and production for my app with Vercel and Stripe.”</td><td>Saves linked shared defaults, staging, and production copies; staging uses test keys, production waits for your approval.</td><td><a href="starters.html#starter-stripe">Vercel &amp; Stripe →</a></td></tr>
+          <tr><td><strong>Untracked config edits lose their reason</strong></td><td>“Why is the cache on?”</td><td>Records edits and requests locally in <code>~/.confighub</code> so fresh chats always know why a flag changed.</td><td><a href="first-look.html#remember">5-min example →</a></td></tr>
+          <tr><td><strong>Reproducing prod bugs overwrites local dev</strong></td><td>“Open Friday’s production settings as a new preview.”</td><td>Runs Friday’s saved live settings on an isolated local port while keeping live untouched.</td><td><a href="first-look.html#friday-preview">Friday’s settings →</a></td></tr>
+          <tr><td><strong>Shared host logins let agents touch prod</strong></td><td>“Try a 30s cache in staging and propose it for prod on Vercel.”</td><td>Scoped agent key updates staging immediately; production blocks self-approval until you confirm.</td><td><a href="starters.html#starter-vercel">On Vercel →</a></td></tr>
+          <tr><td><strong>Deleting a cloud sandbox loses tuned values</strong></td><td>“Try 240 items/batch in Daytona. Keep the proposal when deleted.”</td><td>Captures tuned config and reasons back to your approval inbox before teardown.</td><td><a href="starters.html#starter-daytona">On Daytona →</a></td></tr>
+          <tr><td><strong>Copied setups drift across apps</strong></td><td>“Use this setup for my next app.”</td><td>Links new apps to versioned defaults so shared fixes roll out while app overrides win.</td><td><a href="first-look.html#starter">Second app →</a></td></tr>
         </tbody>
       </table>
     </div>
   </details>
-</section>
 
-<section id="start">
-  <h2>Prompts to copy</h2>
   <details>
-    <summary style="cursor:pointer;font-weight:600;margin:.4rem 0">Existing app preview, Friday’s live settings, and shipping a change</summary>
-    <div class="grid3" style="margin-top:.8rem">
-      <div class="card" id="try-a-change-in-my-app">
-        <span class="badge ok">Existing app</span>
-        <h3>Try a change in a preview</h3>
-        <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the preview prompt">Copy</button><code>Show me my app as it is and a local preview with the heading “Evening collection.” Give me both links and keep the preview running for tomorrow.</code></div>
-        <p class="small">Say yes to local setup and compare both links. <a href="docs/journeys/existing-app.html#run-a-preview-of-my-app">Existing app guide</a></p>
-      </div>
-      <div class="card" id="reopen-friday-env">
-        <span class="badge ok">Saved settings</span>
-        <h3>Reopen Friday’s live settings</h3>
-        <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the Friday preview prompt">Copy</button><code>Open Friday’s production settings as a new preview.</code></div>
-        <p class="small">Tests Friday’s saved production settings with today’s code. <a href="mini.html#see-both">More preview examples</a></p>
-      </div>
-      <div class="card">
-        <span class="badge ok">Connected production app</span>
-        <h3>Ship a change you tried</h3>
-        <p class="small">Ask your agent to show the setting and current production value, approve in your terminal, then verify live. <a href="guides.html#vercel">Vercel</a> · <a href="first-look.html#starter">Second app</a></p>
-      </div>
+    <summary>Why not just Git + <code>CLAUDE.md</code>? (440-session measured proof)</summary>
+    <div class="callout" style="margin-top:.75rem">
+      <p class="small">Across 440 real agent sessions (10+ hostile inputs each): plain Git + handwritten rules tied on 12 items when strict per-tool allowlists were present and read—but dropped to <strong>0/20 vs 20/20</strong> on holding prod and recording reasons when rules were missing or broad, and <strong>0/13 vs 13/13</strong> on spoofed multi-agent delegation, <strong>0/10 vs 10/10</strong> on tampered traces, and <strong>1/10 vs 9/10</strong> on scope isolation. <a href="trust.html#measured">See full benchmark tables &amp; limits →</a></p>
     </div>
   </details>
 </section>
 
 <section id="why-how">
-  <h2>How it works</h2>
-  <p>Install the plugin once. It records setting changes and reasons offline right away. When you ask for previews, staging, or production gates, it auto-starts a lightweight local hub on your laptop (no Docker, no account). When a team joins—or from day 1 for teams—connect a shared hub on <code>confighub.com</code> or self-hosted via Helm + SSO. <em>(<code>cub mini</code> is simply the local-hub helper subcommand of ConfigHub’s <code>cub</code> CLI.)</em></p>
+  <h2>How it works: grow only when you need the next layer</h2>
+  <p>ConfigHub implements <strong>durable config</strong> by keeping a setting’s value and the reason it changed together. Start offline with the plugin; add a local hub (<code>cub mini</code>) or shared hub only when you need staging/live separation or team audit.</p>
+
   <div class="grid3">
     <div class="card">
       <span class="badge ok">Step 1 · Zero servers</span>
-      <h3>Plugin in your app folder</h3>
-      <p class="small">Open-source hooks for Claude Code and Codex. Keeps requests for supported setting changes locally in <code>~/.confighub</code> with no account and no background server.</p>
+      <h3>Plugin in your folder</h3>
+      <p class="small">Open-source hooks for Claude Code and Codex. Stores change reasons locally in <code>~/.confighub</code>, warns before silent overwrites, and pauses direct prod writes.</p>
       <p class="small"><a href="plugin.html">How the Plugin works →</a></p>
     </div>
     <div class="card">
-      <span class="badge ok">Step 2 · Auto-managed local store</span>
-      <h3>Local hub on your laptop</h3>
-      <p class="small">Starts on demand when you want separate <code>shared defaults</code>, <code>staging</code>, and <code>production</code> copies, isolated previews, linked starters, scoped agent keys, and approved delivery. Free, no Docker.</p>
+      <span class="badge ok">Step 2 · Local hub on demand</span>
+      <h3>Staging &amp; live approval (<code>cub mini</code>)</h3>
+      <p class="small">Run <code>/confighub:staging</code> when you want isolated previews, staging vs. live copies, 1:1 delivery, and one-command rollback. No Docker, no account.</p>
       <p class="small"><a href="mini.html">How the local hub works →</a></p>
     </div>
     <div class="card">
-      <span class="badge soft">Step 3 · Team, CI &amp; SSO</span>
-      <h3>Shared Hub &amp; Self-Hosted</h3>
-      <p class="small">Already a team? Start directly on a shared hub (<code>confighub.com</code> or self-hosted Helm + OIDC/SSO) for full audit history from day 1, or copy current laptop settings when teammates join.</p>
+      <span class="badge soft">Step 3 · Teams, CI &amp; SSO</span>
+      <h3>Shared hub &amp; self-hosted Helm</h3>
+      <p class="small">Move seamlessly to <code>confighub.com</code> or self-hosted Helm + OIDC/SSO when teammates join, or attach directly on day 1 for org-wide fleet governance.</p>
       <p class="small"><a href="hub.html">How Shared Hub &amp; SSO work →</a></p>
     </div>
   </div>
 
-  <div class="card" style="margin-top:1.25rem">
-    <span class="badge soft">ConfigHub Data &amp; Delivery Flow</span>
-    <h3>From shared defaults to approved delivery</h3>
+  <div class="card" style="margin-top:1.2rem">
+    <span class="badge soft">ConfigHub Flow · Shared defaults to approved release</span>
     <ol class="flow-steps" aria-label="ConfigHub Data and Delivery Flow">
       <li><strong>1. Component →</strong><span>Shared base defaults &amp; starter rules</span></li>
-      <li><strong>2. Space →</strong><span>Staging / live environment variants</span></li>
-      <li><strong>3. Unit →</strong><span>App config values + protected overrides</span></li>
-      <li><strong>4. Revision →</strong><span>Pinned approved snapshot + reason</span></li>
-      <li><strong>5. Release</strong><span>Delivered to Vercel, Fly, or K8s</span></li>
+      <li><strong>2. Space →</strong><span>Staging &amp; live environment variants</span></li>
+      <li><strong>3. Unit →</strong><span>App settings + protected overrides</span></li>
+      <li><strong>4. Revision →</strong><span>Pinned snapshot + who &amp; why</span></li>
+      <li><strong>5. Release</strong><span>Delivered to Fly, Vercel, or K8s</span></li>
     </ol>
-    <p class="small">In plain English: <strong>shared base → staging / live variants → pinned approved revision → delivered release</strong>—so staging edits flow immediately while production waits on an exact reviewed revision.</p>
+  </div>
+
+  <div class="callout">
+    <strong>ConfigHub never replaces Git, your host, or Argo CD / Flux.</strong> Your host (Vercel, Fly, Unikraft, Daytona) or Kubernetes controller still runs your app—ConfigHub keeps the durable settings, reasons, and approval gates above them.
   </div>
 </section>
 
-<section id="how-it-runs">
-  <div class="callout" style="margin-top:0">
-    <strong>ConfigHub doesn’t replace your runtime or GitOps controller.</strong> Your hosting service (Vercel, Fly, Unikraft, Daytona), VM, or Kubernetes cluster still runs your app, and Argo CD or Flux still reconciles your clusters. ConfigHub keeps the settings, reasons, previews, and approval gates above them.
-  </div>
-</section>
+<section id="works-with">
+  <h2>Supported hosts, sandboxes &amp; GitOps stacks</h2>
+  <p>Works across plain <code>.env</code>/JSON/YAML files, managed PaaS hosts, cloud sandboxes, and Kubernetes GitOps. <a href="starters.html">Browse all 16 starters →</a> · <a href="guides.html">Walkthrough guides →</a> · <a href="docs/cub-mini-and-cub.html">Command reference →</a></p>
 
-<section id="example">
-  <h2>Reuse one app’s setup across your next app</h2>
   <details>
-    <summary style="cursor:pointer;font-weight:600;margin:.4rem 0">Walkthrough: <code>shop</code> → starter v2 → <code>cart</code> (keeps per-app overrides)</summary>
-    <ol class="walk" style="margin-top:.8rem">
-      <li><span class="num">1</span><div class="body">
+    <summary>Browse supported stacks &amp; starter integrations (Web, Vercel, Fly, Heroku, K8s, Daytona, Unikraft)</summary>
+    <div class="tablewrap" style="margin:.75rem 0 0">
+      <table>
+        <thead><tr><th>Stack</th><th>Mode</th><th>What it gives you</th></tr></thead>
+        <tbody>
+          <tr><td><a href="starters.html#starter-web">Web (<code>.env</code> / JSON)</a></td><td>Local &amp; VM</td><td>Staging + gated production copies for any app (<a href="docs/examples/walkthroughs/starter-web.html">Walkthrough →</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-vercel">Next.js on Vercel</a> · <a href="guides.html#fly">Rails on Fly</a></td><td>1:1 live delivery</td><td>Agents edit staging; approved revisions push &amp; roll back cleanly (<a href="guides.html#vercel">Vercel</a> · <a href="guides.html#fly">Fly</a>).</td></tr>
+          <tr><td><a href="guides.html#heroku">Heroku → Fly / Vercel</a></td><td>Compare &amp; move</td><td><code>cub mini deliver --compare</code> checks drift and migrates live env vars safely (<a href="guides.html#heroku">Guide →</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-argocd">Argo CD</a> · <a href="starters.html#starter-flux">Flux</a></td><td>Kustomize GitOps</td><td><code>/confighub:inventory</code> + PR review comments + OCI delivery when ready (<a href="guides.html#helm-sso">Guide →</a>).</td></tr>
+          <tr><td><a href="guides.html#daytona">Daytona</a> · <a href="guides.html#unikraft">Unikraft</a> · <a href="starters.html#starter-nono"><code>nono</code></a></td><td>Sandboxes &amp; microVMs</td><td><code>--mode test</code> key blocking, <code>SIGTERM</code> diff capture, immutable rollovers (<a href="docs/examples/walkthroughs/tool-nono-daytona.html">Guide →</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-ssm">AWS SSM</a> · <a href="starters.html#starter-temporal">Temporal</a> · <a href="starters.html#starter-stripe">Stripe / Supabase / Resend</a></td><td>Cloud &amp; service add-ons</td><td>Keep test keys, worker timeouts, and pool limits separated before production approval.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details>
+    <summary>See how one app’s setup carries cleanly to your second app (<code>shop</code> → <code>cart</code>)</summary>
+    <ol class="walk">
+      <li><span class="num">1</span><div>
         <h3>Connect your first app (<code>shop</code>)</h3>
-        <p><code>cub mini adopt shop</code> creates <code>shop-staging</code> and <code>shop-live</code>, filling unset defaults from the <code>web</code> starter while keeping every value in <code>.env.production</code>:</p>
-        <pre><code>starter: web
-version: 1
-defaults:
-  - key: REPLICAS
-    value: "2"
-    reason: Two instances, so that one can restart without the service going down.</code></pre>
+        <p class="small"><code>cub mini adopt . --name shop</code> sets up staging and production while preserving app-specific production overrides.</p>
       </div></li>
-      <li><span class="num">2</span><div class="body">
-        <h3>Turn a hardening fix into starter version 2</h3>
-        <p>A teammate proposes warning-level logs and three instances with explicit reasons. The owner approves starter version 2 in the hub.</p>
+      <li><span class="num">2</span><div>
+        <h3>Promote a hardened version 2 of your defaults</h3>
+        <p class="small">Update shared defaults (for example <code>REPLICAS=3</code> or warning logs) with a recorded reason and approve starter v2.</p>
       </div></li>
-      <li><span class="num">3</span><div class="body">
-        <h3><code>cart</code> inherits the fix—and <code>shop</code> keeps its overrides</h3>
-        <p><code>cart</code> starts with version 2 automatically; upgrading <code>shop</code> applies the shared replica fix without overwriting <code>shop</code>’s custom production log level.</p>
+      <li><span class="num">3</span><div>
+        <h3><code>cart</code> starts from v2; <code>shop</code> upgrades keeping its overrides</h3>
+        <p class="small">Every app shares tested fixes while keeping its own production values protected. <a href="docs/examples/walkthroughs/story-25-alice-bob-hardened.html">Read full walkthrough →</a></p>
       </div></li>
     </ol>
-    <p class="small" style="margin-top:.8rem"><a href="docs/examples/walkthroughs/story-25-alice-bob-hardened.html">Full walkthrough →</a> · <a href="starters.html#vs-platform-engineering">Starters vs. platform engineering</a></p>
   </details>
-</section>
-
-<section id="install-box">
-  <h2>First prompts after install</h2>
-  <div class="two">
-    <div class="install-card">
-      <h3 id="in-my-app">Already working on an app?</h3>
-      <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the question about my app">Copy</button><code>What does ConfigHub remember about a setting we changed here, and why?</code></div>
-      <p class="small">Then type <code>/confighub:staging</code> in Claude Code for staging + gated production. <a href="docs/journeys/existing-app.html">Existing app guide</a></p>
-      <h3 id="build-my-first-app">Starting in an empty folder?</h3>
-      <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the first app prompt">Copy</button><code>Build a small Node app for my neighborhood market. Give it a heading I can change in .env, run it locally and give me the link.</code></div>
-      <p class="small"><a href="docs/journeys/new-app.html">New app guide</a></p>
-    </div>
-    <div class="first-prompt-box" id="first-prompt" style="margin-top:0">
-      <h3 id="why-is-the-cache-on">Five-minute example: why is the cache on?</h3>
-      <p class="small">In any folder in Claude Code (uses <code>app-config.json</code> so strict <code>.env</code> rules never block you; <a href="first-look.html#remember">full exercise</a>), paste:</p>
-      <div class="snip"><button type="button" class="copy-btn" data-copy aria-label="Copy the example edit">Copy</button><pre><code>Create app-config.json with {"cache": false}, then turn cache to true for Saturday’s sale and leave it uncommitted.</code></pre></div>
-      <p class="small">Open a fresh chat in the same folder and ask:</p>
-      <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the cache question">Copy</button><code>Why is the cache on?</code></div>
-      <p class="small">ConfigHub supplies “for Saturday’s sale” automatically before you commit.</p>
-    </div>
-  </div>
-</section>
-
-<section id="daily">
-  <h2>Everyday commands &amp; guardrails</h2>
-  <div class="two">
-    <div class="card">
-      <h3>Commands</h3>
-      <ul class="tight">
-        <li><strong>Plugin only (offline):</strong> <code>/confighub:why LOG_LEVEL</code>, <code>/confighub:changes</code>, <code>/confighub:inventory</code>, <code>confighub mini lock KEY</code>, <code>confighub mini undo</code>, <code>confighub mini card</code>, <code>confighub mini changes --export-html</code></li>
-        <li><strong>Sandboxes &amp; connections:</strong> <code>confighub mini exec --mode test --connections .confighub/connections.yaml --capture -- CMD</code> (resolves <code>env://</code>, <code>1password://</code>, <code>vault://</code>; blocks live keys; syncs into <code>waiting</code>)</li>
-        <li><strong>With a hub:</strong> <code>cub mini waiting --card</code>, <code>cub mini approve APP</code>, <code>cub mini deliver --compare --card</code>, <code>cub mini refuse APP --reason "Why"</code>, <code>cub mini rollback APP --reason "Why"</code></li>
-      </ul>
-      <p class="small"><a href="docs/cub-mini-and-cub.html">Full command reference →</a></p>
-    </div>
-    <div class="card">
-      <h3>Multi-agent &amp; sandbox guardrails</h3>
-      <ul class="tight">
-        <li><strong>Multi-agent &amp; sandbox guardrails:</strong> <code>mini lock</code> blocks agent edits before file writes; <code>mini exec --mode test</code> refuses <code>sk_live_*</code> &amp; <code>prod</code> refs before boot (<a href="docs/examples/walkthroughs/tool-nono-daytona.html">Safe <code>nono</code> + Daytona guide →</a>)</li>
-        <li><a href="docs/agents-that-run-for-weeks.html#who-acted-give-the-agent-a-key-of-its-own">Scoped key per agent</a> &amp; <a href="docs/agents-that-run-for-weeks.html#stopping-an-agent">instant revocation</a> (<code>cub mini revoke-agent</code>)</li>
-        <li><a href="docs/approvals.html">Exact-revision approvals</a>, <a href="docs/signed-records.html">signed records</a>, and <a href="docs/from-plugin-to-confighub.html">shared hub / self-hosted Helm</a></li>
-      </ul>
-      <p class="small">Direct host commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>unikraft instances run -e</code>) are paused once for your confirmation before running. Note: <code>cub mini</code>, <code>confighub mini</code>, and <code>confighub env</code> invoke the same CLI (from the plugin’s <code>bin/</code> directory or <code>~/.confighub/bin</code> once a local hub is installed). (<a href="docs/examples/walkthroughs/story-27-production-waits.html">See it →</a> · <a href="docs/agents-that-run-for-weeks.html#limiting-what-an-agent-can-reach">Boundaries</a>)</p>
-    </div>
-  </div>
 </section>
 
 <section id="open">
   <h2>Open source &amp; downloads</h2>
-  <p class="small"><strong>MIT-licensed plugin, hooks &amp; starters:</strong> <a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a> · <a href="https://github.com/confighub/ui">UI</a> · <a href="https://github.com/confighub/sdk">Go SDK</a> · <a href="https://github.com/confighub/js-sdk">JS SDK</a> · <a href="plugin.html#what-it-records">Privacy</a>. <strong>Free closed-source local hub binary (macOS/Linux):</strong> <a href="docs/install-mini.html#the-current-release">download with SHA-256 checksums</a> (no account or Docker). Agent indexes: <a href="llms.txt">llms.txt</a> · <a href="catalog.json">catalog.json</a> · <a href="docs/AGENTS.html">AGENTS.md</a>.</p>
-  <p class="buttons">
-    <a class="btn primary" href="first-look.html">Try 3 guided examples →</a>
-    <a class="btn" href="docs/install-mini.html#the-current-release">Standalone local hub download</a>
+  <p class="small"><strong>MIT-licensed plugin, hooks &amp; starters:</strong> <a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a> · <a href="https://github.com/confighub/ui">UI</a> · <a href="https://github.com/confighub/sdk">Go SDK</a> · <a href="https://github.com/confighub/js-sdk">JS SDK</a> · <a href="plugin.html#what-it-records">Privacy</a>. <strong>Free local hub binary (macOS/Linux):</strong> <a href="docs/install-mini.html#the-current-release">download with SHA-256 checksums</a> (no account or Docker). Agent indexes: <a href="llms.txt">llms.txt</a> · <a href="catalog.json">catalog.json</a> · <a href="docs/AGENTS.html">AGENTS.md</a>.</p>
+  <p class="buttons" style="margin-top:1rem">
+    <a class="btn primary" href="first-look.html">Try 5-minute examples →</a>
+    <a class="btn" href="docs/cub-mini-and-cub.html">Command reference</a>
   </p>
 </section>
 
 </div>
 
 <footer><div class="wrap">
-  <p>For macOS and Linux. <a href="../">Home</a> · <a href="first-look.html">Try first</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters &amp; recipes</a> · <a href="guides.html">Guides</a> · <a href="stories.html">Field stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="reference.html">Reference</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p>For macOS and Linux. <a href="../">Home</a> · <a href="first-look.html">Try first</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters</a> · <a href="guides.html">Guides</a> · <a href="stories.html">Field stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="reference.html">Reference</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="docs/AGENTS.html">AGENTS.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </div></footer>
 
 <script>
@@ -678,19 +528,15 @@ defaults:
     if (saved === 'codex' || saved === 'claude') setClient(saved);
   } catch(e){}
 
-  function wireTabPair(tabAttr, paneAttr){
-    var tabs = document.querySelectorAll('[' + tabAttr + ']');
-    var panes = document.querySelectorAll('[' + paneAttr + ']');
-    tabs.forEach(function(b){
-      b.addEventListener('click', function(){
-        var id = b.getAttribute(tabAttr);
-        tabs.forEach(function(t){ t.setAttribute('aria-selected', t === b ? 'true' : 'false'); });
-        panes.forEach(function(p){ p.hidden = p.getAttribute(paneAttr) !== id; });
-      });
+  var beatTabs = document.querySelectorAll('[data-beat-tab]');
+  var beatPanes = document.querySelectorAll('[data-beat-pane]');
+  beatTabs.forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-beat-tab');
+      beatTabs.forEach(function(t){ t.setAttribute('aria-selected', t === b ? 'true' : 'false'); });
+      beatPanes.forEach(function(p){ p.hidden = p.getAttribute('data-beat-pane') !== id; });
     });
-  }
-  wireTabPair('data-beat-tab', 'data-beat-pane');
-  wireTabPair('data-proof-tab', 'data-proof-pane');
+  });
 
   document.querySelectorAll('[data-copy]').forEach(function(btn){
     btn.addEventListener('click', function(){
