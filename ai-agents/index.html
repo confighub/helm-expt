@@ -123,6 +123,7 @@ section { scroll-margin-block-start: 1rem; }
 .copy-btn:hover { background: #354f6d; }
 .snip { position: relative; min-width: 0; border-radius: .48rem; background: var(--terminal); color: var(--terminal-ink); }
 .snip pre, pre.term { font: .84rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.term { white-space: pre; overflow-x: auto; font-size: clamp(.72rem, 1vw, .84rem); }
 .snip pre { padding: .85rem 1rem; }
 .snip .copy-btn { position: absolute; right: .5rem; top: .48rem; }
 .snip:has(.copy-btn) pre { padding-right: 4.1rem; }
@@ -140,6 +141,7 @@ section { scroll-margin-block-start: 1rem; }
 section > h2 + p { margin-top: .6rem; color: var(--muted); }
 .two, .grid3 { display: grid; gap: clamp(.85rem, 1.6vw, 1.35rem); }
 .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.preview-split { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); }
 .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 section > :is(.two, .grid3, .tablewrap, .demo-card) { margin-top: 1.25rem; }
 .card, .demo-card, .tablewrap, .prompt-panel { background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; }
@@ -148,7 +150,12 @@ section > :is(.two, .grid3, .tablewrap, .demo-card) { margin-top: 1.25rem; }
 .card > p, .card > ul { margin: 0; }
 .card p, .card ul { overflow-wrap: anywhere; }
 .grid3 .card { border-top: 3px solid color-mix(in srgb, var(--link) 45%, var(--line)); }
-.demo-card { padding: 0; overflow: hidden; }
+.demo-card { padding: 0; overflow: hidden; min-width: 0; }
+.demo-card pre.term { font-size: clamp(.6rem, .84vw, .71rem); line-height: 1.5; padding: .8rem .85rem; white-space: pre; overflow-x: auto; }
+.prompt-panel .snip pre { font-size: .77rem; line-height: 1.5; padding: .7rem .85rem; }
+.prompt-panel .snip:has(.copy-btn) pre { padding-right: 3.7rem; }
+.prompt-panel .say { font-size: .77rem; padding: .65rem 3.7rem .65rem .8rem; }
+.prompt-panel p code, .demo-card p code { font-size: .82em; }
 .demo-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); background: var(--soft); }
 .demo-tabs button { padding: .82rem .4rem; min-width: 0; color: var(--muted); border-bottom: 2px solid transparent; }
 .demo-tabs button[aria-selected="true"] { background: var(--surface); border-color: var(--link); color: var(--link); }
@@ -253,7 +260,7 @@ footer p { max-width: none; }
   <h2>Try your first prompt—and see what ConfigHub stops</h2>
   <p>Zero background servers to start. Try one setting below in any folder, then see the cards ConfigHub prints right inside your coding agent.</p>
 
-  <div class="two" style="margin-top:1.2rem;align-items:start">
+  <div class="two preview-split" style="margin-top:1.2rem;align-items:start">
     <div class="prompt-panel" id="first-prompt">
       <span class="badge ok">5-minute test · works offline</span>
       <h3 style="margin-top:.55rem">1. Flip a setting and ask why later</h3>
@@ -329,11 +336,11 @@ footer p { max-width: none; }
         <span class="badge ok">Pre-edit locks + test-mode boot guardrail</span>
         <p class="small" style="margin:.6rem 0 .25rem"><strong>You run:</strong> <code>confighub mini exec --app shop --mode test --capture -- daytona exec -- npm test</code></p>
         <pre class="term"><span class="ok">╭─ ConfigHub · Safe sandbox mode · shop ────────────────────────────────╮</span>
-│ ├── locks       <span class="ok">✓ mini lock STRIPE_MODE</span>   pre-edit check blocks changes │
-│ ├── boot check  <span class="ok">✓ --mode test</span>             sk_live_* &amp; prod blocked     │
-│ ├── teardown    <span class="dim">✗ sandbox exited</span>          container &amp; local disk wiped │
-│ └── captured    <span class="wait">⏳ waiting (BATCH_SIZE: 120 → 240)</span>                     │
-│                 └── <span class="dim">review: cub mini waiting --card · or: mini undo</span>    │
+│ ├── locks       <span class="ok">✓ mini lock STRIPE_MODE</span>   pre-edit check blocks edits │
+│ ├── boot check  <span class="ok">✓ --mode test</span>             sk_live_* &amp; prod blocked    │
+│ ├── teardown    <span class="dim">✗ sandbox exited</span>          container &amp; local disk gone │
+│ └── captured    <span class="wait">⏳ waiting (BATCH_SIZE: 120 → 240)</span>                    │
+│                 └── <span class="dim">review: cub mini waiting --card · or: mini undo</span>   │
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
         <p class="small" style="margin:0">Test mode blocks live credentials before boot, locks protect key edits, and sandbox changes land cleanly in your inbox. <a href="guides.html#daytona">Sandbox guide →</a></p>
       </div>
