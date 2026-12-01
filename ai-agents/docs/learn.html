@@ -36,21 +36,21 @@
   </div>
 <h1 id="learn-confighub-in-8-tiny-steps">Learn ConfigHub in 8 tiny steps</h1>
 <p><strong>Ship faster with coding agents—with durable config that remembers every setting and why it changed.</strong> Spin up isolated previews, approve production rollouts on your terms, and carry your config across chats, sandboxes, hosts, and service migrations.</p>
-<p>In 8 short, plain-English steps (2–3 minutes each), you’ll unlock four superpowers:</p>
+<p>In 8 short, plain-English steps (2–3 minutes each), you’ll unlock four everyday basics:</p>
 <ul class="tight">
-<li><strong>Every chat has a memory:</strong> Always know <em>why</em> a setting has its value—even for uncommitted edits and <code>.env</code> files Git ignores.</li>
-<li><strong>Confident guardrails from minute one:</strong> Keep earlier edits intact, hold direct production writes for your yes, lock sensitive keys, and undo config cleanly.</li>
-<li><strong>Live previews without touching your files:</strong> Test changes on a dedicated local port while your repo, staging, and production stay clean.</li>
-<li><strong>Config that travels with your app:</strong> Stay 1:1 with Vercel, Fly, Heroku, Unikraft, or Kubernetes, survive disposable sandboxes, and migrate across services keeping your config.</li>
+<li><strong>No need to worry about fiddly env variables:</strong> Stop juggling mystery <code>.env</code> files and host dashboards—every setting keeps its value and <em>why</em> it’s there across chats.</li>
+<li><strong>Agents make changes without breaking things:</strong> Test ideas in isolated previews, keep earlier edits intact, lock sensitive keys, and approve production on your terms.</li>
+<li><strong>Deploy apps to any service easily:</strong> Ship cleanly to Vercel, Fly, Heroku, Unikraft, or Kubernetes—survive disposable sandboxes, and migrate across services keeping your config.</li>
+<li><strong>Always easy to go back:</strong> Roll back any setting, undo only config edits without touching code (<code>confighub mini undo</code>), or export plain files and uninstall anytime with zero lock-in.</li>
 </ul>
 <p>You do not need to read all 8 steps today. Stop after <strong>Step 2</strong> (offline plugin only) or <strong>Step 4</strong> (previews + production approvals) and you already have something genuinely useful every day.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Part</th><th>Steps</th><th>What you unlock</th><th>Time</th></tr></thead>
 <tbody>
-<tr><td><strong>Part 1 · Your laptop, zero servers</strong></td><td><a href="#step-1-give-every-chat-a-memory">Step 1</a> – <a href="#step-2-move-fast-with-built-in-guardrails-and-prod-protection">Step 2</a></td><td>Cross-session memory, prod-write holds, key locks, config-only undo</td><td>5 min</td></tr>
+<tr><td><strong>Part 1 · Your laptop, zero servers</strong></td><td><a href="#step-1-no-more-fiddly-env-variables-give-every-chat-a-memory">Step 1</a> – <a href="#step-2-agents-make-changes-without-breaking-things-and-you-can-always-go-back">Step 2</a></td><td>Cross-session memory, prod-write holds, key locks, easy undo</td><td>5 min</td></tr>
 <tr><td><strong>Part 2 · Durable config &amp; safe environments</strong></td><td><a href="#step-3-preview-ideas-live-without-touching-your-files">Step 3</a> – <a href="#step-4-let-agents-ship-to-staging-while-you-approve-production">Step 4</a></td><td>Isolated local previews + human-approved production pipeline</td><td>10 min</td></tr>
-<tr><td><strong>Part 3 · Real hosts, sandboxes &amp; moving services</strong></td><td><a href="#step-5-stay-11-with-your-real-host-and-spot-drift">Step 5</a> – <a href="#step-7-migrate-across-services-keeping-your-config">Step 7</a></td><td>Live host sync, disposable sandboxes, cross-service migration</td><td>10 min</td></tr>
-<tr><td><strong>Part 4 · Teams, upgrades &amp; growing up</strong></td><td><a href="#step-8-upgrade-cleanly-and-grow-into-a-team">Step 8</a></td><td>Upstream upgrades, PR reviews, shared hub, fleet queries (<code>cub</code>)</td><td>5 min</td></tr>
+<tr><td><strong>Part 3 · Deploy anywhere &amp; move services</strong></td><td><a href="#step-5-deploy-apps-to-any-service-easily-and-stay-in-sync">Step 5</a> – <a href="#step-7-migrate-across-services-keeping-your-config">Step 7</a></td><td>Deploy to any host, survive sandboxes, migrate across services</td><td>10 min</td></tr>
+<tr><td><strong>Part 4 · Teams, upgrades &amp; going back</strong></td><td><a href="#step-8-upgrade-cleanly-and-grow-into-a-team">Step 8</a></td><td>Upstream upgrades, PR reviews, shared hub, easy exit anytime</td><td>5 min</td></tr>
 </tbody>
 </table></div>
 <hr>
@@ -63,8 +63,8 @@
 <p><em>(In Codex, run <code>/hooks</code> once afterward to approve ConfigHub hooks. See <a href="codex.html#set-it-up">Codex setup</a>.)</em></p>
 <hr>
 <h2 id="part-1--your-laptop-zero-servers">Part 1 · Your laptop, zero servers</h2>
-<h3 id="step-1-give-every-chat-a-memory">Step 1: Give every chat a memory</h3>
-<p><strong>The moment:</strong> Yesterday’s chat turned on a setting for a weekend sale and left it uncommitted. Today you open a fresh chat. Instead of guessing why the flag is on, your agent can instantly pick up right where you left off.</p>
+<h3 id="step-1-no-more-fiddly-env-variables-give-every-chat-a-memory">Step 1: No more fiddly env variables, give every chat a memory</h3>
+<p><strong>The moment:</strong> Fiddly <code>.env</code> files and config tweaks are the easiest thing to lose track of. Yesterday’s chat turned on a setting for a weekend sale and left it uncommitted. Today you open a fresh chat—and instead of hunting through <code>.env</code> files or guessing why the flag is on, your agent picks up right where you left off.</p>
 <p><strong>Try this (2 minutes):</strong></p>
 <ol class="tight">
 <li><p>Open Claude Code (or Codex) in any folder and ask:</p>
@@ -83,8 +83,8 @@
 ╰───────────────────────────────────────────────────────────────────────╯</code></pre></div>
 <p><strong>What you just learned:</strong> Your settings now have a memory that outlives any single chat. Git tracks committed code; ConfigHub quietly records <strong>each setting change and the reason behind it</strong> locally (<code>~/.confighub</code>)—even for uncommitted edits or <code>.env</code> files Git ignores. <em>(Passwords and secrets are never recorded.)</em></p>
 <hr>
-<h3 id="step-2-move-fast-with-built-in-guardrails-and-prod-protection">Step 2: Move fast with built-in guardrails (and prod protection)</h3>
-<p><strong>The moment:</strong> You want your coding agent to work quickly without worrying that a new chat will accidentally overwrite an earlier tweak, push straight to production, or tangle config edits with your code.</p>
+<h3 id="step-2-agents-make-changes-without-breaking-things-and-you-can-always-go-back">Step 2: Agents make changes without breaking things (and you can always go back)</h3>
+<p><strong>The moment:</strong> You want your coding agent to make changes fast—without breaking your app, silently overwriting an earlier tweak, pushing straight to production, or making it hard to go back if you don’t like the result.</p>
 <p><strong>Try this (2 minutes):</strong></p>
 <ol class="tight">
 <li><strong>See earlier work stay protected:</strong> In that fresh chat, ask your agent to turn <code>cache</code> back to <code>false</code>. In Claude Code, ConfigHub surfaces the earlier value and your Saturday sale reason <em>before</em> overwriting it. <em>(Across 190 measured sessions, ConfigHub recorded <code>0</code> silent undos vs <code>144</code> without it—<a href="evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">see evidence</a>.)</em></li>
@@ -145,9 +145,9 @@
 <p><strong>Checkpoint 2 — A complete local workflow for solo builders.</strong> You now have cross-session memory, isolated local previews, fast staging iteration, and human-approved production rollouts right on your laptop. Continue to Part 3 when you connect live cloud hosts, sandboxes, or multiple apps.</p>
 </blockquote>
 <hr>
-<h2 id="part-3--real-hosts-sandboxes--moving-services">Part 3 · Real hosts, sandboxes &amp; moving services</h2>
-<h3 id="step-5-stay-11-with-your-real-host-and-spot-drift">Step 5: Stay 1:1 with your real host (and spot drift)</h3>
-<p><strong>The moment:</strong> Your app runs on Vercel, Fly.io, Heroku, Unikraft, or Kubernetes. You want approved settings to land 1:1 on your live host—and immediately know if someone tweaked an environment variable out-of-band in a dashboard.</p>
+<h2 id="part-3--deploy-anywhere--move-services">Part 3 · Deploy anywhere &amp; move services</h2>
+<h3 id="step-5-deploy-apps-to-any-service-easily-and-stay-in-sync">Step 5: Deploy apps to any service easily (and stay in sync)</h3>
+<p><strong>The moment:</strong> Deploying an app shouldn’t mean clicking through fiddly env-variable screens on every cloud dashboard. Whether your app runs on Vercel, Fly.io, Heroku, Unikraft, or Kubernetes, you want to deploy cleanly with your approved settings—and know immediately if anything live ever drifts.</p>
 <p><strong>Try this (3 minutes):</strong></p>
 <ol class="tight">
 <li>Connect your app’s host target inside your project folder (<code>/confighub:staging</code>, or follow your platform’s guide: <a href="nextjs-on-vercel.html">Vercel</a> · <a href="rails-on-fly.html">Fly</a> · <a href="heroku.html">Heroku</a> · <a href="examples/walkthroughs/starter-unikraft.html">Unikraft</a>).</li>
@@ -190,6 +190,9 @@
 <li><strong>Graduate from laptop to team:</strong> Run <code>/confighub:to-hub</code> to copy your local history into a <strong>shared hub</strong> (<a href="https://docs.confighub.com">confighub.com</a> or <a href="self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>). From there, you get per-agent keys, instant revocation, named human approvers, and fleet-wide queries with plain <code>cub</code> (<code>cub resource list --where ...</code>, <code>cub unit blame</code>, <code>cub unit set-guard</code>).</li>
 </ol>
 <p><strong>What you just learned:</strong> You never have to start over. The same 10-second plugin grows smoothly from one developer’s laptop to a full team and Kubernetes fleet.</p>
+<blockquote class="callout">
+<p><strong>Always easy to go back — zero lock-in.</strong> Made a change you don’t like? Run <code>confighub mini undo</code> to revert only config edits while keeping your code, or roll back to any earlier approved setting. Want to stop using ConfigHub completely? Export your settings as plain files and run <code>cub mini uninstall --delete-data</code>—your repo, Git history, and hosting platform keep working as normal (<a href="journeys/going-back.html">Going back</a>).</p>
+</blockquote>
 <hr>
 <h2 id="quick-cheat-sheet-of-everything-you-unlocked">Quick cheat sheet of everything you unlocked</h2>
 <div class="tablewrap"><table>
