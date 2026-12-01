@@ -463,6 +463,18 @@ package.json                              ├─▶ <strong>staging</strong>    
   <div class="callout">
     <strong>ConfigHub never replaces Git, your host, or Argo CD / Flux.</strong> Your host (Vercel, Fly, Unikraft, Daytona) or Kubernetes controller still runs your app—ConfigHub keeps the durable settings, reasons, and approval gates above them.
   </div>
+
+  <div class="tablewrap" style="margin-top:1.15rem">
+    <table>
+      <thead><tr><th>Same durable config</th><th>1 app today (plugin + local hub)</th><th>1,000 apps tomorrow (shared hub + <code>cub</code>)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Operational truth</strong></td><td>No fiddly <code>.env</code> files—settings &amp; reasons survive chats, sandboxes, and host switches (<code>✓ in sync</code> vs <code>⚠ drifted</code>).</td><td>Org-wide operational truth across every app, cloud, and cluster (<code>cub resource list --where ...</code>, <code>cub unit blame</code>).</td></tr>
+        <tr><td><strong>Creation &amp; reuse</strong></td><td>Start a second app or let a colleague fork yours—inheriting fixes while keeping each app’s overrides.</td><td>Golden bases across a fleet: push one shared fix to 50 services while every team’s overrides stay intact.</td></tr>
+        <tr><td><strong>Built-in guardrails</strong></td><td>Agents change staging freely, production waits for your yes, keys lock, and <code>undo</code> rolls back cleanly.</td><td>Named human approvers, per-agent keys, instant revocation, signed audit trails, and OIDC/SSO.</td></tr>
+        <tr><td><strong>Sandboxes to hand</strong></td><td>Local port previews, Friday-replay previews, and disposable Daytona sandboxes whose winning settings survive teardown.</td><td>Unattended CI &amp; multi-agent workflows proposing exact-revision changes for weeks, plus OCI delivery to Argo CD / Flux.</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section id="works-with">

@@ -588,8 +588,20 @@ footer p { max-width: none; }
           <li><strong>Map any unfamiliar GitOps repo (read-only):</strong> run <code>/confighub:inventory</code> before anyone edits a file (<a href="docs/inventory.html">Inventory</a>).</li>
           <li><strong>Show recorded reasons on every GitHub PR:</strong> add the <a href="docs/review-readme.html">GitHub PR review Action</a> so teammates see every changed setting and <em>why</em>—even without a hub.</li>
           <li><strong>Take upstream updates while keeping your overrides:</strong> when a starter or <a href="docs/your-own-chart.html">Helm chart</a> updates, ConfigHub previews incoming changes while preserving your custom values and reasons.</li>
-          <li><strong>Graduate from laptop to team:</strong> run <code>/confighub:to-hub</code> to copy local history into a <strong>shared hub</strong> (<a href="https://docs.confighub.com">confighub.com</a> or <a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>) for per-agent keys, named human approvers, and fleet queries with plain <code>cub</code> (<a href="docs/cub-mini-and-cub.html"><code>cub mini</code> vs. <code>cub</code></a>).</li>
+          <li><strong>Graduate from laptop to team:</strong> run <code>/confighub:to-hub</code> to copy local history into a <strong>shared hub</strong> (<a href="https://docs.confighub.com">confighub.com</a> or <a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>) so the exact same durable config becomes <strong>shared operational truth</strong> across your team and fleet (<a href="docs/cub-mini-and-cub.html"><code>cub mini</code> vs. <code>cub</code></a>).</li>
         </ol>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Same durable config</th><th>1 app today (plugin + local hub)</th><th>1,000 apps tomorrow (shared hub + <code>cub</code>)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Operational truth</strong></td><td>No fiddly <code>.env</code> files—settings &amp; reasons survive chats, sandboxes, and host switches.</td><td>Query across every app, cloud, and cluster (<code>cub resource list --where ...</code>, <code>cub unit blame</code>).</td></tr>
+            <tr><td><strong>Creation &amp; reuse</strong></td><td>Start a second app or let a colleague fork yours keeping their overrides.</td><td>Golden bases across a fleet: push one fix to 50 services while each app’s overrides stay intact.</td></tr>
+            <tr><td><strong>Built-in guardrails</strong></td><td>Agents update staging, production waits for your yes, keys lock, easy <code>undo</code>.</td><td>Named human approvers, per-agent keys, instant revocation, signed audit trail, OIDC/SSO.</td></tr>
+            <tr><td><strong>Sandboxes to hand</strong></td><td>Local port previews, Friday replays, disposable Daytona sandboxes.</td><td>Unattended CI agents running for weeks, plus OCI delivery to Argo CD / Flux.</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="learned">
