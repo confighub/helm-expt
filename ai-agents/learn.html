@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en" data-client="claude">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ship faster with coding agents—learn ConfigHub in 8 tiny plain-English steps: cross-session memory, built-in guardrails, isolated previews, human-approved production, real hosts, sandboxes, and cross-service migration.">
+  <title>Learn ConfigHub in 8 tiny steps · ConfigHub</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f8f9fb;
+  --surface: #fff;
+  --ink: #18243a;
+  --muted: #4e5f75;
+  --line: #d0d9e4;
+  --soft: #eaf0f6;
+  --link: #264d9b;
+  --primary: #244896;
+  --on-primary: #fff;
+  --positive: #13593f;
+  --positive-bg: #e1f4eb;
+  --caution: #70460b;
+  --caution-bg: #fff1d2;
+  --terminal: #142238;
+  --terminal-ink: #f0f5fc;
+  --terminal-muted: #b3c6dd;
+  --mint: #93e9c9;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --gutter: clamp(1rem, 4vw, 3rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #101a2a; --surface: #172337; --ink: #f0f4fb; --muted: #becde0;
+    --line: #384961; --soft: #223247; --link: #9ec7ff; --primary: #b3d2ff; --on-primary: #152944;
+    --positive: #a1eccd; --positive-bg: #193e34; --caution: #f8d791; --caution-bg: #3e3322;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101a2a; --surface: #172337; --ink: #f0f4fb; --muted: #becde0;
+  --line: #384961; --soft: #223247; --link: #9ec7ff; --primary: #b3d2ff; --on-primary: #152944;
+  --positive: #a1eccd; --positive-bg: #193e34; --caution: #f8d791; --caution-bg: #3e3322;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 1rem/1.62 var(--sans); -webkit-font-smoothing: antialiased;
+}
+.wrap { width: min(100% - 2 * var(--gutter), 74rem); margin-inline: auto; }
+h1, h2, h3, h4, p, pre { margin: 0; }
+h1, h3, h4 { text-wrap: balance; line-height: 1.18; }
+h2 { line-height: 1.16; font-size: clamp(1.38rem, 2.2vw, 1.95rem); letter-spacing: -.03em; }
+h3 { font-size: 1.2rem; letter-spacing: -.02em; }
+p { max-width: 72ch; }
+p + p { margin-top: .72rem; }
+a { color: var(--link); text-underline-offset: .19em; text-decoration-thickness: .075em; }
+a:hover { text-decoration-thickness: .13em; }
+:where(a, button):focus-visible { outline: 3px solid #688ffd; outline-offset: 3px; }
+button { font: inherit; cursor: pointer; }
+code, pre, samp { font-family: var(--mono); }
+code, samp { font-size: .88em; overflow-wrap: anywhere; }
+p code, li code, th code, td code, h2 code, h3 code, h4 code, strong code {
+  color: inherit; background: var(--soft); border-radius: .24em; padding: .06em .29em;
+}
+pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.small, .muted { color: var(--muted); }
+.small { font-size: .89rem; line-height: 1.52; }
+
+/* Top bar */
+.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .65rem 1.25rem; padding-block: 1rem; }
+.eyebrow { display: inline-flex; align-items: center; gap: .65rem; font-size: .91rem; font-weight: 600; letter-spacing: -.015em; text-decoration: none; color: var(--ink); }
+.eyebrow::before { content: ""; width: 1.6rem; height: 1.6rem; border-radius: .42rem; background: linear-gradient(150deg, transparent 32%, #99e9ca 32% 42%, transparent 42% 52%, #9ae7cf 52% 62%, transparent 62%), #18354d; }
+.topnav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .85rem; }
+.topnav a { display: inline-flex; align-items: center; text-decoration: none; color: var(--muted); font-size: .86rem; font-weight: 550; padding: .22rem .1rem; }
+.topnav a:hover, .topnav a[aria-current="page"] { color: var(--link); text-decoration: underline; }
+.themesw { display: inline-flex; align-items: center; gap: .12rem; padding: .16rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--soft); margin-left: .2rem; }
+.themesw button { border: 0; background: transparent; color: var(--muted); font: 550 .74rem/1 var(--sans); padding: .28rem .46rem; border-radius: .3rem; }
+.themesw button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px #0b223520; }
+
+/* Cover */
+.cover {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(1.6rem, 4vw, 3.1rem);
+  color: #fff; background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
+  border-radius: .85rem;
+}
+.cover::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 0 42%;
+  background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
+  background-size: 24px 24px; mask-image: linear-gradient(90deg, transparent, #000 52%);
+}
+.cover h1 { max-width: 24ch; font-size: clamp(2.1rem, 4.2vw, 3.55rem); line-height: 1.05; letter-spacing: -.045em; font-weight: 600; }
+.cover .lead { max-width: 68ch; color: #d5e2ef; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.56; margin-top: .95rem; }
+.payoffs {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .7rem; margin-top: 1.35rem;
+}
+.payoff {
+  background: #ffffff10; border: 1px solid #ffffff24; border-radius: .6rem;
+  padding: .75rem .85rem; font-size: .85rem; line-height: 1.44; color: #dbe7f4;
+}
+.payoff strong { display: block; color: #fff; font-size: .88rem; margin-bottom: .18rem; }
+
+/* Main two-column layout: sticky rail + tutorial body */
+.guide-layout {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: clamp(1.4rem, 3vw, 2.8rem);
+  align-items: start;
+  margin-top: 2rem;
+}
+.rail {
+  position: sticky; top: 1.25rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: .75rem;
+  padding: 1rem 1.05rem;
+}
+.rail-title { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 650; margin-bottom: .65rem; }
+.rail-part { font-size: .76rem; font-weight: 650; color: var(--muted); margin: .85rem 0 .3rem; }
+.rail-part:first-of-type { margin-top: 0; }
+.rail ol { list-style: none; padding: 0; margin: 0; display: grid; gap: .2rem; }
+.rail a {
+  display: flex; align-items: baseline; gap: .45rem;
+  text-decoration: none; color: var(--ink); font-size: .84rem; line-height: 1.38;
+  padding: .28rem .45rem; border-radius: .38rem;
+}
+.rail a:hover { background: var(--soft); color: var(--link); }
+.rail .num { font-family: var(--mono); font-size: .74rem; color: var(--muted); flex-shrink: 0; }
+.rail-foot { margin-top: .9rem; padding-top: .75rem; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
+
+/* Parts & Steps */
+.part-head {
+  margin-top: 2.6rem; padding-bottom: .55rem; border-bottom: 2px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1rem;
+}
+.part-head:first-child { margin-top: 0; }
+.part-tag {
+  font-family: var(--mono); font-size: .76rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--positive); background: var(--positive-bg);
+  padding: .2rem .55rem; border-radius: .35rem;
+}
+
+.step-card {
+  margin-top: 1.35rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: .8rem;
+  padding: clamp(1.15rem, 2.4vw, 1.65rem);
+  scroll-margin-top: 1.25rem;
+}
+.step-kicker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  font-family: var(--mono); font-size: .78rem; color: var(--muted); margin-bottom: .45rem;
+}
+.step-badge {
+  background: var(--soft); color: var(--ink); font-weight: 600;
+  padding: .16rem .5rem; border-radius: .32rem;
+}
+.step-card h3 { margin-bottom: .85rem; font-size: clamp(1.15rem, 1.7vw, 1.38rem); }
+
+.beat { margin-top: .95rem; }
+.beat-label {
+  display: inline-block; font-size: .75rem; font-weight: 650; text-transform: uppercase;
+  letter-spacing: .055em; color: var(--muted); margin-bottom: .32rem;
+}
+.beat ol, .beat ul { margin: .35rem 0 0; padding-left: 1.25rem; }
+.beat li + li { margin-top: .48rem; }
+
+.learned {
+  margin-top: 1.15rem; padding: .85rem 1rem;
+  background: var(--soft); border-left: 3px solid var(--primary); border-radius: 0 .45rem .45rem 0;
+}
+.learned strong { color: var(--ink); }
+
+.checkpoint {
+  margin-top: 1.35rem; padding: 1rem 1.15rem;
+  background: var(--positive-bg); color: var(--positive);
+  border: 1px solid color-mix(in srgb, var(--positive) 28%, transparent);
+  border-radius: .7rem;
+}
+.checkpoint strong { display: block; font-size: .95rem; margin-bottom: .2rem; }
+.checkpoint p { color: var(--ink); font-size: .93rem; max-width: none; }
+
+/* Code snippets & ASCII cards */
+.tabs { display: inline-flex; gap: .16rem; padding: .2rem; background: var(--soft); border-radius: .5rem; margin-bottom: .7rem; }
+.tabs button { border: 0; background: transparent; color: var(--muted); font-size: .83rem; font-weight: 600; border-radius: .35rem; padding: .42rem .8rem; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px #0b22352b; }
+
+.snip { position: relative; min-width: 0; border-radius: .5rem; background: var(--terminal); color: var(--terminal-ink); margin-top: .5rem; }
+.snip pre { margin: 0; padding: .82rem 1rem; font: .83rem/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.snip.prompt pre { color: #e9f7ff; }
+.snip.card-out pre {
+  font-size: clamp(.66rem, 1.05vw, .78rem);
+  line-height: 1.48;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+.copy-btn {
+  position: absolute; right: .5rem; top: .5rem;
+  background: #253a53; color: #f1f6ff; border: 1px solid #526780;
+  border-radius: .3rem; padding: .26rem .52rem; font: 550 .73rem/1.25 var(--sans);
+}
+.copy-btn:hover { background: #354f6d; }
+.snip:has(.copy-btn) pre { padding-right: 4rem; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin-top: .75rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: start; vertical-align: top; padding: .72rem .9rem; border-bottom: 1px solid var(--line); }
+th { background: var(--soft); color: var(--muted); font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+
+/* Footer */
+footer { color: var(--muted); font-size: .9rem; padding-block: 2.2rem 2.8rem; line-height: 1.9; border-top: 1px solid var(--line); margin-top: 3rem; }
+footer p { max-width: none; }
+
+@media (max-width: 62rem) {
+  .payoffs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 58rem) {
+  .guide-layout { grid-template-columns: 1fr; }
+  .rail { position: static; }
+  .rail ol { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+}
+@media (max-width: 34rem) {
+  .payoffs { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <a class="eyebrow" href="index.html">ConfigHub · Durable config for coding agents</a>
+  <nav class="topnav" aria-label="Page navigation">
+    <a href="learn.html" aria-current="page">Learn in 8 steps</a>
+    <a href="first-look.html">Try first</a>
+    <a href="starters.html">Starters</a>
+    <a href="guides.html">Guides</a>
+    <a href="reference.html">Docs</a>
+    <a href="../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="cover">
+  <h1>Learn ConfigHub in 8 tiny steps.</h1>
+  <p class="lead">Ship faster with coding agents—with <strong>durable config</strong> that remembers every setting and why it changed. Each step takes 2–3 minutes, and you can stop after Step 2 or Step 4 and already have daily superpowers.</p>
+  <div class="payoffs" aria-label="What you will unlock">
+    <div class="payoff"><strong>Every chat remembers why</strong>Keep setting history and reasons across sessions—even uncommitted <code>.env</code> edits.</div>
+    <div class="payoff"><strong>Approve prod on your terms</strong>Hold direct prod writes for your yes, lock sensitive keys, and undo config cleanly.</div>
+    <div class="payoff"><strong>Live isolated previews</strong>Try settings on a separate port while repo files, staging, and prod stay untouched.</div>
+    <div class="payoff"><strong>Carry config everywhere</strong>Stay 1:1 with real hosts, survive sandboxes, and migrate across services keeping your config.</div>
+  </div>
+</section>
+
+<div class="guide-layout">
+  <aside class="rail" aria-label="Tutorial stages">
+    <div class="rail-title">Your 8-step path</div>
+
+    <div class="rail-part">Setup</div>
+    <ol>
+      <li><a href="#install"><span class="num">0</span>Install (10s)</a></li>
+    </ol>
+
+    <div class="rail-part">Part 1 · Offline plugin</div>
+    <ol>
+      <li><a href="#step-1"><span class="num">1</span>Give every chat a memory</a></li>
+      <li><a href="#step-2"><span class="num">2</span>Guardrails &amp; prod protection</a></li>
+    </ol>
+
+    <div class="rail-part">Part 2 · Durable config</div>
+    <ol>
+      <li><a href="#step-3"><span class="num">3</span>Preview without touching files</a></li>
+      <li><a href="#step-4"><span class="num">4</span>Staging vs. approved prod</a></li>
+    </ol>
+
+    <div class="rail-part">Part 3 · Hosts &amp; moving</div>
+    <ol>
+      <li><a href="#step-5"><span class="num">5</span>1:1 host &amp; drift</a></li>
+      <li><a href="#step-6"><span class="num">6</span>Survive sandboxes</a></li>
+      <li><a href="#step-7"><span class="num">7</span>Migrate across services</a></li>
+    </ol>
+
+    <div class="rail-part">Part 4 · Teams &amp; scale</div>
+    <ol>
+      <li><a href="#step-8"><span class="num">8</span>Upgrades &amp; shared hub</a></li>
+      <li><a href="#cheat-sheet"><span class="num">★</span>Cheat sheet</a></li>
+    </ol>
+
+    <div class="rail-foot">
+      Prefer Markdown? <a href="docs/learn.html">Read docs/learn.md</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Step 0: Install -->
+    <article class="step-card" id="install" style="margin-top:0">
+      <div class="step-kicker"><span class="step-badge">Before you start</span><span>10 seconds · offline · zero servers</span></div>
+      <h3>Install the free, open-source plugin</h3>
+      <p>Start with just the plugin. It runs locally on your machine with no account, no background server, and no Docker.</p>
+      <div class="beat">
+        <div class="tabs" role="tablist" aria-label="Choose your coding agent">
+          <button type="button" role="tab" aria-selected="true" data-client-tab="claude">Claude Code</button>
+          <button type="button" role="tab" aria-selected="false" data-client-tab="codex">Codex CLI</button>
+        </div>
+        <div data-client-pane="claude">
+          <div class="snip">
+            <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
+          </div>
+        </div>
+        <div data-client-pane="codex" hidden>
+          <div class="snip">
+            <pre><code>curl -sSfL https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/install-codex.sh | bash</code></pre>
+          </div>
+          <p class="small" style="margin-top:.45rem">Then run <code>/hooks</code> once in Codex to approve ConfigHub hooks (<a href="docs/codex.html#set-it-up">Codex setup</a>).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- PART 1 -->
+    <div class="part-head">
+      <h2>Part 1 · Your laptop, zero servers</h2>
+      <span class="part-tag">5 minutes · plugin only</span>
+    </div>
+
+    <article class="step-card" id="step-1">
+      <div class="step-kicker"><span class="step-badge">Step 1</span><span>2 minutes</span></div>
+      <h3>Give every chat a memory</h3>
+
+      <div class="beat">
+        <span class="beat-label">The moment</span>
+        <p>Yesterday’s chat turned on a setting for a weekend sale and left it uncommitted. Today you open a fresh chat. Instead of guessing why the flag is on, your agent picks up right where you left off.</p>
+      </div>
+
+      <div class="beat">
+        <span class="beat-label">Try this</span>
+        <ol>
+          <li>Open Claude Code (or Codex) in any folder and ask:
+            <div class="snip prompt"><pre><code>Create app-config.json with {"cache": false}, then turn cache to true for Saturday’s sale and leave it uncommitted.</code></pre></div>
+          </li>
+          <li>Close that chat, open a <strong>brand-new chat</strong> in the same folder, and ask:
+            <div class="snip prompt"><pre><code>Why is the cache on?</code></pre></div>
+            <p class="small" style="margin-top:.4rem">You can also type <code>/confighub:why cache</code> in Claude Code, or run <code>~/.codex/confighub/bin/confighub mini changes</code> in Codex.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="beat">
+        <span class="beat-label">What you’ll see</span>
+        <div class="snip card-out"><pre>╭─ ConfigHub · Why cache changed ───────────────────────────────────────╮
+│ └── app-config.json · cache (true in the file now)                    │
+│     ├── false → true  session sess-1                                  │
+│     └── asked: "Create app-config.json ... for Saturday’s sale..."    │
+├───────────────────────────────────────────────────────────────────────┤
+│ recorded locally in ~/.confighub (offline, no hub needed)             │
+╰───────────────────────────────────────────────────────────────────────╯</pre></div>
+      </div>
+
+      <div class="learned">
+        <strong>What you just learned:</strong> Your settings now have a memory that outlives any single chat. Git tracks committed code; ConfigHub quietly records <strong>each setting change and the reason behind it</strong> locally (<code>~/.confighub</code>)—even for uncommitted edits or <code>.env</code> files Git ignores. <em>(Passwords and secrets are never recorded.)</em>
+      </div>
+    </article>
+
+    <article class="step-card" id="step-2">
+      <div class="step-kicker"><span class="step-badge">Step 2</span><span>2 minutes</span></div>
+      <h3>Move fast with built-in guardrails (and prod protection)</h3>
+
+      <div class="beat">
+        <span class="beat-label">The moment</span>
+        <p>You want your coding agent to work quickly without worrying that a new chat will accidentally overwrite an earlier tweak, push straight to production, or tangle config edits with your code.</p>
+      </div>
+
+      <div class="beat">
+        <span class="beat-label">Try this</span>
+        <ol>
+          <li><strong>Keep earlier edits intact:</strong> In that fresh chat, ask your agent to turn <code>cache</code> back to <code>false</code>. In Claude Code, ConfigHub surfaces the earlier value and your Saturday sale reason <em>before</em> overwriting it. <em>(Across 190 measured sessions, ConfigHub recorded <code>0</code> silent undos vs <code>144</code> without it—<a href="docs/evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">see evidence</a>.)</em></li>
+          <li><strong>Approve production on your terms—even offline:</strong> Right out of the box, the plugin holds direct production commands (<code>fly</code>, <code>vercel</code>, <code>heroku</code>, <code>unikraft</code>) for your confirmation so production stays yours.</li>
+          <li><strong>Lock sensitive keys:</strong> Freeze any key you want untouched until you say otherwise:
+            <div class="snip"><pre><code>confighub mini lock STRIPE_MODE --reason "Keep test mode"</code></pre></div>
+            <p class="small" style="margin-top:.35rem">Inspect active locks and recent reasons anytime with <code>confighub mini card</code>; unlock later with <code>confighub mini lock --unlock STRIPE_MODE</code>.</p>
+          </li>
+          <li><strong>Undo only config edits cleanly:</strong> Preview reverting agent config changes while leaving your source code untouched:
+            <div class="snip"><pre><code>confighub mini undo --dry-run</code></pre></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="learned">
+        <strong>What you just learned:</strong> Confidence comes built in—no giant <code>CLAUDE.md</code> required. Every chat builds on your earlier decisions, production writes wait for your yes, sensitive keys stay locked, and config reverts stay clean.
+      </div>
+    </article>
+
+    <div class="checkpoint">
+      <strong>Checkpoint 1 — You already have daily superpowers.</strong>
+      <p>With just Steps 1 and 2, every chat remembers <em>why</em>, earlier edits stay intact, direct production writes wait for you, and config-only undo is one command away—100% offline with zero servers. Stop here if you like, or continue to Part 2 for live previews and a dedicated staging → production workflow.</p>
+    </div>
+
+    <!-- PART 2 -->
+    <div class="part-head">
+      <h2>Part 2 · Durable config &amp; safe environments</h2>
+      <span class="part-tag">10 minutes · local hub</span>
+    </div>
+
+    <article class="step-card" id="step-3">
+      <div class="step-kicker"><span class="step-badge">Step 3</span><span>3 minutes</span></div>
+      <h3>Preview ideas live without touching your files</h3>
+
+      <div class="beat">
+        <span class="beat-label">The moment</span>
+        <p>You want to see a setting change running live in your app right now—keeping your repo spotless, leaving staging and production untouched, and finding that exact preview again tomorrow in a new chat.</p>
+      </div>
+
+      <div class="beat">
+        <span class="beat-label">Try this</span>
+        <ol>
+          <li>Inside an app folder (like a tiny <code>greeter</code> app), type:
+            <div class="snip prompt"><pre><code>/confighub:staging</code></pre></div>
+            <p class="small" style="margin-top:.35rem">On first use, this installs the lightweight local hub (<code>cub mini</code>)—still on your laptop, no account or Docker.</p>
+          </li>
+          <li>Ask your agent:
+            <div class="snip prompt"><pre><code>Try a warmer greeting in preview.</code></pre></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="beat">
+        <span class="beat-label">What you’ll see</span>
+        <div class="snip card-out"><pre>╭─ ConfigHub · greeter ─────────────────────────────────────────────────╮
+│ ├── preview     ● http://127.0.0.1:49210  GREETING="Welcome!"         │
+│ ├── staging     ✓ ready (agent updates)   GREETING="Hello, world!"    │
+│ └── production  ✓ in sync (protected)     GREETING="Hello, world!"    │
+├───────────────────────────────────────────────────────────────────────┤
+│ repo files untouched · tomorrow’s chat still finds the preview URL    │
+╰───────────────────────────────────────────────────────────────────────╯</pre></div>
+      </div>
+
+      <div class="learned">
+        <strong>What you just learned:</strong> This is <strong>durable config</strong>. Your settings now live <em>above</em> individual chats, files on disk, and any single host. Your preview runs on its own local port, tomorrow’s chat still knows where it is and why, and—as you’ll see in Part 3—that same durable config is what lets your settings survive disposable sandboxes and move cleanly when you switch services. <em>(You can also run a preview yourself anytime with <code>cub mini preview --staging</code>.)</em>
+      </div>
+    </article>
+
+    <article class="step-card" id="step-4">
+      <div class="step-kicker"><span class="step-badge">Step 4</span><span>3 minutes</span></div>
+      <h3>Let agents ship to staging while you approve production</h3>
+
+      <div class="beat">
+        <span class="beat-label">The moment</span>
+        <p>You want your coding agent to iterate at full speed in <code>staging</code>, while <code>production</code> rolls out cleanly on <em>your</em> schedule and <em>your</em> approval.</p>
+      </div>
+
+      <div class="beat">
+        <span class="beat-label">Try this</span>
+        <ol>
+          <li>Ask your agent to promote the warmer greeting to <code>staging</code>—it updates immediately.</li>
+          <li>Now ask your agent to promote that change to <code>production</code>. Instead of writing straight to production, ConfigHub queues it cleanly at <code>⏳ waiting</code>.</li>
+          <li>Review the exact diff and reason, then approve it yourself:
+            <div class="snip"><pre><code>cub mini waiting --card</code></pre></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Card badge</th><th>What it means</th><th>What you do</th></tr></thead>
+          <tbody>
+            <tr><td><code>⏳ waiting</code></td><td>Ready for <strong>your yes</strong> (prod approval, sandbox promotion, upgrade)</td><td>Review &amp; approve (<code>cub mini waiting --card</code>)</td></tr>
+            <tr><td><code>↻ syncing</code> / <code>⚠ drifted</code></td><td>Delivering to your host, or live host differs from approved config</td><td>Inspect 1:1 check (<code>cub mini deliver --compare --card</code>)</td></tr>
+            <tr><td><code>✓ recorded</code> / <code>✓ in sync</code></td><td>Saved to memory or matching your live host</td><td>Nothing—you’re good</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="learned">
+        <strong>What you just learned:</strong> Speed and safety go together. Your agent moves fast in <code>preview</code> and <code>staging</code>, and <code>production</code> rolls out with a clear, human-approved diff every time.
+      </div>
+    </article>
+
+    <div class="checkpoint">
+      <strong>Checkpoint 2 — A complete local workflow for solo builders.</strong>
+      <p>You now have cross-session memory, isolated local previews, fast staging iteration, and human-approved production rollouts right on your laptop. Continue to Part 3 when you connect live cloud hosts, sandboxes, or multiple apps.</p>
+    </div>
+
+    <!-- PART 3 -->
+    <div class="part-head">
+      <h2>Part 3 · Real hosts, sandboxes &amp; moving services</h2>
+      <span class="part-tag">10 minutes · beyond your laptop</span>
+    </div>
+
+    <article class="step-card" id="step-5">
+      <div class="step-kicker"><span class="step-badge">Step 5</span><span>3 minutes</span></div>
+      <h3>Stay 1:1 with your real host (and spot drift)</h3>
+
+      <div class="beat">
+        <span class="beat-label">The moment</span>
+        <p>Your app runs on Vercel, Fly.io, Heroku, Unikraft, or Kubernetes. You want approved settings to land 1:1 on your live host—and immediately know if someone tweaked an environment variable out-of-band in a dashboard.</p>
+      </div>
+
+      <div class="beat">
+        <span class="beat-label">Try this</span>
+        <ol>
+          <li>Connect your app’s host target (<a href="docs/nextjs-on-vercel.html">Vercel</a> · <a href="docs/rails-on-fly.html">Fly</a> · <a href="docs/heroku.html">Heroku</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">Unikraft</a>).</li>
+          <li>Compare approved config against what is actually running live:
+            <div class="snip"><pre><code>cub mini deliver --compare --card</code></pre></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="learned">
+        <strong>What you just learned:</strong> ConfigHub works <em>beside</em> Git and your hosting platform—never replacing them. And because your approved settings live in durable config rather than only inside one vendor’s dashboard, you stay in sync today and stay free to move hosts tomorrow.
+      </div>
+    </article>
+
+    <article class="step-card" id="step-6">
+      <div class="step-kicker"><span class="step-badge">Step 6</span><span>3 minutes</span></div>
+      <h3>Keep your best settings when sandboxes vanish</h3>
+
+      <div class="beat">
+        <span class="beat-label">The moment</span>
+        <p>You run coding agents inside disposable cloud sandboxes (like Daytona) so they can experiment freely. When the agent finds the winning setting and the sandbox is deleted, you want that setting—and the reason it worked—waiting for you back home.</p>
+      </div>
+
+      <div class="beat">
+        <span class="beat-label">Try this</span>
+        <ol>
+          <li>Run a preview inside a Daytona sandbox with staging’s settings (no production credentials or ConfigHub key inside the sandbox):
+            <div class="snip"><pre><code>cub mini preview --staging --daytona SANDBOX</code></pre></div>
+          </li>
+          <li>Tear down the sandbox—then inspect your settings back in ConfigHub. The winning value and the reason it worked are still there, ready for your review (<a href="docs/examples/walkthroughs/starter-daytona.html">Daytona guide</a> · <a href="docs/ci-and-sandboxes.html">CI &amp; sandboxes</a>).</li>
+        </ol>
+      </div>
+
+      <div class="learned">
+        <strong>What you just learned:</strong> Ephemeral chats and disposable sandboxes are meant to come and go. Your durable config—and the story of <em>why</em> each setting works—outlives them all.
+      </div>
+    </article>
+
+    <article class="step-card" id="step-7">
+      <div class="step-kicker"><span class="step-badge">Step 7</span><span>3 minutes</span></div>
+      <h3>Migrate across services keeping your config</h3>
+
+      <div class="beat">
+        <span class="beat-label">The moment</span>
+        <p>You’re ready to move an app to a new host (say, Heroku to Fly.io or Vercel)—or launch a second service that shares your proven baseline settings—without hand-copying 30 env vars or losing the history behind them.</p>
+      </div>
+
+      <div class="beat">
+        <span class="beat-label">Try this</span>
+        <ul>
+          <li><strong>Move an existing app to a new host:</strong> Connect your new host target and deliver your approved durable config 1:1—keeping every environment (<code>staging</code> / <code>production</code>), value, and reason intact (<a href="docs/heroku.html">Heroku → Fly/Vercel</a>).</li>
+          <li><strong>Launch your next app in minutes with proven defaults:</strong>
+            <div class="snip prompt"><pre><code>/confighub:start-from EXISTING_APP</code></pre></div>
+            <p class="small" style="margin-top:.35rem">Your new app inherits shared defaults and reasons while keeping its own overrides cleanly separated (<a href="starters.html">Starters</a>).</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="learned">
+        <strong>What you just learned:</strong> Your configuration belongs to <strong>your app</strong>, not to one platform’s dashboard. Migrating across services or spinning up your next app becomes fast, clean, and repeatable.
+      </div>
+    </article>
+
+    <!-- PART 4 -->
+    <div class="part-head">
+      <h2>Part 4 · Teams, upgrades &amp; growing up</h2>
+      <span class="part-tag">5 minutes · when you’re ready</span>
+    </div>
+
+    <article class="step-card" id="step-8">
+      <div class="step-kicker"><span class="step-badge">Step 8</span><span>5 minutes</span></div>
+      <h3>Upgrade cleanly and grow into a team</h3>
+
+      <div class="beat">
+        <span class="beat-label">The moment</span>
+        <p>An upstream starter or Helm chart ships a new release (and you want the upgrade while keeping all your overrides)—or teammates, pull requests, and CI agents join the project.</p>
+      </div>
+
+      <div class="beat">
+        <span class="beat-label">Four upgrades you can turn on anytime</span>
+        <ol>
+          <li><strong>Map any unfamiliar GitOps repo (read-only):</strong> run <code>/confighub:inventory</code> before anyone edits a file (<a href="docs/inventory.html">Inventory</a>).</li>
+          <li><strong>Show recorded reasons on every GitHub PR:</strong> add the <a href="docs/review-readme.html">GitHub PR review Action</a> so teammates see every changed setting and <em>why</em>—even without a hub.</li>
+          <li><strong>Take upstream updates while keeping your overrides:</strong> when a starter or <a href="docs/your-own-chart.html">Helm chart</a> updates, ConfigHub previews incoming changes while preserving your custom values and reasons.</li>
+          <li><strong>Graduate from laptop to team:</strong> run <code>/confighub:to-hub</code> to copy local history into a <strong>shared hub</strong> (<a href="https://docs.confighub.com">confighub.com</a> or <a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>) for per-agent keys, named human approvers, and fleet queries with plain <code>cub</code> (<a href="docs/cub-mini-and-cub.html"><code>cub mini</code> vs. <code>cub</code></a>).</li>
+        </ol>
+      </div>
+
+      <div class="learned">
+        <strong>What you just learned:</strong> You never have to start over. The same 10-second plugin grows smoothly from one developer’s laptop to a full team and Kubernetes fleet.
+      </div>
+    </article>
+
+    <!-- Cheat Sheet -->
+    <article class="step-card" id="cheat-sheet">
+      <div class="step-kicker"><span class="step-badge">Cheat sheet</span><span>Everything you unlocked on one card</span></div>
+      <h3>Commands at a glance</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>What you want to do</th><th>Command</th></tr></thead>
+          <tbody>
+            <tr><td>See why a setting changed</td><td><code>/confighub:why SETTING</code></td></tr>
+            <tr><td>Summarize all agent config edits in this folder</td><td><code>/confighub:changes</code></td></tr>
+            <tr><td>Lock a sensitive key against agent edits</td><td><code>confighub mini lock KEY --reason "..."</code></td></tr>
+            <tr><td>Undo only config edits (leave code untouched)</td><td><code>confighub mini undo --dry-run</code></td></tr>
+            <tr><td>Add previews, staging, and gated production</td><td><code>/confighub:staging</code></td></tr>
+            <tr><td>Review &amp; approve changes waiting for you</td><td><code>cub mini waiting --card</code></td></tr>
+            <tr><td>Check live host vs. approved config (1:1 drift)</td><td><code>cub mini deliver --compare --card</code></td></tr>
+            <tr><td>Start a new app inheriting shared defaults</td><td><code>/confighub:start-from APP</code></td></tr>
+            <tr><td>Map an unfamiliar GitOps repo (read-only)</td><td><code>/confighub:inventory</code></td></tr>
+            <tr><td>Copy local history into a shared team hub</td><td><code>/confighub:to-hub</code></td></tr>
+            <tr><td>Remove everything cleanly</td><td><code>cub mini uninstall --delete-data</code> (<a href="docs/journeys/going-back.html">Going back</a>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:1rem">
+        <strong>Next:</strong> <a href="first-look.html">Three 5-minute exercises</a> · <a href="guides.html">Guides by stack</a> · <a href="docs/words.html">Words (Glossary)</a> · <a href="reference.html">All docs</a>
+      </p>
+    </article>
+  </main>
+</div>
+
+<footer>
+  <p>ConfigHub · <a href="index.html">Overview</a> · <a href="learn.html">Learn in 8 steps</a> · <a href="first-look.html">Try first</a> · <a href="guides.html">Guides</a> · <a href="reference.html">Docs</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a></p>
+</footer>
+
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    function readTheme() {
+      try {
+        var v = localStorage.getItem("confighub-theme");
+        return v === "light" || v === "dark" ? v : "system";
+      } catch (e) { return "system"; }
+    }
+    function applyTheme(mode) {
+      if (mode === "system") root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", mode);
+      document.querySelectorAll("[data-theme-switch] button[data-th]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-th") === mode));
+      });
+    }
+    document.querySelectorAll("[data-theme-switch]").forEach(function (sw) {
+      sw.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-th]");
+        if (!btn) return;
+        var mode = btn.getAttribute("data-th");
+        try {
+          if (mode === "system") localStorage.removeItem("confighub-theme");
+          else localStorage.setItem("confighub-theme", mode);
+        } catch (err) {}
+        applyTheme(mode);
+      });
+    });
+    applyTheme(readTheme());
+
+    document.querySelectorAll("[data-client-tab]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var target = tab.getAttribute("data-client-tab");
+        document.querySelectorAll("[data-client-tab]").forEach(function (t) {
+          t.setAttribute("aria-selected", String(t.getAttribute("data-client-tab") === target));
+        });
+        document.querySelectorAll("[data-client-pane]").forEach(function (p) {
+          p.hidden = p.getAttribute("data-client-pane") !== target;
+        });
+      });
+    });
+
+    document.querySelectorAll(".snip:not(.card-out)").forEach(function (box) {
+      var code = box.querySelector("code");
+      if (!code || !navigator.clipboard) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = "Copy";
+      btn.addEventListener("click", function () {
+        navigator.clipboard.writeText(code.textContent).then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1400);
+        });
+      });
+      box.appendChild(btn);
+    });
+  })();
+</script>
+</body>
+</html>
