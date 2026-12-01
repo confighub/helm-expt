@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Build a new app in Claude Code (with staging, preview, and gated production) — ConfigHub for coding agents documentation (docs/journeys/new-app.md).">
-<title>Build a new app in Claude Code (with staging, preview, and gated production) · ConfigHub for coding agents</title>
+<meta name="description" content="Build &amp; deploy your first app (with staging, preview, and gated production) — ConfigHub for coding agents documentation (docs/journeys/new-app.md).">
+<title>Build &amp; deploy your first app (with staging, preview, and gated production) · ConfigHub for coding agents</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
@@ -34,8 +34,8 @@
     <span class="small muted"><a href="../../reference.html">Docs</a> / <code>docs/journeys/new-app.md</code></span>
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/new-app.md">Source on GitHub →</a>
   </div>
-<h1 id="build-a-new-app-in-claude-code-with-staging-preview-and-gated-production">Build a new app in Claude Code (with staging, preview, and gated production)</h1>
-<p>Start with the app you want. Ask <strong>“Build a small Node app for my neighborhood market. Give it a heading I can change in .env, run it locally and give me the link.”</strong> Open the page. When you want to compare two headings, ask for a preview you can reopen tomorrow. ConfigHub can keep that preview and help a fresh chat find it. <a href="existing-app.html#run-a-preview-of-my-app">Try a running preview</a>.</p>
+<h1 id="build--deploy-your-first-app-with-staging-preview-and-gated-production">Build &amp; deploy your first app (with staging, preview, and gated production)</h1>
+<p>Build a new app with your coding agent without juggling fiddly <code>.env</code> files, worrying about agents breaking live settings, or locking yourself into one host. Start with the app you want: ask <strong>“Build a small Node app for my neighborhood market. Give it a heading I can change in .env, run it locally and give me the link.”</strong> Open the page. When you want to compare two headings, ask for a preview you can reopen tomorrow. ConfigHub keeps that preview, helps a fresh chat find it, lets you deploy to any service easily, and makes it easy to go back anytime (<a href="../learn.html">Learn in 8 tiny steps</a> · <a href="existing-app.html#run-a-preview-of-my-app">Try a running preview</a>).</p>
 <h2 id="if-you-want-staging-and-production-from-the-start">If you want staging and production from the start</h2>
 <ol class="tight">
 <li><p><strong>Install the plugin</strong> (<a href="../plugin-readme.html#install">README</a>) and open a fresh <code>claude</code> session in an empty Git folder:</p>
@@ -73,6 +73,16 @@
 <li>Later improvements on <code>greeter</code> can flow to <code>catalog</code> via <code>cub mini upgrade greeter-base/app</code> (<a href="../examples/walkthroughs/story-18-dev-intent.html">walkthrough with every command</a>).</li>
 </ul>
 <p>If you already have the catalog app and a settings file such as <code>.env</code>, open that folder in Claude Code and use <code>/confighub:start-from greeter</code> to link it. In an empty folder, use the request above to build the app first.</p>
+<h2 id="deploy-to-any-service-easily-and-go-back-anytime">Deploy to any service easily (and go back anytime)</h2>
+<p>Once your app works locally, connect a real host target—no clicking through fiddly env-variable screens on every cloud dashboard, and you can migrate across services later keeping your config:</p>
+<ul class="tight">
+<li><strong>Vercel:</strong> <a href="../nextjs-on-vercel.html">Next.js on Vercel</a> · <a href="../examples/walkthroughs/starter-vercel.html">Vercel walkthrough</a></li>
+<li><strong>Fly.io:</strong> <a href="../rails-on-fly.html">Rails on Fly</a></li>
+<li><strong>Heroku (or moving off Heroku):</strong> <a href="../heroku.html">An app on Heroku</a> · <a href="../examples/walkthroughs/starter-heroku.html">Heroku walkthrough</a></li>
+<li><strong>Unikraft Cloud:</strong> <a href="../examples/walkthroughs/starter-unikraft.html">Unikraft walkthrough</a></li>
+<li><strong>Kubernetes / Argo CD / Flux:</strong> <a href="gitops-app.html">GitOps app guide</a></li>
+</ul>
+<p><strong>Need to go back?</strong> Run <code>confighub mini undo</code> to revert only config edits while leaving your code untouched, refuse any pending production change with <code>cub mini refuse</code>, or export plain files and remove ConfigHub anytime (<a href="going-back.html">Going back</a>).</p>
 <h2 id="what-it-takes--what-you-have">What it takes &amp; what you have</h2>
 <ul class="tight">
 <li><strong>Download:</strong> First use downloads the local hub (<a href="../install-mini.html#the-current-release">size</a>) into <code>~/.confighub/mini</code> and runs ConfigHub + PostgreSQL on <code>127.0.0.1</code> only. <strong>No Docker, no account.</strong></li>
