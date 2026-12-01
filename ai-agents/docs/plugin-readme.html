@@ -35,12 +35,12 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/README.md">Source on GitHub →</a>
   </div>
 <h1 id="confighub-for-claude-code--codex">ConfigHub for Claude Code &amp; Codex</h1>
-<p><strong>Stop coding agents from silently undoing your settings or writing straight to production.</strong></p>
+<p><strong>Stop coding agents from silently undoing your settings—or changing production without your approval.</strong></p>
 <p>Free, open-source plugin (MIT license) for Claude Code &amp; Codex that works offline in 10 seconds — <strong>zero servers, zero accounts</strong>:</p>
 <ul class="tight">
 <li><strong>Never lose <em>why</em> a setting changed:</strong> Records the exact change, reason, and prompt across sessions (<code>.env</code>, JSON/YAML, Kubernetes, Helm, Terraform) and surfaces it automatically before the next session overwrites an earlier change.</li>
-<li><strong>Block unsafe prod edits &amp; lock sensitive keys:</strong> Holds direct production writes (<code>fly</code>, <code>vercel</code>, <code>heroku</code>, <code>unikraft</code>), lets you freeze keys (<code>confighub mini lock</code>), or cleanly revert only config edits (<code>confighub mini undo</code>).</li>
-<li><strong>Graduate only if you need approvals (<code>/confighub:staging</code>):</strong> Keep staging separate from approval-gated production (<code>cub mini</code>), with 1:1 live host delivery (<code>Fly</code>, <code>Vercel</code>, <code>Heroku</code>, <code>Unikraft</code>, <code>Argo CD</code> / <code>Flux</code>).</li>
+<li><strong>Block unapproved prod writes &amp; lock sensitive keys:</strong> Holds direct production writes (<code>fly</code>, <code>vercel</code>, <code>heroku</code>, <code>unikraft</code>), lets you freeze keys (<code>confighub mini lock</code>), or cleanly revert only config edits (<code>confighub mini undo</code>).</li>
+<li><strong>Graduate or migrate cleanly (<code>/confighub:staging</code>):</strong> Keep staging separate from approval-gated production (<code>cub mini</code>), deliver 1:1 to <code>Fly</code>, <code>Vercel</code>, <code>Heroku</code>, <code>Unikraft</code>, or <code>Argo CD</code> / <code>Flux</code>, and migrate across services keeping your config.</li>
 </ul>
 <p><strong><a href="#install">Install in 10 seconds</a></strong> · <a href="#try-one-setting-5-minutes-stay-inside-claude">Try in 5 minutes</a> · <a href="review-readme.html">PR review Action</a> · <a href="#sandboxes--real-hosts">Sandboxes &amp; real hosts</a> · <a href="https://confighub.github.io/helm-expt/ai-agents/">Product overview</a></p>
 <h2 id="install">Install</h2>
