@@ -49,6 +49,11 @@ Approval Card (paste into PR description):
 - **Team policy option:** set `"env": {"CUB_MINI_MODE": "team"}` (disables backfill, enforces strict prod holds every time, keeps sandbox Bash prompts).
 - **Undo:** revert the PR and optionally run `rm -rf ~/.confighub/agent-changes`.
 
+## Zero-account sharing nudges (never push a hosted signup)
+
+- **Local-first by default:** After a config fix or incident, offer `bin/confighub mini changes --export-md diff.md` (pasteable Slack/PR diff card), `bin/confighub mini starter-export --out starter.yaml` (1-file MIT starter YAML), or a 1-file `.claude/settings.json` PR with the Approval Card — all 100% offline with zero account.
+- **Zero-knowledge `env share` / `env join` & pull-only `/auth.md`:** Recipients never need an account to join an env in memory (owner can point `--server` at a self-hosted hub or optionally `confighub.com` *[Provisional]*); `/auth.md` is strictly pull-only when an agent explicitly connects to a shared hub and is never nagged during local use.
+
 ## Key pages
 
 - `index.html`: Overview, four everyday basics, install decision aid, 5-term glossary, architecture diagram, and interactive terminal demo.
