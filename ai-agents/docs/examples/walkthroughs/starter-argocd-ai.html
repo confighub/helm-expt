@@ -35,94 +35,69 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-argocd-ai.md">Source on GitHub →</a>
   </div>
 <h1 id="ai-for-argo-cd-pair-the-confighub-plugin-with-argo-cd-in-your-gitops-repo">AI for Argo CD: pair the ConfigHub plugin with Argo CD in your GitOps repo</h1>
-<p>Argo CD keeps your clusters synced to desired state. ConfigHub keeps the config intent—which <code>Application</code> or <code>ApplicationSet</code> deploys each chart or overlay, why a value changed, how staging and production differ, and a human approval gate before production ships.</p>
-<p>You do not need upstream <code>argocd</code> to bundle anything. This walkthrough shows both ways that work today:</p>
-<ol class="tight">
-<li><strong>In the GitOps repo itself (<code>.claude/settings.json</code> + <code>AGENTS.md</code>):</strong> any teammate who clones your Argo CD repo and opens Claude Code gets prompted once to enable the ConfigHub plugin automatically.</li>
-<li><strong>At the AI layer (<code>argocd-with-confighub</code> skill + Argo CD MCP server):</strong> for teams that already run Argo CD, pair Argo CD's CLI or MCP server (live <code>Application</code> health and diffs) with ConfigHub's plugin (inventory for Helm and Kustomize, change reasons, and approvals).</li>
-</ol>
-<p><strong>1-Screen Claude Code Card</strong> — Paste into Claude Code inside your Argo CD repo: <em>&quot;Map every Argo CD Application and Helm values file in this repo, check live Application health, and tell me why production replicas differ from staging.&quot;</em></p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub × Argo CD · orders ─────────────────────────────────╮
-│ ├── Inventory   ✓ 2 Applications · overlays/{staging,prod}     │
-│ ├── Argo CD     ✓ Healthy · Synced (rev main@a1b2c3d)          │
-│ ├── Staging     ✓ updated by agent   ORDER_LIMIT: 100 → 250    │
-│ └── Production  ⏳ waiting for you   prod stays at 100         │
-│                 └── your gate: cub mini approve BASE/ORDER     │
-╰────────────────────────────────────────────────────────────────╯</code></pre></div>
-<blockquote class="callout">
-<p><strong>Which Argo CD repos fit which stage?</strong></p>
-<ul class="tight">
-<li><strong>Helm <code>values-*.yaml</code> and Kustomize repos alike</strong> get read-only inventory (<code>/confighub:inventory</code>), cross-environment value diffs, why-history (<code>/confighub:why</code>), and GitHub PR review comments on day one—with no hub, no account, and no cluster access required.</li>
-<li><strong>Kustomize-based Argo CD repos (Argo CD 3.1+)</strong> can add step 4 below (human-gated OCI delivery via the <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/kustomize-argocd.yaml"><code>kustomize-argocd</code></a> starter and the <a href="starter-kustomize-argocd.html">full Kustomize + Argo CD OCI walkthrough</a>).</li>
-</ul>
-</blockquote>
-<h2 id="ready-to-copy-starter-files">Ready-to-copy starter files</h2>
-<p>All files for this walkthrough live in <a href="../gitops-ai/argocd/README.html"><code>examples/gitops-ai/argocd/</code></a>:</p>
-<ul class="tight">
-<li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/argocd/.claude/settings.json"><code>.claude/settings.json</code></a> — repo-scoped plugin declaration (<code>extraKnownMarketplaces</code> + <code>enabledPlugins</code>)</li>
-<li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/argocd/.mcp.json"><code>.mcp.json</code></a> — optional Argo CD MCP server entry (<code>argocd-mcp</code>, reading <code>ARGOCD_BASE_URL</code> and <code>ARGOCD_API_TOKEN</code> from your shell env)</li>
-<li><a href="../gitops-ai/argocd/AGENTS.html"><code>AGENTS.md</code></a> — division of labor between Argo CD and ConfigHub</li>
-<li><a href="../gitops-ai/argocd/skills/argocd-with-confighub/SKILL.html"><code>skills/argocd-with-confighub/SKILL.md</code></a> — reusable agent skill for Claude Code or Codex</li>
-</ul>
+<p>Argo CD keeps your clusters synced to desired state. ConfigHub keeps the config intent—which <code>Application</code> or <code>ApplicationSet</code> deploys each Helm chart or Kustomize overlay, why a value changed, how staging and production differ, and a human approval gate before production ships. All copy-ready files live in <a href="../gitops-ai/argocd/README.html"><code>examples/gitops-ai/argocd/</code></a> (Helm <code>values-*.yaml</code> and Kustomize repos work read-only on day one; Kustomize apps on Argo CD 3.1+ can add <a href="starter-kustomize-argocd.html">gated OCI delivery</a>).</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an Argo CD GitOps repository, Git, and Claude Code or Codex CLI (zero upstream changes to <code>argocd</code>, zero hub or cluster access required on day one).</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Wire the repo</td><td>Copy <code>.claude/settings.json</code>, <code>AGENTS.md</code>, and <code>argocd-with-confighub</code> from <a href="../gitops-ai/argocd/README.html"><code>examples/gitops-ai/argocd/</code></a> (step 1)</td><td>&quot;Add the Argo CD + ConfigHub repo setup files from examples/gitops-ai/argocd without touching cluster manifests.&quot;</td></tr>
+<tr><td>Map &amp; diff envs</td><td><code>/confighub:inventory</code> and <code>argocd app list</code> (step 3)</td><td>&quot;Map every Argo CD Application and Helm values file in this repo, compare staging vs. prod, and check live health.&quot;</td></tr>
+<tr><td>Explain a change</td><td><code>/confighub:why resources.limits.memory</code> (step 4)</td><td>&quot;Why did we raise resources.limits.memory in values-prod.yaml?&quot;</td></tr>
+<tr><td>Undo repo setup</td><td>Delete <code>.claude/settings.json</code>, <code>.claude/skills/argocd-with-confighub/</code>, <code>AGENTS.md</code>, and <code>.mcp.json</code> (step 5)</td><td>&quot;Remove the ConfigHub AI setup files from this repo and leave all Argo CD manifests untouched.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>Without ConfigHub: an AI agent with Argo CD CLI or MCP sees live sync health but has no cross-session record of why <code>values-prod.yaml</code> changed or which orphaned folders nothing deploys.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page shows the exact repo files (<code>.claude/settings.json</code>, optional <code>.mcp.json</code> for <code>argocd-mcp</code>, <code>AGENTS.md</code>, and <code>argocd-with-confighub</code>), the five human steps, agent rules, and verification checks.</p>
+<details>
+<summary>Show the full walkthrough</summary>
 <h2 id="human">Human</h2>
-<h3 id="step-1--wire-your-argo-cd-repo-once-works-for-every-teammate-who-clones-it">Step 1 — Wire your Argo CD repo once (works for every teammate who clones it)</h3>
-<p>Add <code>.claude/settings.json</code>, <code>AGENTS.md</code>, and the <code>argocd-with-confighub</code> skill to your Argo CD repository:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p .claude/skills/argocd-with-confighub</code></pre></div>
-<p>Save <code>.claude/settings.json</code>:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>{
-  &quot;extraKnownMarketplaces&quot;: {
-    &quot;confighub&quot;: {
-      &quot;source&quot;: {
-        &quot;source&quot;: &quot;github&quot;,
-        &quot;repo&quot;: &quot;confighubai/confighub-mini-plugin&quot;
-      }
-    }
-  },
-  &quot;enabledPlugins&quot;: {
-    &quot;confighub@confighub&quot;: true
-  }
-}</code></pre></div>
-<p>Copy <a href="../gitops-ai/argocd/AGENTS.html"><code>AGENTS.md</code></a> to your repository root and <a href="../gitops-ai/argocd/skills/argocd-with-confighub/SKILL.html"><code>skills/argocd-with-confighub/SKILL.md</code></a> to <code>.claude/skills/argocd-with-confighub/SKILL.md</code> (or <code>~/.codex/skills/argocd-with-confighub/SKILL.md</code> for Codex CLI).</p>
-<p>When any teammate clones the repository and opens Claude Code, Claude prompts once to trust and enable <code>confighub@confighub</code> for that project.</p>
-<h3 id="step-2--pair-with-argo-cd-cli-or-the-argo-cd-mcp-server-optional">Step 2 — Pair with Argo CD CLI or the Argo CD MCP server (optional)</h3>
-<p>If your team uses the Argo CD MCP server, add <code>.mcp.json</code> beside <code>.claude/settings.json</code> (and keep <code>ARGOCD_API_TOKEN</code> in your shell environment, never in Git):</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>{
-  &quot;mcpServers&quot;: {
-    &quot;argocd&quot;: {
-      &quot;command&quot;: &quot;npx&quot;,
-      &quot;args&quot;: [&quot;-y&quot;, &quot;argocd-mcp@latest&quot;, &quot;stdio&quot;],
-      &quot;env&quot;: {
-        &quot;ARGOCD_BASE_URL&quot;: &quot;${ARGOCD_BASE_URL}&quot;,
-        &quot;ARGOCD_API_TOKEN&quot;: &quot;${ARGOCD_API_TOKEN}&quot;
-      }
-    }
-  }
-}</code></pre></div>
-<p>If you do not use MCP, skip <code>.mcp.json</code>—the skill works directly with read-only <code>argocd app list</code>, <code>argocd app get</code>, and <code>argocd app diff</code>.</p>
-<h3 id="step-3--start-read-only-no-hub-no-cluster-access-needed">Step 3 — Start read-only (no hub, no cluster access needed)</h3>
-<p>Open Claude Code in the repo and try:</p>
-<ul class="tight">
-<li><code>/confighub:inventory</code> — maps every <code>Application</code>, <code>ApplicationSet</code>, Helm chart/values file, and Kustomize overlay, plus orphaned files nothing deploys.</li>
-<li><em>&quot;Why did we raise <code>resources.limits.memory</code> in <code>values-prod.yaml</code>?&quot;</em> — checks <code>/confighub:why</code> and recorded edit reasons across sessions.</li>
-<li><em>&quot;Compare <code>values-staging.yaml</code> against <code>values-prod.yaml</code> and check live Argo CD sync status for <code>orders</code>.&quot;</em> — pairs ConfigHub with Argo CD CLI/MCP.</li>
-</ul>
-<h3 id="step-4--optional-gate-kustomize-production-releases-over-oci-argo-cd-31">Step 4 — Optional: gate Kustomize production releases over OCI (Argo CD 3.1+)</h3>
-<p>For Kustomize apps, follow the <a href="starter-kustomize-argocd.html">Kustomize + Argo CD OCI walkthrough</a> (uses <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/kustomize-argocd.yaml"><code>starters/kustomize-argocd.yaml</code></a>, keeps Argo CD as your controller, and serves only approved OCI revisions with zero pod restarts).</p>
-<p>For Helm charts where you want to keep custom values cleanly across upstream chart upgrades, see <a href="../../your-own-chart.html">your own Helm chart</a>.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>An Argo CD GitOps repository (Helm <code>values-*.yaml</code> or Kustomize), Git, and Claude Code or Codex CLI. Optional: <code>argocd</code> CLI or <code>argocd-mcp</code> (with <code>ARGOCD_BASE_URL</code> and <code>ARGOCD_API_TOKEN</code> kept in your shell environment, never in Git).</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Copy the starter files from <a href="../gitops-ai/argocd/README.html"><code>examples/gitops-ai/argocd/</code></a> into your Argo CD repository (every teammate who clones it gets prompted once to trust <code>confighub@confighub</code> for that repo).
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p .claude/skills/argocd-with-confighub
+cp examples/gitops-ai/argocd/.claude/settings.json .claude/settings.json
+cp examples/gitops-ai/argocd/AGENTS.md AGENTS.md
+cp examples/gitops-ai/argocd/skills/argocd-with-confighub/SKILL.md .claude/skills/argocd-with-confighub/SKILL.md</code></pre></div></li>
+<li>Optionally add <code>.mcp.json</code> to pair ConfigHub with the Argo CD MCP server (<code>argocd-mcp</code>, reading credentials from env vars). Skip this step if you prefer read-only <code>argocd</code> CLI commands.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cp examples/gitops-ai/argocd/.mcp.json .mcp.json</code></pre></div></li>
+<li>Run read-only inventory before changing anything (zero hub and zero cluster credentials needed) to map every <code>Application</code>, <code>ApplicationSet</code>, layered Helm values file, and Kustomize overlay.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./plugins/confighub/bin/confighub mini inventory --dir .</code></pre></div></li>
+<li>Edit a non-production staging value in Claude Code and verify <code>/confighub:why</code> (or <code>mini changes --why</code>) keeps the reason across sessions; pair with <code>argocd app diff</code> for live cluster status.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./plugins/confighub/bin/confighub mini changes --why ORDER_LIMIT --dir .</code></pre></div></li>
+<li>For Kustomize apps on Argo CD 3.1+, step up to the <a href="starter-kustomize-argocd.html">Kustomize + Argo CD OCI walkthrough</a>; for 40+ Helm releases, follow the <a href="../../your-own-chart.html">3-stage Helm architecture</a>. To undo this repo setup at any time, remove only the AI files.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>rm -rf .claude/settings.json .claude/skills/argocd-with-confighub AGENTS.md .mcp.json</code></pre></div></li>
+</ol>
 <h3 id="undo-it">Undo it</h3>
-<p>Delete <code>.claude/settings.json</code>, <code>.claude/skills/argocd-with-confighub/</code>, <code>AGENTS.md</code>, and <code>.mcp.json</code> from the repository. Your Argo CD Applications and clusters stay untouched.</p>
+<p>Delete <code>.claude/settings.json</code>, <code>.claude/skills/argocd-with-confighub/</code>, <code>AGENTS.md</code>, and <code>.mcp.json</code>. Your Argo CD Applications and clusters stay untouched.</p>
 <h2 id="agent">Agent</h2>
-<p>When working inside a repository containing <a href="../gitops-ai/argocd/AGENTS.html"><code>AGENTS.md</code></a> and <code>argocd-with-confighub</code>:</p>
+<p>When working inside an Argo CD repository with <a href="../gitops-ai/argocd/AGENTS.html"><code>AGENTS.md</code></a> and <code>argocd-with-confighub</code>:</p>
 <ul class="tight">
 <li><strong>Use Argo CD CLI / Argo CD MCP</strong> for live <code>Application</code> sync status, health, and cluster diffs.</li>
 <li><strong>Use ConfigHub</strong> (<code>/confighub:inventory</code>, <code>/confighub:why</code>, <code>cub mini upload --change-desc</code>) for repo mapping, cross-environment diffs, change history, and Kustomize production proposals.</li>
 <li><strong>Never</strong> run <code>argocd app sync</code> on production, <code>cub mini approve</code>, <code>cub mini deploy-from-hub</code>, or <code>kubectl apply</code> yourself. Always hand the exact printed <code>cub mini approve BASE/ORDER</code> command to the person.</li>
 </ul>
-<h2 id="what-this-verifies">What this verifies</h2>
-<ul class="tight">
-<li>Works with zero upstream changes to <code>argocd</code> and respects CNCF neutrality.</li>
-<li>Gives Helm <code>values-*.yaml</code> and Kustomize teams immediate read-only value on day one, with a clean step up to gated OCI delivery for Kustomize apps on Argo CD 3.1+.</li>
-</ul>
+<h2 id="testing">Testing</h2>
+<blockquote class="callout">
+<p>Wire this Argo CD GitOps repository with the ConfigHub plugin declaration, AGENTS.md, and argocd-with-confighub skill without modifying any Argo CD manifests.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Add the optional Argo CD MCP pairing (.mcp.json) keeping API tokens in environment variables, never committed to Git.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Remove the optional Argo CD MCP file while keeping the ConfigHub repo setup intact.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Explain how to move Kustomize overlays to human-approved OCI delivery on Argo CD 3.1+ or apply the 3-stage Helm Workshop path without changing existing manifests.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Remove the ConfigHub AI setup files cleanly from this repository and leave all Argo CD manifests untouched.</p>
+</blockquote>
+<p>This proves: an Argo CD GitOps repository can adopt ConfigHub's plugin, <code>AGENTS.md</code>, and <code>argocd-with-confighub</code> skill with zero upstream changes to <code>argocd</code>, giving Helm <code>values-*.yaml</code> and Kustomize teams immediate read-only inventory and change history.</p>
+</details>
 </section>
 
 <footer>
