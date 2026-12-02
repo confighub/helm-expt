@@ -238,7 +238,7 @@ footer p { max-width: none; }
             <button type="button" class="copy-btn" data-copy aria-label="Copy Claude Code install">Copy</button>
             <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
           </div>
-          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">On first use in a folder, reads the last 30 days of local Claude Code transcripts (storing prompts and up to 1,500 chars of replies locally) so you can ask why last week’s edit happened — set <code>CUB_MINI_EARLIER_SESSIONS=0</code> <em>before first opening a folder</em> to opt out. Add <code>--scope project</code> for one repo only; already have <code>confighub-skills</code>? Check <code>claude plugin marketplace list</code>. <a href="docs/security.html" style="color:#b5eddb">Security review →</a></p>
+          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">Free &amp; open source (MIT); hosted team hubs on <code>confighub.com</code> are a separate commercial product. Hooks run locally in <strong>16–25 ms median</strong>; first use in a folder checks the last 30 days of local Claude Code transcripts (set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand only, or <code>CUB_MINI_MODE=team</code> for strict team defaults). Add <code>--scope project</code> for one repo only. <a href="docs/security.html" style="color:#b5eddb">Security review &amp; zero-network proof →</a></p>
         </div>
         <div class="client-pane" data-client-pane="codex" hidden>
           <div class="snip">
@@ -253,7 +253,7 @@ footer p { max-width: none; }
         <a class="btn" href="learn.html">Learn step by step</a>
         <a class="btn" href="#first-prompt">Start right in your chat</a>
       </p>
-      <p class="small" style="margin-top:.85rem;color:#c7d8e8"><strong>Platform team on Helm + Argo CD, Flux, or Sveltos?</strong> <a href="docs/inventory.html" style="color:#b5eddb">Standalone read-only inventory (no plugin)</a> · <a href="starters.html#gitops-ai-starters" style="color:#b5eddb">Flux, Argo &amp; Sveltos AI starter packs</a> · <a href="docs/review-readme.html" style="color:#b5eddb">PR review Action</a> · <a href="../site/bring-argo-into-confighub.html" style="color:#b5eddb">Argo onboarding</a> · <a href="../site/" style="color:#b5eddb">K8s Workshop →</a> &nbsp;|&nbsp; <strong>Moving off Heroku?</strong> <a href="guides.html#heroku" style="color:#b5eddb">Compare &amp; move →</a></p>
+      <p class="small" style="margin-top:.85rem;color:#c7d8e8"><strong>Platform team on Helm + Argo CD, Flux, or Sveltos?</strong> <a href="docs/inventory.html" style="color:#b5eddb">Standalone read-only inventory (no plugin, no 12-chart cap)</a> · <a href="starters.html#gitops-ai-starters" style="color:#b5eddb">Flux, Argo &amp; Sveltos AI starter packs</a> · <a href="docs/review-readme.html" style="color:#b5eddb">PR review Action (the PR is the gate)</a> · <a href="../site/bring-argo-into-confighub.html" style="color:#b5eddb">Argo onboarding (K8s Workshop)</a> · <a href="../site/" style="color:#b5eddb">K8s Workshop →</a> &nbsp;|&nbsp; <strong>Moving off Heroku?</strong> <a href="guides.html#heroku" style="color:#b5eddb">Compare &amp; move →</a> &nbsp;|&nbsp; <strong>AI agents:</strong> <a href="llms.txt" style="color:#b5eddb">read <code>llms.txt</code> first</a></p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -433,7 +433,7 @@ package.json                              ├─▶ <strong>staging</strong>    
     <div class="card">
       <span class="badge ok">Step 1 · Zero servers</span>
       <h3>Plugin in your folder</h3>
-      <p class="small">Open-source hooks for Claude Code and Codex. Stores change reasons locally in <code>~/.confighub</code>, warns before silent overwrites, and pauses direct prod writes.</p>
+      <p class="small">Open-source hooks for Claude Code and Codex (~16–25 ms/call). Stores change reasons locally in <code>~/.confighub</code>, warns before silent overwrites, and holds direct prod secret/env commands on the first attempt (or <em>every</em> attempt with <code>CUB_MINI_MODE=team</code>).</p>
       <p class="small"><a href="plugin.html">How the Plugin works →</a></p>
     </div>
     <div class="card">
@@ -462,7 +462,7 @@ package.json                              ├─▶ <strong>staging</strong>    
   </div>
 
   <div class="callout">
-    <strong>ConfigHub sits beside Git, your host, and Argo CD / Flux.</strong> Git still holds your code and your host still runs your app—ConfigHub holds durable settings, reasons, and approval gates above them. <em>Boundary:</em> production gates hold when the agent uses ConfigHub’s scoped key; an agent holding direct host credentials can bypass the hub (<a href="trust.html">Proof &amp; limits</a> · <a href="docs/security.html">Security review</a>).
+    <strong>ConfigHub does not deploy your app or scaffold code.</strong> Your host CLI (Vercel, Fly, Heroku, Unikraft) or GitOps controller (Argo CD, Flux, Sveltos) still deploys; a <strong>starter</strong> is a 1-file YAML of default settings and reasons, not a code template. <strong>New app or existing app?</strong> Fits by tier, not app age: <strong>Plugin</strong> works in any folder (even empty) · <strong>Local hub</strong> fits any app with staging + prod · <strong>Compare / Inventory</strong> fit existing deployed apps · <strong>Shared defaults</strong> pay off from app #2 onward (<a href="docs/journeys/new-app.html">New app</a> · <a href="docs/journeys/existing-app.html">Existing app</a>). <em>Boundary:</em> hard server-side production gates require the hub + a scoped agent key (<a href="trust.html">Proof &amp; limits</a> · <a href="docs/security.html">Security review</a>).
   </div>
 
   <details style="margin-top:1rem">

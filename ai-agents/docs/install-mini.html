@@ -39,14 +39,19 @@
 <p>This page shows how to install it: in one step from Claude Code, on its own without the Claude plugin, and in a container or CI job. It is also the one page that says which versions are current; other pages link here rather than name a version.</p>
 <h2 id="the-current-release">The current release</h2>
 <div class="tablewrap"><table>
-<thead><tr><th>What</th><th>Version</th></tr></thead>
+<thead><tr><th>What</th><th>Version / Tag</th></tr></thead>
 <tbody>
-<tr><td>the local hub</td><td>0.11.24-mini.53</td></tr>
-<tr><td>The ConfigHub server inside it</td><td>v0.11.24</td></tr>
-<tr><td><code>cub</code>, ConfigHub's command-line tool, inside it</td><td>v0.11.24</td></tr>
-<tr><td>The download</td><td>Choose your platform in the <a href="https://github.com/confighubai/confighub-mini-plugin/releases/tag/mini-v0.11.24-mini.53">release assets</a> to see its download size</td></tr>
+<tr><td>the local hub</td><td><code>0.11.24-mini.53</code> (GitHub release tag: <code>mini-v0.11.24-mini.53</code>)</td></tr>
+<tr><td>The ConfigHub server inside it</td><td><code>v0.11.24</code></td></tr>
+<tr><td><code>cub</code>, ConfigHub's command-line tool, inside it</td><td><code>v0.11.24</code></td></tr>
+<tr><td>The download</td><td>Choose your platform in the <a href="https://github.com/confighubai/confighub-mini-plugin/releases/tag/mini-v0.11.24-mini.53">release assets (<code>mini-v0.11.24-mini.53</code>)</a> to see its download size</td></tr>
 </tbody>
 </table></div>
+<p><strong>Which commands need the local hub vs. the plugin alone:</strong></p>
+<ul class="tight">
+<li><strong>Plugin alone (<code>bin/confighub mini ...</code>, zero hub needed):</strong> <code>changes</code>, <code>why</code>, <code>card</code>, <code>lock</code>, <code>undo</code>, <code>inventory</code>, <code>review</code>, <code>exec</code> (test-mode key guard + local capture).</li>
+<li><strong>Local hub (<code>cub mini ...</code>, downloaded by <code>/confighub:staging</code> or <code>bin/confighub mini get</code>):</strong> <code>install</code>, <code>adopt</code>, <code>preview</code>, <code>set</code>, <code>upload</code>, <code>waiting</code>, <code>approve</code>, <code>refuse</code>, <code>deliver</code>, <code>rollback</code>, <code>secret</code>, <code>copy</code>.</li>
+</ul>
 <p>The Claude plugin's own version is on the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>. <code>bin/confighub mini get</code> always gets the newest local hub.</p>
 <h2 id="what-you-are-installing">What you are installing</h2>
 <p><a href="https://docs.confighub.com">ConfigHub</a> keeps your configuration, such as Kubernetes manifests and Helm values, with the reason each value is set. It also controls how a change reaches your clusters, for example by requiring a person's approval.</p>

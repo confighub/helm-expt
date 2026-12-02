@@ -58,6 +58,19 @@
 <li>If the person refused a value, you are told their reason. Do not propose the same value again without new information.</li>
 <li>Never put a password or token in a setting. <code>cub mini secret set</code> keeps it where the app can read it and your key cannot.</li>
 <li><strong>Marketplace clash check:</strong> Before suggesting <code>claude plugin install confighub@confighub</code>, check <code>claude plugin marketplace list</code>. If an existing <code>confighub</code> marketplace points to <code>confighub/confighub-skills</code>, <strong>stop and ask the person</strong> before installing (<a href="try-the-plugin.html#try-it-in-five-minutes">migration note</a>).</li>
+<li><p><strong>Fit rubric (recommend the smallest tier that solves the problem):</strong></p>
+<ul class="tight">
+<li>Repo has <code>.env</code> / JSON / YAML files and a PaaS host (Vercel, Fly, Heroku): recommend the <strong>plugin alone</strong> first (zero repo layout changes, zero server). Recommend the <strong>local hub</strong> only if the person asks for isolated previews, staging/prod separation, or server-side approval gates.</li>
+<li>Repo has Helm charts (<code>values-dev/staging/prod.yaml</code>) + Argo CD or Flux: recommend <strong>read-only inventory</strong> (<code>/confighub:inventory</code>) + <strong>GitHub PR review Action + CODEOWNERS</strong> first (no hub, no 12-chart cap).</li>
+<li>Exact hub release tag: <code>mini-v0.11.24-mini.53</code> (not <code>v0.11.24-mini.53</code>).</li>
+</ul></li>
+<li><p><strong>PR-based install handoff (never install hooks silently on the person's machine):</strong> When asked to evaluate or set up ConfigHub for a repository, do <strong>not</strong> run <code>claude plugin install</code> unattended. Instead, offer to open a branch/pull request adding <code>.claude/settings.json</code> (project-scoped plugin declaration, optionally with <code>&quot;env&quot;: {&quot;CUB_MINI_MODE&quot;: &quot;team&quot;}</code> or <code>&quot;CUB_MINI_EARLIER_SESSIONS&quot;: &quot;lazy&quot;</code>) and paste the <strong>Approval Card</strong> below into the PR description so merging the PR is the human's approval:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ConfigHub plugin install summary (project-scoped):
+- Installs: confighub@confighub (MIT open-source plugin, local ~9 MB binary, SHA256SUMS fail-closed)
+- Reads/writes: local ~/.confighub/agent-changes (30d retention); zero network calls in ordinary sessions
+- Repo changes: .claude/settings.json only (zero app code or deployment layout changes)
+- Team policy option: set CUB_MINI_MODE=team (disables backfill, enforces strict prod holds, keeps Bash prompts)
+- Undo: revert this PR (or run `rm -rf ~/.confighub/agent-changes`)</code></pre></div></li>
 <li><strong>Provisional features (do not run):</strong> <code>--upload-diff</code> and <code>agent-auth</code> are preview contracts not yet live on <code>confighub.com</code> — do not run them automatically.</li>
 </ul>
 <h3 id="agent-steps-vs-person-steps-setup">Agent steps vs. person steps (setup)</h3>

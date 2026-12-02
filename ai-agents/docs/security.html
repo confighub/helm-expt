@@ -37,17 +37,29 @@
 <h1 id="for-a-security-review-what-the-claude-plugin-does-on-a-computer">For a security review: what the Claude plugin does on a computer</h1>
 <p>This page is for a platform or security team deciding whether people may install the ConfigHub plugin for Claude Code on work computers. It says what the plugin reads, what it writes, what it sends and to where, what it can change in an agent's behavior, and how to turn each part off. For the ConfigHub hub server itself (local <code>confighub mini</code> or self-hosted in your cluster), see <a href="security-hub.html">For a security review: the ConfigHub hub</a>. Each setting below is an environment variable. To set one for every session, put it in the <code>env</code> block of Claude Code's <code>settings.json</code>, for example <code>{ &quot;env&quot;: { &quot;CUB_MINI_RECORD&quot;: &quot;0&quot; } }</code>.</p>
 <p>If you want to see what the plugin's program does before anyone installs it, <a href="inventory.html#without-installing-the-plugin">run the inventory without installing the plugin</a>. That is one program, checked against its published checksum, run on one of your repositories with no hooks and nothing installed.</p>
+<h2 id="evaluator-quick-summary-forward-this-section-to-security">Evaluator quick summary (forward this section to Security)</h2>
+<ul class="tight">
+<li><strong>Cost &amp; boundary:</strong> The plugin and local hub are free and open source (MIT). Hosted team hubs on <code>confighub.com</code> are a separate commercial product (or self-host free with Helm).</li>
+<li><strong>Zero-network default:</strong> Nothing leaves the machine in ordinary sessions. Prove it yourself in 30 seconds under a network-denied sandbox below.</li>
+<li><strong>Measured hook latency:</strong> Over 30 runs each on Apple Silicon (<code>confighub-darwin-arm64</code>), hooks complete in <strong>16–25 ms median</strong> (<strong>17–25 ms p95</strong>, <strong>&lt; 30 ms max</strong>): <code>PreToolUse (Read)</code> 16.2 ms, <code>PostToolUse (Edit)</code> 17.6 ms, <code>PreToolUse (Bash)</code> 21.6 ms, <code>UserPromptSubmit</code> 24.9 ms. The 120-second value in <code>hooks.json</code> is an upper Claude Code safety timeout, not typical runtime.</li>
+<li><strong>One-switch Team Mode (<code>CUB_MINI_MODE=team</code>):</strong> Disables 30-day transcript backfill, disables local flow counting, enforces strict production holds (refuses direct prod secret/env commands on <em>every</em> attempt), and sets <code>autoAllowBashIfSandboxed: false</code> when <code>/confighub:staging</code> writes <code>.claude/settings.local.json</code>.</li>
+<li><strong>Two-week pilot:</strong> Install with <code>--scope project</code> on one non-production repo, pin a release tag (or <code>stable</code>), set <code>CUB_MINI_MODE=team</code>, and report any findings to <code>security@confighub.com</code>.</li>
+</ul>
 <h2 id="what-the-plugin-is">What the plugin is</h2>
 <p>The plugin has three parts:</p>
 <ul class="tight">
-<li><strong>Hooks.</strong> Claude Code runs the plugin's program at the start and end of each session and turn, and before and after each tool the agent uses. This is how the plugin keeps a record of what agents changed in configuration files, and why.</li>
+<li><strong>Hooks.</strong> Claude Code runs the plugin's program at the start and end of each session and turn, and before and after each tool the agent uses (~16–25 ms per call). This is how the plugin keeps a record of what agents changed in configuration files, and why.</li>
 <li><strong>Commands.</strong> The slash commands, such as <code>/confighub:changes</code> and <code>/confighub:inventory</code>, run only when a person types them. An agent cannot start them.</li>
-<li><strong>One program.</strong> It is built for macOS and Linux, on Intel and ARM, and kept compressed in the plugin's <code>bin</code> folder. On first use, the plugin's launcher script unpacks the program for your computer next to the compressed copy. If it cannot write there, it unpacks it to <code>~/.confighub/plugin-programs</code>.</li>
+<li><strong>One program.</strong> It is built for macOS and Linux, on Intel and ARM, and kept compressed in the plugin's <code>bin</code> folder. On first use, the plugin's launcher script verifies the compressed archive against <code>bin/SHA256SUMS</code> (<strong>failing closed</strong> if <code>SHA256SUMS</code> or <code>shasum</code>/<code>sha256sum</code> is missing, unless <code>CONFIGHUB_SKIP_CHECKSUM=1</code> is set explicitly) and unpacks it next to the compressed copy (or in <code>~/.confighub/plugin-programs</code> if the plugin directory is read-only).</li>
 </ul>
 <h2 id="what-it-reads">What it reads</h2>
 <ul class="tight">
 <li><strong>The files the agent works on</strong>, in the folder Claude Code is open in. When the agent reads or edits a configuration file, the plugin reads that file to see which values changed.</li>
-<li><strong>Earlier Claude Code sessions in the same folder, once.</strong> The first time the plugin works in a folder, it reads Claude Code's own transcripts of that folder's sessions from the last 30 days. Claude Code keeps these files in <code>~/.claude/projects</code>. From them it records which configuration values those sessions changed, and the request behind each change. <code>CUB_MINI_EARLIER_SESSIONS=0</code> turns this off. Set it before the plugin first opens a folder.</li>
+<li><p><strong>Earlier Claude Code sessions in the same folder, once.</strong> By default, the first time the plugin works in a folder, it reads Claude Code's own transcripts of that folder's sessions from the last 30 days (<code>~/.claude/projects</code>) to recover earlier config changes and their reasons.</p>
+<ul class="tight">
+<li>Set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> to <strong>skip scanning at <code>SessionStart</code></strong> and backfill only on demand when you run <code>/confighub:why</code> or <code>cub mini changes</code>.</li>
+<li>Set <code>CUB_MINI_EARLIER_SESSIONS=0</code> (or <code>CUB_MINI_MODE=team</code>) before first opening a folder to disable transcript reading completely.</li>
+</ul></li>
 <li><strong>The current session's transcript</strong>, at the end of each turn, to count the tokens and note the model used.</li>
 <li><strong>Claude Code's <code>settings.json</code></strong>, when a person types <code>/confighub:permissions</code>. That command reads earlier transcripts only after the person agrees.</li>
 <li><strong>The name of the current Kubernetes context</strong>, from the <code>current-context:</code> line of your Kubernetes configuration, so the record can say which cluster a <code>kubectl</code> command was aimed at. It does not read credentials from that file. It does not contact a cluster unless you turn that on (see the list below).</li>
@@ -109,27 +121,62 @@
 <li><code>gh</code>, only with <code>CUB_MINI_PULL_REQUEST=1</code>.</li>
 </ul>
 <p>The words you type after a slash command are passed to the plugin's program as you typed them. Only a person can type those commands, so this is your own text.</p>
-<h2 id="checking-the-program">Checking the program</h2>
-<p>Each plugin release publishes the four programs and a <code>SHA256SUMS</code> file. The same file is in the plugin's <code>bin</code> folder. The programs are not code-signed.</p>
-<h2 id="turning-it-all-off">Turning it all off</h2>
+<h2 id="checking-the-program-and-proving-zero-network-traffic">Checking the program and proving zero network traffic</h2>
+<p>Each plugin release publishes the four programs and a <code>SHA256SUMS</code> file. The same file is in the plugin's <code>bin</code> folder, and <code>bin/confighub</code> verifies it at runtime (failing closed if <code>SHA256SUMS</code> or <code>shasum</code>/<code>sha256sum</code> is absent unless <code>CONFIGHUB_SKIP_CHECKSUM=1</code> is set). The repository includes a GitHub Actions attestation workflow (<code>.github/workflows/release-attest.yml</code>) publishing SLSA/GitHub build provenance attestations (<code>actions/attest-build-provenance</code>) and supporting a rolling <code>stable</code> tag for teams that want to pin rather than track <code>main</code>.</p>
+<p><strong>Prove it sends zero bytes (30-second offline test on macOS):</strong> Run the hook and query under macOS <code>sandbox-exec</code> with all network access denied (on Linux, prefix with <code>unshare -rn</code>):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sandbox-exec -p '(version 1)(allow default)(deny network*)' \
+  ./plugins/confighub/bin/confighub mini changes --why CACHE --dir /path/to/app</code></pre></div>
+<p>Every local hook (<code>SessionStart</code>, <code>UserPromptSubmit</code>, <code>PreToolUse</code>, <code>PostToolUse</code>) and query (<code>mini changes</code>, <code>mini why</code>, <code>mini lock</code>, <code>mini undo</code>, <code>mini inventory</code>) succeeds with zero network access.</p>
+<h2 id="turning-it-all-off-and-one-switch-team-mode">Turning it all off (and one-switch Team Mode)</h2>
+<p><code>CUB_MINI_MODE=team</code> is a single policy switch for teams: it turns off earlier-session transcript reading, turns off flow counting, enforces strict production holds on <em>every</em> attempt, and sets <code>autoAllowBashIfSandboxed: false</code> in <code>.claude/settings.local.json</code>. Drop this into your managed Claude Code <code>settings.json</code>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>{
+  &quot;env&quot;: {
+    &quot;CUB_MINI_MODE&quot;: &quot;team&quot;
+  }
+}</code></pre></div>
 <p><code>CUB_MINI_RECORD=0</code> makes every hook return at once. Nothing is recorded, no earlier session is read, nothing is added to what the agent sees, and nothing is downloaded or started in the background. The commands still work, on what was recorded before. The halt file still stops agents. To remove the plugin and its record, see <a href="journeys/going-back.html">going back</a>.</p>
 <div class="tablewrap"><table>
-<thead><tr><th>Setting</th><th>What it turns off</th></tr></thead>
+<thead><tr><th>Setting</th><th>What it controls</th></tr></thead>
 <tbody>
-<tr><td><code>CUB_MINI_RECORD=0</code></td><td>Everything the hooks do</td></tr>
-<tr><td><code>CUB_MINI_EARLIER_SESSIONS=0</code></td><td>Reading earlier Claude Code sessions</td></tr>
-<tr><td><code>CUB_MINI_HISTORY=0</code></td><td>Telling the agent what earlier sessions changed</td></tr>
-<tr><td><code>CUB_MINI_STOP_BEFORE_UNDO=0</code></td><td>Refusing an undo once</td></tr>
-<tr><td><code>CUB_MINI_HOLD_PRODUCTION=0</code></td><td>Refusing a direct change to production once</td></tr>
-<tr><td><code>CUB_MINI_USAGE=0</code></td><td>Adding token counts to a hub the agent changed</td></tr>
-<tr><td><code>CUB_MINI_TELL=0</code></td><td>Reading back a change the agent proposed on a hub</td></tr>
-<tr><td><code>CUB_MINI_TIPS=0</code></td><td>The offer to install the local hub, and the lines about it</td></tr>
-<tr><td><code>CUB_MINI_COUNT=0</code></td><td>Counting which commands were used</td></tr>
-<tr><td><code>CUB_MINI_SIGN=0</code></td><td>Signing the record</td></tr>
+<tr><td><code>CUB_MINI_MODE=team</code></td><td>Bundle: <code>EARLIER_SESSIONS=0</code>, <code>COUNT=0</code>, <code>HOLD_PRODUCTION=strict</code>, <code>AUTO_ALLOW_BASH=0</code> (explicit individual env vars override)</td></tr>
+<tr><td><code>CUB_MINI_RECORD=0</code></td><td>Turns off everything the hooks do</td></tr>
+<tr><td><code>CUB_MINI_EARLIER_SESSIONS=lazy</code> / <code>0</code></td><td><code>lazy</code>: skip eager <code>SessionStart</code> scan and backfill only on demand; <code>0</code>: never read earlier Claude Code sessions</td></tr>
+<tr><td><code>CUB_MINI_HISTORY=0</code></td><td>Turns off telling the agent what earlier sessions changed</td></tr>
+<tr><td><code>CUB_MINI_STOP_BEFORE_UNDO=0</code></td><td>Turns off refusing an undo once</td></tr>
+<tr><td><code>CUB_MINI_HOLD_PRODUCTION=strict</code> / <code>0</code></td><td><code>strict</code>: refuse direct production commands on <em>every</em> attempt; <code>0</code>: turn the hold off (default outside Team Mode: refuse once)</td></tr>
+<tr><td><code>CUB_MINI_AUTO_ALLOW_BASH=0</code></td><td>Keeps Claude Code Bash confirmation prompts enabled (<code>autoAllowBashIfSandboxed: false</code>) when <code>/confighub:staging</code> configures the sandbox</td></tr>
+<tr><td><code>CUB_MINI_USAGE=0</code></td><td>Turns off adding token counts to a hub the agent changed</td></tr>
+<tr><td><code>CUB_MINI_TELL=0</code></td><td>Turns off reading back a change the agent proposed on a hub</td></tr>
+<tr><td><code>CUB_MINI_TIPS=0</code></td><td>Turns off the offer to install the local hub, and the lines about it</td></tr>
+<tr><td><code>CUB_MINI_COUNT=0</code></td><td>Turns off counting which commands were used</td></tr>
+<tr><td><code>CUB_MINI_SIGN=0</code></td><td>Turns off signing the record</td></tr>
+</tbody>
+</table></div>
+<h2 id="redaction-rules-and-concrete-stack-examples">Redaction rules and concrete stack examples</h2>
+<p>Redaction is pattern-based (<code>internal/journal/values.go</code> &amp;amp; <code>scrub.go</code>): any value matching a secret key name (<code>password</code>, <code>passwd</code>, <code>pwd</code>, <code>secret</code>, <code>token</code>, <code>api_key</code>, <code>private_key</code>, <code>credential</code>, <code>auth</code>, <code>bearer</code>, or ending in <code>_key</code> / <code>.key</code>), any Kubernetes <code>Secret</code> <code>data</code>/<code>stringData</code>, any URL containing embedded credentials (<code>scheme://user:pass@host</code>), any <code>password=...</code>/<code>secret=...</code>/<code>token=...</code> connection-string field, or any known token format (<code>ghp_</code>/<code>gho_</code>/<code>github_pat_</code>, <code>glpat-</code>, <code>sk-</code>, <code>xox*</code>, <code>AKIA...</code>, JWT <code>eyJ...</code>) is redacted to <code>(credential)</code> / <code>[REDACTED]</code>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Example key / value</th><th>Redacted?</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>DATABASE_URL=postgres://user:pass@db/app</code></td><td><strong>Yes</strong></td><td>Embedded URL password (<code>scheme://user:pass@host</code>)</td></tr>
+<tr><td><code>DATABASE_URL=postgres://db.internal:5432/app</code></td><td>No</td><td>Host-only URL with no password and non-secret key name</td></tr>
+<tr><td><code>NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...</code></td><td><strong>Yes</strong></td><td>Key name ends in <code>_KEY</code> and value is a JWT (<code>eyJ...</code>)</td></tr>
+<tr><td><code>STRIPE_WEBHOOK_SECRET=whsec_...</code></td><td><strong>Yes</strong></td><td>Key name contains <code>SECRET</code></td></tr>
+<tr><td><code>STRIPE_SECRET_KEY=sk_live_...</code></td><td><strong>Yes</strong></td><td>Key name contains <code>SECRET</code>/<code>_KEY</code></td></tr>
+<tr><td>Unnamed raw secret pasted in chat with no known prefix</td><td><strong>No</strong></td><td>Kept as written — avoid pasting unnamed raw secrets in prompts</td></tr>
+</tbody>
+</table></div>
+<h2 id="claude-code-vs-codex-cli-protection-summary">Claude Code vs. Codex CLI protection summary</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Safeguard</th><th>Claude Code</th><th>Codex CLI</th></tr></thead>
+<tbody>
+<tr><td>Record config edits + reasons</td><td>Yes (<code>Edit</code>, <code>Write</code>, <code>Bash</code>, MCP)</td><td>Yes (<code>apply_patch</code> recorded after edit, <code>Bash</code>, local MCP)</td></tr>
+<tr><td>Hold direct prod secret/env CLI commands</td><td>Yes (first attempt by default; every attempt with <code>CUB_MINI_MODE=team</code> or <code>CUB_MINI_HOLD_PRODUCTION=strict</code>)</td><td>Shell refusal on supported undos/MCP at <code>ask</code>; <code>apply_patch</code> is not held before execution</td></tr>
+<tr><td>Emergency stop (<code>~/.confighub/halt</code>)</td><td>Yes (refuses every tool call)</td><td>Supported via hooks</td></tr>
+<tr><td>Full matrix</td><td><a href="how-it-works.html#client-capabilities">Client capabilities</a></td><td><a href="codex.html">Codex setup</a></td></tr>
 </tbody>
 </table></div>
 <h2 id="team-rollout-pinning-versions-amp-enforcing-off-switches">Team rollout: pinning versions &amp;amp; enforcing off switches</h2>
-<p>For a team or enterprise rollout in Claude Code, you can enforce any of the environment switches above centrally (for example, <code>CUB_MINI_EARLIER_SESSIONS=0</code>, <code>CUB_MINI_USAGE=0</code>, or <code>CUB_MINI_RECORD=0</code>) via your organization's managed Claude Code <code>env</code> settings or shell profile, and pin a specific release tag of <code>confighub-mini-plugin</code> by cloning or mirroring that tag as your internal marketplace source.</p>
+<p>For a team or enterprise rollout in Claude Code, set <code>&quot;CUB_MINI_MODE&quot;: &quot;team&quot;</code> (or any individual switches above) centrally via your organization's managed Claude Code <code>env</code> settings or shell profile, and pin a specific release tag (or the rolling <code>stable</code> tag) of <code>confighub-mini-plugin</code> as your internal marketplace source.</p>
 <h2 id="where-secrets-live-retention-amp-reporting-vulnerabilities">Where secrets live, retention &amp;amp; reporting vulnerabilities</h2>
 <ul class="tight">
 <li><strong>Where secrets live:</strong> Credentials stay out of plain config copies by default. Keep production secrets in your host/secret store (Vercel, Fly, Vault, 1Password), or store them via <code>cub mini secret set</code> into a separate hub Space (<code>APP-V-secrets</code>) in the hub's PostgreSQL database where scoped agent keys have no read permission (see <a href="security-hub.html">Hub security review</a>).</li>
