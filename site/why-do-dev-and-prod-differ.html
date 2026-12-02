@@ -817,7 +817,8 @@
     <section aria-labelledby="example">
       <h2 id="example">See one example</h2>
       <p><strong>Local check (no account needed, using the <code>cub config</code> Workshop CLI plugin):</strong> compare layered Helm values files (for example <code>values.yaml</code> + <code>values-prod.yaml</code>) before anything touches a cluster:</p>
-      <pre><code>cub config values ./chart -f values.yaml -f values-prod.yaml
+      <p class="install-cub-note">New to <code>cub</code>? <a href="./try.html#install-cub">Install the cub CLI</a> first. Public catalog packages pull and render anonymously, and you sign in only once a command saves or changes ConfigHub data.</p>
+  <pre><code>cub config values ./chart -f values.yaml -f values-prod.yaml
 cub config diff dev-rendered.yaml prod-rendered.yaml</code></pre>
       <p><strong>Stored in ConfigHub (hub-backed):</strong> in the checked NGINX example, development changed <code>spec.replicas</code> from three to four. Staging stayed at three until that exact change was promoted. The staging namespace remained unchanged.</p><p>The receipt records the base, development, and staging revisions instead of asking someone to reconstruct the change from copied values files.</p>
     </section>
