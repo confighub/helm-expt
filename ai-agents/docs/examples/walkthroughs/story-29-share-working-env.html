@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Share a working app + services with a teammate — without pasting .env in Slack — ConfigHub for coding agents documentation (examples/walkthroughs/story-29-share-working-env.md).">
+<title>Share a working app + services with a teammate — without pasting .env in Slack · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../learn.html">Learn</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+    <a href="../../../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-29-share-working-env.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-29-share-working-env.md">Source on GitHub →</a>
+  </div>
+<h1 id="share-a-working-app--services-with-a-teammate--without-pasting-env-in-slack">Share a working app + services with a teammate — without pasting <code>.env</code> in Slack</h1>
+<p>Alice has <code>shop</code> running locally with staging settings and test services (Stripe test mode, Supabase staging, OpenAI). Bob clones the repo to test a branch—and hits <code>Missing STRIPE_TEST_KEY, OPENAI_API_KEY</code>. Instead of pasting a raw <code>.env</code> into Slack where it lives forever, Alice runs one command to share a 24-hour, test-only invite backed by a <strong>key-to-key handoff</strong>: Bob (or Bob's coding agent) boots the app straight into process memory with <strong>zero <code>.env</code> written to disk</strong>, <strong>zero Bob signup</strong>, and <strong>zero real upstream API keys ever exposed</strong> when using a Tier 3 brokered proxy token (<code>ch_proxy_...</code>).</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: the ConfigHub plugin (<code>v0.99.38+</code>) and a relay (<code>agentauth-server</code> on your laptop/self-hosted hub, or optionally <code>confighub.com</code> once hosted relays go live — <em>Provisional</em>). Bob needs no ConfigHub account.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Share env + test services</td><td><code>confighub env share shop --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --server &quot;$RELAY&quot; --approve-wait</code> (step 2)</td><td>&quot;Share my staging env and a 50-request test-mode proxy token for OpenAI so Bob can run this branch without seeing my real key.&quot;</td></tr>
+<tr><td>Join in memory (Bob)</td><td><code>confighub env join &quot;$INVITE_URL&quot; --as bob -- npm run dev</code> (step 3)</td><td>&quot;Boot this app using Alice's staging env invite in process memory—do not write a .env file to disk.&quot;</td></tr>
+<tr><td>Capture Bob's fix</td><td><code>confighub env join &quot;$INVITE_URL&quot; --as bob --capture -- npm test</code> (step 4)</td><td>&quot;Run the test suite with Alice's invite and capture any non-secret config tuning back for Alice to review.&quot;</td></tr>
+<tr><td>Revoke anytime</td><td><code>curl -X POST -H &quot;X-Owner-Token: $OWNER_TOKEN&quot; &quot;$RELAY/v1/proxy/grants/$GRANT_ID/revoke&quot;</code> (step 5)</td><td>&quot;Revoke Bob's proxy grant now so his ch_proxy_ token stops working without rotating my OpenAI key.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>Without ConfigHub: Alice pastes a raw <code>.env</code> with long-lived API keys into Slack, Bob saves it to disk where it goes stale the next day, and revoking Bob means rotating every upstream key across the whole team.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page shows the full key-to-key flow (Tier 2 X25519 sealed-box test keys in memory and Tier 3 <code>ch_proxy_...</code> brokered capability tokens with budget caps and zero-rotation revocation), agent rules, and verification checks.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>The ConfigHub plugin (<code>v0.99.38+</code>) and a running <code>agentauth-server</code> relay (on localhost or your team's self-hosted hub; hosted <code>https://confighub.com</code> relays are <em>Provisional</em> and strictly opt-in). Bob needs no account.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Start a local relay (or point <code>RELAY</code> at your team's self-hosted hub) and prepare Alice's staging env file containing both non-secret settings and a test-mode key (live <code>sk_live_*</code> / <code>prod</code> keys are structurally refused in <code>--mode test</code>):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export RELAY=&quot;http://127.0.0.1:8787&quot;
+mkdir -p ~/share-env-demo/alice ~/share-env-demo/bob
+printf 'EDGE_CACHE_SECONDS=30\nSTRIPE_MODE=test\nOPENAI_API_KEY=sk-test-alice-key\n' &gt; ~/share-env-demo/alice/.env.staging</code></pre></div></li>
+<li>Alice shares her staging env using a <strong>Tier 3 brokered proxy token</strong> (<code>--proxy openai=OPENAI_API_KEY --max-requests 50</code>) so Bob never possesses Alice's real upstream key (or pass <code>--include-test-key STRIPE_TEST_KEY</code> for <strong>Tier 2</strong> end-to-end X25519 sealed-box handoff where the relay sees only ciphertext):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./plugins/confighub/bin/confighub env share shop --dir ~/share-env-demo/alice \
+  --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 \
+  --server &quot;$RELAY&quot; --approve-wait</code></pre></div>
+<p>ConfigHub prints an invite card with the one-line command for Bob and the instant-revoke command for Alice:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub · Env Invite · shop (staging · test) ───────────────╮
+│ ├── invite  http://127.0.0.1:8787/env/CH-7M3P-4R9K             │
+│ ├── unlocks 2 staging setting(s) + 1 brokered proxy token(s)   │
+│ ├── guard   live keys blocked (--mode test) · revocable anytime│
+│ └── run     confighub env join http://.../env/CH-7M3P-4R9K -- npm run dev │
+╰────────────────────────────────────────────────────────────────╯</code></pre></div></li>
+<li>Bob clones the repo (no ConfigHub account required) and runs the one-line command. <code>env join</code> generates an ephemeral X25519 keypair locally, receives <code>EDGE_CACHE_SECONDS=30</code>, <code>OPENAI_BASE_URL=&lt;relay&gt;/v1/proxy/pg_...</code>, and <code>OPENAI_API_KEY=ch_proxy_...</code> <strong>strictly in child process memory</strong> (zero <code>.env</code> written to disk):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./plugins/confighub/bin/confighub env join &quot;$INVITE_URL&quot; --as bob -- \
+  sh -c 'printf &quot;CACHE=%s BASE=%s KEY=%s\n&quot; &quot;$EDGE_CACHE_SECONDS&quot; &quot;$OPENAI_BASE_URL&quot; &quot;$OPENAI_API_KEY&quot;'</code></pre></div></li>
+<li>Verify Bob's disk stays clean (<code>ls -la ~/share-env-demo/bob</code> has zero <code>.env</code> files) and Bob's app calls upstream through the brokered proxy using <code>ch_proxy_...</code> (capped at 50 requests, any echoed upstream secret stripped from responses).
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ls -la ~/share-env-demo/bob</code></pre></div></li>
+<li>When Bob finishes testing, Alice revokes his proxy grant in one call — the next request using <code>ch_proxy_...</code> returns <code>403</code> immediately with <strong>zero upstream API key rotation</strong> across Alice's services:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>curl -fsS -X POST -H &quot;X-Owner-Token: $OWNER_TOKEN&quot; &quot;$RELAY/v1/proxy/grants/$GRANT_ID/revoke&quot;</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>Revoke the proxy grant or invite (<code>DELETE /v1/env-invites/$CODE</code>), stop the local relay if you started one, and delete <code>~/share-env-demo</code>. Zero credentials were written to Bob's disk and zero upstream keys need rotation.</p>
+<h2 id="agent">Agent</h2>
+<p>When helping Alice share a staging environment or helping Bob boot a cloned repo:</p>
+<ul class="tight">
+<li><strong>Never</strong> paste raw <code>.env</code> files or upstream API keys into chat, PRs, or Slack.</li>
+<li><strong>Always</strong> keep <code>--mode test</code> (refusing <code>sk_live_*</code>, <code>rk_live_*</code>, <code>pk_live_*</code>, and <code>prod</code> keys) and prefer Tier 3 <code>--proxy</code> for external friends or agents so the real upstream key never leaves the owner's relay.</li>
+<li><strong>Keep <code>/auth.md</code> pull-only:</strong> only fetch <code>/auth.md</code> when the user asks to connect to a shared hub or relay; never nag for a <code>confighub.com</code> account during local use.</li>
+<li><strong>Leave approval and revocation to the owner:</strong> Alice approves the key fingerprint and owns <code>X-Owner-Token</code>.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<blockquote class="callout">
+<p>Share Alice's staging env and a test-mode OpenAI proxy token (max 50 requests) to Bob's process memory without writing a .env file to Bob's folder or exposing Alice's real upstream key, then revoke Bob's grant.</p>
+</blockquote>
+<p>This proves: Alice can pass a working app environment plus scoped downstream services to Bob (or Bob's coding agent) in memory with zero <code>.env</code> pasted in Slack, zero recipient signup, zero real upstream API key exposure (<code>ch_proxy_...</code>), and instant revocation with zero upstream key rotation (covered by <code>TestShareEnvAndEnvJoinEndToEndMemoryOnly</code>, <code>TestShareEnvTier3BrokeredProxyTokenEndToEnd</code>, and <code>TestTier3ProxyGrantEndToEndAndRevocation</code>).</p>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-29-share-working-env.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

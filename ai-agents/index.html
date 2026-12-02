@@ -205,11 +205,9 @@ footer p { max-width: none; }
 <header class="topbar">
   <p class="eyebrow">ConfigHub · Durable config for coding agents</p>
   <nav class="topnav" aria-label="Page navigation">
-    <a href="learn.html">Learn</a>
-    <a href="first-look.html">Try first</a>
-    <a href="#why-how">How it works</a>
     <a href="starters.html">Starters</a>
-    <a href="guides.html">Guides</a>
+    <a href="stories.html">Stories</a>
+    <a href="learn.html">Learn</a>
     <a href="reference.html">Docs</a>
     <a href="../site/">K8s Workshop</a>
     <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
@@ -227,7 +225,7 @@ footer p { max-width: none; }
       <p class="lead">Keeps your app’s env vars and settings—and <em>why</em> each changed—across chats, sandboxes, hosts, and service migrations. Spin up isolated previews, approve production rollouts on your terms, and ship faster with coding agents.</p>
       <div class="hero-install" aria-label="Quick install">
         <div class="hero-install-top">
-          <span class="hero-install-label">Install the free, open-source plugin (macOS &amp; Linux · works offline · zero background servers to start):</span>
+          <span class="hero-install-label">Install the free, open-source plugin (macOS &amp; Linux · works offline):</span>
           <div class="tabs" role="tablist" aria-label="Choose your coding agent (quick install)">
             <button type="button" role="tab" aria-selected="true" data-client-tab="claude">Claude Code</button>
             <button type="button" role="tab" aria-selected="false" data-client-tab="codex">Codex CLI</button>
@@ -238,7 +236,11 @@ footer p { max-width: none; }
             <button type="button" class="copy-btn" data-copy aria-label="Copy Claude Code install">Copy</button>
             <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
           </div>
-          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">Free &amp; open source (MIT); hosted team hubs on <code>confighub.com</code> are a separate commercial product. Hooks run locally in <strong>16–25 ms median</strong>; first use in a folder checks the last 30 days of local Claude Code transcripts (set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand only, or <code>CUB_MINI_MODE=team</code> for strict team defaults). Add <code>--scope project</code> for one repo only. <a href="docs/security.html" style="color:#b5eddb">Security review &amp; zero-network proof →</a></p>
+          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">MIT open source · zero background servers · <strong>16–25 ms</strong> local hooks · <a href="docs/security.html" style="color:#b5eddb">Security review &amp; zero-network proof →</a></p>
+          <details style="margin-top:.35rem;font-size:.82rem;color:#c7d8e8">
+            <summary style="cursor:pointer;color:#b5eddb">Install scope, 30-day transcript opt-out, Team Mode &amp; pricing boundary</summary>
+            <p class="small" style="margin:.35rem 0 0;color:#c7d8e8">Free &amp; open source (MIT); hosted team hubs on <code>confighub.com</code> are a separate commercial product (or self-host free with Helm). First use in a folder checks the last 30 days of local Claude Code transcripts (set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand only, or <code>CUB_MINI_MODE=team</code> to disable backfill, enforce strict prod holds every time, and keep Bash prompts on). Add <code>--scope project</code> for one repo only.</p>
+          </details>
         </div>
         <div class="client-pane" data-client-pane="codex" hidden>
           <div class="snip">
@@ -249,13 +251,24 @@ footer p { max-width: none; }
         </div>
       </div>
       <p class="buttons">
-        <a class="btn primary" href="first-look.html">Try it in 5 minutes →</a>
-        <a class="btn" href="learn.html">Learn step by step</a>
-        <a class="btn" href="#first-prompt">Start right in your chat</a>
+        <a class="btn primary" href="first-look.html">Try in 5 minutes →</a>
+        <a class="btn" href="starters.html">Browse Starters</a>
+        <a href="stories.html" style="align-self:center;font-size:.92rem;font-weight:600;color:#b5eddb;margin-left:.25rem">See real stories →</a>
       </p>
-      <p class="small" style="margin-top:.85rem;color:#c7d8e8"><strong>Platform team on Helm + Argo CD, Flux, or Sveltos?</strong> <a href="docs/inventory.html" style="color:#b5eddb">Standalone read-only inventory (no plugin, no 12-chart cap)</a> · <a href="starters.html#gitops-ai-starters" style="color:#b5eddb">Flux, Argo &amp; Sveltos AI starter packs</a> · <a href="docs/review-readme.html" style="color:#b5eddb">PR review Action (the PR is the gate)</a> · <a href="../site/bring-argo-into-confighub.html" style="color:#b5eddb">Argo onboarding (K8s Workshop)</a> · <a href="../site/" style="color:#b5eddb">K8s Workshop →</a> &nbsp;|&nbsp; <strong>Moving off Heroku?</strong> <a href="guides.html#heroku" style="color:#b5eddb">Compare &amp; move →</a> &nbsp;|&nbsp; <strong>AI agents:</strong> <a href="llms.txt" style="color:#b5eddb">read <code>llms.txt</code> first</a></p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="grid3" style="margin-top:.95rem" aria-label="Quick doors by team or agent">
+    <div class="card" style="padding:.8rem .95rem">
+      <p class="small" style="margin:0"><strong>Helm + Argo CD, Flux, or Sveltos?</strong> <a href="docs/inventory.html">Read-only inventory (no 12-chart cap)</a> · <a href="docs/review-readme.html">PR review Action</a> · <a href="starters.html#gitops-ai-starters">GitOps AI packs</a> · <a href="../site/bring-argo-into-confighub.html">Argo onboarding (K8s Workshop)</a></p>
+    </div>
+    <div class="card" style="padding:.8rem .95rem">
+      <p class="small" style="margin:0"><strong>Moving off Heroku or shipping to Vercel / Fly?</strong> <a href="guides.html#heroku">Compare &amp; move off Heroku →</a> · <a href="guides.html">Six 1-screen host guides →</a></p>
+    </div>
+    <div class="card" style="padding:.8rem .95rem">
+      <p class="small" style="margin:0"><strong>AI agents &amp; security leads:</strong> <a href="llms.txt">Read <code>llms.txt</code> first</a> · <a href="AGENTS.md"><code>AGENTS.md</code> rules</a> · <a href="trust.html">Proof &amp; limits →</a></p>
+    </div>
   </div>
   <div class="flow-steps" style="margin-top:1.15rem" aria-label="Four everyday basics">
     <div class="card" style="padding:1rem 1.05rem">
@@ -365,6 +378,37 @@ footer p { max-width: none; }
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
         <p class="small" style="margin:0">Test mode blocks live credentials before boot, locks protect key edits, and sandbox changes land cleanly in your inbox. <a href="guides.html#daytona">Sandbox guide →</a></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="featured-starters-stories">
+  <h2>Popular starters &amp; real stories</h2>
+  <p>Start from a copy-ready stack or read how teams share environments, survive sandboxes, and roll out changes safely. <a href="starters.html">All starters →</a> · <a href="stories.html">All 25+ stories &amp; walkthroughs →</a></p>
+  <div class="grid2" style="margin-top:1rem">
+    <div class="card">
+      <span class="badge ok">Killer Story · Story 29 · Key-to-key env handoff</span>
+      <h3>Share a working app + services with a teammate — no <code>.env</code> in Slack</h3>
+      <p class="small">Pass staging settings plus X25519-sealed test keys (or a budget-capped <code>ch_proxy_...</code> brokered token) straight into a teammate’s process memory. Zero <code>.env</code> on disk, zero recipient signup, instant zero-rotation revoke.</p>
+      <p class="small"><a href="stories.html#killer-story">Read the killer story →</a> · <a href="docs/examples/walkthroughs/story-29-share-working-env.html">Full walkthrough →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">Starters · GitOps &amp; Fleet AI Packs</span>
+      <h3>Flux, Argo CD &amp; Sveltos AI repo starters</h3>
+      <p class="small">Copy-ready <code>.claude/settings.json</code>, <code>AGENTS.md</code>, skills, and MCP pairing so coding agents use Flux/Argo/Sveltos for cluster state and ConfigHub for inventory, change reasons, and approvals.</p>
+      <p class="small"><a href="starters.html#gitops-ai-starters">Browse GitOps AI packs →</a> · <a href="starters.html">Interactive starter picker →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">Story · Daytona Sandbox Handoff</span>
+      <h3>Throw away the sandbox, keep what worked</h3>
+      <p class="small">Block <code>sk_live_*</code> before boot, tune batch size in a disposable Daytona or <code>nono</code> sandbox, delete the container, and keep the diff + reason waiting cleanly in your inbox.</p>
+      <p class="small"><a href="guides.html#daytona">Daytona guide →</a> · <a href="stories.html#first-experiences">More verified stories →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">Starters · Next.js, Fly &amp; Add-ons</span>
+      <h3>Vercel + Stripe, Fly.io (Rails &amp; Node), Supabase &amp; Resend</h3>
+      <p class="small">Keep test vs. live keys separated, roll Fly Machines with zero image rebuilds (verified live on Rails &amp; Node/Express), or export any hardened app as a 1-file MIT starter (<code>starter-export</code>).</p>
+      <p class="small"><a href="starters.html">All 16 YAML starters →</a> · <a href="guides.html">Six 1-screen host guides →</a></p>
     </div>
   </div>
 </section>

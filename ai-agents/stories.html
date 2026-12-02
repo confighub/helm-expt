@@ -13,12 +13,9 @@
 <header class="topbar">
   <a class="eyebrow" href="./">ConfigHub · For Claude Code and Codex</a>
   <nav class="topnav" aria-label="Primary navigation">
-    <a href="learn.html">Learn</a>
-    <a class="nav-cta" href="first-look.html">Try first</a>
-    <a href="./#why-how">How it works</a>
     <a href="starters.html">Starters</a>
-    <a href="guides.html">Guides</a>
     <a href="stories.html" aria-current="page">Stories</a>
+    <a href="learn.html">Learn</a>
     <a href="reference.html">Docs</a>
     <a href="../site/">K8s Workshop</a>
     <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
@@ -32,11 +29,41 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">25 first-use stories + 24 field walkthroughs · Audited transcripts &amp; IDs</p>
+      <p class="kicker">25 first-use stories + 25 field walkthroughs · Audited transcripts &amp; IDs</p>
       <h1>User stories, from your first five minutes to team fleets</h1>
-      <p class="lead">Start with the 25 audited first-use stories for a new or existing app, or filter the 24 full field walkthroughs below. Mini stories keep their own IDs and link cleanly to Workshop catalog listings where the two meet.</p>
+      <p class="lead">See how developers share working environments without pasting <code>.env</code> in Slack, replay Friday’s production settings, survive disposable sandboxes, and graduate to team fleets.</p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section id="killer-story">
+  <h2>Featured story: pass a working app + services to a teammate — with a key, never a Slack <code>.env</code></h2>
+  <p>Alice has <code>shop</code> running with staging settings and test services (Stripe test mode, Supabase staging, OpenAI). Bob clones the repo and hits <code>Missing OPENAI_API_KEY</code>. Instead of pasting secrets into Slack, Alice passes a 24-hour, test-only invite backed by a <strong>key-to-key handoff</strong> — zero Bob signup, zero <code>.env</code> written to Bob’s disk, and instant revocation with zero upstream key rotation.</p>
+  <div class="two" style="margin-top:1rem;align-items:start">
+    <div class="card">
+      <span class="badge ok">Story 29 · Tier 2 (X25519) &amp; Tier 3 (<code>ch_proxy_...</code>)</span>
+      <h3 style="margin-top:.45rem">1. Alice shares staging + a scoped proxy token (1 command)</h3>
+      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>confighub env share shop --variant staging --mode test \
+  --proxy openai=OPENAI_API_KEY --max-requests 50 --server "$RELAY" --approve-wait</code></pre></div>
+      <h3 style="margin-top:.85rem">2. Bob clones &amp; boots straight in process memory (no signup)</h3>
+      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>confighub env join "$INVITE_URL" --as bob -- npm run dev</code></pre></div>
+      <p class="small" style="margin-top:.65rem"><strong>Key-to-key protection:</strong> Under Tier 3 (<code>--proxy</code>), Bob’s app gets <code>OPENAI_BASE_URL=&lt;relay&gt;/v1/proxy/pg_...</code> and <code>OPENAI_API_KEY=ch_proxy_...</code> — <strong>Bob never sees Alice’s real upstream key</strong>, and revoking Bob requires zero upstream key rotation. Under Tier 2 (<code>--include-test-key</code>), test keys seal end-to-end with X25519 so the relay never sees plaintext. <em>(Self-hosted <code>agentauth-server</code> relay works today; hosted <code>confighub.com</code> relay is Provisional and strictly opt-in.)</em></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read full Story 29 walkthrough →</a> · <a href="docs/ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">Sandbox &amp; relay setup →</a></p>
+    </div>
+    <div>
+      <pre class="term"><span class="ok">╭─ ConfigHub · Env Invite · shop (staging · 24h · test-only) ────╮</span>
+│ ├── invite  <strong>https://relay.example/env/CH-7M3P-4R9K</strong>             │
+│ ├── unlocks 2 staging settings + 1 brokered proxy token (50 req)│
+│ ├── guard   <span class="ok">live keys blocked (--mode test) · revocable anytime</span>│
+│ ├── revoke  POST .../v1/proxy/grants/pg_.../revoke             │
+│ └── run     <strong>confighub env join .../env/CH-7M3P-4R9K -- npm run dev</strong> │
+<span class="ok">╰────────────────────────────────────────────────────────────────╯</span>
+<span class="dim"># Bob's process env (memory only — zero .env written to disk):</span>
+EDGE_CACHE_SECONDS=30
+OPENAI_BASE_URL=https://relay.example/v1/proxy/pg_8f2a...
+OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Alice's real key never leaves the relay</span></pre>
+    </div>
   </div>
 </section>
 
@@ -159,10 +186,10 @@
 </section>
 
 <section id="gallery">
-  <h2>24 field walkthroughs, filtered by job</h2>
+  <h2>25 field walkthroughs, filtered by job</h2>
   <p>Each card shows which rung it uses (<code>Plugin</code>, <code>Mini</code>, or <code>Shared Hub</code>) and links to the full walkthrough.</p>
   <div class="filter-bar" data-filter-group="stories" role="group" aria-label="Filter stories">
-    <button type="button" class="chip" data-filter="all" aria-pressed="true">All 24 stories</button>
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All 25 stories</button>
     <button type="button" class="chip" data-filter="first-hour" aria-pressed="false">First hour &amp; previews</button>
     <button type="button" class="chip" data-filter="approvals" aria-pressed="false">Approvals &amp; recovery</button>
     <button type="button" class="chip" data-filter="bases" aria-pressed="false">Shared bases &amp; upgrades</button>
@@ -170,6 +197,12 @@
   </div>
 
   <div class="grid3" data-filter-target="stories">
+    <div class="card" data-tags="first-hour approvals">
+      <span class="badge ok">Plugin · Story 29 · Featured</span>
+      <h3>Share a working app + services with a teammate</h3>
+      <p class="small">Pass staging settings plus X25519-sealed test keys or a budget-capped <code>ch_proxy_...</code> proxy token into memory — zero <code>.env</code> on disk, zero recipient signup, instant zero-rotation revoke.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read walkthrough</a></p>
+    </div>
     <div class="card" data-tags="first-hour">
       <span class="badge ok">Mini · Story 13</span>
       <h3>First hour: from page to approval gate</h3>
