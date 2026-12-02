@@ -13,12 +13,9 @@
 <header class="topbar">
   <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
   <nav class="topnav" aria-label="Primary navigation">
-    <a class="nav-cta" href="../../../first-look.html">Try first</a>
-    <a href="../../../index.html#why-how">How it works</a>
     <a href="../../../starters.html">Starters</a>
-    <a href="../../../guides.html">Guides</a>
     <a href="../../../stories.html">Stories</a>
-    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../learn.html">Learn</a>
     <a href="../../../reference.html" aria-current="page">Docs</a>
     <a href="../../../../site/">K8s Workshop</a>
     <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
@@ -114,6 +111,7 @@
 <tr><td><a href="story-26-staging-in-your-own-app.html">26. Staging and production, seen in the app on your laptop</a></td><td>Your agent's staging change, then a production change you approved, each seen in the app as it already runs, with its files unchanged</td><td>both</td></tr>
 <tr><td><a href="story-27-production-waits.html">27. When your agent reaches for production with your own sign-in</a></td><td>Your agent's <code>fly secrets set</code> on production held once before it runs, with what it would change and how to make production wait for your yes; a change you asked for goes ahead</td><td>plugin</td></tr>
 <tr><td><a href="story-28-multi-agent-handoff.html">28. Three agents, zero shared chat history, one operational memory</a></td><td>Claude Code, Codex, and Antigravity each use a scoped service account and one thin skill to ship, harden, and recover <code>fx-api</code> at 2 AM with zero shared chat transcripts</td><td>both</td></tr>
+<tr><td><a href="story-29-share-working-env.html">29. Share a working app + services with a teammate — without pasting <code>.env</code> in Slack</a></td><td>Pass staging settings plus X25519-sealed test keys (Tier 2) or a budget-capped <code>ch_proxy_...</code> brokered token (Tier 3) straight into a teammate's process memory — zero <code>.env</code> on disk, zero recipient signup, instant zero-rotation revoke</td><td>plugin</td></tr>
 </tbody>
 </table></div>
 </section>
