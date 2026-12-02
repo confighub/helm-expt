@@ -237,10 +237,10 @@ footer p { max-width: none; }
             <button type="button" class="copy-btn" data-copy aria-label="Copy Claude Code install">Copy</button>
             <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
           </div>
-          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">MIT open source · zero background servers · <strong>16–25 ms</strong> local hooks · <a href="docs/security.html" style="color:#b5eddb">Security review &amp; zero-network proof →</a></p>
+          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">Free &amp; open source (MIT) · runs only on your laptop (no servers, no account, nothing sent out) · <a href="docs/security.html" style="color:#b5eddb">Security &amp; privacy →</a></p>
           <details style="margin-top:.35rem;font-size:.82rem;color:#c7d8e8">
             <summary style="cursor:pointer;color:#b5eddb">Install scope, 30-day transcript opt-out, Team Mode &amp; pricing boundary</summary>
-            <p class="small" style="margin:.35rem 0 0;color:#c7d8e8">Free &amp; open source (MIT); hosted team hubs on <code>confighub.com</code> are a separate commercial product (or self-host free with Helm). First use in a folder checks the last 30 days of local Claude Code transcripts (set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand only, or <code>CUB_MINI_MODE=team</code> to disable backfill, enforce strict prod holds every time, and keep Bash prompts on). Add <code>--scope project</code> for one repo only.</p>
+            <p class="small" style="margin:.35rem 0 0;color:#c7d8e8">Free &amp; open source (MIT); hosted team hubs on <code>confighub.com</code> are a separate commercial product (or self-host free with Helm). Runs locally in 16–25 ms median per hook with no background daemon or outbound network calls. First use in a folder checks the last 30 days of local Claude Code transcripts (set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand only, or <code>CUB_MINI_MODE=team</code> to disable backfill, enforce strict prod holds every time, and keep Bash prompts on). Add <code>--scope project</code> for one repo only.</p>
           </details>
         </div>
         <div class="client-pane" data-client-pane="codex" hidden>
@@ -478,7 +478,7 @@ package.json                              ├─▶ <strong>staging</strong>    
     <div class="card">
       <span class="badge ok">Step 1 · Zero servers</span>
       <h3>Plugin in your folder</h3>
-      <p class="small">Open-source hooks for Claude Code and Codex (~16–25 ms/call). Stores change reasons locally in <code>~/.confighub</code>, warns before silent overwrites, and holds direct prod secret/env commands on the first attempt (or <em>every</em> attempt with <code>CUB_MINI_MODE=team</code>).</p>
+      <p class="small">Lightweight local plugin for Claude Code and Codex (nothing sent out; adds ~20 ms per step). Stores change reasons locally in <code>~/.confighub</code>, warns before silent overwrites, and holds direct prod secret/env commands on the first attempt (or <em>every</em> attempt with <code>CUB_MINI_MODE=team</code>).</p>
       <p class="small"><a href="plugin.html">How the Plugin works →</a></p>
     </div>
     <div class="card">
