@@ -150,9 +150,9 @@
       <p class="small"><a href="docs/examples/walkthroughs/story-24-company-base.html">Company base (Story 24) →</a> · <a href="starters.html">Browse starters →</a></p>
     </div>
     <div class="card">
-      <span class="badge soft">Zero-knowledge · No recipient account</span>
+      <span class="badge soft">Zero-knowledge &amp; Brokered Proxy · No recipient account</span>
       <h3>Share a working staging env in memory (no <code>.env</code> in Slack)</h3>
-      <p class="small"><code>env share</code> / <code>env join</code> seals test keys with X25519 straight into process memory (never written to disk; live keys blocked). Recipients never need an account — point <code>--server</code> at a self-hosted hub or optionally <code>confighub.com</code> <em>(Provisional)</em>. <code>/auth.md</code> stays strictly pull-only when an agent actually connects to a shared hub.</p>
+      <p class="small"><code>env share</code> / <code>env join</code> seals test keys with X25519 straight into process memory (Tier 2), or pass <code>--proxy openai=OPENAI_API_KEY</code> to mint a Tier 3 <code>ch_proxy_...</code> capability token with TTL &amp; request caps so external friends and agents <strong>never possess your real upstream API key</strong> (instant revoke, zero key rotation). Recipients never need an account — point <code>--server</code> at a self-hosted hub or optionally <code>confighub.com</code> <em>(Provisional)</em>. <code>/auth.md</code> stays strictly pull-only.</p>
       <p class="small"><a href="docs/ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">Sandbox &amp; env handoff →</a> · <a href="guides.html#daytona">Daytona guide →</a></p>
     </div>
   </div>
