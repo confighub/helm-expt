@@ -1,5 +1,9 @@
 {
   "schema_version": "1.0",
+  "generated_at": "2026-12-02",
+  "install_version": "0.11.24-mini.53",
+  "plugin_version": "0.99.36",
+  "canonical_cli": "cub mini",
   "title": "ConfigHub for Coding Agents",
   "base_url": "https://confighub.github.io/helm-expt/ai-agents/",
   "summary": "Build your app with Claude Code or Codex and keep it easy to change. Durable config for previews, linked starters, and production approvals with no platform to build first.",
@@ -80,6 +84,31 @@
       "path": "reference.html",
       "title": "Reference",
       "purpose": "CLI commands, file paths, environment layout, and links to source repositories."
+    },
+    {
+      "path": "learn.html",
+      "title": "Learn ConfigHub, step by step",
+      "purpose": "Plain-English step-by-step guide from offline plugin to previews, gated production, real hosts, and shared hub."
+    },
+    {
+      "path": "docs/install-mini.html",
+      "title": "Install confighub mini (0.11.24-mini.53)",
+      "purpose": "Exact download, SHA-256 checksum verification, platform limits (macOS/Linux), and uninstall steps."
+    },
+    {
+      "path": "docs/AGENTS.html",
+      "title": "Agent instructions (AGENTS.md)",
+      "purpose": "Explicit rules on what coding agents may and may not run, person-only approvals, and secret handling."
+    },
+    {
+      "path": "docs/cub-mini-and-cub.html",
+      "title": "cub mini and plain cub",
+      "purpose": "Complete command mapping from every cub mini wrapper to plain cub, including mini-only helpers."
+    },
+    {
+      "path": "docs/security.html",
+      "title": "Security review (plugin)",
+      "purpose": "Data flow, 30-day transcript backfill opt-out, pattern-based redaction caveats, kill switches, and signing status."
     }
   ],
   "composable_examples": [

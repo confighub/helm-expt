@@ -217,7 +217,7 @@ footer > a:first-child { font-weight: 650; }
 
     <div class="setup-box" id="setup">
       <div class="setup-head">
-        <p class="setup-title">Add ConfigHub to Claude Code or Codex (free, open-source, runs locally)</p>
+        <p class="setup-title">Add ConfigHub to Claude Code or Codex (macOS &amp; Linux · MIT hooks wrapping a free local binary · zero background servers to start)</p>
         <div class="tabs" role="group" aria-label="Choose your coding agent">
           <button type="button" data-set-client="claude" aria-pressed="true">Claude Code</button>
           <button type="button" data-set-client="codex" aria-pressed="false">Codex CLI</button>
@@ -229,6 +229,7 @@ footer > a:first-child { font-weight: 650; }
           <span class="prompt-label">Terminal (one-time install)</span>
           <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
         </div>
+        <p class="small" style="margin:.45rem 0 0">On first use in a folder, reads the last 30 days of local Claude Code transcripts so you can ask why last week’s edit happened (opt out: <code>CUB_MINI_EARLIER_SESSIONS=0</code>). Add <code>--scope project</code> for one repo only. <a href="docs/security.html">Security review →</a></p>
         <p class="small" style="margin:.35rem 0 0">Open a fresh Claude Code chat in your project folder—everything below happens inside Claude. Type <code>/confighub:changes</code> anytime for the full record. Already installed? <a href="./#in-my-app">Check your own app</a> or <a href="./#build-my-first-app">build your first app</a>.</p>
       </div>
 

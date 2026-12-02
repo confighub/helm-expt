@@ -62,7 +62,7 @@
 
 <section id="what-it-records">
   <h2>What’s recorded, privacy &amp; how to delete it</h2>
-  <p>Hooks run locally on your machine via a SHA-256-verified helper binary wrapped by the open-source plugin launcher, writing signed entries to <code>~/.confighub/agent-changes</code>. No telemetry leaves your computer unless you opt in.</p>
+  <p>Hooks run locally on your machine via a free, prebuilt helper binary (closed-source today; <a href="docs/install-mini.html#the-current-release">verify SHA-256 checksums manually</a>) wrapped by the MIT-licensed plugin launcher, writing signed entries to <code>~/.confighub/agent-changes</code>. No telemetry leaves your computer unless you opt in. Full details: <a href="docs/security.html">Security review →</a></p>
   <div class="two">
     <div class="card">
       <span class="badge ok">Recorded locally</span>
@@ -77,9 +77,9 @@
       <span class="badge wait">Redacted, skipped &amp; easy to wipe</span>
       <h3>Credentials, off switches &amp; deletion</h3>
       <ul class="tight">
-        <li><strong>Credential redaction:</strong> Values matching password, API key, token, or credential connection-string patterns are redacted rather than stored in plain text (pattern-based—see <a href="docs/how-it-works.html">how it works</a>).</li>
+        <li><strong>Credential redaction:</strong> Named secret keys, <code>fly secrets set</code> values, and values matching password, API key, token, or connection-string patterns are redacted rather than stored in plain text (pattern-based—an unnamed pasted secret is kept as written; see <a href="docs/security.html">Security review</a> and <a href="docs/how-it-works.html">how it works</a>).</li>
         <li><strong>No raw dumps:</strong> Full file copies and raw command stdout are not stored; ordinary code edits outside config files are skipped.</li>
-        <li><strong>Turn off or delete anytime:</strong> Pause hooks with <code>touch ~/.confighub/halt</code>, silence hub tips with <code>CUB_MINI_TIPS=0</code>, wipe a folder’s record with <code>confighub mini changes --forget</code>, or uninstall in one command.</li>
+        <li><strong>Turn off or delete anytime:</strong> Opt out of the 30-day transcript backfill with <code>CUB_MINI_EARLIER_SESSIONS=0</code>, pause hooks with <code>touch ~/.confighub/halt</code>, silence hub tips with <code>CUB_MINI_TIPS=0</code>, wipe a folder’s record with <code>cub mini changes --forget</code>, or uninstall in one command.</li>
       </ul>
     </div>
   </div>

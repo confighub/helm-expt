@@ -51,6 +51,13 @@
 <li><strong>Security:</strong> Runs non-root (<code>runAsUser: 1000</code>, <code>allowPrivilegeEscalation: false</code>), listens on cluster-internal port <code>8080</code> behind your Ingress and TLS termination.</li>
 <li><strong>SSO:</strong> Sets <code>CONFIGHUB_AUTH_ISSUER</code>, <code>CONFIGHUB_TOKEN_EXCHANGE_AUDIENCE</code>, and optional <code>CONFIGHUB_AUTH_JWKS_URL</code> for corporate OIDC token exchange.</li>
 </ul>
+<h2 id="operations-ha--sizing">Operations, HA &amp; sizing</h2>
+<ul class="tight">
+<li><strong>Availability (single replica, not HA yet):</strong> The chart runs one hub pod with an embedded single-writer PostgreSQL PVC (<code>strategy.type: Recreate</code>). Expect brief downtime (seconds) during <code>helm upgrade</code> while the old pod releases the PVC and the new pod runs migrations.</li>
+<li><strong>Baseline sizing:</strong> Start with <code>1 vCPU</code>, <code>1–2 GiB RAM</code>, and the default <code>10 Gi</code> PVC for a small-to-medium team (audit history and config revisions are compact text/JSON).</li>
+<li><strong>Backup &amp; restore:</strong> Take scheduled snapshots of the <code>confighub-confighub-hub-data</code> PVC, or run <code>pg_dump</code> inside the pod before upgrades; export any app to plain files anytime with <code>cub mini copy APP --variant live --to-dir DIR</code>.</li>
+<li><strong>Supported identity providers (OIDC/SAML):</strong> Any OIDC-compliant IdP (Dex, Okta, Microsoft Entra ID, Keycloak, or GitHub OIDC) via <code>oidc.issuer</code> and <code>oidc.audience</code>.</li>
+</ul>
 <h2 id="upgrade-back-up-and-remove">Upgrade, back up, and remove</h2>
 <ul class="tight">
 <li><p><strong>Upgrade in place (preserves PostgreSQL data and audit history):</strong></p>

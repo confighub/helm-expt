@@ -296,16 +296,16 @@ footer p { max-width: none; }
     </ol>
 
     <div class="rail-foot">
-      Prefer Markdown? <a href="docs/learn.html">Read docs/learn.md</a>
+      Single-page docs? <a href="docs/learn.html">Open docs version</a>
     </div>
   </aside>
 
   <main>
     <!-- Step 0: Install -->
     <article class="step-card" id="install" style="margin-top:0">
-      <div class="step-kicker"><span class="step-badge">Before you start</span><span>10 seconds · offline · zero servers</span></div>
-      <h3>Install the free, open-source plugin</h3>
-      <p>Start with just the plugin. It runs locally on your machine with no account, no background server, and no Docker.</p>
+      <div class="step-kicker"><span class="step-badge">Before you start</span><span>10 seconds · macOS &amp; Linux · zero background servers to start</span></div>
+      <h3>Install the plugin</h3>
+      <p>MIT-licensed hooks, launcher, and starters wrapping a free, prebuilt local helper binary (closed-source today; <a href="docs/security.html">Security review →</a>). Runs offline on your machine with no account and no Docker.</p>
       <div class="beat">
         <div class="tabs" role="tablist" aria-label="Choose your coding agent">
           <button type="button" role="tab" aria-selected="true" data-client-tab="claude">Claude Code</button>
@@ -315,12 +315,13 @@ footer p { max-width: none; }
           <div class="snip">
             <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
           </div>
+          <p class="small" style="margin-top:.45rem">On first use in a folder, reads the last 30 days of local Claude Code transcripts so you can ask why last week’s edit happened (opt out: <code>CUB_MINI_EARLIER_SESSIONS=0</code>). Add <code>--scope project</code> for one repo only.</p>
         </div>
         <div data-client-pane="codex" hidden>
           <div class="snip">
             <pre><code>curl -sSfL https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/install-codex.sh | bash</code></pre>
           </div>
-          <p class="small" style="margin-top:.45rem">Then run <code>/hooks</code> once in Codex to approve ConfigHub hooks (<a href="docs/codex.html#set-it-up">Codex setup</a>).</p>
+          <p class="small" style="margin-top:.45rem">Then run <code>/hooks</code> once in Codex to approve ConfigHub hooks (<a href="docs/codex.html#set-it-up">manual clone &amp; checksum steps</a>).</p>
         </div>
       </div>
     </article>
@@ -365,7 +366,7 @@ footer p { max-width: none; }
       </div>
 
       <div class="learned">
-        <strong>What you just learned:</strong> Your settings now have a memory that outlives any single chat. Git tracks committed code; ConfigHub quietly records <strong>each setting change and the reason behind it</strong> locally (<code>~/.confighub</code>)—even for uncommitted edits or <code>.env</code> files Git ignores. <em>(Passwords and secrets are never recorded.)</em>
+        <strong>What you just learned:</strong> Your settings now have a memory that outlives any single chat. Git tracks committed code; ConfigHub quietly records <strong>each setting change and the reason behind it</strong> locally (<code>~/.confighub</code>)—even for uncommitted edits or <code>.env</code> files Git ignores. <em>(Pattern-based secret redaction skips named secrets and credentials; avoid pasting unnamed secrets—see <a href="docs/security.html">Security review</a>.)</em>
       </div>
     </article>
 
@@ -506,7 +507,7 @@ footer p { max-width: none; }
       <div class="beat">
         <span class="beat-label">Try this</span>
         <ol>
-          <li>Connect your app’s host target (<a href="docs/nextjs-on-vercel.html">Vercel</a> · <a href="docs/rails-on-fly.html">Fly</a> · <a href="docs/heroku.html">Heroku</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">Unikraft</a>).</li>
+          <li>Connect your app’s host target: run <code>/confighub:staging</code> in Claude Code (or <code>cub mini adopt . --name APP</code> in your terminal), then follow your platform’s guide (<a href="docs/nextjs-on-vercel.html">Vercel</a> · <a href="docs/rails-on-fly.html">Fly</a> · <a href="docs/heroku.html">Heroku</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">Unikraft</a>).</li>
           <li>Compare approved config against what is actually running live:
             <div class="snip"><pre><code>cub mini deliver --compare --card</code></pre></div>
           </li>
