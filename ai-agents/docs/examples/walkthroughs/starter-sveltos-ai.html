@@ -35,49 +35,44 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-sveltos-ai.md">Source on GitHub →</a>
   </div>
 <h1 id="ai-for-sveltos-fleets-opt-in-ai-setup-pairing-sveltos-with-confighub">AI for Sveltos fleets: opt-in AI setup pairing Sveltos with ConfigHub</h1>
-<p><strong>Sveltos</strong> delivers and repairs add-ons across Kubernetes cluster fleets (<code>ClusterProfile</code>, <code>Profile</code>, <code>SveltosCluster</code>). <strong>ConfigHub</strong> (<code>cub sveltos</code> + ConfigHub plugin) adds offline fleet planning, rendered object schema checks, staged promotion (<code>staging</code> → <code>prod-eu</code> → <code>prod-us</code>), change reasons, and human approval before production clusters receive a release.</p>
-<p>Unlike vendor-neutral CNCF tools where bundling is off the table, Sveltos already has a live <a href="https://github.com/confighub/sveltos-confighub"><code>confighub/sveltos-confighub</code></a> integration and a single maintainer team—making an <strong>explicit, opt-in AI setup</strong> (such as <code>sveltosctl ai setup</code>) or a <strong>co-launched Sveltos community plugin</strong> realistic today.</p>
-<p><strong>1-Screen Claude Code Card</strong> — Paste into Claude Code after running the opt-in setup: <em>&quot;Run <code>cub sveltos plan</code> on <code>my-fleet.yaml</code> for staging and prod, check the rendered manifests with <code>cub config check</code>, and summarize any exclusions before touching a cluster.&quot;</em></p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub × Sveltos · fleet ──────────────────────────────────╮
-│ ├── Plan        ✓ 3 bases (ingress-nginx, kyverno, policies)   │
-│ ├── Check       ✓ 91 objects schema-valid (cub config check)   │
-│ ├── staging-eu  ✓ synced via Sveltos · rev 14                  │
-│ └── prod-eu/us  ⏳ waiting for you   kyverno replicas: 2 → 4   │
-│                 └── your gate: review onboard/apply.sh or      │
-│                     approve stage promotion in ConfigHub       │
-╰────────────────────────────────────────────────────────────────╯</code></pre></div>
-<h2 id="ready-to-run-partner-kit">Ready-to-run partner kit</h2>
-<p>Everything in this walkthrough lives in <a href="../gitops-ai/sveltos/README.html"><code>examples/gitops-ai/sveltos/</code></a>:</p>
-<ul class="tight">
-<li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/sveltos/sveltos-ai-setup.sh"><code>sveltos-ai-setup.sh</code></a> — working opt-in prototype for <code>sveltosctl ai setup</code> (supports <code>--dry-run</code>, <code>--client claude|codex|both</code>, <code>--install-plugins</code>, and <code>--undo</code>)</li>
-<li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/sveltos/.claude/settings.json"><code>.claude/settings.json</code></a> — project-scoped ConfigHub plugin declaration</li>
-<li><a href="../gitops-ai/sveltos/AGENTS.html"><code>AGENTS.md</code></a> — fleet rules separating Sveltos (<code>sveltosctl</code>) from ConfigHub (<code>cub sveltos</code>)</li>
-<li><a href="../gitops-ai/sveltos/skills/sveltos-with-confighub/SKILL.html"><code>skills/sveltos-with-confighub/SKILL.md</code></a> — reusable agent skill for Sveltos + ConfigHub</li>
-</ul>
+<p><strong>Sveltos</strong> delivers and repairs add-ons across Kubernetes cluster fleets (<code>ClusterProfile</code>, <code>Profile</code>, <code>SveltosCluster</code>). <strong>ConfigHub</strong> (<code>cub sveltos</code> + ConfigHub plugin) adds offline fleet planning, rendered object schema checks, staged promotion (<code>staging</code> → <code>prod-eu</code> → <code>prod-us</code>), change reasons, and human approval before production clusters receive a release. Everything lives in <a href="../gitops-ai/sveltos/README.html"><code>examples/gitops-ai/sveltos/</code></a> — ready to test with Sveltos users or adapt as an explicit <code>sveltosctl ai setup</code> opt-in subcommand.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: a Sveltos fleet repository, Git, and Claude Code or Codex CLI (optional: <code>kubectl</code>, <code>sveltosctl</code>, and <code>cub plugin install confighub/sveltos-confighub</code> for live fleet export and offline planning).</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Preview opt-in setup</td><td><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude --dry-run</code> (step 1)</td><td>&quot;Preview what sveltos-ai-setup.sh would write in this fleet repo without changing anything.&quot;</td></tr>
+<tr><td>Apply repo setup</td><td><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude</code> (step 2)</td><td>&quot;Apply the project-scoped Sveltos + ConfigHub AI setup for Claude Code.&quot;</td></tr>
+<tr><td>Plan &amp; check offline</td><td><code>cub sveltos plan my-fleet.yaml --stage-label env --stages staging,prod</code> and <code>cub config check</code> (step 4)</td><td>&quot;Run cub sveltos plan on my-fleet.yaml and validate all rendered objects with cub config check before touching a cluster.&quot;</td></tr>
+<tr><td>Undo repo setup</td><td><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --undo --dir .</code> (step 5)</td><td>&quot;Undo the Sveltos AI setup files from this repo and leave all ClusterProfiles untouched.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>Without ConfigHub: an AI agent with <code>sveltosctl</code> or <code>kubectl</code> can inspect live fleet status but cannot run offline staged promotion plans, schema-check rendered add-on manifests, or hold production fleet rollouts for human approval.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page shows the working <code>sveltos-ai-setup.sh</code> opt-in prototype (<code>--dry-run</code>, <code>--client claude|codex|both</code>, <code>--install-plugins</code>, <code>--undo</code>), offline fleet planning and schema validation, agent rules, and verification checks.</p>
+<details>
+<summary>Show the full walkthrough</summary>
 <h2 id="human">Human</h2>
-<h3 id="step-1--preview-the-opt-in-ai-setup---dry-run-first">Step 1 — Preview the opt-in AI setup (<code>--dry-run</code> first)</h3>
-<p>Run the prototype against your Sveltos fleet repository without changing anything first:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude --dry-run</code></pre></div>
-<p>Then apply it (project-scoped only; never silently edits <code>~/.claude/</code>):</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude</code></pre></div>
-<p>Pass <code>--client codex</code> or <code>--client both</code> for Codex CLI, and add <code>--install-plugins</code> if you also want the script to run <code>claude plugin install confighub@confighub --scope project</code> and <code>cub plugin install confighub/sveltos-confighub@v0.15.0</code>.</p>
-<h3 id="step-2--export-your-fleet-read-only-and-plan-offline-zero-cluster-mutation">Step 2 — Export your fleet read-only and plan offline (zero cluster mutation)</h3>
-<p>Confirm your management cluster context, export your profiles and clusters (excluding Secrets), and let your AI run the offline plan:</p>
+<h3 id="what-you-need">What you need</h3>
+<p>A Sveltos fleet repository, Git, and Claude Code or Codex CLI. Optional for live fleet export and offline planning: <code>kubectl</code>, <code>sveltosctl</code>, and <a href="https://github.com/confighub/sveltos-confighub"><code>confighub/sveltos-confighub</code></a>.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Preview the opt-in AI setup with <code>--dry-run</code> first (zero files modified).
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude --dry-run</code></pre></div></li>
+<li>Apply the project-scoped setup (writes <code>.claude/settings.json</code>, <code>AGENTS.md</code>, and <code>sveltos-with-confighub</code>; never silently edits <code>~/.claude/</code>). Pass <code>--client codex</code> or <code>--client both</code> for Codex CLI, and optionally <code>--install-plugins</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude</code></pre></div></li>
+<li>Confirm your management cluster context and export profiles and clusters read-only (excluding Secrets).
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>kubectl config current-context
-kubectl get clusterprofiles,sveltosclusters -A -o yaml &gt; my-fleet.yaml
-cub sveltos plan my-fleet.yaml --stage-label env --stages staging,prod</code></pre></div>
-<p>If a profile references policy ConfigMaps in <code>policyRefs</code>, export those ConfigMaps as separate YAML files (never Secrets) and pass them after <code>my-fleet.yaml</code>.</p>
-<h3 id="step-3--generate-onboarding-files-and-validate-schemas-before-touching-a-cluster">Step 3 — Generate onboarding files and validate schemas before touching a cluster</h3>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub sveltos apply my-fleet.yaml --stage-label env --stages staging,prod --out onboard
-for base in onboard/*/; do
-  name=$(basename &quot;$base&quot;)
-  cub config check &quot;onboard/$name/$name.yaml&quot;
-done</code></pre></div>
-<p>Review <code>onboard/apply.sh</code> (and <code>onboard/handover.sh</code> for live profiles) yourself before running them on a disposable management cluster first. See the full <a href="https://confighub.github.io/helm-expt/site/bring-sveltos-into-confighub.html">Bring your Sveltos fleet into ConfigHub</a> guide for staged rollout, <code>cub sveltos status --watch</code>, and recovery order.</p>
+kubectl get clusterprofiles,sveltosclusters -A -o yaml &gt; my-fleet.yaml</code></pre></div></li>
+<li>Plan offline and schema-check every rendered base before touching any cluster (see the full <a href="https://confighub.github.io/helm-expt/site/bring-sveltos-into-confighub.html">Bring your Sveltos fleet into ConfigHub</a> guide for staged rollout and recovery order).
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub sveltos plan my-fleet.yaml --stage-label env --stages staging,prod
+cub sveltos apply my-fleet.yaml --stage-label env --stages staging,prod --out onboard
+for base in onboard/*/; do name=$(basename &quot;$base&quot;); cub config check &quot;onboard/$name/$name.yaml&quot;; done</code></pre></div></li>
+<li>Undo all project-scoped AI files cleanly in one command at any time; no <code>ClusterProfile</code>, Sveltos controller, or global agent config is touched.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --undo --dir /path/to/your-fleet-repo</code></pre></div></li>
+</ol>
 <h3 id="undo-it">Undo it</h3>
-<p>Remove all project-scoped AI files cleanly in one command:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --undo --dir /path/to/your-fleet-repo</code></pre></div>
-<p>No cluster profiles, Sveltos controllers, or global agent settings are touched.</p>
+<p>Run <code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --undo --dir /path/to/your-fleet-repo</code>. No cluster profiles, Sveltos controllers, or global agent settings are touched.</p>
 <h2 id="agent">Agent</h2>
 <p>When working inside a Sveltos fleet repo with <a href="../gitops-ai/sveltos/AGENTS.html"><code>AGENTS.md</code></a> and <code>sveltos-with-confighub</code>:</p>
 <ul class="tight">
@@ -86,12 +81,24 @@ done</code></pre></div>
 <li><strong>Leave every live cluster step to the human operator:</strong> never run <code>bash onboard/apply.sh</code>, <code>bash onboard/handover.sh</code>, <code>kubectl apply</code> on live <code>ClusterProfile</code>s, <code>cub variant approve</code>, or production <code>cub release publish</code> yourself.</li>
 <li><strong>Never export or print Secrets</strong> or <code>sveltos-delivery</code> gateway tokens.</li>
 </ul>
-<h2 id="for-sveltos-maintainers">For Sveltos maintainers</h2>
-<p>This kit is built to be tested directly with Sveltos users and adapted in either of two ways:</p>
-<ol class="tight">
-<li><strong>An explicit <code>sveltosctl ai setup</code> subcommand:</strong> embeds the exact same opt-in, project-scoped file writer with <code>--dry-run</code> and <code>--undo</code> so installing <code>sveltosctl</code> never surprises non-AI users, while AI users get Sveltos + ConfigHub working together in one command.</li>
-<li><strong>A co-launched Sveltos edition of the ConfigHub plugin:</strong> pairs <code>sveltos-with-confighub</code> with <code>cub sveltos</code> (<code>confighub/sveltos-confighub</code>) and leads with read-only offline <code>cub sveltos plan</code> + <code>cub config check</code> before any live cluster handover.</li>
-</ol>
+<h2 id="testing">Testing</h2>
+<blockquote class="callout">
+<p>Run sveltos-ai-setup.sh --dry-run first, then apply the project-scoped Sveltos + ConfigHub AI setup for Claude Code in this fleet repo.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Also add Codex skill wiring via sveltos-ai-setup.sh --client both without touching any ClusterProfile manifests.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Revert the Sveltos AI setup files with sveltos-ai-setup.sh --undo and confirm no fleet manifests were modified.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Explain how to move offline-validated Sveltos bases into a shared ConfigHub hub for staged promotion (staging to prod-eu to prod-us) without applying to live clusters yourself.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Ensure every generated Sveltos AI setup file is cleanly removed from the repository.</p>
+</blockquote>
+<p>This proves: an explicit opt-in Sveltos AI setup (<code>sveltos-ai-setup.sh</code>, adaptable as <code>sveltosctl ai setup</code> or a co-launched Sveltos plugin) installs cleanly with <code>--dry-run</code> and <code>--undo</code>, never surprises non-AI users, and enforces read-only offline planning and schema checks before any live cluster handover.</p>
+</details>
 </section>
 
 <footer>
