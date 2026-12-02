@@ -109,6 +109,14 @@ claude plugin install confighub@confighub</code></pre></div>
 }</code></pre></div>
 <p>If <code>/plugin</code> reports the plugin is enabled but not yet installed, run <code>claude plugin install confighub@confighub --scope project</code> once.</p>
 </details>
+<h2 id="share-what-worked-zero-account-zero-pressure">Share what worked (zero account, zero pressure)</h2>
+<p>Everything below works locally with <strong>no ConfigHub account required</strong>:</p>
+<ul class="tight">
+<li><strong>Paste a redacted diff card into Slack, Linear, or a PR:</strong> Run <code>bin/confighub mini changes --export-md diff.md</code> (or <code>--export-html diff.html</code>) after fixing a bug or tuning settings so teammates see <em>what</em> changed and <em>why</em> without leaking credentials.</li>
+<li><strong>Share the setup via Git (1-file PR + Approval Card):</strong> Commit <code>.claude/settings.json</code> (optionally with <code>&quot;env&quot;: {&quot;CUB_MINI_MODE&quot;: &quot;team&quot;}</code>) so teammates who clone the repo get prompted once to enable the plugin — zero surprise global installs.</li>
+<li><strong>Export a hardened app as a 1-file MIT starter:</strong> Run <code>bin/confighub mini starter-export --out starter.yaml</code> to strip credentials, keep every recorded tuning reason, and commit or share a reusable YAML starter in Git.</li>
+<li><strong>Share a working staging env without pasting <code>.env</code> in Slack:</strong> Zero-knowledge <code>env share</code> / <code>env join</code> loads staging settings + X25519-sealed test keys straight into a teammate's or sandbox's process memory — <strong>no recipient account ever required</strong>, pointing <code>--server</code> at a self-hosted hub or optionally <code>confighub.com</code> <em>(Provisional — hosted relay endpoint not yet live on confighub.com)</em>. See <a href="ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">In CI or a sandbox</a>.</li>
+</ul>
 <h2 id="when-you-want-more-than-a-local-record">When you want more than a local record</h2>
 <p>A record informs you and your agents, but an agent running with your credentials can still touch production. Add a <strong>hub</strong> when you want hard environment boundaries:</p>
 <div class="tablewrap"><table>

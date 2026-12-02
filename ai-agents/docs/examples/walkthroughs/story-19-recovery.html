@@ -120,7 +120,7 @@ Nothing is waiting for you.</code></pre></div></li>
 <h3 id="undo-it">Undo it</h3>
 <p><code>cub mini uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
 <h3 id="what-you-have-now">What you have now</h3>
-<p>The agent's key is gone, its change is undone in the base and staging, production never took it, and every step is in the hub with its reason (<code>cub mini receipts pay-staging</code>).</p>
+<p>The agent's key is gone, its change is undone in the base and staging, production never took it, and every step is in the hub with its reason (<code>cub mini receipts pay-staging</code>). Want to paste a secret-redacted postmortem receipt into Slack or an incident issue with zero account needed? Run <code>confighub mini changes --export-md incident.md</code> (or <code>--export-html incident.html</code>).</p>
 <p>What stays yours: a call an agent made to an outside service, such as a refund through a payments tool, is not undone from here, and the credentials it used stay valid until whoever issued them revokes them. With the Claude plugin, <code>cub mini halt</code> names the tools and MCP servers agents used in the last day, and <code>/confighub:changes</code> in Claude Code lists each file value and tool call with the request behind it. The full story adds an alert that fires the stop before Sam is even looking: see <a href="../../agents-that-run-for-weeks.html#stopping-an-agent">agents that run for weeks</a>.</p>
 <h2 id="agent">Agent</h2>
 <p>For an AI agent asked to help after the stop is lifted.</p>

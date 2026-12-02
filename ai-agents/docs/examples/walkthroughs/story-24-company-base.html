@@ -117,7 +117,7 @@ HEALTH_PATH=/healthz
 <p><code>cub mini uninstall --name priya --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>One base and three apps made from it. One change to the base reached every app, and each app's own values stayed its own, with <code>cub unit blame</code> saying which value came from where. Production still waits for Priya's approval, one change order per app; <code>cub mini waiting</code> lists each change order as it was made, not everything a promotion now would carry.</p>
-<p>The full story runs ten apps on the team's a shared hub on confighub.com, where the same commands run with <code>--context</code> naming the shared hub. <a href="../../from-plugin-to-confighub.html">From your laptop to a shared hub</a> covers moving there.</p>
+<p>The full story runs ten apps on the team's a shared hub on confighub.com, where the same commands run with <code>--context</code> naming the shared hub. <a href="../../from-plugin-to-confighub.html">From your laptop to a shared hub</a> covers moving there. To share a hardened app's non-secret defaults and reasons across repos without any hosted account, run <code>confighub mini starter-export --out company-starter.yaml</code> to write a 1-file MIT starter YAML you can commit straight to Git.</p>
 <h2 id="agent">Agent</h2>
 <p>For an AI agent working for the platform team.</p>
 <ul class="tight">

@@ -584,12 +584,13 @@ footer p { max-width: none; }
       </div>
 
       <div class="beat">
-        <span class="beat-label">Four upgrades you can turn on anytime</span>
+        <span class="beat-label">Five ways to share or grow — zero account needed until you want a team hub</span>
         <ol>
+          <li><strong>Share what worked offline (zero account):</strong> paste a secret-redacted diff card into Slack or a PR (<code>bin/confighub mini changes --export-md diff.md</code>), export a credential-free 1-file MIT starter (<code>starter-export</code>), or open a 1-file <code>.claude/settings.json</code> PR with an Approval Card (<a href="stories.html#share-what-worked">Sharing workflows →</a>).</li>
           <li><strong>Map any unfamiliar GitOps repo (read-only):</strong> run <code>/confighub:inventory</code> before anyone edits a file (<a href="docs/inventory.html">Inventory</a>).</li>
           <li><strong>Show recorded reasons on every GitHub PR:</strong> add the <a href="docs/review-readme.html">GitHub PR review Action</a> so teammates see every changed setting and <em>why</em>—even without a hub.</li>
           <li><strong>Take upstream updates while keeping your overrides:</strong> when a starter or <a href="docs/your-own-chart.html">Helm chart</a> updates, ConfigHub previews incoming changes while preserving your custom values and reasons.</li>
-          <li><strong>Graduate from laptop to team:</strong> run <code>/confighub:to-hub</code> to copy local history into a <strong>shared hub</strong> (<a href="https://docs.confighub.com">confighub.com</a> or <a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>) so the exact same durable config becomes <strong>shared operational truth</strong> across your team and fleet (<a href="docs/cub-mini-and-cub.html"><code>cub mini</code> vs. <code>cub</code></a>).</li>
+          <li><strong>Graduate from laptop to team (opt-in):</strong> run <code>/confighub:to-hub</code> to copy local history into a <strong>shared hub</strong> (<a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a> or optional <a href="https://docs.confighub.com">confighub.com</a>) so the exact same durable config becomes <strong>shared operational truth</strong> across your team and fleet (<a href="docs/cub-mini-and-cub.html"><code>cub mini</code> vs. <code>cub</code></a>).</li>
         </ol>
       </div>
 
@@ -626,6 +627,8 @@ footer p { max-width: none; }
             <tr><td>See why a setting changed</td><td><code>/confighub:why SETTING</code></td></tr>
             <tr><td>Summarize all agent config edits in this folder</td><td><code>/confighub:changes</code></td></tr>
             <tr><td>Lock a sensitive key against agent edits</td><td><code>cub mini lock KEY --reason "..."</code></td></tr>
+            <tr><td>Export a redacted diff card for Slack or a PR (offline)</td><td><code>bin/confighub mini changes --export-md diff.md</code></td></tr>
+            <tr><td>Export non-secret defaults &amp; reasons as a 1-file MIT starter</td><td><code>bin/confighub mini starter-export --out starter.yaml</code></td></tr>
             <tr><td>Undo only config edits (leave code untouched)</td><td><code>cub mini undo --dry-run</code></td></tr>
             <tr><td>Add previews, staging, and gated production</td><td><code>/confighub:staging</code></td></tr>
             <tr><td>Review &amp; approve changes waiting for you</td><td><code>cub mini waiting --card</code></td></tr>

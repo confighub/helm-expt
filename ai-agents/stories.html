@@ -127,6 +127,37 @@
   </details>
 </section>
 
+<section id="share-what-worked">
+  <h2>Share what worked — zero account, zero pressure</h2>
+  <p>Every sharing loop below works <strong>offline or against your own self-hosted hub</strong> with no <code>confighub.com</code> signup pushed in your face. If you already have a ConfigHub account, the optional hosted relay and shared hubs plug straight in.</p>
+  <div class="grid2">
+    <div class="card">
+      <span class="badge ok">100% offline · Zero account</span>
+      <h3>Post a redacted diff card to Slack or a PR</h3>
+      <p class="small">After an incident fix or tuning session, let your agent (or you) export a secret-redacted Markdown/HTML receipt showing <em>what</em> changed and <em>why</em>: <code>bin/confighub mini changes --export-md diff.md</code>.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-19-recovery.html">Incident recovery (Story 19) →</a> · <a href="docs/examples/walkthroughs/story-22-priya-slack.html">Slack approvals (Story 22) →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">1-file PR · Zero account</span>
+      <h3>Share repo setup via <code>.claude/settings.json</code></h3>
+      <p class="small">Commit project-scoped <code>.claude/settings.json</code> (optionally with <code>CUB_MINI_MODE=team</code>) and paste the 5-bullet Approval Card into the PR. Teammates who clone get prompted once — zero surprise global installs.</p>
+      <p class="small"><a href="AGENTS.md">Copy-ready JSON &amp; Approval Card →</a> · <a href="starters.html#gitops-ai-starters">Flux / Argo / Sveltos packs →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">1-file Git YAML · Zero account</span>
+      <h3>Export a hardened app as a reusable MIT starter</h3>
+      <p class="small">Run <code>bin/confighub mini starter-export --out starter.yaml</code> to strip credentials, keep every recorded tuning reason, and commit or share a clean starter any teammate or agent can adopt.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-24-company-base.html">Company base (Story 24) →</a> · <a href="starters.html">Browse starters →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge soft">Zero-knowledge · No recipient account</span>
+      <h3>Share a working staging env in memory (no <code>.env</code> in Slack)</h3>
+      <p class="small"><code>env share</code> / <code>env join</code> seals test keys with X25519 straight into process memory (never written to disk; live keys blocked). Recipients never need an account — point <code>--server</code> at a self-hosted hub or optionally <code>confighub.com</code> <em>(Provisional)</em>. <code>/auth.md</code> stays strictly pull-only when an agent actually connects to a shared hub.</p>
+      <p class="small"><a href="docs/ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">Sandbox &amp; env handoff →</a> · <a href="guides.html#daytona">Daytona guide →</a></p>
+    </div>
+  </div>
+</section>
+
 <section id="gallery">
   <h2>24 field walkthroughs, filtered by job</h2>
   <p>Each card shows which rung it uses (<code>Plugin</code>, <code>Mini</code>, or <code>Shared Hub</code>) and links to the full walkthrough.</p>

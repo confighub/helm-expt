@@ -80,6 +80,13 @@
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>confighub env exec --app shop --env sandbox --mode test --connections .confighub/connections.yaml --capture -- ./server</code></pre></div>
 <p><strong><code>nono</code> / Google AX interactive shell (<code>starters/nono.yaml</code> &amp; <code>starters/google-ax.yaml</code>):</strong></p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>nono run -- sh -c 'eval &quot;$(confighub env shell --app shop --env sandbox --mode test --capture-on-exit)&quot; &amp;&amp; claude'</code></pre></div>
+<h2 id="share-a-working-staging-env-without-pasting-env-in-slack">Share a working staging env without pasting <code>.env</code> in Slack</h2>
+<p>When a teammate or an agent in a fresh sandbox clones your repo and needs your staging settings + test service keys to boot the app, you do <strong>not</strong> need to paste a <code>.env</code> in Slack or force the recipient to create a ConfigHub account:</p>
+<ul class="tight">
+<li><strong>Zero-knowledge handoff in memory:</strong> <code>confighub env share</code> publishes a short-lived invite card; the recipient (or their sandbox/agent) runs <code>confighub env join &lt;invite-url&gt; --capture -- npm run dev</code> (generating an ephemeral X25519 keypair locally so test keys seal end-to-end straight into child process memory, never written to <code>.env</code>, with <code>sk_live_*</code> / <code>prod</code> keys refused under <code>--mode test</code>).</li>
+<li><strong>No recipient account &amp; your choice of relay:</strong> Recipients never need to sign up. Point <code>--server</code> at your team's self-hosted hub/relay (or optionally <code>https://confighub.com</code> if you already have an account — <em>Provisional: hosted <code>confighub.com</code> relay not yet live</em>).</li>
+<li><strong>Pull-only <code>/auth.md</code>:</strong> If an unauthenticated agent in a cloned repo explicitly needs to connect to a shared hub (self-hosted or <code>confighub.com</code>), it can follow <code>/auth.md</code> to mint a local Ed25519 key and hand the owner a browser approval link — never nagged or auto-triggered during local plugin or local hub use.</li>
+</ul>
 </section>
 
 <footer>
