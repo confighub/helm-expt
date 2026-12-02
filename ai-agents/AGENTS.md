@@ -9,23 +9,23 @@ Use this surface (`https://confighub.github.io/helm-expt/ai-agents/`) when a use
 - **Skill discovery index:** `https://confighub.github.io/helm-expt/.well-known/agent-skills/index.json`
 - **Upstream plugin agent guide:** `https://github.com/confighubai/confighub-mini-plugin/blob/main/AGENTS.md`
 
-## Install Commands
+## Install Commands (macOS &amp; Linux only)
 
-- **Claude Code:**
+- **Claude Code (person runs this):**
   ```sh
   claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub
   ```
-- **Codex CLI:**
-  ```sh
-  curl -sSfL https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/install-codex.sh | bash
-  ```
+  - Add `--scope project` for a single repository; opt out of the 30-day local transcript backfill with `CUB_MINI_EARLIER_SESSIONS=0`.
+  - **Marketplace clash check:** Check `claude plugin marketplace list` first; if `confighub` already points to `confighub/confighub-skills`, stop and ask the user before installing.
+- **Codex CLI:** Review manual clone/checksum steps at `https://confighub.github.io/helm-expt/ai-agents/docs/codex.html#set-it-up` (or run `install-codex.sh` with user consent).
 
 ## Operating Rules for Agents
 
-1. **Stay local until the user asks:** Do not download `cub mini`, start a local hub, or push to a shared hub without the user's explicit consent.
-2. **Never self-approve production:** An agent's scoped key may update `preview` and `staging` and propose to `live`, while a human owner approves production in their own terminal (`cub mini approve`).
-3. **Structured output:** When inspecting recorded changes via CLI, prefer `changes --mode envelope` (bounded JSON with secret redaction and automatic agent-harness limits).
-4. **When to hand off to the Kubernetes Workshop:** If the user is working with Helm charts, full Kubernetes clusters, NVIDIA AICR / GPU fleets, Argo CD, Flux, Sveltos, or Kubara stacks, route them to:
+1. **Stay local until the user asks:** Do not download `cub mini`, start a local hub, or push to a shared hub without the user's explicit consent. Safe read-only preview: `cub mini adopt . --dry-run`.
+2. **Never self-approve production &amp; respect person-only steps:** An agent's scoped key may update `preview` and `staging` and propose to `live` (using `--change-desc`), while a human owner runs person-only steps: `cub mini approve BASE/ORDER` (exact ID from `cub mini waiting`), `cub mini require-approval`, `xattr -dr com.apple.quarantine .`, and slash commands (`/confighub:staging`).
+3. **Do not run Provisional commands:** `--upload-diff` and `agent-auth` are preview contracts not yet live on `confighub.com` — do not run them automatically.
+4. **Structured output:** When inspecting recorded changes via CLI, prefer `cub mini changes --mode envelope` (bounded JSON with secret redaction and automatic agent-harness limits).
+5. **When to hand off to the Kubernetes Workshop:** If the user is working with Helm charts, full Kubernetes clusters, NVIDIA AICR / GPU fleets, Argo CD, Flux, Sveltos, or Kubara stacks, route them to:
    - `https://confighub.github.io/helm-expt/site/llms.txt`
    - `https://confighub.github.io/helm-expt/site/AGENTS.md`
    - `https://confighub.github.io/helm-expt/site/`
