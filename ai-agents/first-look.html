@@ -252,10 +252,18 @@ footer > a:first-child { font-weight: 650; }
   </header>
 
   <section class="story" id="remember">
-    <p class="tag">01 · Plugin only · Zero servers, zero accounts</p>
-    <h2>Find out why a setting changed, a session later</h2>
-    <p class="problem">Git shows the edit after you commit. The plugin keeps the request with supported edits in <code>~/.confighub</code> right away, so a fresh chat can tell you why the cache is on before you undo it.</p>
-    <p><strong>You</strong> ask for one uncommitted change, then open a fresh session in the same folder. <strong>Your agent</strong> makes the edit and later explains it from the local record.</p>
+    <p class="tag">01 · Plugin only · Zero servers, zero accounts · ~16–25 ms per hook</p>
+    <h2>Find out why a setting changed—even from before you installed</h2>
+    <p class="problem">Git shows the edit after you commit. The plugin keeps the request with supported edits in <code>~/.confighub</code> right away, and can also recover edits from your last 30 days of local Claude Code sessions.</p>
+
+    <div class="friday-box" id="backfill-first" style="margin:.9rem 0 1.25rem">
+      <h3>Already have a real mystery in <code>.env.local</code>? Try this first (30 seconds)</h3>
+      <p>If Claude Code edited a config file in your project during the last 30 days, open <code>claude</code> in that repo right after installing and ask:</p>
+      <div class="snip"><span class="prompt-label">Ask in your existing repo</span><pre><code>Why did NEXT_PUBLIC_API_URL (or another setting in .env.local) change last week? Show me the old value, new value, and what was asked.</code></pre></div>
+      <p class="small"><strong>What success looks like:</strong> ConfigHub recovers the old value → new value and quotes the exact earlier prompt (e.g. <em>“point staging preview at the EU endpoint”</em>), with credentials automatically redacted. <strong>If no reason was ever stated</strong> in the earlier chat (or the edit happened outside Claude Code), it says so plainly instead of guessing. <em>Privacy control:</em> set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> to backfill only when you ask, or <code>CUB_MINI_EARLIER_SESSIONS=0</code> / <code>CUB_MINI_MODE=team</code> before opening a folder to skip reading earlier transcripts (<a href="docs/security.html">Security review →</a>).</p>
+    </div>
+
+    <p><strong>Starting in an empty folder?</strong> Ask for one uncommitted change, then open a fresh session in the same folder. <strong>Your agent</strong> makes the edit and later explains it from the local record.</p>
 
     <div class="story-body">
       <ol class="steps">
