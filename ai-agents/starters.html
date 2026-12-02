@@ -155,6 +155,12 @@
       <p class="small">Any Node, Python, or Go service reading <code>.env</code> or config files, with preview, staging, and production copies.</p>
       <p class="small"><a href="docs/examples/walkthroughs/starter-web.html">Walkthrough</a></p>
     </div>
+    <div class="card" id="starter-yaml-configmap" data-tags="web gitops">
+      <span class="badge ok">Beyond <code>.env</code> · K8s ConfigMap</span>
+      <h3>Structured YAML (<code>AppConfig/YAML</code>)</h3>
+      <p class="small">Mount structured YAML at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> from a linked Kubernetes <code>ConfigMap</code> — rolling updates by default (<code>replicas &gt; 1</code>), opt-in validated hot reload (<code>replicas = 1</code>), PSS hardening, and policy-intent annotations.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Story 30 walkthrough</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/yaml-configmap.yaml">Starter YAML</a></p>
+    </div>
     <div class="card" id="starter-vercel" data-tags="web">
       <span class="badge ok">Live delivery</span>
       <h3>Next.js on Vercel</h3>

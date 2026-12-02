@@ -83,6 +83,7 @@
 - Team policy option: set CUB_MINI_MODE=team (disables backfill, enforces strict prod holds, keeps Bash prompts)
 - Undo: revert this PR (or run `rm -rf ~/.confighub/agent-changes`)</code></pre></div></li>
 <li><strong>Provisional features (do not run):</strong> <code>--upload-diff</code>, <code>agent-auth</code>, and hosted <code>env share</code> / <code>env join</code> are preview contracts not yet live on <code>confighub.com</code> — do not run them automatically.</li>
+<li><strong>Structured YAML (<code>AppConfig/YAML</code>) &amp; policy exceptions:</strong> When an app's config outgrows flat <code>.env</code> keys, use structured YAML mounted at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> from a linked <code>ConfigMap</code> (<a href="examples/walkthroughs/story-30-yaml-configmap.html">Story 30</a>, <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/yaml-configmap.yaml"><code>starters/yaml-configmap.yaml</code></a>). Keep ConfigMap-hash rolling updates as the safe default for <code>replicas &gt; 1</code> (opt into hot reload only for <code>replicas = 1</code> / validated dynamic rules exposing the loaded revision on <code>/healthz</code>), and record deliberate policy overrides (like <code>replicas = 1</code>) with an explicit intent annotation + <code>--change-desc</code> reason.</li>
 </ul>
 <h3 id="agent-steps-vs-person-steps-setup">Agent steps vs. person steps (setup)</h3>
 <div class="tablewrap"><table>
