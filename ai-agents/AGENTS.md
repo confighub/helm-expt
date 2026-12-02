@@ -22,10 +22,10 @@ Use this surface (`https://confighub.github.io/helm-expt/ai-agents/`) when a use
 ## Operating Rules for Agents
 
 1. **Stay local until the user asks:** Do not download `cub mini`, start a local hub, or push to a shared hub without the user's explicit consent. Safe read-only preview: `cub mini adopt . --dry-run`.
-2. **Never self-approve production &amp; respect person-only steps:** An agent's scoped key may update `preview` and `staging` and propose to `live` (using `--change-desc`), while a human owner runs person-only steps: `cub mini approve BASE/ORDER` (exact ID from `cub mini waiting`), `cub mini require-approval`, `xattr -dr com.apple.quarantine .`, and slash commands (`/confighub:staging`).
+2. **Never self-approve or deliver production &amp; respect person-only steps:** An agent's scoped key may update `preview` and `staging` and propose to `live` (using `--change-desc`), while a human owner runs person-only steps: `claude plugin install`, `cub mini approve BASE/ORDER` (exact ID from `cub mini waiting`), `cub mini deliver` (host delivery), `cub mini require-approval`, `xattr -dr com.apple.quarantine .`, and slash commands (`/confighub:staging`). On a shared hub with a `ChangeWorkflow`, agents must run under their own service account.
 3. **Do not run Provisional commands:** `--upload-diff` and `agent-auth` are preview contracts not yet live on `confighub.com` — do not run them automatically.
 4. **Structured output:** When inspecting recorded changes via CLI, prefer `cub mini changes --mode envelope` (bounded JSON with secret redaction and automatic agent-harness limits).
-5. **When to hand off to the Kubernetes Workshop:** If the user is working with Helm charts, full Kubernetes clusters, NVIDIA AICR / GPU fleets, Argo CD, Flux, Sveltos, or Kubara stacks, route them to:
+5. **When to hand off to the Kubernetes Workshop:** Keep app-level Kustomize Argo CD/Flux starters and read-only `docs/inventory.html` on this site (`ai-agents/`); route full Kubernetes cluster stacks, Helm chart estates, NVIDIA AICR / GPU fleets, Sveltos, or Kubara stacks to:
    - `https://confighub.github.io/helm-expt/site/llms.txt`
    - `https://confighub.github.io/helm-expt/site/AGENTS.md`
    - `https://confighub.github.io/helm-expt/site/`

@@ -226,41 +226,41 @@
       <h3>Stripe payments</h3>
       <p class="small">Keeps <code>STRIPE_MODE=test</code>, webhook tolerance, and currency explicit in staging and preview; switching to production requires owner approval.</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set up staging and production for my Next.js app with Stripe test mode in staging and approval required before live keys.</code></div>
-      <p class="small"><a href="guides.html#vercel">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/starters/stripe.yaml">stripe.yaml</a> · <a href="plugins.html#connector-guardrails">Risky-call guardrails</a></p>
+      <p class="small"><a href="guides.html#vercel">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/stripe.yaml">stripe.yaml</a> · <a href="plugins.html#connector-guardrails">Risky-call guardrails</a></p>
     </div>
     <div class="card" id="starter-supabase" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Supabase / Postgres</h3>
       <p class="small">Keeps <code>SUPABASE_POOL_MAX</code>, <code>SUPABASE_SSL_MODE=require</code>, and statement timeouts explicit across preview, staging, and production.</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Wire Supabase pool limits and SSL mode for staging and production with ConfigHub, keeping secrets out of the hub.</code></div>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/supabase.yaml">supabase.yaml</a> · <a href="docs/examples/walkthroughs/starter-addons-stripe-supabase-resend.html">Full walkthrough</a></p>
+      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/supabase.yaml">supabase.yaml</a> · <a href="docs/examples/walkthroughs/starter-addons-stripe-supabase-resend.html">Full walkthrough</a></p>
     </div>
     <div class="card" id="starter-openai" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>OpenAI API</h3>
       <p class="small">Keeps <code>OPENAI_MODEL=gpt-4o-mini</code>, timeout, retry, and temperature defaults explicit across staging and preview while blocking live production keys in test sandboxes.</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Run my AI test with confighub mini exec --mode test --conn openai=test:env://OPENAI_API_KEY --capture and keep tuned settings.</code></div>
-      <p class="small"><a href="guides.html#daytona">Sandbox wrapper guide</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/starters/openai.yaml">openai.yaml</a></p>
+      <p class="small"><a href="guides.html#daytona">Sandbox wrapper guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/openai.yaml">openai.yaml</a></p>
     </div>
     <div class="card" id="starter-nono" data-tags="sandbox addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>OS agent sandbox (<code>nono</code>)</h3>
       <p class="small">Pairs restricted OS/network isolation with test-mode live-key blocking and automatic teardown handoff capture (<code>NONO_CAPTURE_HANDOFF=true</code>).</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set up nono sandbox defaults in staging so live keys are refused at boot and tuned settings are captured before teardown.</code></div>
-      <p class="small"><a href="docs/examples/walkthroughs/tool-nono-daytona.html">Safe <code>nono</code> + Daytona walkthrough</a> · <a href="guides.html#daytona">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/starters/nono.yaml">nono.yaml</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/tool-nono-daytona.html">Safe <code>nono</code> + Daytona walkthrough</a> · <a href="guides.html#daytona">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/nono.yaml">nono.yaml</a></p>
     </div>
     <div class="card" id="starter-google-ax" data-tags="sandbox addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Google AX cloud sandbox</h3>
       <p class="small">Bounds autonomous cloud agent runs (<code>GOOGLE_AX_SANDBOX_MODE=test</code>, <code>GOOGLE_AX_MAX_STEPS=50</code>, <code>GOOGLE_AX_TIMEOUT_SECONDS=300</code>) and pairs with boot-pull and <code>SIGTERM</code> teardown capture.</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Run my cloud agent with eval "$(confighub env shell --app shop --env sandbox --mode test --capture-on-exit)" and save tuned settings before exit.</code></div>
-      <p class="small"><a href="guides.html#daytona">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/starters/google-ax.yaml">google-ax.yaml</a> · <a href="docs/ci-and-sandboxes.html#partner-runtime-templates">Runtime templates</a></p>
+      <p class="small"><a href="guides.html#daytona">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/google-ax.yaml">google-ax.yaml</a> · <a href="docs/ci-and-sandboxes.html#partner-runtime-templates">Runtime templates</a></p>
     </div>
     <div class="card" id="starter-resend" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Resend / transactional mail</h3>
       <p class="small">Keeps <code>MAIL_DELIVERY_MODE=sandbox</code> and rate caps in staging and preview so test runs never email real customers.</p>
-      <p class="small"><a href="https://github.com/confighubai/confighub-mini/blob/main/starters/resend-mail.yaml">resend-mail.yaml</a> · <a href="docs/examples/walkthroughs/starter-addons-stripe-supabase-resend.html">Full walkthrough</a></p>
+      <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/resend-mail.yaml">resend-mail.yaml</a> · <a href="docs/examples/walkthroughs/starter-addons-stripe-supabase-resend.html">Full walkthrough</a></p>
     </div>
   </div>
 </section>

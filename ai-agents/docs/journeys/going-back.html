@@ -78,6 +78,12 @@ If your repository makes its files from something else, Helm values or Kustomize
 <p>Without <code>--delete-data</code>, it refuses and says what would be lost. A hub holds the record of someone's choices.</p></li>
 <li>Delete <code>.confighub-app</code> from each app's repository.</li>
 </ol>
+<h2 id="complete-wipe-plugin--marketplace--all-confighub-files">Complete wipe (plugin + marketplace + all <code>~/.confighub</code> files)</h2>
+<p>To remove every ConfigHub binary, marketplace clone, local signing key, log, and journal file from your machine (export any apps you want to keep with <code>cub mini copy APP --to-dir DIR</code> first):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin uninstall confighub@confighub
+claude plugin marketplace remove confighub
+cub mini uninstall --delete-data   # if the local hub was installed
+rm -rf ~/.confighub                # WARNING: deletes all local records, keys, and cached binaries</code></pre></div>
 <h2 id="leave-your-organizations-confighub">Leave your organization's ConfigHub</h2>
 <p><code>cub mini copy</code> copies an app between any two hubs your <code>cub</code> can reach, base and copies together, with each kept value's reason. It reads the hub it copies from and changes nothing there. To bring an app down to the local hub, make the local hub the current <code>cub</code> context and run <code>cub mini copy --from-context ORG APP</code>, where <code>ORG</code> is your organization's context. To disconnect a cluster from ConfigHub, <code>cub cluster detach CLUSTER</code> leaves the cluster as it is (<a href="../gitops-over-oci.html#your-own-cluster-with-hosted-confighub">your own cluster</a>).</p>
 </section>
