@@ -129,7 +129,14 @@
 </tbody>
 </table></div>
 <h2 id="team-rollout-pinning-versions-amp-enforcing-off-switches">Team rollout: pinning versions &amp;amp; enforcing off switches</h2>
-<p>For a team or enterprise rollout in Claude Code, you can enforce any of the environment switches above centrally (for example, <code>CUB_MINI_EARLIER_SESSIONS=0</code> or <code>CUB_MINI_RECORD=0</code>) via your organization's managed Claude Code <code>env</code> settings or shell profile, and pin a specific release tag of <code>confighub-mini-plugin</code> by cloning or mirroring that tag as your internal marketplace source.</p>
+<p>For a team or enterprise rollout in Claude Code, you can enforce any of the environment switches above centrally (for example, <code>CUB_MINI_EARLIER_SESSIONS=0</code>, <code>CUB_MINI_USAGE=0</code>, or <code>CUB_MINI_RECORD=0</code>) via your organization's managed Claude Code <code>env</code> settings or shell profile, and pin a specific release tag of <code>confighub-mini-plugin</code> by cloning or mirroring that tag as your internal marketplace source.</p>
+<h2 id="where-secrets-live-retention-amp-reporting-vulnerabilities">Where secrets live, retention &amp;amp; reporting vulnerabilities</h2>
+<ul class="tight">
+<li><strong>Where secrets live:</strong> Credentials stay out of plain config copies by default. Keep production secrets in your host/secret store (Vercel, Fly, Vault, 1Password), or store them via <code>cub mini secret set</code> into a separate hub Space (<code>APP-V-secrets</code>) in the hub's PostgreSQL database where scoped agent keys have no read permission (see <a href="security-hub.html">Hub security review</a>).</li>
+<li><strong>Pattern-based redaction note:</strong> Redaction catches named secret keys (including <code>fly secrets set</code> values) and common token prefixes (<code>ghp_</code>, <code>sk-</code>, <code>AKIA</code>, <code>xox</code>, JWTs), plus Stripe (<code>sk_live_</code>, <code>whsec_</code>) and Supabase service-role patterns when named—never paste unnamed raw secrets in chat prompts, as an unnamed value can be kept as written.</li>
+<li><strong>Retention &amp;amp; telemetry:</strong> Local plugin records in <code>~/.confighub/agent-changes</code> auto-expire after 30 days without use while the plugin is installed (delete immediately anytime with <code>rm -rf ~/.confighub/agent-changes</code>). Hub records persist durably in PostgreSQL until you delete them. No external telemetry is sent; when signed in to a hub, model names and token counts are attached to hub changes unless you set <code>CUB_MINI_USAGE=0</code>.</li>
+<li><strong>Private vulnerability disclosure:</strong> Please report security issues privately to <code>security@confighub.com</code> rather than opening a public GitHub issue.</li>
+</ul>
 </section>
 
 <footer>

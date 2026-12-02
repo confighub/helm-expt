@@ -85,12 +85,13 @@ curl -fLO https://github.com/confighubai/confighub-mini-plugin/releases/download
 <li>Unpack the package, and go into its folder:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>tar xf confighub-mini-$V-$P.tar.xz
 cd confighub-mini-$V-$P</code></pre></div></li>
-<li>On macOS, if you downloaded the package through a browser rather than with <code>curl</code>, run this once in the package folder:
+<li><strong>(Person runs this — macOS browser downloads only):</strong> If you downloaded the package through a browser rather than with <code>curl</code>, run this once in the package folder after verifying <code>SHA256SUMS</code> in step 3:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>xattr -dr com.apple.quarantine .</code></pre></div>
-<p>These macOS binaries are unsigned. Check the archive against the release checksum in step 3 before clearing the browser download’s quarantine flag. Run the command only in the extracted package folder.</p></li>
-<li>Add the <code>cub mini</code> commands to the package's <code>cub</code>, and put the package's <code>cub</code> first on your path. You do this once:
+<p>Run the command only in the extracted package folder; coding agents must not run <code>xattr</code> on behalf of a user.</p></li>
+<li>Add the <code>cub mini</code> commands to the package's <code>cub</code>, and put the package's <code>cub</code> on your <code>PATH</code>. You do this once (append the <code>export PATH</code> line to <code>~/.zshrc</code> or <code>~/.bashrc</code> so it persists across shells):
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./bin/cub plugin install .
-export PATH=&quot;$PWD/bin:$PATH&quot;</code></pre></div></li>
+export PATH=&quot;$PWD/bin:$PATH&quot;
+echo &quot;export PATH=\&quot;$PWD/bin:\$PATH\&quot;&quot; &gt;&gt; ~/.zshrc   # or ~/.bashrc</code></pre></div></li>
 <li>Start a hub:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini install</code></pre></div>
 <p>The first time on a machine, it asks the one setup question first; Enter means no. This starts the ConfigHub server and its PostgreSQL. It also signs <code>cub</code> in to the new hub, as a new <em>context</em>. A context is a named server and sign-in that <code>cub</code> can talk to.</p>

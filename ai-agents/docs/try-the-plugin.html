@@ -47,24 +47,24 @@
 claude plugin install confighub@confighub</code></pre></div>
 <p><em>(Using <strong>Codex CLI</strong>? Follow the <a href="codex.html#set-it-up">one-command Codex setup</a> and approve <code>/hooks</code> instead.)</em></p>
 <p>If Claude Code says the marketplace’s “network source differs,” run <code>claude plugin marketplace list</code>. If <code>confighub</code> points to the older skills repository, follow its <a href="https://github.com/confighub/confighub-skills#moving-an-older-installation">one-time migration</a>, then retry the install.</p></li>
-<li><strong>Open a fresh session in your app folder</strong> so the plugin is active. Pick a non-secret setting you actually want to change and give the reason in your request. To try the example without changing your app, create this sample folder and start a fresh session there:
+<li><strong>Open a fresh session in your app folder</strong> so the plugin is active. Pick a non-secret setting you actually want to change and give the reason in your request. To try the example without changing your app (uses <code>app-config.json</code> to avoid Claude Code's default <code>.env</code> permission prompt; <code>.env.local</code> works too):
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir try-confighub &amp;&amp; cd try-confighub &amp;&amp; git init -q &amp;&amp;
-  printf 'CACHE=off\n' &gt; .env &amp;&amp; git add -f .env</code></pre></div></li>
+  printf '{&quot;cache&quot;: false}\n' &gt; app-config.json &amp;&amp; git add app-config.json</code></pre></div></li>
 <li><strong>Ask for the edit.</strong> Here’s the request for the sample folder. In your own app, use the setting and reason you picked.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Turn the cache on in .env for next week's sale. Don't commit.</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Turn cache to true in app-config.json for next week's sale. Don't commit.</code></pre></div></li>
 <li><strong>Open a fresh session</strong> in the same folder and ask:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Why is the cache on?</code></pre></div></li>
 </ol>
 <h3 id="what-you-should-see">What you should see</h3>
-<p>Even though nobody made a Git commit, the fresh session recovers both the previous value (<code>off → on</code>) and your reason about next week's sale.</p>
+<p>Even though nobody made a Git commit, the fresh session recovers both the previous value (<code>false → true</code>) and your reason about next week's sale.</p>
 <p>You can also inspect the record directly:</p>
 <ul class="tight">
-<li><strong>In Claude Code:</strong> type <code>/confighub:why CACHE</code></li>
+<li><strong>In Claude Code:</strong> type <code>/confighub:why cache</code></li>
 <li><strong>In Terminal (Codex):</strong> run <code>~/.codex/confighub/bin/confighub mini changes</code></li>
 </ul>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CACHE: on in .env
-  off → on
-  asked: &quot;Turn the cache on in .env for next week's sale. Don't commit.&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cache: true in app-config.json
+  false → true
+  asked: &quot;Turn cache to true in app-config.json for next week's sale. Don't commit.&quot;</code></pre></div>
 <p>If you used the sample, you can delete <code>try-confighub</code> when you're done.</p>
 <p><strong>Want to see a change running?</strong> In an existing Node app with a heading read from <code>.env</code>, ask “Try the heading ‘Evening collection’ in a preview I can keep until tomorrow. Leave my usual app alone.” Your agent offers to attach the app locally. Say yes. On first use it downloads mini, then checks the page and gives you its address in this chat. When you come back, ask “Where’s the preview, and what does it say?” <a href="journeys/existing-app.html#run-a-preview-of-my-app">Run a preview of my app</a>.</p>
 <p>See <a href="evidence.html#two-first-actions-in-fresh-sessions">measured session timings</a> or the <a href="examples/walkthroughs/tool-plugin.html">full plugin walkthrough</a>.</p>
@@ -79,7 +79,7 @@ claude plugin install confighub@confighub</code></pre></div>
 <h2 id="what-it-records-and-never-records">What it records (and never records)</h2>
 <ul class="tight">
 <li><strong>Recorded:</strong> Changed keys in <code>.env</code>, Kubernetes manifests, Helm values, Kustomize, Compose, GitHub Actions, and Terraform files; state-changing CLI commands (<code>kubectl</code>, <code>helm</code>, <code>terraform</code>, <code>vercel</code>, <code>fly</code>, <code>aws ssm</code>, <code>cub</code>) and MCP tool calls; the user request and the agent's stated rationale. Each entry is cryptographically signed (<a href="signed-records.html">signed records</a>).</li>
-<li><strong>Never recorded:</strong> Command outputs, full file copies, or anything resembling a password, secret, key, or connection-string credential. Nothing leaves your machine unless you opt in (<a href="how-it-works.html#what-it-records-and-what-it-does-not">all details</a> · <a href="limits.html">what we do not claim</a>).</li>
+<li><strong>Redacted &amp; skipped:</strong> Full file copies and raw command outputs are not stored. Named secret keys and values matching password, token, API key, or connection-string patterns are redacted rather than stored in plain text (pattern-based—an unnamed pasted secret is kept as written; avoid pasting raw secrets in chat). Nothing leaves your machine unless you connect a hub or turn on an opt-in setting (<a href="security.html">Security review</a> · <a href="limits.html">what we do not claim</a>). Local plugin records auto-expire after 30 days of inactivity; connected hub records persist durably in PostgreSQL.</li>
 </ul>
 <details>
 <summary><strong>Personal field locks, config-only undo, status card &amp; redacted diff export</strong></summary>

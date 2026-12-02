@@ -46,6 +46,13 @@
 <li>For the last step only: a Kubernetes cluster, and <code>kubectl</code>.</li>
 </ul>
 <p>You do not need Helm itself.</p>
+<blockquote class="callout">
+<p><strong>Know these limits up front:</strong></p>
+<ul class="tight">
+<li><strong>Scale:</strong> A single local hub comfortably holds about a dozen large charts; for larger estates (40+ releases), use a shared hub.</li>
+<li><strong>How Helm fits:</strong> <code>cub helm</code> renders the chart once into ConfigHub Units (storing the chart + values beside them for future upgrades). <strong>Helm hooks are dropped</strong>, and <strong>no Helm release object</strong> is stored in the cluster. For read-only inspection of Argo CD Applications that deploy Helm charts, see <a href="inventory.html">Inventory</a>.</li>
+</ul>
+</blockquote>
 <p>The example uses the public <code>podinfo</code> chart. To do the same with your own chart, put your chart and values in its place.</p>
 <h2 id="step-1-put-the-chart-with-your-values-in-the-hub">Step 1: Put the chart, with your values, in the hub</h2>
 <p><a href="https://github.com/confighub/cub-helm">cub-helm</a> renders a chart on your machine and keeps the result in the hub, one Unit per resource. It keeps the chart and values beside the result, for later versions.</p>

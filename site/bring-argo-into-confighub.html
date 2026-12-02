@@ -816,6 +816,9 @@
   <main>
     <section aria-labelledby="migration-shape">
       <h2 id="migration-shape">1. What changes, and what does not</h2>
+      <p><strong>Scope &amp; Helm note (read first):</strong> Governed handover currently supports plain-YAML and Kustomize Argo CD Applications (Argo CD <strong>v3.1+</strong> required for native <code>oci://</code> sources). <strong>Helm-sourced and multi-source Argo Applications are not yet supported for handover</strong>—repointing an Application that sets inline Helm/Kustomize options under <code>spec.source</code> drops those settings. Read-only inventory (<code>cub argo plan .</code> and the standalone <a href="../ai-agents/docs/inventory.html">Inventory</a> tool) works on Helm-sourced Applications today, and <a href="../ai-agents/docs/your-own-chart.html"><code>cub helm</code></a> tracks custom Helm values across chart upgrades by rendering charts into ConfigHub Units.</p>
+      <pre><code>Before handover:  Git (source of truth) ─────────────────────────▶ Argo CD ─▶ Cluster
+After handover:   Git (code) · ConfigHub Hub (approved OCI truth) ▶ Argo CD ─▶ Cluster</code></pre>
       <p>Argo CD stays the delivery controller. Preview has no account or cluster mutation; import makes a parallel ConfigHub copy while Git still delivers; handover then moves sources to reviewed releases. Handover has checks and recovery steps, not zero risk.</p>
       <p>For an app-of-apps estate, ConfigHub keeps the root management structure and its parent-to-child relationships visible. Argo CD still renders charts and reconciles the descendants. The plan inventories descendant Applications and their rendered objects so you can inspect what the root governs; controller-generated or live objects remain evidence unless you deliberately choose them as desired configuration.</p>
 
@@ -843,8 +846,8 @@
 cub argo plan .</code></pre>
 
       <p><strong>Read the result.</strong> The summary gives the estate or fleet size and the component and variant counts. The following lines map shared configuration to bases and cluster differences to variants. Check the stage order and warnings before continuing. This plan does not validate the destination.</p>
-      <details open><summary>Illustrative plan output</summary>
-        <p>This is actual output from the <a href="https://github.com/confighub/examples/tree/7f1b8f2fc849bb6488bc2c58f1469172018fc9dd/gitops/argo/beginner-app-of-apps">public beginner fixture</a>, not from your repository.</p>
+      <details open><summary>Sample plan output (from the public beginner fixture)</summary>
+        <p>Actual output captured from the <a href="https://github.com/confighub/examples/tree/7f1b8f2fc849bb6488bc2c58f1469172018fc9dd/gitops/argo/beginner-app-of-apps">public beginner fixture</a> (not your repository).</p>
         <pre><code>Argo CD estate: 1 cluster, Argo CD&#39;s own (in-cluster), 2 components, 2 variants
 Read 9 objects
 
