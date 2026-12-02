@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Beyond .env: structured YAML (AppConfig/YAML) linked into a Kubernetes ConfigMap — ConfigHub for coding agents documentation (examples/walkthroughs/story-30-yaml-configmap.md).">
+<title>Beyond .env: structured YAML (AppConfig/YAML) linked into a Kubernetes ConfigMap · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../learn.html">Learn</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+    <a href="../../../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-30-yaml-configmap.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-30-yaml-configmap.md">Source on GitHub →</a>
+  </div>
+<h1 id="beyond-env-structured-yaml-appconfigyaml-linked-into-a-kubernetes-configmap">Beyond <code>.env</code>: structured YAML (<code>AppConfig/YAML</code>) linked into a Kubernetes <code>ConfigMap</code></h1>
+<p>Most teams default to flat <code>KEY=VALUE</code> environment variables out of Heroku habit. Once an app has real structure—like an internal phone-line router mapping Twilio numbers, business hours, voicemail greetings, and Slack channels—flat env vars turn unreadable. Here Claude builds a Go service configured via a structured <code>AppConfig/YAML</code> Unit that ConfigHub links into a Kubernetes <code>ConfigMap</code> mounted at <code>/etc/phoneline/phoneline.yaml</code>, hardened with Pod Security Standards (PSS), with an explicit choice between <strong>rolling updates</strong> (safe default for <code>replicas &gt; 1</code>) and <strong>opt-in hot reload</strong> (for <code>replicas = 1</code> or dynamic rules).</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: the ConfigHub plugin (and a local or shared hub for <code>AppConfig/YAML</code> → <code>ConfigMap</code> Unit links). Uses <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/yaml-configmap.yaml"><code>starters/yaml-configmap.yaml</code></a>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Structure config as YAML</td><td>Keep structured routes in <code>phoneline.yaml</code> and link it into a <code>ConfigMap</code> mounted at <code>/etc/phoneline/phoneline.yaml</code> (step 1)</td><td>&quot;Configure this service via a structured YAML file mounted at /etc/phoneline/phoneline.yaml rather than flat env vars.&quot;</td></tr>
+<tr><td>Choose rollout lane</td><td>Keep ConfigMap hash on the Deployment for <code>replicas &gt; 1</code> (rolling update), or opt into validated hot-reload + <code>/healthz</code> revision for <code>replicas = 1</code> (step 3)</td><td>&quot;Use ConfigMap-hash rolling updates by default; only enable in-place hot reload if we validate YAML before swapping and expose confighub_revision on /healthz.&quot;</td></tr>
+<tr><td>Address PSS &amp; policy warnings</td><td>Remediate PSS securityContext warnings, and annotate deliberate choices like <code>replicas=1</code> with a reason (step 4)</td><td>&quot;Fix the Pod Security Standards warnings, and record an explicit intent annotation explaining why this webhook bot intentionally runs replicas=1.&quot;</td></tr>
+<tr><td>Resolve new image SHA</td><td>GitHub Actions pushes image only; RegistryBot updates the image SHA into ConfigHub without semver tag ceremony (step 5)</td><td>&quot;Have GitHub Actions build and push the image only; let ConfigHub resolve the new image SHA into the Deployment for review.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>Without ConfigHub: structured config gets crammed into dozens of fragile flat env vars, or a mounted ConfigMap is mutated in place across all replicas simultaneously with zero rollout control and no record of which revision each pod loaded.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page shows the exact <code>AppConfig/YAML</code> → <code>ConfigMap</code> link pattern, rolling updates vs. hot reload trade-offs, intentional policy exception annotations, the no-ceremony image SHA flow, and verification checks.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>A service reading <code>/etc/phoneline/phoneline.yaml</code>, the ConfigHub plugin, and a local or shared ConfigHub hub (<code>cub</code> CLI).</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Write structured application settings as YAML (<code>AppConfig/YAML</code>) instead of flat <code>KEY=VALUE</code> env vars:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/phoneline-demo/k8s
+cat &gt; ~/phoneline-demo/phoneline.yaml &lt;&lt;'EOF'
+greeting: &quot;Thanks for calling ConfigHub.&quot;
+routes:
+  - number: &quot;+15550100&quot;
+    slack_channel: &quot;#support-voicemail&quot;
+    business_hours: &quot;Mon-Fri 09:00-17:00 UTC&quot;
+EOF</code></pre></div></li>
+<li>Mount the linked <code>ConfigMap</code> as a read-only filesystem volume at <code>/etc/phoneline/phoneline.yaml</code> inside a PSS-hardened <code>Deployment</code> (<code>runAsNonRoot: true</code>, <code>allowPrivilegeEscalation: false</code>, <code>readOnlyRootFilesystem: true</code>, <code>capabilities.drop: [ALL]</code>):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cat &gt; ~/phoneline-demo/k8s/deployment.yaml &lt;&lt;'EOF'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: phoneline
+  annotations:
+    confighub.com/policy-intent-replicas: &quot;Single webhook receiver; Twilio retries on restart&quot;
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: phoneline }
+  template:
+    metadata:
+      labels: { app: phoneline }
+    spec:
+      securityContext: { runAsNonRoot: true }
+      containers:
+        - name: phoneline
+          image: ghcr.io/confighubai/phoneline@sha256:example
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - name: config
+              mountPath: /etc/phoneline
+              readOnly: true
+      volumes:
+        - name: config
+          configMap: { name: phoneline-config }
+EOF</code></pre></div></li>
+<li><p>Choose the delivery lane deliberately:</p>
+<ul class="tight">
+<li><strong>Safe default (<code>replicas &gt; 1</code> or crash-capable settings):</strong> Keep ConfigHub's <code>ConfigMap</code> revision hash annotation on the pod template so Kubernetes performs a <strong>controlled rolling update</strong> behind readiness probes (stopping after pod 1 fails instead of crashing every replica simultaneously) with Kubernetes-level revision visibility.</li>
+<li><strong>Opt-in hot reload (<code>replicas = 1</code> or pure dynamic routing rules):</strong> Omit the pod-template hash only when the app validates YAML before swapping in memory and exposes the loaded revision on <code>/healthz</code>.</li>
+</ul>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>test -f ~/phoneline-demo/phoneline.yaml &amp;&amp; test -f ~/phoneline-demo/k8s/deployment.yaml</code></pre></div></li>
+<li>Store <code>phoneline.yaml</code> as an <code>AppConfig/YAML</code> Unit linked to the <code>ConfigMap</code> Unit in the same variant, fix PSS trigger warnings, and record intentional exceptions (such as <code>replicas: 1</code>) with an explicit intent annotation and <code>--change-desc</code> reason:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>grep -q &quot;confighub.com/policy-intent-replicas&quot; ~/phoneline-demo/k8s/deployment.yaml</code></pre></div></li>
+<li>Keep CI dead simple (the no-ceremony hybrid flow): GitHub Actions builds and pushes the container image only (zero semver tag ceremony and zero GitOps YAML commit loops); RegistryBot picks up the new SHA and ConfigHub auto-resolves it into the <code>Deployment</code> Unit ready for staging or owner-approved production release.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>grep -q &quot;readOnlyRootFilesystem: true&quot; ~/phoneline-demo/k8s/deployment.yaml</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>Delete <code>~/phoneline-demo</code>. No cluster or external service is modified by the local demo files.</p>
+<h2 id="agent">Agent</h2>
+<p>When building or configuring an app with nested or structured settings:</p>
+<ul class="tight">
+<li><strong>Prefer <code>AppConfig/YAML</code> mounted at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code></strong> over cramming nested routing rules or lists into flat <code>.env</code> keys.</li>
+<li><strong>Default to ConfigMap-hash rolling updates</strong> whenever <code>replicas &gt; 1</code> or a bad config could crash pods; only omit the hash for opt-in hot reload when the app validates YAML before swapping and reports its loaded revision on <code>/healthz</code>.</li>
+<li><strong>Remediate PSS and policy warnings cleanly:</strong> fix security context issues directly, and for deliberate choices like <code>replicas=1</code>, ask the person and add an explicit intent annotation + <code>--change-desc</code> reason instead of ignoring the warning.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<blockquote class="callout">
+<p>Configure a PSS-hardened service reading structured YAML from /etc/phoneline/phoneline.yaml with an explicit intent annotation explaining why replicas=1 is deliberate.</p>
+</blockquote>
+<p>This proves: structured <code>AppConfig/YAML</code> linked into a Kubernetes <code>ConfigMap</code> mounted at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> cleanly scales past flat <code>.env</code> files while keeping rolling-update safety (<code>replicas &gt; 1</code>) vs. opt-in hot-reload (<code>replicas = 1</code>), PSS hardening, and explicit policy-intent annotations clear for both humans and coding agents.</p>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-30-yaml-configmap.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

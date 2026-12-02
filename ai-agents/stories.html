@@ -29,7 +29,7 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">25 first-use stories + 25 field walkthroughs · Audited transcripts &amp; IDs</p>
+      <p class="kicker">25 first-use stories + 26 field walkthroughs · Audited transcripts &amp; IDs</p>
       <h1>User stories, from your first five minutes to team fleets</h1>
       <p class="lead">See how developers share working environments without pasting <code>.env</code> in Slack, replay Friday’s production settings, survive disposable sandboxes, and graduate to team fleets.</p>
     </div>
@@ -186,10 +186,10 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
 </section>
 
 <section id="gallery">
-  <h2>25 field walkthroughs, filtered by job</h2>
+  <h2>26 field walkthroughs, filtered by job</h2>
   <p>Each card shows which rung it uses (<code>Plugin</code>, <code>Mini</code>, or <code>Shared Hub</code>) and links to the full walkthrough.</p>
   <div class="filter-bar" data-filter-group="stories" role="group" aria-label="Filter stories">
-    <button type="button" class="chip" data-filter="all" aria-pressed="true">All 25 stories</button>
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All 26 stories</button>
     <button type="button" class="chip" data-filter="first-hour" aria-pressed="false">First hour &amp; previews</button>
     <button type="button" class="chip" data-filter="approvals" aria-pressed="false">Approvals &amp; recovery</button>
     <button type="button" class="chip" data-filter="bases" aria-pressed="false">Shared bases &amp; upgrades</button>
@@ -202,6 +202,12 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
       <h3>Share a working app + services with a teammate</h3>
       <p class="small">Pass staging settings plus X25519-sealed test keys or a budget-capped <code>ch_proxy_...</code> proxy token into memory — zero <code>.env</code> on disk, zero recipient signup, instant zero-rotation revoke.</p>
       <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read walkthrough</a></p>
+    </div>
+    <div class="card" data-tags="bases fleets">
+      <span class="badge ok">Both · Story 30 · Beyond <code>.env</code></span>
+      <h3>Structured YAML (<code>AppConfig/YAML</code>) → <code>ConfigMap</code></h3>
+      <p class="small">Mount structured YAML at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> from a linked <code>ConfigMap</code>, choose rolling updates (<code>replicas &gt; 1</code>) vs. validated hot reload (<code>replicas = 1</code>), harden with PSS, and annotate intentional policy choices.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Read walkthrough</a> · <a href="starters.html#starter-yaml-configmap">Starter</a></p>
     </div>
     <div class="card" data-tags="first-hour">
       <span class="badge ok">Mini · Story 13</span>
