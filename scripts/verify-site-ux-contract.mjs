@@ -160,7 +160,7 @@ const checks = [
   },
   {
     file: "site/why-do-dev-and-prod-differ.html",
-    terms: ["Why do development and production differ?", "Needs a ConfigHub account", "development changed", "Staging stayed", "promotion receipt", "Start this check"],
+    terms: ["Why do development and production differ?", "Local diffing needs no account", "development changed", "Staging stayed", "promotion receipt", "Start this check"],
   },
   {
     file: "site/does-cluster-match-approved-config.html",
