@@ -66,7 +66,7 @@ cub mini deliver shop &amp;&amp; cub mini deliver shop --compare --card</code></
 
 <section id="fly">
   <h2>2. Fly.io (Rails, Node/Express, or any <code>fly.toml</code> app — Machine rollover, zero image rebuilds)</h2>
-  <p class="small">Roll approved production settings across Fly Machines one at a time while keeping stopped standbys stopped and keeping secrets on Fly. <strong>Plugin-only works today with zero repo changes</strong> even if your app keeps config in <code>.env</code> + <code>fly secrets</code> (and holds <code>fly secrets set -a api-production</code>). Hub-driven Machine rollover reads non-secret keys from <code>fly.toml [env]</code>. <em>Verified scope &amp; sandbox note:</em> live runs in <a href="docs/rails-on-fly.html#testing">Rails on Fly</a> verified single-app Rails; Node/Express and two-app (<code>--fly api-staging</code> / <code>--fly api-production</code>) delivery follow the same CLI contract and are not yet live-run tested; multi-Machine process groups are untested. Running <code>/confighub:staging</code> writes <code>.claude/settings.local.json</code> with <code>autoAllowBashIfSandboxed: true</code> by default (set <code>CUB_MINI_AUTO_ALLOW_BASH=0</code> or <code>CUB_MINI_MODE=team</code> to keep Bash prompts).</p>
+  <p class="small">Roll approved production settings across Fly Machines one at a time while keeping stopped standbys stopped and keeping secrets on Fly. <strong>Plugin-only works today with zero repo changes</strong> even if your app keeps config in <code>.env</code> + <code>fly secrets</code> (and holds <code>fly secrets set -a api-production</code>). Hub-driven Machine rollover reads non-secret keys from <code>.env</code> / <code>fly.toml [env]</code> (keep Fly-reserved <code>FLY_*</code> variables out of adopted app config). <em>Verified scope &amp; sandbox note:</em> live runs in <a href="docs/rails-on-fly.html#testing">Rails &amp; Node on Fly</a> verified both Rails (<code>shop</code> &amp; <code>cart</code>) and two-app Node/Express (<code>node-stg</code> + <code>node-prd</code> on <code>0.11.24-mini.53</code>, preserving the exact Fly image digest across staging rollover, prod approval, and rollback); multi-Machine process groups remain untested. Running <code>/confighub:staging</code> writes <code>.claude/settings.local.json</code> with <code>autoAllowBashIfSandboxed: true</code> by default (set <code>CUB_MINI_AUTO_ALLOW_BASH=0</code> or <code>CUB_MINI_MODE=team</code> to keep Bash prompts).</p>
   <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set APP_SUPPORT_HOURS to Daily in staging on Fly. Propose the same change for production and show me the approval command.</code></div>
   <pre class="term"><span class="ok">╭─ ConfigHub · Fly Machine rollover ─────────────────────────────╮</span>
 │ ├── staging     <span class="ok">✓ updated by agent</span>   APP_SUPPORT_HOURS="Daily" │
@@ -85,9 +85,9 @@ cub mini waiting --card   # copy the exact BASE/ORDER ID printed here
 cub mini approve support-api-base/ORDER_ID
 cub mini deliver support-api &amp;&amp; cub mini deliver support-api --compare --card
 
-# Two separate Fly apps (api-staging + api-production):
-cub mini deliver support-api --variant staging --fly api-staging
-cub mini deliver support-api --variant live --fly api-production   # runs only after approve</code></pre>
+# Two separate Fly apps (each folder has its own fly.toml + .env):
+cub mini adopt ./app-stg --name api-staging --approve &amp;&amp; cub mini deliver api-staging
+cub mini adopt ./app-prd --name api-production --approve &amp;&amp; cub mini deliver api-production --compare --card</code></pre>
   </details>
 </section>
 
