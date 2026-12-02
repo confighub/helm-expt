@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Flux + ConfigHub AI Starter Pack — ConfigHub for coding agents documentation (examples/gitops-ai/flux/README.md).">
+<title>Flux + ConfigHub AI Starter Pack · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+    <a href="../../../../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>examples/gitops-ai/flux/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/flux/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="flux--confighub-ai-starter-pack">Flux + ConfigHub AI Starter Pack</h1>
+<p>Drop these files into a Flux GitOps repository so Claude Code or Codex automatically pairs <strong>Flux</strong> (live cluster reconciliation via <code>flux</code> CLI or the Flux MCP server) with <strong>ConfigHub</strong> (offline inventory, cross-env diffs, change reasons, and optional human-gated OCI releases).</p>
+<p>No changes to upstream <code>flux</code> are required.</p>
+<h2 id="what-is-in-this-folder">What is in this folder</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/flux/.claude/settings.json"><code>.claude/settings.json</code></a></td><td>Declares the <code>confighub</code> plugin marketplace and enables <code>confighub@confighub</code> at repo scope. When a teammate clones the repo and opens Claude Code, Claude prompts once to trust and enable it.</td></tr>
+<tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/flux/.mcp.json"><code>.mcp.json</code></a></td><td>Optional project-level MCP entry for <code>flux-operator-mcp</code> (Flux's MCP server) so the AI can read live Flux reconciliation status alongside ConfigHub's config history. Remove if you only use the <code>flux</code> CLI.</td></tr>
+<tr><td><a href="AGENTS.html"><code>AGENTS.md</code></a></td><td>Repo-level instructions (read by Claude Code, Codex, and Antigravity) defining when the AI uses Flux vs. ConfigHub and enforcing human-only production approvals.</td></tr>
+<tr><td><a href="skills/flux-with-confighub/SKILL.html"><code>skills/flux-with-confighub/SKILL.md</code></a></td><td>Reusable skill for existing Flux repos — copy to <code>.claude/skills/flux-with-confighub/</code> or <code>~/.codex/skills/flux-with-confighub/</code>.</td></tr>
+</tbody>
+</table></div>
+<h2 id="copy-into-your-flux-repository">Copy into your Flux repository</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code># From your Flux GitOps repository root:
+mkdir -p .claude/skills/flux-with-confighub
+cp path/to/examples/gitops-ai/flux/.claude/settings.json .claude/settings.json
+cp path/to/examples/gitops-ai/flux/AGENTS.md AGENTS.md
+cp path/to/examples/gitops-ai/flux/skills/flux-with-confighub/SKILL.md .claude/skills/flux-with-confighub/SKILL.md
+
+# Optional: if you have flux-operator-mcp installed on PATH:
+cp path/to/examples/gitops-ai/flux/.mcp.json .mcp.json</code></pre></div>
+<h2 id="related-guides">Related guides</h2>
+<ul class="tight">
+<li><strong>Walkthrough (AI + Flux pairing):</strong> <a href="../../walkthroughs/starter-flux-ai.html"><code>examples/walkthroughs/starter-flux-ai.md</code></a></li>
+<li><strong>Kustomize OCI delivery walkthrough:</strong> <a href="../../walkthroughs/starter-kustomize-flux.html"><code>examples/walkthroughs/starter-kustomize-flux.md</code></a></li>
+<li><strong>Starter YAML:</strong> <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/kustomize-flux.yaml"><code>starters/kustomize-flux.yaml</code></a></li>
+<li><strong>Read-only GitOps inventory:</strong> <a href="../../../inventory.html"><code>docs/inventory.md</code></a></li>
+</ul>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/flux/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

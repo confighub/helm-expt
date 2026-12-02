@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sveltos + ConfigHub Agent Instructions — ConfigHub for coding agents documentation (examples/gitops-ai/sveltos/AGENTS.md).">
+<title>Sveltos + ConfigHub Agent Instructions · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+    <a href="../../../../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>examples/gitops-ai/sveltos/AGENTS.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/sveltos/AGENTS.md">Source on GitHub →</a>
+  </div>
+<h1 id="sveltos--confighub-agent-instructions">Sveltos + ConfigHub Agent Instructions</h1>
+<p>This fleet is delivered by <strong>Sveltos</strong> (<code>ClusterProfile</code> / <code>Profile</code> / <code>SveltosCluster</code>) and governed by <strong>ConfigHub</strong> (<code>cub sveltos</code> + ConfigHub plugin). Use each tool for the half it owns—never mutate live cluster profiles without explicit human approval.</p>
+<h2 id="division-of-labor">Division of labor</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Question or task</th><th>Use</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Live fleet status, cluster matching, deployed add-on health, drift repair</td><td><strong>Sveltos (<code>sveltosctl</code>)</strong> and <code>kubectl</code> (read-only)</td><td><code>sveltosctl show addons</code>, <code>kubectl get clusterprofiles,sveltosclusters -A</code></td></tr>
+<tr><td>Offline fleet onboarding preview, rendered chart objects, stage layout (<code>staging</code> → <code>prod-eu</code> → <code>prod-us</code>)</td><td><strong>ConfigHub Sveltos plugin</strong> (<code>cub sveltos</code>, offline)</td><td><code>cub sveltos plan my-fleet.yaml --stage-label env --stages staging,prod</code></td></tr>
+<tr><td>Schema validation of rendered fleet manifests before saving</td><td><strong>ConfigHub Workshop plugin</strong> (<code>cub config check</code>, read-only)</td><td><code>cub config check onboard/&lt;base&gt;/&lt;base&gt;.yaml</code></td></tr>
+<tr><td>Why a fleet value changed across sessions, cross-stage diffs, change history</td><td><strong>ConfigHub plugin</strong></td><td><code>/confighub:why KEY</code>, <code>/confighub:changes</code>, <code>cub mini changes --why KEY</code></td></tr>
+<tr><td>Syncing Sveltos delivery observations back into ConfigHub</td><td><strong>ConfigHub Sveltos plugin</strong></td><td><code>cub sveltos status --kube-context &lt;mgmt-ctx&gt;</code></td></tr>
+</tbody>
+</table></div>
+<h2 id="rules-for-coding-agents">Rules for coding agents</h2>
+<ol class="tight">
+<li><strong>Always start offline and read-only.</strong> Confirm <code>kubectl config current-context</code> before reading a management cluster. Export <code>ClusterProfile</code> / <code>SveltosCluster</code> YAML (excluding Secrets) and run <code>cub sveltos plan</code> first—this changes nothing on the cluster and needs no ConfigHub account.</li>
+<li><strong>Validate before saving.</strong> Run <code>cub config check onboard/&lt;base&gt;/&lt;base&gt;.yaml</code> on generated outputs and report every exclusion, Helm hook warning, or schema error to the person. Never pass <code>--include-hooks</code> blindly.</li>
+<li><strong>Human-only live steps.</strong> Never run <code>onboard/apply.sh</code>, <code>onboard/handover.sh</code>, <code>kubectl apply</code> against live <code>ClusterProfile</code>s, <code>cub variant approve</code>, or <code>cub release publish</code> for production stages yourself. Prepare the plan or proposed field change with <code>--change-desc</code>, show the diff, and hand the exact command to the human operator.</li>
+<li><strong>Protect credentials.</strong> Never export or commit Kubernetes <code>Secret</code> objects, Sveltos kubeconfigs, or <code>sveltos-delivery</code> gateway tokens into review files, chat output, or Git.</li>
+</ol>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/sveltos/AGENTS.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

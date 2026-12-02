@@ -36,6 +36,9 @@
   </div>
 <h1 id="a-kustomize-app-that-flux-deploys-with-production-behind-your-approval">A Kustomize app that Flux deploys, with production behind your approval</h1>
 <p>Flux already deploys your Kustomize app from Git. Move delivery to ConfigHub’s OCI gateway without replacing the running pods, then verify which approved revision Flux actually reconciles. Try it in a local kind cluster with the real controller before using it on your own app.</p>
+<blockquote class="callout">
+<p><strong>Want AI + Flux working together in your GitOps repo first (works for both <code>HelmRelease</code> and Kustomize, read-only on day one)?</strong> See the <a href="starter-flux-ai.html">AI for Flux repo starter walkthrough</a> and copy-ready <a href="../gitops-ai/flux/README.html"><code>.claude/settings.json</code> + <code>AGENTS.md</code> + <code>flux-with-confighub</code> skill</a>.</p>
+</blockquote>
 <h2 id="quick-start">Quick start</h2>
 <p>You need: the <a href="../../install-mini.html">local hub</a>, Docker, <code>kind</code>, <code>kubectl</code>, Git and Python 3. Step 1 makes a local kind cluster with Flux.</p>
 <div class="tablewrap"><table>

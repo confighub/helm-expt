@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sveltos + ConfigHub Fleet Workflow — ConfigHub for coding agents documentation (examples/gitops-ai/sveltos/skills/sveltos-with-confighub/SKILL.md).">
+<title>Sveltos + ConfigHub Fleet Workflow · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../../../first-look.html">Try first</a>
+    <a href="../../../../../../index.html#why-how">How it works</a>
+    <a href="../../../../../../starters.html">Starters</a>
+    <a href="../../../../../../guides.html">Guides</a>
+    <a href="../../../../../../stories.html">Stories</a>
+    <a href="../../../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../../../reference.html" aria-current="page">Docs</a>
+    <a href="../../../../../../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../../../reference.html">Docs</a> / <code>examples/gitops-ai/sveltos/skills/sveltos-with-confighub/SKILL.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/sveltos/skills/sveltos-with-confighub/SKILL.md">Source on GitHub →</a>
+  </div>
+<h1 id="sveltos--confighub-fleet-workflow">Sveltos + ConfigHub Fleet Workflow</h1>
+<p>Use this skill when inspecting, planning, or updating a multi-cluster Kubernetes add-on fleet managed by Sveltos alongside ConfigHub.</p>
+<h2 id="1-inspect-the-fleet-safely-read-only-first">1. Inspect the fleet safely (read-only first)</h2>
+<ol class="tight">
+<li><p>Confirm the management cluster context first:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>kubectl config current-context</code></pre></div></li>
+<li><p>Inspect live add-ons and matching clusters using Sveltos:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sveltosctl show addons
+kubectl get clusterprofiles,sveltosclusters -A</code></pre></div></li>
+<li><p>Check why any tracked fleet setting has its current value before editing:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini changes --why KEY</code></pre></div></li>
+</ol>
+<h2 id="2-preview-changes-offline-with-cub-sveltos-plan">2. Preview changes offline with <code>cub sveltos plan</code></h2>
+<p>Export <code>ClusterProfile</code> and <code>SveltosCluster</code> definitions (plus referenced policy ConfigMaps, never Secrets) and run an offline plan:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>kubectl get clusterprofiles,sveltosclusters -A -o yaml &gt; my-fleet.yaml
+cub sveltos plan my-fleet.yaml --stage-label env --stages staging,prod</code></pre></div>
+<ul class="tight">
+<li>Summarize the shared bases, cluster variants, rollout stages, and any exclusions or Helm hook warnings.</li>
+<li>If the person asks to generate onboarding files (<code>cub sveltos apply ... --out onboard</code>), validate the rendered YAML with <code>cub config check onboard/&lt;base&gt;/&lt;base&gt;.yaml</code> before handing <code>onboard/apply.sh</code> or <code>onboard/handover.sh</code> to the person.</li>
+</ul>
+<h2 id="3-show-a-compact-fleet-status-card">3. Show a compact fleet status card</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub × Sveltos · fleet ──────────────────────────────────╮
+│ ├── Plan        ✓ 3 bases (ingress-nginx, kyverno, policies)   │
+│ ├── Check       ✓ 91 objects schema-valid (cub config check)   │
+│ ├── staging-eu  ✓ synced via Sveltos · rev 14                  │
+│ └── prod-eu/us  ⏳ waiting for you   kyverno replicas: 2 → 4   │
+│                 └── your gate: review onboard/apply.sh or      │
+│                     approve stage promotion in ConfigHub       │
+╰────────────────────────────────────────────────────────────────╯</code></pre></div>
+<h2 id="4-strict-boundaries">4. Strict boundaries</h2>
+<ul class="tight">
+<li>Never run <code>bash onboard/apply.sh</code>, <code>bash onboard/handover.sh</code>, <code>cub variant approve</code>, or production <code>cub release publish</code> yourself.</li>
+<li>Never apply or patch live <code>ClusterProfile</code> / <code>Profile</code> resources directly on the management cluster.</li>
+<li>Never copy <code>Secret</code> resources or <code>sveltos-delivery</code> tokens into exported YAML files, Git commits, or chat output.</li>
+<li>Always state the exact reason (<code>--change-desc</code>) for any proposed fleet change.</li>
+</ul>
+</section>
+
+<footer>
+  <p><a href="../../../../../../index.html">Overview</a> · <a href="../../../../../../first-look.html">Try first</a> · <a href="../../../../../../starters.html">Starters</a> · <a href="../../../../../../guides.html">Guides</a> · <a href="../../../../../../stories.html">Stories</a> · <a href="../../../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/sveltos/skills/sveltos-with-confighub/SKILL.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../../../assets/site.js"></script>
+</body>
+</html>
