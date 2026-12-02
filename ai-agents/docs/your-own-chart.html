@@ -49,10 +49,20 @@
 <blockquote class="callout">
 <p><strong>Know these limits up front:</strong></p>
 <ul class="tight">
-<li><strong>Scale:</strong> A single local hub comfortably holds about a dozen large charts; for larger estates (40+ releases), use a shared hub.</li>
-<li><strong>How Helm fits:</strong> <code>cub helm</code> renders the chart once into ConfigHub Units (storing the chart + values beside them for future upgrades). <strong>Helm hooks are dropped</strong>, and <strong>no Helm release object</strong> is stored in the cluster. For read-only inspection of Argo CD Applications that deploy Helm charts, see <a href="inventory.html">Inventory</a>.</li>
+<li><strong>Scale:</strong> A single local hub comfortably holds about a dozen large charts; for larger estates (40+ releases), use a shared hub. Read-only <a href="inventory.html">Inventory</a> and the <a href="review-readme.html">PR review Action</a> have <strong>no 12-chart cap</strong>.</li>
+<li><strong>How Helm fits:</strong> <code>cub helm</code> renders the chart once into ConfigHub Units (storing the chart + values beside them for future upgrades). <strong>Helm hooks are dropped</strong>, and <strong>no Helm release object</strong> is stored in the cluster.</li>
 </ul>
 </blockquote>
+<h2 id="managing-40-helm-releases-on-argo-cd-or-flux-3-non-disruptive-stages">Managing 40+ Helm releases on Argo CD or Flux (3 non-disruptive stages)</h2>
+<p>ConfigHub's Config-as-Data model does not govern raw <code>values-prod.yaml</code> blindly while leaving Helm rendering opaque—Helm is a program that silently ignores misspelled keys (such as <code>auth.passwrod</code>) and synthesizes surprise objects (<code>initContainers</code>, RBAC, webhooks) that a values diff never reveals. Instead, the ConfigHub Workshop gives Argo CD / Flux Helm estates a clean 3-stage path without replacing your pipeline on day one:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Stage</th><th>Scope</th><th>What runs</th><th>How Argo CD / Flux behave</th></tr></thead>
+<tbody>
+<tr><td><strong>Stage 1: Day-1 PR gate (all 40 releases)</strong></td><td>Read-only + CI</td><td><code>/confighub:inventory</code> (layered <code>helm.valueFiles</code>), <code>cub config values</code> / <code>cub config diff</code> (catches <code>IGNORED</code>/<code>NO EFFECT</code> keys on rendered objects), and <code>review@v0</code> + <code>CODEOWNERS</code> (+ optional <code>cub mini record-pr</code> attestations into a shared hub).</td><td><strong>Unchanged.</strong> Git + Argo CD / Flux keep rendering and deploying; <strong>no 12-chart cap</strong>.</td></tr>
+<tr><td><strong>Stage 2: Classify by Flattening Verdict</strong></td><td>Per chart</td><td>Use the <a href="https://confighub.github.io/helm-expt/site/charts/index.html">ConfigHub Workshop</a> flattening verdicts (<code>born-flattened</code>, <code>safe-to-flatten</code>, <code>flatten-with-routes</code>, <code>unsafe-to-flatten</code> — ~82% of audited Catalog bases are safe or routable to flatten).</td><td><strong>Unchanged.</strong> You decide chart-by-chart which charts flatten cleanly and which must render late.</td></tr>
+<tr><td><strong>Stage 3: Selective render-once + explicit <code>render-late</code></strong></td><td>App by app</td><td><strong><code>safe-to-flatten</code> charts:</strong> render once with <code>cub helm</code> (<code>&lt;component&gt;-helm</code> holds chart + values; <code>&lt;component&gt;-base</code> holds rendered Units), derive <code>dev</code>/<code>staging</code>/<code>prod</code> variants, publish signed OCI releases. <strong><code>unsafe-to-flatten</code> charts</strong> (live <code>lookup()</code>, heavy hooks): stay explicitly on the <strong><code>render-late</code> lane</strong>.</td><td>Argo CD v3.1+ / Flux pull approved OCI digests for flattened charts and keep rendering <code>render-late</code> Helm sources where needed.</td></tr>
+</tbody>
+</table></div>
 <p>The example uses the public <code>podinfo</code> chart. To do the same with your own chart, put your chart and values in its place.</p>
 <h2 id="step-1-put-the-chart-with-your-values-in-the-hub">Step 1: Put the chart, with your values, in the hub</h2>
 <p><a href="https://github.com/confighub/cub-helm">cub-helm</a> renders a chart on your machine and keeps the result in the hub, one Unit per resource. It keeps the chart and values beside the result, for later versions.</p>

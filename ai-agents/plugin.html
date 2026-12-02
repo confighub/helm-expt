@@ -120,7 +120,7 @@ bin/confighub mini undo --dry-run</code></pre></div>
       <p class="small">Gate sandbox startup in test mode with <code>.confighub/connections.yaml</code> (including <code>1password://</code> and <code>vault://</code> resolvers) and mint scoped keys.</p>
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>bin/confighub mini exec --mode test --capture -- npm test
 bin/confighub mini agent-auth --server https://confighub.com --agent claude-code</code></pre></div>
-      <p class="small"><code>agent-auth --server https://confighub.com</code> <strong>(Provisional — preview hosted endpoint not yet live on confighub.com)</strong> · <a href="docs/examples/walkthroughs/tool-nono-daytona.html">Nono + Daytona walkthrough</a> · <a href="docs/ci-and-sandboxes.html">Sandboxes &amp; CI</a></p>
+      <p class="small"><code>agent-auth</code> &amp; zero-knowledge <code>env share</code>/<code>env join</code> (E2E X25519 sealed test keys in memory) <strong>(Provisional — preview hosted endpoint not yet live on confighub.com)</strong> · Export your app as a shareable starter YAML with <code>bin/confighub mini starter-export</code> · <a href="docs/examples/walkthroughs/tool-nono-daytona.html">Nono + Daytona walkthrough</a> · <a href="docs/ci-and-sandboxes.html">Sandboxes &amp; CI</a></p>
     </div>
     <div class="card">
       <h3>Emergency stop, PR review &amp; Git sharing</h3>
