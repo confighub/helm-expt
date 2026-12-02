@@ -64,14 +64,28 @@
 <li>Repo has Helm charts (<code>values-dev/staging/prod.yaml</code>) + Argo CD or Flux: recommend <strong>read-only inventory</strong> (<code>/confighub:inventory</code>) + <strong>GitHub PR review Action + CODEOWNERS</strong> first (no hub, no 12-chart cap).</li>
 <li>Exact hub release tag: <code>mini-v0.11.24-mini.53</code> (not <code>v0.11.24-mini.53</code>).</li>
 </ul></li>
-<li><p><strong>PR-based install handoff (never install hooks silently on the person's machine):</strong> When asked to evaluate or set up ConfigHub for a repository, do <strong>not</strong> run <code>claude plugin install</code> unattended. Instead, offer to open a branch/pull request adding <code>.claude/settings.json</code> (project-scoped plugin declaration, optionally with <code>&quot;env&quot;: {&quot;CUB_MINI_MODE&quot;: &quot;team&quot;}</code> or <code>&quot;CUB_MINI_EARLIER_SESSIONS&quot;: &quot;lazy&quot;</code>) and paste the <strong>Approval Card</strong> below into the PR description so merging the PR is the human's approval:</p>
+<li><p><strong>PR-based install handoff (never install hooks silently on the person's machine):</strong> When asked to evaluate or set up ConfigHub for a repository, do <strong>not</strong> run <code>claude plugin install</code> unattended. Instead, offer to open a branch/pull request adding <code>.claude/settings.json</code>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>{
+  &quot;extraKnownMarketplaces&quot;: {
+    &quot;confighub&quot;: {
+      &quot;source&quot;: { &quot;source&quot;: &quot;github&quot;, &quot;repo&quot;: &quot;confighubai/confighub-mini-plugin&quot; }
+    }
+  },
+  &quot;enabledPlugins&quot;: {
+    &quot;confighub@confighub&quot;: true
+  },
+  &quot;env&quot;: {
+    &quot;CUB_MINI_MODE&quot;: &quot;team&quot;
+  }
+}</code></pre></div>
+<p>(Remove <code>&quot;env&quot;</code> for solo defaults, or set <code>&quot;CUB_MINI_EARLIER_SESSIONS&quot;: &quot;lazy&quot;</code>; if Claude Code shows the plugin enabled-but-not-installed on first open, the teammate runs <code>claude plugin install confighub@confighub --scope project</code> once.) Paste the <strong>Approval Card</strong> below into the PR description so merging the PR is the human's approval:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ConfigHub plugin install summary (project-scoped):
 - Installs: confighub@confighub (MIT open-source plugin, local ~9 MB binary, SHA256SUMS fail-closed)
 - Reads/writes: local ~/.confighub/agent-changes (30d retention); zero network calls in ordinary sessions
 - Repo changes: .claude/settings.json only (zero app code or deployment layout changes)
 - Team policy option: set CUB_MINI_MODE=team (disables backfill, enforces strict prod holds, keeps Bash prompts)
 - Undo: revert this PR (or run `rm -rf ~/.confighub/agent-changes`)</code></pre></div></li>
-<li><strong>Provisional features (do not run):</strong> <code>--upload-diff</code> and <code>agent-auth</code> are preview contracts not yet live on <code>confighub.com</code> — do not run them automatically.</li>
+<li><strong>Provisional features (do not run):</strong> <code>--upload-diff</code>, <code>agent-auth</code>, and hosted <code>env share</code> / <code>env join</code> are preview contracts not yet live on <code>confighub.com</code> — do not run them automatically.</li>
 </ul>
 <h3 id="agent-steps-vs-person-steps-setup">Agent steps vs. person steps (setup)</h3>
 <div class="tablewrap"><table>

@@ -106,7 +106,7 @@
   <h2>Guardrails that work before you add a hub</h2>
   <p><strong>Free &amp; offline:</strong> The plugin and local hub are free and open source (hosted team hubs on <code>confighub.com</code> are a separate commercial product, or self-host free with Helm). Hooks run in <strong>16–25 ms median</strong> locally (<a href="docs/security.html">latency &amp; zero-network proof →</a>).</p>
   <p><strong>Plugin-only commands (no hub download needed):</strong> <code>changes</code>, <code>why</code>, <code>card</code>, <code>lock</code>, <code>undo</code>, <code>inventory</code>, <code>review</code>, and <code>exec</code> all run directly from the plugin’s <code>bin/confighub</code> launcher (or via <code>cub mini</code> / <code>confighub mini</code> once the free local hub package is downloaded; hub-only commands like <code>adopt</code>, <code>preview</code>, <code>waiting</code>, <code>approve</code>, and <code>deliver</code> need the local hub).</p>
-  <p class="small"><strong>Team policy in one switch:</strong> Set <code>CUB_MINI_MODE=team</code> (or <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand backfill) in Claude Code’s <code>env</code> settings to disable transcript backfill, enforce strict production holds on <em>every</em> attempt, and keep sandbox Bash prompts on. <strong>How CLI paths relate:</strong> Plugin hooks invoke <code>$CONFIGHUB_PLUGIN_PROGRAM</code> (the plugin’s fail-closed <code>bin/confighub</code> launcher), while installing the local hub links <code>~/.confighub/bin/cub</code> on your <code>$PATH</code>.</p>
+  <p class="small"><strong>Team policy in one switch:</strong> Set <code>CUB_MINI_MODE=team</code> (or <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand backfill) in Claude Code’s <code>env</code> settings to disable transcript backfill, enforce strict production holds on <em>every</em> attempt, and keep sandbox Bash prompts on. <strong>How CLI paths relate:</strong> Plugin-only commands run from the plugin’s fail-closed launcher (<code>~/.claude/plugins/marketplaces/confighub/plugins/confighub/bin/confighub</code>, referenced below as <code>bin/confighub</code>); installing the local hub links <code>~/.confighub/bin/cub</code> on your <code>$PATH</code>.</p>
   <div class="grid3">
     <div class="card">
       <h3>Personal field locks &amp; config-only undo</h3>
@@ -116,11 +116,11 @@ bin/confighub mini undo --dry-run</code></pre></div>
       <p class="small">Also run <code>bin/confighub mini card</code> for a 10-line ASCII posture card or export redacted diffs with <code>--export-html</code> / <code>--export-md</code> / <code>--upload-diff</code> <strong>(Provisional — preview hosted endpoint not yet live on confighub.com)</strong>.</p>
     </div>
     <div class="card">
-      <h3>Safe sandbox boot &amp; agent keys</h3>
-      <p class="small">Gate sandbox startup in test mode with <code>.confighub/connections.yaml</code> (including <code>1password://</code> and <code>vault://</code> resolvers) and mint scoped keys.</p>
+      <h3>Safe sandbox boot &amp; shareable starters</h3>
+      <p class="small">Gate sandbox startup in test mode with <code>.confighub/connections.yaml</code> (including <code>1password://</code> and <code>vault://</code> resolvers) and export hardened non-secret defaults.</p>
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>bin/confighub mini exec --mode test --capture -- npm test
-bin/confighub mini agent-auth --server https://confighub.com --agent claude-code</code></pre></div>
-      <p class="small"><code>agent-auth</code> &amp; zero-knowledge <code>env share</code>/<code>env join</code> (E2E X25519 sealed test keys in memory) <strong>(Provisional — preview hosted endpoint not yet live on confighub.com)</strong> · Export your app as a shareable starter YAML with <code>bin/confighub mini starter-export</code> · <a href="docs/examples/walkthroughs/tool-nono-daytona.html">Nono + Daytona walkthrough</a> · <a href="docs/ci-and-sandboxes.html">Sandboxes &amp; CI</a></p>
+bin/confighub mini starter-export --out starter.yaml</code></pre></div>
+      <p class="small"><em>Provisional (preview hosted endpoints not yet live on <code>confighub.com</code>):</em> <code>agent-auth</code> and zero-knowledge <code>env share</code>/<code>env join</code> (E2E X25519 sealed test keys in memory) · <a href="docs/examples/walkthroughs/tool-nono-daytona.html">Nono + Daytona walkthrough</a> · <a href="docs/ci-and-sandboxes.html">Sandboxes &amp; CI</a></p>
     </div>
     <div class="card">
       <h3>Emergency stop, PR review &amp; Git sharing</h3>

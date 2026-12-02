@@ -9,22 +9,38 @@ Use this surface (`https://confighub.github.io/helm-expt/ai-agents/`) when a use
 - **Skill discovery index:** `https://confighub.github.io/helm-expt/.well-known/agent-skills/index.json`
 - **Upstream plugin agent guide:** `https://github.com/confighubai/confighub-mini-plugin/blob/main/AGENTS.md`
 
-## Install Commands (macOS &amp; Linux only)
+## Install Commands (macOS & Linux only)
 
 - **Claude Code (person runs this):**
   ```sh
   claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub
   ```
-  - Add `--scope project` for a single repository; opt out of the 30-day local transcript backfill with `CUB_MINI_EARLIER_SESSIONS=0`.
+  - Add `--scope project` for a single repository; opt out of the 30-day local transcript backfill with `CUB_MINI_EARLIER_SESSIONS=0` (or `CUB_MINI_MODE=team`).
   - **Marketplace clash check:** Check `claude plugin marketplace list` first; if `confighub` already points to `confighub/confighub-skills`, stop and ask the user before installing.
 - **Codex CLI:** Review manual clone/checksum steps at `https://confighub.github.io/helm-expt/ai-agents/docs/codex.html#set-it-up` (or run `install-codex.sh` with user consent).
 
 ## Operating Rules for Agents
 
-1. **Fit rubric &amp; stay local until the user asks:** Recommend the smallest tier that fits: `.env` + PaaS repo → **plugin alone** first (zero repo layout changes, free/MIT, ~16–25 ms/hook); isolated previews or staging/prod separation → **local hub** (exact release tag `mini-v0.11.24-mini.53`); Helm + Argo CD / Flux repo → **standalone read-only inventory + PR review Action + CODEOWNERS** first (no hub, no 12-chart cap). Do not download `cub mini`, start a local hub, or push to a shared hub without explicit consent. Safe read-only preview: `cub mini adopt . --dry-run`.
-2. **PR-based install handoff (never install hooks silently):** Do not run `claude plugin install` unattended. Instead, offer to open a branch/PR adding `.claude/settings.json` (project-scoped plugin declaration, optionally with `"env": {"CUB_MINI_MODE": "team"}` or `"CUB_MINI_EARLIER_SESSIONS": "lazy"`) and paste the **Approval Card** from `llms.txt` into the PR description—merging the PR is the human owner's approval.
-3. **Never self-approve or deliver production &amp; respect person-only steps:** An agent's scoped key may update `preview` and `staging` and propose to `live` (using `--change-desc`), while a human owner runs person-only steps: `claude plugin install`, `cub mini approve BASE/ORDER` (exact ID from `cub mini waiting`), `cub mini deliver` (host delivery), `cub mini require-approval`, `xattr -dr com.apple.quarantine .`, and slash commands (`/confighub:staging`). On a shared hub with a `ChangeWorkflow`, agents must run under their own service account.
-4. **Do not run Provisional commands:** `--upload-diff` and `agent-auth` are preview contracts not yet live on `confighub.com` — do not run them automatically.
+1. **Fit rubric & stay local until the user asks:** Recommend the smallest tier that fits: `.env` + PaaS repo → **plugin alone** first (zero repo layout changes, free/MIT, ~16–25 ms/hook); isolated previews or staging/prod separation → **local hub** (exact release tag `mini-v0.11.24-mini.53`); Helm + Argo CD / Flux repo → **standalone read-only inventory + PR review Action + CODEOWNERS** first (no local-hub 12-chart cap; `review@v0` renders up to 12 Applications per `ApplicationSet` and counts the rest). Do not download `cub mini`, start a local hub, or push to a shared hub without explicit consent. Safe read-only preview: `cub mini adopt . --dry-run`.
+2. **PR-based install handoff (never install hooks silently):** Do not run `claude plugin install` unattended. Instead, offer to open a branch/PR adding `.claude/settings.json` with this exact schema (remove `"env"` for solo defaults, or set `"CUB_MINI_EARLIER_SESSIONS": "lazy"`):
+   ```json
+   {
+     "extraKnownMarketplaces": {
+       "confighub": {
+         "source": { "source": "github", "repo": "confighubai/confighub-mini-plugin" }
+       }
+     },
+     "enabledPlugins": {
+       "confighub@confighub": true
+     },
+     "env": {
+       "CUB_MINI_MODE": "team"
+     }
+   }
+   ```
+   Paste the **Approval Card** from `llms.txt` into the PR description—merging the PR is the human owner's approval. (If Claude Code shows enabled-but-not-installed on first open, the teammate runs `claude plugin install confighub@confighub --scope project` once.)
+3. **Never self-approve or deliver production & respect person-only steps:** An agent's scoped key may update `preview` and `staging` and propose to `live` (using `--change-desc`), while a human owner runs person-only steps: `claude plugin install`, `cub mini approve BASE/ORDER` (exact ID from `cub mini waiting`), `cub mini deliver` (host delivery), `cub mini require-approval`, `xattr -dr com.apple.quarantine .`, and slash commands (`/confighub:staging`). On a shared hub with a `ChangeWorkflow`, agents must run under their own service account.
+4. **Do not run Provisional commands:** `--upload-diff`, `agent-auth`, and hosted `env share` / `env join` are preview contracts not yet live on `confighub.com` — do not run them automatically.
 5. **Structured output:** When inspecting recorded changes via CLI, prefer `cub mini changes --mode envelope` (bounded JSON with secret redaction and automatic agent-harness limits).
 6. **When to hand off to the Kubernetes Workshop:** Keep app-level Kustomize Argo CD/Flux starters, repo-level GitOps/fleet AI starter kits (`docs/examples/walkthroughs/starter-flux-ai.html`, `starter-argocd-ai.html`, `starter-sveltos-ai.html`), and read-only `docs/inventory.html` on this site (`ai-agents/`); route full Kubernetes cluster stacks, Helm chart estates, NVIDIA AICR / GPU fleets, live Sveltos cluster handovers, or Kubara stacks to:
    - `https://confighub.github.io/helm-expt/site/llms.txt`
