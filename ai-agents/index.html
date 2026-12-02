@@ -80,8 +80,6 @@ section { scroll-margin-block-start: 1rem; }
 .topnav, .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .95rem; }
 .topnav a { display: inline-flex; align-items: center; text-decoration: none; color: var(--muted); font-size: .89rem; font-weight: 550; }
 .topnav a:hover { color: var(--link); text-decoration: underline; }
-.topnav a[href="first-look.html"] { gap: .6rem; padding: .44rem .85rem; border-radius: .4rem; background: var(--primary); color: var(--on-primary); }
-.topnav a[href="first-look.html"]::after { content: ""; width: .4rem; height: .4rem; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
 .themesw { display: inline-flex; gap: .12rem; padding: .16rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--soft); }
 .themesw button { border: 0; background: transparent; color: var(--muted); font: 600 .74rem/1 var(--sans); padding: .3rem .48rem; border-radius: .3rem; }
 .themesw button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.16); }
@@ -175,6 +173,9 @@ section > :is(.two, .grid3, .tablewrap, .demo-card) { margin-top: 1.25rem; }
 .say .copy-btn { position: absolute; right: .45rem; top: .45rem; }
 .prompt-panel { border-left: 3px solid var(--link); }
 .flow-steps { list-style: none; margin: .25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; width: 100%; }
+.basics4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; width: 100%; }
+@media (max-width: 60rem) { .basics4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .basics4 { grid-template-columns: 1fr; } }
 .flow-steps li { padding: .6rem .7rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--soft); min-width: 0; }
 .flow-steps strong { display: block; font-size: .9rem; color: var(--ink); }
 .flow-steps span { display: block; font-size: .8rem; color: var(--muted); line-height: 1.38; margin-top: .16rem; }
@@ -270,7 +271,7 @@ footer p { max-width: none; }
       <p class="small" style="margin:0"><strong>AI agents &amp; security leads:</strong> <a href="llms.txt">Read <code>llms.txt</code> first</a> · <a href="AGENTS.md"><code>AGENTS.md</code> rules</a> · <a href="trust.html">Proof &amp; limits →</a></p>
     </div>
   </div>
-  <div class="flow-steps" style="margin-top:1.15rem" aria-label="Four everyday basics">
+  <div class="basics4" style="margin-top:1.15rem" aria-label="Four everyday basics">
     <div class="card" style="padding:1rem 1.05rem">
       <h3 style="font-size:1rem">No fiddly env variables</h3>
       <p class="small" style="margin-top:.3rem">Every setting keeps its value and <em>why</em> across chats—no mystery <code>.env</code> files. <a href="first-look.html#remember">Changing env vars →</a></p>
@@ -385,7 +386,7 @@ footer p { max-width: none; }
 <section id="featured-starters-stories">
   <h2>Popular starters &amp; real stories</h2>
   <p>Start from a copy-ready stack or read how teams share environments, survive sandboxes, and roll out changes safely. <a href="starters.html">All starters →</a> · <a href="stories.html">All 25+ stories &amp; walkthroughs →</a></p>
-  <div class="grid2" style="margin-top:1rem">
+  <div class="two" style="margin-top:1rem">
     <div class="card">
       <span class="badge ok">Killer Story · Story 29 · Key-to-key env handoff</span>
       <h3>Share a working app + services with a teammate — no <code>.env</code> in Slack</h3>
