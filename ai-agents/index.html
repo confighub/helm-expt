@@ -346,7 +346,7 @@ footer p { max-width: none; }
 │ ├── staging     <span class="ok">✓ updated by agent</span>        replicas: 2 → 4             │
 │ ├── agent key   <span class="bad">✗ self-approval blocked</span>   only a named approver signs │
 │ └── production  <span class="wait">⏳ waiting for your yes</span>   replicas: 2 → 4             │
-│                 └── <span class="dim">in your terminal: cub mini approve api</span>            │
+│                 └── <span class="dim">in your terminal: cub mini approve BASE/ORDER</span>     │
 <span class="ok">├───────────────────────────────────────────────────────────────────────┤</span>
 │ <span class="dim">reason: "Four for the sale" · live traffic unchanged until approved</span>   │
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
@@ -464,6 +464,26 @@ package.json                              ├─▶ <strong>staging</strong>    
   <div class="callout">
     <strong>ConfigHub sits beside Git, your host, and Argo CD / Flux.</strong> Git still holds your code and your host still runs your app—ConfigHub holds durable settings, reasons, and approval gates above them. <em>Boundary:</em> production gates hold when the agent uses ConfigHub’s scoped key; an agent holding direct host credentials can bypass the hub (<a href="trust.html">Proof &amp; limits</a> · <a href="docs/security.html">Security review</a>).
   </div>
+
+  <details style="margin-top:1rem">
+    <summary><strong>Architecture &amp; what moves vs. what stays</strong> (Git, Helm, Argo CD / Flux, and ConfigHub)</summary>
+    <pre class="term" style="margin:.75rem 0 0">You + Coding Agent (Claude Code / Codex)
+  ├── Code edits ──────────────────────────────▶ Git (your repo &amp; PRs stay yours)
+  └── Config edits + reasons ──▶ ConfigHub Hub (local 127.0.0.1 or shared)
+                                   ├── preview / staging  (agent updates freely)
+                                   └── production ⏳ ──(your approve BASE/ORDER)──▶ Vercel / Fly / Heroku / Unikraft / Argo CD &amp; Flux</pre>
+    <div class="tablewrap" style="margin:.75rem 0 0">
+      <table>
+        <thead><tr><th>Tool</th><th>What stays where it is</th><th>What ConfigHub adds</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Git</strong></td><td>All source code, Dockerfiles, PR reviews, and commit history.</td><td>Uncommitted setting reasons, cross-session memory, and durable environment copies above files.</td></tr>
+          <tr><td><strong>Cloud hosts</strong> (Vercel, Fly, Heroku, Unikraft)</td><td>Runtime execution, TLS, scaling, and secret storage.</td><td>1:1 approved config delivery, live drift checks (<code>deliver --compare</code>), and cross-service migration.</td></tr>
+          <tr><td><strong>Helm</strong></td><td>Upstream charts and chart versioning.</td><td>Preserves custom values and reasons across chart upgrades (<a href="docs/your-own-chart.html">Helm guide</a>).</td></tr>
+          <tr><td><strong>Argo CD / Flux</strong></td><td>Cluster reconciliation and rollout controllers (Argo CD 3.1+ for OCI).</td><td>Read-only repo inventory, PR diffs, and optional OCI delivery of exact approved revisions (<a href="docs/gitops-over-oci.html">GitOps over OCI</a>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
 
   <details style="margin-top:1rem">
     <summary><strong>Which install do I need?</strong> (Plugin only vs. Local hub vs. Shared hub + 5-term glossary)</summary>

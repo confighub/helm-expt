@@ -382,7 +382,7 @@ footer p { max-width: none; }
       <div class="beat">
         <span class="beat-label">Try this</span>
         <ol>
-          <li><strong>Keep earlier edits intact:</strong> In that fresh chat, ask your agent to turn <code>cache</code> back to <code>false</code>. In Claude Code, ConfigHub surfaces the earlier value and your Saturday sale reason <em>before</em> overwriting it. <em>(Across 190 measured sessions, ConfigHub recorded <code>0</code> silent undos vs <code>144</code> without it—<a href="docs/evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">see evidence</a>.)</em></li>
+          <li><strong>Keep earlier edits intact:</strong> In that fresh chat, ask your agent to turn <code>cache</code> back to <code>false</code>. In Claude Code, ConfigHub surfaces the earlier value and your Saturday sale reason <em>before</em> overwriting it. <em>(Across the 190-session silent-undo subset of our 440-session vendor-run eval, ConfigHub recorded <code>0</code> silent undos vs <code>144</code> without it—<a href="trust.html#measured">see evidence &amp; method</a>.)</em></li>
           <li><strong>Approve production on your terms—even offline:</strong> Right out of the box, the plugin holds direct production commands (<code>fly</code>, <code>vercel</code>, <code>heroku</code>, <code>unikraft</code>) for your confirmation so production stays yours.</li>
           <li><strong>Lock sensitive keys:</strong> Freeze any key you want untouched until you say otherwise:
             <div class="snip"><pre><code>confighub mini lock STRIPE_MODE --reason "Keep test mode"</code></pre></div>

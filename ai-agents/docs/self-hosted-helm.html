@@ -37,6 +37,16 @@
 <h1 id="self-hosting-the-confighub-hub-in-kubernetes-helm">Self-hosting the ConfigHub hub in Kubernetes (Helm)</h1>
 <p>For a platform team that wants to run a ConfigHub hub inside their own Kubernetes cluster behind corporate OIDC/SAML single sign-on (Dex, Okta, Microsoft Entra ID, or Keycloak) with persistent PostgreSQL storage, in-place Helm upgrades, and clean teardown.</p>
 <p>A <strong>hub</strong> is a ConfigHub server and PostgreSQL database that stores configuration, the reason for each value, and an immutable record of who approved each change.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>  Coding Agents / CI / Humans (cub CLI)          Corporate IdP (OIDC / SAML)
+                 │                                            │
+                 ▼                                            ▼
+     ┌──────────────────────────────────────────────────────────────┐
+     │  Ingress (TLS) ─▶ ConfigHub Hub Pod (:8080, non-root)        │
+     │                        └── Embedded PostgreSQL (10 Gi PVC)   │
+     └──────────────────────────────┬───────────────────────────────┘
+                                    │  Approved revisions (1:1 or OCI)
+                                    ▼
+              Argo CD / Flux clusters  ·  Vercel / Fly / VMs</code></pre></div>
 <h2 id="install-with-helm">Install with Helm</h2>
 <p>The Helm chart is packaged in <a href="charts/confighub-hub/README.html"><code>charts/confighub-hub/</code></a>:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>helm install confighub ./charts/confighub-hub \
