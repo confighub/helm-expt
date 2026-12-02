@@ -816,6 +816,9 @@
   <main>
     <section aria-labelledby="example">
       <h2 id="example">See one example</h2>
+      <p>With layered Helm values files (for example <code>values.yaml</code> + <code>values-prod.yaml</code>), you can inspect the exact rendered difference locally before anything touches a cluster:</p>
+      <pre><code>cub config values ./chart -f values.yaml -f values-prod.yaml
+cub config diff dev-rendered.yaml prod-rendered.yaml</code></pre>
       <p>In the checked NGINX example, development changed <code>spec.replicas</code> from three to four. Staging stayed at three until that exact change was promoted. The staging namespace remained unchanged.</p><p>The receipt records the base, development, and staging revisions instead of asking someone to reconstruct the change from copied values files.</p>
     </section>
     <section aria-labelledby="evidence">

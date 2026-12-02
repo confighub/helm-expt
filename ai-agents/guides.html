@@ -65,21 +65,22 @@ cub mini deliver shop &amp;&amp; cub mini deliver shop --compare --card</code></
 </section>
 
 <section id="fly">
-  <h2>2. Rails on Fly.io (Machine rollover, zero image rebuilds)</h2>
-  <p class="small">Roll approved production settings across Fly Machines one at a time while keeping stopped standbys stopped and keeping secrets on Fly.</p>
+  <h2>2. Fly.io (Rails, Node/Express, or any <code>fly.toml</code> app — Machine rollover, zero image rebuilds)</h2>
+  <p class="small">Roll approved production settings across Fly Machines one at a time while keeping stopped standbys stopped and keeping secrets on Fly. Works with any app that reads <code>[env]</code> from <code>fly.toml</code> (Rails, Node/Express, Go, Python). <em>Note:</em> <code>cub mini deliver</code> targets one production Fly app per <code>fly.toml</code>; if you run separate <code>api-staging</code> and <code>api-production</code> Fly apps, deliver each variant to its app.</p>
   <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set APP_SUPPORT_HOURS to Daily in staging on Fly. Propose the same change for production and show me the approval command.</code></div>
   <pre class="term"><span class="ok">╭─ ConfigHub · Fly Machine rollover ─────────────────────────────╮</span>
 │ ├── staging     <span class="ok">✓ updated by agent</span>   APP_SUPPORT_HOURS="Daily" │
 │ └── production  <span class="wait">⏳ waiting for you</span>   APP_SUPPORT_HOURS="Wkdays"│
 │                 ├── <span class="dim">live host target: Fly app (same image)</span>     │
-│                 └── <span class="dim">your gate: cub mini approve APP</span>            │
+│                 └── <span class="dim">your gate: cub mini approve BASE/ORDER</span>     │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>No Fly app yet?</strong> Ask Claude to deploy a 1-endpoint Rails app with <code>APP_SUPPORT_HOURS = "Weekdays"</code> under <code>[env]</code> in <code>fly.toml</code>, then run <code>/confighub:staging</code>. <a href="docs/rails-on-fly.html">Full guide →</a></p>
+  <p class="small"><strong>Prerequisites:</strong> <code>flyctl auth whoami</code>, a <code>fly.toml</code> with an <code>[env]</code> block, and <code>/confighub:staging</code>. Get the exact <code>BASE/ORDER</code> ID from <code>cub mini waiting</code>. <a href="docs/rails-on-fly.html">Full guide →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>cub mini adopt . --name support-api
 cub mini set support-api APP_SUPPORT_HOURS=Daily --variant staging --change-desc "Weekend support hours"
 cub mini set support-api APP_SUPPORT_HOURS=Daily --variant base --fleet --change-desc "Promote to staging + wait on prod"
-cub mini approve support-api-base/upload-... &amp;&amp; cub mini deliver support-api --compare --card</code></pre>
+cub mini waiting --card   # copy the exact BASE/ORDER ID printed here
+cub mini approve support-api-base/ORDER_ID &amp;&amp; cub mini deliver support-api --compare --card</code></pre>
   </details>
 </section>
 

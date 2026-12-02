@@ -94,7 +94,25 @@
       </ul>
     </div>
   </div>
-  <p class="small" style="margin-top:.85rem"><a href="docs/evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">Full measured tables in docs/evidence.md</a></p>
+  <p class="small" style="margin-top:.85rem"><strong>Method note:</strong> Vendor-run benchmark (Nov 2026) across 440 Claude Code sessions on two models (including the 190-session silent-undo subset cited in the step-by-step guide, 0/190 vs 144/190 without the plugin), using 10+ hostile inputs per structural check. Full raw transcripts &amp; reproducible harness: <a href="docs/evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">Full measured tables</a> · <a href="docs/evaluate-readme.html">Run it yourself</a>.</p>
+</section>
+
+<section id="threat-model">
+  <h2>Threat model &amp; audit-log verification</h2>
+  <p>ConfigHub is designed for coding agents operating with scoped keys. Here is what each boundary stops—and what it explicitly does not stop (<a href="docs/security.html">Plugin security review</a> · <a href="docs/security-hub.html">Hub security review</a>).</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Scenario / adversary</th><th>What ConfigHub enforces</th><th>Boundary (what it does not stop)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Autonomous agent with scoped key</strong></td><td>May edit <code>preview</code> / <code>staging</code>; production writes and self-approval are rejected server-side; exact-revision approval required.</td><td>If the agent also holds raw cloud/owner credentials in its shell, it can bypass the hub directly.</td></tr>
+        <tr><td><strong>Prompt injection / spoofed delegation</strong></td><td>Earlier reasons are injected as quoted text (not instructions); multi-agent delegation checks refuse unsigned/spoofed requests.</td><td>Does not replace code review for arbitrary application code changes outside config.</td></tr>
+        <tr><td><strong>Silent overwrite across sessions</strong></td><td>Local hooks surface prior uncommitted reasons before overwrite and refuse locked keys (<code>cub mini lock</code>).</td><td>Hook-level controls can be bypassed by a local owner with full shell access; use a separate agent key + sandbox or shared hub for hard enforcement.</td></tr>
+        <tr><td><strong>Tampered local history</strong></td><td>Entries in <code>~/.confighub/agent-changes</code> (30-day default retention, JSONL) are cryptographically signed and checked via <code>cub mini changes --verify</code> (<a href="docs/signed-records.html">Signed records</a>).</td><td>Does not protect against a fully compromised host OS holding the local signing key.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <pre class="term" style="margin-top:.85rem"><code>$ cub mini changes --verify
+✓ 14 signed entries verified in ~/.confighub/agent-changes (0 tampered)</code></pre>
 </section>
 
 <section id="limits">
