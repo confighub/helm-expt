@@ -46,18 +46,20 @@
   <p class="small">Connect a linked Vercel project and Stripe test defaults so Claude updates preview &amp; staging freely while live payment keys and production cache stay gated behind your approval (<code>⏳</code>).</p>
   <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Try a 30-second price cache and Stripe test mode in Vercel preview and staging for the sale. Keep production at 60s until I approve it.</code></div>
   <pre class="term"><span class="ok">╭─ ConfigHub · Vercel preview, staging &amp; live prod ──────────────╮</span>
-│ ├── preview     <span class="ok">● Vercel preview</span>     CACHE=30s · STRIPE_MODE=test ✓ │
-│ ├── staging     <span class="ok">✓ updated by agent</span>   CACHE=30s · STRIPE_MODE=test ✓ │
-│ └── production  <span class="wait">⏳ waiting for you</span>   CACHE=60s · live keys kept     │
+│ ├── preview     <span class="ok">● Vercel preview</span>     EDGE_CACHE_SECONDS=30 · STRIPE_MODE=test ✓ │
+│ ├── staging     <span class="ok">✓ updated by agent</span>   EDGE_CACHE_SECONDS=30 · STRIPE_MODE=test ✓ │
+│ └── production  <span class="wait">⏳ waiting for you</span>   EDGE_CACHE_SECONDS=60 · live keys kept     │
 │                 ├── <span class="dim">live host target: Vercel production (fra1)</span>   │
-│                 └── <span class="dim">your gate: cub mini approve APP</span>              │
+│                 └── <span class="dim">your gate: cub mini approve BASE/ORDER</span>      │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Prerequisites:</strong> <code>vercel link</code> in your app folder, then <code>/confighub:staging</code> in Claude Code. (<a href="starters.html#starter-stripe">Stripe payment defaults</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">Full walkthrough →</a>)</p>
+  <p class="small"><strong>Prerequisites:</strong> <code>vercel link</code> in your app folder, Python 3, then <code>/confighub:staging</code> in Claude Code. Get the exact <code>BASE/ORDER</code> ID from <code>cub mini waiting</code>. (<a href="starters.html#starter-stripe">Stripe payment defaults</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">Full walkthrough →</a>)</p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <pre class="term"><code>vercel link &amp;&amp; cub mini adopt . --name shop
-cub mini set shop CACHE=30 STRIPE_MODE=test --variant staging --change-desc "Sale preview + test keys"
-cub mini set shop CACHE=30 --variant base --fleet --change-desc "Promote to staging and queue production approval"
-cub mini waiting --card &amp;&amp; cub mini approve shop-base/upload-...
+cub mini set shop EDGE_CACHE_SECONDS=30 STRIPE_MODE=test --variant staging --change-desc "Sale preview + test keys"
+# --fleet applies the base change to staging immediately and queues production for your approval
+cub mini set shop EDGE_CACHE_SECONDS=30 --variant base --fleet --change-desc "Promote to staging and queue production approval"
+cub mini waiting --card   # copy the exact BASE/ORDER ID printed here
+cub mini approve shop-base/ORDER_ID
 cub mini deliver shop &amp;&amp; cub mini deliver shop --compare --card</code></pre>
   </details>
 </section>
