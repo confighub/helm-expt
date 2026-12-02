@@ -79,7 +79,7 @@
 </ul>
 <p><strong>When the person types a command:</strong></p>
 <ul class="tight">
-<li><code>/confighub:staging</code> and <code>/confighub:start-from</code> download confighub mini from GitHub if it is not installed, and start a local hub. For an app on Vercel, Fly.io, Heroku or Unikraft, they read the app's settings with that service's own command-line tool.</li>
+<li><code>/confighub:staging</code> and <code>/confighub:start-from</code> download confighub mini (~300 MB on disk) from GitHub if it is not installed, verify its <code>SHA256SUMS</code>, and start a local hub on <code>127.0.0.1</code>. They also write <code>.claude/settings.local.json</code> in that folder (auto-excluded via <code>.git/info/exclude</code>) to bind the agent's staging-only key, enable <strong>Claude Code's sandbox</strong> with <code>autoAllowBashIfSandboxed: true</code>, and add deny rules blocking agent access to <code>~/.confighub/keys</code>. For an app on Vercel, Fly.io, Heroku or Unikraft, they read the app's settings with that service's own command-line tool.</li>
 <li><code>/confighub:to-hub --yes</code> sends the record to the hub <code>cub</code> is signed in to.</li>
 </ul>
 <p><strong>Only when you turn it on:</strong></p>

@@ -68,8 +68,8 @@
 <tr><td>Install plugin or type slash commands</td><td><strong>Person</strong></td><td><code>claude plugin install confighub@confighub</code> (add <code>--scope project</code> for one repo) · <code>/confighub:staging</code></td></tr>
 <tr><td>Clear macOS Gatekeeper quarantine (manual download)</td><td><strong>Person</strong></td><td><code>xattr -dr com.apple.quarantine .</code> (only after verifying <code>SHA256SUMS</code>)</td></tr>
 <tr><td>Set up approval gate &amp; scoped agent key</td><td><strong>Person</strong></td><td><code>cub mini require-approval APP --variant live --agent APP-agent</code></td></tr>
-<tr><td>Approve or refuse a production change</td><td><strong>Person</strong></td><td><code>cub mini waiting --card</code>, then <code>cub mini approve BASE/ORDER</code> or <code>cub mini refuse BASE/ORDER --reason &quot;...&quot;</code></td></tr>
-<tr><td>Edit staging / base &amp; propose production</td><td><strong>Agent</strong></td><td><code>cub mini set</code> / <code>cub mini upload</code> with <code>--change-desc &quot;WHY&quot;</code></td></tr>
+<tr><td>Approve, refuse, or deliver a production change</td><td><strong>Person</strong></td><td><code>cub mini waiting --card</code>, then <code>cub mini approve BASE/ORDER</code> and <code>cub mini deliver</code> (or <code>cub mini refuse BASE/ORDER --reason &quot;...&quot;</code>)</td></tr>
+<tr><td>Edit staging / base &amp; propose production</td><td><strong>Agent</strong></td><td><code>cub mini set APP KEY=VALUE --variant staging --change-desc &quot;WHY&quot;</code> / <code>cub mini upload</code> (always pass <code>--variant</code> and <code>--change-desc</code>)</td></tr>
 </tbody>
 </table></div>
 <h2 id="the-commands">The commands</h2>

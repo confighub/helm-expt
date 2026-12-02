@@ -41,7 +41,7 @@
 <p><code>/confighub:inventory</code> reads the repository's files and tells you:</p>
 <ul class="tight">
 <li>each app and chart, what in the repository deploys it, and for which clusters;</li>
-<li>the value files kept for each cluster, and what reads them;</li>
+<li>the value files kept for each cluster, and what reads them (both multi-source <code>$values/...</code> refs and single-source <code>helm.valueFiles: [values-prod.yaml]</code> layouts for remote or in-repo charts);</li>
 <li>the folders that nothing in the repository deploys;</li>
 <li>the values that differ between environments;</li>
 <li>the values agents changed, and why.</li>

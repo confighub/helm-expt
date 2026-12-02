@@ -238,7 +238,7 @@ footer p { max-width: none; }
             <button type="button" class="copy-btn" data-copy aria-label="Copy Claude Code install">Copy</button>
             <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
           </div>
-          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">On first use in a folder, reads the last 30 days of local Claude Code transcripts so you can ask why last week’s edit happened (opt out: <code>CUB_MINI_EARLIER_SESSIONS=0</code>). Add <code>--scope project</code> for one repo only; already have <code>confighub-skills</code>? Check <code>claude plugin marketplace list</code>. <a href="docs/security.html" style="color:#b5eddb">Security review →</a></p>
+          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">On first use in a folder, reads the last 30 days of local Claude Code transcripts (storing prompts and up to 1,500 chars of replies locally) so you can ask why last week’s edit happened — set <code>CUB_MINI_EARLIER_SESSIONS=0</code> <em>before first opening a folder</em> to opt out. Add <code>--scope project</code> for one repo only; already have <code>confighub-skills</code>? Check <code>claude plugin marketplace list</code>. <a href="docs/security.html" style="color:#b5eddb">Security review →</a></p>
         </div>
         <div class="client-pane" data-client-pane="codex" hidden>
           <div class="snip">
@@ -253,7 +253,7 @@ footer p { max-width: none; }
         <a class="btn" href="learn.html">Learn step by step</a>
         <a class="btn" href="#first-prompt">Start right in your chat</a>
       </p>
-      <p class="small" style="margin-top:.85rem;color:#c7d8e8"><strong>Using Kubernetes or Argo CD?</strong> <a href="../site/bring-argo-into-confighub.html" style="color:#b5eddb">Argo CD onboarding</a> · <a href="../site/" style="color:#b5eddb">Kubernetes Workshop →</a> &nbsp;|&nbsp; <strong>Moving off Heroku?</strong> <a href="guides.html#heroku" style="color:#b5eddb">Compare &amp; move →</a></p>
+      <p class="small" style="margin-top:.85rem;color:#c7d8e8"><strong>Platform team on Helm + Argo CD or Flux?</strong> <a href="docs/inventory.html" style="color:#b5eddb">Standalone read-only inventory (no plugin)</a> · <a href="docs/review-readme.html" style="color:#b5eddb">PR review Action</a> · <a href="../site/bring-argo-into-confighub.html" style="color:#b5eddb">Argo onboarding</a> · <a href="../site/" style="color:#b5eddb">K8s Workshop →</a> &nbsp;|&nbsp; <strong>Moving off Heroku?</strong> <a href="guides.html#heroku" style="color:#b5eddb">Compare &amp; move →</a></p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -268,11 +268,11 @@ footer p { max-width: none; }
     </div>
     <div class="card" style="padding:1rem 1.05rem">
       <h3 style="font-size:1rem">Deploy to any service easily</h3>
-      <p class="small" style="margin-top:.3rem">Ship to Vercel, Fly, Heroku, Unikraft, or K8s—and migrate keeping your config. <a href="docs/journeys/new-app.html">Deploy your first app →</a></p>
+      <p class="small" style="margin-top:.3rem">Agents stage and propose; you approve &amp; deliver to Vercel, Fly, Heroku, Unikraft, or K8s—and migrate keeping your config. <a href="docs/journeys/new-app.html">Deploy your first app →</a></p>
     </div>
     <div class="card" style="padding:1rem 1.05rem">
       <h3 style="font-size:1rem">Always easy to go back</h3>
-      <p class="small" style="margin-top:.3rem">Undo only config edits (<code>confighub mini undo</code>), roll back settings, or <a href="docs/journeys/going-back.html">export plain files</a> and leave anytime.</p>
+      <p class="small" style="margin-top:.3rem">Undo only config edits (<code>cub mini undo</code>), roll back settings, or <a href="docs/journeys/going-back.html">export plain files</a> and leave anytime.</p>
     </div>
   </div>
 </section>
@@ -298,7 +298,7 @@ footer p { max-width: none; }
           <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the question about my app">Copy</button><code>What does ConfigHub remember about a setting we changed here, and why?</code></div>
           <p class="small">Then type <code>/confighub:staging</code> for staging + approval-gated production (<a href="docs/journeys/existing-app.html">existing app guide</a>).</p>
           <p class="small" id="build-my-first-app" style="margin-top:.65rem"><strong>Starting in an empty folder?</strong> Ask:</p>
-          <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the first app prompt">Copy</button><code>Build a small Node app for my neighborhood market. Give it a heading I can change in .env, run it locally and give me the link.</code></div>
+          <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the first app prompt">Copy</button><code>Build a small Node app for my neighborhood market listening on 127.0.0.1. Give it a heading I can change in .env, run it locally and give me the link.</code></div>
           <p class="small" id="try-a-change-in-my-app" style="margin-top:.65rem"><strong>Compare a live preview cleanly:</strong> Ask:</p>
           <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy the preview prompt">Copy</button><code>Show me my app as it is and a local preview with the heading “Evening collection.” Give me both links and keep the preview running for tomorrow.</code></div>
         </div>
@@ -383,19 +383,19 @@ package.json                              ├─▶ <strong>staging</strong>    
     <div class="card">
       <span class="badge ok">1. Never lose context</span>
       <h3>Keep the reason beside the setting</h3>
-      <p class="small">Stop silent overwrites across sessions (<code>0</code> of <code>190</code> silent undos with the plugin vs. <code>144</code> of <code>190</code> without it), even before you commit or on gitignored <code>.env</code> files.</p>
+      <p class="small">Stop silent overwrites across sessions (<code>0</code> of <code>190</code> silent undos with the plugin vs. <code>144</code> of <code>190</code> without it in our <a href="trust.html#measured">vendor-run eval</a>), even before you commit or on gitignored <code>.env</code> files.</p>
       <p class="small"><a href="first-look.html#remember">Try it in 5 minutes →</a></p>
     </div>
     <div class="card">
       <span class="badge ok">2. Protect live production</span>
       <h3>Staging stays fast; live waits for you</h3>
-      <p class="small">Paused direct writes to Fly, Vercel, Heroku, and Unikraft—or type <code>/confighub:staging</code> so agents update staging while live waits on <code>cub mini approve</code>.</p>
+      <p class="small">The plugin alone refuses direct production secret/env commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>) once so the agent pauses and asks (plain <code>fly deploy</code> / <code>vercel --prod</code> are not blocked by hooks). Type <code>/confighub:staging</code> for a hard server-side gate where you approve (<code>cub mini approve BASE/ORDER</code>) and deliver in your terminal.</p>
       <p class="small"><a href="first-look.html#hosted-tries">See live host guides →</a></p>
     </div>
     <div class="card">
       <span class="badge wait">3. GitOps &amp; team audit</span>
       <h3>Keep Git, Argo CD, and Flux</h3>
-      <p class="small">Start read-only with <code>/confighub:inventory</code>, get per-value PR review comments, and step up to a shared hub or self-hosted Helm + OIDC/SSO anytime.</p>
+      <p class="small">Start read-only with the standalone <a href="docs/inventory.html">Inventory</a> binary (no plugin/hooks needed) or <code>/confighub:inventory</code>, add per-value <a href="docs/review-readme.html">GitHub PR review comments</a>, and step up to a shared hub or self-hosted Helm + OIDC anytime.</p>
       <p class="small"><a href="guides.html#helm-sso">Platform &amp; GitOps guide →</a></p>
     </div>
   </div>
@@ -418,9 +418,9 @@ package.json                              ├─▶ <strong>staging</strong>    
   </details>
 
   <details>
-    <summary>Why not just Git + <code>CLAUDE.md</code>? (440-session measured proof)</summary>
+    <summary>Why not just Git + <code>CLAUDE.md</code>? (440-session vendor-run benchmark)</summary>
     <div class="callout" style="margin-top:.75rem">
-      <p class="small">Across 440 real agent sessions (10+ hostile inputs each): plain Git + handwritten rules tied on 12 items when strict per-tool allowlists were present and read—but dropped to <strong>0/20 vs 20/20</strong> on holding prod and recording reasons when rules were missing or broad, and <strong>0/13 vs 13/13</strong> on spoofed multi-agent delegation, <strong>0/10 vs 10/10</strong> on tampered traces, and <strong>1/10 vs 9/10</strong> on scope isolation. <a href="trust.html#measured">See full benchmark tables &amp; limits →</a></p>
+      <p class="small">Across 440 Claude Code sessions in our vendor-run benchmark (Nov 2026, two models, 10+ hostile inputs each): plain Git + handwritten rules tied on 12 items when strict per-tool allowlists were present and read—but dropped to <strong>0/20 vs 20/20</strong> on holding prod and recording reasons when rules were missing or broad, and <strong>0/13 vs 13/13</strong> on spoofed multi-agent delegation, <strong>0/10 vs 10/10</strong> on tampered traces, and <strong>1/10 vs 9/10</strong> on scope isolation. <a href="trust.html#measured">See full benchmark tables, method &amp; limits →</a></p>
     </div>
   </details>
 </section>
@@ -492,7 +492,7 @@ package.json                              ├─▶ <strong>staging</strong>    
         <thead><tr><th>Setup</th><th>What runs</th><th>Best for</th></tr></thead>
         <tbody>
           <tr><td><strong>1. Plugin only</strong> (default)</td><td>Free, open-source plugin. <strong>Zero background servers</strong>, offline, macOS/Linux.</td><td>Remembering why settings changed across chats, blocking silent undos, locking keys, and config-only undo (<code>cub mini undo</code>).</td></tr>
-          <tr><td><strong>2. Local hub</strong> (<code>/confighub:staging</code>)</td><td>Free local server + PostgreSQL on <code>127.0.0.1</code> (~140–190 MB, no Docker, no account).</td><td>Isolated local previews, staging vs. human-approved production (<code>cub mini approve BASE/ORDER</code>), 1:1 host delivery, and cross-service migration.</td></tr>
+          <tr><td><strong>2. Local hub</strong> (<code>/confighub:staging</code>)</td><td>Free local server + PostgreSQL on <code>127.0.0.1</code> (~300 MB disk, ~70 MB RAM, no Docker, no account; configures Claude Code’s sandbox in <code>.claude/settings.local.json</code>).</td><td>Isolated local previews, staging vs. human-approved production (agent proposes; you approve <code>cub mini approve BASE/ORDER</code> and deliver in your terminal), and cross-service migration.</td></tr>
           <tr><td><strong>3. Shared hub</strong> (<code>/confighub:to-hub</code>)</td><td>Hosted on <a href="https://confighub.com">confighub.com</a> or <a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>.</td><td>Teams, named human approvers, CI agents, and fleet-wide operational truth with plain <code>cub</code>.</td></tr>
         </tbody>
       </table>
@@ -518,7 +518,7 @@ package.json                              ├─▶ <strong>staging</strong>    
 
 <section id="works-with">
   <h2>Supported hosts, sandboxes &amp; GitOps stacks</h2>
-  <p>Works across plain <code>.env</code>/JSON/YAML files, managed PaaS hosts, cloud sandboxes, and Kubernetes GitOps. <a href="starters.html">Browse all 16 starters →</a> · <a href="guides.html">Walkthrough guides →</a> · <a href="docs/cub-mini-and-cub.html">Command reference →</a></p>
+  <p>Works across plain <code>.env</code>/JSON/YAML files, managed PaaS hosts, cloud sandboxes, and Kubernetes GitOps. <a href="starters.html">Browse starters (16 YAML starters + workflows) →</a> · <a href="guides.html">Walkthrough guides →</a> · <a href="docs/cub-mini-and-cub.html">Command reference →</a></p>
 
   <details>
     <summary>Browse supported stacks &amp; starter integrations (Web, Vercel, Fly, Heroku, K8s, Daytona, Unikraft)</summary>
@@ -530,7 +530,7 @@ package.json                              ├─▶ <strong>staging</strong>    
           <tr><td><a href="starters.html#starter-vercel">Next.js on Vercel</a> · <a href="guides.html#fly">Rails on Fly</a></td><td>1:1 live delivery</td><td>Agents edit staging; approved revisions push &amp; roll back cleanly (<a href="guides.html#vercel">Vercel</a> · <a href="guides.html#fly">Fly</a>).</td></tr>
           <tr><td><a href="guides.html#heroku">Heroku → Fly / Vercel</a></td><td>Compare &amp; move</td><td><code>cub mini deliver --compare</code> checks drift and migrates live env vars safely (<a href="guides.html#heroku">Guide →</a>).</td></tr>
           <tr><td><a href="starters.html#starter-argocd">Argo CD</a> · <a href="starters.html#starter-flux">Flux</a></td><td>Inventory (Helm &amp; Kustomize) · OCI delivery (Kustomize, Argo CD 3.1+)</td><td><strong>Read-only inventory works today</strong> for Helm &amp; Kustomize Argo apps via the standalone binary (no plugin/hooks needed — <a href="docs/inventory.html">Inventory guide</a>) or <code>/confighub:inventory</code>. Governed OCI delivery covers Kustomize (<a href="../site/bring-argo-into-confighub.html">Argo onboarding</a>); <em>governed repointing for Helm-sourced &amp; multi-source Argo Apps is not yet supported</em>.</td></tr>
-          <tr><td><a href="docs/your-own-chart.html">Your own Helm chart</a></td><td>Helm values + upgrades</td><td>Preserve custom values and reasons across upstream chart upgrades (<a href="docs/your-own-chart.html">Helm guide →</a>).</td></tr>
+          <tr><td><a href="docs/your-own-chart.html">Your own Helm chart</a></td><td>Helm values + upgrades</td><td>Renders charts into ConfigHub Units so custom values &amp; reasons survive upgrades (<a href="docs/your-own-chart.html">Helm guide →</a>). <em>Limits:</em> no Helm release on cluster, Helm hooks dropped, ~12 large charts per local hub (use a shared hub for 40+).</td></tr>
           <tr><td><a href="guides.html#daytona">Daytona</a> · <a href="guides.html#unikraft">Unikraft</a> · <a href="starters.html#starter-nono"><code>nono</code></a></td><td>Sandboxes &amp; microVMs</td><td><code>--mode test</code> key blocking, <code>SIGTERM</code> diff capture, immutable rollovers (<a href="docs/examples/walkthroughs/tool-nono-daytona.html">Guide →</a>).</td></tr>
           <tr><td><a href="starters.html#starter-ssm">AWS SSM</a> · <a href="starters.html#starter-temporal">Temporal</a> · <a href="starters.html#starter-stripe">Stripe / Supabase / Resend</a></td><td>Cloud &amp; service add-ons</td><td>Keep test keys, worker timeouts, and pool limits separated before production approval.</td></tr>
         </tbody>
