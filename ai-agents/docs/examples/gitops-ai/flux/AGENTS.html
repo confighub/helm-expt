@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Flux + ConfigHub Agent Instructions — ConfigHub for coding agents documentation (examples/gitops-ai/flux/AGENTS.md).">
+<title>Flux + ConfigHub Agent Instructions · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+    <a href="../../../../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>examples/gitops-ai/flux/AGENTS.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/flux/AGENTS.md">Source on GitHub →</a>
+  </div>
+<h1 id="flux--confighub-agent-instructions">Flux + ConfigHub Agent Instructions</h1>
+<p>This repository is reconciled by <strong>Flux</strong> and tracked by <strong>ConfigHub</strong>. Use each tool for the half it owns—never mix their responsibilities or bypass production approval.</p>
+<h2 id="division-of-labor">Division of labor</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Question or task</th><th>Use</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Live cluster reconciliation, health, events, suspend/resume</td><td><strong>Flux CLI</strong> or <strong>Flux MCP server</strong> (<code>flux-operator-mcp</code>)</td><td><code>flux get kustomizations -A</code>, <code>flux get helmreleases -A</code>, <code>flux diff kustomization orders</code></td></tr>
+<tr><td>What this repo deploys, which folder maps to which <code>Kustomization</code> or <code>HelmRelease</code>, orphaned manifests</td><td><strong>ConfigHub plugin</strong> (read-only, no hub or cluster access needed)</td><td><code>/confighub:inventory</code>, <code>confighub mini inventory .</code></td></tr>
+<tr><td>Why a value was changed, cross-env diff, change history across sessions</td><td><strong>ConfigHub plugin</strong> or <strong>local/shared hub</strong></td><td><code>/confighub:why KEY</code>, <code>/confighub:changes</code>, <code>cub mini changes --why KEY</code></td></tr>
+<tr><td>Staging edits &amp; human-gated production releases (Kustomize repos)</td><td><strong>ConfigHub hub</strong> (<code>kustomize-flux</code> starter)</td><td><code>cub mini upload APP --component APP --change-desc &quot;WHY&quot;</code></td></tr>
+</tbody>
+</table></div>
+<h2 id="rules-for-coding-agents">Rules for coding agents</h2>
+<ol class="tight">
+<li><strong>Start read-only.</strong> Before proposing any edit in a Flux repo, run <code>/confighub:inventory</code> (or <code>confighub mini inventory .</code>) to map every <code>Kustomization</code>, <code>HelmRelease</code>, and <code>flux-system</code> folder, and check Flux status (<code>flux get all -A</code> or Flux MCP) if a cluster context is active.</li>
+<li><p><strong>Respect the <code>HelmRelease</code> vs. Kustomize boundary.</strong></p>
+<ul class="tight">
+<li>For <strong><code>HelmRelease</code>-heavy repos</strong>, use ConfigHub read-only (inventory, values diff across environments, PR review comments) and keep Flux reconciling from Git. Do not propose switching a <code>HelmRelease</code> pipeline to rendered OCI delivery unless the person explicitly asks to migrate away from Helm releases.</li>
+<li>For <strong>Kustomize repos</strong>, you may adopt with the <code>kustomize-flux</code> starter and propose changes via <code>cub mini upload</code> with a clear <code>--change-desc</code>.</li>
+</ul></li>
+<li><strong>Never write directly to production clusters.</strong> Do not run <code>kubectl apply</code>, <code>kubectl patch</code>, <code>flux reconcile</code> on production to force an unapproved manifest, or <code>cub mini approve</code> / <code>cub mini deploy-from-hub</code>. Always leave the printed <code>cub mini approve BASE/ORDER</code> command for the human owner.</li>
+<li><strong>Always state why.</strong> Every config edit or <code>cub mini upload</code> must include the business or operational reason so the next agent or on-call engineer can trace the change without digging through old chats.</li>
+</ol>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/flux/AGENTS.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

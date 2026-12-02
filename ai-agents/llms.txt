@@ -7,7 +7,7 @@ Machine-readable catalog: https://confighub.github.io/helm-expt/ai-agents/catalo
 
 ## When to use this site or the Kubernetes Workshop
 
-- Use **this site (`ai-agents/`)** when the user is building or deploying an app with Claude Code or Codex (envs, `.env` files, previews, Vercel, Fly, Unikraft, AWS SSM, Daytona, Stripe/Supabase/Resend add-ons, Kustomize Argo CD/Flux app starters, nono sandbox, or reusing working settings across apps).
+- Use **this site (`ai-agents/`)** when the user is building or deploying an app with Claude Code or Codex (envs, `.env` files, previews, Vercel, Fly, Unikraft, AWS SSM, Daytona, Stripe/Supabase/Resend add-ons, Kustomize Argo CD/Flux app starters, repo-level Flux/Argo CD/Sveltos AI starter packs with MCP pairing, nono sandbox, or reusing working settings across apps).
 - Use **the Kubernetes Workshop (`site/`)** when the user is working with Helm charts, full Kubernetes clusters, NVIDIA AICR, GPU fleets, Sveltos, Kubara, or multi-component cluster stacks:
   https://confighub.github.io/helm-expt/site/llms.txt
 - Handoff between the two: for an app using the Kubernetes Workshop Redis package, its Workshop catalog ID is `bitnami-redis-25-5-3-reuse-existing-secret` (`https://confighub.github.io/helm-expt/site/listings/bitnami-redis-25-5-3-reuse-existing-secret.json`), and the [Redis handoff](https://confighub.github.io/helm-expt/site/redis-walkthrough.html#local-to-shared) follows it into mini and a shared hub (mini Story 18.02). Workshop catalog IDs and mini story numbers identify different records.
@@ -55,6 +55,9 @@ Machine-readable catalog: https://confighub.github.io/helm-expt/ai-agents/catalo
 - `docs/inventory.html`: Read-only GitOps inventory (standalone binary or `/confighub:inventory`, works for Helm & Kustomize Argo apps).
 - `docs/your-own-chart.html`: Tracking custom Helm values across upstream chart upgrades (`cub helm`).
 - `docs/gitops-over-oci.html`: Argo CD (v3.1+) and Flux pulling approved OCI releases.
+- `docs/examples/walkthroughs/starter-flux-ai.html`: AI for Flux repo starter (`.claude/settings.json`, `AGENTS.md`, `flux-with-confighub` skill, and optional Flux MCP pairing; read-only day one for `HelmRelease` & Kustomize).
+- `docs/examples/walkthroughs/starter-argocd-ai.html`: AI for Argo CD repo starter (`.claude/settings.json`, `AGENTS.md`, `argocd-with-confighub` skill, and optional Argo CD MCP pairing; read-only day one for Helm & Kustomize).
+- `docs/examples/walkthroughs/starter-sveltos-ai.html`: AI for Sveltos fleets partner kit (opt-in `sveltos-ai-setup.sh` prototype for `sveltosctl ai setup`, `sveltos-with-confighub` skill, offline `cub sveltos plan`, and `cub config check`).
 - `docs/self-hosted-helm.html`: Self-hosting the hub via Helm + OIDC, single-replica HA/sizing/backup/restore ops.
 - `docs/nextjs-on-vercel.html`, `docs/rails-on-fly.html`, `docs/heroku.html`: Platform delivery and cross-service migration guides.
 - `docs/journeys/new-app.html`, `docs/journeys/existing-app.html`, `docs/journeys/going-back.html`: Deploy your first app, bring your own app, and going back cleanly.

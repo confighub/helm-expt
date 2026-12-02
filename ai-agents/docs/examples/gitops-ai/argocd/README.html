@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Argo CD + ConfigHub AI Starter Pack — ConfigHub for coding agents documentation (examples/gitops-ai/argocd/README.md).">
+<title>Argo CD + ConfigHub AI Starter Pack · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+    <a href="../../../../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>examples/gitops-ai/argocd/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/argocd/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="argo-cd--confighub-ai-starter-pack">Argo CD + ConfigHub AI Starter Pack</h1>
+<p>Drop these files into an Argo CD GitOps repository so Claude Code or Codex automatically pairs <strong>Argo CD</strong> (live <code>Application</code> sync and health via <code>argocd</code> CLI or the Argo CD MCP server) with <strong>ConfigHub</strong> (offline inventory for Helm and Kustomize, cross-env diffs, change reasons, and optional human-gated OCI releases).</p>
+<p>No changes to upstream <code>argocd</code> are required.</p>
+<h2 id="what-is-in-this-folder">What is in this folder</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/argocd/.claude/settings.json"><code>.claude/settings.json</code></a></td><td>Declares the <code>confighub</code> plugin marketplace and enables <code>confighub@confighub</code> at repo scope. When a teammate clones the repo and opens Claude Code, Claude prompts once to trust and enable it.</td></tr>
+<tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/argocd/.mcp.json"><code>.mcp.json</code></a></td><td>Optional project-level MCP entry for <code>argocd-mcp</code> (reads <code>ARGOCD_BASE_URL</code> and <code>ARGOCD_API_TOKEN</code> from your environment—never hardcode tokens). Remove if you only use the <code>argocd</code> CLI.</td></tr>
+<tr><td><a href="AGENTS.html"><code>AGENTS.md</code></a></td><td>Repo-level instructions (read by Claude Code, Codex, and Antigravity) defining when the AI uses Argo CD vs. ConfigHub and enforcing human-only production approvals.</td></tr>
+<tr><td><a href="skills/argocd-with-confighub/SKILL.html"><code>skills/argocd-with-confighub/SKILL.md</code></a></td><td>Reusable skill for existing Argo CD repos — copy to <code>.claude/skills/argocd-with-confighub/</code> or <code>~/.codex/skills/argocd-with-confighub/</code>.</td></tr>
+</tbody>
+</table></div>
+<h2 id="copy-into-your-argo-cd-repository">Copy into your Argo CD repository</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code># From your Argo CD GitOps repository root:
+mkdir -p .claude/skills/argocd-with-confighub
+cp path/to/examples/gitops-ai/argocd/.claude/settings.json .claude/settings.json
+cp path/to/examples/gitops-ai/argocd/AGENTS.md AGENTS.md
+cp path/to/examples/gitops-ai/argocd/skills/argocd-with-confighub/SKILL.md .claude/skills/argocd-with-confighub/SKILL.md
+
+# Optional: if you use Argo CD's MCP server (export ARGOCD_BASE_URL and ARGOCD_API_TOKEN in your shell):
+cp path/to/examples/gitops-ai/argocd/.mcp.json .mcp.json</code></pre></div>
+<h2 id="related-guides">Related guides</h2>
+<ul class="tight">
+<li><strong>Walkthrough (AI + Argo CD pairing):</strong> <a href="../../walkthroughs/starter-argocd-ai.html"><code>examples/walkthroughs/starter-argocd-ai.md</code></a></li>
+<li><strong>Kustomize OCI delivery walkthrough:</strong> <a href="../../walkthroughs/starter-kustomize-argocd.html"><code>examples/walkthroughs/starter-kustomize-argocd.md</code></a></li>
+<li><strong>Starter YAML:</strong> <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/kustomize-argocd.yaml"><code>starters/kustomize-argocd.yaml</code></a></li>
+<li><strong>Read-only GitOps inventory:</strong> <a href="../../../inventory.html"><code>docs/inventory.md</code></a></li>
+</ul>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/argocd/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

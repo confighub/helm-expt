@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Flux + ConfigHub Workflow — ConfigHub for coding agents documentation (examples/gitops-ai/flux/skills/flux-with-confighub/SKILL.md).">
+<title>Flux + ConfigHub Workflow · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../../../first-look.html">Try first</a>
+    <a href="../../../../../../index.html#why-how">How it works</a>
+    <a href="../../../../../../starters.html">Starters</a>
+    <a href="../../../../../../guides.html">Guides</a>
+    <a href="../../../../../../stories.html">Stories</a>
+    <a href="../../../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../../../reference.html" aria-current="page">Docs</a>
+    <a href="../../../../../../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../../../reference.html">Docs</a> / <code>examples/gitops-ai/flux/skills/flux-with-confighub/SKILL.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/flux/skills/flux-with-confighub/SKILL.md">Source on GitHub →</a>
+  </div>
+<h1 id="flux--confighub-workflow">Flux + ConfigHub Workflow</h1>
+<p>Use this skill when working in a Kubernetes GitOps repository deployed by Flux.</p>
+<h2 id="1-check-both-sides-before-changing-anything">1. Check both sides before changing anything</h2>
+<ul class="tight">
+<li><strong>Repo intent (offline, no cluster needed):</strong> Run <code>/confighub:inventory</code> or <code>confighub mini inventory .</code> to map every <code>Kustomization</code>, <code>HelmRelease</code>, <code>GitRepository</code>/<code>OCIRepository</code>, and <code>flux-system</code> path.</li>
+<li><strong>Change history:</strong> Run <code>/confighub:why KEY</code> or <code>cub mini changes --why KEY</code> to see why a setting currently has its value before modifying it.</li>
+<li><strong>Cluster state (if connected):</strong> Use the Flux MCP server (<code>flux-operator-mcp</code>) or <code>flux get kustomizations,helmreleases -A</code> to inspect live reconciliation and errors. Never guess cluster health from Git alone.</li>
+</ul>
+<h2 id="2-choose-the-right-path-for-this-repo">2. Choose the right path for this repo</h2>
+<ul class="tight">
+<li><strong>Read-only (<code>HelmRelease</code> or Kustomize):</strong> Answer inventory, drift, and &quot;why did this change?&quot; questions locally. Propose Git PR edits with clear reasons and let Flux reconcile as usual.</li>
+<li><p><strong>Gated OCI delivery (Kustomize repos with <code>kustomize-flux</code>):</strong></p>
+<ol class="tight">
+<li>Edit the Kustomize base or overlay and commit normally.</li>
+<li><p>Propose the change to ConfigHub with its reason:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini upload APP --component APP --change-desc &quot;Why this change is needed&quot;</code></pre></div></li>
+<li>Staging takes the update; production waits as a change order. Hand the exact printed <code>cub mini approve BASE/ORDER</code> command to the person.</li>
+</ol></li>
+</ul>
+<h2 id="3-show-a-compact-status-card">3. Show a compact status card</h2>
+<p>Summarize both Flux and ConfigHub state clearly:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub × Flux · orders ────────────────────────────────────╮
+│ ├── Inventory   ✓ 1 Kustomization · overlays/{staging,prod}    │
+│ ├── Flux MCP    ✓ prod synced (rev main@a1b2c3d)               │
+│ ├── Staging     ✓ updated by agent   ORDER_LIMIT: 100 → 250    │
+│ └── Production  ⏳ waiting for you   prod stays at 100         │
+│                 └── your gate: cub mini approve BASE/ORDER     │
+╰────────────────────────────────────────────────────────────────╯</code></pre></div>
+<h2 id="4-strict-boundaries">4. Strict boundaries</h2>
+<ul class="tight">
+<li>Never run <code>cub mini approve</code>, <code>cub mini deploy-from-hub</code>, or <code>cub mini back-to-git</code> yourself.</li>
+<li>Never bypass Flux with <code>kubectl apply</code> or <code>kubectl edit</code> on a production cluster.</li>
+<li>Never put plaintext Kubernetes <code>Secret</code> values in manifests or change descriptions.</li>
+</ul>
+</section>
+
+<footer>
+  <p><a href="../../../../../../index.html">Overview</a> · <a href="../../../../../../first-look.html">Try first</a> · <a href="../../../../../../starters.html">Starters</a> · <a href="../../../../../../guides.html">Guides</a> · <a href="../../../../../../stories.html">Stories</a> · <a href="../../../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/flux/skills/flux-with-confighub/SKILL.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../../../assets/site.js"></script>
+</body>
+</html>

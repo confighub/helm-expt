@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="AI for Sveltos fleets: opt-in AI setup pairing Sveltos with ConfigHub — ConfigHub for coding agents documentation (examples/walkthroughs/starter-sveltos-ai.md).">
+<title>AI for Sveltos fleets: opt-in AI setup pairing Sveltos with ConfigHub · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../first-look.html">Try first</a>
+    <a href="../../../index.html#why-how">How it works</a>
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../guides.html">Guides</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+    <a href="../../../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/starter-sveltos-ai.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-sveltos-ai.md">Source on GitHub →</a>
+  </div>
+<h1 id="ai-for-sveltos-fleets-opt-in-ai-setup-pairing-sveltos-with-confighub">AI for Sveltos fleets: opt-in AI setup pairing Sveltos with ConfigHub</h1>
+<p><strong>Sveltos</strong> delivers and repairs add-ons across Kubernetes cluster fleets (<code>ClusterProfile</code>, <code>Profile</code>, <code>SveltosCluster</code>). <strong>ConfigHub</strong> (<code>cub sveltos</code> + ConfigHub plugin) adds offline fleet planning, rendered object schema checks, staged promotion (<code>staging</code> → <code>prod-eu</code> → <code>prod-us</code>), change reasons, and human approval before production clusters receive a release.</p>
+<p>Unlike vendor-neutral CNCF tools where bundling is off the table, Sveltos already has a live <a href="https://github.com/confighub/sveltos-confighub"><code>confighub/sveltos-confighub</code></a> integration and a single maintainer team—making an <strong>explicit, opt-in AI setup</strong> (such as <code>sveltosctl ai setup</code>) or a <strong>co-launched Sveltos community plugin</strong> realistic today.</p>
+<p><strong>1-Screen Claude Code Card</strong> — Paste into Claude Code after running the opt-in setup: <em>&quot;Run <code>cub sveltos plan</code> on <code>my-fleet.yaml</code> for staging and prod, check the rendered manifests with <code>cub config check</code>, and summarize any exclusions before touching a cluster.&quot;</em></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub × Sveltos · fleet ──────────────────────────────────╮
+│ ├── Plan        ✓ 3 bases (ingress-nginx, kyverno, policies)   │
+│ ├── Check       ✓ 91 objects schema-valid (cub config check)   │
+│ ├── staging-eu  ✓ synced via Sveltos · rev 14                  │
+│ └── prod-eu/us  ⏳ waiting for you   kyverno replicas: 2 → 4   │
+│                 └── your gate: review onboard/apply.sh or      │
+│                     approve stage promotion in ConfigHub       │
+╰────────────────────────────────────────────────────────────────╯</code></pre></div>
+<h2 id="ready-to-run-partner-kit">Ready-to-run partner kit</h2>
+<p>Everything in this walkthrough lives in <a href="../gitops-ai/sveltos/README.html"><code>examples/gitops-ai/sveltos/</code></a>:</p>
+<ul class="tight">
+<li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/sveltos/sveltos-ai-setup.sh"><code>sveltos-ai-setup.sh</code></a> — working opt-in prototype for <code>sveltosctl ai setup</code> (supports <code>--dry-run</code>, <code>--client claude|codex|both</code>, <code>--install-plugins</code>, and <code>--undo</code>)</li>
+<li><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/sveltos/.claude/settings.json"><code>.claude/settings.json</code></a> — project-scoped ConfigHub plugin declaration</li>
+<li><a href="../gitops-ai/sveltos/AGENTS.html"><code>AGENTS.md</code></a> — fleet rules separating Sveltos (<code>sveltosctl</code>) from ConfigHub (<code>cub sveltos</code>)</li>
+<li><a href="../gitops-ai/sveltos/skills/sveltos-with-confighub/SKILL.html"><code>skills/sveltos-with-confighub/SKILL.md</code></a> — reusable agent skill for Sveltos + ConfigHub</li>
+</ul>
+<h2 id="human">Human</h2>
+<h3 id="step-1--preview-the-opt-in-ai-setup---dry-run-first">Step 1 — Preview the opt-in AI setup (<code>--dry-run</code> first)</h3>
+<p>Run the prototype against your Sveltos fleet repository without changing anything first:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude --dry-run</code></pre></div>
+<p>Then apply it (project-scoped only; never silently edits <code>~/.claude/</code>):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude</code></pre></div>
+<p>Pass <code>--client codex</code> or <code>--client both</code> for Codex CLI, and add <code>--install-plugins</code> if you also want the script to run <code>claude plugin install confighub@confighub --scope project</code> and <code>cub plugin install confighub/sveltos-confighub@v0.15.0</code>.</p>
+<h3 id="step-2--export-your-fleet-read-only-and-plan-offline-zero-cluster-mutation">Step 2 — Export your fleet read-only and plan offline (zero cluster mutation)</h3>
+<p>Confirm your management cluster context, export your profiles and clusters (excluding Secrets), and let your AI run the offline plan:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>kubectl config current-context
+kubectl get clusterprofiles,sveltosclusters -A -o yaml &gt; my-fleet.yaml
+cub sveltos plan my-fleet.yaml --stage-label env --stages staging,prod</code></pre></div>
+<p>If a profile references policy ConfigMaps in <code>policyRefs</code>, export those ConfigMaps as separate YAML files (never Secrets) and pass them after <code>my-fleet.yaml</code>.</p>
+<h3 id="step-3--generate-onboarding-files-and-validate-schemas-before-touching-a-cluster">Step 3 — Generate onboarding files and validate schemas before touching a cluster</h3>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub sveltos apply my-fleet.yaml --stage-label env --stages staging,prod --out onboard
+for base in onboard/*/; do
+  name=$(basename &quot;$base&quot;)
+  cub config check &quot;onboard/$name/$name.yaml&quot;
+done</code></pre></div>
+<p>Review <code>onboard/apply.sh</code> (and <code>onboard/handover.sh</code> for live profiles) yourself before running them on a disposable management cluster first. See the full <a href="https://confighub.github.io/helm-expt/site/bring-sveltos-into-confighub.html">Bring your Sveltos fleet into ConfigHub</a> guide for staged rollout, <code>cub sveltos status --watch</code>, and recovery order.</p>
+<h3 id="undo-it">Undo it</h3>
+<p>Remove all project-scoped AI files cleanly in one command:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --undo --dir /path/to/your-fleet-repo</code></pre></div>
+<p>No cluster profiles, Sveltos controllers, or global agent settings are touched.</p>
+<h2 id="agent">Agent</h2>
+<p>When working inside a Sveltos fleet repo with <a href="../gitops-ai/sveltos/AGENTS.html"><code>AGENTS.md</code></a> and <code>sveltos-with-confighub</code>:</p>
+<ul class="tight">
+<li><strong>Start offline and read-only:</strong> verify <code>kubectl config current-context</code>, run <code>sveltosctl show addons</code> / <code>cub sveltos plan</code>, and validate rendered files with <code>cub config check</code>.</li>
+<li><strong>Explain exclusions and Helm hooks clearly:</strong> never pass <code>--include-hooks</code> without explicit human review.</li>
+<li><strong>Leave every live cluster step to the human operator:</strong> never run <code>bash onboard/apply.sh</code>, <code>bash onboard/handover.sh</code>, <code>kubectl apply</code> on live <code>ClusterProfile</code>s, <code>cub variant approve</code>, or production <code>cub release publish</code> yourself.</li>
+<li><strong>Never export or print Secrets</strong> or <code>sveltos-delivery</code> gateway tokens.</li>
+</ul>
+<h2 id="for-sveltos-maintainers">For Sveltos maintainers</h2>
+<p>This kit is built to be tested directly with Sveltos users and adapted in either of two ways:</p>
+<ol class="tight">
+<li><strong>An explicit <code>sveltosctl ai setup</code> subcommand:</strong> embeds the exact same opt-in, project-scoped file writer with <code>--dry-run</code> and <code>--undo</code> so installing <code>sveltosctl</code> never surprises non-AI users, while AI users get Sveltos + ConfigHub working together in one command.</li>
+<li><strong>A co-launched Sveltos edition of the ConfigHub plugin:</strong> pairs <code>sveltos-with-confighub</code> with <code>cub sveltos</code> (<code>confighub/sveltos-confighub</code>) and leads with read-only offline <code>cub sveltos plan</code> + <code>cub config check</code> before any live cluster handover.</li>
+</ol>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-sveltos-ai.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

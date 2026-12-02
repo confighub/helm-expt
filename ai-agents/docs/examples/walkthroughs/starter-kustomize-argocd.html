@@ -36,6 +36,9 @@
   </div>
 <h1 id="a-kustomize-app-that-argo-cd-deploys-with-production-behind-your-approval">A Kustomize app that Argo CD deploys, with production behind your approval</h1>
 <p>Argo CD already deploys your Kustomize app from Git. Move delivery to ConfigHub’s OCI gateway without replacing the running pods, then verify which approved revision Argo CD actually syncs. Try it in a local kind cluster with the real controller before using it on your own app.</p>
+<blockquote class="callout">
+<p><strong>Want AI + Argo CD working together in your GitOps repo first (works for both Helm <code>values-*.yaml</code> and Kustomize, read-only on day one)?</strong> See the <a href="starter-argocd-ai.html">AI for Argo CD repo starter walkthrough</a> and copy-ready <a href="../gitops-ai/argocd/README.html"><code>.claude/settings.json</code> + <code>AGENTS.md</code> + <code>argocd-with-confighub</code> skill</a>.</p>
+</blockquote>
 <p><strong>1-Screen Claude Code Card</strong> — Direct-push vs. Gated-OCI (paste in Claude Code: <em>&quot;Allow 250 orders/min for the holiday sale; I'll approve production myself.&quot;</em>):</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub · Argo CD Gated-OCI ────────────────────────────────╮
 │ ├── Git → Hub   ✓ uploaded + reason  ORDER_LIMIT: 100 → 250    │

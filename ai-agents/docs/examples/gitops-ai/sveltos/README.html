@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sveltos + ConfigHub AI Partner Kit (Opt-In sveltosctl ai setup Prototype) — ConfigHub for coding agents documentation (examples/gitops-ai/sveltos/README.md).">
+<title>Sveltos + ConfigHub AI Partner Kit (Opt-In sveltosctl ai setup Prototype) · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a class="nav-cta" href="../../../../first-look.html">Try first</a>
+    <a href="../../../../index.html#why-how">How it works</a>
+    <a href="../../../../starters.html">Starters</a>
+    <a href="../../../../guides.html">Guides</a>
+    <a href="../../../../stories.html">Stories</a>
+    <a href="../../../../trust.html">Proof &amp; limits</a>
+    <a href="../../../../reference.html" aria-current="page">Docs</a>
+    <a href="../../../../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../reference.html">Docs</a> / <code>examples/gitops-ai/sveltos/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/sveltos/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="sveltos--confighub-ai-partner-kit-opt-in-sveltosctl-ai-setup-prototype">Sveltos + ConfigHub AI Partner Kit (Opt-In <code>sveltosctl ai setup</code> Prototype)</h1>
+<p>Unlike upstream CNCF Flux or Argo CD, <strong>Sveltos</strong> already has a working <code>cub sveltos</code> integration (<a href="https://github.com/confighub/sveltos-confighub"><code>confighub/sveltos-confighub</code></a>) and a single maintainer team—making an <strong>explicit, opt-in AI setup</strong> or <strong>co-launched Sveltos community edition</strong> practical today.</p>
+<p>This folder is a working prototype you can run as-is or adapt directly into a subcommand such as <code>sveltosctl ai setup</code>.</p>
+<h2 id="why-opt-in-instead-of-silent-bundling">Why opt-in instead of silent bundling</h2>
+<ul class="tight">
+<li>Installing <code>sveltosctl</code> never touches <code>~/.claude/</code> or <code>~/.codex/</code> behind a user's back.</li>
+<li>Operators who want AI assistance explicitly opt in (either by running <code>./sveltos-ai-setup.sh</code> / <code>sveltosctl ai setup</code> in their fleet repo, or by cloning a Sveltos fleet starter repo).</li>
+<li>Everything written is <strong>project-scoped</strong>, inspectable in Git, and reversible with <code>--undo</code>.</li>
+</ul>
+<h2 id="what-is-in-this-folder">What is in this folder</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/sveltos/sveltos-ai-setup.sh"><code>sveltos-ai-setup.sh</code></a></td><td>Working opt-in CLI prototype (<code>--dry-run</code>, <code>--client claude|codex|both</code>, <code>--install-plugins</code>, <code>--undo</code>). Checks installed tools, writes project-scoped AI config, and prints exact next steps and undo commands.</td></tr>
+<tr><td><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/sveltos/.claude/settings.json"><code>.claude/settings.json</code></a></td><td>Declares the <code>confighub</code> plugin marketplace and enables <code>confighub@confighub</code> at repo scope so Claude Code prompts once to enable it.</td></tr>
+<tr><td><a href="AGENTS.html"><code>AGENTS.md</code></a></td><td>Repo-level instructions defining Sveltos vs. ConfigHub ownership and forbidding agents from applying live <code>ClusterProfile</code>s or running <code>apply.sh</code>/<code>handover.sh</code> unreviewed.</td></tr>
+<tr><td><a href="skills/sveltos-with-confighub/SKILL.html"><code>skills/sveltos-with-confighub/SKILL.md</code></a></td><td>Reusable skill combining <code>sveltosctl</code>, <code>cub sveltos plan</code> / <code>apply</code> / <code>status</code>, <code>cub config check</code>, and ConfigHub change history.</td></tr>
+</tbody>
+</table></div>
+<h2 id="try-the-prototype-dry-run-first">Try the prototype (dry-run first)</h2>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>chmod +x sveltos-ai-setup.sh
+
+# Preview what would be written in your fleet repo without touching anything:
+./sveltos-ai-setup.sh --dir /path/to/your-sveltos-fleet --dry-run
+
+# Apply project-scoped setup for Claude Code (or --client codex / --client both):
+./sveltos-ai-setup.sh --dir /path/to/your-sveltos-fleet --client claude
+
+# Undo cleanly at any time:
+./sveltos-ai-setup.sh --undo --dir /path/to/your-sveltos-fleet</code></pre></div>
+<h2 id="for-sveltos-maintainers-two-ways-to-ship-this-together">For Sveltos maintainers: two ways to ship this together</h2>
+<ol class="tight">
+<li><strong>Opt-in <code>sveltosctl ai setup</code> command:</strong> Embed the same project-scoped writer (<code>AGENTS.md</code>, <code>.claude/settings.json</code>, and <code>sveltos-with-confighub/SKILL.md</code>) behind an explicit <code>sveltosctl ai setup</code> subcommand with <code>--dry-run</code> and <code>--undo</code>.</li>
+<li><strong>Co-launched Sveltos edition of the ConfigHub plugin:</strong> Publish a Sveltos-focused marketplace entry or starter pack pointing to <code>sveltos-with-confighub</code>, <code>cub sveltos plan</code>, and the Workshop Sveltos onboarding guide—starting 100% read-only and offline before any live cluster handover.</li>
+</ol>
+<h2 id="related-guides">Related guides</h2>
+<ul class="tight">
+<li><strong>Walkthrough (AI + Sveltos partner kit):</strong> <a href="../../walkthroughs/starter-sveltos-ai.html"><code>examples/walkthroughs/starter-sveltos-ai.md</code></a></li>
+<li><strong>Live Sveltos onboarding guide:</strong> <a href="https://confighub.github.io/helm-expt/site/bring-sveltos-into-confighub.html"><code>bring-sveltos-into-confighub.html</code></a></li>
+<li><strong>Sveltos ConfigHub plugin repo:</strong> <a href="https://github.com/confighub/sveltos-confighub"><code>confighub/sveltos-confighub</code></a></li>
+</ul>
+</section>
+
+<footer>
+  <p><a href="../../../../index.html">Overview</a> · <a href="../../../../first-look.html">Try first</a> · <a href="../../../../starters.html">Starters</a> · <a href="../../../../guides.html">Guides</a> · <a href="../../../../stories.html">Stories</a> · <a href="../../../../trust.html">Proof &amp; limits</a> · <a href="../../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/gitops-ai/sveltos/README.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

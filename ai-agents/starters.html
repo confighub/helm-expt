@@ -121,7 +121,10 @@
         <option value="fly">Rails on Fly starter</option>
         <option value="ssm">AWS Parameter Store starter</option>
         <option value="temporal">Temporal worker starter</option>
-        <option value="gitops">Argo CD / Flux Kustomize starter</option>
+        <option value="flux-ai">Flux AI repo starter (+ Flux MCP)</option>
+        <option value="argocd-ai">Argo CD AI repo starter (+ Argo MCP)</option>
+        <option value="sveltos-ai">Sveltos fleet AI partner kit</option>
+        <option value="gitops">Argo CD / Flux Kustomize OCI starter</option>
       </select>
     </label>
   </div>
@@ -198,16 +201,22 @@
       <p class="small"><a href="docs/vm.html">VM guide</a></p>
     </div>
     <div class="card" id="starter-argocd" data-tags="gitops">
-      <span class="badge ok">Kustomize GitOps</span>
-      <h3>Argo CD</h3>
-      <p class="small">Kustomize overlays reconciled by Argo CD from approved hub revisions.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/starter-kustomize-argocd.html">Walkthrough</a></p>
+      <span class="badge ok">Argo CD · AI + OCI</span>
+      <h3>Argo CD (AI repo starter &amp; Kustomize)</h3>
+      <p class="small">Drop <code>.claude/settings.json</code> + <code>AGENTS.md</code> + <code>argocd-with-confighub</code> into any Helm or Kustomize Argo repo (pairs with Argo CD CLI/MCP), or gate Kustomize releases over OCI.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-argocd-ai.html">AI repo walkthrough</a> · <a href="docs/examples/walkthroughs/starter-kustomize-argocd.html">Kustomize OCI walkthrough</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/kustomize-argocd.yaml">kustomize-argocd.yaml</a></p>
     </div>
     <div class="card" id="starter-flux" data-tags="gitops">
-      <span class="badge ok">Kustomize GitOps</span>
-      <h3>Flux</h3>
-      <p class="small">Kustomize repository reconciled by Flux with production approval gating.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/starter-kustomize-flux.html">Walkthrough</a></p>
+      <span class="badge ok">Flux · AI + OCI</span>
+      <h3>Flux (AI repo starter &amp; Kustomize)</h3>
+      <p class="small">Drop <code>.claude/settings.json</code> + <code>AGENTS.md</code> + <code>flux-with-confighub</code> into any <code>HelmRelease</code> or Kustomize Flux repo (pairs with Flux CLI/MCP), or gate Kustomize releases over OCI.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-flux-ai.html">AI repo walkthrough</a> · <a href="docs/examples/walkthroughs/starter-kustomize-flux.html">Kustomize OCI walkthrough</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/kustomize-flux.yaml">kustomize-flux.yaml</a></p>
+    </div>
+    <div class="card" id="starter-sveltos" data-tags="gitops">
+      <span class="badge wait">New · Partner AI Kit</span>
+      <h3>Sveltos fleet (opt-in AI setup)</h3>
+      <p class="small">Opt-in <code>sveltos-ai-setup.sh</code> prototype (for <code>sveltosctl ai setup</code>) pairing Sveltos with offline <code>cub sveltos plan</code>, <code>cub config check</code>, and staged fleet approvals.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-sveltos-ai.html">Sveltos AI walkthrough</a> · <a href="docs/examples/gitops-ai/sveltos/README.html">Partner kit files</a> · <a href="../site/bring-sveltos-into-confighub.html">Fleet onboarding</a></p>
     </div>
     <div class="card" id="starter-helm" data-tags="gitops">
       <span class="badge soft">Helm values</span>
@@ -261,6 +270,34 @@
       <h3>Resend / transactional mail</h3>
       <p class="small">Keeps <code>MAIL_DELIVERY_MODE=sandbox</code> and rate caps in staging and preview so test runs never email real customers.</p>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/resend-mail.yaml">resend-mail.yaml</a> · <a href="docs/examples/walkthroughs/starter-addons-stripe-supabase-resend.html">Full walkthrough</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="gitops-ai-starters">
+  <h2>GitOps &amp; fleet AI starter packs (Flux, Argo CD, Sveltos)</h2>
+  <p>You do not need upstream CNCF tools to bundle a coding-agent plugin. Drop repo-scoped AI files into your Flux or Argo CD repository so any teammate who clones it gets AI + GitOps + ConfigHub together—or use the opt-in partner setup kit for Sveltos fleets.</p>
+  <div class="grid3" style="margin-top:.9rem">
+    <div class="card">
+      <span class="badge ok">Flux · In-repo + MCP</span>
+      <h3>AI for Flux</h3>
+      <p class="small">Adds <code>.claude/settings.json</code> (auto-prompts to enable ConfigHub on clone), <code>AGENTS.md</code>, the <code>flux-with-confighub</code> skill, and optional <code>.mcp.json</code> for <code>flux-operator-mcp</code>. Works read-only on day one for both <code>HelmRelease</code> and Kustomize repos.</p>
+      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Map what this Flux repo deploys with /confighub:inventory, check live Flux reconciliation status, and explain why ORDER_LIMIT differs between staging and production.</code></div>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-flux-ai.html">AI for Flux walkthrough</a> · <a href="docs/examples/gitops-ai/flux/README.html">Starter kit files</a> · <a href="docs/examples/walkthroughs/starter-kustomize-flux.html">Kustomize OCI guide</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">Argo CD · In-repo + MCP</span>
+      <h3>AI for Argo CD</h3>
+      <p class="small">Adds <code>.claude/settings.json</code>, <code>AGENTS.md</code>, the <code>argocd-with-confighub</code> skill, and optional <code>.mcp.json</code> for <code>argocd-mcp</code>. Works read-only on day one for both Helm <code>values-*.yaml</code> and Kustomize repos, with gated OCI for Kustomize on Argo CD 3.1+.</p>
+      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Map every Argo CD Application and Helm values file in this repo with /confighub:inventory, check live Application health, and tell me why production replicas differ from staging.</code></div>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-argocd-ai.html">AI for Argo CD walkthrough</a> · <a href="docs/examples/gitops-ai/argocd/README.html">Starter kit files</a> · <a href="docs/examples/walkthroughs/starter-kustomize-argocd.html">Kustomize OCI guide</a></p>
+    </div>
+    <div class="card">
+      <span class="badge wait">Sveltos · Opt-in Partner Kit</span>
+      <h3>AI for Sveltos fleets</h3>
+      <p class="small">Working opt-in <code>sveltos-ai-setup.sh</code> prototype (for <code>sveltosctl ai setup</code>) with <code>--dry-run</code> and <code>--undo</code>. Pairs <code>sveltosctl</code> with offline <code>cub sveltos plan</code>, <code>cub config check</code>, and staged cluster approvals.</p>
+      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Run cub sveltos plan on my-fleet.yaml for staging and prod, check the rendered manifests with cub config check, and explain any exclusions before writing anything.</code></div>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-sveltos-ai.html">Sveltos AI walkthrough</a> · <a href="docs/examples/gitops-ai/sveltos/README.html">Partner kit &amp; script</a> · <a href="../site/bring-sveltos-into-confighub.html">Live fleet onboarding</a></p>
     </div>
   </div>
 </section>
