@@ -108,7 +108,92 @@
     {
       "path": "docs/security.html",
       "title": "Security review (plugin)",
-      "purpose": "Data flow, 30-day transcript backfill opt-out, pattern-based redaction caveats, kill switches, and signing status."
+      "purpose": "Data flow, 30-day transcript backfill opt-out, secret storage & redaction caveats, kill switches, and security@confighub.com."
+    },
+    {
+      "path": "guides.html",
+      "title": "Six real-host guides",
+      "purpose": "On-site guides for Vercel, Fly.io, Heroku migration, Daytona sandboxes, Unikraft microVMs, and self-hosted Helm + OIDC."
+    },
+    {
+      "path": "trust.html",
+      "title": "Proof, threat model & limits",
+      "purpose": "Blind runs, 440-session benchmark with method note, threat model, audit-log --verify, and honest boundaries."
+    },
+    {
+      "path": "docs/security-hub.html",
+      "title": "Security review (hub)",
+      "purpose": "Hub loopback surface, PostgreSQL tables, attestations, and teardown."
+    },
+    {
+      "path": "docs/approvals.html",
+      "title": "Approvals",
+      "purpose": "Scoped agent keys, exact-revision approval, refusal memory, and key revocation."
+    },
+    {
+      "path": "docs/limits.html",
+      "title": "Limits",
+      "purpose": "Explicit limits and what ConfigHub does not claim."
+    },
+    {
+      "path": "docs/words.html",
+      "title": "Glossary (Words)",
+      "purpose": "Definitions of hub, base, variant, unit, Space, and change order."
+    },
+    {
+      "path": "docs/codex.html",
+      "title": "Codex CLI setup",
+      "purpose": "Install, /hooks approval, manual clone, and removal for Codex CLI."
+    },
+    {
+      "path": "docs/inventory.html",
+      "title": "GitOps Inventory",
+      "purpose": "Read-only repository map (standalone binary or /confighub:inventory), including Helm-source Argo CD Applications."
+    },
+    {
+      "path": "docs/your-own-chart.html",
+      "title": "Your own Helm chart",
+      "purpose": "Track custom Helm values and reasons across upstream chart upgrades with cub helm."
+    },
+    {
+      "path": "docs/gitops-over-oci.html",
+      "title": "GitOps over OCI",
+      "purpose": "Argo CD (v3.1+) and Flux pulling approved OCI releases."
+    },
+    {
+      "path": "docs/self-hosted-helm.html",
+      "title": "Self-hosted Helm + OIDC",
+      "purpose": "Self-hosting the hub in Kubernetes with OIDC, single-replica HA/sizing/backup/restore operations."
+    },
+    {
+      "path": "docs/nextjs-on-vercel.html",
+      "title": "Next.js on Vercel",
+      "purpose": "Staging and approved production delivery on Vercel."
+    },
+    {
+      "path": "docs/rails-on-fly.html",
+      "title": "Rails on Fly",
+      "purpose": "Fly.io delivery, Machine rollover, and shared defaults across apps."
+    },
+    {
+      "path": "docs/heroku.html",
+      "title": "An app on Heroku",
+      "purpose": "Comparing Heroku config vars and migrating to Fly, Vercel, or Unikraft keeping your config."
+    },
+    {
+      "path": "docs/journeys/new-app.html",
+      "title": "Build & deploy your first app",
+      "purpose": "New app tutorial with staging, preview, gated production, and host deployment."
+    },
+    {
+      "path": "docs/journeys/existing-app.html",
+      "title": "Bring your own app",
+      "purpose": "Attach existing .env, Compose, Terraform, or Kustomize apps without rewriting files."
+    },
+    {
+      "path": "docs/journeys/going-back.html",
+      "title": "Going back",
+      "purpose": "Config-only undo, exporting plain files, and removing plugin and local hub cleanly."
     }
   ],
   "composable_examples": [

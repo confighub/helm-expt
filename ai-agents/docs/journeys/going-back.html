@@ -50,7 +50,7 @@
 <tr><td>The hub as the source for an app on Argo CD or Flux</td><td>Write the app back to Git and point the controller at Git again (<a href="gitops-app.html#hand-it-back-to-git">hand it back to Git</a>)</td><td>The same Deployment and pods, and a <code>CHANGES.md</code> in Git</td></tr>
 <tr><td>A hub that starts by itself</td><td>For one folder, <code>cub mini changes --arrival off</code>. For the machine, <code>cub mini install --arrival no</code></td><td>What the hub already holds, until you remove the local hub</td></tr>
 <tr><td>the local hub</td><td>Take your apps out as plain files (<a href="#take-an-app-out-as-plain-files">below</a>), then <code>cub mini stop</code>, or <code>cub mini uninstall --delete-data</code></td><td>The files you wrote out. Your app's own files, which the hub never changed</td></tr>
-<tr><td>The Claude plugin</td><td><code>claude plugin uninstall confighub@confighub</code></td><td>The record, in <code>~/.confighub/agent-changes</code>, removed after 30 days without use. Nothing in your repository, unless you turned on a setting that writes there</td></tr>
+<tr><td>The Claude plugin</td><td><code>claude plugin uninstall confighub@confighub</code>, then <code>rm -rf ~/.confighub/agent-changes</code></td><td>Removing <code>~/.confighub/agent-changes</code> wipes local records immediately (automatic 30-day cleanup does not run once the plugin is uninstalled). Nothing remains in your repository unless you turned on in-repo recording</td></tr>
 </tbody>
 </table></div>
 <h2 id="take-an-app-out-as-plain-files">Take an app out as plain files</h2>

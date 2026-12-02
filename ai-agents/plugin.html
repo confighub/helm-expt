@@ -62,7 +62,7 @@
 
 <section id="what-it-records">
   <h2>What’s recorded, privacy &amp; how to delete it</h2>
-  <p>Hooks run locally on your machine via the open-source plugin (<a href="docs/install-mini.html#the-current-release">SHA-256 checksums</a>), writing signed entries to <code>~/.confighub/agent-changes</code>. No telemetry leaves your computer unless you opt in. Full details: <a href="docs/security.html">Security review →</a></p>
+  <p>Hooks run locally on your machine via the open-source plugin (<a href="docs/install-mini.html#the-current-release">SHA-256 checksums</a>), writing signed entries to <code>~/.confighub/agent-changes</code> (30-day local retention; durable in PostgreSQL once connected to a hub). No external telemetry leaves your computer by default; when connected to a hub, model name and token counts are attached to that hub unless you set <code>CUB_MINI_USAGE=0</code>. Full details: <a href="docs/security.html">Security review →</a></p>
   <div class="two">
     <div class="card">
       <span class="badge ok">Recorded locally</span>
@@ -79,7 +79,7 @@
       <ul class="tight">
         <li><strong>Credential redaction:</strong> Named secret keys, <code>fly secrets set</code> values, and values matching password, API key, token, or connection-string patterns are redacted rather than stored in plain text (pattern-based—an unnamed pasted secret is kept as written; see <a href="docs/security.html">Security review</a> and <a href="docs/how-it-works.html">how it works</a>).</li>
         <li><strong>No raw dumps:</strong> Full file copies and raw command stdout are not stored; ordinary code edits outside config files are skipped.</li>
-        <li><strong>Turn off or delete anytime:</strong> Opt out of the 30-day transcript backfill with <code>CUB_MINI_EARLIER_SESSIONS=0</code>, pause hooks with <code>touch ~/.confighub/halt</code>, silence hub tips with <code>CUB_MINI_TIPS=0</code>, wipe a folder’s record with <code>cub mini changes --forget</code>, or uninstall in one command.</li>
+        <li><strong>Turn off or delete anytime:</strong> Opt out of the 30-day transcript backfill with <code>CUB_MINI_EARLIER_SESSIONS=0</code>, stop every Claude Code tool call immediately with <code>touch ~/.confighub/halt</code>, silence hub tips with <code>CUB_MINI_TIPS=0</code>, wipe a folder’s record with <code>cub mini changes --forget</code>, or uninstall and run <code>rm -rf ~/.confighub/agent-changes</code>.</li>
       </ul>
     </div>
   </div>
@@ -92,7 +92,7 @@
     <table>
       <thead><tr><th>Capability</th><th>Claude Code</th><th>Codex CLI</th></tr></thead>
       <tbody>
-        <tr><td><strong>Install</strong></td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin</code> then <code>claude plugin install confighub@confighub</code></td><td>One-line <code>codex-setup</code> script, then approve <code>/hooks</code> once (<a href="docs/codex.html#set-it-up">Codex setup</a>)</td></tr>
+        <tr><td><strong>Install</strong></td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin</code> then <code>claude plugin install confighub@confighub</code></td><td>One-line <code>install-codex.sh</code> script (or manual clone), then approve <code>/hooks</code> once (<a href="docs/codex.html#set-it-up">Codex setup</a>)</td></tr>
         <tr><td><strong>Record edit and prompt</strong></td><td>Recorded on edit; fresh session sees prior reasons automatically</td><td><code>apply_patch</code> edits recorded right after they run; fresh session recovers them</td></tr>
         <tr><td><strong>Warn before undoing an edit</strong></td><td>Warns before overwriting an earlier uncommitted change</td><td>Recovers the history after the turn; see <a href="docs/how-it-works.html#client-capabilities">capability matrix</a></td></tr>
         <tr><td><strong>Inspect directly</strong></td><td><code>/confighub:why NAME</code> and <code>/confighub:changes</code></td><td><code>~/.codex/confighub/bin/confighub mini changes</code></td></tr>

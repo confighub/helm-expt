@@ -57,7 +57,21 @@
 <li>When something waits for the person, show the exact order and the command to review and approve it, such as <code>cub mini approve BASE/ORDER</code>. Use the full launcher path printed by ConfigHub when it gives one. <code>cub mini waiting</code> lists the orders and what would change.</li>
 <li>If the person refused a value, you are told their reason. Do not propose the same value again without new information.</li>
 <li>Never put a password or token in a setting. <code>cub mini secret set</code> keeps it where the app can read it and your key cannot.</li>
+<li><strong>Marketplace clash check:</strong> Before suggesting <code>claude plugin install confighub@confighub</code>, check <code>claude plugin marketplace list</code>. If an existing <code>confighub</code> marketplace points to <code>confighub/confighub-skills</code>, <strong>stop and ask the person</strong> before installing (<a href="try-the-plugin.html#try-it-in-five-minutes">migration note</a>).</li>
+<li><strong>Provisional features (do not run):</strong> <code>--upload-diff</code> and <code>agent-auth</code> are preview contracts not yet live on <code>confighub.com</code> — do not run them automatically.</li>
 </ul>
+<h3 id="agent-steps-vs-person-steps-setup">Agent steps vs. person steps (setup)</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Step</th><th>Who runs it</th><th>Command / action</th></tr></thead>
+<tbody>
+<tr><td>Preview what <code>adopt</code> would import</td><td><strong>Agent</strong></td><td><code>cub mini adopt . --dry-run</code> (safe, read-only)</td></tr>
+<tr><td>Install plugin or type slash commands</td><td><strong>Person</strong></td><td><code>claude plugin install confighub@confighub</code> (add <code>--scope project</code> for one repo) · <code>/confighub:staging</code></td></tr>
+<tr><td>Clear macOS Gatekeeper quarantine (manual download)</td><td><strong>Person</strong></td><td><code>xattr -dr com.apple.quarantine .</code> (only after verifying <code>SHA256SUMS</code>)</td></tr>
+<tr><td>Set up approval gate &amp; scoped agent key</td><td><strong>Person</strong></td><td><code>cub mini require-approval APP --variant live --agent APP-agent</code></td></tr>
+<tr><td>Approve or refuse a production change</td><td><strong>Person</strong></td><td><code>cub mini waiting --card</code>, then <code>cub mini approve BASE/ORDER</code> or <code>cub mini refuse BASE/ORDER --reason &quot;...&quot;</code></td></tr>
+<tr><td>Edit staging / base &amp; propose production</td><td><strong>Agent</strong></td><td><code>cub mini set</code> / <code>cub mini upload</code> with <code>--change-desc &quot;WHY&quot;</code></td></tr>
+</tbody>
+</table></div>
 <h2 id="the-commands">The commands</h2>
 <p><code>cub mini</code> adds a few commands to <code>cub</code> that each do a whole job in one step. Plain <code>cub</code> can do all of it on any hub; <a href="cub-mini-and-cub.html"><code>cub mini</code> and plain <code>cub</code></a> shows both.</p>
 <div class="tablewrap"><table>

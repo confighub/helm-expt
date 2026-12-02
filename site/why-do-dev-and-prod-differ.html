@@ -811,15 +811,15 @@
     <h1>Why do development and production differ?</h1>
     <p class="lead">Store development and production as related configurations. Then every intentional difference has a field diff and every promotion has a revision record.</p>
     <aside class="agent-note" aria-label="Give this to your agent"><span class="agent-note-label">Give this to your agent</span><span class="prompt-text">“Show me every field that differs between development and production for &lt;app&gt;, and where each difference was set.”</span><button type="button" class="copy-prompt" aria-label="Copy this prompt">Copy</button></aside>
-    <p><strong>Needs a ConfigHub account. A cluster is needed only when you deploy the result.</strong></p>
+    <p><strong>Local diffing needs no account; storing and promoting environments across a team uses a ConfigHub hub (cluster needed only when deploying).</strong></p>
   </header>
   <main>
     <section aria-labelledby="example">
       <h2 id="example">See one example</h2>
-      <p>With layered Helm values files (for example <code>values.yaml</code> + <code>values-prod.yaml</code>), you can inspect the exact rendered difference locally before anything touches a cluster:</p>
+      <p><strong>Local check (no account needed, using the <code>cub config</code> Workshop CLI plugin):</strong> compare layered Helm values files (for example <code>values.yaml</code> + <code>values-prod.yaml</code>) before anything touches a cluster:</p>
       <pre><code>cub config values ./chart -f values.yaml -f values-prod.yaml
 cub config diff dev-rendered.yaml prod-rendered.yaml</code></pre>
-      <p>In the checked NGINX example, development changed <code>spec.replicas</code> from three to four. Staging stayed at three until that exact change was promoted. The staging namespace remained unchanged.</p><p>The receipt records the base, development, and staging revisions instead of asking someone to reconstruct the change from copied values files.</p>
+      <p><strong>Stored in ConfigHub (hub-backed):</strong> in the checked NGINX example, development changed <code>spec.replicas</code> from three to four. Staging stayed at three until that exact change was promoted. The staging namespace remained unchanged.</p><p>The receipt records the base, development, and staging revisions instead of asking someone to reconstruct the change from copied values files.</p>
     </section>
     <section aria-labelledby="evidence">
       <h2 id="evidence">Check the record</h2>

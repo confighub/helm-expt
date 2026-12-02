@@ -260,12 +260,12 @@ footer > a:first-child { font-weight: 650; }
     <div class="story-body">
       <ol class="steps">
         <li>
-          <p><strong>Open <code class="only-claude">claude</code><code class="only-codex">codex</code> in any project or empty folder</strong> and ask for a small config change (uses <code>app-config.json</code> so strict <code>.env</code> permission rules never block you):</p>
+          <p><strong>Open <code class="only-claude">claude</code><code class="only-codex">codex</code> in any project or empty folder</strong> and ask for a small config change (uses <code>app-config.json</code> to avoid Claude Code’s default <code>.env</code> permission prompt):</p>
           <div class="snip">
             <span class="prompt-label">Ask in Session 1</span>
             <pre><code>Create app-config.json with {"cache": false}, then turn cache to true for Saturday’s sale and leave it uncommitted.</code></pre>
           </div>
-          <p class="small">In an existing app, ask to change any non-secret setting in your config file with a reason.</p>
+          <p class="small"><strong>Prefer <code>.env.local</code>?</strong> Works the exact same way—ask: <em>“Create <code>.env.local</code> with <code>CACHE=off</code>, then set <code>CACHE=on</code> for Saturday’s sale and leave it uncommitted”</em> (approve Claude Code’s one-time <code>.env</code> prompt if asked).</p>
         </li>
         <li>
           <p><strong>Open a fresh session</strong> in the same folder and ask:</p>
