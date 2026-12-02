@@ -227,7 +227,7 @@ footer p { max-width: none; }
       <p class="lead">Keeps your app’s env vars and settings—and <em>why</em> each changed—across chats, sandboxes, hosts, and service migrations. Spin up isolated previews, approve production rollouts on your terms, and ship faster with coding agents.</p>
       <div class="hero-install" aria-label="Quick install">
         <div class="hero-install-top">
-          <span class="hero-install-label">Install once (macOS &amp; Linux · MIT hooks &amp; starters wrapping a free, prebuilt local binary · zero background servers to start):</span>
+          <span class="hero-install-label">Install the free, open-source plugin (macOS &amp; Linux · works offline · zero background servers to start):</span>
           <div class="tabs" role="tablist" aria-label="Choose your coding agent (quick install)">
             <button type="button" role="tab" aria-selected="true" data-client-tab="claude">Claude Code</button>
             <button type="button" role="tab" aria-selected="false" data-client-tab="codex">Codex CLI</button>
@@ -471,7 +471,7 @@ package.json                              ├─▶ <strong>staging</strong>    
       <table>
         <thead><tr><th>Setup</th><th>What runs</th><th>Best for</th></tr></thead>
         <tbody>
-          <tr><td><strong>1. Plugin only</strong> (default)</td><td>MIT hooks + free local helper binary. <strong>Zero background servers</strong>, offline, macOS/Linux.</td><td>Remembering why settings changed across chats, blocking silent undos, locking keys, and config-only undo (<code>cub mini undo</code>).</td></tr>
+          <tr><td><strong>1. Plugin only</strong> (default)</td><td>Free, open-source plugin. <strong>Zero background servers</strong>, offline, macOS/Linux.</td><td>Remembering why settings changed across chats, blocking silent undos, locking keys, and config-only undo (<code>cub mini undo</code>).</td></tr>
           <tr><td><strong>2. Local hub</strong> (<code>/confighub:staging</code>)</td><td>Free local server + PostgreSQL on <code>127.0.0.1</code> (~140–190 MB, no Docker, no account).</td><td>Isolated local previews, staging vs. human-approved production (<code>cub mini approve BASE/ORDER</code>), 1:1 host delivery, and cross-service migration.</td></tr>
           <tr><td><strong>3. Shared hub</strong> (<code>/confighub:to-hub</code>)</td><td>Hosted on <a href="https://confighub.com">confighub.com</a> or <a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>.</td><td>Teams, named human approvers, CI agents, and fleet-wide operational truth with plain <code>cub</code>.</td></tr>
         </tbody>
@@ -538,8 +538,8 @@ package.json                              ├─▶ <strong>staging</strong>    
 </section>
 
 <section id="open">
-  <h2>Open source, pricing &amp; downloads</h2>
-  <p class="small"><strong>What stays free &amp; open source:</strong> The plugin hooks, launcher, starters (<a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a>), <a href="https://github.com/confighub/ui">Web UI</a>, <a href="https://github.com/confighub/sdk">Go SDK</a>, <a href="https://github.com/confighub/js-sdk">JS SDK</a>, and self-hosted Helm chart are <strong>MIT-licensed</strong>. The local helper/hub binary (<code>confighub mini</code>, macOS/Linux) is <strong>free to use and offline</strong> (closed-source and unsigned today; we plan to open-source more of the local helper stack—<a href="docs/install-mini.html#the-current-release">SHA-256 checksums</a> · <a href="docs/security.html">Security review</a>). Commercial plans on <a href="https://confighub.com">confighub.com</a> cover hosted team hubs and enterprise fleet governance. <em>Note:</em> this documentation site is served from GitHub Pages (<code>confighub.github.io/helm-expt</code>) while we migrate docs to <code>confighub.com</code>. Agent indexes: <a href="llms.txt">llms.txt</a> · <a href="catalog.json">catalog.json</a> · <a href="docs/AGENTS.html">AGENTS.md</a>.</p>
+  <h2>Open source &amp; downloads</h2>
+  <p class="small"><strong>Open-source (MIT license):</strong> <a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a> · <a href="https://github.com/confighub/ui">Web UI</a> · <a href="https://github.com/confighub/sdk">Go SDK</a> · <a href="https://github.com/confighub/js-sdk">JS SDK</a> · <a href="docs/security.html">Security review</a>. <strong>Free local hub (macOS/Linux):</strong> <a href="docs/install-mini.html#the-current-release">download with SHA-256 checksums</a> (no account or Docker). Plugin + local hub stay free and offline; hosted team hubs are on <a href="https://confighub.com">confighub.com</a>. Agent indexes: <a href="llms.txt">llms.txt</a> · <a href="catalog.json">catalog.json</a> · <a href="docs/AGENTS.html">AGENTS.md</a>.</p>
   <p class="buttons" style="margin-top:1rem">
     <a class="btn primary" href="first-look.html">Try it in 5 minutes →</a>
     <a class="btn" href="docs/cub-mini-and-cub.html">Command reference</a>
