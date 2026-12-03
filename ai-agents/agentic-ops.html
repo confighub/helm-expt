@@ -45,7 +45,7 @@
 
 <section id="videos">
   <h2>Watch it live: narrated architecture + real binary demos (1080p)</h2>
-  <p>Every terminal capture below comes from real executions of <code>confighub-plugin</code> (<code>v0.99.42</code>), <code>confighub-mini</code>, and <code>agentauth-server</code> — zero fabricated output. Watch inline with audio &amp; burned-in captions, or download the MP4s to share.</p>
+  <p>Every terminal capture below comes from real executions of <code>confighub-plugin</code> (<code>v0.99.42</code>), <code>confighub-mini</code>, <code>agentauth-server</code>, and live <code>hub.confighub.com</code> — zero fabricated output. Watch inline with audio &amp; burned-in captions, or jump straight to the <a href="#slide-4-live-proof"><strong>Live <code>hub.confighub.com</code> Enterprise Proof (56s MP4)</strong></a> and the <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/06-viral-pr-and-env-share-loop.mp4"><strong>Viral PLG Loop (66s MP4) ↗</strong></a>.</p>
   <div class="two" style="margin-top:1rem;align-items:start">
     <div class="card">
       <span class="badge ok">60-Second Viral Cut · Audio + Captions</span>
@@ -56,7 +56,7 @@
         </video>
       </div>
       <p class="small" style="margin-top:.65rem">One PR label spins up an isolated env inheriting company rules → <code>PostToolUse</code> auto-runs <code>--validate-config</code> (RED → GREEN) → SRE approves in <code>cub inbox</code> → signed OCI mounted at <code>/etc/&lt;app&gt;/</code> → clean teardown.</p>
-      <p class="small"><a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-60s-Slide4-New12Factor.mp4">Download 60s MP4 (3.9 MB) →</a></p>
+      <p class="small"><a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-60s-Slide4-New12Factor.mp4">Download 60s MP4 (3.9 MB) →</a> · <a href="#slide-4-live-proof">See live Hub proof ↓</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Full Story Movie (3m 35s) · Audio + Captions</span>
@@ -67,7 +67,7 @@
         </video>
       </div>
       <p class="small" style="margin-top:.65rem">Complete walkthrough: Claude production holds &amp; <code>/confighub:why</code> → Story 29 zero-signup X25519 env share → Story 31 New 12-Factor OCI → Story 32 20 Grafana dashboards (&gt; 1 MiB) → Slide 4 PR envs → Slide 6 NIST PQC fleet blitz.</p>
-      <p class="small"><a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Full-Story.mp4">Download Full Story MP4 (13.2 MB) →</a> · <a href="https://github.com/confighub/helm-expt/releases/tag/demo-videos-v1">All 7 individual MP4s ↗</a></p>
+      <p class="small"><a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Full-Story.mp4">Download Full Story MP4 (13.2 MB) →</a> · <a href="https://github.com/confighub/helm-expt/releases/tag/demo-videos-v1">All 10 release MP4s ↗</a></p>
     </div>
   </div>
 </section>
@@ -123,8 +123,19 @@
     </a>
   </div>
   <div class="slide-actions small">
-    <span>Related: <a href="#videos">Watch 60s narrated demo video ↑</a> · <a href="docs/examples/walkthroughs/story-04-preview-a-change.html">Story 4 (Isolated preview)</a> · <a href="hub.html">Shared hub &amp; SSO</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">PR-label dogfood tracker (#1074)</a></span>
+    <span>Related: <a href="#slide-4-live-proof">Watch 56s live Hub proof ↓</a> · <a href="docs/examples/walkthroughs/story-04-preview-a-change.html">Story 4 (Isolated preview)</a> · <a href="hub.html">Shared hub &amp; SSO</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">PR-label dogfood tracker (#1074)</a></span>
     <span><a href="assets/slides/04-pr-label-isolated-envs.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/04-pr-label-isolated-envs.svg" download>Download SVG →</a></span>
+  </div>
+  <div class="card" id="slide-4-live-proof" style="margin-top:1rem">
+    <span class="badge ok">Live Proof (56s) · Real hub.confighub.com v0.11.26 Execution · Audio + Captions</span>
+    <h3 style="margin-top:.45rem">Watch Slide 4 Run End-to-End Against Live <code>https://hub.confighub.com</code></h3>
+    <div class="slide-frame" style="margin-top:.65rem">
+      <video controls preload="metadata" playsinline poster="assets/slides/04-pr-label-isolated-envs.svg" style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b1322">
+        <source src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/07-slide4-live-hub-enterprise-loop.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="small" style="margin-top:.65rem">Verbatim live capture against <code>hub.confighub.com</code> (<code>v0.11.26</code>): Company Base Space + <code>AppConfig/YAML</code> Unit → upstream-linked PR #42 isolated Space → fail-closed <code>--validate-config</code> gate (RED on <code>batch_size: 9999</code> → GREEN on <code>50</code>) → live <code>cub unit diff</code> → <code>cub inbox</code> &amp; 8 real <code>cub audit</code> entries → clean zero-leftover teardown.</p>
+    <p class="small"><a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/07-slide4-live-hub-enterprise-loop.mp4">Download Live Enterprise Hub MP4 (2.8 MB) →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/06-viral-pr-and-env-share-loop.mp4">Watch Viral PLG Loop MP4 (66s) ↗</a></p>
   </div>
 </section>
 
