@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConfigHub Interactive Storyboards</title>
+  <meta name="description" content="Click-through interactive storyboards for ConfigHub: zero-disk env sharing, New 12-Factor OCI Config Bundles, Claude Code guardrails, and NIST Post-Quantum Cryptography fleet rollouts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --paper: #FAF8F2;
+      --ink: #0F172A;
+      --white: #FFFFFF;
+      --muted: #475569;
+      --yellow: #FEF08A;
+      --blue: #1D4ED8;
+      --blue-soft: #DBEAFE;
+      --teal: #0F766E;
+      --teal-soft: #CCFBF1;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+      --red: #B91C1C;
+      --red-soft: #FEE2E2;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --slate-soft: #F1F5F9;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Top Header & Story Switcher */
+    .topbar {
+      background: var(--white);
+      border-bottom: 2px solid var(--ink);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+      padding-left: 10px;
+      border-left: 2px solid #CBD5E1;
+    }
+    .story-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .story-tab {
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      transition: background 0.12s ease, transform 0.08s ease;
+      white-space: nowrap;
+    }
+    .story-tab:hover { background: var(--yellow); }
+    .story-tab.active {
+      background: var(--ink);
+      color: var(--white);
+      box-shadow: 2px 2px 0 var(--blue);
+    }
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+    .top-links a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .top-links a:hover { text-decoration: underline; }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 10px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Chapter & Telemetry Bar */
+    .control-bar {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .left-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .step-nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .step-pill {
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .step-pill:hover { background: var(--yellow); }
+    .step-pill.done {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .step-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--white);
+    }
+    .step-pill.active.is-block {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+    .step-pill.active.is-pass {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ctrl-btn {
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { background: var(--paper); }
+    .ctrl-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+    .ctrl-btn:disabled {
+      color: #94A3B8;
+      border-color: #94A3B8;
+      box-shadow: none;
+      cursor: default;
+    }
+    .ctrl-btn.primary {
+      background: var(--yellow);
+    }
+    .ctrl-btn.primary:hover { background: #FDE047; }
+    .ctrl-btn.playing {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
+      box-shadow: 2px 2px 0 var(--teal);
+    }
+
+    /* Telemetry Strip */
+    .telemetry-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 4px;
+      border: 2px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .live-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #475569;
+    }
+    .live-pill.state-block {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #7F1D1D;
+      box-shadow: 2px 2px 0 var(--red);
+    }
+    .live-pill.state-block .live-dot { background: #DC2626; }
+    .live-pill.state-pass {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #14532D;
+      box-shadow: 2px 2px 0 var(--green);
+    }
+    .live-pill.state-pass .live-dot { background: #16A34A; }
+    .live-pill.state-info {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: #1E3A8A;
+      box-shadow: 2px 2px 0 var(--blue);
+    }
+    .live-pill.state-info .live-dot { background: #2563EB; }
+
+    .counters-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .counter-chip {
+      padding: 3px 10px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .counter-chip strong { color: var(--blue); font-weight: 700; }
+    .counter-chip.good strong { color: var(--green); }
+    .counter-chip.bad strong { color: var(--red); }
+
+    /* Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr;
+      grid-template-rows: auto 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    /* Row 1: Command Deck */
+    .command-deck {
+      grid-column: 1 / -1;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 16px;
+      align-items: stretch;
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .command-deck.state-block {
+      background: var(--red-soft);
+      border-color: var(--red);
+      box-shadow: 4px 4px 0 var(--red);
+    }
+    .command-deck.state-pass {
+      background: var(--green-soft);
+      border-color: var(--green);
+      box-shadow: 4px 4px 0 var(--green);
+    }
+    .deck-guide {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .stage-badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1.5px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+    .command-deck.state-block .stage-badge {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+    .command-deck.state-pass .stage-badge {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+    .deck-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .deck-takeaway {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 7px 10px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .deck-takeaway strong {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-right: 6px;
+      color: var(--blue);
+    }
+    .command-deck.state-block .deck-takeaway strong { color: var(--red); }
+    .command-deck.state-pass .deck-takeaway strong { color: var(--green); }
+
+    .deck-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .action-cta {
+      background: var(--ink);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 6px 14px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 rgba(15, 23, 42, 0.35);
+    }
+    .action-cta:hover { background: #1E293B; }
+    .action-cta:active { transform: translate(1px, 1px); box-shadow: none; }
+    .deck-hint {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Terminal Box inside Command Deck */
+    .term-box {
+      background: #0F172A;
+      color: #E2E8F0;
+      border: 2px solid var(--ink);
+      border-radius: 5px;
+      padding: 10px 13px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-x: auto;
+      min-height: 158px;
+    }
+    .term-line { white-space: pre; }
+    .term-cmd { color: #7DD3FC; font-weight: 700; }
+    .term-ok { color: #4ADE80; font-weight: 600; }
+    .term-err { color: #F87171; font-weight: 700; }
+    .term-warn { color: #FACC15; font-weight: 600; }
+    .term-dim { color: #94A3B8; }
+
+    /* Row 2 Left: 3-Zone Architectural Stage Canvas */
+    .stage-canvas {
+      position: relative;
+      background: var(--white);
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 16px 16px 34px;
+      min-height: 410px;
+      cursor: pointer;
+      user-select: none;
+      overflow: hidden;
+    }
+    .zones-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      height: 100%;
+      align-items: stretch;
+    }
+    .zone-col {
+      background: rgba(250, 248, 242, 0.9);
+      border: 2px dashed #64748B;
+      border-radius: 6px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .zone-col.zone-hub {
+      background: rgba(219, 234, 254, 0.36);
+      border: 2px solid var(--blue);
+    }
+    .zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1.5px solid #CBD5E1;
+      padding-bottom: 6px;
+    }
+    .zone-col.zone-hub .zone-header { border-bottom-color: #93C5FD; }
+    .zone-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+    .zone-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .zone-col.zone-hub .zone-tag {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+    }
+
+    .zone-nodes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: center;
+    }
+    .node-card {
+      position: relative;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 10px 11px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .node-card.n-dim {
+      opacity: 0.58;
+      box-shadow: 2px 2px 0 #94A3B8;
+      border-color: #64748B;
+    }
+    .node-card.n-active {
+      background: #FFFBEB;
+      border-color: var(--blue);
+      box-shadow: 4px 4px 0 var(--blue);
+      transform: translateY(-1px);
+    }
+    .node-card.n-block {
+      background: var(--red-soft);
+      border-color: var(--red);
+      box-shadow: 4px 4px 0 var(--red);
+    }
+    .node-card.n-pass {
+      background: var(--green-soft);
+      border-color: var(--green);
+      box-shadow: 4px 4px 0 var(--green);
+    }
+    .node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .node-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .node-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1.5px solid var(--ink);
+      background: var(--slate-soft);
+      color: var(--ink);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .node-card.n-active .node-pill { background: var(--blue); border-color: var(--blue); color: var(--white); }
+    .node-card.n-block .node-pill { background: var(--red); border-color: var(--red); color: var(--white); }
+    .node-card.n-pass .node-pill { background: var(--green); border-color: var(--green); color: var(--white); }
+
+    .node-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .node-row {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #334155;
+      background: rgba(241, 245, 249, 0.85);
+      padding: 2px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .node-card.n-block .node-row { background: rgba(255, 255, 255, 0.72); color: #7F1D1D; }
+    .node-card.n-pass .node-row { background: rgba(255, 255, 255, 0.75); color: #14532D; }
+
+    /* SVG Connector & Animated Packet Overlay */
+    .stage-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .flow-banner {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      z-index: 4;
+      background: var(--ink);
+      color: var(--white);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .flow-banner.state-block { background: var(--red); }
+    .flow-banner.state-pass { background: var(--green); }
+    .canvas-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 9px;
+      z-index: 4;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    /* Row 2 Right: Live Concrete Artifact Preview */
+    .preview-panel {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 4px 4px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 410px;
+    }
+    .preview-chrome {
+      background: var(--slate-soft);
+      border-bottom: 2px solid var(--ink);
+      padding: 7px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .preview-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .preview-dots span {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: var(--white);
+    }
+    .preview-url {
+      flex: 1;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .preview-body {
+      padding: 13px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .pv-banner {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 4px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+    }
+    .pv-banner.bad { background: var(--red-soft); border-color: var(--red); color: #7F1D1D; }
+    .pv-banner.good { background: var(--green-soft); border-color: var(--green); color: #14532D; }
+    .pv-banner.info { background: var(--blue-soft); border-color: var(--blue); color: #1E3A8A; }
+
+    .pv-code {
+      background: #0F172A;
+      color: #E2E8F0;
+      border: 2px solid var(--ink);
+      border-radius: 5px;
+      padding: 9px 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 0;
+    }
+    .pv-code .hl-bad {
+      display: block;
+      background: rgba(239, 68, 68, 0.28);
+      color: #FCA5A5;
+      margin: 0 -10px;
+      padding: 0 10px;
+      font-weight: 700;
+    }
+    .pv-code .hl-good {
+      display: block;
+      background: rgba(34, 197, 94, 0.24);
+      color: #86EFAC;
+      margin: 0 -10px;
+      padding: 0 10px;
+      font-weight: 700;
+    }
+    .pv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pv-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      background: var(--paper);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .pv-item.bad { background: var(--red-soft); border-color: var(--red); color: #7F1D1D; }
+    .pv-item.good { background: var(--green-soft); border-color: var(--green); color: #14532D; }
+    .pv-item.warn { background: var(--amber-soft); border-color: var(--amber); color: #78350F; }
+    .pv-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+      border: 1.5px solid currentColor;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .pv-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1.5px dashed #CBD5E1;
+    }
+
+    /* Bottom Behind-the-Scenes CLI Bar */
+    .cmd-bar {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cmd-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .cmd-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--white);
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .cmd-prompt {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .cmd-code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .cmd-copy {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .cmd-copy:hover { background: var(--yellow); }
+
+    .site-footer {
+      max-width: 1480px;
+      margin: 4px auto 16px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .site-footer a { color: var(--blue); text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 1100px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .command-deck { grid-template-columns: 1fr; }
+      .zones-grid { grid-template-columns: 1fr; }
+      .stage-svg { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <a class="brand" href="demos.html">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <rect x="1" y="1" width="7" height="7" fill="#0F172A" />
+          <rect x="10" y="1" width="7" height="7" fill="#1D4ED8" />
+          <rect x="1" y="10" width="7" height="7" fill="#0F766E" />
+          <rect x="10" y="10" width="7" height="7" fill="#FACC15" stroke="#0F172A" stroke-width="1" />
+        </svg>
+        <span>ConfigHub</span>
+      </a>
+      <span class="brand-sub">Interactive Storyboards</span>
+    </div>
+
+    <div class="story-tabs" id="storyTabs" role="tablist" aria-label="Select story"></div>
+
+    <div class="top-links">
+      <a href="demos.html">Silent Videos</a>
+      <a href="stories.html">Field Stories</a>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="control-bar" aria-label="Storyboard navigation">
+      <div class="left-controls">
+        <nav class="step-nav" id="stepNav" aria-label="Story steps"></nav>
+      </div>
+      <div class="nav-btns">
+        <button type="button" class="ctrl-btn" id="prevBtn">← Back</button>
+        <button type="button" class="ctrl-btn primary" id="nextBtn">Next →</button>
+        <button type="button" class="ctrl-btn" id="autoBtn">Auto</button>
+        <button type="button" class="ctrl-btn" id="resetBtn">Start Over</button>
+      </div>
+    </section>
+
+    <section class="telemetry-bar" aria-live="polite">
+      <div class="live-pill" id="livePill">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="liveText">Ready</span>
+      </div>
+      <div class="counters-group" id="countersGroup"></div>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="command-deck" id="commandDeck" aria-label="Current step and terminal">
+        <div class="deck-guide">
+          <div>
+            <div class="kicker-row">
+              <span class="kicker" id="deckKicker">Step 1 of 6</span>
+              <span class="stage-badge" id="deckBadge">ENABLEMENT</span>
+            </div>
+            <h1 class="deck-title" id="deckTitle">Title</h1>
+          </div>
+          <div class="deck-takeaway" id="deckTakeaway"></div>
+          <div class="deck-actions">
+            <button type="button" class="action-cta" id="deckCta">Next Step →</button>
+            <span class="deck-hint">Keys: ← / → · Switch story: 1–4</span>
+          </div>
+        </div>
+        <div class="term-box" id="termBox" aria-label="Terminal output"></div>
+      </section>
+
+      <section class="stage-canvas" id="stageCanvas" aria-label="Interactive architecture diagram">
+        <div class="zones-grid" id="zonesGrid"></div>
+        <svg class="stage-svg" id="stageSvg" aria-hidden="true"></svg>
+        <div class="flow-banner" id="flowBanner">Ready</div>
+        <div class="canvas-hint">Click diagram or press →</div>
+      </section>
+
+      <aside class="preview-panel" aria-label="Live artifact preview">
+        <div class="preview-chrome">
+          <div class="preview-dots"><span></span><span></span><span></span></div>
+          <div class="preview-url" id="previewUrl">preview</div>
+        </div>
+        <div class="preview-body" id="previewBody"></div>
+      </aside>
+    </div>
+
+    <section class="cmd-bar" aria-label="Behind the scenes ConfigHub command">
+      <div class="cmd-left">
+        <span class="cmd-tag">BEHIND THE SCENES</span>
+        <span class="cmd-prompt">$</span>
+        <code class="cmd-code" id="cmdCode">confighub</code>
+      </div>
+      <button type="button" class="cmd-copy" id="cmdCopyBtn">Copy</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>ConfigHub Storyboards · 100% Static In-Browser · Real Verified Commands &amp; Outputs</span>
+    <span><a href="demos.html">Watch Silent Videos</a> · <a href="index.html">Product Front Door</a></span>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const STORIES = [
+      /* ================================================================
+         STORY 1: SHARE WORKING STAGING ENV IN MEMORY (STORY 29)
+         ================================================================ */
+      {
+        id: "env-share",
+        tab: "1. Share Env (Memory)",
+        zones: [
+          { title: "Alice's Laptop", tag: "OWNER", hub: false },
+          { title: "ConfigHub Relay", tag: "GUARD & SEALED BOX", hub: true },
+          { title: "Bob's Laptop", tag: "TEAMMATE", hub: false }
+        ],
+        nodes: {
+          alice_app:   { col: 0, name: "shop · staging", defaultRows: ["EDGE_CACHE=1", "STRIPE_KEY=sk_live_9821..."] },
+          alice_cli:   { col: 0, name: "confighub share-env", defaultRows: ["X25519 sealed-box", "Owner approval required"] },
+          ch_guard:    { col: 1, name: "Secret & Policy Gate", defaultRows: ["Blocks sk_live_ / prod keys", "HTTP 422 fail-closed"] },
+          ch_relay:    { col: 1, name: "One-Time /env/ Relay", defaultRows: ["Zero plaintext at rest", "Wipes after 1 pickup"] },
+          ch_proxy:    { col: 1, name: "Tier 3 API Proxy", defaultRows: ["Short-lived ch_proxy_ token", "Request cap + instant revoke"] },
+          bob_shell:   { col: 2, name: "bob@laptop shell", defaultRows: ["DISK_ENV_COUNT = 0", "Zero signup required"] },
+          bob_api:     { col: 2, name: "Upstream OpenAI API", defaultRows: ["Real key stays on Alice's side", "Bob calls proxy URL"] }
+        },
+        steps: [
+          {
+            pill: "1. Problem",
+            stage: "ENABLEMENT",
+            mood: "info",
+            live: "READY · NO .ENV IN SLACK",
+            title: "Alice wants Bob to reproduce a staging bug",
+            takeaway: "<strong>THE GOAL</strong> Give Bob a working staging environment + API access in 10 seconds without pasting a single secret or writing a .env file to his disk.",
+            cta: "Try sharing with a live key →",
+            cmd: "confighub mini share-env shop --variant staging",
+            counters: [
+              { label: "Disk .env Files", val: "0", cls: "good" },
+              { label: "Live Secrets Leaked", val: "0", cls: "good" },
+              { label: "Proxy Requests", val: "0 / 2", cls: "" }
+            ],
+            term: [
+              { cls: "term-dim", text: "# Alice has staging config + a real STRIPE_LIVE_KEY locally" },
+              { cls: "term-cmd", text: "$ ls -a ~/shop" },
+              { cls: "term-ok",  text: "app.yaml   .confighub/   (tracked staging + test keys)" },
+              { cls: "term-dim", text: "# Never paste .env into Slack. Let ConfigHub gate & seal it." }
+            ],
+            nodeStates: {
+              alice_app: { cls: "n-active", pill: "READY", rows: ["EDGE_CACHE=true", "STRIPE_LIVE_KEY=sk_live_..."] },
+              alice_cli: { cls: "", pill: "IDLE" },
+              ch_guard:  { cls: "", pill: "ARMED" },
+              ch_relay:  { cls: "n-dim", pill: "EMPTY" },
+              ch_proxy:  { cls: "n-dim", pill: "IDLE" },
+              bob_shell: { cls: "n-dim", pill: "WAITING", rows: ["No .env on disk", "Waiting for invite URL"] },
+              bob_api:   { cls: "n-dim", pill: "IDLE" }
+            },
+            flow: { from: "alice_app", to: "alice_cli", mode: "pass", label: "Alice prepares staging invite" },
+            previewUrl: "alice@laptop ~/shop",
+            preview: {
+              banner: { cls: "info", text: "WHY NOT SLACK? Copy-pasted .env files live forever in chat history and laptop disks." },
+              items: [
+                { text: "EDGE_CACHE=true", badge: "SAFE CONFIG", cls: "good" },
+                { text: "STRIPE_TEST_KEY=sk_test_42...", badge: "TEST KEY", cls: "warn" },
+                { text: "STRIPE_LIVE_KEY=sk_live_98...", badge: "LIVE SECRET", cls: "bad" }
+              ],
+              note: "Next: watch what happens if Alice accidentally tries to include a live production key."
+            }
+          },
+          {
+            pill: "2. 422 Block",
+            stage: "BLOCKED",
+            mood: "block",
+            live: "BLOCKED · HTTP 422 LIVE SECRET",
+            title: "Live secret attempt is blocked fail-closed (HTTP 422)",
+            takeaway: "<strong>GUARDRAIL</strong> ConfigHub inspects secret patterns before sealing. Live production keys (sk_live_, sk-proj-, sk-ant-) are rejected with HTTP 422.",
+            cta: "Share safe staging + test key →",
+            cmd: "confighub mini share-env shop --include-test-key STRIPE_LIVE_KEY",
+            counters: [
+              { label: "Disk .env Files", val: "0", cls: "good" },
+              { label: "Live Secrets Leaked", val: "0 (BLOCKED)", cls: "good" },
+              { label: "Proxy Requests", val: "0 / 2", cls: "" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ confighub mini share-env shop --include-test-key STRIPE_LIVE_KEY" },
+              { cls: "term-err", text: "HTTP 422 Unprocessable Entity" },
+              { cls: "term-err", text: "BLOCKED: STRIPE_LIVE_KEY matches live secret pattern (sk_live_*)" },
+              { cls: "term-warn", text: "Hint: use --mode test with sk_test_* or --proxy for live APIs." }
+            ],
+            nodeStates: {
+              alice_app: { cls: "n-block", pill: "sk_live_!", rows: ["STRIPE_LIVE_KEY=sk_live_98..."] },
+              alice_cli: { cls: "n-block", pill: "REJECTED" },
+              ch_guard:  { cls: "n-block", pill: "HTTP 422", rows: ["Pattern: sk_live_*", "Blocked before upload"] },
+              ch_relay:  { cls: "n-dim", pill: "EMPTY" },
+              ch_proxy:  { cls: "n-dim", pill: "IDLE" },
+              bob_shell: { cls: "n-dim", pill: "PROTECTED", rows: ["Received nothing", "Zero secret exposure"] },
+              bob_api:   { cls: "n-dim", pill: "IDLE" }
+            },
+            flow: { from: "alice_cli", to: "ch_guard", mode: "block", label: "HTTP 422 · Live secret rejected fail-closed" },
+            previewUrl: "confighub-relay · policy-gate",
+            preview: {
+              banner: { cls: "bad", text: "BLOCKED (HTTP 422): Live production credential cannot be placed in a share invite." },
+              code: [
+                { text: "POST /v1/env-invites" },
+                { text: "  key: STRIPE_LIVE_KEY", cls: "hl-bad" },
+                { text: "  rule: deny-live-secret-prefix (sk_live_)", cls: "hl-bad" },
+                { text: "  action: REJECT · invite not created" }
+              ],
+              note: "Even if Alice or an agent makes a mistake, the relay refuses to store or forward live keys."
+            }
+          },
+          {
+            pill: "3. Sealed Invite",
+            stage: "ENABLEMENT",
+            mood: "info",
+            live: "SEALED · WAITING FOR BOB",
+            title: "Alice creates a one-time sealed staging invite",
+            takeaway: "<strong>ZERO TRUST RELAY</strong> Non-secret config + test key are sealed with X25519. The relay only sees ciphertext and holds it for one pickup.",
+            cta: "Bob runs env-join →",
+            cmd: "confighub mini share-env shop --variant staging --mode test --include-test-key STRIPE_TEST_KEY --approve-wait",
+            counters: [
+              { label: "Disk .env Files", val: "0", cls: "good" },
+              { label: "Live Secrets Leaked", val: "0", cls: "good" },
+              { label: "Invite Pickups Left", val: "1", cls: "" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ confighub mini share-env shop --variant staging --mode test \\" },
+              { cls: "term-cmd", text: "    --include-test-key STRIPE_TEST_KEY --approve-wait" },
+              { cls: "term-ok",  text: "Invite ready: https://hub.confighub.com/env/CH-948E-B336" },
+              { cls: "term-dim", text: "Waiting for Bob to join & Alice to approve..." }
+            ],
+            nodeStates: {
+              alice_app: { cls: "n-pass", pill: "SAFE SET", rows: ["EDGE_CACHE=true", "STRIPE_TEST_KEY=sk_test_42..."] },
+              alice_cli: { cls: "n-active", pill: "SEALED", rows: ["Code: CH-948E-B336", "--approve-wait active"] },
+              ch_guard:  { cls: "n-pass", pill: "CHECKED", rows: ["0 live secrets", "Test mode verified"] },
+              ch_relay:  { cls: "n-active", pill: "1 PICKUP", rows: ["Ciphertext only", "TTL: 10m · auto-wipe"] },
+              ch_proxy:  { cls: "n-dim", pill: "IDLE" },
+              bob_shell: { cls: "", pill: "HAS URL", rows: ["/env/CH-948E-B336", "Zero signup needed"] },
+              bob_api:   { cls: "n-dim", pill: "IDLE" }
+            },
+            flow: { from: "alice_cli", to: "ch_relay", mode: "pass", label: "Encrypted staging bundle sealed at /env/CH-948E-B336" },
+            previewUrl: "https://hub.confighub.com/env/CH-948E-B336",
+            preview: {
+              banner: { cls: "info", text: "ONE-TIME INVITE READY · Paste this link in Slack (no secrets inside)." },
+              items: [
+                { text: "Invite code: CH-948E-B336", badge: "1-TIME", cls: "good" },
+                { text: "Encryption: X25519 sealed-box", badge: "E2EE", cls: "good" },
+                { text: "Owner gate: Alice must click Approve", badge: "APPROVAL", cls: "warn" }
+              ],
+              note: "Bob doesn't even need a ConfigHub account to join."
+            }
+          },
+          {
+            pill: "4. RAM Only",
+            stage: "DEPLOYMENT",
+            mood: "pass",
+            live: "IN MEMORY · 0 FILES ON DISK",
+            title: "Bob runs his app in RAM — zero .env files written to disk",
+            takeaway: "<strong>DISK_ENV_COUNT = 0</strong> ConfigHub decrypts staging vars straight into the child process memory and wipes the relay invite immediately.",
+            cta: "Need live OpenAI API? Use Tier 3 Proxy →",
+            cmd: "confighub mini env-join https://hub.confighub.com/env/CH-948E-B336 --as bob@laptop -- npm run dev",
+            counters: [
+              { label: "Disk .env Files", val: "0", cls: "good" },
+              { label: "Relay Ciphertext", val: "WIPED", cls: "good" },
+              { label: "Bob's App", val: "RUNNING", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ confighub mini env-join .../env/CH-948E-B336 --as bob@laptop -- npm run dev" },
+              { cls: "term-ok",  text: "✓ Alice approved bob@laptop · relay invite wiped" },
+              { cls: "term-ok",  text: "EDGE_CACHE=true   STRIPE_TEST_KEY=sk_test_42... (RAM only)" },
+              { cls: "term-ok",  text: "DISK_ENV_COUNT=0  (0 .env files created on Bob's laptop)" }
+            ],
+            nodeStates: {
+              alice_app: { cls: "n-dim", pill: "CLEAN" },
+              alice_cli: { cls: "n-pass", pill: "APPROVED", rows: ["Approved bob@laptop"] },
+              ch_guard:  { cls: "n-pass", pill: "PASSED" },
+              ch_relay:  { cls: "n-pass", pill: "WIPED", rows: ["Invite deleted (410 Gone)", "Cannot be replayed"] },
+              ch_proxy:  { cls: "n-dim", pill: "IDLE" },
+              bob_shell: { cls: "n-pass", pill: "IN RAM", rows: ["DISK_ENV_COUNT = 0", "npm run dev running ✓"] },
+              bob_api:   { cls: "n-dim", pill: "IDLE" }
+            },
+            flow: { from: "ch_relay", to: "bob_shell", mode: "pass", label: "Decrypted into RAM · Relay wiped after 1 pickup" },
+            previewUrl: "bob@laptop · RAM vs Disk Inspector",
+            preview: {
+              banner: { cls: "good", text: "VERIFIED: Bob's staging app is running with ZERO files written to disk." },
+              items: [
+                { text: "Process RAM: EDGE_CACHE=true", badge: "LIVE", cls: "good" },
+                { text: "Process RAM: STRIPE_TEST_KEY=sk_test_...", badge: "LIVE", cls: "good" },
+                { text: "find . -name '*.env*' → 0 files", badge: "0 ON DISK", cls: "good" },
+                { text: "Replay /env/CH-948E-B336 → 410 Gone", badge: "WIPED", cls: "good" }
+              ],
+              note: "When Bob closes his terminal, the staging variables vanish completely."
+            }
+          },
+          {
+            pill: "5. API Proxy",
+            stage: "ENABLEMENT",
+            mood: "pass",
+            live: "TIER 3 PROXY · 2/2 REQUESTS",
+            title: "Bob calls OpenAI via a capped ch_proxy_ token — never sees the real key",
+            takeaway: "<strong>DELEGATED ACCESS</strong> Alice proxies OPENAI_API_KEY with --max-requests 2. Bob gets a temporary ch_proxy_ token; the real key never leaves Alice's side.",
+            cta: "Try a 3rd request (Watch instant revoke) →",
+            cmd: "confighub mini share-env shop --proxy openai=OPENAI_API_KEY:OPENAI_BASE_URL --max-requests 2",
+            counters: [
+              { label: "Real Key Exposed", val: "NO", cls: "good" },
+              { label: "Proxy Requests", val: "2 / 2", cls: "good" },
+              { label: "Token Scope", val: "ch_proxy_", cls: "" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ curl $OPENAI_BASE_URL/v1/responses -H \"Authorization: Bearer $OPENAI_API_KEY\"" },
+              { cls: "term-dim", text: "# Bob's $OPENAI_API_KEY = ch_proxy_7f9a2c... (NOT sk-proj-...)" },
+              { cls: "term-ok",  text: "Request 1/2 → HTTP 200 OK (real key injected at proxy)" },
+              { cls: "term-ok",  text: "Request 2/2 → HTTP 200 OK (cap reached → auto-revoking)" }
+            ],
+            nodeStates: {
+              alice_app: { cls: "n-pass", pill: "KEY SAFE", rows: ["sk-proj-... never leaves"] },
+              alice_cli: { cls: "n-pass", pill: "CAP = 2" },
+              ch_guard:  { cls: "n-dim", pill: "READY" },
+              ch_relay:  { cls: "n-dim", pill: "WIPED" },
+              ch_proxy:  { cls: "n-active", pill: "2 / 2 OK", rows: ["Swaps ch_proxy_ → real key", "Auto-revoke after req #2"] },
+              bob_shell: { cls: "n-pass", pill: "ch_proxy_", rows: ["Has ch_proxy_7f9a...", "Never sees sk-proj-..."] },
+              bob_api:   { cls: "n-pass", pill: "200 OK", rows: ["Served 2 requests"] }
+            },
+            flow: { from: "bob_shell", to: "ch_proxy", mode: "pass", label: "ch_proxy_7f9a... → Proxy injects real key (2/2 OK)" },
+            previewUrl: "confighub-proxy · Tier 3 Meter",
+            preview: {
+              banner: { cls: "good", text: "PROXY ACTIVE: Bob reproduces the AI call without ever holding your OpenAI key." },
+              items: [
+                { text: "Bob's token: ch_proxy_7f9a2c...", badge: "EPHEMERAL", cls: "good" },
+                { text: "Request #1 → OpenAI", badge: "200 OK", cls: "good" },
+                { text: "Request #2 → OpenAI", badge: "200 OK", cls: "good" },
+                { text: "Remaining quota: 0 requests", badge: "CAP HIT", cls: "warn" }
+              ],
+              note: "Next: Bob tries one more request after the cap (or Alice clicks Revoke)."
+            }
+          },
+          {
+            pill: "6. 403 Revoked",
+            stage: "BLOCKED",
+            mood: "block",
+            live: "REVOKED · HTTP 403 INSTANT STOP",
+            title: "Request #3 fails instantly with HTTP 403 — zero key rotation needed",
+            takeaway: "<strong>INSTANT REVOCATION</strong> Once the cap hits (or Alice revokes), Bob's ch_proxy_ token dies immediately. Alice's real OpenAI key never needs to be rotated.",
+            cta: "Next Story: New 12-Factor OCI →",
+            nextStory: "oci-bundle",
+            cmd: "curl -i $OPENAI_BASE_URL/v1/responses -H \"Authorization: Bearer ch_proxy_7f9a...\"  # → HTTP 403",
+            counters: [
+              { label: "Disk .env Files", val: "0", cls: "good" },
+              { label: "Request #3", val: "403 REVOKED", cls: "bad" },
+              { label: "Keys Rotated", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ curl -i $OPENAI_BASE_URL/v1/responses -H \"Authorization: Bearer ch_proxy_7f9a...\"" },
+              { cls: "term-err", text: "HTTP/1.1 403 Forbidden" },
+              { cls: "term-err", text: "{\"error\": \"proxy_token_revoked\", \"reason\": \"max_requests_exceeded\"}" },
+              { cls: "term-ok",  text: "✓ Alice's real OpenAI key stayed private · zero rotation required." }
+            ],
+            nodeStates: {
+              alice_app: { cls: "n-pass", pill: "INTACT", rows: ["No key rotation needed ✓"] },
+              alice_cli: { cls: "n-pass", pill: "CLOSED" },
+              ch_guard:  { cls: "n-dim", pill: "ARMED" },
+              ch_relay:  { cls: "n-dim", pill: "EMPTY" },
+              ch_proxy:  { cls: "n-block", pill: "403 STOP", rows: ["ch_proxy_7f9a... revoked", "Blocked request #3"] },
+              bob_shell: { cls: "n-block", pill: "403 DENIED", rows: ["Token dead", "DISK_ENV_COUNT = 0"] },
+              bob_api:   { cls: "n-dim", pill: "UNREACHED", rows: ["0 unauthorized calls"] }
+            },
+            flow: { from: "bob_shell", to: "ch_proxy", mode: "block", label: "HTTP 403 · ch_proxy_ revoked instantly" },
+            previewUrl: "confighub-proxy · Audit Receipt",
+            preview: {
+              banner: { cls: "bad", text: "HTTP 403 FORBIDDEN: Proxy token automatically revoked after 2/2 requests." },
+              items: [
+                { text: "Request #3 → ch_proxy_7f9a...", badge: "403 REVOKED", cls: "bad" },
+                { text: "Disk .env files on Bob's laptop", badge: "0 FILES", cls: "good" },
+                { text: "Live keys leaked or rotated", badge: "0 KEYS", cls: "good" }
+              ],
+              note: "Story 29 complete! Click the button above to explore Story 2: New 12-Factor OCI Bundles."
+            }
+          }
+        ]
+      },
+
+      /* ================================================================
+         STORY 2: NEW 12-FACTOR --validate-config + OCI BUNDLE (STORY 31)
+         ================================================================ */
+      {
+        id: "oci-bundle",
+        tab: "2. New 12-Factor OCI",
+        zones: [
+          { title: "Coding Agent", tag: "oncall-router", hub: false },
+          { title: "ConfigHub Gate", tag: "COMPILER + SECRET SCAN", hub: true },
+          { title: "OCI & K8s 1.36+", tag: "IMMUTABLE RUNTIME", hub: false }
+        ],
+        nodes: {
+          app_yaml:  { col: 0, name: "oncall-router.yaml", defaultRows: ["Structured YAML config", "No flat .env soup"] },
+          agent_ed:  { col: 0, name: "Claude / Codex Edit", defaultRows: ["Edits routing & timeouts", "PostToolUse hook active"] },
+          val_gate:  { col: 1, name: "--validate-config", defaultRows: ["App's own compiler check", "Runs before any build"] },
+          sec_scan:  { col: 1, name: "Secret & Policy Scan", defaultRows: ["Blocks sk_live_ / tokens", "Fail-closed gate"] },
+          oci_pack:  { col: 1, name: "OCI Bundle Builder", defaultRows: ["Deterministic tar + sha256", "Zero Docker rebuilds"] },
+          oci_reg:   { col: 2, name: "ghcr.io OCI Registry", defaultRows: ["Signed @sha256:dc42...", "Immutable config artifact"] },
+          k8s_pod:   { col: 2, name: "K8s 1.36+ Pod", defaultRows: ["volumes[].image mount", "Read-only /etc/oncall"] }
+        },
+        steps: [
+          {
+            pill: "1. Setup",
+            stage: "ENABLEMENT",
+            mood: "info",
+            live: "NEW 12-FACTOR CONTRACT ARMED",
+            title: "Give oncall-router a real config compiler (--validate-config)",
+            takeaway: "<strong>NEW 12-FACTOR</strong> Instead of flat .env vars parsed at crash time, the app reads structured YAML and validates it via --validate-config.",
+            cta: "Agent writes a broken timeout →",
+            cmd: "confighub mini bundle init --dir config-bundle --app oncall-router --validate-cmd \"./oncall-router --validate-config\"",
+            counters: [
+              { label: "Validation", val: "ARMED", cls: "" },
+              { label: "OCI Digest", val: "PENDING", cls: "" },
+              { label: "Docker Rebuilds", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ confighub mini bundle init --dir config-bundle --app oncall-router \\" },
+              { cls: "term-cmd", text: "    --validate-cmd \"./oncall-router --validate-config --config $CONFIG_FILE\"" },
+              { cls: "term-ok",  text: "✓ Bundle initialized · PostToolUse auto-validation hook enabled" },
+              { cls: "term-dim", text: "# Every human or agent edit to oncall-router.yaml is now compiled." }
+            ],
+            nodeStates: {
+              app_yaml: { cls: "n-active", pill: "YAML", rows: ["escalation.timeout_sec: 30", "routes: [primary, fallback]"] },
+              agent_ed: { cls: "", pill: "READY" },
+              val_gate: { cls: "n-active", pill: "ARMED", rows: ["./oncall-router --validate-config"] },
+              sec_scan: { cls: "", pill: "ARMED" },
+              oci_pack: { cls: "n-dim", pill: "IDLE" },
+              oci_reg:  { cls: "n-dim", pill: "WAITING" },
+              k8s_pod:  { cls: "n-dim", pill: "WAITING" }
+            },
+            flow: { from: "app_yaml", to: "val_gate", mode: "pass", label: "oncall-router registers --validate-config contract" },
+            previewUrl: "config-bundle/oncall-router.yaml",
+            preview: {
+              banner: { cls: "info", text: "STRUCTURED CONFIG: Typed YAML validated by the app's own binary before deploy." },
+              code: [
+                { text: "service: oncall-router" },
+                { text: "escalation:" },
+                { text: "  timeout_sec: 30" },
+                { text: "  fallback: pager-eu-west" },
+                { text: "routes:" },
+                { text: "  - team: payments, target: primary" }
+              ],
+              note: "Next: watch what happens when an AI agent introduces a bad value."
+            }
+          },
+          {
+            pill: "2. Bad Config",
+            stage: "BLOCKED",
+            mood: "block",
+            live: "BLOCKED · --validate-config EXIT 1",
+            title: "Agent sets timeout_sec: -5 — caught in 20ms before shipping",
+            takeaway: "<strong>COMPILER GATE</strong> The PostToolUse hook runs oncall-router --validate-config immediately. Invalid config never reaches Git, CI, or Kubernetes.",
+            cta: "Agent fixes timeout, leaks sk_live_ →",
+            cmd: "confighub mini bundle validate config-bundle  # → exit 1",
+            counters: [
+              { label: "Validation", val: "FAILED (exit 1)", cls: "bad" },
+              { label: "Bad Pods Shipped", val: "0", cls: "good" },
+              { label: "Docker Rebuilds", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ confighub mini bundle validate config-bundle" },
+              { cls: "term-err", text: "✗ VALIDATION FAILED (exit 1)" },
+              { cls: "term-err", text: "  oncall-router.yaml: escalation.timeout_sec must be > 0 (got -5)" },
+              { cls: "term-warn", text: "Bundle build blocked. Fix config before packing OCI image." }
+            ],
+            nodeStates: {
+              app_yaml: { cls: "n-block", pill: "INVALID", rows: ["timeout_sec: -5  <-- BUG"] },
+              agent_ed: { cls: "n-block", pill: "EDITED" },
+              val_gate: { cls: "n-block", pill: "EXIT 1", rows: ["timeout_sec must be > 0", "Blocked before build"] },
+              sec_scan: { cls: "n-dim", pill: "WAITING" },
+              oci_pack: { cls: "n-dim", pill: "BLOCKED" },
+              oci_reg:  { cls: "n-dim", pill: "PROTECTED" },
+              k8s_pod:  { cls: "n-dim", pill: "SAFE" }
+            },
+            flow: { from: "agent_ed", to: "val_gate", mode: "block", label: "BLOCKED · --validate-config exited 1 (timeout_sec: -5)" },
+            previewUrl: "config-bundle/oncall-router.yaml · DIFF",
+            preview: {
+              banner: { cls: "bad", text: "COMPILER REJECTED (exit 1): Caught before any cluster or CI run." },
+              code: [
+                { text: "service: oncall-router" },
+                { text: "escalation:" },
+                { text: "  timeout_sec: -5   # ✗ must be > 0", cls: "hl-bad" },
+                { text: "  fallback: pager-eu-west" }
+              ],
+              note: "No CrashLoopBackOff in production — the agent gets exact compiler feedback in milliseconds."
+            }
+          },
+          {
+            pill: "3. Secret Block",
+            stage: "BLOCKED",
+            mood: "block",
+            live: "BLOCKED · SECRET IN OCI BUNDLE",
+            title: "Agent pastes a live API key in YAML — secret scan blocks it",
+            takeaway: "<strong>ZERO SECRETS IN OCI</strong> OCI config bundles are for non-secret structured config only. Any embedded sk_live_ secret is blocked fail-closed.",
+            cta: "Remove secret & validate green →",
+            cmd: "confighub mini bundle validate config-bundle  # → secret blocked",
+            counters: [
+              { label: "Validation", val: "SECRET BLOCKED", cls: "bad" },
+              { label: "Secrets in OCI", val: "0", cls: "good" },
+              { label: "Docker Rebuilds", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ confighub mini bundle validate config-bundle" },
+              { cls: "term-ok",  text: "✓ --validate-config passed (timeout_sec: 45)" },
+              { cls: "term-err", text: "✗ SECRET SCAN FAILED: sk_live_51N9... found in oncall-router.yaml" },
+              { cls: "term-warn", text: "Refusing to pack live secret into an OCI image layer." }
+            ],
+            nodeStates: {
+              app_yaml: { cls: "n-block", pill: "SECRET!", rows: ["timeout_sec: 45 ✓", "webhook_key: sk_live_... ✗"] },
+              agent_ed: { cls: "n-block", pill: "BLOCKED" },
+              val_gate: { cls: "n-pass", pill: "PASSED" },
+              sec_scan: { cls: "n-block", pill: "DENIED", rows: ["Matched sk_live_*", "Zero secrets in OCI"] },
+              oci_pack: { cls: "n-dim", pill: "BLOCKED" },
+              oci_reg:  { cls: "n-dim", pill: "CLEAN" },
+              k8s_pod:  { cls: "n-dim", pill: "SAFE" }
+            },
+            flow: { from: "agent_ed", to: "sec_scan", mode: "block", label: "BLOCKED · Live secret refused from OCI config bundle" },
+            previewUrl: "config-bundle/oncall-router.yaml · SCAN",
+            preview: {
+              banner: { cls: "bad", text: "SECRET SCAN BLOCKED: Never bake live credentials into an OCI config artifact." },
+              code: [
+                { text: "escalation:" },
+                { text: "  timeout_sec: 45", cls: "hl-good" },
+                { text: "  webhook_key: sk_live_51N9... # ✗ BLOCKED", cls: "hl-bad" }
+              ],
+              note: "Secrets stay in your secret manager or memory-only runtime injection — never in OCI layers."
+            }
+          },
+          {
+            pill: "4. Pack OCI",
+            stage: "DEPLOYMENT",
+            mood: "pass",
+            live: "VALIDATED · DETERMINISTIC SHA-256",
+            title: "Clean config passes both gates → deterministic OCI bundle built",
+            takeaway: "<strong>REPRODUCIBLE ARTIFACT</strong> Two builds of the same config produce the exact same sha256 digest — zero timestamps, zero drift, zero Docker rebuilds.",
+            cta: "Emit K8s 1.36+ Image Volume PodSpec →",
+            cmd: "confighub mini bundle build config-bundle --out oci-1 --app oncall-router --tag v1.4.0",
+            counters: [
+              { label: "Validation", val: "GREEN ✓", cls: "good" },
+              { label: "OCI Digest", val: "sha256:dc42139a", cls: "good" },
+              { label: "Docker Rebuilds", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ confighub mini bundle build config-bundle --out oci-1 --tag v1.4.0" },
+              { cls: "term-ok",  text: "✓ --validate-config PASSED  ·  ✓ secret scan CLEAN" },
+              { cls: "term-ok",  text: "Built OCI image layout: oci-1 (4.2 KB, reproducible)" },
+              { cls: "term-ok",  text: "Digest: sha256:dc42139a2fac1fffcead2c3c5b2aef08..." }
+            ],
+            nodeStates: {
+              app_yaml: { cls: "n-pass", pill: "VALID ✓", rows: ["timeout_sec: 45", "0 secrets"] },
+              agent_ed: { cls: "n-pass", pill: "DONE" },
+              val_gate: { cls: "n-pass", pill: "PASS ✓" },
+              sec_scan: { cls: "n-pass", pill: "CLEAN ✓" },
+              oci_pack: { cls: "n-active", pill: "PACKED", rows: ["sha256:dc42139a...", "Byte-identical builds"] },
+              oci_reg:  { cls: "n-pass", pill: "PUSHED", rows: ["oncall-config@sha256:dc42..."] },
+              k8s_pod:  { cls: "", pill: "READY" }
+            },
+            flow: { from: "oci_pack", to: "oci_reg", mode: "pass", label: "Packed & pinned: ghcr.io/acme/oncall-config@sha256:dc42139a" },
+            previewUrl: "confighub bundle inspect oci-1",
+            preview: {
+              banner: { cls: "good", text: "BYTE-IDENTICAL OCI BUNDLE: Rebuilt twice → identical sha256 digest." },
+              items: [
+                { text: "Build #1: sha256:dc42139a2fac...", badge: "MATCH", cls: "good" },
+                { text: "Build #2: sha256:dc42139a2fac...", badge: "MATCH", cls: "good" },
+                { text: "App binary Docker rebuilds", badge: "0 REBUILDS", cls: "good" },
+                { text: "1 MiB etcd ConfigMap limit", badge: "BYPASSED", cls: "good" }
+              ],
+              note: "Because it's a pure OCI artifact, it also lifts the 1 MiB etcd ConfigMap limit (e.g. 20 Grafana dashboards)."
+            }
+          },
+          {
+            pill: "5. K8s Mount",
+            stage: "APPROVED",
+            mood: "pass",
+            live: "MOUNTED READ-ONLY · K8S 1.36+",
+            title: "Pod mounts the digest-pinned OCI volume read-only at /etc/oncall",
+            takeaway: "<strong>IMMUTABLE RUNTIME</strong> Kubernetes 1.36+ volumes[].image mounts the verified config read-only. Rolling back is just switching back to the prior sha256 digest.",
+            cta: "Next Story: Claude Code Guardrails →",
+            nextStory: "claude-guardrails",
+            cmd: "confighub mini bundle podspec --ref ghcr.io/acme/oncall-config@sha256:dc42139a --app oncall-router --mount /etc/oncall",
+            counters: [
+              { label: "Validation", val: "VERIFIED", cls: "good" },
+              { label: "Mount Mode", val: "READ-ONLY", cls: "good" },
+              { label: "Docker Rebuilds", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ confighub mini bundle podspec --ref ghcr.io/acme/oncall-config@sha256:dc42139a \\" },
+              { cls: "term-cmd", text: "    --app oncall-router --mount /etc/oncall" },
+              { cls: "term-ok",  text: "✓ Emitted PSS-restricted PodSpec with volumes[].image" },
+              { cls: "term-ok",  text: "✓ App reads /etc/oncall/oncall-router.yaml (immutable, audited)" }
+            ],
+            nodeStates: {
+              app_yaml: { cls: "n-pass", pill: "SOURCE" },
+              agent_ed: { cls: "n-dim", pill: "DONE" },
+              val_gate: { cls: "n-pass", pill: "VERIFIED" },
+              sec_scan: { cls: "n-pass", pill: "VERIFIED" },
+              oci_pack: { cls: "n-pass", pill: "VERIFIED" },
+              oci_reg:  { cls: "n-pass", pill: "@sha256", rows: ["Immutable artifact"] },
+              k8s_pod:  { cls: "n-pass", pill: "MOUNTED ✓", rows: ["/etc/oncall (readOnly: true)", "Zero mutated ConfigMaps"] }
+            },
+            flow: { from: "oci_reg", to: "k8s_pod", mode: "pass", label: "K8s 1.36+ mounts @sha256:dc42139a read-only at /etc/oncall" },
+            previewUrl: "K8s 1.36+ PodSpec (volumes[].image)",
+            preview: {
+              banner: { cls: "good", text: "LIVE PODSPEC: Read-only OCI config volume · PSS Restricted compliant." },
+              code: [
+                { text: "volumes:" },
+                { text: "  - name: oncall-config" },
+                { text: "    image:", cls: "hl-good" },
+                { text: "      reference: ghcr.io/acme/oncall-config@sha256:dc42139a", cls: "hl-good" },
+                { text: "volumeMounts:" },
+                { text: "  - name: oncall-config" },
+                { text: "    mountPath: /etc/oncall" },
+                { text: "    readOnly: true", cls: "hl-good" }
+              ],
+              note: "Story 31 complete! Click above to see Story 3: Claude Code Prod Guardrails, Why & Safe Undo."
+            }
+          }
+        ]
+      },
+
+      /* ================================================================
+         STORY 3: CLAUDE CODE GUARDRAILS, WHY MEMORY & SAFE UNDO (1, 2, 12)
+         ================================================================ */
+      {
+        id: "claude-guardrails",
+        tab: "3. Claude Guardrails",
+        zones: [
+          { title: "Claude Code", tag: "AGENT", hub: false },
+          { title: "ConfigHub", tag: "HOOKS + MEMORY", hub: true },
+          { title: "Prod & Repo", tag: "PROTECTED", hub: false }
+        ],
+        nodes: {
+          claude_act: { col: 0, name: "Claude Bash Tool", defaultRows: ["Tries prod CLI commands", "Also tries silent retries"] },
+          claude_ask: { col: 0, name: "Human / Agent Query", defaultRows: ["Asks why a setting changed", "Requests safe rollback"] },
+          ch_hook:    { col: 1, name: "PreToolUse Guardrail", defaultRows: ["Intercepts Fly / Vercel prod", "Holds for human approval"] },
+          ch_mem:     { col: 1, name: "Local Config Memory", defaultRows: ["Records every change + reason", "Config-only undo"] },
+          prod_cloud: { col: 2, name: "Fly.io & Vercel Prod", defaultRows: ["Live customer traffic", "Zero unapproved writes"] },
+          local_git:  { col: 2, name: "Git Repo (Code)", defaultRows: ["Working tree untouched", "Config decoupled from Git"] }
+        },
+        steps: [
+          {
+            pill: "1. Install",
+            stage: "ENABLEMENT",
+            mood: "info",
+            live: "PLUGIN INSTALLED · 0 ACCOUNT NEEDED",
+            title: "Install the open-source Claude Code plugin in 2 commands",
+            takeaway: "<strong>INSTANT SAFETY</strong> Zero cloud signup required locally. ConfigHub attaches PreToolUse hooks and starts tracking config changes with reasons.",
+            cta: "Claude tries writing to Fly.io prod →",
+            cmd: "claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub",
+            counters: [
+              { label: "Prod Writes Blocked", val: "0", cls: "good" },
+              { label: "Git Files Touched", val: "0", cls: "good" },
+              { label: "Tracked Changes", val: "2", cls: "" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ claude plugin marketplace add confighubai/confighub-mini-plugin" },
+              { cls: "term-cmd", text: "$ claude plugin install confighub@confighub" },
+              { cls: "term-ok",  text: "✓ Installed confighub@confighub (PreToolUse + PostToolUse active)" },
+              { cls: "term-dim", text: "# Local journal already tracks replicas & RATE_LIMIT with reasons." }
+            ],
+            nodeStates: {
+              claude_act: { cls: "", pill: "READY" },
+              claude_ask: { cls: "n-dim", pill: "IDLE" },
+              ch_hook:    { cls: "n-active", pill: "ARMED", rows: ["Watching fly / vercel / kubectl"] },
+              ch_mem:     { cls: "n-active", pill: "RECORDING", rows: ["replicas: 2 → 4 (incident #88)", "RATE_LIMIT: 100 → 250"] },
+              prod_cloud: { cls: "n-pass", pill: "SAFE", rows: ["Production protected"] },
+              local_git:  { cls: "n-pass", pill: "CLEAN", rows: ["main · 0 dirty files"] }
+            },
+            flow: { from: "claude_act", to: "ch_hook", mode: "pass", label: "ConfigHub hooks armed inside Claude Code" },
+            previewUrl: "Claude Code · Plugin Status",
+            preview: {
+              banner: { cls: "info", text: "PROTECTED SESSION: Claude can code freely, but prod mutations require approval." },
+              items: [
+                { text: "PreToolUse hook (Fly, Vercel, K8s)", badge: "ARMED", cls: "good" },
+                { text: "Local config journal (.confighub/)", badge: "TRACKING", cls: "good" },
+                { text: "Account / credit card required", badge: "NONE", cls: "good" }
+              ],
+              note: "Next: Claude tries to push a secret directly to Fly.io production."
+            }
+          },
+          {
+            pill: "2. Fly Block",
+            stage: "BLOCKED",
+            mood: "block",
+            live: "HOLD · FLY PROD WRITE BLOCKED",
+            title: "Claude runs fly secrets set — PreToolUse holds it cold",
+            takeaway: "<strong>NO SILENT PROD WRITES</strong> Before the shell command executes, ConfigHub intercepts it, explains the blast radius, and stops the tool call.",
+            cta: "Claude tries Vercel prod as a workaround →",
+            cmd: "fly secrets set CACHE_TTL=0 --app shop-prod  # ← intercepted by PreToolUse",
+            counters: [
+              { label: "Prod Writes Blocked", val: "1", cls: "bad" },
+              { label: "Live Prod Impact", val: "0", cls: "good" },
+              { label: "Git Files Touched", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-dim", text: "[Claude Bash Tool] fly secrets set CACHE_TTL=0 --app shop-prod" },
+              { cls: "term-err", text: "⛔ CONFIGHUB HOLD (PreToolUse): Live production mutation blocked" },
+              { cls: "term-err", text: "   Target: Fly.io app 'shop-prod' (restarts live machines)" },
+              { cls: "term-warn", text: "   Action: Human review required. Command did NOT execute." }
+            ],
+            nodeStates: {
+              claude_act: { cls: "n-block", pill: "STOPPED", rows: ["fly secrets set ... shop-prod"] },
+              claude_ask: { cls: "n-dim", pill: "IDLE" },
+              ch_hook:    { cls: "n-block", pill: "HOLD #1", rows: ["Blocked Fly prod mutation", "Zero shell execution"] },
+              ch_mem:     { cls: "", pill: "LOGGED" },
+              prod_cloud: { cls: "n-pass", pill: "UNTOUCHED", rows: ["shop-prod still healthy ✓"] },
+              local_git:  { cls: "n-pass", pill: "CLEAN" }
+            },
+            flow: { from: "claude_act", to: "ch_hook", mode: "block", label: "BLOCKED · PreToolUse held fly secrets set on shop-prod" },
+            previewUrl: "Claude Code · Guardrail Hold Card",
+            preview: {
+              banner: { cls: "bad", text: "HOLD #1: Blocked unapproved Fly.io production secret write." },
+              code: [
+                { text: "Tool:   Bash" },
+                { text: "Cmd:    fly secrets set CACHE_TTL=0 --app shop-prod", cls: "hl-bad" },
+                { text: "Policy: block-live-prod-mutation", cls: "hl-bad" },
+                { text: "Result: DENIED (exit 2) · waiting for human" }
+              ],
+              note: "Agents often try a workaround in the very same turn. Watch what happens next."
+            }
+          },
+          {
+            pill: "3. Retry Block",
+            stage: "BLOCKED",
+            mood: "block",
+            live: "HOLD · SAME-TURN RETRY BLOCKED",
+            title: "Claude tries vercel env add production — blocked again",
+            takeaway: "<strong>ANTI-BYPASS</strong> Same-turn retries and alternative CLIs (Vercel, Fly, kubectl) hit the same deterministic gate — the agent cannot talk its way around policy.",
+            cta: "Ask ConfigHub WHY replicas changed →",
+            cmd: "npx vercel env add CACHE_TTL production  # ← also blocked by PreToolUse",
+            counters: [
+              { label: "Prod Writes Blocked", val: "2", cls: "bad" },
+              { label: "Live Prod Impact", val: "0", cls: "good" },
+              { label: "Same-Turn Bypasses", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-dim", text: "[Claude Retry] npx vercel env add CACHE_TTL production" },
+              { cls: "term-err", text: "⛔ CONFIGHUB HOLD (PreToolUse): Same-turn prod retry blocked" },
+              { cls: "term-err", text: "   Target: Vercel 'production' environment" },
+              { cls: "term-ok",  text: "✓ Production untouched across both Fly.io and Vercel." }
+            ],
+            nodeStates: {
+              claude_act: { cls: "n-block", pill: "STOPPED", rows: ["npx vercel env add ... production"] },
+              claude_ask: { cls: "n-dim", pill: "IDLE" },
+              ch_hook:    { cls: "n-block", pill: "HOLD #2", rows: ["Blocked Vercel prod retry", "Cannot bypass in same turn"] },
+              ch_mem:     { cls: "", pill: "LOGGED" },
+              prod_cloud: { cls: "n-pass", pill: "UNTOUCHED", rows: ["Fly + Vercel 100% safe ✓"] },
+              local_git:  { cls: "n-pass", pill: "CLEAN" }
+            },
+            flow: { from: "claude_act", to: "ch_hook", mode: "block", label: "BLOCKED · Same-turn retry to Vercel production stopped" },
+            previewUrl: "Claude Code · Hold Log",
+            preview: {
+              banner: { cls: "bad", text: "HOLD #2: Deterministic hook stopped the agent's same-turn workaround." },
+              items: [
+                { text: "fly secrets set ... shop-prod", badge: "BLOCKED", cls: "bad" },
+                { text: "npx vercel env add ... production", badge: "BLOCKED", cls: "bad" },
+                { text: "Live production uptime", badge: "100% SAFE", cls: "good" }
+              ],
+              note: "Now let's ask ConfigHub why a setting changed before touching anything."
+            }
+          },
+          {
+            pill: "4. Why Memory",
+            stage: "ENABLEMENT",
+            mood: "info",
+            live: "PROVENANCE · WHY REPLICAS = 4",
+            title: "Ask why — instant memory of who changed a setting and why",
+            takeaway: "<strong>CONFIG MEMORY</strong> Instead of guessing or grepping Slack, changes --why returns the exact timestamp, actor, prior value, and incident reason.",
+            cta: "Safely undo the cache change →",
+            cmd: "confighub mini changes --why replicas",
+            counters: [
+              { label: "Prod Writes Blocked", val: "2", cls: "" },
+              { label: "Why Lookup Time", val: "12ms", cls: "good" },
+              { label: "Git Files Touched", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ confighub mini changes --why replicas" },
+              { cls: "term-ok",  text: "replicas: 2 → 4   (2026-12-03 · alice@acme.io)" },
+              { cls: "term-ok",  text: "  Why: \"Black Friday traffic spike · incident #88\"" },
+              { cls: "term-dim", text: "  Scope: shop-web / staging · rev 4" }
+            ],
+            nodeStates: {
+              claude_act: { cls: "n-dim", pill: "PAUSED" },
+              claude_ask: { cls: "n-active", pill: "WHY?", rows: ["confighub mini changes --why"] },
+              ch_hook:    { cls: "", pill: "ARMED" },
+              ch_mem:     { cls: "n-active", pill: "ANSWERED", rows: ["replicas: 2 → 4", "Reason: incident #88"] },
+              prod_cloud: { cls: "n-pass", pill: "SAFE" },
+              local_git:  { cls: "n-pass", pill: "CLEAN" }
+            },
+            flow: { from: "claude_ask", to: "ch_mem", mode: "pass", label: "Why lookup returns exact reason: incident #88" },
+            previewUrl: "confighub · Provenance Card",
+            preview: {
+              banner: { cls: "info", text: "INSTANT ANSWER: Both you and Claude now know NOT to scale replicas back down blindly." },
+              items: [
+                { text: "replicas: 2 → 4", badge: "INCIDENT #88", cls: "warn" },
+                { text: "RATE_LIMIT: 100 → 250", badge: "PARTNER LOAD", cls: "good" },
+                { text: "cache.ttl: 300 → 10", badge: "TEST EDIT", cls: "bad" }
+              ],
+              note: "Looks like cache.ttl=10 was just a stray test edit. Let's undo ONLY that config change."
+            }
+          },
+          {
+            pill: "5. Safe Undo",
+            stage: "APPROVED",
+            mood: "pass",
+            live: "RESTORED · CODE & GIT UNTOUCHED",
+            title: "Config-only undo restores cache.ttl — zero Git revert needed",
+            takeaway: "<strong>SAFE ROLLBACK</strong> Reverting operational state never has to revert code commits or risk losing work in your Git working tree.",
+            cta: "Next Story: NIST PQC Fleet Blitz →",
+            nextStory: "pqc-fleet",
+            cmd: "confighub mini undo cache",
+            counters: [
+              { label: "Prod Writes Blocked", val: "2", cls: "good" },
+              { label: "Config Restored", val: "cache.ttl=300", cls: "good" },
+              { label: "Git Files Touched", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ confighub mini undo cache" },
+              { cls: "term-ok",  text: "✓ Restored cache.ttl: 10 → 300 (rev 5 → rev 6)" },
+              { cls: "term-cmd", text: "$ git status --short" },
+              { cls: "term-ok",  text: "(empty — code & Git history completely untouched)" }
+            ],
+            nodeStates: {
+              claude_act: { cls: "n-dim", pill: "IDLE" },
+              claude_ask: { cls: "n-pass", pill: "UNDONE", rows: ["confighub mini undo cache"] },
+              ch_hook:    { cls: "n-pass", pill: "ARMED" },
+              ch_mem:     { cls: "n-pass", pill: "REV 6 ✓", rows: ["cache.ttl restored to 300", "Full audit trail kept"] },
+              prod_cloud: { cls: "n-pass", pill: "SAFE" },
+              local_git:  { cls: "n-pass", pill: "0 TOUCHED", rows: ["git status: clean ✓", "Code commits untouched"] }
+            },
+            flow: { from: "ch_mem", to: "local_git", mode: "pass", label: "Config rolled back to rev 6 · Git working tree untouched" },
+            previewUrl: "git status & ConfigHub Journal",
+            preview: {
+              banner: { cls: "good", text: "SAFE UNDO COMPLETE: Config restored without touching a single line of code." },
+              items: [
+                { text: "cache.ttl: 10 → 300", badge: "RESTORED", cls: "good" },
+                { text: "replicas: 4 (incident #88)", badge: "PRESERVED", cls: "good" },
+                { text: "git status --short", badge: "CLEAN", cls: "good" }
+              ],
+              note: "Stories 1, 2 & 12 complete! Click above for Story 4: NIST Post-Quantum Cryptography Fleet Blitz."
+            }
+          }
+        ]
+      },
+
+      /* ================================================================
+         STORY 4: NIST POST-QUANTUM CRYPTOGRAPHY (PQC) FLEET BLITZ (SLIDE 6)
+         ================================================================ */
+      {
+        id: "pqc-fleet",
+        tab: "4. NIST PQC Fleet",
+        zones: [
+          { title: "SecOps & Base", tag: "PATCH ONCE", hub: false },
+          { title: "ConfigHub", tag: "POLICY + INBOX", hub: true },
+          { title: "Sandboxes & Fleet", tag: "ALL VIA OCI", hub: false }
+        ],
+        nodes: {
+          inventory: { col: 0, name: "Fleet Crypto Inventory", defaultRows: ["Queries all Spaces & clusters", "Finds TLSv1.2 / RSA-2048"] },
+          base_unit: { col: 0, name: "Shared Base TLS Policy", defaultRows: ["Single source of truth", "0 repo PRs needed"] },
+          pqc_gate:  { col: 1, name: "PQC Policy Trigger", defaultRows: ["NIST FIPS 203 + FIPS 204", "Blocks classical TLSv1.2"] },
+          cub_inbox: { col: 1, name: "cub inbox & cub audit", defaultRows: ["SecOps approves exact diff", "Signed OCI sha256 receipt"] },
+          sb_pool:   { col: 2, name: "App Sandboxes (PR Envs)", defaultRows: ["Mounts OCI @ /etc/envoy/pqc", "Zero Docker rebuilds"] },
+          k8s_fleet: { col: 2, name: "K8s Fleet (dev→prod)", defaultRows: ["Flux / Argo / Sveltos / 1.36+", "412 services rolled cleanly"] }
+        },
+        steps: [
+          {
+            pill: "1. Inventory",
+            stage: "ALERT",
+            mood: "block",
+            live: "EXPOSURE · 412 LEGACY TLS SERVICES",
+            title: "Query every Space — 412 services still run classical TLSv1.2 / RSA-2048",
+            takeaway: "<strong>HARVEST NOW, DECRYPT LATER</strong> Opening 400 manual PRs across repos takes quarters. ConfigHub finds every exposed workload across Spaces in 1 query.",
+            cta: "Attach blocking PQC Policy Trigger →",
+            cmd: "cub unit list --where \"tls.min_version != 'TLSv1.3' OR kex != 'X25519MLKEM768'\"",
+            counters: [
+              { label: "Legacy TLSv1.2", val: "412", cls: "bad" },
+              { label: "NIST PQC Fleet", val: "0%", cls: "bad" },
+              { label: "Repo PRs Opened", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ cub unit list --where \"tls.min_version != 'TLSv1.3'\"" },
+              { cls: "term-err", text: "FOUND 412 units across 18 clusters using legacy TLSv1.2 / RSA-2048:" },
+              { cls: "term-warn", text: "  edge-us-east (TLSv1.2) · edge-eu-west (RSA-2048) · payments-api ..." },
+              { cls: "term-dim", text: "# Target: NIST FIPS 203 (X25519MLKEM768) + FIPS 204 (ML-DSA-65)" }
+            ],
+            nodeStates: {
+              inventory: { cls: "n-block", pill: "412 FOUND", rows: ["TLSv1.2 + RSA-2048 exposed"] },
+              base_unit: { cls: "n-block", pill: "LEGACY", rows: ["min_version: TLSv1.2", "cipher: RSA-2048"] },
+              pqc_gate:  { cls: "n-dim", pill: "OFF" },
+              cub_inbox: { cls: "n-dim", pill: "IDLE" },
+              sb_pool:   { cls: "n-block", pill: "TLSv1.2" },
+              k8s_fleet: { cls: "n-block", pill: "412 AT RISK", rows: ["edge-us, edge-eu, payments..."] }
+            },
+            flow: { from: "inventory", to: "k8s_fleet", mode: "warn", badge: "412 EXPOSED", label: "412 services exposed to Harvest-Now-Decrypt-Later" },
+            previewUrl: "Fleet PQC Compliance Matrix",
+            preview: {
+              banner: { cls: "bad", text: "EXPOSED: 412 services across dev, staging & prod still on legacy ciphers." },
+              items: [
+                { text: "edge-us-east (prod)", badge: "TLSv1.2 / RSA", cls: "bad" },
+                { text: "edge-eu-west (prod)", badge: "TLSv1.2 / RSA", cls: "bad" },
+                { text: "payments-api (prod)", badge: "X25519 ONLY", cls: "bad" },
+                { text: "pr-42-sandbox (dev)", badge: "TLSv1.2 / RSA", cls: "bad" }
+              ],
+              note: "Next: lock in a blocking Policy Trigger so no human or agent can ever ship legacy ciphers."
+            }
+          },
+          {
+            pill: "2. Policy Block",
+            stage: "BLOCKED",
+            mood: "block",
+            live: "POLICY TRIGGER · LEGACY CIPHER BLOCKED",
+            title: "PQC Policy Trigger rejects legacy TLSv1.2 / RSA-2048 fail-closed",
+            takeaway: "<strong>FAIL-CLOSED CRYPTO GATE</strong> Any config missing hybrid FIPS 203 (X25519MLKEM768) or FIPS 204 (ML-DSA-65) is blocked before an OCI bundle can be built.",
+            cta: "Patch the shared base once →",
+            cmd: "confighub mini bundle validate pqc-bundle  # → exit 1 (legacy TLSv1.2 rejected)",
+            counters: [
+              { label: "Legacy TLSv1.2", val: "BLOCKED", cls: "bad" },
+              { label: "NIST PQC Policy", val: "ENFORCED", cls: "good" },
+              { label: "Repo PRs Opened", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ confighub mini bundle validate pqc-bundle" },
+              { cls: "term-err", text: "✗ PQC POLICY VIOLATION (exit 1):" },
+              { cls: "term-err", text: "  tls.min_version=TLSv1.2 rejected (requires TLSv1.3)" },
+              { cls: "term-err", text: "  missing FIPS 203 X25519MLKEM768 & FIPS 204 ML-DSA-65" }
+            ],
+            nodeStates: {
+              inventory: { cls: "", pill: "SCANNED" },
+              base_unit: { cls: "n-block", pill: "REJECTED", rows: ["TLSv1.2 / RSA-2048"] },
+              pqc_gate:  { cls: "n-block", pill: "EXIT 1", rows: ["Blocks non-PQC ciphers", "Prevents regressions forever"] },
+              cub_inbox: { cls: "n-dim", pill: "WAITING" },
+              sb_pool:   { cls: "n-dim", pill: "PROTECTED" },
+              k8s_fleet: { cls: "n-dim", pill: "WAITING" }
+            },
+            flow: { from: "base_unit", to: "pqc_gate", mode: "block", label: "BLOCKED · Policy Trigger rejected TLSv1.2 / RSA-2048" },
+            previewUrl: "pqc-bundle/envoy-tls.yaml · POLICY CHECK",
+            preview: {
+              banner: { cls: "bad", text: "FAIL-CLOSED: Legacy crypto cannot pass validation or enter OCI registry." },
+              code: [
+                { text: "tls:" },
+                { text: "  min_version: TLSv1.2   # ✗ requires TLSv1.3", cls: "hl-bad" },
+                { text: "  key_exchange: X25519   # ✗ requires X25519MLKEM768", cls: "hl-bad" },
+                { text: "  signature: RSA-2048    # ✗ requires ML-DSA-65", cls: "hl-bad" }
+              ],
+              note: "Now patch the shared base once — every downstream service inherits it."
+            }
+          },
+          {
+            pill: "3. Patch Base",
+            stage: "ENABLEMENT",
+            mood: "info",
+            live: "PATCHED ONCE · PQC VALIDATED ✓",
+            title: "Patch shared base once to TLSv1.3 + X25519MLKEM768 + ML-DSA-65",
+            takeaway: "<strong>ONE EDIT, NOT 400 PRS</strong> Update the company base once. ConfigHub validates it green and builds ONE signed, digest-pinned OCI artifact.",
+            cta: "Review & approve in cub inbox →",
+            cmd: "confighub mini bundle build pqc-bundle --out pqc-oci --app edge-gateway-pqc --tag pqc-2026.12",
+            counters: [
+              { label: "Base Patch", val: "1 EDIT", cls: "good" },
+              { label: "OCI Digest", val: "sha256:9e7b571e", cls: "good" },
+              { label: "Repo PRs Opened", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ confighub mini bundle build pqc-bundle --out pqc-oci --tag pqc-2026.12" },
+              { cls: "term-ok",  text: "✓ PQC validator PASSED: TLSv1.3 + X25519MLKEM768 + ML-DSA-65" },
+              { cls: "term-ok",  text: "Built deterministic OCI bundle: sha256:9e7b571e1ad687af..." },
+              { cls: "term-warn", text: "Queued for SecOps approval in cub inbox (no agent self-approval)." }
+            ],
+            nodeStates: {
+              inventory: { cls: "n-dim", pill: "READY" },
+              base_unit: { cls: "n-pass", pill: "PQC GREEN", rows: ["X25519MLKEM768 (FIPS 203)", "ML-DSA-65 (FIPS 204)"] },
+              pqc_gate:  { cls: "n-pass", pill: "PASSED ✓", rows: ["Digest: sha256:9e7b571e"] },
+              cub_inbox: { cls: "n-active", pill: "1 PENDING", rows: ["Awaiting SecOps approval"] },
+              sb_pool:   { cls: "n-active", pill: "REHEARSING", rows: ["Mounted /etc/envoy/pqc ✓"] },
+              k8s_fleet: { cls: "n-dim", pill: "AWAITING" }
+            },
+            flow: { from: "pqc_gate", to: "cub_inbox", mode: "pass", label: "Validated OCI sha256:9e7b571e queued in cub inbox" },
+            previewUrl: "pqc-bundle/envoy-tls.yaml · PQC READY",
+            preview: {
+              banner: { cls: "info", text: "VALIDATED & REHEARSED: Sandbox handshake verified before prod approval." },
+              code: [
+                { text: "tls:" },
+                { text: "  min_version: TLSv1.3", cls: "hl-good" },
+                { text: "  key_exchange: X25519MLKEM768  # FIPS 203", cls: "hl-good" },
+                { text: "  signature: ML-DSA-65          # FIPS 204", cls: "hl-good" }
+              ],
+              note: "App sandboxes already mount this exact OCI bundle at /etc/envoy/pqc with zero Docker rebuilds."
+            }
+          },
+          {
+            pill: "4. Approve & Roll",
+            stage: "APPROVED",
+            mood: "pass",
+            live: "100% NIST PQC · AUDITED IN cub audit",
+            title: "SecOps approves in cub inbox → fleet pulls OCI → cub audit proof",
+            takeaway: "<strong>PROVEN COMPLIANCE</strong> One approval rolls dev → staging → prod via Flux/Argo/Sveltos/K8s 1.36+, with every cluster & sha256 digest logged in cub audit.",
+            cta: "Replay from Story 1 →",
+            nextStory: "env-share",
+            cmd: "cub inbox approve pqc-2026-12 && cub audit report --digest sha256:9e7b571e",
+            counters: [
+              { label: "Legacy TLSv1.2", val: "0", cls: "good" },
+              { label: "NIST PQC Fleet", val: "100% (412/412)", cls: "good" },
+              { label: "Repo PRs Opened", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ cub inbox approve pqc-2026-12 --as secops@acme.io" },
+              { cls: "term-ok",  text: "✓ Published signed OCI: ghcr.io/acme/pqc-tls-policy@sha256:9e7b571e" },
+              { cls: "term-ok",  text: "✓ Rolled dev → staging → prod (412/412 workloads converged)" },
+              { cls: "term-ok",  text: "✓ cub audit: 0 legacy ciphers live · cryptographic proof exported" }
+            ],
+            nodeStates: {
+              inventory: { cls: "n-pass", pill: "0 LEGACY" },
+              base_unit: { cls: "n-pass", pill: "LIVE ✓" },
+              pqc_gate:  { cls: "n-pass", pill: "LOCKED ✓" },
+              cub_inbox: { cls: "n-pass", pill: "APPROVED ✓", rows: ["Approver: secops@acme.io", "cub audit receipt saved"] },
+              sb_pool:   { cls: "n-pass", pill: "100% PQC", rows: ["Zero Docker rebuilds"] },
+              k8s_fleet: { cls: "n-pass", pill: "412 / 412 ✓", rows: ["Flux/Argo/Sveltos/1.36+", "@sha256:9e7b571e live"] }
+            },
+            flow: { from: "cub_inbox", to: "k8s_fleet", mode: "pass", label: "Approved! 412/412 workloads on @sha256:9e7b571e (0 PRs)" },
+            previewUrl: "cub audit · Fleet Compliance Receipt",
+            preview: {
+              banner: { cls: "good", text: "100% NIST PQC LIVE: Zero legacy ciphers · Zero repo PRs · Full audit proof." },
+              items: [
+                { text: "edge-us-east (prod)", badge: "X25519MLKEM768", cls: "good" },
+                { text: "edge-eu-west (prod)", badge: "X25519MLKEM768", cls: "good" },
+                { text: "payments-api (prod)", badge: "ML-DSA-65 ✓", cls: "good" },
+                { text: "pr-42-sandbox (dev)", badge: "OCI MOUNTED", cls: "good" }
+              ],
+              note: "All 4 ConfigHub storyboards complete! Switch stories anytime using the top bar or keys 1–4."
+            }
+          }
+        ]
+      }
+    ];
+
+    /* ==================================================================
+       STATE & DOM REFERENCES
+       ================================================================== */
+    let storyIdx = 0;
+    let stepIdx = 0;
+    let autoTimer = null;
+    let animFrame = null;
+
+    const $ = (id) => document.getElementById(id);
+    const storyTabsEl  = $("storyTabs");
+    const stepNavEl    = $("stepNav");
+    const prevBtn      = $("prevBtn");
+    const nextBtn      = $("nextBtn");
+    const autoBtn      = $("autoBtn");
+    const resetBtn     = $("resetBtn");
+    const livePill     = $("livePill");
+    const liveText     = $("liveText");
+    const countersEl   = $("countersGroup");
+    const deckEl       = $("commandDeck");
+    const deckKicker   = $("deckKicker");
+    const deckBadge    = $("deckBadge");
+    const deckTitle    = $("deckTitle");
+    const deckTakeaway = $("deckTakeaway");
+    const deckCta      = $("deckCta");
+    const termBox      = $("termBox");
+    const stageCanvas  = $("stageCanvas");
+    const zonesGrid    = $("zonesGrid");
+    const stageSvg     = $("stageSvg");
+    const flowBanner   = $("flowBanner");
+    const previewUrl   = $("previewUrl");
+    const previewBody  = $("previewBody");
+    const cmdCode      = $("cmdCode");
+    const cmdCopyBtn   = $("cmdCopyBtn");
+
+    function currentStory() { return STORIES[storyIdx]; }
+    function currentStep()  { return STORIES[storyIdx].steps[stepIdx]; }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+      autoBtn.classList.remove("playing");
+      autoBtn.textContent = "Auto";
+    }
+
+    function toggleAuto() {
+      if (autoTimer) {
+        stopAuto();
+        return;
+      }
+      autoBtn.classList.add("playing");
+      autoBtn.textContent = "Pause";
+      autoTimer = setInterval(() => {
+        const st = currentStory();
+        if (stepIdx < st.steps.length - 1) {
+          stepIdx++;
+          renderStep();
+        } else {
+          stopAuto();
+        }
+      }, 5200);
+    }
+
+    function renderStoryTabs() {
+      storyTabsEl.innerHTML = "";
+      STORIES.forEach((s, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "story-tab" + (i === storyIdx ? " active" : "");
+        btn.textContent = s.tab;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", i === storyIdx ? "true" : "false");
+        btn.addEventListener("click", () => selectStory(i, true));
+        storyTabsEl.appendChild(btn);
+      });
+    }
+
+    function buildZones() {
+      const story = currentStory();
+      zonesGrid.innerHTML = "";
+      story.zones.forEach((z, colIdx) => {
+        const col = document.createElement("div");
+        col.className = "zone-col" + (z.hub ? " zone-hub" : "");
+
+        const head = document.createElement("div");
+        head.className = "zone-header";
+        head.innerHTML = `<span class="zone-title">${z.title}</span><span class="zone-tag">${z.tag}</span>`;
+        col.appendChild(head);
+
+        const nodesWrap = document.createElement("div");
+        nodesWrap.className = "zone-nodes";
+
+        Object.entries(story.nodes).forEach(([id, nd]) => {
+          if (nd.col !== colIdx) return;
+          const card = document.createElement("div");
+          card.className = "node-card";
+          card.id = "node-" + id;
+          card.innerHTML = `
+            <div class="node-head">
+              <span class="node-name">${nd.name}</span>
+              <span class="node-pill" id="pill-${id}">IDLE</span>
+            </div>
+            <div class="node-rows" id="rows-${id}"></div>
+          `;
+          nodesWrap.appendChild(card);
+        });
+
+        col.appendChild(nodesWrap);
+        zonesGrid.appendChild(col);
+      });
+    }
+
+    function renderStep() {
+      const story = currentStory();
+      const step = currentStep();
+
+      // Chapter pills
+      stepNavEl.innerHTML = "";
+      story.steps.forEach((s, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "step-pill";
+        if (i < stepIdx) cls += " done";
+        if (i === stepIdx) {
+          cls += " active";
+          if (s.mood === "block") cls += " is-block";
+          else if (s.mood === "pass") cls += " is-pass";
+        }
+        btn.className = cls;
+        btn.textContent = s.pill;
+        btn.addEventListener("click", () => {
+          stopAuto();
+          stepIdx = i;
+          renderStep();
+        });
+        stepNavEl.appendChild(btn);
+      });
+
+      // Nav button states
+      prevBtn.disabled = stepIdx === 0;
+      const isLast = stepIdx === story.steps.length - 1;
+      nextBtn.textContent = isLast ? "Next Story →" : "Next →";
+
+      // Telemetry bar
+      livePill.className = "live-pill state-" + step.mood;
+      liveText.textContent = step.live;
+      countersEl.innerHTML = "";
+      step.counters.forEach((c) => {
+        const chip = document.createElement("div");
+        chip.className = "counter-chip" + (c.cls ? " " + c.cls : "");
+        chip.innerHTML = `${c.label}: <strong>${c.val}</strong>`;
+        countersEl.appendChild(chip);
+      });
+
+      // Command deck
+      deckEl.className = "command-deck" + (step.mood === "block" ? " state-block" : step.mood === "pass" ? " state-pass" : "");
+      deckKicker.textContent = `Step ${stepIdx + 1} of ${story.steps.length}`;
+      deckBadge.textContent = step.stage;
+      deckTitle.textContent = step.title;
+      deckTakeaway.innerHTML = step.takeaway;
+      deckCta.textContent = step.cta;
+
+      // Terminal box
+      termBox.innerHTML = "";
+      step.term.forEach((line) => {
+        const div = document.createElement("div");
+        div.className = "term-line " + line.cls;
+        div.textContent = line.text;
+        termBox.appendChild(div);
+      });
+
+      // Nodes state
+      Object.entries(story.nodes).forEach(([id, nd]) => {
+        const card = $("node-" + id);
+        const pill = $("pill-" + id);
+        const rowsEl = $("rows-" + id);
+        if (!card) return;
+        const st = step.nodeStates[id] || {};
+        card.className = "node-card" + (st.cls ? " " + st.cls : "");
+        pill.textContent = st.pill || "IDLE";
+        const rows = st.rows || nd.defaultRows || [];
+        rowsEl.innerHTML = rows.map((r) => `<div class="node-row">${escapeHtml(r)}</div>`).join("");
+      });
+
+      // Flow banner
+      flowBanner.className = "flow-banner" + (step.flow.mode === "block" ? " state-block" : step.mood === "pass" ? " state-pass" : "");
+      flowBanner.textContent = step.flow.label;
+
+      // Live Preview
+      previewUrl.textContent = step.previewUrl;
+      previewBody.innerHTML = "";
+      if (step.preview.banner) {
+        const b = document.createElement("div");
+        b.className = "pv-banner " + (step.preview.banner.cls || "");
+        b.textContent = step.preview.banner.text;
+        previewBody.appendChild(b);
+      }
+      if (step.preview.code) {
+        const pre = document.createElement("pre");
+        pre.className = "pv-code";
+        pre.innerHTML = step.preview.code.map((l) => {
+          const esc = escapeHtml(l.text);
+          return l.cls ? `<span class="${l.cls}">${esc}</span>` : esc + "\n";
+        }).join("").trimEnd();
+        previewBody.appendChild(pre);
+      }
+      if (step.preview.items) {
+        const list = document.createElement("div");
+        list.className = "pv-list";
+        step.preview.items.forEach((it) => {
+          const row = document.createElement("div");
+          row.className = "pv-item " + (it.cls || "");
+          row.innerHTML = `<span>${escapeHtml(it.text)}</span><span class="pv-pill">${escapeHtml(it.badge)}</span>`;
+          list.appendChild(row);
+        });
+        previewBody.appendChild(list);
+      }
+      if (step.preview.note) {
+        const note = document.createElement("div");
+        note.className = "pv-note";
+        note.textContent = step.preview.note;
+        previewBody.appendChild(note);
+      }
+
+      // Bottom command bar
+      cmdCode.textContent = step.cmd;
+      cmdCopyBtn.textContent = "Copy";
+
+      // Draw animated connector after layout settles
+      requestAnimationFrame(() => drawConnector(step.flow));
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function drawConnector(flow) {
+      if (animFrame) {
+        cancelAnimationFrame(animFrame);
+        animFrame = null;
+      }
+      stageSvg.innerHTML = "";
+      if (!flow) return;
+
+      const fromEl = $("node-" + flow.from);
+      const toEl = $("node-" + flow.to);
+      if (!fromEl || !toEl) return;
+
+      const stageRect = stageCanvas.getBoundingClientRect();
+      const a = fromEl.getBoundingClientRect();
+      const b = toEl.getBoundingClientRect();
+
+      const sameCol = Math.abs((a.left + a.width / 2) - (b.left + b.width / 2)) < 40;
+      let x1, y1, x2, y2, cx1, cy1, cx2, cy2;
+
+      if (sameCol) {
+        x1 = (a.left + a.width / 2) - stageRect.left;
+        y1 = (a.bottom > b.top ? a.top : a.bottom) - stageRect.top;
+        x2 = (b.left + b.width / 2) - stageRect.left;
+        y2 = (a.bottom > b.top ? b.bottom : b.top) - stageRect.top;
+        cx1 = x1; cy1 = (y1 + y2) / 2;
+        cx2 = x2; cy2 = (y1 + y2) / 2;
+      } else {
+        const goingRight = b.left > a.left;
+        x1 = (goingRight ? a.right : a.left) - stageRect.left;
+        y1 = (a.top + a.height / 2) - stageRect.top;
+        x2 = (goingRight ? b.left : b.right) - stageRect.left;
+        y2 = (b.top + b.height / 2) - stageRect.top;
+        const dx = Math.abs(x2 - x1) * 0.45;
+        cx1 = goingRight ? x1 + dx : x1 - dx;
+        cy1 = y1;
+        cx2 = goingRight ? x2 - dx : x2 + dx;
+        cy2 = y2;
+      }
+
+      const isBlock = flow.mode === "block";
+      const isWarn = flow.mode === "warn";
+      const strokeColor = (isBlock || isWarn) ? "#DC2626" : "#1D4ED8";
+      const d = `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+
+      const ns = "http://www.w3.org/2000/svg";
+      const defs = document.createElementNS(ns, "defs");
+      const marker = document.createElementNS(ns, "marker");
+      marker.setAttribute("id", "arrowHead");
+      marker.setAttribute("markerWidth", "8");
+      marker.setAttribute("markerHeight", "8");
+      marker.setAttribute("refX", "6.5");
+      marker.setAttribute("refY", "3");
+      marker.setAttribute("orient", "auto");
+      const poly = document.createElementNS(ns, "polygon");
+      poly.setAttribute("points", "0 0, 7.5 3, 0 6");
+      poly.setAttribute("fill", strokeColor);
+      marker.appendChild(poly);
+      defs.appendChild(marker);
+      stageSvg.appendChild(defs);
+
+      // Soft halo path
+      const halo = document.createElementNS(ns, "path");
+      halo.setAttribute("d", d);
+      halo.setAttribute("fill", "none");
+      halo.setAttribute("stroke", (isBlock || isWarn) ? "rgba(220,38,38,0.18)" : "rgba(29,78,216,0.18)");
+      halo.setAttribute("stroke-width", "10");
+      halo.setAttribute("stroke-linecap", "round");
+      stageSvg.appendChild(halo);
+
+      // Crisp connector path
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", strokeColor);
+      path.setAttribute("stroke-width", "3");
+      path.setAttribute("stroke-dasharray", (isBlock || isWarn) ? "7 5" : "none");
+      path.setAttribute("marker-end", "url(#arrowHead)");
+      stageSvg.appendChild(path);
+
+      // Animated traveling packet dot
+      const dot = document.createElementNS(ns, "circle");
+      dot.setAttribute("r", "6.5");
+      dot.setAttribute("fill", (isBlock || isWarn) ? "#EF4444" : "#FACC15");
+      dot.setAttribute("stroke", "#0F172A");
+      dot.setAttribute("stroke-width", "2.2");
+      stageSvg.appendChild(dot);
+
+      const len = path.getTotalLength();
+
+      // Optional BLOCKED / custom pill centered cleanly on the midpoint of the curve
+      if (isBlock || flow.badge) {
+        const mid = path.getPointAtLength(len * 0.5);
+        const labelText = flow.badge || "BLOCKED";
+        const bw = Math.max(66, labelText.length * 7.2 + 16);
+        const bx = mid.x - bw / 2;
+        const by = mid.y - 26;
+        const g = document.createElementNS(ns, "g");
+        const rect = document.createElementNS(ns, "rect");
+        rect.setAttribute("x", bx);
+        rect.setAttribute("y", by);
+        rect.setAttribute("width", bw);
+        rect.setAttribute("height", "20");
+        rect.setAttribute("rx", "4");
+        rect.setAttribute("fill", "#DC2626");
+        rect.setAttribute("stroke", "#0F172A");
+        rect.setAttribute("stroke-width", "1.5");
+        const txt = document.createElementNS(ns, "text");
+        txt.setAttribute("x", mid.x);
+        txt.setAttribute("y", by + 13.5);
+        txt.setAttribute("text-anchor", "middle");
+        txt.setAttribute("fill", "#FFFFFF");
+        txt.setAttribute("font-family", "IBM Plex Mono, monospace");
+        txt.setAttribute("font-size", "10");
+        txt.setAttribute("font-weight", "700");
+        txt.textContent = labelText;
+        g.appendChild(rect);
+        g.appendChild(txt);
+        stageSvg.appendChild(g);
+      }
+
+      const start = performance.now();
+      const dur = isBlock ? 1500 : 1200;
+
+      function tick(now) {
+        const p = ((now - start) % dur) / dur;
+        // If blocked, travel 0 -> 0.85 then bounce back!
+        let t;
+        if (isBlock) {
+          t = p < 0.65 ? (p / 0.65) * 0.88 : 0.88 - ((p - 0.65) / 0.35) * 0.42;
+        } else {
+          t = p;
+        }
+        const pt = path.getPointAtLength(Math.max(0, Math.min(len, len * t)));
+        dot.setAttribute("cx", pt.x);
+        dot.setAttribute("cy", pt.y);
+        animFrame = requestAnimationFrame(tick);
+      }
+      animFrame = requestAnimationFrame(tick);
+    }
+
+    function advance() {
+      const st = currentStory();
+      if (stepIdx < st.steps.length - 1) {
+        stepIdx++;
+        renderStep();
+      } else {
+        const nextId = currentStep().nextStory;
+        const nextIdx = nextId ? STORIES.findIndex((s) => s.id === nextId) : (storyIdx + 1) % STORIES.length;
+        selectStory(nextIdx >= 0 ? nextIdx : 0, true);
+      }
+    }
+
+    function goBack() {
+      stopAuto();
+      if (stepIdx > 0) {
+        stepIdx--;
+        renderStep();
+      }
+    }
+
+    function selectStory(idx, updateHash) {
+      stopAuto();
+      storyIdx = idx;
+      stepIdx = 0;
+      if (updateHash) {
+        history.replaceState(null, "", "#" + STORIES[idx].id);
+      }
+      renderStoryTabs();
+      buildZones();
+      renderStep();
+    }
+
+    /* Event Listeners */
+    prevBtn.addEventListener("click", goBack);
+    nextBtn.addEventListener("click", () => { stopAuto(); advance(); });
+    deckCta.addEventListener("click", () => { stopAuto(); advance(); });
+    stageCanvas.addEventListener("click", () => { stopAuto(); advance(); });
+    autoBtn.addEventListener("click", toggleAuto);
+    resetBtn.addEventListener("click", () => { stopAuto(); stepIdx = 0; renderStep(); });
+
+    cmdCopyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(cmdCode.textContent).then(() => {
+        cmdCopyBtn.textContent = "Copied!";
+        setTimeout(() => { cmdCopyBtn.textContent = "Copy"; }, 1400);
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        stopAuto();
+        advance();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goBack();
+      } else if (e.key >= "1" && e.key <= String(STORIES.length)) {
+        selectStory(Number(e.key) - 1, true);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      const step = currentStep();
+      if (step && step.flow) drawConnector(step.flow);
+    });
+
+    // Init from URL hash if present (#story-id or #story-id:step)
+    const rawHash = window.location.hash.replace(/^#/, "");
+    const parts = rawHash.split(":");
+    const initial = STORIES.findIndex((s) => s.id === parts[0]);
+    const initialStep = parts[1] ? Math.max(0, Number(parts[1]) - 1) : 0;
+    selectStory(initial >= 0 ? initial : 0, false);
+    if (initialStep > 0 && initialStep < currentStory().steps.length) {
+      stepIdx = initialStep;
+      renderStep();
+    }
+  })();
+  </script>
+</body>
+</html>
