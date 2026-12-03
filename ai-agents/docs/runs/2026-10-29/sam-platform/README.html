@@ -83,12 +83,12 @@ Kept as yours: a later version will not overwrite it. Reason recorded: Productio
 $ cub mini pull-key vm-staging api --variant staging
 $ cub mini pull-key vm-live api --variant live
 $ VM cp (the two keys, from the laptop) ~/.confighub-vm/keys/; confighub-mini-app mini install-plugin ~/.confighub-vm
-cub mini is now in /home/alexis/.confighub-vm, linked to /home/alexis/mini/confighub-mini-0.9.0-mini.5-linux-arm64; nothing was copied.
-$ VM cub auth login --new-context --private-key=/home/alexis/.confighub-vm/keys/vm-staging.jwk --server http://host.internal:27685; cub context rename NAME vm-staging
+cub mini is now in $HOME/.confighub-vm, linked to $HOME/mini/confighub-mini-0.9.0-mini.5-linux-arm64; nothing was copied.
+$ VM cub auth login --new-context --private-key=$HOME/.confighub-vm/keys/vm-staging.jwk --server http://host.internal:27685; cub context rename NAME vm-staging
 Token Status         valid until 2026-10-30T17:35:57Z
 Successfully renamed context &quot;doze-cub&quot; to &quot;vm-staging&quot;
 Note: &quot;vm-staging&quot; is now the current context
-$ VM cub auth login --new-context --private-key=/home/alexis/.confighub-vm/keys/vm-live.jwk --server http://host.internal:27685; cub context rename NAME vm-live
+$ VM cub auth login --new-context --private-key=$HOME/.confighub-vm/keys/vm-live.jwk --server http://host.internal:27685; cub context rename NAME vm-live
 Token Status         valid until 2026-10-30T17:35:58Z
 Successfully renamed context &quot;meadow-bear&quot; to &quot;vm-live&quot;
 Note: &quot;vm-live&quot; is now the current context
@@ -96,36 +96,36 @@ $ VM cat ~/deploy.sh
 #!/bin/bash
 # deploy.sh VARIANT: run by cub mini pull after a settings file changed.
 set -e
-v=$1; dir=/home/alexis/$v
+v=$1; dir=$HOME/$v
 release=$(grep &quot;^RELEASE=&quot; $dir/api.env | cut -d= -f2)
 want=$(grep &quot;^RELEASE_DIGEST=&quot; $dir/api.env | cut -d= -f2)
-have=&quot;sha256:$(sha256sum /home/alexis/releases/$release.tar.gz | cut -c1-64)&quot;
+have=&quot;sha256:$(sha256sum $HOME/releases/$release.tar.gz | cut -c1-64)&quot;
 [ &quot;$have&quot; = &quot;$want&quot; ] || { echo &quot;deploy $v: $release has digest $have, the settings say $want; not deployed&quot;; exit 1; }
-mkdir -p $dir/app &amp;&amp; tar -C $dir/app -xzf /home/alexis/releases/$release.tar.gz
+mkdir -p $dir/app &amp;&amp; tar -C $dir/app -xzf $HOME/releases/$release.tar.gz
 echo &quot;deploy $v: $release ($want) unpacked; restarting sam-api-$v&quot;
 systemctl --user restart sam-api-$v
 $ VM ls ~/releases
 api-1.0.0.tar.gz
 api-1.1.0.tar.gz
-$ VM CUB_CONTEXT=vm-staging cub mini pull api --variant staging --dir /home/alexis/staging --restart &quot;/home/alexis/deploy.sh staging&quot; --timer 30s | head -4
-/home/alexis/.config/systemd/user/cub-mini-pull-api-staging.service
-  runs: /home/alexis/mini/confighub-mini-0.9.0-mini.5-linux-arm64/bin/cub mini pull api --variant staging --dir /home/alexis/staging --restart &quot;/home/alexis/deploy.sh staging&quot;
-/home/alexis/.config/systemd/user/cub-mini-pull-api-staging.timer
+$ VM CUB_CONTEXT=vm-staging cub mini pull api --variant staging --dir $HOME/staging --restart &quot;$HOME/deploy.sh staging&quot; --timer 30s | head -4
+$HOME/.config/systemd/user/cub-mini-pull-api-staging.service
+  runs: $HOME/mini/confighub-mini-0.9.0-mini.5-linux-arm64/bin/cub mini pull api --variant staging --dir $HOME/staging --restart &quot;$HOME/deploy.sh staging&quot;
+$HOME/.config/systemd/user/cub-mini-pull-api-staging.timer
   every 30s
-$ VM CUB_CONTEXT=vm-live cub mini pull api --variant live --dir /home/alexis/live --restart &quot;/home/alexis/deploy.sh live&quot; --timer 30s | head -4
-/home/alexis/.config/systemd/user/cub-mini-pull-api-live.service
-  runs: /home/alexis/mini/confighub-mini-0.9.0-mini.5-linux-arm64/bin/cub mini pull api --variant live --dir /home/alexis/live --restart &quot;/home/alexis/deploy.sh live&quot;
-/home/alexis/.config/systemd/user/cub-mini-pull-api-live.timer
+$ VM CUB_CONTEXT=vm-live cub mini pull api --variant live --dir $HOME/live --restart &quot;$HOME/deploy.sh live&quot; --timer 30s | head -4
+$HOME/.config/systemd/user/cub-mini-pull-api-live.service
+  runs: $HOME/mini/confighub-mini-0.9.0-mini.5-linux-arm64/bin/cub mini pull api --variant live --dir $HOME/live --restart &quot;$HOME/deploy.sh live&quot;
+$HOME/.config/systemd/user/cub-mini-pull-api-live.timer
   every 30s
 $ VM systemctl --user status cub-mini-pull-api-staging.service     (what the last pull printed)
 api.env                  written: revision 3: Staging logs everything| Functions: set-string-path
 config.toml              written: revision 3: Staging runs beside live on the one VM| Functions: set-int-path
-Restarting: /home/alexis/deploy.sh staging
+Restarting: $HOME/deploy.sh staging
 deploy staging: api-1.0.0 (sha256:83df2c98fe99cfb6d8d326adc0361dd22614964a4737c4d93cb089a2b476d13a) unpacked; restarting sam-api-staging
 $ VM systemctl --user status cub-mini-pull-api-live.service     (what the last pull printed)
 api.env                  written: revision 3: Production waits longer for the large model| Functions: set-string-path
 config.toml              written: revision 2: Cloned from 23910939-6d0b-43c5-9759-6df4f1a1d7e5/config
-Restarting: /home/alexis/deploy.sh live
+Restarting: $HOME/deploy.sh live
 deploy live: api-1.0.0 (sha256:83df2c98fe99cfb6d8d326adc0361dd22614964a4737c4d93cb089a2b476d13a) unpacked; restarting sam-api-live
 $ VM curl -s 127.0.0.1:8081; curl -s 127.0.0.1:8080     (staging and live, summarized)
 now: staging serves release api-1.0.0  health -  LOG_LEVEL debug  TIMEOUT_SECONDS 30  pid 5542
@@ -157,7 +157,7 @@ Done. Each Space kept its protected values.
 $ VM systemctl --user status cub-mini-pull-api-staging.service     (what the last pull printed)
 api.env                  written: revision 4: Release 1.1.0 to staging: /health for the load balancer
 config.toml              unchanged (revision 3)
-Restarting: /home/alexis/deploy.sh staging
+Restarting: $HOME/deploy.sh staging
 deploy staging: api-1.1.0 (sha256:6d510a8326fd92987197eb5e16d9145361f7377f4467a1abf79a637e0393149c) unpacked; restarting sam-api-staging
 $ VM curl -s 127.0.0.1:8081; curl -s 127.0.0.1:8080     (staging and live, summarized)
 after staging: staging serves release api-1.1.0  health ok  LOG_LEVEL debug  TIMEOUT_SECONDS 30  pid 5754
@@ -174,7 +174,7 @@ Done. Each Space kept its protected values.
 $ VM systemctl --user status cub-mini-pull-api-live.service     (what the last pull printed)
 api.env                  written: revision 4: Release 1.1.0 to live
 config.toml              unchanged (revision 2)
-Restarting: /home/alexis/deploy.sh live
+Restarting: $HOME/deploy.sh live
 deploy live: api-1.1.0 (sha256:6d510a8326fd92987197eb5e16d9145361f7377f4467a1abf79a637e0393149c) unpacked; restarting sam-api-live
 $ VM curl -s 127.0.0.1:8081; curl -s 127.0.0.1:8080     (staging and live, summarized)
 after live: staging serves release api-1.1.0  health ok  LOG_LEVEL debug  TIMEOUT_SECONDS 30  pid 5754
@@ -195,7 +195,7 @@ Marked 1 unit(s) the change order carried nothing for as restored, without a new
 $ VM systemctl --user status cub-mini-pull-api-live.service     (what the last pull printed)
 api.env                  written: revision 5: Undo change order release-1-1-0-live
 config.toml              unchanged (revision 2)
-Restarting: /home/alexis/deploy.sh live
+Restarting: $HOME/deploy.sh live
 deploy live: api-1.0.0 (sha256:83df2c98fe99cfb6d8d326adc0361dd22614964a4737c4d93cb089a2b476d13a) unpacked; restarting sam-api-live
 $ VM curl -s 127.0.0.1:8081; curl -s 127.0.0.1:8080     (staging and live, summarized)
 after rollback: staging serves release api-1.1.0  health ok  LOG_LEVEL debug  TIMEOUT_SECONDS 30  pid 5754
@@ -213,7 +213,7 @@ release-1-1-0         api-base    Released    Completed    true         UpgradeU
 release-1-1-0-live    api-base    Aborted     Completed    true         UpgradeUnit    Release 1.1.0 to live                                 1.1.0 answers /health slowly under load; back t...
 
 == What is refused on the VM: a release the settings do not name by digest
-$ VM sed -i &quot;s/^RELEASE=.*/RELEASE=api-1.1.0/&quot; ~/live/api.env; /home/alexis/deploy.sh live; echo &quot;exit=$?&quot;; sleep 33
+$ VM sed -i &quot;s/^RELEASE=.*/RELEASE=api-1.1.0/&quot; ~/live/api.env; $HOME/deploy.sh live; echo &quot;exit=$?&quot;; sleep 33
 deploy live: api-1.1.0 has digest sha256:6d510a8326fd92987197eb5e16d9145361f7377f4467a1abf79a637e0393149c, the settings say sha256:83df2c98fe99cfb6d8d326adc0361dd22614964a4737c4d93cb089a2b476d13a; not deployed
 exit=1
 $ VM systemctl --user status cub-mini-pull-api-live.service     (what the last pull printed)
@@ -221,7 +221,7 @@ $ VM systemctl --user status cub-mini-pull-api-live.service     (what the last p
                           the hub: RELEASE=api-1.0.0
 api.env                  written: revision 5: Undo change order release-1-1-0-live
 config.toml              unchanged (revision 2)
-Restarting: /home/alexis/deploy.sh live
+Restarting: $HOME/deploy.sh live
 deploy live: api-1.0.0 (sha256:83df2c98fe99cfb6d8d326adc0361dd22614964a4737c4d93cb089a2b476d13a) unpacked; restarting sam-api-live
 $ VM curl -s 127.0.0.1:8081; curl -s 127.0.0.1:8080     (staging and live, summarized)
 after the hand edit: staging serves release api-1.1.0  health ok  LOG_LEVEL debug  TIMEOUT_SECONDS 30  pid 5754
