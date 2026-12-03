@@ -29,7 +29,7 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">25 first-use stories + 26 field walkthroughs · Audited transcripts &amp; IDs</p>
+      <p class="kicker">25 first-use stories + 28 field walkthroughs · Audited transcripts &amp; IDs</p>
       <h1>User stories, from your first five minutes to team fleets</h1>
       <p class="lead">See how developers share working environments without pasting <code>.env</code> in Slack, replay Friday’s production settings, survive disposable sandboxes, and graduate to team fleets.</p>
     </div>
@@ -206,10 +206,10 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
 </section>
 
 <section id="gallery">
-  <h2>26 field walkthroughs, filtered by job</h2>
+  <h2>28 field walkthroughs, filtered by job</h2>
   <p>Each card shows which rung it uses (<code>Plugin</code>, <code>Mini</code>, or <code>Shared Hub</code>) and links to the full walkthrough.</p>
   <div class="filter-bar" data-filter-group="stories" role="group" aria-label="Filter stories">
-    <button type="button" class="chip" data-filter="all" aria-pressed="true">All 26 stories</button>
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All 28 stories</button>
     <button type="button" class="chip" data-filter="first-hour" aria-pressed="false">First hour &amp; previews</button>
     <button type="button" class="chip" data-filter="approvals" aria-pressed="false">Approvals &amp; recovery</button>
     <button type="button" class="chip" data-filter="bases" aria-pressed="false">Shared bases &amp; upgrades</button>
@@ -222,6 +222,18 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
       <h3>Share a working app + services with a teammate</h3>
       <p class="small">Pass staging settings plus X25519-sealed test keys or a budget-capped <code>ch_proxy_...</code> proxy token into memory — zero <code>.env</code> on disk, zero recipient signup, instant zero-rotation revoke.</p>
       <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read walkthrough</a></p>
+    </div>
+    <div class="card" data-tags="bases fleets">
+      <span class="badge ok">Plugin · Story 31 · New 12-Factor</span>
+      <h3>Immutable OCI Config Bundles (K8s 1.36+ Image Volumes)</h3>
+      <p class="small">Build a New 12-Factor service (<code>--config</code>, <code>--print-default-config</code>, <code>--validate-config</code>), auto-validate edits in <code>PostToolUse</code>, and pack a deterministic OCI bundle via <code>confighub mini bundle build</code> for <code>volumes[].image</code>.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Read walkthrough</a></p>
+    </div>
+    <div class="card" data-tags="bases fleets">
+      <span class="badge ok">Plugin · Story 32 · &gt; 1 MiB Config</span>
+      <h3>20 Grafana Dashboards via OCI Image Volumes</h3>
+      <p class="small">Pack 20 Grafana JSON dashboards (~1.6 MiB, beating etcd’s 1 MiB <code>ConfigMap</code> cap) into a digest-pinned OCI Config Bundle mounted read-only at <code>/var/lib/grafana/dashboards</code>.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="bases fleets">
       <span class="badge ok">Both · Story 30 · Beyond <code>.env</code></span>

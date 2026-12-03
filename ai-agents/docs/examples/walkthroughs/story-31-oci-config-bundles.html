@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="New 12-Factor &amp; Immutable OCI Config Bundles (Kubernetes 1.36+ Image Volumes) — ConfigHub for coding agents documentation (examples/walkthroughs/story-31-oci-config-bundles.md).">
+<title>New 12-Factor &amp; Immutable OCI Config Bundles (Kubernetes 1.36+ Image Volumes) · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">ConfigHub · For Claude Code and Codex</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../starters.html">Starters</a>
+    <a href="../../../stories.html">Stories</a>
+    <a href="../../../learn.html">Learn</a>
+    <a href="../../../reference.html" aria-current="page">Docs</a>
+    <a href="../../../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-31-oci-config-bundles.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-31-oci-config-bundles.md">Source on GitHub →</a>
+  </div>
+<h1 id="new-12-factor--immutable-oci-config-bundles-kubernetes-136-image-volumes">New 12-Factor &amp; Immutable OCI Config Bundles (Kubernetes 1.36+ Image Volumes)</h1>
+<p>Mutating a Kubernetes <code>ConfigMap</code> in place in etcd is a hidden rollout trap: the moment <code>ConfigMap</code> data changes, any autoscaled or restarted pod boots immediately with the new config while existing pods keep running the old one — skewing the fleet with no atomic rollback and capping bundles at etcd's 1 MiB limit. When a service follows the three-rule <strong>New 12-Factor</strong> app contract (<code>--config /etc/&lt;app&gt;/&lt;app&gt;.yaml</code>, <code>--print-default-config</code>, and side-effect-free <code>--validate-config</code>), <strong><code>confighub mini bundle build</code></strong> validates every file, blocks leaked secrets, and produces a deterministic, digest-pinned OCI Image Layout ready to mount directly via Kubernetes 1.36+ <strong><code>volumes[].image</code></strong>.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need: the ConfigHub plugin (<code>v0.99.40+</code>) and a service implementing <code>--config</code>, <code>--print-default-config</code>, and side-effect-free <code>--validate-config</code> (20-line Go example below).</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Scaffold bundle + <code>.confighub-bundle.yaml</code></td><td><code>confighub mini bundle init --dir config --mount /etc/phoneline --validate-cmd &quot;go run ./main.go --validate-config --config config/phoneline.yaml&quot;</code> (step 2)</td><td>&quot;Scaffold <code>.confighub-bundle.yaml</code> for <code>/etc/phoneline</code> and wire <code>--validate-config</code> so every edit auto-validates.&quot;</td></tr>
+<tr><td>Validate &amp; auto-catch bad config</td><td><code>confighub mini bundle validate</code> (step 3)</td><td>&quot;Validate the bundle YAML, run <code>--validate-config</code>, and block any leaked secrets before building.&quot;</td></tr>
+<tr><td>Build deterministic OCI bundle</td><td><code>confighub mini bundle build --out dist/phoneline-bundle.oci</code> · <code>confighub mini bundle inspect dist/phoneline-bundle.oci</code> (step 4)</td><td>&quot;Build a deterministic OCI Image Layout from <code>config/</code> and print its reproducible <code>sha256:</code> digest.&quot;</td></tr>
+<tr><td>Emit PSS-hardened K8s 1.36+ <code>volumes[].image</code> PodSpec</td><td><code>confighub mini bundle podspec --app phoneline --ref ghcr.io/acme/phoneline-config@sha256:... --mount /etc/phoneline</code> (step 5)</td><td>&quot;Emit a PSS-hardened Kubernetes 1.36+ <code>volumes[].image</code> PodSpec mounting the digest-pinned OCI Config Bundle read-only at <code>/etc/phoneline</code>.&quot;</td></tr>
+</tbody>
+</table></div>
+<p>Without ConfigHub: mutating a <code>ConfigMap</code> in etcd drifts newly autoscaled or restarted pods ahead of a rollout, invalid config only surfaces in crash-looping containers, and hand-rolling OCI layers breaks determinism and digest pinning.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page shows a 20-line New 12-Factor Go service, <code>.confighub-bundle.yaml</code> <code>PostToolUse</code> hook auto-validation, deterministic <code>confighub mini bundle build</code> + <code>inspect</code>, PSS-hardened Kubernetes 1.36+ <code>volumes[].image</code> PodSpec generation, and verification checks.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>The ConfigHub plugin (<code>v0.99.40+</code>) and Go 1.22+ (or any binary implementing <code>--config</code>, <code>--print-default-config</code>, and <code>--validate-config</code>). No Kubernetes cluster or registry account is needed to build and inspect the local OCI Image Layout.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Write a 20-line <strong>New 12-Factor</strong> Go service that reads structured YAML from <code>--config /etc/phoneline/phoneline.yaml</code>, emits defaults via <code>--print-default-config</code>, and runs side-effect-free <code>--validate-config</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/oci-bundle-demo/config &amp;&amp; cd ~/oci-bundle-demo
+cat &gt; main.go &lt;&lt;'EOF'
+package main
+
+import (
+	&quot;flag&quot;
+	&quot;fmt&quot;
+	&quot;os&quot;
+	&quot;strings&quot;
+)
+
+const defaultYAML = &quot;greeting: \&quot;Hello from ConfigHub\&quot;\ntimeout_seconds: 5\n&quot;
+
+func main() {
+	cfg := flag.String(&quot;config&quot;, &quot;/etc/phoneline/phoneline.yaml&quot;, &quot;config file&quot;)
+	printDef := flag.Bool(&quot;print-default-config&quot;, false, &quot;emit default YAML&quot;)
+	validate := flag.Bool(&quot;validate-config&quot;, false, &quot;validate config without starting&quot;)
+	flag.Parse()
+	if *printDef { fmt.Print(defaultYAML); return }
+	raw, err := os.ReadFile(*cfg)
+	if err != nil || !strings.Contains(string(raw), &quot;greeting:&quot;) || strings.Contains(string(raw), &quot;timeout_seconds: -&quot;) {
+		fmt.Fprintf(os.Stderr, &quot;invalid config %s\n&quot;, *cfg); os.Exit(1)
+	}
+	if *validate { fmt.Println(&quot;config valid&quot;); return }
+	fmt.Printf(&quot;loaded %d bytes from %s\n&quot;, len(raw), *cfg)
+}
+EOF</code></pre></div></li>
+<li>Generate <code>config/phoneline.yaml</code> from <code>--print-default-config</code> and scaffold <code>.confighub-bundle.yaml</code> with <code>confighub mini bundle init</code>. Declaring <code>validate_cmd</code> in <code>.confighub-bundle.yaml</code> lets ConfigHub's <code>PostToolUse</code> hook automatically run <code>--validate-config</code> after every agent edit:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/oci-bundle-demo
+go run ./main.go --print-default-config &gt; config/phoneline.yaml
+confighub mini bundle init \
+  --dir config \
+  --mount /etc/phoneline \
+  --validate-cmd &quot;go run ./main.go --validate-config --config config/phoneline.yaml&quot;
+cat .confighub-bundle.yaml</code></pre></div></li>
+<li>Run <code>confighub mini bundle validate</code> to verify valid YAML passes, confirm an invalid setting (<code>timeout_seconds: -1</code>) or accidental secret is caught before packaging, and restore valid defaults:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/oci-bundle-demo
+confighub mini bundle validate
+printf 'greeting: &quot;Bad&quot;\ntimeout_seconds: -1\n' &gt; config/phoneline.yaml
+confighub mini bundle validate || echo &quot;caught invalid config before build&quot;
+go run ./main.go --print-default-config &gt; config/phoneline.yaml
+confighub mini bundle validate</code></pre></div></li>
+<li>Build a deterministic, digest-pinned OCI Image Layout with <code>confighub mini bundle build --out</code> and inspect its manifest, file entries, and reproducible <code>sha256:</code> digest with <code>confighub mini bundle inspect</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/oci-bundle-demo
+confighub mini bundle build --out dist/phoneline-bundle.oci
+confighub mini bundle inspect dist/phoneline-bundle.oci</code></pre></div></li>
+<li>Emit a PSS-hardened Kubernetes 1.36+ <code>volumes[].image</code> PodSpec mounting the digest-pinned OCI Config Bundle read-only at <code>/etc/phoneline</code> so autoscaling and restarts always boot the exact immutable digest:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/oci-bundle-demo
+DIGEST=$(confighub mini bundle inspect dist/phoneline-bundle.oci --digest-only)
+confighub mini bundle podspec \
+  --app phoneline \
+  --image ghcr.io/acme/phoneline@sha256:example \
+  --ref &quot;ghcr.io/acme/phoneline-config@${DIGEST}&quot; \
+  --mount /etc/phoneline &gt; k8s-podspec.yaml
+cat k8s-podspec.yaml</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>Delete <code>~/oci-bundle-demo</code>. Nothing was pushed to an OCI registry or applied to a cluster.</p>
+<h2 id="agent">Agent</h2>
+<p>When building or packaging a service for immutable OCI Config Bundles:</p>
+<ul class="tight">
+<li><strong>Enforce the 3-rule New 12-Factor contract:</strong> load structured YAML from <code>--config /etc/&lt;app&gt;/&lt;app&gt;.yaml</code>, expose <code>--print-default-config</code>, and provide side-effect-free <code>--validate-config</code> so the same binary scales unchanged from local files → <code>ConfigMap</code>s → Kubernetes 1.36+ <code>volumes[].image</code>.</li>
+<li><strong>Wire <code>.confighub-bundle.yaml</code> early:</strong> set <code>validate_cmd</code> so ConfigHub's <code>PostToolUse</code> hook automatically validates every config edit before a bundle is ever built.</li>
+<li><strong>Validate before building and keep secrets out:</strong> run <code>confighub mini bundle validate</code> before <code>bundle build</code>, never pack credentials or private keys into an OCI Config Bundle, and always pin <code>volumes[].image.reference</code> to an immutable <code>@sha256:...</code> digest (never <code>:latest</code>).</li>
+<li><strong>Keep Pod Security Standards intact:</strong> emit <code>runAsNonRoot: true</code>, <code>allowPrivilegeEscalation: false</code>, <code>readOnlyRootFilesystem: true</code>, <code>capabilities.drop: [ALL]</code>, and <code>readOnly: true</code> volume mounts.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<blockquote class="callout">
+<p>Build a 20-line New 12-Factor Go service supporting --config, --print-default-config, and --validate-config, scaffold .confighub-bundle.yaml, catch a bad config with confighub mini bundle validate, build a deterministic OCI Config Bundle, and emit a PSS-hardened Kubernetes 1.36+ volumes[].image PodSpec.</p>
+</blockquote>
+<p>This proves: a New 12-Factor service wired with <code>.confighub-bundle.yaml</code> validation hooks and <code>confighub mini bundle</code> builds a deterministic, digest-pinned OCI Image Layout and PSS-hardened Kubernetes 1.36+ <code>volumes[].image</code> PodSpec with zero in-place <code>ConfigMap</code> skew across autoscaling or restarts.</p>
+</details>
+</section>
+
+<footer>
+  <p><a href="../../../index.html">Overview</a> · <a href="../../../first-look.html">Try first</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../guides.html">Guides</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-31-oci-config-bundles.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>
