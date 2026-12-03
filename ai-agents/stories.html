@@ -65,6 +65,23 @@ OPENAI_BASE_URL=https://relay.example/v1/proxy/pg_8f2a...
 OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Alice's real key never leaves the relay</span></pre>
     </div>
   </div>
+  <div class="grid3" style="margin-top:1rem" aria-label="Component boundary: what owns what">
+    <div class="card">
+      <span class="badge ok">1 · ConfigHub Core</span>
+      <h3>Structured config, wiring &amp; proposals</h3>
+      <p class="small">Owns the non-secret staging <code>Units</code>/<code>Variants</code>, <code>NeedsProvides</code> service links, policy checks (blocking live/prod keys in test mode), scoped read access, and capturing Bob’s non-secret tuning back as a reviewed proposal. <strong>Never stores plaintext secrets.</strong></p>
+    </div>
+    <div class="card">
+      <span class="badge soft">2 · Pluggable Secrets &amp; Brokers</span>
+      <h3>External Vault/gateway — or optional dev relay</h3>
+      <p class="small">ConfigHub Server is <strong>not</strong> SOPS, Vault, or an LLM gateway. Teams point secret refs at <code>vault://</code>, <code>1password://</code>, AWS/GCP Secret Manager, or External Secrets, and point <code>OPENAI_BASE_URL</code> at their own gateway (LiteLLM, Cloudflare AI Gateway). The standalone <code>agentauth-server</code> relay is only an optional zero-infra dev bridge for Tier 2 X25519 handoff or Tier 3 test proxy tokens.</p>
+    </div>
+    <div class="card">
+      <span class="badge soft">3 · Runtime CLI Spoke</span>
+      <h3>Memory-only boot on Bob’s machine</h3>
+      <p class="small">The <code>confighub</code> / <code>cub</code> CLI pulls live non-secret config from ConfigHub, resolves the secret or broker reference strictly into child process memory (zero <code>.env</code> on disk), boots the app/sandbox, and optionally submits Bob’s non-secret tweaks back to Alice.</p>
+    </div>
+  </div>
 </section>
 
 <section id="first-experiences">

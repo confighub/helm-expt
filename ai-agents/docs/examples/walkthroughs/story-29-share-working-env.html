@@ -45,6 +45,13 @@
 </tbody>
 </table></div>
 <p>Without ConfigHub: Alice pastes a raw <code>.env</code> with long-lived API keys into Slack, Bob saves it to disk where it goes stale the next day, and revoking Bob means rotating every upstream key across the whole team.</p>
+<h3 id="what-owns-what-3-layer-boundary">What owns what (3-layer boundary)</h3>
+<p>ConfigHub Server is <strong>not</strong> a secret vault, SOPS replacement, or LLM gateway. Three separate layers each do one job:</p>
+<ul class="tight">
+<li><strong>1. ConfigHub Core (<code>Units</code>, <code>Variants</code>, <code>NeedsProvides</code>, <code>ChangeOrders</code>):</strong> Owns the non-secret structured config (<code>EDGE_CACHE_SECONDS</code>, <code>STRIPE_MODE</code>), service wiring, policy checks (refusing live/prod keys in test mode), scoped reader access, and capturing Bob's non-secret tuning back for review. <strong>Never stores plaintext secrets or proxies API traffic.</strong></li>
+<li><strong>2. Secrets &amp; API Brokering <em>(pluggable — separate from ConfigHub Server)</em>:</strong> In teams/production, ConfigHub stores only secret <em>references</em> (<code>vault://</code>, <code>1password://</code>, AWS/GCP Secret Manager, External Secrets / SOPS) and points <code>OPENAI_BASE_URL</code> at your existing LLM/API gateway (LiteLLM, Cloudflare AI Gateway, Portkey). For the zero-infra &quot;two devs, no Vault or gateway yet&quot; case, the separate standalone <code>agentauth-server</code> relay bridges Tier 2 X25519 sealed-box ciphertext handoff or Tier 3 dev-only <code>ch_proxy_...</code> tokens — and teams swap it out cleanly for Vault / ESO / their own gateway with zero app or Unit changes.</li>
+<li><strong>3. Runtime CLI Spoke (<code>confighub</code> / <code>cub</code> on Bob's laptop or sandbox):</strong> Pulls live staging config from ConfigHub, resolves the secret/broker reference strictly into child process memory (<code>zero .env on disk</code>), boots the app, and optionally captures Bob's non-secret tweaks back as a ChangeOrder.</li>
+</ul>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page shows the full key-to-key flow (Tier 2 X25519 sealed-box test keys in memory and Tier 3 <code>ch_proxy_...</code> brokered capability tokens with budget caps and zero-rotation revocation), agent rules, and verification checks.</p>
 <details>
