@@ -128,7 +128,7 @@ RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends ca-cert
  &amp;&amp; rm -rf /var/lib/apt/lists/*
 RUN useradd -m agent
 USER agent
-WORKDIR /home/agent
+WORKDIR $HOME
 ARG V=0.11.24-mini.53
 RUN P=linux-$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/') \
  &amp;&amp; curl -fsSLO https://github.com/confighubai/confighub-mini-plugin/releases/download/mini-v$V/confighub-mini-$V-$P.tar.xz \
@@ -138,7 +138,7 @@ RUN P=linux-$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/') \
  &amp;&amp; mv confighub-mini-$V-$P confighub-mini \
  &amp;&amp; confighub-mini/bin/cub plugin install ./confighub-mini &gt;/dev/null \
  &amp;&amp; rm -rf confighub-mini
-ENV PATH=/home/agent/.confighub/plugins/confighub-mini/bin:$PATH</code></pre></div>
+ENV PATH=$HOME/.confighub/plugins/confighub-mini/bin:$PATH</code></pre></div>
 <p>Build the image, then start a hub in it with the network off:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>docker build -t agent-sandbox .
 docker run --rm --network none agent-sandbox sh -c 'cub mini install &amp;&amp; cub space list'</code></pre></div>

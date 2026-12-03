@@ -84,8 +84,8 @@ To take the key's right away: cub mini revoke-agent vm
 This hub listens on this machine only. A machine elsewhere reaches it only through a tunnel you open to it, or through a hub it can reach: copy the work up to one with cub mini copy and make the key there.
 (the key is copied to the VM; this hub listens on the laptop only, and the VM reaches it as host.internal:26785, which OrbStack routes to the laptop)
 $ VM cp (the key, from the laptop) ~/.confighub-vm/keys/vm.jwk; confighub-mini-app mini install-plugin ~/.confighub-vm
-cub mini is now in /home/alexis/.confighub-vm, linked to /home/alexis/mini/confighub-mini-0.9.0-mini.5-linux-arm64; nothing was copied.
-$ VM cub auth login --new-context --private-key=/home/alexis/.confighub-vm/keys/vm.jwk --server http://host.internal:26785; cub context rename paw-paw vm; cub context list
+cub mini is now in $HOME/.confighub-vm, linked to $HOME/mini/confighub-mini-0.9.0-mini.5-linux-arm64; nothing was copied.
+$ VM cub auth login --new-context --private-key=$HOME/.confighub-vm/keys/vm.jwk --server http://host.internal:26785; cub context rename paw-paw vm; cub context list
 Token Status         valid until 2026-10-30T17:22:42Z
 Successfully renamed context &quot;paw-paw&quot; to &quot;vm&quot;
 Note: &quot;vm&quot; is now the current context
@@ -95,16 +95,16 @@ $ VM cat ~/.config/systemd/user/sam-api.service
 Description=Sam's API
 
 [Service]
-ExecStart=/usr/bin/python3 /home/alexis/api-src/api.py
-Environment=API_DIR=/home/alexis/api
+ExecStart=/usr/bin/python3 $HOME/api-src/api.py
+Environment=API_DIR=$HOME/api
 Restart=on-failure
-$ VM cub mini pull api --variant live --dir /home/alexis/api --restart &quot;systemctl --user restart sam-api&quot; --timer 30s
-/home/alexis/.config/systemd/user/cub-mini-pull-api-live.service
-  runs: /home/alexis/mini/confighub-mini-0.9.0-mini.5-linux-arm64/bin/cub mini pull api --variant live --dir /home/alexis/api --restart &quot;systemctl --user restart sam-api&quot;
-/home/alexis/.config/systemd/user/cub-mini-pull-api-live.timer
+$ VM cub mini pull api --variant live --dir $HOME/api --restart &quot;systemctl --user restart sam-api&quot; --timer 30s
+$HOME/.config/systemd/user/cub-mini-pull-api-live.service
+  runs: $HOME/mini/confighub-mini-0.9.0-mini.5-linux-arm64/bin/cub mini pull api --variant live --dir $HOME/api --restart &quot;systemctl --user restart sam-api&quot;
+$HOME/.config/systemd/user/cub-mini-pull-api-live.timer
   every 30s
 The timer cub-mini-pull-api-live is running. What it did last: systemctl --user status cub-mini-pull-api-live.service
-A user's timers stop at logout unless: loginctl enable-linger alexis
+A user's timers stop at logout unless: loginctl enable-linger $USER
 $ VM ls ~/api; cat ~/api/api.env; echo; cat ~/api/config.toml; systemctl --user is-active sam-api
 api.env
 config.toml

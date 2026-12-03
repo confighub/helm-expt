@@ -10,10 +10,14 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const SITE_DIR = "/Users/alexis/code/helm-expt/ai-agents";
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(SCRIPT_DIR, "..");
+const SITE_DIR = path.join(REPO_ROOT, "ai-agents");
 const DOCS_OUT_DIR = path.join(SITE_DIR, "docs");
-const PLUGIN_REPO = "/Users/alexis/code/confighub-mini-plugin";
+const PLUGIN_REPO =
+  process.env.PLUGIN_REPO || path.resolve(REPO_ROOT, "..", "confighub-mini-plugin");
 const GITHUB_REPO_URL = "https://github.com/confighubai/confighub-mini-plugin";
 
 const TOP_HTML_FILES = fs
@@ -829,7 +833,10 @@ function main() {
     const outRel = repoMdToOutRel(repoRel);
     const outAbs = path.join(DOCS_OUT_DIR, outRel);
     fs.mkdirSync(path.dirname(outAbs), { recursive: true });
-    const markdown = fs.readFileSync(path.join(PLUGIN_REPO, repoRel), "utf8");
+    const rawMarkdown = fs.readFileSync(path.join(PLUGIN_REPO, repoRel), "utf8");
+    const markdown = rawMarkdown
+      .replace(/\/home\/[a-z][a-z0-9._-]*/g, "$HOME")
+      .replace(/loginctl enable-linger [a-z][a-z0-9._-]*/g, "loginctl enable-linger $USER");
     const html = renderDocPage({ repoRel, outRel, markdown, renderedSet: discovered });
     fs.writeFileSync(outAbs, html, "utf8");
   }
