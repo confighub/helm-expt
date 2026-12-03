@@ -691,9 +691,9 @@ function renderDocPage({ repoRel, outRel, markdown, renderedSet }) {
 <header class="topbar">
   <a class="eyebrow" href="${prefix}index.html">ConfigHub · For Claude Code and Codex</a>
   <nav class="topnav" aria-label="Primary navigation">
-    <a href="${prefix}starters.html">Starters</a>
-    <a href="${prefix}stories.html">Stories</a>
     <a href="${prefix}learn.html">Learn</a>
+    <a href="${prefix}stories.html">Stories</a>
+    <a href="${prefix}starters.html">Starters</a>
     <a href="${prefix}reference.html" aria-current="page">Docs</a>
     <a href="${prefix}../site/">K8s Workshop</a>
     <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
