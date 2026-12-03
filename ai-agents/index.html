@@ -230,6 +230,7 @@ footer p { max-width: none; }
 <section id="install">
   <div class="cover">
     <div>
+      <p class="small" style="margin:0 0 .55rem;color:#c7d8e8"><strong>AI agents:</strong> read <a href="AGENTS.md" style="color:#b5eddb"><code>AGENTS.md</code></a> &amp; <a href="llms.txt" style="color:#b5eddb"><code>llms.txt</code></a> first (fit rubric, person-only install &amp; approval card).</p>
       <h1>Durable config for Claude Code &amp; Codex.</h1>
       <p class="lead">Keeps your app’s env vars and settings—and <em>why</em> each changed—across chats, sandboxes, hosts, and service migrations. Spin up isolated previews, approve production rollouts on your terms, and ship faster with coding agents.</p>
       <div class="hero-install" aria-label="Quick install">
@@ -246,10 +247,10 @@ footer p { max-width: none; }
             <button type="button" class="copy-btn" data-copy aria-label="Copy Claude Code install">Copy</button>
             <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
           </div>
-          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">Free &amp; open source (MIT) · runs only on your laptop (no servers, no account, nothing sent out) · <a href="docs/security.html" style="color:#b5eddb">Security &amp; privacy →</a></p>
+          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">Free &amp; MIT open source (<a href="https://github.com/confighubai/confighub-mini-plugin" style="color:#b5eddb"><code>confighubai</code></a>, ConfigHub’s AI org) · runs offline on your laptop · <strong>starts working in your next chat</strong> (<a href="docs/security.html" style="color:#b5eddb">Security &amp; privacy →</a>)</p>
           <details style="margin-top:.35rem;font-size:.82rem;color:#c7d8e8">
-            <summary style="cursor:pointer;color:#b5eddb">Install scope, 30-day transcript opt-out, Team Mode &amp; pricing boundary</summary>
-            <p class="small" style="margin:.35rem 0 0;color:#c7d8e8">Free &amp; open source (MIT); hosted team hubs on <code>confighub.com</code> are a separate commercial product (or self-host free with Helm). Runs locally in 16–25 ms median per hook with no background daemon or outbound network calls. First use in a folder checks the last 30 days of local Claude Code transcripts (set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand only, or <code>CUB_MINI_MODE=team</code> to disable backfill, enforce strict prod holds every time, and keep Bash prompts on). Add <code>--scope project</code> for one repo only.</p>
+            <summary style="cursor:pointer;color:#b5eddb">Collision check, next-chat tip, 30-day transcript opt-out, Team Mode &amp; footprint</summary>
+            <p class="small" style="margin:.35rem 0 0;color:#c7d8e8"><strong>Already have <code>confighub-skills</code>?</strong> Run <code>claude plugin marketplace list</code> first; if <code>confighub</code> already points to <code>confighub/confighub-skills</code>, resolve the name collision before adding. <strong>Next chat:</strong> hooks load at session start—open a fresh chat and say <em>“Check ConfigHub for our recent settings and continue.”</em> <strong>Overhead &amp; footprint:</strong> ~20 ms median pre-tool locally (~100–175 ms once a local hub is attached); optional local hub (<code>/confighub:staging</code>) uses ~300 MB compressed (~575 MB unpacked with local PostgreSQL runtime) and limits Claude’s sandbox network to localhost (run <code>npm install</code> or host CLIs in your own terminal). <strong>Transcript opt-out &amp; Team Mode:</strong> set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> (on-demand), <code>=0</code> (off), or <code>CUB_MINI_MODE=team</code> (no backfill, strict prod hold every time, Bash prompts kept). Add <code>--scope project</code> for one repo only.</p>
           </details>
         </div>
         <div class="client-pane" data-client-pane="codex" hidden>
@@ -306,8 +307,8 @@ footer p { max-width: none; }
       <p class="small" style="margin-top:.3rem">Test ideas in isolated previews and staging without breaking your app, while prod waits for your yes. <a href="docs/journeys/existing-app.html">Bring your own app →</a></p>
     </div>
     <div class="card" style="padding:1rem 1.05rem">
-      <h3 style="font-size:1rem">Deploy to any service easily</h3>
-      <p class="small" style="margin-top:.3rem">Agents stage and propose; you approve &amp; deliver to Vercel, Fly, Heroku, Unikraft, or K8s—and migrate keeping your config. <a href="docs/journeys/new-app.html">Deploy your first app →</a></p>
+      <h3 style="font-size:1rem">Deliver settings to any host</h3>
+      <p class="small" style="margin-top:.3rem"><code>cub mini deliver</code> sends approved settings to Vercel, Fly, Heroku, Unikraft, or K8s while your host deploys the code. <a href="guides.html#new-app-to-host">New app to host (4 steps) →</a></p>
     </div>
     <div class="card" style="padding:1rem 1.05rem">
       <h3 style="font-size:1rem">Always easy to go back</h3>
@@ -532,7 +533,7 @@ package.json                              ├─▶ <strong>staging</strong>    
   </div>
 
   <div class="callout">
-    <strong>ConfigHub does not deploy your app or scaffold code.</strong> Your host CLI (Vercel, Fly, Heroku, Unikraft) or GitOps controller (Argo CD, Flux, Sveltos) still deploys; a <strong>starter</strong> is a 1-file YAML of default settings and reasons, not a code template. <strong>New app or existing app?</strong> Fits by tier, not app age: <strong>Plugin</strong> works in any folder (even empty) · <strong>Local hub</strong> fits any app with staging + prod · <strong>Compare / Inventory</strong> fit existing deployed apps · <strong>Shared defaults</strong> pay off from app #2 onward (<a href="docs/journeys/new-app.html">New app</a> · <a href="docs/journeys/existing-app.html">Existing app</a>). <em>Boundary:</em> hard server-side production gates require the hub + a scoped agent key (<a href="trust.html">Proof &amp; limits</a> · <a href="docs/security.html">Security review</a>).
+    <strong>ConfigHub does not deploy your app or scaffold code.</strong> <code>cub mini deliver</code> sends approved settings to your linked host; your host CLI (Vercel, Fly, Heroku, Unikraft) or GitOps controller (Argo CD, Flux, Sveltos) deploys the code. A <strong>starter</strong> is a 1-file YAML of default settings and reasons, not a code template. <strong>New app or existing app?</strong> Fits by tier, not app age: <strong>Plugin</strong> works in any folder (even empty) · <strong>Local hub</strong> fits any app with staging + prod · <strong>Compare / Inventory</strong> fit existing deployed apps · <strong>Shared defaults</strong> pay off from app #2 onward (<a href="guides.html#new-app-to-host">New app to host (4 steps)</a> · <a href="docs/journeys/new-app.html">New app</a> · <a href="docs/journeys/existing-app.html">Existing app</a>). <em>Hard-gate boundary:</em> server-side production approval only enforces a hard gate when raw host production credentials stay out of the agent’s shell (if the agent holds your logged-in host CLI, use <code>CUB_MINI_MODE=team</code> or run host deploys in your own terminal — <a href="trust.html">Proof &amp; limits</a> · <a href="docs/security.html">Security review</a>).
   </div>
 
   <details style="margin-top:1rem">
@@ -564,7 +565,7 @@ package.json                              ├─▶ <strong>staging</strong>    
         <thead><tr><th>Setup</th><th>What runs</th><th>Best for</th></tr></thead>
         <tbody>
           <tr><td><strong>1. Plugin only</strong> (default)</td><td>Free, MIT open-source plugin. <strong>Zero background servers</strong>, offline, macOS/Linux.</td><td>Remembering why settings changed across chats, blocking silent undos, locking keys, and config-only undo (<code>bin/confighub mini undo</code>).</td></tr>
-          <tr><td><strong>2. Local hub</strong> (<code>/confighub:staging</code>)</td><td>Free, MIT open-source local server + PostgreSQL on <code>127.0.0.1</code> (~300 MB disk, ~70 MB RAM, no Docker, no account; links <code>cub</code> on <code>$PATH</code>).</td><td>Isolated local previews, staging vs. human-approved production (agent proposes; you approve <code>cub mini approve BASE/ORDER</code> and deliver in your terminal), and cross-service migration.</td></tr>
+          <tr><td><strong>2. Local hub</strong> (<code>/confighub:staging</code>)</td><td>Free, MIT open-source local server + PostgreSQL on <code>127.0.0.1</code> (~300 MB compressed / ~575 MB unpacked on disk, ~70 MB RAM, no Docker, no account; links <code>cub</code> on <code>$PATH</code>; limits Claude’s sandbox network to localhost—run <code>npm install</code>/host CLIs in your own terminal).</td><td>Isolated local previews, staging vs. human-approved production (agent proposes; you approve <code>cub mini approve BASE/ORDER</code> and deliver in your terminal), and cross-service migration.</td></tr>
           <tr><td><strong>3. Shared hub</strong> (<code>/confighub:to-hub</code>)</td><td>Hosted on <a href="https://confighub.com">confighub.com</a> or <a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>.</td><td>Teams, PR-triggered isolated environments, named human approvers, CI agents, and fleet-wide operational truth with plain <code>cub</code>.</td></tr>
         </tbody>
       </table>

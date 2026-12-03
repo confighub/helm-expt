@@ -1,13 +1,18 @@
 # ConfigHub for Coding Agents: Setup & Ongoing Session Guide
 
-> Free, open-source (MIT) plugin and on-ramp to **ConfigHub** for Claude Code, Codex CLI, and coding-agent workflows: tracked config reasons across chats, isolated previews, and human-approved production rollouts.
+> Free, open-source (MIT) plugin and on-ramp to **ConfigHub** for Claude Code, Codex CLI, and coding-agent workflows: tracked config reasons across chats, pre-write undo protection, isolated previews, and human-approved production rollouts.
+
+## HARD RULES FOR AGENTS (READ FIRST — STOP BEFORE RUNNING ANYTHING)
+1. **Person runs install — NEVER run `claude plugin marketplace add` or `claude plugin install` unattended.** Hand the command to the human (or open a 1-file `.claude/settings.json` PR with the Consent Card below).
+2. **Marketplace collision check first:** Run `claude plugin marketplace list`. If `confighub` already points to `confighub/confighub-skills` — **OR if permissions block you from running the check** — **STOP**, inform the human, and do NOT proceed to install.
+3. **Hooks load in a new chat:** Tell the user that after installing (or after `/confighub:staging`), they need to open a fresh chat for hooks/scoped keys to activate (and give them a 1-line carry-over prompt).
+4. **Hard-gate boundary:** Production approval is only a hard gate when raw host production credentials (e.g. logged-in `vercel` / `fly` CLI) are kept out of the agent's shell. When the agent holds provider creds, recommend `CUB_MINI_MODE=team` and running host deploys in the owner's terminal.
 
 ## Trust, License & Footprint
-- **License & pricing boundary:** Free & open source (MIT) plugin and local hub (`cub mini`); hosted team hubs on `confighub.com` are a separate commercial product (or self-host free with Helm in your VPC).
+- **License & org:** Free & open source (MIT) plugin and local hub (`cub mini`) published under [`confighubai`](https://github.com/confighubai/confighub-mini-plugin) (ConfigHub's official AI org, SLSA-attested); hosted team hubs on `confighub.com` are a separate commercial product (or self-host free with Helm in your VPC).
 - **One ConfigHub, three places the hub can run (like a database):** Start locally when SaaS or an in-house server is not available or approved yet; move to `confighub.com` or self-hosted Helm anytime using the exact same `cub` commands and Units.
-- **Footprint:** Plugin alone runs only on this laptop with no background servers, no account, and no outbound network calls (`16–25 ms` median per hook, fail-closed `SHA256SUMS` check). Optional local hub (`cub mini`) is two localhost-only processes (`~50 MB` download, works offline, no Docker).
-- **Storage:** Local history lives in `~/.confighub/agent-changes` on this machine.
-- **Hard rule for agents:** Never install plugins, binaries, or hooks silently. Always show the 4-line Consent Card below and wait for explicit human confirmation (`y/n`), or open a 1-file Setup PR for the human owner to merge.
+- **Footprint & overhead:** Plugin alone runs only on this laptop with no background servers, no account, and no outbound network calls (`~20 ms` median pre-tool hook, `~100–175 ms` once a local hub is attached, fail-closed `SHA256SUMS` check). Optional local hub (`cub mini` via `/confighub:staging`) runs two localhost-only processes (`~300 MB` compressed package / `~575 MB` unpacked with local PostgreSQL runtime, no Docker) and restricts Claude's sandbox network to localhost (run `npm install` or host CLIs in your own terminal).
+- **Storage:** Local history lives in `~/.confighub/agent-changes` on this machine. Run `/confighub:help` anytime inside Claude Code for a 1-screen repo capabilities menu.
 
 ---
 

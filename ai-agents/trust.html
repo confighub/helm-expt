@@ -92,7 +92,7 @@
       </ul>
     </div>
   </div>
-  <p class="small" style="margin-top:.85rem"><strong>Method note:</strong> Vendor-run benchmark (Nov 2026) across 440 Claude Code sessions on two models (including the 190-session silent-undo subset cited in the step-by-step guide, 0/190 vs 144/190 without the plugin), using 10+ hostile inputs per structural check. Full raw transcripts &amp; reproducible harness: <a href="docs/evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">Full measured tables</a> · <a href="docs/evaluate-readme.html">Run it yourself</a>.</p>
+  <p class="small" style="margin-top:.85rem"><strong>Method &amp; sample-size note:</strong> Vendor-run benchmark (Nov 2026) across 440 Claude Code sessions on two models (including 190 pre-deploy conflict checks per arm: 0/190 silent undos with the plugin vs. 144/190 without it), plus small-sample (10–20 run) adversarial suites—treat small cells as directional rather than statistical guarantees. Local trace signing can be disabled with <code>CUB_MINI_SIGN=0</code> and does not catch a removed or re-signed file on a compromised local machine (<a href="docs/limits.html">Limits</a>). Full raw transcripts &amp; reproducible harness: <a href="docs/evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">Full measured tables</a> · <a href="docs/evaluate-readme.html">Run it yourself</a>.</p>
 </section>
 
 <section id="threat-model">
