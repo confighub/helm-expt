@@ -29,16 +29,46 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">Visual Story · 6 Architecture Slides · Ready to Share</p>
+      <p class="kicker">Visual Story · 6 Architecture Slides + Narrated HD Videos · Ready to Share</p>
       <h1>Agentic Ops, done right.</h1>
       <p class="lead">Agentic Ops is not giving an LLM <code>kubectl apply</code> against production. It is giving operational state the exact same <strong>compiler + immutable OCI artifact + human approval gate</strong> loop that made AI coding work — <strong>GitHub for code, ConfigHub for operational state.</strong></p>
       <p class="buttons">
-        <a class="btn primary" href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Try Story 31 (OCI Bundles) →</a>
+        <a class="btn primary" href="#videos">▶ Watch 60s &amp; Full Story Videos →</a>
+        <a class="btn" href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Try Story 31 (OCI Bundles)</a>
         <a class="btn" href="stories.html#killer-story">See Story 29 (Env Sharing)</a>
         <a class="btn" href="mini.md">Agent setup (<code>mini.md</code>)</a>
       </p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section id="videos">
+  <h2>Watch it live: narrated architecture + real binary demos (1080p)</h2>
+  <p>Every terminal capture below comes from real executions of <code>confighub-plugin</code> (<code>v0.99.42</code>), <code>confighub-mini</code>, and <code>agentauth-server</code> — zero fabricated output. Watch inline with audio &amp; burned-in captions, or download the MP4s to share.</p>
+  <div class="two" style="margin-top:1rem;align-items:start">
+    <div class="card">
+      <span class="badge ok">60-Second Viral Cut · Audio + Captions</span>
+      <h3 style="margin-top:.45rem">Slide 4 + New 12-Factor: PR-Label Isolated Envs → OCI</h3>
+      <div class="slide-frame" style="margin-top:.65rem">
+        <video controls preload="metadata" playsinline poster="assets/slides/04-pr-label-isolated-envs.svg" style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b1322">
+          <source src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-60s-Slide4-New12Factor.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="small" style="margin-top:.65rem">One PR label spins up an isolated env inheriting company rules → <code>PostToolUse</code> auto-runs <code>--validate-config</code> (RED → GREEN) → SRE approves in <code>cub inbox</code> → signed OCI mounted at <code>/etc/&lt;app&gt;/</code> → clean teardown.</p>
+      <p class="small"><a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-60s-Slide4-New12Factor.mp4">Download 60s MP4 (3.9 MB) →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">Full Story Movie (3m 35s) · Audio + Captions</span>
+      <h3 style="margin-top:.45rem">All 7 Slides + All 5 Real Live Killer Demos</h3>
+      <div class="slide-frame" style="margin-top:.65rem">
+        <video controls preload="metadata" playsinline poster="assets/slides/01-code-vs-agentic-ops.svg" style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b1322">
+          <source src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Full-Story.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="small" style="margin-top:.65rem">Complete walkthrough: Claude production holds &amp; <code>/confighub:why</code> → Story 29 zero-signup X25519 env share → Story 31 New 12-Factor OCI → Story 32 20 Grafana dashboards (&gt; 1 MiB) → Slide 4 PR envs → Slide 6 NIST PQC fleet blitz.</p>
+      <p class="small"><a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Full-Story.mp4">Download Full Story MP4 (13.2 MB) →</a> · <a href="https://github.com/confighub/helm-expt/releases/tag/demo-videos-v1">All 7 individual MP4s ↗</a></p>
+    </div>
   </div>
 </section>
 
@@ -65,7 +95,7 @@
     </a>
   </div>
   <div class="slide-actions small">
-    <span>Related: <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32: 20 Grafana dashboards (~1.6 MiB) via OCI →</a></span>
+    <span>Related: <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32: 20 Grafana dashboards (~1.6 MiB) via OCI →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/03-story32-grafana-20-dashboards-oci.mp4">Watch 31s live video (MP4) ↗</a></span>
     <span><a href="assets/slides/02-three-traps-eliminated.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/02-three-traps-eliminated.svg" download>Download SVG →</a></span>
   </div>
 </section>
@@ -79,7 +109,7 @@
     </a>
   </div>
   <div class="slide-actions small">
-    <span>Related: <a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Story 30 (YAML → ConfigMap)</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Bundles + <code>confighub mini bundle</code>) →</a></span>
+    <span>Related: <a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Story 30 (YAML → ConfigMap)</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Bundles + <code>confighub mini bundle</code>) →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/02-story31-new12factor-oci-bundle.mp4">Watch 37s live video (MP4) ↗</a></span>
     <span><a href="assets/slides/03-one-binary-three-stages.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/03-one-binary-three-stages.svg" download>Download SVG →</a></span>
   </div>
 </section>
@@ -93,7 +123,7 @@
     </a>
   </div>
   <div class="slide-actions small">
-    <span>Related: <a href="docs/examples/walkthroughs/story-04-preview-a-change.html">Story 4 (Isolated preview)</a> · <a href="docs/examples/walkthroughs/tool-record-pr-hub.html">PR ephemeral hub in CI</a> · <a href="hub.html">Shared hub &amp; SSO</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">PR-label dogfood tracker (#1074)</a></span>
+    <span>Related: <a href="#videos">Watch 60s narrated demo video ↑</a> · <a href="docs/examples/walkthroughs/story-04-preview-a-change.html">Story 4 (Isolated preview)</a> · <a href="hub.html">Shared hub &amp; SSO</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">PR-label dogfood tracker (#1074)</a></span>
     <span><a href="assets/slides/04-pr-label-isolated-envs.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/04-pr-label-isolated-envs.svg" download>Download SVG →</a></span>
   </div>
 </section>
@@ -121,7 +151,7 @@
     </a>
   </div>
   <div class="slide-actions small">
-    <span>Related: <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">OCI Config Bundles (Story 31)</a> · <a href="docs/examples/walkthroughs/story-24-company-base.html">Patch shared base once (Story 24)</a> · <a href="docs/examples/walkthroughs/story-06-what-runs-and-why.html">Fleet audit proof (Story 6)</a> · <a href="starters.html#gitops-ai-starters">Flux, Argo CD &amp; Sveltos packs</a></span>
+    <span>Related: <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/05-slide6-pqc-fleet-blitz-oci.mp4">Watch 32s live PQC video (MP4) ↗</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">OCI Config Bundles (Story 31)</a> · <a href="docs/examples/walkthroughs/story-24-company-base.html">Patch shared base once (Story 24)</a> · <a href="starters.html#gitops-ai-starters">Flux, Argo CD &amp; Sveltos packs</a></span>
     <span><a href="assets/slides/06-pqc-fleet-blitz-via-oci.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/06-pqc-fleet-blitz-via-oci.svg" download>Download SVG →</a></span>
   </div>
 </section>

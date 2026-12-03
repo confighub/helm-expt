@@ -49,7 +49,7 @@
       <h3 style="margin-top:.85rem">2. Bob clones &amp; boots straight in process memory (no signup)</h3>
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>confighub env join "$INVITE_URL" --as bob -- npm run dev</code></pre></div>
       <p class="small" style="margin-top:.65rem"><strong>Key-to-key protection:</strong> Under Tier 3 (<code>--proxy</code>), Bob’s app gets <code>OPENAI_BASE_URL=&lt;relay&gt;/v1/proxy/pg_...</code> and <code>OPENAI_API_KEY=ch_proxy_...</code> — <strong>Bob never sees Alice’s real upstream key</strong>, and revoking Bob requires zero upstream key rotation. Under Tier 2 (<code>--include-test-key</code>), test keys seal end-to-end with X25519 so the relay never sees plaintext. <em>(Self-hosted <code>agentauth-server</code> relay works today; hosted <code>confighub.com</code> relay is Provisional and strictly opt-in.)</em></p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read full Story 29 walkthrough →</a> · <a href="docs/ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">Sandbox &amp; relay setup →</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read full Story 29 walkthrough →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/01-story29-env-share-in-memory.mp4">Watch 36s live demo video (MP4) ↗</a> · <a href="docs/ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">Sandbox &amp; relay setup →</a></p>
     </div>
     <div>
       <pre class="term"><span class="ok">╭─ ConfigHub · Env Invite · shop (staging · 24h · test-only) ────╮</span>
@@ -87,10 +87,10 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
   </div>
 
   <div class="card" style="margin-top:1rem;border-left:3px solid var(--link)">
-    <span class="badge ok">Visual Story · 6 Shareable Architecture Slides (SVG)</span>
+    <span class="badge ok">Visual Story · 6 Architecture Slides + Narrated HD Videos</span>
     <h3>Agentic Ops, done right: Compiler + Immutable OCI Artifact + Human Approval Gate</h3>
-    <p class="small">Walk through all 6 architecture diagrams — AI Coding vs. Agentic Ops, the 3 decade-old config traps eliminated, One Unchanged Binary (<code>local file → ConfigMap → K8s 1.36+ OCI Volume</code>), PR-label isolated environments, Prior Art scorecard, and Post-Quantum Cryptography (NIST ML-KEM / ML-DSA) fleet rollouts via OCI.</p>
-    <p class="small"><a href="agentic-ops.html">Open the 6-slide Agentic Ops visual story →</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Bundles)</a> · <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32 (20 Grafana dashboards)</a></p>
+    <p class="small">Watch the <strong>60-second viral cut</strong> (PR-label isolated envs + New 12-Factor) or the <strong>3m 35s Full Story movie</strong> (all 7 slides + all 5 real live-binary demos: Claude guardrails, Story 29, Story 31, Story 32 20 Grafana dashboards, and Slide 6 NIST Post-Quantum Cryptography via OCI).</p>
+    <p class="small"><a href="agentic-ops.html#videos"><strong>▶ Watch the narrated HD videos →</strong></a> · <a href="agentic-ops.html">Open the 6-slide visual story</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Bundles)</a> · <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32 (20 Grafana dashboards)</a></p>
   </div>
 </section>
 
