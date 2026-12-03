@@ -825,6 +825,7 @@ claude plugin install confighub@confighub</code></pre>
   </section>
     <p><em>Our aim is to lower the time and (token) cost of getting up and running with reliable solutions.</em></p>
     <p class="lead">Work with Claude Code or Codex, from one configuration question to a complete app or platform journey. Workshop gives your agent tested starting points, tools and Guides, so you get a useful result you can inspect and keep.</p>
+    <p><strong>Visual architecture:</strong> See the <a href="../ai-agents/agentic-ops.html">6-slide Agentic Ops visual story</a> (compiler + immutable OCI Config Bundles + human approval gate, Kubernetes 1.36+ Image Volumes, PR-label isolated environments, and Post-Quantum Cryptography fleet rollouts).</p>
     <details>
       <summary>What does my agent do, and what does ConfigHub keep?</summary>
       <p>Your agent investigates and proposes. <code>cub</code> renders, compares and checks. You see the source, the Kubernetes objects and the diff. ConfigHub keeps accepted configuration, protected fixes and team decisions when you want to take the next step.</p>
@@ -885,7 +886,7 @@ When I ask about a chart, a values file, an upgrade, a rollback, a digest or sup
         td code, td a { overflow-wrap: anywhere; }
         th { color: var(--muted); font-weight: 600; }
       </style>
-    <p><strong>How to read the estimates.</strong> They are rough planning ranges for one focused turn, not quotas, provider bills, or guarantees. They include the likely Guide, one relevant record, task files, and useful command output; an agent host may add system instructions, tool transcripts, retries, and uncached context. The planning heuristic is about one token per four characters. At the current site size, <code>llms.txt</code> is about 5.8k tokens and the core <code>SKILL.md</code> is about 5.3k before references or task files. Use your provider's token meter for the actual count. To estimate money, multiply input and output tokens by that model's current per-million-token rates; caching and tool billing vary by provider.</p>
+    <p><strong>How to read the estimates.</strong> They are rough planning ranges for one focused turn, not quotas, provider bills, or guarantees. They include the likely Guide, one relevant record, task files, and useful command output; an agent host may add system instructions, tool transcripts, retries, and uncached context. The planning heuristic is about one token per four characters. At the current site size, <code>llms.txt</code> is about 6k tokens and the core <code>SKILL.md</code> is about 5.3k before references or task files. Use your provider's token meter for the actual count. To estimate money, multiply input and output tokens by that model's current per-million-token rates; caching and tool billing vary by provider.</p>
     <h4 id="ai-token-optimal">Five rules for a token-optimal run</h4>
     <ol>
       <li>Prefer a zero-AI-token browser or CLI check when the answer is deterministic.</li>

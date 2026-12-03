@@ -12,7 +12,7 @@
 
   <!-- Column 1 -->
   <g transform="translate(56,144)">
-    <rect x="0" y="0" width="340" height="446" rx="12" fill="#162235" stroke="#475569" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="446" rx="12" fill="#162235"/>
     <rect x="0" y="0" width="340" height="196" rx="12" fill="#2a161c"/>
     <rect x="0" y="180" width="340" height="16" fill="#2a161c"/>
     <text x="24" y="38" fill="#fca5a5" font-size="14" font-weight="700" letter-spacing="1.2">TRAP 1  ·  IN-PLACE ETCD MUTATION</text>
@@ -23,22 +23,21 @@
 
     <line x1="0" y1="196" x2="340" y2="196" stroke="#34d399" stroke-width="2"/>
     <text x="24" y="236" fill="#34d399" font-size="15" font-weight="700">SOLVED · IMMUTABLE DIGESTS</text>
-    <text x="24" y="272" fill="#e2e8f0" font-size="15">PodSpec v1 pins</text>
-    <text x="150" y="272" fill="#6ee7b7" font-size="14" font-family="monospace">@sha256:aaa</text>
-    <text x="24" y="298" fill="#e2e8f0" font-size="15">PodSpec v2 pins</text>
-    <text x="150" y="298" fill="#6ee7b7" font-size="14" font-family="monospace">@sha256:bbb</text>
+    <text x="24" y="272" fill="#e2e8f0" font-size="15">PodSpec v1 pins <tspan fill="#6ee7b7" font-size="14" font-family="monospace">@sha256:aaa</tspan></text>
+    <text x="24" y="298" fill="#e2e8f0" font-size="15">PodSpec v2 pins <tspan fill="#6ee7b7" font-size="14" font-family="monospace">@sha256:bbb</tspan></text>
     <text x="24" y="340" fill="#cbd5e1" font-size="15">Even if v2 crashes pod 1, old,</text>
     <text x="24" y="364" fill="#cbd5e1" font-size="15">restarted, &amp; autoscaled pods</text>
     <text x="24" y="388" fill="#f8fafc" font-size="15" font-weight="600">still mount immutable v1.</text>
+    <rect x="0" y="0" width="340" height="446" rx="12" fill="none" stroke="#475569" stroke-width="1.5"/>
   </g>
 
   <!-- Column 2 -->
   <g transform="translate(430,144)">
-    <rect x="0" y="0" width="340" height="446" rx="12" fill="#162235" stroke="#475569" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="446" rx="12" fill="#162235"/>
     <rect x="0" y="0" width="340" height="196" rx="12" fill="#2a161c"/>
     <rect x="0" y="180" width="340" height="16" fill="#2a161c"/>
     <text x="24" y="38" fill="#fca5a5" font-size="14" font-weight="700" letter-spacing="1.2">TRAP 2  ·  1 MiB CAP &amp; ESCAPING</text>
-    <text x="24" y="76" fill="#f8fafc" font-size="16" font-style="italic">“30 Grafana JSONs, OPA rules,</text>
+    <text x="24" y="76" fill="#f8fafc" font-size="16" font-style="italic">“20+ Grafana JSONs, OPA rules,</text>
     <text x="24" y="100" fill="#f8fafc" font-size="16" font-style="italic">&amp; routing tables blow past etcd’s</text>
     <text x="24" y="124" fill="#f8fafc" font-size="16" font-style="italic">1 MiB ConfigMap limit and break</text>
     <text x="24" y="148" fill="#f8fafc" font-size="16" font-style="italic">when escaped inside Helm YAML.”</text>
@@ -46,16 +45,16 @@
     <line x1="0" y1="196" x2="340" y2="196" stroke="#34d399" stroke-width="2"/>
     <text x="24" y="236" fill="#34d399" font-size="15" font-weight="700">SOLVED · REAL FILESYSTEM VIA CRI</text>
     <text x="24" y="272" fill="#e2e8f0" font-size="15">Config is a real versioned directory</text>
-    <text x="24" y="298" fill="#e2e8f0" font-size="15">mounted read-only at</text>
-    <text x="184" y="298" fill="#6ee7b7" font-size="14" font-family="monospace">/etc/&lt;app&gt;/</text>
+    <text x="24" y="298" fill="#e2e8f0" font-size="15">mounted read-only at <tspan fill="#6ee7b7" font-size="14" font-family="monospace">/etc/&lt;app&gt;/</tspan></text>
     <text x="24" y="340" fill="#cbd5e1" font-size="15">• No 1 MiB etcd ceiling</text>
     <text x="24" y="366" fill="#cbd5e1" font-size="15">• No YAML-in-YAML escaping</text>
     <text x="24" y="392" fill="#f8fafc" font-size="15" font-weight="600">• Pulled directly by kubelet (0 sidecars)</text>
+    <rect x="0" y="0" width="340" height="446" rx="12" fill="none" stroke="#475569" stroke-width="1.5"/>
   </g>
 
   <!-- Column 3 -->
   <g transform="translate(804,144)">
-    <rect x="0" y="0" width="340" height="446" rx="12" fill="#162235" stroke="#475569" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="446" rx="12" fill="#162235"/>
     <rect x="0" y="0" width="340" height="196" rx="12" fill="#2a161c"/>
     <rect x="0" y="180" width="340" height="16" fill="#2a161c"/>
     <text x="24" y="38" fill="#fca5a5" font-size="14" font-weight="700" letter-spacing="1.2">TRAP 3  ·  SDK LOCK-IN OR REBUILDS</text>
@@ -71,7 +70,8 @@
     <text x="24" y="340" fill="#cbd5e1" font-size="15">• Roll config 20×/day, 0 image rebuilds</text>
     <text x="24" y="366" fill="#cbd5e1" font-size="15">• Zero vendor SDKs in app code</text>
     <text x="24" y="392" fill="#f8fafc" font-size="15" font-weight="600">• Exact digest visible in kubectl get pod</text>
+    <rect x="0" y="0" width="340" height="446" rx="12" fill="none" stroke="#475569" stroke-width="1.5"/>
   </g>
 
-  <text x="56" y="636" fill="#64748b" font-size="14">confighub.com  ·  Immutable OCI Config Bundles (Kubernetes 1.36+ volumes[].image)</text>
+  <text x="56" y="636" fill="#94a3b8" font-size="14">confighub.com  ·  Immutable OCI Config Bundles (Kubernetes 1.36+ volumes[].image)</text>
 </svg>

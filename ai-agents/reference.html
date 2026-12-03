@@ -11,7 +11,7 @@
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="./">ConfigHub · For Claude Code and Codex</a>
+  <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
   <nav class="topnav" aria-label="Primary navigation">
     <a href="learn.html">Learn</a>
     <a href="stories.html">Stories</a>
@@ -32,7 +32,7 @@
       <p class="kicker">Commands · Security &amp; trust · Guides · Machine index</p>
       <h1>Docs &amp; reference for humans and coding agents</h1>
       <p class="lead">Every slash command, everyday <code>cub mini</code> verb, security &amp; threat-model doc, host guide, and machine-readable index in one place.</p>
-      <p class="small" style="margin-top:.75rem;color:#c7d8e8"><strong>Quick doors:</strong> <a href="docs/security.html" style="color:#b5eddb">Security review (plugin)</a> · <a href="docs/security-hub.html" style="color:#b5eddb">Security review (hub)</a> · <a href="trust.html" style="color:#b5eddb">Proof &amp; limits</a> · <a href="guides.html" style="color:#b5eddb">Host guides</a> · <a href="plugin.html" style="color:#b5eddb">Plugin</a> / <a href="mini.html" style="color:#b5eddb">Local hub</a> / <a href="hub.html" style="color:#b5eddb">Shared hub</a> · <a href="llms.txt" style="color:#b5eddb"><code>llms.txt</code></a></p>
+      <p class="small" style="margin-top:.75rem;color:#c7d8e8"><strong>Quick doors:</strong> <a href="agentic-ops.html" style="color:#b5eddb">6-slide Agentic Ops story</a> · <a href="docs/security.html" style="color:#b5eddb">Security review (plugin)</a> · <a href="docs/security-hub.html" style="color:#b5eddb">Security review (hub)</a> · <a href="trust.html" style="color:#b5eddb">Proof &amp; limits</a> · <a href="guides.html" style="color:#b5eddb">Host guides</a> · <a href="plugin.html" style="color:#b5eddb">Plugin</a> / <a href="mini.html" style="color:#b5eddb">Local hub</a> / <a href="hub.html" style="color:#b5eddb">Shared hub</a> · <a href="mini.md" style="color:#b5eddb"><code>mini.md</code></a> · <a href="auth.md" style="color:#b5eddb"><code>auth.md</code></a> · <a href="llms.txt" style="color:#b5eddb"><code>llms.txt</code></a></p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -59,18 +59,19 @@
       <ul class="tight">
         <li><code>cub mini install</code> — start the installed local hub on 127.0.0.1.</li>
         <li><code>cub mini adopt FOLDER</code> — connect an app's settings without modifying files.</li>
-        <li><code>cub mini upload FOLDER --variant V</code> — push changes (staging updates, live proposes).</li>
+        <li><code>cub mini upload FOLDER --variant V [--roll-on-configmap]</code> — push changes (staging updates, live proposes; <code>--roll-on-configmap</code> triggers rolling Pod updates for <code>replicas &gt; 1</code>).</li>
+        <li><code>cub mini bundle init|validate|build|inspect|podspec</code> — build deterministic, non-secret OCI Config Bundles for Kubernetes 1.36+ <code>volumes[].image</code> and auto-run side-effect-free <code>--validate-config</code> in <code>PostToolUse</code> via <code>.confighub-bundle.yaml</code> (<a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a> · <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32</a>).</li>
         <li><code>cub mini set</code> — set one value in one copy with a written reason.</li>
         <li><code>cub mini waiting [--card]</code> — inspect pending production orders, captured sandbox handoffs, and exact diffs.</li>
         <li><code>cub mini approve ID --note "Why"</code> / <code>cub mini refuse ID --reason "Why"</code> — owner decision.</li>
         <li><code>cub mini deliver --compare --card</code> — inspect 1:1 live host state vs. approved hub revision (host secrets hidden).</li>
         <li><code>cub mini rollback APP-live --change-order ID --reason "Why"</code> — propose restoring the earlier values.</li>
-        <li><code>cub mini secret set</code> — store a secret readable by runtime, hidden from agent keys.</li>
+        <li><code>cub mini secret set</code> — local/dev owner-only Space (<code>APP-V-secrets</code>) hidden from agent keys; ConfigHub Core stores non-secret config only (in teams/prod use external secret refs like <code>vault://</code>, <code>1password://</code>, or AWS/GCP Secret Manager).</li>
         <li><code>cub mini lock KEY --reason "Why"</code> / <code>undo</code> / <code>card</code> — personal field locks, config-only undo, and folder status card.</li>
         <li><code>cub mini exec --mode test --connections .confighub/connections.yaml --capture -- CMD</code> (or <code>confighub env exec ...</code>) — pull hub staging defaults at boot (<code>--pull</code>/<code>--no-pull</code>), block live keys, and capture surviving diff handoffs (including on <code>SIGTERM</code>).</li>
         <li><code>eval "$(confighub env shell --app APP --mode test --capture-on-exit)"</code> (or <code>cub mini shell</code>) — export test/staging connections in a persistent shell and arm an <code>EXIT</code>/<code>TERM</code> diff trap.</li>
         <li><code>cub mini changes --export-html diff.html</code> — shareable secret-redacted HTML/Markdown diffs (<code>--export-md</code>).</li>
-        <li><code>confighub mini changes --upload-diff URL</code> / <code>confighub mini agent-auth --server URL</code> — upload TTL diff link and zero-install Ed25519 agent bootstrap <strong>(Provisional — preview hosted endpoint not yet live on confighub.com)</strong>.</li>
+        <li><code>confighub mini agent-auth --server URL</code> / <code>confighub env share</code> / <code>confighub env join</code> — works today against a self-hosted <code>agentauth-server</code> relay (<a href="auth.md"><code>auth.md</code></a> · <a href="docs/examples/walkthroughs/story-29-share-working-env.html">Story 29</a>); hosted <code>confighub.com</code> endpoints (<code>--upload-diff</code>, hosted <code>agent-auth</code>, hosted <code>env share</code>/<code>env join</code>) are <strong>Provisional</strong>.</li>
       </ul>
       <p class="small"><a href="docs/cub-mini-and-cub.html">How each <code>cub mini</code> verb maps to plain <code>cub</code></a></p>
     </div>
@@ -117,9 +118,9 @@
       <p class="small"><a href="llms.txt">llms.txt</a> · <a href="catalog.json">catalog.json</a> · <a href="https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/llms.txt">Plugin repo llms.txt</a></p>
     </div>
     <div class="card">
-      <h3><code>AGENTS.md</code></h3>
-      <p class="small">Operating contract for coding agents: allowed actions, refusal rules, and exact commands.</p>
-      <p class="small"><a href="https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/AGENTS.md">Open raw AGENTS.md</a></p>
+      <h3><code>AGENTS.md</code>, <code>mini.md</code> &amp; <code>auth.md</code></h3>
+      <p class="small">Operating contract for coding agents: allowed actions, idempotent Consent Card install, and pull-only cross-env sync.</p>
+      <p class="small"><a href="AGENTS.md">Site AGENTS.md</a> · <a href="mini.md"><code>mini.md</code></a> · <a href="auth.md"><code>auth.md</code></a> · <a href="https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/AGENTS.md">Plugin AGENTS.md</a></p>
     </div>
     <div class="card">
       <h3><code>SKILL.md</code>, GitOps AI kits &amp; Workshop</h3>
@@ -130,7 +131,7 @@
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="first-look.html">Try first</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

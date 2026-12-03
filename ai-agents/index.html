@@ -97,6 +97,8 @@ section { scroll-margin-block-start: 1rem; }
 }
 .cover h1 { max-width: 18ch; font-size: clamp(2.15rem, 4vw, 3.55rem); line-height: 1.05; letter-spacing: -.045em; font-weight: 600; }
 .cover .lead { max-width: 58ch; color: #d9e6f3; font-size: clamp(.98rem, 1.25vw, 1.12rem); line-height: 1.55; margin-top: .85rem; }
+.cover code { background: rgba(255,255,255,.14); color: #f0f5fc; }
+.cover a code { color: inherit; }
 .hero-flow {
   background: rgba(9, 17, 30, .72); border: 1px solid #3c607a; border-radius: .7rem;
   padding: .95rem 1.05rem; display: flex; flex-direction: column; gap: .55rem; min-width: 0;
@@ -211,7 +213,7 @@ footer p { max-width: none; }
 
 <header class="topbar">
   <p class="eyebrow">ConfigHub · Durable config for coding agents</p>
-  <nav class="topnav" aria-label="Page navigation">
+  <nav class="topnav" aria-label="Primary navigation">
     <a href="learn.html">Learn</a>
     <a href="stories.html">Stories</a>
     <a href="starters.html">Starters</a>
@@ -293,18 +295,7 @@ footer p { max-width: none; }
     </aside>
   </div>
 
-  <div class="grid3" style="margin-top:.95rem" aria-label="Quick doors by team or agent">
-    <div class="card" style="padding:.8rem .95rem">
-      <p class="small" style="margin:0"><strong>Helm + Argo CD, Flux, or Sveltos?</strong> <a href="docs/inventory.html">Read-only inventory (no 12-chart cap)</a> · <a href="docs/review-readme.html">PR review Action</a> <span style="color:var(--muted)">(up to 12 Apps/AppSet)</span> · <a href="starters.html#gitops-ai-starters">GitOps AI packs</a> · <a href="../site/bring-argo-into-confighub.html">Argo onboarding (K8s Workshop)</a></p>
-    </div>
-    <div class="card" style="padding:.8rem .95rem">
-      <p class="small" style="margin:0"><strong>Moving off Heroku or shipping to Vercel / Fly?</strong> <a href="guides.html#heroku">Compare &amp; move off Heroku →</a> · <a href="guides.html">Six 1-screen host guides →</a></p>
-    </div>
-    <div class="card" style="padding:.8rem .95rem">
-      <p class="small" style="margin:0"><strong>AI agents &amp; security leads:</strong> <a href="llms.txt">Read <code>llms.txt</code> first</a> · <a href="mini.md"><code>mini.md</code> setup</a> · <a href="trust.html">Proof &amp; limits →</a></p>
-    </div>
-  </div>
-  <p class="small" style="margin:1.5rem 0 .45rem;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">Four everyday basics</p>
+  <p class="small" style="margin:1.35rem 0 .45rem;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">Four everyday basics</p>
   <div class="basics4" style="margin-top:0" aria-label="Four everyday basics">
     <div class="card" style="padding:1rem 1.05rem">
       <h3 style="font-size:1rem">No fiddly env variables</h3>
@@ -320,7 +311,7 @@ footer p { max-width: none; }
     </div>
     <div class="card" style="padding:1rem 1.05rem">
       <h3 style="font-size:1rem">Always easy to go back</h3>
-      <p class="small" style="margin-top:.3rem">Undo only config edits (<code>cub mini undo</code>), roll back settings, or <a href="docs/journeys/going-back.html">export plain files</a> and leave anytime.</p>
+      <p class="small" style="margin-top:.3rem">Undo only config edits (<code>bin/confighub mini undo</code> or <code>cub mini undo</code>), roll back settings, or <a href="docs/journeys/going-back.html">export plain files</a> and leave anytime.</p>
     </div>
   </div>
 </section>
@@ -419,13 +410,13 @@ footer p { max-width: none; }
 
 <section id="featured-starters-stories">
   <h2>Popular starters &amp; real stories</h2>
-  <p>Start from a copy-ready stack or read how teams share environments, survive sandboxes, and roll out changes safely. <a href="starters.html">All starters →</a> · <a href="stories.html">All 25+ stories &amp; walkthroughs →</a></p>
+  <p>Start from a copy-ready stack or read how teams share environments, survive sandboxes, and roll out changes safely. <a href="starters.html">All starters →</a> · <a href="stories.html">All 31+ stories &amp; walkthroughs →</a> · <a href="agentic-ops.html">6-slide Agentic Ops visual story →</a></p>
   <div class="two" style="margin-top:1rem">
     <div class="card">
       <span class="badge ok">Killer Story · Story 29 · Key-to-key env handoff</span>
       <h3>Share a working app + services with a teammate — no <code>.env</code> in Slack</h3>
-      <p class="small">Pass staging settings plus X25519-sealed test keys (or a budget-capped <code>ch_proxy_...</code> brokered token) straight into a teammate’s process memory. Zero <code>.env</code> on disk, zero recipient signup, instant zero-rotation revoke.</p>
-      <p class="small"><a href="stories.html#killer-story">Read the killer story →</a> · <a href="docs/examples/walkthroughs/story-29-share-working-env.html">Full walkthrough →</a></p>
+      <p class="small">Pass staging settings plus X25519-sealed test keys (or a budget-capped <code>ch_proxy_...</code> brokered token) straight into a teammate’s process memory. Zero <code>.env</code> on disk, zero recipient signup, instant zero-rotation revoke. <em>3-layer boundary:</em> ConfigHub Core stores non-secret config only; teams plug in Vault/1Password/LiteLLM or an optional self-hosted <code>agentauth-server</code> relay (hosted <code>confighub.com</code> relay is Provisional).</p>
+      <p class="small"><a href="stories.html#killer-story">Read the killer story →</a> · <a href="docs/examples/walkthroughs/story-29-share-working-env.html">Full walkthrough →</a> · <a href="auth.md"><code>auth.md</code> →</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Starters · GitOps &amp; Fleet AI Packs</span>
@@ -462,7 +453,7 @@ package.json                              ├─▶ <strong>staging</strong>    
     <div class="card">
       <span class="badge ok">1. Never lose context</span>
       <h3>Keep the reason beside the setting</h3>
-      <p class="small">Stop silent overwrites across sessions (<code>0</code> of <code>190</code> silent undos with the plugin vs. <code>144</code> of <code>190</code> without it in our <a href="trust.html#measured">vendor-run eval</a>), even before you commit or on gitignored <code>.env</code> files.</p>
+      <p class="small">Stop silent overwrites across sessions (<code>10/10</code> uncommitted <code>.env</code> edits recovered across fresh chats, and <code>0</code> of <code>190</code> silent undos vs. <code>144</code> of <code>190</code> on pre-deploy live-cluster conflict checks in our <a href="trust.html#measured">vendor-run eval</a>).</p>
       <p class="small"><a href="first-look.html#remember">Try it in 5 minutes →</a></p>
     </div>
     <div class="card">
@@ -559,25 +550,26 @@ package.json                              ├─▶ <strong>staging</strong>    
           <tr><td><strong>Cloud hosts</strong> (Vercel, Fly, Heroku, Unikraft)</td><td>Runtime execution, TLS, scaling, and secret storage.</td><td>1:1 approved config delivery, live drift checks (<code>deliver --compare</code>), and cross-service migration.</td></tr>
           <tr><td><strong>Helm</strong></td><td>Upstream charts and chart versioning.</td><td>Preserves custom values and reasons across chart upgrades (<a href="docs/your-own-chart.html">Helm guide</a>).</td></tr>
           <tr><td><strong>Argo CD / Flux</strong></td><td>Cluster reconciliation and rollout controllers (Argo CD 3.1+ for OCI).</td><td>Read-only repo inventory, PR diffs, and optional OCI delivery of exact approved revisions (<a href="docs/gitops-over-oci.html">GitOps over OCI</a>).</td></tr>
-          <tr><td><strong>Direct cluster agents</strong> (<code>kubectl-ai</code>, <code>kubernetes-mcp-server</code>)</td><td>Ad-hoc read-only cluster diagnostics and live inspection.</td><td>Versioned desired state, isolated preview/staging forks, policy triggers, and human-approved production rollouts—so agents never need direct write access to live prod clusters (<a href="trust.html#threat-model">Threat model</a>).</td></tr>
+          <tr><td><strong>Secrets &amp; API brokers</strong> (Vault, 1Password, Secret Manager, LiteLLM)</td><td>Plaintext secrets, KMS rotation, and LLM gateway billing stay in your existing vault or gateway (or an optional self-hosted <code>agentauth-server</code> dev relay).</td><td>ConfigHub Core holds structured non-secret config, wiring, and approvals only; the runtime CLI spoke resolves refs strictly into child process memory (zero <code>.env</code> on disk — <a href="stories.html#killer-story">3-layer boundary</a> · <a href="auth.md"><code>auth.md</code></a>).</td></tr>
+          <tr><td><strong>Direct cluster agents</strong> (<code>kubectl-ai</code>, <code>kubernetes-mcp-server</code>)</td><td>Ad-hoc read-only cluster diagnostics and live inspection.</td><td>Versioned desired state, isolated preview/staging forks, policy triggers, and human-approved production rollouts—so agents never need direct write access to live prod clusters (<a href="trust.html#threat-model">Threat model</a> · <a href="agentic-ops.html">Agentic Ops slides</a>).</td></tr>
         </tbody>
       </table>
     </div>
   </details>
 
   <details style="margin-top:1rem">
-    <summary><strong>Which install do I need?</strong> (Plugin only vs. Local hub vs. Shared hub + 5-term glossary)</summary>
+    <summary><strong>Which install do I need?</strong> (Footprint &amp; 7-term glossary)</summary>
     <div class="tablewrap" style="margin:.75rem 0 0">
       <table>
         <thead><tr><th>Setup</th><th>What runs</th><th>Best for</th></tr></thead>
         <tbody>
-          <tr><td><strong>1. Plugin only</strong> (default)</td><td>Free, open-source plugin. <strong>Zero background servers</strong>, offline, macOS/Linux.</td><td>Remembering why settings changed across chats, blocking silent undos, locking keys, and config-only undo (<code>cub mini undo</code>).</td></tr>
-          <tr><td><strong>2. Local hub</strong> (<code>/confighub:staging</code>)</td><td>Free local server + PostgreSQL on <code>127.0.0.1</code> (~300 MB disk, ~70 MB RAM, no Docker, no account; configures Claude Code’s sandbox in <code>.claude/settings.local.json</code>).</td><td>Isolated local previews, staging vs. human-approved production (agent proposes; you approve <code>cub mini approve BASE/ORDER</code> and deliver in your terminal), and cross-service migration.</td></tr>
-          <tr><td><strong>3. Shared hub</strong> (<code>/confighub:to-hub</code>)</td><td>Hosted on <a href="https://confighub.com">confighub.com</a> or <a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>.</td><td>Teams, named human approvers, CI agents, and fleet-wide operational truth with plain <code>cub</code>.</td></tr>
+          <tr><td><strong>1. Plugin only</strong> (default)</td><td>Free, MIT open-source plugin. <strong>Zero background servers</strong>, offline, macOS/Linux.</td><td>Remembering why settings changed across chats, blocking silent undos, locking keys, and config-only undo (<code>bin/confighub mini undo</code>).</td></tr>
+          <tr><td><strong>2. Local hub</strong> (<code>/confighub:staging</code>)</td><td>Free, MIT open-source local server + PostgreSQL on <code>127.0.0.1</code> (~300 MB disk, ~70 MB RAM, no Docker, no account; links <code>cub</code> on <code>$PATH</code>).</td><td>Isolated local previews, staging vs. human-approved production (agent proposes; you approve <code>cub mini approve BASE/ORDER</code> and deliver in your terminal), and cross-service migration.</td></tr>
+          <tr><td><strong>3. Shared hub</strong> (<code>/confighub:to-hub</code>)</td><td>Hosted on <a href="https://confighub.com">confighub.com</a> or <a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>.</td><td>Teams, PR-triggered isolated environments, named human approvers, CI agents, and fleet-wide operational truth with plain <code>cub</code>.</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small" style="margin-top:.75rem"><strong>Five terms in 30 seconds</strong> (<a href="docs/words.html">full glossary →</a>): <strong>hub</strong> = server + Postgres storing settings, reasons, and approvals · <strong>variant</strong> = environment copy (<code>base</code>, <code>staging</code>, <code>live</code>) · <strong>unit</strong> = one stored config document · <strong>starter</strong> = versioned YAML defaults apps stay linked to · <strong>change order</strong> = proposed change (<code>BASE/ORDER</code> from <code>cub mini waiting</code>) waiting for your yes.</p>
+    <p class="small" style="margin-top:.75rem"><strong>Key terms in 30 seconds</strong> (<a href="docs/words.html">full glossary →</a>): <strong>hub</strong> = server + Postgres storing settings, reasons, and approvals · <strong>component</strong> = one app or service grouping its base and copies · <strong>space</strong> = an environment folder (<code>base</code>, <code>staging</code>, <code>live</code>) holding Units · <strong>variant</strong> = one environment copy derived from the base · <strong>unit</strong> = one stored config document · <strong>starter</strong> = versioned YAML defaults apps stay linked to · <strong>change order</strong> = proposed change (<code>BASE/ORDER</code> from <code>cub mini waiting</code>) waiting for your yes.</p>
   </details>
 
   <details style="margin-top:.75rem">
@@ -599,6 +591,18 @@ package.json                              ├─▶ <strong>staging</strong>    
 <section id="works-with">
   <h2>Supported hosts, sandboxes &amp; GitOps stacks</h2>
   <p>Works across plain <code>.env</code>/JSON/YAML files, managed PaaS hosts, cloud sandboxes, and Kubernetes GitOps. <a href="starters.html">Browse starters (17 YAML starters + workflows) →</a> · <a href="guides.html">Walkthrough guides →</a> · <a href="docs/cub-mini-and-cub.html">Command reference →</a></p>
+
+  <div class="grid3" style="margin:1rem 0 1.1rem" aria-label="Quick doors by team or agent">
+    <div class="card" style="padding:.85rem 1rem">
+      <p class="small" style="margin:0"><strong>Helm + Argo CD, Flux, or Sveltos?</strong> <a href="docs/inventory.html">Read-only inventory (no 12-chart cap)</a> · <a href="docs/review-readme.html">PR review Action</a> <span style="color:var(--muted)">(up to 12 Apps/AppSet)</span> · <a href="starters.html#gitops-ai-starters">GitOps AI packs</a> · <a href="../site/bring-argo-into-confighub.html">Argo onboarding (K8s Workshop)</a></p>
+    </div>
+    <div class="card" style="padding:.85rem 1rem">
+      <p class="small" style="margin:0"><strong>Moving off Heroku or shipping to Vercel / Fly?</strong> <a href="guides.html#heroku">Compare &amp; move off Heroku →</a> · <a href="guides.html">Six 1-screen host guides →</a></p>
+    </div>
+    <div class="card" style="padding:.85rem 1rem">
+      <p class="small" style="margin:0"><strong>AI agents, slides &amp; security leads:</strong> <a href="agentic-ops.html">6-slide Agentic Ops story</a> · <a href="llms.txt"><code>llms.txt</code></a> · <a href="mini.md"><code>mini.md</code></a> · <a href="auth.md"><code>auth.md</code></a> · <a href="trust.html">Proof &amp; limits →</a></p>
+    </div>
+  </div>
 
   <details>
     <summary>Browse supported stacks &amp; starter integrations (Web, Vercel, Fly, Heroku, K8s, Daytona, Unikraft)</summary>
@@ -664,9 +668,9 @@ package.json                              ├─▶ <strong>staging</strong>    
 
 <section id="open">
   <h2>Open source &amp; downloads</h2>
-  <p class="small"><strong>Open-source (MIT license):</strong> <a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a> · <a href="https://github.com/confighub/ui">Web UI</a> · <a href="https://github.com/confighub/sdk">Go SDK</a> · <a href="https://github.com/confighub/js-sdk">JS SDK</a> · <a href="docs/security.html">Security review</a>. <strong>Free local hub (macOS/Linux):</strong> <a href="docs/install-mini.html#the-current-release">download with SHA-256 checksums</a> (no account or Docker). Plugin + local hub stay free and offline; hosted team hubs are on <a href="https://confighub.com">confighub.com</a>. Agent indexes: <a href="llms.txt">llms.txt</a> · <a href="catalog.json">catalog.json</a> · <a href="docs/AGENTS.html">AGENTS.md</a>.</p>
+  <p class="small"><strong>Open-source (MIT license):</strong> <a href="https://github.com/confighubai/confighub-mini">confighubai/confighub-mini</a> (Go CLI &amp; local hub) · <a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a> · <a href="https://github.com/confighub/ui">Web UI</a> · <a href="https://github.com/confighub/sdk">Go SDK</a> · <a href="https://github.com/confighub/js-sdk">JS SDK</a> · <a href="docs/security.html">Security review</a>. <strong>Local hub binary (macOS/Linux):</strong> <a href="docs/install-mini.html#the-current-release">download with SHA-256 checksums</a> (no account or Docker). Plugin + local hub stay free and offline; hosted team hubs are on <a href="https://confighub.com">confighub.com</a>. Agent indexes: <a href="llms.txt">llms.txt</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="catalog.json">catalog.json</a> · <a href="docs/AGENTS.html">AGENTS.md</a>.</p>
   <p class="buttons" style="margin-top:1rem">
-    <a class="btn primary" href="first-look.html">Try it in 5 minutes →</a>
+    <a class="btn primary" href="first-look.html">Try in 5 minutes →</a>
     <a class="btn" href="docs/cub-mini-and-cub.html">Command reference</a>
     <a class="btn" href="docs/security.html">Security review</a>
   </p>
@@ -675,7 +679,7 @@ package.json                              ├─▶ <strong>staging</strong>    
 </div>
 
 <footer><div class="wrap">
-  <p>macOS and Linux only (Windows not yet supported). <a href="../">Home</a> · <a href="learn.html">Learn</a> · <a href="first-look.html">Try first</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters</a> · <a href="guides.html">Guides</a> · <a href="stories.html">Field stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="docs/security.html">Security review</a> · <a href="reference.html">Reference</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="docs/AGENTS.html">AGENTS.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p>macOS and Linux only (Windows not yet supported). <a href="../">Home</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </div></footer>
 
 <script>
@@ -734,6 +738,20 @@ package.json                              ├─▶ <strong>staging</strong>    
       });
     });
   });
+
+  function openHashDetails(){
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    var cur = el;
+    while (cur) {
+      if (cur.tagName === 'DETAILS') cur.open = true;
+      cur = cur.parentElement;
+    }
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  openHashDetails();
+  window.addEventListener('hashchange', openHashDetails);
 })();
 </script>
 </body>

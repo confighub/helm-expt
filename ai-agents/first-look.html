@@ -190,8 +190,8 @@ footer > a:first-child { font-weight: 650; }
 <main>
   <header>
     <div class="topbar">
-      <a class="eyebrow" href="./">ConfigHub · For Claude Code and Codex</a>
-      <nav class="topnav" aria-label="Page navigation">
+      <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
+      <nav class="topnav" aria-label="Primary navigation">
     <a href="learn.html" aria-current="page">Learn</a>
     <a href="stories.html">Stories</a>
     <a href="starters.html">Starters</a>
@@ -208,7 +208,7 @@ footer > a:first-child { font-weight: 650; }
       <div>
         <h1>Three things to try first</h1>
         <p class="lead">No fiddly env variables, no breaking things, and always easy to go back. Stay inside Claude Code or Codex: start in five minutes offline with one setting, then try isolated previews or reuse a working setup on your next app.</p>
-        <p class="small" style="margin-top:.75rem;color:#c7d8e8"><strong>Choose your way in:</strong> <strong>5-minute first look (this page)</strong> · <a href="learn.html" style="color:#b5eddb">Step-by-step tutorial</a> · <a href="guides.html" style="color:#b5eddb">Six 1-screen guides by host</a> · <a href="docs/journeys/new-app.html" style="color:#b5eddb">New app</a> · <a href="docs/journeys/existing-app.html" style="color:#b5eddb">Existing app</a></p>
+        <p class="small" style="margin-top:.75rem;color:#c7d8e8"><strong>Choose your way in:</strong> <strong>5-minute first look (this page)</strong> · <a href="learn.html" style="color:#b5eddb">Step-by-step tutorial</a> · <a href="agentic-ops.html" style="color:#b5eddb">6-slide Agentic Ops visual story</a> · <a href="guides.html" style="color:#b5eddb">Six 1-screen guides by host</a> · <a href="docs/journeys/new-app.html" style="color:#b5eddb">New app</a> · <a href="docs/journeys/existing-app.html" style="color:#b5eddb">Existing app</a></p>
       </div>
       <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
@@ -227,16 +227,17 @@ footer > a:first-child { font-weight: 650; }
           <span class="prompt-label">Terminal (one-time install)</span>
           <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
         </div>
-        <p class="small" style="margin:.45rem 0 0">On first use in a folder, reads the last 30 days of local Claude Code transcripts so you can ask why last week’s edit happened (opt out: <code>CUB_MINI_EARLIER_SESSIONS=0</code>). Add <code>--scope project</code> for one repo only. <a href="docs/security.html">Security review →</a></p>
+        <p class="small" style="margin:.45rem 0 0">On first use in a folder, checks the last 30 days of local Claude Code transcripts so you can ask why last week’s edit happened (set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand only, <code>=0</code> to opt out, or <code>CUB_MINI_MODE=team</code> for strict team mode). Add <code>--scope project</code> for one repo only. Prefer letting your agent run an idempotent setup? Point it at <a href="mini.md"><code>mini.md</code> →</a> · <a href="docs/security.html">Security review →</a></p>
         <p class="small" style="margin:.35rem 0 0">Open a fresh Claude Code chat in your project folder—everything below happens inside Claude. Type <code>/confighub:changes</code> anytime for the full record. Already installed? <a href="./#in-my-app">Check your own app</a> or <a href="./#build-my-first-app">build your first app</a>.</p>
       </div>
 
       <div class="only-codex">
         <div class="snip">
-          <span class="prompt-label">Terminal</span>
-          <pre><code>curl -sSfL https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/install-codex.sh | bash</code></pre>
+          <span class="prompt-label">Terminal (pinned v0 clone + SHA256SUMS — no curl | bash)</span>
+          <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
+"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" mini codex-setup</code></pre>
         </div>
-        <p class="small" style="margin:.35rem 0 0">In Codex CLI, run <code>/hooks</code>, approve the ConfigHub hooks once, then open a fresh chat in your project folder. (<a href="docs/codex.html#set-it-up">Manual clone, setup &amp; removal</a>)</p>
+        <p class="small" style="margin:.35rem 0 0">In Codex CLI, run <code>/hooks</code>, approve the ConfigHub hooks once, then open a fresh chat in your project folder. (<a href="docs/codex.html#set-it-up">Checksum &amp; removal steps</a> · <a href="mini.md">Agent setup via <code>mini.md</code></a>)</p>
       </div>
     </div>
 
@@ -487,7 +488,7 @@ footer > a:first-child { font-weight: 650; }
 
   <section class="more" id="operations">
     <h2 id="two-things-to-try-next">Where to go next</h2>
-    <p>Explore ready-to-use starters, 25 audited first-use stories, or integrations for your stack.</p>
+    <p>Explore ready-to-use starters, 31+ audited field walkthroughs &amp; stories, or integrations for your stack.</p>
     <div class="next-grid">
       <article class="ops-card">
         <h3>Starters &amp; add-ons</h3>
@@ -495,9 +496,9 @@ footer > a:first-child { font-weight: 650; }
         <p><a href="starters.html">Browse Starters &amp; recipes →</a></p>
       </article>
       <article class="ops-card">
-        <h3>25 audited field stories</h3>
-        <p>See every first-use variation from empty folder to Friday previews, team approvals, and Workshop Redis handoffs with recorded results.</p>
-        <p><a href="stories.html">Explore Field Stories →</a></p>
+        <h3>31+ audited field stories</h3>
+        <p>See every walkthrough from empty folder to Story 29 key-to-key env sharing, Stories 30–32 immutable OCI Config Bundles, and the 6-slide Agentic Ops visual story.</p>
+        <p><a href="stories.html">Explore Field Stories →</a> · <a href="agentic-ops.html">Agentic Ops slides →</a></p>
       </article>
       <article class="ops-card">
         <h3>Integrations &amp; guardrails</h3>
@@ -529,17 +530,18 @@ footer > a:first-child { font-weight: 650; }
 
 <footer>
   <a href="../">Home</a> ·
-  <a href="./">Product overview</a> ·
-  <a href="starters.html">Starters &amp; recipes</a> ·
-  <a href="stories.html">Field stories</a> ·
-  <a href="plugins.html">Integrations</a> ·
+  <a href="./">Overview</a> ·
+  <a href="learn.html">Learn</a> ·
+  <a href="stories.html">Stories</a> ·
+  <a href="agentic-ops.html">Agentic Ops</a> ·
+  <a href="starters.html">Starters</a> ·
+  <a href="reference.html">Docs</a> ·
   <a href="trust.html">Proof &amp; limits</a> ·
-  <a href="reference.html">Reference</a> ·
-  <a href="../site/">Kubernetes Workshop</a> ·
-  <a href="AGENTS.md">AGENTS.md</a> ·
+  <a href="../site/">K8s Workshop</a> ·
+  <a href="mini.md">mini.md</a> ·
+  <a href="auth.md">auth.md</a> ·
   <a href="llms.txt">llms.txt</a> ·
   <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a> ·
-  <a href="docs/limits.html">Limits</a> ·
   <a href="https://confighub.com">confighub.com</a> ·
   <a href="https://confighub.com/security">Security</a> ·
   <a href="https://confighub.com/enterprise">Enterprise</a>

@@ -11,7 +11,7 @@
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="./">ConfigHub · For Claude Code and Codex</a>
+  <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
   <nav class="topnav" aria-label="Primary navigation">
     <a href="learn.html">Learn</a>
     <a href="stories.html">Stories</a>
@@ -62,10 +62,10 @@
       <p class="small"><a href="docs/codex.html#set-it-up">Codex setup</a></p>
     </div>
     <div class="card" data-tags="agent">
-      <span class="badge wait">Early</span>
+      <span class="badge ok">Works</span>
       <h3>nono sandbox</h3>
-      <p class="small">Run a coding agent inside an OS-level <code>nono</code> sandbox while ConfigHub records its settings changes. Pair with the <a href="starters.html">Vercel starter</a> for sandboxed previews and gated deploys.</p>
-      <p class="small"><a href="docs/integrations.html">Integration status</a></p>
+      <p class="small">Run a coding agent inside an OS-level <code>nono</code> sandbox with <code>mini exec --mode test --capture</code> so ConfigHub blocks live keys and captures diff handoffs cleanly.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/tool-nono-daytona.html">nono + Daytona walkthrough</a> · <a href="starters.html#starter-nono">nono starter</a></p>
     </div>
     <div class="card" data-tags="agent">
       <span class="badge ok">Works</span>
@@ -118,7 +118,7 @@
     <div class="card" data-tags="security">
       <span class="badge ok">Works</span>
       <h3>Vault, OpenTelemetry &amp; Sigstore/SPIFFE</h3>
-      <p class="small">Pipe live secrets from Vault without exposing them to agent keys, emit OTel events, and verify signed records with <code>cosign</code> or SPIFFE.</p>
+      <p class="small">Resolve <code>vault://</code> / <code>1password://</code> refs in <code>mini exec</code> (or pipe stdin secrets) without exposing them to agent keys, emit OTel events, and verify signed records with <code>cosign</code> or SPIFFE.</p>
       <p class="small"><a href="docs/signed-records.html">Signed records</a> · <a href="docs/integrations.html">All integrations</a></p>
     </div>
     <div class="card" data-tags="security">
@@ -142,7 +142,7 @@
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="starters.html">Starters &amp; recipes</a> · <a href="stories.html">Stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/plugins.html">Kubernetes cub plugins</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>
