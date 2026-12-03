@@ -119,5 +119,6 @@ Before editing `.env*`, `app-config.json`, `k8s/`, `helm/`, `vercel.json`, `fly.
 3. Explore more:
    - Full web router for agents: `https://confighub.github.io/helm-expt/ai-agents/llms.txt`
    - Stack recipe template: `https://confighub.github.io/helm-expt/ai-agents/recipes/template.md`
+   - Pull-only cross-environment sync (`auth.md`): `https://confighub.github.io/helm-expt/ai-agents/auth.md`
    - 17 starters & runtime guides: `https://confighub.github.io/helm-expt/ai-agents/starters.html`
    - Security & privacy review: `https://confighub.github.io/helm-expt/ai-agents/docs/security.html`

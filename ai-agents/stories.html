@@ -82,6 +82,9 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
       <p class="small">The <code>confighub</code> / <code>cub</code> CLI pulls live non-secret config from ConfigHub, resolves the secret or broker reference strictly into child process memory (zero <code>.env</code> on disk), boots the app/sandbox, and optionally submits Bob’s non-secret tweaks back to Alice.</p>
     </div>
   </div>
+  <div class="callout" style="margin-top:1rem">
+    <strong>Team &amp; enterprise shared-hub workflow (in dogfood):</strong> On a shared ConfigHub hub, adding a single PR label spins up a full, isolated environment inheriting company rules and constraints (10 open PRs → 10 independent environments with their own UIs; remove the label or close the PR and the environment disappears) — zero risk to production and no Backstage portal to maintain (<a href="https://github.com/confighubai/confighub-mini/issues/1074">Story 31 demo tracker →</a>).
+  </div>
 </section>
 
 <section id="first-experiences">
