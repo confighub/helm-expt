@@ -32,95 +32,95 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-30-yaml-configmap.md">Source on GitHub →</a>
   </div>
 <h1 id="beyond-env-structured-yaml-appconfigyaml-linked-into-a-kubernetes-configmap">Beyond <code>.env</code>: structured YAML (<code>AppConfig/YAML</code>) linked into a Kubernetes <code>ConfigMap</code></h1>
-<p>Most teams default to flat <code>KEY=VALUE</code> environment variables out of Heroku habit. Once an app has real structure—like an internal phone-line router mapping Twilio numbers, business hours, voicemail greetings, and Slack channels—flat env vars turn unreadable. Here Claude builds a Go service configured via a structured <code>AppConfig/YAML</code> Unit that ConfigHub links into a Kubernetes <code>ConfigMap</code> mounted at <code>/etc/phoneline/phoneline.yaml</code>, hardened with Pod Security Standards (PSS), with an explicit choice between <strong>rolling updates</strong> (safe default for <code>replicas &gt; 1</code>) and <strong>opt-in hot reload</strong> (for <code>replicas = 1</code> or dynamic rules).</p>
+<p>Flat <code>KEY=VALUE</code> environment variables break down as soon as a service has nested rules—like an on-call alert router mapping severities, business hours, escalation timeouts, and Slack channels. In this walkthrough, a Go service reads structured YAML (<code>AppConfig/YAML</code>) from <code>/etc/oncall-router/oncall-router.yaml</code>, linked by ConfigHub into a read-only Kubernetes <code>ConfigMap</code>, with a clear choice between rolling updates (<code>replicas &gt; 1</code>) and opt-in hot reload (<code>replicas = 1</code>).</p>
 <h2 id="quick-start">Quick start</h2>
-<p>You need: the ConfigHub plugin (and a local or shared hub for <code>AppConfig/YAML</code> → <code>ConfigMap</code> Unit links). Uses <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/yaml-configmap.yaml"><code>starters/yaml-configmap.yaml</code></a>.</p>
+<p>You need: the ConfigHub plugin (and a local or shared hub for <code>AppConfig/YAML</code> → <code>ConfigMap</code> links). Uses <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/yaml-configmap.yaml"><code>starters/yaml-configmap.yaml</code></a>.</p>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Structure config as YAML</td><td>Keep structured routes in <code>phoneline.yaml</code> and link it into a <code>ConfigMap</code> mounted at <code>/etc/phoneline/phoneline.yaml</code> (step 1)</td><td>&quot;Configure this service via a structured YAML file mounted at /etc/phoneline/phoneline.yaml rather than flat env vars.&quot;</td></tr>
-<tr><td>Choose rollout lane</td><td>Keep ConfigMap hash on the Deployment for <code>replicas &gt; 1</code> (rolling update), or opt into validated hot-reload + <code>/healthz</code> revision for <code>replicas = 1</code> (step 3)</td><td>&quot;Use ConfigMap-hash rolling updates by default; only enable in-place hot reload if we validate YAML before swapping and expose confighub_revision on /healthz.&quot;</td></tr>
-<tr><td>Address PSS &amp; policy warnings</td><td>Remediate PSS securityContext warnings, and annotate deliberate choices like <code>replicas=1</code> with a reason (step 4)</td><td>&quot;Fix the Pod Security Standards warnings, and record an explicit intent annotation explaining why this webhook bot intentionally runs replicas=1.&quot;</td></tr>
-<tr><td>Resolve new image SHA</td><td>GitHub Actions pushes image only; RegistryBot updates the image SHA into ConfigHub without semver tag ceremony (step 5)</td><td>&quot;Have GitHub Actions build and push the image only; let ConfigHub resolve the new image SHA into the Deployment for review.&quot;</td></tr>
+<tr><td>Store config as YAML</td><td>Keep structured routes in <code>oncall-router.yaml</code> and mount a linked <code>ConfigMap</code> at <code>/etc/oncall-router/oncall-router.yaml</code> (step 1)</td><td>&quot;Configure this service via a structured YAML file mounted at /etc/oncall-router/oncall-router.yaml instead of flat env vars.&quot;</td></tr>
+<tr><td>Pick rollout mode</td><td>Use <code>cub mini upload --roll-on-configmap</code> for <code>replicas &gt; 1</code>, or opt into validated hot reload + <code>/healthz</code> revision for <code>replicas = 1</code> (step 3)</td><td>&quot;Use ConfigMap-hash rolling updates by default; only allow in-place hot reload if the app validates YAML before swapping.&quot;</td></tr>
+<tr><td>Record policy choices</td><td>Fix Pod Security Standards warnings and annotate deliberate exceptions like <code>replicas=1</code> (step 4)</td><td>&quot;Fix the Pod Security Standards warnings and record an intent annotation explaining why this service runs replicas=1.&quot;</td></tr>
+<tr><td>Update image SHA</td><td>CI pushes the image; ConfigHub updates the Deployment image SHA for review (step 5)</td><td>&quot;Have CI build and push the image only; let ConfigHub resolve the new SHA into the Deployment for review.&quot;</td></tr>
 </tbody>
 </table></div>
-<p>Without ConfigHub: structured config gets crammed into dozens of fragile flat env vars, or a mounted ConfigMap is mutated in place across all replicas simultaneously with zero rollout control and no record of which revision each pod loaded.</p>
+<p>Without ConfigHub: nested settings get stuffed into fragile env vars, or a <code>ConfigMap</code> is edited in place across every replica with no rollout control or revision history.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
-<p>The rest of this page shows the exact <code>AppConfig/YAML</code> → <code>ConfigMap</code> link pattern, rolling updates vs. hot reload trade-offs, intentional policy exception annotations, the no-ceremony image SHA flow, and verification checks.</p>
 <details>
 <summary>Show the full walkthrough</summary>
 <h2 id="human">Human</h2>
 <h3 id="what-you-need">What you need</h3>
-<p>A service reading <code>/etc/phoneline/phoneline.yaml</code>, the ConfigHub plugin, and a local or shared ConfigHub hub (<code>cub</code> CLI).</p>
+<p>A service reading <code>/etc/oncall-router/oncall-router.yaml</code>, the ConfigHub plugin, and a local or shared ConfigHub hub (<code>cub</code> CLI).</p>
 <h3 id="steps">Steps</h3>
 <ol class="tight">
-<li>Write structured application settings as YAML (<code>AppConfig/YAML</code>) instead of flat <code>KEY=VALUE</code> env vars:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/phoneline-demo/k8s
-cat &gt; ~/phoneline-demo/phoneline.yaml &lt;&lt;'EOF'
-greeting: &quot;Thanks for calling ConfigHub.&quot;
+<li>Write structured application settings as YAML (<code>AppConfig/YAML</code>) instead of flat env vars:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/oncall-router-demo/k8s
+cat &gt; ~/oncall-router-demo/oncall-router.yaml &lt;&lt;'EOF'
+default_channel: &quot;#ops-triage&quot;
 routes:
-  - number: &quot;+15550100&quot;
-    slack_channel: &quot;#support-voicemail&quot;
+  - severity: &quot;sev1&quot;
+    slack_channel: &quot;#oncall-urgent&quot;
     business_hours: &quot;Mon-Fri 09:00-17:00 UTC&quot;
+    escalation_minutes: 15
 EOF</code></pre></div></li>
-<li>Mount the linked <code>ConfigMap</code> as a read-only filesystem volume at <code>/etc/phoneline/phoneline.yaml</code> inside a PSS-hardened <code>Deployment</code> (<code>runAsNonRoot: true</code>, <code>allowPrivilegeEscalation: false</code>, <code>readOnlyRootFilesystem: true</code>, <code>capabilities.drop: [ALL]</code>):
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cat &gt; ~/phoneline-demo/k8s/deployment.yaml &lt;&lt;'EOF'
+<li>Mount the linked <code>ConfigMap</code> read-only at <code>/etc/oncall-router/oncall-router.yaml</code> in a hardened <code>Deployment</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cat &gt; ~/oncall-router-demo/k8s/deployment.yaml &lt;&lt;'EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: phoneline
+  name: oncall-router
   annotations:
-    confighub.com/policy-intent-replicas: &quot;Single webhook receiver; Twilio retries on restart&quot;
+    confighub.com/policy-intent-replicas: &quot;Single webhook receiver; alert source retries on restart&quot;
 spec:
   replicas: 1
   selector:
-    matchLabels: { app: phoneline }
+    matchLabels: { app: oncall-router }
   template:
     metadata:
-      labels: { app: phoneline }
+      labels: { app: oncall-router }
     spec:
       securityContext: { runAsNonRoot: true }
       containers:
-        - name: phoneline
-          image: ghcr.io/confighubai/phoneline@sha256:example
+        - name: oncall-router
+          image: ghcr.io/acme/oncall-router@sha256:example
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities: { drop: [ALL] }
           volumeMounts:
             - name: config
-              mountPath: /etc/phoneline
+              mountPath: /etc/oncall-router
               readOnly: true
       volumes:
         - name: config
-          configMap: { name: phoneline-config }
+          configMap: { name: oncall-router-config }
 EOF</code></pre></div></li>
-<li><p>Choose the delivery lane deliberately:</p>
+<li><p>Choose the rollout mode:</p>
 <ul class="tight">
-<li><strong>Safe default (<code>replicas &gt; 1</code> or crash-capable settings):</strong> Upload with <strong><code>cub mini upload --roll-on-configmap</code></strong> so ConfigHub keeps its <code>hash.confighub.com/&lt;configmap&gt;</code> annotation on the pod template and Kubernetes performs a <strong>controlled rolling update</strong> behind readiness probes (stopping after pod 1 fails instead of crashing every replica simultaneously) with Kubernetes-level revision visibility.</li>
-<li><strong>Opt-in hot reload (<code>replicas = 1</code> or pure dynamic routing rules):</strong> Use default <code>cub mini upload</code> (which deliberately omits the pod-template ConfigMap hash) only when the app validates YAML before swapping in memory and exposes the loaded revision on <code>/healthz</code>.</li>
-<li><strong>Where this goes next — Immutable OCI Config Bundles (Kubernetes 1.36+ <code>volumes[].image</code>):</strong> Even with <code>ConfigMap</code> hashes, mutating a <code>ConfigMap</code> in place in etcd means any autoscaled or rescheduled pod immediately boots with the new config, and etcd caps <code>ConfigMap</code>s at 1 MiB. When an app follows the <strong>New 12-Factor</strong> contract (loads structured config from <code>/etc/&lt;app&gt;/</code>, emits defaults via <code>--print-default-config</code>, and runs side-effect-free <code>--validate-config</code>), the exact same binary scales unchanged from a local file → a Kubernetes <code>ConfigMap</code> → a <strong>digest-pinned ConfigHub OCI Config Bundle mounted directly by kubelet via Kubernetes 1.36+ Image Volumes (<code>volumes[].image</code>)</strong> — true immutability across rollouts, multi-file bundles (such as Grafana dashboards alongside app YAML), and native PodSpec revision visibility.</li>
+<li><strong>Safe default (<code>replicas &gt; 1</code>):</strong> Run <code>cub mini upload --roll-on-configmap</code> so Kubernetes performs a rolling update behind readiness probes instead of changing every pod at once.</li>
+<li><strong>Opt-in hot reload (<code>replicas = 1</code>):</strong> Use default <code>cub mini upload</code> only when the app validates YAML before swapping in memory and reports its loaded revision on <code>/healthz</code>.</li>
+<li><strong>Next step — Immutable OCI Config Bundles (Kubernetes 1.36+ <code>volumes[].image</code>):</strong> Because mutating a <code>ConfigMap</code> in place in etcd still skews autoscaled pods and hits etcd's 1 MiB cap, the same binary can scale unchanged from local YAML → <code>ConfigMap</code> → a digest-pinned OCI Config Bundle in <a href="story-31-oci-config-bundles.html">Story 31</a>.</li>
 </ul>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>test -f ~/phoneline-demo/phoneline.yaml &amp;&amp; test -f ~/phoneline-demo/k8s/deployment.yaml</code></pre></div></li>
-<li>Store <code>phoneline.yaml</code> as an <code>AppConfig/YAML</code> Unit linked to the <code>ConfigMap</code> Unit in the same variant, fix PSS trigger warnings, and record intentional exceptions (such as <code>replicas: 1</code>) with an explicit intent annotation and <code>--change-desc</code> reason:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>grep -q &quot;confighub.com/policy-intent-replicas&quot; ~/phoneline-demo/k8s/deployment.yaml</code></pre></div></li>
-<li>Keep CI dead simple (the no-ceremony hybrid flow): GitHub Actions builds and pushes the container image only (zero semver tag ceremony and zero GitOps YAML commit loops); RegistryBot picks up the new SHA and ConfigHub auto-resolves it into the <code>Deployment</code> Unit ready for staging or owner-approved production release.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>grep -q &quot;readOnlyRootFilesystem: true&quot; ~/phoneline-demo/k8s/deployment.yaml</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>test -f ~/oncall-router-demo/oncall-router.yaml &amp;&amp; test -f ~/oncall-router-demo/k8s/deployment.yaml</code></pre></div></li>
+<li>Store <code>oncall-router.yaml</code> as an <code>AppConfig/YAML</code> Unit linked to the <code>ConfigMap</code> Unit, fix security warnings, and document deliberate overrides like <code>replicas: 1</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>grep -q &quot;confighub.com/policy-intent-replicas&quot; ~/oncall-router-demo/k8s/deployment.yaml</code></pre></div></li>
+<li>Keep CI simple: GitHub Actions builds and pushes the container image only, and ConfigHub updates the image SHA on the <code>Deployment</code> Unit for review.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>grep -q &quot;readOnlyRootFilesystem: true&quot; ~/oncall-router-demo/k8s/deployment.yaml</code></pre></div></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
-<p>Delete <code>~/phoneline-demo</code>. No cluster or external service is modified by the local demo files.</p>
+<p>Delete <code>~/oncall-router-demo</code>. No cluster or external service is changed.</p>
 <h2 id="agent">Agent</h2>
-<p>When building or configuring an app with nested or structured settings:</p>
+<p>When configuring a service with nested settings:</p>
 <ul class="tight">
-<li><strong>Follow the New 12-Factor app contract:</strong> prefer <code>AppConfig/YAML</code> mounted at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> over flat <code>.env</code> keys, expose <code>--print-default-config</code> (schema/defaults) and side-effect-free <code>--validate-config</code>, so the same binary scales unchanged from local files → <code>ConfigMap</code> mounts → Kubernetes 1.36+ immutable OCI Image Volumes (<code>volumes[].image</code>).</li>
-<li><strong>Default to ConfigMap-hash rolling updates (<code>cub mini upload --roll-on-configmap</code>)</strong> whenever <code>replicas &gt; 1</code> or a bad config could crash pods; only omit <code>--roll-on-configmap</code> for opt-in hot reload when the app validates YAML before swapping and reports its loaded revision on <code>/healthz</code>.</li>
-<li><strong>Remediate PSS and policy warnings cleanly:</strong> fix security context issues directly, and for deliberate choices like <code>replicas=1</code>, ask the person and add an explicit intent annotation + <code>--change-desc</code> reason instead of ignoring the warning.</li>
+<li>Prefer structured YAML mounted at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> over flat <code>.env</code> keys, with <code>--print-default-config</code> and side-effect-free <code>--validate-config</code>.</li>
+<li>Default to <code>cub mini upload --roll-on-configmap</code> whenever <code>replicas &gt; 1</code> or a bad setting can crash pods.</li>
+<li>Fix Pod Security Standards warnings directly; for deliberate exceptions like <code>replicas=1</code>, ask first and record an intent annotation with <code>--change-desc</code>.</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">
-<p>Configure a PSS-hardened service reading structured YAML from /etc/phoneline/phoneline.yaml with an explicit intent annotation explaining why replicas=1 is deliberate.</p>
+<p>Configure a hardened service reading structured YAML from /etc/oncall-router/oncall-router.yaml with an explicit intent annotation explaining why replicas=1 is deliberate.</p>
 </blockquote>
-<p>This proves: structured <code>AppConfig/YAML</code> linked into a Kubernetes <code>ConfigMap</code> mounted at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> cleanly scales past flat <code>.env</code> files while keeping rolling-update safety (<code>replicas &gt; 1</code>) vs. opt-in hot-reload (<code>replicas = 1</code>), PSS hardening, and explicit policy-intent annotations clear for both humans and coding agents.</p>
+<p>This proves: structured <code>AppConfig/YAML</code> linked into a Kubernetes <code>ConfigMap</code> mounted at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> scales cleanly beyond flat <code>.env</code> files while keeping rolling updates, security defaults, and policy reasons explicit.</p>
 </details>
 </section>
 
