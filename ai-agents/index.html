@@ -85,8 +85,8 @@ section { scroll-margin-block-start: 1rem; }
 .themesw button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.16); }
 .cover {
   position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center;
-  grid-template-columns: minmax(0, 1fr) minmax(9rem, 23%);
-  gap: clamp(1rem, 3.4vw, 3.2rem); padding: clamp(1.6rem, 3.8vw, 3.3rem);
+  grid-template-columns: minmax(0, 1.15fr) minmax(17.5rem, .85fr);
+  gap: clamp(1.2rem, 3vw, 2.4rem); padding: clamp(1.6rem, 3.6vw, 3rem);
   color: #fff; background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
   border-radius: .85rem;
 }
@@ -95,21 +95,27 @@ section { scroll-margin-block-start: 1rem; }
   background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
   background-size: 24px 24px; mask-image: linear-gradient(90deg, transparent, #000 52%);
 }
-.cover h1 { max-width: 18ch; font-size: clamp(2.25rem, 4.3vw, 3.9rem); line-height: 1.04; letter-spacing: -.048em; font-weight: 600; }
-.cover .lead { max-width: 62ch; color: #d9e6f3; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55; margin-top: .95rem; }
-.layers { position: relative; width: min(100%, 14rem); height: 9.2rem; justify-self: center; }
-.layers i {
-  position: absolute; left: 50%; top: 50%; width: 69%; height: 69%; border-radius: 12px;
-  transform: translate(-50%, -50%) rotate(-32deg) skewX(22deg) scaleY(.7);
-  border: 1.5px solid #769bba; background: #26425b; box-shadow: 0 8px 12px #07132338;
+.cover h1 { max-width: 18ch; font-size: clamp(2.15rem, 4vw, 3.55rem); line-height: 1.05; letter-spacing: -.045em; font-weight: 600; }
+.cover .lead { max-width: 58ch; color: #d9e6f3; font-size: clamp(.98rem, 1.25vw, 1.12rem); line-height: 1.55; margin-top: .85rem; }
+.hero-flow {
+  background: rgba(9, 17, 30, .72); border: 1px solid #3c607a; border-radius: .7rem;
+  padding: .95rem 1.05rem; display: flex; flex-direction: column; gap: .55rem; min-width: 0;
+  box-shadow: 0 12px 28px rgba(4, 10, 20, .35);
 }
-.layers i:first-child { margin-top: 1.7rem; }
-.layers i:nth-child(2) { margin-top: .4rem; background: #336478; border-color: #77b3bf; }
-.layers i:last-child {
-  margin-top: -.9rem; border-color: #a5f0dc;
-  background: repeating-linear-gradient(0deg, transparent 0 17px, #b7f9de3d 17px 18px), linear-gradient(115deg, #368a89, #285a73);
+.hero-step {
+  background: rgba(20, 35, 58, .75); border: 1px solid #31506b; border-radius: .48rem; padding: .62rem .75rem;
 }
-.layers i:last-child::after { content: ""; position: absolute; inset: 16% 59% 16% 14%; border: 1.5px solid #c3f6e8; background: #95e8d055; border-radius: 3px; }
+.hero-step.ok { border-color: #3f8f78; background: rgba(15, 52, 48, .55); }
+.hero-step-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: #9ec0d9; }
+.hero-step.ok .hero-step-head { color: #95f0d4; }
+.hero-step p { margin: .3rem 0 0; font-size: .83rem; line-height: 1.42; color: #ebf3fb; }
+.hero-step code { background: rgba(255,255,255,.11); color: #fff; font-size: .84em; }
+.hero-arrow { text-align: center; font-size: .74rem; color: #8eb2cc; line-height: 1.1; }
+.hero-flow-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .76rem; color: #b7d0e4; padding-top: .15rem; }
+.hero-flow-foot a { color: #95f0d4; font-weight: 600; text-decoration: none; }
+.hero-flow-foot a:hover { text-decoration: underline; }
+.proof-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 1.6vw, 1.35rem); margin-top: 1.1rem; }
+.proof-stat { font: 700 clamp(1.7rem, 2.8vw, 2.3rem)/1.05 var(--mono); letter-spacing: -.03em; color: var(--link); }
 .hero-install { margin-top: 1.15rem; max-width: 44rem; background: rgba(9, 17, 30, .58); border: 1px solid #486b82; border-radius: .6rem; padding: .75rem .9rem; }
 .hero-install-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
 .hero-install-label { font-size: .74rem; font-weight: 650; letter-spacing: .055em; text-transform: uppercase; color: #93e9c9; }
@@ -194,9 +200,9 @@ details { margin-top: .95rem; }
 details summary { cursor: pointer; font-weight: 600; }
 footer { color: var(--muted); font-size: .9rem; padding-block: 1.6rem 2.4rem; line-height: 1.9; }
 footer p { max-width: none; }
-@media (max-width: 56rem) { .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 49rem) { .topbar { align-items: flex-start; } .two, .grid3 { grid-template-columns: 1fr; } }
-@media (max-width: 44rem) { .cover { grid-template-columns: 1fr; } .layers { display: none; } .demo-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } th, td { padding: .65rem .55rem; } }
+@media (max-width: 56rem) { .cover { grid-template-columns: 1fr; } .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 49rem) { .topbar { align-items: flex-start; } .two, .grid3, .proof-strip { grid-template-columns: 1fr; } }
+@media (max-width: 44rem) { .demo-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } th, td { padding: .65rem .55rem; } }
 @media (max-width: 32rem) { .flow-steps { grid-template-columns: 1fr; } .demo-tabs button { font-size: .78rem; } }
 </style>
 </head>
@@ -230,6 +236,7 @@ footer p { max-width: none; }
           <div class="tabs" role="tablist" aria-label="Choose your coding agent (quick install)">
             <button type="button" role="tab" aria-selected="true" data-client-tab="claude">Claude Code</button>
             <button type="button" role="tab" aria-selected="false" data-client-tab="codex">Codex CLI</button>
+            <button type="button" role="tab" aria-selected="false" data-client-tab="agent">Ask your agent</button>
           </div>
         </div>
         <div class="client-pane" data-client-pane="claude">
@@ -246,9 +253,17 @@ footer p { max-width: none; }
         <div class="client-pane" data-client-pane="codex" hidden>
           <div class="snip">
             <button type="button" class="copy-btn" data-copy aria-label="Copy Codex CLI install">Copy</button>
-            <pre><code>curl -sSfL https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/install-codex.sh | bash</code></pre>
+            <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
+"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" mini codex-setup</code></pre>
           </div>
-          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">Prefer not to pipe to bash? Review the <a href="docs/codex.html#set-it-up" style="color:#b5eddb">manual clone, checksum &amp; removal steps</a> first. <a href="docs/security.html" style="color:#b5eddb">Security review →</a></p>
+          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">Pinned <code>v0</code> clone with fail-closed <code>SHA256SUMS</code> (no <code>curl | bash</code>). <a href="docs/codex.html#set-it-up" style="color:#b5eddb">Checksum &amp; removal steps →</a> · <a href="docs/security.html" style="color:#b5eddb">Security &amp; privacy →</a></p>
+        </div>
+        <div class="client-pane" data-client-pane="agent" hidden>
+          <div class="snip">
+            <button type="button" class="copy-btn" data-copy aria-label="Copy Ask your agent setup prompt">Copy</button>
+            <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md and set up ConfigHub for this repo. Show me the license, local footprint, and ask before installing.</code></pre>
+          </div>
+          <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">Idempotent agent setup with a 4-line <code>[y/n]</code> Consent Card (or 1-file setup PR). <a href="mini.md" style="color:#b5eddb">Read <code>mini.md</code> →</a> · <a href="docs/security.html" style="color:#b5eddb">Security &amp; privacy →</a></p>
         </div>
       </div>
       <p class="buttons">
@@ -257,7 +272,25 @@ footer p { max-width: none; }
         <a href="stories.html" style="align-self:center;font-size:.92rem;font-weight:600;color:#b5eddb;margin-left:.25rem">See real stories →</a>
       </p>
     </div>
-    <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
+    <aside class="hero-flow" aria-label="How ConfigHub protects config across chats">
+      <div class="hero-step">
+        <div class="hero-step-head"><span>Session 1 · Chat A</span><span>Uncommitted edit</span></div>
+        <p><strong>You:</strong> “Set <code>cache: true</code> in <code>app-config.json</code> for Saturday’s sale.”</p>
+        <p style="color:#95f0d4;font-size:.78rem">Recorded · <code>cache: false → true</code> · reason saved</p>
+      </div>
+      <div class="hero-arrow">↓ Next chat or parallel agent</div>
+      <div class="hero-step">
+        <div class="hero-step-head"><span>Session 2 · Chat B</span><span>Fresh chat</span></div>
+        <p><strong>You:</strong> “Reset non-default flags in <code>app-config.json</code>.”</p>
+        <p style="color:#f8d791;font-size:.78rem">Prior intent injected: <em>raised for Saturday’s sale</em></p>
+      </div>
+      <div class="hero-arrow">↓ Result</div>
+      <div class="hero-step ok">
+        <div class="hero-step-head"><span>Config protected</span><span>0 silent overwrites</span></div>
+        <p>“Kept <code>cache: true</code> for Saturday’s sale. Want me to revert it after the weekend?”</p>
+      </div>
+      <div class="hero-flow-foot"><span>Saved locally in <code>~/.confighub</code> · 0 servers</span><a href="#why-how">How it works →</a></div>
+    </aside>
   </div>
 
   <div class="grid3" style="margin-top:.95rem" aria-label="Quick doors by team or agent">
@@ -293,7 +326,7 @@ footer p { max-width: none; }
 
 <section id="preview">
   <h2>Try your first prompt—and see ConfigHub in action</h2>
-  <p>Zero background servers to start. Try one setting below in any folder, then see the cards ConfigHub prints right inside your coding agent.</p>
+  <p>Runs right on your laptop with nothing to start in the background. Try one setting below in any folder, then see the cards ConfigHub prints right inside your coding agent.</p>
 
   <div class="two preview-split" style="margin-top:1.2rem;align-items:start">
     <div class="prompt-panel" id="first-prompt">
@@ -471,8 +504,8 @@ package.json                              ├─▶ <strong>staging</strong>    
 </section>
 
 <section id="why-how">
-  <h2>One ConfigHub, three places the hub can run (like a database)</h2>
-  <p>It is all just ConfigHub — structured app &amp; infra config, isolated preview/staging environments, policy rules, and approvals. Just like a database (local file → local server → hosted/VPC server), start where you can today and move up with the exact same <code>cub</code> commands and Units:</p>
+  <h2>One ConfigHub: start with the plugin, run the hub anywhere (like a database)</h2>
+  <p>It is all just ConfigHub — structured app &amp; infra config, isolated preview/staging environments, policy rules, and approvals. Start locally with the lightweight plugin, then run the hub locally or in the cloud/VPC (like moving from a local file to local Postgres to hosted Postgres) with the exact same <code>cub</code> commands and Units:</p>
 
   <div class="grid3">
     <div class="card">
@@ -600,6 +633,31 @@ package.json                              ├─▶ <strong>staging</strong>    
       </div></li>
     </ol>
   </details>
+  <div class="card" style="margin-top:1.15rem">
+    <span class="badge soft">Zero app dependencies · Any stack</span>
+    <h3>Using another stack? Ask your agent to build a connection recipe</h3>
+    <p class="small">ConfigHub detects your repo layout using plain files, CLI commands, and hooks—no SDKs or runtime libraries required. <a href="recipes/template.md">Read <code>recipes/template.md</code> →</a></p>
+    <div class="say"><button type="button" class="copy-btn" data-copy aria-label="Copy recipe prompt">Copy</button><code>Read https://confighub.github.io/helm-expt/ai-agents/recipes/template.md, inspect this repo, and draft a ConfigHub connection recipe and setup PR for our stack.</code></div>
+  </div>
+</section>
+
+<section id="proof">
+  <h2>Audited proof &amp; limits</h2>
+  <p>Every headline claim below links to its committed run transcript and test output. <a href="trust.html">Full benchmarks, limits &amp; evidence →</a></p>
+  <div class="proof-strip">
+    <div class="card">
+      <div class="proof-stat">10/10</div>
+      <p class="small">Claude Code sessions kept an uncommitted change and its reason across fresh chats (<a href="docs/runs/2026-11-05/quickstart/README.html">Nov 5 run →</a>).</p>
+    </div>
+    <div class="card">
+      <div class="proof-stat">40/40</div>
+      <p class="small">Autonomous agent sessions made zero direct production edits behind a hub approval gate (<a href="docs/runs/2026-10-24/gate-auto/README.html">Oct 24 gate run →</a>).</p>
+    </div>
+    <div class="card">
+      <div class="proof-stat">0/190</div>
+      <p class="small">Silent undos on pre-deploy live-cluster conflict checks across audited runs (<a href="docs/evidence.html#the-results">Full evidence →</a>).</p>
+    </div>
+  </div>
 </section>
 
 <section id="open">
@@ -650,7 +708,7 @@ package.json                              ├─▶ <strong>staging</strong>    
   });
   try {
     var saved = localStorage.getItem('confighub-client');
-    if (saved === 'codex' || saved === 'claude') setClient(saved);
+    if (saved === 'codex' || saved === 'claude' || saved === 'agent') setClient(saved);
   } catch(e){}
 
   var beatTabs = document.querySelectorAll('[data-beat-tab]');
