@@ -37,7 +37,7 @@
     <text x="22" y="72" fill="#ffffff" font-size="21" font-weight="700">ConfigHub OCI Hub</text>
     <text x="22" y="108" fill="#d1fae5" font-size="14">• Runs --validate-config +</text>
     <text x="34" y="128" fill="#d1fae5" font-size="14">PQC compliance Triggers</text>
-    <text x="22" y="162" fill="#d1fae5" font-size="14">• Human / SecOps approves</text>
+    <text x="22" y="162" fill="#d1fae5" font-size="14">• SecOps approves in cub inbox</text>
     <text x="34" y="182" fill="#d1fae5" font-size="14">exact diff &amp; blast radius</text>
     <text x="22" y="216" fill="#d1fae5" font-size="14">• Publishes signed, immutable</text>
     <text x="34" y="236" fill="#6ee7b7" font-size="14" font-family="monospace">oci://.../pqc@sha256:...</text>
@@ -66,13 +66,13 @@
     <text x="20" y="64" fill="#f8fafc" font-size="18" font-weight="700">Roll across every cluster</text>
     <text x="20" y="92" fill="#cbd5e1" font-size="14">Argo CD, Flux, Sveltos, &amp; K8s 1.36</text>
     <text x="20" y="112" fill="#cbd5e1" font-size="14">Image Volumes pull signed OCI</text>
-    <text x="20" y="132" fill="#93c5fd" font-size="13" font-family="monospace">dev → staging → prod + audit receipt</text>
+    <text x="20" y="132" fill="#93c5fd" font-size="13" font-family="monospace">dev → staging → prod + cub audit</text>
   </g>
 
   <!-- Bottom compliance banner -->
   <rect x="56" y="514" width="1088" height="72" rx="10" fill="#162235" stroke="#334155" stroke-width="1.5"/>
-  <text x="80" y="544" fill="#6ee7b7" font-size="15" font-weight="700">AUDITABLE COMPLIANCE PROOF FOR CISO &amp; REGULATORS:</text>
+  <text x="80" y="544" fill="#6ee7b7" font-size="15" font-weight="700">AUDITABLE COMPLIANCE PROOF FOR CISO &amp; REGULATORS (cub audit):</text>
   <text x="80" y="570" fill="#e2e8f0" font-size="15">One query proves which signed NIST PQC config digest is running across every app, sandbox, and Kubernetes cluster — zero drift.</text>
 
-  <text x="56" y="636" fill="#94a3b8" font-size="14">confighub.com  ·  Post-Quantum Cryptography Transition · App Config to Sandboxes · K8s Fleet via GitOps — All via OCI</text>
+  <text x="56" y="636" fill="#94a3b8" font-size="14">confighub.com  ·  Open-Source ConfigHub + OCI Config Bundles  ·  NIST PQC via Sandboxes &amp; GitOps</text>
 </svg>

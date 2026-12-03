@@ -17,8 +17,8 @@
   <rect x="56" y="128" width="1088" height="74" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
   <text x="80" y="158" fill="#f8fafc" font-size="17" font-weight="700">THE EXACT SAME APP BINARY (ZERO CONFIGHUB SDK · ZERO VENDOR LOCK-IN)</text>
   <text x="80" y="185" fill="#93c5fd" font-size="15" font-family="monospace">1. --config /etc/&lt;app&gt;/app.yaml</text>
-  <text x="415" y="185" fill="#93c5fd" font-size="15" font-family="monospace">2. --print-default-config (schema)</text>
-  <text x="775" y="185" fill="#93c5fd" font-size="15" font-family="monospace">3. --validate-config (side-effect-free)</text>
+  <text x="404" y="185" fill="#93c5fd" font-size="15" font-family="monospace">2. --print-default-config (schema)</text>
+  <text x="756" y="185" fill="#93c5fd" font-size="15" font-family="monospace">3. --validate-config (side-effect-free)</text>
 
   <!-- Stage 1: Day 1 -->
   <g transform="translate(56,236)">
@@ -44,7 +44,7 @@
     <text x="24" y="74" fill="#f8fafc" font-size="24" font-weight="700">Linked ConfigMap</text>
     <text x="24" y="108" fill="#cbd5e1" font-size="15">ConfigHub links AppConfig/YAML</text>
     <text x="24" y="130" fill="#cbd5e1" font-size="15">into a Kubernetes ConfigMap</text>
-    <text x="24" y="152" fill="#cbd5e1" font-size="15">mounted at /etc/app/app.yaml.</text>
+    <text x="24" y="152" fill="#cbd5e1" font-size="15">mounted at /etc/&lt;app&gt;/app.yaml.</text>
     <line x1="24" y1="184" x2="308" y2="184" stroke="#334155" stroke-width="1"/>
     <text x="24" y="214" fill="#34d399" font-size="14" font-weight="700">PRE-PUBLISH COMPILER</text>
     <text x="24" y="240" fill="#e2e8f0" font-size="14">Hub / CI validates before publish;</text>
@@ -70,5 +70,5 @@
   </g>
 
   <text x="56" y="612" fill="#e2e8f0" font-size="16" font-weight="600">ConfigHub’s OCI endpoint becomes the native config layer kubernetes/kubernetes#831 waited 10 years for.</text>
-  <text x="56" y="642" fill="#94a3b8" font-size="14">confighub.com  ·  Code (app@sha256:a1b2) + Config (cfg@sha256:9f0e) mounted side-by-side</text>
+  <text x="56" y="642" fill="#94a3b8" font-size="14">confighub.com  ·  Code (app@sha256:a1b2) + Config (cfg@sha256:9f0e) mounted side-by-side  ·  cub mini bundle (v0.99.42)</text>
 </svg>
