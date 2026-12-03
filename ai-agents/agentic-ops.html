@@ -44,10 +44,10 @@
 
 <section id="slide-1">
   <h2>1. Why AI coding works — and how ConfigHub makes Agentic Ops work</h2>
-  <p>Code has a compiler, immutable OCI images, and PR approval gates. Raw cluster agents (<code>kubectl-ai</code>, live MCP writes) have none of the three, which is why SREs refuse live prod write access. ConfigHub brings the exact same 5-step loop to operational state.</p>
+  <p>Code has a compiler, immutable OCI images, and PR approval gates. Raw cluster agents (<code>kubectl-ai</code>, live MCP writes) have none of the three, which is why SREs refuse live prod write access. Open-source ConfigHub (with plugin <code>v0.99.42</code>) brings the exact same 5-step loop — <code>--validate-config</code>, <code>cub inbox</code> approval, immutable OCI Config Bundles, and <code>cub audit</code> — to operational state.</p>
   <div class="slide-frame">
     <a href="assets/slides/01-code-vs-agentic-ops.svg" target="_blank" rel="noopener" title="Open full-size SVG">
-      <img src="assets/slides/01-code-vs-agentic-ops.svg" width="1200" height="675" alt="Parallel diagram comparing AI Coding (GitHub + CI + Registry) with ConfigHub Agentic Ops (Config Compiler + Approval Gate + Immutable OCI + K8s Image Volume Mount)">
+      <img src="assets/slides/01-code-vs-agentic-ops.svg" width="1200" height="675" alt="Parallel diagram comparing AI Coding (GitHub + CI + Registry) with ConfigHub Agentic Ops (Config Compiler, cub inbox Approval Gate, Immutable OCI Config Bundles, K8s Image Volume Mount, and cub audit)">
     </a>
   </div>
   <div class="slide-actions small">
@@ -86,10 +86,10 @@
 
 <section id="slide-4">
   <h2>4. Enterprise + AI demo: PR label (or Claude) → isolated env → SRE approval</h2>
-  <p>On a shared ConfigHub hub, adding one PR label (or asking Claude) spins up an isolated full environment inheriting company rules and security triggers — no Backstage portal to maintain, zero risk to prod, and clean teardown when the label is removed.</p>
+  <p>On a shared ConfigHub hub, adding one PR label (or asking Claude) spins up an isolated full environment inheriting company rules and security triggers — no Backstage portal to maintain. Inside it, the <strong>New 12-Factor</strong> loop runs end-to-end: edit structured YAML, <code>PostToolUse</code> auto-runs <code>--validate-config</code>, queue the exact diff + reason in <code>cub inbox</code>, and once an SRE approves (logged in <code>cub audit</code>), the signed immutable OCI bundle mounts at <code>/etc/&lt;app&gt;/</code> with zero Docker rebuilds — then the isolated env vanishes cleanly when the label is removed.</p>
   <div class="slide-frame">
     <a href="assets/slides/04-pr-label-isolated-envs.svg" target="_blank" rel="noopener" title="Open full-size SVG">
-      <img src="assets/slides/04-pr-label-isolated-envs.svg" width="1200" height="675" loading="lazy" alt="5-step enterprise workflow: PR label or Claude prompt spins up 10 isolated full environments inheriting company rules, humans and agents iterate fast, SRE approves exact diff for signed OCI prod rollout, and env vanishes on label removal">
+      <img src="assets/slides/04-pr-label-isolated-envs.svg" width="1200" height="675" loading="lazy" alt="5-step enterprise workflow combining PR-label isolated environments with New 12-Factor: label or Claude prompt spins up 10 isolated envs, humans and agents edit structured YAML with PostToolUse auto-running --validate-config and queueing in cub inbox, SRE approves with cub audit to mount an immutable OCI bundle at /etc/<app>/ with zero Docker rebuilds, and env vanishes on label removal">
     </a>
   </div>
   <div class="slide-actions small">
@@ -114,10 +114,10 @@
 
 <section id="slide-6">
   <h2>6. Timely fleet blitz: Post-Quantum Cryptography (NIST PQC) — all via OCI</h2>
-  <p>Transitioning crypto-sensitive workloads to NIST post-quantum algorithms (<code>ML-KEM</code> / <code>ML-DSA</code> hybrid TLS) spans app configs, sandboxes, ingress/mesh, and Kubernetes fleets. Patch the shared base once, enforce a blocking Policy Trigger, rehearse in sandboxes, and roll signed OCI releases across every cluster with full audit proof.</p>
+  <p>Transitioning crypto-sensitive workloads to NIST post-quantum algorithms (<code>ML-KEM</code> / <code>ML-DSA</code> hybrid TLS) spans app configs, sandboxes, ingress/mesh, and Kubernetes fleets. Patch the shared base once, enforce a blocking Policy Trigger, approve in <code>cub inbox</code>, rehearse in sandboxes, and roll signed OCI releases across every cluster with full <code>cub audit</code> compliance proof.</p>
   <div class="slide-frame">
     <a href="assets/slides/06-pqc-fleet-blitz-via-oci.svg" target="_blank" rel="noopener" title="Open full-size SVG">
-      <img src="assets/slides/06-pqc-fleet-blitz-via-oci.svg" width="1200" height="675" loading="lazy" alt="Post-Quantum Cryptography fleet migration diagram: inventory legacy ciphers, patch shared base once with Policy Trigger, publish signed immutable OCI from ConfigHub to both isolated app sandboxes and K8s fleets via Argo CD, Flux, Sveltos, and K8s 1.36 Image Volumes">
+      <img src="assets/slides/06-pqc-fleet-blitz-via-oci.svg" width="1200" height="675" loading="lazy" alt="Post-Quantum Cryptography fleet migration diagram: inventory legacy ciphers, patch shared base once with Policy Trigger, validate and approve via cub inbox, publish signed immutable OCI from ConfigHub to both isolated app sandboxes and K8s fleets via Argo CD, Flux, Sveltos, and K8s 1.36 Image Volumes with cub audit compliance proof">
     </a>
   </div>
   <div class="slide-actions small">
