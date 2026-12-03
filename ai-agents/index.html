@@ -471,26 +471,26 @@ package.json                              ├─▶ <strong>staging</strong>    
 </section>
 
 <section id="why-how">
-  <h2>How it works: grow only when you need the next layer</h2>
-  <p>ConfigHub implements <strong>durable config</strong> by keeping a setting’s value and the reason it changed together. Start offline with the plugin; add a local hub (<code>cub mini</code>) or shared hub only when you need staging/live separation or team audit.</p>
+  <h2>One ConfigHub, three places the hub can run (like a database)</h2>
+  <p>It is all just ConfigHub — structured app &amp; infra config, isolated preview/staging environments, policy rules, and approvals. Just like a database (local file → local server → hosted/VPC server), start where you can today and move up with the exact same <code>cub</code> commands and Units:</p>
 
   <div class="grid3">
     <div class="card">
-      <span class="badge ok">Step 1 · Zero servers</span>
-      <h3>Plugin in your folder</h3>
-      <p class="small">Lightweight local plugin for Claude Code and Codex (nothing sent out; adds ~20 ms per step). Stores change reasons locally in <code>~/.confighub</code>, warns before silent overwrites, and holds direct prod secret/env commands on the first attempt (or <em>every</em> attempt with <code>CUB_MINI_MODE=team</code>).</p>
+      <span class="badge ok">On-ramp · Plugin in your folder</span>
+      <h3>Start inside Claude Code or Codex</h3>
+      <p class="small">Lightweight local plugin (nothing sent out; adds ~20 ms per step). Stores change reasons locally in <code>~/.confighub</code>, warns before silent overwrites, and holds direct prod secret/env commands on the first attempt (or <em>every</em> attempt with <code>CUB_MINI_MODE=team</code>).</p>
       <p class="small"><a href="plugin.html">How the Plugin works →</a></p>
     </div>
     <div class="card">
-      <span class="badge ok">Step 2 · Local hub on demand</span>
-      <h3>Staging &amp; live approval (<code>cub mini</code>)</h3>
-      <p class="small">Run <code>/confighub:staging</code> when you want isolated previews, staging vs. live copies, 1:1 delivery, and one-command rollback. No Docker, no account.</p>
+      <span class="badge ok">Local hub · Offline or pre-approval</span>
+      <h3>Local ConfigHub hub (<code>cub mini</code>)</h3>
+      <p class="small">When neither SaaS nor an in-house server is available or approved yet, run <code>/confighub:staging</code> for isolated previews, staging vs. live copies, 1:1 delivery, and one-command rollback. No Docker, no account, zero data leaving your laptop.</p>
       <p class="small"><a href="mini.html">How the local hub works →</a></p>
     </div>
     <div class="card">
-      <span class="badge soft">Step 3 · Teams, CI &amp; SSO</span>
-      <h3>Shared hub &amp; self-hosted Helm</h3>
-      <p class="small">Move seamlessly to <code>confighub.com</code> or self-hosted Helm + OIDC/SSO when teammates join, or attach directly on day 1 for org-wide fleet governance.</p>
+      <span class="badge soft">Cloud or VPC hub · Teams, PRs &amp; clusters</span>
+      <h3>Hosted (<code>confighub.com</code>) or self-hosted Helm</h3>
+      <p class="small">The shared hub reachable by teammates, CI, PR-triggered isolated environments, and clusters from minute one — hosted on <code>confighub.com</code> or self-hosted in your VPC with Helm + OIDC/SSO. Same Units and commands; zero rewrite when moving.</p>
       <p class="small"><a href="hub.html">How Shared Hub &amp; SSO work →</a></p>
     </div>
   </div>

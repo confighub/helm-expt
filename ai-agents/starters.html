@@ -156,9 +156,9 @@
       <p class="small"><a href="docs/examples/walkthroughs/starter-web.html">Walkthrough</a></p>
     </div>
     <div class="card" id="starter-yaml-configmap" data-tags="web gitops">
-      <span class="badge ok">Beyond <code>.env</code> · K8s ConfigMap</span>
+      <span class="badge ok">New 12-Factor · YAML → ConfigMap / OCI</span>
       <h3>Structured YAML (<code>AppConfig/YAML</code>)</h3>
-      <p class="small">Mount structured YAML at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> from a linked Kubernetes <code>ConfigMap</code> — rolling updates by default (<code>replicas &gt; 1</code>), opt-in validated hot reload (<code>replicas = 1</code>), PSS hardening, and policy-intent annotations.</p>
+      <p class="small">Load structured YAML from <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> (with schema/defaults and side-effect-free <code>--validate-config</code>) so the same binary scales from local files → Kubernetes <code>ConfigMap</code> (<code>--roll-on-configmap</code>) → K8s 1.36+ immutable OCI Image Volumes.</p>
       <p class="small"><a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Story 30 walkthrough</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/yaml-configmap.yaml">Starter YAML</a></p>
     </div>
     <div class="card" id="starter-vercel" data-tags="web">
