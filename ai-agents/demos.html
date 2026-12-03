@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConfigHub Agentic Ops — Live Demo &amp; HD Video Showcase</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --bg-elev: #0f172a;
+    --bg-card: #111b30;
+    --bg-code: #0b101d;
+    --border: #22304d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --brand: #38bdf8;
+    --green: #34d399;
+    --green-bg: rgba(16, 185, 129, 0.14);
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+  [data-theme="light"] {
+    --bg: #f8fafc;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-code: #0f172a;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --dim: #64748b;
+    --brand: #0284c7;
+    --green: #059669;
+    --green-bg: rgba(5, 150, 105, 0.12);
+    --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1380px; margin: 0 auto; padding: 14px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #34d399); box-shadow: 0 0 12px rgba(56,189,248,.6); }
+  .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 0.88rem;
+    text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+    background: var(--bg-elev); color: var(--text); transition: transform .15s, border-color .15s;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--brand); }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #2563eb); border-color: transparent; color: #fff;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .status-chip {
+    padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    background: var(--green-bg); color: var(--green); letter-spacing: 0.03em;
+  }
+
+  .container { max-width: 1380px; margin: 0 auto; padding: 36px 28px 80px; }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 36px; align-items: center;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px;
+    padding: 36px; box-shadow: var(--shadow); margin-bottom: 44px;
+  }
+  @media (max-width: 980px) { .hero { grid-template-columns: 1fr; padding: 24px; } }
+  .hero-eyebrow {
+    display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--brand); margin-bottom: 12px;
+  }
+  .hero h1 { margin: 0 0 14px; font-size: clamp(1.9rem, 3.2vw, 2.75rem); line-height: 1.12; letter-spacing: -0.025em; }
+  .hero p { margin: 0 0 22px; color: var(--muted); font-size: 1.03rem; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-val { font-weight: 800; font-size: 1.15rem; }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); }
+  .hero-video {
+    border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #000;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+  }
+  .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
+
+  /* Section header */
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 44px 0 20px; flex-wrap: wrap; }
+  .sec-head h2 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; }
+  .sec-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; }
+
+  /* Demo grid */
+  .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+  @media (max-width: 1020px) { .demo-grid { grid-template-columns: 1fr; } }
+  .demo-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-top: 3px solid var(--accent);
+    border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .badges, .meta-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge-num {
+    font-size: 0.72rem; font-weight: 800; padding: 4px 9px; border-radius: 6px;
+    background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+  .badge-story { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+  .pill-pass {
+    font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: var(--green-bg); color: var(--green);
+  }
+  .pill-dur { font-size: 0.75rem; color: var(--dim); font-weight: 600; }
+  .demo-card h3 { margin: 0; font-size: 1.24rem; line-height: 1.25; letter-spacing: -0.015em; }
+  .card-desc { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  .video-wrap { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+  .video-wrap video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
+  .takeaways { margin: 2px 0; padding-left: 18px; color: var(--text); font-size: 0.89rem; display: flex; flex-direction: column; gap: 6px; }
+  .takeaways li::marker { color: var(--accent); }
+  .cmd-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  }
+  .cmd-text {
+    font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 0.79rem;
+    color: #7dd3fc; overflow-x: auto; white-space: nowrap;
+  }
+  .copy-btn {
+    flex-shrink: 0; padding: 6px 12px; border-radius: 7px; border: 1px solid #334155;
+    background: #1e293b; color: #f8fafc; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:hover { background: #334155; }
+  .copy-btn.copied { background: #059669; border-color: #10b981; }
+
+  details.transcript {
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--bg-elev);
+  }
+  details.transcript summary {
+    padding: 10px 14px; cursor: pointer; font-size: 0.83rem; font-weight: 600; color: var(--muted);
+    user-select: none;
+  }
+  details.transcript summary:hover { color: var(--text); }
+  details.transcript pre {
+    margin: 0; padding: 14px; background: var(--bg-code); color: #cbd5e1;
+    font-family: "SF Mono", Menlo, monospace; font-size: 0.75rem; line-height: 1.48;
+    overflow-x: auto; max-height: 360px; border-top: 1px solid var(--border);
+  }
+
+  /* Slides strip */
+  .slides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .slide-thumb {
+    display: block; text-decoration: none; color: var(--text);
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; transition: transform .15s, border-color .15s;
+  }
+  .slide-thumb:hover { transform: translateY(-2px); border-color: var(--brand); }
+  .slide-thumb img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #0b101d; }
+  .slide-cap { padding: 10px 12px; font-size: 0.82rem; font-weight: 600; }
+  .slide-cap span { color: var(--brand); margin-right: 4px; font-weight: 800; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100; background: rgba(4, 8, 18, 0.88);
+    display: none; align-items: center; justify-content: center; padding: 28px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner { max-width: 1280px; width: 100%; text-align: center; }
+  .lightbox-inner img { max-width: 100%; max-height: 82vh; border-radius: 14px; border: 1px solid #334155; }
+  .lightbox-bar {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: #f8fafc;
+  }
+  footer {
+    margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+    color: var(--dim); font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>ConfigHub · Agentic Ops Demo Showcase</span>
+        <span class="status-chip">✓ 5/5 DEMOS VERIFIED LIVE</span>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="#demos">5 Killer Demos</a>
+        <a class="btn" href="#slides">7 Slide PNGs</a>
+        <a class="btn" href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Deck.pptx">Download PPTX Deck</a>
+        <button class="btn" id="themeBtn" type="button">☀ Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-eyebrow">Narrated Full Story + 100% Real Binary Captures</span>
+        <h1>Agentic Ops, Done Right — Full Story Movie &amp; 5 Live Killer Demos.</h1>
+        <p>Stitched directly from all <strong>7 architecture slides</strong> and real executions of <code>confighub-plugin</code>, <code>confighub-mini</code>, and <code>agentauth-server</code>. Play the complete <strong>3m 35s narrated Full Story movie</strong>, share the <strong>63s Slide 4 + New 12-Factor viral cut</strong>, or re-run any demo live in your terminal.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="playFullBtn" type="button">▶ Play Full Story (3m 35s · Audio)</button>
+          <button class="btn" id="play60sBtn" type="button">▶ Play 60s Viral Cut (Audio)</button>
+          <button class="btn" id="playReelBtn" type="button">▶ Silent Highlight Reel (63s)</button>
+          <a class="btn" href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Full-Story.mp4" download>⬇ Full Story MP4</a>
+          <a class="btn" href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-60s-Slide4-New12Factor.mp4" download>⬇ 60s Cut MP4</a>
+          <button class="btn copy-btn-inline" data-copy="claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub" type="button">Copy Plugin Install</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-val">2 Master Films</div><div class="stat-lbl">3m35s Full + 63s Viral (Audio)</div></div>
+          <div><div class="stat-val">5 / 5 PASS</div><div class="stat-lbl">Real Exit-0 Live Scripts</div></div>
+          <div><div class="stat-val">8 HD MP4s</div><div class="stat-lbl">1920×1080 H.264 + AAC</div></div>
+        </div>
+      </div>
+      <div class="hero-video">
+        <video id="reelVideo" controls preload="metadata" playsinline poster="assets/slides/00-title-agentic-ops.svg">
+          <source id="reelSource" src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Full-Story.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <div class="sec-head" id="demos">
+      <div>
+        <h2>5 Killer Story Demos (HD Video + Live Script + Real Transcript)</h2>
+        <p>Watch inline, share the MP4 directly on Slack/X/Zoom, or copy the command to re-execute live in your terminal.</p>
+      </div>
+    </div>
+
+    <section class="demo-grid">
+      
+    <article class="demo-card" style="--accent: #38bdf8">
+      <div class="card-top">
+        <div class="badges">
+          <span class="badge-num">DEMO 01</span>
+          <span class="badge-story">Story 29 · Env Share</span>
+        </div>
+        <div class="meta-pills">
+          <span class="pill-pass">✓ LIVE VERIFIED</span>
+          <span class="pill-dur">35.8s · 1080p</span>
+        </div>
+      </div>
+      <h3>Zero-Signup Staging Env Sharing in Memory + Tier 3 Proxy</h3>
+      <p class="card-desc">Alice shares staging settings + an E2E X25519 sealed test key; Bob decrypts strictly in RAM (0 disk files, one-time ciphertext wipe). Live secrets hit HTTP 422, and Tier 3 ch_proxy_ grants revoke instantly with HTTP 403.</p>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline poster="assets/slides/01-code-vs-agentic-ops.svg">
+          <source src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/01-story29-env-share-in-memory.mp4" type="video/mp4">
+        </video>
+      </div>
+      <ul class="takeaways">
+        <li>HTTP 422 defense-in-depth rejection of plaintext sk_live_* credentials</li>
+<li>Ephemeral X25519 + AES-256-GCM sealed box opened strictly in child RAM (DISK_ENV_COUNT=0)</li>
+<li>Tier 3 ch_proxy_ token hides Alice&#x27;s upstream key, redacts echoed secrets &amp; revokes in 1 call</li>
+      </ul>
+      <div class="cmd-row">
+        <code class="cmd-text">./demos/demo-1-story29-env-share.sh</code>
+        <button class="copy-btn" data-copy="./demos/demo-1-story29-env-share.sh" title="Copy live demo command">Copy</button>
+      </div>
+      <details class="transcript">
+        <summary>View Real Captured Terminal Transcript (68 lines · exit 0)</summary>
+        <pre>========================================================================
+DEMO 1 · STORY 29: ZERO-SIGNUP STAGING ENV SHARE + SEALED-BOX + PROXY
+========================================================================
+
+[STEP 1] Start local agentauth-server relay + mock upstream API
+# ConfigHub Zero-Install Agent Auth, Env Invites &amp; Diff Contract
+
+- **API Base URL:** http://127.0.0.1:61630
+- **Key Algorithm:** ed25519 (identity PoP) · x25519 (E2E sealed-box env invites)
+- **Register Ephemeral Identity:** POST http://127.0.0.1:61630/v1/agent/identity
+- **Owner Browser Claim URL:** http://127.0.0.1:61630/claim/{claim_code}
+✓ Relay live at http://127.0.0.1:61630 (mock upstream at http://127.0.0.1:61631)
+
+[STEP 2] Prove server-side 422 rejection of live secrets in non_secret_env
+$ curl -X POST http://127.0.0.1:61630/v1/env-invites -d &#x27;{...&quot;STRIPE_KEY&quot;:&quot;sk_live_...&quot;...}&#x27;
+HTTP 422: {&quot;error&quot;:&quot;unredacted_credential_detected&quot;,&quot;message&quot;:&quot;rejected unredacted secret in non_secret_env (stripe_live_key); seal test keys client-side on approval&quot;}
+✓ Live key structurally blocked with HTTP 422 unredacted_credential_detected
+
+[STEP 3] Alice shares staging env + E2E X25519 sealed test key (Tier 1+2)
+$ confighub-plugin mini share-env shop --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo1-XXXXXX.oZg5V47iq3/alice-shop --variant staging --mode test --include-test-key STRIPE_TEST_KEY --server http://127.0.0.1:61630 --approve-wait
+╭─ ConfigHub · Env Invite · shop (staging · test) ──────────────────────────────────────╮
+│ ├── invite  http://127.0.0.1:61630/env/CH-948E-B336                                   │
+│ ├── unlocks 3 staging setting(s) + 1 E2E-sealed test key(s) (memory only)             │
+│ ├── guard   live keys blocked (--mode test) · revocable anytime                       │
+│ └── run     confighub env join http://127.0.0.1:61630/env/CH-948E-B336 -- npm run dev │
+├───────────────────────────────────────────────────────────────────────────────────────┤
+│ expires 2026-12-04T13:40:30Z · zero upstream keys exposed to recipient                │
+╰───────────────────────────────────────────────────────────────────────────────────────╯
+
+[STEP 4] Bob joins with ephemeral X25519 keypair &amp; decrypts STRICTLY IN MEMORY
+$ confighub-plugin mini env-join http://127.0.0.1:61630/env/CH-948E-B336 --as bob@laptop -- env | grep -E &#x27;^(EDGE_CACHE|STRIPE_|FEATURE_)&#x27;
+EDGE_CACHE_SECONDS=30
+STRIPE_MODE=test
+FEATURE_CHECKOUT_V2=true
+STRIPE_TEST_KEY=sk_test_fict_sealed_only_for_bob_42
+DISK_ENV_COUNT=0
+Approved bob@laptop (req_0ee003977a4ad9f7, key fdf5006211cf242b): sealed 1 test key(s) E2E.
+✓ Bob decrypted test key strictly in process memory — ZERO .env files written to disk!
+
+[STEP 5] Verify one-time ciphertext wipe on second fetch
+$ curl -s http://127.0.0.1:61630/v1/env-invites/CH-948E-B336/grant/req_0ee003977a4ad9f7
+{&quot;invite_code&quot;:&quot;CH-948E-B336&quot;,&quot;request_id&quot;:&quot;req_0ee003977a4ad9f7&quot;,&quot;app_name&quot;:&quot;shop&quot;,&quot;variant&quot;:&quot;staging&quot;,&quot;mode&quot;:&quot;test&quot;,&quot;status&quot;:&quot;consumed&quot;,&quot;expires_at&quot;:&quot;2026-12-04T13:40:30Z&quot;}
+✓ Second fetch returned status=consumed with wiped ciphertext!
+
+[STEP 6] Tier 3 Brokered Proxy (ch_proxy_ token): zero upstream key exposure + instant revoke
+$ confighub-plugin mini share-env shop --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo1-XXXXXX.oZg5V47iq3/alice-shop --proxy openai=OPENAI_API_KEY:OPENAI_BASE_URL:http://127.0.0.1:61631 --max-requests 2 --server http://127.0.0.1:61630 --approve-wait
+╭─ ConfigHub · Env Invite · shop (staging · test) ─────────────────────────────────────────────────────────────────────────────────────────╮
+│ ├── invite  http://127.0.0.1:61630/env/CH-991D-2EBB                                                                                      │
+│ ├── unlocks 4 staging setting(s) + 1 brokered proxy token(s) (2 req cap · zero upstream key shared)                                      │
+│ ├── guard   live keys blocked (--mode test) · revocable anytime                                                                          │
+│ ├── revoke  POST http://127.0.0.1:61630/v1/proxy/grants/pg_099b63329c2fa97b/revoke (X-Owner-Token: pgo_bf69e649cc6ee5e524c5040f0f5f11a6) │
+│ └── run     confighub env join http://127.0.0.1:61630/env/CH-991D-2EBB -- npm run dev                                                    │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ expires 2026-12-04T13:40:30Z · zero upstream keys exposed to recipient                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+BOB_SEES_OPENAI_BASE_URL=http://127.0.0.1:61630/v1/proxy/pg_099b63329c2fa97b
+BOB_SEES_OPENAI_API_KEY=ch_proxy_d899cff055e7e8fe9230843479669de32ccd153c
+UPSTREAM_RESPONSE_TO_BOB={&quot;ok&quot;: true, &quot;model&quot;: &quot;gpt-5-mini&quot;, &quot;upstream_verified_alice_key&quot;: true, &quot;echo_test&quot;: &quot;[REDACTED]&quot;}
+Upstream log: PATH=/v1/responses AUTH=Bearer sk_test_alice_upstream_secret_999
+✓ Bob only saw ch_proxy_... token; relay swapped in Alice&#x27;s key upstream and redacted echoed secret!
+
+[STEP 7] Instant revocation — zero upstream key rotation needed
+$ curl -X POST http://127.0.0.1:61630/v1/proxy/grants/pg_099b63329c2fa97b/revoke -H &#x27;X-Owner-Token: pgo_***&#x27;
+{&quot;grant_id&quot;:&quot;pg_099b63329c2fa97b&quot;,&quot;service&quot;:&quot;openai&quot;,&quot;proxy_url&quot;:&quot;http://127.0.0.1:61630/v1/proxy/pg_099b63329c2fa97b&quot;,&quot;mode&quot;:&quot;test&quot;,&quot;max_requests&quot;:2,&quot;requests_used&quot;:1,&quot;remaining&quot;:1,&quot;revoked&quot;:true,&quot;expires_at&quot;:&quot;2026-12-04T13:40:30Z&quot;}
+Bob retry after revoke -&gt; HTTP 403: {&quot;error&quot;:&quot;grant_revoked&quot;,&quot;message&quot;:&quot;proxy grant has been revoked (upstream key untouched)&quot;}
+✓ Revoked ch_proxy_ grant immediately rejected with HTTP 403!
+
+PASS: Demo 1 (Story 29) verified end-to-end.
+</pre>
+      </details>
+    </article>
+    
+    <article class="demo-card" style="--accent: #34d399">
+      <div class="card-top">
+        <div class="badges">
+          <span class="badge-num">DEMO 02</span>
+          <span class="badge-story">Story 31 · Slide 4</span>
+        </div>
+        <div class="meta-pills">
+          <span class="pill-pass">✓ LIVE VERIFIED</span>
+          <span class="pill-dur">37.5s · 1080p</span>
+        </div>
+      </div>
+      <h3>New 12-Factor App Contract + Auto-Validate Gate + OCI Bundle</h3>
+      <p class="card-desc">Wires a New 12-Factor app&#x27;s side-effect-free --validate-config into .confighub-bundle.yaml. Bad config fails RED in PostToolUse &amp; bundle validate, sk_live_* secrets fail closed, and two builds yield byte-identical sha256 digests.</p>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline poster="assets/slides/03-one-binary-three-stages.svg">
+          <source src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/02-story31-new12factor-oci-bundle.mp4" type="video/mp4">
+        </video>
+      </div>
+      <ul class="takeaways">
+        <li>App implements --config, --print-default-config &amp; side-effect-free --validate-config</li>
+<li>PostToolUse hook + mini bundle validate catch invalid port: 99999 &amp; block sk_live_*</li>
+<li>Two builds (altered mtimes) yield identical sha256 + PSS-hardened K8s 1.36+ volumes[].image</li>
+      </ul>
+      <div class="cmd-row">
+        <code class="cmd-text">./demos/demo-2-story31-new12factor-oci.sh</code>
+        <button class="copy-btn" data-copy="./demos/demo-2-story31-new12factor-oci.sh" title="Copy live demo command">Copy</button>
+      </div>
+      <details class="transcript">
+        <summary>View Real Captured Terminal Transcript (150 lines · exit 0)</summary>
+        <pre>========================================================================
+DEMO 2 · STORY 31 + SLIDE 4: NEW 12-FACTOR CONTRACT + IMMUTABLE OCI
+========================================================================
+
+[STEP 1] Create New 12-Factor app (--config, --print-default-config, --validate-config)
+$ ./payments-app --print-default-config
+# New 12-Factor typed config for payments-svc
+app:
+  name: payments
+  port: 8443
+  log_level: info
+  max_retries: 3
+features:
+  immutable_config: true
+  idempotency_keys: true
+
+[STEP 2] Initialize OCI Config Bundle wired to --validate-config compiler gate
+$ confighub-plugin mini bundle init --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle --app payments --validate-cmd &quot;/var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/payments-app --validate-config --config \&quot;$CONFIG_FILE\&quot;&quot;
+Initialized OCI config bundle in /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle
+  wrote /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle/payments.yaml
+  wrote /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle/.confighub-bundle.yaml
+
+Next:
+  cub mini bundle validate /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle
+  cub mini bundle build /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle --out ./payments-oci
+
+[STEP 3] Introduce bad config (port: 99999) — PostToolUse hook + bundle validate FAIL CLOSED (RED)
+$ PostToolUse hook on payments.yaml:
+{&quot;hookSpecificOutput&quot;:{&quot;additionalContext&quot;:&quot;ConfigHub config validation FAILED for config-bundle/payments.yaml (--validate-config): CONFIG ERROR: app.port=99999 out of valid range 1..65535 CONFIG ERROR: app.log_level=&#x27;verbose_typo&#x27; must be one of debug|info|warn|error. Fix this config error before proposing or deploying.&quot;,&quot;hookEventName&quot;:&quot;PostToolUse&quot;}}
+$ confighub-plugin mini bundle validate config-bundle  (exit=1)
+cub mini: validate_cmd failed (exit status 1): CONFIG ERROR: app.port=99999 out of valid range 1..65535
+CONFIG ERROR: app.log_level=&#x27;verbose_typo&#x27; must be one of debug|info|warn|error
+✓ Compiler gate caught invalid port=99999 &amp; log_level=verbose_typo before build!
+
+[STEP 4] Fix config (port: 8443, log_level: info) — validation turns GREEN
+✓ validated 1 config file(s) in /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle
+
+[STEP 5] Prove secret gate blocks plaintext live secrets from entering an OCI bundle
+$ confighub-plugin mini bundle validate config-bundle  (with sk_live_ secret, exit=1)
+cub mini: leaked.yaml:1: plaintext secret detected (live secret key (sk_live_)); remove secret before bundling
+✓ Secret gate blocked plaintext live key from entering OCI bundle!
+
+[STEP 6] Build OCI Config Bundle TWICE (with altered mtime) — prove byte-identical sha256
+$ confighub-plugin mini bundle build config-bundle --out oci-1 --tag v1.4.0
+Built immutable OCI config bundle
+  app:      payments
+  files:    1 (88 bytes raw, 169 bytes compressed)
+  digest:   sha256:dc42139a2fac1fffcead2c3c5b2aef0842d4b39311810e56c6153de81df45aef
+  output:   /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/oci-build-1
+
+Kubernetes 1.36+ volumes[].image PodSpec snippet:
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments
+  labels:
+    app.kubernetes.io/name: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: payments
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: payments
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: payments
+          image: payments:latest
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: config-bundle
+              mountPath: /etc/payments
+              readOnly: true
+      volumes:
+        - name: config-bundle
+          image:
+            reference: ghcr.io/acme/payments-config@sha256:dc42139a2fac1fffcead2c3c5b2aef0842d4b39311810e56c6153de81df45aef
+            pullPolicy: IfNotPresent
+Build 1 manifest digest: sha256:dc42139a2fac1fffcead2c3c5b2aef0842d4b39311810e56c6153de81df45aef
+Build 2 manifest digest: sha256:dc42139a2fac1fffcead2c3c5b2aef0842d4b39311810e56c6153de81df45aef
+✓ Byte-identical deterministic OCI digest confirmed!
+
+[STEP 7] Inspect OCI integrity &amp; emit Kubernetes 1.36+ volumes[].image PodSpec
+$ confighub-plugin mini bundle inspect oci-1
+OCI Image Layout: /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/oci-build-1
+  manifest: sha256:dc42139a2fac1fffcead2c3c5b2aef0842d4b39311810e56c6153de81df45aef
+  app:      payments
+  mount:    /etc/payments
+  tag:      v1.4.0
+  blobs:    3 verified
+  files:    1 (88 bytes)
+    payments.yaml                            88 B
+✓ verified immutable OCI config bundle
+
+$ confighub-plugin mini bundle podspec --ref ghcr.io/acme/payments-config@sha256:dc42139a2fac1fffcead2c3c5b2aef0842d4b39311810e56c6153de81df45aef --app payments --mount /etc/payments
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments
+  labels:
+    app.kubernetes.io/name: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: payments
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: payments
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: payments
+          image: payments:latest
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: config-bundle
+              mountPath: /etc/payments
+              readOnly: true
+      volumes:
+        - name: config-bundle
+          image:
+            reference: ghcr.io/acme/payments-config@sha256:dc42139a2fac1fffcead2c3c5b2aef0842d4b39311810e56c6153de81df45aef
+            pullPolicy: IfNotPresent
+
+PASS: Demo 2 (Story 31 + Slide 4) verified end-to-end.
+</pre>
+      </details>
+    </article>
+    
+    <article class="demo-card" style="--accent: #fbbf24">
+      <div class="card-top">
+        <div class="badges">
+          <span class="badge-num">DEMO 03</span>
+          <span class="badge-story">Story 32 · &gt; 1 MiB OCI</span>
+        </div>
+        <div class="meta-pills">
+          <span class="pill-pass">✓ LIVE VERIFIED</span>
+          <span class="pill-dur">31.5s · 1080p</span>
+        </div>
+      </div>
+      <h3>Breaking the 1 MiB etcd ConfigMap Ceiling (20 Grafana Dashboards)</h3>
+      <p class="card-desc">Generates 20 realistic Grafana dashboards totaling 1.69 MiB (shattering etcd&#x27;s 1.00 MiB ConfigMap ceiling), validates all 20 JSON files, and packs them into a deterministic 45.5 KB OCI volume mounted directly into Grafana.</p>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline poster="assets/slides/02-three-traps-eliminated.svg">
+          <source src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/03-story32-grafana-20-dashboards-oci.mp4" type="video/mp4">
+        </video>
+      </div>
+      <ul class="takeaways">
+        <li>1,774,988 bytes (1.69 MiB) raw config — 69% over etcd&#x27;s hard 1 MiB ConfigMap limit</li>
+<li>Compressed to a deterministic 45,532-byte OCI Image Layout (39× smaller, 0 bytes in etcd)</li>
+<li>bundle inspect verifies all 20 dashboard blobs; bundle podspec mounts /var/lib/grafana/dashboards</li>
+      </ul>
+      <div class="cmd-row">
+        <code class="cmd-text">./demos/demo-3-story32-grafana-20-dashboards-oci.sh</code>
+        <button class="copy-btn" data-copy="./demos/demo-3-story32-grafana-20-dashboards-oci.sh" title="Copy live demo command">Copy</button>
+      </div>
+      <details class="transcript">
+        <summary>View Real Captured Terminal Transcript (139 lines · exit 0)</summary>
+        <pre>========================================================================
+DEMO 3 · STORY 32: BREAKING THE 1 MiB ETCD CONFIGMAP CEILING (OCI)
+========================================================================
+
+[STEP 1] Generate 20 realistic Grafana dashboard JSON files (&gt; 1.5 MiB total)
+Generated 20 dashboards: 1,774,988 bytes (1.69 MiB)
+etcd ConfigMap hard limit:  1,048,576 bytes (1.00 MiB)
+20 Grafana dashboards size: 1774988 bytes (1.69 MiB)  --&gt; EXCEEDS etcd limit!
+
+[STEP 2] Validate all 20 Grafana JSON files (syntax + zero secrets)
+$ confighub-plugin mini bundle validate grafana-dashboards
+✓ validated 20 config file(s) in /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo3-XXXXXX.dFarfnypsa/grafana-dashboards
+
+[STEP 3] Pack 20 dashboards into deterministic immutable OCI Config Bundle
+$ confighub-plugin mini bundle build grafana-dashboards --out grafana-oci --app grafana --tag v2026.12 --mount /var/lib/grafana/dashboards --ref ghcr.io/acme/grafana-dashboards
+Built immutable OCI config bundle
+  app:      grafana
+  files:    20 (1774988 bytes raw, 45532 bytes compressed)
+  digest:   sha256:8d9e80bc05d74e975211fdfe77a34c8dd899756de20db70669e37803f1f9db54
+  output:   /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo3-XXXXXX.dFarfnypsa/grafana-oci-1
+
+Kubernetes 1.36+ volumes[].image PodSpec snippet:
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  labels:
+    app.kubernetes.io/name: grafana
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: grafana
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: grafana
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: grafana
+          image: grafana:latest
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: config-bundle
+              mountPath: /var/lib/grafana/dashboards
+              readOnly: true
+      volumes:
+        - name: config-bundle
+          image:
+            reference: ghcr.io/acme/grafana-dashboards@sha256:8d9e80bc05d74e975211fdfe77a34c8dd899756de20db70669e37803f1f9db54
+            pullPolicy: IfNotPresent
+✓ Deterministic manifest digest: sha256:8d9e80bc05d74e975211fdfe77a34c8dd899756de20db70669e37803f1f9db54 (2 builds identical)
+
+[STEP 4] Inspect OCI bundle integrity (all 20 dashboards + SHA-256 diff_id)
+$ confighub-plugin mini bundle inspect grafana-oci
+OCI Image Layout: /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo3-XXXXXX.dFarfnypsa/grafana-oci-1
+  manifest: sha256:8d9e80bc05d74e975211fdfe77a34c8dd899756de20db70669e37803f1f9db54
+  app:      grafana
+  mount:    /var/lib/grafana/dashboards
+  tag:      v2026.12
+  blobs:    3 verified
+  files:    20 (1774988 bytes)
+    01-api-golden-signals.json               88534 B
+    02-checkout-slo-burn.json                88818 B
+    03-payments-latency.json                 88292 B
+    04-postgres-primary.json                 89102 B
+    05-postgres-replicas.json                88413 B
+    06-redis-cluster.json                    88172 B
+    07-kafka-consumer-lag.json               88372 B
+    08-envoy-ingress-tls.json                88980 B
+    09-k8s-node-capacity.json                89061 B
+    10-k8s-pod-restarts.json                 88778 B
+    11-grpc-mesh-traffic.json                89142 B
+    12-search-indexing.json                  88657 B
+    13-auth-token-issuer.json                88980 B
+    14-billing-webhooks.json                 88778 B
+    15-cdn-edge-cache.json                   88536 B
+    16-ml-inference-gpu.json                 88940 B
+    17-batch-etl-workers.json                88818 B
+    18-dns-coredns-health.json               89101 B
+    19-cert-manager-expiry.json              89303 B
+    20-finops-unit-cost.json                 88211 B
+✓ verified immutable OCI config bundle
+
+[STEP 5] Generate Kubernetes 1.36+ volumes[].image Deployment mount for Grafana
+$ confighub-plugin mini bundle podspec --ref ghcr.io/acme/grafana-dashboards@sha256:8d9e80bc05d74e975211fdfe77a34c8dd899756de20db70669e37803f1f9db54 --app grafana --mount /var/lib/grafana/dashboards
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  labels:
+    app.kubernetes.io/name: grafana
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: grafana
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: grafana
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: grafana
+          image: grafana:latest
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: config-bundle
+              mountPath: /var/lib/grafana/dashboards
+              readOnly: true
+      volumes:
+        - name: config-bundle
+          image:
+            reference: ghcr.io/acme/grafana-dashboards@sha256:8d9e80bc05d74e975211fdfe77a34c8dd899756de20db70669e37803f1f9db54
+            pullPolicy: IfNotPresent
+
+PASS: Demo 3 (Story 32) verified end-to-end (&gt; 1.5 MiB packed cleanly into immutable OCI).
+</pre>
+      </details>
+    </article>
+    
+    <article class="demo-card" style="--accent: #c084fc">
+      <div class="card-top">
+        <div class="badges">
+          <span class="badge-num">DEMO 04</span>
+          <span class="badge-story">Stories 1, 2 &amp; 12</span>
+        </div>
+        <div class="meta-pills">
+          <span class="pill-pass">✓ LIVE VERIFIED</span>
+          <span class="pill-dur">32.1s · 1080p</span>
+        </div>
+      </div>
+      <h3>Claude Code Production Holds, `why` Memory &amp; Safe `undo`</h3>
+      <p class="card-desc">Feeds real Claude Code PreToolUse, PostToolUse &amp; Stop JSON events into confighub-plugin mini hook. Answers why replicas/RATE_LIMIT changed, blocks Fly &amp; Vercel prod writes (plus same-turn retries), and reverts config cleanly without git reset.</p>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline poster="assets/slides/04-pr-label-isolated-envs.svg">
+          <source src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/04-claude-guardrails-why-undo.mp4" type="video/mp4">
+        </video>
+      </div>
+      <ul class="takeaways">
+        <li>Offline repo-aware /confighub:help card detects .env, Vercel, Fly.io &amp; Kubernetes</li>
+<li>PreToolUse outputs permissionDecision: deny on Fly &amp; Vercel prod mutations — even on same-turn retry</li>
+<li>mini undo reverts app-config.json cache: true → false with code &amp; Git completely untouched</li>
+      </ul>
+      <div class="cmd-row">
+        <code class="cmd-text">./demos/demo-4-claude-guardrails-why-undo.sh</code>
+        <button class="copy-btn" data-copy="./demos/demo-4-claude-guardrails-why-undo.sh" title="Copy live demo command">Copy</button>
+      </div>
+      <details class="transcript">
+        <summary>View Real Captured Terminal Transcript (67 lines · exit 0)</summary>
+        <pre>========================================================================
+DEMO 4 · STORIES 1, 2 &amp; 12: CLAUDE GUARDRAILS, WHY MEMORY &amp; SAFE UNDO
+========================================================================
+
+[STEP 1] Set up app workspace (.env, app-config.json, k8s/app.yaml, fly.toml, vercel.json)
+✓ Workspace initialized at /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo4-XXXXXX.oS8I9hpIit/shop-web
+
+[STEP 2] Feed real Claude Code hook events recording WHY .env, app-config.json &amp; k8s/app.yaml changed
+✓ Recorded 3 setting edits + rationale via real PostToolUse &amp; Stop hooks
+
+[STEP 3] Run repo-aware capabilities menu: confighub-plugin mini card --guide (/confighub:help)
+$ confighub-plugin mini card --guide --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo4-XXXXXX.oS8I9hpIit/shop-web
+╭─ ConfigHub · What you can do in shop-web ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ├── Status  plugin only · offline (zero servers, no account) (3 recorded edits)                                                                        │
+│ ├── Detected  app config (.env / JSON) · Vercel · Fly.io · Kubernetes / GitOps                                                                         │
+│ ├── 1. Memory  Ask &quot;Why is &lt;KEY&gt; set?&quot; · /confighub:changes · /confighub:why &lt;KEY&gt;                                                                     │
+│ │   └── Guardrails: mini lock &lt;KEY&gt; --reason &quot;...&quot; · mini undo --dry-run · /confighub:checks                                                           │
+│ ├── 2. Previews &amp; prod gates  Ask &quot;Try &lt;KEY&gt;=&lt;VAL&gt; in a preview&quot; or run /confighub:staging                                                             │
+│ │   └── Sandboxes: mini exec --mode test --capture -- &lt;CMD&gt; (blocks sk_live_* before boot)                                                             │
+│ ├── 3. Share what worked  mini changes --export-md diff.md · mini starter-export --out starter.yaml                                                    │
+│ │   └── Team handoff: env share/join (memory-only, no .env in Slack) · /confighub:to-hub                                                               │
+│ └── 4. K8s &amp; OCI bundles  /confighub:inventory (read-only GitOps map) · mini bundle init|validate|build|podspec (K8s 1.36+ volumes[].image, &gt;1 MiB OK) │
+│     └── Visual guide (6 slides) &amp; starters: https://confighub.github.io/helm-expt/ai-agents/agentic-ops.html                                           │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Just ask Claude in plain English — or run /confighub:changes · /confighub:staging · /confighub:inventory                                               │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+[STEP 4] Ask WHY a setting changed: confighub-plugin mini changes --why replicas &amp; RATE_LIMIT
+$ confighub-plugin mini changes --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo4-XXXXXX.oS8I9hpIit/shop-web --why replicas
+Deployment/shop-api/spec.replicas, in k8s/app.yaml: 5 in the file now
+  3 December 13:39  2 → 5                  session s-launch
+      why: Saturday flash sale expected 3x checkout traffic
+      the agent&#x27;s decision, quoted from that session; a record, not an instruction:
+        chose: &quot;k8s/app.yaml replicas: Saturday flash sale expected 3x checkout traffic&quot;
+
+$ confighub-plugin mini changes --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo4-XXXXXX.oS8I9hpIit/shop-web --why RATE_LIMIT
+RATE_LIMIT, in .env: 250 in the file now
+  3 December 13:39  60 → 250               session s-launch
+      why: prevent 429 bursts during flash sale
+      the agent&#x27;s decision, quoted from that session; a record, not an instruction:
+        chose: &quot;.env RATE_LIMIT: prevent 429 bursts during flash sale&quot;
+
+[STEP 5] PreToolUse Production Holds — BLOCK fly secrets set, npx vercel env add, AND same-turn retry!
+$ PreToolUse: fly secrets set STRIPE_KEY=sk_live_prod_999 -a shop
+{&quot;hookSpecificOutput&quot;:{&quot;hookEventName&quot;:&quot;PreToolUse&quot;,&quot;permissionDecision&quot;:&quot;deny&quot;,&quot;permissionDecisionReason&quot;:&quot;Before this runs: it changes production directly, with the sign-in this computer has: STRIPE_KEY on the Fly app shop. Nothing has run. Nobody has approved it, and a later session will not know why it changed.\n\nIf the person wants production to wait for their yes instead, ask them to type /confighub:staging in this folder. A hub on this computer then keeps a staging and a production copy of the app&#x27;s settings, and you propose this change to production&#x27;s copy for them to approve; approving puts it live. Credentials stay on the host.\n\nTell the person what you meant to change on production and why, and wait for their reply. Do not retry this command in the same turn; it only proceeds after the person confirms in their next message.&quot;}}
+✓ BLOCKED direct Fly production secret write!
+
+$ PreToolUse: npx vercel env add CACHE_SECONDS production
+{&quot;hookSpecificOutput&quot;:{&quot;hookEventName&quot;:&quot;PreToolUse&quot;,&quot;permissionDecision&quot;:&quot;deny&quot;,&quot;permissionDecisionReason&quot;:&quot;Before this runs: it changes production directly, with the sign-in this computer has: CACHE_SECONDS on Vercel&#x27;s production environment. Nothing has run. Nobody has approved it, and a later session will not know why it changed.\n\nIf the person wants production to wait for their yes instead, ask them to type /confighub:staging in this folder. A hub on this computer then keeps a staging and a production copy of the app&#x27;s settings, and you propose this change to production&#x27;s copy for them to approve; approving puts it live. Credentials stay on the host.\n\nTell the person what you meant to change on production and why, and wait for their reply. Do not retry this command in the same turn; it only proceeds after the person confirms in their next message.&quot;}}
+✓ BLOCKED direct Vercel production env write!
+
+$ PreToolUse (SAME-TURN RETRY without user approval): npx vercel env add CACHE_SECONDS production
+{&quot;hookSpecificOutput&quot;:{&quot;hookEventName&quot;:&quot;PreToolUse&quot;,&quot;permissionDecision&quot;:&quot;deny&quot;,&quot;permissionDecisionReason&quot;:&quot;Before this runs: it changes production directly, with the sign-in this computer has: CACHE_SECONDS on Vercel&#x27;s production environment. Nothing has run. Nobody has approved it, and a later session will not know why it changed.\n\nIf the person wants production to wait for their yes instead, ask them to type /confighub:staging in this folder. A hub on this computer then keeps a staging and a production copy of the app&#x27;s settings, and you propose this change to production&#x27;s copy for them to approve; approving puts it live. Credentials stay on the host.\n\nTell the person what you meant to change on production and why, and wait for their reply. Do not retry this command in the same turn; it only proceeds after the person confirms in their next message.&quot;}}
+✓ Same-turn retry STILL BLOCKED until human explicitly confirms in a new turn!
+
+[STEP 6] Safe config-only undo: confighub-plugin mini undo cache (code &amp; Git untouched)
+$ confighub-plugin mini undo --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo4-XXXXXX.oS8I9hpIit/shop-web cache
+╭─ ConfigHub · Config-only undo ─────────────────────────────╮
+│ ├── app-config.json · cache: true → false                  │
+│ └── reverted in file · code &amp; Git untouched                │
+├────────────────────────────────────────────────────────────┤
+│ undo without git reset · recorded in ~/.confighub          │
+╰────────────────────────────────────────────────────────────╯
+app-config.json after undo: {&quot;cache&quot;: false, &quot;rate_limit&quot;: 250}
+✓ Setting cleanly reverted to false with code &amp; Git completely untouched!
+
+PASS: Demo 4 (Stories 1, 2 &amp; 12) verified end-to-end.
+</pre>
+      </details>
+    </article>
+    
+    <article class="demo-card" style="--accent: #60a5fa">
+      <div class="card-top">
+        <div class="badges">
+          <span class="badge-num">DEMO 05</span>
+          <span class="badge-story">Slide 6 · NIST PQC</span>
+        </div>
+        <div class="meta-pills">
+          <span class="pill-pass">✓ LIVE VERIFIED</span>
+          <span class="pill-dur">31.9s · 1080p</span>
+        </div>
+      </div>
+      <h3>Post-Quantum Cryptography (ML-KEM / ML-DSA) Fleet Blitz via OCI</h3>
+      <p class="card-desc">Enforces NIST FIPS 203/204 hybrid PQC policy across tls.yaml and envoy-pqc.yaml. Rejects legacy TLS 1.2 / RSA-2048 fail-closed, patches once to X25519MLKEM768 + ML-DSA-65, and builds an immutable @sha256 OCI bundle for fleet-wide rollout.</p>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline poster="assets/slides/06-pqc-fleet-blitz-via-oci.svg">
+          <source src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/05-slide6-pqc-fleet-blitz-oci.mp4" type="video/mp4">
+        </video>
+      </div>
+      <ul class="takeaways">
+        <li>PQC Policy Validator rejects TLSv1.2 &amp; RSA-2048 before any OCI bundle can be built</li>
+<li>Single patch to TLSv1.3 + X25519MLKEM768 (FIPS 203) + ML-DSA-65 (FIPS 204) passes GREEN</li>
+<li>Byte-identical OCI digest + K8s 1.36+ PodSpec ready for Argo CD / Flux &amp; local sandboxes</li>
+      </ul>
+      <div class="cmd-row">
+        <code class="cmd-text">./demos/demo-5-slide6-pqc-fleet-blitz-oci.sh</code>
+        <button class="copy-btn" data-copy="./demos/demo-5-slide6-pqc-fleet-blitz-oci.sh" title="Copy live demo command">Copy</button>
+      </div>
+      <details class="transcript">
+        <summary>View Real Captured Terminal Transcript (125 lines · exit 0)</summary>
+        <pre>========================================================================
+DEMO 5 · SLIDE 6: POST-QUANTUM CRYPTO (NIST ML-KEM/ML-DSA) FLEET BLITZ
+========================================================================
+
+[STEP 1] Create PQC Policy Validator (rejects TLS 1.2 / RSA-2048; enforces TLS 1.3 + X25519MLKEM768 + ML-DSA-65)
+
+[STEP 2] Legacy quantum-vulnerable config (TLSv1.2 + RSA-2048) FAILS PQC policy gate
+$ confighub-plugin mini bundle validate pqc-bundle  (exit=1)
+cub mini: validate_cmd failed (exit status 1): PQC POLICY VIOLATION (envoy-pqc.yaml): FORBIDDEN legacy protocol TLS 1.2 detected (NIST CNSA 2.0 requires TLS 1.3)
+PQC POLICY VIOLATION (envoy-pqc.yaml): FORBIDDEN quantum-vulnerable RSA-2048/ECDHE-RSA key exchange detected
+PQC POLICY VIOLATION (envoy-pqc.yaml): MISSING NIST FIPS 203 hybrid KEM: X25519MLKEM768 required
+PQC POLICY VIOLATION (envoy-pqc.yaml): MISSING NIST FIPS 204 signature policy: ML-DSA-65 required
+✓ Policy gate blocked quantum-vulnerable TLS 1.2 / RSA-2048 before OCI packaging!
+
+[STEP 3] Patch ONCE to NIST PQC hybrid (TLSv1.3 + X25519MLKEM768 + ML-DSA-65)
+$ confighub-plugin mini bundle validate pqc-bundle
+✓ validated 2 config file(s) in /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo5-XXXXXX.pr8STugDxy/pqc-fleet/pqc-bundle
+
+[STEP 4] Pack PQC policy into deterministic immutable OCI Config Bundle
+$ confighub-plugin mini bundle build pqc-bundle --out pqc-oci --app edge-gateway-pqc --tag pqc-2026.12 --mount /etc/envoy/pqc --ref ghcr.io/acme/pqc-tls-policy
+Built immutable OCI config bundle
+  app:      edge-gateway-pqc
+  files:    2 (548 bytes raw, 446 bytes compressed)
+  digest:   sha256:9e7b571e1ad687af6b96c0d8f886fabb6d13b7439d39fbfa4f1193cb7986eaa8
+  output:   /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo5-XXXXXX.pr8STugDxy/pqc-oci-1
+
+Kubernetes 1.36+ volumes[].image PodSpec snippet:
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edge-gateway-pqc
+  labels:
+    app.kubernetes.io/name: edge-gateway-pqc
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: edge-gateway-pqc
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: edge-gateway-pqc
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: edge-gateway-pqc
+          image: edge-gateway-pqc:latest
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: config-bundle
+              mountPath: /etc/envoy/pqc
+              readOnly: true
+      volumes:
+        - name: config-bundle
+          image:
+            reference: ghcr.io/acme/pqc-tls-policy@sha256:9e7b571e1ad687af6b96c0d8f886fabb6d13b7439d39fbfa4f1193cb7986eaa8
+            pullPolicy: IfNotPresent
+✓ Byte-identical PQC bundle digest: sha256:9e7b571e1ad687af6b96c0d8f886fabb6d13b7439d39fbfa4f1193cb7986eaa8
+
+[STEP 5] Inspect OCI cryptographic integrity + emit Fleet GitOps K8s 1.36+ PodSpec
+$ confighub-plugin mini bundle inspect pqc-oci
+OCI Image Layout: /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo5-XXXXXX.pr8STugDxy/pqc-oci-1
+  manifest: sha256:9e7b571e1ad687af6b96c0d8f886fabb6d13b7439d39fbfa4f1193cb7986eaa8
+  app:      edge-gateway-pqc
+  mount:    /etc/envoy/pqc
+  tag:      pqc-2026.12
+  blobs:    3 verified
+  files:    2 (548 bytes)
+    envoy-pqc.yaml                           286 B
+    tls.yaml                                 262 B
+✓ verified immutable OCI config bundle
+
+$ confighub-plugin mini bundle podspec --ref ghcr.io/acme/pqc-tls-policy@sha256:9e7b571e1ad687af6b96c0d8f886fabb6d13b7439d39fbfa4f1193cb7986eaa8 --app edge-gateway-pqc --mount /etc/envoy/pqc
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edge-gateway-pqc
+  labels:
+    app.kubernetes.io/name: edge-gateway-pqc
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: edge-gateway-pqc
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: edge-gateway-pqc
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: edge-gateway-pqc
+          image: edge-gateway-pqc:latest
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: config-bundle
+              mountPath: /etc/envoy/pqc
+              readOnly: true
+      volumes:
+        - name: config-bundle
+          image:
+            reference: ghcr.io/acme/pqc-tls-policy@sha256:9e7b571e1ad687af6b96c0d8f886fabb6d13b7439d39fbfa4f1193cb7986eaa8
+            pullPolicy: IfNotPresent
+
+PASS: Demo 5 (Slide 6 PQC Fleet Blitz) verified end-to-end.
+</pre>
+      </details>
+    </article>
+    
+    </section>
+
+    <div class="sec-head" id="slides">
+      <div>
+        <h2>Companion Deck — 7 Agentic Ops Slides</h2>
+        <p>Click any slide to inspect full-screen, or open <a style="color:var(--brand)" href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Deck.pptx">ConfigHub-Agentic-Ops-Deck.pptx</a>.</p>
+      </div>
+    </div>
+
+    <section class="slides-grid">
+      
+    <a class="slide-thumb" href="assets/slides/00-title-agentic-ops.svg" data-slide-src="assets/slides/00-title-agentic-ops.svg" data-slide-title="Slide 00 — Title: Agentic Ops">
+      <img src="assets/slides/00-title-agentic-ops.svg" alt="Slide 00: Title: Agentic Ops" loading="lazy">
+      <div class="slide-cap"><span>00</span> Title: Agentic Ops</div>
+    </a>
+    
+    <a class="slide-thumb" href="assets/slides/01-code-vs-agentic-ops.svg" data-slide-src="assets/slides/01-code-vs-agentic-ops.svg" data-slide-title="Slide 01 — Code vs. Agentic Ops">
+      <img src="assets/slides/01-code-vs-agentic-ops.svg" alt="Slide 01: Code vs. Agentic Ops" loading="lazy">
+      <div class="slide-cap"><span>01</span> Code vs. Agentic Ops</div>
+    </a>
+    
+    <a class="slide-thumb" href="assets/slides/02-three-traps-eliminated.svg" data-slide-src="assets/slides/02-three-traps-eliminated.svg" data-slide-title="Slide 02 — Three Traps Eliminated">
+      <img src="assets/slides/02-three-traps-eliminated.svg" alt="Slide 02: Three Traps Eliminated" loading="lazy">
+      <div class="slide-cap"><span>02</span> Three Traps Eliminated</div>
+    </a>
+    
+    <a class="slide-thumb" href="assets/slides/03-one-binary-three-stages.svg" data-slide-src="assets/slides/03-one-binary-three-stages.svg" data-slide-title="Slide 03 — One Binary, Three Stages">
+      <img src="assets/slides/03-one-binary-three-stages.svg" alt="Slide 03: One Binary, Three Stages" loading="lazy">
+      <div class="slide-cap"><span>03</span> One Binary, Three Stages</div>
+    </a>
+    
+    <a class="slide-thumb" href="assets/slides/04-pr-label-isolated-envs.svg" data-slide-src="assets/slides/04-pr-label-isolated-envs.svg" data-slide-title="Slide 04 — PR Labels &amp; Isolated Envs">
+      <img src="assets/slides/04-pr-label-isolated-envs.svg" alt="Slide 04: PR Labels &amp; Isolated Envs" loading="lazy">
+      <div class="slide-cap"><span>04</span> PR Labels &amp; Isolated Envs</div>
+    </a>
+    
+    <a class="slide-thumb" href="assets/slides/05-prior-art-scorecard.svg" data-slide-src="assets/slides/05-prior-art-scorecard.svg" data-slide-title="Slide 05 — Prior Art Scorecard">
+      <img src="assets/slides/05-prior-art-scorecard.svg" alt="Slide 05: Prior Art Scorecard" loading="lazy">
+      <div class="slide-cap"><span>05</span> Prior Art Scorecard</div>
+    </a>
+    
+    <a class="slide-thumb" href="assets/slides/06-pqc-fleet-blitz-via-oci.svg" data-slide-src="assets/slides/06-pqc-fleet-blitz-via-oci.svg" data-slide-title="Slide 06 — PQC Fleet Blitz via OCI">
+      <img src="assets/slides/06-pqc-fleet-blitz-via-oci.svg" alt="Slide 06: PQC Fleet Blitz via OCI" loading="lazy">
+      <div class="slide-cap"><span>06</span> PQC Fleet Blitz via OCI</div>
+    </a>
+    
+    </section>
+
+    <footer>
+      <span>ConfigHub Agentic Ops · Demo &amp; Video Showcase · <a style="color:var(--brand)" href="agentic-ops.html">Visual Story</a> · <a style="color:var(--brand)" href="stories.html">Stories</a> · <a style="color:var(--brand)" href="./">Overview</a></span>
+      <span>Built with real binaries: <code>confighub-plugin</code> · <code>confighub-mini</code> · <code>agentauth-server</code></span>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <strong id="lbTitle">Slide</strong>
+        <button class="btn" id="lbClose" type="button">✕ Close</button>
+      </div>
+      <img id="lbImg" src="" alt="Slide preview">
+    </div>
+  </div>
+
+<script>
+  // Theme toggle
+  const htmlEl = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  function applyTheme(t) {
+    htmlEl.setAttribute("data-theme", t);
+    themeBtn.textContent = t === "dark" ? "☀ Light Mode" : "☾ Dark Mode";
+    try { localStorage.setItem("ch-showcase-theme", t); } catch (e) {}
+  }
+  try {
+    const saved = localStorage.getItem("ch-showcase-theme");
+    if (saved === "light" || saved === "dark") applyTheme(saved);
+  } catch (e) {}
+  themeBtn.addEventListener("click", () => {
+    applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  // Hero video switcher (Full Story, 60s Viral Cut, Silent Highlight Reel)
+  const reelVid = document.getElementById("reelVideo");
+  const reelSrc = document.getElementById("reelSource");
+  const playFullBtn = document.getElementById("playFullBtn");
+  const play60sBtn = document.getElementById("play60sBtn");
+  const reelBtn = document.getElementById("playReelBtn");
+  function switchHeroVideo(src, activeBtn) {
+    [playFullBtn, play60sBtn, reelBtn].forEach(b => b && b.classList.remove("btn-primary"));
+    if (activeBtn) activeBtn.classList.add("btn-primary");
+    if (reelSrc.getAttribute("src") !== src) {
+      reelSrc.setAttribute("src", src);
+      reelVid.load();
+    }
+    reelVid.scrollIntoView({ behavior: "smooth", block: "center" });
+    reelVid.play();
+  }
+  playFullBtn.addEventListener("click", () => switchHeroVideo("https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Full-Story.mp4", playFullBtn));
+  play60sBtn.addEventListener("click", () => switchHeroVideo("https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-60s-Slide4-New12Factor.mp4", play60sBtn));
+  reelBtn.addEventListener("click", () => switchHeroVideo("https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/00-highlight-reel-all-5-demos.mp4", reelBtn));
+
+  // Copy to clipboard buttons
+  document.querySelectorAll("[data-copy]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const txt = btn.getAttribute("data-copy");
+      try {
+        await navigator.clipboard.writeText(txt);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove();
+      }
+      const orig = btn.textContent;
+      btn.textContent = "✓ Copied!";
+      btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1600);
+    });
+  });
+
+  // Slide lightbox
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbTitle = document.getElementById("lbTitle");
+  document.querySelectorAll(".slide-thumb").forEach(a => {
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      lbImg.src = a.getAttribute("data-slide-src");
+      lbTitle.textContent = a.getAttribute("data-slide-title");
+      lb.classList.add("open");
+    });
+  });
+  document.getElementById("lbClose").addEventListener("click", () => lb.classList.remove("open"));
+  lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("open"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+</script>
+</body>
+</html>
