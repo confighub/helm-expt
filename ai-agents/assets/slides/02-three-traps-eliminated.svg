@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#11223b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <text x="56" y="62" fill="#f87171" font-size="15" font-weight="700" letter-spacing="2">HARD USER PROBLEMS SOLVED</text>
+  <text x="56" y="106" fill="#f8fafc" font-size="33" font-weight="700">Three decade-old config traps — eliminated</text>
+
+  <!-- Column 1 -->
+  <g transform="translate(56,144)">
+    <rect x="0" y="0" width="340" height="446" rx="12" fill="#162235" stroke="#475569" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="196" rx="12" fill="#2a161c"/>
+    <rect x="0" y="180" width="340" height="16" fill="#2a161c"/>
+    <text x="24" y="38" fill="#fca5a5" font-size="14" font-weight="700" letter-spacing="1.2">TRAP 1  ·  IN-PLACE ETCD MUTATION</text>
+    <text x="24" y="76" fill="#f8fafc" font-size="16" font-style="italic">“Bad config paused pod 1, then</text>
+    <text x="24" y="100" fill="#f8fafc" font-size="16" font-style="italic">autoscaling scaled up — and all</text>
+    <text x="24" y="124" fill="#f8fafc" font-size="16" font-style="italic">new pods booted the broken</text>
+    <text x="24" y="148" fill="#f8fafc" font-size="16" font-style="italic">config straight out of etcd!”</text>
+
+    <line x1="0" y1="196" x2="340" y2="196" stroke="#34d399" stroke-width="2"/>
+    <text x="24" y="236" fill="#34d399" font-size="15" font-weight="700">SOLVED · IMMUTABLE DIGESTS</text>
+    <text x="24" y="272" fill="#e2e8f0" font-size="15">PodSpec v1 pins</text>
+    <text x="150" y="272" fill="#6ee7b7" font-size="14" font-family="monospace">@sha256:aaa</text>
+    <text x="24" y="298" fill="#e2e8f0" font-size="15">PodSpec v2 pins</text>
+    <text x="150" y="298" fill="#6ee7b7" font-size="14" font-family="monospace">@sha256:bbb</text>
+    <text x="24" y="340" fill="#cbd5e1" font-size="15">Even if v2 crashes pod 1, old,</text>
+    <text x="24" y="364" fill="#cbd5e1" font-size="15">restarted, &amp; autoscaled pods</text>
+    <text x="24" y="388" fill="#f8fafc" font-size="15" font-weight="600">still mount immutable v1.</text>
+  </g>
+
+  <!-- Column 2 -->
+  <g transform="translate(430,144)">
+    <rect x="0" y="0" width="340" height="446" rx="12" fill="#162235" stroke="#475569" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="196" rx="12" fill="#2a161c"/>
+    <rect x="0" y="180" width="340" height="16" fill="#2a161c"/>
+    <text x="24" y="38" fill="#fca5a5" font-size="14" font-weight="700" letter-spacing="1.2">TRAP 2  ·  1 MiB CAP &amp; ESCAPING</text>
+    <text x="24" y="76" fill="#f8fafc" font-size="16" font-style="italic">“30 Grafana JSONs, OPA rules,</text>
+    <text x="24" y="100" fill="#f8fafc" font-size="16" font-style="italic">&amp; routing tables blow past etcd’s</text>
+    <text x="24" y="124" fill="#f8fafc" font-size="16" font-style="italic">1 MiB ConfigMap limit and break</text>
+    <text x="24" y="148" fill="#f8fafc" font-size="16" font-style="italic">when escaped inside Helm YAML.”</text>
+
+    <line x1="0" y1="196" x2="340" y2="196" stroke="#34d399" stroke-width="2"/>
+    <text x="24" y="236" fill="#34d399" font-size="15" font-weight="700">SOLVED · REAL FILESYSTEM VIA CRI</text>
+    <text x="24" y="272" fill="#e2e8f0" font-size="15">Config is a real versioned directory</text>
+    <text x="24" y="298" fill="#e2e8f0" font-size="15">mounted read-only at</text>
+    <text x="184" y="298" fill="#6ee7b7" font-size="14" font-family="monospace">/etc/&lt;app&gt;/</text>
+    <text x="24" y="340" fill="#cbd5e1" font-size="15">• No 1 MiB etcd ceiling</text>
+    <text x="24" y="366" fill="#cbd5e1" font-size="15">• No YAML-in-YAML escaping</text>
+    <text x="24" y="392" fill="#f8fafc" font-size="15" font-weight="600">• Pulled directly by kubelet (0 sidecars)</text>
+  </g>
+
+  <!-- Column 3 -->
+  <g transform="translate(804,144)">
+    <rect x="0" y="0" width="340" height="446" rx="12" fill="#162235" stroke="#475569" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="196" rx="12" fill="#2a161c"/>
+    <rect x="0" y="180" width="340" height="16" fill="#2a161c"/>
+    <text x="24" y="38" fill="#fca5a5" font-size="14" font-weight="700" letter-spacing="1.2">TRAP 3  ·  SDK LOCK-IN OR REBUILDS</text>
+    <text x="24" y="76" fill="#f8fafc" font-size="16" font-style="italic">“To get real config versioning,</text>
+    <text x="24" y="100" fill="#f8fafc" font-size="16" font-style="italic">we either embedded a vendor SDK</text>
+    <text x="24" y="124" fill="#f8fafc" font-size="16" font-style="italic">or rebuilt our Docker image on</text>
+    <text x="24" y="148" fill="#f8fafc" font-size="16" font-style="italic">every routing tweak.”</text>
+
+    <line x1="0" y1="196" x2="340" y2="196" stroke="#34d399" stroke-width="2"/>
+    <text x="24" y="236" fill="#34d399" font-size="15" font-weight="700">SOLVED · DECOUPLED OCI ARTIFACTS</text>
+    <text x="24" y="272" fill="#6ee7b7" font-size="14" font-family="monospace">app:v1.2@sha256:a1b2</text>
+    <text x="24" y="298" fill="#6ee7b7" font-size="14" font-family="monospace">cfg:v1.14@sha256:9f0e</text>
+    <text x="24" y="340" fill="#cbd5e1" font-size="15">• Roll config 20×/day, 0 image rebuilds</text>
+    <text x="24" y="366" fill="#cbd5e1" font-size="15">• Zero vendor SDKs in app code</text>
+    <text x="24" y="392" fill="#f8fafc" font-size="15" font-weight="600">• Exact digest visible in kubectl get pod</text>
+  </g>
+
+  <text x="56" y="636" fill="#64748b" font-size="14">confighub.com  ·  Immutable OCI Config Bundles (Kubernetes 1.36+ volumes[].image)</text>
+</svg>
