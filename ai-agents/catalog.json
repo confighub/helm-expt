@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-02",
+  "generated_at": "2026-12-03",
   "install_version": "0.11.24-mini.53",
-  "plugin_version": "0.99.38",
+  "plugin_version": "0.99.40",
   "canonical_cli": "cub mini",
   "title": "ConfigHub for Coding Agents",
   "base_url": "https://confighub.github.io/helm-expt/ai-agents/",
@@ -20,7 +20,7 @@
       "name": "ConfigHub Plugin",
       "url": "https://confighub.github.io/helm-expt/ai-agents/plugin.html",
       "repo": "https://github.com/confighubai/confighub-mini-plugin",
-      "summary": "MIT-licensed hooks, launcher, and starters (wrapping a prebuilt local binary) for Claude Code and Codex. Keeps the request with supported setting edits in ~/.confighub (with first-run 30-day Claude transcript backfill and pattern-based credential redaction), zero background processes, and no account."
+      "summary": "MIT-licensed hooks, launcher, starters, and deterministic OCI Config Bundle builder (cub mini bundle init|validate|build|inspect|podspec + PostToolUse --validate-config for K8s 1.36+ volumes[].image) for Claude Code and Codex. Keeps the request with supported setting edits in ~/.confighub (with first-run 30-day Claude transcript backfill and pattern-based credential redaction), zero background processes, and no account."
     },
     {
       "step": 2,
@@ -43,7 +43,27 @@
     {
       "path": "index.html",
       "title": "ConfigHub for Coding Agents",
-      "purpose": "Front door for Claude Code and Codex: six core problems solved (3x2 grid + matching prompt table), Hero 1-line install, and interactive terminal demo."
+      "purpose": "Front door for Claude Code and Codex: 5-second visual flow, 3-tab install (Claude Code, Codex pinned v0 clone, Ask your agent via mini.md), four everyday basics, One ConfigHub 3-place hub framing, audited proof strip, and interactive terminal demo."
+    },
+    {
+      "path": "agentic-ops.html",
+      "title": "Agentic Ops Visual Story (6 Slides)",
+      "purpose": "6 shareable architecture slides (downloadable SVGs): AI Coding vs. ConfigHub Agentic Ops, 3 decade-old config traps eliminated, One Binary laptop -> ConfigMap -> K8s 1.36+ OCI Volume, PR-label isolated envs, Prior Art scorecard, and Post-Quantum Cryptography fleet blitz via OCI."
+    },
+    {
+      "path": "mini.md",
+      "title": "Idempotent Agent Setup (mini.md)",
+      "purpose": "Single-file agent bootstrap guide with 4-line [y/n] Consent Card, marketplace clash check, pinned Codex v0 setup, and 1-file .claude/settings.json PR handoff."
+    },
+    {
+      "path": "auth.md",
+      "title": "Pull-Only Anonymous Keypair & Cross-Env Sync (auth.md)",
+      "purpose": "Pull-only guide for Ed25519/X25519 keypair provisioning and env share/join (self-hosted agentauth-server live today; hosted confighub.com Provisional; 3-layer component boundary)."
+    },
+    {
+      "path": "recipes/template.md",
+      "title": "Stack-Agnostic Connection Recipe Template",
+      "purpose": "6-section zero-dependency recipe template so coding agents can wire ConfigHub into any repo layout via a reviewable setup PR."
     },
     {
       "path": "first-look.html",
@@ -52,33 +72,53 @@
     },
     {
       "path": "plugin.html",
-      "title": "Step 1: Plugin",
-      "purpose": "Local change history, slash commands, hooks, and offline storage in ~/.confighub."
+      "title": "The Plugin",
+      "purpose": "Local change history, slash commands, hooks, OCI Config Bundle CLI, and offline storage in ~/.confighub."
     },
     {
       "path": "mini.html",
-      "title": "Step 2: Local hub",
+      "title": "Local Hub (127.0.0.1)",
       "purpose": "Local environments, diff and check before deploy, Daytona previews, and scoped agent access."
     },
     {
       "path": "hub.html",
-      "title": "Step 3: Shared Hub",
-      "purpose": "Team approvals, shared starters across many apps, and bridge to full ConfigHub and Kubernetes."
+      "title": "Shared Hub (Cloud or VPC)",
+      "purpose": "Team approvals, PR-triggered isolated environments, shared starters across many apps, and bridge to Kubernetes."
     },
     {
       "path": "plugins.html",
       "title": "Integrations",
-      "purpose": "Composable plugins that pair with starters (ConfigHub, nono sandbox, Daytona, Vercel, Fly, AWS SSM)."
+      "purpose": "Composable integrations that pair with starters (ConfigHub, nono sandbox, Daytona, Vercel, Fly, Unikraft, AWS SSM)."
     },
     {
       "path": "starters.html",
       "title": "Starters and recipes",
-      "purpose": "Interactive Plugin x Starter picker and copyable recipes for shipping apps cleanly."
+      "purpose": "Interactive Plugin x Starter picker (including Structured YAML & OCI Config Bundles) and copyable recipes for shipping apps cleanly."
     },
     {
       "path": "stories.html",
       "title": "User stories",
-      "purpose": "25 audited first-use stories (mini 13.01-24.03, including Friday preview and Workshop Redis handoff) plus 24 filterable field walkthroughs."
+      "purpose": "25 audited first-use stories (mini 13.01-24.03, including Friday preview and Workshop Redis handoff) plus 31 filterable field walkthroughs (including Stories 29-32)."
+    },
+    {
+      "path": "docs/examples/walkthroughs/story-29-share-working-env.html",
+      "title": "Story 29: Share a Working App + Services Without .env in Slack",
+      "purpose": "3-layer component boundary walkthrough passing staging settings plus X25519-sealed keys or ch_proxy_... brokered tokens straight into memory."
+    },
+    {
+      "path": "docs/examples/walkthroughs/story-30-yaml-configmap.html",
+      "title": "Story 30: Structured YAML (AppConfig/YAML) to ConfigMap",
+      "purpose": "New 12-Factor structured YAML mounted at /etc/<app>/<app>.yaml from a linked ConfigMap with --roll-on-configmap and PSS hardening."
+    },
+    {
+      "path": "docs/examples/walkthroughs/story-31-oci-config-bundles.html",
+      "title": "Story 31: Immutable OCI Config Bundles (K8s 1.36+ Image Volumes)",
+      "purpose": "Build deterministic non-secret OCI Config Bundles via confighub mini bundle with PostToolUse --validate-config and volumes[].image mounts."
+    },
+    {
+      "path": "docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html",
+      "title": "Story 32: 20 Grafana Dashboards (>1 MiB) via OCI Image Volumes",
+      "purpose": "Pack ~1.6 MiB of Grafana JSON dashboards into a digest-pinned OCI Config Bundle beating etcd's 1 MiB ConfigMap ceiling."
     },
     {
       "path": "reference.html",

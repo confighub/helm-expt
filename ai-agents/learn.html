@@ -233,8 +233,8 @@ footer p { max-width: none; }
 <div class="wrap">
 
 <header class="topbar">
-  <a class="eyebrow" href="index.html">ConfigHub · Durable config for coding agents</a>
-  <nav class="topnav" aria-label="Page navigation">
+  <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
+  <nav class="topnav" aria-label="Primary navigation">
     <a href="learn.html" aria-current="page">Learn</a>
     <a href="stories.html">Stories</a>
     <a href="starters.html">Starters</a>
@@ -251,7 +251,7 @@ footer p { max-width: none; }
 <section class="cover">
   <h1>Learn ConfigHub, step by step.</h1>
   <p class="lead">Ship faster with coding agents—with <strong>durable config</strong> that remembers every setting and why it changed. Each step takes 2–3 minutes, and you can stop after Step 2 or Step 4 and already have daily superpowers.</p>
-  <p class="small" style="margin-top:.85rem;color:#c7d8e8"><strong>Choose your way in:</strong> <a href="first-look.html" style="color:#b5eddb">5-minute first look</a> · <strong>Step-by-step tutorial (this page)</strong> · <a href="guides.html" style="color:#b5eddb">Six 1-screen guides by host (Vercel, Fly, Heroku, Daytona, K8s)</a></p>
+  <p class="small" style="margin-top:.85rem;color:#c7d8e8"><strong>Choose your way in:</strong> <a href="first-look.html" style="color:#b5eddb">5-minute first look</a> · <strong>Step-by-step tutorial (this page)</strong> · <a href="agentic-ops.html" style="color:#b5eddb">6-slide Agentic Ops visual story</a> · <a href="guides.html" style="color:#b5eddb">Six 1-screen guides by host (Vercel, Fly, Heroku, Daytona, K8s)</a></p>
   <div class="payoffs" aria-label="Four everyday basics">
     <div class="payoff"><strong>No fiddly env variables</strong>Stop juggling mystery <code>.env</code> files and dashboards—every setting keeps its value and <em>why</em> across chats.</div>
     <div class="payoff"><strong>Change things without breaking</strong>Test ideas in isolated previews, keep earlier edits intact, and approve production on your terms.</div>
@@ -310,18 +310,26 @@ footer p { max-width: none; }
         <div class="tabs" role="tablist" aria-label="Choose your coding agent">
           <button type="button" role="tab" aria-selected="true" data-client-tab="claude">Claude Code</button>
           <button type="button" role="tab" aria-selected="false" data-client-tab="codex">Codex CLI</button>
+          <button type="button" role="tab" aria-selected="false" data-client-tab="agent">Ask your agent (<code>mini.md</code>)</button>
         </div>
         <div data-client-pane="claude">
           <div class="snip">
             <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
           </div>
-          <p class="small" style="margin-top:.45rem">On first use in a folder, reads the last 30 days of local Claude Code transcripts so you can ask why last week’s edit happened (opt out: <code>CUB_MINI_EARLIER_SESSIONS=0</code>). Add <code>--scope project</code> for one repo only.</p>
+          <p class="small" style="margin-top:.45rem">On first use in a folder, checks the last 30 days of local Claude Code transcripts so you can ask why last week’s edit happened (set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand only, <code>=0</code> to opt out, or <code>CUB_MINI_MODE=team</code> to disable backfill and enforce strict prod holds every time). Add <code>--scope project</code> for one repo only.</p>
         </div>
         <div data-client-pane="codex" hidden>
           <div class="snip">
-            <pre><code>curl -sSfL https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/install-codex.sh | bash</code></pre>
+            <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
+"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" mini codex-setup</code></pre>
           </div>
-          <p class="small" style="margin-top:.45rem">Then run <code>/hooks</code> once in Codex to approve ConfigHub hooks (<a href="docs/codex.html#set-it-up">manual clone &amp; checksum steps</a>).</p>
+          <p class="small" style="margin-top:.45rem">Pinned <code>v0</code> clone with fail-closed <code>SHA256SUMS</code> (no <code>curl | bash</code>). Then run <code>/hooks</code> once in Codex to approve ConfigHub hooks (<a href="docs/codex.html#set-it-up">checksum &amp; removal steps</a>).</p>
+        </div>
+        <div data-client-pane="agent" hidden>
+          <div class="snip">
+            <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md and set up ConfigHub for this repo. Show me the license, local footprint, and ask before installing.</code></pre>
+          </div>
+          <p class="small" style="margin-top:.45rem">Idempotent agent setup with a 4-line <code>[y/n]</code> Consent Card (or 1-file setup PR). <a href="mini.md">Read <code>mini.md</code> →</a></p>
         </div>
       </div>
     </article>
@@ -382,14 +390,14 @@ footer p { max-width: none; }
       <div class="beat">
         <span class="beat-label">Try this</span>
         <ol>
-          <li><strong>Keep earlier edits intact:</strong> In that fresh chat, ask your agent to turn <code>cache</code> back to <code>false</code>. In Claude Code, ConfigHub surfaces the earlier value and your Saturday sale reason <em>before</em> overwriting it. <em>(Across the 190-session silent-undo subset of our 440-session vendor-run eval, ConfigHub recorded <code>0</code> silent undos vs <code>144</code> without it—<a href="trust.html#measured">see evidence &amp; method</a>.)</em></li>
+          <li><strong>Keep earlier edits intact:</strong> In that fresh chat, ask your agent to turn <code>cache</code> back to <code>false</code>. In Claude Code, ConfigHub surfaces the earlier value and your Saturday sale reason <em>before</em> overwriting it. <em>(<code>10/10</code> on uncommitted <code>.env</code> recovery across fresh chats, and <code>0</code> of <code>190</code> silent undos vs <code>144</code> of <code>190</code> without it on pre-deploy live-cluster conflict checks—<a href="trust.html#measured">see evidence &amp; method</a>.)</em></li>
           <li><strong>Approve production on your terms:</strong> The plugin alone refuses direct production secret/env commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>, <code>unikraft instances run -e</code>) once so the agent pauses and asks you (plain <code>fly deploy</code> / <code>vercel --prod</code> are not blocked by hooks); adding a hub in Part 2 enforces a hard server-side approval gate where the agent proposes and <strong>you approve (<code>cub mini approve BASE/ORDER</code>) and deliver (<code>cub mini deliver</code>) in your terminal</strong>.</li>
-          <li><strong>Lock sensitive keys:</strong> Freeze any key you want untouched until you say otherwise:
-            <div class="snip"><pre><code>cub mini lock STRIPE_MODE --reason "Keep test mode"</code></pre></div>
-            <p class="small" style="margin-top:.35rem">Inspect active locks and recent reasons anytime with <code>cub mini card</code>; unlock later with <code>cub mini lock --unlock STRIPE_MODE</code>.</p>
+          <li><strong>Lock sensitive keys:</strong> Freeze any key you want untouched until you say otherwise (uses the plugin launcher <code>bin/confighub mini</code> before Part 2 installs <code>cub</code> on <code>$PATH</code>):
+            <div class="snip"><pre><code>bin/confighub mini lock STRIPE_MODE --reason "Keep test mode"</code></pre></div>
+            <p class="small" style="margin-top:.35rem">Inspect active locks and recent reasons anytime with <code>bin/confighub mini card</code> (or <code>cub mini card</code> after Part 2); unlock later with <code>bin/confighub mini lock --unlock STRIPE_MODE</code>.</p>
           </li>
           <li><strong>Undo only config edits cleanly:</strong> Preview reverting agent config changes while leaving your source code untouched:
-            <div class="snip"><pre><code>cub mini undo --dry-run</code></pre></div>
+            <div class="snip"><pre><code>bin/confighub mini undo --dry-run</code></pre></div>
           </li>
         </ol>
       </div>
@@ -626,10 +634,11 @@ footer p { max-width: none; }
           <tbody>
             <tr><td>See why a setting changed</td><td><code>/confighub:why SETTING</code></td></tr>
             <tr><td>Summarize all agent config edits in this folder</td><td><code>/confighub:changes</code></td></tr>
-            <tr><td>Lock a sensitive key against agent edits</td><td><code>cub mini lock KEY --reason "..."</code></td></tr>
+            <tr><td>Lock a sensitive key against agent edits</td><td><code>bin/confighub mini lock KEY --reason "..."</code> <em>(or <code>cub mini lock</code> once hub is installed)</em></td></tr>
             <tr><td>Export a redacted diff card for Slack or a PR (offline)</td><td><code>bin/confighub mini changes --export-md diff.md</code></td></tr>
             <tr><td>Export non-secret defaults &amp; reasons as a 1-file MIT starter</td><td><code>bin/confighub mini starter-export --out starter.yaml</code></td></tr>
-            <tr><td>Undo only config edits (leave code untouched)</td><td><code>cub mini undo --dry-run</code></td></tr>
+            <tr><td>Build &amp; validate an immutable OCI Config Bundle (K8s 1.36+)</td><td><code>bin/confighub mini bundle build --validate</code> (<a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a>)</td></tr>
+            <tr><td>Undo only config edits (leave code untouched)</td><td><code>bin/confighub mini undo --dry-run</code> <em>(or <code>cub mini undo</code>)</em></td></tr>
             <tr><td>Add previews, staging, and gated production</td><td><code>/confighub:staging</code></td></tr>
             <tr><td>Review &amp; approve changes waiting for you</td><td><code>cub mini waiting --card</code></td></tr>
             <tr><td>Check live host vs. approved config (1:1 drift)</td><td><code>cub mini deliver --compare --card</code></td></tr>
@@ -648,7 +657,7 @@ footer p { max-width: none; }
 </div>
 
 <footer>
-  <p>ConfigHub · <a href="index.html">Overview</a> · <a href="learn.html">Learn</a> · <a href="first-look.html">Try first</a> · <a href="guides.html">Guides</a> · <a href="reference.html">Docs</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a></p>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 
 </div>

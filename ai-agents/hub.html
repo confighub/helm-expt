@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Step 3: move from a local hub to a shared ConfigHub server on confighub.com or self-hosted. Per-agent keys, Slack/GitHub approvals, and shared bases across apps.">
-<title>Step 3: Shared Hub · ConfigHub for coding agents</title>
+<meta name="description" content="Run a shared ConfigHub hub on confighub.com or self-hosted in your VPC. Per-agent keys, PR-triggered isolated environments, Slack/GitHub approvals, and shared bases across apps.">
+<title>Shared Hub (Cloud or VPC) · ConfigHub for coding agents</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="./">ConfigHub · For Claude Code and Codex</a>
+  <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
   <nav class="topnav" aria-label="Primary navigation">
     <a href="learn.html">Learn</a>
     <a href="stories.html">Stories</a>
@@ -29,9 +29,9 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">Step 3 of 3 · Team &amp; fleet governance · Same cub commands</p>
-      <h1>Graduate from your laptop to a shared hub without starting over</h1>
-      <p class="lead">When teammates, CI pipelines, or unattended agents join, export your local app copies and reasons directly to <code>confighub.com</code> or a self-hosted server. Core <code>cub</code> commands and starters stay the same (<code>lock</code>, <code>undo</code>, <code>card</code>, and <code>deliver --compare</code> are local-hub helpers—see <a href="docs/cub-mini-and-cub.html" style="color:#b5eddb"><code>cub mini</code> vs. <code>cub</code></a>).</p>
+      <p class="kicker">Shared hub · Cloud or self-hosted VPC · Same cub commands</p>
+      <h1>Shared hub for teams, PR environments, and fleets</h1>
+      <p class="lead">Start here on day 1 as a team — or graduate cleanly from your laptop local hub without starting over. Core <code>cub</code> commands and starters stay identical (<code>lock</code>, <code>undo</code>, <code>card</code>, and <code>deliver --compare</code> are local-hub helpers—see <a href="docs/cub-mini-and-cub.html"><code>cub mini</code> vs. <code>cub</code></a>).</p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -96,32 +96,33 @@ cub release publish shop-live --revision ChangeOrder:shop-base/ORDER</code></pre
       <ul class="tight">
         <li><strong>Hosted:</strong> Sign in to <a href="https://confighub.com/sign-up">confighub.com</a> and connect with <code>cub</code>.</li>
         <li><strong>Self-hosted Helm + OIDC/SSO:</strong> Deploy <a href="docs/self-hosted-helm.html"><code>charts/confighub-hub</code></a> in your own cluster with OIDC/SSO and zero outbound data (<a href="docs/security-hub.html">hub security review</a>).</li>
-        <li><strong>Licensing:</strong> Plugin, hooks, starters, the <code>charts/confighub-hub</code> Helm chart, <a href="https://github.com/confighub/ui">Web UI</a>, and <a href="https://github.com/confighub/sdk">Go</a>/<a href="https://github.com/confighub/js-sdk">JS</a> SDKs are MIT open source; the local hub binary is free; self-hosted Enterprise / SaaS plans cover commercial fleet governance and support.</li>
+        <li><strong>Licensing:</strong> <a href="https://github.com/confighubai/confighub-mini"><code>confighubai/confighub-mini</code></a> (Go CLI &amp; local hub), plugin, hooks, starters, the <code>charts/confighub-hub</code> Helm chart, <a href="https://github.com/confighub/ui">Web UI</a>, and <a href="https://github.com/confighub/sdk">Go</a>/<a href="https://github.com/confighub/js-sdk">JS</a> SDKs are MIT open source; self-hosted Enterprise / SaaS plans cover commercial fleet governance and support.</li>
       </ul>
       <p class="small"><a href="docs/from-plugin-to-confighub.html">Full laptop-to-shared-hub guide</a></p>
     </div>
     <div class="card">
-      <h3>Live delivery stays with your existing tools</h3>
+      <h3>Live delivery &amp; secrets stay with your existing tools</h3>
       <ul class="tight">
         <li><strong>PaaS &amp; cloud:</strong> Deliver approved settings to Vercel, Fly.io, Heroku, AWS Parameter Store, or VMs via pull.</li>
-        <li><strong>GitOps over OCI:</strong> Publish immutable signed OCI digests that Argo CD, Flux, or Sveltos reconcile automatically—no cluster credentials in CI or agents.</li>
+        <li><strong>GitOps over OCI:</strong> Publish immutable signed OCI digests that Argo CD, Flux, Sveltos, or K8s 1.36+ <code>volumes[].image</code> reconcile automatically—no cluster credentials in CI or agents.</li>
+        <li><strong>Pluggable secrets &amp; brokers:</strong> ConfigHub Core stores non-secret config only; point secret refs at Vault, 1Password, or AWS/GCP Secret Manager and LLM calls at your own gateway (or an optional self-hosted <code>agentauth-server</code> dev relay — <a href="auth.md"><code>auth.md</code></a>).</li>
         <li><strong>Git beside the hub:</strong> Keep signed change records in commits and PR review comments alongside hub approvals.</li>
       </ul>
-      <p class="small"><a href="docs/gitops-over-oci.html">GitOps over OCI</a> · <a href="docs/git-and-github.html">Git &amp; GitHub</a></p>
+      <p class="small"><a href="docs/gitops-over-oci.html">GitOps over OCI</a> · <a href="docs/git-and-github.html">Git &amp; GitHub</a> · <a href="agentic-ops.html">6-slide Agentic Ops story →</a></p>
     </div>
   </div>
 
   <div class="rung-next">
     <div>
-      <h3>Growing into Kubernetes, Helm, GitOps, or NVIDIA AICR GPU fleets?</h3>
-      <p class="small">Explore the <a href="starters.html#k8s-and-gpu">K8s &amp; GPU starter bridges</a>, read the <a href="stories.html#k8s-graduation">app-to-K8s graduation stories</a> (including the verified <a href="../site/redis-walkthrough.html#local-to-shared">Redis local-to-shared handoff</a>), or open the <a href="../site/">Kubernetes Workshop</a> for the Catalog of more than 500 configs and 12 checked stacks.</p>
+      <h3>Growing into PR-triggered environments, OCI Config Bundles, or Kubernetes fleets?</h3>
+      <p class="small">See the <a href="agentic-ops.html">6-slide Agentic Ops visual story</a> (including <a href="agentic-ops.html#slide-4">PR-label isolated environments</a> and <a href="agentic-ops.html#slide-6">Post-Quantum Cryptography fleet rollouts via OCI</a>), explore the <a href="starters.html#k8s-and-gpu">K8s &amp; GPU starter bridges</a>, or open the <a href="../site/">Kubernetes Workshop</a> for the Catalog of more than 500 configs and 12 checked stacks.</p>
     </div>
     <a class="btn primary" href="../site/">Open ConfigHub AI Workshop for Kubernetes →</a>
   </div>
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="plugin.html">Plugin</a> · <a href="mini.html">Local hub</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters</a> · <a href="stories.html">Stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="https://docs.confighub.com">ConfigHub docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

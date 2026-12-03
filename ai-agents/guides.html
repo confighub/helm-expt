@@ -11,7 +11,7 @@
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="./">ConfigHub · For Claude Code and Codex</a>
+  <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
   <nav class="topnav" aria-label="Primary navigation">
     <a href="learn.html" aria-current="page">Learn</a>
     <a href="stories.html">Stories</a>
@@ -52,13 +52,13 @@
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><strong>Prerequisites:</strong> Vercel CLI (<code>vercel link</code> in your app folder), Python 3 (used by the provider helper scripts), then <code>/confighub:staging</code> in Claude Code. Set <code>CUB_MINI_STARTERS</code> when enabling built-in YAML starters; pass <code>--live</code> to <code>cub mini adopt</code> when connecting direct live delivery as in the walkthrough. Get the exact <code>BASE/ORDER</code> ID from <code>cub mini waiting</code>. (<a href="starters.html#starter-stripe">Stripe payment defaults</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">Full walkthrough →</a>)</p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
-    <pre class="term"><code>vercel link &amp;&amp; cub mini adopt . --name shop --live
+    <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>vercel link &amp;&amp; cub mini adopt . --name shop --live
 cub mini set shop EDGE_CACHE_SECONDS=30 STRIPE_MODE=test --variant staging --change-desc "Sale preview + test keys"
 # --fleet applies the base change to staging immediately and queues production for your approval
 cub mini set shop EDGE_CACHE_SECONDS=30 --variant base --fleet --change-desc "Promote to staging and queue production approval"
 cub mini waiting --card   # copy the exact BASE/ORDER ID printed here
 cub mini approve shop-base/ORDER_ID
-cub mini deliver shop &amp;&amp; cub mini deliver shop --compare --card</code></pre>
+cub mini deliver shop &amp;&amp; cub mini deliver shop --compare --card</code></pre></div>
   </details>
 </section>
 
@@ -100,12 +100,12 @@ cub mini adopt ./app-prd --name api-production --approve &amp;&amp; cub mini del
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><strong>Prerequisites:</strong> Heroku CLI (<code>heroku auth:whoami</code>) plus <code>flyctl</code> or <code>vercel</code> CLI. <a href="docs/heroku.html">Full Heroku move guide →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
-    <pre class="term"><code># No running hub needed — read-only host compare:
+    <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code># No running hub needed — read-only host compare:
 cub mini deliver --compare --heroku HEROKU_APP --fly FLY_APP
 cub mini deliver --compare --heroku HEROKU_APP --vercel VERCEL_PROJECT
 # Local-hub Unikraft compare &amp; shared-base adoption:
 cub mini deliver HEROKU_APP --unikraft UK_SERVICE --compare --card
-cub mini adopt . --name migrated-api --pattern base-api &amp;&amp; cub mini waiting --card</code></pre>
+cub mini adopt . --name migrated-api --pattern base-api &amp;&amp; cub mini waiting --card</code></pre></div>
   </details>
 </section>
 
@@ -122,12 +122,12 @@ cub mini adopt . --name migrated-api --pattern base-api &amp;&amp; cub mini wait
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><strong>Under the hood:</strong> Attached folders pull non-secret settings from <code>&lt;app&gt;-staging</code> at boot (<code>--pull</code>/<code>--no-pull</code>), resolve <code>.confighub/connections.yaml</code> in test mode, and capture diffs even on <code>SIGTERM</code> preemption—both via <code>confighub env exec</code> (alias of <code>confighub mini exec</code>) and persistent shells (<code>eval "$(confighub env shell --capture-on-exit)"</code>). Verified live on a real EU Daytona sandbox syncing directly into <code>cub mini waiting --card</code>. <a href="docs/examples/walkthroughs/tool-nono-daytona.html">Safe <code>nono</code> + Daytona guide →</a> · <a href="docs/ci-and-sandboxes.html#partner-runtime-templates">Daytona / Unikraft / Google AX templates →</a> · <a href="docs/examples/walkthroughs/starter-daytona.html">Full Daytona walkthrough →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
-    <pre class="term"><code>confighub mini lock STRIPE_MODE --reason "Keep test mode"
+    <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>confighub mini lock STRIPE_MODE --reason "Keep test mode"
 nono run -- confighub env exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm run load-test
 # Or in a persistent sandbox shell (captures on EXIT / SIGTERM):
 eval "$(confighub env shell --app shop --env sandbox --mode test --capture-on-exit)"
 cub mini waiting --card   # or: confighub mini exec --list
-confighub mini undo --dry-run   # revert only config if needed</code></pre>
+confighub mini undo --dry-run   # revert only config if needed</code></pre></div>
   </details>
 </section>
 
@@ -143,18 +143,18 @@ confighub mini undo --dry-run   # revert only config if needed</code></pre>
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><strong>Prerequisites:</strong> Unikraft CLI (<code>kraft</code>), local hub (<code>/confighub:staging</code>). Get the exact <code>BASE/ORDER</code> ID from <code>cub mini waiting</code>. <a href="docs/examples/walkthroughs/starter-unikraft.html">Full Unikraft walkthrough →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
-    <pre class="term"><code>cub mini adopt . --name shop-uk --live
+    <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt . --name shop-uk --live
 cub mini set shop-uk INCIDENT_BANNER=Delayed --variant staging --change-desc "Incident notice"
 cub mini set shop-uk INCIDENT_BANNER=Delayed --variant base --fleet --change-desc "Promote notice"
 cub mini waiting --card   # copy the exact BASE/ORDER ID printed here
-cub mini approve shop-uk-base/ORDER_ID &amp;&amp; cub mini deliver shop-uk --compare --card</code></pre>
+cub mini approve shop-uk-base/ORDER_ID &amp;&amp; cub mini deliver shop-uk --compare --card</code></pre></div>
   </details>
 </section>
 
 <section id="helm-sso">
   <h2>6. Platform &amp; GitOps Teams: Self-Hosted Helm + OIDC</h2>
   <p class="small"><strong>For 40+ Helm releases on Argo CD or Flux, the PR is the gate today:</strong> run the standalone inventory binary (<a href="docs/inventory.html">no plugin, no hub, no 12-chart local-hub cap</a> — supports layered <code>helm.valueFiles</code>) and add the zero-local-install <a href="docs/review-readme.html">GitHub PR review Action</a> + <code>CODEOWNERS</code> on a branch so every PR shows layered value diffs and reasons while Argo CD / Flux keep deploying from Git (note: <code>review@v0</code> renders up to 12 Applications per single <code>ApplicationSet</code> and counts the rest). When you want deeper governance, classify releases using the Workshop flattening verdicts (<code>safe-to-flatten</code> charts move to signed OCI delivery via <code>cub helm</code> on Argo CD 3.1+; <code>unsafe-to-flatten</code> charts stay explicitly <code>render-late</code>) or add a self-hosted hub with OIDC (Dex, Okta, Entra ID, Keycloak, or GitHub OIDC).</p>
-  <p class="small"><em>Scope note:</em> Inventory + PR review work across 40+ Helm <code>values-prod.yaml</code> repos today; automated <code>cub mini deploy-from-hub</code> Git repointing is <strong>Kustomize only</strong> (Stage 3 Helm OCI uses <code>cub helm</code> rendered Units). See the full <a href="docs/your-own-chart.html#managing-40-helm-releases-on-argo-cd-or-flux-3-non-disruptive-stages">3-stage Workshop architecture for 40+ Helm releases →</a> Want copy-ready repo files (<code>.claude/settings.json</code> + <code>AGENTS.md</code> + MCP pairing) for your team? See the <a href="starters.html#gitops-ai-starters">Flux, Argo CD &amp; Sveltos AI starter packs →</a></p>
+  <p class="small"><em>Scope &amp; app-level OCI note:</em> Inventory + PR review work across 40+ Helm <code>values-prod.yaml</code> repos today; automated <code>cub mini deploy-from-hub</code> Git repointing is <strong>Kustomize only</strong> (Stage 3 Helm OCI uses <code>cub helm</code> rendered Units). For application-level structured YAML and K8s 1.36+ immutable OCI Image Volumes (<code>confighub mini bundle</code>), see <a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Story 30</a>, <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a>, <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32</a>, and the <a href="agentic-ops.html">6-slide Agentic Ops visual story →</a> Want copy-ready repo files (<code>.claude/settings.json</code> + <code>AGENTS.md</code> + MCP pairing)? See the <a href="starters.html#gitops-ai-starters">Flux, Argo CD &amp; Sveltos AI starter packs →</a></p>
   <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Map what this GitOps repository deploys with /confighub:inventory, then check what changed in values-prod.yaml (or propose a Kustomize overlay change for approval).</code></div>
   <pre class="term"><span class="ok">╭─ ConfigHub · Argo CD signed OCI bundle &amp; PR audit ─────────────╮</span>
 │ ├── Git → Hub   <span class="ok">✓ uploaded + reason</span>  replicas: 2 → 4           │
@@ -164,12 +164,12 @@ cub mini approve shop-uk-base/ORDER_ID &amp;&amp; cub mini deliver shop-uk --com
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
   <p class="small"><strong>Self-hosted Helm + OIDC (zero outbound data):</strong> Install <code>charts/confighub-hub</code> with your OIDC issuer (Okta, Entra ID, Dex, Keycloak, or GitHub OIDC), then approve production changes via <code>cub mini approve BASE/ORDER</code> (or <code>cub variant approve</code> + <code>cub release publish</code> on a shared hub; every approval binds to an exact revision hash). <a href="docs/self-hosted-helm.html">Self-hosted Helm chart guide →</a> · <a href="docs/security-hub.html">Hub security review →</a> · <a href="hub.html">Shared Hub overview →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
-    <pre class="term"><code>helm upgrade --install confighub ./charts/confighub-hub -n confighub --create-namespace -f values-oidc.yaml
+    <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>helm upgrade --install confighub ./charts/confighub-hub -n confighub --create-namespace -f values-oidc.yaml
 cub auth login --server https://confighub.internal.example.com
 cub mini record-pr --space platform-audit --repo ORG/REPO --pr 412 --base main --head HEAD --from-github
 # Approve a pending production ChangeOrder on the shared hub (publishes signed OCI bundle for Argo CD / Flux):
 cub variant approve APP-base --change-order APP-base/ORDER --note "Approved under OIDC/SSO"
-cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre>
+cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre></div>
   </details>
 
   <div class="card" style="margin-top:1.15rem">
@@ -201,7 +201,7 @@ cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre><
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="first-look.html">Try first</a> · <a href="plugin.html">Plugin</a> · <a href="mini.html">Local hub</a> · <a href="hub.html">Shared Hub</a> · <a href="starters.html">Starters</a> · <a href="stories.html">Stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

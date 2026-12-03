@@ -689,7 +689,7 @@ function renderDocPage({ repoRel, outRel, markdown, renderedSet }) {
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="${prefix}index.html">ConfigHub · For Claude Code and Codex</a>
+  <a class="eyebrow" href="${prefix}index.html">ConfigHub · Durable config for coding agents</a>
   <nav class="topnav" aria-label="Primary navigation">
     <a href="${prefix}learn.html">Learn</a>
     <a href="${prefix}stories.html">Stories</a>
@@ -713,7 +713,7 @@ ${bodyHtml}
 </section>
 
 <footer>
-  <p><a href="${prefix}index.html">Overview</a> · <a href="${prefix}first-look.html">Try first</a> · <a href="${prefix}starters.html">Starters</a> · <a href="${prefix}guides.html">Guides</a> · <a href="${prefix}stories.html">Stories</a> · <a href="${prefix}trust.html">Proof &amp; limits</a> · <a href="${prefix}reference.html">Docs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="${escapeHtml(githubSourceUrl)}">Source on GitHub</a></p>
+  <p>ConfigHub for coding agents · <a href="${prefix}index.html">Overview</a> · <a href="${prefix}learn.html">Learn</a> · <a href="${prefix}stories.html">Stories</a> · <a href="${prefix}agentic-ops.html">Agentic Ops</a> · <a href="${prefix}starters.html">Starters</a> · <a href="${prefix}reference.html">Docs</a> · <a href="${prefix}trust.html">Proof &amp; limits</a> · <a href="${prefix}../site/">K8s Workshop</a> · <a href="${prefix}mini.md">mini.md</a> · <a href="${prefix}auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="${escapeHtml(githubSourceUrl)}">Source on GitHub</a></p>
 </footer>
 </div>
 <script src="${prefix}assets/site.js"></script>

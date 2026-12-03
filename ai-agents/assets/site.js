@@ -102,7 +102,7 @@
   var out = document.querySelector("[data-recipe-out]");
   if (pSel && sSel && out) {
     var PLUGINS = {
-      nono: { name: "nono sandbox plugin", status: "Early", role: "Runs the coding agent inside an OS-level nono sandbox while recording supported settings edits." },
+      nono: { name: "nono sandbox plugin", status: "Works", role: "Runs the coding agent inside an OS-level nono sandbox while recording supported settings edits and capturing diff handoffs." },
       claude: { name: "Claude Code plugin", status: "Works", role: "Keeps the request with supported settings edits." },
       codex: { name: "Codex CLI hooks", status: "Works", role: "Records apply_patch and CLI config edits after they run and works with scoped app launchers." },
       daytona: { name: "Daytona sandbox", status: "Works", role: "Runs agent experiments in a disposable cloud sandbox and brings proposed settings back for review." },
@@ -111,6 +111,8 @@
     var STARTERS = {
       vercel: { name: "Vercel / Next.js starter", cmd: "Try a warmer banner in staging on Vercel, and hold production for my approval.", url: "docs/nextjs-on-vercel.html", label: "Next.js on Vercel guide" },
       web: { name: "Web (.env) starter", hint: "Try the prompt in a local Node app with a heading it reads from .env.", cmd: "Try \"Evening collection\" as the heading. Keep the usual app as it is. I'd like to open the preview again tomorrow.", url: "docs/journeys/existing-app.html#run-a-preview-of-my-app", label: "Local preview guide" },
+      "yaml-configmap": { name: "Structured YAML (AppConfig/YAML) starter", hint: "Follows the 3-rule New 12-Factor contract (--config, --print-default-config, --validate-config) so one unchanged binary scales from laptop file to ConfigMap to K8s 1.36+ OCI Volume.", cmd: "Adopt config/app.yaml into ConfigHub, validate with --validate-config, and deliver staging as a linked ConfigMap while holding prod for approval.", url: "docs/examples/walkthroughs/story-30-yaml-configmap.html", label: "Story 30 (YAML → ConfigMap)" },
+      "oci-bundle": { name: "Immutable OCI Config Bundle (K8s 1.36+)", hint: "Builds deterministic, non-secret OCI Config Bundles via confighub mini bundle with PostToolUse --validate-config checks and digest-pinned volumes[].image mounts.", cmd: "Initialize .confighub-bundle.yaml, validate config/ with --validate-config, build a deterministic OCI Config Bundle, and generate the K8s 1.36+ volumes[].image PodSpec snippet.", url: "docs/examples/walkthroughs/story-31-oci-config-bundles.html", label: "Story 31 (OCI Config Bundles)" },
       daytona: { name: "Daytona settings experiment", cmd: "Try a batch size of 240 in my Daytona sandbox because the queue is backing up. Keep production at 120 and bring the change back for review.", url: "docs/examples/walkthroughs/starter-daytona.html", label: "Daytona experiment guide" },
       fly: { name: "Rails on Fly starter", cmd: "Connect this Rails app with staging and production copies, and hold Fly production for my approval.", url: "docs/rails-on-fly.html", label: "Rails on Fly guide" },
       ssm: { name: "AWS Parameter Store starter", cmd: "Keep our app settings in ConfigHub and deliver approved production values to AWS Parameter Store.", url: "docs/examples/walkthroughs/starter-parameter-store.html", label: "Parameter Store walkthrough" },

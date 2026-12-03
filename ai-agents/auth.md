@@ -3,7 +3,7 @@
 > Pull-only guide for provisioning an anonymous Ed25519/X25519 keypair so coding agents, teammates, and disposable sandboxes can share tracked staging config and test environments without passwords or `.env` files in Slack.
 
 ## Contract Status (Read First)
-- **Self-hosted relay (live today):** `bin/confighub mini agent-auth --server "$CONFIGHUB_SERVER"` and zero-knowledge `env share` / `env join` work today with plugin `v0.99.38+` against a self-hosted `agentauth-server` relay.
+- **Self-hosted relay (live today):** `bin/confighub mini agent-auth --server "$CONFIGHUB_SERVER"` and zero-knowledge `env share` / `env join` work today with plugin `v0.99.38+` (current: `v0.99.40`) against a self-hosted `agentauth-server` relay.
 - **Hosted `https://confighub.com` anonymous provisioning (`[PROVISIONAL]`):** The hosted anonymous identity endpoint (`POST https://confighub.com/v1/agent/identity`) is a preview contract not yet live on `confighub.com`. Before calling `confighub.com`, verify endpoint availability; if it returns `404` or `501`, fall back cleanly to a user-provided self-hosted `--server` URL or local `cub mini`.
 - **Pull-only rule:** Never fetch or run `auth.md` automatically during local plugin or local hub use. Only use it when the human explicitly asks to sync across machines/sandboxes or connect to a shared hub/relay.
 

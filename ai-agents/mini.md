@@ -108,7 +108,7 @@ Before editing `.env*`, `app-config.json`, `k8s/`, `helm/`, `vercel.json`, `fly.
 ## Step 5: Person-Only Steps & Provisional Contracts
 
 - **Person-only steps (hand the exact command to the human):** `claude plugin install`, `cub mini approve BASE/ORDER`, `cub mini deliver`, `cub mini require-approval`, `xattr -dr com.apple.quarantine .`, and Claude slash commands (`/confighub:staging`).
-- **Provisional features (do not auto-run against `confighub.com`):** `--upload-diff`, hosted `agent-auth`, and hosted `env share` / `env join` are preview contracts not yet live on `confighub.com` (they work today against a self-hosted `agentauth-server` relay).
+- **Provisional features (do not auto-run against `confighub.com`):** `--upload-diff`, hosted `agent-auth`, and hosted `env share` / `env join` are preview contracts not yet live on `confighub.com` (`agent-auth` and `env share` / `env join` work today against a self-hosted `agentauth-server` relay; see `auth.md`).
 
 ---
 
@@ -118,6 +118,8 @@ Before editing `.env*`, `app-config.json`, `k8s/`, `helm/`, `vercel.json`, `fly.
 2. Test a safe uncommitted edit in `app-config.json` (`{"cache": false}` → `true` for Saturday's sale), then open a fresh chat and ask `"Why is the cache on?"`.
 3. Explore more:
    - Full web router for agents: `https://confighub.github.io/helm-expt/ai-agents/llms.txt`
+   - 6-slide Agentic Ops visual story: `https://confighub.github.io/helm-expt/ai-agents/agentic-ops.html`
+   - Immutable OCI Config Bundles (Story 31): `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-31-oci-config-bundles.html`
    - Stack recipe template: `https://confighub.github.io/helm-expt/ai-agents/recipes/template.md`
    - Pull-only cross-environment sync (`auth.md`): `https://confighub.github.io/helm-expt/ai-agents/auth.md`
    - 17 starters & runtime guides: `https://confighub.github.io/helm-expt/ai-agents/starters.html`

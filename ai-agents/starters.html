@@ -11,7 +11,7 @@
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="./">ConfigHub · For Claude Code and Codex</a>
+  <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
   <nav class="topnav" aria-label="Primary navigation">
     <a href="learn.html">Learn</a>
     <a href="stories.html">Stories</a>
@@ -104,7 +104,7 @@
     <label>1. Agent or sandbox plugin
       <select data-recipe-plugin>
         <option value="claude" selected>Claude Code plugin</option>
-        <option value="nono">nono OS agent sandbox (Early)</option>
+        <option value="nono">nono OS agent sandbox</option>
         <option value="codex">Codex CLI hooks</option>
         <option value="daytona">Daytona cloud sandbox</option>
         <option value="ci">GitHub Actions CI (ephemeral hub)</option>
@@ -113,6 +113,8 @@
     <label>2. App starter
       <select data-recipe-starter>
         <option value="web" selected>Web (.env) starter</option>
+        <option value="yaml-configmap">Structured YAML (AppConfig/YAML) starter</option>
+        <option value="oci-bundle">Immutable OCI Config Bundle (K8s 1.36+)</option>
         <option value="vercel">Vercel / Next.js starter</option>
         <option value="daytona">Daytona settings experiment</option>
         <option value="fly">Rails on Fly starter</option>
@@ -157,9 +159,9 @@
     </div>
     <div class="card" id="starter-yaml-configmap" data-tags="web gitops">
       <span class="badge ok">New 12-Factor · YAML → ConfigMap / OCI</span>
-      <h3>Structured YAML (<code>AppConfig/YAML</code>)</h3>
-      <p class="small">Load structured YAML from <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> (with schema/defaults and side-effect-free <code>--validate-config</code>) so the same binary scales from local files → Kubernetes <code>ConfigMap</code> (<code>--roll-on-configmap</code>) → K8s 1.36+ immutable OCI Image Volumes.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Story 30 walkthrough</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/yaml-configmap.yaml">Starter YAML</a></p>
+      <h3>Structured YAML &amp; OCI Config Bundles</h3>
+      <p class="small">Load structured YAML from <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> with side-effect-free <code>--validate-config</code> and pack immutable OCI Config Bundles with <code>confighub mini bundle</code> — scaling one unchanged binary from laptop file → linked <code>ConfigMap</code> → K8s 1.36+ <code>volumes[].image</code>.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Story 30 (ConfigMap)</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Bundles)</a> · <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32 (20 Grafana dashboards)</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/yaml-configmap.yaml">Starter YAML</a></p>
     </div>
     <div class="card" id="starter-vercel" data-tags="web">
       <span class="badge ok">Live delivery</span>
@@ -337,7 +339,7 @@ wires:
 
 <section id="k8s-and-gpu">
   <h2>Need Kubernetes, GitOps, or GPU stacks?</h2>
-  <p>When your app outgrows <code>.env</code> and moves into Kubernetes, GitOps fleets, or GPU clusters, the same ConfigHub model scales into the <strong>ConfigHub AI Workshop for Kubernetes</strong>: more than 500 pre-rendered configs, 12 checked stacks, and open-source <code>cub</code> plugins.</p>
+  <p>When your app graduates from local files or <code>AppConfig/YAML</code> into K8s 1.36+ OCI Image Volumes (<a href="agentic-ops.html">6-slide Agentic Ops visual story →</a>), GitOps fleets, or GPU clusters, the same ConfigHub model scales into the <strong>ConfigHub AI Workshop for Kubernetes</strong>: more than 500 pre-rendered configs, 12 checked stacks, and open-source <code>cub</code> plugins.</p>
   <div class="two">
     <div class="card">
       <span class="badge ok">Workshop · 500+ configs</span>
@@ -371,7 +373,7 @@ wires:
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="plugins.html">Integrations</a> · <a href="stories.html">Field stories</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

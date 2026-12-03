@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Step 1: install the open-source ConfigHub plugin for Claude Code or Codex. Zero background servers, local history in ~/.confighub, and optional MCP and PR guardrails.">
-<title>Step 1: The Plugin · ConfigHub for coding agents</title>
+<meta name="description" content="Install the MIT open-source ConfigHub plugin for Claude Code or Codex. Zero background servers, local history in ~/.confighub, OCI Config Bundles, and optional MCP and PR guardrails.">
+<title>The Plugin · ConfigHub for coding agents</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="./">ConfigHub · For Claude Code and Codex</a>
+  <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
   <nav class="topnav" aria-label="Primary navigation">
     <a href="learn.html">Learn</a>
     <a href="stories.html">Stories</a>
@@ -29,7 +29,7 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">Step 1 of 3 · Zero background servers · No account</p>
+      <p class="kicker">Plugin on-ramp · Zero background servers · No account</p>
       <h1>Remember why your agent changed a setting</h1>
       <p class="lead">Ask why a setting changed before you change it back. The plugin keeps the original request with supported edits, even before you commit.</p>
       <p><a class="btn primary" href="#try-now">Ask about a setting in my app</a></p>
@@ -90,7 +90,7 @@
     <table>
       <thead><tr><th>Capability</th><th>Claude Code</th><th>Codex CLI</th></tr></thead>
       <tbody>
-        <tr><td><strong>Install</strong></td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin</code> then <code>claude plugin install confighub@confighub</code></td><td>One-line <code>install-codex.sh</code> script (or manual clone), then approve <code>/hooks</code> once (<a href="docs/codex.html#set-it-up">Codex setup</a>)</td></tr>
+        <tr><td><strong>Install</strong></td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin</code> then <code>claude plugin install confighub@confighub</code></td><td>Pinned <code>git clone --depth 1 --branch v0</code> + <code>confighub mini codex-setup</code> with fail-closed <code>SHA256SUMS</code> (no <code>curl | bash</code>), then approve <code>/hooks</code> once (<a href="docs/codex.html#set-it-up">Codex setup</a> · <a href="mini.md"><code>mini.md</code></a>)</td></tr>
         <tr><td><strong>Record edit and prompt</strong></td><td>Recorded on edit; fresh session sees prior reasons automatically</td><td><code>apply_patch</code> edits recorded right after they run; fresh session recovers them</td></tr>
         <tr><td><strong>Warn before undoing an edit</strong></td><td>Warns before overwriting an earlier uncommitted change</td><td>Recovers the history after the turn; see <a href="docs/how-it-works.html#client-capabilities">capability matrix</a></td></tr>
         <tr><td><strong>Inspect directly</strong></td><td><code>/confighub:why NAME</code> and <code>/confighub:changes</code></td><td><code>~/.codex/confighub/bin/confighub mini changes</code></td></tr>
@@ -103,7 +103,7 @@
 <section id="guardrails">
   <h2>Guardrails that work before you add a hub</h2>
   <p><strong>Free &amp; offline:</strong> The plugin and local hub are free and open source (hosted team hubs on <code>confighub.com</code> are a separate commercial product, or self-host free with Helm). Runs locally in <strong>16–25 ms median</strong> with no background servers or outbound network calls (<a href="docs/security.html">security &amp; privacy review →</a>).</p>
-  <p><strong>Plugin-only commands (no hub download needed):</strong> <code>changes</code>, <code>why</code>, <code>card</code>, <code>lock</code>, <code>undo</code>, <code>inventory</code>, <code>review</code>, and <code>exec</code> all run directly from the plugin’s <code>bin/confighub</code> launcher (or via <code>cub mini</code> / <code>confighub mini</code> once the free local hub package is downloaded; hub-only commands like <code>adopt</code>, <code>preview</code>, <code>waiting</code>, <code>approve</code>, and <code>deliver</code> need the local hub).</p>
+  <p><strong>Plugin-only commands (no hub download needed):</strong> <code>changes</code>, <code>why</code>, <code>card</code>, <code>lock</code>, <code>undo</code>, <code>starter-export</code>, <code>bundle</code> (<code>init</code>, <code>validate</code>, <code>build</code>, <code>inspect</code>, <code>podspec</code>), <code>inventory</code>, <code>review</code>, and <code>exec</code> all run directly from the plugin’s <code>bin/confighub</code> launcher (or via <code>cub mini</code> / <code>confighub mini</code> once the free local hub package is downloaded; hub-only commands like <code>adopt</code>, <code>preview</code>, <code>waiting</code>, <code>approve</code>, and <code>deliver</code> need a hub).</p>
   <p class="small"><strong>Team policy in one switch:</strong> Set <code>CUB_MINI_MODE=team</code> (or <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand backfill) in Claude Code’s <code>env</code> settings to disable transcript backfill, enforce strict production holds on <em>every</em> attempt, and keep sandbox Bash prompts on. <strong>How CLI paths relate:</strong> Plugin-only commands run from the plugin’s fail-closed launcher (<code>~/.claude/plugins/marketplaces/confighub/plugins/confighub/bin/confighub</code>, referenced below as <code>bin/confighub</code>); installing the local hub links <code>~/.confighub/bin/cub</code> on your <code>$PATH</code>.</p>
   <div class="grid3">
     <div class="card">
@@ -118,7 +118,7 @@ bin/confighub mini undo --dry-run</code></pre></div>
       <p class="small">Gate sandbox startup in test mode with <code>.confighub/connections.yaml</code> (including <code>1password://</code> and <code>vault://</code> resolvers) and export hardened non-secret defaults.</p>
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>bin/confighub mini exec --mode test --capture -- npm test
 bin/confighub mini starter-export --out starter.yaml</code></pre></div>
-      <p class="small"><em>Provisional (preview hosted endpoints not yet live on <code>confighub.com</code>):</em> <code>agent-auth</code> and zero-knowledge <code>env share</code>/<code>env join</code> (E2E X25519 sealed test keys in memory) · <a href="docs/examples/walkthroughs/tool-nono-daytona.html">Nono + Daytona walkthrough</a> · <a href="docs/ci-and-sandboxes.html">Sandboxes &amp; CI</a></p>
+      <p class="small"><strong>3-layer boundary:</strong> ConfigHub Core holds non-secret config only; teams plug in Vault/1Password/LiteLLM or a self-hosted <code>agentauth-server</code> relay (works today for <code>agent-auth</code> and zero-knowledge <code>env share</code>/<code>env join</code> — hosted <code>confighub.com</code> relay endpoints are <em>Provisional</em>; see <a href="auth.md"><code>auth.md</code></a>) · <a href="docs/examples/walkthroughs/tool-nono-daytona.html">Nono + Daytona</a> · <a href="docs/ci-and-sandboxes.html">Sandboxes &amp; CI</a></p>
     </div>
     <div class="card">
       <h3>Emergency stop, PR review &amp; Git sharing</h3>
@@ -130,15 +130,15 @@ bin/confighub mini starter-export --out starter.yaml</code></pre></div>
 
   <div class="rung-next">
     <div>
-      <h3>Ready for isolated previews and production approval gates?</h3>
-      <p class="small">Step 2 adds a free local hub on <code>127.0.0.1</code> with no Docker and no account.</p>
+      <h3>Ready for isolated previews, staging, and production approval gates?</h3>
+      <p class="small">Connect the plugin to a free local hub on <code>127.0.0.1</code> (no Docker, no account) — or jump straight to a shared team hub (cloud or self-hosted Helm).</p>
     </div>
-    <a class="btn primary" href="mini.html">Next: Step 2, the local hub →</a>
+    <p class="buttons" style="margin:0"><a class="btn primary" href="mini.html">Local hub (127.0.0.1) →</a> <a class="btn" href="hub.html">Shared hub (Cloud / VPC) →</a></p>
   </div>
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="first-look.html">Try first</a> · <a href="mini.html">Local hub</a> · <a href="plugins.html">Integrations</a> · <a href="starters.html">Starters</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

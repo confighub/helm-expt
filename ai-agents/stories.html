@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="24 reproducible field stories showing ConfigHub with Claude Code, Codex, a local hub and shared hubs across previews, approvals, shared bases, and fleets.">
+<meta name="description" content="31 reproducible field walkthroughs plus 25 audited first-use stories showing ConfigHub with Claude Code, Codex, local and shared hubs across previews, approvals, OCI Config Bundles, and fleets.">
 <title>Field Stories · ConfigHub for coding agents</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
@@ -11,7 +11,7 @@
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="./">ConfigHub · For Claude Code and Codex</a>
+  <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
   <nav class="topnav" aria-label="Primary navigation">
     <a href="learn.html">Learn</a>
     <a href="stories.html" aria-current="page">Stories</a>
@@ -29,9 +29,9 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">25 first-use stories + 28 field walkthroughs · Audited transcripts &amp; IDs</p>
+      <p class="kicker">25 first-use stories + 31 field walkthroughs · Audited transcripts &amp; IDs</p>
       <h1>User stories, from your first five minutes to team fleets</h1>
-      <p class="lead">See how developers share working environments without pasting <code>.env</code> in Slack, replay Friday’s production settings, survive disposable sandboxes, and graduate to team fleets. <a href="agentic-ops.html" style="color:#95f0d4;font-weight:600">See the 6-slide Agentic Ops visual story →</a></p>
+      <p class="lead">See how developers share working environments without pasting <code>.env</code> in Slack, ship immutable OCI Config Bundles, survive disposable sandboxes, and graduate to team fleets. <a href="agentic-ops.html" style="font-weight:600">See the 6-slide Agentic Ops visual story →</a></p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -83,7 +83,14 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
     </div>
   </div>
   <div class="callout" style="margin-top:1rem">
-    <strong>Team &amp; enterprise shared-hub workflow (in dogfood):</strong> On a shared ConfigHub hub, adding a single PR label spins up a full, isolated environment inheriting company rules and constraints (10 open PRs → 10 independent environments with their own UIs; remove the label or close the PR and the environment disappears) — zero risk to production and no Backstage portal to maintain (<a href="https://github.com/confighubai/confighub-mini/issues/1074">Story 31 demo tracker →</a>).
+    <strong>Team &amp; enterprise shared-hub workflow (in dogfood):</strong> On a shared ConfigHub hub, adding a single PR label spins up a full, isolated environment inheriting company rules and constraints (10 open PRs → 10 independent environments with their own UIs; remove the label or close the PR and the environment disappears) — zero risk to production and no Backstage portal to maintain (<a href="agentic-ops.html#slide-4">See Slide 4: PR-label isolated envs →</a> · <a href="hub.html">Shared Hub →</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">dogfood tracker (#1074)</a>).
+  </div>
+
+  <div class="card" style="margin-top:1rem;border-left:3px solid var(--link)">
+    <span class="badge ok">Visual Story · 6 Shareable Architecture Slides (SVG)</span>
+    <h3>Agentic Ops, done right: Compiler + Immutable OCI Artifact + Human Approval Gate</h3>
+    <p class="small">Walk through all 6 architecture diagrams — AI Coding vs. Agentic Ops, the 3 decade-old config traps eliminated, One Unchanged Binary (<code>local file → ConfigMap → K8s 1.36+ OCI Volume</code>), PR-label isolated environments, Prior Art scorecard, and Post-Quantum Cryptography (NIST ML-KEM / ML-DSA) fleet rollouts via OCI.</p>
+    <p class="small"><a href="agentic-ops.html">Open the 6-slide Agentic Ops visual story →</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Bundles)</a> · <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32 (20 Grafana dashboards)</a></p>
   </div>
 </section>
 
@@ -206,10 +213,10 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
 </section>
 
 <section id="gallery">
-  <h2>28 field walkthroughs, filtered by job</h2>
-  <p>Each card shows which rung it uses (<code>Plugin</code>, <code>Mini</code>, or <code>Shared Hub</code>) and links to the full walkthrough.</p>
+  <h2>31 field walkthroughs, filtered by job</h2>
+  <p>Each card shows which setup it uses (<code>Plugin</code>, <code>Local hub</code>, or <code>Shared hub</code>) and links to the full walkthrough.</p>
   <div class="filter-bar" data-filter-group="stories" role="group" aria-label="Filter stories">
-    <button type="button" class="chip" data-filter="all" aria-pressed="true">All 28 stories</button>
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All 31 stories</button>
     <button type="button" class="chip" data-filter="first-hour" aria-pressed="false">First hour &amp; previews</button>
     <button type="button" class="chip" data-filter="approvals" aria-pressed="false">Approvals &amp; recovery</button>
     <button type="button" class="chip" data-filter="bases" aria-pressed="false">Shared bases &amp; upgrades</button>
@@ -240,6 +247,24 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
       <h3>Structured YAML (<code>AppConfig/YAML</code>) → <code>ConfigMap</code></h3>
       <p class="small">Mount structured YAML at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> from a linked <code>ConfigMap</code>, choose rolling updates (<code>replicas &gt; 1</code>) vs. validated hot reload (<code>replicas = 1</code>), harden with PSS, and annotate intentional policy choices.</p>
       <p class="small"><a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Read walkthrough</a> · <a href="starters.html#starter-yaml-configmap">Starter</a></p>
+    </div>
+    <div class="card" data-tags="first-hour">
+      <span class="badge ok">Mini · Story 26</span>
+      <h3>Add staging &amp; live to your own app</h3>
+      <p class="small">Adopt an existing app folder without rewriting its files, separate staging from production, and keep every setting’s reason.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-26-staging-in-your-own-app.html">Read walkthrough</a></p>
+    </div>
+    <div class="card" data-tags="approvals">
+      <span class="badge ok">Mini · Story 27</span>
+      <h3>Production waits for your yes</h3>
+      <p class="small">Let an agent iterate freely in staging while scoped keys force production edits into an explicit owner approval queue.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-27-production-waits.html">Read walkthrough</a></p>
+    </div>
+    <div class="card" data-tags="fleets approvals">
+      <span class="badge ok">Both · Story 28</span>
+      <h3>Multi-agent handoff without collisions</h3>
+      <p class="small">Hand a live tuning task cleanly from one coding agent session to another with signed provenance and zero spoofed approvals.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-28-multi-agent-handoff.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="first-hour">
       <span class="badge ok">Mini · Story 13</span>
@@ -423,7 +448,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
 </section>
 
 <footer>
-  <p><a href="./">Overview</a> · <a href="starters.html">Starters &amp; recipes</a> · <a href="starters.html#k8s-and-gpu">K8s &amp; GPU stacks</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">Kubernetes Workshop</a> · <a href="docs/examples/walkthroughs/README.html">All walkthroughs</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>
