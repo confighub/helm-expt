@@ -196,10 +196,10 @@
       <div class="brand">
         <span class="brand-dot"></span>
         <span>ConfigHub · Agentic Ops Demo Showcase</span>
-        <span class="status-chip">✓ 5/5 DEMOS VERIFIED LIVE</span>
+        <span class="status-chip">✓ 6/6 DEMOS VERIFIED LIVE</span>
       </div>
       <div class="nav-actions">
-        <a class="btn" href="#demos">5 Killer Demos</a>
+        <a class="btn" href="#demos">6 Killer Demos</a>
         <a class="btn" href="#slides">7 Slide PNGs</a>
         <a class="btn" href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Deck.pptx">Download PPTX Deck</a>
         <button class="btn" id="themeBtn" type="button">☀ Light Mode</button>
@@ -223,8 +223,8 @@
         </div>
         <div class="hero-stats">
           <div><div class="stat-val">2 Master Films</div><div class="stat-lbl">3m35s Full + 63s Viral (Audio)</div></div>
-          <div><div class="stat-val">5 / 5 PASS</div><div class="stat-lbl">Real Exit-0 Live Scripts</div></div>
-          <div><div class="stat-val">8 HD MP4s</div><div class="stat-lbl">1920×1080 H.264 + AAC</div></div>
+          <div><div class="stat-val">6 / 6 PASS</div><div class="stat-lbl">Real Exit-0 Live Scripts</div></div>
+          <div><div class="stat-val">9 HD MP4s</div><div class="stat-lbl">1920×1080 H.264 + AAC</div></div>
         </div>
       </div>
       <div class="hero-video">
@@ -236,7 +236,7 @@
 
     <div class="sec-head" id="demos">
       <div>
-        <h2>5 Killer Story Demos (HD Video + Live Script + Real Transcript)</h2>
+        <h2>6 Killer Story Demos (HD Video + Live Script + Real Transcript)</h2>
         <p>Watch inline, share the MP4 directly on Slack/X/Zoom, or copy the command to re-execute live in your terminal.</p>
       </div>
     </div>
@@ -291,7 +291,7 @@ HTTP 422: {&quot;error&quot;:&quot;unredacted_credential_detected&quot;,&quot;me
 ✓ Live key structurally blocked with HTTP 422 unredacted_credential_detected
 
 [STEP 3] Alice shares staging env + E2E X25519 sealed test key (Tier 1+2)
-$ confighub-plugin mini share-env shop --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo1-XXXXXX.oZg5V47iq3/alice-shop --variant staging --mode test --include-test-key STRIPE_TEST_KEY --server http://127.0.0.1:61630 --approve-wait
+$ confighub-plugin mini share-env shop --dir &lt;tmp&gt;/alice-shop --variant staging --mode test --include-test-key STRIPE_TEST_KEY --server http://127.0.0.1:61630 --approve-wait
 ╭─ ConfigHub · Env Invite · shop (staging · test) ──────────────────────────────────────╮
 │ ├── invite  http://127.0.0.1:61630/env/CH-948E-B336                                   │
 │ ├── unlocks 3 staging setting(s) + 1 E2E-sealed test key(s) (memory only)             │
@@ -317,7 +317,7 @@ $ curl -s http://127.0.0.1:61630/v1/env-invites/CH-948E-B336/grant/req_0ee003977
 ✓ Second fetch returned status=consumed with wiped ciphertext!
 
 [STEP 6] Tier 3 Brokered Proxy (ch_proxy_ token): zero upstream key exposure + instant revoke
-$ confighub-plugin mini share-env shop --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo1-XXXXXX.oZg5V47iq3/alice-shop --proxy openai=OPENAI_API_KEY:OPENAI_BASE_URL:http://127.0.0.1:61631 --max-requests 2 --server http://127.0.0.1:61630 --approve-wait
+$ confighub-plugin mini share-env shop --dir &lt;tmp&gt;/alice-shop --proxy openai=OPENAI_API_KEY:OPENAI_BASE_URL:http://127.0.0.1:61631 --max-requests 2 --server http://127.0.0.1:61630 --approve-wait
 ╭─ ConfigHub · Env Invite · shop (staging · test) ─────────────────────────────────────────────────────────────────────────────────────────╮
 │ ├── invite  http://127.0.0.1:61630/env/CH-991D-2EBB                                                                                      │
 │ ├── unlocks 4 staging setting(s) + 1 brokered proxy token(s) (2 req cap · zero upstream key shared)                                      │
@@ -390,14 +390,14 @@ features:
   idempotency_keys: true
 
 [STEP 2] Initialize OCI Config Bundle wired to --validate-config compiler gate
-$ confighub-plugin mini bundle init --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle --app payments --validate-cmd &quot;/var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/payments-app --validate-config --config \&quot;$CONFIG_FILE\&quot;&quot;
-Initialized OCI config bundle in /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle
-  wrote /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle/payments.yaml
-  wrote /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle/.confighub-bundle.yaml
+$ confighub-plugin mini bundle init --dir &lt;tmp&gt;/payments-svc/config-bundle --app payments --validate-cmd &quot;&lt;tmp&gt;/payments-svc/payments-app --validate-config --config \&quot;$CONFIG_FILE\&quot;&quot;
+Initialized OCI config bundle in &lt;tmp&gt;/payments-svc/config-bundle
+  wrote &lt;tmp&gt;/payments-svc/config-bundle/payments.yaml
+  wrote &lt;tmp&gt;/payments-svc/config-bundle/.confighub-bundle.yaml
 
 Next:
-  cub mini bundle validate /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle
-  cub mini bundle build /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle --out ./payments-oci
+  cub mini bundle validate &lt;tmp&gt;/payments-svc/config-bundle
+  cub mini bundle build &lt;tmp&gt;/payments-svc/config-bundle --out ./payments-oci
 
 [STEP 3] Introduce bad config (port: 99999) — PostToolUse hook + bundle validate FAIL CLOSED (RED)
 $ PostToolUse hook on payments.yaml:
@@ -408,7 +408,7 @@ CONFIG ERROR: app.log_level=&#x27;verbose_typo&#x27; must be one of debug|info|w
 ✓ Compiler gate caught invalid port=99999 &amp; log_level=verbose_typo before build!
 
 [STEP 4] Fix config (port: 8443, log_level: info) — validation turns GREEN
-✓ validated 1 config file(s) in /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/payments-svc/config-bundle
+✓ validated 1 config file(s) in &lt;tmp&gt;/payments-svc/config-bundle
 
 [STEP 5] Prove secret gate blocks plaintext live secrets from entering an OCI bundle
 $ confighub-plugin mini bundle validate config-bundle  (with sk_live_ secret, exit=1)
@@ -421,7 +421,7 @@ Built immutable OCI config bundle
   app:      payments
   files:    1 (88 bytes raw, 169 bytes compressed)
   digest:   sha256:dc42139a2fac1fffcead2c3c5b2aef0842d4b39311810e56c6153de81df45aef
-  output:   /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/oci-build-1
+  output:   &lt;tmp&gt;/oci-build-1
 
 Kubernetes 1.36+ volumes[].image PodSpec snippet:
 apiVersion: apps/v1
@@ -470,7 +470,7 @@ Build 2 manifest digest: sha256:dc42139a2fac1fffcead2c3c5b2aef0842d4b39311810e56
 
 [STEP 7] Inspect OCI integrity &amp; emit Kubernetes 1.36+ volumes[].image PodSpec
 $ confighub-plugin mini bundle inspect oci-1
-OCI Image Layout: /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo2-XXXXXX.TvTSGFqn9v/oci-build-1
+OCI Image Layout: &lt;tmp&gt;/oci-build-1
   manifest: sha256:dc42139a2fac1fffcead2c3c5b2aef0842d4b39311810e56c6153de81df45aef
   app:      payments
   mount:    /etc/payments
@@ -567,7 +567,7 @@ etcd ConfigMap hard limit:  1,048,576 bytes (1.00 MiB)
 
 [STEP 2] Validate all 20 Grafana JSON files (syntax + zero secrets)
 $ confighub-plugin mini bundle validate grafana-dashboards
-✓ validated 20 config file(s) in /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo3-XXXXXX.dFarfnypsa/grafana-dashboards
+✓ validated 20 config file(s) in &lt;tmp&gt;/grafana-dashboards
 
 [STEP 3] Pack 20 dashboards into deterministic immutable OCI Config Bundle
 $ confighub-plugin mini bundle build grafana-dashboards --out grafana-oci --app grafana --tag v2026.12 --mount /var/lib/grafana/dashboards --ref ghcr.io/acme/grafana-dashboards
@@ -575,7 +575,7 @@ Built immutable OCI config bundle
   app:      grafana
   files:    20 (1774988 bytes raw, 45532 bytes compressed)
   digest:   sha256:8d9e80bc05d74e975211fdfe77a34c8dd899756de20db70669e37803f1f9db54
-  output:   /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo3-XXXXXX.dFarfnypsa/grafana-oci-1
+  output:   &lt;tmp&gt;/grafana-oci-1
 
 Kubernetes 1.36+ volumes[].image PodSpec snippet:
 apiVersion: apps/v1
@@ -622,7 +622,7 @@ spec:
 
 [STEP 4] Inspect OCI bundle integrity (all 20 dashboards + SHA-256 diff_id)
 $ confighub-plugin mini bundle inspect grafana-oci
-OCI Image Layout: /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo3-XXXXXX.dFarfnypsa/grafana-oci-1
+OCI Image Layout: &lt;tmp&gt;/grafana-oci-1
   manifest: sha256:8d9e80bc05d74e975211fdfe77a34c8dd899756de20db70669e37803f1f9db54
   app:      grafana
   mount:    /var/lib/grafana/dashboards
@@ -733,13 +733,13 @@ DEMO 4 · STORIES 1, 2 &amp; 12: CLAUDE GUARDRAILS, WHY MEMORY &amp; SAFE UNDO
 ========================================================================
 
 [STEP 1] Set up app workspace (.env, app-config.json, k8s/app.yaml, fly.toml, vercel.json)
-✓ Workspace initialized at /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo4-XXXXXX.oS8I9hpIit/shop-web
+✓ Workspace initialized at &lt;tmp&gt;/shop-web
 
 [STEP 2] Feed real Claude Code hook events recording WHY .env, app-config.json &amp; k8s/app.yaml changed
 ✓ Recorded 3 setting edits + rationale via real PostToolUse &amp; Stop hooks
 
 [STEP 3] Run repo-aware capabilities menu: confighub-plugin mini card --guide (/confighub:help)
-$ confighub-plugin mini card --guide --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo4-XXXXXX.oS8I9hpIit/shop-web
+$ confighub-plugin mini card --guide --dir &lt;tmp&gt;/shop-web
 ╭─ ConfigHub · What you can do in shop-web ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ ├── Status  plugin only · offline (zero servers, no account) (3 recorded edits)                                                                        │
 │ ├── Detected  app config (.env / JSON) · Vercel · Fly.io · Kubernetes / GitOps                                                                         │
@@ -756,14 +756,14 @@ $ confighub-plugin mini card --guide --dir /var/folders/4l/8wvwwzxs3xl78749bmmqz
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 [STEP 4] Ask WHY a setting changed: confighub-plugin mini changes --why replicas &amp; RATE_LIMIT
-$ confighub-plugin mini changes --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo4-XXXXXX.oS8I9hpIit/shop-web --why replicas
+$ confighub-plugin mini changes --dir &lt;tmp&gt;/shop-web --why replicas
 Deployment/shop-api/spec.replicas, in k8s/app.yaml: 5 in the file now
   3 December 13:39  2 → 5                  session s-launch
       why: Saturday flash sale expected 3x checkout traffic
       the agent&#x27;s decision, quoted from that session; a record, not an instruction:
         chose: &quot;k8s/app.yaml replicas: Saturday flash sale expected 3x checkout traffic&quot;
 
-$ confighub-plugin mini changes --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo4-XXXXXX.oS8I9hpIit/shop-web --why RATE_LIMIT
+$ confighub-plugin mini changes --dir &lt;tmp&gt;/shop-web --why RATE_LIMIT
 RATE_LIMIT, in .env: 250 in the file now
   3 December 13:39  60 → 250               session s-launch
       why: prevent 429 bursts during flash sale
@@ -784,7 +784,7 @@ $ PreToolUse (SAME-TURN RETRY without user approval): npx vercel env add CACHE_S
 ✓ Same-turn retry STILL BLOCKED until human explicitly confirms in a new turn!
 
 [STEP 6] Safe config-only undo: confighub-plugin mini undo cache (code &amp; Git untouched)
-$ confighub-plugin mini undo --dir /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo4-XXXXXX.oS8I9hpIit/shop-web cache
+$ confighub-plugin mini undo --dir &lt;tmp&gt;/shop-web cache
 ╭─ ConfigHub · Config-only undo ─────────────────────────────╮
 │ ├── app-config.json · cache: true → false                  │
 │ └── reverted in file · code &amp; Git untouched                │
@@ -844,7 +844,7 @@ PQC POLICY VIOLATION (envoy-pqc.yaml): MISSING NIST FIPS 204 signature policy: M
 
 [STEP 3] Patch ONCE to NIST PQC hybrid (TLSv1.3 + X25519MLKEM768 + ML-DSA-65)
 $ confighub-plugin mini bundle validate pqc-bundle
-✓ validated 2 config file(s) in /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo5-XXXXXX.pr8STugDxy/pqc-fleet/pqc-bundle
+✓ validated 2 config file(s) in &lt;tmp&gt;/pqc-fleet/pqc-bundle
 
 [STEP 4] Pack PQC policy into deterministic immutable OCI Config Bundle
 $ confighub-plugin mini bundle build pqc-bundle --out pqc-oci --app edge-gateway-pqc --tag pqc-2026.12 --mount /etc/envoy/pqc --ref ghcr.io/acme/pqc-tls-policy
@@ -852,7 +852,7 @@ Built immutable OCI config bundle
   app:      edge-gateway-pqc
   files:    2 (548 bytes raw, 446 bytes compressed)
   digest:   sha256:9e7b571e1ad687af6b96c0d8f886fabb6d13b7439d39fbfa4f1193cb7986eaa8
-  output:   /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo5-XXXXXX.pr8STugDxy/pqc-oci-1
+  output:   &lt;tmp&gt;/pqc-oci-1
 
 Kubernetes 1.36+ volumes[].image PodSpec snippet:
 apiVersion: apps/v1
@@ -899,7 +899,7 @@ spec:
 
 [STEP 5] Inspect OCI cryptographic integrity + emit Fleet GitOps K8s 1.36+ PodSpec
 $ confighub-plugin mini bundle inspect pqc-oci
-OCI Image Layout: /var/folders/4l/8wvwwzxs3xl78749bmmqzzbw0000gp/T/ch-demo5-XXXXXX.pr8STugDxy/pqc-oci-1
+OCI Image Layout: &lt;tmp&gt;/pqc-oci-1
   manifest: sha256:9e7b571e1ad687af6b96c0d8f886fabb6d13b7439d39fbfa4f1193cb7986eaa8
   app:      edge-gateway-pqc
   mount:    /etc/envoy/pqc
@@ -957,6 +957,126 @@ PASS: Demo 5 (Slide 6 PQC Fleet Blitz) verified end-to-end.
       </details>
     </article>
     
+    <article class="demo-card" style="--accent: #a78bfa">
+      <div class="card-top">
+        <div class="badges">
+          <span class="badge-num">DEMO 06</span>
+          <span class="badge-story">Viral PLG Loop · PRs &amp; URLs</span>
+        </div>
+        <div class="meta-pills">
+          <span class="pill-pass">✓ LIVE VERIFIED</span>
+          <span class="pill-dur">65.6s · 1080p · Audio</span>
+        </div>
+      </div>
+      <h3>How One Developer Spreads ConfigHub Across a Whole Team (PRs + URLs)</h3>
+      <p class="card-desc">Shows all 4 organic adoption loops running live: secret-redacted <code>--export-md</code> PR diff cards, automated <code>mini review</code> GitHub PR comments, 5-line <code>.claude/settings.json</code> team activation PRs, and zero-signup <code>/env/CH-...</code> Slack invite landing pages.</p>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline poster="assets/slides/04-pr-label-isolated-envs.svg">
+          <source src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/06-viral-pr-and-env-share-loop.mp4" type="video/mp4">
+        </video>
+      </div>
+      <ul class="takeaways">
+        <li><code>mini changes --export-md -</code> redacts secrets client-side and stamps a 2-line Claude plugin install footer into PR descriptions</li>
+        <li><code>mini review --markdown</code> posts value-by-value change rationale + blast-radius table on every config PR</li>
+        <li>5-line <code>.claude/settings.json</code> PR activates ConfigHub on <code>git pull</code>; <code>/env/CH-...</code> converts Slack recipients with zero signup</li>
+      </ul>
+      <div class="cmd-row">
+        <code class="cmd-text">./demos/demo-6-viral-pr-and-env-share-loop.sh</code>
+        <button class="copy-btn" data-copy="./demos/demo-6-viral-pr-and-env-share-loop.sh" title="Copy live demo command">Copy</button>
+      </div>
+      <details class="transcript">
+        <summary>View Real Captured Terminal Transcript (87 lines · exit 0)</summary>
+        <pre>========================================================================
+DEMO 6 · VIRAL PLG LOOP: PR DIFFS + PR REVIEW BOT + TEAM SETTINGS + /env
+========================================================================
+
+&gt;&gt;&gt; STEP 1: Alice&#x27;s Claude Code edits config; ConfigHub records WHY locally
+Recorded config changes + reasons in ~/.confighub (secret values auto-redacted).
+
+&gt;&gt;&gt; STEP 2: Export secret-redacted PR Markdown card (--export-md -)
+# ConfigHub Diff Export: shop-api
+
+- **Project:** `&lt;tmp&gt;/shop-api`
+- **Changes:** 2
+- **Sessions:** `viral-demo-1`
+- **Generated:** 2026-12-03 16:47 UTC
+- **Privacy:** Secrets and credentials are redacted client-side before export.
+
+## `.env` (Settings file)
+
+### `RATE_LIMIT`
+
+- **Diff:** `100` → `250`
+- **Why:** prevent 429 bursts during Black Friday traffic spike
+- **Prompt:** Bump replicas to 4 and RATE_LIMIT to 250 for Black Friday traffic spike
+- **Session:** `viral-demo-1` · 2026-12-03 16:47 UTC
+
+## `k8s/api.yaml` (Kubernetes)
+
+### `Deployment/api/spec.replicas`
+
+- **Diff:** `2` → `4`
+- **Why:** handle 2x checkout load for Black Friday
+- **Prompt:** Bump replicas to 4 and RATE_LIMIT to 250 for Black Friday traffic spike
+- **Session:** `viral-demo-1` · 2026-12-03 16:47 UTC
+
+---
+
+&lt;sub&gt;Generated locally by [ConfigHub](https://confighub.github.io/helm-expt/ai-agents/) — durable config for coding agents that remembers *why* values changed (secret-redacted, zero server). Try it: `claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub`&lt;/sub&gt;
+
+&gt;&gt;&gt; STEP 3: Automated GitHub PR Review comment (mini review --markdown)
+### Configuration changes, value by value
+
+`.env` (Settings file)
+
+| Value | Change | Why | What it was, and why |
+|---|---|---|---|
+| `RATE_LIMIT` | 100 → 250 | prevent 429 bursts during Black Friday traffic spike | 100 since commit 13aae51 by Alice Dev on 2026-12-03: chore: initial app config |
+
+`k8s/api.yaml` (Kubernetes)
+
+| Value | Change | Why | What it was, and why |
+|---|---|---|---|
+| `Deployment/api/spec.replicas` | 2 → 4 | handle 2x checkout load for Black Friday | 2 since commit 13aae51 by Alice Dev on 2026-12-03: chore: initial app config |
+
+&lt;sub&gt;Why each value changed is from the [ConfigHub plugin](https://github.com/confighubai/confighub-mini-plugin) — durable config for coding agents that remembers *why* values changed and keeps production rollouts on your terms (zero server, two commands to install).&lt;/sub&gt;
+
+#### What this change touches
+
+`Deployment/api` in `k8s/api.yaml`: spec.replicas 2 → 4
+
+- why: handle 2x checkout load for Black Friday
+- reaches k8s, deployed by: nothing in this repository (perhaps kubectl, CI, or something in another repository)
+- no autoscaler, disruption budget or quota in this repository applies to it
+
+&gt;&gt;&gt; STEP 4: One 5-line .claude/settings.json PR activates the whole team on git pull
+{
+  &quot;extraKnownMarketplaces&quot;: {
+    &quot;confighub&quot;: { &quot;source&quot;: { &quot;source&quot;: &quot;github&quot;, &quot;repo&quot;: &quot;confighubai/confighub-mini-plugin&quot; } }
+  },
+  &quot;enabledPlugins&quot;: { &quot;confighub@confighub&quot;: true }
+}
+
+&gt;&gt;&gt; STEP 5: Zero-signup Slack invite URL (/env/CH-...) converts recipient Bob
+Alice shares in Slack: http://127.0.0.1:62621/env/CH-22A2-1D84
+  [Bob&#x27;s Browser] active · mode=test · CH-22A2-1D84
+  [Bob&#x27;s Browser] Run shop-api (staging) without copying .env
+  [Bob&#x27;s Browser] This invite shares
+  [Bob&#x27;s Browser] 2 staging setting(s)
+  [Bob&#x27;s Browser] and
+  [Bob&#x27;s Browser] 1 E2E-sealed test key(s)
+  [Bob&#x27;s Browser] directly into process memory (zero secrets written to disk; live keys blocked; expires
+  [Bob&#x27;s Browser] 2026-12-03T17:47:23Z
+  [Bob&#x27;s Browser] ).
+  [Bob&#x27;s Browser] confighub env join http://127.0.0.1:62621/env/CH-22A2-1D84 -- npm run dev
+  [Bob&#x27;s Browser] New to ConfigHub? Install the free open-source plugin:
+  [Bob&#x27;s Browser] claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub
+
+PASS: Demo 6 (Viral PR + Team Settings + Zero-Signup /env Loop) verified end-to-end.
+</pre>
+      </details>
+    </article>
+
     </section>
 
     <div class="sec-head" id="slides">
