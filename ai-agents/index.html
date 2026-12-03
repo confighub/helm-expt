@@ -295,16 +295,17 @@ footer p { max-width: none; }
 
   <div class="grid3" style="margin-top:.95rem" aria-label="Quick doors by team or agent">
     <div class="card" style="padding:.8rem .95rem">
-      <p class="small" style="margin:0"><strong>Helm + Argo CD, Flux, or Sveltos?</strong> <a href="docs/inventory.html">Read-only inventory (no 12-chart cap)</a> · <a href="docs/review-readme.html">PR review Action</a> · <a href="starters.html#gitops-ai-starters">GitOps AI packs</a> · <a href="../site/bring-argo-into-confighub.html">Argo onboarding (K8s Workshop)</a></p>
+      <p class="small" style="margin:0"><strong>Helm + Argo CD, Flux, or Sveltos?</strong> <a href="docs/inventory.html">Read-only inventory (no 12-chart cap)</a> · <a href="docs/review-readme.html">PR review Action</a> <span style="color:var(--muted)">(up to 12 Apps/AppSet)</span> · <a href="starters.html#gitops-ai-starters">GitOps AI packs</a> · <a href="../site/bring-argo-into-confighub.html">Argo onboarding (K8s Workshop)</a></p>
     </div>
     <div class="card" style="padding:.8rem .95rem">
       <p class="small" style="margin:0"><strong>Moving off Heroku or shipping to Vercel / Fly?</strong> <a href="guides.html#heroku">Compare &amp; move off Heroku →</a> · <a href="guides.html">Six 1-screen host guides →</a></p>
     </div>
     <div class="card" style="padding:.8rem .95rem">
-      <p class="small" style="margin:0"><strong>AI agents &amp; security leads:</strong> <a href="llms.txt">Read <code>llms.txt</code> first</a> · <a href="AGENTS.md"><code>AGENTS.md</code> rules</a> · <a href="trust.html">Proof &amp; limits →</a></p>
+      <p class="small" style="margin:0"><strong>AI agents &amp; security leads:</strong> <a href="llms.txt">Read <code>llms.txt</code> first</a> · <a href="mini.md"><code>mini.md</code> setup</a> · <a href="trust.html">Proof &amp; limits →</a></p>
     </div>
   </div>
-  <div class="basics4" style="margin-top:1.15rem" aria-label="Four everyday basics">
+  <p class="small" style="margin:1.5rem 0 .45rem;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">Four everyday basics</p>
+  <div class="basics4" style="margin-top:0" aria-label="Four everyday basics">
     <div class="card" style="padding:1rem 1.05rem">
       <h3 style="font-size:1rem">No fiddly env variables</h3>
       <p class="small" style="margin-top:.3rem">Every setting keeps its value and <em>why</em> across chats—no mystery <code>.env</code> files. <a href="first-look.html#remember">Changing env vars →</a></p>
@@ -558,6 +559,7 @@ package.json                              ├─▶ <strong>staging</strong>    
           <tr><td><strong>Cloud hosts</strong> (Vercel, Fly, Heroku, Unikraft)</td><td>Runtime execution, TLS, scaling, and secret storage.</td><td>1:1 approved config delivery, live drift checks (<code>deliver --compare</code>), and cross-service migration.</td></tr>
           <tr><td><strong>Helm</strong></td><td>Upstream charts and chart versioning.</td><td>Preserves custom values and reasons across chart upgrades (<a href="docs/your-own-chart.html">Helm guide</a>).</td></tr>
           <tr><td><strong>Argo CD / Flux</strong></td><td>Cluster reconciliation and rollout controllers (Argo CD 3.1+ for OCI).</td><td>Read-only repo inventory, PR diffs, and optional OCI delivery of exact approved revisions (<a href="docs/gitops-over-oci.html">GitOps over OCI</a>).</td></tr>
+          <tr><td><strong>Direct cluster agents</strong> (<code>kubectl-ai</code>, <code>kubernetes-mcp-server</code>)</td><td>Ad-hoc read-only cluster diagnostics and live inspection.</td><td>Versioned desired state, isolated preview/staging forks, policy triggers, and human-approved production rollouts—so agents never need direct write access to live prod clusters (<a href="trust.html#threat-model">Threat model</a>).</td></tr>
         </tbody>
       </table>
     </div>

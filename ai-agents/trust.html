@@ -111,6 +111,9 @@
   </div>
   <pre class="term" style="margin-top:.85rem"><code>$ cub mini changes --verify
 ✓ 14 signed entries verified in ~/.confighub/agent-changes (0 tampered)</code></pre>
+  <div class="callout" style="margin-top:1rem">
+    <strong>Why not give an agent direct cluster write access (<code>kubectl-ai</code>, <code>kubernetes-mcp-server</code>)?</strong> Tools that interpose live Kubernetes API calls are great for read-only inspection, but direct writes bypass versioning, isolated previews, policy triggers, and human approval gates—which is why SRE teams broadly refuse to grant AI tools live production write access. ConfigHub separates <em>proposing config</em> (scoped agent keys on preview/staging) from <em>approving and delivering production</em> (human sign-off + OCI/GitOps reconciliation).
+  </div>
 </section>
 
 <section id="limits">
