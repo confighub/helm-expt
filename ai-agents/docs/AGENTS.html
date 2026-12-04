@@ -59,7 +59,7 @@
 <ul class="tight">
 <li>Repo has <code>.env</code> / JSON / YAML files and a PaaS host (Vercel, Fly, Heroku): recommend the <strong>plugin alone</strong> first (zero repo layout changes, zero server). Recommend the <strong>local hub</strong> only if the person asks for isolated previews, staging/prod separation, or server-side approval gates.</li>
 <li>Repo has Helm charts (<code>values-dev/staging/prod.yaml</code>) + Argo CD or Flux: recommend <strong>read-only inventory</strong> (<code>/confighub:inventory</code>) + <strong>GitHub PR review Action + CODEOWNERS</strong> first (no hub, no 12-chart cap).</li>
-<li>Exact hub release tag: <code>mini-v0.11.24-mini.53</code> (not <code>v0.11.24-mini.53</code>).</li>
+<li>Official Local Hub server installer: <code>cub plugin install confighub/cub-server &amp;&amp; cub server local up</code> (never reference deleted <code>mini-v*</code> tarballs).</li>
 </ul></li>
 <li><p><strong>PR-based install handoff (never install hooks silently on the person's machine):</strong> When asked to evaluate or set up ConfigHub for a repository, do <strong>not</strong> run <code>claude plugin install</code> unattended. Instead, offer to open a branch/pull request adding <code>.claude/settings.json</code>:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>{
