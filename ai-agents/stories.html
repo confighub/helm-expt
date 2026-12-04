@@ -49,7 +49,7 @@
       <h3 style="margin-top:.85rem">2. Bob clones &amp; boots straight in process memory (no signup)</h3>
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>confighub env join "$INVITE_URL" --as bob -- npm run dev</code></pre></div>
       <p class="small" style="margin-top:.65rem"><strong>Key-to-key protection:</strong> Under Tier 3 (<code>--proxy</code>), Bob’s app gets <code>OPENAI_BASE_URL=&lt;relay&gt;/v1/proxy/pg_...</code> and <code>OPENAI_API_KEY=ch_proxy_...</code> — <strong>Bob never sees Alice’s real upstream key</strong>, and revoking Bob requires zero upstream key rotation. Under Tier 2 (<code>--include-test-key</code>), test keys seal end-to-end with X25519 so the relay never sees plaintext. <em>(Self-hosted <code>agentauth-server</code> relay works today; hosted <code>confighub.com</code> relay is Provisional and strictly opt-in.)</em></p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read full Story 29 walkthrough →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/01-story29-env-share-in-memory.mp4">Watch 36s live demo video (MP4) ↗</a> · <a href="docs/ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">Sandbox &amp; relay setup →</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read full Story 29 walkthrough →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/01-story29-env-share-in-memory.mp4">Watch 78s silent demo video (MP4) ↗</a> · <a href="docs/ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">Sandbox &amp; relay setup →</a></p>
     </div>
     <div>
       <pre class="term"><span class="ok">╭─ ConfigHub · Env Invite · shop (staging · 24h · test-only) ────╮</span>
@@ -83,7 +83,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
     </div>
   </div>
   <div class="callout" style="margin-top:1rem">
-    <strong>Team &amp; enterprise shared-hub workflow (in dogfood):</strong> On a shared ConfigHub hub, adding a single PR label spins up a full, isolated environment inheriting company rules and constraints (10 open PRs → 10 independent environments with their own UIs; remove the label or close the PR and the environment disappears) — zero risk to production and no Backstage portal to maintain (<a href="agentic-ops.html#slide-4-live-proof"><strong>Live <code>hub.confighub.com</code> Enterprise Proof (Slide 4) →</strong></a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/07-slide4-live-hub-enterprise-loop.mp4">Watch 56s live MP4 ↗</a> · <a href="hub.html">Shared Hub →</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">dogfood tracker (#1074)</a>).
+    <strong>Team &amp; enterprise shared-hub workflow (in dogfood):</strong> On a shared ConfigHub hub, adding a single PR label spins up a full, isolated environment inheriting company rules and constraints (10 open PRs → 10 independent environments with their own UIs; remove the label or close the PR and the environment disappears) — zero risk to production and no Backstage portal to maintain (<a href="agentic-ops.html#slide-4-live-proof"><strong>Live <code>hub.confighub.com</code> Enterprise Proof (Slide 4) →</strong></a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/07-slide4-live-hub-enterprise-loop.mp4">Watch 99s silent MP4 ↗</a> · <a href="hub.html">Shared Hub →</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">dogfood tracker (#1074)</a>).
   </div>
 
   <div class="card" style="margin-top:1rem;border-left:3px solid var(--link)">
@@ -233,7 +233,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
     <div class="card" data-tags="bases fleets">
       <span class="badge ok">Plugin · Story 31 · New 12-Factor</span>
       <h3>Immutable OCI Config Bundles (K8s 1.36+ Image Volumes)</h3>
-      <p class="small">Build a New 12-Factor service (<code>--config</code>, <code>--print-default-config</code>, <code>--validate-config</code>), auto-validate edits in <code>PostToolUse</code>, and pack a deterministic OCI bundle via <code>confighub mini bundle build</code> for <code>volumes[].image</code>.</p>
+      <p class="small">Build a New 12-Factor service (<code>--config</code>, <code>--print-default-config</code>, <code>--validate-config</code>), auto-validate edits in <code>PostToolUse</code>, and pack a deterministic OCI bundle via <code>cub mini bundle build</code> for <code>volumes[].image</code>.</p>
       <p class="small"><a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Read walkthrough</a></p>
     </div>
     <div class="card" data-tags="bases fleets">

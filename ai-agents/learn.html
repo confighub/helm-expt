@@ -638,7 +638,7 @@ footer p { max-width: none; }
             <tr><td>Lock a sensitive key against agent edits</td><td><code>bin/confighub mini lock KEY --reason "..."</code> <em>(or <code>cub mini lock</code> once hub is installed)</em></td></tr>
             <tr><td>Export a redacted diff card for Slack or a PR (offline)</td><td><code>bin/confighub mini changes --export-md diff.md</code></td></tr>
             <tr><td>Export non-secret defaults &amp; reasons as a 1-file MIT starter</td><td><code>bin/confighub mini starter-export --out starter.yaml</code></td></tr>
-            <tr><td>Build &amp; validate an immutable OCI Config Bundle (K8s 1.36+)</td><td><code>bin/confighub mini bundle build --validate</code> (<a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a>)</td></tr>
+            <tr><td>Build &amp; validate an immutable OCI Config Bundle (K8s 1.36+)</td><td><code>cub mini bundle build config --out dist/app.oci</code> (<a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a>)</td></tr>
             <tr><td>Undo only config edits (leave code untouched)</td><td><code>bin/confighub mini undo --dry-run</code> <em>(or <code>cub mini undo</code>)</em></td></tr>
             <tr><td>Add previews, staging, and gated production</td><td><code>/confighub:staging</code></td></tr>
             <tr><td>Review &amp; approve changes waiting for you</td><td><code>cub mini waiting --card</code></td></tr>
