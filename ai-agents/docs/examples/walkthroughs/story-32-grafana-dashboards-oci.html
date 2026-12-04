@@ -32,16 +32,16 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-32-grafana-dashboards-oci.md">Source on GitHub →</a>
   </div>
 <h1 id="mount-20-grafana-dashboards-via-kubernetes-136-oci-image-volumes-zero-1-mib-configmap-limit">Mount 20 Grafana Dashboards via Kubernetes 1.36+ OCI Image Volumes (Zero 1 MiB ConfigMap Limit)</h1>
-<p>Stuffing 20+ Grafana dashboard JSONs as escaped strings inside Helm <code>ConfigMap</code>s is a classic platform-engineering headache: you hit etcd's 1 MiB object ceiling, bloat Helm release secrets, and end up running fragile <code>grafana_dashboard: &quot;1&quot;</code> sidecar watchers with zero atomic rollback. With <strong><code>confighub mini bundle</code></strong>, you validate every dashboard JSON (and block accidental credentials), pack the entire <code>dashboards/</code> directory past 1 MiB into one immutable, digest-pinned OCI Config Bundle, and mount it read-only at <code>/var/lib/grafana/dashboards</code> via Kubernetes 1.36+ <strong><code>volumes[].image</code></strong>.</p>
+<p>Stuffing 20+ Grafana dashboard JSONs as escaped strings inside Helm <code>ConfigMap</code>s is a classic platform-engineering headache: you hit etcd's 1 MiB object ceiling, bloat Helm release secrets, and end up running fragile <code>grafana_dashboard: &quot;1&quot;</code> sidecar watchers with zero atomic rollback. With <strong><code>cub mini bundle</code></strong>, you validate every dashboard JSON (and block accidental credentials), pack the entire <code>dashboards/</code> directory past 1 MiB into one immutable, digest-pinned OCI Config Bundle, and mount it read-only at <code>/var/lib/grafana/dashboards</code> via Kubernetes 1.36+ <strong><code>volumes[].image</code></strong>.</p>
 <h2 id="quick-start">Quick start</h2>
 <p>You need: the ConfigHub plugin (<code>v0.99.40+</code>) and <code>python3</code> (to generate 20 realistic dashboard JSON files locally if you do not bring your own).</p>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
 <tr><td>Generate or collect <code>dashboards/*.json</code></td><td>Generate 20 Grafana dashboards (&gt; 1 MiB total) in <code>dashboards/</code> and scaffold <code>.confighub-bundle.yaml</code> (steps 1–2)</td><td>&quot;Collect our 20 Grafana dashboard JSONs into <code>dashboards/</code> and scaffold <code>.confighub-bundle.yaml</code> for <code>/var/lib/grafana/dashboards</code>.&quot;</td></tr>
-<tr><td>Validate all JSON + block secrets</td><td><code>confighub mini bundle validate</code> (step 3)</td><td>&quot;Validate every JSON file in <code>dashboards/</code> and verify no API tokens or credentials leaked into any dashboard.&quot;</td></tr>
-<tr><td>Build immutable OCI Config Bundle (&gt; 1 MiB)</td><td><code>confighub mini bundle build --out dist/grafana-dashboards.oci</code> · <code>confighub mini bundle inspect dist/grafana-dashboards.oci</code> (step 4)</td><td>&quot;Pack all 20 Grafana dashboards into a single deterministic OCI Config Bundle past etcd's 1 MiB <code>ConfigMap</code> cap.&quot;</td></tr>
-<tr><td>Mount read-only via K8s 1.36+ <code>volumes[].image</code></td><td><code>confighub mini bundle podspec --app grafana --ref ghcr.io/acme/grafana-dashboards@sha256:... --mount /var/lib/grafana/dashboards</code> (step 5)</td><td>&quot;Emit a PSS-hardened Kubernetes 1.36+ <code>volumes[].image</code> PodSpec mounting the digest-pinned bundle read-only at <code>/var/lib/grafana/dashboards</code>.&quot;</td></tr>
+<tr><td>Validate all JSON + block secrets</td><td><code>cub mini bundle validate</code> (step 3)</td><td>&quot;Validate every JSON file in <code>dashboards/</code> and verify no API tokens or credentials leaked into any dashboard.&quot;</td></tr>
+<tr><td>Build immutable OCI Config Bundle (&gt; 1 MiB)</td><td><code>cub mini bundle build --out dist/grafana-dashboards.oci</code> · <code>cub mini bundle inspect dist/grafana-dashboards.oci</code> (step 4)</td><td>&quot;Pack all 20 Grafana dashboards into a single deterministic OCI Config Bundle past etcd's 1 MiB <code>ConfigMap</code> cap.&quot;</td></tr>
+<tr><td>Mount read-only via K8s 1.36+ <code>volumes[].image</code></td><td><code>cub mini bundle podspec --app grafana --ref ghcr.io/acme/grafana-dashboards@sha256:... --mount /var/lib/grafana/dashboards</code> (step 5)</td><td>&quot;Emit a PSS-hardened Kubernetes 1.36+ <code>volumes[].image</code> PodSpec mounting the digest-pinned bundle read-only at <code>/var/lib/grafana/dashboards</code>.&quot;</td></tr>
 </tbody>
 </table></div>
 <p>Without ConfigHub: teams split dashboards across dozens of numbered <code>ConfigMap</code>s to stay under etcd's 1 MiB cap, fight YAML-escaped JSON diffs in Helm PRs, and rely on ConfigMap-polling sidecars that cannot roll back atomically by digest.</p>
@@ -73,22 +73,22 @@ print(f&quot;wrote 20 dashboards, total {total:,} bytes (&gt; 1 MiB ConfigMap ca
 PY</code></pre></div></li>
 <li>Scaffold <code>.confighub-bundle.yaml</code> targeting <code>/var/lib/grafana/dashboards</code> with a <code>validate_cmd</code> that parses every dashboard JSON so ConfigHub's <code>PostToolUse</code> hook auto-validates every future edit:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/grafana-oci-demo
-confighub mini bundle init \
+cub mini bundle init \
   --dir dashboards \
   --mount /var/lib/grafana/dashboards \
   --validate-cmd &quot;python3 -c 'import glob,json; [json.load(open(f)) for f in sorted(glob.glob(\&quot;dashboards/*.json\&quot;))]'&quot;
 cat .confighub-bundle.yaml</code></pre></div></li>
-<li>Validate every dashboard JSON and verify <code>confighub mini bundle validate</code> passes syntax checks and blocks accidental datasource tokens or API secrets before packaging:
+<li>Validate every dashboard JSON and verify <code>cub mini bundle validate</code> passes syntax checks and blocks accidental datasource tokens or API secrets before packaging:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/grafana-oci-demo
-confighub mini bundle validate</code></pre></div></li>
+cub mini bundle validate</code></pre></div></li>
 <li>Build a single immutable, deterministic OCI Config Bundle (&gt; 1 MiB uncompressed, zero etcd storage footprint) and inspect its file count and reproducible <code>sha256:</code> digest:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/grafana-oci-demo
-confighub mini bundle build --out dist/grafana-dashboards.oci
-confighub mini bundle inspect dist/grafana-dashboards.oci</code></pre></div></li>
+cub mini bundle build --out dist/grafana-dashboards.oci
+cub mini bundle inspect dist/grafana-dashboards.oci</code></pre></div></li>
 <li>Emit a PSS-hardened Kubernetes 1.36+ <code>volumes[].image</code> PodSpec mounting the digest-pinned OCI Config Bundle read-only at <code>/var/lib/grafana/dashboards</code>:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/grafana-oci-demo
-DIGEST=$(confighub mini bundle inspect dist/grafana-dashboards.oci --digest-only)
-confighub mini bundle podspec \
+DIGEST=$(cub mini bundle inspect dist/grafana-dashboards.oci --digest-only)
+cub mini bundle podspec \
   --app grafana \
   --image grafana/grafana@sha256:example \
   --ref &quot;ghcr.io/acme/grafana-dashboards@${DIGEST}&quot; \
@@ -100,15 +100,15 @@ cat k8s-grafana-podspec.yaml</code></pre></div></li>
 <h2 id="agent">Agent</h2>
 <p>When packaging Grafana dashboards or other large multi-file config bundles (&gt; 1 MiB):</p>
 <ul class="tight">
-<li><strong>Never</strong> cram 20+ dashboard JSONs as escaped strings into Helm <code>ConfigMap</code>s or split them across numbered <code>ConfigMap</code>s to dodge etcd's 1 MiB cap; build a single OCI Config Bundle with <code>confighub mini bundle</code>.</li>
-<li><strong>Always validate JSON and block secrets first:</strong> wire <code>.confighub-bundle.yaml</code> with <code>validate_cmd</code> and run <code>confighub mini bundle validate</code> before building so malformed JSON or hardcoded datasource tokens fail immediately.</li>
+<li><strong>Never</strong> cram 20+ dashboard JSONs as escaped strings into Helm <code>ConfigMap</code>s or split them across numbered <code>ConfigMap</code>s to dodge etcd's 1 MiB cap; build a single OCI Config Bundle with <code>cub mini bundle</code>.</li>
+<li><strong>Always validate JSON and block secrets first:</strong> wire <code>.confighub-bundle.yaml</code> with <code>validate_cmd</code> and run <code>cub mini bundle validate</code> before building so malformed JSON or hardcoded datasource tokens fail immediately.</li>
 <li><strong>Mount read-only by digest:</strong> emit Kubernetes 1.36+ <code>volumes[].image</code> pinned to <code>@sha256:...</code> (never <code>:latest</code>) mounted <code>readOnly: true</code> at <code>/var/lib/grafana/dashboards</code>, preserving PSS hardening (<code>runAsNonRoot: true</code>, <code>allowPrivilegeEscalation: false</code>, <code>readOnlyRootFilesystem: true</code>, <code>capabilities.drop: [ALL]</code>).</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">
-<p>Generate 20 Grafana dashboard JSON files exceeding 1 MiB total, scaffold .confighub-bundle.yaml, validate all JSON and block secrets with confighub mini bundle validate, build an immutable OCI Config Bundle, and emit a PSS-hardened Kubernetes 1.36+ volumes[].image PodSpec mounting read-only at /var/lib/grafana/dashboards.</p>
+<p>Generate 20 Grafana dashboard JSON files exceeding 1 MiB total, scaffold .confighub-bundle.yaml, validate all JSON and block secrets with cub mini bundle validate, build an immutable OCI Config Bundle, and emit a PSS-hardened Kubernetes 1.36+ volumes[].image PodSpec mounting read-only at /var/lib/grafana/dashboards.</p>
 </blockquote>
-<p>This proves: 20+ Grafana dashboards exceeding etcd's 1 MiB <code>ConfigMap</code> cap validate cleanly (JSON syntax + secret guard), pack into a single deterministic OCI Config Bundle via <code>confighub mini bundle</code>, and mount read-only at <code>/var/lib/grafana/dashboards</code> via Kubernetes 1.36+ <code>volumes[].image</code> with atomic digest rollouts and zero sidecar watchers.</p>
+<p>This proves: 20+ Grafana dashboards exceeding etcd's 1 MiB <code>ConfigMap</code> cap validate cleanly (JSON syntax + secret guard), pack into a single deterministic OCI Config Bundle via <code>cub mini bundle</code>, and mount read-only at <code>/var/lib/grafana/dashboards</code> via Kubernetes 1.36+ <code>volumes[].image</code> with atomic digest rollouts and zero sidecar watchers.</p>
 </details>
 </section>
 

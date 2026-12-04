@@ -1140,7 +1140,7 @@
             title: "Bob calls OpenAI via a capped ch_proxy_ token — never sees the real key",
             takeaway: "<strong>DELEGATED ACCESS</strong> Alice proxies OPENAI_API_KEY with --max-requests 2. Bob gets a temporary ch_proxy_ token; the real key never leaves Alice's side.",
             cta: "Try a 3rd request (Watch instant revoke) →",
-            cmd: "cub mini share-env shop --proxy openai=OPENAI_API_KEY:OPENAI_BASE_URL --max-requests 2",
+            cmd: "cub mini share-env shop --proxy openai=OPENAI_API_KEY --max-requests 2",
             counters: [
               { label: "Real Key Exposed", val: "NO", cls: "good" },
               { label: "Proxy Requests", val: "2 / 2", cls: "good" },
@@ -1712,14 +1712,14 @@
             title: "Query every Space — 412 services still run classical TLSv1.2 / RSA-2048",
             takeaway: "<strong>HARVEST NOW, DECRYPT LATER</strong> Opening 400 manual PRs across repos takes quarters. ConfigHub finds every exposed workload across Spaces in 1 query.",
             cta: "Attach blocking PQC Policy Trigger →",
-            cmd: "cub unit list --where \"tls.min_version != 'TLSv1.3' OR kex != 'X25519MLKEM768'\"",
+            cmd: "cub unit list --where \"ValidationErrors.pqc-base/require-pqc = true\"",
             counters: [
               { label: "Legacy TLSv1.2", val: "412", cls: "bad" },
               { label: "NIST PQC Fleet", val: "0%", cls: "bad" },
               { label: "Repo PRs Opened", val: "0", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub unit list --where \"tls.min_version != 'TLSv1.3'\"" },
+              { cls: "term-cmd", text: "$ cub unit list --where \"ValidationErrors.pqc-base/require-pqc = true\"" },
               { cls: "term-err", text: "FOUND 412 units across 18 clusters using legacy TLSv1.2 / RSA-2048:" },
               { cls: "term-warn", text: "  edge-us-east (TLSv1.2) · edge-eu-west (RSA-2048) · payments-api ..." },
               { cls: "term-dim", text: "# Target: NIST FIPS 203 (X25519MLKEM768) + FIPS 204 (ML-DSA-65)" }
@@ -1832,21 +1832,22 @@
             stage: "APPROVED",
             mood: "pass",
             live: "100% NIST PQC · AUDITED IN cub audit",
-            title: "SecOps approves in cub inbox → fleet pulls OCI → cub audit proof",
+            title: "SecOps reviews cub inbox, approves via cub variant approve → fleet pulls OCI",
             takeaway: "<strong>PROVEN COMPLIANCE</strong> One approval rolls dev → staging → prod via Flux/Argo/Sveltos/K8s 1.36+, with every cluster & sha256 digest logged in cub audit.",
             cta: "Replay from Story 1 →",
             nextStory: "env-share",
-            cmd: "cub inbox approve pqc-2026-12 && cub audit report --digest sha256:9e7b571e",
+            cmd: "cub variant approve pqc-prod --change-order pqc-base/pqc-2026-12 --note \"NIST PQC\" && cub audit report SpaceChanges --space pqc-prod --since 2026-12-01T00:00:00Z",
             counters: [
               { label: "Legacy TLSv1.2", val: "0", cls: "good" },
               { label: "NIST PQC Fleet", val: "100% (412/412)", cls: "good" },
               { label: "Repo PRs Opened", val: "0", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub inbox approve pqc-2026-12 --as secops@acme.io" },
-              { cls: "term-ok",  text: "✓ Published signed OCI: ghcr.io/acme/pqc-tls-policy@sha256:9e7b571e" },
-              { cls: "term-ok",  text: "✓ Rolled dev → staging → prod (412/412 workloads converged)" },
-              { cls: "term-ok",  text: "✓ cub audit: 0 legacy ciphers live · cryptographic proof exported" }
+              { cls: "term-cmd", text: "$ cub inbox list   # review pending change order pqc-base/pqc-2026-12" },
+              { cls: "term-cmd", text: "$ cub variant approve pqc-prod --change-order pqc-base/pqc-2026-12 --note \"NIST PQC\"" },
+              { cls: "term-ok",  text: "✓ Published signed OCI: ghcr.io/acme/pqc-tls-policy@sha256:9e7b571e (412/412 rolled)" },
+              { cls: "term-cmd", text: "$ cub audit report SpaceChanges --space pqc-prod --since 2026-12-01T00:00:00Z" },
+              { cls: "term-ok",  text: "✓ 0 legacy ciphers live · signed audit report exported" }
             ],
             nodeStates: {
               inventory: { cls: "n-pass", pill: "0 LEGACY" },

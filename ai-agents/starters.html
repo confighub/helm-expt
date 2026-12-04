@@ -160,7 +160,7 @@
     <div class="card" id="starter-yaml-configmap" data-tags="web gitops">
       <span class="badge ok">New 12-Factor · YAML → ConfigMap / OCI</span>
       <h3>Structured YAML &amp; OCI Config Bundles</h3>
-      <p class="small">Load structured YAML from <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> with side-effect-free <code>--validate-config</code> and pack immutable OCI Config Bundles with <code>confighub mini bundle</code> — scaling one unchanged binary from laptop file → linked <code>ConfigMap</code> → K8s 1.36+ <code>volumes[].image</code>.</p>
+      <p class="small">Load structured YAML from <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> with side-effect-free <code>--validate-config</code> and pack immutable OCI Config Bundles with <code>cub mini bundle</code> — scaling one unchanged binary from laptop file → linked <code>ConfigMap</code> → K8s 1.36+ <code>volumes[].image</code>.</p>
       <p class="small"><a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Story 30 (ConfigMap)</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Bundles)</a> · <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32 (20 Grafana dashboards)</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/yaml-configmap.yaml">Starter YAML</a></p>
     </div>
     <div class="card" id="starter-vercel" data-tags="web">
@@ -253,7 +253,7 @@
       <span class="badge wait">New · Starter YAML</span>
       <h3>OpenAI API</h3>
       <p class="small">Keeps <code>OPENAI_MODEL=gpt-4o-mini</code>, timeout, retry, and temperature defaults explicit across staging and preview while blocking live production keys in test sandboxes.</p>
-      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Run my AI test with confighub mini exec --mode test --conn openai=test:env://OPENAI_API_KEY --capture and keep tuned settings.</code></div>
+      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Run my AI test with cub mini exec --mode test --conn openai=test:env://OPENAI_API_KEY --capture and keep tuned settings.</code></div>
       <p class="small"><a href="guides.html#daytona">Sandbox wrapper guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/openai.yaml">openai.yaml</a></p>
     </div>
     <div class="card" id="starter-nono" data-tags="sandbox addons">
@@ -327,7 +327,7 @@ defaults:
     reason: Bound an API call so a slow dependency frees the worker after ten seconds.
 wires:
   approval: live</code></pre></div>
-      <p class="small"><a href="docs/write-a-starter.html">Write and check a starter</a> · <a href="docs/starters.html">How starters work</a> · Or export your current app’s non-secret defaults and recorded reasons directly with <code>confighub mini starter-export . --out my-starter.yaml</code>.</p>
+      <p class="small"><a href="docs/write-a-starter.html">Write and check a starter</a> · <a href="docs/starters.html">How starters work</a> · Or export your current app’s non-secret defaults and recorded reasons directly with <code>cub mini starter-export . --out my-starter.yaml</code>.</p>
     </div>
     <div class="card">
       <h3>Write a custom delivery plugin</h3>
