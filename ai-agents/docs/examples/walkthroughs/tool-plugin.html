@@ -91,9 +91,9 @@ cat WHY.md</code></pre></div></li>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:inventory&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>No Kubernetes manifests, Kustomize overlays, Helm releases or Argo CD Applications were found.
 Values agents changed, latest first (from the record)</code></pre></div></li>
-<li><code>/confighub:permissions</code> shows what your Claude Code settings let agents run without asking. <code>/confighub:checks</code> shows how closely the Claude plugin watches agents' MCP calls, the calls to outside tools such as a payments service; <code>log</code>, the default, records each one.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:permissions&quot;
-claude -p &quot;/confighub:checks&quot;</code></pre></div>
+<li><code>cub agent permissions</code> shows what your Claude Code settings let agents run without asking. <code>cub agent checks</code> shows how closely the Claude plugin watches agents' MCP calls, the calls to outside tools such as a payments service; <code>log</code>, the default, records each one.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent permissions
+cub agent checks</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>  No rules: Claude Code asks before each command.
 …
 &gt; log      each MCP call is in the record</code></pre></div></li>
@@ -130,7 +130,7 @@ cd .. &amp;&amp; rm -rf try-confighub</code></pre></div>
 <li><strong>Before you change a value</strong>, read the file: the Claude plugin gives you what earlier sessions changed there and why. If your change undoes one, say so, with the earlier request, before or as you make it.</li>
 <li><strong>To answer why</strong>, use what the Claude plugin gave you. You cannot type slash commands; tell the person to type <code>/confighub:why NAME</code> or <code>/confighub:changes</code> for the full record. With the local hub installed, <code>cub mini changes --why NAME</code> prints the same.</li>
 <li><strong>To move the record into a hub</strong>, run <code>cub mini to-hub</code> first, show the person what it would write, then <code>cub mini to-hub --yes</code>. With no hub, tell the person to type <code>/confighub:staging</code> in the app's folder, which starts one and copies the record into it, or <code>/confighub:to-hub --yes</code>, which starts one for the record alone.</li>
-<li><strong>Never</strong> delete or edit files under <code>~/.confighub/agent-changes</code>, turn off the Claude plugin's hooks, or change <code>/confighub:checks</code> or <code>/confighub:permissions --apply</code> for the person.</li>
+<li><strong>Never</strong> delete or edit files under <code>~/.confighub/agent-changes</code>, turn off the Claude plugin's hooks, or change <code>cub agent checks</code> or <code>cub agent permissions --apply</code> for the person.</li>
 <li><strong>You are done</strong> when the answer names the request behind the value, or, for the hub, when <code>cub mini to-hub</code> says how many changes it wrote.</li>
 </ul>
 <h2 id="testing">Testing</h2>

@@ -351,6 +351,27 @@
       color: var(--ink);
       text-transform: uppercase;
     }
+    .hub-tier-badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1.5px solid var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+    .hub-tier-badge.tier-local {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .hub-tier-badge.tier-remote {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
     .command-deck.state-block .stage-badge {
       background: var(--red);
       border-color: var(--red);
@@ -896,6 +917,7 @@
           <div>
             <div class="kicker-row">
               <span class="kicker" id="deckKicker">Step 1 of 6</span>
+              <span class="hub-tier-badge" id="deckTier">ZERO HUB</span>
               <span class="stage-badge" id="deckBadge">ENABLEMENT</span>
             </div>
             <h1 class="deck-title" id="deckTitle">Title</h1>
@@ -929,7 +951,7 @@
       <div class="cmd-left">
         <span class="cmd-tag">BEHIND THE SCENES</span>
         <span class="cmd-prompt">$</span>
-        <code class="cmd-code" id="cmdCode">cub mini</code>
+        <code class="cmd-code" id="cmdCode">cub env share</code>
       </div>
       <button type="button" class="cmd-copy" id="cmdCopyBtn">Copy</button>
     </section>
@@ -951,6 +973,8 @@
       {
         id: "env-share",
         tab: "1. Share Env (Memory)",
+        hubTier: "ZERO HUB",
+        hubTierCls: "",
         zones: [
           { title: "Alice's Laptop", tag: "OWNER", hub: false },
           { title: "ConfigHub Relay", tag: "GUARD & SEALED BOX", hub: true },
@@ -958,7 +982,7 @@
         ],
         nodes: {
           alice_app:   { col: 0, name: "shop · staging", defaultRows: ["EDGE_CACHE=1", "STRIPE_KEY=sk_live_9821..."] },
-          alice_cli:   { col: 0, name: "cub mini share-env", defaultRows: ["X25519 sealed-box", "Owner approval required"] },
+          alice_cli:   { col: 0, name: "cub env share", defaultRows: ["X25519 sealed-box", "Owner approval required"] },
           ch_guard:    { col: 1, name: "Secret & Policy Gate", defaultRows: ["Blocks sk_live_ / prod keys", "HTTP 422 fail-closed"] },
           ch_relay:    { col: 1, name: "One-Time /env/ Relay", defaultRows: ["Zero plaintext at rest", "Wipes after 1 pickup"] },
           ch_proxy:    { col: 1, name: "Tier 3 API Proxy", defaultRows: ["Short-lived ch_proxy_ token", "Request cap + instant revoke"] },
@@ -974,7 +998,7 @@
             title: "Alice wants Bob to reproduce a staging bug",
             takeaway: "<strong>THE GOAL</strong> Give Bob a working staging environment + API access in 10 seconds without pasting a single secret or writing a .env file to his disk.",
             cta: "Try sharing with a live key →",
-            cmd: "cub mini share-env shop --variant staging",
+            cmd: "cub env share shop --variant staging",
             counters: [
               { label: "Disk .env Files", val: "0", cls: "good" },
               { label: "Live Secrets Leaked", val: "0", cls: "good" },
@@ -1015,14 +1039,14 @@
             title: "Live secret attempt is blocked fail-closed (HTTP 422)",
             takeaway: "<strong>GUARDRAIL</strong> ConfigHub inspects secret patterns before sealing. Live production keys (sk_live_, sk-proj-, sk-ant-) are rejected with HTTP 422.",
             cta: "Share safe staging + test key →",
-            cmd: "cub mini share-env shop --include-test-key STRIPE_LIVE_KEY",
+            cmd: "cub env share shop --include-test-key STRIPE_LIVE_KEY",
             counters: [
               { label: "Disk .env Files", val: "0", cls: "good" },
               { label: "Live Secrets Leaked", val: "0 (BLOCKED)", cls: "good" },
               { label: "Proxy Requests", val: "0 / 2", cls: "" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub mini share-env shop --include-test-key STRIPE_LIVE_KEY" },
+              { cls: "term-cmd", text: "$ cub env share shop --include-test-key STRIPE_LIVE_KEY" },
               { cls: "term-err", text: "HTTP 422 Unprocessable Entity" },
               { cls: "term-err", text: "BLOCKED: STRIPE_LIVE_KEY matches live secret pattern (sk_live_*)" },
               { cls: "term-warn", text: "Hint: use --mode test with sk_test_* or --proxy for live APIs." }
@@ -1056,15 +1080,15 @@
             live: "SEALED · WAITING FOR BOB",
             title: "Alice creates a one-time sealed staging invite",
             takeaway: "<strong>ZERO TRUST RELAY</strong> Non-secret config + test key are sealed with X25519. The relay only sees ciphertext and holds it for one pickup.",
-            cta: "Bob runs env-join →",
-            cmd: "cub mini share-env shop --variant staging --mode test --include-test-key STRIPE_TEST_KEY --approve-wait",
+            cta: "Bob runs cub env join →",
+            cmd: "cub env share shop --variant staging --mode test --include-test-key STRIPE_TEST_KEY --approve-wait",
             counters: [
               { label: "Disk .env Files", val: "0", cls: "good" },
               { label: "Live Secrets Leaked", val: "0", cls: "good" },
               { label: "Invite Pickups Left", val: "1", cls: "" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub mini share-env shop --variant staging --mode test \\" },
+              { cls: "term-cmd", text: "$ cub env share shop --variant staging --mode test \\" },
               { cls: "term-cmd", text: "    --include-test-key STRIPE_TEST_KEY --approve-wait" },
               { cls: "term-ok",  text: "Invite ready: https://hub.confighub.com/env/CH-948E-B336" },
               { cls: "term-dim", text: "Waiting for Bob to join & Alice to approve..." }
@@ -1098,14 +1122,14 @@
             title: "Bob runs his app in RAM — zero .env files written to disk",
             takeaway: "<strong>DISK_ENV_COUNT = 0</strong> ConfigHub decrypts staging vars straight into the child process memory and wipes the relay invite immediately.",
             cta: "Need live OpenAI API? Use Tier 3 Proxy →",
-            cmd: "cub mini env-join https://hub.confighub.com/env/CH-948E-B336 --as bob@laptop -- npm run dev",
+            cmd: "cub env join https://hub.confighub.com/env/CH-948E-B336 --as bob@laptop -- npm run dev",
             counters: [
               { label: "Disk .env Files", val: "0", cls: "good" },
               { label: "Relay Ciphertext", val: "WIPED", cls: "good" },
               { label: "Bob's App", val: "RUNNING", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub mini env-join .../env/CH-948E-B336 --as bob@laptop -- npm run dev" },
+              { cls: "term-cmd", text: "$ cub env join .../env/CH-948E-B336 --as bob@laptop -- npm run dev" },
               { cls: "term-ok",  text: "✓ Alice approved bob@laptop · relay invite wiped" },
               { cls: "term-ok",  text: "EDGE_CACHE=true   STRIPE_TEST_KEY=sk_test_42... (RAM only)" },
               { cls: "term-ok",  text: "DISK_ENV_COUNT=0  (0 .env files created on Bob's laptop)" }
@@ -1140,7 +1164,7 @@
             title: "Bob calls OpenAI via a capped ch_proxy_ token — never sees the real key",
             takeaway: "<strong>DELEGATED ACCESS</strong> Alice proxies OPENAI_API_KEY with --max-requests 2. Bob gets a temporary ch_proxy_ token; the real key never leaves Alice's side.",
             cta: "Try a 3rd request (Watch instant revoke) →",
-            cmd: "cub mini share-env shop --proxy openai=OPENAI_API_KEY --max-requests 2",
+            cmd: "cub env share shop --proxy openai=OPENAI_API_KEY --max-requests 2",
             counters: [
               { label: "Real Key Exposed", val: "NO", cls: "good" },
               { label: "Proxy Requests", val: "2 / 2", cls: "good" },
@@ -1225,6 +1249,8 @@
       {
         id: "oci-bundle",
         tab: "2. New 12-Factor OCI",
+        hubTier: "ZERO HUB",
+        hubTierCls: "",
         zones: [
           { title: "Coding Agent", tag: "oncall-router", hub: false },
           { title: "ConfigHub Gate", tag: "COMPILER + SECRET SCAN", hub: true },
@@ -1248,14 +1274,14 @@
             title: "Give oncall-router a real config compiler (--validate-config)",
             takeaway: "<strong>NEW 12-FACTOR</strong> Instead of flat .env vars parsed at crash time, the app reads structured YAML and validates it via --validate-config.",
             cta: "Agent writes a broken timeout →",
-            cmd: "cub mini bundle init --dir config-bundle --app oncall-router --validate-cmd \"./oncall-router --validate-config\"",
+            cmd: "cub bundle init --dir config-bundle --app oncall-router --validate-cmd \"./oncall-router --validate-config\"",
             counters: [
               { label: "Validation", val: "ARMED", cls: "" },
               { label: "OCI Digest", val: "PENDING", cls: "" },
               { label: "Docker Rebuilds", val: "0", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub mini bundle init --dir config-bundle --app oncall-router \\" },
+              { cls: "term-cmd", text: "$ cub bundle init --dir config-bundle --app oncall-router \\" },
               { cls: "term-cmd", text: "    --validate-cmd \"./oncall-router --validate-config --config $CONFIG_FILE\"" },
               { cls: "term-ok",  text: "✓ Bundle initialized · PostToolUse auto-validation hook enabled" },
               { cls: "term-dim", text: "# Every human or agent edit to oncall-router.yaml is now compiled." }
@@ -1292,14 +1318,14 @@
             title: "Agent sets timeout_sec: -5 — caught in 20ms before shipping",
             takeaway: "<strong>COMPILER GATE</strong> The PostToolUse hook runs oncall-router --validate-config immediately. Invalid config never reaches Git, CI, or Kubernetes.",
             cta: "Agent fixes timeout, leaks sk_live_ →",
-            cmd: "cub mini bundle validate config-bundle  # → exit 1",
+            cmd: "cub bundle validate config-bundle  # → exit 1",
             counters: [
               { label: "Validation", val: "FAILED (exit 1)", cls: "bad" },
               { label: "Bad Pods Shipped", val: "0", cls: "good" },
               { label: "Docker Rebuilds", val: "0", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub mini bundle validate config-bundle" },
+              { cls: "term-cmd", text: "$ cub bundle validate config-bundle" },
               { cls: "term-err", text: "✗ VALIDATION FAILED (exit 1)" },
               { cls: "term-err", text: "  oncall-router.yaml: escalation.timeout_sec must be > 0 (got -5)" },
               { cls: "term-warn", text: "Bundle build blocked. Fix config before packing OCI image." }
@@ -1334,14 +1360,14 @@
             title: "Agent pastes a live API key in YAML — secret scan blocks it",
             takeaway: "<strong>ZERO SECRETS IN OCI</strong> OCI config bundles are for non-secret structured config only. Any embedded sk_live_ secret is blocked fail-closed.",
             cta: "Remove secret & validate green →",
-            cmd: "cub mini bundle validate config-bundle  # → secret blocked",
+            cmd: "cub bundle validate config-bundle  # → secret blocked",
             counters: [
               { label: "Validation", val: "SECRET BLOCKED", cls: "bad" },
               { label: "Secrets in OCI", val: "0", cls: "good" },
               { label: "Docker Rebuilds", val: "0", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub mini bundle validate config-bundle" },
+              { cls: "term-cmd", text: "$ cub bundle validate config-bundle" },
               { cls: "term-ok",  text: "✓ --validate-config passed (timeout_sec: 45)" },
               { cls: "term-err", text: "✗ SECRET SCAN FAILED: sk_live_51N9... found in oncall-router.yaml" },
               { cls: "term-warn", text: "Refusing to pack live secret into an OCI image layer." }
@@ -1375,14 +1401,14 @@
             title: "Clean config passes both gates → deterministic OCI bundle built",
             takeaway: "<strong>REPRODUCIBLE ARTIFACT</strong> Two builds of the same config produce the exact same sha256 digest — zero timestamps, zero drift, zero Docker rebuilds.",
             cta: "Emit K8s 1.36+ Image Volume PodSpec →",
-            cmd: "cub mini bundle build config-bundle --out oci-1 --app oncall-router --tag v1.4.0",
+            cmd: "cub bundle build config-bundle --out oci-1 --app oncall-router --tag v1.4.0",
             counters: [
               { label: "Validation", val: "GREEN ✓", cls: "good" },
               { label: "OCI Digest", val: "sha256:dc42139a", cls: "good" },
               { label: "Docker Rebuilds", val: "0", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub mini bundle build config-bundle --out oci-1 --tag v1.4.0" },
+              { cls: "term-cmd", text: "$ cub bundle build config-bundle --out oci-1 --tag v1.4.0" },
               { cls: "term-ok",  text: "✓ --validate-config PASSED  ·  ✓ secret scan CLEAN" },
               { cls: "term-ok",  text: "Built OCI image layout: oci-1 (4.2 KB, reproducible)" },
               { cls: "term-ok",  text: "Digest: sha256:dc42139a2fac1fffcead2c3c5b2aef08..." }
@@ -1397,7 +1423,7 @@
               k8s_pod:  { cls: "", pill: "READY" }
             },
             flow: { from: "oci_pack", to: "oci_reg", mode: "pass", label: "Packed & pinned: ghcr.io/acme/oncall-config@sha256:dc42139a" },
-            previewUrl: "cub mini bundle inspect oci-1",
+            previewUrl: "cub bundle inspect oci-1",
             preview: {
               banner: { cls: "good", text: "BYTE-IDENTICAL OCI BUNDLE: Rebuilt twice → identical sha256 digest." },
               items: [
@@ -1418,14 +1444,14 @@
             takeaway: "<strong>IMMUTABLE RUNTIME</strong> Kubernetes 1.36+ volumes[].image mounts the verified config read-only. Rolling back is just switching back to the prior sha256 digest.",
             cta: "Next Story: Claude Code Guardrails →",
             nextStory: "claude-guardrails",
-            cmd: "cub mini bundle podspec --ref ghcr.io/acme/oncall-config@sha256:dc42139a --app oncall-router --mount /etc/oncall",
+            cmd: "cub bundle podspec --ref ghcr.io/acme/oncall-config@sha256:dc42139a --app oncall-router --mount /etc/oncall",
             counters: [
               { label: "Validation", val: "VERIFIED", cls: "good" },
               { label: "Mount Mode", val: "READ-ONLY", cls: "good" },
               { label: "Docker Rebuilds", val: "0", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub mini bundle podspec --ref ghcr.io/acme/oncall-config@sha256:dc42139a \\" },
+              { cls: "term-cmd", text: "$ cub bundle podspec --ref ghcr.io/acme/oncall-config@sha256:dc42139a \\" },
               { cls: "term-cmd", text: "    --app oncall-router --mount /etc/oncall" },
               { cls: "term-ok",  text: "✓ Emitted PSS-restricted PodSpec with volumes[].image" },
               { cls: "term-ok",  text: "✓ App reads /etc/oncall/oncall-router.yaml (immutable, audited)" }
@@ -1465,6 +1491,8 @@
       {
         id: "claude-guardrails",
         tab: "3. Claude Guardrails",
+        hubTier: "ZERO HUB",
+        hubTierCls: "",
         zones: [
           { title: "Claude Code", tag: "AGENT", hub: false },
           { title: "ConfigHub", tag: "HOOKS + MEMORY", hub: true },
@@ -1606,23 +1634,23 @@
             mood: "info",
             live: "PROVENANCE · WHY REPLICAS = 4",
             title: "Ask why — instant memory of who changed a setting and why",
-            takeaway: "<strong>CONFIG MEMORY</strong> Instead of guessing or grepping Slack, changes --why returns the exact timestamp, actor, prior value, and incident reason.",
+            takeaway: "<strong>CONFIG MEMORY</strong> Instead of guessing or grepping Slack, cub agent why returns the exact timestamp, actor, prior value, and incident reason.",
             cta: "Safely undo the cache change →",
-            cmd: "cub mini changes --why replicas",
+            cmd: "cub agent why replicas",
             counters: [
               { label: "Prod Writes Blocked", val: "2", cls: "" },
               { label: "Why Lookup Time", val: "12ms", cls: "good" },
               { label: "Git Files Touched", val: "0", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub mini changes --why replicas" },
+              { cls: "term-cmd", text: "$ cub agent why replicas" },
               { cls: "term-ok",  text: "replicas: 2 → 4   (2026-12-03 · alice@acme.io)" },
               { cls: "term-ok",  text: "  Why: \"Black Friday traffic spike · incident #88\"" },
               { cls: "term-dim", text: "  Scope: shop-web / staging · rev 4" }
             ],
             nodeStates: {
               claude_act: { cls: "n-dim", pill: "PAUSED" },
-              claude_ask: { cls: "n-active", pill: "WHY?", rows: ["cub mini changes --why"] },
+              claude_ask: { cls: "n-active", pill: "WHY?", rows: ["cub agent why replicas"] },
               ch_hook:    { cls: "", pill: "ARMED" },
               ch_mem:     { cls: "n-active", pill: "ANSWERED", rows: ["replicas: 2 → 4", "Reason: incident #88"] },
               prod_cloud: { cls: "n-pass", pill: "SAFE" },
@@ -1649,21 +1677,21 @@
             takeaway: "<strong>SAFE ROLLBACK</strong> Reverting operational state never has to revert code commits or risk losing work in your Git working tree.",
             cta: "Next Story: NIST PQC Fleet Blitz →",
             nextStory: "pqc-fleet",
-            cmd: "cub mini undo cache",
+            cmd: "cub agent undo cache",
             counters: [
               { label: "Prod Writes Blocked", val: "2", cls: "good" },
               { label: "Config Restored", val: "cache.ttl=300", cls: "good" },
               { label: "Git Files Touched", val: "0", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub mini undo cache" },
+              { cls: "term-cmd", text: "$ cub agent undo cache" },
               { cls: "term-ok",  text: "✓ Restored cache.ttl: 10 → 300 (rev 5 → rev 6)" },
               { cls: "term-cmd", text: "$ git status --short" },
               { cls: "term-ok",  text: "(empty — code & Git history completely untouched)" }
             ],
             nodeStates: {
               claude_act: { cls: "n-dim", pill: "IDLE" },
-              claude_ask: { cls: "n-pass", pill: "UNDONE", rows: ["cub mini undo cache"] },
+              claude_ask: { cls: "n-pass", pill: "UNDONE", rows: ["cub agent undo cache"] },
               ch_hook:    { cls: "n-pass", pill: "ARMED" },
               ch_mem:     { cls: "n-pass", pill: "REV 6 ✓", rows: ["cache.ttl restored to 300", "Full audit trail kept"] },
               prod_cloud: { cls: "n-pass", pill: "SAFE" },
@@ -1690,6 +1718,8 @@
       {
         id: "pqc-fleet",
         tab: "4. NIST PQC Fleet",
+        hubTier: "REMOTE HUB",
+        hubTierCls: "tier-remote",
         zones: [
           { title: "SecOps & Base", tag: "PATCH ONCE", hub: false },
           { title: "ConfigHub", tag: "POLICY + INBOX", hub: true },
@@ -1748,19 +1778,21 @@
           {
             pill: "2. Policy Block",
             stage: "BLOCKED",
+            hubTier: "ZERO → REMOTE HUB",
+            hubTierCls: "tier-remote",
             mood: "block",
             live: "POLICY TRIGGER · LEGACY CIPHER BLOCKED",
             title: "PQC Policy Trigger rejects legacy TLSv1.2 / RSA-2048 fail-closed",
             takeaway: "<strong>FAIL-CLOSED CRYPTO GATE</strong> Any config missing hybrid FIPS 203 (X25519MLKEM768) or FIPS 204 (ML-DSA-65) is blocked before an OCI bundle can be built.",
             cta: "Patch the shared base once →",
-            cmd: "cub mini bundle validate pqc-bundle  # → exit 1 (legacy TLSv1.2 rejected)",
+            cmd: "cub bundle validate pqc-bundle  # → exit 1 (legacy TLSv1.2 rejected)",
             counters: [
               { label: "Legacy TLSv1.2", val: "BLOCKED", cls: "bad" },
               { label: "NIST PQC Policy", val: "ENFORCED", cls: "good" },
               { label: "Repo PRs Opened", val: "0", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub mini bundle validate pqc-bundle" },
+              { cls: "term-cmd", text: "$ cub bundle validate pqc-bundle" },
               { cls: "term-err", text: "✗ PQC POLICY VIOLATION (exit 1):" },
               { cls: "term-err", text: "  tls.min_version=TLSv1.2 rejected (requires TLSv1.3)" },
               { cls: "term-err", text: "  missing FIPS 203 X25519MLKEM768 & FIPS 204 ML-DSA-65" }
@@ -1789,19 +1821,21 @@
           {
             pill: "3. Patch Base",
             stage: "ENABLEMENT",
+            hubTier: "ZERO → REMOTE HUB",
+            hubTierCls: "tier-remote",
             mood: "info",
             live: "PATCHED ONCE · PQC VALIDATED ✓",
             title: "Patch shared base once to TLSv1.3 + X25519MLKEM768 + ML-DSA-65",
             takeaway: "<strong>ONE EDIT, NOT 400 PRS</strong> Update the company base once. ConfigHub validates it green and builds ONE signed, digest-pinned OCI artifact.",
             cta: "Review & approve in cub inbox →",
-            cmd: "cub mini bundle build pqc-bundle --out pqc-oci --app edge-gateway-pqc --tag pqc-2026.12",
+            cmd: "cub bundle build pqc-bundle --out pqc-oci --app edge-gateway-pqc --tag pqc-2026.12",
             counters: [
               { label: "Base Patch", val: "1 EDIT", cls: "good" },
               { label: "OCI Digest", val: "sha256:9e7b571e", cls: "good" },
               { label: "Repo PRs Opened", val: "0", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub mini bundle build pqc-bundle --out pqc-oci --tag pqc-2026.12" },
+              { cls: "term-cmd", text: "$ cub bundle build pqc-bundle --out pqc-oci --tag pqc-2026.12" },
               { cls: "term-ok",  text: "✓ PQC validator PASSED: TLSv1.3 + X25519MLKEM768 + ML-DSA-65" },
               { cls: "term-ok",  text: "Built deterministic OCI bundle: sha256:9e7b571e1ad687af..." },
               { cls: "term-warn", text: "Queued for SecOps approval in cub inbox (no agent self-approval)." }
@@ -1894,6 +1928,7 @@
     const countersEl   = $("countersGroup");
     const deckEl       = $("commandDeck");
     const deckKicker   = $("deckKicker");
+    const deckTier     = $("deckTier");
     const deckBadge    = $("deckBadge");
     const deckTitle    = $("deckTitle");
     const deckTakeaway = $("deckTakeaway");
@@ -2032,6 +2067,8 @@
       // Command deck
       deckEl.className = "command-deck" + (step.mood === "block" ? " state-block" : step.mood === "pass" ? " state-pass" : "");
       deckKicker.textContent = `Step ${stepIdx + 1} of ${story.steps.length}`;
+      deckTier.textContent = step.hubTier || story.hubTier || "ZERO HUB";
+      deckTier.className = "hub-tier-badge" + ((step.hubTierCls || story.hubTierCls) ? " " + (step.hubTierCls || story.hubTierCls) : "");
       deckBadge.textContent = step.stage;
       deckTitle.textContent = step.title;
       deckTakeaway.innerHTML = step.takeaway;

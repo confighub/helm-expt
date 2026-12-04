@@ -256,7 +256,7 @@ footer p { max-width: none; }
     <div class="payoff"><strong>No fiddly env variables</strong>Stop juggling mystery <code>.env</code> files and dashboards—every setting keeps its value and <em>why</em> across chats.</div>
     <div class="payoff"><strong>Change things without breaking</strong>Test ideas in isolated previews, keep earlier edits intact, and approve production on your terms.</div>
     <div class="payoff"><strong>Deploy to any service easily</strong>Ship cleanly to Vercel, Fly, Heroku, Unikraft, or Kubernetes—and migrate across services keeping your config.</div>
-    <div class="payoff"><strong>Always easy to go back</strong>Roll back a setting, undo only config edits (<code>cub mini undo</code>), or export plain files and leave anytime.</div>
+    <div class="payoff"><strong>Always easy to go back</strong>Roll back a setting, undo only config edits (<code>cub agent undo</code>), or export plain files and leave anytime.</div>
   </div>
 </section>
 
@@ -269,13 +269,13 @@ footer p { max-width: none; }
       <li><a href="#install"><span class="num">0</span>Install (10s)</a></li>
     </ol>
 
-    <div class="rail-part">Part 1 · Offline plugin</div>
+    <div class="rail-part">Part 1 · Zero Hub</div>
     <ol>
       <li><a href="#step-1"><span class="num">1</span>No fiddly env variables</a></li>
       <li><a href="#step-2"><span class="num">2</span>Change safely &amp; go back</a></li>
     </ol>
 
-    <div class="rail-part">Part 2 · Durable config</div>
+    <div class="rail-part">Part 2 · Local Hub</div>
     <ol>
       <li><a href="#step-3"><span class="num">3</span>Preview without touching files</a></li>
       <li><a href="#step-4"><span class="num">4</span>Staging vs. approved prod</a></li>
@@ -288,9 +288,9 @@ footer p { max-width: none; }
       <li><a href="#step-7"><span class="num">7</span>Migrate across services</a></li>
     </ol>
 
-    <div class="rail-part">Part 4 · Teams &amp; going back</div>
+    <div class="rail-part">Part 4 · Remote Hub &amp; going back</div>
     <ol>
-      <li><a href="#step-8"><span class="num">8</span>Upgrades &amp; shared hub</a></li>
+      <li><a href="#step-8"><span class="num">8</span>Upgrades &amp; Remote Hub</a></li>
       <li><a href="#go-back"><span class="num">↩</span>Easy to go back</a></li>
       <li><a href="#cheat-sheet"><span class="num">★</span>Cheat sheet</a></li>
     </ol>
@@ -321,7 +321,7 @@ footer p { max-width: none; }
         <div data-client-pane="codex" hidden>
           <div class="snip">
             <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
-"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" mini codex-setup</code></pre>
+"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup</code></pre>
           </div>
           <p class="small" style="margin-top:.45rem">Pinned <code>v0</code> clone with fail-closed <code>SHA256SUMS</code> (no <code>curl | bash</code>). Then run <code>/hooks</code> once in Codex to approve ConfigHub hooks (<a href="docs/codex.html#set-it-up">checksum &amp; removal steps</a>).</p>
         </div>
@@ -336,8 +336,8 @@ footer p { max-width: none; }
 
     <!-- PART 1 -->
     <div class="part-head">
-      <h2>Part 1 · Your laptop, zero servers</h2>
-      <span class="part-tag">~4 minutes · plugin only</span>
+      <h2>Part 1 · Zero Hub (your laptop, zero servers)</h2>
+      <span class="part-tag">~4 minutes · Zero Hub</span>
     </div>
 
     <article class="step-card" id="step-1">
@@ -357,7 +357,7 @@ footer p { max-width: none; }
           </li>
           <li>Close that chat, open a <strong>brand-new chat</strong> in the same folder, and ask:
             <div class="snip prompt"><pre><code>Why is the cache on?</code></pre></div>
-            <p class="small" style="margin-top:.4rem">You can also type <code>/confighub:why cache</code> in Claude Code, or run <code>~/.codex/confighub/bin/confighub mini changes</code> in Codex.</p>
+            <p class="small" style="margin-top:.4rem">You can also type <code>/confighub:why cache</code> in Claude Code, or run <code>cub agent why cache</code> / <code>cub agent changes</code> in Terminal.</p>
           </li>
         </ol>
       </div>
@@ -391,13 +391,13 @@ footer p { max-width: none; }
         <span class="beat-label">Try this</span>
         <ol>
           <li><strong>Keep earlier edits intact:</strong> In that fresh chat, ask your agent to turn <code>cache</code> back to <code>false</code>. In Claude Code, ConfigHub surfaces the earlier value and your Saturday sale reason <em>before</em> overwriting it. <em>(<code>10/10</code> on uncommitted <code>.env</code> recovery across fresh chats, and <code>0</code> of <code>190</code> silent undos vs <code>144</code> of <code>190</code> without it on pre-deploy live-cluster conflict checks—<a href="trust.html#measured">see evidence &amp; method</a>.)</em></li>
-          <li><strong>Approve production on your terms:</strong> The plugin alone refuses direct production secret/env commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>, <code>unikraft instances run -e</code>) once so the agent pauses and asks you (plain <code>fly deploy</code> / <code>vercel --prod</code> are not blocked by hooks); adding a hub in Part 2 enforces a hard server-side approval gate where the agent proposes and <strong>you approve (<code>cub mini approve BASE/ORDER</code>) and deliver (<code>cub mini deliver</code>) in your terminal</strong>.</li>
-          <li><strong>Lock sensitive keys:</strong> Freeze any key you want untouched until you say otherwise (uses the plugin launcher <code>bin/confighub mini</code> before Part 2 installs <code>cub</code> on <code>$PATH</code>):
-            <div class="snip"><pre><code>bin/confighub mini lock STRIPE_MODE --reason "Keep test mode"</code></pre></div>
-            <p class="small" style="margin-top:.35rem">Inspect active locks and recent reasons anytime with <code>bin/confighub mini card</code> (or <code>cub mini card</code> after Part 2); unlock later with <code>bin/confighub mini lock --unlock STRIPE_MODE</code>.</p>
+          <li><strong>Approve production on your terms:</strong> Zero Hub (the plugin alone) refuses direct production secret/env commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>, <code>unikraft instances run -e</code>) once so the agent pauses and asks you (plain <code>fly deploy</code> / <code>vercel --prod</code> are not blocked by hooks); adding a Local Hub in Part 2 enforces a hard server-side approval gate where the agent proposes and <strong>you approve (<code>cub inbox approve BASE/ORDER</code>) and deliver (<code>cub repo deliver</code>) in your terminal</strong>.</li>
+          <li><strong>Lock sensitive keys:</strong> Freeze any key you want untouched until you say otherwise:
+            <div class="snip"><pre><code>cub agent lock STRIPE_MODE --reason "Keep test mode"</code></pre></div>
+            <p class="small" style="margin-top:.35rem">Inspect active locks and recent reasons anytime with <code>cub agent card</code>; unlock later with <code>cub agent lock --unlock STRIPE_MODE</code>.</p>
           </li>
           <li><strong>Undo only config edits cleanly:</strong> Preview reverting agent config changes while leaving your source code untouched:
-            <div class="snip"><pre><code>bin/confighub mini undo --dry-run</code></pre></div>
+            <div class="snip"><pre><code>cub agent undo --dry-run</code></pre></div>
           </li>
         </ol>
       </div>
@@ -414,8 +414,8 @@ footer p { max-width: none; }
 
     <!-- PART 2 -->
     <div class="part-head">
-      <h2>Part 2 · Durable config &amp; safe environments</h2>
-      <span class="part-tag">~6 minutes · local hub</span>
+      <h2>Part 2 · Local Hub (durable config &amp; safe environments)</h2>
+      <span class="part-tag">~6 minutes · Local Hub</span>
     </div>
 
     <article class="step-card" id="step-3">
@@ -432,7 +432,7 @@ footer p { max-width: none; }
         <ol>
           <li>Inside an app folder (like a tiny <code>greeter</code> app), type:
             <div class="snip prompt"><pre><code>/confighub:staging</code></pre></div>
-            <p class="small" style="margin-top:.35rem">On first use, this installs the lightweight local hub (<code>cub mini</code>)—still on your laptop, no account or Docker.</p>
+            <p class="small" style="margin-top:.35rem">On first use, this starts the lightweight Local Hub (<code>cub local start</code>)—still on your laptop, no account or Docker.</p>
           </li>
           <li>Ask your agent:
             <div class="snip prompt"><pre><code>Try a warmer greeting in preview.</code></pre></div>
@@ -452,7 +452,7 @@ footer p { max-width: none; }
       </div>
 
       <div class="learned">
-        <strong>What you just learned:</strong> This is <strong>durable config</strong>. Your settings now live <em>above</em> individual chats, files on disk, and any single host. Your preview runs on its own local port, tomorrow’s chat still knows where it is and why, and—as you’ll see in Part 3—that same durable config is what lets your settings survive disposable sandboxes and move cleanly when you switch services. <em>(You can also run a preview yourself anytime with <code>cub mini preview --staging</code>.)</em>
+        <strong>What you just learned:</strong> This is <strong>durable config</strong>. Your settings now live <em>above</em> individual chats, files on disk, and any single host. Your preview runs on its own local port, tomorrow’s chat still knows where it is and why, and—as you’ll see in Part 3—that same durable config is what lets your settings survive disposable sandboxes and move cleanly when you switch services. <em>(You can also run a preview yourself anytime with <code>cub env preview --staging</code>.)</em>
       </div>
     </article>
 
@@ -471,7 +471,7 @@ footer p { max-width: none; }
           <li>Ask your agent to promote the warmer greeting to <code>staging</code>—it updates immediately.</li>
           <li>Now ask your agent to promote that change to <code>production</code>. Instead of writing straight to production, ConfigHub queues it cleanly at <code>⏳ waiting</code>.</li>
           <li>Review the exact diff and reason, then approve it yourself:
-            <div class="snip"><pre><code>cub mini waiting --card</code></pre></div>
+            <div class="snip"><pre><code>cub inbox list --card</code></pre></div>
           </li>
         </ol>
       </div>
@@ -480,8 +480,8 @@ footer p { max-width: none; }
         <table>
           <thead><tr><th>Card badge</th><th>What it means</th><th>What you do</th></tr></thead>
           <tbody>
-            <tr><td><code>⏳ waiting</code></td><td>Ready for <strong>your yes</strong> (prod approval, sandbox promotion, upgrade)</td><td>Review &amp; approve (<code>cub mini waiting --card</code>)</td></tr>
-            <tr><td><code>↻ syncing</code> / <code>⚠ drifted</code></td><td>Delivering to your host, or live host differs from approved config</td><td>Inspect 1:1 check (<code>cub mini deliver --compare --card</code>)</td></tr>
+            <tr><td><code>⏳ waiting</code></td><td>Ready for <strong>your yes</strong> (prod approval, sandbox promotion, upgrade)</td><td>Review &amp; approve (<code>cub inbox list --card</code> → <code>cub inbox approve BASE/ORDER</code>)</td></tr>
+            <tr><td><code>↻ syncing</code> / <code>⚠ drifted</code></td><td>Delivering to your host, or live host differs from approved config</td><td>Inspect 1:1 check (<code>cub repo deliver --compare --card</code>)</td></tr>
             <tr><td><code>✓ recorded</code> / <code>✓ in sync</code></td><td>Saved to memory or matching your live host</td><td>Nothing—you’re good</td></tr>
           </tbody>
         </table>
@@ -515,9 +515,9 @@ footer p { max-width: none; }
       <div class="beat">
         <span class="beat-label">Try this</span>
         <ol>
-          <li>Connect your app’s host target: run <code>/confighub:staging</code> in Claude Code (or <code>cub mini adopt . --name APP</code> in your terminal), then follow your platform’s guide (<a href="docs/nextjs-on-vercel.html">Vercel</a> · <a href="docs/rails-on-fly.html">Fly</a> · <a href="docs/heroku.html">Heroku</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">Unikraft</a>).</li>
+          <li>Connect your app’s host target: run <code>/confighub:staging</code> in Claude Code (or <code>cub repo adopt . --name APP</code> in your terminal), then follow your platform’s guide (<a href="docs/nextjs-on-vercel.html">Vercel</a> · <a href="docs/rails-on-fly.html">Fly</a> · <a href="docs/heroku.html">Heroku</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">Unikraft</a>).</li>
           <li>Compare approved config against what is actually running live:
-            <div class="snip"><pre><code>cub mini deliver --compare --card</code></pre></div>
+            <div class="snip"><pre><code>cub repo deliver --compare --card</code></pre></div>
           </li>
         </ol>
       </div>
@@ -540,7 +540,7 @@ footer p { max-width: none; }
         <span class="beat-label">Try this</span>
         <ol>
           <li>Run a preview inside a Daytona sandbox with staging’s settings (no production credentials or ConfigHub key inside the sandbox):
-            <div class="snip"><pre><code>cub mini preview --staging --daytona SANDBOX</code></pre></div>
+            <div class="snip"><pre><code>cub env preview --staging --daytona SANDBOX</code></pre></div>
           </li>
           <li>Tear down the sandbox—then inspect your settings back in ConfigHub. The winning value and the reason it worked are still there, ready for your review (<a href="docs/examples/walkthroughs/starter-daytona.html">Daytona guide</a> · <a href="docs/ci-and-sandboxes.html">CI &amp; sandboxes</a>).</li>
         </ol>
@@ -565,7 +565,7 @@ footer p { max-width: none; }
         <ul>
           <li><strong>Move an existing app to a new host:</strong> Connect your new host target and deliver your approved durable config 1:1—keeping every environment (<code>staging</code> / <code>production</code>), value, and reason intact (<a href="docs/heroku.html">Heroku → Fly/Vercel</a>).</li>
           <li><strong>Launch your next app—or let a colleague fork yours:</strong>
-            <div class="snip prompt"><pre><code>/confighub:start-from EXISTING_APP</code></pre></div>
+            <div class="snip"><pre><code>cub local start-from EXISTING_APP</code></pre></div>
             <p class="small" style="margin-top:.35rem">Your new app (or a colleague’s fork of your app) inherits shared defaults and reasons while keeping its own overrides—so when you ship updates later, they get your improvements without losing their changes (<a href="starters.html">Starters</a> · <a href="docs/examples/walkthroughs/story-02-keep-your-changes.html">Colleague fork walkthrough</a>).</p>
           </li>
         </ul>
@@ -578,7 +578,7 @@ footer p { max-width: none; }
 
     <!-- PART 4 -->
     <div class="part-head">
-      <h2>Part 4 · Teams, upgrades &amp; growing up</h2>
+      <h2>Part 4 · Remote Hub, upgrades &amp; growing up</h2>
       <span class="part-tag">5 minutes · when you’re ready</span>
     </div>
 
@@ -592,61 +592,61 @@ footer p { max-width: none; }
       </div>
 
       <div class="beat">
-        <span class="beat-label">Five ways to share or grow — zero account needed until you want a team hub</span>
+        <span class="beat-label">Five ways to share or grow — Zero Hub until you want a Remote Hub</span>
         <ol>
-          <li><strong>Share what worked offline (zero account):</strong> paste a secret-redacted diff card into Slack or a PR (<code>bin/confighub mini changes --export-md diff.md</code>), export a credential-free 1-file MIT starter (<code>starter-export</code>), or open a 1-file <code>.claude/settings.json</code> PR with an Approval Card (<a href="stories.html#share-what-worked">Sharing workflows →</a>).</li>
-          <li><strong>Map any unfamiliar GitOps repo (read-only):</strong> run <code>/confighub:inventory</code> before anyone edits a file (<a href="docs/inventory.html">Inventory</a>).</li>
+          <li><strong>Share what worked offline (Zero Hub):</strong> paste a secret-redacted diff card into Slack or a PR (<code>cub agent changes --export-md diff.md</code>), export a credential-free 1-file MIT starter (<code>cub repo starter-export</code>), or open a 1-file <code>.claude/settings.json</code> PR with an Approval Card (<a href="stories.html#share-what-worked">Sharing workflows →</a>).</li>
+          <li><strong>Map any unfamiliar GitOps repo (read-only):</strong> run <code>/confighub:inventory</code> (or <code>cub repo inventory</code>) before anyone edits a file (<a href="docs/inventory.html">Inventory</a>).</li>
           <li><strong>Show recorded reasons on every GitHub PR:</strong> add the <a href="docs/review-readme.html">GitHub PR review Action</a> so teammates see every changed setting and <em>why</em>—even without a hub.</li>
           <li><strong>Take upstream updates while keeping your overrides:</strong> when a starter or <a href="docs/your-own-chart.html">Helm chart</a> updates, ConfigHub previews incoming changes while preserving your custom values and reasons.</li>
-          <li><strong>Graduate from laptop to team (opt-in):</strong> run <code>/confighub:to-hub</code> to copy local history into a <strong>shared hub</strong> (<a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a> or optional <a href="https://docs.confighub.com">confighub.com</a>) so the exact same durable config becomes <strong>shared operational truth</strong> across your team and fleet (<a href="docs/cub-mini-and-cub.html"><code>cub mini</code> vs. <code>cub</code></a>).</li>
+          <li><strong>Graduate from laptop to team (opt-in):</strong> run <code>/confighub:to-hub</code> (or <code>cub local to-hub</code>) to copy local history into a <strong>Remote Hub</strong> (<a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a> or optional <a href="https://docs.confighub.com">confighub.com</a>) so the exact same durable config becomes <strong>shared operational truth</strong> across your team and fleet (<a href="docs/cub-mini-and-cub.html">CLI command reference</a>).</li>
         </ol>
       </div>
 
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Same durable config</th><th>1 app today (plugin + local hub)</th><th>1,000 apps tomorrow (shared hub + <code>cub</code>)</th></tr></thead>
+          <thead><tr><th>Same durable config</th><th>1 app today (Zero Hub + Local Hub)</th><th>1,000 apps tomorrow (Remote Hub + <code>cub</code>)</th></tr></thead>
           <tbody>
             <tr><td><strong>Operational truth</strong></td><td>No fiddly <code>.env</code> files—settings &amp; reasons survive chats, sandboxes, and host switches.</td><td>Query across every app, cloud, and cluster (<code>cub resource list --where ...</code>, <code>cub unit blame</code>).</td></tr>
             <tr><td><strong>Creation &amp; reuse</strong></td><td>Start a second app or let a colleague fork yours keeping their overrides.</td><td>Golden bases across a fleet: push one fix to 50 services while each app’s overrides stay intact.</td></tr>
-            <tr><td><strong>Built-in guardrails</strong></td><td>Agents update staging, production waits for your yes, keys lock, easy <code>undo</code>.</td><td>Named human approvers, per-agent keys, instant revocation, signed audit trail, OIDC/SSO.</td></tr>
+            <tr><td><strong>Built-in guardrails</strong></td><td>Agents update staging, production waits for your yes, keys lock, easy <code>cub agent undo</code>.</td><td>Named human approvers, per-agent keys, instant revocation, signed audit trail, OIDC/SSO.</td></tr>
             <tr><td><strong>Sandboxes to hand</strong></td><td>Local port previews, Friday replays, disposable Daytona sandboxes.</td><td>Unattended CI agents running for weeks, plus OCI delivery to Argo CD / Flux.</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="learned">
-        <strong>What you just learned:</strong> You never have to start over. The same 10-second plugin grows smoothly from one developer’s laptop to a full team and Kubernetes fleet.
+        <strong>What you just learned:</strong> You never have to start over. The same 10-second plugin grows smoothly from Zero Hub to Local Hub to a full team Remote Hub and Kubernetes fleet.
       </div>
     </article>
 
     <div class="checkpoint" id="go-back" style="scroll-margin-top:1.25rem">
       <strong>Always easy to go back — zero lock-in.</strong>
-      <p>Made a change you don’t like? Run <code>cub mini undo</code> to revert only config edits while keeping your code, or roll back to any earlier approved setting. Want to stop using ConfigHub completely? Export your settings as plain files, run <code>cub mini uninstall --delete-data</code>, and delete local plugin records with <code>rm -rf ~/.confighub/agent-changes</code>—your repo, Git history, and hosting platform keep working as normal (<a href="docs/journeys/going-back.html">Going back guide →</a>).</p>
+      <p>Made a change you don’t like? Run <code>cub agent undo</code> to revert only config edits while keeping your code, or roll back to any earlier approved setting. Want to stop using ConfigHub completely? Export your settings as plain files (<code>cub repo back-to-git</code>), run <code>cub local uninstall --delete-data</code>, and delete local plugin records with <code>rm -rf ~/.confighub/agent-changes</code>—your repo, Git history, and hosting platform keep working as normal (<a href="docs/journeys/going-back.html">Going back guide →</a>).</p>
     </div>
 
     <!-- Cheat Sheet -->
     <article class="step-card" id="cheat-sheet">
-      <div class="step-kicker"><span class="step-badge">Cheat sheet</span><span>Everything you unlocked on one card</span></div>
+      <div class="step-kicker"><span class="step-badge">Cheat sheet</span><span>Everything you unlocked on one card (7 nouns · 6 slash commands)</span></div>
       <h3>Commands at a glance</h3>
       <div class="table-wrap">
         <table>
           <thead><tr><th>What you want to do</th><th>Command</th></tr></thead>
           <tbody>
-            <tr><td>See everything ConfigHub can do in this repo</td><td><code>/confighub:help</code> <em>(or <code>bin/confighub mini card --guide</code>)</em></td></tr>
-            <tr><td>See why a setting changed</td><td><code>/confighub:why SETTING</code></td></tr>
-            <tr><td>Summarize all agent config edits in this folder</td><td><code>/confighub:changes</code></td></tr>
-            <tr><td>Lock a sensitive key against agent edits</td><td><code>bin/confighub mini lock KEY --reason "..."</code> <em>(or <code>cub mini lock</code> once hub is installed)</em></td></tr>
-            <tr><td>Export a redacted diff card for Slack or a PR (offline)</td><td><code>bin/confighub mini changes --export-md diff.md</code></td></tr>
-            <tr><td>Export non-secret defaults &amp; reasons as a 1-file MIT starter</td><td><code>bin/confighub mini starter-export --out starter.yaml</code></td></tr>
-            <tr><td>Build &amp; validate an immutable OCI Config Bundle (K8s 1.36+)</td><td><code>cub mini bundle build config --out dist/app.oci</code> (<a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a>)</td></tr>
-            <tr><td>Undo only config edits (leave code untouched)</td><td><code>bin/confighub mini undo --dry-run</code> <em>(or <code>cub mini undo</code>)</em></td></tr>
-            <tr><td>Add previews, staging, and gated production</td><td><code>/confighub:staging</code></td></tr>
-            <tr><td>Review &amp; approve changes waiting for you</td><td><code>cub mini waiting --card</code></td></tr>
-            <tr><td>Check live host vs. approved config (1:1 drift)</td><td><code>cub mini deliver --compare --card</code></td></tr>
-            <tr><td>Start a new app inheriting shared defaults</td><td><code>/confighub:start-from APP</code></td></tr>
-            <tr><td>Map an unfamiliar GitOps repo (read-only)</td><td><code>/confighub:inventory</code></td></tr>
-            <tr><td>Copy local history into a shared team hub</td><td><code>/confighub:to-hub</code></td></tr>
-            <tr><td>Remove everything cleanly</td><td><code>cub mini uninstall --delete-data</code> (<a href="docs/journeys/going-back.html">Going back</a>)</td></tr>
+            <tr><td>See everything ConfigHub can do in this repo</td><td><code>/confighub:help</code> <em>(or <code>cub agent card --guide</code>)</em></td></tr>
+            <tr><td>See why a setting changed</td><td><code>/confighub:why SETTING</code> <em>(or <code>cub agent why SETTING</code>)</em></td></tr>
+            <tr><td>Summarize all agent config edits in this folder</td><td><code>/confighub:changes</code> <em>(or <code>cub agent changes</code>)</em></td></tr>
+            <tr><td>Lock a sensitive key against agent edits</td><td><code>cub agent lock KEY --reason "..."</code></td></tr>
+            <tr><td>Export a redacted diff card for Slack or a PR (Zero Hub)</td><td><code>cub agent changes --export-md diff.md</code></td></tr>
+            <tr><td>Export non-secret defaults &amp; reasons as a 1-file MIT starter</td><td><code>cub repo starter-export --out starter.yaml</code></td></tr>
+            <tr><td>Build &amp; validate an immutable OCI Config Bundle (K8s 1.36+)</td><td><code>cub bundle build config --out dist/app.oci</code> (<a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a>)</td></tr>
+            <tr><td>Undo only config edits (leave code untouched)</td><td><code>cub agent undo --dry-run</code> <em>(or <code>cub agent undo</code>)</em></td></tr>
+            <tr><td>Add previews, staging, and gated production (Local Hub)</td><td><code>/confighub:staging</code> <em>(or <code>cub local start</code>)</em></td></tr>
+            <tr><td>Review &amp; approve changes waiting for you</td><td><code>cub inbox list --card</code> → <code>cub inbox approve BASE/ORDER</code></td></tr>
+            <tr><td>Check live host vs. approved config (1:1 drift)</td><td><code>cub repo deliver --compare --card</code></td></tr>
+            <tr><td>Start a new app inheriting shared defaults</td><td><code>cub local start-from APP</code> <em>(or <code>cub repo starter</code>)</em></td></tr>
+            <tr><td>Map an unfamiliar GitOps repo (read-only)</td><td><code>/confighub:inventory</code> <em>(or <code>cub repo inventory</code>)</em></td></tr>
+            <tr><td>Copy local history into a Remote Hub</td><td><code>/confighub:to-hub</code> <em>(or <code>cub local to-hub</code>)</em></td></tr>
+            <tr><td>Remove everything cleanly</td><td><code>cub local uninstall --delete-data</code> (<a href="docs/journeys/going-back.html">Going back</a>)</td></tr>
           </tbody>
         </table>
       </div>

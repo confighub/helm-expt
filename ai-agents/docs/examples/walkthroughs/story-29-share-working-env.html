@@ -32,15 +32,15 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-29-share-working-env.md">Source on GitHub →</a>
   </div>
 <h1 id="share-a-working-app--services-with-a-teammate--without-pasting-env-in-slack">Share a working app + services with a teammate — without pasting <code>.env</code> in Slack</h1>
-<p>Alice has <code>shop</code> running locally with staging settings and test services (Stripe test mode, Supabase staging, OpenAI). Bob clones the repo to test a branch—and hits <code>Missing STRIPE_TEST_KEY, OPENAI_API_KEY</code>. Instead of pasting a raw <code>.env</code> into Slack where it lives forever, Alice runs one command to share a 24-hour, test-only invite backed by a <strong>key-to-key handoff</strong>: Bob (or Bob's coding agent) boots the app straight into process memory with <strong>zero <code>.env</code> written to disk</strong>, <strong>zero Bob signup</strong>, and <strong>zero real upstream API keys ever exposed</strong> when using a Tier 3 brokered proxy token (<code>ch_proxy_...</code>).</p>
+<p>Alice has <code>shop</code> running locally (<strong>Zero Hub</strong> — no hub or account required) with staging settings and test services (Stripe test mode, Supabase staging, OpenAI). Bob clones the repo to test a branch—and hits <code>Missing STRIPE_TEST_KEY, OPENAI_API_KEY</code>. Instead of pasting a raw <code>.env</code> into Slack where it lives forever, Alice runs one <code>cub env share</code> command to share a 24-hour, test-only invite backed by a <strong>key-to-key handoff</strong>: Bob (or Bob's coding agent) boots the app straight into process memory with <strong>zero <code>.env</code> written to disk</strong>, <strong>zero Bob signup</strong>, and <strong>zero real upstream API keys ever exposed</strong> when using a Tier 3 brokered proxy token (<code>ch_proxy_...</code>).</p>
 <h2 id="quick-start">Quick start</h2>
-<p>You need: the ConfigHub plugin (<code>v0.99.38+</code>) and a relay (<code>agentauth-server</code> on your laptop/self-hosted hub, or optionally <code>confighub.com</code> once hosted relays go live — <em>Provisional</em>). Bob needs no ConfigHub account.</p>
+<p>You need: the ConfigHub plugin (<strong>Zero Hub</strong>) and a relay (<code>agentauth-server</code> on your laptop/self-hosted hub, or optionally <code>confighub.com</code> once hosted relays go live — <em>Provisional</em>). Bob needs no ConfigHub account. <em>(<code>cub mini share-env</code> / <code>env-join</code> remain silent compatibility aliases.)</em></p>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Share env + test services</td><td><code>confighub env share shop --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --server &quot;$RELAY&quot; --approve-wait</code> (step 2)</td><td>&quot;Share my staging env and a 50-request test-mode proxy token for OpenAI so Bob can run this branch without seeing my real key.&quot;</td></tr>
-<tr><td>Join in memory (Bob)</td><td><code>confighub env join &quot;$INVITE_URL&quot; --as bob -- npm run dev</code> (step 3)</td><td>&quot;Boot this app using Alice's staging env invite in process memory—do not write a .env file to disk.&quot;</td></tr>
-<tr><td>Capture Bob's fix</td><td><code>confighub env join &quot;$INVITE_URL&quot; --as bob --capture -- npm test</code> (step 4)</td><td>&quot;Run the test suite with Alice's invite and capture any non-secret config tuning back for Alice to review.&quot;</td></tr>
+<tr><td>Share env + test services</td><td><code>cub env share shop --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --server &quot;$RELAY&quot; --approve-wait</code> (step 2)</td><td>&quot;Share my staging env and a 50-request test-mode proxy token for OpenAI so Bob can run this branch without seeing my real key.&quot;</td></tr>
+<tr><td>Join in memory (Bob)</td><td><code>cub env join &quot;$INVITE_URL&quot; --as bob -- npm run dev</code> (step 3)</td><td>&quot;Boot this app using Alice's staging env invite in process memory—do not write a .env file to disk.&quot;</td></tr>
+<tr><td>Capture Bob's fix</td><td><code>cub env join &quot;$INVITE_URL&quot; --as bob --capture -- npm test</code> (step 4)</td><td>&quot;Run the test suite with Alice's invite and capture any non-secret config tuning back for Alice to review.&quot;</td></tr>
 <tr><td>Revoke anytime</td><td><code>curl -X POST -H &quot;X-Owner-Token: $OWNER_TOKEN&quot; &quot;$RELAY/v1/proxy/grants/$GRANT_ID/revoke&quot;</code> (step 5)</td><td>&quot;Revoke Bob's proxy grant now so his ch_proxy_ token stops working without rotating my OpenAI key.&quot;</td></tr>
 </tbody>
 </table></div>
@@ -50,7 +50,7 @@
 <ul class="tight">
 <li><strong>1. ConfigHub Core (<code>Units</code>, <code>Variants</code>, <code>NeedsProvides</code>, <code>ChangeOrders</code>):</strong> Owns the non-secret structured config (<code>EDGE_CACHE_SECONDS</code>, <code>STRIPE_MODE</code>), service wiring, policy checks (refusing live/prod keys in test mode), scoped reader access, and capturing Bob's non-secret tuning back for review. <strong>Never stores plaintext secrets or proxies API traffic.</strong></li>
 <li><strong>2. Secrets &amp; API Brokering <em>(pluggable — separate from ConfigHub Server)</em>:</strong> In teams/production, ConfigHub stores only secret <em>references</em> (<code>vault://</code>, <code>1password://</code>, AWS/GCP Secret Manager, External Secrets / SOPS) and points <code>OPENAI_BASE_URL</code> at your existing LLM/API gateway (LiteLLM, Cloudflare AI Gateway, Portkey). For the zero-infra &quot;two devs, no Vault or gateway yet&quot; case, the separate standalone <code>agentauth-server</code> relay bridges Tier 2 X25519 sealed-box ciphertext handoff or Tier 3 dev-only <code>ch_proxy_...</code> tokens — and teams swap it out cleanly for Vault / ESO / their own gateway with zero app or Unit changes.</li>
-<li><strong>3. Runtime CLI Spoke (<code>confighub</code> / <code>cub</code> on Bob's laptop or sandbox):</strong> Pulls live staging config from ConfigHub, resolves the secret/broker reference strictly into child process memory (<code>zero .env on disk</code>), boots the app, and optionally captures Bob's non-secret tweaks back as a ChangeOrder.</li>
+<li><strong>3. Runtime CLI Spoke (<code>cub</code> / plugin binary on Bob's laptop or sandbox):</strong> Pulls live staging config from ConfigHub, resolves the secret/broker reference strictly into child process memory (<code>zero .env on disk</code>), boots the app, and optionally captures Bob's non-secret tweaks back as a ChangeOrder.</li>
 </ul>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page shows the full key-to-key flow (Tier 2 X25519 sealed-box test keys in memory and Tier 3 <code>ch_proxy_...</code> brokered capability tokens with budget caps and zero-rotation revocation), agent rules, and verification checks.</p>
@@ -58,7 +58,7 @@
 <summary>Show the full walkthrough</summary>
 <h2 id="human">Human</h2>
 <h3 id="what-you-need">What you need</h3>
-<p>The ConfigHub plugin (<code>v0.99.38+</code>) and a running <code>agentauth-server</code> relay (on localhost or your team's self-hosted hub; hosted <code>https://confighub.com</code> relays are <em>Provisional</em> and strictly opt-in). Bob needs no account.</p>
+<p>The ConfigHub plugin (<strong>Zero Hub</strong>) and a running <code>agentauth-server</code> relay (on localhost or your team's self-hosted hub; hosted <code>https://confighub.com</code> relays are <em>Provisional</em> and strictly opt-in). Bob needs no account.</p>
 <h3 id="steps">Steps</h3>
 <ol class="tight">
 <li>Start a local relay (or point <code>RELAY</code> at your team's self-hosted hub) and prepare Alice's staging env file containing both non-secret settings and a test-mode key (live <code>sk_live_*</code> / <code>prod</code> keys are structurally refused in <code>--mode test</code>):
@@ -66,7 +66,7 @@
 mkdir -p ~/share-env-demo/alice ~/share-env-demo/bob
 printf 'EDGE_CACHE_SECONDS=30\nSTRIPE_MODE=test\nOPENAI_API_KEY=sk-test-alice-key\n' &gt; ~/share-env-demo/alice/.env.staging</code></pre></div></li>
 <li>Alice shares her staging env using a <strong>Tier 3 brokered proxy token</strong> (<code>--proxy openai=OPENAI_API_KEY --max-requests 50</code>) so Bob never possesses Alice's real upstream key (or pass <code>--include-test-key STRIPE_TEST_KEY</code> for <strong>Tier 2</strong> end-to-end X25519 sealed-box handoff where the relay sees only ciphertext):
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./plugins/confighub/bin/confighub env share shop --dir ~/share-env-demo/alice \
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env share shop --dir ~/share-env-demo/alice \
   --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 \
   --server &quot;$RELAY&quot; --approve-wait</code></pre></div>
 <p>ConfigHub prints an invite card with the one-line command for Bob and the instant-revoke command for Alice:</p>
@@ -74,10 +74,10 @@ printf 'EDGE_CACHE_SECONDS=30\nSTRIPE_MODE=test\nOPENAI_API_KEY=sk-test-alice-ke
 │ ├── invite  http://127.0.0.1:8787/env/CH-7M3P-4R9K             │
 │ ├── unlocks 2 staging setting(s) + 1 brokered proxy token(s)   │
 │ ├── guard   live keys blocked (--mode test) · revocable anytime│
-│ └── run     confighub env join http://.../env/CH-7M3P-4R9K -- npm run dev │
+│ └── run     cub env join http://.../env/CH-7M3P-4R9K -- npm run dev │
 ╰────────────────────────────────────────────────────────────────╯</code></pre></div></li>
-<li>Bob clones the repo (no ConfigHub account required) and runs the one-line command. <code>env join</code> generates an ephemeral X25519 keypair locally, receives <code>EDGE_CACHE_SECONDS=30</code>, <code>OPENAI_BASE_URL=&lt;relay&gt;/v1/proxy/pg_...</code>, and <code>OPENAI_API_KEY=ch_proxy_...</code> <strong>strictly in child process memory</strong> (zero <code>.env</code> written to disk):
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./plugins/confighub/bin/confighub env join &quot;$INVITE_URL&quot; --as bob -- \
+<li>Bob clones the repo (no ConfigHub account required) and runs the one-line command. <code>cub env join</code> generates an ephemeral X25519 keypair locally, receives <code>EDGE_CACHE_SECONDS=30</code>, <code>OPENAI_BASE_URL=&lt;relay&gt;/v1/proxy/pg_...</code>, and <code>OPENAI_API_KEY=ch_proxy_...</code> <strong>strictly in child process memory</strong> (zero <code>.env</code> written to disk):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env join &quot;$INVITE_URL&quot; --as bob -- \
   sh -c 'printf &quot;CACHE=%s BASE=%s KEY=%s\n&quot; &quot;$EDGE_CACHE_SECONDS&quot; &quot;$OPENAI_BASE_URL&quot; &quot;$OPENAI_API_KEY&quot;'</code></pre></div></li>
 <li>Verify Bob's disk stays clean (<code>ls -la ~/share-env-demo/bob</code> has zero <code>.env</code> files) and Bob's app calls upstream through the brokered proxy using <code>ch_proxy_...</code> (capped at 50 requests, any echoed upstream secret stripped from responses).
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ls -la ~/share-env-demo/bob</code></pre></div></li>
@@ -91,7 +91,7 @@ printf 'EDGE_CACHE_SECONDS=30\nSTRIPE_MODE=test\nOPENAI_API_KEY=sk-test-alice-ke
 <ul class="tight">
 <li><strong>Never</strong> paste raw <code>.env</code> files or upstream API keys into chat, PRs, or Slack.</li>
 <li><strong>Always</strong> keep <code>--mode test</code> (refusing <code>sk_live_*</code>, <code>rk_live_*</code>, <code>pk_live_*</code>, and <code>prod</code> keys) and prefer Tier 3 <code>--proxy</code> for external friends or agents so the real upstream key never leaves the owner's relay.</li>
-<li><strong>Keep <code>/auth.md</code> pull-only:</strong> only fetch <code>/auth.md</code> when the user asks to connect to a shared hub or relay; never nag for a <code>confighub.com</code> account during local use.</li>
+<li><strong>Keep <code>/auth.md</code> pull-only:</strong> only fetch <code>/auth.md</code> when the user asks to connect to a Remote Hub or relay; never nag for a <code>confighub.com</code> account during local use.</li>
 <li><strong>Leave approval and revocation to the owner:</strong> Alice approves the key fingerprint and owns <code>X-Owner-Token</code>.</li>
 </ul>
 <h2 id="testing">Testing</h2>

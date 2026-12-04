@@ -9,9 +9,9 @@
 4. **Hard-gate boundary:** Production approval is only a hard gate when raw host production credentials (e.g. logged-in `vercel` / `fly` CLI) are kept out of the agent's shell. When the agent holds provider creds, recommend `CUB_MINI_MODE=team` and running host deploys in the owner's terminal.
 
 ## Trust, License & Footprint
-- **License & org:** Free & open source (MIT) plugin and local hub (`cub mini`) published under [`confighubai`](https://github.com/confighubai/confighub-mini-plugin) (ConfigHub's official AI org, SLSA-attested); hosted team hubs on `confighub.com` are a separate commercial product (or self-host free with Helm in your VPC).
-- **One ConfigHub, three places the hub can run (like a database):** Start locally when SaaS or an in-house server is not available or approved yet; move to `confighub.com` or self-hosted Helm anytime using the exact same `cub` commands and Units.
-- **Footprint & overhead:** Plugin alone runs only on this laptop with no background servers, no account, and no outbound network calls (`~20 ms` median pre-tool hook, `~100–175 ms` once a local hub is attached, fail-closed `SHA256SUMS` check). Optional local hub (`cub mini` via `/confighub:staging`) runs two localhost-only processes (`~300 MB` compressed package / `~575 MB` unpacked with local PostgreSQL runtime, no Docker) and restricts Claude's sandbox network to localhost (run `npm install` or host CLIs in your own terminal).
+- **License & org:** Free & open source (MIT) plugin and Local Hub published under [`confighubai`](https://github.com/confighubai/confighub-mini-plugin) (ConfigHub's official AI org, SLSA-attested); hosted Remote Hubs on `confighub.com` are a separate commercial product (or self-host free with Helm in your VPC).
+- **Zero Hub → Local Hub → Remote Hub (same 7 `cub <noun> <verb>` groups):** Start with Zero Hub (plugin alone), add a Local Hub on `127.0.0.1` via `/confighub:staging` or `cub local start`, or graduate to a Remote Hub (`confighub.com` or self-hosted Helm) via `/confighub:to-hub` or `cub local to-hub` (`cub mini ...` stays as a compatibility alias).
+- **Footprint & overhead:** Zero Hub runs only on this laptop with no background servers, no account, and no outbound network calls (`~20 ms` median pre-tool hook, `~100–175 ms` once a Local Hub is attached, fail-closed `SHA256SUMS` check). Optional Local Hub (`cub local start` / `/confighub:staging`) runs two localhost-only processes (`~300 MB` compressed package / `~575 MB` unpacked with local PostgreSQL runtime, no Docker) and restricts Claude's sandbox network to localhost (run `npm install` or host CLIs in your own terminal).
 - **Storage:** Local history lives in `~/.confighub/agent-changes` on this machine. Run `/confighub:help` anytime inside Claude Code for a 1-screen repo capabilities menu.
 
 ---
@@ -88,7 +88,7 @@ Review the manual clone, checksum, and removal steps at `https://confighub.githu
 
 ```sh
 [ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
-"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" mini codex-setup
+"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup
 ```
 
 ### Cursor, Antigravity, Windsurf & Other Agent Harnesses
@@ -103,23 +103,23 @@ Ask the user whether to append this 5-line rule to `AGENTS.md` (or `CLAUDE.md`) 
 ```markdown
 ## Config changes (ConfigHub)
 Before editing `.env*`, `app-config.json`, `k8s/`, `helm/`, `vercel.json`, `fly.toml`, or service config files:
-1. Check prior intent (`/confighub:why <key>` or `confighub mini changes --mode envelope`) before modifying or reverting any setting.
+1. Check prior intent (`/confighub:why <key>` or `cub agent changes --mode envelope`) before modifying or reverting any setting.
 2. Record a plain-English reason (`--change-desc`) for every config edit so later chats see why it changed.
-3. Never write directly to production or self-approve a release; propose a change order for human `cub mini approve`.
+3. Never write directly to production or self-approve a release; propose a change order for human `cub inbox approve`.
 ```
 
 ---
 
 ## Step 5: Person-Only Steps & Provisional Contracts
 
-- **Person-only steps (hand the exact command to the human):** `claude plugin install`, `cub mini approve BASE/ORDER`, `cub mini deliver`, `cub mini require-approval`, `xattr -dr com.apple.quarantine .`, and Claude slash commands (`/confighub:staging`).
-- **Provisional features (do not auto-run against `confighub.com`):** `--upload-diff`, hosted `agent-auth`, and hosted `env share` / `env join` are preview contracts not yet live on `confighub.com` (`agent-auth` and `env share` / `env join` work today against a self-hosted `agentauth-server` relay; see `auth.md`).
+- **Person-only steps (hand the exact command to the human):** `claude plugin install`, `cub inbox approve BASE/ORDER`, `cub repo deliver`, `cub agent require-approval`, `xattr -dr com.apple.quarantine .`, and Claude slash commands (`/confighub:staging`).
+- **Provisional features (do not auto-run against `confighub.com`):** `--upload-diff`, hosted `cub agent auth`, and hosted `cub env share` / `cub env join` are preview contracts not yet live on `confighub.com` (`cub agent auth` and `cub env share` / `cub env join` work today against a self-hosted `agentauth-server` relay; see `auth.md`).
 
 ---
 
 ## Step 6: Verify in 60 Seconds
 
-1. Confirm the plugin launcher responds cleanly (`bin/confighub mini card`).
+1. Confirm the CLI responds cleanly (`cub agent card`).
 2. Test a safe uncommitted edit in `app-config.json` (`{"cache": false}` → `true` for Saturday's sale), then open a fresh chat and ask `"Why is the cache on?"`.
 3. Explore more:
    - Full web router for agents: `https://confighub.github.io/helm-expt/ai-agents/llms.txt`

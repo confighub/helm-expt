@@ -173,9 +173,9 @@
 <p><strong>Try this (3 minutes):</strong></p>
 <ul class="tight">
 <li><strong>Move an existing app to a new host:</strong> Connect your new host target and deliver your approved durable config 1:1—keeping every environment (<code>staging</code> / <code>production</code>), value, and reason intact. <em>(See <a href="heroku.html">Moving from Heroku to Fly or Vercel</a>.)</em></li>
-<li><p><strong>Launch your next app—or let a colleague fork yours:</strong> Type:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>/confighub:start-from EXISTING_APP</code></pre></div>
-<p>Your new app (or a colleague’s fork of your app) inherits the shared baseline defaults and their reasons while keeping its own overrides cleanly separated—so when you ship updates later, they get your improvements without losing their customizations. <em>(See <a href="starters.html">Starters</a> · <a href="examples/walkthroughs/story-02-keep-your-changes.html">Colleague forks your app walkthrough</a>.)</em></p></li>
+<li><p><strong>Launch your next app—or let a colleague fork yours:</strong> Run:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local start-from EXISTING_APP</code></pre></div>
+<p><em>(Or <code>cub repo adopt FOLDER --pattern EXISTING_APP</code> / <code>cub repo starter</code> for a team starter.)</em> Your new app (or a colleague’s fork of your app) inherits the shared baseline defaults and their reasons while keeping its own overrides cleanly separated—so when you ship updates later, they get your improvements without losing their customizations. <em>(See <a href="starters.html">Starters</a> · <a href="examples/walkthroughs/story-02-keep-your-changes.html">Colleague forks your app walkthrough</a>.)</em></p></li>
 </ul>
 <p><strong>What you just learned:</strong> Your configuration belongs to <strong>your app</strong>, not to one platform’s dashboard. Migrating across services or spinning up your next app becomes fast, clean, and repeatable.</p>
 <hr>
@@ -209,15 +209,15 @@
 <tbody>
 <tr><td>See why a setting changed</td><td><code>/confighub:why SETTING</code></td></tr>
 <tr><td>Summarize all agent config edits in this folder</td><td><code>/confighub:changes</code></td></tr>
-<tr><td>Lock a sensitive key against agent edits</td><td><code>cub mini lock KEY --reason &quot;...&quot;</code></td></tr>
-<tr><td>Undo only config edits (leave code untouched)</td><td><code>cub mini undo --dry-run</code></td></tr>
-<tr><td>Add previews, staging, and gated production</td><td><code>/confighub:staging</code></td></tr>
-<tr><td>Review &amp; approve changes waiting for you</td><td><code>cub mini waiting --card</code></td></tr>
-<tr><td>Check live host vs. approved config (1:1 drift)</td><td><code>cub mini deliver --compare --card</code></td></tr>
-<tr><td>Start a new app inheriting shared defaults</td><td><code>/confighub:start-from APP</code></td></tr>
+<tr><td>Lock a sensitive key against agent edits</td><td><code>cub agent lock KEY --reason &quot;...&quot;</code></td></tr>
+<tr><td>Undo only config edits (leave code untouched)</td><td><code>cub agent undo --dry-run</code></td></tr>
+<tr><td>Add previews, staging, and gated production</td><td><code>/confighub:staging</code> (Zero → Local Hub)</td></tr>
+<tr><td>Review &amp; approve changes waiting for you</td><td><code>cub inbox list --card</code> / <code>cub inbox approve</code></td></tr>
+<tr><td>Check live host vs. approved config (1:1 drift)</td><td><code>cub repo deliver --compare --card</code></td></tr>
+<tr><td>Start a new app inheriting shared defaults</td><td><code>cub local start-from APP</code> or <code>cub repo starter</code></td></tr>
 <tr><td>Map an unfamiliar GitOps repo (read-only)</td><td><code>/confighub:inventory</code></td></tr>
-<tr><td>Copy local history into a shared team hub</td><td><code>/confighub:to-hub</code></td></tr>
-<tr><td>Remove everything cleanly if you ever stop</td><td><code>cub mini uninstall --delete-data</code> (<a href="journeys/going-back.html">Going back</a>)</td></tr>
+<tr><td>Copy local history into a Remote Hub</td><td><code>/confighub:to-hub</code> (Zero/Local → Remote Hub)</td></tr>
+<tr><td>Remove everything cleanly if you ever stop</td><td><code>cub local uninstall --delete-data</code> (<a href="journeys/going-back.html">Going back</a>)</td></tr>
 </tbody>
 </table></div>
 <hr>

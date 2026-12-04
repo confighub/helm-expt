@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="31 reproducible field walkthroughs plus 25 audited first-use stories showing ConfigHub with Claude Code, Codex, local and shared hubs across previews, approvals, OCI Config Bundles, and fleets.">
+<meta name="description" content="31 reproducible field walkthroughs plus 25 audited first-use stories showing ConfigHub across Zero Hub, Local Hub, and Remote Hub for previews, approvals, OCI Config Bundles, and fleets.">
 <title>Field Stories · ConfigHub for coding agents</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
@@ -44,10 +44,10 @@
     <div class="card">
       <span class="badge ok">Story 29 · Tier 2 (X25519) &amp; Tier 3 (<code>ch_proxy_...</code>)</span>
       <h3 style="margin-top:.45rem">1. Alice shares staging + a scoped proxy token (1 command)</h3>
-      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>confighub env share shop --variant staging --mode test \
+      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env share shop --variant staging --mode test \
   --proxy openai=OPENAI_API_KEY --max-requests 50 --server "$RELAY" --approve-wait</code></pre></div>
       <h3 style="margin-top:.85rem">2. Bob clones &amp; boots straight in process memory (no signup)</h3>
-      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>confighub env join "$INVITE_URL" --as bob -- npm run dev</code></pre></div>
+      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env join "$INVITE_URL" --as bob -- npm run dev</code></pre></div>
       <p class="small" style="margin-top:.65rem"><strong>Key-to-key protection:</strong> Under Tier 3 (<code>--proxy</code>), Bob’s app gets <code>OPENAI_BASE_URL=&lt;relay&gt;/v1/proxy/pg_...</code> and <code>OPENAI_API_KEY=ch_proxy_...</code> — <strong>Bob never sees Alice’s real upstream key</strong>, and revoking Bob requires zero upstream key rotation. Under Tier 2 (<code>--include-test-key</code>), test keys seal end-to-end with X25519 so the relay never sees plaintext. <em>(Self-hosted <code>agentauth-server</code> relay works today; hosted <code>confighub.com</code> relay is Provisional and strictly opt-in.)</em></p>
       <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read full Story 29 walkthrough →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/01-story29-env-share-in-memory.mp4">Watch 78s silent demo video (MP4) ↗</a> · <a href="docs/ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">Sandbox &amp; relay setup →</a></p>
     </div>
@@ -57,7 +57,7 @@
 │ ├── unlocks 2 staging settings + 1 brokered proxy token (50 req)│
 │ ├── guard   <span class="ok">live keys blocked (--mode test) · revocable anytime</span>│
 │ ├── revoke  POST .../v1/proxy/grants/pg_.../revoke             │
-│ └── run     <strong>confighub env join .../env/CH-7M3P-4R9K -- npm run dev</strong> │
+│ └── run     <strong>cub env join .../env/CH-7M3P-4R9K -- npm run dev</strong>        │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span>
 <span class="dim"># Bob's process env (memory only — zero .env written to disk):</span>
 EDGE_CACHE_SECONDS=30
@@ -83,7 +83,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
     </div>
   </div>
   <div class="callout" style="margin-top:1rem">
-    <strong>Team &amp; enterprise shared-hub workflow (in dogfood):</strong> On a shared ConfigHub hub, adding a single PR label spins up a full, isolated environment inheriting company rules and constraints (10 open PRs → 10 independent environments with their own UIs; remove the label or close the PR and the environment disappears) — zero risk to production and no Backstage portal to maintain (<a href="agentic-ops.html#slide-4-live-proof"><strong>Live <code>hub.confighub.com</code> Enterprise Proof (Slide 4) →</strong></a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/07-slide4-live-hub-enterprise-loop.mp4">Watch 99s silent MP4 ↗</a> · <a href="hub.html">Shared Hub →</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">dogfood tracker (#1074)</a>).
+    <strong>Team &amp; enterprise Remote Hub workflow (in dogfood):</strong> On a Remote Hub, adding a single PR label spins up a full, isolated environment inheriting company rules and constraints (10 open PRs → 10 independent environments with their own UIs; remove the label or close the PR and the environment disappears) — zero risk to production and no Backstage portal to maintain (<a href="agentic-ops.html#slide-4-live-proof"><strong>Live <code>hub.confighub.com</code> Enterprise Proof (Slide 4) →</strong></a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/07-slide4-live-hub-enterprise-loop.mp4">Watch 99s silent MP4 ↗</a> · <a href="hub.html">Remote Hub →</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">dogfood tracker (#1074)</a>).
   </div>
 
   <div class="card" style="margin-top:1rem;border-left:3px solid var(--link)">
@@ -188,7 +188,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
     <div class="card">
       <span class="badge ok">100% offline · Zero account</span>
       <h3>Post a redacted diff card to Slack or a PR</h3>
-      <p class="small">After an incident fix or tuning session, let your agent (or you) export a secret-redacted Markdown/HTML receipt showing <em>what</em> changed and <em>why</em>: <code>bin/confighub mini changes --export-md diff.md</code>.</p>
+      <p class="small">After an incident fix or tuning session, let your agent (or you) export a secret-redacted Markdown/HTML receipt showing <em>what</em> changed and <em>why</em>: <code>cub agent changes --export-md diff.md</code>.</p>
       <p class="small"><a href="docs/examples/walkthroughs/story-19-recovery.html">Incident recovery (Story 19) →</a> · <a href="docs/examples/walkthroughs/story-22-priya-slack.html">Slack approvals (Story 22) →</a></p>
     </div>
     <div class="card">
@@ -200,13 +200,13 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
     <div class="card">
       <span class="badge ok">1-file Git YAML · Zero account</span>
       <h3>Export a hardened app as a reusable MIT starter</h3>
-      <p class="small">Run <code>bin/confighub mini starter-export --out starter.yaml</code> to strip credentials, keep every recorded tuning reason, and commit or share a clean starter any teammate or agent can adopt.</p>
+      <p class="small">Run <code>cub repo starter-export --out starter.yaml</code> to strip credentials, keep every recorded tuning reason, and commit or share a clean starter any teammate or agent can adopt.</p>
       <p class="small"><a href="docs/examples/walkthroughs/story-24-company-base.html">Company base (Story 24) →</a> · <a href="starters.html">Browse starters →</a></p>
     </div>
     <div class="card">
       <span class="badge soft">Zero-knowledge &amp; Brokered Proxy · No recipient account</span>
       <h3>Share a working staging env in memory (no <code>.env</code> in Slack)</h3>
-      <p class="small"><code>env share</code> / <code>env join</code> seals test keys with X25519 straight into process memory (Tier 2), or pass <code>--proxy openai=OPENAI_API_KEY</code> to mint a Tier 3 <code>ch_proxy_...</code> capability token with TTL &amp; request caps so external friends and agents <strong>never possess your real upstream API key</strong> (instant revoke, zero key rotation). Recipients never need an account — point <code>--server</code> at a self-hosted hub or optionally <code>confighub.com</code> <em>(Provisional)</em>. <code>/auth.md</code> stays strictly pull-only.</p>
+      <p class="small"><code>cub env share</code> / <code>cub env join</code> seals test keys with X25519 straight into process memory (Tier 2), or pass <code>--proxy openai=OPENAI_API_KEY</code> to mint a Tier 3 <code>ch_proxy_...</code> capability token with TTL &amp; request caps so external friends and agents <strong>never possess your real upstream API key</strong> (instant revoke, zero key rotation). Recipients never need an account — point <code>--server</code> at a self-hosted hub or optionally <code>confighub.com</code> <em>(Provisional)</em>. <code>/auth.md</code> stays strictly pull-only.</p>
       <p class="small"><a href="docs/ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">Sandbox &amp; env handoff →</a> · <a href="guides.html#daytona">Daytona guide →</a></p>
     </div>
   </div>
@@ -214,7 +214,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
 
 <section id="gallery">
   <h2>31 field walkthroughs, filtered by job</h2>
-  <p>Each card shows which setup it uses (<code>Plugin</code>, <code>Local hub</code>, or <code>Shared hub</code>) and links to the full walkthrough.</p>
+  <p>Each card shows which stage it uses (<code>Zero Hub</code>, <code>Local Hub</code>, or <code>Remote Hub</code>) and links to the full walkthrough.</p>
   <div class="filter-bar" data-filter-group="stories" role="group" aria-label="Filter stories">
     <button type="button" class="chip" data-filter="all" aria-pressed="true">All 31 stories</button>
     <button type="button" class="chip" data-filter="first-hour" aria-pressed="false">First hour &amp; previews</button>
@@ -225,19 +225,19 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
 
   <div class="grid3" data-filter-target="stories">
     <div class="card" data-tags="first-hour approvals">
-      <span class="badge ok">Plugin · Story 29 · Featured</span>
+      <span class="badge ok">Zero Hub · Story 29 · Featured</span>
       <h3>Share a working app + services with a teammate</h3>
       <p class="small">Pass staging settings plus X25519-sealed test keys or a budget-capped <code>ch_proxy_...</code> proxy token into memory — zero <code>.env</code> on disk, zero recipient signup, instant zero-rotation revoke.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read walkthrough</a></p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read walkthrough</a> · <a href="storyboards.html#env-share">Storyboard →</a></p>
     </div>
     <div class="card" data-tags="bases fleets">
-      <span class="badge ok">Plugin · Story 31 · New 12-Factor</span>
+      <span class="badge ok">Zero Hub · Story 31 · New 12-Factor</span>
       <h3>Immutable OCI Config Bundles (K8s 1.36+ Image Volumes)</h3>
-      <p class="small">Build a New 12-Factor service (<code>--config</code>, <code>--print-default-config</code>, <code>--validate-config</code>), auto-validate edits in <code>PostToolUse</code>, and pack a deterministic OCI bundle via <code>cub mini bundle build</code> for <code>volumes[].image</code>.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Read walkthrough</a></p>
+      <p class="small">Build a New 12-Factor service (<code>--config</code>, <code>--print-default-config</code>, <code>--validate-config</code>), auto-validate edits in <code>PostToolUse</code>, and pack a deterministic OCI bundle via <code>cub bundle build</code> for <code>volumes[].image</code>.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Read walkthrough</a> · <a href="storyboards.html#oci-bundle">Storyboard →</a></p>
     </div>
     <div class="card" data-tags="bases fleets">
-      <span class="badge ok">Plugin · Story 32 · &gt; 1 MiB Config</span>
+      <span class="badge ok">Zero Hub · Story 32 · &gt; 1 MiB Config</span>
       <h3>20 Grafana Dashboards via OCI Image Volumes</h3>
       <p class="small">Pack 20 Grafana JSON dashboards (~1.6 MiB, beating etcd’s 1 MiB <code>ConfigMap</code> cap) into a digest-pinned OCI Config Bundle mounted read-only at <code>/var/lib/grafana/dashboards</code>.</p>
       <p class="small"><a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Read walkthrough</a></p>
@@ -418,7 +418,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
 
 <section id="k8s-graduation">
   <h2>Growing into Kubernetes, GitOps &amp; GPU fleets</h2>
-  <p>Already using the plugin or <code>cub mini</code> on an app? These four stories show the direct path into Helm, Argo CD, Flux, Sveltos, NVIDIA AICR, and Kubara in the <a href="../site/">Kubernetes Workshop</a>.</p>
+  <p>Already using Zero Hub or Local Hub on an app? These four stories show the direct path into Helm, Argo CD, Flux, Sveltos, NVIDIA AICR, and Kubara in the <a href="../site/">Kubernetes Workshop</a>.</p>
   <div class="two">
     <div class="card">
       <span class="badge ok">Mini → GitOps</span>
@@ -428,8 +428,8 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
     </div>
     <div class="card">
       <span class="badge ok">Verified · Story 18.02</span>
-      <h3>Workshop Redis package → <code>cub mini</code> → Shared Hub</h3>
-      <p class="small">Take the tested <code>bitnami-redis</code> Catalog package through a local hub to a shared hub and live cluster while keeping staging reasons and two ready read replicas.</p>
+      <h3>Workshop Redis package → Local Hub → Remote Hub</h3>
+      <p class="small">Take the tested <code>bitnami-redis</code> Catalog package through a Local Hub to a Remote Hub and live cluster while keeping staging reasons and two ready read replicas.</p>
       <p class="small"><a href="../site/redis-walkthrough.html#local-to-shared">Follow the Redis handoff</a> · <a href="../site/listings/bitnami-redis-25-5-3-reuse-existing-secret.json">Workshop listing</a></p>
     </div>
     <div class="card">

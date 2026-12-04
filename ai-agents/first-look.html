@@ -235,7 +235,7 @@ footer > a:first-child { font-weight: 650; }
         <div class="snip">
           <span class="prompt-label">Terminal (pinned v0 clone + SHA256SUMS — no curl | bash)</span>
           <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
-"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" mini codex-setup</code></pre>
+"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup</code></pre>
         </div>
         <p class="small" style="margin:.35rem 0 0">In Codex CLI, run <code>/hooks</code>, approve the ConfigHub hooks once, then open a fresh chat in your project folder. (<a href="docs/codex.html#set-it-up">Checksum &amp; removal steps</a> · <a href="mini.md">Agent setup via <code>mini.md</code></a>)</p>
       </div>
@@ -251,7 +251,7 @@ footer > a:first-child { font-weight: 650; }
   </header>
 
   <section class="story" id="remember">
-    <p class="tag">01 · Plugin only · Runs only on your laptop · No servers, no account</p>
+    <p class="tag">01 · Zero Hub (plugin alone) · Runs only on your laptop · No servers, no account</p>
     <h2>Find out why a setting changed—even from before you installed</h2>
     <p class="problem">Git shows the edit after you commit. The plugin keeps the request with supported edits in <code>~/.confighub</code> right away, and can also recover edits from your last 30 days of local Claude Code sessions.</p>
 
@@ -281,7 +281,7 @@ footer > a:first-child { font-weight: 650; }
             <pre><code>Why is the cache on?</code></pre>
           </div>
           <p class="small only-claude">ConfigHub automatically supplies the recorded change and reason to your fresh chat. You can also inspect it directly with <code>/confighub:why cache</code>.</p>
-          <p class="small only-codex">You can also inspect the record in Terminal with <code>~/.codex/confighub/bin/confighub mini changes</code>.</p>
+          <p class="small only-codex">You can also inspect the record in Terminal with <code>cub agent changes</code> (or <code>~/.codex/confighub/bin/confighub agent changes</code>).</p>
         </li>
       </ol>
 
@@ -322,11 +322,11 @@ footer > a:first-child { font-weight: 650; }
   </section>
 
   <section class="story" id="preview">
-    <p class="tag">02 · Local hub (cub mini) · Safe previews &amp; saved settings</p>
+    <p class="tag">02 · Local Hub (127.0.0.1) · Safe previews &amp; saved settings</p>
     <h2>Try a change in a running preview before shipping it</h2>
-    <p class="problem">Testing a setting or reproducing a bug usually means touching the running app you already rely on. With the local hub, previews run on their own settings and tomorrow’s chat still knows where to find them.</p>
+    <p class="problem">Testing a setting or reproducing a bug usually means touching the running app you already rely on. With a Local Hub, previews run on their own settings and tomorrow’s chat still knows where to find them.</p>
     <div class="mini-note">
-      <p><strong>What’s added in Exercises 2 &amp; 3:</strong> Your agent runs <code>cub mini</code> behind the scenes (an auto-managed, free local store on <code>127.0.0.1</code>—no Docker, no account). Three plain environments: <strong>preview</strong> (temporary test copy on its own port), <strong>staging</strong> (shared test copy your agent can update freely), and <strong>production</strong> (protected copy that waits for your approval).</p>
+      <p><strong>What’s added in Exercises 2 &amp; 3:</strong> Your agent starts a Local Hub (<code>cub local start</code> — an auto-managed, free local store on <code>127.0.0.1</code>, no Docker, no account). Three plain environments: <strong>preview</strong> (temporary test copy on its own port), <strong>staging</strong> (shared test copy your agent can update freely), and <strong>production</strong> (protected copy that waits for your approval).</p>
     </div>
 
     <div class="story-body">
@@ -482,8 +482,8 @@ footer > a:first-child { font-weight: 650; }
 
   <section class="more" id="same-hub">
     <h2>When your team joins</h2>
-    <p>Move from the local hub to a shared hub on <code>confighub.com</code> or your own server with your current settings, reasons, and compact revision history intact (<a href="hub.html">how Shared Hub &amp; SSO work</a> · <a href="docs/from-plugin-to-confighub.html">graduation guide</a>). Teammates and CI then <a href="docs/examples/walkthroughs/story-22-priya-slack.html">approve changes as named owners</a> and manage <a href="docs/examples/walkthroughs/story-24-company-base.html">one base across ten services</a>. See <a href="docs/cub-mini-and-cub.html"><code>cub mini</code> vs. plain <code>cub</code></a> for the commands.</p>
-    <p>Already using Redis in the Kubernetes Workshop? <a href="../site/redis-walkthrough.html#local-to-shared">Follow the same Redis package from mini to a shared hub</a>. The staging change kept its reason, and the cluster had two ready read replicas after approval.</p>
+    <p>Move from your Local Hub to a Remote Hub on <code>confighub.com</code> or your own server with your current settings, reasons, and compact revision history intact (<a href="hub.html">how Remote Hub &amp; SSO work</a> · <a href="docs/from-plugin-to-confighub.html">graduation guide</a>). Teammates and CI then <a href="docs/examples/walkthroughs/story-22-priya-slack.html">approve changes as named owners</a> and manage <a href="docs/examples/walkthroughs/story-24-company-base.html">one base across ten services</a>. See the <a href="docs/cub-mini-and-cub.html">7-noun <code>cub</code> CLI reference</a> for the commands.</p>
+    <p>Already using Redis in the Kubernetes Workshop? <a href="../site/redis-walkthrough.html#local-to-shared">Follow the same Redis package from Local Hub to Remote Hub</a>. The staging change kept its reason, and the cluster had two ready read replicas after approval.</p>
   </section>
 
   <section class="more" id="operations">

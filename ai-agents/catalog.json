@@ -1,9 +1,11 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-03",
+  "generated_at": "2026-12-04",
   "install_version": "0.11.24-mini.53",
   "plugin_version": "0.99.42",
-  "canonical_cli": "cub mini",
+  "canonical_cli": "cub",
+  "canonical_nouns": ["env", "bundle", "agent", "repo", "secret", "inbox", "local"],
+  "slash_commands": ["/confighub:help", "/confighub:why", "/confighub:changes", "/confighub:inventory", "/confighub:staging", "/confighub:to-hub"],
   "title": "ConfigHub for Coding Agents",
   "base_url": "https://confighub.github.io/helm-expt/ai-agents/",
   "summary": "Build your app with Claude Code or Codex and keep it easy to change. Durable config for previews, linked starters, and production approvals with no platform to build first.",
@@ -17,26 +19,26 @@
     {
       "step": 1,
       "id": "plugin",
-      "name": "ConfigHub Plugin",
+      "name": "Zero Hub (ConfigHub Plugin)",
       "url": "https://confighub.github.io/helm-expt/ai-agents/plugin.html",
       "repo": "https://github.com/confighubai/confighub-mini-plugin",
-      "summary": "MIT-licensed hooks, launcher, starters, and deterministic OCI Config Bundle builder (cub mini bundle init|validate|build|inspect|podspec + PostToolUse --validate-config for K8s 1.36+ volumes[].image) for Claude Code and Codex. Keeps the request with supported setting edits in ~/.confighub (with first-run 30-day Claude transcript backfill and pattern-based credential redaction), zero background processes, and no account."
+      "summary": "MIT-licensed hooks, launcher, starters, and deterministic OCI Config Bundle builder (cub bundle init|validate|build|inspect|podspec + PostToolUse --validate-config for K8s 1.36+ volumes[].image) for Claude Code and Codex. Keeps the request with supported setting edits in ~/.confighub (with first-run 30-day Claude transcript backfill and pattern-based credential redaction), zero background processes, and no account."
     },
     {
       "step": 2,
       "id": "mini",
-      "name": "ConfigHub local hub",
+      "name": "Local Hub (127.0.0.1)",
       "url": "https://confighub.github.io/helm-expt/ai-agents/mini.html",
       "repo": "https://github.com/confighubai/confighub-mini-plugin",
-      "summary": "Free local hub on 127.0.0.1 for base, staging, and live environments, durable previews, linked starters across apps, scoped agent keys, and approved delivery."
+      "summary": "Free Local Hub on 127.0.0.1 for base, staging, and live environments, durable previews, linked starters across apps, scoped agent keys, and approved delivery."
     },
     {
       "step": 3,
       "id": "hub",
-      "name": "Shared ConfigHub",
+      "name": "Remote Hub (Cloud or VPC)",
       "url": "https://confighub.github.io/helm-expt/ai-agents/hub.html",
       "url_confighub": "https://confighub.github.io/helm-expt/site/confighub.html",
-      "summary": "Move current settings and their reasons to a hub teammates and CI can reach. Earlier revisions and delivery connections stay on the original hub."
+      "summary": "Move current settings and their reasons to a Remote Hub teammates and CI can reach (confighub.com or self-hosted Helm). Earlier revisions and delivery connections stay on the original hub."
     }
   ],
   "pages": [
@@ -72,7 +74,7 @@
     },
     {
       "path": "plugin.html",
-      "title": "The Plugin",
+      "title": "Zero Hub (The Plugin)",
       "purpose": "Local change history, slash commands, hooks, OCI Config Bundle CLI, and offline storage in ~/.confighub."
     },
     {
@@ -82,7 +84,7 @@
     },
     {
       "path": "hub.html",
-      "title": "Shared Hub (Cloud or VPC)",
+      "title": "Remote Hub (Cloud or VPC)",
       "purpose": "Team approvals, PR-triggered isolated environments, shared starters across many apps, and bridge to Kubernetes."
     },
     {
@@ -113,7 +115,7 @@
     {
       "path": "docs/examples/walkthroughs/story-31-oci-config-bundles.html",
       "title": "Story 31: Immutable OCI Config Bundles (K8s 1.36+ Image Volumes)",
-      "purpose": "Build deterministic non-secret OCI Config Bundles via confighub mini bundle with PostToolUse --validate-config and volumes[].image mounts."
+      "purpose": "Build deterministic non-secret OCI Config Bundles via cub bundle with PostToolUse --validate-config and volumes[].image mounts."
     },
     {
       "path": "docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html",
@@ -128,11 +130,11 @@
     {
       "path": "learn.html",
       "title": "Learn ConfigHub, step by step",
-      "purpose": "Plain-English step-by-step guide from offline plugin to previews, gated production, real hosts, and shared hub."
+      "purpose": "Plain-English step-by-step guide from Zero Hub plugin to Local Hub previews, gated production, real hosts, and Remote Hub."
     },
     {
       "path": "docs/install-mini.html",
-      "title": "Install confighub mini (0.11.24-mini.53)",
+      "title": "Install Local Hub (0.11.24-mini.53)",
       "purpose": "Exact download, SHA-256 checksum verification, platform limits (macOS/Linux), and uninstall steps."
     },
     {
@@ -142,8 +144,8 @@
     },
     {
       "path": "docs/cub-mini-and-cub.html",
-      "title": "cub mini and plain cub",
-      "purpose": "Complete command mapping from every cub mini wrapper to plain cub, including mini-only helpers."
+      "title": "7-noun cub CLI reference (Zero, Local & Remote Hub)",
+      "purpose": "Complete command reference across the 7 canonical cub <noun> <verb> groups, compatibility aliases, and Remote Hub commands."
     },
     {
       "path": "docs/security.html",

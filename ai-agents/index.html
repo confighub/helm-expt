@@ -173,7 +173,7 @@ section > :is(.two, .grid3, .tablewrap, .demo-card) { margin-top: 1.25rem; }
 .term .ok { color: var(--mint); }
 .term .wait { color: #f8d791; }
 .term .bad { color: #ffb5ac; }
-.badge { display: inline-flex; width: fit-content; padding: .16rem .48rem; border-radius: .27rem; font-size: .75rem; line-height: 1.4; font-weight: 600; }
+.badge { display: inline-flex; width: fit-content; white-space: nowrap; padding: .16rem .48rem; border-radius: .27rem; font-size: .75rem; line-height: 1.4; font-weight: 600; }
 .badge.ok { color: var(--positive); background: var(--positive-bg); }
 .badge.wait { color: var(--caution); background: var(--caution-bg); }
 .badge.soft { color: var(--ink); background: var(--soft); }
@@ -257,7 +257,7 @@ footer p { max-width: none; }
           <div class="snip">
             <button type="button" class="copy-btn" data-copy aria-label="Copy Codex CLI install">Copy</button>
             <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
-"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" mini codex-setup</code></pre>
+"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup</code></pre>
           </div>
           <p class="small" style="margin:.45rem 0 0;color:#c7d8e8">Pinned <code>v0</code> clone with fail-closed <code>SHA256SUMS</code> (no <code>curl | bash</code>). <a href="docs/codex.html#set-it-up" style="color:#b5eddb">Checksum &amp; removal steps →</a> · <a href="docs/security.html" style="color:#b5eddb">Security &amp; privacy →</a></p>
         </div>
@@ -308,11 +308,11 @@ footer p { max-width: none; }
     </div>
     <div class="card" style="padding:1rem 1.05rem">
       <h3 style="font-size:1rem">Deliver settings to any host</h3>
-      <p class="small" style="margin-top:.3rem"><code>cub mini deliver</code> sends approved settings to Vercel, Fly, Heroku, Unikraft, or K8s while your host deploys the code. <a href="guides.html#new-app-to-host">New app to host (4 steps) →</a></p>
+      <p class="small" style="margin-top:.3rem"><code>cub repo deliver</code> sends approved settings to Vercel, Fly, Heroku, Unikraft, or K8s while your host deploys the code. <a href="guides.html#new-app-to-host">New app to host (4 steps) →</a></p>
     </div>
     <div class="card" style="padding:1rem 1.05rem">
       <h3 style="font-size:1rem">Always easy to go back</h3>
-      <p class="small" style="margin-top:.3rem">Undo only config edits (<code>bin/confighub mini undo</code> or <code>cub mini undo</code>), roll back settings, or <a href="docs/journeys/going-back.html">export plain files</a> and leave anytime.</p>
+      <p class="small" style="margin-top:.3rem">Undo only config edits (<code>cub agent undo</code>), roll back settings, or <a href="docs/journeys/going-back.html">export plain files</a> and leave anytime.</p>
     </div>
   </div>
 </section>
@@ -354,8 +354,8 @@ footer p { max-width: none; }
       </div>
 
       <div class="beat" data-beat-pane="1">
-        <span class="badge ok">Plugin alone · zero background processes</span>
-        <p class="small" style="margin:.6rem 0 .25rem"><strong>You ask in a fresh chat:</strong> <code>“Why is the cache on?”</code> (or <code>/confighub:why cache</code>)</p>
+        <span class="badge ok">Zero Hub · zero background processes</span>
+        <p class="small" style="margin:.6rem 0 .25rem"><strong>You ask in a fresh chat:</strong> <code>“Why is the cache on?”</code> (or <code>/confighub:why cache</code> · <code>cub agent why cache</code>)</p>
         <pre class="term"><span class="ok">╭─ ConfigHub · Why cache changed ───────────────────────────────────────╮</span>
 │ <span class="ok">└──</span> <strong>app-config.json</strong>                                                   │
 │     ├── <strong>cache</strong>: false <span class="ok">→ true</span>                                           │
@@ -363,11 +363,11 @@ footer p { max-width: none; }
 <span class="ok">├───────────────────────────────────────────────────────────────────────┤</span>
 │ <span class="dim">recorded locally in ~/.confighub (offline, no hub needed)</span>             │
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
-        <p class="small" style="margin:0">Every edit keeps its reason locally before you commit, so fresh chats don’t overwrite earlier decisions. <a href="plugin.html">How the plugin works →</a></p>
+        <p class="small" style="margin:0">Every edit keeps its reason locally before you commit, so fresh chats don’t overwrite earlier decisions. <a href="plugin.html">How Zero Hub works →</a></p>
       </div>
 
       <div class="beat" data-beat-pane="2" hidden>
-        <span class="badge ok">Local hub · isolated preview on 127.0.0.1</span>
+        <span class="badge ok">Local Hub · isolated preview on 127.0.0.1</span>
         <p class="small" style="margin:.6rem 0 .25rem"><strong>You ask your agent:</strong> <code>“Try a warmer greeting in preview.”</code></p>
         <pre class="term"><span class="ok">╭─ ConfigHub · greeter ─────────────────────────────────────────────────╮</span>
 │ ├── preview     <span class="ok">● http://127.0.0.1:49210</span>  GREETING="Welcome!"         │
@@ -380,13 +380,13 @@ footer p { max-width: none; }
       </div>
 
       <div class="beat" data-beat-pane="3" hidden>
-        <span class="badge wait">Scoped agent key · owner approves</span>
+        <span class="badge wait">Local or Remote Hub · scoped key, owner approves</span>
         <p class="small" style="margin:.6rem 0 .25rem"><strong>You ask your agent:</strong> <code>“Scale production to 4 replicas for the sale.”</code></p>
         <pre class="term"><span class="ok">╭─ ConfigHub · api · production approval waiting ───────────────────────╮</span>
 │ ├── staging     <span class="ok">✓ updated by agent</span>        replicas: 2 → 4             │
 │ ├── agent key   <span class="bad">✗ self-approval blocked</span>   only a named approver signs │
 │ └── production  <span class="wait">⏳ waiting for your yes</span>   replicas: 2 → 4             │
-│                 └── <span class="dim">in your terminal: cub mini approve BASE/ORDER</span>     │
+│                 └── <span class="dim">in your terminal: cub inbox approve BASE/ORDER</span>    │
 <span class="ok">├───────────────────────────────────────────────────────────────────────┤</span>
 │ <span class="dim">reason: "Four for the sale" · live traffic unchanged until approved</span>   │
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
@@ -394,14 +394,14 @@ footer p { max-width: none; }
       </div>
 
       <div class="beat" data-beat-pane="4" hidden>
-        <span class="badge ok">Pre-edit locks + test-mode boot guardrail</span>
-        <p class="small" style="margin:.6rem 0 .25rem"><strong>You run:</strong> <code>cub mini exec --app shop --mode test --capture -- daytona exec -- npm test</code></p>
+        <span class="badge ok">Zero Hub · pre-edit locks + test-mode boot guardrail</span>
+        <p class="small" style="margin:.6rem 0 .25rem"><strong>You run:</strong> <code>cub env exec --app shop --mode test --capture -- daytona exec -- npm test</code></p>
         <pre class="term"><span class="ok">╭─ ConfigHub · Safe sandbox mode · shop ────────────────────────────────╮</span>
-│ ├── locks       <span class="ok">✓ mini lock STRIPE_MODE</span>   pre-edit check blocks edits │
+│ ├── locks       <span class="ok">✓ cub agent lock STRIPE_MODE</span>  pre-edit check blocks   │
 │ ├── boot check  <span class="ok">✓ --mode test</span>             sk_live_* &amp; prod blocked    │
 │ ├── teardown    <span class="dim">✗ sandbox exited</span>          container &amp; local disk gone │
 │ └── captured    <span class="wait">⏳ waiting (BATCH_SIZE: 120 → 240)</span>                    │
-│                 └── <span class="dim">review: cub mini waiting --card · or: mini undo</span>   │
+│                 └── <span class="dim">review: cub inbox list --card · or: cub agent undo</span>│
 <span class="ok">╰───────────────────────────────────────────────────────────────────────╯</span></pre>
         <p class="small" style="margin:0">Test mode blocks live credentials before boot, locks protect key edits, and sandbox changes land cleanly in your inbox. <a href="guides.html#daytona">Sandbox guide →</a></p>
       </div>
@@ -434,7 +434,7 @@ footer p { max-width: none; }
     <div class="card">
       <span class="badge ok">Starters · Next.js, Fly &amp; Add-ons</span>
       <h3>Vercel + Stripe, Fly.io (Rails &amp; Node), Supabase &amp; Resend</h3>
-      <p class="small">Keep test vs. live keys separated, roll Fly Machines with zero image rebuilds (verified live on Rails &amp; Node/Express), or export any hardened app as a 1-file MIT starter (<code>starter-export</code>).</p>
+      <p class="small">Keep test vs. live keys separated, roll Fly Machines with zero image rebuilds (verified live on Rails &amp; Node/Express), or export any hardened app as a 1-file MIT starter (<code>cub repo starter-export</code>).</p>
       <p class="small"><a href="starters.html">All 17 YAML starters →</a> · <a href="guides.html">Six 1-screen host guides →</a></p>
     </div>
   </div>
@@ -460,13 +460,13 @@ package.json                              ├─▶ <strong>staging</strong>    
     <div class="card">
       <span class="badge ok">2. Protect live production</span>
       <h3>Staging stays fast; live waits for you</h3>
-      <p class="small">The plugin alone refuses direct production secret/env commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>) once so the agent pauses and asks (plain <code>fly deploy</code> / <code>vercel --prod</code> are not blocked by hooks). Type <code>/confighub:staging</code> for a hard server-side gate where you approve (<code>cub mini approve BASE/ORDER</code>) and deliver in your terminal.</p>
+      <p class="small">Zero Hub (the plugin alone) refuses direct production secret/env commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>) once so the agent pauses and asks (plain <code>fly deploy</code> / <code>vercel --prod</code> are not blocked by hooks). Type <code>/confighub:staging</code> to start a Local Hub with a hard server-side gate where you approve (<code>cub inbox approve BASE/ORDER</code>) and deliver in your terminal.</p>
       <p class="small"><a href="first-look.html#hosted-tries">See live host guides →</a></p>
     </div>
     <div class="card">
       <span class="badge wait">3. GitOps &amp; team audit</span>
       <h3>Keep Git, Argo CD, and Flux</h3>
-      <p class="small">Start read-only with the standalone <a href="docs/inventory.html">Inventory</a> binary (no plugin/hooks needed) or <code>/confighub:inventory</code>, add per-value <a href="docs/review-readme.html">GitHub PR review comments</a>, and step up to a shared hub or self-hosted Helm + OIDC anytime.</p>
+      <p class="small">Start read-only with the standalone <a href="docs/inventory.html">Inventory</a> binary (no plugin/hooks needed) or <code>/confighub:inventory</code>, add per-value <a href="docs/review-readme.html">GitHub PR review comments</a>, and step up to a Remote Hub (cloud or self-hosted Helm + OIDC) anytime.</p>
       <p class="small"><a href="guides.html#helm-sso">Platform &amp; GitOps guide →</a></p>
     </div>
   </div>
@@ -497,28 +497,52 @@ package.json                              ├─▶ <strong>staging</strong>    
 </section>
 
 <section id="why-how">
-  <h2>One ConfigHub: start with the plugin, run the hub anywhere (like a database)</h2>
-  <p>It is all just ConfigHub — structured app &amp; infra config, isolated preview/staging environments, policy rules, and approvals. Start locally with the lightweight plugin, then run the hub locally or in the cloud/VPC (like moving from a local file to local Postgres to hosted Postgres) with the exact same <code>cub</code> commands and Units:</p>
+  <h2>One ConfigHub: Zero Hub → Local Hub → Remote Hub</h2>
+  <p>Start with <strong>Zero Hub</strong> (the lightweight plugin alone — no server, no account), add a <strong>Local Hub</strong> on <code>127.0.0.1</code> when you want isolated previews and gated production, or graduate to a <strong>Remote Hub</strong> (<code>confighub.com</code> or self-hosted Helm) for teams, CI, and clusters — using the same 7 <code>cub &lt;noun&gt; &lt;verb&gt;</code> groups at every stage:</p>
 
-  <div class="grid3">
-    <div class="card">
-      <span class="badge ok">On-ramp · Plugin in your folder</span>
-      <h3>Start inside Claude Code or Codex</h3>
-      <p class="small">Lightweight local plugin (nothing sent out; adds ~20 ms per step). Stores change reasons locally in <code>~/.confighub</code>, warns before silent overwrites, and holds direct prod secret/env commands on the first attempt (or <em>every</em> attempt with <code>CUB_MINI_MODE=team</code>).</p>
-      <p class="small"><a href="plugin.html">How the Plugin works →</a></p>
+  <div class="tablewrap" style="margin-top:1.15rem">
+    <table>
+      <thead><tr><th>Stage</th><th>What runs</th><th>Unlocks</th><th>Start with</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="badge ok">Zero Hub</span><br><strong>Plugin alone</strong></td>
+          <td>Free, MIT open-source plugin. <strong>Zero background servers</strong>, offline, macOS/Linux (~20 ms pre-tool).</td>
+          <td>Remember why settings changed across chats, block silent undos, lock keys, config-only undo (<code>cub agent undo</code>), in-memory env share (<code>cub env share</code>), and OCI config bundles (<code>cub bundle</code>).</td>
+          <td><code>claude plugin install</code> · <a href="plugin.html">Zero Hub →</a></td>
+        </tr>
+        <tr>
+          <td><span class="badge ok">Local Hub</span><br><strong>127.0.0.1 hub</strong></td>
+          <td>Free, MIT open-source local server + PostgreSQL on <code>127.0.0.1</code> (~300 MB compressed / ~575 MB unpacked, ~70 MB RAM, no Docker, no account).</td>
+          <td>Isolated local previews, <code>base</code> / <code>staging</code> / <code>live</code> copies, scoped agent keys, human-approved production (<code>cub inbox approve BASE/ORDER</code>), 1:1 delivery, and cross-host migration.</td>
+          <td><code>/confighub:staging</code> or <code>cub local start</code> · <a href="mini.html">Local Hub →</a></td>
+        </tr>
+        <tr>
+          <td><span class="badge soft">Remote Hub</span><br><strong>Cloud or VPC</strong></td>
+          <td>Hosted on <a href="https://confighub.com">confighub.com</a> or <a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>.</td>
+          <td>Teammates, PR-triggered isolated environments, named human approvers, CI agents, signed audit trails, and fleet-wide operational truth with plain <code>cub</code>.</td>
+          <td><code>/confighub:to-hub</code> or <code>cub local to-hub</code> · <a href="hub.html">Remote Hub →</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:1.15rem;width:100%">
+    <span class="badge soft">7 canonical cub &lt;noun&gt; &lt;verb&gt; groups · 6 Claude slash commands</span>
+    <div class="tablewrap" style="width:100%;margin-top:.35rem;border:0">
+      <table>
+        <thead><tr><th>Command group</th><th>Core verbs</th><th>Stage</th></tr></thead>
+        <tbody>
+          <tr><td><code>cub env</code></td><td><code>share</code>, <code>join</code>, <code>exec</code>, <code>preview</code>, <code>shell</code>, <code>try</code></td><td><span class="badge ok">Zero Hub</span> <span class="small">(+ Hub preview)</span></td></tr>
+          <tr><td><code>cub bundle</code></td><td><code>init</code>, <code>validate</code>, <code>build</code>, <code>inspect</code>, <code>podspec</code></td><td><span class="badge ok">Zero Hub</span></td></tr>
+          <tr><td><code>cub agent</code></td><td><code>why</code>, <code>changes</code>, <code>lock</code>, <code>undo</code>, <code>halt</code>, <code>card</code>, <code>permissions</code>, <code>checks</code>, <code>require-approval</code>, <code>reach</code>, <code>revoke</code>, <code>auth</code>, <code>setup</code></td><td><span class="badge ok">Zero Hub</span> <span class="small">(+ Hub keys)</span></td></tr>
+          <tr><td><code>cub repo</code></td><td><code>inventory</code>, <code>review</code>, <code>adopt</code>, <code>deliver</code>, <code>rollback</code>, <code>upload</code>, <code>set</code>, <code>status</code>, <code>drift</code>, <code>upgrade</code>, <code>starter</code>, <code>starter-export</code>, <code>deploy-from-hub</code>, <code>back-to-git</code></td><td><span class="badge soft">Zero → Local / Remote</span></td></tr>
+          <tr><td><code>cub secret</code></td><td><code>set</code>, <code>list</code>, <code>files</code>, <code>pull</code>, <code>pull-key</code></td><td><span class="badge wait">Local / Remote Hub</span></td></tr>
+          <tr><td><code>cub inbox</code></td><td><code>list</code>, <code>approve</code>, <code>refuse</code>, <code>review</code></td><td><span class="badge wait">Local / Remote Hub</span></td></tr>
+          <tr><td><code>cub local</code></td><td><code>start</code>, <code>stop</code>, <code>status</code>, <code>uninstall</code>, <code>connect</code>, <code>offer</code>, <code>copy</code>, <code>to-hub</code></td><td><span class="badge soft">Local ↔ Remote</span></td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="card">
-      <span class="badge ok">Local hub · Offline or pre-approval</span>
-      <h3>Local ConfigHub hub (<code>cub mini</code>)</h3>
-      <p class="small">When neither SaaS nor an in-house server is available or approved yet, run <code>/confighub:staging</code> for isolated previews, staging vs. live copies, 1:1 delivery, and one-command rollback. No Docker, no account, zero data leaving your laptop.</p>
-      <p class="small"><a href="mini.html">How the local hub works →</a></p>
-    </div>
-    <div class="card">
-      <span class="badge soft">Cloud or VPC hub · Teams, PRs &amp; clusters</span>
-      <h3>Hosted (<code>confighub.com</code>) or self-hosted Helm</h3>
-      <p class="small">The shared hub reachable by teammates, CI, PR-triggered isolated environments, and clusters from minute one — hosted on <code>confighub.com</code> or self-hosted in your VPC with Helm + OIDC/SSO. Same Units and commands; zero rewrite when moving.</p>
-      <p class="small"><a href="hub.html">How Shared Hub &amp; SSO work →</a></p>
-    </div>
+    <p class="small" style="margin:.45rem 0 0"><strong>Claude Code slash commands (6):</strong> <code>/confighub:help</code> · <code>/confighub:why</code> · <code>/confighub:changes</code> · <code>/confighub:inventory</code> · <code>/confighub:staging</code> · <code>/confighub:to-hub</code>. <em>Compatibility:</em> legacy <code>cub mini ...</code> commands remain supported as a silent alias. <a href="docs/cub-mini-and-cub.html">Full CLI reference →</a> · <a href="storyboards.html">4 interactive storyboards →</a></p>
   </div>
 
   <div class="card" style="margin-top:1.2rem">
@@ -533,22 +557,22 @@ package.json                              ├─▶ <strong>staging</strong>    
   </div>
 
   <div class="callout">
-    <strong>ConfigHub does not deploy your app or scaffold code.</strong> <code>cub mini deliver</code> sends approved settings to your linked host; your host CLI (Vercel, Fly, Heroku, Unikraft) or GitOps controller (Argo CD, Flux, Sveltos) deploys the code. A <strong>starter</strong> is a 1-file YAML of default settings and reasons, not a code template. <strong>New app or existing app?</strong> Fits by tier, not app age: <strong>Plugin</strong> works in any folder (even empty) · <strong>Local hub</strong> fits any app with staging + prod · <strong>Compare / Inventory</strong> fit existing deployed apps · <strong>Shared defaults</strong> pay off from app #2 onward (<a href="guides.html#new-app-to-host">New app to host (4 steps)</a> · <a href="docs/journeys/new-app.html">New app</a> · <a href="docs/journeys/existing-app.html">Existing app</a>). <em>Hard-gate boundary:</em> server-side production approval only enforces a hard gate when raw host production credentials stay out of the agent’s shell (if the agent holds your logged-in host CLI, use <code>CUB_MINI_MODE=team</code> or run host deploys in your own terminal — <a href="trust.html">Proof &amp; limits</a> · <a href="docs/security.html">Security review</a>).
+    <strong>ConfigHub does not deploy your app or scaffold code.</strong> <code>cub repo deliver</code> sends approved settings to your linked host; your host CLI (Vercel, Fly, Heroku, Unikraft) or GitOps controller (Argo CD, Flux, Sveltos) deploys the code. A <strong>starter</strong> is a 1-file YAML of default settings and reasons, not a code template. <strong>New app or existing app?</strong> Fits by stage, not app age: <strong>Zero Hub</strong> works in any folder (even empty) · <strong>Local Hub</strong> fits any app with staging + prod · <strong>Compare / Inventory</strong> fit existing deployed apps · <strong>Shared defaults</strong> pay off from app #2 onward (<a href="guides.html#new-app-to-host">New app to host (4 steps)</a> · <a href="docs/journeys/new-app.html">New app</a> · <a href="docs/journeys/existing-app.html">Existing app</a>). <em>Hard-gate boundary:</em> server-side production approval only enforces a hard gate when raw host production credentials stay out of the agent’s shell (if the agent holds your logged-in host CLI, use <code>CUB_MINI_MODE=team</code> or run host deploys in your own terminal — <a href="trust.html">Proof &amp; limits</a> · <a href="docs/security.html">Security review</a>).
   </div>
 
   <details style="margin-top:1rem">
     <summary><strong>Architecture &amp; what moves vs. what stays</strong> (Git, Helm, Argo CD / Flux, and ConfigHub)</summary>
     <pre class="term" style="margin:.75rem 0 0">You + Coding Agent (Claude Code / Codex)
   ├── Code edits ──────────────────────────────▶ Git (your repo &amp; PRs stay yours)
-  └── Config edits + reasons ──▶ ConfigHub Hub (local 127.0.0.1 or shared)
+  └── Config edits + reasons ──▶ ConfigHub (Zero Hub → Local Hub 127.0.0.1 → Remote Hub)
                                    ├── preview / staging  (agent updates freely)
-                                   └── production ⏳ ──(your approve BASE/ORDER)──▶ Vercel / Fly / Heroku / Unikraft / Argo CD &amp; Flux</pre>
+                                   └── production ⏳ ──(cub inbox approve BASE/ORDER)──▶ Vercel / Fly / Heroku / Unikraft / Argo CD &amp; Flux</pre>
     <div class="tablewrap" style="margin:.75rem 0 0">
       <table>
         <thead><tr><th>Tool</th><th>What stays where it is</th><th>What ConfigHub adds</th></tr></thead>
         <tbody>
           <tr><td><strong>Git</strong></td><td>All source code, Dockerfiles, PR reviews, and commit history.</td><td>Uncommitted setting reasons, cross-session memory, and durable environment copies above files.</td></tr>
-          <tr><td><strong>Cloud hosts</strong> (Vercel, Fly, Heroku, Unikraft)</td><td>Runtime execution, TLS, scaling, and secret storage.</td><td>1:1 approved config delivery, live drift checks (<code>deliver --compare</code>), and cross-service migration.</td></tr>
+          <tr><td><strong>Cloud hosts</strong> (Vercel, Fly, Heroku, Unikraft)</td><td>Runtime execution, TLS, scaling, and secret storage.</td><td>1:1 approved config delivery, live drift checks (<code>cub repo deliver --compare</code>), and cross-service migration.</td></tr>
           <tr><td><strong>Helm</strong></td><td>Upstream charts and chart versioning.</td><td>Preserves custom values and reasons across chart upgrades (<a href="docs/your-own-chart.html">Helm guide</a>).</td></tr>
           <tr><td><strong>Argo CD / Flux</strong></td><td>Cluster reconciliation and rollout controllers (Argo CD 3.1+ for OCI).</td><td>Read-only repo inventory, PR diffs, and optional OCI delivery of exact approved revisions (<a href="docs/gitops-over-oci.html">GitOps over OCI</a>).</td></tr>
           <tr><td><strong>Secrets &amp; API brokers</strong> (Vault, 1Password, Secret Manager, LiteLLM)</td><td>Plaintext secrets, KMS rotation, and LLM gateway billing stay in your existing vault or gateway (or an optional self-hosted <code>agentauth-server</code> dev relay).</td><td>ConfigHub Core holds structured non-secret config, wiring, and approvals only; the runtime CLI spoke resolves refs strictly into child process memory (zero <code>.env</code> on disk — <a href="stories.html#killer-story">3-layer boundary</a> · <a href="auth.md"><code>auth.md</code></a>).</td></tr>
@@ -559,29 +583,20 @@ package.json                              ├─▶ <strong>staging</strong>    
   </details>
 
   <details style="margin-top:1rem">
-    <summary><strong>Which install do I need?</strong> (Footprint &amp; 7-term glossary)</summary>
-    <div class="tablewrap" style="margin:.75rem 0 0">
-      <table>
-        <thead><tr><th>Setup</th><th>What runs</th><th>Best for</th></tr></thead>
-        <tbody>
-          <tr><td><strong>1. Plugin only</strong> (default)</td><td>Free, MIT open-source plugin. <strong>Zero background servers</strong>, offline, macOS/Linux.</td><td>Remembering why settings changed across chats, blocking silent undos, locking keys, and config-only undo (<code>bin/confighub mini undo</code>).</td></tr>
-          <tr><td><strong>2. Local hub</strong> (<code>/confighub:staging</code>)</td><td>Free, MIT open-source local server + PostgreSQL on <code>127.0.0.1</code> (~300 MB compressed / ~575 MB unpacked on disk, ~70 MB RAM, no Docker, no account; links <code>cub</code> on <code>$PATH</code>; limits Claude’s sandbox network to localhost—run <code>npm install</code>/host CLIs in your own terminal).</td><td>Isolated local previews, staging vs. human-approved production (agent proposes; you approve <code>cub mini approve BASE/ORDER</code> and deliver in your terminal), and cross-service migration.</td></tr>
-          <tr><td><strong>3. Shared hub</strong> (<code>/confighub:to-hub</code>)</td><td>Hosted on <a href="https://confighub.com">confighub.com</a> or <a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>.</td><td>Teams, PR-triggered isolated environments, named human approvers, CI agents, and fleet-wide operational truth with plain <code>cub</code>.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small" style="margin-top:.75rem"><strong>Key terms in 30 seconds</strong> (<a href="docs/words.html">full glossary →</a>): <strong>hub</strong> = server + Postgres storing settings, reasons, and approvals · <strong>component</strong> = one app or service grouping its base and copies · <strong>space</strong> = an environment folder (<code>base</code>, <code>staging</code>, <code>live</code>) holding Units · <strong>variant</strong> = one environment copy derived from the base · <strong>unit</strong> = one stored config document · <strong>starter</strong> = versioned YAML defaults apps stay linked to · <strong>change order</strong> = proposed change (<code>BASE/ORDER</code> from <code>cub mini waiting</code>) waiting for your yes.</p>
+    <summary><strong>Footprint &amp; 7-term glossary</strong> (sandbox networking &amp; core concepts)</summary>
+    <p class="small" style="margin-top:.75rem"><strong>Local Hub sandbox note:</strong> running <code>/confighub:staging</code> starts the local hub on <code>127.0.0.1</code>, links <code>cub</code> on <code>$PATH</code>, and limits Claude’s sandbox network to localhost—run <code>npm install</code> or host CLIs in your own terminal.</p>
+    <p class="small" style="margin-top:.55rem"><strong>Key terms in 30 seconds</strong> (<a href="docs/words.html">full glossary →</a>): <strong>hub</strong> = server + Postgres storing settings, reasons, and approvals · <strong>component</strong> = one app or service grouping its base and copies · <strong>space</strong> = an environment folder (<code>base</code>, <code>staging</code>, <code>live</code>) holding Units · <strong>variant</strong> = one environment copy derived from the base · <strong>unit</strong> = one stored config document · <strong>starter</strong> = versioned YAML defaults apps stay linked to · <strong>change order</strong> = proposed change (<code>BASE/ORDER</code> from <code>cub inbox list</code>) waiting for your yes.</p>
   </details>
 
   <details style="margin-top:.75rem">
     <summary><strong>For teams &amp; platform leads:</strong> 1 app today → 1,000 apps tomorrow (same durable config)</summary>
     <div class="tablewrap" style="margin:.75rem 0 0">
       <table>
-        <thead><tr><th>Same durable config</th><th>1 app today (plugin + local hub)</th><th>1,000 apps tomorrow (shared hub + <code>cub</code>)</th></tr></thead>
+        <thead><tr><th>Same durable config</th><th>1 app today (Zero Hub + Local Hub)</th><th>1,000 apps tomorrow (Remote Hub + <code>cub</code>)</th></tr></thead>
         <tbody>
           <tr><td><strong>Operational truth</strong></td><td>No fiddly <code>.env</code> files—settings &amp; reasons survive chats, sandboxes, and host switches (<code>✓ in sync</code> vs <code>⚠ drifted</code>).</td><td>Org-wide operational truth across every app, cloud, and cluster (<code>cub resource list --where ...</code>, <code>cub unit blame</code>).</td></tr>
           <tr><td><strong>Creation &amp; reuse</strong></td><td>Start a second app or let a colleague fork yours—inheriting fixes while keeping each app’s overrides.</td><td>Golden bases across a fleet: push one shared fix to 50 services while every team’s overrides stay intact.</td></tr>
-          <tr><td><strong>Built-in guardrails</strong></td><td>Agents change staging freely, production waits for your yes (when scoped), keys lock, and <code>undo</code> rolls back cleanly.</td><td>Named human approvers, per-agent keys, instant revocation, signed audit trails, and OIDC/SSO.</td></tr>
+          <tr><td><strong>Built-in guardrails</strong></td><td>Agents change staging freely, production waits for your yes (when scoped), keys lock, and <code>cub agent undo</code> rolls back cleanly.</td><td>Named human approvers, per-agent keys, instant revocation, signed audit trails, and OIDC/SSO.</td></tr>
           <tr><td><strong>Sandboxes to hand</strong></td><td>Local port previews, Friday-replay previews, and disposable Daytona sandboxes whose winning settings survive teardown.</td><td>Unattended CI &amp; multi-agent workflows proposing exact-revision changes for weeks, plus OCI delivery to Argo CD / Flux.</td></tr>
         </tbody>
       </table>
@@ -613,9 +628,9 @@ package.json                              ├─▶ <strong>staging</strong>    
         <tbody>
           <tr><td><a href="starters.html#starter-web">Web (<code>.env</code> / JSON)</a></td><td>Local &amp; VM</td><td>Staging + gated production copies for any app (<a href="docs/examples/walkthroughs/starter-web.html">Walkthrough →</a>).</td></tr>
           <tr><td><a href="starters.html#starter-vercel">Next.js on Vercel</a> · <a href="guides.html#fly">Fly.io (Rails, Node, any <code>fly.toml</code>)</a></td><td>1:1 live delivery</td><td>Agents edit staging; approved revisions push &amp; roll back cleanly (<a href="guides.html#vercel">Vercel</a> · <a href="guides.html#fly">Fly</a>).</td></tr>
-          <tr><td><a href="guides.html#heroku">Heroku → Fly / Vercel</a></td><td>Compare &amp; move</td><td><code>cub mini deliver --compare</code> checks drift and migrates live env vars safely (<a href="guides.html#heroku">Guide →</a>).</td></tr>
-          <tr><td><a href="starters.html#starter-argocd">Argo CD</a> · <a href="starters.html#starter-flux">Flux</a> · <a href="starters.html#starter-sveltos">Sveltos</a></td><td>AI starter packs · Inventory (Helm &amp; Kustomize) · OCI delivery (Kustomize, Argo CD 3.1+)</td><td><strong>Read-only inventory &amp; AI repo packs work today</strong> for Helm &amp; Kustomize (<a href="docs/inventory.html">Inventory guide</a> · <a href="docs/examples/walkthroughs/starter-flux-ai.html">Flux AI</a> · <a href="docs/examples/walkthroughs/starter-argocd-ai.html">Argo AI</a> · <a href="docs/examples/walkthroughs/starter-sveltos-ai.html">Sveltos partner kit</a>). Automated <code>cub mini deploy-from-hub</code> repointing is Kustomize-only (<a href="../site/bring-argo-into-confighub.html">Argo onboarding (K8s Workshop)</a>); Stage 3 Helm OCI uses <code>cub helm</code> rendered Units.</td></tr>
-          <tr><td><a href="docs/your-own-chart.html">Your own Helm chart</a></td><td>Helm values + upgrades</td><td>Renders charts into ConfigHub Units so custom values &amp; reasons survive upgrades (<a href="docs/your-own-chart.html">Helm guide →</a>). <em>Limits:</em> no Helm release on cluster, Helm hooks dropped, ~12 large charts per local hub (use a shared hub for 40+).</td></tr>
+          <tr><td><a href="guides.html#heroku">Heroku → Fly / Vercel</a></td><td>Compare &amp; move</td><td><code>cub repo deliver --compare</code> checks drift and migrates live env vars safely (<a href="guides.html#heroku">Guide →</a>).</td></tr>
+          <tr><td><a href="starters.html#starter-argocd">Argo CD</a> · <a href="starters.html#starter-flux">Flux</a> · <a href="starters.html#starter-sveltos">Sveltos</a></td><td>AI starter packs · Inventory (Helm &amp; Kustomize) · OCI delivery (Kustomize, Argo CD 3.1+)</td><td><strong>Read-only inventory &amp; AI repo packs work today</strong> for Helm &amp; Kustomize (<a href="docs/inventory.html">Inventory guide</a> · <a href="docs/examples/walkthroughs/starter-flux-ai.html">Flux AI</a> · <a href="docs/examples/walkthroughs/starter-argocd-ai.html">Argo AI</a> · <a href="docs/examples/walkthroughs/starter-sveltos-ai.html">Sveltos partner kit</a>). Automated <code>cub repo deploy-from-hub</code> repointing is Kustomize-only (<a href="../site/bring-argo-into-confighub.html">Argo onboarding (K8s Workshop)</a>); Remote Hub Helm OCI uses <code>cub helm</code> rendered Units.</td></tr>
+          <tr><td><a href="docs/your-own-chart.html">Your own Helm chart</a></td><td>Helm values + upgrades</td><td>Renders charts into ConfigHub Units so custom values &amp; reasons survive upgrades (<a href="docs/your-own-chart.html">Helm guide →</a>). <em>Limits:</em> no Helm release on cluster, Helm hooks dropped, ~12 large charts per Local Hub (use a Remote Hub for 40+).</td></tr>
           <tr><td><a href="guides.html#daytona">Daytona</a> · <a href="guides.html#unikraft">Unikraft</a> · <a href="starters.html#starter-nono"><code>nono</code></a></td><td>Sandboxes &amp; microVMs</td><td><code>--mode test</code> key blocking, <code>SIGTERM</code> diff capture, immutable rollovers (<a href="docs/examples/walkthroughs/tool-nono-daytona.html">Guide →</a>).</td></tr>
           <tr><td><a href="starters.html#starter-ssm">AWS SSM</a> · <a href="starters.html#starter-temporal">Temporal</a> · <a href="starters.html#starter-stripe">Stripe / Supabase / Resend</a></td><td>Cloud &amp; service add-ons</td><td>Keep test keys, worker timeouts, and pool limits separated before production approval.</td></tr>
         </tbody>
@@ -628,7 +643,7 @@ package.json                              ├─▶ <strong>staging</strong>    
     <ol class="walk">
       <li><span class="num">1</span><div>
         <h3>Connect your first app (<code>shop</code>)</h3>
-        <p class="small"><code>cub mini adopt . --name shop</code> sets up staging and production while preserving app-specific production overrides.</p>
+        <p class="small"><code>cub repo adopt . --name shop</code> sets up staging and production while preserving app-specific production overrides.</p>
       </div></li>
       <li><span class="num">2</span><div>
         <h3>Promote a hardened version 2 of your defaults</h3>

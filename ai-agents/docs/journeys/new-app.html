@@ -69,7 +69,7 @@
 <li><code>catalog</code> inherits <code>greeter</code>’s shared settings and reasons immediately in staging, keeps its own app-specific settings separate, and requires its own production approval.</li>
 <li>Later improvements on <code>greeter</code> can flow to <code>catalog</code> via <code>cub mini upgrade greeter-base/app</code> (<a href="../examples/walkthroughs/story-18-dev-intent.html">walkthrough with every command</a>).</li>
 </ul>
-<p>If you already have the catalog app and a settings file such as <code>.env</code>, open that folder in Claude Code and use <code>/confighub:start-from greeter</code> to link it. In an empty folder, use the request above to build the app first.</p>
+<p>If you already have the catalog app and a settings file such as <code>.env</code>, open that folder and run <code>cub local start-from greeter</code> (or <code>cub repo adopt . --pattern greeter</code>) to link it. In an empty folder, use the request above to build the app first.</p>
 <h2 id="deploy-to-any-service-easily-and-go-back-anytime">Deploy to any service easily (and go back anytime)</h2>
 <p>Once your app works locally, connect a real host target—no clicking through fiddly env-variable screens on every cloud dashboard, and you can migrate across services later keeping your config:</p>
 <ul class="tight">
