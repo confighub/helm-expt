@@ -173,7 +173,7 @@ section > :is(.two, .grid3, .tablewrap, .demo-card) { margin-top: 1.25rem; }
 .term .ok { color: var(--mint); }
 .term .wait { color: #f8d791; }
 .term .bad { color: #ffb5ac; }
-.badge { display: inline-flex; width: fit-content; padding: .16rem .48rem; border-radius: .27rem; font-size: .75rem; line-height: 1.4; font-weight: 600; }
+.badge { display: inline-flex; width: fit-content; white-space: nowrap; padding: .16rem .48rem; border-radius: .27rem; font-size: .75rem; line-height: 1.4; font-weight: 600; }
 .badge.ok { color: var(--positive); background: var(--positive-bg); }
 .badge.wait { color: var(--caution); background: var(--caution-bg); }
 .badge.soft { color: var(--ink); background: var(--soft); }
@@ -527,7 +527,7 @@ package.json                              ├─▶ <strong>staging</strong>    
   </div>
 
   <div class="card" style="margin-top:1.15rem;width:100%">
-    <span class="badge soft">7 canonical <code>cub &lt;noun&gt; &lt;verb&gt;</code> groups · 6 Claude slash commands</span>
+    <span class="badge soft">7 canonical cub &lt;noun&gt; &lt;verb&gt; groups · 6 Claude slash commands</span>
     <div class="tablewrap" style="width:100%;margin-top:.35rem;border:0">
       <table>
         <thead><tr><th>Command group</th><th>Core verbs</th><th>Stage</th></tr></thead>

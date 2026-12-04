@@ -58,7 +58,7 @@
 <li>Set <code>CUB_MINI_EARLIER_SESSIONS=0</code> (or <code>CUB_MINI_MODE=team</code>) before first opening a folder to disable transcript reading completely.</li>
 </ul></li>
 <li><strong>The current session's transcript</strong>, at the end of each turn, to count the tokens and note the model used.</li>
-<li><strong>Claude Code's <code>settings.json</code></strong>, when a person types <code>/confighub:permissions</code>. That command reads earlier transcripts only after the person agrees.</li>
+<li><strong>Claude Code's <code>settings.json</code></strong>, when a person runs <code>cub agent permissions</code>. That command reads earlier transcripts only after the person agrees.</li>
 <li><strong>The name of the current Kubernetes context</strong>, from the <code>current-context:</code> line of your Kubernetes configuration, so the record can say which cluster a <code>kubectl</code> command was aimed at. It does not read credentials from that file. It does not contact a cluster unless you turn that on (see the list below).</li>
 </ul>
 <h2 id="what-it-writes">What it writes</h2>
@@ -75,8 +75,8 @@
 <li><p><strong>Nothing in your repository by default.</strong> It writes there only when you turn on or invoke one of these:</p>
 <ul class="tight">
 <li>keeping the record in the repository (<code>CUB_MINI_RECORD_IN_REPO=1</code>);</li>
-<li><code>/confighub:permissions --apply --yes</code>, which writes <code>.claude/settings.local.json</code> and keeps a backup;</li>
-<li><code>/confighub:staging</code> or <code>/confighub:start-from</code>, which writes <code>.claude/settings.local.json</code> (auto-excluded via <code>.git/info/exclude</code>).</li>
+<li><code>cub agent permissions --apply --yes</code>, which writes <code>.claude/settings.local.json</code> and keeps a backup;</li>
+<li><code>/confighub:staging</code> or <code>cub local start-from</code>, which writes <code>.claude/settings.local.json</code> (auto-excluded via <code>.git/info/exclude</code>).</li>
 </ul></li>
 </ul>
 <h2 id="what-it-sends-and-to-where">What it sends, and to where</h2>
@@ -89,7 +89,7 @@
 </ul>
 <p><strong>When the person types a command:</strong></p>
 <ul class="tight">
-<li><code>/confighub:staging</code> and <code>/confighub:start-from</code> download confighub mini (~300 MB on disk) from GitHub if it is not installed, verify its <code>SHA256SUMS</code>, and start a local hub on <code>127.0.0.1</code>. They also write <code>.claude/settings.local.json</code> in that folder (auto-excluded via <code>.git/info/exclude</code>) to bind the agent's staging-only key, enable <strong>Claude Code's sandbox</strong> with <code>autoAllowBashIfSandboxed: true</code> (set <code>CUB_MINI_AUTO_ALLOW_BASH=0</code> or <code>CUB_MINI_MODE=team</code> to write <code>autoAllowBashIfSandboxed: false</code> and keep Bash confirmation prompts on), and add deny rules blocking agent access to <code>~/.confighub/keys</code>. For an app on Vercel, Fly.io, Heroku or Unikraft, they read the app's settings with that service's own command-line tool.</li>
+<li><code>/confighub:staging</code> and <code>cub local start-from</code> download the Local Hub (~300 MB on disk) from GitHub if it is not installed, verify its <code>SHA256SUMS</code>, and start a local hub on <code>127.0.0.1</code>. They also write <code>.claude/settings.local.json</code> in that folder (auto-excluded via <code>.git/info/exclude</code>) to bind the agent's staging-only key, enable <strong>Claude Code's sandbox</strong> with <code>autoAllowBashIfSandboxed: true</code> (set <code>CUB_MINI_AUTO_ALLOW_BASH=0</code> or <code>CUB_MINI_MODE=team</code> to write <code>autoAllowBashIfSandboxed: false</code> and keep Bash confirmation prompts on), and add deny rules blocking agent access to <code>~/.confighub/keys</code>. For an app on Vercel, Fly.io, Heroku or Unikraft, they read the app's settings with that service's own command-line tool.</li>
 <li><code>/confighub:to-hub --yes</code> sends the record to the hub <code>cub</code> is signed in to.</li>
 </ul>
 <p><strong>Only when you turn it on:</strong></p>

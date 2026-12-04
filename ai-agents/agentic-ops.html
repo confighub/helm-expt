@@ -33,10 +33,10 @@
       <h1>Agentic Ops, done right.</h1>
       <p class="lead">Agentic Ops is not giving an LLM <code>kubectl apply</code> against production. It is giving operational state the exact same <strong>compiler + immutable OCI artifact + human approval gate</strong> loop that made AI coding work — <strong>GitHub for code, ConfigHub for operational state.</strong></p>
       <p class="buttons">
-        <a class="btn primary" href="#videos">▶ Watch silent walkthroughs →</a>
-        <a class="btn" href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Try Story 31 (OCI Bundles)</a>
-        <a class="btn" href="stories.html#killer-story">See Story 29 (Env Sharing)</a>
-        <a class="btn" href="mini.md">Agent setup (<code>mini.md</code>)</a>
+        <a class="btn primary" href="storyboards.html">Interactive storyboards →</a>
+        <a class="btn" href="#videos">▶ Silent walkthroughs</a>
+        <a class="btn" href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Bundles)</a>
+        <a class="btn" href="stories.html#killer-story">Story 29 (Env Sharing)</a>
       </p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -66,7 +66,7 @@
           <source src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Full-Story.mp4" type="video/mp4">
         </video>
       </div>
-      <p class="small" style="margin-top:.65rem">Step-by-step overview: remember why settings changed and hold production, validate YAML and pack as immutable OCI, and fork isolated PR spaces on a shared hub.</p>
+      <p class="small" style="margin-top:.65rem">Step-by-step overview: Zero Hub memory &amp; prod guardrails, validated YAML packed into immutable OCI bundles (<code>cub bundle</code>), and isolated PR spaces on a Remote Hub.</p>
       <p class="small"><a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Full-Story.mp4">Download MP4 →</a> · <a href="https://github.com/confighub/helm-expt/releases/tag/demo-videos-v1">All release MP4s ↗</a></p>
     </div>
   </div>
@@ -109,21 +109,21 @@
     </a>
   </div>
   <div class="slide-actions small">
-    <span>Related: <a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Story 30 (YAML → ConfigMap)</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Bundles + <code>cub mini bundle</code>) →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/02-story31-new12factor-oci-bundle.mp4">Watch 91s silent video (MP4) ↗</a></span>
+    <span>Related: <a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Story 30 (YAML → ConfigMap)</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Bundles + <code>cub bundle</code>) →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/02-story31-new12factor-oci-bundle.mp4">Watch 91s silent video (MP4) ↗</a></span>
     <span><a href="assets/slides/03-one-binary-three-stages.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/03-one-binary-three-stages.svg" download>Download SVG →</a></span>
   </div>
 </section>
 
 <section id="slide-4">
   <h2>4. Enterprise + AI demo: PR label (or Claude) → isolated env → SRE approval</h2>
-  <p>On a shared ConfigHub hub, adding one PR label (or asking Claude) spins up an isolated full environment inheriting company rules and security triggers — no Backstage portal to maintain. Inside it, the <strong>New 12-Factor</strong> loop runs end-to-end: edit structured YAML, <code>PostToolUse</code> auto-runs <code>--validate-config</code>, queue the exact diff + reason in <code>cub inbox</code>, and once an SRE approves (logged in <code>cub audit</code>), the signed immutable OCI bundle mounts at <code>/etc/&lt;app&gt;/</code> with zero Docker rebuilds — then the isolated env vanishes cleanly when the label is removed.</p>
+  <p>On a Remote Hub (hosted or self-hosted), adding one PR label (or asking Claude) spins up an isolated full environment inheriting company rules and security triggers — no Backstage portal to maintain. Inside it, the <strong>New 12-Factor</strong> loop runs end-to-end: edit structured YAML, <code>PostToolUse</code> auto-runs <code>--validate-config</code>, queue the exact diff + reason in <code>cub inbox</code>, and once an SRE approves (logged in <code>cub audit</code>), the signed immutable OCI bundle mounts at <code>/etc/&lt;app&gt;/</code> with zero Docker rebuilds — then the isolated env vanishes cleanly when the label is removed.</p>
   <div class="slide-frame">
     <a href="assets/slides/04-pr-label-isolated-envs.svg" target="_blank" rel="noopener" title="Open full-size SVG">
       <img src="assets/slides/04-pr-label-isolated-envs.svg" width="1200" height="675" loading="lazy" alt="5-step enterprise workflow combining PR-label isolated environments with New 12-Factor: label or Claude prompt spins up 10 isolated envs, humans and agents edit structured YAML with PostToolUse auto-running --validate-config and queueing in cub inbox, SRE approves with cub audit to mount an immutable OCI bundle at /etc/<app>/ with zero Docker rebuilds, and env vanishes on label removal">
     </a>
   </div>
   <div class="slide-actions small">
-    <span>Related: <a href="#slide-4-live-proof">Watch 99s silent Hub proof ↓</a> · <a href="docs/examples/walkthroughs/story-04-preview-a-change.html">Story 4 (Isolated preview)</a> · <a href="hub.html">Shared hub &amp; SSO</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">PR-label dogfood tracker (#1074)</a></span>
+    <span>Related: <a href="#slide-4-live-proof">Watch 99s silent Hub proof ↓</a> · <a href="docs/examples/walkthroughs/story-04-preview-a-change.html">Story 4 (Isolated preview)</a> · <a href="hub.html">Remote Hub &amp; SSO</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">PR-label dogfood tracker (#1074)</a></span>
     <span><a href="assets/slides/04-pr-label-isolated-envs.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/04-pr-label-isolated-envs.svg" download>Download SVG →</a></span>
   </div>
   <div class="card" id="slide-4-live-proof" style="margin-top:1rem">

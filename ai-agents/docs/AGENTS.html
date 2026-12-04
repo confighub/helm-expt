@@ -98,32 +98,29 @@
 </tbody>
 </table></div>
 <h2 id="the-commands">The commands</h2>
-<p><code>cub mini</code> adds a few commands to <code>cub</code> that each do a whole job in one step. Plain <code>cub</code> can do all of it on any hub; <a href="cub-mini-and-cub.html"><code>cub mini</code> and plain <code>cub</code></a> shows both.</p>
+<p>Every workflow across <strong>Zero Hub</strong>, <strong>Local Hub</strong>, and <strong>Remote Hub</strong> uses the <strong>7 canonical <code>cub &lt;noun&gt; &lt;verb&gt;</code> groups</strong> (<code>cub env</code>, <code>cub bundle</code>, <code>cub agent</code>, <code>cub repo</code>, <code>cub secret</code>, <code>cub inbox</code>, <code>cub local</code>; <code>cub mini ...</code> remains a silent compatibility alias). Plain <code>cub</code> can do all hub operations on any hub; <a href="cub-mini-and-cub.html">7-noun CLI &amp; plain <code>cub</code></a> shows both.</p>
 <div class="tablewrap"><table>
-<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<thead><tr><th>Command</th><th>Stage</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>cub mini install</code></td><td>Starts the local hub on this computer</td></tr>
-<tr><td><code>cub mini adopt FOLDER</code></td><td>Connects an app from its settings files and makes its three copies. The files are not changed</td></tr>
-<tr><td><code>cub mini upload FOLDER --variant V</code></td><td>Brings changed files into the hub: staging at once, production as a change order</td></tr>
-<tr><td><code>cub mini set</code></td><td>Sets one value in one copy, with the reason</td></tr>
-<tr><td><code>cub mini require-approval</code></td><td>Puts production behind the person's approval and gives an agent a key that can propose but not approve</td></tr>
-<tr><td><code>cub mini waiting</code>, <code>approve</code>, <code>refuse</code></td><td>What waits for the person, and their decision. These are the person's commands</td></tr>
-<tr><td><code>cub mini try</code>, <code>tries</code></td><td>A copy of the app for one try, kept or dropped</td></tr>
-<tr><td><code>cub mini secret set</code></td><td>A secret the app reads and no agent's key can</td></tr>
+<tr><td><code>cub env share | join | exec | shell | preview | try</code></td><td>Zero Hub (+ Hub preview)</td><td>Share staging envs in memory, run guarded sandboxes, open local previews or isolated tries</td></tr>
+<tr><td><code>cub bundle init | validate | build | inspect | podspec</code></td><td>Zero Hub</td><td>Validate structured YAML and build deterministic OCI Config Bundles (K8s 1.36+ <code>volumes[].image</code>)</td></tr>
+<tr><td><code>cub agent why | changes | lock | undo | permissions | checks | require-approval</code></td><td>Zero Hub (+ Hub keys)</td><td>Cross-session memory, field locks, config-only undo, permissions/MCP checks, scoped agent keys</td></tr>
+<tr><td><code>cub repo inventory | adopt | upload | set | deliver | rollback | starter | starter-export</code></td><td>Zero → Local/Remote</td><td>Map GitOps repos, connect apps into base/staging/live, set values with reasons, deliver 1:1</td></tr>
+<tr><td><code>cub secret set | list | files | pull | pull-key</code></td><td>Local / Remote Hub</td><td>Store secrets no agent key can read, mint minimal pull keys, write approved files</td></tr>
+<tr><td><code>cub inbox list | approve | refuse | review</code></td><td>Local / Remote Hub</td><td>Decision Inbox: inspect pending proposals and approve or refuse them (person commands)</td></tr>
+<tr><td><code>cub local start | stop | status | uninstall | connect | offer | copy | to-hub | start-from</code></td><td>Local ↔ Remote</td><td>Manage the Local Hub on <code>127.0.0.1</code>, start an app from an existing app, and graduate to a Remote Hub</td></tr>
 </tbody>
 </table></div>
-<p>In Claude Code, the Claude plugin adds eight slash commands. The person types them; an agent cannot, so tell the person which one to type.</p>
+<p>In Claude Code, the plugin adds 6 slash commands. The person types them; an agent cannot, so tell the person which one to type:</p>
 <ul class="tight">
-<li><code>/confighub:help</code>: 1-screen, repo-aware menu of what ConfigHub can do in the current folder (backed by <code>mini card --guide</code>).</li>
-<li><code>/confighub:changes</code>: what agents changed, and why.</li>
+<li><code>/confighub:help</code>: 1-screen, repo-aware menu of Zero Hub → Local Hub → Remote Hub and the 7 <code>cub</code> noun groups.</li>
 <li><code>/confighub:why NAME</code>: every change to one setting, with what was asked each time.</li>
-<li><code>/confighub:inventory</code>: what the repository deploys, and what deploys it.</li>
-<li><code>/confighub:permissions</code>: what agents may run without asking.</li>
-<li><code>/confighub:checks</code>: how closely MCP tool calls are watched.</li>
-<li><code>/confighub:to-hub</code>: copy the record into a hub; with <code>--yes</code> and no hub reachable, it starts a local one.</li>
-<li><code>/confighub:staging</code>: in an app's folder, give the app a staging and a production copy in a local hub, with production behind the person's approval.</li>
-<li><code>/confighub:start-from APP</code>: in a new app's folder, start the app from APP, an app already in the hub.</li>
+<li><code>/confighub:changes</code>: what agents changed in this folder, and why.</li>
+<li><code>/confighub:inventory</code>: what the repository deploys, and what deploys it (read-only).</li>
+<li><code>/confighub:staging</code>: Zero → Local Hub: give the app a staging and a production copy in a Local Hub, with production behind the person's approval.</li>
+<li><code>/confighub:to-hub</code>: Zero/Local → Remote Hub: copy the record into a Remote Hub (with <code>--yes</code> and no hub reachable, starts a Local Hub).</li>
 </ul>
+<p><em>(Permissions, MCP checks, and starters are CLI commands: <code>cub agent permissions</code>, <code>cub agent checks</code>, and <code>cub repo starter</code> / <code>cub local start-from</code>.)</em></p>
 <h2 id="starters">Starters</h2>
 <p>A starter gives apps of one kind the team's defaults, each with a reason. Use <code>CUB_MINI_STARTERS=on</code> to start with the packaged starters, or name a folder of your own. Once the owner approves a starter in the hub, the hub supplies it to new apps. An existing app can take an approved upgrade and keep its own values. To make a second app from the first app's setup, use <code>cub mini adopt FOLDER --pattern FIRST_APP</code>. See <a href="starters.html">starters</a>.</p>
 <h2 id="which-page-answers-which-question">Which page answers which question</h2>

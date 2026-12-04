@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Run a shared ConfigHub hub on confighub.com or self-hosted in your VPC. Per-agent keys, PR-triggered isolated environments, Slack/GitHub approvals, and shared bases across apps.">
-<title>Shared Hub (Cloud or VPC) · ConfigHub for coding agents</title>
+<title>Remote Hub (Cloud or VPC) · ConfigHub for coding agents</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -29,18 +29,18 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">Shared hub · Cloud or self-hosted VPC · Same cub commands</p>
-      <h1>Shared hub for teams, PR environments, and fleets</h1>
-      <p class="lead">Start here on day 1 as a team — or graduate cleanly from your laptop local hub without starting over. Core <code>cub</code> commands and starters stay identical (<code>lock</code>, <code>undo</code>, <code>card</code>, and <code>deliver --compare</code> are local-hub helpers—see <a href="docs/cub-mini-and-cub.html"><code>cub mini</code> vs. <code>cub</code></a>).</p>
+      <p class="kicker">Remote Hub · Cloud or self-hosted VPC · Same cub commands</p>
+      <h1>Remote Hub for teams, PR environments, and fleets</h1>
+      <p class="lead">Start here on day 1 as a team — or graduate cleanly from your laptop Local Hub with <code>/confighub:to-hub</code> or <code>cub local to-hub</code> without starting over. The same 7 <code>cub &lt;noun&gt; &lt;verb&gt;</code> groups and starters stay consistent across Zero, Local, and Remote Hub (see <a href="docs/cub-mini-and-cub.html"><code>cub</code> command reference</a>).</p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
 </section>
 
 <section id="what-changes">
-  <h2>What a shared hub adds (and when to start here directly)</h2>
-  <p><strong>Already a team or regulated org?</strong> Start directly on a shared hub (hosted on <code>confighub.com</code> or self-hosted via Helm + OIDC/SSO) so your full revision history and team approvals live in one place from day 1. Solo developers can start with the local hub on their laptop and copy current settings + reasons up later.</p>
-  <p class="small"><strong>CLI naming:</strong> <code>cub</code> is ConfigHub’s CLI for any hub (hosted or self-hosted). <code>cub mini</code> is simply its local-hub helper subcommand on your laptop.</p>
+  <h2>What a Remote Hub adds (and when to start here directly)</h2>
+  <p><strong>Already a team or regulated org?</strong> Start directly on a Remote Hub (hosted on <code>confighub.com</code> or self-hosted via Helm + OIDC/SSO) so your full revision history and team approvals live in one place from day 1. Solo developers can start with Zero Hub or Local Hub on their laptop and graduate up later.</p>
+  <p class="small"><strong>CLI naming:</strong> <code>cub</code> is ConfigHub’s single CLI across Zero Hub, Local Hub, and Remote Hub (<code>cub env</code>, <code>cub bundle</code>, <code>cub agent</code>, <code>cub repo</code>, <code>cub secret</code>, <code>cub inbox</code>, <code>cub local</code>; legacy <code>cub mini ...</code> remains a compatibility alias).</p>
   <div class="grid3">
     <div class="card">
       <h3>One key per agent, instant revocation</h3>
@@ -83,7 +83,7 @@ cub release publish shop-live --revision ChangeOrder:shop-base/ORDER</code></pre
         <li><strong>Live target status:</strong> Inspect connected delivery targets (OCI digests for Argo CD/Flux, Vercel, Fly, or AWS Parameter Store) and roll back to an earlier revision.</li>
       </ul>
     </div>
-    <p class="small muted"><strong>Note:</strong> Local <code>127.0.0.1</code> mini hubs stay CLI-first (<code>cub mini</code>); shared hubs (hosted or self-hosted) add the Web UI alongside the same <code>cub</code> CLI.</p>
+    <p class="small muted"><strong>Note:</strong> Local <code>127.0.0.1</code> hubs stay CLI-first; Remote Hubs (hosted or self-hosted) add the Web UI alongside the same <code>cub</code> CLI.</p>
   </div>
 </section>
 
