@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "generated_at": "2026-12-04",
-  "install_version": "0.11.24-mini.53",
-  "plugin_version": "0.99.42",
+  "local_hub_plugin": "confighub/cub-server",
+  "plugin_version": "0.99.44",
   "canonical_cli": "cub",
   "canonical_nouns": ["env", "bundle", "agent", "repo", "secret", "inbox", "local"],
   "slash_commands": ["/confighub:help", "/confighub:why", "/confighub:changes", "/confighub:inventory", "/confighub:staging", "/confighub:to-hub"],
@@ -29,8 +29,8 @@
       "id": "mini",
       "name": "Local Hub (127.0.0.1)",
       "url": "https://confighub.github.io/helm-expt/ai-agents/mini.html",
-      "repo": "https://github.com/confighubai/confighub-mini-plugin",
-      "summary": "Free Local Hub on 127.0.0.1 for base, staging, and live environments, durable previews, linked starters across apps, scoped agent keys, and approved delivery."
+      "repo": "https://github.com/confighub/cub-server",
+      "summary": "Official Local Hub on 127.0.0.1 via confighub/cub-server (Evaluation License) for base, staging, and live environments, durable previews, linked starters across apps, scoped agent keys, and approved delivery."
     },
     {
       "step": 3,
@@ -134,8 +134,8 @@
     },
     {
       "path": "docs/install-mini.html",
-      "title": "Install Local Hub (0.11.24-mini.53)",
-      "purpose": "Exact download, SHA-256 checksum verification, platform limits (macOS/Linux), and uninstall steps."
+      "title": "Install Local Hub (confighub/cub-server)",
+      "purpose": "Install and run Local Hub via cub plugin install confighub/cub-server && cub server local up (or cub local start), licensing boundary, and uninstall steps."
     },
     {
       "path": "docs/AGENTS.html",

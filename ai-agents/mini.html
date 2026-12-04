@@ -92,24 +92,25 @@
 
 <section id="start-mini">
   <h2>Two ways to start using a local hub</h2>
-  <p>You do not have to pre-install a server. Ask for a durable preview in your app folder, or download the standalone package directly.</p>
+  <p>Local Hub runs via the official <code>confighub/cub-server</code> plugin (ConfigHub server + PostgreSQL + Web UI on <code>127.0.0.1</code>, no Docker required). Ask for a durable preview in your app folder, or start it directly from the CLI.</p>
   <div class="two">
     <div class="card">
       <span class="badge ok">Opt-in from chat</span>
       <h3>Ask for a preview you can reopen tomorrow</h3>
       <p class="small">In a local Node app reading <code>.env</code>, ask in plain words:</p>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Try "Evening collection" as the heading. Keep the usual app as it is. I'd like to open the preview again tomorrow.</code></div>
-      <p class="small">Say yes when the plugin offers to attach the app. First use downloads the <a href="docs/install-mini.html#the-current-release">package for your machine</a> and starts the local hub on <code>127.0.0.1</code>. <a href="docs/journeys/existing-app.html#run-a-preview-of-my-app">Existing app preview guide</a>.</p>
+      <p class="small">Say yes when the plugin offers to attach the app. First use starts the official <a href="docs/install-mini.html#the-current-release"><code>confighub/cub-server</code> local hub</a> on <code>127.0.0.1</code> (Evaluation License). <a href="docs/journeys/existing-app.html#run-a-preview-of-my-app">Existing app preview guide</a>.</p>
     </div>
     <div class="card">
       <span class="badge soft">Explicit CLI</span>
       <h3>Attach any repo or run in CI and sandboxes</h3>
       <p class="small">Works with <code>.env</code>, Compose, Terraform, and Kustomize repos, or inside a disposable CI job with one hub per run.</p>
-      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local start
+      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub plugin install confighub/cub-server
+cub server local up   # or: cub local start
 cub repo adopt . --name myapp
 cub agent require-approval myapp --variant live --agent myapp-agent
 cub inbox list</code></pre></div>
-      <p class="small"><a href="docs/install-mini.html">Install Local Hub &amp; checksums</a> · <a href="docs/ci-and-sandboxes.html">CI &amp; sandboxes</a></p>
+      <p class="small"><a href="docs/install-mini.html">Install Local Hub (<code>cub-server</code>)</a> · <a href="docs/ci-and-sandboxes.html">CI &amp; sandboxes</a></p>
     </div>
   </div>
 </section>
