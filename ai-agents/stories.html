@@ -242,6 +242,24 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
       <p class="small">Pack 20 Grafana JSON dashboards (~1.6 MiB, beating etcd’s 1 MiB <code>ConfigMap</code> cap) into a digest-pinned OCI Config Bundle mounted read-only at <code>/var/lib/grafana/dashboards</code>.</p>
       <p class="small"><a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Read walkthrough</a></p>
     </div>
+    <div class="card" data-tags="approvals fleets">
+      <span class="badge ok">Zero Hub · Story 33 · c3agent</span>
+      <h3><code>c3agent</code> workstreams + Zero Hub &amp; prod gates</h3>
+      <p class="small">Bake the ~4.8 MB MIT Zero-Hub Linux plugin into <code>c3agent</code>’s <code>agent-runtime</code>, surface hook notices in Slack threads, and enforce out-of-band <code>cub inbox approve</code> production gates.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-33-c3agent-durable-config.html">Read walkthrough</a></p>
+    </div>
+    <div class="card" data-tags="approvals fleets">
+      <span class="badge ok">Zero Hub · Story 34 · Google AX</span>
+      <h3>Google AX sandboxes + Cloud Hub Gateway fencing</h3>
+      <p class="small">Pre-warm Zero Hub in <code>Workspace.spec.setup</code> so hooks persist across <code>ax suspend</code>/<code>resume</code>, fence Cloud Hub tokens via <code>Gateway</code> <code>replaceHeaders</code>, and govern AX YAML as a Component.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-34-google-ax-durable-config.html">Read walkthrough</a></p>
+    </div>
+    <div class="card" data-tags="first-hour approvals">
+      <span class="badge ok">Zero Hub · Story 35 · Cross-Console Swarms</span>
+      <h3>One MIT plugin across Claude Code, Codex &amp; Antigravity</h3>
+      <p class="small">Drop one ~4.8 MB plugin into Claude Code, Codex CLI, and Google Antigravity (<code>~/.gemini/config/plugins/confighub</code>), share config reasons across sibling worktrees, and halt all consoles with <code>cub agent halt</code>.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Read walkthrough</a> · <a href="docs/swarms-and-durable-config.html">Swarms guide</a></p>
+    </div>
     <div class="card" data-tags="bases fleets">
       <span class="badge ok">Both · Story 30 · Beyond <code>.env</code></span>
       <h3>Structured YAML (<code>AppConfig/YAML</code>) → <code>ConfigMap</code></h3>
