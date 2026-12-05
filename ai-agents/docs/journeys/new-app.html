@@ -51,12 +51,12 @@
 <li><p><strong>Test in a running preview first:</strong></p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Try a warmer greeting in preview and show me what the running app serves.</code></pre></div>
 <p><code>staging</code> and <code>live</code> stay untouched while you inspect the local preview URL.</p></li>
-<li><p><strong>Promote to staging &amp; propose for production:</strong> Ask Claude to make the change the shared default (or edit files normally—Claude uploads via <code>cub mini upload</code>).</p>
+<li><p><strong>Promote to staging &amp; propose for production:</strong> Ask Claude to make the change the shared default (or edit files normally—Claude uploads via <code>cub repo upload</code>).</p>
 <ul class="tight">
 <li><strong><code>staging</code></strong> takes shared changes immediately (unless <code>.env.staging</code> overrides that key).</li>
-<li><strong><code>live</code> (production)</strong> waits until you run <code>cub mini approve</code> in your own terminal (<code>cub mini waiting</code> lists pending orders).</li>
+<li><strong><code>live</code> (production)</strong> waits until you run <code>cub inbox approve</code> in your own terminal (<code>cub inbox list</code> lists pending orders).</li>
 <li><strong>Overrides win:</strong> Any key set explicitly in <code>.env.production</code> stays production’s own unless <code>.env.production</code> itself is updated.</li>
-<li><strong>Refusals are remembered:</strong> <code>cub mini refuse APP-base/ORDER --reason &quot;WHY&quot;</code> blocks the change and warns future agent sessions why that value was rejected.</li>
+<li><strong>Refusals are remembered:</strong> <code>cub inbox refuse APP-base/ORDER --reason &quot;WHY&quot;</code> blocks the change and warns future agent sessions why that value was rejected.</li>
 </ul></li>
 </ol>
 <h2 id="a-second-app-from-the-first">A second app from the first</h2>
@@ -65,9 +65,9 @@
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir catalog &amp;&amp; cd catalog &amp;&amp; git init -q &amp;&amp; claude</code></pre></div>
 <p>Ask <strong>“Build a small catalog service using greeter’s ConfigHub setup. Let it inherit the greeting. Run catalog with its staging settings and show me the response.”</strong> Look for the same greeting the greeter served.</p>
 <ul class="tight">
-<li>Claude runs <code>cub mini adopt catalog --pattern greeter</code>.</li>
+<li>Claude runs <code>cub repo adopt catalog --pattern greeter</code>.</li>
 <li><code>catalog</code> inherits <code>greeter</code>’s shared settings and reasons immediately in staging, keeps its own app-specific settings separate, and requires its own production approval.</li>
-<li>Later improvements on <code>greeter</code> can flow to <code>catalog</code> via <code>cub mini upgrade greeter-base/app</code> (<a href="../examples/walkthroughs/story-18-dev-intent.html">walkthrough with every command</a>).</li>
+<li>Later improvements on <code>greeter</code> can flow to <code>catalog</code> via <code>cub repo upgrade greeter-base/app</code> (<a href="../examples/walkthroughs/story-18-dev-intent.html">walkthrough with every command</a>).</li>
 </ul>
 <p>If you already have the catalog app and a settings file such as <code>.env</code>, open that folder and run <code>cub local start-from greeter</code> (or <code>cub repo adopt . --pattern greeter</code>) to link it. In an empty folder, use the request above to build the app first.</p>
 <h2 id="deploy-to-any-service-easily-and-go-back-anytime">Deploy to any service easily (and go back anytime)</h2>
@@ -79,17 +79,17 @@
 <li><strong>Unikraft Cloud:</strong> <a href="../examples/walkthroughs/starter-unikraft.html">Unikraft walkthrough</a></li>
 <li><strong>Kubernetes / Argo CD / Flux:</strong> <a href="gitops-app.html">GitOps app guide</a></li>
 </ul>
-<p><strong>Need to go back?</strong> Run <code>confighub mini undo</code> to revert only config edits while leaving your code untouched, refuse any pending production change with <code>cub mini refuse</code>, or export plain files and remove ConfigHub anytime (<a href="going-back.html">Going back</a>).</p>
+<p><strong>Need to go back?</strong> Run <code>confighub mini undo</code> to revert only config edits while leaving your code untouched, refuse any pending production change with <code>cub inbox refuse</code>, or export plain files and remove ConfigHub anytime (<a href="going-back.html">Going back</a>).</p>
 <h2 id="what-it-takes--what-you-have">What it takes &amp; what you have</h2>
 <ul class="tight">
 <li><strong>Download &amp; permissions:</strong> First use downloads the local hub (~300 MB on disk, ~70 MB RAM; <a href="../install-mini.html#the-current-release">details</a>) into <code>~/.confighub/mini</code> and runs ConfigHub + PostgreSQL on <code>127.0.0.1</code> only (<strong>no Docker, no account</strong>). Setup writes <code>.claude/settings.local.json</code> (auto-excluded from Git) to bind the staging-only key, enable Claude Code’s sandbox (<code>autoAllowBashIfSandboxed: true</code>), and deny agent reads of <code>~/.confighub/keys</code>.</li>
-<li><strong>Files vs. hub after approval:</strong> Your repo’s <code>.env</code> stays untouched when you approve production changes; use <code>cub mini pull</code> if you want to write the approved hub copy back to files. Both <strong>approval</strong> (<code>cub mini approve BASE/ORDER</code>) and <strong>delivery</strong> (<code>cub mini deliver</code>) to Vercel, Fly, Heroku, or Unikraft are person steps in your own terminal, and rolling back production is also approval-gated.</li>
+<li><strong>Files vs. hub after approval:</strong> Your repo’s <code>.env</code> stays untouched when you approve production changes; use <code>cub secret pull</code> if you want to write the approved hub copy back to files. Both <strong>approval</strong> (<code>cub inbox approve BASE/ORDER</code>) and <strong>delivery</strong> (<code>cub repo deliver</code>) to Vercel, Fly, Heroku, or Unikraft are person steps in your own terminal, and rolling back production is also approval-gated.</li>
 <li><strong>Connecting real deployment:</strong> Local setup prepares hub copies and local runs; connect delivery when deploying to a cloud host, VM, or cluster (<a href="../agent-workflow.html#where-the-app-runs">where the app runs</a> · <a href="../approvals.html#verify-the-result">verify live state</a>).</li>
 </ul>
 <p><strong>Inspect anytime:</strong></p>
 <ul class="tight">
 <li>In Claude Code: <code>/confighub:why GREETING</code> (every change, prompt, and agent rationale).</li>
-<li>In Terminal: <code>cub mini receipts APP-live</code> (who changed, why, who approved) or <code>cub mini receipts APP --setup</code>.</li>
+<li>In Terminal: <code>cub repo receipts APP-live</code> (who changed, why, who approved) or <code>cub repo receipts APP --setup</code>.</li>
 </ul>
 <p>Next steps: <a href="../examples/walkthroughs/story-13-first-hour.html">Your first hour</a> · <a href="../examples/walkthroughs/tool-cub-mini.html"><code>cub mini</code> tour</a> · <a href="../from-plugin-to-confighub.html#a-service-the-app-needs">Add Postgres/Redis/S3</a> · <a href="../from-plugin-to-confighub.html#a-secret-for-live-that-no-agent-can-read">Live secrets agents can't read</a> · <a href="../from-plugin-to-confighub.html#step-3-your-organizations-confighub">Move to a shared team hub</a> · <a href="going-back.html">Going back / recovery</a> · <a href="../README.html#words">Glossary</a>.</p>
 <hr>
@@ -98,9 +98,9 @@
 <ol class="tight">
 <li>Writes the app and <code>.env</code> (shared), <code>.env.staging</code>, and <code>.env.production</code>.</li>
 <li>Runs <code>confighub mini get</code> if no local hub is running (verifies release checksums, starts the hub on loopback, signs <code>cub</code> in; auto-start in other folders stays off unless you enable it).</li>
-<li>Runs <code>cub mini adopt</code>, creating <code>APP-base</code>, <code>APP-staging</code>, and <code>APP-live</code> plus baseline <code>pattern-web</code> rules (such as rejecting secret-shaped values in plain settings; separate from optional <a href="../starters.html">starters</a>).</li>
-<li>Runs <code>cub mini require-approval APP --variant live --agent APP-agent --try preview</code>, creating the preview slot and scoping the folder's agent key.</li>
-<li>Prints the exact <code>cub mini approve APP-base/adopt</code> command for your terminal. Until you approve, <code>cub mini pull</code>, <code>pull-key</code>, and <code>deploy-from-hub</code> refuse production delivery.</li>
+<li>Runs <code>cub repo adopt</code>, creating <code>APP-base</code>, <code>APP-staging</code>, and <code>APP-live</code> plus baseline <code>pattern-web</code> rules (such as rejecting secret-shaped values in plain settings; separate from optional <a href="../starters.html">starters</a>).</li>
+<li>Runs <code>cub agent require-approval APP --variant live --agent APP-agent --try preview</code>, creating the preview slot and scoping the folder's agent key.</li>
+<li>Prints the exact <code>cub inbox approve APP-base/adopt</code> command for your terminal. Until you approve, <code>cub secret pull</code>, <code>pull-key</code>, and <code>deploy-from-hub</code> refuse production delivery.</li>
 </ol>
 </details>
 <details>
@@ -110,8 +110,8 @@
 <li><strong>Hub stopped after reboot:</strong> Type <code>/confighub:staging</code> in Claude Code in the app folder (or ask the agent to start the hub); all data and pending orders persist.</li>
 <li><strong>Agent wrote a bash setup script or asked for login:</strong> Confirm the plugin is active with <code>claude plugin list</code>, start a fresh session, and include <code>&quot;using ConfigHub&quot;</code> in your prompt.</li>
 <li><strong><code>reads no settings adopt can find</code>:</strong> Ask the agent to move configurable values into <code>.env</code> (or rename custom env files like <code>api.env</code> to <code>.env</code>).</li>
-<li><strong>Missing value in <code>live</code>:</strong> Shared <code>.env</code> values reach <code>live</code> only after <code>cub mini approve APP-base/adopt</code> (check <code>cub mini waiting</code>).</li>
-<li><strong>Passwords / tokens skipped:</strong> Use <code>cub mini secret set APP KEY --variant live --change-desc &quot;WHY&quot;</code> in your own terminal.</li>
+<li><strong>Missing value in <code>live</code>:</strong> Shared <code>.env</code> values reach <code>live</code> only after <code>cub inbox approve APP-base/adopt</code> (check <code>cub inbox list</code>).</li>
+<li><strong>Passwords / tokens skipped:</strong> Use <code>cub secret set APP KEY --variant live --change-desc &quot;WHY&quot;</code> in your own terminal.</li>
 <li><strong>Alpine Linux:</strong> Requires glibc; Alpine (<code>musl</code>) is unsupported (<a href="../install-mini.html">install details</a>).</li>
 </ul>
 </details>

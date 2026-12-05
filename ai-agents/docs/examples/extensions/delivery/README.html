@@ -39,7 +39,7 @@
 <div class="tablewrap"><table>
 <thead><tr><th>Command</th><th>What it reads</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>import</code></td><td>the provider</td><td>Writes <code>.env.staging</code> and <code>.env.production</code>, for an ordinary <code>cub mini adopt</code>.</td></tr>
+<tr><td><code>import</code></td><td>the provider</td><td>Writes <code>.env.staging</code> and <code>.env.production</code>, for an ordinary <code>cub repo adopt</code>.</td></tr>
 <tr><td><code>apply</code></td><td>the hub copy it is given</td><td>Reads the copy's head once, fetches that pinned revision, applies it to the provider and writes a local receipt. <code>--revision N</code> retries a known revision.</td></tr>
 <tr><td><code>compare</code></td><td>the hub copy and the provider</td><td>Prints the names of the settings that differ, never their values. Exits 1 when any differ.</td></tr>
 </tbody>
@@ -54,8 +54,8 @@ python3 -m unittest discover -s . -v</code></pre></div>
 <h2 id="use-the-reference-add-on">Use the reference add-on</h2>
 <p>The owner gives the add-on a reader key for one copy, never an owner or proposer key:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sh delivery.sh import --provider-root /private/provider --dir /private/app
-# Owner: cub mini adopt /private/app --name api
-# Owner: cub mini pull-key delivery-reader api --variant live
+# Owner: cub repo adopt /private/app --name api
+# Owner: cub secret pull-key delivery-reader api --variant live
 CUB_CONFIG=/private/reader-config CUB_CONTEXT=delivery-reader \
   sh delivery.sh apply --provider-root /private/provider \
   --target production --space api-live --unit app --receipt /private/receipt.json

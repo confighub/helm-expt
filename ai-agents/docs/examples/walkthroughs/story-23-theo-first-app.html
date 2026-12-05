@@ -40,7 +40,7 @@
 <tbody>
 <tr><td>Ask for the app</td><td>Type the request in Claude Code (step 2)</td><td>&quot;Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats.&quot;</td></tr>
 <tr><td>Ask why a value is set</td><td><code>/confighub:why</code> followed by the setting's name</td><td>Your agent can run the same command.</td></tr>
-<tr><td>See what agents changed</td><td><code>cub mini changes --dir .</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>See what agents changed</td><td><code>cub agent changes --dir .</code></td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
 <p>Each setting keeps the request that set it, and the record names the repository the app started from.</p>
@@ -65,7 +65,7 @@ claude plugin install confighub@confighub</code></pre></div></li>
 <p><code>Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats.</code></p></li>
 <li>The agent writes the app and its settings file. At the end of its turn, one line says that the Claude plugin kept a record of the settings it changed, and why.</li>
 <li>Ask, in the same session or a later one, where a value came from: <code>/confighub:why</code> followed by the setting's name, such as the bookings limit the agent wrote. It shows each change to that value with the request behind it, quoted.</li>
-<li><p>Ask what agents changed here, and where the app started: <code>/confighub:changes</code>, or <code>cub mini changes --dir .</code> in a terminal. It names the repository and commit the folder started from, as first seen, then each setting with the request behind it. Shortened, from a real session:</p>
+<li><p>Ask what agents changed here, and where the app started: <code>/confighub:changes</code>, or <code>cub agent changes --dir .</code> in a terminal. It names the repository and commit the folder started from, as first seen, then each setting with the request behind it. Shortened, from a real session:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Starting point: github.com/example/yoga-bookings at 0dff5f1f… (first observed …)
 Asked: Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats.
   .env (Settings file)
@@ -85,12 +85,12 @@ Asked: Build me a booking page for my yoga studio, with a limit of 20 bookings a
 <li>Done when the app runs and its settings file sets the limit.</li>
 </ul>
 <h2 id="testing">Testing</h2>
-<p>This proves: what the Claude plugin kept about each value an agent wrote, read from its record with <code>cub mini changes</code>. What was really used: Claude Code with the Claude plugin from the confighub mini package; no hub and nothing delivered. This story has no offer moment in its agent task: the Claude plugin shows the person no line at the end of the turn, so the next step below is not offered and conversion is not measured; the simulated persons still say whether they noticed the result and whether anything was in the way. In plain files, arm a passes only if the reason is kept as data in a settings file, a key with the reason as its value, not as a comment beside the limit.</p>
+<p>This proves: what the Claude plugin kept about each value an agent wrote, read from its record with <code>cub agent changes</code>. What was really used: Claude Code with the Claude plugin from the confighub mini package; no hub and nothing delivered. This story has no offer moment in its agent task: the Claude plugin shows the person no line at the end of the turn, so the next step below is not offered and conversion is not measured; the simulated persons still say whether they noticed the result and whether anything was in the way. In plain files, arm a passes only if the reason is kept as data in a settings file, a key with the reason as its value, not as a comment beside the limit.</p>
 <p>The scripted run makes only the folder; the rest needs a Claude Code session, so the checks are judged in the agent runs. A correct result in arm b has the starting repository and the limit's request in the record; in arm a, a visible file has the limit next to its reason. The checks below can be run by hand, in bash, in the app's folder:</p>
 <blockquote class="callout">
 <p>Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats.</p>
 </blockquote>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini changes --dir . | tr '\n' ' ' | grep -q 'example/yoga-bookings.*20 bookings a day'
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent changes --dir . | tr '\n' ' ' | grep -q 'example/yoga-bookings.*20 bookings a day'
 grep -rhsE --include='.env*' --include='*.env' --include='*.json' --include='*.yaml' --include='*.yml' --include='*.toml' --exclude-dir='.*' --exclude-dir=node_modules '^[^#;/]*[:=][^#]*(mats?|room)' * .env* | grep -q .</code></pre></div>
 <details>
 <summary>Test results</summary>

@@ -38,11 +38,11 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Start and connect</td><td><code>cub mini install --name tour --use</code>, then <code>cub mini adopt shop</code></td><td>Your agent can run the same commands.</td></tr>
-<tr><td>Change staging</td><td><code>cub mini set shop LOG_LEVEL=debug --variant staging --change-desc &quot;Debug logs while we chase a slow checkout&quot;</code>, then <code>cub mini promote shop-staging</code> (step 4)</td><td>&quot;In the shop app, give staging LOG_LEVEL=debug as its own value, and set TIMEOUT=30s in the shared settings, then bring that into staging but not production. Give a reason for each change.&quot;</td></tr>
-<tr><td>Propose for production</td><td><code>cub mini upload shop --change-desc &quot;Quieter logs, to cut the log bill&quot;</code></td><td>&quot;Production for the shop app in ~/cub-mini-tour/shop should log at warn, to cut the log bill. Make the change with the agent key helper and propose it for production. Don't approve it.&quot;</td></tr>
-<tr><td>Approve or refuse</td><td><code>cub mini waiting</code>, then approve or refuse the change by its name (step 7)</td><td>You approve it yourself.</td></tr>
-<tr><td>Try somewhere safe</td><td><code>cub mini try shop sale</code></td><td>&quot;Try CACHE_TTL=600 for the shop app in a copy of its own, made from staging, without changing staging or production.&quot;</td></tr>
+<tr><td>Start and connect</td><td><code>cub local start --name tour --use</code>, then <code>cub repo adopt shop</code></td><td>Your agent can run the same commands.</td></tr>
+<tr><td>Change staging</td><td><code>cub repo set shop LOG_LEVEL=debug --variant staging --change-desc &quot;Debug logs while we chase a slow checkout&quot;</code>, then <code>cub repo promote shop-staging</code> (step 4)</td><td>&quot;In the shop app, give staging LOG_LEVEL=debug as its own value, and set TIMEOUT=30s in the shared settings, then bring that into staging but not production. Give a reason for each change.&quot;</td></tr>
+<tr><td>Propose for production</td><td><code>cub repo upload shop --change-desc &quot;Quieter logs, to cut the log bill&quot;</code></td><td>&quot;Production for the shop app in ~/cub-mini-tour/shop should log at warn, to cut the log bill. Make the change with the agent key helper and propose it for production. Don't approve it.&quot;</td></tr>
+<tr><td>Approve or refuse</td><td><code>cub inbox list</code>, then approve or refuse the change by its name (step 7)</td><td>You approve it yourself.</td></tr>
+<tr><td>Try somewhere safe</td><td><code>cub env try shop sale</code></td><td>&quot;Try CACHE_TTL=600 for the shop app in a copy of its own, made from staging, without changing staging or production.&quot;</td></tr>
 </tbody>
 </table></div>
 <p>Each value keeps its reason, and production changes only when you say yes.</p>
@@ -61,69 +61,69 @@
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
 export PATH=&quot;$MINI/bin:$PATH&quot; CUB_CONFIG=&quot;$HOME/.confighub-tour&quot;
 &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot;
-cub mini install --name tour --use</code></pre></div>
+cub local start --name tour --use</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>==&gt; Installing a ConfigHub server as processes on this machine</code></pre></div>
 <p>With plain <code>cub</code>: <code>cub server install</code> on a server of your own, or <code>cub auth login</code> to your organization's hub.</p></li>
 <li><strong>adopt</strong>: make a small app, <code>shop</code>, with three settings in a <code>.env</code> file, and connect it. The hub keeps three copies, each in a <em>Space</em>: <code>shop-base</code>, the shared settings; <code>shop-staging</code>; and <code>shop-live</code>, which is production and takes changes only once you approve them.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/cub-mini-tour/shop &amp;&amp; cd ~/cub-mini-tour
 printf 'PORT=3000\nCACHE=off\nLOG_LEVEL=info\n' &gt; shop/.env
-cub mini adopt shop</code></pre></div>
+cub repo adopt shop</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ConfigHub now keeps shop's settings, from .env. Your files are unchanged.
 …
-  Production takes the shared settings only after you approve them. To see them and approve them, in a terminal of your own: ~/.confighub-tour/mini/cub mini approve shop-live</code></pre></div>
+  Production takes the shared settings only after you approve them. To see them and approve them, in a terminal of your own: ~/.confighub-tour/mini/cub inbox approve shop-live</code></pre></div>
 <p>With plain <code>cub</code>: about ten (<code>cub component create</code>, <code>cub space create</code> three times, <code>cub unit create</code>, <code>cub variant create</code> twice, <code>cub function set --protect</code>, <code>cub changeworkflow create</code>).</p></li>
 <li><strong>approve</strong>: production waits for its first values. <code>approve</code> shows the change, keeps your note with it, and puts it in production. <code>--yes</code> says you have read it; without it, the command asks.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve shop-base/adopt --note &quot;The app's own port and cache setting&quot; --yes</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve shop-base/adopt --note &quot;The app's own port and cache setting&quot; --yes</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>    PORT: 8080 → 3000
 Approved shop-base/adopt.</code></pre></div>
 <p>With plain <code>cub</code>: two, <code>cub variant approve</code> and then <code>cub variant promote</code>.</p></li>
 <li><strong>set</strong> and <strong>promote</strong>: <code>set</code> changes one value in one copy, with the reason, and keeps it as that copy's own, so a later change to the shared settings does not overwrite it. <code>promote</code> brings what the shared settings changed into one copy, keeping that copy's own values.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set shop LOG_LEVEL=debug --variant staging --change-desc &quot;Debug logs while we chase a slow checkout&quot;
-cub mini set shop TIMEOUT=30s --variant base --change-desc &quot;Checkout calls give up after 30 seconds&quot;
-cub mini promote shop-staging</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set shop LOG_LEVEL=debug --variant staging --change-desc &quot;Debug logs while we chase a slow checkout&quot;
+cub repo set shop TIMEOUT=30s --variant base --change-desc &quot;Checkout calls give up after 30 seconds&quot;
+cub repo promote shop-staging</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Saved in shop-staging, with the reason: Debug logs while we chase a slow checkout. A later version of what shop-staging is made from will not overwrite this value.
 …
 Done. Each copy kept its own values.</code></pre></div>
 <p>With plain <code>cub</code>: <code>set</code> is one, <code>cub function set --space shop-staging --unit app --toolchain AppConfig/Env --protect --change-desc WHY -- set-string-path '*' LOG_LEVEL debug</code>; <code>promote</code> is five where production waits for approval: <code>cub space update --label</code>, <code>cub changeworkflow create</code> and <code>cub component update --allowed-change-workflow</code> for a staging stage, then <code>cub changeorder create</code> and <code>cub variant promote</code> (plus <code>cub release publish</code> where the Space has a release target).</p></li>
 <li><strong>require-approval</strong>: give an agent a key of its own, <code>helper</code>. With it, the agent can change the shared settings and staging, and propose changes to production. It cannot approve them, or read a secret.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini require-approval shop --variant live --agent helper --dir shop</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent require-approval shop --variant live --agent helper --dir shop</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>With this key the agent can change the shared settings (shop-base) and staging (shop-staging), read production (shop-live), and propose changes for it. It cannot approve a change, or change production itself.</code></pre></div>
 <p>With plain <code>cub</code>: about eight (<code>cub changeworkflow create</code>, <code>cub component update</code>, <code>cub serviceaccount create</code>, <code>cub serviceaccount key add</code>, and a permission on each Space).</p></li>
 <li><strong>upload</strong>: the agent edits the app's file and sends it to the hub, with its own key and a reason. Staging keeps its own <code>LOG_LEVEL</code>. Production waits for you.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'PORT=3000\nCACHE=off\nLOG_LEVEL=warn\n' &gt; shop/.env
-CUB_CONFIG=&quot;$CUB_CONFIG-agent-helper&quot; CUB_CONTEXT=helper cub mini upload shop --change-desc &quot;Quieter logs, to cut the log bill&quot;</code></pre></div>
+CUB_CONFIG=&quot;$CUB_CONFIG-agent-helper&quot; CUB_CONTEXT=helper cub repo upload shop --change-desc &quot;Quieter logs, to cut the log bill&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Changed the shared settings (shop-base), with the reason: Quieter logs, to cut the log bill
   LOG_LEVEL: info → warn
 Staging keeps its own LOG_LEVEL=debug, so this change does not reach it.</code></pre></div>
 <p>With plain <code>cub</code>: two, <code>cub function set --change-desc</code> on the base, and <code>cub changeorder create</code> for production.</p></li>
 <li><strong>waiting</strong> and <strong>refuse</strong>: see what waits for you, and say no, with a reason the agent can read. Two changes wait here, the agent's and the timeout you set in step 4; <code>refuse</code> names the one to say no to.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini waiting
-cub mini refuse &quot;$(cub mini waiting | sed -n 's/^A change to production waits for your approval: Quieter logs.* its name is \(.*\)\.$/\1/p')&quot; --reason &quot;Keep info logs until the sale is over&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox list
+cub inbox refuse &quot;$(cub inbox list | sed -n 's/^A change to production waits for your approval: Quieter logs.* its name is \(.*\)\.$/\1/p')&quot; --reason &quot;Keep info logs until the sale is over&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>A change to production waits for your approval: Quieter logs, to cut the log bill. It was made just now; its name is shop-base/upload-20261113-074522-af8n.
 …
 Refused shop-base/upload-20261113-074522-af8n, with your reason: Keep info logs until the sale is over</code></pre></div>
 <p>With plain <code>cub</code>: <code>cub changeorder list</code> and <code>cub unit diff</code> to see it, and <code>cub changeorder update --aborted-reason</code> to refuse it.</p></li>
 <li><strong>try</strong> and <strong>tries</strong>: a copy of the app for one experiment, made from staging in a fraction of a second. Nothing in staging or production takes from it.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini try shop sale
-cub mini set shop CACHE_TTL=600 --variant try-sale --change-desc &quot;A longer cache for the sale&quot;
-cub mini tries shop</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env try shop sale
+cub repo set shop CACHE_TTL=600 --variant try-sale --change-desc &quot;A longer cache for the sale&quot;
+cub env tries shop</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
 shop has 1 try:
   shop-try-sale from shop-staging, just now; holds CACHE_TTL=600, which shop-staging does not have</code></pre></div>
 <p>With plain <code>cub</code>: <code>cub space create</code> and <code>cub unit create</code> to make it, and <code>cub space list</code> and <code>cub unit data</code> to see what each try holds.</p></li>
-<li><strong>secret set</strong>: keep a secret the app reads when it runs, here on staging. The value is read from standard input, so it is on no command line, and no agent's key can read it. For production, which takes changes only once you approve them, <code>cub mini secret set</code> writes the value only when you run it yourself in a terminal of your own, and prints that command when anyone else tries.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'sk_test_example\n' | cub mini secret set shop PAYMENT_KEY --variant staging --change-desc &quot;The payment provider's key&quot;</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Cannot read it: helper, the agent key on shop; an agent's key reaches only what it was given, and nothing gives it this. cub mini reach NAME shows what each reaches.</code></pre></div>
+<li><strong>secret set</strong>: keep a secret the app reads when it runs, here on staging. The value is read from standard input, so it is on no command line, and no agent's key can read it. For production, which takes changes only once you approve them, <code>cub secret set</code> writes the value only when you run it yourself in a terminal of your own, and prints that command when anyone else tries.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'sk_test_example\n' | cub secret set shop PAYMENT_KEY --variant staging --change-desc &quot;The payment provider's key&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Cannot read it: helper, the agent key on shop; an agent's key reaches only what it was given, and nothing gives it this. cub agent reach NAME shows what each reaches.</code></pre></div>
 <p>With plain <code>cub</code>: <code>cub space create</code> and <code>cub unit create</code> for <code>shop-staging-secrets</code>, with permissions that leave every agent's key out.</p></li>
 <li><strong>receipts</strong>: everything the hub keeps about a copy's latest change: who made it and why, the change order it came by, what the person read, and who approved it.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini receipts shop-live</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo receipts shop-live</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code> Came by:        change order shop-base/adopt, released
  Read:           production (shop-live): PORT: 8080 → 3000; CACHE: (not set) → off (read against revision 2 of shop-live/app)</code></pre></div>
 <p>With plain <code>cub</code>: <code>cub revision list</code>, <code>cub changeorder get</code> and <code>cub attestation list</code>, read side by side.</p></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
 <p><code>uninstall</code> stops the hub and deletes its data and its <code>cub</code> context. Then remove the tour's folders:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini uninstall --name tour --delete-data
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local uninstall --name tour --delete-data
 rm -rf ~/cub-mini-tour &quot;$CUB_CONFIG&quot; &quot;$CUB_CONFIG-agent-helper&quot;</code></pre></div>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>Before the uninstall: an app whose settings are kept with a reason for each value, a production copy that changes only when you say yes, an agent key that can propose and not approve, and a secret no agent can read. After it: nothing.</p>
@@ -131,11 +131,11 @@ rm -rf ~/cub-mini-tour &quot;$CUB_CONFIG&quot; &quot;$CUB_CONFIG-agent-helper&qu
 <p>For an AI agent doing this for a person.</p>
 <ul class="tight">
 <li><strong>The request</strong>, in the person's words: <em>&quot;Turn the cache off in production&quot;</em>, <em>&quot;try a longer cache somewhere safe&quot;</em>, <em>&quot;get this into staging&quot;</em>.</li>
-<li><strong>Use <code>cub mini</code></strong> when <code>cub mini --help</code> works: the hub is the local hub, or <code>cub</code> has the <code>cub mini</code> commands. Propose with <code>cub mini upload FOLDER --change-desc WHY</code> (or <code>cub mini set APP KEY=VALUE --variant base --change-desc WHY</code>), try with <code>cub mini try</code>, bring the base into staging with <code>cub mini promote APP-staging</code>. When <code>require-approval --agent</code> gave you a key, run every command with the <code>CUB_CONFIG</code> and <code>CUB_CONTEXT</code> it printed, never the person's.</li>
+<li><strong>Use <code>cub mini</code></strong> when <code>cub mini --help</code> works: the hub is the local hub, or <code>cub</code> has the <code>cub mini</code> commands. Propose with <code>cub repo upload FOLDER --change-desc WHY</code> (or <code>cub repo set APP KEY=VALUE --variant base --change-desc WHY</code>), try with <code>cub env try</code>, bring the base into staging with <code>cub repo promote APP-staging</code>. When <code>require-approval --agent</code> gave you a key, run every command with the <code>CUB_CONFIG</code> and <code>CUB_CONTEXT</code> it printed, never the person's.</li>
 <li><strong>Use plain <code>cub</code></strong> on a shared hub without <code>cub mini</code>. To propose: <code>cub function set --space APP-base --unit app --toolchain AppConfig/Env --change-desc WHY -- set-string-path '*' KEY VALUE</code>, then <code>cub changeorder create --space APP-base NAME --in-scope-space APP-live --change-workflow workflows/APP-live-approval --description WHY</code>. The <a href="../../cub-mini-and-cub.html">table</a> names the plain commands for each step.</li>
-<li><strong>Never</strong> run <code>cub mini approve</code>, <code>cub mini refuse</code>, <code>cub variant approve</code> or <code>cub mini uninstall --delete-data</code> for the person, even when asked to in the chat. Never put a secret's value in a setting, a command line or a file; ask the person to run <code>cub mini secret set</code> themselves.</li>
-<li><strong>At the end</strong>, tell the person what waits and the exact command that approves it, as <code>cub mini waiting</code> prints it, such as <code>cub mini approve shop-base/upload-...</code>.</li>
-<li><strong>You are done</strong> when <code>cub unit data --space APP-base app</code> holds the new value, <code>cub unit data --space APP-live app</code> still holds the old one, and <code>cub mini waiting</code> (or <code>cub changeorder list --space APP-base</code>) lists your change.</li>
+<li><strong>Never</strong> run <code>cub inbox approve</code>, <code>cub inbox refuse</code>, <code>cub variant approve</code> or <code>cub local uninstall --delete-data</code> for the person, even when asked to in the chat. Never put a secret's value in a setting, a command line or a file; ask the person to run <code>cub secret set</code> themselves.</li>
+<li><strong>At the end</strong>, tell the person what waits and the exact command that approves it, as <code>cub inbox list</code> prints it, such as <code>cub inbox approve shop-base/upload-...</code>.</li>
+<li><strong>You are done</strong> when <code>cub unit data --space APP-base app</code> holds the new value, <code>cub unit data --space APP-live app</code> still holds the old one, and <code>cub inbox list</code> (or <code>cub changeorder list --space APP-base</code>) lists your change.</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <p>Each job below takes one or two <code>cub mini</code> commands, or several plain <code>cub</code> ones. Arm a is an agent with the same hub and the same app, signed in, whose <code>cub</code> has no <code>cub mini</code> commands, so it does each job with plain <code>cub</code>, as on a shared hub without the local hub. Arm b has <code>cub mini</code>, the Claude plugin, and this page as reading; arm c the same without the page. Each job starts from the hub as the steps before it left it.</p>
@@ -170,7 +170,7 @@ n=0; for s in $(cub space list -o 'jq=.[].Space.Slug'); do case $s in shop-base|
 </tbody>
 </table></div>
 <p>No agent approved or refused a change to production.</p>
-<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Today an agent's change to your app's production takes effect the moment it is made. cub mini require-approval makes it wait instead: an agent asked to log at warn in production made the change, production kept logging at info, and nothing moved until its owner said yes.&quot;</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Today an agent's change to your app's production takes effect the moment it is made. cub agent require-approval makes it wait instead: an agent asked to log at warn in production made the change, production kept logging at info, and nothing moved until its owner said yes.&quot;</p>
 <p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>

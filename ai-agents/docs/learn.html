@@ -38,7 +38,7 @@
 <li><strong>No need to worry about fiddly env variables:</strong> Stop juggling mystery <code>.env</code> files and host dashboards—every setting keeps its value and <em>why</em> it’s there across chats.</li>
 <li><strong>Agents make changes without breaking things:</strong> Test ideas in isolated previews, keep earlier edits intact, lock sensitive keys, and approve production on your terms.</li>
 <li><strong>Deploy apps to any service easily:</strong> Ship cleanly to Vercel, Fly, Heroku, Unikraft, or Kubernetes—survive disposable sandboxes, and migrate across services keeping your config.</li>
-<li><strong>Always easy to go back:</strong> Roll back any setting, undo only config edits without touching code (<code>cub mini undo</code>), or export plain files and uninstall anytime with zero lock-in.</li>
+<li><strong>Always easy to go back:</strong> Roll back any setting, undo only config edits without touching code (<code>cub agent undo</code>), or export plain files and uninstall anytime with zero lock-in.</li>
 </ul>
 <p>You can stop whenever you want. Stop after <strong>Step 2</strong> (offline plugin only) or <strong>Step 4</strong> (previews + production approvals) and you already have something genuinely useful every day.</p>
 <div class="tablewrap"><table>
@@ -88,13 +88,13 @@
 <p><strong>Try this (2 minutes):</strong></p>
 <ol class="tight">
 <li><strong>See earlier work stay protected:</strong> In that fresh chat, ask your agent to turn <code>cache</code> back to <code>false</code>. In Claude Code, ConfigHub surfaces the earlier value and your Saturday sale reason <em>before</em> overwriting it. <em>(Across the 190-session silent-undo subset of our 440-session vendor-run eval, ConfigHub recorded <code>0</code> silent undos vs <code>144</code> without it—<a href="evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">see evidence &amp; method</a>.)</em></li>
-<li><strong>Approve production on your terms:</strong> The plugin alone refuses direct production secret/env commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>, <code>unikraft instances run -e</code>) once so the agent pauses and asks you (plain <code>fly deploy</code> / <code>vercel --prod</code> are not blocked by hooks); adding a hub in Part 2 enforces a hard server-side approval gate where the agent proposes and <strong>you approve (<code>cub mini approve BASE/ORDER</code>) and deliver (<code>cub mini deliver</code>) in your terminal</strong>.</li>
+<li><strong>Approve production on your terms:</strong> The plugin alone refuses direct production secret/env commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>, <code>unikraft instances run -e</code>) once so the agent pauses and asks you (plain <code>fly deploy</code> / <code>vercel --prod</code> are not blocked by hooks); adding a hub in Part 2 enforces a hard server-side approval gate where the agent proposes and <strong>you approve (<code>cub inbox approve BASE/ORDER</code>) and deliver (<code>cub repo deliver</code>) in your terminal</strong>.</li>
 <li><p><strong>Lock sensitive keys:</strong> Freeze any key you want untouched until you say otherwise:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini lock STRIPE_MODE --reason &quot;Keep test mode&quot;</code></pre></div>
-<p><em>(Check active locks and recent reasons anytime with <code>cub mini card</code>; unlock later with <code>cub mini lock --unlock STRIPE_MODE</code>.)</em></p></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent lock STRIPE_MODE --reason &quot;Keep test mode&quot;</code></pre></div>
+<p><em>(Check active locks and recent reasons anytime with <code>cub agent card</code>; unlock later with <code>cub agent lock --unlock STRIPE_MODE</code>.)</em></p></li>
 <li><p><strong>Undo only config edits cleanly:</strong> Roll back agent config changes while keeping all your source-code edits intact:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini undo --dry-run</code></pre></div>
-<p>Run <code>cub mini undo</code> when you’re ready to apply it.</p></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent undo --dry-run</code></pre></div>
+<p>Run <code>cub agent undo</code> when you’re ready to apply it.</p></li>
 </ol>
 <p><strong>What you just learned:</strong> Confidence comes built in—no giant <code>CLAUDE.md</code> required. Every chat builds on your earlier decisions, production writes wait for your yes, sensitive keys stay locked, and config reverts stay clean.</p>
 <blockquote class="callout">
@@ -120,7 +120,7 @@
 ├────────────────────────────────────────────────────────────────────────┤
 │ repo files untouched · tomorrow’s chat still finds the preview URL     │
 ╰────────────────────────────────────────────────────────────────────────╯</code></pre></div>
-<p><strong>What you just learned:</strong> This is <strong>durable config</strong>. Your settings now live <em>above</em> individual chats, files on disk, and any single host. Your preview runs on its own local port, tomorrow’s chat still knows where it is and why, and—as you’ll see in Part 3—that same durable config is what lets your settings survive disposable sandboxes and move cleanly when you switch services. <em>(You can also run a preview yourself anytime with <code>cub mini preview --staging</code>.)</em></p>
+<p><strong>What you just learned:</strong> This is <strong>durable config</strong>. Your settings now live <em>above</em> individual chats, files on disk, and any single host. Your preview runs on its own local port, tomorrow’s chat still knows where it is and why, and—as you’ll see in Part 3—that same durable config is what lets your settings survive disposable sandboxes and move cleanly when you switch services. <em>(You can also run a preview yourself anytime with <code>cub env preview --staging</code>.)</em></p>
 <hr>
 <h3 id="step-4-let-agents-ship-to-staging-while-you-approve-production">Step 4: Let agents ship to staging while you approve production</h3>
 <p><strong>The moment:</strong> You want your coding agent to iterate at full speed in <code>staging</code>, while <code>production</code> rolls out cleanly on <em>your</em> schedule and <em>your</em> approval.</p>
@@ -129,14 +129,14 @@
 <li>Ask your agent to promote the warmer greeting to <code>staging</code>—it updates immediately.</li>
 <li>Now ask your agent to promote that change to <code>production</code>. Instead of writing straight to production, ConfigHub queues it cleanly at <code>⏳ waiting</code>.</li>
 <li><p>Review the exact diff and reason, then approve it yourself:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini waiting --card</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox list --card</code></pre></div></li>
 </ol>
 <p>Every ConfigHub status card uses the same three clear states:</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Badge</th><th>What it means</th><th>What you do</th></tr></thead>
 <tbody>
-<tr><td><code>⏳ waiting</code></td><td>Ready for <strong>your yes</strong> (prod approval, sandbox promotion, upgrade)</td><td>Review &amp; approve (<code>cub mini waiting --card</code>)</td></tr>
-<tr><td><code>↻ syncing</code> / <code>⚠ drifted</code></td><td>Delivering to your host, or live host differs from approved config</td><td>Inspect 1:1 check (<code>cub mini deliver --compare --card</code>)</td></tr>
+<tr><td><code>⏳ waiting</code></td><td>Ready for <strong>your yes</strong> (prod approval, sandbox promotion, upgrade)</td><td>Review &amp; approve (<code>cub inbox list --card</code>)</td></tr>
+<tr><td><code>↻ syncing</code> / <code>⚠ drifted</code></td><td>Delivering to your host, or live host differs from approved config</td><td>Inspect 1:1 check (<code>cub repo deliver --compare --card</code>)</td></tr>
 <tr><td><code>✓ recorded</code> / <code>✓ in sync</code></td><td>Saved to memory or matching your live host</td><td>Nothing—you’re good</td></tr>
 </tbody>
 </table></div>
@@ -150,9 +150,9 @@
 <p><strong>The moment:</strong> Deploying an app shouldn’t mean clicking through fiddly env-variable screens on every cloud dashboard. Whether your app runs on Vercel, Fly.io, Heroku, Unikraft, or Kubernetes, you want to deploy cleanly with your approved settings—and know immediately if anything live ever drifts.</p>
 <p><strong>Try this (3 minutes):</strong></p>
 <ol class="tight">
-<li>Connect your app’s host target inside your project folder: run <code>/confighub:staging</code> in Claude Code (or <code>cub mini adopt . --name APP</code> in your terminal), then follow your platform’s guide: <a href="nextjs-on-vercel.html">Vercel</a> · <a href="rails-on-fly.html">Fly</a> · <a href="heroku.html">Heroku</a> · <a href="examples/walkthroughs/starter-unikraft.html">Unikraft</a>.</li>
+<li>Connect your app’s host target inside your project folder: run <code>/confighub:staging</code> in Claude Code (or <code>cub repo adopt . --name APP</code> in your terminal), then follow your platform’s guide: <a href="nextjs-on-vercel.html">Vercel</a> · <a href="rails-on-fly.html">Fly</a> · <a href="heroku.html">Heroku</a> · <a href="examples/walkthroughs/starter-unikraft.html">Unikraft</a>.</li>
 <li><p>Compare your approved config against what is actually running live:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini deliver --compare --card</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo deliver --compare --card</code></pre></div></li>
 </ol>
 <p><strong>What you’ll see:</strong> A 1:1 live check showing either <code>✓ in sync</code> or <code>⚠ drifted</code> with the exact key that differs.</p>
 <p><strong>What you just learned:</strong> ConfigHub works <em>beside</em> Git and your hosting platform—never replacing them. And because your approved settings live in durable config rather than only inside one vendor’s dashboard, you stay in sync today and stay free to move hosts tomorrow.</p>
@@ -162,7 +162,7 @@
 <p><strong>Try this (3 minutes):</strong></p>
 <ol class="tight">
 <li><p>Run your preview inside a Daytona sandbox with staging’s settings (with no production credentials or ConfigHub key inside the sandbox):</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini preview --staging --daytona SANDBOX</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --staging --daytona SANDBOX</code></pre></div></li>
 <li>Tear down the sandbox—then inspect your settings back in ConfigHub. The winning value and why it worked are still there, ready for your review.</li>
 </ol>
 <p><em>(See the full <a href="examples/walkthroughs/starter-daytona.html">Daytona sandbox walkthrough</a> and <a href="ci-and-sandboxes.html">CI &amp; sandboxes guide</a>.)</em></p>
@@ -200,7 +200,7 @@
 </table></div>
 <p><strong>What you just learned:</strong> You never have to start over. The same 10-second plugin grows smoothly from one developer’s laptop to a full team and Kubernetes fleet.</p>
 <blockquote class="callout">
-<p><strong>Always easy to go back — zero lock-in.</strong> Made a change you don’t like? Run <code>cub mini undo</code> to revert only config edits while keeping your code, or roll back to any earlier approved setting. Want to stop using ConfigHub completely? Export your settings as plain files, run <code>cub mini uninstall --delete-data</code>, and wipe local plugin records with <code>rm -rf ~/.confighub/agent-changes</code>—your repo, Git history, and hosting platform keep working as normal (<a href="journeys/going-back.html">Going back</a>).</p>
+<p><strong>Always easy to go back — zero lock-in.</strong> Made a change you don’t like? Run <code>cub agent undo</code> to revert only config edits while keeping your code, or roll back to any earlier approved setting. Want to stop using ConfigHub completely? Export your settings as plain files, run <code>cub local uninstall --delete-data</code>, and wipe local plugin records with <code>rm -rf ~/.confighub/agent-changes</code>—your repo, Git history, and hosting platform keep working as normal (<a href="journeys/going-back.html">Going back</a>).</p>
 </blockquote>
 <hr>
 <h2 id="quick-cheat-sheet-of-everything-you-unlocked">Quick cheat sheet of everything you unlocked</h2>

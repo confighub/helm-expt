@@ -81,7 +81,7 @@ Take George's update? [y/N]</code></pre></div>
 <p>Three walkthroughs show it with every command: <a href="../examples/walkthroughs/story-07-next-version.html">take a platform's next version and keep your change</a>, <a href="../examples/walkthroughs/story-01-find-the-fault.html">find the fault in a customer's platform</a> and <a href="../examples/walkthroughs/story-06-what-runs-and-why.html">what each customer runs, and why</a>. For an AI assistant given to several teams, see <a href="../examples/walkthroughs/story-08-agent-config.html">an agent's own configuration</a>.</p>
 <p>The package's <code>START-HERE.txt</code> lists <code>examples/gpu-platform</code>: a platform team gives customers NVIDIA's GPU Operator. A customer keeps the driver version they pinned, with the reason &quot;A driver change drains every GPU node. We change it only in a maintenance window.&quot;, and takes the operator's next version, shown first what it would take and keep. It needs no GPU, no cluster and no Docker, and Helm only to render the chart. Its README, sections 1 to 4, takes about three minutes.</p>
 <h2 id="how-to-go-back">How to go back</h2>
-<p>The start page's hub is one more context in your own <code>cub</code>, and your current context is not changed. To remove it and its data, run <code>cub mini uninstall --delete-data</code>, then delete the package folder (<a href="going-back.html">going back</a>).</p>
+<p>The start page's hub is one more context in your own <code>cub</code>, and your current context is not changed. To remove it and its data, run <code>cub local uninstall --delete-data</code>, then delete the package folder (<a href="going-back.html">going back</a>).</p>
 </section>
 
 <footer>

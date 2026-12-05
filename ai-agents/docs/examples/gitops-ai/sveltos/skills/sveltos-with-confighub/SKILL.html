@@ -41,7 +41,7 @@
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sveltosctl show addons
 kubectl get clusterprofiles,sveltosclusters -A</code></pre></div></li>
 <li><p>Check why any tracked fleet setting has its current value before editing:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini changes --why KEY</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent changes --why KEY</code></pre></div></li>
 </ol>
 <h2 id="2-preview-changes-offline-with-cub-sveltos-plan">2. Preview changes offline with <code>cub sveltos plan</code></h2>
 <p>Export <code>ClusterProfile</code> and <code>SveltosCluster</code> definitions (plus referenced policy ConfigMaps, never Secrets) and run an offline plan:</p>

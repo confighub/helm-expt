@@ -42,7 +42,7 @@
 <li><strong>Connect in Claude Code.</strong> In the app folder, type <code>/confighub:staging</code>. ConfigHub installs and starts the local hub automatically, reads your Fly app's non-secret settings, and writes <code>.claude/settings.local.json</code> (auto-excluded from Git) enabling Claude Code's sandbox (<code>autoAllowBashIfSandboxed: true</code> by default so sandboxed commands run without repetitive prompts; set <code>CUB_MINI_AUTO_ALLOW_BASH=0</code> or <code>CUB_MINI_MODE=team</code> to keep Bash prompts enabled) and denying agent reads of <code>~/.confighub/keys</code>.</li>
 <li><strong>Load the staging-only key.</strong> Open a fresh Claude Code chat in the same folder (Claude Code loads new folder permissions on startup, which locks Claude to staging-only writes for this app).</li>
 <li><strong>Ask Claude for a change:</strong> <em>&quot;Set <code>APP_SUPPORT_HOURS</code> to <code>Daily</code> in staging. Propose the same change for production and show me the approval command.&quot;</em> Staging updates immediately; your live Fly app still serves <code>Weekdays</code>.</li>
-<li><strong>Approve and deliver in your own terminal.</strong> Because Claude cannot self-approve production, inspect the pending order (<code>cub mini waiting --card</code>), approve it (<code>cub mini approve SPACE/ORDER</code>), and deliver it (<code>cub mini deliver APP</code> — or <code>cub mini deliver APP --compare --card</code> to verify 1:1 parity). On first delivery to a Fly app, <code>cub mini approve</code> confirms both the value diff and the Fly target name before pushing live.</li>
+<li><strong>Approve and deliver in your own terminal.</strong> Because Claude cannot self-approve production, inspect the pending order (<code>cub inbox list --card</code>), approve it (<code>cub inbox approve SPACE/ORDER</code>), and deliver it (<code>cub repo deliver APP</code> — or <code>cub repo deliver APP --compare --card</code> to verify 1:1 parity). On first delivery to a Fly app, <code>cub inbox approve</code> confirms both the value diff and the Fly target name before pushing live.</li>
 </ol>
 <p>When the command reports <strong>Live on Fly</strong>, check the new value in the running app (the sample app exposes it at <code>/api/settings</code>). See <a href="#testing">what ran on Fly</a>.</p>
 <h2 id="use-the-starter-for-two-rails-apps">Use the starter for two Rails apps</h2>
@@ -81,27 +81,27 @@ docker run --rm --name rails-cart-example --env-file &quot;$OUT/rails-cart.stagi
 export CUB_CONFIG=&quot;$(mktemp -d &quot;$HOME/.confighub-rails-example.XXXXXX&quot;)&quot;
 &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot;
 cub() { &quot;$MINI/bin/cub&quot; &quot;$@&quot;; }
-cub mini install --name rails-fly-example --use</code></pre></div>
+cub local start --name rails-fly-example --use</code></pre></div>
 <p>(In the unpacked package, <code>&quot;$MINI/bin/confighub-mini-app&quot;</code> is the bundled CLI that installs the <code>mini</code> plugin into <code>$CUB_CONFIG</code> before the <code>cub()</code> shell helper wraps <code>&quot;$MINI/bin/cub&quot;</code>—matching <code>cub mini</code> / <code>confighub mini</code> once installed.) Continue below in this terminal so both apps use the same hub.</p>
 </details>
 <p>Adopt <code>shop</code> first, then start <code>cart</code> from <code>shop</code>’s setup (your agent can run these, or run them in Terminal):</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export CUB_MINI_STARTERS=on
-cub mini adopt ./shop --name rails-shop
-cub mini adopt ./cart --name rails-cart --pattern rails-shop</code></pre></div>
+cub repo adopt ./shop --name rails-shop
+cub repo adopt ./cart --name rails-cart --pattern rails-shop</code></pre></div>
 <p><code>cart</code> inherits <code>APP_SUPPORT_HOURS=Weekdays</code> from <code>shop</code> while keeping its own <code>indigo</code> banner and <code>warn</code> log level.</p>
 <h2 id="change-the-hours-and-check-staging">Change the hours and check staging</h2>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set rails-shop APP_SUPPORT_HOURS=Daily --variant base --change-desc &quot;The help desk now opens daily&quot;
-cub mini upgrade rails-shop-base/app --change-desc &quot;The help desk now opens daily&quot;
-cub mini promote rails-shop-staging
-cub mini promote rails-cart-staging
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set rails-shop APP_SUPPORT_HOURS=Daily --variant base --change-desc &quot;The help desk now opens daily&quot;
+cub repo upgrade rails-shop-base/app --change-desc &quot;The help desk now opens daily&quot;
+cub repo promote rails-shop-staging
+cub repo promote rails-cart-staging
 cub unit data --space rails-shop-staging app
 cub unit data --space rails-cart-staging app
-cub mini waiting</code></pre></div>
+cub inbox list</code></pre></div>
 <p>Look for <code>Daily</code> in both staging copies, <code>coral</code> and <code>info</code> in the shop, and <code>indigo</code> and <code>warn</code> in the cart. Pass those three values to each staging app. Check the page or endpoint that uses them. For the sample app, use <code>/api/settings</code>. Copy only those three values so you don’t lose any settings your app already uses.</p>
-<p><code>cub mini waiting</code> shows the exact ConfigHub orders and the commands the owner can use to review each. Leave them pending for this exercise. When you approve one, the same command sends the approved settings to the app's Fly Machine, as <a href="#send-approved-settings-to-an-app-on-fly">the next section</a> shows. ConfigHub does not block a direct Fly deploy by someone with Fly credentials.</p>
+<p><code>cub inbox list</code> shows the exact ConfigHub orders and the commands the owner can use to review each. Leave them pending for this exercise. When you approve one, the same command sends the approved settings to the app's Fly Machine, as <a href="#send-approved-settings-to-an-app-on-fly">the next section</a> shows. ConfigHub does not block a direct Fly deploy by someone with Fly credentials.</p>
 <h2 id="send-approved-settings-to-an-app-on-fly">Send approved settings to an app on Fly</h2>
-<p>With a signed-in <code>flyctl</code> and your Fly app, run <code>cub mini waiting</code> and paste the approval command for the exact shop order into your own terminal. Review the values before you confirm.</p>
-<p>When the shop's folder has a <code>fly.toml</code>, the approval carries on: it finds the app's Machines, sends production's approved settings to each, and prints what is now live. The first time, it asks once whether approved settings should go to the Fly app named in <code>fly.toml</code> from now on. Credentials and <code>secret://</code> settings are left on Fly as they are. <code>cub mini deliver rails-shop</code> sends production's approved settings again, and <code>cub mini deliver rails-shop --compare</code> checks the Machine without changing it. <code>--no-deliver</code> approves only.</p>
+<p>With a signed-in <code>flyctl</code> and your Fly app, run <code>cub inbox list</code> and paste the approval command for the exact shop order into your own terminal. Review the values before you confirm.</p>
+<p>When the shop's folder has a <code>fly.toml</code>, the approval carries on: it finds the app's Machines, sends production's approved settings to each, and prints what is now live. The first time, it asks once whether approved settings should go to the Fly app named in <code>fly.toml</code> from now on. Credentials and <code>secret://</code> settings are left on Fly as they are. <code>cub repo deliver rails-shop</code> sends production's approved settings again, and <code>cub repo deliver rails-shop --compare</code> checks the Machine without changing it. <code>--no-deliver</code> approves only.</p>
 <h3 id="with-explicit-flags-for-a-delivery-service">With explicit flags, for a delivery service</h3>
 <p>A delivery service that signs in with a reader key, rather than as you, runs the program with every value given. This step needs a build with <code>bin/fly-settings</code>, a signed-in <code>flyctl</code>, and a test app on Fly with one Machine running a Fly registry image whose digest Fly can report. Use <code>flyctl machines list --app &quot;$FLY_APP&quot;</code> to find the Machine ID.</p>
 <p>First review the order in ConfigHub. When you approve it, note the new production revision from <code>cub unit get --space rails-shop-live app -o jq=.Unit.HeadRevisionNum</code>. Set <code>FLY_APP</code>, <code>MACHINE</code>, <code>HUB_CONTEXT</code>, <code>ORDER</code> (the full order name), and <code>REVISION</code> to the values for this app. Keep using the same <code>CUB_CONFIG</code> as above.</p>
@@ -112,7 +112,7 @@ cub mini waiting</code></pre></div>
   --keys APP_BANNER,APP_SUPPORT_HOURS,RAILS_LOG_LEVEL</code></pre></div>
 <p>The command checks the approval before contacting Fly. It changes only the named settings and adds the ConfigHub revision number. It keeps the image and starts the Machine if it was stopped. Use <code>compare</code> in place of <code>apply</code> to check the Machine without changing it. Open the app afterward to see what it serves.</p>
 <p>To go back, propose the old settings as a new change. Wait for approval, then use the new order and revision in the same command. Anyone with Fly deploy access can still deploy directly; this check applies only to this command.</p>
-<p>If you created the disposable hub, run <code>cub mini uninstall --name rails-fly-example --delete-data</code> in the same terminal after your last check.</p>
+<p>If you created the disposable hub, run <code>cub local uninstall --name rails-fly-example --delete-data</code> in the same terminal after your last check.</p>
 </details>
 <h2 id="testing">Testing</h2>
 <p>In verified runs across two Rails apps (<code>shop</code> and <code>cart</code>) sharing support hours from one starter while keeping separate banners and log levels, Fly served:</p>
@@ -128,8 +128,8 @@ cub mini waiting</code></pre></div>
 <p>The delivery command refused pending orders. The cart update and both rollbacks kept the running image. The final cart rollback used the Mac build before publication. All four Fly apps and the local hub were removed.</p>
 <p><strong>Node/Express two-app live run (2 December 2026, published <code>0.11.24-mini.53</code>):</strong> Verified live across two disposable Node/Express Fly.io apps (<code>ch-node-stg</code> with <code>LOG_LEVEL=debug</code> and <code>ch-node-prd</code> with <code>LOG_LEVEL=info</code>, both starting at <code>APP_SUPPORT_HOURS=Weekdays</code>, image digest <code>sha256:32caf54b…</code>):</p>
 <ul class="tight">
-<li>Staging rolled to <code>Daily</code> while production held at <code>Weekdays</code> (<code>cub mini deliver node-prd --compare --card</code> reported <code>1:1 live match · 2 settings (revision 3)</code> without pushing the pending order).</li>
-<li>Owner approval (<code>cub mini approve</code>) + <code>cub mini deliver node-prd</code> rolled production to <code>Daily</code> (revision 4), and a second approved rollback order returned production to <code>Weekdays</code> (revision 5), preserving the exact Fly registry image digest <code>sha256:32caf54b…</code> on both apps with zero image rebuilds. Both Fly apps and the disposable hub were torn down immediately after verification. <em>(Note: <code>cub mini deliver</code> refuses Fly-reserved <code>FLY_*</code> variables if adopted from source; keep app settings in <code>.env</code> / <code>fly.toml</code>.)</em></li>
+<li>Staging rolled to <code>Daily</code> while production held at <code>Weekdays</code> (<code>cub repo deliver node-prd --compare --card</code> reported <code>1:1 live match · 2 settings (revision 3)</code> without pushing the pending order).</li>
+<li>Owner approval (<code>cub inbox approve</code>) + <code>cub repo deliver node-prd</code> rolled production to <code>Daily</code> (revision 4), and a second approved rollback order returned production to <code>Weekdays</code> (revision 5), preserving the exact Fly registry image digest <code>sha256:32caf54b…</code> on both apps with zero image rebuilds. Both Fly apps and the disposable hub were torn down immediately after verification. <em>(Note: <code>cub repo deliver</code> refuses Fly-reserved <code>FLY_*</code> variables if adopted from source; keep app settings in <code>.env</code> / <code>fly.toml</code>.)</em></li>
 </ul>
 <details>
 <summary><strong>Detailed verification notes (15–17 November 2026)</strong></summary>

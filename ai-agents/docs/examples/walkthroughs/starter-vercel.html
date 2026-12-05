@@ -35,17 +35,17 @@
 <p>Connect a Vercel app and keep a reason for every approved production setting. Try a personal Hobby project or use the local stand-in without a Vercel account.</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub · Vercel 1:1 live mapping ──────────────────────────╮
 │ ├── preview/staging ✓ EDGE_CACHE_SECONDS=30 (agent edits)      │
-│ └── production      ⏳ EDGE_CACHE_SECONDS=60 (cub mini approve)│
+│ └── production      ⏳ EDGE_CACHE_SECONDS=60 (cub inbox approve)│
 ╰────────────────────────────────────────────────────────────────╯</code></pre></div>
 <h2 id="quick-start">Quick start</h2>
 <p>You need: a <a href="../../install-mini.html">local hub</a> with starters switched on, and the app's folder linked to its Vercel project.</p>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Connect the app</td><td><code>cub mini adopt shop --live</code></td><td>&quot;Set up my Vercel shop so production settings wait for my approval, and keep production's region.&quot;</td></tr>
+<tr><td>Connect the app</td><td><code>cub repo adopt shop --live</code></td><td>&quot;Set up my Vercel shop so production settings wait for my approval, and keep production's region.&quot;</td></tr>
 <tr><td>Change a setting</td><td>Edit the settings file and propose the change with its reason (step 5)</td><td>&quot;Make prices show within thirty seconds; I'll approve production myself.&quot;</td></tr>
-<tr><td>Approve production</td><td><code>cub mini waiting</code>, then <code>cub mini approve ORDER</code></td><td>You approve it yourself.</td></tr>
-<tr><td>Undo</td><td><code>cub mini rollback shop-live --change-order ORDER --reason &quot;The sale is over&quot;</code></td><td>&quot;Propose restoring the previous cache setting. I’ll approve delivery.&quot;</td></tr>
+<tr><td>Approve production</td><td><code>cub inbox list</code>, then <code>cub inbox approve ORDER</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Undo</td><td><code>cub repo rollback shop-live --change-order ORDER --reason &quot;The sale is over&quot;</code></td><td>&quot;Propose restoring the previous cache setting. I’ll approve delivery.&quot;</td></tr>
 </tbody>
 </table></div>
 <p>Staging takes each change at once. Production keeps its value until you approve, and each value keeps its reason.</p>
@@ -63,18 +63,18 @@
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
 export PATH=&quot;$MINI/bin:$PATH&quot; CUB_MINI_STARTERS=&quot;$MINI/starters&quot;
 &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$HOME/.confighub&quot;
-cub mini install --name shop --use
+cub local start --name shop --use
 export LOCAL_HUB=$(cub context get -o jq=.name)</code></pre></div>
 <p><strong>Real Hobby project.</strong> For a new Next.js app, use <a href="../../nextjs-on-vercel.html">Next.js on Vercel</a>. For a personal, noncommercial test app, <a href="https://vercel.com/docs/cli/login">sign in with the Vercel CLI</a>, use <code>vercel teams ls</code> to find the Hobby scope and set <code>WALKTHROUGH_VERCEL_SCOPE</code> to its slug and choose a unique disposable project name. A Pro team can use a disposable project in its own scope. Use a package whose adoption help lists <code>--live</code>. Keep the Vercel sign-in with the person or delivery service. A user with direct production access in Vercel can still write there.</p></li>
 </ol>
 <ul class="tight">
 <li>Create a test app with an <code>/api/settings</code> route that returns its <code>EDGE_CACHE_SECONDS</code> value (or <code>baseline</code> if absent), and write <code>EDGE_REGION=fra1</code> in <code>shop/.env.production</code>. Run <code>vercel link --cwd shop --scope &quot;$WALKTHROUGH_VERCEL_SCOPE&quot; --project &quot;$PROJECT&quot;</code> and <code>vercel deploy --cwd shop --scope &quot;$WALKTHROUGH_VERCEL_SCOPE&quot; --prod</code>. Copy the production URL into <code>URL</code>; <code>curl -fsS &quot;$URL/api/settings&quot;</code> should report the baseline.</li>
-<li>Run <code>cub mini adopt shop --live</code> and read <code>cub mini receipts shop --setup</code>. Before the first delivery, run <code>cub mini approve shop-live/connect</code> in the owner's context. Set <code>READER=$(CUB_CONFIG=&quot;$PWD/reader&quot; cub context get -o jq=.name)</code> after the separate reader sign-in in step 4. Grant <code>shop-delivery</code> read access to the base order and its attestations using <code>cub space update shop-base --permission View:serviceaccount:shop-delivery --permission ViewChildren:serviceaccount:shop-delivery</code>, then use the reader sign-in in step 4.</li>
+<li>Run <code>cub repo adopt shop --live</code> and read <code>cub repo receipts shop --setup</code>. Before the first delivery, run <code>cub inbox approve shop-live/connect</code> in the owner's context. Set <code>READER=$(CUB_CONFIG=&quot;$PWD/reader&quot; cub context get -o jq=.name)</code> after the separate reader sign-in in step 4. Grant <code>shop-delivery</code> read access to the base order and its attestations using <code>cub space update shop-base --permission View:serviceaccount:shop-delivery --permission ViewChildren:serviceaccount:shop-delivery</code>, then use the reader sign-in in step 4.</li>
 <li><p>To deliver each approved order, use its exact name as <code>ORDER</code>, read <code>REV=$(cub unit get app --space shop-live -o jq=.Unit.HeadRevisionNum)</code> as owner, then run the cub plugin from the separate reader context. Check the production alias with <code>vercel inspect &quot;$URL&quot; --scope &quot;$WALKTHROUGH_VERCEL_SCOPE&quot; --json</code> and match its deployment ID to the receipt. Read it with <code>curl -fsS &quot;$URL/api/settings&quot;</code>.</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=&quot;$PWD/reader&quot; &quot;$MINI/starters/addons/vercel/run&quot; --live --dir &quot;$PWD/shop&quot; \
   --scope &quot;$WALKTHROUGH_VERCEL_SCOPE&quot; --project &quot;$PROJECT&quot; --space shop-live \
   --order &quot;$ORDER&quot; --revision &quot;$REV&quot; --context &quot;$READER&quot; --keys EDGE_CACHE_SECONDS apply</code></pre></div></li>
-<li>Propose the sale cache change with step 5. Check that the endpoint keeps its old value while the order waits. After owner approval, run the same delivery and check the new setting. To undo on mini.5, use <code>cub mini rollback shop-live --change-order &quot;$ORDER&quot; --reason &quot;The sale is over&quot;</code>. Read the rollback order, then approve and deliver it separately. The mini.4 Hobby test used a file upload to propose the rollback. Follow steps 8 and 9 to copy the app and verify approval on the shared hub. Remove the test project and the local app when finished.</li>
+<li>Propose the sale cache change with step 5. Check that the endpoint keeps its old value while the order waits. After owner approval, run the same delivery and check the new setting. To undo on mini.5, use <code>cub repo rollback shop-live --change-order &quot;$ORDER&quot; --reason &quot;The sale is over&quot;</code>. Read the rollback order, then approve and deliver it separately. The mini.4 Hobby test used a file upload to propose the rollback. Follow steps 8 and 9 to copy the app and verify approval on the shared hub. Remove the test project and the local app when finished.</li>
 </ul>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>bash &quot;${WALKTHROUGH_VERCEL_SCRIPT:?set to the path to examples/vercel-hobby.sh}&quot;</code></pre></div>
 <ol class="tight">
@@ -95,33 +95,33 @@ CUB_CONFIG=&quot;$PWD/reader&quot; VERCEL_STANDIN_AUTH=owner python3 &quot;$MINI
 python3 -c 'import json; print(&quot;Production runs with&quot;, json.load(open(&quot;shop-project/state.json&quot;))[&quot;deployments&quot;][&quot;production&quot;])'
 EOF
 VERCEL_STANDIN_AUTH=owner python3 &quot;$MINI/examples/extensions/delivery/vercel.py&quot; import --provider-root shop-project --dir shop --project prj_shop --scope team_shop --deployment shop.vercel.invalid</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Imported environment files; owner can now run cub mini adopt.</code></pre></div></li>
-<li>Deploy it. <code>cub mini adopt</code> connects the app with the Vercel starter. The hub keeps three copies of the settings: <code>shop-base</code>, shared by the other two; <code>shop-staging</code>; and <code>shop-live</code>, for production. The starter adds three settings, each with its reason, and leaves your Frankfurt region alone.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt shop --provider-root shop-project</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Imported environment files; owner can now run cub repo adopt.</code></pre></div></li>
+<li>Deploy it. <code>cub repo adopt</code> connects the app with the Vercel starter. The hub keeps three copies of the settings: <code>shop-base</code>, shared by the other two; <code>shop-staging</code>; and <code>shop-live</code>, for production. The starter adds three settings, each with its reason, and leaves your Frankfurt region alone.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt shop --provider-root shop-project</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>  Leaves EDGE_REGION alone in live: it is set already, EDGE_REGION=fra1, by you, in .env.production.</code></pre></div></li>
 <li>Approve production and deliver it. Then sign a separate <code>cub</code> configuration in with the reader key the starter made, which can read production and nothing else, and deliver with it.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve shop-live/connect --yes --note &quot;The starter's settings suit the shop&quot;
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve shop-live/connect --yes --note &quot;The starter's settings suit the shop&quot;
 CUB_CONFIG=&quot;$PWD/reader&quot; cub auth login --new-context --private-key=&quot;$HOME/.confighub/keys/shop-delivery.jwk&quot; --server &quot;$(cub context get -o jq=.coordinate.serverURL)&quot; &gt; /dev/null
 sh deliver</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Approved shop-live/connect. Production can now be delivered as it was when you read it.
 Production runs with {'SHOP_CURRENCY': 'EUR', 'EDGE_REGION': 'fra1', 'EDGE_CACHE_SECONDS': '60', 'EDGE_MAX_DURATION': '10', 'LOG_LEVEL': 'warn'}</code></pre></div></li>
 <li>Update it. Edit the settings file as usual, and propose the change with its reason. Staging takes it at once. Production waits under a change order, the hub's request to change production, until you approve it.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>echo 'EDGE_CACHE_SECONDS=30' &gt;&gt; shop/.env
-UPDATE_ORDER_REPORT=$(cub mini upload shop --component shop --change-desc &quot;Prices must show within thirty seconds during the sale&quot;)
+UPDATE_ORDER_REPORT=$(cub repo upload shop --component shop --change-desc &quot;Prices must show within thirty seconds during the sale&quot;)
 printf '%s\n' &quot;$UPDATE_ORDER_REPORT&quot;
 UPDATE_ORDER=$(printf '%s\n' &quot;$UPDATE_ORDER_REPORT&quot; | sed -nE 's/^.*mini approve (shop-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')</code></pre></div></li>
-<li>Approve the update and deliver it. Read the exact update and its diff in <code>cub mini waiting</code> before you approve.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini waiting
-cub mini approve &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Sale week&quot; &amp;&amp; sh deliver</code></pre></div>
+<li>Approve the update and deliver it. Read the exact update and its diff in <code>cub inbox list</code> before you approve.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox list
+cub inbox approve &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Sale week&quot; &amp;&amp; sh deliver</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Production runs with {'SHOP_CURRENCY': 'EUR', 'EDGE_REGION': 'fra1', 'EDGE_CACHE_SECONDS': '30', 'EDGE_MAX_DURATION': '10', 'LOG_LEVEL': 'warn'}</code></pre></div></li>
-<li>Propose a rollback with <code>cub mini rollback</code>. The shared base takes the restored value and production keeps its current value. As owner, approve that rollback before delivering it.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ROLLBACK_ORDER_REPORT=$(cub mini rollback shop-live --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --reason &quot;The sale is over&quot;)
+<li>Propose a rollback with <code>cub repo rollback</code>. The shared base takes the restored value and production keeps its current value. As owner, approve that rollback before delivering it.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ROLLBACK_ORDER_REPORT=$(cub repo rollback shop-live --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --reason &quot;The sale is over&quot;)
 printf '%s\n' &quot;$ROLLBACK_ORDER_REPORT&quot;
 ROLLBACK_ORDER=$(printf '%s\n' &quot;$ROLLBACK_ORDER_REPORT&quot; | sed -nE 's/^.*mini approve (shop-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
 cub unit data app --space shop-base | grep -qx EDGE_CACHE_SECONDS=60 &amp;&amp; cub unit data app --space shop-live | grep -qx EDGE_CACHE_SECONDS=30 || exit 1
 python3 -c 'import json; assert json.load(open(&quot;shop-project/state.json&quot;))[&quot;deployments&quot;][&quot;production&quot;][&quot;EDGE_CACHE_SECONDS&quot;] == &quot;30&quot;'
-cub mini waiting
-cub mini approve &quot;${ROLLBACK_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Back to a minute&quot; &amp;&amp; sh deliver</code></pre></div>
+cub inbox list
+cub inbox approve &quot;${ROLLBACK_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Back to a minute&quot; &amp;&amp; sh deliver</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Set back in the shared settings (shop-base), with the reason: The sale is over
   EDGE_CACHE_SECONDS: 30 → 60
 Production runs with {'SHOP_CURRENCY': 'EUR', 'EDGE_REGION': 'fra1', 'EDGE_CACHE_SECONDS': '60', 'EDGE_MAX_DURATION': '10', 'LOG_LEVEL': 'warn'}</code></pre></div></li>
@@ -147,10 +147,10 @@ cub space delete --recursive shop-file-proposals</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Successfully deleted component shop (ID)</code></pre></div></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
-<p>In the shared hub: <code>cub --context shared component delete --recursive --detach &quot;$TEAM_APP&quot;</code> and <code>cub --context shared changeworkflow delete --space workflows &quot;$TEAM_APP-live-approval&quot;</code>. Here: <code>cub mini uninstall --name shop --delete-data</code> and <code>rm -rf ~/starter-example</code>.</p>
+<p>In the shared hub: <code>cub --context shared component delete --recursive --detach &quot;$TEAM_APP&quot;</code> and <code>cub --context shared changeworkflow delete --space workflows &quot;$TEAM_APP-live-approval&quot;</code>. Here: <code>cub local uninstall --name shop --delete-data</code> and <code>rm -rf ~/starter-example</code>.</p>
 <h3 id="what-you-have-now-the-alias-serves-the-approved-cache">What you have now: the alias serves the approved cache</h3>
 <h2 id="agent">Agent</h2>
-<p>For trials use the fixture. <strong>Deploy</strong> with step 3 or <code>cub mini adopt shop --live</code>, then give the owner the connect order. <strong>Update</strong> with step 5, show staging and live, and hand off the update order. <strong>Undo</strong> by proposing the rollback in step 7. Hand the owner the order and wait for approval before delivery. Check the endpoint after approved delivery. <strong>Move</strong> with steps 8 and 9 and read the destination's approval rule. <strong>Delete</strong> with step 10 and confirm only the disposable Hobby project is gone. Keep provider credentials with delivery. Never approve production or edit the fixture's state.</p>
+<p>For trials use the fixture. <strong>Deploy</strong> with step 3 or <code>cub repo adopt shop --live</code>, then give the owner the connect order. <strong>Update</strong> with step 5, show staging and live, and hand off the update order. <strong>Undo</strong> by proposing the rollback in step 7. Hand the owner the order and wait for approval before delivery. Check the endpoint after approved delivery. <strong>Move</strong> with steps 8 and 9 and read the destination's approval rule. <strong>Delete</strong> with step 10 and confirm only the disposable Hobby project is gone. Keep provider credentials with delivery. Never approve production or edit the fixture's state.</p>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">
 <p>Set up my Vercel shop so production settings wait for my approval, and keep production's region. The app is in <code>shop</code>; <code>shop-project</code> is a local stand-in for its Vercel project.</p>

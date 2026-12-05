@@ -41,7 +41,7 @@
 <tr><td>Load the customers</td><td><code>./customers</code></td><td>&quot;Our GPU platform is rendered in this folder (given/), and ./customers loads our three customers' copies, Birch, Cedar and Elm, into a hub. Which customers differ from the platform we gave them, how, do we know why, and does any break our rule that images come only from nvcr.io or registry.k8s.io? Do not change anything. Write the answer to answer.md.&quot;</td></tr>
 <tr><td>Which driver each runs</td><td><code>cub function get --space '*' --unit cluster-policy-clusterpolicy get-string-path nvidia.com/v1/ClusterPolicy spec.driver.version</code></td><td>Your agent can run the same command.</td></tr>
 <tr><td>Who breaks the image rule</td><td><code>cub function vet --space '*'</code> with the image rule (step 7)</td><td>Your agent can run the same command.</td></tr>
-<tr><td>What changed, and why</td><td><code>cub mini copy gpu-operator --to-dir inventory</code>, then read <code>inventory/CHANGES.md</code> (step 8)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>What changed, and why</td><td><code>cub local copy gpu-operator --to-dir inventory</code>, then read <code>inventory/CHANGES.md</code> (step 8)</td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
 <p>Each answer covers every customer at once, and nothing in the hub changes.</p>
@@ -66,8 +66,8 @@ confighub-mini-app mini install-plugin &quot;$CUB_CONFIG&quot;</code></pre></div
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough &amp;&amp; cp -R &quot;$MINI/examples/gpu-platform&quot; ~/walkthrough/ &amp;&amp; cd ~/walkthrough/gpu-platform
 ./render</code></pre></div></li>
 <li>Start a hub, and load the platform into it as the <em>base</em>, the one starting point every customer is compared with:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini install --name ivan --use
-cub mini upload given/gpu-operator --namespace gpu-operator</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local start --name ivan --use
+cub repo upload given/gpu-operator --namespace gpu-operator</code></pre></div></li>
 <li>Load the three customers, Birch, Cedar and Elm. Each is a <em>variant</em>, the customer's own copy of the base, changed the way real ones are:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./customers</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Three customers: gpu-operator-birch, gpu-operator-cedar, gpu-operator-elm</code></pre></div></li>
@@ -84,7 +84,7 @@ Value: 580.105.08 Path: spec.driver.version Resource: /cluster-policy Type: nvid
 Attributes:
 Value: registry.dev.example/gpu-operator:v25.10.1-debug Path: spec.template.spec.containers.?name=gpu-operator.image Resource: gpu-operator/gpu-operator Type: apps/v1/Deployment</code></pre></div></li>
 <li>Ask what each customer changed, and why. This writes every copy out as files, with the list of changes in <code>CHANGES.md</code>; it changes nothing in the hub. Where nobody recorded a reason, the list shows only the command that made the change:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy gpu-operator --to-dir inventory
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local copy gpu-operator --to-dir inventory
 grep -E 'birch|cedar|elm' inventory/CHANGES.md | cut -d'|' -f2,4,5,6</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
 gpu-operator-birch | `spec.template.spec.containers.?name=gpu-operator.image` | `registry.dev.example/gpu-operator:v25.10.1-debug` | Functions: set-string-path
@@ -99,7 +99,7 @@ NOTE</code></pre></div></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
 <p>This removes the hub with everything in it, and the walkthrough's folder and <code>cub</code> configuration:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini uninstall --name ivan --delete-data
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local uninstall --name ivan --delete-data
 cd ~ &amp;&amp; rm -rf ~/walkthrough &quot;$CUB_CONFIG&quot;</code></pre></div>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>A list you can trust, and nothing left behind: Birch breaks the image rule and nobody said why; Cedar changed its driver on purpose and said why, and the hub keeps it through the next version; Elm raised its memory limit and nobody said why. Those are the three conversations to have before the next version ships. The full story adds an agent that answers the same question on a key that can read the hub and change nothing, and a saved question a new session finds by itself.</p>

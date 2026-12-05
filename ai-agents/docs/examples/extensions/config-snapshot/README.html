@@ -38,7 +38,7 @@
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=/path/to/reader-config CUB_CONTEXT=reader \
   sh read.sh --space notes-live --unit app --out snapshot.json</code></pre></div>
 <p><code>read.py</code> is the same reader in Python. It remains for those who use it.</p>
-<p>The owner provisions a scoped reader with <code>cub mini pull-key extension-reader notes --variant live</code> and gives the extension only that reader's key. Keep owner credentials outside the extension's environment. A reader has no permission to propose, write or approve. An extension that needs to propose changes needs a separately scoped proposer; it must not receive approval rights.</p>
+<p>The owner provisions a scoped reader with <code>cub secret pull-key extension-reader notes --variant live</code> and gives the extension only that reader's key. Keep owner credentials outside the extension's environment. A reader has no permission to propose, write or approve. An extension that needs to propose changes needs a separately scoped proposer; it must not receive approval rights.</p>
 <h2 id="contract-v1">Contract v1</h2>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>{
   &quot;contract&quot;: &quot;confighub.config-snapshot/v1&quot;,

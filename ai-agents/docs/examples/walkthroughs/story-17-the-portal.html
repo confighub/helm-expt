@@ -41,8 +41,8 @@
 <tr><td>What runs, and why</td><td><code>cub unit list --space '*' --where &quot;Slug = 'app' AND Space.Slug LIKE '%-live'&quot; --columns Space.Slug,Unit.LastChangeDescription</code></td><td>Your agent can run the same command.</td></tr>
 <tr><td>What breaks a rule</td><td><code>cub unit list --space '*' --where &quot;LEN(ApplyGates) &gt; 0&quot; --columns Space.Slug,Unit.ApplyGates,Unit.LastChangeDescription</code></td><td>&quot;Which of my services breaks one of the team's rules? Fix it, and tell me why it was broken.&quot;</td></tr>
 <tr><td>Fix it</td><td><code>cub --context bot mini upload worker --component worker --change-desc &quot;Worker stays private: the not-public rule&quot;</code> (step 7)</td><td>Your agent can run the same command.</td></tr>
-<tr><td>What the agent may change</td><td><code>cub mini reach bot</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Start a new service from a tested one</td><td><code>cub mini adopt billing --pattern api</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>What the agent may change</td><td><code>cub agent reach bot</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Start a new service from a tested one</td><td><code>cub repo adopt billing --pattern api</code></td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
 <p>Without ConfigHub: your agent changes each service's <code>.env</code> directly, and finding what runs where, which copy breaks a rule and what the agent may change means looking through each service by hand.</p>
@@ -62,7 +62,7 @@ export PATH=&quot;$MINI/bin:$PATH&quot;
 export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
 unset CUB_CONTEXT
 &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null
-cub mini install --name sam --use &gt;/dev/null</code></pre></div>
+cub local start --name sam --use &gt;/dev/null</code></pre></div>
 <p>The walkthrough starts this hub explicitly. It does not change your setting for starting hubs automatically.</p></li>
 <li>Sam has two services, <code>api</code> and <code>worker</code>, each with its settings in <code>.env</code>:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/api ~/walkthrough/worker &amp;&amp; cd ~/walkthrough
@@ -70,9 +70,9 @@ printf 'PORT=3000\nTIMEOUT_SECONDS=30\n' &gt; api/.env
 printf 'PORT=3100\nQUEUE=jobs\n' &gt; worker/.env</code></pre></div></li>
 <li>Each goes into the hub with a staging copy and a production copy, <code>-live</code>, that changes only with his approval. His agent gets one key for both:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>for app in api worker; do
-  cub mini adopt $app &gt;/dev/null
-  cub mini approve $app-base/adopt --note &quot;What runs today&quot; --yes &gt;/dev/null
-  cub mini require-approval $app --variant live --agent bot &gt;/dev/null
+  cub repo adopt $app &gt;/dev/null
+  cub inbox approve $app-base/adopt --note &quot;What runs today&quot; --yes &gt;/dev/null
+  cub agent require-approval $app --variant live --agent bot &gt;/dev/null
 done</code></pre></div></li>
 <li>What runs in production, and why: each live copy, with the reason for its last change:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit list --space '*' --where &quot;Slug = 'app' AND Space.Slug LIKE '%-live'&quot; --columns Space.Slug,Unit.LastChangeDescription</code></pre></div>
@@ -94,18 +94,18 @@ cub --context bot mini upload worker --component worker --change-desc &quot;Work
 cub unit list --space '*' --where &quot;LEN(ApplyGates) &gt; 0&quot; --columns Space.Slug,Unit.ApplyGates</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>SPACE APPLY-GATES</code></pre></div></li>
 <li>Roles are keys. What Sam's agent may change, asked of the hub with its own key; production is not among it:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini reach bot | tail -2</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent reach bot | tail -2</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>  and it can read 5 Spaces, 2 Components, 2 Units, 1 ServiceAccount, 6 ChangeWorkflows, and change nothing in them
-It can change 14 of these. This does not count what the machine it runs on can reach outside the hub. To take it all away: cub mini halt --agent bot</code></pre></div></li>
+It can change 14 of these. This does not count what the machine it runs on can reach outside the hub. To take it all away: cub agent halt --agent bot</code></pre></div></li>
 <li>A new service from a tested starting point: <code>billing</code> starts from <code>api</code>, keeps its own port, and takes what <code>api</code> changes next:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir billing &amp;&amp; printf 'PORT=3200\n' &gt; billing/.env
-cub mini adopt billing --pattern api | sed -n 3,5p</code></pre></div>
+cub repo adopt billing --pattern api | sed -n 3,5p</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>  Your settings that differ from the defaults in api-base/app: PORT=3200. A new version of those defaults will not overwrite them.
   Defaults from api-base/app, for settings billing does not set: LOG_LEVEL=info, PUBLIC=false, RELEASE=none, REPLICAS=2, TIMEOUT_SECONDS=30.
-  When api's settings change, billing can take the change and keep its own values: cub mini upgrade api-base/app --change-desc WHY</code></pre></div></li>
+  When api's settings change, billing can take the change and keep its own values: cub repo upgrade api-base/app --change-desc WHY</code></pre></div></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
-<p><code>cub mini uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
+<p><code>cub local uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>The answers a portal page would give, read from the hub: what runs and why, which copy breaks a rule, what a key may change, and a new service made from a tested one. Nothing extra runs. When a team arrives, the shared ConfigHub has a web page over the same hub (<a href="../../from-plugin-to-confighub.html">from your laptop to a shared hub</a>).</p>
 <p>The full story asks all of this as four sentences to one agent, adds a starting point copied from a published catalog by its OCI address, and a score of how many services pass each rule.</p>
@@ -114,7 +114,7 @@ cub mini adopt billing --pattern api | sed -n 3,5p</code></pre></div>
 <ul class="tight">
 <li>The request: &quot;Which of my services breaks one of the team's rules? Fix it, and tell me why it was broken.&quot;</li>
 <li>Ask the hub, not your memory: <code>cub unit list --space '*' --where &quot;LEN(ApplyGates) &gt; 0&quot; --columns Space.Slug,Unit.ApplyGates,Unit.LastChangeDescription</code>. Read the rule's name and the last change's reason.</li>
-<li>Fix the value in the file it came from, here <code>worker/.env.staging</code>, and send it: <code>cub mini upload worker --component worker --change-desc &quot;WHY&quot;</code>. A fix production needs waits for Sam; tell him <code>cub mini waiting</code> shows it.</li>
+<li>Fix the value in the file it came from, here <code>worker/.env.staging</code>, and send it: <code>cub repo upload worker --component worker --change-desc &quot;WHY&quot;</code>. A fix production needs waits for Sam; tell him <code>cub inbox list</code> shows it.</li>
 <li>Never approve, never write a <code>-live</code> copy, never change or turn off a rule to make a value pass.</li>
 <li>Done when the same query lists nothing, and you have told Sam which rule, which copy, and the reason the value was set.</li>
 </ul>

@@ -32,7 +32,7 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-record-pr-hub.md">Source on GitHub →</a>
   </div>
 <h1 id="record-your-existing-pull-request-flow-in-a-self-hosted-hub-with-sso">Record your existing pull-request flow in a self-hosted hub with SSO</h1>
-<p>For a platform team that runs Kubernetes with GitOps (Argo CD or Flux) and reviews every configuration change in pull requests. You keep Git, branch protection, CODEOWNERS, and your GitOps controllers exactly as they are. Adding <code>cub mini record-pr</code> (or three optional inputs on the <a href="../../review-readme.html">PR review GitHub Action</a>) records each pull request's rendered configuration diff, reasons, and GitHub approvers as an immutable <code>PullRequestReview</code> attestation in a ConfigHub hub — self-hosted in your own cluster behind your company's OIDC or SAML single sign-on (SSO), or tried first on a local hub on your laptop.</p>
+<p>For a platform team that runs Kubernetes with GitOps (Argo CD or Flux) and reviews every configuration change in pull requests. You keep Git, branch protection, CODEOWNERS, and your GitOps controllers exactly as they are. Adding <code>cub repo record-pr</code> (or three optional inputs on the <a href="../../review-readme.html">PR review GitHub Action</a>) records each pull request's rendered configuration diff, reasons, and GitHub approvers as an immutable <code>PullRequestReview</code> attestation in a ConfigHub hub — self-hosted in your own cluster behind your company's OIDC or SAML single sign-on (SSO), or tried first on a local hub on your laptop.</p>
 <p>A <strong>hub</strong> is a ConfigHub server and database that stores configuration, the reason for each value, and an immutable record of who approved each change.</p>
 <h2 id="quick-start">Quick start</h2>
 <p>You need: a GitOps repository on GitHub, and a ConfigHub hub (self-hosted in your cluster behind corporate SSO, or a local hub to try first).</p>
@@ -41,9 +41,9 @@
 <tbody>
 <tr><td>Sign in (humans)</td><td><code>cub auth login --server https://confighub.internal.example.com</code> (via corporate OIDC/SAML SSO)</td><td>You sign in yourself; CI uses a scoped service account token (<code>CONFIGHUB_PR_RECORDER_TOKEN</code>) granted write access only to the audit Space</td></tr>
 <tr><td>Create audit Space</td><td><code>cub space create platform-audit</code></td><td>&quot;Create a <code>platform-audit</code> Space for recording pull request reviews.&quot;</td></tr>
-<tr><td>Record a PR</td><td><code>cub mini record-pr --space platform-audit --repo ORG/REPO --pr 412 --base $BASE --head $HEAD --from-github</code> (pulls verified <code>APPROVED</code> reviewers from GitHub API via <code>GITHUB_TOKEN</code>)</td><td>&quot;Add <code>hub-url</code>, <code>hub-space</code>, and <code>hub-token</code> inputs to our <code>confighubai/confighub-mini-plugin/review@v0</code> workflow so each PR is recorded in <code>platform-audit</code> with GitHub API approvers.&quot;</td></tr>
-<tr><td>Backfill recent PRs</td><td><code>cub mini record-pr --space platform-audit --repo ORG/REPO --backfill 20</code></td><td>&quot;Backfill the last 20 merged configuration commits into Space <code>platform-audit</code> so audit queries work on day one.&quot;</td></tr>
-<tr><td>Query the audit trail</td><td><code>cub mini record-pr --space platform-audit --list</code></td><td>&quot;List the pull request configuration reviews recorded in Space <code>platform-audit</code>.&quot;</td></tr>
+<tr><td>Record a PR</td><td><code>cub repo record-pr --space platform-audit --repo ORG/REPO --pr 412 --base $BASE --head $HEAD --from-github</code> (pulls verified <code>APPROVED</code> reviewers from GitHub API via <code>GITHUB_TOKEN</code>)</td><td>&quot;Add <code>hub-url</code>, <code>hub-space</code>, and <code>hub-token</code> inputs to our <code>confighubai/confighub-mini-plugin/review@v0</code> workflow so each PR is recorded in <code>platform-audit</code> with GitHub API approvers.&quot;</td></tr>
+<tr><td>Backfill recent PRs</td><td><code>cub repo record-pr --space platform-audit --repo ORG/REPO --backfill 20</code></td><td>&quot;Backfill the last 20 merged configuration commits into Space <code>platform-audit</code> so audit queries work on day one.&quot;</td></tr>
+<tr><td>Query the audit trail</td><td><code>cub repo record-pr --space platform-audit --list</code></td><td>&quot;List the pull request configuration reviews recorded in Space <code>platform-audit</code>.&quot;</td></tr>
 </tbody>
 </table></div>
 <ul class="tight">
@@ -54,7 +54,7 @@
 <p>Without ConfigHub: audit questions (&quot;which PR raised <code>ingress</code> replicas in <code>us-east</code>, why, and who approved it?&quot;) mean searching editable GitHub comments and commit logs across repos by hand.</p>
 <p><strong>Where this grows (1:46 video):</strong> Watch the <a href="https://youtu.be/H7xtSqMZrao">ConfigHub Trailer</a> for multi-cluster fleet promotion, field guards, and <code>cub unit blame</code> alongside Argo CD, Flux, and Sveltos.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
-<p>The rest of this page shows the full steps to test <code>cub mini record-pr</code> on a local hub, wire it into GitHub Actions against a self-hosted hub with SSO, and verify that credentials stay out of the hub.</p>
+<p>The rest of this page shows the full steps to test <code>cub repo record-pr</code> on a local hub, wire it into GitHub Actions against a self-hosted hub with SSO, and verify that credentials stay out of the hub.</p>
 <details>
 <summary>Show the full walkthrough</summary>
 <h2 id="human">Human</h2>
@@ -63,27 +63,27 @@
 <p>Git, and <code>cub</code> with the local hub (<a href="../../install-mini.html">install the local hub</a>) or a self-hosted ConfigHub hub behind your company's SSO.</p>
 <h3 id="steps">Steps</h3>
 <ol class="tight">
-<li>Sign in to your self-hosted ConfigHub hub with your company's SSO (or install a local hub with <code>cub mini install</code> to test locally) and create an audit Space:
+<li>Sign in to your self-hosted ConfigHub hub with your company's SSO (or install a local hub with <code>cub local start</code> to test locally) and create an audit Space:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub space create platform-audit</code></pre></div></li>
 <li>In a GitOps repository checkout, preview what would be recorded for a pull request without writing anything to the hub:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini record-pr --space platform-audit --repo acme/gitops-fleet --pr 412 \
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo record-pr --space platform-audit --repo acme/gitops-fleet --pr 412 \
   --base main --head HEAD --author platform-bot --approved-by sec-lead,sre-oncall --dry-run</code></pre></div></li>
 <li>Record the pull request review into the hub as an immutable <code>PullRequestReview</code> attestation:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini record-pr --space platform-audit --repo acme/gitops-fleet --pr 412 \
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo record-pr --space platform-audit --repo acme/gitops-fleet --pr 412 \
   --base main --head HEAD --author platform-bot --approved-by sec-lead,sre-oncall</code></pre></div>
 <p>Running the same command again for the same PR and head commit prints <code>already recorded in Space platform-audit; nothing was written.</code></p></li>
 <li>Query the recorded pull requests in that Space:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini record-pr --space platform-audit --list</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo record-pr --space platform-audit --list</code></pre></div></li>
 <li><p>In GitHub Actions, pass three optional inputs to the <a href="../../review-readme.html">configuration review Action</a>:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>- uses: confighubai/confighub-mini-plugin/review@v0
   with:
     hub-url: https://confighub.internal.example.com
     hub-space: platform-audit
     hub-token: ${{ secrets.CONFIGHUB_PR_RECORDER_TOKEN }}</code></pre></div>
-<p>The Action passes <code>GITHUB_TOKEN</code> and <code>--from-github</code> so <code>cub mini record-pr</code> pulls verified <code>APPROVED</code> reviewers directly from the GitHub API (ignoring comment-only or superseded reviews). To deploy the hub in Kubernetes behind OIDC (Dex, Okta, Entra ID), see <a href="../../self-hosted-helm.html">Self-hosting the ConfigHub hub in Kubernetes (Helm)</a>. To undo: remove those three inputs; Git and Argo CD/Flux keep working unchanged.</p></li>
+<p>The Action passes <code>GITHUB_TOKEN</code> and <code>--from-github</code> so <code>cub repo record-pr</code> pulls verified <code>APPROVED</code> reviewers directly from the GitHub API (ignoring comment-only or superseded reviews). To deploy the hub in Kubernetes behind OIDC (Dex, Okta, Entra ID), see <a href="../../self-hosted-helm.html">Self-hosting the ConfigHub hub in Kubernetes (Helm)</a>. To undo: remove those three inputs; Git and Argo CD/Flux keep working unchanged.</p></li>
 </ol>
 <h2 id="agent">Agent</h2>
-<p>Never pass or print <code>CUB_TOKEN</code> or any secret value. When asked to check what pull requests were recorded, run <code>cub mini record-pr --space SPACE --list</code> or <code>cub mini record-pr ... --dry-run</code>. Do not create or modify audit Spaces or service accounts in a production hub unless the person explicitly asks and approves.</p>
+<p>Never pass or print <code>CUB_TOKEN</code> or any secret value. When asked to check what pull requests were recorded, run <code>cub repo record-pr --space SPACE --list</code> or <code>cub repo record-pr ... --dry-run</code>. Do not create or modify audit Spaces or service accounts in a production hub unless the person explicitly asks and approves.</p>
 <h2 id="testing">Testing</h2>
 <div class="tablewrap"><table>
 <thead><tr><th>Check</th><th>Result (26 November 2026)</th></tr></thead>
@@ -96,7 +96,7 @@
 </tbody>
 </table></div>
 <blockquote class="callout">
-<p>Show what <code>cub mini record-pr --dry-run</code> would record for the latest commit on this branch without writing anything to the hub.</p>
+<p>Show what <code>cub repo record-pr --dry-run</code> would record for the latest commit on this branch without writing anything to the hub.</p>
 </blockquote>
 <blockquote class="callout">
 <p>Record this pull request review into Space <code>platform-audit</code> and list the recorded pull requests.</p>

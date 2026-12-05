@@ -48,7 +48,7 @@
 <p>If you have used the Claude plugin in a repository, its record of what agents changed can go into the hub. Each recorded change becomes a revision, with the request or reason behind it. If you typed <code>/confighub:staging</code> in the repository, it is there already.</p>
 <ol class="tight">
 <li>Go to the repository, and see what would be written, without writing it:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy --from-record --dry-run</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local copy --from-record --dry-run</code></pre></div>
 <p>In the repository from the <a href="try-the-plugin.html#try-it-in-five-minutes">five-minute try</a>, it printed:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>.env, as try-confighub-env:
   would make try-confighub-env-base, the file as it was before the first recorded change, and try-confighub-env-local
@@ -56,12 +56,12 @@
   would set CACHE on → off: Asked: We're chasing a memory leak: turn the cache off and set debug logging. Don't commit. (agent session f3e8ff28, 27 October 2026 14:32)
   would set LOG_LEVEL warn → debug: Asked: We're chasing a memory leak: turn the cache off and set debug logging. Don't commit. (agent session f3e8ff28, 27 October 2026 14:32)</code></pre></div></li>
 <li>Write it:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy --from-record</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local copy --from-record</code></pre></div>
 <p>Each file becomes a Component. Its base is the file as it was before the first recorded change, and each recorded change is a revision of its local copy. Running it again writes only what was recorded since.</p></li>
 </ol>
 <h2 id="remove-it">Remove it</h2>
 <p>This removes the hub and its data:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini uninstall --delete-data</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local uninstall --delete-data</code></pre></div>
 <h2 id="what-to-send-back">What to send back</h2>
 <ul class="tight">
 <li>Your machine: the output of <code>uname -sm</code>, and the package you downloaded.</li>

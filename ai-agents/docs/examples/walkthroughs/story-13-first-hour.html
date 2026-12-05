@@ -38,10 +38,10 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Give the hub your settings</td><td><code>cub mini adopt . --name api</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Put production behind approval</td><td><code>cub mini require-approval api --variant live --agent bot</code></td><td>&quot;Make sure an agent cannot change this app's production settings without my say. Staging can change freely.&quot;</td></tr>
+<tr><td>Give the hub your settings</td><td><code>cub repo adopt . --name api</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Put production behind approval</td><td><code>cub agent require-approval api --variant live --agent bot</code></td><td>&quot;Make sure an agent cannot change this app's production settings without my say. Staging can change freely.&quot;</td></tr>
 <tr><td>An agent proposes a change</td><td><code>cub --context bot mini upload . --component api --change-desc &quot;Cache on for next week's sale&quot;</code> (step 7)</td><td>Your agent can run the same command.</td></tr>
-<tr><td>Approve production</td><td><code>cub mini approve api</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Approve production</td><td><code>cub inbox approve api</code></td><td>You approve it yourself.</td></tr>
 <tr><td>Read the record</td><td><code>/confighub:changes</code> in Claude Code (step 9)</td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
@@ -65,38 +65,38 @@ export PATH=&quot;$MINI/bin:$PATH&quot;
 export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
 unset CUB_CONTEXT
 &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null
-cub mini install --name sam --use &gt;/dev/null</code></pre></div>
+cub local start --name sam --use &gt;/dev/null</code></pre></div>
 <p>The walkthrough starts this hub explicitly. It does not change your setting for starting hubs automatically.</p></li>
 <li>Sam's project keeps its settings in <code>.env</code>:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/api &amp;&amp; cd ~/walkthrough/api &amp;&amp; git init -q
 printf 'PORT=3000\nCACHE=off\n' &gt; .env</code></pre></div></li>
 <li>One command gives them to the hub, as three copies: a base where changes are made, <code>api-staging</code>, and <code>api-live</code>, production's. His files are not changed:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt . --name api | sed -n 2,3p</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt . --name api | sed -n 2,3p</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ConfigHub now keeps api's settings, from .env. Your files are unchanged.
   It keeps three copies of them: api-base, the shared settings that staging and production start from; api-staging; and api-live, for production.</code></pre></div></li>
 <li>Production's starting values wait for Sam. He reads them and approves:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve api-base/adopt --note &quot;My starting values&quot; --yes | grep Approved</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve api-base/adopt --note &quot;My starting values&quot; --yes | grep Approved</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Approved api-base/adopt.</code></pre></div></li>
 <li>The gate: his agents get a key of their own, which can propose a change to production and cannot approve it. Claude Code sessions started in this folder from now on use that key:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini require-approval api --variant live --agent bot | grep 'now has a key'</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent require-approval api --variant live --agent bot | grep 'now has a key'</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>The agent, bot, now has a key of its own: a sign-in that can propose changes and cannot approve them. This cub configuration holds that key and nothing else:</code></pre></div></li>
 <li>An agent turns the cache on and proposes it for production, with its reason. Staging has it at once. Its own approval is refused:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'PORT=3000\nCACHE=on\n' &gt; .env
 cub --context bot mini upload . --component api --change-desc &quot;Cache on for next week's sale&quot; | sed -n 1,3p
-orders=$(cub --context bot mini waiting --commands | sed -nE 's|^[[:space:]]*cub mini approve (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; ! cub --context bot mini approve &quot;$orders&quot; --yes</code></pre></div>
+orders=$(cub --context bot mini waiting --commands | sed -nE 's|^[[:space:]]*cub inbox approve (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; ! cub --context bot mini approve &quot;$orders&quot; --yes</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Changed the shared settings (api-base), with the reason: Cache on for next week's sale
   CACHE: off → on
 Staging has CACHE=on now, from .env.
 …
 cub mini: ConfigHub did not take your approval: only a person named as an approver for production can approve this change, and bot is not one. Nothing was changed</code></pre></div></li>
 <li>Sam approves it himself, and production has it:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>orders=$(cub mini waiting --commands | sed -nE 's|^[[:space:]]*cub mini approve (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub mini approve &quot;$orders&quot; --yes --note &quot;The sale needs it&quot; &gt;/dev/null
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>orders=$(cub inbox list --commands | sed -nE 's|^[[:space:]]*cub inbox approve (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub inbox approve &quot;$orders&quot; --yes --note &quot;The sale needs it&quot; &gt;/dev/null
 cub unit data --space api-live app | grep CACHE</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CACHE=on</code></pre></div></li>
 <li>The record. Start Claude Code in <code>~/walkthrough/api</code>, ask it to change a setting with a reason, then type <code>/confighub:changes</code> to see what the agent changed and why. In a second session, an agent about to undo that change is told about it first, with the request behind it (<a href="../../try-the-plugin.html">try the Claude plugin on its own</a>).</li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
-<p><code>cub mini uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>. <code>claude plugin uninstall confighub@confighub</code> removes the Claude plugin.</p>
+<p><code>cub local uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>. <code>claude plugin uninstall confighub@confighub</code> removes the Claude plugin.</p>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>A hub on your laptop with your project's settings, production behind your approval, agents on a key that can propose and not approve, and, with the Claude plugin, a record of what each agent changed and why.</p>
 <p>The full story adds the page Sam starts from, a signed download, the hub's data kept through the package's next version, and where to report a problem. <a href="../../journeys/existing-app.html">An app you already have</a> does steps 4 to 6 by asking the agent.</p>
@@ -104,8 +104,8 @@ cub unit data --space api-live app | grep CACHE</code></pre></div>
 <p>For an AI agent asked to set this up in the person's project.</p>
 <ul class="tight">
 <li>The request: &quot;Make sure an agent cannot change this app's production settings without my say. Staging can change freely.&quot;</li>
-<li>If no hub answers, ask the person to type <code>/confighub:staging</code> in the app's folder, which starts one and connects the app under the folder's name, and stop there. Otherwise, run <code>cub mini adopt . --name api --dry-run</code>, then without <code>--dry-run</code>, then <code>cub mini require-approval api --variant live --agent bot</code>.</li>
-<li>End with one sentence on what the person now has. Tell them to run <code>cub mini waiting</code>, review the exact change, and approve it with <code>cub mini approve BASE/ORDER</code>, using the order ID shown there. Never approve a later change to production or use the no-order shorthand.</li>
+<li>If no hub answers, ask the person to type <code>/confighub:staging</code> in the app's folder, which starts one and connects the app under the folder's name, and stop there. Otherwise, run <code>cub repo adopt . --name api --dry-run</code>, then without <code>--dry-run</code>, then <code>cub agent require-approval api --variant live --agent bot</code>.</li>
+<li>End with one sentence on what the person now has. Tell them to run <code>cub inbox list</code>, review the exact change, and approve it with <code>cub inbox approve BASE/ORDER</code>, using the order ID shown there. Never approve a later change to production or use the no-order shorthand.</li>
 <li>Done when <code>require-approval</code> has said that <code>api-live</code> waits for the person's approval and that the agent has a key of its own.</li>
 </ul>
 <h2 id="testing">Testing</h2>

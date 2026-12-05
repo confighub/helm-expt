@@ -39,8 +39,8 @@
 <tbody>
 <tr><td>Live <code>Application</code> sync status, health, diffs against the cluster, events</td><td><strong>Argo CD CLI</strong> or <strong>Argo CD MCP server</strong> (<code>argocd-mcp</code>)</td><td><code>argocd app list</code>, <code>argocd app get orders</code>, <code>argocd app diff orders</code></td></tr>
 <tr><td>What this repo deploys, which <code>Application</code> or <code>ApplicationSet</code> points to each path/chart, which values file wins</td><td><strong>ConfigHub plugin</strong> (read-only, no hub or cluster access needed)</td><td><code>/confighub:inventory</code>, <code>confighub mini inventory .</code></td></tr>
-<tr><td>Why a value was changed, cross-env diff (<code>values-staging.yaml</code> vs <code>values-prod.yaml</code>), change history across sessions</td><td><strong>ConfigHub plugin</strong> or <strong>local/shared hub</strong></td><td><code>/confighub:why KEY</code>, <code>/confighub:changes</code>, <code>cub mini changes --why KEY</code></td></tr>
-<tr><td>Staging edits &amp; human-gated OCI releases (Kustomize repos, Argo CD 3.1+)</td><td><strong>ConfigHub hub</strong> (<code>kustomize-argocd</code> starter)</td><td><code>cub mini upload APP --component APP --change-desc &quot;WHY&quot;</code></td></tr>
+<tr><td>Why a value was changed, cross-env diff (<code>values-staging.yaml</code> vs <code>values-prod.yaml</code>), change history across sessions</td><td><strong>ConfigHub plugin</strong> or <strong>local/shared hub</strong></td><td><code>/confighub:why KEY</code>, <code>/confighub:changes</code>, <code>cub agent changes --why KEY</code></td></tr>
+<tr><td>Staging edits &amp; human-gated OCI releases (Kustomize repos, Argo CD 3.1+)</td><td><strong>ConfigHub hub</strong> (<code>kustomize-argocd</code> starter)</td><td><code>cub repo upload APP --component APP --change-desc &quot;WHY&quot;</code></td></tr>
 </tbody>
 </table></div>
 <h2 id="rules-for-coding-agents">Rules for coding agents</h2>
@@ -49,10 +49,10 @@
 <li><p><strong>Respect the Helm vs. Kustomize boundary.</strong></p>
 <ul class="tight">
 <li>For <strong>Helm <code>values-*.yaml</code> repos</strong>, use ConfigHub read-only (inventory, ignored-key checks, PR review comments, and <code>cub helm</code> value tracking) while Argo CD keeps syncing from Git.</li>
-<li>For <strong>Kustomize repos</strong> (Argo CD 3.1+), you may adopt with the <code>kustomize-argocd</code> starter and propose changes via <code>cub mini upload</code> with a clear <code>--change-desc</code>.</li>
+<li>For <strong>Kustomize repos</strong> (Argo CD 3.1+), you may adopt with the <code>kustomize-argocd</code> starter and propose changes via <code>cub repo upload</code> with a clear <code>--change-desc</code>.</li>
 </ul></li>
-<li><strong>Never write directly to production clusters.</strong> Do not run <code>argocd app sync --force</code>, <code>kubectl apply</code>, <code>kubectl patch</code>, <code>cub mini approve</code>, or <code>cub mini deploy-from-hub</code>. Always leave the printed <code>cub mini approve BASE/ORDER</code> command for the human owner.</li>
-<li><strong>Always state why.</strong> Every config edit or <code>cub mini upload</code> must include the business or operational reason so the next agent or on-call engineer can trace the change without digging through old chats.</li>
+<li><strong>Never write directly to production clusters.</strong> Do not run <code>argocd app sync --force</code>, <code>kubectl apply</code>, <code>kubectl patch</code>, <code>cub inbox approve</code>, or <code>cub repo deploy-from-hub</code>. Always leave the printed <code>cub inbox approve BASE/ORDER</code> command for the human owner.</li>
+<li><strong>Always state why.</strong> Every config edit or <code>cub repo upload</code> must include the business or operational reason so the next agent or on-call engineer can trace the change without digging through old chats.</li>
 </ol>
 </section>
 

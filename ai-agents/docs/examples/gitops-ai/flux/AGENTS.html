@@ -39,8 +39,8 @@
 <tbody>
 <tr><td>Live cluster reconciliation, health, events, suspend/resume</td><td><strong>Flux CLI</strong> or <strong>Flux MCP server</strong> (<code>flux-operator-mcp</code>)</td><td><code>flux get kustomizations -A</code>, <code>flux get helmreleases -A</code>, <code>flux diff kustomization orders</code></td></tr>
 <tr><td>What this repo deploys, which folder maps to which <code>Kustomization</code> or <code>HelmRelease</code>, orphaned manifests</td><td><strong>ConfigHub plugin</strong> (read-only, no hub or cluster access needed)</td><td><code>/confighub:inventory</code>, <code>confighub mini inventory .</code></td></tr>
-<tr><td>Why a value was changed, cross-env diff, change history across sessions</td><td><strong>ConfigHub plugin</strong> or <strong>local/shared hub</strong></td><td><code>/confighub:why KEY</code>, <code>/confighub:changes</code>, <code>cub mini changes --why KEY</code></td></tr>
-<tr><td>Staging edits &amp; human-gated production releases (Kustomize repos)</td><td><strong>ConfigHub hub</strong> (<code>kustomize-flux</code> starter)</td><td><code>cub mini upload APP --component APP --change-desc &quot;WHY&quot;</code></td></tr>
+<tr><td>Why a value was changed, cross-env diff, change history across sessions</td><td><strong>ConfigHub plugin</strong> or <strong>local/shared hub</strong></td><td><code>/confighub:why KEY</code>, <code>/confighub:changes</code>, <code>cub agent changes --why KEY</code></td></tr>
+<tr><td>Staging edits &amp; human-gated production releases (Kustomize repos)</td><td><strong>ConfigHub hub</strong> (<code>kustomize-flux</code> starter)</td><td><code>cub repo upload APP --component APP --change-desc &quot;WHY&quot;</code></td></tr>
 </tbody>
 </table></div>
 <h2 id="rules-for-coding-agents">Rules for coding agents</h2>
@@ -49,10 +49,10 @@
 <li><p><strong>Respect the <code>HelmRelease</code> vs. Kustomize boundary.</strong></p>
 <ul class="tight">
 <li>For <strong><code>HelmRelease</code>-heavy repos</strong>, use ConfigHub read-only (inventory, values diff across environments, PR review comments) and keep Flux reconciling from Git. Do not propose switching a <code>HelmRelease</code> pipeline to rendered OCI delivery unless the person explicitly asks to migrate away from Helm releases.</li>
-<li>For <strong>Kustomize repos</strong>, you may adopt with the <code>kustomize-flux</code> starter and propose changes via <code>cub mini upload</code> with a clear <code>--change-desc</code>.</li>
+<li>For <strong>Kustomize repos</strong>, you may adopt with the <code>kustomize-flux</code> starter and propose changes via <code>cub repo upload</code> with a clear <code>--change-desc</code>.</li>
 </ul></li>
-<li><strong>Never write directly to production clusters.</strong> Do not run <code>kubectl apply</code>, <code>kubectl patch</code>, <code>flux reconcile</code> on production to force an unapproved manifest, or <code>cub mini approve</code> / <code>cub mini deploy-from-hub</code>. Always leave the printed <code>cub mini approve BASE/ORDER</code> command for the human owner.</li>
-<li><strong>Always state why.</strong> Every config edit or <code>cub mini upload</code> must include the business or operational reason so the next agent or on-call engineer can trace the change without digging through old chats.</li>
+<li><strong>Never write directly to production clusters.</strong> Do not run <code>kubectl apply</code>, <code>kubectl patch</code>, <code>flux reconcile</code> on production to force an unapproved manifest, or <code>cub inbox approve</code> / <code>cub repo deploy-from-hub</code>. Always leave the printed <code>cub inbox approve BASE/ORDER</code> command for the human owner.</li>
+<li><strong>Always state why.</strong> Every config edit or <code>cub repo upload</code> must include the business or operational reason so the next agent or on-call engineer can trace the change without digging through old chats.</li>
 </ol>
 </section>
 

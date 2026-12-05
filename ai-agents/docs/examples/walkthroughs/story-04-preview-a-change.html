@@ -39,10 +39,10 @@
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
 <tr><td>Make a local cluster</td><td><code>cub cluster up wsa-preview --space preview</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Run production's settings</td><td><code>cub mini upload platform</code>, then <code>cub mini set platform replicas 2 --change-desc &quot;Production runs two controllers&quot;</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>See what would change</td><td><code>cub mini upload platform-2 --component platform</code></td><td>&quot;Production, platform-preview in the hub, runs Traefik 3.7.12 on the local kind cluster wsa-preview, with two controllers on purpose. The platform's next version is in ./platform-2. Show me what it would do to production, then take it and let me see it running there. Leave it running for me to look at, and write the result as files for review in ./result.&quot;</td></tr>
-<tr><td>See it running</td><td><code>cub mini promote platform-preview --change-desc &quot;Preview of branch next-traefik: traefik 3.7.14&quot;</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Remove it all</td><td><code>cub cluster down wsa-preview</code>, then <code>cub mini uninstall --name preview --delete-data</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Run production's settings</td><td><code>cub repo upload platform</code>, then <code>cub repo set platform replicas 2 --change-desc &quot;Production runs two controllers&quot;</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>See what would change</td><td><code>cub repo upload platform-2 --component platform</code></td><td>&quot;Production, platform-preview in the hub, runs Traefik 3.7.12 on the local kind cluster wsa-preview, with two controllers on purpose. The platform's next version is in ./platform-2. Show me what it would do to production, then take it and let me see it running there. Leave it running for me to look at, and write the result as files for review in ./result.&quot;</td></tr>
+<tr><td>See it running</td><td><code>cub repo promote platform-preview --change-desc &quot;Preview of branch next-traefik: traefik 3.7.14&quot;</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Remove it all</td><td><code>cub cluster down wsa-preview</code>, then <code>cub local uninstall --name preview --delete-data</code></td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
 <p>You see that production would take Traefik 3.7.14 and keep its two controllers, and you see it running that way.</p>
@@ -66,41 +66,41 @@ if docker info --format '{{.OperatingSystem}}' | grep -q OrbStack; then export P
 <li>Copy the example into a folder of your own:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough &amp;&amp; cp -R &quot;$MINI/examples/platform&quot; ~/walkthrough/ &amp;&amp; cd ~/walkthrough/platform</code></pre></div></li>
 <li>Start the preview's own hub:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini install --name preview --use</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local start --name preview --use</code></pre></div></li>
 <li>Make a local cluster with Argo CD and argobot, wired to this hub. It takes about a minute and a half:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub cluster up wsa-preview --space preview</code></pre></div></li>
 <li>Run the platform as production has it: the platform's current version, Traefik 3.7.12, with production's two controllers kept, and the reason. The hub has one cluster, so it delivers there:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini upload platform
-cub mini set platform replicas 2 --change-desc &quot;Production runs two controllers&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo upload platform
+cub repo set platform replicas 2 --change-desc &quot;Production runs two controllers&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
 platform-preview: release 1 delivered to preview/target (Synced/Progressing, reported by argobot)
 …
 Saved in platform-preview, with the reason: Production runs two controllers. A later version of what platform-preview is made from will not overwrite this value.
 …</code></pre></div></li>
 <li>The branch's change arrives: the platform's next version, with a newer Traefik and three controllers. Before anything changes, you see what production would take and what it keeps. It asks whether to take it; answer <code>n</code> for now, or press Enter. Nothing running changes.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini upload platform-2 --component platform</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo upload platform-2 --component platform</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>platform-preview
 changes Image docker.io/traefik:v3.7.12 → docker.io/traefik:v3.7.14
 you keep Replicas yours: 2 (offered: 3)
 …
 Nothing running has changed. To take this:
-cub mini promote platform-preview</code></pre></div></li>
+cub repo promote platform-preview</code></pre></div></li>
 <li>See it running. Take the change into the preview, and Argo CD runs it within seconds; argobot reports it healthy:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini promote platform-preview --change-desc &quot;Preview of branch next-traefik: traefik 3.7.14&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo promote platform-preview --change-desc &quot;Preview of branch next-traefik: traefik 3.7.14&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
 platform-preview: updated, release 3 published, running (Synced/Healthy, reported by argobot)
 …</code></pre></div></li>
 <li>Look at the cluster itself: two controllers, both ready, on the new version. Then write the result out as plain files for review, with the list of what changed and why in <code>result/CHANGES.md</code>:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>kubectl --kubeconfig &quot;$CUB_CONFIG/clusters/wsa-preview.kubeconfig&quot; -n platform-ingress get deploy traefik \
   -o jsonpath='{.spec.replicas} {.status.readyReplicas} {.spec.template.spec.containers[0].image}{&quot;\n&quot;}'
-cub mini copy platform --to-dir result</code></pre></div>
+cub local copy platform --to-dir result</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>2 2 docker.io/traefik:v3.7.14
 …</code></pre></div></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
 <p><code>cub cluster down</code> deletes the kind cluster and its local files; then the hub goes, with everything it held for the cluster, with the walkthrough's folder and <code>cub</code> configuration:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub cluster down wsa-preview
-cub mini uninstall --name preview --delete-data
+cub local uninstall --name preview --delete-data
 cd ~ &amp;&amp; rm -rf ~/walkthrough &quot;$CUB_CONFIG&quot;</code></pre></div>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>Nothing left behind but what you would hand a reviewer: you saw, before anything changed, that production would take Traefik 3.7.14 and keep its two controllers; you saw it running that way; and the result is files with their reasons. The full story adds the team's shared hub writing its platform to a file that a CI job loads into its own hub, so the job never holds a key to the team's shared hub; <a href="../../ci-and-sandboxes.html">CI and sandboxes</a> and <a href="../../gitops-over-oci.html">GitOps over OCI</a> cover those parts.</p>

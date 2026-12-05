@@ -39,9 +39,9 @@
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
 <tr><td>Find the fault</td><td><code>diff given/gpu-operator/gpu-operator.yaml as-found/gpu-operator/gpu-operator.yaml</code></td><td>&quot;The customer's GPU nodes stopped showing GPUs. In this folder, given/ is the GPU platform we gave them and as-found/ is what they run. Compare the two and fix it. They changed the driver to 580.95.05 because their nodes are certified with it, and switched our metrics exporter off because they use their own; keep both, with those reasons, in their installation, called &quot;customer&quot;. Give me files for their Git.&quot;</td></tr>
-<tr><td>Load the platform</td><td><code>cub mini upload given/gpu-operator --namespace gpu-operator</code>, then <code>cub variant create customer gpu-operator-base</code> (step 5)</td><td>Your agent can run the same command.</td></tr>
-<tr><td>Keep the two changes</td><td><code>cub mini set</code> for each change, with the customer's reason (step 6)</td><td>Your agent can run the same command.</td></tr>
-<tr><td>Hand back files</td><td><code>cub mini copy gpu-operator --variant customer --to-dir handback</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Load the platform</td><td><code>cub repo upload given/gpu-operator --namespace gpu-operator</code>, then <code>cub variant create customer gpu-operator-base</code> (step 5)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>Keep the two changes</td><td><code>cub repo set</code> for each change, with the customer's reason (step 6)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>Hand back files</td><td><code>cub local copy gpu-operator --variant customer --to-dir handback</code></td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
 <p>The customer's two changes are kept with their reasons, the misspelled registry is gone, and <code>CHANGES.md</code> lists every change, who made it and why.</p>
@@ -83,20 +83,20 @@ as-found/gpu-operator: GPU Operator 25.10.1, 27 objects</code></pre></div></li>
 &gt;     enabled: false</code></pre></div>
 <p>The customer explains two: their nodes are certified with driver 580.95.05, and they collect GPU metrics with their own exporter, so they switched the platform's exporter off. Nobody can explain the third. The driver's registry is spelled <code>nvcr.io/nvdia</code>, which does not exist, so the driver can never be downloaded. That is the fault.</p></li>
 <li>Start a hub, and put the platform as given into it, as the <em>base</em>. Then make the customer's installation, a <em>variant</em> (a copy made from the base) named <code>gpu-operator-customer</code>:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini install --name dan --use
-cub mini upload given/gpu-operator --namespace gpu-operator
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local start --name dan --use
+cub repo upload given/gpu-operator --namespace gpu-operator
 cub variant create customer gpu-operator-base</code></pre></div></li>
 <li>Make the two changes the customer meant, each with their reason. Each one is <em>kept</em>: the platform's next version will not overwrite it. The misspelled registry is simply not made again.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set gpu-operator set-string-path nvidia.com/v1/ClusterPolicy spec.driver.version 580.95.05 \
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set gpu-operator set-string-path nvidia.com/v1/ClusterPolicy spec.driver.version 580.95.05 \
   --variant customer --change-desc &quot;Customer: our nodes are certified with driver 580.95.05&quot;
-cub mini set gpu-operator set-bool-path nvidia.com/v1/ClusterPolicy spec.dcgmExporter.enabled false \
+cub repo set gpu-operator set-bool-path nvidia.com/v1/ClusterPolicy spec.dcgmExporter.enabled false \
   --variant customer --change-desc &quot;Customer: we collect GPU metrics with our own exporter&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
 Saved in gpu-operator-customer, with the reason: Customer: our nodes are certified with driver 580.95.05. A later version of what gpu-operator-customer is made from will not overwrite this value.
 …
 Saved in gpu-operator-customer, with the reason: Customer: we collect GPU metrics with our own exporter. A later version of what gpu-operator-customer is made from will not overwrite this value.</code></pre></div></li>
 <li>Hand it back for their Git: plain files, one folder for each copy, with a list of every change, who made it and why, in <code>CHANGES.md</code>:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy gpu-operator --variant customer --to-dir handback</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local copy gpu-operator --variant customer --to-dir handback</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
 Wrote 2 Spaces and 54 Units from this hub to handback, with the list in CHANGES.md. Nothing was changed in the hub.
 …</code></pre></div></li>
@@ -109,7 +109,7 @@ The misspelled registry is not in the files.</code></pre></div></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
 <p>This removes the hub with everything in it, and the walkthrough's folder and <code>cub</code> configuration:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini uninstall --name dan --delete-data
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local uninstall --name dan --delete-data
 cd ~ &amp;&amp; rm -rf ~/walkthrough &quot;$CUB_CONFIG&quot;</code></pre></div>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>Nothing left behind but what you would hand the customer: a working installation as files, their two deliberate changes kept with the reasons beside them, and the fault gone. The full story adds the other two ways to leave: handing the hub itself over to the customer's own key, and keeping a copy in Dan's own hub; and the same fix done by an agent in a sandbox. <a href="../../journeys/going-back.html">Going back</a> covers handing an app back to Git.</p>

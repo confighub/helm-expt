@@ -36,7 +36,7 @@
 <h2 id="1-check-both-sides-before-changing-anything">1. Check both sides before changing anything</h2>
 <ul class="tight">
 <li><strong>Repo intent (offline, no cluster needed):</strong> Run <code>/confighub:inventory</code> or <code>confighub mini inventory .</code> to map every <code>Kustomization</code>, <code>HelmRelease</code>, <code>GitRepository</code>/<code>OCIRepository</code>, and <code>flux-system</code> path.</li>
-<li><strong>Change history:</strong> Run <code>/confighub:why KEY</code> or <code>cub mini changes --why KEY</code> to see why a setting currently has its value before modifying it.</li>
+<li><strong>Change history:</strong> Run <code>/confighub:why KEY</code> or <code>cub agent changes --why KEY</code> to see why a setting currently has its value before modifying it.</li>
 <li><strong>Cluster state (if connected):</strong> Use the Flux MCP server (<code>flux-operator-mcp</code>) or <code>flux get kustomizations,helmreleases -A</code> to inspect live reconciliation and errors. Never guess cluster health from Git alone.</li>
 </ul>
 <h2 id="2-choose-the-right-path-for-this-repo">2. Choose the right path for this repo</h2>
@@ -46,8 +46,8 @@
 <ol class="tight">
 <li>Edit the Kustomize base or overlay and commit normally.</li>
 <li><p>Propose the change to ConfigHub with its reason:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini upload APP --component APP --change-desc &quot;Why this change is needed&quot;</code></pre></div></li>
-<li>Staging takes the update; production waits as a change order. Hand the exact printed <code>cub mini approve BASE/ORDER</code> command to the person.</li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo upload APP --component APP --change-desc &quot;Why this change is needed&quot;</code></pre></div></li>
+<li>Staging takes the update; production waits as a change order. Hand the exact printed <code>cub inbox approve BASE/ORDER</code> command to the person.</li>
 </ol></li>
 </ul>
 <h2 id="3-show-a-compact-status-card">3. Show a compact status card</h2>
@@ -57,11 +57,11 @@
 │ ├── Flux MCP    ✓ prod synced (rev main@a1b2c3d)               │
 │ ├── Staging     ✓ updated by agent   ORDER_LIMIT: 100 → 250    │
 │ └── Production  ⏳ waiting for you   prod stays at 100         │
-│                 └── your gate: cub mini approve BASE/ORDER     │
+│                 └── your gate: cub inbox approve BASE/ORDER     │
 ╰────────────────────────────────────────────────────────────────╯</code></pre></div>
 <h2 id="4-strict-boundaries">4. Strict boundaries</h2>
 <ul class="tight">
-<li>Never run <code>cub mini approve</code>, <code>cub mini deploy-from-hub</code>, or <code>cub mini back-to-git</code> yourself.</li>
+<li>Never run <code>cub inbox approve</code>, <code>cub repo deploy-from-hub</code>, or <code>cub repo back-to-git</code> yourself.</li>
 <li>Never bypass Flux with <code>kubectl apply</code> or <code>kubectl edit</code> on a production cluster.</li>
 <li>Never put plaintext Kubernetes <code>Secret</code> values in manifests or change descriptions.</li>
 </ul>

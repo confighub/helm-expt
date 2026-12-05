@@ -42,7 +42,7 @@
 <li><strong>Install:</strong> Packaged <a href="charts/confighub-hub/README.html">Helm chart (<code>charts/confighub-hub/</code>)</a> (<a href="self-hosted-helm.html">install, upgrade, and backup guide</a>).</li>
 <li><strong>Runtime:</strong> Non-root container behind your Ingress/TLS with a <code>PersistentVolumeClaim</code> for PostgreSQL.</li>
 <li><strong>Human sign-in:</strong> Corporate OIDC/SAML SSO via <code>cub auth login --server https://...</code> (Dex, Okta, Entra ID; tested end to end with <code>helm install</code> + <code>helm upgrade</code> in <code>kind</code> + Dex).</li>
-<li><strong>CI auth:</strong> Scoped service account keys restricted to the target Space; <code>cub mini record-pr --from-github</code> pulls verified <code>APPROVED</code> reviewers directly from the GitHub API.</li>
+<li><strong>CI auth:</strong> Scoped service account keys restricted to the target Space; <code>cub repo record-pr --from-github</code> pulls verified <code>APPROVED</code> reviewers directly from the GitHub API.</li>
 </ul></li>
 </ul>
 <h2 id="what-is-stored-in-postgresql">What is stored in PostgreSQL</h2>
@@ -51,30 +51,30 @@
 <li><p><strong>Immutable attestations:</strong> Server-timestamped records tied to the authenticated user or service account, including:</p>
 <ul class="tight">
 <li><code>Approval</code> attestations recording who approved a change order and revision.</li>
-<li><code>PullRequestReview</code> attestations (<code>cub mini record-pr</code>) recording repository, PR number, base and head commits, author, GitHub approvers, changed file/value counts, redacted summary note, and the SHA-256 digest of the redacted review.</li>
+<li><code>PullRequestReview</code> attestations (<code>cub repo record-pr</code>) recording repository, PR number, base and head commits, author, GitHub approvers, changed file/value counts, redacted summary note, and the SHA-256 digest of the redacted review.</li>
 <li><code>AgentRecord</code> and <code>ModelUse</code> attestations (when turned on) recording signed agent session digests and token counts.</li>
 </ul></li>
 <li><strong>Data location (local hub):</strong> All state for a local hub lives under <code>~/.confighub/servers/&lt;name&gt;/</code> (PostgreSQL data directory, server logs, PID files, and runtime metadata). Your repository files are not rewritten.</li>
 </ul>
 <h2 id="credential-redaction-and-boundaries">Credential redaction and boundaries</h2>
 <ul class="tight">
-<li><strong>Credentials stay out of the hub by default.</strong> Values whose names or shapes look like credentials (passwords, tokens, API keys, URLs with embedded passwords, Kubernetes <code>Secret</code> <code>data</code>/<code>stringData</code>) are skipped when adopting from files or hosts (<code>Vercel</code>, <code>Fly</code>, <code>Heroku</code>, <code>Unikraft</code>), and are redacted before <code>cub mini record-pr</code> writes claims or notes.</li>
+<li><strong>Credentials stay out of the hub by default.</strong> Values whose names or shapes look like credentials (passwords, tokens, API keys, URLs with embedded passwords, Kubernetes <code>Secret</code> <code>data</code>/<code>stringData</code>) are skipped when adopting from files or hosts (<code>Vercel</code>, <code>Fly</code>, <code>Heroku</code>, <code>Unikraft</code>), and are redacted before <code>cub repo record-pr</code> writes claims or notes.</li>
 <li><strong>Scoped agent keys &amp; local sandbox boundary:</strong> An agent's service account key can propose changes to <code>live</code> and update <code>staging</code>, and is refused by the server if it tries to approve <code>live</code>, read owner-only secrets, or act outside its Spaces. On a laptop where the agent runs as the same Unix user, this isolation depends on the agent running inside <strong>Claude Code's sandbox</strong> (configured in <code>.claude/settings.local.json</code> with deny rules for <code>~/.confighub/keys</code>, plus <code>autoAllowBashIfSandboxed: true</code> by default — or <code>autoAllowBashIfSandboxed: false</code> when <code>CUB_MINI_MODE=team</code> or <code>CUB_MINI_AUTO_ALLOW_BASH=0</code> is set) or as a separate OS user—outside the sandbox, a same-user process could read <code>~/.confighub/keys</code>. Revoking a key stops future requests (existing short-lived sessions expire within 24 hours).</li>
 <li><strong>Shared-hub author rule:</strong> On a shared hub with a <code>ChangeWorkflow</code>, production approval requires an eligible attester who did not write the change—so <strong>agents must run under their own service account</strong> rather than a human's personal sign-in.</li>
-<li><strong>Host delivery boundaries (person-only):</strong> When delivering approved changes to Vercel, Fly, Heroku, or Unikraft, <strong>both approval (<code>cub mini approve BASE/ORDER</code>) and delivery (<code>cub mini deliver</code>) are person steps run in your own terminal</strong>; an agent session cannot approve, deliver, or redirect the target host (and rolling back production is also approval-gated).</li>
+<li><strong>Host delivery boundaries (person-only):</strong> When delivering approved changes to Vercel, Fly, Heroku, or Unikraft, <strong>both approval (<code>cub inbox approve BASE/ORDER</code>) and delivery (<code>cub repo deliver</code>) are person steps run in your own terminal</strong>; an agent session cannot approve, deliver, or redirect the target host (and rolling back production is also approval-gated).</li>
 </ul>
 <h2 id="binaries-upgrades-and-backups">Binaries, upgrades, and backups</h2>
 <ul class="tight">
 <li><strong>Verification:</strong> Each local hub release publishes <code>SHA256SUMS</code> alongside the platform archives (<a href="install-mini.html#the-current-release">current release</a>). <code>bin/confighub mini get</code> verifies the downloaded archive against its checksum before unpacking.</li>
 <li><strong>macOS note:</strong> macOS binaries are currently not Apple-notarized (downloaded via <code>curl</code>, they run without Gatekeeper prompts).</li>
 <li><strong>Upgrades (local hub):</strong> Installing a newer <code>confighub mini</code> package migrates an existing local hub's PostgreSQL schema in place on the first <code>cub mini</code> command, preserving all Spaces, Units, revisions, waiting orders, and attestations.</li>
-<li><strong>Backups and exit:</strong> Export any app back to plain files with <code>cub mini copy APP --variant live --to-dir DIR</code>, or hand a GitOps app back to Git with <code>cub mini back-to-git APP --variant live --repo DIR</code> without restarting pods.</li>
+<li><strong>Backups and exit:</strong> Export any app back to plain files with <code>cub local copy APP --variant live --to-dir DIR</code>, or hand a GitOps app back to Git with <code>cub repo back-to-git APP --variant live --repo DIR</code> without restarting pods.</li>
 </ul>
 <h2 id="stopping-and-removing-a-local-hub">Stopping and removing a local hub</h2>
 <ul class="tight">
-<li><strong>Stop processes (keep data):</strong> <code>cub mini stop</code></li>
+<li><strong>Stop processes (keep data):</strong> <code>cub local stop</code></li>
 <li><strong>Remove everything (processes, PostgreSQL data, and local hub state):</strong>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini uninstall --delete-data</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local uninstall --delete-data</code></pre></div></li>
 </ul>
 <p>For removing the plugin and its local record as well, see <a href="journeys/going-back.html">going back</a>.</p>
 </section>

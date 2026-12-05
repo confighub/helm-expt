@@ -39,9 +39,9 @@
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
 <tr><td>Connect the app</td><td><code>/confighub:staging</code> in the app's folder</td><td>You type it yourself.</td></tr>
-<tr><td>Change staging and see it</td><td><code>cub mini set shop BANNER=autumn --variant staging --change-desc &quot;WHY&quot;</code>, then <code>cub mini preview --staging</code></td><td>&quot;Try the autumn banner in staging, and show me the app running with it.&quot;</td></tr>
-<tr><td>See production before you approve</td><td><code>cub mini preview --production</code></td><td>&quot;Make the banner say winter in production. I'll approve it.&quot;</td></tr>
-<tr><td>Approve, and see it again</td><td><code>cub mini approve shop</code>, then <code>cub mini preview --production</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Change staging and see it</td><td><code>cub repo set shop BANNER=autumn --variant staging --change-desc &quot;WHY&quot;</code>, then <code>cub env preview --staging</code></td><td>&quot;Try the autumn banner in staging, and show me the app running with it.&quot;</td></tr>
+<tr><td>See production before you approve</td><td><code>cub env preview --production</code></td><td>&quot;Make the banner say winter in production. I'll approve it.&quot;</td></tr>
+<tr><td>Approve, and see it again</td><td><code>cub inbox approve shop</code>, then <code>cub env preview --production</code></td><td>You approve it yourself.</td></tr>
 </tbody>
 </table></div>
 <p>Your app runs the way it already does, with each copy's settings passed in. Your files are not changed.</p>
@@ -79,48 +79,48 @@ EOF</code></pre></div></li>
 Staging takes your agent's changes at once. Your agent can only propose changes to production; they wait for you.
 …</code></pre></div></li>
 <li>Change staging. Your agent changes it on its own key at once; here you make the same change.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set shop BANNER=autumn --variant staging --change-desc &quot;Try the autumn banner&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set shop BANNER=autumn --variant staging --change-desc &quot;Try the autumn banner&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Saved in shop-staging, with the reason: Try the autumn banner. A later version of what shop-staging is made from will not overwrite this value.</code></pre></div></li>
-<li>See staging in the running app. <code>cub mini preview --staging</code> names the command before it runs it, here the <code>web:</code> line of the <code>Procfile</code>, and passes staging's settings as environment variables. It prints the address. Open it, or read it with <code>curl</code>.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini preview --staging | tee staging.txt
+<li>See staging in the running app. <code>cub env preview --staging</code> names the command before it runs it, here the <code>web:</code> line of the <code>Procfile</code>, and passes staging's settings as environment variables. It prints the address. Open it, or read it with <code>curl</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --staging | tee staging.txt
 sleep 2; curl -fsS &quot;$(sed -nE 's/^Staging is running at ([^,]+),.*/\1/p' staging.txt)&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Running python3 app.py, the web line of the Procfile, with staging's 2 settings as environment variables; your files are not changed.
 banner=autumn</code></pre></div></li>
 <li>Propose a production change. Your agent can only propose it; it waits for you, and production keeps its value.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set shop BANNER=winter --variant live --change-desc &quot;Winter banner&quot;
-cub mini waiting</code></pre></div></li>
-<li>See production before you approve. <code>cub mini preview --production</code> runs the app on this computer with what was approved for production. A change that still waits is not in it. Production itself is unchanged.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini preview --production -- python3 app.py | tee production.txt
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set shop BANNER=winter --variant live --change-desc &quot;Winter banner&quot;
+cub inbox list</code></pre></div></li>
+<li>See production before you approve. <code>cub env preview --production</code> runs the app on this computer with what was approved for production. A change that still waits is not in it. Production itself is unchanged.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --production -- python3 app.py | tee production.txt
 sleep 2; curl -fsS &quot;$(sed -nE 's/^Your app is running at ([^ ]+) on this machine.*/\1/p' production.txt)&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>banner=summer</code></pre></div></li>
-<li>Approve it. <code>cub mini approve shop</code> shows the change and asks; answer <code>y</code>.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve shop</code></pre></div>
+<li>Approve it. <code>cub inbox approve shop</code> shows the change and asks; answer <code>y</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve shop</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>    BANNER: summer → winter
 Applied the reviewed change to shop-live.</code></pre></div></li>
 <li>See production again. Run it the same way, and the page shows what you approved.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini preview --production --stop
-cub mini preview --production -- python3 app.py | tee production.txt
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --production --stop
+cub env preview --production -- python3 app.py | tee production.txt
 sleep 2; curl -fsS &quot;$(sed -nE 's/^Your app is running at ([^ ]+) on this machine.*/\1/p' production.txt)&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>banner=winter</code></pre></div></li>
-<li>Stop both runs. Your agent finds them too, in a fresh chat, with <code>cub mini preview --status</code>.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini preview --staging --stop
-cub mini preview --production --stop
+<li>Stop both runs. Your agent finds them too, in a fresh chat, with <code>cub env preview --status</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --staging --stop
+cub env preview --production --stop
 rm staging.txt production.txt</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>The app run with staging's settings is stopped.
 Your app run on this machine with production's settings is stopped. Production itself is unchanged.</code></pre></div></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
-<p><code>cub mini uninstall --name mini --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>. The app's files were never changed.</p>
+<p><code>cub local uninstall --name mini --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>. The app's files were never changed.</p>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>The app on your laptop runs with staging's settings or with production's approved ones, whichever you ask for, and your <code>.env</code> is as you wrote it. Each change has its reason in the hub, and production changed only when you said yes.</p>
 <h2 id="agent">Agent</h2>
 <p>For an AI agent doing this for a person.</p>
 <ul class="tight">
 <li>The person types <code>/confighub:staging</code>; you cannot. After it, work in a fresh session, on the key it gives you.</li>
-<li>Change staging with <code>cub mini set APP KEY=VALUE --variant staging --change-desc &quot;WHY&quot;</code>, then run <code>cub mini preview --staging</code> and give the person the address it prints.</li>
-<li>Propose a production change with <code>--variant live</code>, and hand the person <code>cub mini approve APP</code> for their own terminal. They can run <code>cub mini preview --production</code> before and after.</li>
+<li>Change staging with <code>cub repo set APP KEY=VALUE --variant staging --change-desc &quot;WHY&quot;</code>, then run <code>cub env preview --staging</code> and give the person the address it prints.</li>
+<li>Propose a production change with <code>--variant live</code>, and hand the person <code>cub inbox approve APP</code> for their own terminal. They can run <code>cub env preview --production</code> before and after.</li>
 <li>Never approve production, never edit <code>.env</code> to make a change, and never print a secret's value.</li>
-<li>When the person is done, stop what you started with <code>cub mini preview --staging --stop</code>.</li>
+<li>When the person is done, stop what you started with <code>cub env preview --staging --stop</code>.</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">
