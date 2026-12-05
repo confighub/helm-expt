@@ -36,11 +36,11 @@
 <h1 id="run-c3agent-workstreams-with-zero-hub-memory--hard-confighub-prod-gates">Run <code>c3agent</code> Workstreams with Zero-Hub Memory &amp; Hard ConfigHub Prod Gates</h1>
 <p><code>c3agent</code> dispatches AI engineering workstreams from Slack channels using role-bound pods, Temporal workflows, and PostgreSQL state. Pairing <code>c3agent</code> with ConfigHub separates <strong>live team dispatch</strong> (<code>c3agent</code> + Temporal) from <strong>durable configuration and production approvals</strong> (ConfigHub): bake the ~4.8 MB MIT Zero-Hub Linux plugin directly into <code>c3agent</code>'s <code>agent-runtime</code> container (zero PostgreSQL per pod), record every config edit and reason across workstreams and git commits, surface hook notices directly in the Slack thread, and keep production behind a named human <code>cub inbox approve</code> gate.</p>
 <h2 id="quick-start">Quick start</h2>
-<p>You need: the MIT ConfigHub plugin (<strong>Zero Hub <code>v0.99.47+</code></strong>) and either a <code>c3agent</code> <code>agent-runtime</code> image or a local workstream checkout.</p>
+<p>You need: the MIT ConfigHub plugin (<strong>Zero Hub <code>v0.99.48+</code></strong>) and either a <code>c3agent</code> <code>agent-runtime</code> image or a local workstream checkout.</p>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Bake Zero-Hub Linux binary</td><td>Download &amp; SHA-256 verify <code>confighub-linux-&lt;arch&gt;.gz</code> into <code>/opt/confighub/plugins/confighub</code> (step 1)</td><td>&quot;Add the SHA-256-verified ConfigHub Zero-Hub Linux plugin (<code>v0.99.47</code>) to <code>agent-runtime/Dockerfile</code> with zero server binaries.&quot;</td></tr>
+<tr><td>Bake Zero-Hub Linux binary</td><td>Download &amp; SHA-256 verify <code>confighub-linux-&lt;arch&gt;.gz</code> into <code>/opt/confighub/plugins/confighub</code> (step 1)</td><td>&quot;Add the SHA-256-verified ConfigHub Zero-Hub Linux plugin (<code>v0.99.48</code>) to <code>agent-runtime/Dockerfile</code> with zero server binaries.&quot;</td></tr>
 <tr><td>Wire team-mode workstream hooks</td><td>Pass <code>--plugin-dir /opt/confighub/plugins/confighub</code> + <code>CUB_MINI_MODE=team</code> + <code>CUB_MINI_RECORD_IN_REPO=1</code> (step 2)</td><td>&quot;Configure the <code>c3agent</code> Claude runner so every workstream loads ConfigHub hooks in <code>team</code> mode and isolates journals inside <code>&lt;workDir&gt;/.confighub/agent-changes</code>.&quot;</td></tr>
 <tr><td>Surface hook notices in Slack</td><td>Forward <code>system</code> hook notices in <code>formatStreamEvent</code> (step 3)</td><td>&quot;Forward ConfigHub hook warnings and silent-undo holds into the Slack workstream thread.&quot;</td></tr>
 <tr><td>Gate production with scoped keys</td><td>Bind <code>c3agent-read</code> / <code>c3agent-nonprod</code> keys; human runs <code>cub inbox approve</code> (step 4)</td><td>&quot;Verify <code>c3agent-nonprod</code> can update staging but is refused on production until a human runs <code>cub inbox approve</code>.&quot;</td></tr>
@@ -54,7 +54,7 @@
 <h3 id="what-you-need">What you need</h3>
 <ul class="tight">
 <li>A <code>c3agent</code> checkout (or any Linux container image running Claude Code / Codex CLI / Google Antigravity)</li>
-<li>The MIT Zero-Hub plugin (<code>v0.99.47+</code>, ~4.8 MB gzipped, macOS &amp; Linux)</li>
+<li>The MIT Zero-Hub plugin (<code>v0.99.48+</code>, ~4.8 MB gzipped, macOS &amp; Linux)</li>
 <li>Optional (for Stage 3 production gating): a Cloud or VPC ConfigHub instance (<code>hub.confighub.com</code> or self-hosted Helm) with scoped role profiles (<code>c3agent-read</code>, <code>c3agent-nonprod</code>)</li>
 </ul>
 <h3 id="steps">Steps</h3>
@@ -62,7 +62,7 @@
 <li><strong>Bake the SHA-256-verified MIT Zero-Hub Linux plugin into <code>agent-runtime</code> (zero server or Postgres in the pod):</strong>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/c3agent-demo/plugin/bin &amp;&amp; cd ~/c3agent-demo
 cat &gt; Dockerfile.snippet &lt;&lt;'EOF'
-ARG CONFIGHUB_PLUGIN_VERSION=v0.99.47
+ARG CONFIGHUB_PLUGIN_VERSION=v0.99.48
 RUN set -eux; \
   arch=&quot;$(dpkg --print-architecture)&quot;; \
   case &quot;$arch&quot; in amd64|arm64) ;; *) echo &quot;unsupported arch: $arch&quot; &gt;&amp;2; exit 1 ;; esac; \
@@ -111,7 +111,7 @@ test -f ../Dockerfile.snippet &amp;&amp; grep -q &quot;sha256sum -c&quot; ../Doc
 </ul>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">
-<p>Prepare a SHA-256-verified Dockerfile snippet baking the MIT Zero-Hub Linux plugin (v0.99.47) into a c3agent agent-runtime image with CUB_MINI_MODE=team and verify .env config tracking in ~/c3agent-demo.</p>
+<p>Prepare a SHA-256-verified Dockerfile snippet baking the MIT Zero-Hub Linux plugin (v0.99.48) into a c3agent agent-runtime image with CUB_MINI_MODE=team and verify .env config tracking in ~/c3agent-demo.</p>
 </blockquote>
 <p>This proves: <code>c3agent</code> workstreams inherit transparent Zero-Hub config memory, Slack-visible undo/prod warnings, and out-of-band <code>cub inbox approve</code> production gates with ~4.8 MB of MIT client code and zero Postgres per pod.</p>
 </details>

@@ -93,7 +93,7 @@ printf 'EDGE_CACHE_SECONDS=30\nSTRIPE_MODE=test\nOPENAI_API_KEY=sk-test-alice-ke
 <ul class="tight">
 <li><strong>Never</strong> paste raw <code>.env</code> files or upstream API keys into chat, PRs, or Slack.</li>
 <li><strong>Always</strong> keep <code>--mode test</code> (refusing <code>sk_live_*</code>, <code>rk_live_*</code>, <code>pk_live_*</code>, and <code>prod</code> keys) and prefer Tier 3 <code>--proxy</code> for external friends or agents so the real upstream key never leaves the owner's relay.</li>
-<li><strong>Keep <code>/auth.md</code> pull-only:</strong> only fetch <code>/auth.md</code> when the user asks to connect to a Remote Hub or relay; never nag for a <code>confighub.com</code> account during local use.</li>
+<li><strong>Keep <code>/auth.md</code> pull-only:</strong> only fetch <code>/auth.md</code> when the user asks to connect to a Cloud Hub or relay; never nag for a <code>confighub.com</code> account during local use.</li>
 <li><strong>Leave approval and revocation to the owner:</strong> Alice approves the key fingerprint and owns <code>X-Owner-Token</code>.</li>
 </ul>
 <h2 id="testing">Testing</h2>

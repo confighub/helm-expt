@@ -34,9 +34,9 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-30-yaml-configmap.md">Source on GitHub →</a>
   </div>
 <h1 id="beyond-env-structured-yaml-appconfigyaml-linked-into-a-kubernetes-configmap">Beyond <code>.env</code>: structured YAML (<code>AppConfig/YAML</code>) linked into a Kubernetes <code>ConfigMap</code></h1>
-<p>Flat <code>KEY=VALUE</code> environment variables break down as soon as a service has nested rules—like an on-call alert router mapping severities, business hours, escalation timeouts, and Slack channels. In this walkthrough, a Go service reads structured YAML (<code>AppConfig/YAML</code>) from <code>/etc/oncall-router/oncall-router.yaml</code>, linked by ConfigHub (<strong>Local Hub</strong> or <strong>Remote Hub</strong>) into a read-only Kubernetes <code>ConfigMap</code>, with a clear choice between rolling updates (<code>replicas &gt; 1</code>) and opt-in hot reload (<code>replicas = 1</code>).</p>
+<p>Flat <code>KEY=VALUE</code> environment variables break down as soon as a service has nested rules—like an on-call alert router mapping severities, business hours, escalation timeouts, and Slack channels. In this walkthrough, a Go service reads structured YAML (<code>AppConfig/YAML</code>) from <code>/etc/oncall-router/oncall-router.yaml</code>, linked by ConfigHub (<strong>Local Hub</strong> or <strong>Cloud Hub</strong>) into a read-only Kubernetes <code>ConfigMap</code>, with a clear choice between rolling updates (<code>replicas &gt; 1</code>) and opt-in hot reload (<code>replicas = 1</code>).</p>
 <h2 id="quick-start">Quick start</h2>
-<p>You need: the ConfigHub plugin (<strong>Zero Hub</strong>) plus a <strong>Local Hub</strong> (<code>cub local start</code>) or <strong>Remote Hub</strong> for <code>AppConfig/YAML</code> → <code>ConfigMap</code> links. Uses <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/yaml-configmap.yaml"><code>starters/yaml-configmap.yaml</code></a>. <em>(<code>cub repo upload</code> remains a silent compatibility alias for <code>cub repo upload</code>.)</em></p>
+<p>You need: the ConfigHub plugin (<strong>Zero Hub</strong>) plus a <strong>Local Hub</strong> (<code>cub local start</code>) or <strong>Cloud Hub</strong> for <code>AppConfig/YAML</code> → <code>ConfigMap</code> links. Uses <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/yaml-configmap.yaml"><code>starters/yaml-configmap.yaml</code></a>. <em>(<code>cub repo upload</code> remains a silent compatibility alias for <code>cub repo upload</code>.)</em></p>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -52,7 +52,7 @@
 <summary>Show the full walkthrough</summary>
 <h2 id="human">Human</h2>
 <h3 id="what-you-need">What you need</h3>
-<p>A service reading <code>/etc/oncall-router/oncall-router.yaml</code>, the ConfigHub plugin (<strong>Zero Hub</strong>), and a <strong>Local Hub</strong> (<code>cub local start</code>) or <strong>Remote Hub</strong> (<code>cub</code> CLI).</p>
+<p>A service reading <code>/etc/oncall-router/oncall-router.yaml</code>, the ConfigHub plugin (<strong>Zero Hub</strong>), and a <strong>Local Hub</strong> (<code>cub local start</code>) or <strong>Cloud Hub</strong> (<code>cub</code> CLI).</p>
 <h3 id="steps">Steps</h3>
 <ol class="tight">
 <li>Write structured application settings as YAML (<code>AppConfig/YAML</code>) instead of flat env vars:
