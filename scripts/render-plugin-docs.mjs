@@ -683,7 +683,9 @@ function renderDocPage({ repoRel, outRel, markdown, renderedSet }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="${escapeHtml(titleText)} — ConfigHub for coding agents documentation (${escapeHtml(repoRel)}).">
 <title>${escapeHtml(titleText)} · ConfigHub for coding agents</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<script src="${prefix}assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="${prefix}assets/site.css">
 </head>
 <body>
@@ -713,7 +715,7 @@ ${bodyHtml}
 </section>
 
 <footer>
-  <p>ConfigHub for coding agents · <a href="${prefix}index.html">Overview</a> · <a href="${prefix}learn.html">Learn</a> · <a href="${prefix}stories.html">Stories</a> · <a href="${prefix}agentic-ops.html">Agentic Ops</a> · <a href="${prefix}starters.html">Starters</a> · <a href="${prefix}reference.html">Docs</a> · <a href="${prefix}trust.html">Proof &amp; limits</a> · <a href="${prefix}../site/">K8s Workshop</a> · <a href="${prefix}mini.md">mini.md</a> · <a href="${prefix}auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="${escapeHtml(githubSourceUrl)}">Source on GitHub</a></p>
+  <p>ConfigHub for coding agents · <a href="${prefix}index.html">Overview</a> · <a href="${prefix}learn.html">Learn</a> · <a href="${prefix}stories.html">Stories</a> · <a href="${prefix}agentic-ops.html">Agentic Ops</a> · <a href="${prefix}swarms.html">Swarms deck</a> · <a href="${prefix}starters.html">Starters</a> · <a href="${prefix}reference.html">Docs</a> · <a href="${prefix}trust.html">Proof &amp; limits</a> · <a href="${prefix}../site/">K8s Workshop</a> · <a href="${prefix}mini.md">mini.md</a> · <a href="${prefix}auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="${escapeHtml(githubSourceUrl)}">Source on GitHub</a></p>
 </footer>
 </div>
 <script src="${prefix}assets/site.js"></script>

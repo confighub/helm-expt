@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ConfigHub: your local operations factory for coding agents and swarms. Track config changes across chats, preview edits safely, and gate production without leaving your laptop.">
+<meta name="description" content="ConfigHub — Durable config from Zero to Cloud for coding agents and swarms. Track config changes across chats, preview edits safely, and gate production across Claude Code, Codex, and Antigravity.">
 <link rel="canonical" href="">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfigHub">
-<meta property="og:title" content="ConfigHub · Your local operations factory for coding agents and swarms">
-<meta property="og:description" content="Track config changes across chats, preview edits safely, and gate production without leaving your laptop.">
+<meta property="og:title" content="ConfigHub — Durable config from Zero to Cloud for coding agents and swarms">
+<meta property="og:description" content="Durable config from Zero to Cloud for coding agents and swarms. Start offline with zero servers and scale seamlessly to Cloud Hub.">
 <meta property="og:url" content="https://confighub.github.io/helm-expt/ai-agents/">
 <link rel="describedby" href="llms.txt">
 <link rel="alternate" type="application/json" href="catalog.json" title="ConfigHub for Coding Agents catalog">
-<title>ConfigHub · Your local operations factory for coding agents and swarms</title>
+<title>ConfigHub — Durable config from Zero to Cloud for coding agents and swarms</title>
 <script src="assets/init.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -478,7 +478,7 @@ cub inbox approve BASE/ORDER</code></pre>
 
       <div class="mh-browse-row" id="featured-starters-stories">
         <span>Explore more:</span>
-        <a class="mh-link" href="stories.html">31+ stories</a>
+        <a class="mh-link" href="stories.html">35 stories</a>
         <a class="mh-link" href="starters.html">17 YAML starters</a>
         <a class="mh-link" href="guides.html">6 host guides</a>
         <a class="mh-link" href="agentic-ops.html#videos">60s video &amp; 6 slides</a>
@@ -488,12 +488,12 @@ cub inbox approve BASE/ORDER</code></pre>
     </div>
   </section>
 
-  <!-- Section 4: Alice -> Bob Handoff, Zero/Local/Remote Hub Progression, Canonical CLI & Proof -->
+  <!-- Section 4: Alice -> Bob Handoff, Zero/Local/Cloud Hub Progression & Canonical CLI -->
   <section class="mh-band mh-band-stone" id="why-how" aria-labelledby="grow-heading">
     <div class="mh-wrap" id="works-with">
       <div class="mh-section-head">
         <p class="mh-eyebrow"><span class="mh-eyebrow-dot" aria-hidden="true"></span>One ConfigHub · Zero lock-in</p>
-        <h2 class="mh-h2" id="grow-heading">Alice ships it. Bob hardens it. Same factory at every stage.</h2>
+        <h2 class="mh-h2" id="grow-heading">Alice ships it. Bob hardens it. Same durable config at every stage.</h2>
         <p class="mh-sub">Start offline with Zero Hub. Step up only when previews, teammates, or SSO require it (export plain YAML anytime via <code>cub repo back-to-git</code>).</p>
       </div>
 
@@ -539,7 +539,7 @@ cub inbox approve BASE/ORDER</code></pre>
             </div>
           </div>
           <div class="mh-stage-body">
-            <p>Client-only plugin (~5 MB, ~20 ms hook, offline). Cross-session memory, key locks, config-only undo, in-memory env share, and OCI bundles.</p>
+            <p>Client-only plugin (~4.8 MB, ~20 ms hook, offline). Cross-session memory, key locks, config-only undo, in-memory env share, and OCI bundles.</p>
             <div class="mh-stage-cmd">
               <strong>Start:</strong>
               <code>claude plugin install confighub@confighub</code>
@@ -731,8 +731,14 @@ cub inbox approve BASE/ORDER</code></pre>
           </div>
         </details>
       </div>
+    </div>
+  </section>
 
-      <div class="mh-proof-strip" id="proof"><span id="problem" style="position:absolute"></span>
+  <!-- Proof Strip -->
+  <section class="mh-band mh-band-tight" id="proof" aria-label="Measured benchmark results">
+    <div class="mh-wrap">
+      <span id="problem" style="position:absolute"></span>
+      <div class="mh-proof-strip" style="margin-top:0;padding-top:0;border-top:0">
         <div>
           <div class="mh-stat-num">10/10</div>
           <p class="mh-stat-label">Sessions kept uncommitted config + reason across fresh chats (<a href="docs/runs/2026-11-05/quickstart/README.html">Nov 5 run</a>).</p>

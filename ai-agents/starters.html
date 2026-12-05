@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Combine agent and sandbox plugins with versioned ConfigHub starters. Interactive Plugin x Starter recipe picker plus all shipped starters and how to write your own YAML starter.">
+<meta name="description" content="Combine Claude Code, Codex CLI, Google Antigravity, and sandbox plugins with versioned ConfigHub starters. Interactive Plugin x Starter recipe picker plus all shipped starters and how to write your own YAML starter.">
 <title>Starters &amp; Composable Recipes · ConfigHub for coding agents</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<script src="assets/init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -29,9 +33,9 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">Plugin × Starter = Working Recipe · Extensible in 1 YAML file</p>
+      <p class="kicker">Plugin × Starter = Working Recipe · Claude Code, Codex CLI &amp; Google Antigravity</p>
       <h1>Starters and composable recipes</h1>
-      <p class="lead">A starter is a versioned YAML file of default settings, guardrails, and plain-English reasons — <strong>zero application code or templates</strong> (GitOps AI packs also add copy-ready <code>.claude/settings.json</code>, <code>AGENTS.md</code>, and skills). Unlike a copy-once template, apps stay linked to their starter so shared fixes reach every app while per-app overrides stay untouched.</p>
+      <p class="lead">A starter is a versioned YAML file of default settings, guardrails, and plain-English reasons — <strong>zero application code or templates</strong>, shared across Claude Code, Codex CLI, and Google Antigravity (GitOps AI packs also add copy-ready <code>.claude/settings.json</code>, <code>AGENTS.md</code>, and skills). Unlike a copy-once template, apps stay linked to their starter so shared fixes reach every app while per-app overrides stay untouched.</p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -42,7 +46,7 @@
   <p>A template copies settings on day one and leaves you patching every repo on day two. Try this prompt with a starter in a local hub:</p>
   <div class="two">
     <div class="card">
-      <span class="badge ok">Paste into Claude Code or Codex</span>
+      <span class="badge ok">Paste into Claude Code, Codex CLI, or Google Antigravity</span>
       <h3>Start a second app from what already works</h3>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Start a cart app from my shop's setup and give the cart an indigo banner. We now offer support every day. Update the shared hours in staging and show me the hours and banner each app serves.</code></div>
       <p class="small">Both apps stay linked to the shared starter while keeping the settings they own.</p>
@@ -81,25 +85,28 @@
 <section id="vs-platform-engineering">
   <h2>Starters compared with platform engineering</h2>
   <p>A platform team usually builds the platform first and fits apps to it. A starter works the other way: it begins with one app, and the platform grows out of the apps you make from it.</p>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th></th><th>Platform engineering as we know it</th><th>ConfigHub Starters</th></tr></thead>
-      <tbody>
-        <tr><td><strong>What comes first</strong></td><td>The platform, built by a team ahead of the apps</td><td>The app. Its setup becomes the base for the next one</td></tr>
-        <tr><td><strong>How an app gets its setup</strong></td><td>A template, copied once when the app is created</td><td>A starter the app stays linked to</td></tr>
-        <tr><td><strong>Where the knowledge lives</strong></td><td>Docs, wikis, and PR comments separate from live values</td><td>Stored right beside each setting value, as its reason</td></tr>
-        <tr><td><strong>Who it is built for</strong></td><td>People: portals, forms and golden-path guides</td><td>Agents and platform engineers working together</td></tr>
-        <tr><td><strong>How a change spreads</strong></td><td>One pull request in each repository</td><td>One shared default update, propagated across every linked app</td></tr>
-        <tr><td><strong>Where you can start</strong></td><td>With a platform team</td><td>With one app on your laptop—or directly on a shared team hub</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="small" style="margin-top:.9rem">ConfigHub does not run your app or replace your platform team. Your hosting service, VM or cluster still runs workloads, and Argo CD or Flux still deliver to your clusters. Starters complement your portal and golden paths by keeping live defaults linked across apps and readable by coding agents.</p>
+  <details style="margin-top:.9rem">
+    <summary style="cursor:pointer;font-weight:600">Compare traditional platform engineering vs. ConfigHub Starters</summary>
+    <div class="tablewrap" style="margin-top:.75rem">
+      <table>
+        <thead><tr><th></th><th>Platform engineering as we know it</th><th>ConfigHub Starters</th></tr></thead>
+        <tbody>
+          <tr><td><strong>What comes first</strong></td><td>The platform, built by a team ahead of the apps</td><td>The app. Its setup becomes the base for the next one</td></tr>
+          <tr><td><strong>How an app gets its setup</strong></td><td>A template, copied once when the app is created</td><td>A starter the app stays linked to</td></tr>
+          <tr><td><strong>Where the knowledge lives</strong></td><td>Docs, wikis, and PR comments separate from live values</td><td>Stored right beside each setting value, as its reason</td></tr>
+          <tr><td><strong>Who it is built for</strong></td><td>People: portals, forms and golden-path guides</td><td>Agents and platform engineers working together</td></tr>
+          <tr><td><strong>How a change spreads</strong></td><td>One pull request in each repository</td><td>One shared default update, propagated across every linked app</td></tr>
+          <tr><td><strong>Where you can start</strong></td><td>With a platform team</td><td>With one app on your laptop—or directly on a Cloud Hub</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:.9rem">ConfigHub does not run your app or replace your platform team. Your hosting service, VM or cluster still runs workloads, and Argo CD or Flux still deliver to your clusters. Starters complement your portal and golden paths by keeping live defaults linked across apps and readable by coding agents.</p>
+  </details>
 </section>
 
 <section id="recipes">
   <h2>Compose a Plugin + Starter recipe</h2>
-  <p>Choose your agent and an app starter. Each guide shows its prerequisites and what ran.</p>
+  <p>Choose your coding agent (Claude Code, Codex CLI, or Google Antigravity) or sandbox and an app starter. Each guide shows its prerequisites and what ran.</p>
   <div class="recipe-controls">
     <label>1. Agent or sandbox plugin
       <select data-recipe-plugin>
@@ -150,7 +157,7 @@
     <button type="button" class="chip" data-filter="gitops" aria-pressed="false">Kubernetes &amp; GitOps</button>
   </div>
 
-  <div class="grid4" data-filter-target="starters">
+  <div class="grid3" data-filter-target="starters">
     <div class="card" id="starter-web" data-tags="web">
       <span class="badge ok">Local &amp; VM</span>
       <h3>Web (<code>.env</code> / JSON)</h3>
@@ -239,35 +246,45 @@
       <span class="badge wait">New · Starter YAML</span>
       <h3>Stripe payments</h3>
       <p class="small">Keeps <code>STRIPE_MODE=test</code>, webhook tolerance, and currency explicit in staging and preview; switching to production requires owner approval.</p>
-      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set up staging and production for my Next.js app with Stripe test mode in staging and approval required before live keys.</code></div>
+      <details style="width:100%"><summary style="cursor:pointer;font-size:.85rem;font-weight:600;color:var(--muted)">Show agent prompt</summary>
+        <div class="say" style="margin-top:.45rem"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set up staging and production for my Next.js app with Stripe test mode in staging and approval required before live keys.</code></div>
+      </details>
       <p class="small"><a href="guides.html#vercel">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/stripe.yaml">stripe.yaml</a> · <a href="plugins.html#connector-guardrails">Risky-call guardrails</a></p>
     </div>
     <div class="card" id="starter-supabase" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Supabase / Postgres</h3>
       <p class="small">Keeps <code>SUPABASE_POOL_MAX</code>, <code>SUPABASE_SSL_MODE=require</code>, and statement timeouts explicit across preview, staging, and production.</p>
-      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Wire Supabase pool limits and SSL mode for staging and production with ConfigHub, keeping secrets out of the hub.</code></div>
+      <details style="width:100%"><summary style="cursor:pointer;font-size:.85rem;font-weight:600;color:var(--muted)">Show agent prompt</summary>
+        <div class="say" style="margin-top:.45rem"><button type="button" class="copy-btn" data-copy>Copy</button><code>Wire Supabase pool limits and SSL mode for staging and production with ConfigHub, keeping secrets out of the hub.</code></div>
+      </details>
       <p class="small"><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/supabase.yaml">supabase.yaml</a> · <a href="docs/examples/walkthroughs/starter-addons-stripe-supabase-resend.html">Full walkthrough</a></p>
     </div>
     <div class="card" id="starter-openai" data-tags="addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>OpenAI API</h3>
       <p class="small">Keeps <code>OPENAI_MODEL=gpt-4o-mini</code>, timeout, retry, and temperature defaults explicit across staging and preview while blocking live production keys in test sandboxes.</p>
-      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Run my AI test with cub env exec --mode test --conn openai=test:env://OPENAI_API_KEY --capture and keep tuned settings.</code></div>
+      <details style="width:100%"><summary style="cursor:pointer;font-size:.85rem;font-weight:600;color:var(--muted)">Show agent prompt</summary>
+        <div class="say" style="margin-top:.45rem"><button type="button" class="copy-btn" data-copy>Copy</button><code>Run my AI test with cub env exec --mode test --conn openai=test:env://OPENAI_API_KEY --capture and keep tuned settings.</code></div>
+      </details>
       <p class="small"><a href="guides.html#daytona">Sandbox wrapper guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/openai.yaml">openai.yaml</a></p>
     </div>
     <div class="card" id="starter-nono" data-tags="sandbox addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>OS agent sandbox (<code>nono</code>)</h3>
       <p class="small">Pairs restricted OS/network isolation with test-mode live-key blocking and automatic teardown handoff capture (<code>NONO_CAPTURE_HANDOFF=true</code>).</p>
-      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set up nono sandbox defaults in staging so live keys are refused at boot and tuned settings are captured before teardown.</code></div>
+      <details style="width:100%"><summary style="cursor:pointer;font-size:.85rem;font-weight:600;color:var(--muted)">Show agent prompt</summary>
+        <div class="say" style="margin-top:.45rem"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set up nono sandbox defaults in staging so live keys are refused at boot and tuned settings are captured before teardown.</code></div>
+      </details>
       <p class="small"><a href="docs/examples/walkthroughs/tool-nono-daytona.html">Safe <code>nono</code> + Daytona walkthrough</a> · <a href="guides.html#daytona">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/nono.yaml">nono.yaml</a></p>
     </div>
     <div class="card" id="starter-google-ax" data-tags="sandbox addons">
       <span class="badge wait">New · Starter YAML</span>
       <h3>Google AX cloud sandbox</h3>
       <p class="small">Bounds autonomous cloud agent runs (<code>GOOGLE_AX_SANDBOX_MODE=test</code>, <code>GOOGLE_AX_MAX_STEPS=50</code>, <code>GOOGLE_AX_TIMEOUT_SECONDS=300</code>) and pairs with boot-pull and <code>SIGTERM</code> teardown capture.</p>
-      <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Run my cloud agent with eval "$(confighub env shell --app shop --env sandbox --mode test --capture-on-exit)" and save tuned settings before exit.</code></div>
+      <details style="width:100%"><summary style="cursor:pointer;font-size:.85rem;font-weight:600;color:var(--muted)">Show agent prompt</summary>
+        <div class="say" style="margin-top:.45rem"><button type="button" class="copy-btn" data-copy>Copy</button><code>Run my cloud agent with eval "$(cub env shell --app shop --env sandbox --mode test --capture-on-exit)" and save tuned settings before exit.</code></div>
+      </details>
       <p class="small"><a href="guides.html#daytona">Quick guide</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/google-ax.yaml">google-ax.yaml</a> · <a href="docs/ci-and-sandboxes.html#partner-runtime-templates">Runtime templates</a></p>
     </div>
     <div class="card" id="starter-resend" data-tags="addons">
@@ -313,8 +330,10 @@
   <div class="two">
     <div class="card">
       <h3>Write a 1-file YAML starter</h3>
-      <p>Save this example as <code>team-api.yaml</code>. It gives a Node API a ten-second timeout. The author guide shows how to check it.</p>
-      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>starter: team-api
+      <p class="small">Save an example like <code>team-api.yaml</code> to set defaults, guardrails, and plain-English reasons—or export your current app directly with <code>cub repo starter-export . --out my-starter.yaml</code>.</p>
+      <details style="width:100%">
+        <summary style="cursor:pointer;font-size:.88rem;font-weight:600">Show <code>team-api.yaml</code> example (13 lines)</summary>
+        <div class="snip" style="margin-top:.55rem"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>starter: team-api
 version: 1
 about: A Node API that reads its settings from .env.
 after: [web]
@@ -327,7 +346,8 @@ defaults:
     reason: Bound an API call so a slow dependency frees the worker after ten seconds.
 wires:
   approval: live</code></pre></div>
-      <p class="small"><a href="docs/write-a-starter.html">Write and check a starter</a> · <a href="docs/starters.html">How starters work</a> · Or export your current app’s non-secret defaults and recorded reasons directly with <code>cub repo starter-export . --out my-starter.yaml</code>.</p>
+      </details>
+      <p class="small"><a href="docs/write-a-starter.html">Write and check a starter</a> · <a href="docs/starters.html">How starters work</a></p>
     </div>
     <div class="card">
       <h3>Write a custom delivery plugin</h3>

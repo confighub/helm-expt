@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Run a local ConfigHub hub on 127.0.0.1 (MIT open source, no Docker or account). Isolated previews, shared defaults, staging, production copies, scoped agent keys, and owner approvals.">
+<meta name="description" content="Run a local ConfigHub hub on 127.0.0.1 via confighub/cub-server (MIT installer plugin; server under ConfigHub Evaluation License; Apple Silicon Mac, ~125 MB, no Docker or account; Linux/Intel use Cloud Hub or K8s/kind).">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <title>Local Hub (127.0.0.1) · ConfigHub for coding agents</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -29,9 +31,9 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">Local hub (127.0.0.1) · Free &amp; MIT open source · No Docker or account</p>
+      <p class="kicker">Local Hub (127.0.0.1) · confighub/cub-server (Evaluation License) · Apple Silicon Mac (~125 MB)</p>
       <h1>Show me both versions of my app</h1>
-      <p class="lead">Try a change in a running preview while your usual app stays untouched, and reopen that preview tomorrow from a fresh chat. Production waits for your approval. No Docker and no account.</p>
+      <p class="lead">Try a change in a running preview while your usual app stays untouched, and reopen that preview tomorrow from a fresh chat. Production waits for your approval. The installer plugin is MIT; <code>confighub/cub-server</code> runs locally on loopback <code>127.0.0.1</code> under the ConfigHub Evaluation License (Apple Silicon Mac, ~125 MB, no Docker or account; Linux and Intel Mac use Cloud Hub or K8s/<code>kind</code> via <code>cub server install</code>).</p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -51,7 +53,7 @@
       <span class="badge ok">Saved production settings</span>
       <h3 id="saved-production">Open Friday’s live settings as a preview</h3>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Open Friday’s production settings as a new preview.</code></div>
-      <p class="small">Mini runs today’s code using the settings this hub held at the end of the last completed Friday in your time zone. If the app joined later, its history starts then.</p>
+      <p class="small">Local Hub runs today’s code using the settings this hub held at the end of the last completed Friday in your time zone. If the app joined later, its history starts then.</p>
       <p class="small">In our local test, the web and Daytona starters supplied the settings. We dated the older revision Friday. Its preview queued the sample job after three attempts while production kept delivering on attempt four, and a fresh chat found its original preview without the URL (<a href="docs/evidence.html#opening-fridays-production-settings">transcript</a> · <a href="docs/install-mini.html#the-current-release">current release</a>).</p>
     </div>
     <div class="card">
@@ -92,7 +94,7 @@
 
 <section id="start-mini">
   <h2>Two ways to start using a local hub</h2>
-  <p>Local Hub runs via the official <code>confighub/cub-server</code> plugin (ConfigHub server + PostgreSQL + Web UI on <code>127.0.0.1</code>, no Docker required). Ask for a durable preview in your app folder, or start it directly from the CLI.</p>
+  <p>Local Hub runs via the official <code>confighub/cub-server</code> plugin (MIT installer plugin; ConfigHub server + PostgreSQL + Web UI on loopback <code>127.0.0.1</code> under the ConfigHub Evaluation License; Apple Silicon Mac, ~125 MB, no Docker required; Linux and Intel Mac use Cloud Hub or K8s/<code>kind</code> via <code>cub server install</code>). Ask for a durable preview in your app folder, or start it directly from the CLI.</p>
   <div class="two">
     <div class="card">
       <span class="badge ok">Opt-in from chat</span>
@@ -128,9 +130,9 @@ cub inbox list</code></pre></div>
   <div class="rung-next">
     <div>
       <h3>Ready to share history, PR environments, and approvals across a team?</h3>
-      <p class="small">Point the exact same app and <code>cub</code> commands at a Remote Hub (cloud or self-hosted Helm) with <code>/confighub:to-hub</code> or <code>cub local to-hub</code>.</p>
+      <p class="small">Point the exact same app and <code>cub</code> commands at a Cloud Hub (hosted or self-hosted Helm) with <code>/confighub:to-hub</code> or <code>cub local to-hub</code>.</p>
     </div>
-    <a class="btn primary" href="hub.html">Remote Hub (Cloud / VPC) →</a>
+    <a class="btn primary" href="hub.html">Cloud Hub (Cloud / VPC) →</a>
   </div>
 </section>
 
