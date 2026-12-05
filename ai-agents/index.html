@@ -67,7 +67,7 @@
           <a class="mh-btn-secondary" href="#cookbook">Browse the cookbook</a>
           <a class="mh-link" href="agentic-ops.html#videos">60s video &amp; 6 slides -&gt;</a>
         </div>
-        <p class="mh-hero-note">MIT plugin for macOS &amp; Linux (0 servers, 0 account). Optional Local Hub via <code>cub-server</code>.</p>
+        <p class="mh-hero-note">MIT plugin for macOS &amp; Linux (0 servers, 0 account). Optional Local Hub via <code>cub-server</code> (Apple Silicon Mac, ~125 MB, loopback <code>127.0.0.1</code>).</p>
       </div>
 
       <div class="mh-story-stack" data-story-loop data-story-stage="5" role="region" aria-label="Three-step example of cross-session config tracking in ConfigHub">
@@ -543,8 +543,8 @@ cub inbox approve BASE/ORDER</code></pre>
             <h3>Local server + Web UI</h3>
             <div class="mh-badges">
               <span class="mh-badge mh-badge-accent">confighub/cub-server</span>
-              <span class="mh-badge">Evaluation License</span>
-              <span class="mh-badge">No Docker</span>
+              <span class="mh-badge">Apple Silicon Mac</span>
+              <span class="mh-badge">~125 MB · No Docker</span>
             </div>
             <div class="mh-tier-links">
               <a class="mh-link" href="mini.html">Local Hub guide</a>
@@ -552,7 +552,7 @@ cub inbox approve BASE/ORDER</code></pre>
             </div>
           </div>
           <div class="mh-stage-body">
-            <p>Local server, PostgreSQL, and Web UI with no account. Adds isolated previews, staging/live copies, scoped keys, prod approvals, and 1:1 host delivery.</p>
+            <p>Local server, PostgreSQL, and Web UI bound to loopback <code>127.0.0.1</code> (Evaluation License, no cloud account; Linux &amp; Intel Mac use Cloud Hub or <code>cub server install</code>). Adds isolated previews, staging/live copies, scoped keys, prod approvals, and 1:1 host delivery.</p>
             <div class="mh-stage-cmd">
               <strong>Start:</strong>
               <code>cub plugin install confighub/cub-server &amp;&amp; cub server local up</code>
