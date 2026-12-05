@@ -47,7 +47,7 @@
 <h3 id="who-acted-give-the-agent-a-key-of-its-own">Who acted: give the agent a key of its own</h3>
 <p><strong>The problem.</strong> An agent working under your sign-in can do anything you can, including approve its own change. Its changes look like yours.</p>
 <p><strong>What you do.</strong> Give the agent a service account and key of its own:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini require-approval COMPONENT --variant live --agent bot</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent require-approval COMPONENT --variant live --agent bot</code></pre></div>
 <p>With that key, the agent may change the base, ask for a change with a change order, and read the copy that runs. It cannot approve, promote, or write the copy that runs. Its changes are recorded as revisions made by it, not by you. A session that the agent signs in with its key lasts up to 24 hours.</p>
 <p>The command also writes the Claude Code settings that start the agent's sessions on that key, with your own sign-in kept out of their reach. Start each agent session with:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>env -u CUB_CONFIG -u CUB_CONTEXT claude --settings ~/.confighub-agent-bot/claude-settings.json</code></pre></div>
@@ -79,9 +79,9 @@
 <p><strong>The problem.</strong> Deleting an agent's service account refuses its key, but leaves its rights in place. A session it already has open keeps working.</p>
 <p><strong>What you do.</strong> Take the agent's rights away first. Its open session is then refused at its next request (&quot;space api-base not found&quot;).</p>
 <ul class="tight">
-<li>On the local hub: <code>cub mini revoke-agent bot</code>.</li>
+<li>On the local hub: <code>cub agent revoke bot</code>.</li>
 <li>On a shared hub on confighub.com: the plain <code>cub</code> steps in <a href="approvals.html">approvals</a>.</li>
-<li>To stop everything at once on the local hub: <code>cub mini stop</code>. Clusters that deploy from it keep running what they have.</li>
+<li>To stop everything at once on the local hub: <code>cub local stop</code>. Clusters that deploy from it keep running what they have.</li>
 </ul>
 <p>The stop is manual. A person runs it, for one agent at a time, or for the whole hub.</p>
 <h3 id="tracing-why-a-value-is-what-it-is">Tracing: why a value is what it is</h3>

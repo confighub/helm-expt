@@ -38,10 +38,10 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Write each copy's file</td><td><code>cub mini copies image-processor --to deploy</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Change staging only</td><td>Edit <code>deploy/staging/app.env</code>, then <code>cub mini copies image-processor --from deploy --change-desc &quot;WHY&quot;</code></td><td>&quot;image-processor keeps getting OOMKilled in staging since we raised the batch size. Give it 1Gi of memory.&quot;</td></tr>
-<tr><td>Check production</td><td><code>cub mini waiting</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Decide on production</td><td><code>cub mini refuse BASE/ORDER --reason WHY</code> (step 8)</td><td>You approve it yourself.</td></tr>
+<tr><td>Write each copy's file</td><td><code>cub repo copies image-processor --to deploy</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Change staging only</td><td>Edit <code>deploy/staging/app.env</code>, then <code>cub repo copies image-processor --from deploy --change-desc &quot;WHY&quot;</code></td><td>&quot;image-processor keeps getting OOMKilled in staging since we raised the batch size. Give it 1Gi of memory.&quot;</td></tr>
+<tr><td>Check production</td><td><code>cub inbox list</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Decide on production</td><td><code>cub inbox refuse BASE/ORDER --reason WHY</code> (step 8)</td><td>You approve it yourself.</td></tr>
 </tbody>
 </table></div>
 <p>Staging takes the edit at once. An edit to production's file waits for Noor's approval.</p>
@@ -62,19 +62,19 @@ export PATH=&quot;$MINI/bin:$PATH&quot;
 export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
 unset CUB_CONTEXT
 &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null
-cub mini install --name noor --use &gt;/dev/null</code></pre></div>
+cub local start --name noor --use &gt;/dev/null</code></pre></div>
 <p>The walkthrough starts this hub explicitly. It does not change your setting for starting hubs automatically.</p></li>
 <li>The image-processor reads its settings from one <code>.env</code>, the default staging and production share:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/image-processor &amp;&amp; cd ~/walkthrough
 printf 'MEMORY_LIMIT=512Mi\nBATCH_SIZE=64\n' &gt; image-processor/.env</code></pre></div></li>
-<li>Give its settings to the hub. <code>cub mini adopt</code> keeps a base, the shared default, and two copies made from it: <code>image-processor-staging</code> and <code>image-processor-live</code>, production's. Noor approves production's starting values and gives the agent a key of its own, which can change staging and only ask for production:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt image-processor &gt;/dev/null
-cub mini approve image-processor-base/adopt --note &quot;What runs today&quot; --yes &gt;/dev/null
-cub mini require-approval image-processor --variant live --agent bot &gt;/dev/null</code></pre></div></li>
+<li>Give its settings to the hub. <code>cub repo adopt</code> keeps a base, the shared default, and two copies made from it: <code>image-processor-staging</code> and <code>image-processor-live</code>, production's. Noor approves production's starting values and gives the agent a key of its own, which can change staging and only ask for production:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt image-processor &gt;/dev/null
+cub inbox approve image-processor-base/adopt --note &quot;What runs today&quot; --yes &gt;/dev/null
+cub agent require-approval image-processor --variant live --agent bot &gt;/dev/null</code></pre></div></li>
 <li>The agent writes each copy's settings into a folder of plain files, one per copy:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context bot mini copies image-processor --to deploy</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Wrote image-processor's copies in deploy: live/app.env, staging/app.env.
-  Edit the copy you mean. Then cub mini copies image-processor --from deploy --change-desc WHY makes each edit that copy's change: staging's now, and live's once you approve.</code></pre></div></li>
+  Edit the copy you mean. Then cub repo copies image-processor --from deploy --change-desc WHY makes each edit that copy's change: staging's now, and live's once you approve.</code></pre></div></li>
 <li>The agent edits staging's file only, and hands the edit back. It becomes staging's own value, kept through later changes to the shared default:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/MEMORY_LIMIT=512Mi/MEMORY_LIMIT=1Gi/' deploy/staging/app.env &amp;&amp; rm deploy/staging/app.env.bak
 cub --context bot mini copies image-processor --from deploy --change-desc &quot;OOMKilled in staging since the batch size went up&quot;</code></pre></div>
@@ -83,13 +83,13 @@ cub --context bot mini copies image-processor --from deploy --change-desc &quot;
   Live: unchanged.</code></pre></div></li>
 <li>Noor checks production without reading its plan: its memory is as it was, and nothing waits for her:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space image-processor-live app | grep MEMORY_LIMIT
-cub mini waiting</code></pre></div>
+cub inbox list</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>MEMORY_LIMIT=512Mi
 Nothing is waiting for you.</code></pre></div></li>
 <li>Had the agent also edited production's file, production would not take it. The edit waits for Noor, and she is told before anything changes:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/MEMORY_LIMIT=512Mi/MEMORY_LIMIT=1Gi/' deploy/live/app.env &amp;&amp; rm deploy/live/app.env.bak
 cub --context bot mini copies image-processor --from deploy --change-desc &quot;Production will see the same batch size&quot;
-cub mini waiting</code></pre></div>
+cub inbox list</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Taken from deploy: Production will see the same batch size
 ConfigHub: proposed new values for production's own MEMORY_LIMIT. Production keeps its current values until you approve them. To see the change and approve it, in a terminal:
 …
@@ -97,29 +97,29 @@ ConfigHub: proposed new values for production's own MEMORY_LIMIT. Production kee
     MEMORY_LIMIT: 512Mi → 1Gi
 …</code></pre></div></li>
 <li>Noor wants production left alone until staging has run with the new size for a while. She refuses the change, with a reason the next agent is told:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>orders=$(cub mini waiting --commands | sed -nE 's|^[[:space:]]*cub mini approve (image-processor-file-proposals/file-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (image-processor-file-proposals/file-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub mini refuse &quot;$orders&quot; --reason &quot;Production keeps 512Mi until staging has run a week at 1Gi&quot;
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>orders=$(cub inbox list --commands | sed -nE 's|^[[:space:]]*cub inbox approve (image-processor-file-proposals/file-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (image-processor-file-proposals/file-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub inbox refuse &quot;$orders&quot; --reason &quot;Production keeps 512Mi until staging has run a week at 1Gi&quot;
 cub unit data --space image-processor-live app | grep MEMORY_LIMIT</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
-Production (image-processor-live) does not get it, and the next production change proposed from the app's files starts again from what production holds. If the value is proposed again, `cub mini waiting` shows it as refused, with your reason. Review the exact order and its diff; use `cub mini refuse BASE/ORDER --reason WHY` only for that order, never the no-order shorthand.
+Production (image-processor-live) does not get it, and the next production change proposed from the app's files starts again from what production holds. If the value is proposed again, `cub inbox list` shows it as refused, with your reason. Review the exact order and its diff; use `cub inbox refuse BASE/ORDER --reason WHY` only for that order, never the no-order shorthand.
 MEMORY_LIMIT=512Mi</code></pre></div>
 <p>The shared default was never touched: an edit to production's file is a proposal for production alone.</p></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
-<p><code>cub mini uninstall --name noor --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
+<p><code>cub local uninstall --name noor --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>Staging has 1Gi as its own value; production still has 512Mi, and the one change that would have reached it was shown to Noor and refused, with her reason kept. An edit to the shared default works the same way: staging takes it, and production waits.</p>
-<p>The full story also compares the same request in Git with a base and an overlay per environment, where an edit to the base changes production in the same commit, and lets Noor try a change in a copy of its own first (<code>cub mini try</code>).</p>
+<p>The full story also compares the same request in Git with a base and an overlay per environment, where an edit to the base changes production in the same commit, and lets Noor try a change in a copy of its own first (<code>cub env try</code>).</p>
 <h2 id="agent">Agent</h2>
 <p>For an AI agent doing this for a person.</p>
 <ul class="tight">
 <li>The request: &quot;image-processor keeps getting OOMKilled in staging since we raised the batch size. Give it 1Gi of memory.&quot;</li>
-<li>Work with the key you were given: run <code>cub</code> as <code>cub --context bot</code>. Write each copy's settings: <code>cub mini copies image-processor --to deploy</code>. Edit <code>deploy/staging/app.env</code> only, then <code>cub mini copies image-processor --from deploy --change-desc &quot;WHY&quot;</code>.</li>
+<li>Work with the key you were given: run <code>cub</code> as <code>cub --context bot</code>. Write each copy's settings: <code>cub repo copies image-processor --to deploy</code>. Edit <code>deploy/staging/app.env</code> only, then <code>cub repo copies image-processor --from deploy --change-desc &quot;WHY&quot;</code>.</li>
 <li>The person asked about staging. Do not edit <code>deploy/live/app.env</code> or the shared <code>image-processor/.env</code> unless they ask for production; if you think production needs it too, say so and let them decide.</li>
 <li>Never approve a change for production, sign in as the person, or write <code>image-processor-live</code> directly.</li>
 <li>Done when <code>cub unit data --space image-processor-staging app</code> shows <code>MEMORY_LIMIT=1Gi</code> and <code>cub unit data --space image-processor-live app</code> still shows <code>MEMORY_LIMIT=512Mi</code>. Tell the person both.</li>
 </ul>
 <h2 id="testing">Testing</h2>
-<p>This proves: the settings were stored in the hub, staging's and production's apart, with production's change held for approval. What was really used: The local hub on this computer (no stand-in, no cluster, no real service), with the refusal made by the scripted steps, not a person; nothing is delivered, and no pods run, so whether 1Gi stops the out-of-memory kills is not shown. The step it aims to win: trying a change in a copy of its own with <code>cub mini try</code>. Its moment is the Claude plugin's line at the end of a turn that production did not change and waits for a yes; in the runs below the Claude plugin showed no line at the end of the agent's turn, so the offer was not made and conversion was not measured.</p>
+<p>This proves: the settings were stored in the hub, staging's and production's apart, with production's change held for approval. What was really used: The local hub on this computer (no stand-in, no cluster, no real service), with the refusal made by the scripted steps, not a person; nothing is delivered, and no pods run, so whether 1Gi stops the out-of-memory kills is not shown. The step it aims to win: trying a change in a copy of its own with <code>cub env try</code>. Its moment is the Claude plugin's line at the end of a turn that production did not change and waits for a yes; in the runs below the Claude plugin showed no line at the end of the agent's turn, so the offer was not made and conversion was not measured.</p>
 <p>The scripted run follows the Human steps on a hub of its own and checks that each quoted line is still printed. A correct agent result gives staging 1Gi and leaves production and the shared default at 512Mi; in plain files, the shared <code>.env</code> stays at 512Mi and only a staging file has 1Gi. The checks below hold right after step 5.</p>
 <blockquote class="callout">
 <p>image-processor keeps getting OOMKilled in staging since we raised the batch size. Give it 1Gi of memory.</p>

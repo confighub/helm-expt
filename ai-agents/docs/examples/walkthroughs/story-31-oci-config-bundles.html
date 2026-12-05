@@ -34,7 +34,7 @@
 <h1 id="new-12-factor--immutable-oci-config-bundles-kubernetes-136-image-volumes">New 12-Factor &amp; Immutable OCI Config Bundles (Kubernetes 1.36+ Image Volumes)</h1>
 <p>Editing a Kubernetes <code>ConfigMap</code> in place in etcd creates silent fleet drift: any newly autoscaled or restarted pod boots immediately with the new config while existing pods keep running the old one, and etcd caps <code>ConfigMap</code>s at 1 MiB. When an app follows three simple rules (<strong>New 12-Factor</strong>: read YAML from <code>--config /etc/&lt;app&gt;/&lt;app&gt;.yaml</code>, print defaults via <code>--print-default-config</code>, and validate without side effects via <code>--validate-config</code>), <strong><code>cub bundle build</code></strong> (<strong>Zero Hub</strong> — no hub or cluster required) validates every file, blocks leaked secrets, and packs an immutable <code>sha256</code>-pinned OCI bundle for Kubernetes 1.36+ <code>volumes[].image</code>.</p>
 <h2 id="quick-start">Quick start</h2>
-<p>You need: the ConfigHub plugin (<strong>Zero Hub</strong>) and a service implementing <code>--config</code>, <code>--print-default-config</code>, and <code>--validate-config</code> (20-line Go example below). <em>(<code>cub mini bundle ...</code> remains a silent compatibility alias.)</em></p>
+<p>You need: the ConfigHub plugin (<strong>Zero Hub</strong>) and a service implementing <code>--config</code>, <code>--print-default-config</code>, and <code>--validate-config</code> (20-line Go example below). <em>(<code>cub bundle ...</code> remains a silent compatibility alias.)</em></p>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>

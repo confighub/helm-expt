@@ -34,7 +34,7 @@
 <h1 id="mount-20-grafana-dashboards-via-kubernetes-136-oci-image-volumes-zero-1-mib-configmap-limit">Mount 20 Grafana Dashboards via Kubernetes 1.36+ OCI Image Volumes (Zero 1 MiB ConfigMap Limit)</h1>
 <p>Stuffing 20+ Grafana dashboard JSONs as escaped strings inside Helm <code>ConfigMap</code>s is a classic platform-engineering headache: you hit etcd's 1 MiB object ceiling, bloat Helm release secrets, and end up running fragile <code>grafana_dashboard: &quot;1&quot;</code> sidecar watchers with zero atomic rollback. With <strong><code>cub bundle</code></strong> (<strong>Zero Hub</strong> — no hub or cluster required), you validate every dashboard JSON (and block accidental credentials), pack the entire <code>dashboards/</code> directory past 1 MiB into one immutable, digest-pinned OCI Config Bundle, and mount it read-only at <code>/var/lib/grafana/dashboards</code> via Kubernetes 1.36+ <strong><code>volumes[].image</code></strong>.</p>
 <h2 id="quick-start">Quick start</h2>
-<p>You need: the ConfigHub plugin (<strong>Zero Hub</strong>) and <code>python3</code> (to generate 20 realistic dashboard JSON files locally if you do not bring your own). <em>(<code>cub mini bundle ...</code> remains a silent compatibility alias.)</em></p>
+<p>You need: the ConfigHub plugin (<strong>Zero Hub</strong>) and <code>python3</code> (to generate 20 realistic dashboard JSON files locally if you do not bring your own). <em>(<code>cub bundle ...</code> remains a silent compatibility alias.)</em></p>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>

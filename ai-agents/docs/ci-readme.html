@@ -81,15 +81,15 @@
 <p>You make the two files, the hub file and the deploy folder, from your own manifests with confighub mini (<a href="install-mini.html">install it</a>). The <code>cub mini</code> commands here are plain <code>cub</code> with the rest filled in (<a href="cub-mini-and-cub.html">which</a>).</p>
 <ol class="tight">
 <li>Put your manifests in the hub, with a dev copy:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini upload shop --variant dev --namespace shop</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo upload shop --variant dev --namespace shop</code></pre></div></li>
 <li>Make a prod copy from the base:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant create prod shop-base</code></pre></div></li>
 <li>Set the values that prod keeps, each with its reason:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set shop replicas 4 --variant prod --change-desc &quot;Four in production for Friday's sale&quot;</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set shop replicas 4 --variant prod --change-desc &quot;Four in production for Friday's sale&quot;</code></pre></div></li>
 <li>Write the hub file:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy shop --to-file ci/shop/shop.tar.gz</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local copy shop --to-file ci/shop/shop.tar.gz</code></pre></div></li>
 <li>Write the deploy files, one folder for each environment's copy:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy shop --to-dir ci/shop/deploy</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local copy shop --to-dir ci/shop/deploy</code></pre></div></li>
 <li>Point Argo CD or Flux at <code>ci/shop/deploy/shop-prod/</code> and the other folders.</li>
 <li>Set <code>COMPONENT</code>, <code>HUB_FILE</code> and <code>DEPLOY_DIR</code> at the top of the job.</li>
 </ol>

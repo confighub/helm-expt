@@ -76,7 +76,7 @@
 <li><p><strong>Open the app’s scoped session</strong> in Terminal using the <code>run-codex</code> path printed at the end of Step 1, then ask:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Try a warmer greeting in preview.</code></pre></div>
 <p>The agent starts an isolated local preview process and prints its <code>http://127.0.0.1:...</code> URL while keeping your <code>.env</code> files, <code>staging</code>, and <code>live</code> unchanged.</p></li>
-<li><strong>Promote when ready:</strong> Ask <code>Make that the shared greeting and put it in staging. Show me what the first app serves there.</code> When you want production to take it, run the printed <code>cub mini approve</code> command in your own terminal.</li>
+<li><strong>Promote when ready:</strong> Ask <code>Make that the shared greeting and put it in staging. Show me what the first app serves there.</code> When you want production to take it, run the printed <code>cub inbox approve</code> command in your own terminal.</li>
 <li><p><strong>Start a second app from the first:</strong> Open a normal <code>codex</code> session (not the first app's scoped <code>run-codex</code> launcher) in a <strong>new Git folder</strong> and ask:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Build a second app using the first app’s ConfigHub setup. Let it inherit the greeting. Run the second app with its staging settings and show me its response.</code></pre></div>
 <p>Check that both staging apps serve the same greeting and the second app has no greeting in its own settings file. Its production approval is separate.</p></li>

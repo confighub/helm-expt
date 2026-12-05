@@ -38,11 +38,11 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Make apps from the base</td><td><code>cub mini adopt apps/$app --pattern company</code> for each service (step 4)</td><td>Your agent can run the same command.</td></tr>
-<tr><td>Change the base once</td><td><code>cub mini set company KEY=VALUE --variant base --change-desc &quot;WHY&quot;</code></td><td>&quot;Make warn the default log level for every service on the company base, and give them all HEALTH_PATH=/healthz. Don't touch what any service set for itself.&quot;</td></tr>
-<tr><td>Every app takes it</td><td><code>cub mini upgrade company-base/app --dry-run</code>, then <code>cub mini upgrade company-base/app --change-desc &quot;WHY&quot;</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Make apps from the base</td><td><code>cub repo adopt apps/$app --pattern company</code> for each service (step 4)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>Change the base once</td><td><code>cub repo set company KEY=VALUE --variant base --change-desc &quot;WHY&quot;</code></td><td>&quot;Make warn the default log level for every service on the company base, and give them all HEALTH_PATH=/healthz. Don't touch what any service set for itself.&quot;</td></tr>
+<tr><td>Every app takes it</td><td><code>cub repo upgrade company-base/app --dry-run</code>, then <code>cub repo upgrade company-base/app --change-desc &quot;WHY&quot;</code></td><td>Your agent can run the same command.</td></tr>
 <tr><td>See where a value came from</td><td><code>cub unit blame app --space billing-base</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Production waits</td><td><code>cub mini waiting</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Production waits</td><td><code>cub inbox list</code></td><td>You approve it yourself.</td></tr>
 </tbody>
 </table></div>
 <p>Each app keeps the values it set itself.</p>
@@ -63,9 +63,9 @@ export PATH=&quot;$MINI/bin:$PATH&quot;
 export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
 unset CUB_CONTEXT
 &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null
-cub mini install --name priya --use &gt;/dev/null</code></pre></div>
+cub local start --name priya --use &gt;/dev/null</code></pre></div>
 <p>The walkthrough starts this hub explicitly. It does not change your setting for starting hubs automatically.</p></li>
-<li>The files: the team's base, <code>company.env</code>, and three services, each a folder with a <code>.env</code> of what it sets differently. The base's last line names its one resource, <code>app</code>, as <code>cub mini adopt</code> does for an app:
+<li>The files: the team's base, <code>company.env</code>, and three services, each a folder with a <code>.env</code> of what it sets differently. The base's last line names its one resource, <code>app</code>, as <code>cub repo adopt</code> does for an app:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/apps/billing ~/walkthrough/apps/search ~/walkthrough/apps/ledger &amp;&amp; cd ~/walkthrough
 printf 'PORT=8080\nLOG_LEVEL=info\nREPLICAS=2\nTIMEOUT_MS=3000\nMETRICS_PATH=/metrics\nconfigHub.configName=app\n' &gt; company.env
 printf 'PORT=9001\nLOG_LEVEL=debug\n' &gt; apps/billing/.env
@@ -76,19 +76,19 @@ printf 'PORT=9003\n' &gt; apps/ledger/.env</code></pre></div></li>
 cub space create company-base --component company --variant base &gt;/dev/null
 cub unit create --space company-base app company.env --toolchain AppConfig/Env --change-desc &quot;Company base 1: what every service starts from&quot; &gt;/dev/null</code></pre></div></li>
 <li>The three services are made from the base. Each gets a staging copy with its settings now and a production copy that waits for approval:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>for app in billing search ledger; do cub mini adopt apps/$app --pattern company | sed -n 3,4p; done</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>for app in billing search ledger; do cub repo adopt apps/$app --pattern company | sed -n 3,4p; done</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>  Your settings that differ from the defaults in company-base/app: LOG_LEVEL=debug, PORT=9001. A new version of those defaults will not overwrite them.
   Defaults from company-base/app, for settings apps/billing does not set: METRICS_PATH=/metrics, REPLICAS=2, TIMEOUT_MS=3000.
   Your settings that differ from the defaults in company-base/app: PORT=9002, REPLICAS=3. A new version of those defaults will not overwrite them.
 …</code></pre></div></li>
 <li>The team changes the base once: <code>warn</code> is the default log level now, and every service answers on <code>/healthz</code>. Each change carries its reason:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set company LOG_LEVEL=warn --variant base --change-desc &quot;Company base 2: warn is the default log level now&quot; | tail -1
-cub mini set company HEALTH_PATH=/healthz --variant base --change-desc &quot;Company base 2: every service answers on /healthz&quot; | tail -1</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set company LOG_LEVEL=warn --variant base --change-desc &quot;Company base 2: warn is the default log level now&quot; | tail -1
+cub repo set company HEALTH_PATH=/healthz --variant base --change-desc &quot;Company base 2: every service answers on /healthz&quot; | tail -1</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Saved in company-base, with the reason: Company base 2: warn is the default log level now. A later version of what company-base is made from will not overwrite this value.
 Saved in company-base, with the reason: Company base 2: every service answers on /healthz. A later version of what company-base is made from will not overwrite this value.</code></pre></div></li>
 <li>Every app takes it. The dry run says what would happen and changes nothing; the second command does it, in one request for all the apps:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini upgrade company-base/app --dry-run
-cub mini upgrade company-base/app --change-desc &quot;Company base 2: warn by default, and a health path&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo upgrade company-base/app --dry-run
+cub repo upgrade company-base/app --change-desc &quot;Company base 2: warn by default, and a health path&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>3 apps would take company-base/app's version 4.
 3 apps took company-base/app's version 4.</code></pre></div></li>
 <li>What each app holds now: the health path in all three, <code>warn</code> where the app had not set its own log level, and billing's <code>debug</code> kept:
@@ -103,24 +103,24 @@ cb4aaaf U HEALTH_PATH set-string-path admin@local.confighub.dev company-base 4 j
 1d54dea PXC LOG_LEVEL set-string-path admin@local.confighub.dev billing-base 3 just now
 …</code></pre></div></li>
 <li>Staging takes the bump by one promotion; production waits for Priya:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini promote billing-staging --change-desc &quot;Staging takes company base 2&quot; | tail -1
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo promote billing-staging --change-desc &quot;Staging takes company base 2&quot; | tail -1
 cub unit data --space billing-staging app | grep HEALTH_PATH
-cub mini waiting | sed -n 1p</code></pre></div>
+cub inbox list | sed -n 1p</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Done. Each copy kept its own values.
 HEALTH_PATH=/healthz
 3 proposed changes wait for your approval, making 3 different changes.</code></pre></div></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
-<p><code>cub mini uninstall --name priya --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
+<p><code>cub local uninstall --name priya --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
 <h3 id="what-you-have-now">What you have now</h3>
-<p>One base and three apps made from it. One change to the base reached every app, and each app's own values stayed its own, with <code>cub unit blame</code> saying which value came from where. Production still waits for Priya's approval, one change order per app; <code>cub mini waiting</code> lists each change order as it was made, not everything a promotion now would carry.</p>
+<p>One base and three apps made from it. One change to the base reached every app, and each app's own values stayed its own, with <code>cub unit blame</code> saying which value came from where. Production still waits for Priya's approval, one change order per app; <code>cub inbox list</code> lists each change order as it was made, not everything a promotion now would carry.</p>
 <p>The full story runs ten apps on the team's a shared hub on confighub.com, where the same commands run with <code>--context</code> naming the shared hub. <a href="../../from-plugin-to-confighub.html">From your laptop to a shared hub</a> covers moving there. To share a hardened app's non-secret defaults and reasons across repos without any hosted account, run <code>confighub mini starter-export --out company-starter.yaml</code> to write a 1-file MIT starter YAML you can commit straight to Git.</p>
 <h2 id="agent">Agent</h2>
 <p>For an AI agent working for the platform team.</p>
 <ul class="tight">
 <li>The request: &quot;Make warn the default log level for every service on the company base, and give them all HEALTH_PATH=/healthz. Don't touch what any service set for itself.&quot;</li>
-<li>Change the base once, each value with its reason: <code>cub mini set company KEY=VALUE --variant base --change-desc &quot;WHY&quot;</code>. Then <code>cub mini upgrade company-base/app --dry-run</code>, read it, and <code>cub mini upgrade company-base/app --change-desc &quot;WHY&quot;</code>.</li>
-<li>Never edit an app's own values to match, approve production, or promote production. Staging can take it with <code>cub mini promote APP-staging</code>; production is the person's: tell them <code>cub mini waiting</code> lists what waits.</li>
+<li>Change the base once, each value with its reason: <code>cub repo set company KEY=VALUE --variant base --change-desc &quot;WHY&quot;</code>. Then <code>cub repo upgrade company-base/app --dry-run</code>, read it, and <code>cub repo upgrade company-base/app --change-desc &quot;WHY&quot;</code>.</li>
+<li>Never edit an app's own values to match, approve production, or promote production. Staging can take it with <code>cub repo promote APP-staging</code>; production is the person's: tell them <code>cub inbox list</code> lists what waits.</li>
 <li>Done when each app's base (<code>cub unit data --space APP-base app</code>) has <code>HEALTH_PATH=/healthz</code>, and billing still has <code>LOG_LEVEL=debug</code>.</li>
 </ul>
 <h2 id="testing">Testing</h2>

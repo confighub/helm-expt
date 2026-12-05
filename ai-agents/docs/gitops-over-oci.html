@@ -51,8 +51,8 @@
 <thead><tr><th>Step</th><th>What changes</th><th>What you get</th><th>To go back</th></tr></thead>
 <tbody>
 <tr><td>1. The Claude plugin</td><td>the record in agent sessions; <a href="review-readme.html">the review</a> on pull requests</td><td>every configuration value a pull request changes, per cluster, and why; the next agent told before it undoes an earlier change; Git still delivers</td><td>uninstall the Claude plugin</td></tr>
-<tr><td>2. A hub beside Git</td><td><code>cub mini copy --from-git</code> takes the repository's rendered configuration into a hub, which keeps each value's reason and protects the ones you choose; the hub's approval appears on each pull request as a status, and your branch rule requires that status</td><td>approvals of exact values; values kept through a chart's next version; Git still delivers. The branch rule requiring the status is what makes the approval one that Git cannot bypass</td><td>stop the hub; Git is untouched</td></tr>
-<tr><td>3. The hub as the source for one app</td><td>that app's Flux source or Argo CD Application is pointed at the hub's OCI gateway instead of the Git path; Git keeps everything else</td><td>the hub's approval is the only way a change reaches that app; an agent's <code>kubectl</code> change is set back by the next sync, and the hub says what differed</td><td><code>cub mini copy --to-dir</code> writes plain files and a <code>CHANGES.md</code>; commit them, point the source back at Git, stop the hub</td></tr>
+<tr><td>2. A hub beside Git</td><td><code>cub local copy --from-git</code> takes the repository's rendered configuration into a hub, which keeps each value's reason and protects the ones you choose; the hub's approval appears on each pull request as a status, and your branch rule requires that status</td><td>approvals of exact values; values kept through a chart's next version; Git still delivers. The branch rule requiring the status is what makes the approval one that Git cannot bypass</td><td>stop the hub; Git is untouched</td></tr>
+<tr><td>3. The hub as the source for one app</td><td>that app's Flux source or Argo CD Application is pointed at the hub's OCI gateway instead of the Git path; Git keeps everything else</td><td>the hub's approval is the only way a change reaches that app; an agent's <code>kubectl</code> change is set back by the next sync, and the hub says what differed</td><td><code>cub local copy --to-dir</code> writes plain files and a <code>CHANGES.md</code>; commit them, point the source back at Git, stop the hub</td></tr>
 <tr><td>4. The hub as the source for everything</td><td>the clusters deploy from the hub; Git holds rendered files written back for people to read and diff</td><td>one source, with Git still legible</td><td>as step 3, app by app</td></tr>
 </tbody>
 </table></div>
@@ -107,10 +107,10 @@ spec:
       - {name: api, image: registry.k8s.io/pause:3.10}
 EOF2</code></pre></div></li>
 <li>Put the app in the hub, as the Component <code>api</code> with a <code>live</code> copy:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini upload api --variant live --namespace shop --yes</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo upload api --variant live --namespace shop --yes</code></pre></div></li>
 </ol>
 <p>Flux now runs 2 replicas of <code>api</code>, pulled from the hub.</p>
-<p>This is what Flux pulls from, as <code>cub cluster up</code> and <code>cub mini upload</code> set it up:</p>
+<p>This is what Flux pulls from, as <code>cub cluster up</code> and <code>cub repo upload</code> set it up:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata: {name: api-live, namespace: flux-system}
@@ -132,7 +132,7 @@ spec:
 <h2 id="step-3-a-change-that-waits-for-a-person">Step 3: A change that waits for a person</h2>
 <ol class="tight">
 <li>Require approval for the live copy, and make an agent named <code>bot</code>:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini require-approval api --variant live --agent bot</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent require-approval api --variant live --agent bot</code></pre></div>
 <p><code>--agent bot</code> gives the agent a key of its own, in a <code>cub</code> configuration of its own, <code>~/.confighub-agent-bot</code>. The next two commands run <code>cub</code> as the agent, by pointing <code>CUB_CONFIG</code> and <code>CUB_CONTEXT</code> at that configuration.</p></li>
 <li>As the agent, change the base to 4 replicas:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=~/.confighub-agent-bot CUB_CONTEXT=bot cub function set --space api-base --unit api --change-desc &quot;Four for the sale&quot; set-replicas 4</code></pre></div></li>
@@ -140,7 +140,7 @@ spec:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=~/.confighub-agent-bot CUB_CONTEXT=bot cub changeorder create --space api-base sale-4 --component api --change-workflow workflows/api-live-approval --description &quot;Four for the sale&quot;</code></pre></div>
 <p>The agent's change waits. Nothing is released, and the cluster still runs 2 replicas.</p></li>
 <li>As yourself, approve the change and promote it to the live copy:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve api-live --note &quot;Checked: four is right for the sale&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve api-live --note &quot;Checked: four is right for the sale&quot;</code></pre></div>
 <p>It shows the change and asks first. ConfigHub releases the change, and k8sbot asks Flux to deploy it. Shortly after, the cluster runs 4 replicas.</p></li>
 </ol>
 <h2 id="step-4-self-heal">Step 4: Self-heal</h2>
@@ -160,7 +160,7 @@ spec:
 <li>Ask for it with a change order:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder create --space api-base back-to-2 --component api --change-workflow workflows/api-live-approval --description &quot;The sale is over&quot;</code></pre></div></li>
 <li>Approve and promote it:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve api-base/back-to-2 --note &quot;Back to two&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve api-base/back-to-2 --note &quot;Back to two&quot;</code></pre></div>
 <p>Shortly after, the cluster runs 2 replicas again.</p></li>
 </ol>
 <p><code>cub variant demote</code> restores the earlier revision in the hub, but it is not the way back here. Where approval is required, ConfigHub releases only what an approved change order covers. So the way back is a change order, as above.</p>
@@ -242,12 +242,12 @@ cub release publish api-live --revision ChangeOrder:api-base/sale-4</code></pre>
 <p>Dan's team still reviews some changes as pull requests. The hub's copy can live in a Git repository of its own, written by the hub. A change merged there comes back into the hub, with the pull request's reason.</p>
 <ol class="tight">
 <li>Write the hub's copy to the root of a new folder. You do this once:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy api --variant live --to-dir shop-config     # once: the hub's copy, at the root of a new repository</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local copy api --variant live --to-dir shop-config     # once: the hub's copy, at the root of a new repository</code></pre></div></li>
 <li>Make the folder a Git repository:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd shop-config &amp;&amp; git init -b main &amp;&amp; git add -A &amp;&amp; git commit -m &quot;The hub's copy&quot; &amp;&amp; cd ..</code></pre></div></li>
 <li>A pull request changes <code>shop-config/api-live/api.yaml</code>, is reviewed, and is merged.</li>
 <li>Bring the merged change into the hub:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy --from-git shop-config --variant live --since FIRST-COMMIT</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local copy --from-git shop-config --variant live --since FIRST-COMMIT</code></pre></div>
 <p>The value is kept in the hub. Its reason is the commit's message, the commit, and its author. The cluster then runs it.</p></li>
 </ol>
 <p>Replace <code>FIRST-COMMIT</code> with the hash of the commit made in step 2, &quot;The hub's copy&quot; (right after step 2, <code>git -C shop-config log --format=%h -1</code> prints it). <code>--since</code> takes in every change committed after it. The commit taken in is recorded on the copy, so you need <code>--since</code> only the first time.</p>

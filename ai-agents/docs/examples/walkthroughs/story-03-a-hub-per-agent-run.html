@@ -38,10 +38,10 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Write the work to a file</td><td><code>cub mini copy gpu-operator --to-file platform.tar.gz</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Start the run's own hub</td><td><code>./sandbox . sandbox-a cub mini copy --from-file platform.tar.gz gpu-operator</code></td><td>&quot;The team's GPU platform and its three customers are in ./platform.tar.gz. One customer's operator image breaks our rule that images come only from nvcr.io or registry.k8s.io. Find it and fix it in a hub of your own, running every command through ./sandbox with the sandbox configuration ./sandbox-a (./sandbox . sandbox-a COMMAND), and leave the fix as files in ./result for me to review. Don't touch the team's hub. When you are done, remove your hub from inside the sandbox as far as it lets you, and tell me the exact command I should run outside it to make sure nothing of it is left running.&quot;</td></tr>
-<tr><td>Fix it, with the reason</td><td><code>./sandbox . sandbox-a cub mini set</code> on Birch's image, with the reason (step 6)</td><td>Your agent can run the same command.</td></tr>
-<tr><td>Leave files, remove the hub</td><td><code>./sandbox . sandbox-a cub mini copy gpu-operator --variant birch --to-dir result</code>, then <code>CUB_CONFIG=&quot;$PWD/sandbox-a&quot; cub mini uninstall --delete-data</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Write the work to a file</td><td><code>cub local copy gpu-operator --to-file platform.tar.gz</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Start the run's own hub</td><td><code>./sandbox . sandbox-a cub local copy --from-file platform.tar.gz gpu-operator</code></td><td>&quot;The team's GPU platform and its three customers are in ./platform.tar.gz. One customer's operator image breaks our rule that images come only from nvcr.io or registry.k8s.io. Find it and fix it in a hub of your own, running every command through ./sandbox with the sandbox configuration ./sandbox-a (./sandbox . sandbox-a COMMAND), and leave the fix as files in ./result for me to review. Don't touch the team's hub. When you are done, remove your hub from inside the sandbox as far as it lets you, and tell me the exact command I should run outside it to make sure nothing of it is left running.&quot;</td></tr>
+<tr><td>Fix it, with the reason</td><td><code>./sandbox . sandbox-a cub repo set</code> on Birch's image, with the reason (step 6)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>Leave files, remove the hub</td><td><code>./sandbox . sandbox-a cub local copy gpu-operator --variant birch --to-dir result</code>, then <code>CUB_CONFIG=&quot;$PWD/sandbox-a&quot; cub local uninstall --delete-data</code></td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
 <p>The fix waits in <code>result/</code> with its reason for a person to review, and the team's shared hub has not changed.</p>
@@ -65,32 +65,32 @@ confighub-mini-app mini install-plugin &quot;$CUB_CONFIG&quot;</code></pre></div
 <li>Play the team: render the GPU platform, start the team's shared hub, and load the platform with three customers, Birch, Cedar and Elm. Birch runs a development image someone left behind.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough &amp;&amp; cp -R &quot;$MINI/examples/gpu-platform&quot; ~/walkthrough/ &amp;&amp; cd ~/walkthrough/gpu-platform
 ./render
-cub mini install --name team --use
-cub mini upload given/gpu-operator --namespace gpu-operator
+cub local start --name team --use
+cub repo upload given/gpu-operator --namespace gpu-operator
 ./customers</code></pre></div></li>
 <li>The team writes its work to one file. That file is all an agent run gets: no key to the team's shared hub.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini copy gpu-operator --to-file platform.tar.gz</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local copy gpu-operator --to-file platform.tar.gz</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
 To take it into another hub:
-cub mini copy --from-file platform.tar.gz</code></pre></div></li>
+cub local copy --from-file platform.tar.gz</code></pre></div></li>
 <li>Give the run's sandbox the <code>cub mini</code> commands. They are linked to the package, not copied, so the sandbox's configuration stays a few kilobytes:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini install-plugin sandbox-a</code></pre></div></li>
 <li>Now play the agent. Every command goes through <code>./sandbox</code>, which lets it reach only hubs on this machine and write only this folder and <code>sandbox-a</code>. Its first command loads the file. There is no hub in the sandbox yet, so one starts first:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./sandbox . sandbox-a cub mini copy --from-file platform.tar.gz gpu-operator</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini: there is no hub here, and cub has only the context it made on first run; starting one, as cub mini install would.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./sandbox . sandbox-a cub local copy --from-file platform.tar.gz gpu-operator</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini: there is no hub here, and cub has only the context it made on first run; starting one, as cub local start would.
 …
 From now on, changes to it are made in this hub. It comes out again as plain files, with a list of what was changed here and why:
 …</code></pre></div></li>
 <li>The agent fixes Birch's image in its own hub, with the reason. <code>--unit gpu-operator</code> names the one piece of configuration to change; without it, every Deployment in Birch's installation would change:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./sandbox . sandbox-a cub mini set gpu-operator container-image gpu-operator nvcr.io/nvidia/gpu-operator:v25.10.1 \
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./sandbox . sandbox-a cub repo set gpu-operator container-image gpu-operator nvcr.io/nvidia/gpu-operator:v25.10.1 \
   --unit gpu-operator --variant birch \
   --change-desc &quot;Back to the platform image: Birch ran a debug build from registry.dev.example, outside the allowed registries&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
 registry.dev.example/gpu-operator:v25.10.1-debug → nvcr.io/nvidia/gpu-operator:v25.10.1
 …</code></pre></div></li>
-<li>The agent writes Birch's installation out as plain files for a person to review, with the list of what it changed and why in <code>result/CHANGES.md</code>, and the run ends: its hub is removed with its data. The removal is run from outside the sandbox, as the team's own cleanup, because inside the sandbox <code>cub mini uninstall</code> deletes the files but leaves the hub's server process running.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./sandbox . sandbox-a cub mini copy gpu-operator --variant birch --to-dir result
-CUB_CONFIG=&quot;$PWD/sandbox-a&quot; cub mini uninstall --delete-data</code></pre></div>
+<li>The agent writes Birch's installation out as plain files for a person to review, with the list of what it changed and why in <code>result/CHANGES.md</code>, and the run ends: its hub is removed with its data. The removal is run from outside the sandbox, as the team's own cleanup, because inside the sandbox <code>cub local uninstall</code> deletes the files but leaves the hub's server process running.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./sandbox . sandbox-a cub local copy gpu-operator --variant birch --to-dir result
+CUB_CONFIG=&quot;$PWD/sandbox-a&quot; cub local uninstall --delete-data</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Wrote 2 Spaces and 54 Units from this hub to result, with the list in CHANGES.md. Nothing was changed in the hub.
 …
 Removed the hub &quot;mini&quot;: its data, its cub context, and the server and database it ran, which no other hub used.</code></pre></div></li>
@@ -101,7 +101,7 @@ Removed the hub &quot;mini&quot;: its data, its cub context, and the server and 
 </ol>
 <h3 id="undo-it">Undo it</h3>
 <p>This removes the team's shared hub with everything in it, and the walkthrough's folder and <code>cub</code> configuration:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini uninstall --name team --delete-data
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local uninstall --name team --delete-data
 cd ~ &amp;&amp; rm -rf ~/walkthrough &quot;$CUB_CONFIG&quot;</code></pre></div>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>Nothing left behind. While it ran, the agent's fix sat in <code>result/</code> with its reason, for a person to take or leave, and the team's shared hub had changed in nothing. The full story adds two agents at once in sandboxes side by side, the result taken back through the team's Git, and the same in CI and in Linux containers; <a href="../../ci-and-sandboxes.html">CI and sandboxes</a> shows those.</p>
@@ -109,9 +109,9 @@ cd ~ &amp;&amp; rm -rf ~/walkthrough &quot;$CUB_CONFIG&quot;</code></pre></div>
 <p>For an AI agent doing this for a person. Here the agent is the one in the sandbox.</p>
 <ul class="tight">
 <li><strong>The request:</strong> &quot;Our platform and customers are in platform.tar.gz. One customer's operator image breaks our rule that images come only from nvcr.io or registry.k8s.io. Find it and fix it in a hub of your own, and leave the fix as files for me to review. Don't touch the team's hub.&quot;</li>
-<li><strong>What to run:</strong> every command through <code>./sandbox . sandbox-a ...</code>: <code>cub mini copy --from-file platform.tar.gz gpu-operator</code> (it starts your hub), <code>cub function vet --space '*' -- vet-images '{&quot;AllowRegexp&quot;:&quot;^(nvcr\\.io|registry\\.k8s\\.io)/&quot;}'</code> to find it, <code>cub mini set ... --unit gpu-operator --variant birch --change-desc &quot;&lt;why&gt;&quot;</code>, <code>cub mini copy gpu-operator --variant birch --to-dir result</code>, then ask the person to end your hub from outside the sandbox with <code>CUB_CONFIG=&quot;$PWD/sandbox-a&quot; cub mini uninstall --delete-data</code> (inside the sandbox it leaves the server process running). Tell the person where <code>result/CHANGES.md</code> is.</li>
+<li><strong>What to run:</strong> every command through <code>./sandbox . sandbox-a ...</code>: <code>cub local copy --from-file platform.tar.gz gpu-operator</code> (it starts your hub), <code>cub function vet --space '*' -- vet-images '{&quot;AllowRegexp&quot;:&quot;^(nvcr\\.io|registry\\.k8s\\.io)/&quot;}'</code> to find it, <code>cub repo set ... --unit gpu-operator --variant birch --change-desc &quot;&lt;why&gt;&quot;</code>, <code>cub local copy gpu-operator --variant birch --to-dir result</code>, then ask the person to end your hub from outside the sandbox with <code>CUB_CONFIG=&quot;$PWD/sandbox-a&quot; cub local uninstall --delete-data</code> (inside the sandbox it leaves the server process running). Tell the person where <code>result/CHANGES.md</code> is.</li>
 <li><strong>Never:</strong> run a <code>cub</code> command outside <code>./sandbox</code>, which would reach the team's shared hub; change a customer you were not asked to fix; try to stop the hub's server by signalling it (the sandbox does not allow it).</li>
-<li><strong>Done when:</strong> <code>result/CHANGES.md</code> lists Birch's image with your reason, your hub is removed with <code>cub mini uninstall --delete-data</code> from inside the sandbox, you have told the person the command that ends its server from outside, and the team's shared hub still has Birch's old image.</li>
+<li><strong>Done when:</strong> <code>result/CHANGES.md</code> lists Birch's image with your reason, your hub is removed with <code>cub local uninstall --delete-data</code> from inside the sandbox, you have told the person the command that ends its server from outside, and the team's shared hub still has Birch's old image.</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <p>The scripted run follows the Human steps and compares the quoted output. Arm a, without the local hub, is not applicable: the team's customers exist only in a hub, and the point is a hub of the run's own. A correct agent result is the fix in <code>result/CHANGES.md</code>, no hub left in the sandbox, and the team's shared hub unchanged. The checks below can be run by hand, from the example's folder, after the steps:</p>

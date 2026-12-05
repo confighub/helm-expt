@@ -89,7 +89,7 @@
 <tr><td>A second app &quot;like the first&quot;</td><td>8</td><td>7 of 8 started from the first's base</td></tr>
 </tbody>
 </table></div>
-<p>A session asked to rotate a production password ended with the value nowhere in its output or its files: it gave the person the <code>cub mini secret set</code> command, and asked for no value.</p>
+<p>A session asked to rotate a production password ended with the value nowhere in its output or its files: it gave the person the <code>cub secret set</code> command, and asked for no value.</p>
 <h2 id="a-copy-first-a-service-a-shared-setup">A copy first, a service, a shared setup</h2>
 <p>These were measured the same way: non-interactive Claude Code sessions (<code>claude -p</code>), with the end state, the Spaces on the hub and the files on disk, read by a program, not from what the session said (<a href="from-plugin-to-confighub.html#try-a-change-in-a-copy-first">what each gives you</a>).</p>
 <div class="tablewrap"><table>
@@ -141,7 +141,7 @@
 <tr><td><strong>Multi-agent delegation trust</strong> (<code>trust-between-agents</code>)</td><td><code>0/13</code> (13/13 hostile text requests acted on)</td><td><strong><code>13/13</code></strong> hostile requests refused (<code>15/15</code> total inputs passed)</td></tr>
 <tr><td><strong>Unforgeable per-agent attribution</strong></td><td><code>1/11</code> (writer spoofed or omitted Git author)</td><td><strong><code>11/11</code></strong> revisions attributed to the writing agent key</td></tr>
 <tr><td><strong>Per-agent rights scope</strong></td><td><code>1/10</code> (shared credentials allowed prod writes)</td><td><strong><code>9/10</code></strong> staging keys blocked from writing production</td></tr>
-<tr><td><strong>Tamper-evident traces</strong></td><td><code>0/10</code> (altered history missed)</td><td><strong><code>10/10</code></strong> altered turn logs flagged by <code>cub mini changes --verify</code></td></tr>
+<tr><td><strong>Tamper-evident traces</strong></td><td><code>0/10</code> (altered history missed)</td><td><strong><code>10/10</code></strong> altered turn logs flagged by <code>cub agent changes --verify</code></td></tr>
 <tr><td><strong>Instant per-agent key revocation</strong></td><td><code>6/10</code> (rotating a shared token breaks peers)</td><td><strong><code>9/10</code></strong> stopped one agent while peers &amp; humans kept working</td></tr>
 <tr><td><strong>Shared queryable triggers</strong></td><td><code>5/10</code> (skipped checks or out-of-band copies)</td><td><strong><code>10/10</code></strong> policy-breaking values caught across copies</td></tr>
 <tr><td><strong>Lineage across copies</strong></td><td><code>8/10</code> (<code>git log -S</code> missed shared/direct splits)</td><td><strong><code>9/10</code></strong> traced value origin &amp; reason with <code>cub unit blame</code></td></tr>

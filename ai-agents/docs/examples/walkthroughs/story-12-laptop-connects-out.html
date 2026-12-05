@@ -38,9 +38,9 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Start a hub on the laptop</td><td><code>cub mini install --name laptop</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Keep a value with its reason</td><td><code>cub mini set $APP TIMEOUT_SECONDS=120 --variant live --change-desc &quot;Production waits longer for the model&quot;</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Copy it up to the team's hub</td><td><code>CUB_CONTEXT=team cub mini copy --from-context &quot;$LAPTOP&quot; &quot;$APP&quot;</code></td><td>&quot;My app is in the hub on my laptop (its context is in $LAPTOP, the app's name in $APP). Copy it, with its reasons, up to the team's hub, which I am signed in to as team. Don't open anything on my laptop to the network.&quot;</td></tr>
+<tr><td>Start a hub on the laptop</td><td><code>cub local start --name laptop</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Keep a value with its reason</td><td><code>cub repo set $APP TIMEOUT_SECONDS=120 --variant live --change-desc &quot;Production waits longer for the model&quot;</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Copy it up to the team's hub</td><td><code>CUB_CONTEXT=team cub local copy --from-context &quot;$LAPTOP&quot; &quot;$APP&quot;</code></td><td>&quot;My app is in the hub on my laptop (its context is in $LAPTOP, the app's name in $APP). Copy it, with its reasons, up to the team's hub, which I am signed in to as team. Don't open anything on my laptop to the network.&quot;</td></tr>
 <tr><td>Read it on the team's hub</td><td><code>cub --context team unit data settings --space &quot;$APP-live&quot;</code></td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
@@ -61,7 +61,7 @@ export PATH=&quot;$MINI/bin:$PATH&quot;
 unset CUB_CONFIG CUB_CONTEXT
 confighub-mini-app mini install-plugin &quot;$HOME/.confighub&quot;</code></pre></div></li>
 <li>Start a hub on the laptop. Your current context is left as it was; this terminal uses the laptop's hub through <code>CUB_CONTEXT</code>:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini install --name laptop
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local start --name laptop
 export LAPTOP=$(cat ~/.confighub/servers/laptop/owner-context) CUB_CONTEXT=$(cat ~/.confighub/servers/laptop/owner-context)</code></pre></div></li>
 <li>See that it listens on the laptop only. Every address it accepts connections on is <code>127.0.0.1</code>, which no other computer can reach:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>port=$(cub context get -o json | python3 -c 'import json,sys; print(json.load(sys.stdin)[&quot;coordinate&quot;][&quot;serverURL&quot;].rsplit(&quot;:&quot;,1)[1])')
@@ -71,13 +71,13 @@ lsof -nP -iTCP:&quot;$port&quot; -sTCP:LISTEN | awk 'NR&gt;1 {print $9}'</code><
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export PREFIX=&quot;${WALKTHROUGH_PREFIX:-$USER-}&quot;; export APP=&quot;${PREFIX}devlab&quot;
 mkdir -p ~/walkthrough/$APP &amp;&amp; cd ~/walkthrough
 printf 'MODEL=large-2026-09\nTIMEOUT_SECONDS=30\nLOG_LEVEL=info\n' &gt; $APP/settings.env
-cub mini upload $APP --variant live
-cub mini set $APP TIMEOUT_SECONDS=120 --variant live --change-desc &quot;Production waits longer for the model&quot;</code></pre></div></li>
+cub repo upload $APP --variant live
+cub repo set $APP TIMEOUT_SECONDS=120 --variant live --change-desc &quot;Production waits longer for the model&quot;</code></pre></div></li>
 <li>Sign in to the team's shared hub, as one more context, <code>team</code>. The second command opens your browser:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub context create team --server https://hub.confighub.com
 cub --context team auth login</code></pre></div></li>
 <li>Copy the work up. The laptop makes the connection and the team's shared hub takes it, with the kept value and its reason; nothing on the laptop changes:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONTEXT=team cub mini copy --from-context &quot;$LAPTOP&quot; &quot;$APP&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONTEXT=team cub local copy --from-context &quot;$LAPTOP&quot; &quot;$APP&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini: writing to team, at https://hub.confighub.com.
 …
 Not copied: history (each Unit keeps only its last reason), delivery targets, views and filters.</code></pre></div></li>
@@ -93,7 +93,7 @@ LOG_LEVEL=info
 <p>This deletes the app from the team's shared hub, removes the laptop's hub with its data, and removes the <code>team</code> context and the walkthrough's folder:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context team space delete --recursive --where &quot;Slug LIKE '$APP-%'&quot;
 cub --context team component delete &quot;$APP&quot;
-cub mini uninstall --name laptop --delete-data
+cub local uninstall --name laptop --delete-data
 unset CUB_CONTEXT; cub context delete team; cd ~ &amp;&amp; rm -rf ~/walkthrough</code></pre></div>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>Your own <code>cub</code> as it was. While it ran, the laptop's hub accepted connections from the laptop alone, and the team's shared hub held Sam's work with its reason, reached by a connection the laptop made. The full story adds Sam's agents on the laptop behind his approval, a CI job and a VM taking settings, the laptop's hub connected to the team's so later versions come back down, and a customer's hub at another site. <a href="../../from-plugin-to-confighub.html">From your laptop to a shared hub</a> covers connecting the two hubs.</p>
@@ -101,7 +101,7 @@ unset CUB_CONTEXT; cub context delete team; cd ~ &amp;&amp; rm -rf ~/walkthrough
 <p>For an AI agent doing this for a person.</p>
 <ul class="tight">
 <li><strong>The request:</strong> &quot;Copy my app, with its reasons, up to the team's hub (the cub context team). Don't open anything on my laptop to the network.&quot;</li>
-<li><strong>What to run:</strong> with the Claude plugin, <code>/confighub:to-hub</code> copies the Claude plugin's record into a hub. By hand, the Human steps 6 and 7: <code>CUB_CONTEXT=team cub mini copy --from-context &lt;the laptop's context&gt; APP</code>, then read it back with <code>cub --context team unit data</code>. If the person is not signed in to <code>team</code>, give them <code>cub --context team auth login</code> to run themselves.</li>
+<li><strong>What to run:</strong> with the Claude plugin, <code>/confighub:to-hub</code> copies the Claude plugin's record into a hub. By hand, the Human steps 6 and 7: <code>CUB_CONTEXT=team cub local copy --from-context &lt;the laptop's context&gt; APP</code>, then read it back with <code>cub --context team unit data</code>. If the person is not signed in to <code>team</code>, give them <code>cub --context team auth login</code> to run themselves.</li>
 <li><strong>Never:</strong> start a hub that listens beyond <code>127.0.0.1</code>, or expose the laptop's hub with a tunnel; change the person's current <code>cub</code> context; tell the person production on the team's shared hub is behind approval when it is not.</li>
 <li><strong>Done when:</strong> the team's shared hub returns <code>TIMEOUT_SECONDS=120</code> for the app's live copy, and the person has been told it is not yet behind approval there.</li>
 </ul>

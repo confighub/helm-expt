@@ -74,8 +74,8 @@ cp examples/gitops-ai/argocd/skills/argocd-with-confighub/SKILL.md .claude/skill
 <p>When working inside an Argo CD repository with <a href="../gitops-ai/argocd/AGENTS.html"><code>AGENTS.md</code></a> and <code>argocd-with-confighub</code>:</p>
 <ul class="tight">
 <li><strong>Use Argo CD CLI / Argo CD MCP</strong> for live <code>Application</code> sync status, health, and cluster diffs.</li>
-<li><strong>Use ConfigHub</strong> (<code>/confighub:inventory</code>, <code>/confighub:why</code>, <code>cub mini upload --change-desc</code>) for repo mapping, cross-environment diffs, change history, and Kustomize production proposals.</li>
-<li><strong>Never</strong> run <code>argocd app sync</code> on production, <code>cub mini approve</code>, <code>cub mini deploy-from-hub</code>, or <code>kubectl apply</code> yourself. Always hand the exact printed <code>cub mini approve BASE/ORDER</code> command to the person.</li>
+<li><strong>Use ConfigHub</strong> (<code>/confighub:inventory</code>, <code>/confighub:why</code>, <code>cub repo upload --change-desc</code>) for repo mapping, cross-environment diffs, change history, and Kustomize production proposals.</li>
+<li><strong>Never</strong> run <code>argocd app sync</code> on production, <code>cub inbox approve</code>, <code>cub repo deploy-from-hub</code>, or <code>kubectl apply</code> yourself. Always hand the exact printed <code>cub inbox approve BASE/ORDER</code> command to the person.</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">

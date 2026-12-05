@@ -41,7 +41,7 @@
 cub revision list --space APP-base app</code></pre></div></li>
 <li><strong>Never bypass the hub.</strong> Do not run <code>kubectl apply</code>, <code>kubectl edit</code>, <code>kubectl patch</code>, <code>fly secrets set</code>, or <code>vercel env add</code> directly against production. Propose changes through ConfigHub so every value keeps its reason and waits for human approval.</li>
 <li><p><strong>Always explain why.</strong> Every write must carry <code>--change-desc</code> naming what changed and why, so the next agent or on-call engineer waking up cold can trace the decision in seconds:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set APP KEY=VALUE --variant staging --change-desc &quot;Reason for change&quot;</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set APP KEY=VALUE --variant staging --change-desc &quot;Reason for change&quot;</code></pre></div></li>
 <li><strong>Respect production approvals and guards.</strong> You may update <code>staging</code> and propose changes to <code>live</code>, and you must never approve your own production change or bypass a guarded key. Leave the approve command for the human owner.</li>
 <li><strong>Make surgical forward fixes.</strong> During an incident, read prior agents' <code>--change-desc</code> history, fix the colliding setting cleanly with a new revision, and preserve earlier HA/rate-limit/pricing settings rather than blindly reverting.</li>
 </ol>

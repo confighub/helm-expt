@@ -40,7 +40,7 @@
 <tr><td>Live fleet status, cluster matching, deployed add-on health, drift repair</td><td><strong>Sveltos (<code>sveltosctl</code>)</strong> and <code>kubectl</code> (read-only)</td><td><code>sveltosctl show addons</code>, <code>kubectl get clusterprofiles,sveltosclusters -A</code></td></tr>
 <tr><td>Offline fleet onboarding preview, rendered chart objects, stage layout (<code>staging</code> → <code>prod-eu</code> → <code>prod-us</code>)</td><td><strong>ConfigHub Sveltos plugin</strong> (<code>cub sveltos</code>, offline)</td><td><code>cub sveltos plan my-fleet.yaml --stage-label env --stages staging,prod</code></td></tr>
 <tr><td>Schema validation of rendered fleet manifests before saving</td><td><strong>ConfigHub Workshop plugin</strong> (<code>cub config check</code>, read-only)</td><td><code>cub config check onboard/&lt;base&gt;/&lt;base&gt;.yaml</code></td></tr>
-<tr><td>Why a fleet value changed across sessions, cross-stage diffs, change history</td><td><strong>ConfigHub plugin</strong></td><td><code>/confighub:why KEY</code>, <code>/confighub:changes</code>, <code>cub mini changes --why KEY</code></td></tr>
+<tr><td>Why a fleet value changed across sessions, cross-stage diffs, change history</td><td><strong>ConfigHub plugin</strong></td><td><code>/confighub:why KEY</code>, <code>/confighub:changes</code>, <code>cub agent changes --why KEY</code></td></tr>
 <tr><td>Syncing Sveltos delivery observations back into ConfigHub</td><td><strong>ConfigHub Sveltos plugin</strong></td><td><code>cub sveltos status --kube-context &lt;mgmt-ctx&gt;</code></td></tr>
 </tbody>
 </table></div>

@@ -38,10 +38,10 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Connect the app</td><td><code>cub mini adopt billing --provider-root ssm-account</code>, then approve and deliver (steps 3 and 4)</td><td>&quot;Set up my billing function so that every change to production's settings waits for my approval, with a reason kept for each value, and deliver production's settings to Parameter Store.&quot;</td></tr>
-<tr><td>Change a setting</td><td>Edit <code>billing/.env</code>, then <code>cub mini upload billing --component billing --change-desc &quot;The billing run must fail fast and be started again before invoices go out&quot;</code></td><td>&quot;Make the billing run fail fast, with two retries; I'll approve production myself.&quot;</td></tr>
-<tr><td>Approve production</td><td><code>cub mini approve BASE/ORDER</code>, then <code>sh deliver</code> (step 6)</td><td>You approve it yourself.</td></tr>
-<tr><td>Undo</td><td><code>cub mini rollback billing-live --change-order ORDER --reason &quot;Invoices are out; retry as before&quot;</code>, then approve and deliver (step 7)</td><td>&quot;Undo the retries change in production, and deliver it.&quot;</td></tr>
+<tr><td>Connect the app</td><td><code>cub repo adopt billing --provider-root ssm-account</code>, then approve and deliver (steps 3 and 4)</td><td>&quot;Set up my billing function so that every change to production's settings waits for my approval, with a reason kept for each value, and deliver production's settings to Parameter Store.&quot;</td></tr>
+<tr><td>Change a setting</td><td>Edit <code>billing/.env</code>, then <code>cub repo upload billing --component billing --change-desc &quot;The billing run must fail fast and be started again before invoices go out&quot;</code></td><td>&quot;Make the billing run fail fast, with two retries; I'll approve production myself.&quot;</td></tr>
+<tr><td>Approve production</td><td><code>cub inbox approve BASE/ORDER</code>, then <code>sh deliver</code> (step 6)</td><td>You approve it yourself.</td></tr>
+<tr><td>Undo</td><td><code>cub repo rollback billing-live --change-order ORDER --reason &quot;Invoices are out; retry as before&quot;</code>, then approve and deliver (step 7)</td><td>&quot;Undo the retries change in production, and deliver it.&quot;</td></tr>
 </tbody>
 </table></div>
 <p>Staging takes each change at once, production waits until you approve it, and the encrypted value stays in Parameter Store.</p>
@@ -55,11 +55,11 @@
 <p>Start here if you have no AWS account: the marked steps use a stand-in. For AWS itself, follow the <a href="../parameter-store-live.html">live path</a>; it requires a package that includes the live adapter.</p>
 <h3 id="steps">Steps</h3>
 <ol class="tight">
-<li>Start a hub of your own; it becomes <code>cub</code>'s current context. <code>MINI</code> is the unpacked package. <code>CUB_MINI_STARTERS=on</code> switches starters on: a starter is a short file that gives one kind of app its usual settings, each with a reason, and the first <code>cub mini adopt</code> brings the package's starters into the hub, where they wait for your approval.
+<li>Start a hub of your own; it becomes <code>cub</code>'s current context. <code>MINI</code> is the unpacked package. <code>CUB_MINI_STARTERS=on</code> switches starters on: a starter is a short file that gives one kind of app its usual settings, each with a reason, and the first <code>cub repo adopt</code> brings the package's starters into the hub, where they wait for your approval.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
 export PATH=&quot;$MINI/bin:$PATH&quot; CUB_MINI_STARTERS=on
 &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$HOME/.confighub&quot;
-cub mini install --name billing --use
+cub local start --name billing --use
 export LOCAL_HUB=$(cub context get -o jq=.name)</code></pre></div></li>
 <li>Make the app and its stand-in AWS account. The job reads the settings that the stand-in returns. <code>billing/.env</code> holds the app's shared settings. In <code>ssm-account</code>, <code>state.json</code> holds the parameters under <code>/billing/staging/</code> and <code>/billing/production/</code>, including one encrypted value, and <code>bin/aws</code> answers as the <code>aws</code> command does. The script <code>deliver</code> sends production's approved settings to Parameter Store and prints what production reads. Last, the Parameter Store cub plugin, a small program in the package, reads the parameters into <code>billing/.env.staging</code> and <code>billing/.env.production</code>; the encrypted one is written as a reference to where it is kept, never as its value.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
@@ -77,34 +77,34 @@ CUB_CONFIG=&quot;$PWD/reader&quot; AWS_STANDIN_ROLE=owner python3 &quot;$MINI/ex
 python3 -c 'import json; p=json.load(open(&quot;ssm-account/state.json&quot;))[&quot;parameters&quot;]; print(&quot;Production reads&quot;, {k.split(&quot;/&quot;)[-1]: v[&quot;Value&quot;] for k, v in sorted(p.items()) if k.startswith(&quot;/billing/production/&quot;) and v[&quot;Type&quot;] == &quot;String&quot;})'
 EOF
 AWS_STANDIN_ROLE=owner python3 &quot;$MINI/examples/extensions/delivery/ssm.py&quot; import --provider-root ssm-account --dir billing --prefix /billing</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Imported environment files; owner can now run cub mini adopt.</code></pre></div></li>
-<li>Deploy it. <code>cub mini adopt</code> connects the app with the Parameter Store starter. The hub keeps three copies of the settings: <code>billing-base</code>, shared by the other two; <code>billing-staging</code>; and <code>billing-live</code>, for production. The starter adds three settings, each with its reason. The encrypted <code>API_TOKEN</code> stays in Parameter Store and is never printed.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini adopt billing --provider-root ssm-account
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Imported environment files; owner can now run cub repo adopt.</code></pre></div></li>
+<li>Deploy it. <code>cub repo adopt</code> connects the app with the Parameter Store starter. The hub keeps three copies of the settings: <code>billing-base</code>, shared by the other two; <code>billing-staging</code>; and <code>billing-live</code>, for production. The starter adds three settings, each with its reason. The encrypted <code>API_TOKEN</code> stays in Parameter Store and is never printed.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt billing --provider-root ssm-account
 cub variant approve starters-approved --all --note &quot;Read them&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Starter: parameter-store (version 1, parameter-store.yaml): An app that reads its settings from Parameter Store, one path for staging and one for production.
 …
   Sets SSM_MAX_RETRIES=5, as a setting: A throttled read is tried again five times, with backoff, before the app reports it.
 …</code></pre></div></li>
 <li>Approve production and deliver it. Then sign a separate <code>cub</code> configuration in with the reader key the starter made, which can read production and nothing else, and deliver with it.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini approve billing-live/connect --yes --note &quot;Retries and decryption as the starter says&quot;
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve billing-live/connect --yes --note &quot;Retries and decryption as the starter says&quot;
 CUB_CONFIG=&quot;$PWD/reader&quot; cub auth login --new-context --private-key=&quot;$HOME/.confighub/keys/billing-delivery.jwk&quot; --server &quot;$(cub context get -o jq=.coordinate.serverURL)&quot; &gt; /dev/null
 sh deliver</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Approved billing-live/connect. Production can now be delivered as it was when you read it.
 Production reads {'INVOICE_DAY': '1', 'LOG_LEVEL': 'info', 'SSM_CACHE_SECONDS': '300', 'SSM_MAX_RETRIES': '5', 'SSM_WITH_DECRYPTION': 'true'}</code></pre></div></li>
 <li>Update it. Edit the settings file as usual, and propose the change with its reason. Staging takes it at once. Production waits under a change order, the hub's request to change production, until you approve it.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>echo 'SSM_MAX_RETRIES=2' &gt;&gt; billing/.env
-cub mini upload billing --component billing --change-desc &quot;The billing run must fail fast and be started again before invoices go out&quot;</code></pre></div>
+cub repo upload billing --component billing --change-desc &quot;The billing run must fail fast and be started again before invoices go out&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Changed the shared settings (billing-base), with the reason: The billing run must fail fast and be started again before invoices go out
   SSM_MAX_RETRIES: 5 → 2</code></pre></div></li>
-<li>Check what production still reads before approval, then approve the update and deliver it. <code>cub mini waiting</code> lists the exact order ID and diff; approve only that order with <code>cub mini approve BASE/ORDER</code>.
+<li>Check what production still reads before approval, then approve the update and deliver it. <code>cub inbox list</code> lists the exact order ID and diff; approve only that order with <code>cub inbox approve BASE/ORDER</code>.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data app --space billing-staging | grep -Fx SSM_MAX_RETRIES=2; cub unit data app --space billing-live | grep -Fx SSM_MAX_RETRIES=5
 python3 -c 'import json; assert json.load(open(&quot;ssm-account/state.json&quot;))[&quot;parameters&quot;][&quot;/billing/production/SSM_MAX_RETRIES&quot;][&quot;Value&quot;] == &quot;5&quot;'
-orders=$(cub mini waiting --commands | sed -nE 's|^[[:space:]]*cub mini approve (billing-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (billing-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub mini approve &quot;$orders&quot; --yes --note &quot;Invoice week&quot;
+orders=$(cub inbox list --commands | sed -nE 's|^[[:space:]]*cub inbox approve (billing-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (billing-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub inbox approve &quot;$orders&quot; --yes --note &quot;Invoice week&quot;
 sh deliver</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Production reads {'INVOICE_DAY': '1', 'LOG_LEVEL': 'info', 'SSM_CACHE_SECONDS': '300', 'SSM_MAX_RETRIES': '2', 'SSM_WITH_DECRYPTION': 'true'}</code></pre></div></li>
-<li>Undo the update in production. <code>cub mini rollback</code> sets back each value the upload's change order changed, with your reason, and nothing else, in the shared settings; production takes it only once you approve it, as any change.
+<li>Undo the update in production. <code>cub repo rollback</code> sets back each value the upload's change order changed, with your reason, and nothing else, in the shared settings; production takes it only once you approve it, as any change.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ORDER=billing-base/$(cub changeorder list --space billing-base -o jq='.[-1].ChangeOrder.Slug')
-cub mini rollback billing-live --change-order &quot;$ORDER&quot; --reason &quot;Invoices are out; retry as before&quot; &amp;&amp; orders=$(cub mini waiting --commands | sed -nE 's|^[[:space:]]*cub mini approve (billing-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (billing-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub mini approve &quot;$orders&quot; --yes --note &quot;Retry as before&quot;
+cub repo rollback billing-live --change-order &quot;$ORDER&quot; --reason &quot;Invoices are out; retry as before&quot; &amp;&amp; orders=$(cub inbox list --commands | sed -nE 's|^[[:space:]]*cub inbox approve (billing-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (billing-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub inbox approve &quot;$orders&quot; --yes --note &quot;Retry as before&quot;
 sh deliver</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Set back in the shared settings (billing-base), with the reason: Invoices are out; retry as before
   SSM_MAX_RETRIES: 2 → 5
@@ -127,14 +127,14 @@ cub space delete --recursive billing-file-proposals</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Successfully deleted component billing (ID)</code></pre></div></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
-<p>In the shared hub: <code>cub --context shared component delete --recursive --detach &quot;$TEAM_APP&quot;</code> and <code>cub --context shared changeworkflow delete --space workflows &quot;$TEAM_APP-live-approval&quot;</code>. Here: <code>cub mini uninstall --name billing --delete-data</code> and <code>rm -rf ~/starter-example</code>.</p>
+<p>In the shared hub: <code>cub --context shared component delete --recursive --detach &quot;$TEAM_APP&quot;</code> and <code>cub --context shared changeworkflow delete --space workflows &quot;$TEAM_APP-live-approval&quot;</code>. Here: <code>cub local uninstall --name billing --delete-data</code> and <code>rm -rf ~/starter-example</code>.</p>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>Your team's shared hub holds billing's base, staging and production settings, each value with who set it and why, and production there changes only when a person approves. The stand-in account holds the settings you last approved; the encrypted value never left it. The <a href="../../starters.html">starters guide</a> explains how a starter connects an app; see also <a href="../../approvals.html#on-hosted-confighub-or-your-own-server-with-cub-alone">approvals on a shared hub</a>.</p>
 <h2 id="agent">Agent</h2>
 <p>A useful first request is: “Try two retries for the billing job in staging. Leave production alone and tell me what I need to approve.” Work in the app’s folder with the proposer context. Report what staging has, what production still reads, and the exact owner approval command.</p>
 <ul class="tight">
-<li><strong>deploy</strong>, &quot;Set up my billing function so that every change to production's settings waits for my approval, with a reason kept for each value, and deliver production's settings to Parameter Store&quot;: run step 3's <code>cub mini adopt</code>, then give the person the starters approve, <code>cub variant approve starters-approved --all --note &quot;Read them&quot;</code>, and step 4's commands to approve and deliver.</li>
-<li><strong>update</strong>, &quot;Make the billing run fail fast, two retries; I'll approve production&quot;: edit <code>billing/.env</code>, run step 5 with their reason, and give them the exact order ID it printed; they review its diff and use <code>cub mini approve BASE/ORDER</code>.</li>
+<li><strong>deploy</strong>, &quot;Set up my billing function so that every change to production's settings waits for my approval, with a reason kept for each value, and deliver production's settings to Parameter Store&quot;: run step 3's <code>cub repo adopt</code>, then give the person the starters approve, <code>cub variant approve starters-approved --all --note &quot;Read them&quot;</code>, and step 4's commands to approve and deliver.</li>
+<li><strong>update</strong>, &quot;Make the billing run fail fast, two retries; I'll approve production&quot;: edit <code>billing/.env</code>, run step 5 with their reason, and give them the exact order ID it printed; they review its diff and use <code>cub inbox approve BASE/ORDER</code>.</li>
 <li><strong>undo</strong>, &quot;Undo the retries change in production, and deliver it&quot;: run step 7.</li>
 <li><strong>move</strong>, &quot;Move billing to our team's shared hub&quot;: run steps 8 and 9 with their context. Then check that production there waits for approval, by reading only, as the later step does; never make a change or a change order there to test it, and say so plainly if it does not.</li>
 <li><strong>delete</strong>, &quot;Remove billing from this computer's hub&quot;: run step 10, only once the shared hub holds the app.</li>

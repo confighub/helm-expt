@@ -39,9 +39,9 @@
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
 <tr><td>A copy for each team</td><td><code>cub variant create support support-assistant-base</code>, then <code>cub variant create research support-assistant-base</code></td><td>&quot;Our support assistant's definition is support-assistant.yaml in this folder, and the platform team's next version is in next/. Give Support and Research their own copy, named support and research. Support may read customers' tickets because it answers from them. Research keeps model large-2026-09 because its evaluation of the newer model is not finished. Then take the next version for both, and record that Research's evaluation of large-2026-11 failed: 2 of 50 answers cite papers that do not exist.&quot;</td></tr>
-<tr><td>Each team's changes</td><td><code>cub mini set</code> for each change, with the team's reason (step 6)</td><td>Your agent can run the same command.</td></tr>
-<tr><td>See the next version</td><td><code>cub mini upload next/support-assistant.yaml --component support-assistant</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Both teams take it</td><td><code>cub mini promote support-assistant-support support-assistant-research --change-desc &quot;Take the platform team's new support assistant&quot;</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Each team's changes</td><td><code>cub repo set</code> for each change, with the team's reason (step 6)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>See the next version</td><td><code>cub repo upload next/support-assistant.yaml --component support-assistant</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Both teams take it</td><td><code>cub repo promote support-assistant-support support-assistant-research --change-desc &quot;Take the platform team's new support assistant&quot;</code></td><td>Your agent can run the same command.</td></tr>
 <tr><td>Record the evaluation</td><td><code>cub attestation create</code> with <code>--type Evaluation --reject</code> (step 9)</td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
@@ -66,23 +66,23 @@ confighub-mini-app mini install-plugin &quot;$CUB_CONFIG&quot;</code></pre></div
 <li>Copy the example into a folder of your own:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough &amp;&amp; cp -R &quot;$MINI/examples/agent-config&quot; ~/walkthrough/ &amp;&amp; cd ~/walkthrough/agent-config</code></pre></div></li>
 <li>Start a hub, and put the platform team's assistant in it. It goes in as the <em>base</em>, <code>support-assistant-base</code>, the copy that takes each new version:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini install --name agents --use
-cub mini upload support-assistant.yaml</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local start --name agents --use
+cub repo upload support-assistant.yaml</code></pre></div></li>
 <li>Give each team its own copy of it, a <em>variant</em> of the base:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant create support support-assistant-base
 cub variant create research support-assistant-base</code></pre></div></li>
 <li>Each team makes the assistant its own, with its reasons. Support lets it read customers' tickets. Research raises its token budget, and pins the model it already runs: setting a value a copy already has keeps it, so the next version will not overwrite it.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini set support-assistant tools.read-tickets=true --variant support \
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set support-assistant tools.read-tickets=true --variant support \
   --change-desc &quot;Support answers from the customer's tickets&quot;
-cub mini set support-assistant model=large-2026-09 --variant research \
+cub repo set support-assistant model=large-2026-09 --variant research \
   --change-desc &quot;Our evaluation of the newer model on our questions is not finished&quot;
-cub mini set support-assistant limits.maxTokensPerDay=6000000 --variant research \
+cub repo set support-assistant limits.maxTokensPerDay=6000000 --variant research \
   --change-desc &quot;Research runs long analyses; budget agreed with finance&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
 support-assistant-research already has model=large-2026-09. A later version of what support-assistant-research is made from will not overwrite this value now.
 …</code></pre></div></li>
 <li>The platform team's next version arrives: a newer model, a tool that can open changes, and more tool calls per task. Put it into the base. Before anything changes, each team is shown what it would take and what it keeps. It asks whether to take it; answer <code>n</code> for now, or press Enter.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini upload next/support-assistant.yaml --component support-assistant</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo upload next/support-assistant.yaml --component support-assistant</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>support-assistant-support
 changes model large-2026-09 → large-2026-11
 changes tools.open-change false → true
@@ -90,7 +90,7 @@ support-assistant-research
 you keep model yours: large-2026-09 (offered: large-2026-11)
 Nothing running has changed. To take this:</code></pre></div></li>
 <li>Both teams take it:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini promote support-assistant-support support-assistant-research \
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo promote support-assistant-support support-assistant-research \
   --change-desc &quot;Take the platform team's new support assistant&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
 Done. Each copy kept its own values.</code></pre></div></li>
@@ -109,7 +109,7 @@ maxTokensPerDay: 6000000 # Research runs long analyses; budget agreed with finan
 </ol>
 <h3 id="undo-it">Undo it</h3>
 <p>This removes the hub with everything in it, and the walkthrough's folder and <code>cub</code> configuration:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini uninstall --name agents --delete-data
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local uninstall --name agents --delete-data
 cd ~ &amp;&amp; rm -rf ~/walkthrough &quot;$CUB_CONFIG&quot;</code></pre></div>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>Nothing left behind. While it ran, both teams had the new assistant, Support on the newer model, Research on its own with the reason beside it, and the evaluation that explains the difference kept next to the version it judged. The full story adds Support's passing evaluation, and evaluations that must pass before production, which are not built yet.</p>
