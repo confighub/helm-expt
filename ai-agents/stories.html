@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="31 reproducible field walkthroughs plus 25 audited first-use stories showing ConfigHub across Zero Hub, Local Hub, and Remote Hub for previews, approvals, OCI Config Bundles, and fleets.">
+<meta name="description" content="35 reproducible field walkthroughs plus 25 audited first-use stories organized from Zero Hub to Local Hub to Cloud Hub across everyday basics, swarms, sandboxes, OCI Config Bundles, and fleets.">
 <title>Field Stories · ConfigHub for coding agents</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
@@ -29,9 +29,9 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">25 first-use stories + 31 field walkthroughs · Audited transcripts &amp; IDs</p>
+      <p class="kicker">25 first-use stories + 35 field walkthroughs · Zero Hub → Local Hub → Cloud Hub</p>
       <h1>User stories, from your first five minutes to team fleets</h1>
-      <p class="lead">See how developers share working environments without pasting <code>.env</code> in Slack, ship immutable OCI Config Bundles, survive disposable sandboxes, and graduate to team fleets. <a href="agentic-ops.html" style="font-weight:600">See the 6-slide Agentic Ops visual story →</a></p>
+      <p class="lead">See how developers deploy apps, check and share the right env without Slack <code>.env</code> leaks, copy and adapt bases, run cross-console swarms and sandboxes, and manage platforms as apps. <a href="#story-map" style="font-weight:600">Jump to the full Zero → Cloud table ↓</a> · <a href="swarms.html">Swarms pitch deck (5 slides) →</a> · <a href="agentic-ops.html">Agentic Ops deck (6 slides) →</a></p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -86,11 +86,19 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
     <strong>Team &amp; enterprise Remote Hub workflow (in dogfood):</strong> On a Remote Hub, adding a single PR label spins up a full, isolated environment inheriting company rules and constraints (10 open PRs → 10 independent environments with their own UIs; remove the label or close the PR and the environment disappears) — zero risk to production and no Backstage portal to maintain (<a href="agentic-ops.html#slide-4-live-proof"><strong>Live <code>hub.confighub.com</code> Enterprise Proof (Slide 4) →</strong></a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/07-slide4-live-hub-enterprise-loop.mp4">Watch 99s silent MP4 ↗</a> · <a href="hub.html">Remote Hub →</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">dogfood tracker (#1074)</a>).
   </div>
 
-  <div class="card" style="margin-top:1rem;border-left:3px solid var(--link)">
-    <span class="badge ok">Visual Story · 6 Architecture Slides + Silent Walkthrough Videos</span>
-    <h3>Agentic Ops, done right: Compiler + Immutable OCI Artifact + Human Approval Gate</h3>
-    <p class="small">Watch the silent, slow-paced walkthroughs with simple story cards (no voiceover), or browse all 6 architecture slides.</p>
-    <p class="small"><a href="agentic-ops.html#videos"><strong>▶ Watch the silent walkthrough videos →</strong></a> · <a href="agentic-ops.html">Open the 6-slide visual story</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Bundles)</a> · <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32 (20 Grafana dashboards)</a></p>
+  <div class="two" style="margin-top:1rem;align-items:stretch">
+    <div class="card" style="border-left:3px solid var(--link)">
+      <span class="badge ok">Visual Story · 6 Slides + Silent Videos</span>
+      <h3>Agentic Ops, done right: Compiler + Immutable OCI + Approval Gate</h3>
+      <p class="small">Watch the silent, slow-paced walkthroughs with simple story cards (no voiceover), or browse all 6 architecture slides.</p>
+      <p class="small"><a href="agentic-ops.html#videos"><strong>▶ Watch silent walkthroughs →</strong></a> · <a href="agentic-ops.html">6-slide deck</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a> · <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32</a></p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--ok)">
+      <span class="badge ok">Pitch Deck · 5 Architecture Slides · v0.99.47</span>
+      <h3>Durable config under every swarm &amp; sandbox (1 machine → N)</h3>
+      <p class="small">3-layer stack (swarm boards vs. sandboxes vs. ConfigHub), one MIT plugin across Claude Code, Codex &amp; Google Antigravity, plus <code>c3agent</code> &amp; <code>google/ax</code> blueprints.</p>
+      <p class="small"><a href="swarms.html"><strong>Open 5-slide Swarms deck →</strong></a> · <a href="docs/examples/walkthroughs/story-33-c3agent-durable-config.html">Story 33</a> · <a href="docs/examples/walkthroughs/story-34-google-ax-durable-config.html">Story 34</a> · <a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Story 35</a></p>
+    </div>
   </div>
 </section>
 
@@ -212,11 +220,241 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
   </div>
 </section>
 
+<section id="story-map">
+  <h2>The full progression map: Zero Hub → Local Hub → Cloud Hub</h2>
+  <p>Every story organized from <strong>Stage 1 (Zero Hub MIT plugin, offline)</strong> to <strong>Stage 2 (Local Hub on laptop)</strong> to <strong>Stage 3 (Cloud / VPC Hub for multi-machine swarms &amp; fleets)</strong>, tagged by the everyday basic job it solves.</p>
+
+  <div class="filter-bar" data-filter-group="story-map" role="group" aria-label="Filter story map by everyday basic">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All basics</button>
+    <button type="button" class="chip" data-filter="deploy" aria-pressed="false">Deploy &amp; ship app</button>
+    <button type="button" class="chip" data-filter="check-env" aria-pressed="false">Check &amp; fix env</button>
+    <button type="button" class="chip" data-filter="right-env" aria-pressed="false">Get &amp; share right env</button>
+    <button type="button" class="chip" data-filter="copy-adapt" aria-pressed="false">Copy, adapt &amp; upgrade</button>
+    <button type="button" class="chip" data-filter="swarms" aria-pressed="false">Swarms &amp; sandboxes</button>
+    <button type="button" class="chip" data-filter="platform" aria-pressed="false">Platform as app &amp; fleets</button>
+  </div>
+  <div class="filter-bar" data-tier-group="story-map" role="group" aria-label="Filter story map by stage" style="margin-top:.5rem">
+    <button type="button" class="chip" data-tier-filter="all" aria-pressed="true">All stages</button>
+    <button type="button" class="chip" data-tier-filter="zero" aria-pressed="false">Stage 1 · Zero Hub (MIT)</button>
+    <button type="button" class="chip" data-tier-filter="local" aria-pressed="false">Stage 2 · Local Hub</button>
+    <button type="button" class="chip" data-tier-filter="cloud" aria-pressed="false">Stage 3 · Cloud / VPC Hub</button>
+  </div>
+  <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-top:.65rem">
+    <input type="search" data-story-search="story-map" placeholder="Search stories (e.g. Slack, Grafana, AX, OCI, rollback, VM)…" aria-label="Search progression map" style="flex:1;min-width:220px;max-width:420px;padding:.45rem .7rem;border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem">
+    <span class="small muted" data-filter-count="story-map" data-filter-noun="entries">Showing 26 of 26 entries</span>
+    <button type="button" class="chip" data-story-reset="story-map">Reset</button>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:left;padding:.65rem .75rem">Stage</th>
+          <th style="text-align:left;padding:.65rem .75rem">Basic (job)</th>
+          <th style="text-align:left;padding:.65rem .75rem">Story / Walkthrough</th>
+          <th style="text-align:left;padding:.65rem .75rem">Problem solved</th>
+          <th style="text-align:left;padding:.65rem .75rem">Key primitive</th>
+        </tr>
+      </thead>
+      <tbody data-filter-target="story-map">
+        <!-- Stage 1: Zero Hub -->
+        <tr data-tier="zero" data-tags="check-env deploy">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge ok">1 · Zero Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Check env</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-23-theo-first-app.html">23. Theo’s first app</a></td>
+          <td style="padding:.6rem .75rem">Every config edit carries the prompt/reason from file #1 — no forgotten settings tomorrow.</td>
+          <td style="padding:.6rem .75rem"><code>cub agent why</code></td>
+        </tr>
+        <tr data-tier="zero" data-tags="deploy check-env">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge ok">1 · Zero Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Deploy app safely</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-27-production-waits.html">27. Production waits</a></td>
+          <td style="padding:.6rem .75rem">Agent reaches for prod with your shell creds (<code>fly</code>/<code>vercel</code>/<code>heroku</code>) — held once before running.</td>
+          <td style="padding:.6rem .75rem"><code>PreToolUse</code> prod hold</td>
+        </tr>
+        <tr data-tier="zero" data-tags="check-env platform">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge ok">1 · Zero Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Check repo &amp; env</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/tool-inventory.html">Tool: GitOps Inventory</a></td>
+          <td style="padding:.6rem .75rem">Map what deploys what across Helm/Kustomize/Argo/Flux read-only, with no cluster or hub.</td>
+          <td style="padding:.6rem .75rem"><code>/confighub:inventory</code></td>
+        </tr>
+        <tr data-tier="zero" data-tags="right-env">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge ok">1 · Zero Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Get &amp; share right env</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">29. Share working env</a></td>
+          <td style="padding:.6rem .75rem">Pass staging settings + sealed/brokered test keys into a teammate’s memory — zero <code>.env</code> in Slack.</td>
+          <td style="padding:.6rem .75rem"><code>cub env share</code> / <code>join</code></td>
+        </tr>
+        <tr data-tier="zero" data-tags="swarms check-env">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge ok">1 · Zero Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Swarms (1 machine)</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">35. Cross-console swarms</a></td>
+          <td style="padding:.6rem .75rem">Antigravity, Claude Code &amp; Codex workers share worktree reasons, block silent undos &amp; halt together.</td>
+          <td style="padding:.6rem .75rem"><code>--git-common-dir</code> + <code>cub agent halt</code></td>
+        </tr>
+        <tr data-tier="zero" data-tags="swarms right-env">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge ok">1 · Zero Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Sandboxes (ephemeral)</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/tool-nono-daytona.html">Tool: <code>nono</code>, Daytona &amp; AX</a></td>
+          <td style="padding:.6rem .75rem">Keep live keys out of sandboxes and capture tuned config diffs + reasons on <code>SIGTERM</code> before exit.</td>
+          <td style="padding:.6rem .75rem"><code>cub env exec --mode test --capture</code></td>
+        </tr>
+        <tr data-tier="zero" data-tags="deploy check-env">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge ok">1 · Zero Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Deploy immutable config</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">31. New 12-Factor + OCI Bundles</a></td>
+          <td style="padding:.6rem .75rem">Auto-validate YAML on every edit and pack deterministic OCI bundles for K8s 1.36+ <code>volumes[].image</code>.</td>
+          <td style="padding:.6rem .75rem"><code>cub bundle build</code> / <code>podspec</code></td>
+        </tr>
+        <tr data-tier="zero" data-tags="deploy platform">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge ok">1 · Zero Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Deploy &gt; 1 MiB config</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">32. 20 Grafana Dashboards OCI</a></td>
+          <td style="padding:.6rem .75rem">Beat etcd’s 1 MiB <code>ConfigMap</code> cap by packing ~1.6 MiB of dashboards into one OCI Image Volume.</td>
+          <td style="padding:.6rem .75rem"><code>cub bundle validate</code> + <code>build</code></td>
+        </tr>
+
+        <!-- Stage 2: Local Hub -->
+        <tr data-tier="local" data-tags="deploy right-env">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge soft">2 · Local Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Deploy app (first hour)</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-13-first-hour.html">13. Sam’s first hour</a></td>
+          <td style="padding:.6rem .75rem">Start a laptop hub with staging vs. prod and prove an agent cannot self-approve production.</td>
+          <td style="padding:.6rem .75rem"><code>cub server local up</code> + <code>cub inbox</code></td>
+        </tr>
+        <tr data-tier="local" data-tags="right-env deploy">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge soft">2 · Local Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Get right env (existing app)</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-26-staging-in-your-own-app.html">26. Staging in your own app</a></td>
+          <td style="padding:.6rem .75rem">Adopt an existing repo as-is; run staging and approved prod live without rewriting app files.</td>
+          <td style="padding:.6rem .75rem"><code>cub repo adopt</code></td>
+        </tr>
+        <tr data-tier="local" data-tags="right-env check-env">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge soft">2 · Local Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Get right env (isolate staging)</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-20-noors-staging.html">20. Noor’s staging</a></td>
+          <td style="padding:.6rem .75rem">Let an agent bump staging memory freely while production stays untouched until approved.</td>
+          <td style="padding:.6rem .75rem"><code>staging</code> / <code>live</code> variants</td>
+        </tr>
+        <tr data-tier="local" data-tags="deploy check-env">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge soft">2 · Local Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Deploy structured YAML</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">30. Structured YAML → ConfigMap</a></td>
+          <td style="padding:.6rem .75rem">Graduate past flat <code>.env</code> to typed <code>AppConfig/YAML</code> mounted at <code>/etc/&lt;app&gt;/</code> with rolling updates &amp; PSS.</td>
+          <td style="padding:.6rem .75rem"><code>AppConfig/YAML</code> + <code>--roll-on-configmap</code></td>
+        </tr>
+        <tr data-tier="local" data-tags="copy-adapt deploy">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge soft">2 · Local Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Copy &amp; preview env</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-03-a-hub-per-agent-run.html">3. Hub per run</a> · <a href="docs/examples/walkthroughs/story-04-preview-a-change.html">4. Preview branch</a></td>
+          <td style="padding:.6rem .75rem">Fork a disposable preview of prod for a branch or risky agent run, see it live in Argo CD, then delete.</td>
+          <td style="padding:.6rem .75rem"><code>cub env preview</code></td>
+        </tr>
+        <tr data-tier="local" data-tags="copy-adapt">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge soft">2 · Local Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Copy, adapt &amp; upgrade</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-02-keep-your-changes.html">2. Keep changes</a> · <a href="docs/examples/walkthroughs/story-07-next-version.html">7. Next version</a></td>
+          <td style="padding:.6rem .75rem">Take ~100 upstream updates months later while keeping every intentional local override and its reason.</td>
+          <td style="padding:.6rem .75rem">3-way merge + base inheritance</td>
+        </tr>
+        <tr data-tier="local" data-tags="check-env deploy">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge soft">2 · Local Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Check env &amp; right-size</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-18-dev-intent.html">18. Fits pattern</a> · <a href="docs/examples/walkthroughs/story-21-ana-sized.html">21. Sized by load</a></td>
+          <td style="padding:.6rem .75rem">Measure CPU/memory under load, propose new limits with proof, and block policy violations automatically.</td>
+          <td style="padding:.6rem .75rem">Policy Triggers + measured why</td>
+        </tr>
+        <tr data-tier="local" data-tags="copy-adapt platform">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge soft">2 · Local Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Copy &amp; harden starter</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-25-alice-bob-hardened.html">25. Alice ships, Bob hardens</a> · <a href="docs/examples/walkthroughs/story-08-agent-config.html">8. Agent config</a></td>
+          <td style="padding:.6rem .75rem">Turn reviewer fixes (or shared AI assistant prompts/models) into a versioned base every app inherits.</td>
+          <td style="padding:.6rem .75rem">Versioned Starters / Bases</td>
+        </tr>
+        <tr data-tier="local" data-tags="check-env">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge soft">2 · Local Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Check drift &amp; hand back</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-01-find-the-fault.html">1. Find fault</a> · <a href="docs/examples/walkthroughs/story-09-git-hub-and-running.html">9. Git vs hub</a> · <a href="docs/examples/walkthroughs/story-15-the-telling.html">15. The telling</a></td>
+          <td style="padding:.6rem .75rem">Compare Git vs. hub vs. live cluster, surface waiting approvals, and export plain Git files cleanly.</td>
+          <td style="padding:.6rem .75rem"><code>cub repo drift</code> + plain export</td>
+        </tr>
+        <tr data-tier="local" data-tags="deploy">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge soft">2 · Local Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Deploy to VM / PaaS / Temporal</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/starter-temporal-worker.html#testing">5. Temporal</a> · <a href="docs/examples/walkthroughs/story-14-sam-vm.html">14. Sam’s VM</a> · <a href="docs/examples/walkthroughs/story-16-app-platform.html">16. App platform</a></td>
+          <td style="padding:.6rem .75rem">Deliver approved config to VMs, Temporal, Vercel, Fly, Heroku, or Unikraft with 1-command rollback.</td>
+          <td style="padding:.6rem .75rem"><code>cub repo deliver</code> / <code>rollback</code></td>
+        </tr>
+        <tr data-tier="local" data-tags="check-env swarms">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge soft">2 · Local Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Emergency stop &amp; undo</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-19-recovery.html">19. Sam’s bad afternoon</a></td>
+          <td style="padding:.6rem .75rem">Halt every agent session, revoke its key, inspect every change it made, and roll back cleanly.</td>
+          <td style="padding:.6rem .75rem"><code>cub agent halt</code> + key revoke</td>
+        </tr>
+
+        <!-- Stage 3: Cloud / VPC Hub -->
+        <tr data-tier="cloud" data-tags="copy-adapt deploy">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge wait">3 · Cloud Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Promote laptop → team</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-12-laptop-connects-out.html">12. Laptop connects out</a></td>
+          <td style="padding:.6rem .75rem">Keep your laptop hub private (0 inbound ports) and push finished config + reasons to the shared hub.</td>
+          <td style="padding:.6rem .75rem"><code>cub local connect</code> / <code>to-hub</code></td>
+        </tr>
+        <tr data-tier="cloud" data-tags="swarms check-env">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge wait">3 · Cloud Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Multi-agent handoff (2 AM)</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-28-multi-agent-handoff.html">28. Three agents, 0 shared chat</a></td>
+          <td style="padding:.6rem .75rem">Claude Code, Codex &amp; Antigravity use scoped service accounts to ship, harden, and recover <code>fx-api</code>.</td>
+          <td style="padding:.6rem .75rem">Scoped service accounts</td>
+        </tr>
+        <tr data-tier="cloud" data-tags="deploy platform">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge wait">3 · Cloud Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Multi-party RBAC &amp; prod gate</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-10-a-key-each.html">10. A key each</a> · <a href="docs/examples/walkthroughs/story-11-propose-not-approve.html">11. Propose, not approve</a></td>
+          <td style="padding:.6rem .75rem">Give each person, agent, and vendor a scoped key; server refuses out-of-scope writes &amp; self-approval.</td>
+          <td style="padding:.6rem .75rem">Per-actor keys + <code>ChangeOrder</code></td>
+        </tr>
+        <tr data-tier="cloud" data-tags="deploy platform">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge wait">3 · Cloud Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Slack &amp; PR approvals (SSO)</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-22-priya-slack.html">22. Priya approves in Slack</a> · <a href="docs/examples/walkthroughs/tool-record-pr-hub.html">Tool: PRs behind SSO</a></td>
+          <td style="padding:.6rem .75rem">Alert owners in Slack without letting chat text approve prod; record GitHub PR diffs + approvers under SSO.</td>
+          <td style="padding:.6rem .75rem">Signed approval attestation</td>
+        </tr>
+        <tr data-tier="cloud" data-tags="swarms platform">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge wait">3 · Cloud Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Swarm pods (<code>c3agent</code>)</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-33-c3agent-durable-config.html">33. <code>c3agent</code> workstreams</a></td>
+          <td style="padding:.6rem .75rem">Bake ~4.5 MB MIT Linux plugin into pods (0 Postgres), post hook warnings to Slack &amp; gate prod in hub.</td>
+          <td style="padding:.6rem .75rem">Linux Zero Hub + <code>cub inbox approve</code></td>
+        </tr>
+        <tr data-tier="cloud" data-tags="swarms platform">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge wait">3 · Cloud Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Cloud sandboxes (<code>google/ax</code>)</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-34-google-ax-durable-config.html">34. Google AX + Gateway</a></td>
+          <td style="padding:.6rem .75rem">Pre-warm hooks across <code>suspend</code>/<code>resume</code>, inject Hub tokens via <code>Gateway</code> &amp; govern AX YAML as a Component.</td>
+          <td style="padding:.6rem .75rem">AX <code>Workspace</code> + <code>Gateway</code> fencing</td>
+        </tr>
+        <tr data-tier="cloud" data-tags="platform copy-adapt">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge wait">3 · Cloud Hub</span></td>
+          <td style="padding:.6rem .75rem"><strong>Platform as app &amp; fleets</strong></td>
+          <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-06-what-runs-and-why.html">6. Fleet audit</a> · <a href="docs/examples/walkthroughs/story-17-the-portal.html">17. Portal is agent</a> · <a href="docs/examples/walkthroughs/story-24-company-base.html">24. 1 base, 10 apps</a></td>
+          <td style="padding:.6rem .75rem">Query every customer/cluster in one command, replace Backstage portals &amp; roll 1 base bump (e.g. PQC) across fleets.</td>
+          <td style="padding:.6rem .75rem">Fleet query + shared base + OCI</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted" data-filter-empty="story-map" hidden style="margin-top:.75rem">No matching stories — click <strong>Reset</strong> to show all 26 entries.</p>
+</section>
+
 <section id="gallery">
-  <h2>31 field walkthroughs, filtered by job</h2>
-  <p>Each card shows which stage it uses (<code>Zero Hub</code>, <code>Local Hub</code>, or <code>Remote Hub</code>) and links to the full walkthrough.</p>
+  <h2>35 field walkthroughs, filtered by job</h2>
+  <p>Each card shows which stage it uses (<code>Zero Hub</code>, <code>Local Hub</code>, or <code>Cloud Hub</code>) and links to the full walkthrough.</p>
   <div class="filter-bar" data-filter-group="stories" role="group" aria-label="Filter stories">
-    <button type="button" class="chip" data-filter="all" aria-pressed="true">All 31 stories</button>
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All 35 stories</button>
     <button type="button" class="chip" data-filter="first-hour" aria-pressed="false">First hour &amp; previews</button>
     <button type="button" class="chip" data-filter="approvals" aria-pressed="false">Approvals &amp; recovery</button>
     <button type="button" class="chip" data-filter="bases" aria-pressed="false">Shared bases &amp; upgrades</button>
@@ -258,7 +496,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
       <span class="badge ok">Zero Hub · Story 35 · Cross-Console Swarms</span>
       <h3>One MIT plugin across Claude Code, Codex &amp; Antigravity</h3>
       <p class="small">Drop one ~4.8 MB plugin into Claude Code, Codex CLI, and Google Antigravity (<code>~/.gemini/config/plugins/confighub</code>), share config reasons across sibling worktrees, and halt all consoles with <code>cub agent halt</code>.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Read walkthrough</a> · <a href="docs/swarms-and-durable-config.html">Swarms guide</a></p>
+      <p class="small"><a href="swarms.html">Swarms pitch deck (5 slides)</a> · <a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Read walkthrough</a> · <a href="docs/swarms-and-durable-config.html">Swarms guide</a></p>
     </div>
     <div class="card" data-tags="bases fleets">
       <span class="badge ok">Both · Story 30 · Beyond <code>.env</code></span>
@@ -466,7 +704,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
 </section>
 
 <footer>
-  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="swarms.html">Swarms deck</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>
