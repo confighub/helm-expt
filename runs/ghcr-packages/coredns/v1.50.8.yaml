@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "coredns"
+spec:
+  chart: "coredns/coredns"
+  version: "1.50.8"
+  packagePath: "packages/coredns/coredns/1.50.8"
+  tag: "v1.50.8"
+  reference: "ghcr.io/confighub/packages/coredns:v1.50.8"
+  immutableReference: "ghcr.io/confighub/packages/coredns@sha256:f4870055570901a37ced8f2a7790cf90cde97ef0fa10594ff59073b0b8845e41"
+  manifestDigest: "sha256:f4870055570901a37ced8f2a7790cf90cde97ef0fa10594ff59073b0b8845e41"
+  layerDigest: "sha256:1b63fec7e5bfb8457580c541a8c2ce4ab466af6969fed5534f404a3112c39b03"
+  installCommand: "cub package install coredns:v1.50.8 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:f4870055570901a37ced8f2a7790cf90cde97ef0fa10594ff59073b0b8845e41"
+  observedAt: "2026-12-05T13:42:52.721Z"
+status:
+  result: "pass"

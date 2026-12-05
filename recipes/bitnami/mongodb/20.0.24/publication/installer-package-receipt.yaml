@@ -1,0 +1,71 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "bitnami-mongodb-20.0.24"
+spec:
+  chart:
+    name: "mongodb"
+    repository: "bitnami"
+    version: "20.0.24"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/bitnami/mongodb/20.0.24 -o <tmp>/mongodb-20.0.24.tgz"
+    sha256: "defad57b2f0c1bee6b9abca90bb68fe12bda2158fc8642b45e4b2cc99f0c48a2"
+  package:
+    name: "bitnami-mongodb"
+    path: "packages/bitnami/mongodb/20.0.24"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "c41c9f11edcd5a186c1f4f1ac98f9cce808ea5afa706a62fcca3edd51ab4eef5"
+        bytes: 255
+      -
+        path: "bases/existing-secret-replicaset/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/existing-secret-replicaset/upstream.yaml"
+        sha256: "0c4076b8745d5790d8a620ad279b5d9c26f4b479f37486e1571fe67708e0a9d2"
+        bytes: 22617
+      -
+        path: "bases/static-passwords/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/static-passwords/upstream.yaml"
+        sha256: "bb1d3efb0b6918cd137c11b8e802ce026b55c78c6c1ee25b0b78d8049e80a2ba"
+        bytes: 11266
+      -
+        path: "collector/target-facts.sh"
+        sha256: "91068d028cdfd0c28c1efb04de96a92fd86728708be0b9448df44fb743e5758a"
+        bytes: 2456
+      -
+        path: "installer.yaml"
+        sha256: "6eb6f8e9792a62ab0b4a519122a19391caee21b4c006663ccf2db164636bec75"
+        bytes: 1331
+    version: "v20.0.24"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||mongodb"
+      base: "static-passwords"
+      command: "cub installer setup --pull packages/bitnami/mongodb/20.0.24 --base static-passwords --work-dir <tmp> --non-interactive --namespace mongodb"
+      cubInstallObjectCountIncludingSupport: 9
+      helmReleaseObjectCount: 8
+      semanticObjectMatches: "8/8"
+      separatedSecretCount: 1
+      targetFactMode: "not-required"
+      targetFactsBound: false
+      variant: "static-passwords"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||mongodb"
+      base: "existing-secret-replicaset"
+      command: "cub installer setup --pull packages/bitnami/mongodb/20.0.24 --base existing-secret-replicaset --work-dir <tmp> --non-interactive --namespace mongodb"
+      cubInstallObjectCountIncludingSupport: 11
+      helmReleaseObjectCount: 10
+      semanticObjectMatches: "10/10"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "existing-secret-replicaset"

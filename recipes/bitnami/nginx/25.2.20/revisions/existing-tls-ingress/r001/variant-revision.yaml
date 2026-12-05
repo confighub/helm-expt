@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "existing-tls-ingress-r001"
+spec:
+  variant: "../../../variants/existing-tls-ingress/variant.yaml"
+  revision: "r001"
+  digest: "3955e0a5dd8064232b4cf54e19c03365f52a6acee5a690fcc41f6ae7661fd55e"
+  digestInputs:
+    recipeSHA256: "10a49735200d214d953f9bfe0ca1343452b0658619d6d407b1bdfcd94bc3ae3c"
+    variantSHA256: "88f7bf90c6a360f1346699989ec0bd1419d78bf3c3aa1d7ced35d6351547a86f"
+    effectiveValuesSHA256: "e106a6fe735b898147875364d8c67949bbbe1b97f2e958efc344c625030a526d"
+    rendererSHA256: "5c7201e34962ec7b6216bef8811ca3569ea9e9632f53c90247d215523f0de22b"
+    renderedObjectSetSHA256: "c83327252a5f6631cfc16da807ef6b09f2accbf6783704051322c4206afe4b9b"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 6

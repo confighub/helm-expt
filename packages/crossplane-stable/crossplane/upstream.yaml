@@ -7,7 +7,7 @@ type: helm
 repository: https://charts.crossplane.io/stable
 chart: crossplane
 # The newest chart version packaged here.
-version: 2.3.1
+version: 2.5.0
 # The name cub finds it by:
 #   cub package install crossplane --space <space>
 # which pulls oci://ghcr.io/confighub/packages/crossplane:<tag>.
@@ -15,3 +15,4 @@ name: crossplane
 # Every version packaged here: its directory, and the tag it is published as.
 versions:
   - {directory: 2.3.1, tag: v2.3.1}
+  - {directory: 2.5.0, tag: v2.5.0}
