@@ -70,13 +70,23 @@ Swarm workers / worktrees / chats / sandboxes ─▶ Zero Hub (hooks) ─▶ Loc
 <tr><td><strong>2+ machines, cloud sandboxes, or CI fleets</strong></td><td>Remote Daytona workspaces, GitHub Actions matrix agents, <code>c3agent</code> pods, <code>google/ax</code> Substrate actors, Temporal workers</td><td><strong>Cloud Hub</strong> (<code>confighub.com</code> or self-hosted Helm + OIDC)</td><td>Local disk (<code>~/.confighub</code>) and loopback <code>127.0.0.1</code> Local Hub stop at one machine. Cloud Hub gives every remote worker its own scoped key, shared desired state, human prod approvals (<code>cub inbox approve</code>), and immutable OCI Config Bundles.</td></tr>
 </tbody>
 </table></div>
-<h2 id="what-works-transparently-at-zero-hub-v09946-macos--linux">What works transparently at Zero Hub (<code>v0.99.46+</code>, macOS &amp; Linux)</h2>
-<p>With only the MIT plugin hooks installed (zero servers, zero prompt changes):</p>
+<h2 id="what-works-transparently-at-zero-hub-v09947-macos--linux">What works transparently at Zero Hub (<code>v0.99.47+</code>, macOS &amp; Linux)</h2>
+<p>One ~4.8 MB MIT plugin (<code>confighubai/confighub-mini-plugin</code>) drops natively into <strong>all three leading AI consoles</strong> — <strong>Claude Code</strong> (<code>hooks/hooks.json</code>), <strong>Codex CLI</strong> (<code>hooks/codex-hooks.json</code>), and <strong>Google Antigravity</strong> (<code>hooks.json</code>, <code>confighub mini hook --agy</code>) — with zero servers and zero prompt changes:</p>
 <ul class="tight">
-<li><strong>Cross-worktree file memory (<code>--git-common-dir</code>):</strong> when Worker A edits <code>.env</code> or <code>k8s/app.yaml</code> in worktree 1 (uncommitted), Worker B reading that file in worktree 2 automatically receives Worker A's edit and quoted reason.</li>
+<li><strong>Cross-worktree &amp; cross-console file memory (<code>--git-common-dir</code>):</strong> when Worker A (e.g., an Antigravity or Claude Code worker) edits <code>.env</code> or <code>k8s/app.yaml</code> in worktree 1 (uncommitted), Worker B reading that file in worktree 2 automatically receives Worker A's edit and quoted reason — even if the two workers run on different consoles on the same machine.</li>
 <li><strong>Watermarked mid-session peer updates:</strong> <code>giveHistory</code> tracks the latest-seen timestamp per file per session, staying silent on repeat reads unless a peer worker wrote a newer config change.</li>
-<li><strong>Pre-edit undo protection, field locks &amp; global halt:</strong> <code>askBeforeUndo</code> holds silent reverts of peer workers' reasoned edits once in Claude Code's <code>PreToolUse</code> (including across sibling worktrees); <code>cub agent lock KEY</code> locks fields across all workers; <code>cub agent halt</code> / <code>touch ~/.confighub/halt</code> stops every hooked worker immediately.</li>
+<li><strong>Pre-edit undo protection, field locks &amp; global halt:</strong> <code>askBeforeUndo</code> holds silent reverts of peer workers' reasoned edits once in <code>PreToolUse</code> (across Claude Code and Google Antigravity, including across sibling worktrees); <code>cub agent lock KEY</code> locks fields across all workers; <code>cub agent halt</code> / <code>touch ~/.confighub/halt</code> stops every hooked Claude Code, Codex, and Antigravity worker immediately.</li>
 <li><strong>Git-carried reasons (opt-in):</strong> <code>CUB_MINI_RECORD_IN_REPO=1</code> commits signed <code>.cub-mini/changes/&lt;session&gt;.record</code> entries so reasons travel across branches and machines even before adopting a hub.</li>
+</ul>
+<h3 id="drop-in-install-across-ai-consoles">Drop-in install across AI consoles</h3>
+<ul class="tight">
+<li><p><strong>Claude Code:</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
+claude plugin install confighub@confighub</code></pre></div></li>
+<li><p><strong>Google Antigravity (<code>agy</code>):</strong> place <code>plugins/confighub</code> from the release tarball (or symlink your local checkout) into <code>~/.gemini/config/plugins/confighub</code>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/.gemini/config/plugins
+ln -s /path/to/confighub-mini-plugin/plugins/confighub ~/.gemini/config/plugins/confighub</code></pre></div></li>
+<li><strong>Codex CLI:</strong> enabled automatically via <code>plugins/confighub/plugin.json</code> (<code>com.openai.hooks</code>).</li>
 </ul>
 <h2 id="when-to-step-up-from-zero-hub--local-hub--cloud-hub">When to step up from Zero Hub → Local Hub → Cloud Hub</h2>
 <p>Keep Zero Hub transparent as long as workers share one machine and only need shared config memory and advisory guardrails. Graduate when the swarm hits one of these triggers:</p>
