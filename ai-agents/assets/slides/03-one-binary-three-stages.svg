@@ -5,70 +5,65 @@
       <stop offset="0%" stop-color="#11100f"/>
       <stop offset="100%" stop-color="#1c1916"/>
     </linearGradient>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6ee7a8"/>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f27138"/>
     </marker>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <text x="56" y="60" fill="#6ee7a8" font-size="15" font-weight="700" letter-spacing="2">NEW 12-FACTOR  ·  ONE BINARY, ZERO REWRITES</text>
-  <text x="56" y="102" fill="#faf8f5" font-size="33" font-weight="700">From laptop file to Kubernetes 1.36+ OCI Image Volume</text>
 
-  <!-- Constant App Contract Banner -->
-  <rect x="56" y="128" width="1088" height="74" rx="10" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
-  <text x="80" y="158" fill="#faf8f5" font-size="17" font-weight="700">THE EXACT SAME APP BINARY (ZERO CONFIGHUB SDK · ZERO VENDOR LOCK-IN)</text>
-  <text x="80" y="185" fill="#ff9c6e" font-size="15" font-family="monospace">1. --config /etc/&lt;app&gt;/app.yaml</text>
-  <text x="404" y="185" fill="#ff9c6e" font-size="15" font-family="monospace">2. --print-default-config (schema)</text>
-  <text x="756" y="185" fill="#ff9c6e" font-size="15" font-family="monospace">3. --validate-config (side-effect-free)</text>
+  <text x="64" y="62" fill="#ff9c6e" font-size="15" font-weight="700" letter-spacing="2">SLIDE 3 · NEW 12-FACTOR CONTRACT</text>
+  <text x="64" y="106" fill="#faf8f5" font-size="34" font-weight="700">One app binary: laptop file → ConfigMap → OCI Volume</text>
 
-  <!-- Stage 1: Day 1 -->
-  <g transform="translate(56,236)">
-    <rect x="0" y="0" width="332" height="312" rx="12" fill="#191715" stroke="#4a443c" stroke-width="1.5"/>
-    <text x="24" y="38" fill="#b5aea3" font-size="14" font-weight="700" letter-spacing="1.2">DAY 1  ·  LAPTOP / SANDBOX</text>
-    <text x="24" y="74" fill="#faf8f5" font-size="24" font-weight="700">Plain Local File</text>
-    <text x="24" y="108" fill="#d6cfc4" font-size="15">Claude Code builds &amp; tests locally</text>
-    <text x="24" y="130" fill="#d6cfc4" font-size="15">against ./app.yaml — zero K8s,</text>
-    <text x="24" y="152" fill="#d6cfc4" font-size="15">zero Docker, zero SDK.</text>
-    <line x1="24" y1="184" x2="308" y2="184" stroke="#35312b" stroke-width="1"/>
-    <text x="24" y="214" fill="#6ee7a8" font-size="14" font-weight="700">INSTANT AGENT GUARDRAIL</text>
-    <text x="24" y="240" fill="#e8e2d9" font-size="14">PostToolUse hook auto-runs</text>
-    <text x="24" y="262" fill="#ff9c6e" font-size="14" font-family="monospace">--validate-config</text>
-    <text x="24" y="286" fill="#b5aea3" font-size="13">Claude self-corrects typos in &lt;2s</text>
+  <!-- Clean 3-flag banner -->
+  <rect x="64" y="136" width="1072" height="72" rx="12" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+  <text x="90" y="164" fill="#8ef2bd" font-size="13" font-weight="700" letter-spacing="1.2">THREE STANDARD CLI FLAGS — SAME BINARY EVERYWHERE</text>
+  <text x="90" y="192" fill="#ff9c6e" font-size="15" font-family="monospace">1. --config /etc/&lt;app&gt;/app.yaml</text>
+  <text x="418" y="192" fill="#ff9c6e" font-size="15" font-family="monospace">2. --print-default-config</text>
+  <text x="720" y="192" fill="#ff9c6e" font-size="15" font-family="monospace">3. --validate-config</text>
+
+  <!-- Stage 1 -->
+  <g transform="translate(64,244)">
+    <rect x="0" y="0" width="328" height="304" rx="14" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="26" y="40" fill="#b5aea3" font-size="13" font-weight="700" letter-spacing="1.2">DAY 1 · LAPTOP &amp; SANDBOX</text>
+    <text x="26" y="78" fill="#ffffff" font-size="24" font-weight="700">Local YAML File</text>
+    <text x="26" y="118" fill="#d6cfc4" font-size="15">Develop and test locally against</text>
+    <text x="26" y="142" fill="#d6cfc4" font-size="15">a plain ./app.yaml file.</text>
+    <line x1="26" y1="176" x2="302" y2="176" stroke="#35312b"/>
+    <text x="26" y="210" fill="#8ef2bd" font-size="13" font-weight="700" letter-spacing="1">INSTANT AGENT GUARDRAIL</text>
+    <text x="26" y="240" fill="#faf8f5" font-size="15">Hook runs <tspan fill="#ff9c6e" font-family="monospace">--validate-config</tspan></text>
+    <text x="26" y="268" fill="#b5aea3" font-size="14">Agents self-correct typos in &lt;2s.</text>
   </g>
 
-  <line x1="392" y1="392" x2="426" y2="392" stroke="#6ee7a8" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="398" y1="396" x2="430" y2="396" stroke="#f27138" stroke-width="2.5" marker-end="url(#arrOrange)"/>
 
-  <!-- Stage 2: Day 2 -->
-  <g transform="translate(434,236)">
-    <rect x="0" y="0" width="332" height="312" rx="12" fill="#191715" stroke="#4a443c" stroke-width="1.5"/>
-    <text x="24" y="38" fill="#b5aea3" font-size="14" font-weight="700" letter-spacing="1.2">DAY 2  ·  STANDARD KUBERNETES</text>
-    <text x="24" y="74" fill="#faf8f5" font-size="24" font-weight="700">Linked ConfigMap</text>
-    <text x="24" y="108" fill="#d6cfc4" font-size="15">ConfigHub links AppConfig/YAML</text>
-    <text x="24" y="130" fill="#d6cfc4" font-size="15">into a Kubernetes ConfigMap</text>
-    <text x="24" y="152" fill="#d6cfc4" font-size="15">mounted at /etc/&lt;app&gt;/app.yaml.</text>
-    <line x1="24" y1="184" x2="308" y2="184" stroke="#35312b" stroke-width="1"/>
-    <text x="24" y="214" fill="#6ee7a8" font-size="14" font-weight="700">PRE-PUBLISH COMPILER</text>
-    <text x="24" y="240" fill="#e8e2d9" font-size="14">Hub / CI validates before publish;</text>
-    <text x="24" y="262" fill="#ff9c6e" font-size="14" font-family="monospace">--roll-on-configmap</text>
-    <text x="24" y="286" fill="#b5aea3" font-size="13">controlled rolling updates (replicas &gt; 1)</text>
+  <!-- Stage 2 -->
+  <g transform="translate(436,244)">
+    <rect x="0" y="0" width="328" height="304" rx="14" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="26" y="40" fill="#b5aea3" font-size="13" font-weight="700" letter-spacing="1.2">DAY 2 · STANDARD KUBERNETES</text>
+    <text x="26" y="78" fill="#ffffff" font-size="24" font-weight="700">Linked ConfigMap</text>
+    <text x="26" y="118" fill="#d6cfc4" font-size="15">ConfigHub syncs validated YAML</text>
+    <text x="26" y="142" fill="#d6cfc4" font-size="15">into /etc/&lt;app&gt;/app.yaml.</text>
+    <line x1="26" y1="176" x2="302" y2="176" stroke="#35312b"/>
+    <text x="26" y="210" fill="#8ef2bd" font-size="13" font-weight="700" letter-spacing="1">SAFE ROLLING UPDATES</text>
+    <text x="26" y="240" fill="#faf8f5" font-size="15">CI checks pass before publish;</text>
+    <text x="26" y="268" fill="#b5aea3" font-size="14">clean rolling restart across pods.</text>
   </g>
 
-  <line x1="770" y1="392" x2="804" y2="392" stroke="#6ee7a8" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="770" y1="396" x2="802" y2="396" stroke="#f27138" stroke-width="2.5" marker-end="url(#arrOrange)"/>
 
-  <!-- Stage 3: Day 3 -->
-  <g transform="translate(812,236)">
-    <rect x="0" y="0" width="332" height="312" rx="12" fill="#261b15" stroke="#6ee7a8" stroke-width="2.5"/>
-    <text x="24" y="38" fill="#6ee7a8" font-size="14" font-weight="700" letter-spacing="1.2">DAY 3  ·  K8S 1.36+  (ISSUE #831)</text>
-    <text x="24" y="74" fill="#ffffff" font-size="24" font-weight="700">Immutable OCI Volume</text>
-    <text x="24" y="108" fill="#dcfce7" font-size="15">ConfigHub OCI serves digest-pinned</text>
-    <text x="24" y="130" fill="#8ef2bd" font-size="14" font-family="monospace">cfg@sha256:9f0e</text>
-    <text x="24" y="152" fill="#dcfce7" font-size="15">mounted via volumes[].image.</text>
-    <line x1="24" y1="184" x2="308" y2="184" stroke="#8c5339" stroke-width="1"/>
-    <text x="24" y="214" fill="#8ef2bd" font-size="14" font-weight="700">NATIVE K8S CONFIG LAYER</text>
-    <text x="24" y="240" fill="#faf8f5" font-size="14">• Zero etcd mutation on autoscale</text>
-    <text x="24" y="262" fill="#faf8f5" font-size="14">• No 1 MiB cap (20+ Grafana JSONs)</text>
-    <text x="24" y="284" fill="#faf8f5" font-size="14">• PodSpec visibility + OIDC pulls</text>
+  <!-- Stage 3 -->
+  <g transform="translate(808,244)">
+    <rect x="0" y="0" width="328" height="304" rx="14" fill="#261b15" stroke="#f27138" stroke-width="2.5"/>
+    <text x="26" y="40" fill="#ff9c6e" font-size="13" font-weight="700" letter-spacing="1.2">DAY 3 · KUBERNETES 1.36+</text>
+    <text x="26" y="78" fill="#ffffff" font-size="24" font-weight="700">Immutable OCI Volume</text>
+    <text x="26" y="118" fill="#ffd4be" font-size="15">Mount <tspan fill="#8ef2bd" font-family="monospace">cfg@sha256:9f0e</tspan></text>
+    <text x="26" y="142" fill="#ffd4be" font-size="15">directly via volumes[].image.</text>
+    <line x1="26" y1="176" x2="302" y2="176" stroke="#8c5339"/>
+    <text x="26" y="210" fill="#8ef2bd" font-size="13" font-weight="700" letter-spacing="1">NATIVE K8S CONFIG LAYER</text>
+    <text x="26" y="240" fill="#ffffff" font-size="15">Digest-pinned, full folders,</text>
+    <text x="26" y="268" fill="#dcfce7" font-size="14">1-digest rollback &amp; OIDC pulls.</text>
   </g>
 
-  <text x="56" y="612" fill="#e8e2d9" font-size="16" font-weight="600">ConfigHub’s OCI endpoint becomes the native config layer kubernetes/kubernetes#831 waited 10 years for.</text>
-  <text x="56" y="642" fill="#b5aea3" font-size="14">confighub.com  ·  Code (app@sha256:a1b2) + Config (cfg@sha256:9f0e) mounted side-by-side  ·  cub bundle (v0.99.42)</text>
+  <rect x="64" y="578" width="1072" height="52" rx="10" fill="#163626" stroke="#6ee7a8" stroke-width="1.5"/>
+  <text x="90" y="610" fill="#ffffff" font-size="15"><tspan fill="#8ef2bd" font-weight="700">ZERO REWRITES:  </tspan>Your app reads one file path on Day 1 and Day 3 — ConfigHub handles validation, approvals, and OCI delivery (v0.99.48).</text>
 </svg>

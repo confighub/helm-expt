@@ -5,95 +5,97 @@
       <stop offset="0%" stop-color="#11100f"/>
       <stop offset="100%" stop-color="#1c1916"/>
     </linearGradient>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arrMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#787166"/>
     </marker>
-    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6ee7a8"/>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f27138"/>
     </marker>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <text x="56" y="64" fill="#b5aea3" font-size="16" font-weight="600" letter-spacing="2">THE REAL DEFINITION OF AGENTIC OPS</text>
-  <text x="56" y="108" fill="#faf8f5" font-size="34" font-weight="700">Give Ops the same loop that made AI Coding work</text>
+
+  <text x="64" y="62" fill="#ff9c6e" font-size="15" font-weight="700" letter-spacing="2">SLIDE 1 · THE SAFETY LOOP</text>
+  <text x="64" y="106" fill="#faf8f5" font-size="34" font-weight="700">Give config the loop that made AI coding safe</text>
 
   <!-- Row 1: AI Coding -->
-  <text x="56" y="168" fill="#b5aea3" font-size="16" font-weight="700" letter-spacing="1.2">AI CODING  (GITHUB + CI + CONTAINER REGISTRY)</text>
-  <g transform="translate(56,184)">
-    <rect x="0" y="0" width="196" height="96" rx="10" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
-    <text x="16" y="34" fill="#faf8f5" font-size="17" font-weight="700">1. Agent Edits</text>
-    <text x="16" y="60" fill="#d6cfc4" font-size="14">Typed source code</text>
-    <text x="16" y="80" fill="#b5aea3" font-size="13">isolated on a branch</text>
+  <text x="64" y="166" fill="#b5aea3" font-size="14" font-weight="700" letter-spacing="1.4">AI CODING  ·  GITHUB + CI + CONTAINER REGISTRY</text>
+  <g transform="translate(64,184)">
+    <rect x="0" y="0" width="192" height="106" rx="12" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="18" y="38" fill="#faf8f5" font-size="17" font-weight="700">1. Agent Edits</text>
+    <text x="18" y="68" fill="#d6cfc4" font-size="14">Typed source code</text>
+    <text x="18" y="90" fill="#b5aea3" font-size="13">on an isolated branch</text>
 
-    <line x1="196" y1="48" x2="220" y2="48" stroke="#787166" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="192" y1="53" x2="216" y2="53" stroke="#787166" stroke-width="2" marker-end="url(#arrMuted)"/>
 
-    <rect x="224" y="0" width="196" height="96" rx="10" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
-    <text x="240" y="34" fill="#faf8f5" font-size="17" font-weight="700">2. Compiler &amp; CI</text>
-    <text x="240" y="60" fill="#d6cfc4" font-size="14">Instant pass/fail</text>
-    <text x="240" y="80" fill="#b5aea3" font-size="13">before merge</text>
+    <rect x="220" y="0" width="192" height="106" rx="12" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="238" y="38" fill="#faf8f5" font-size="17" font-weight="700">2. Compiler &amp; CI</text>
+    <text x="238" y="68" fill="#d6cfc4" font-size="14">Instant pass/fail</text>
+    <text x="238" y="90" fill="#b5aea3" font-size="13">before merge</text>
 
-    <line x1="420" y1="48" x2="444" y2="48" stroke="#787166" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="412" y1="53" x2="436" y2="53" stroke="#787166" stroke-width="2" marker-end="url(#arrMuted)"/>
 
-    <rect x="448" y="0" width="196" height="96" rx="10" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
-    <text x="464" y="34" fill="#faf8f5" font-size="17" font-weight="700">3. PR Approval</text>
-    <text x="464" y="60" fill="#d6cfc4" font-size="14">Human reviews diff</text>
-    <text x="464" y="80" fill="#b5aea3" font-size="13">&amp; merges main</text>
+    <rect x="440" y="0" width="192" height="106" rx="12" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="458" y="38" fill="#faf8f5" font-size="17" font-weight="700">3. Human Review</text>
+    <text x="458" y="68" fill="#d6cfc4" font-size="14">PR diff &amp; approval</text>
+    <text x="458" y="90" fill="#b5aea3" font-size="13">before main</text>
 
-    <line x1="644" y1="48" x2="668" y2="48" stroke="#787166" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="632" y1="53" x2="656" y2="53" stroke="#787166" stroke-width="2" marker-end="url(#arrMuted)"/>
 
-    <rect x="672" y="0" width="196" height="96" rx="10" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
-    <text x="688" y="34" fill="#faf8f5" font-size="17" font-weight="700">4. Immutable OCI</text>
-    <text x="688" y="60" fill="#e8e2d9" font-size="14" font-family="monospace">app@sha256:a1b2</text>
-    <text x="688" y="80" fill="#b5aea3" font-size="13">content-addressed</text>
+    <rect x="660" y="0" width="192" height="106" rx="12" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="678" y="38" fill="#faf8f5" font-size="17" font-weight="700">4. Immutable OCI</text>
+    <text x="678" y="68" fill="#e8e2d9" font-size="14" font-family="monospace">app@sha256:a1b2</text>
+    <text x="678" y="90" fill="#b5aea3" font-size="13">pinned by digest</text>
 
-    <line x1="868" y1="48" x2="892" y2="48" stroke="#787166" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="852" y1="53" x2="876" y2="53" stroke="#787166" stroke-width="2" marker-end="url(#arrMuted)"/>
 
-    <rect x="896" y="0" width="192" height="96" rx="10" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
-    <text x="912" y="34" fill="#faf8f5" font-size="17" font-weight="700">5. Safe Rollout</text>
-    <text x="912" y="60" fill="#d6cfc4" font-size="14">Rolling update &amp;</text>
-    <text x="912" y="80" fill="#b5aea3" font-size="13">1-digest rollback</text>
+    <rect x="880" y="0" width="192" height="106" rx="12" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="898" y="38" fill="#faf8f5" font-size="17" font-weight="700">5. Safe Rollout</text>
+    <text x="898" y="68" fill="#d6cfc4" font-size="14">Rolling update &amp;</text>
+    <text x="898" y="90" fill="#b5aea3" font-size="13">1-digest rollback</text>
   </g>
 
-  <!-- Row 2: Agentic Ops with ConfigHub -->
-  <text x="56" y="344" fill="#6ee7a8" font-size="16" font-weight="700" letter-spacing="1.2">AGENTIC OPS  (CONFIGHUB = REGISTRY + VALIDATOR + APPROVAL GATE)</text>
-  <g transform="translate(56,360)">
-    <rect x="0" y="0" width="196" height="106" rx="10" fill="#261b15" stroke="#6ee7a8" stroke-width="2"/>
-    <text x="16" y="34" fill="#ffffff" font-size="17" font-weight="700">1. Agent Edits</text>
-    <text x="16" y="60" fill="#dcfce7" font-size="14">Structured YAML</text>
-    <text x="16" y="82" fill="#b5aea3" font-size="13">preview / staging only</text>
+  <!-- Row 2: ConfigHub Agentic Ops -->
+  <text x="64" y="348" fill="#8ef2bd" font-size="14" font-weight="700" letter-spacing="1.4">AGENTIC OPS  ·  CONFIGHUB (VALIDATOR + APPROVAL GATE + OCI BUNDLES)</text>
+  <g transform="translate(64,366)">
+    <rect x="0" y="0" width="192" height="114" rx="12" fill="#261b15" stroke="#f27138" stroke-width="2"/>
+    <text x="18" y="38" fill="#ffffff" font-size="17" font-weight="700">1. Agent Edits</text>
+    <text x="18" y="68" fill="#ffd4be" font-size="14">Structured YAML</text>
+    <text x="18" y="92" fill="#d6cfc4" font-size="13">staging / preview only</text>
 
-    <line x1="196" y1="53" x2="220" y2="53" stroke="#6ee7a8" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+    <line x1="192" y1="57" x2="216" y2="57" stroke="#f27138" stroke-width="2.5" marker-end="url(#arrOrange)"/>
 
-    <rect x="224" y="0" width="196" height="106" rx="10" fill="#261b15" stroke="#6ee7a8" stroke-width="2"/>
-    <text x="240" y="34" fill="#ffffff" font-size="17" font-weight="700">2. Config Compiler</text>
-    <text x="240" y="60" fill="#dcfce7" font-size="14" font-family="monospace">--validate-config</text>
-    <text x="240" y="82" fill="#b5aea3" font-size="13">+ Policy Triggers</text>
+    <rect x="220" y="0" width="192" height="114" rx="12" fill="#261b15" stroke="#f27138" stroke-width="2"/>
+    <text x="238" y="38" fill="#ffffff" font-size="17" font-weight="700">2. Auto-Validate</text>
+    <text x="238" y="68" fill="#ffd4be" font-size="14" font-family="monospace">--validate-config</text>
+    <text x="238" y="92" fill="#d6cfc4" font-size="13">+ Policy Triggers</text>
 
-    <line x1="420" y1="53" x2="444" y2="53" stroke="#6ee7a8" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+    <line x1="412" y1="57" x2="436" y2="57" stroke="#f27138" stroke-width="2.5" marker-end="url(#arrOrange)"/>
 
-    <rect x="448" y="0" width="196" height="106" rx="10" fill="#261b15" stroke="#6ee7a8" stroke-width="2"/>
-    <text x="464" y="34" fill="#ffffff" font-size="17" font-weight="700">3. Approval Gate</text>
-    <text x="464" y="60" fill="#dcfce7" font-size="14">cub inbox · diff + why</text>
-    <text x="464" y="82" fill="#d6cfc4" font-size="13">no agent self-approval</text>
+    <rect x="440" y="0" width="192" height="114" rx="12" fill="#261b15" stroke="#6ee7a8" stroke-width="2"/>
+    <text x="458" y="38" fill="#ffffff" font-size="17" font-weight="700">3. Approval Gate</text>
+    <text x="458" y="68" fill="#dcfce7" font-size="14">cub inbox · diff + why</text>
+    <text x="458" y="92" fill="#d6cfc4" font-size="13">named human sign-off</text>
 
-    <line x1="644" y1="53" x2="668" y2="53" stroke="#6ee7a8" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+    <line x1="632" y1="57" x2="656" y2="57" stroke="#f27138" stroke-width="2.5" marker-end="url(#arrOrange)"/>
 
-    <rect x="672" y="0" width="196" height="106" rx="10" fill="#261b15" stroke="#6ee7a8" stroke-width="2"/>
-    <text x="688" y="34" fill="#ffffff" font-size="17" font-weight="700">4. Immutable OCI</text>
-    <text x="688" y="60" fill="#8ef2bd" font-size="14" font-family="monospace">cfg@sha256:9f0e</text>
-    <text x="688" y="82" fill="#b5aea3" font-size="13">no 1 MiB etcd cap</text>
+    <rect x="660" y="0" width="192" height="114" rx="12" fill="#261b15" stroke="#6ee7a8" stroke-width="2"/>
+    <text x="678" y="38" fill="#ffffff" font-size="17" font-weight="700">4. Immutable OCI</text>
+    <text x="678" y="68" fill="#8ef2bd" font-size="14" font-family="monospace">cfg@sha256:9f0e</text>
+    <text x="678" y="92" fill="#d6cfc4" font-size="13">signed &amp; versioned</text>
 
-    <line x1="868" y1="53" x2="892" y2="53" stroke="#6ee7a8" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+    <line x1="852" y1="57" x2="876" y2="57" stroke="#f27138" stroke-width="2.5" marker-end="url(#arrOrange)"/>
 
-    <rect x="896" y="0" width="192" height="106" rx="10" fill="#261b15" stroke="#6ee7a8" stroke-width="2"/>
-    <text x="912" y="34" fill="#ffffff" font-size="17" font-weight="700">5. K8s Mount</text>
-    <text x="912" y="60" fill="#dcfce7" font-size="14" font-family="monospace">volumes[].image</text>
-    <text x="912" y="82" fill="#b5aea3" font-size="13">zero etcd mutation</text>
+    <rect x="880" y="0" width="192" height="114" rx="12" fill="#261b15" stroke="#6ee7a8" stroke-width="2"/>
+    <text x="898" y="38" fill="#ffffff" font-size="17" font-weight="700">5. K8s Mount</text>
+    <text x="898" y="68" fill="#8ef2bd" font-size="14" font-family="monospace">volumes[].image</text>
+    <text x="898" y="92" fill="#d6cfc4" font-size="13">+ full cub audit trail</text>
   </g>
 
-  <!-- Contrast bar at bottom -->
-  <rect x="56" y="518" width="1088" height="72" rx="10" fill="#2a161c" stroke="#f87171" stroke-width="1.5"/>
-  <text x="80" y="548" font-size="16"><tspan fill="#fca5a5" font-weight="700">WHY “kubectl-ai / RAW MCP ON PROD” FAILS:</tspan><tspan fill="#f1f5f9">  No config compiler · In-place etcd mutation · No human approval gate</tspan></text>
-  <text x="80" y="574" fill="#d6cfc4" font-size="14">GitHub governs immutable code.  ConfigHub governs immutable operational state.  Both mount cleanly side-by-side in Kubernetes.</text>
+  <!-- Positive takeaway bar -->
+  <rect x="64" y="534" width="1072" height="66" rx="12" fill="#163626" stroke="#6ee7a8" stroke-width="1.5"/>
+  <text x="90" y="564" fill="#8ef2bd" font-size="15" font-weight="700">WHY TEAMS PICK THIS:</text>
+  <text x="278" y="564" fill="#ffffff" font-size="15">Code and operational state get the same compiler, immutable digest, and human review —</text>
+  <text x="90" y="588" fill="#dcfce7" font-size="14">mounting side-by-side in Kubernetes so SREs can trust AI-assisted operations in production.</text>
 
-  <text x="56" y="638" fill="#b5aea3" font-size="14">confighub.com  ·  Open-Source ConfigHub + Plugin v0.99.42  ·  OCI Config Bundles + cub inbox + cub audit</text>
+  <text x="64" y="638" fill="#b5aea3" font-size="14">confighub.com  ·  MIT AI Plugin v0.99.48  ·  OCI Config Bundles + cub inbox + cub audit</text>
 </svg>

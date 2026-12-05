@@ -7,71 +7,66 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <text x="56" y="62" fill="#f87171" font-size="15" font-weight="700" letter-spacing="2">HARD USER PROBLEMS SOLVED</text>
-  <text x="56" y="106" fill="#faf8f5" font-size="33" font-weight="700">Three decade-old config traps — eliminated</text>
 
-  <!-- Column 1 -->
-  <g transform="translate(56,144)">
-    <rect x="0" y="0" width="340" height="446" rx="12" fill="#191715"/>
-    <rect x="0" y="0" width="340" height="196" rx="12" fill="#2a161c"/>
-    <rect x="0" y="180" width="340" height="16" fill="#2a161c"/>
-    <text x="24" y="38" fill="#fca5a5" font-size="14" font-weight="700" letter-spacing="1.2">TRAP 1  ·  IN-PLACE ETCD MUTATION</text>
-    <text x="24" y="76" fill="#faf8f5" font-size="16" font-style="italic">“Bad config paused pod 1, then</text>
-    <text x="24" y="100" fill="#faf8f5" font-size="16" font-style="italic">autoscaling scaled up — and all</text>
-    <text x="24" y="124" fill="#faf8f5" font-size="16" font-style="italic">new pods booted the broken</text>
-    <text x="24" y="148" fill="#faf8f5" font-size="16" font-style="italic">config straight out of etcd!”</text>
+  <text x="64" y="62" fill="#ff9c6e" font-size="15" font-weight="700" letter-spacing="2">SLIDE 2 · PROBLEMS SOLVED</text>
+  <text x="64" y="106" fill="#faf8f5" font-size="34" font-weight="700">Three classic Kubernetes config headaches — solved</text>
 
-    <line x1="0" y1="196" x2="340" y2="196" stroke="#6ee7a8" stroke-width="2"/>
-    <text x="24" y="236" fill="#6ee7a8" font-size="15" font-weight="700">SOLVED · IMMUTABLE DIGESTS</text>
-    <text x="24" y="272" fill="#e8e2d9" font-size="15">PodSpec v1 pins <tspan fill="#8ef2bd" font-size="14" font-family="monospace">@sha256:aaa</tspan></text>
-    <text x="24" y="298" fill="#e8e2d9" font-size="15">PodSpec v2 pins <tspan fill="#8ef2bd" font-size="14" font-family="monospace">@sha256:bbb</tspan></text>
-    <text x="24" y="340" fill="#d6cfc4" font-size="15">Even if v2 crashes pod 1, old,</text>
-    <text x="24" y="364" fill="#d6cfc4" font-size="15">restarted, &amp; autoscaled pods</text>
-    <text x="24" y="388" fill="#faf8f5" font-size="15" font-weight="600">still mount immutable v1.</text>
-    <rect x="0" y="0" width="340" height="446" rx="12" fill="none" stroke="#4a443c" stroke-width="1.5"/>
+  <!-- Card 1 -->
+  <g transform="translate(64,148)">
+    <rect x="0" y="0" width="336" height="428" rx="14" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <rect x="24" y="24" width="142" height="28" rx="6" fill="#3a2216"/>
+    <text x="38" y="43" fill="#ff9c6e" font-size="13" font-weight="700" letter-spacing="1">01 · AUTOSCALE</text>
+    <text x="24" y="86" fill="#ffffff" font-size="22" font-weight="700">Consistent pods</text>
+    <text x="24" y="122" fill="#d6cfc4" font-size="15">Updating a ConfigMap in place</text>
+    <text x="24" y="146" fill="#d6cfc4" font-size="15">can boot new autoscaled pods</text>
+    <text x="24" y="170" fill="#d6cfc4" font-size="15">with an unverified edit.</text>
+
+    <line x1="24" y1="208" x2="312" y2="208" stroke="#f27138" stroke-width="1.5" opacity="0.6"/>
+
+    <text x="24" y="244" fill="#8ef2bd" font-size="14" font-weight="700" letter-spacing="1">WITH CONFIGHUB OCI</text>
+    <text x="24" y="280" fill="#8ef2bd" font-size="14" font-family="monospace">v1 → cfg@sha256:aaa</text>
+    <text x="24" y="306" fill="#8ef2bd" font-size="14" font-family="monospace">v2 → cfg@sha256:bbb</text>
+    <text x="24" y="352" fill="#faf8f5" font-size="15" font-weight="600">Old &amp; autoscaled pods always</text>
+    <text x="24" y="376" fill="#faf8f5" font-size="15" font-weight="600">mount their exact pinned digest.</text>
   </g>
 
-  <!-- Column 2 -->
-  <g transform="translate(430,144)">
-    <rect x="0" y="0" width="340" height="446" rx="12" fill="#191715"/>
-    <rect x="0" y="0" width="340" height="196" rx="12" fill="#2a161c"/>
-    <rect x="0" y="180" width="340" height="16" fill="#2a161c"/>
-    <text x="24" y="38" fill="#fca5a5" font-size="14" font-weight="700" letter-spacing="1.2">TRAP 2  ·  1 MiB CAP &amp; ESCAPING</text>
-    <text x="24" y="76" fill="#faf8f5" font-size="16" font-style="italic">“20+ Grafana JSONs, OPA rules,</text>
-    <text x="24" y="100" fill="#faf8f5" font-size="16" font-style="italic">&amp; routing tables blow past etcd’s</text>
-    <text x="24" y="124" fill="#faf8f5" font-size="16" font-style="italic">1 MiB ConfigMap limit and break</text>
-    <text x="24" y="148" fill="#faf8f5" font-size="16" font-style="italic">when escaped inside Helm YAML.”</text>
+  <!-- Card 2 -->
+  <g transform="translate(432,148)">
+    <rect x="0" y="0" width="336" height="428" rx="14" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <rect x="24" y="24" width="154" height="28" rx="6" fill="#3a2216"/>
+    <text x="38" y="43" fill="#ff9c6e" font-size="13" font-weight="700" letter-spacing="1">02 · LARGE FILES</text>
+    <text x="24" y="86" fill="#ffffff" font-size="22" font-weight="700">No 1 MiB ceiling</text>
+    <text x="24" y="122" fill="#d6cfc4" font-size="15">Grafana dashboards, OPA rules,</text>
+    <text x="24" y="146" fill="#d6cfc4" font-size="15">and routing tables quickly outgrow</text>
+    <text x="24" y="170" fill="#d6cfc4" font-size="15">etcd’s 1 MiB ConfigMap limit.</text>
 
-    <line x1="0" y1="196" x2="340" y2="196" stroke="#6ee7a8" stroke-width="2"/>
-    <text x="24" y="236" fill="#6ee7a8" font-size="15" font-weight="700">SOLVED · REAL FILESYSTEM VIA CRI</text>
-    <text x="24" y="272" fill="#e8e2d9" font-size="15">Config is a real versioned directory</text>
-    <text x="24" y="298" fill="#e8e2d9" font-size="15">mounted read-only at <tspan fill="#8ef2bd" font-size="14" font-family="monospace">/etc/&lt;app&gt;/</tspan></text>
-    <text x="24" y="340" fill="#d6cfc4" font-size="15">• No 1 MiB etcd ceiling</text>
-    <text x="24" y="366" fill="#d6cfc4" font-size="15">• No YAML-in-YAML escaping</text>
-    <text x="24" y="392" fill="#faf8f5" font-size="15" font-weight="600">• Pulled directly by kubelet (0 sidecars)</text>
-    <rect x="0" y="0" width="340" height="446" rx="12" fill="none" stroke="#4a443c" stroke-width="1.5"/>
+    <line x1="24" y1="208" x2="312" y2="208" stroke="#f27138" stroke-width="1.5" opacity="0.6"/>
+
+    <text x="24" y="244" fill="#8ef2bd" font-size="14" font-weight="700" letter-spacing="1">WITH CONFIGHUB OCI</text>
+    <text x="24" y="280" fill="#e8e2d9" font-size="15">Mount a real versioned folder</text>
+    <text x="24" y="306" fill="#8ef2bd" font-size="14" font-family="monospace">read-only at /etc/&lt;app&gt;/</text>
+    <text x="24" y="352" fill="#faf8f5" font-size="15" font-weight="600">Pulled directly by kubelet —</text>
+    <text x="24" y="376" fill="#faf8f5" font-size="15" font-weight="600">no sidecars, no YAML escaping.</text>
   </g>
 
-  <!-- Column 3 -->
-  <g transform="translate(804,144)">
-    <rect x="0" y="0" width="340" height="446" rx="12" fill="#191715"/>
-    <rect x="0" y="0" width="340" height="196" rx="12" fill="#2a161c"/>
-    <rect x="0" y="180" width="340" height="16" fill="#2a161c"/>
-    <text x="24" y="38" fill="#fca5a5" font-size="14" font-weight="700" letter-spacing="1.2">TRAP 3  ·  SDK LOCK-IN OR REBUILDS</text>
-    <text x="24" y="76" fill="#faf8f5" font-size="16" font-style="italic">“To get real config versioning,</text>
-    <text x="24" y="100" fill="#faf8f5" font-size="16" font-style="italic">we either embedded a vendor SDK</text>
-    <text x="24" y="124" fill="#faf8f5" font-size="16" font-style="italic">or rebuilt our Docker image on</text>
-    <text x="24" y="148" fill="#faf8f5" font-size="16" font-style="italic">every routing tweak.”</text>
+  <!-- Card 3 -->
+  <g transform="translate(800,148)">
+    <rect x="0" y="0" width="336" height="428" rx="14" fill="#261b15" stroke="#f27138" stroke-width="2"/>
+    <rect x="24" y="24" width="166" height="28" rx="6" fill="#163626"/>
+    <text x="38" y="43" fill="#8ef2bd" font-size="13" font-weight="700" letter-spacing="1">03 · FAST RELEASES</text>
+    <text x="24" y="86" fill="#ffffff" font-size="22" font-weight="700">Zero image rebuilds</text>
+    <text x="24" y="122" fill="#ffd4be" font-size="15">Teams often rebuild containers</text>
+    <text x="24" y="146" fill="#ffd4be" font-size="15">or embed custom SDKs just to</text>
+    <text x="24" y="170" fill="#ffd4be" font-size="15">ship versioned config changes.</text>
 
-    <line x1="0" y1="196" x2="340" y2="196" stroke="#6ee7a8" stroke-width="2"/>
-    <text x="24" y="236" fill="#6ee7a8" font-size="15" font-weight="700">SOLVED · DECOUPLED OCI ARTIFACTS</text>
-    <text x="24" y="272" fill="#8ef2bd" font-size="14" font-family="monospace">app:v1.2@sha256:a1b2</text>
-    <text x="24" y="298" fill="#8ef2bd" font-size="14" font-family="monospace">cfg:v1.14@sha256:9f0e</text>
-    <text x="24" y="340" fill="#d6cfc4" font-size="15">• Roll config 20×/day, 0 image rebuilds</text>
-    <text x="24" y="366" fill="#d6cfc4" font-size="15">• Zero vendor SDKs in app code</text>
-    <text x="24" y="392" fill="#faf8f5" font-size="15" font-weight="600">• Exact digest visible in kubectl get pod</text>
-    <rect x="0" y="0" width="340" height="446" rx="12" fill="none" stroke="#4a443c" stroke-width="1.5"/>
+    <line x1="24" y1="208" x2="312" y2="208" stroke="#6ee7a8" stroke-width="1.5" opacity="0.6"/>
+
+    <text x="24" y="244" fill="#8ef2bd" font-size="14" font-weight="700" letter-spacing="1">WITH CONFIGHUB OCI</text>
+    <text x="24" y="280" fill="#8ef2bd" font-size="14" font-family="monospace">app:v1.2@sha256:a1b2</text>
+    <text x="24" y="306" fill="#8ef2bd" font-size="14" font-family="monospace">cfg:v1.14@sha256:9f0e</text>
+    <text x="24" y="352" fill="#ffffff" font-size="15" font-weight="600">Ship config 20×/day with zero</text>
+    <text x="24" y="376" fill="#ffffff" font-size="15" font-weight="600">rebuilds and full PodSpec visibility.</text>
   </g>
 
-  <text x="56" y="636" fill="#b5aea3" font-size="14">confighub.com  ·  Immutable OCI Config Bundles (Kubernetes 1.36+ volumes[].image)</text>
+  <text x="64" y="632" fill="#b5aea3" font-size="14">confighub.com  ·  Immutable OCI Config Bundles (Kubernetes 1.36+ volumes[].image)</text>
 </svg>
