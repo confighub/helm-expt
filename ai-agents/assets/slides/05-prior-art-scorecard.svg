@@ -7,71 +7,72 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <text x="56" y="60" fill="#6ee7a8" font-size="15" font-weight="700" letter-spacing="2">PRIOR ART SCORECARD</text>
-  <text x="56" y="102" fill="#faf8f5" font-size="33" font-weight="700">Why New 12-Factor + OCI Image Volumes Beats Prior Art</text>
+
+  <text x="64" y="62" fill="#ff9c6e" font-size="15" font-weight="700" letter-spacing="2">SLIDE 5 · CONFIGURATION COMPARISON</text>
+  <text x="64" y="106" fill="#faf8f5" font-size="34" font-weight="700">How teams ship app config — and why OCI bundles win</text>
 
   <!-- Table Header -->
-  <rect x="56" y="136" width="1088" height="48" rx="8" fill="#1c1a17"/>
-  <text x="76" y="166" fill="#b5aea3" font-size="14" font-weight="700">APPROACH</text>
-  <text x="380" y="166" fill="#b5aea3" font-size="13" font-weight="700" text-anchor="middle">STRUCTURED</text>
-  <text x="500" y="166" fill="#b5aea3" font-size="13" font-weight="700" text-anchor="middle">ZERO SDK</text>
-  <text x="630" y="166" fill="#b5aea3" font-size="13" font-weight="700" text-anchor="middle">IMMUTABLE</text>
-  <text x="760" y="166" fill="#b5aea3" font-size="13" font-weight="700" text-anchor="middle">NO 1 MiB CAP</text>
-  <text x="845" y="166" fill="#b5aea3" font-size="13" font-weight="700">KEY MECHANISM / TRADE-OFF</text>
+  <rect x="64" y="138" width="1072" height="46" rx="8" fill="#1c1a17"/>
+  <text x="86" y="167" fill="#b5aea3" font-size="13" font-weight="700" letter-spacing="1">APPROACH</text>
+  <text x="390" y="167" fill="#b5aea3" font-size="13" font-weight="700" text-anchor="middle">SCHEMA</text>
+  <text x="500" y="167" fill="#b5aea3" font-size="13" font-weight="700" text-anchor="middle">NO SDK</text>
+  <text x="616" y="167" fill="#b5aea3" font-size="13" font-weight="700" text-anchor="middle">IMMUTABLE</text>
+  <text x="742" y="167" fill="#b5aea3" font-size="13" font-weight="700" text-anchor="middle">&gt;1 MiB</text>
+  <text x="826" y="167" fill="#b5aea3" font-size="13" font-weight="700" letter-spacing="1">PRACTICAL TRADE-OFF</text>
 
   <!-- Row 1 -->
-  <line x1="56" y1="244" x2="1144" y2="244" stroke="#35312b" stroke-width="1"/>
-  <text x="76" y="220" fill="#e8e2d9" font-size="16" font-weight="600">1. Classic 12-Factor (Env Vars)</text>
-  <text x="380" y="220" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
-  <text x="500" y="220" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
-  <text x="630" y="220" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
-  <text x="760" y="220" fill="#fbbf24" font-size="18" font-weight="700" text-anchor="middle">~</text>
-  <text x="845" y="220" fill="#b5aea3" font-size="14">Flat strings, no schema, agents guess keys</text>
+  <line x1="64" y1="246" x2="1136" y2="246" stroke="#35312b"/>
+  <text x="86" y="222" fill="#e8e2d9" font-size="16" font-weight="600">1. Environment Variables</text>
+  <text x="390" y="222" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
+  <text x="500" y="222" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
+  <text x="616" y="222" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
+  <text x="742" y="222" fill="#fbbf24" font-size="18" font-weight="700" text-anchor="middle">~</text>
+  <text x="826" y="222" fill="#b5aea3" font-size="14">Flat strings; hard to validate nested config</text>
 
   <!-- Row 2 -->
-  <line x1="56" y1="312" x2="1144" y2="312" stroke="#35312b" stroke-width="1"/>
-  <text x="76" y="286" fill="#e8e2d9" font-size="16" font-weight="600">2. Dynamic Config SDKs / Sidecars</text>
-  <text x="380" y="286" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
-  <text x="500" y="286" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
-  <text x="630" y="286" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
-  <text x="760" y="286" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
-  <text x="845" y="286" fill="#b5aea3" font-size="14">Vendor lock-in, blasts all pods, no K8s rev</text>
+  <line x1="64" y1="312" x2="1136" y2="312" stroke="#35312b"/>
+  <text x="86" y="288" fill="#e8e2d9" font-size="16" font-weight="600">2. Dynamic Config SDKs</text>
+  <text x="390" y="288" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
+  <text x="500" y="288" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
+  <text x="616" y="288" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
+  <text x="742" y="288" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
+  <text x="826" y="288" fill="#b5aea3" font-size="14">Couples app code; bypasses K8s rollouts</text>
 
   <!-- Row 3 -->
-  <line x1="56" y1="380" x2="1144" y2="380" stroke="#35312b" stroke-width="1"/>
-  <text x="76" y="354" fill="#e8e2d9" font-size="16" font-weight="600">3. Mutated ConfigMap + Reloader</text>
-  <text x="380" y="354" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
+  <line x1="64" y1="378" x2="1136" y2="378" stroke="#35312b"/>
+  <text x="86" y="354" fill="#e8e2d9" font-size="16" font-weight="600">3. Mutable ConfigMaps</text>
+  <text x="390" y="354" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
   <text x="500" y="354" fill="#fbbf24" font-size="18" font-weight="700" text-anchor="middle">~</text>
-  <text x="630" y="354" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
-  <text x="760" y="354" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
-  <text x="845" y="354" fill="#b5aea3" font-size="14">Corrupts etcd on autoscale; 1 MiB ceiling</text>
+  <text x="616" y="354" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
+  <text x="742" y="354" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
+  <text x="826" y="354" fill="#b5aea3" font-size="14">In-place edits affect autoscaling; 1 MiB cap</text>
 
   <!-- Row 4 -->
-  <line x1="56" y1="448" x2="1144" y2="448" stroke="#35312b" stroke-width="1"/>
-  <text x="76" y="422" fill="#e8e2d9" font-size="16" font-weight="600">4. Kustomize Hashed ConfigMaps</text>
-  <text x="380" y="422" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
-  <text x="500" y="422" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
-  <text x="630" y="422" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
-  <text x="760" y="422" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
-  <text x="845" y="422" fill="#b5aea3" font-size="14">etcd bloat / GC hazard; still 1 MiB cap</text>
+  <line x1="64" y1="444" x2="1136" y2="444" stroke="#35312b"/>
+  <text x="86" y="420" fill="#e8e2d9" font-size="16" font-weight="600">4. Hashed ConfigMaps</text>
+  <text x="390" y="420" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
+  <text x="500" y="420" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
+  <text x="616" y="420" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
+  <text x="742" y="420" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
+  <text x="826" y="420" fill="#b5aea3" font-size="14">Grows etcd history; still capped at 1 MiB</text>
 
   <!-- Row 5 -->
-  <line x1="56" y1="516" x2="1144" y2="516" stroke="#35312b" stroke-width="1"/>
-  <text x="76" y="490" fill="#e8e2d9" font-size="16" font-weight="600">5. Pure GitOps Files in Git</text>
-  <text x="380" y="490" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
-  <text x="500" y="490" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
-  <text x="630" y="490" fill="#fbbf24" font-size="18" font-weight="700" text-anchor="middle">~</text>
-  <text x="760" y="490" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
-  <text x="845" y="490" fill="#b5aea3" font-size="14">Still hits ConfigMap limits; no app compiler</text>
+  <line x1="64" y1="510" x2="1136" y2="510" stroke="#35312b"/>
+  <text x="86" y="486" fill="#e8e2d9" font-size="16" font-weight="600">5. Plain GitOps YAML</text>
+  <text x="390" y="486" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
+  <text x="500" y="486" fill="#6ee7a8" font-size="18" font-weight="700" text-anchor="middle">✓</text>
+  <text x="616" y="486" fill="#fbbf24" font-size="18" font-weight="700" text-anchor="middle">~</text>
+  <text x="742" y="486" fill="#f87171" font-size="18" font-weight="700" text-anchor="middle">✗</text>
+  <text x="826" y="486" fill="#b5aea3" font-size="14">Great for git history; lacks app validation</text>
 
-  <!-- Row 6 Highlight: ConfigHub -->
-  <rect x="56" y="528" width="1088" height="68" rx="10" fill="#261b15" stroke="#6ee7a8" stroke-width="2"/>
-  <text x="76" y="568" fill="#8ef2bd" font-size="17" font-weight="700">New 12-Factor + ConfigHub OCI</text>
-  <text x="380" y="568" fill="#6ee7a8" font-size="20" font-weight="700" text-anchor="middle">✓</text>
-  <text x="500" y="568" fill="#6ee7a8" font-size="20" font-weight="700" text-anchor="middle">✓</text>
-  <text x="630" y="568" fill="#6ee7a8" font-size="20" font-weight="700" text-anchor="middle">✓</text>
-  <text x="760" y="568" fill="#6ee7a8" font-size="20" font-weight="700" text-anchor="middle">✓</text>
-  <text x="845" y="568" fill="#faf8f5" font-size="15" font-weight="600">volumes[].image + --validate-config</text>
+  <!-- Row 6 Highlight -->
+  <rect x="64" y="528" width="1072" height="68" rx="12" fill="#261b15" stroke="#f27138" stroke-width="2.5"/>
+  <text x="86" y="568" fill="#ffffff" font-size="17" font-weight="700">New 12-Factor + ConfigHub OCI</text>
+  <text x="390" y="568" fill="#8ef2bd" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+  <text x="500" y="568" fill="#8ef2bd" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+  <text x="616" y="568" fill="#8ef2bd" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+  <text x="742" y="568" fill="#8ef2bd" font-size="20" font-weight="700" text-anchor="middle">✓</text>
+  <text x="826" y="568" fill="#ffd4be" font-size="15" font-weight="600">volumes[].image + --validate-config</text>
 
-  <text x="56" y="640" fill="#b5aea3" font-size="14">confighub.com  ·  Back to classic Unix files + OCI immutability + Kubernetes 1.36 Image Volumes</text>
+  <text x="64" y="638" fill="#b5aea3" font-size="14">confighub.com  ·  Plain Unix config files + OCI immutability + Kubernetes 1.36 Image Volumes</text>
 </svg>

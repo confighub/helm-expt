@@ -3,48 +3,43 @@
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#11100f"/>
-      <stop offset="60%" stop-color="#1a1714"/>
+      <stop offset="65%" stop-color="#1a1714"/>
       <stop offset="100%" stop-color="#2a1e17"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <g opacity="0.12" stroke="#ff9c6e" stroke-width="1">
-    <line x1="680" y1="0" x2="680" y2="675"/><line x1="760" y1="0" x2="760" y2="675"/>
-    <line x1="840" y1="0" x2="840" y2="675"/><line x1="920" y1="0" x2="920" y2="675"/>
-    <line x1="1000" y1="0" x2="1000" y2="675"/><line x1="1080" y1="0" x2="1080" y2="675"/>
-    <line x1="600" y1="120" x2="1200" y2="120"/><line x1="600" y1="200" x2="1200" y2="200"/>
-    <line x1="600" y1="280" x2="1200" y2="280"/><line x1="600" y1="360" x2="1200" y2="360"/>
-    <line x1="600" y1="440" x2="1200" y2="440"/><line x1="600" y1="520" x2="1200" y2="520"/>
-  </g>
-  <rect x="72" y="128" width="272" height="34" rx="17" fill="#261b15" stroke="#6ee7a8" stroke-width="1.5"/>
-  <text x="208" y="150" fill="#8ef2bd" font-size="14" font-weight="700" text-anchor="middle" letter-spacing="1.8">CONFIGHUB  ·  AGENTIC OPS</text>
-
-  <rect x="360" y="128" width="292" height="34" rx="17" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
-  <text x="506" y="150" fill="#d6cfc4" font-size="13" font-weight="600" text-anchor="middle" letter-spacing="1.2">OPEN SOURCE · PLUGIN v0.99.42</text>
-
-  <text x="72" y="244" fill="#ffffff" font-size="56" font-weight="700">Agentic Ops, Done Right</text>
-  <text x="72" y="308" fill="#dcfce7" font-size="26" font-weight="500">Compiler + Immutable OCI Artifact + Human Approval Gate</text>
-  <text x="72" y="344" fill="#dcfce7" font-size="26" font-weight="500">for Operational State</text>
-
-  <line x1="72" y1="396" x2="620" y2="396" stroke="#6ee7a8" stroke-width="2" opacity="0.6"/>
-
-  <text x="72" y="444" fill="#e8e2d9" font-size="20">GitHub governs immutable code.</text>
-  <text x="72" y="478" fill="#8ef2bd" font-size="20" font-weight="600">ConfigHub governs immutable operational state.</text>
-
-  <!-- Feature pills -->
-  <g transform="translate(72,520)">
-    <rect x="0" y="0" width="256" height="32" rx="8" fill="#261b15" stroke="#8c5339" stroke-width="1"/>
-    <text x="128" y="21" fill="#dcfce7" font-size="13" font-weight="600" text-anchor="middle">New 12-Factor (--validate-config)</text>
-
-    <rect x="270" y="0" width="276" height="32" rx="8" fill="#261b15" stroke="#8c5339" stroke-width="1"/>
-    <text x="408" y="21" fill="#dcfce7" font-size="13" font-weight="600" text-anchor="middle">K8s 1.36+ OCI Image Volumes (#831)</text>
-
-    <rect x="560" y="0" width="212" height="32" rx="8" fill="#261b15" stroke="#8c5339" stroke-width="1"/>
-    <text x="666" y="21" fill="#dcfce7" font-size="13" font-weight="600" text-anchor="middle">PR-Label Isolated Envs</text>
-
-    <rect x="786" y="0" width="204" height="32" rx="8" fill="#261b15" stroke="#8c5339" stroke-width="1"/>
-    <text x="888" y="21" fill="#8ef2bd" font-size="13" font-weight="600" font-family="monospace" text-anchor="middle">cub inbox · cub audit</text>
+  <g opacity="0.1" stroke="#ff9c6e" stroke-width="1">
+    <line x1="720" y1="0" x2="720" y2="675"/><line x1="840" y1="0" x2="840" y2="675"/>
+    <line x1="960" y1="0" x2="960" y2="675"/><line x1="1080" y1="0" x2="1080" y2="675"/>
+    <line x1="640" y1="140" x2="1200" y2="140"/><line x1="640" y1="260" x2="1200" y2="260"/>
+    <line x1="640" y1="380" x2="1200" y2="380"/><line x1="640" y1="500" x2="1200" y2="500"/>
   </g>
 
-  <text x="72" y="612" fill="#b5aea3" font-size="15">confighub.com  ·  github.com/confighubai/confighub-mini-plugin  ·  Apache-2.0 / MIT Open Source</text>
+  <rect x="72" y="116" width="272" height="34" rx="17" fill="#261b15" stroke="#f27138" stroke-width="1.5"/>
+  <text x="208" y="138" fill="#ff9c6e" font-size="14" font-weight="700" text-anchor="middle" letter-spacing="1.8">CONFIGHUB  ·  AGENTIC OPS</text>
+
+  <rect x="360" y="116" width="248" height="34" rx="17" fill="#163626" stroke="#6ee7a8" stroke-width="1.5"/>
+  <text x="484" y="138" fill="#8ef2bd" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.2">MIT AI PLUGIN · v0.99.48</text>
+
+  <text x="72" y="236" fill="#ffffff" font-size="54" font-weight="700">Ship agent-edited config</text>
+  <text x="72" y="300" fill="#ffffff" font-size="54" font-weight="700">as safely as code.</text>
+  <text x="72" y="362" fill="#d6cfc4" font-size="23" font-weight="500">Compiler checks · Immutable OCI Config Bundles · Human approval gates</text>
+
+  <line x1="72" y1="412" x2="640" y2="412" stroke="#f27138" stroke-width="2.5" opacity="0.75"/>
+
+  <text x="72" y="462" fill="#e8e2d9" font-size="21">GitHub governs immutable code.</text>
+  <text x="72" y="498" fill="#8ef2bd" font-size="21" font-weight="600">ConfigHub governs immutable operational state.</text>
+
+  <g transform="translate(72,542)">
+    <rect x="0" y="0" width="268" height="36" rx="8" fill="#1c1a17" stroke="#4a443c"/>
+    <text x="134" y="23" fill="#faf8f5" font-size="14" font-weight="600" text-anchor="middle">--validate-config + cub inbox</text>
+
+    <rect x="284" y="0" width="286" height="36" rx="8" fill="#1c1a17" stroke="#4a443c"/>
+    <text x="427" y="23" fill="#faf8f5" font-size="14" font-weight="600" text-anchor="middle">K8s 1.36+ OCI Image Volumes</text>
+
+    <rect x="586" y="0" width="248" height="36" rx="8" fill="#1c1a17" stroke="#4a443c"/>
+    <text x="710" y="23" fill="#faf8f5" font-size="14" font-weight="600" text-anchor="middle">Isolated PR Environments</text>
+  </g>
+
+  <text x="72" y="626" fill="#b5aea3" font-size="14">confighub.com  ·  github.com/confighubai/confighub-mini-plugin  ·  Claude Code · Codex · Google Antigravity</text>
 </svg>
