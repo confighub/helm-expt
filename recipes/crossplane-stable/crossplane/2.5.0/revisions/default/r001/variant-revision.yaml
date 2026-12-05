@@ -1,0 +1,23 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "default-r001"
+  labels:
+    confighub.io/chart-ref: "crossplane-stable/crossplane"
+    confighub.io/chart-version: "2.5.0"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  variant: "../../../variants/default/variant.yaml"
+  revision: "r001"
+  digest: "787b1057468a696ed17cefefa7d6880748d92000e54d168f0b335792c01bca64"
+  digestInputs:
+    recipeSHA256: "79307535c72fd1f1e61cf14c3a0ee79a9d6ebade612efb7b6534508c50c08550"
+    variantSHA256: "ba125a38b0acfab881481a8b191a9d5510d68ae6b50fab0fa2a848989d81e564"
+    effectiveValuesSHA256: "7e6fa03c854c62a2e08dd28560c33e6c7658fc112cf15c757081a41d785f1cd7"
+    rendererSHA256: "5c7201e34962ec7b6216bef8811ca3569ea9e9632f53c90247d215523f0de22b"
+    renderedObjectSetSHA256: "d4e6cfe9263eb1e2b64cb23c50db28477897eedf9f181ef038c9de4104f13782"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 23
