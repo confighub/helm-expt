@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "existing-secret-r001"
+spec:
+  variant: "../../../variants/existing-secret/variant.yaml"
+  revision: "r001"
+  digest: "0edebb2999a4743486a093945307f14b960cc8e0381d594cf347a5e08ae87494"
+  digestInputs:
+    recipeSHA256: "de98108d62674fc96d8a66a2479b336c31b87637d810c52cadc915861be81b45"
+    variantSHA256: "25c5081f3cf1415c38ea009a0063950d56c6a217f0493304f3b3c1dafe5eafb0"
+    effectiveValuesSHA256: "ac70900607db131235cd8dfe89136a6099dc0511b26e8dd662ba85a28360206b"
+    rendererSHA256: "5c7201e34962ec7b6216bef8811ca3569ea9e9632f53c90247d215523f0de22b"
+    renderedObjectSetSHA256: "13884fbe05bb76b43ea4e644bcbea83ed2b7aafe359cd151ca27e444a31405f4"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 6
