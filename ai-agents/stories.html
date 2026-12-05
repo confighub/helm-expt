@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="35 reproducible field walkthroughs plus 25 audited first-use stories organized from Zero Hub to Local Hub to Cloud Hub across everyday basics, swarms, sandboxes, OCI Config Bundles, and fleets.">
 <title>Field Stories · ConfigHub for coding agents</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<script src="assets/init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -48,7 +52,10 @@
   --proxy openai=OPENAI_API_KEY --max-requests 50 --server "$RELAY" --approve-wait</code></pre></div>
       <h3 style="margin-top:.85rem">2. Bob clones &amp; boots straight in process memory (no signup)</h3>
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env join "$INVITE_URL" --as bob -- npm run dev</code></pre></div>
-      <p class="small" style="margin-top:.65rem"><strong>Key-to-key protection:</strong> Under Tier 3 (<code>--proxy</code>), Bob’s app gets <code>OPENAI_BASE_URL=&lt;relay&gt;/v1/proxy/pg_...</code> and <code>OPENAI_API_KEY=ch_proxy_...</code> — <strong>Bob never sees Alice’s real upstream key</strong>, and revoking Bob requires zero upstream key rotation. Under Tier 2 (<code>--include-test-key</code>), test keys seal end-to-end with X25519 so the relay never sees plaintext. <em>(Self-hosted <code>agentauth-server</code> relay works today; hosted <code>confighub.com</code> relay is Provisional and strictly opt-in.)</em></p>
+      <ul class="tight small" style="margin-top:.65rem">
+        <li><strong>Tier 3 (<code>--proxy</code>):</strong> Bob gets <code>OPENAI_BASE_URL</code> + a scoped <code>ch_proxy_...</code> token — never Alice’s real upstream key — with instant, zero-rotation revoke.</li>
+        <li><strong>Tier 2 (<code>--include-test-key</code>):</strong> Test keys seal end-to-end with X25519 so the relay never sees plaintext <em>(self-hosted <code>agentauth-server</code> works today; hosted <code>confighub.com</code> relay is Provisional &amp; opt-in)</em>.</li>
+      </ul>
       <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read full Story 29 walkthrough →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/01-story29-env-share-in-memory.mp4">Watch 78s silent demo video (MP4) ↗</a> · <a href="docs/ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">Sandbox &amp; relay setup →</a></p>
     </div>
     <div>
@@ -65,25 +72,28 @@ OPENAI_BASE_URL=https://relay.example/v1/proxy/pg_8f2a...
 OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Alice's real key never leaves the relay</span></pre>
     </div>
   </div>
-  <div class="grid3" style="margin-top:1rem" aria-label="Component boundary: what owns what">
-    <div class="card">
-      <span class="badge ok">1 · ConfigHub Core</span>
-      <h3>Structured config, wiring &amp; proposals</h3>
-      <p class="small">Owns the non-secret staging <code>Units</code>/<code>Variants</code>, <code>NeedsProvides</code> service links, policy checks (blocking live/prod keys in test mode), scoped read access, and capturing Bob’s non-secret tuning back as a reviewed proposal. <strong>Never stores plaintext secrets.</strong></p>
+  <details style="margin-top:1rem">
+    <summary style="cursor:pointer;font-weight:600">Architecture boundary: Core vs. Vault/Gateway vs. CLI Spoke</summary>
+    <div class="grid3" style="margin-top:.75rem" aria-label="Component boundary: what owns what">
+      <div class="card">
+        <span class="badge ok">1 · ConfigHub Core</span>
+        <h3>Structured config, wiring &amp; proposals</h3>
+        <p class="small">Owns the non-secret staging <code>Units</code>/<code>Variants</code>, <code>NeedsProvides</code> service links, policy checks (blocking live/prod keys in test mode), scoped read access, and capturing Bob’s non-secret tuning back as a reviewed proposal. <strong>Never stores plaintext secrets.</strong></p>
+      </div>
+      <div class="card">
+        <span class="badge soft">2 · Pluggable Secrets &amp; Brokers</span>
+        <h3>External Vault/gateway — or optional dev relay</h3>
+        <p class="small">ConfigHub Server is <strong>not</strong> SOPS, Vault, or an LLM gateway. Teams point secret refs at <code>vault://</code>, <code>1password://</code>, AWS/GCP Secret Manager, or External Secrets, and point <code>OPENAI_BASE_URL</code> at their own gateway (LiteLLM, Cloudflare AI Gateway). The standalone <code>agentauth-server</code> relay is only an optional zero-infra dev bridge for Tier 2 X25519 handoff or Tier 3 test proxy tokens.</p>
+      </div>
+      <div class="card">
+        <span class="badge soft">3 · Runtime CLI Spoke</span>
+        <h3>Memory-only boot on Bob’s machine</h3>
+        <p class="small">The <code>confighub</code> / <code>cub</code> CLI pulls live non-secret config from ConfigHub, resolves the secret or broker reference strictly into child process memory (zero <code>.env</code> on disk), boots the app/sandbox, and optionally submits Bob’s non-secret tweaks back to Alice.</p>
+      </div>
     </div>
-    <div class="card">
-      <span class="badge soft">2 · Pluggable Secrets &amp; Brokers</span>
-      <h3>External Vault/gateway — or optional dev relay</h3>
-      <p class="small">ConfigHub Server is <strong>not</strong> SOPS, Vault, or an LLM gateway. Teams point secret refs at <code>vault://</code>, <code>1password://</code>, AWS/GCP Secret Manager, or External Secrets, and point <code>OPENAI_BASE_URL</code> at their own gateway (LiteLLM, Cloudflare AI Gateway). The standalone <code>agentauth-server</code> relay is only an optional zero-infra dev bridge for Tier 2 X25519 handoff or Tier 3 test proxy tokens.</p>
-    </div>
-    <div class="card">
-      <span class="badge soft">3 · Runtime CLI Spoke</span>
-      <h3>Memory-only boot on Bob’s machine</h3>
-      <p class="small">The <code>confighub</code> / <code>cub</code> CLI pulls live non-secret config from ConfigHub, resolves the secret or broker reference strictly into child process memory (zero <code>.env</code> on disk), boots the app/sandbox, and optionally submits Bob’s non-secret tweaks back to Alice.</p>
-    </div>
-  </div>
+  </details>
   <div class="callout" style="margin-top:1rem">
-    <strong>Team &amp; enterprise Remote Hub workflow (in dogfood):</strong> On a Remote Hub, adding a single PR label spins up a full, isolated environment inheriting company rules and constraints (10 open PRs → 10 independent environments with their own UIs; remove the label or close the PR and the environment disappears) — zero risk to production and no Backstage portal to maintain (<a href="agentic-ops.html#slide-4-live-proof"><strong>Live <code>hub.confighub.com</code> Enterprise Proof (Slide 4) →</strong></a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/07-slide4-live-hub-enterprise-loop.mp4">Watch 99s silent MP4 ↗</a> · <a href="hub.html">Remote Hub →</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">dogfood tracker (#1074)</a>).
+    <strong>Team &amp; enterprise Cloud Hub workflow (in dogfood):</strong> On a Cloud Hub, adding a single PR label spins up a full, isolated environment inheriting company rules and constraints (10 open PRs → 10 independent environments with their own UIs; remove the label or close the PR and the environment disappears) — zero risk to production and no Backstage portal to maintain (<a href="agentic-ops.html#slide-4-live-proof"><strong>Live <code>hub.confighub.com</code> Enterprise Proof (Slide 4) →</strong></a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/07-slide4-live-hub-enterprise-loop.mp4">Watch 99s silent MP4 ↗</a> · <a href="hub.html">Cloud Hub →</a> · <a href="https://github.com/confighubai/confighub-mini/issues/1074">dogfood tracker (#1074)</a>).
   </div>
 
   <div class="two" style="margin-top:1rem;align-items:stretch">
@@ -93,129 +103,11 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
       <p class="small">Watch the silent, slow-paced walkthroughs with simple story cards (no voiceover), or browse all 6 architecture slides.</p>
       <p class="small"><a href="agentic-ops.html#videos"><strong>▶ Watch silent walkthroughs →</strong></a> · <a href="agentic-ops.html">6-slide deck</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a> · <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32</a></p>
     </div>
-    <div class="card" style="border-left:3px solid var(--ok)">
+    <div class="card" style="border-left:3px solid var(--positive)">
       <span class="badge ok">Pitch Deck · 5 Architecture Slides · v0.99.47</span>
       <h3>Durable config under every swarm &amp; sandbox (1 machine → N)</h3>
       <p class="small">3-layer stack (swarm boards vs. sandboxes vs. ConfigHub), one MIT plugin across Claude Code, Codex &amp; Google Antigravity, plus <code>c3agent</code> &amp; <code>google/ax</code> blueprints.</p>
       <p class="small"><a href="swarms.html"><strong>Open 5-slide Swarms deck →</strong></a> · <a href="docs/examples/walkthroughs/story-33-c3agent-durable-config.html">Story 33</a> · <a href="docs/examples/walkthroughs/story-34-google-ax-durable-config.html">Story 34</a> · <a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Story 35</a></p>
-    </div>
-  </div>
-</section>
-
-<section id="first-experiences">
-  <h2>First experiences with an app</h2>
-  <p>Audited first-use variations from opening an empty folder to reopening Friday’s production settings and sharing a working setup. Full catalog of all 25 IDs and evidence links: <a href="https://github.com/confighubai/confighub-mini/blob/main/stories/story-catalog.md#first-experiences-with-an-app">mini story-catalog.md</a>.</p>
-  <div class="grid3">
-    <div class="card">
-      <span class="badge ok">Plugin · mini 13.05 &amp; 13.06</span>
-      <h3>See your first change and ask why</h3>
-      <p class="small">Set <code>CACHE=on</code> for Saturday’s sale, see <code>off → on</code> on Turn 1, and ask a fresh chat “Why is the cache on?” without touching other edits.</p>
-      <p class="small"><a href="docs/evidence.html#before-changing-a-setting-back">Published cache run</a> · <a href="./#first-prompt">Try prompt</a></p>
-    </div>
-    <div class="card">
-      <span class="badge ok">Mini · mini 20.01 &amp; 20.03</span>
-      <h3>Keep a preview and find it tomorrow</h3>
-      <p class="small">Compare a new heading beside your running app while files stay untouched; a fresh chat finds the same preview process without the URL.</p>
-      <p class="small"><a href="docs/evidence.html#the-preview-in-the-chat-that-said-yes">Isolated preview run</a> · <a href="first-look.html#preview">Try preview</a></p>
-    </div>
-    <div class="card">
-      <span class="badge ok">Friday replay · Verified run</span>
-      <h3>Reopen Friday’s production settings</h3>
-      <p class="small">Run today’s app with Friday’s saved live settings in a preview: Friday’s two-retry setting queued after 3 attempts while live kept delivering on attempt 4.</p>
-      <p class="small"><a href="docs/evidence.html#opening-fridays-production-settings">Friday replay transcript</a> · <a href="mini.html#saved-production">See details</a></p>
-    </div>
-    <div class="card">
-      <span class="badge ok">Vercel · Verified run</span>
-      <h3>Try a shorter sale cache on Vercel</h3>
-      <p class="small"><code>preview 30s ✓ · staging 30s ✓ · prod 60s ⏳</code></p>
-      <p class="small">Vercel Hobby preview returned <code>max-age=30</code> while production kept <code>max-age=60</code> and ConfigHub refused pending production delivery.</p>
-      <p class="small"><a href="guides.html#vercel">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">Recorded transcript →</a></p>
-    </div>
-    <div class="card">
-      <span class="badge ok">Daytona · Verified run</span>
-      <h3>Throw away the sandbox, keep what worked</h3>
-      <p class="small"><code>sandbox 240 ✓ → deleted ✗ → hub ⏳ (prod 120)</code></p>
-      <p class="small">Processed 360 items at 120 vs 240 per batch in Daytona Cloud, deleted the sandbox, and kept the reason, staging value, and pending production change on a fresh hub.</p>
-      <p class="small"><a href="guides.html#daytona">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-daytona.html">Recorded transcript →</a></p>
-    </div>
-    <div class="card">
-      <span class="badge ok">Unikraft · Verified run</span>
-      <h3>Rehearse an incident banner on the same image</h3>
-      <p class="small"><code>staging "Delayed" ✓ · prod "Normal" ⏳ (same image)</code></p>
-      <p class="small">Unikraft staging served the incident notice while production kept serving normal copy on the exact same image digest until approved.</p>
-      <p class="small"><a href="guides.html#unikraft">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">Recorded transcript →</a></p>
-    </div>
-    <div class="card">
-      <span class="badge ok">Two apps · mini 25.01</span>
-      <h3>Second app inherits fixes, keeps its overrides</h3>
-      <p class="small">Shared support hours updated to Daily across both staging apps on Fly while shop stayed coral and cart stayed indigo.</p>
-      <p class="small"><a href="docs/rails-on-fly.html#testing">Two Rails apps on Fly</a> · <a href="starters.html#why-starters">Starters</a></p>
-    </div>
-    <div class="card">
-      <span class="badge ok">Colleague fork · Story 2</span>
-      <h3>Your colleague forks your app—and keeps their changes</h3>
-      <p class="small">A colleague runs their own copy of your app, customizes theme and footer with reasons, and takes your next release without losing any of their overrides.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-02-keep-your-changes.html">Colleague fork walkthrough →</a> · <a href="learn.html#step-7">Step 7 in guide</a></p>
-    </div>
-    <div class="card">
-      <span class="badge wait">Workshop + Mini · mini 18.02</span>
-      <h3>Take Redis from Workshop to a shared hub</h3>
-      <p class="small">Starts from Workshop package <code>bitnami-redis-25-5-3-reuse-existing-secret</code>, keeps the staging reason in mini, and verifies two ready read replicas on cluster after approval.</p>
-      <p class="small"><a href="../site/listings/bitnami-redis-25-5-3-reuse-existing-secret.json">Workshop Redis listing</a> · <a href="../site/redis-walkthrough.html#local-to-shared">Walkthrough</a></p>
-    </div>
-    <div class="card">
-      <span class="badge soft">Shared Hub · mini 24.01–24.03</span>
-      <h3>Hand off to teammates, CI, and reusable patterns</h3>
-      <p class="small">Move current settings and reasons to a shared hub for named owner approvals and CI keys, or publish a credential-free starter pattern.</p>
-      <p class="small"><a href="hub.html">Shared Hub</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/stories/story-catalog.md#first-experiences-with-an-app">All 25 first-use IDs</a></p>
-    </div>
-  </div>
-
-  <details style="margin-top:1.1rem">
-    <summary style="cursor:pointer;font-weight:600">See all 25 audited first-use scenarios</summary>
-    <div class="tablewrap" style="margin-top:.75rem">
-      <table>
-        <thead><tr><th>Scenario IDs</th><th>First-use scenario</th><th>Area</th></tr></thead>
-        <tbody>
-          <tr><td><code>13.01</code>–<code>13.07</code></td><td>Discover from Workshop, work beside existing skills, route sandbox experiments, remember first uncommitted edit, surface prior context on next prompt, ask why before undo, stay quiet on code typos.</td><td>Plugin &amp; onboarding</td></tr>
-          <tr><td><code>23.01</code>–<code>23.02</code></td><td>Build and open a first app in an empty folder; join an existing app halfway through without rewriting files.</td><td>New &amp; existing apps</td></tr>
-          <tr><td><code>18.01</code>–<code>18.03</code></td><td>Attach staging and production; take Workshop Redis (<code>bitnami-redis-25-5-3-reuse-existing-secret</code>) to a shared hub; connect Vercel or Fly delivery with owner confirmation.</td><td>Envs, Workshop &amp; hosts</td></tr>
-          <tr><td><code>20.01</code>–<code>20.07</code>, <code>3.01</code></td><td>Local preview, consent-driven setup, find preview tomorrow without URL, reopen Friday’s live settings, named revision forks, Vercel 30s/60s cache, Daytona 120/240 batch, Unikraft incident notice.</td><td>Previews &amp; providers</td></tr>
-          <tr><td><code>22.01</code>, <code>25.01</code>, <code>24.01</code>–<code>24.03</code></td><td>Approve, verify, and roll back live; second app inherits shared fixes while keeping overrides; hand off to teammates/CI; share reusable credential-free patterns.</td><td>Approvals, starters &amp; teams</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small" style="margin-top:.6rem">Workshop maintains its own catalog identifiers (for example <code>bitnami-redis-25-5-3-reuse-existing-secret</code>); mini rows reference them by link. <a href="https://github.com/confighubai/confighub-mini/blob/main/stories/story-catalog.md#first-experiences-with-an-app">Open the full 25-row catalog on GitHub</a>.</p>
-  </details>
-</section>
-
-<section id="share-what-worked">
-  <h2>Share what worked — zero account, zero pressure</h2>
-  <p>Every sharing loop below works <strong>offline or against your own self-hosted hub</strong> with no <code>confighub.com</code> signup pushed in your face. If you already have a ConfigHub account, the optional hosted relay and shared hubs plug straight in.</p>
-  <div class="grid2">
-    <div class="card">
-      <span class="badge ok">100% offline · Zero account</span>
-      <h3>Post a redacted diff card to Slack or a PR</h3>
-      <p class="small">After an incident fix or tuning session, let your agent (or you) export a secret-redacted Markdown/HTML receipt showing <em>what</em> changed and <em>why</em>: <code>cub agent changes --export-md diff.md</code>.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-19-recovery.html">Incident recovery (Story 19) →</a> · <a href="docs/examples/walkthroughs/story-22-priya-slack.html">Slack approvals (Story 22) →</a></p>
-    </div>
-    <div class="card">
-      <span class="badge ok">1-file PR · Zero account</span>
-      <h3>Share repo setup via <code>.claude/settings.json</code></h3>
-      <p class="small">Commit project-scoped <code>.claude/settings.json</code> (optionally with <code>CUB_MINI_MODE=team</code>) and paste the 5-bullet Approval Card into the PR. Teammates who clone get prompted once — zero surprise global installs.</p>
-      <p class="small"><a href="AGENTS.md">Copy-ready JSON &amp; Approval Card →</a> · <a href="starters.html#gitops-ai-starters">Flux / Argo / Sveltos packs →</a></p>
-    </div>
-    <div class="card">
-      <span class="badge ok">1-file Git YAML · Zero account</span>
-      <h3>Export a hardened app as a reusable MIT starter</h3>
-      <p class="small">Run <code>cub repo starter-export --out starter.yaml</code> to strip credentials, keep every recorded tuning reason, and commit or share a clean starter any teammate or agent can adopt.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-24-company-base.html">Company base (Story 24) →</a> · <a href="starters.html">Browse starters →</a></p>
-    </div>
-    <div class="card">
-      <span class="badge soft">Zero-knowledge &amp; Brokered Proxy · No recipient account</span>
-      <h3>Share a working staging env in memory (no <code>.env</code> in Slack)</h3>
-      <p class="small"><code>cub env share</code> / <code>cub env join</code> seals test keys with X25519 straight into process memory (Tier 2), or pass <code>--proxy openai=OPENAI_API_KEY</code> to mint a Tier 3 <code>ch_proxy_...</code> capability token with TTL &amp; request caps so external friends and agents <strong>never possess your real upstream API key</strong> (instant revoke, zero key rotation). Recipients never need an account — point <code>--server</code> at a self-hosted hub or optionally <code>confighub.com</code> <em>(Provisional)</em>. <code>/auth.md</code> stays strictly pull-only.</p>
-      <p class="small"><a href="docs/ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">Sandbox &amp; env handoff →</a> · <a href="guides.html#daytona">Daytona guide →</a></p>
     </div>
   </div>
 </section>
@@ -399,7 +291,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
           <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge wait">3 · Cloud Hub</span></td>
           <td style="padding:.6rem .75rem"><strong>Promote laptop → team</strong></td>
           <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-12-laptop-connects-out.html">12. Laptop connects out</a></td>
-          <td style="padding:.6rem .75rem">Keep your laptop hub private (0 inbound ports) and push finished config + reasons to the shared hub.</td>
+          <td style="padding:.6rem .75rem">Keep your laptop hub private (0 inbound ports) and push finished config + reasons to Cloud Hub.</td>
           <td style="padding:.6rem .75rem"><code>cub local connect</code> / <code>to-hub</code></td>
         </tr>
         <tr data-tier="cloud" data-tags="swarms check-env">
@@ -427,7 +319,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
           <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge wait">3 · Cloud Hub</span></td>
           <td style="padding:.6rem .75rem"><strong>Swarm pods (<code>c3agent</code>)</strong></td>
           <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-33-c3agent-durable-config.html">33. <code>c3agent</code> workstreams</a></td>
-          <td style="padding:.6rem .75rem">Bake ~4.5 MB MIT Linux plugin into pods (0 Postgres), post hook warnings to Slack &amp; gate prod in hub.</td>
+          <td style="padding:.6rem .75rem">Bake ~4.8 MB MIT Linux plugin into pods (0 Postgres), post hook warnings to Slack &amp; gate prod in hub.</td>
           <td style="padding:.6rem .75rem">Linux Zero Hub + <code>cub inbox approve</code></td>
         </tr>
         <tr data-tier="cloud" data-tags="swarms platform">
@@ -450,226 +342,359 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
   <p class="small muted" data-filter-empty="story-map" hidden style="margin-top:.75rem">No matching stories — click <strong>Reset</strong> to show all 26 entries.</p>
 </section>
 
+<section id="first-experiences">
+  <h2>First experiences with an app</h2>
+  <p>Audited first-use variations from opening an empty folder to reopening Friday’s production settings and sharing a working setup. Full catalog of all 25 IDs and evidence links: <a href="https://github.com/confighubai/confighub-mini/blob/main/stories/story-catalog.md#first-experiences-with-an-app">story-catalog.md</a>.</p>
+  <div class="grid3">
+    <div class="card">
+      <span class="badge ok">Zero Hub · 13.05 &amp; 13.06</span>
+      <h3>See your first change and ask why</h3>
+      <p class="small">Set <code>CACHE=on</code> for Saturday’s sale, see <code>off → on</code> on Turn 1, and ask a fresh chat “Why is the cache on?” without touching other edits.</p>
+      <p class="small"><a href="docs/evidence.html#before-changing-a-setting-back">Published cache run</a> · <a href="./#first-prompt">Try prompt</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">Local Hub · 20.01 &amp; 20.03</span>
+      <h3>Keep a preview and find it tomorrow</h3>
+      <p class="small">Compare a new heading beside your running app while files stay untouched; a fresh chat finds the same preview process without the URL.</p>
+      <p class="small"><a href="docs/evidence.html#the-preview-in-the-chat-that-said-yes">Isolated preview run</a> · <a href="first-look.html#preview">Try preview</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">Local Hub · Friday replay</span>
+      <h3>Reopen Friday’s production settings</h3>
+      <p class="small">Run today’s app with Friday’s saved live settings in a preview: Friday’s two-retry setting queued after 3 attempts while live kept delivering on attempt 4.</p>
+      <p class="small"><a href="docs/evidence.html#opening-fridays-production-settings">Friday replay transcript</a> · <a href="mini.html#saved-production">See details</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">Vercel · Verified run</span>
+      <h3>Try a shorter sale cache on Vercel</h3>
+      <p class="small"><code>preview 30s ✓ · staging 30s ✓ · prod 60s ⏳</code></p>
+      <p class="small">Vercel Hobby preview returned <code>max-age=30</code> while production kept <code>max-age=60</code> and ConfigHub refused pending production delivery.</p>
+      <p class="small"><a href="guides.html#vercel">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">Recorded transcript →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">Daytona · Verified run</span>
+      <h3>Throw away the sandbox, keep what worked</h3>
+      <p class="small"><code>sandbox 240 ✓ → deleted ✗ → hub ⏳ (prod 120)</code></p>
+      <p class="small">Processed 360 items at 120 vs 240 per batch in Daytona Cloud, deleted the sandbox, and kept the reason, staging value, and pending production change on a fresh hub.</p>
+      <p class="small"><a href="guides.html#daytona">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-daytona.html">Recorded transcript →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">Unikraft · Verified run</span>
+      <h3>Rehearse an incident banner on the same image</h3>
+      <p class="small"><code>staging "Delayed" ✓ · prod "Normal" ⏳ (same image)</code></p>
+      <p class="small">Unikraft staging served the incident notice while production kept serving normal copy on the exact same image digest until approved.</p>
+      <p class="small"><a href="guides.html#unikraft">On-site guide</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">Recorded transcript →</a></p>
+    </div>
+  </div>
+
+  <details style="margin-top:1rem">
+    <summary style="cursor:pointer;font-weight:600">More first-use stories (4 cards: multi-app inheritance, colleague forks, Workshop Redis &amp; Cloud Hub handoff)</summary>
+    <div class="two" style="margin-top:.75rem">
+      <div class="card">
+        <span class="badge ok">Local Hub · 25.01</span>
+        <h3>Second app inherits fixes, keeps its overrides</h3>
+        <p class="small">Shared support hours updated to Daily across both staging apps on Fly while shop stayed coral and cart stayed indigo.</p>
+        <p class="small"><a href="docs/rails-on-fly.html#testing">Two Rails apps on Fly</a> · <a href="starters.html#why-starters">Starters</a></p>
+      </div>
+      <div class="card">
+        <span class="badge ok">Local Hub · Story 02</span>
+        <h3>Your colleague forks your app—and keeps their changes</h3>
+        <p class="small">A colleague runs their own copy of your app, customizes theme and footer with reasons, and takes your next release without losing any of their overrides.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-02-keep-your-changes.html">Colleague fork walkthrough →</a> · <a href="learn.html#step-7">Step 7 in guide</a></p>
+      </div>
+      <div class="card">
+        <span class="badge wait">Local → Cloud Hub · 18.02</span>
+        <h3>Take Redis from Workshop to Cloud Hub</h3>
+        <p class="small">Starts from Workshop package <code>bitnami-redis-25-5-3-reuse-existing-secret</code>, keeps the staging reason in Local Hub, and verifies two ready read replicas on cluster after approval.</p>
+        <p class="small"><a href="../site/listings/bitnami-redis-25-5-3-reuse-existing-secret.json">Workshop Redis listing</a> · <a href="../site/redis-walkthrough.html#local-to-shared">Walkthrough</a></p>
+      </div>
+      <div class="card">
+        <span class="badge soft">Cloud Hub · 24.01–24.03</span>
+        <h3>Hand off to teammates, CI, and reusable patterns</h3>
+        <p class="small">Move current settings and reasons to Cloud Hub for named owner approvals and CI keys, or publish a credential-free starter pattern.</p>
+        <p class="small"><a href="hub.html">Cloud Hub</a> · <a href="https://github.com/confighubai/confighub-mini/blob/main/stories/story-catalog.md#first-experiences-with-an-app">All 25 first-use IDs</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details style="margin-top:.75rem">
+    <summary style="cursor:pointer;font-weight:600">See all 25 audited first-use scenarios</summary>
+    <div class="tablewrap" style="margin-top:.75rem">
+      <table>
+        <thead><tr><th>Scenario IDs</th><th>First-use scenario</th><th>Area</th></tr></thead>
+        <tbody>
+          <tr><td><code>13.01</code>–<code>13.07</code></td><td>Discover from Workshop, work beside existing skills, route sandbox experiments, remember first uncommitted edit, surface prior context on next prompt, ask why before undo, stay quiet on code typos.</td><td>Zero Hub &amp; onboarding</td></tr>
+          <tr><td><code>23.01</code>–<code>23.02</code></td><td>Build and open a first app in an empty folder; join an existing app halfway through without rewriting files.</td><td>New &amp; existing apps</td></tr>
+          <tr><td><code>18.01</code>–<code>18.03</code></td><td>Attach staging and production; take Workshop Redis (<code>bitnami-redis-25-5-3-reuse-existing-secret</code>) to Cloud Hub; connect Vercel or Fly delivery with owner confirmation.</td><td>Envs, Workshop &amp; hosts</td></tr>
+          <tr><td><code>20.01</code>–<code>20.07</code>, <code>3.01</code></td><td>Local preview, consent-driven setup, find preview tomorrow without URL, reopen Friday’s live settings, named revision forks, Vercel 30s/60s cache, Daytona 120/240 batch, Unikraft incident notice.</td><td>Previews &amp; providers</td></tr>
+          <tr><td><code>22.01</code>, <code>25.01</code>, <code>24.01</code>–<code>24.03</code></td><td>Approve, verify, and roll back live; second app inherits shared fixes while keeping overrides; hand off to teammates/CI; share reusable credential-free patterns.</td><td>Approvals, starters &amp; teams</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:.6rem">Workshop maintains its own catalog identifiers (for example <code>bitnami-redis-25-5-3-reuse-existing-secret</code>); Local Hub rows reference them by link. <a href="https://github.com/confighubai/confighub-mini/blob/main/stories/story-catalog.md#first-experiences-with-an-app">Open the full 25-row catalog on GitHub</a>.</p>
+  </details>
+</section>
+
+<section id="share-what-worked">
+  <h2>Share what worked — zero account, zero pressure</h2>
+  <p>Every sharing loop below works <strong>offline or against your own self-hosted hub</strong> with no <code>confighub.com</code> signup pushed in your face. If you already have a ConfigHub account, the optional hosted relay and Cloud Hub plug straight in.</p>
+  <div class="two">
+    <div class="card">
+      <span class="badge ok">100% offline · Zero account</span>
+      <h3>Post a redacted diff card to Slack or a PR</h3>
+      <p class="small">After an incident fix or tuning session, let your agent (or you) export a secret-redacted Markdown/HTML receipt showing <em>what</em> changed and <em>why</em>: <code>cub agent changes --export-md diff.md</code>.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-19-recovery.html">Incident recovery (Story 19) →</a> · <a href="docs/examples/walkthroughs/story-22-priya-slack.html">Slack approvals (Story 22) →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">1-file PR · Zero account</span>
+      <h3>Share repo setup via <code>.claude/settings.json</code></h3>
+      <p class="small">Commit project-scoped <code>.claude/settings.json</code> (optionally with <code>CUB_MINI_MODE=team</code>) and paste the 5-bullet Approval Card into the PR. Teammates who clone get prompted once — zero surprise global installs.</p>
+      <p class="small"><a href="AGENTS.md">Copy-ready JSON &amp; Approval Card →</a> · <a href="starters.html#gitops-ai-starters">Flux / Argo / Sveltos packs →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">1-file Git YAML · Zero account</span>
+      <h3>Export a hardened app as a reusable MIT starter</h3>
+      <p class="small">Run <code>cub repo starter-export --out starter.yaml</code> to strip credentials, keep every recorded tuning reason, and commit or share a clean starter any teammate or agent can adopt.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-24-company-base.html">Company base (Story 24) →</a> · <a href="starters.html">Browse starters →</a></p>
+    </div>
+    <div class="card">
+      <span class="badge soft">Zero Hub · No recipient account</span>
+      <h3>Share a working staging env in memory (no <code>.env</code> in Slack)</h3>
+      <p class="small">Pass staging settings plus X25519-sealed test keys or a budget-capped <code>ch_proxy_...</code> token straight into process memory — zero <code>.env</code> on disk and zero recipient signup. See the full key-to-key handoff and live terminal output in the <a href="#killer-story">featured Story 29 walkthrough above ↑</a>.</p>
+      <p class="small"><a href="docs/ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">Sandbox &amp; env handoff →</a> · <a href="guides.html#daytona">Daytona guide →</a></p>
+    </div>
+  </div>
+</section>
+
 <section id="gallery">
   <h2>35 field walkthroughs, filtered by job</h2>
   <p>Each card shows which stage it uses (<code>Zero Hub</code>, <code>Local Hub</code>, or <code>Cloud Hub</code>) and links to the full walkthrough.</p>
-  <div class="filter-bar" data-filter-group="stories" role="group" aria-label="Filter stories">
-    <button type="button" class="chip" data-filter="all" aria-pressed="true">All 35 stories</button>
-    <button type="button" class="chip" data-filter="first-hour" aria-pressed="false">First hour &amp; previews</button>
-    <button type="button" class="chip" data-filter="approvals" aria-pressed="false">Approvals &amp; recovery</button>
-    <button type="button" class="chip" data-filter="bases" aria-pressed="false">Shared bases &amp; upgrades</button>
-    <button type="button" class="chip" data-filter="fleets" aria-pressed="false">Drift, CI, VMs &amp; fleets</button>
-  </div>
-
-  <div class="grid3" data-filter-target="stories">
-    <div class="card" data-tags="first-hour approvals">
-      <span class="badge ok">Zero Hub · Story 29 · Featured</span>
-      <h3>Share a working app + services with a teammate</h3>
-      <p class="small">Pass staging settings plus X25519-sealed test keys or a budget-capped <code>ch_proxy_...</code> proxy token into memory — zero <code>.env</code> on disk, zero recipient signup, instant zero-rotation revoke.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read walkthrough</a> · <a href="storyboards.html#env-share">Storyboard →</a></p>
-    </div>
-    <div class="card" data-tags="bases fleets">
-      <span class="badge ok">Zero Hub · Story 31 · New 12-Factor</span>
-      <h3>Immutable OCI Config Bundles (K8s 1.36+ Image Volumes)</h3>
-      <p class="small">Build a New 12-Factor service (<code>--config</code>, <code>--print-default-config</code>, <code>--validate-config</code>), auto-validate edits in <code>PostToolUse</code>, and pack a deterministic OCI bundle via <code>cub bundle build</code> for <code>volumes[].image</code>.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Read walkthrough</a> · <a href="storyboards.html#oci-bundle">Storyboard →</a></p>
-    </div>
-    <div class="card" data-tags="bases fleets">
-      <span class="badge ok">Zero Hub · Story 32 · &gt; 1 MiB Config</span>
-      <h3>20 Grafana Dashboards via OCI Image Volumes</h3>
-      <p class="small">Pack 20 Grafana JSON dashboards (~1.6 MiB, beating etcd’s 1 MiB <code>ConfigMap</code> cap) into a digest-pinned OCI Config Bundle mounted read-only at <code>/var/lib/grafana/dashboards</code>.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="approvals fleets">
-      <span class="badge ok">Zero Hub · Story 33 · c3agent</span>
-      <h3><code>c3agent</code> workstreams + Zero Hub &amp; prod gates</h3>
-      <p class="small">Bake the ~4.8 MB MIT Zero-Hub Linux plugin into <code>c3agent</code>’s <code>agent-runtime</code>, surface hook notices in Slack threads, and enforce out-of-band <code>cub inbox approve</code> production gates.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-33-c3agent-durable-config.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="approvals fleets">
-      <span class="badge ok">Zero Hub · Story 34 · Google AX</span>
-      <h3>Google AX sandboxes + Cloud Hub Gateway fencing</h3>
-      <p class="small">Pre-warm Zero Hub in <code>Workspace.spec.setup</code> so hooks persist across <code>ax suspend</code>/<code>resume</code>, fence Cloud Hub tokens via <code>Gateway</code> <code>replaceHeaders</code>, and govern AX YAML as a Component.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-34-google-ax-durable-config.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="first-hour approvals">
-      <span class="badge ok">Zero Hub · Story 35 · Cross-Console Swarms</span>
-      <h3>One MIT plugin across Claude Code, Codex &amp; Antigravity</h3>
-      <p class="small">Drop one ~4.8 MB plugin into Claude Code, Codex CLI, and Google Antigravity (<code>~/.gemini/config/plugins/confighub</code>), share config reasons across sibling worktrees, and halt all consoles with <code>cub agent halt</code>.</p>
-      <p class="small"><a href="swarms.html">Swarms pitch deck (5 slides)</a> · <a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Read walkthrough</a> · <a href="docs/swarms-and-durable-config.html">Swarms guide</a></p>
-    </div>
-    <div class="card" data-tags="bases fleets">
-      <span class="badge ok">Both · Story 30 · Beyond <code>.env</code></span>
-      <h3>Structured YAML (<code>AppConfig/YAML</code>) → <code>ConfigMap</code></h3>
-      <p class="small">Mount structured YAML at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> from a linked <code>ConfigMap</code>, choose rolling updates (<code>replicas &gt; 1</code>) vs. validated hot reload (<code>replicas = 1</code>), harden with PSS, and annotate intentional policy choices.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Read walkthrough</a> · <a href="starters.html#starter-yaml-configmap">Starter</a></p>
-    </div>
-    <div class="card" data-tags="first-hour">
-      <span class="badge ok">Mini · Story 26</span>
-      <h3>Add staging &amp; live to your own app</h3>
-      <p class="small">Adopt an existing app folder without rewriting its files, separate staging from production, and keep every setting’s reason.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-26-staging-in-your-own-app.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="approvals">
-      <span class="badge ok">Mini · Story 27</span>
-      <h3>Production waits for your yes</h3>
-      <p class="small">Let an agent iterate freely in staging while scoped keys force production edits into an explicit owner approval queue.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-27-production-waits.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="fleets approvals">
-      <span class="badge ok">Both · Story 28</span>
-      <h3>Multi-agent handoff without collisions</h3>
-      <p class="small">Hand a live tuning task cleanly from one coding agent session to another with signed provenance and zero spoofed approvals.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-28-multi-agent-handoff.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="first-hour">
-      <span class="badge ok">Mini · Story 13</span>
-      <h3>First hour: from page to approval gate</h3>
-      <p class="small">Plugin plus a laptop hub with no account: production waits for your approval and self-approval is refused.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-13-first-hour.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="first-hour">
-      <span class="badge ok">Plugin · Story 23</span>
-      <h3>Setup travels from the first prompt</h3>
-      <p class="small">Keep the reason for each setting an agent writes from the very first file and trace where the app came from.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-23-theo-first-app.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="first-hour">
-      <span class="badge ok">Mini · Story 20</span>
-      <h3>More memory in staging, prod untouched</h3>
-      <p class="small">An agent updates staging's own settings freely while production changes only with your approval.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-20-noors-staging.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="first-hour">
-      <span class="badge ok">Mini · Story 04</span>
-      <h3>Preview a branch on its own hub</h3>
-      <p class="small">See what a branch would do to production, run it locally with Argo CD, and leave nothing behind.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-04-preview-a-change.html">Read walkthrough</a></p>
+  <details style="margin-top:1rem">
+    <summary style="cursor:pointer;font-weight:600">Prefer card view? Expand all 35 filterable walkthrough cards</summary>
+    <div class="filter-bar" data-filter-group="stories" role="group" aria-label="Filter stories">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All 35 stories</button>
+      <button type="button" class="chip" data-filter="first-hour" aria-pressed="false">First hour &amp; previews</button>
+      <button type="button" class="chip" data-filter="approvals" aria-pressed="false">Approvals &amp; recovery</button>
+      <button type="button" class="chip" data-filter="bases" aria-pressed="false">Shared bases &amp; upgrades</button>
+      <button type="button" class="chip" data-filter="fleets" aria-pressed="false">Drift, CI, VMs &amp; fleets</button>
     </div>
 
-    <div class="card" data-tags="approvals">
-      <span class="badge wait">Hub · Story 22</span>
-      <h3>Approve from Slack and make it count</h3>
-      <p class="small">Approve inside the Slack thread where work started; only the named owner's command approves the order.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-22-priya-slack.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="approvals">
-      <span class="badge wait">Plugin + Mini · Story 19</span>
-      <h3>Bad afternoon: stop it, find it, undo it</h3>
-      <p class="small">One command pauses every agent session, revokes a key, finds its change, and rolls back cleanly.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-19-recovery.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="approvals">
-      <span class="badge wait">Mini · Story 11</span>
-      <h3>Propose, never self-approve</h3>
-      <p class="small">An agent proposes a production change and is refused when it tries to approve its own order.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-11-propose-not-approve.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="approvals">
-      <span class="badge ok">Mini · Story 15</span>
-      <h3>The three things you are told</h3>
-      <p class="small">A pending order, an agent retrying a refused value, and an unreachable hub, with zero noise otherwise.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-15-the-telling.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="approvals">
-      <span class="badge ok">Mini · Story 16</span>
-      <h3>App platform release and rollback</h3>
-      <p class="small">Agent proposes a release, owner approves, runtime takes it, and one approved command rolls it back.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-16-app-platform.html">Read walkthrough</a></p>
-    </div>
+    <div class="grid3" data-filter-target="stories">
+      <div class="card" data-tags="first-hour approvals">
+        <span class="badge ok">Zero Hub · Story 29 · Featured</span>
+        <h3>Share a working app + services with a teammate</h3>
+        <p class="small">Pass staging settings plus X25519-sealed test keys or a budget-capped <code>ch_proxy_...</code> proxy token into memory — zero <code>.env</code> on disk, zero recipient signup, instant zero-rotation revoke.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-29-share-working-env.html">Read walkthrough</a> · <a href="storyboards.html#env-share">Storyboard →</a></p>
+      </div>
+      <div class="card" data-tags="bases fleets">
+        <span class="badge ok">Zero Hub · Story 31 · New 12-Factor</span>
+        <h3>Immutable OCI Config Bundles (K8s 1.36+ Image Volumes)</h3>
+        <p class="small">Build a New 12-Factor service (<code>--config</code>, <code>--print-default-config</code>, <code>--validate-config</code>), auto-validate edits in <code>PostToolUse</code>, and pack a deterministic OCI bundle via <code>cub bundle build</code> for <code>volumes[].image</code>.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Read walkthrough</a> · <a href="storyboards.html#oci-bundle">Storyboard →</a></p>
+      </div>
+      <div class="card" data-tags="bases fleets">
+        <span class="badge ok">Zero Hub · Story 32 · &gt; 1 MiB Config</span>
+        <h3>20 Grafana Dashboards via OCI Image Volumes</h3>
+        <p class="small">Pack 20 Grafana JSON dashboards (~1.6 MiB, beating etcd’s 1 MiB <code>ConfigMap</code> cap) into a digest-pinned OCI Config Bundle mounted read-only at <code>/var/lib/grafana/dashboards</code>.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="approvals fleets">
+        <span class="badge ok">Zero Hub · Story 33 · c3agent</span>
+        <h3><code>c3agent</code> workstreams + Zero Hub &amp; prod gates</h3>
+        <p class="small">Bake the ~4.8 MB MIT Zero-Hub Linux plugin into <code>c3agent</code>’s <code>agent-runtime</code>, surface hook notices in Slack threads, and enforce out-of-band <code>cub inbox approve</code> production gates.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-33-c3agent-durable-config.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="approvals fleets">
+        <span class="badge ok">Zero Hub · Story 34 · Google AX</span>
+        <h3>Google AX sandboxes + Cloud Hub Gateway fencing</h3>
+        <p class="small">Pre-warm Zero Hub in <code>Workspace.spec.setup</code> so hooks persist across <code>ax suspend</code>/<code>resume</code>, fence Cloud Hub tokens via <code>Gateway</code> <code>replaceHeaders</code>, and govern AX YAML as a Component.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-34-google-ax-durable-config.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="first-hour approvals">
+        <span class="badge ok">Zero Hub · Story 35 · Cross-Console Swarms</span>
+        <h3>One MIT plugin across Claude Code, Codex &amp; Antigravity</h3>
+        <p class="small">Drop one ~4.8 MB plugin into Claude Code, Codex CLI, and Google Antigravity (<code>~/.gemini/config/plugins/confighub</code>), share config reasons across sibling worktrees, and halt all consoles with <code>cub agent halt</code>.</p>
+        <p class="small"><a href="swarms.html">Swarms pitch deck (5 slides)</a> · <a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Read walkthrough</a> · <a href="docs/swarms-and-durable-config.html">Swarms guide</a></p>
+      </div>
+      <div class="card" data-tags="bases fleets">
+        <span class="badge ok">Local → Cloud Hub · Story 30 · Beyond <code>.env</code></span>
+        <h3>Structured YAML (<code>AppConfig/YAML</code>) → <code>ConfigMap</code></h3>
+        <p class="small">Mount structured YAML at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> from a linked <code>ConfigMap</code>, choose rolling updates (<code>replicas &gt; 1</code>) vs. validated hot reload (<code>replicas = 1</code>), harden with PSS, and annotate intentional policy choices.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Read walkthrough</a> · <a href="starters.html#starter-yaml-configmap">Starter</a></p>
+      </div>
+      <div class="card" data-tags="first-hour">
+        <span class="badge ok">Local Hub · Story 26</span>
+        <h3>Add staging &amp; live to your own app</h3>
+        <p class="small">Adopt an existing app folder without rewriting its files, separate staging from production, and keep every setting’s reason.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-26-staging-in-your-own-app.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="approvals">
+        <span class="badge ok">Local Hub · Story 27</span>
+        <h3>Production waits for your yes</h3>
+        <p class="small">Let an agent iterate freely in staging while scoped keys force production edits into an explicit owner approval queue.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-27-production-waits.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="fleets approvals">
+        <span class="badge ok">Local → Cloud Hub · Story 28</span>
+        <h3>Multi-agent handoff without collisions</h3>
+        <p class="small">Hand a live tuning task cleanly from one coding agent session to another with signed provenance and zero spoofed approvals.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-28-multi-agent-handoff.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="first-hour">
+        <span class="badge ok">Local Hub · Story 13</span>
+        <h3>First hour: from page to approval gate</h3>
+        <p class="small">Zero Hub plugin plus a Local Hub with no account: production waits for your approval and self-approval is refused.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-13-first-hour.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="first-hour">
+        <span class="badge ok">Zero Hub · Story 23</span>
+        <h3>Setup travels from the first prompt</h3>
+        <p class="small">Keep the reason for each setting an agent writes from the very first file and trace where the app came from.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-23-theo-first-app.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="first-hour">
+        <span class="badge ok">Local Hub · Story 20</span>
+        <h3>More memory in staging, prod untouched</h3>
+        <p class="small">An agent updates staging's own settings freely while production changes only with your approval.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-20-noors-staging.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="first-hour">
+        <span class="badge ok">Local Hub · Story 04</span>
+        <h3>Preview a branch on its own hub</h3>
+        <p class="small">See what a branch would do to production, run it locally with Argo CD, and leave nothing behind.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-04-preview-a-change.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="approvals fleets">
+        <span class="badge ok">Local Hub · Story 05</span>
+        <h3>Temporal worker rollout behind approval</h3>
+        <p class="small">Gate Temporal activity retry limits and timeouts in staging before rolling approved settings out to production workers and verifying after restart.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/starter-temporal-worker.html">Read walkthrough</a></p>
+      </div>
 
-    <div class="card" data-tags="bases">
-      <span class="badge ok">Mini + Hub · Story 25</span>
-      <h3>Ship it, harden it, inherit it</h3>
-      <p class="small">Reviewer fixes become starter version 2: new apps start hardened and existing apps keep their overrides.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-25-alice-bob-hardened.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="bases">
-      <span class="badge wait">Hub · Story 24</span>
-      <h3>One base, ten apps, one bump</h3>
-      <p class="small">Update a shared platform base once and roll the fix across ten services while preserving per-app overrides.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-24-company-base.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="bases">
-      <span class="badge ok">Mini · Story 18</span>
-      <h3>New app fits the team pattern</h3>
-      <p class="small">Rules block out-of-range values before reaching the service, and a second app inherits from the first.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-18-dev-intent.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="bases">
-      <span class="badge ok">Mini · Story 02</span>
-      <h3>Keep your changes across upstream updates</h3>
-      <p class="small">Customize an app someone else built, record each reason, and survive their next release without losing edits.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-02-keep-your-changes.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="bases">
-      <span class="badge ok">Hub · Story 07</span>
-      <h3>Take 100 platform updates, keep your 1 fix</h3>
-      <p class="small">Upgrade a platform months later while preserving the deliberate value you set and its written reason.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-07-next-version.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="bases">
-      <span class="badge ok">Hub · Story 08</span>
-      <h3>Manage an AI assistant's own config</h3>
-      <p class="small">Give every team a shared AI assistant while letting each team keep its own evaluated customizations.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-08-agent-config.html">Read walkthrough</a></p>
-    </div>
+      <div class="card" data-tags="approvals">
+        <span class="badge wait">Cloud Hub · Story 22</span>
+        <h3>Approve from Slack and make it count</h3>
+        <p class="small">Approve inside the Slack thread where work started; only the named owner's command approves the order.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-22-priya-slack.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="approvals">
+        <span class="badge wait">Local Hub · Story 19</span>
+        <h3>Bad afternoon: stop it, find it, undo it</h3>
+        <p class="small">One command pauses every agent session, revokes a key, finds its change, and rolls back cleanly.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-19-recovery.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="approvals">
+        <span class="badge wait">Local Hub · Story 11</span>
+        <h3>Propose, never self-approve</h3>
+        <p class="small">An agent proposes a production change and is refused when it tries to approve its own order.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-11-propose-not-approve.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="approvals">
+        <span class="badge ok">Local Hub · Story 15</span>
+        <h3>The three things you are told</h3>
+        <p class="small">A pending order, an agent retrying a refused value, and an unreachable hub, with zero noise otherwise.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-15-the-telling.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="approvals">
+        <span class="badge ok">Local Hub · Story 16</span>
+        <h3>App platform release and rollback</h3>
+        <p class="small">Agent proposes a release, owner approves, runtime takes it, and one approved command rolls it back.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-16-app-platform.html">Read walkthrough</a></p>
+      </div>
 
-    <div class="card" data-tags="fleets">
-      <span class="badge ok">Mini · Story 09</span>
-      <h3>Git, hub, and cluster side by side</h3>
-      <p class="small">Compare what Git says, what the hub approved, and what runs on the cluster, then hand back to Git without restarts.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-09-git-hub-and-running.html">Read walkthrough</a></p>
+      <div class="card" data-tags="bases">
+        <span class="badge ok">Local → Cloud Hub · Story 25</span>
+        <h3>Ship it, harden it, inherit it</h3>
+        <p class="small">Reviewer fixes become starter version 2: new apps start hardened and existing apps keep their overrides.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-25-alice-bob-hardened.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="bases">
+        <span class="badge wait">Cloud Hub · Story 24</span>
+        <h3>One base, ten apps, one bump</h3>
+        <p class="small">Update a shared platform base once and roll the fix across ten services while preserving per-app overrides.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-24-company-base.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="bases">
+        <span class="badge ok">Local Hub · Story 18</span>
+        <h3>New app fits the team pattern</h3>
+        <p class="small">Rules block out-of-range values before reaching the service, and a second app inherits from the first.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-18-dev-intent.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="bases">
+        <span class="badge ok">Local Hub · Story 02</span>
+        <h3>Keep your changes across upstream updates</h3>
+        <p class="small">Customize an app someone else built, record each reason, and survive their next release without losing edits.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-02-keep-your-changes.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="bases">
+        <span class="badge ok">Cloud Hub · Story 07</span>
+        <h3>Take 100 platform updates, keep your 1 fix</h3>
+        <p class="small">Upgrade a platform months later while preserving the deliberate value you set and its written reason.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-07-next-version.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="bases">
+        <span class="badge ok">Cloud Hub · Story 08</span>
+        <h3>Manage an AI assistant's own config</h3>
+        <p class="small">Give every team a shared AI assistant while letting each team keep its own evaluated customizations.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-08-agent-config.html">Read walkthrough</a></p>
+      </div>
+
+      <div class="card" data-tags="fleets">
+        <span class="badge ok">Local Hub · Story 09</span>
+        <h3>Git, hub, and cluster side by side</h3>
+        <p class="small">Compare what Git says, what the hub approved, and what runs on the cluster, then hand back to Git without restarts.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-09-git-hub-and-running.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="fleets">
+        <span class="badge ok">Local Hub · Story 03</span>
+        <h3>A disposable hub per agent run</h3>
+        <p class="small">A sandbox agent boots its own hub, outputs fixes as files for review, and throws the hub away.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-03-a-hub-per-agent-run.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="fleets">
+        <span class="badge ok">Local Hub · Story 14</span>
+        <h3>A VM service pulling approved settings</h3>
+        <p class="small">The VM writes its config folder only from approved hub revisions while the agent holds no host access.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-14-sam-vm.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="fleets">
+        <span class="badge ok">Local Hub · Story 21</span>
+        <h3>Size a service from measured load</h3>
+        <p class="small">Measure CPU and memory under real load and propose the new limits with the measurement as the reason.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-21-ana-sized.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="fleets">
+        <span class="badge wait">Cloud Hub · Story 10</span>
+        <h3>A key each across three parties</h3>
+        <p class="small">Issue separate keys per party on a Cloud Hub so every write outside a key's scope is refused.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-10-a-key-each.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="fleets">
+        <span class="badge wait">Local → Cloud Hub · Story 12</span>
+        <h3>Devlab laptop connecting up to Cloud Hub</h3>
+        <p class="small">Work locally with zero inbound ports, then copy approved work and its reasons up to the team hub.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-12-laptop-connects-out.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="fleets">
+        <span class="badge wait">Cloud Hub · Story 01</span>
+        <h3>Find the fault and hand back clean files</h3>
+        <p class="small">Diagnose a broken platform, preserve intentional fixes with reasons, and export clean Git files.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-01-find-the-fault.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="fleets">
+        <span class="badge wait">Cloud Hub · Story 06</span>
+        <h3>Query what runs and who changed what</h3>
+        <p class="small">Audit every customer deployment in one command: who changed what, whether they gave a reason, and rule violations.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-06-what-runs-and-why.html">Read walkthrough</a></p>
+      </div>
+      <div class="card" data-tags="fleets">
+        <span class="badge wait">Cloud Hub · Story 17</span>
+        <h3>The portal is the agent</h3>
+        <p class="small">Ask the hub directly what runs, what breaks a rule, what a key may change, and how to clone a tested service.</p>
+        <p class="small"><a href="docs/examples/walkthroughs/story-17-the-portal.html">Read walkthrough</a></p>
+      </div>
     </div>
-    <div class="card" data-tags="fleets">
-      <span class="badge ok">Mini · Story 03</span>
-      <h3>A disposable hub per agent run</h3>
-      <p class="small">A sandbox agent boots its own hub, outputs fixes as files for review, and throws the hub away.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-03-a-hub-per-agent-run.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="fleets">
-      <span class="badge ok">Mini · Story 14</span>
-      <h3>A VM service pulling approved settings</h3>
-      <p class="small">The VM writes its config folder only from approved hub revisions while the agent holds no host access.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-14-sam-vm.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="fleets">
-      <span class="badge ok">Mini · Story 21</span>
-      <h3>Size a service from measured load</h3>
-      <p class="small">Measure CPU and memory under real load and propose the new limits with the measurement as the reason.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-21-ana-sized.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="fleets">
-      <span class="badge wait">Hub · Story 10</span>
-      <h3>A key each across three parties</h3>
-      <p class="small">Issue separate keys per party on a shared hub so every write outside a key's scope is refused.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-10-a-key-each.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="fleets">
-      <span class="badge wait">Hub · Story 12</span>
-      <h3>Devlab laptop connecting up to shared hub</h3>
-      <p class="small">Work locally with zero inbound ports, then copy approved work and its reasons up to the team hub.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-12-laptop-connects-out.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="fleets">
-      <span class="badge wait">Hub · Story 01</span>
-      <h3>Find the fault and hand back clean files</h3>
-      <p class="small">Diagnose a broken platform, preserve intentional fixes with reasons, and export clean Git files.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-01-find-the-fault.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="fleets">
-      <span class="badge wait">Hub · Story 06</span>
-      <h3>Query what runs and who changed what</h3>
-      <p class="small">Audit every customer deployment in one command: who changed what, whether they gave a reason, and rule violations.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-06-what-runs-and-why.html">Read walkthrough</a></p>
-    </div>
-    <div class="card" data-tags="fleets">
-      <span class="badge wait">Hub · Story 17</span>
-      <h3>The portal is the agent</h3>
-      <p class="small">Ask the hub directly what runs, what breaks a rule, what a key may change, and how to clone a tested service.</p>
-      <p class="small"><a href="docs/examples/walkthroughs/story-17-the-portal.html">Read walkthrough</a></p>
-    </div>
-  </div>
+  </details>
 </section>
 
 <section id="k8s-graduation">
@@ -677,15 +702,15 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
   <p>Already using Zero Hub or Local Hub on an app? These four stories show the direct path into Helm, Argo CD, Flux, Sveltos, NVIDIA AICR, and Kubara in the <a href="../site/">Kubernetes Workshop</a>.</p>
   <div class="two">
     <div class="card">
-      <span class="badge ok">Mini → GitOps</span>
+      <span class="badge ok">Local Hub → GitOps</span>
       <h3>From local <code>.env</code> app to Argo CD or Flux</h3>
       <p class="small">Keep Kustomize overlays in ConfigHub so staging reconciles automatically while production waits for owner approval—without replacing Argo CD or Flux.</p>
       <p class="small"><a href="docs/examples/walkthroughs/starter-argocd-ai.html">AI for Argo CD</a> · <a href="docs/examples/walkthroughs/starter-flux-ai.html">AI for Flux</a> · <a href="docs/examples/walkthroughs/starter-kustomize-argocd.html">Argo OCI</a> · <a href="docs/examples/walkthroughs/starter-kustomize-flux.html">Flux OCI</a> · <a href="../site/deploy-with-flux-or-argo.html">GitOps guide</a></p>
     </div>
     <div class="card">
       <span class="badge ok">Verified · Story 18.02</span>
-      <h3>Workshop Redis package → Local Hub → Remote Hub</h3>
-      <p class="small">Take the tested <code>bitnami-redis</code> Catalog package through a Local Hub to a Remote Hub and live cluster while keeping staging reasons and two ready read replicas.</p>
+      <h3>Workshop Redis package → Local Hub → Cloud Hub</h3>
+      <p class="small">Take the tested <code>bitnami-redis</code> Catalog package through a Local Hub to a Cloud Hub and live cluster while keeping staging reasons and two ready read replicas.</p>
       <p class="small"><a href="../site/redis-walkthrough.html#local-to-shared">Follow the Redis handoff</a> · <a href="../site/listings/bitnami-redis-25-5-3-reuse-existing-secret.json">Workshop listing</a></p>
     </div>
     <div class="card">

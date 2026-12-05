@@ -1,57 +1,107 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ConfigHub — Short Silent Demos</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<script src="assets/init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   :root {
-    --bg: #0b1220;
-    --card: #111a2e;
-    --code-bg: #080e1a;
-    --border: #1e2c46;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --accent: #34d399;
-    --link: #7dd3fc;
-  }
-  [data-theme="light"] {
-    --bg: #f8fafc;
+    color-scheme: light;
+    --bg: #f8f6f2;
+    --soft: #efeae1;
     --card: #ffffff;
-    --code-bg: #0f172a;
-    --border: #e2e8f0;
-    --text: #0f172a;
-    --muted: #475569;
-    --accent: #059669;
-    --link: #0284c7;
+    --code-bg: #171614;
+    --code-ink: #faf8f5;
+    --border: #dcd6cb;
+    --text: #141311;
+    --muted: #555048;
+    --accent: #146c35;
+    --accent-bg: #eefaf2;
+    --link: #b83b04;
+    --primary: #b83b04;
+    --sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #11100f;
+      --soft: #191715;
+      --card: #201e1b;
+      --code-bg: #0f0e0c;
+      --code-ink: #faf8f5;
+      --border: #35312b;
+      --text: #faf8f5;
+      --muted: #bab3a8;
+      --accent: #8ef2bd;
+      --accent-bg: rgba(110, 231, 168, 0.12);
+      --link: #ff9c6e;
+      --primary: #c94610;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #11100f;
+    --soft: #191715;
+    --card: #201e1b;
+    --code-bg: #0f0e0c;
+    --code-ink: #faf8f5;
+    --border: #35312b;
+    --text: #faf8f5;
+    --muted: #bab3a8;
+    --accent: #8ef2bd;
+    --accent-bg: rgba(110, 231, 168, 0.12);
+    --link: #ff9c6e;
+    --primary: #c94610;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     margin: 0;
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    font: 16px/1.6 var(--sans);
     background: var(--bg);
     color: var(--text);
     -webkit-font-smoothing: antialiased;
   }
+  :where(a, button):focus-visible { outline: 3px solid #f27138; outline-offset: 3px; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 24px 80px; }
   header {
     display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 40px;
   }
-  .brand { font-weight: 600; font-size: 1rem; color: var(--text); text-decoration: none; }
-  nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; }
-  nav a, nav button {
-    color: var(--muted); text-decoration: none; background: none; border: none;
-    font: inherit; cursor: pointer; padding: 4px 0;
+  .brand {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 1rem; color: var(--text); text-decoration: none;
   }
-  nav a:hover, nav button:hover { color: var(--text); }
+  .brand svg { width: 20px; height: 20px; color: var(--link); flex-shrink: 0; }
+  nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; }
+  nav a {
+    color: var(--muted); text-decoration: none; padding: 4px 0; font-weight: 500;
+  }
+  nav a:hover { color: var(--link); text-decoration: underline; }
+  .themesw {
+    display: inline-flex; gap: 2px; padding: 2px;
+    border: 1px solid var(--border); border-radius: 6px; background: var(--soft);
+  }
+  .themesw button {
+    border: 0; background: transparent; color: var(--muted);
+    font: 600 0.76rem/1 var(--sans); padding: 5px 8px; border-radius: 4px; cursor: pointer;
+  }
+  .themesw button[aria-pressed="true"] {
+    background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .16);
+  }
 
   .hero { margin-bottom: 56px; }
-  .eyebrow { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin: 0 0 10px; }
-  h1 { margin: 0 0 14px; font-size: clamp(1.85rem, 3.2vw, 2.5rem); line-height: 1.18; letter-spacing: -0.02em; }
+  .eyebrow { font-size: 0.85rem; color: var(--link); font-weight: 600; margin: 0 0 10px; }
+  h1 { margin: 0 0 14px; font-size: clamp(1.85rem, 3.2vw, 2.5rem); line-height: 1.18; letter-spacing: -0.025em; }
   .lead { margin: 0 0 24px; color: var(--muted); font-size: 1.05rem; max-width: 68ch; }
   .video-box {
-    border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #000;
+    border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #11100f;
   }
   .video-box video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
   .hero-links {
@@ -67,18 +117,38 @@
   .install-bar {
     margin-top: 22px; padding: 14px 16px; border-radius: 10px;
     background: var(--card); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .install-top {
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   }
-  .install-bar code {
-    font-family: "SF Mono", Menlo, monospace; font-size: 0.85rem; color: var(--link);
+  .install-label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+  .install-tabs {
+    display: inline-flex; gap: 2px; padding: 2px;
+    border: 1px solid var(--border); border-radius: 6px; background: var(--soft);
+  }
+  .install-tabs button {
+    border: 0; background: transparent; color: var(--muted);
+    font: 600 0.78rem/1 var(--sans); padding: 5px 9px; border-radius: 4px; cursor: pointer;
+  }
+  .install-tabs button[aria-selected="true"] {
+    background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .14);
+  }
+  .install-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 10px 12px; border-radius: 8px; background: var(--code-bg); border: 1px solid var(--border);
+  }
+  .install-row code {
+    font-family: var(--mono); font-size: 0.82rem; color: var(--code-ink);
+    white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; min-width: 0;
   }
   .copy-btn {
-    padding: 6px 12px; border-radius: 7px; border: 1px solid var(--border);
-    background: transparent; color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    padding: 6px 12px; border-radius: 7px; border: 1px solid #504a41;
+    background: #282521; color: #faf8f5; font-size: 0.8rem; font-weight: 600; cursor: pointer; flex-shrink: 0;
   }
-  .copy-btn:hover { border-color: var(--link); }
+  .copy-btn:hover { background: #3a352f; border-color: var(--link); }
 
-  h2 { margin: 48px 0 8px; font-size: 1.35rem; letter-spacing: -0.015em; }
+  h2 { margin: 48px 0 8px; font-size: 1.35rem; letter-spacing: -0.02em; }
   .sec-sub { margin: 0 0 24px; color: var(--muted); font-size: 0.95rem; }
 
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
@@ -95,7 +165,7 @@
     padding: 8px 10px; border-radius: 8px; background: var(--code-bg); border: 1px solid var(--border);
   }
   .cmd-line code {
-    font-family: "SF Mono", Menlo, monospace; font-size: 0.78rem; color: #cbd5e1;
+    font-family: var(--mono); font-size: 0.78rem; color: var(--code-ink);
     overflow-x: auto; white-space: nowrap;
   }
   .card-foot { font-size: 0.82rem; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
@@ -107,6 +177,7 @@
     display: block; text-decoration: none; color: var(--muted);
     background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
   }
+  .slide-thumb:hover { border-color: var(--link); color: var(--text); }
   .slide-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
   .slide-thumb span { display: block; padding: 8px 10px; font-size: 0.82rem; }
 
@@ -115,24 +186,36 @@
     font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
   }
   footer a { color: var(--link); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <a class="brand" href="./">ConfigHub</a>
+    <a class="brand" href="./">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="currentColor" opacity="0.45"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="currentColor" opacity="0.72"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="currentColor"/>
+      </svg>
+      <span>ConfigHub</span>
+    </a>
     <nav>
       <a href="storyboards.html">Interactive storyboards</a>
       <a href="#examples">Short examples</a>
       <a href="#slides">Slides</a>
       <a href="learn.html">Learn</a>
       <a href="stories.html">Stories</a>
-      <button id="themeBtn" type="button">Light mode</button>
+      <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+        <button type="button" data-th="light" aria-pressed="false">Light</button>
+        <button type="button" data-th="system" aria-pressed="true">Auto</button>
+        <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+      </span>
     </nav>
   </header>
 
   <section class="hero">
-    <p class="eyebrow">Zero Hub → Local Hub → Remote Hub · Silent · Slow pace</p>
+    <p class="eyebrow">Zero Hub → Local Hub → Cloud Hub · Silent · Slow pace</p>
     <h1>Your, and your agent’s, source of truth. Don’t worry about it.</h1>
     <p class="lead">If you only watch one link, watch this one. Every clip is silent, paced so you can read every line, and explains each step with a simple card before running the command.</p>
     <div class="video-box">
@@ -141,7 +224,7 @@
       </video>
     </div>
     <div class="hero-links">
-      <a href="storyboards.html" style="color:var(--accent);font-weight:600">Try interactive click-through storyboards →</a>
+      <a href="storyboards.html" style="color:var(--link);font-weight:600">Try interactive click-through storyboards →</a>
       <span>·</span>
       <button id="btnFull" type="button">Watch full overview</button>
       <span>·</span>
@@ -152,8 +235,26 @@
       <a href="https://github.com/confighubai/confighub-mini/tree/main/examples/demos">Runnable scripts on GitHub</a>
     </div>
     <div class="install-bar">
-      <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code>
-      <button class="copy-btn" data-copy="claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub" type="button">Copy install</button>
+      <div class="install-top">
+        <span class="install-label">Install ConfigHub for Claude Code, Codex CLI, or Google Antigravity</span>
+        <div class="install-tabs" role="tablist" aria-label="Choose your coding agent">
+          <button type="button" role="tab" aria-selected="true" data-install-tab="claude">Claude Code</button>
+          <button type="button" role="tab" aria-selected="false" data-install-tab="codex">Codex CLI</button>
+          <button type="button" role="tab" aria-selected="false" data-install-tab="agy">Google Antigravity</button>
+        </div>
+      </div>
+      <div class="install-row" data-install-pane="claude">
+        <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code>
+        <button class="copy-btn" data-copy="claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub" type="button">Copy install</button>
+      </div>
+      <div class="install-row" data-install-pane="codex" hidden>
+        <code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin" &amp;&amp; "$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup</code>
+        <button class="copy-btn" data-copy='[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin" && "$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup' type="button">Copy install</button>
+      </div>
+      <div class="install-row" data-install-pane="agy" hidden>
+        <code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin" &amp;&amp; mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"</code>
+        <button class="copy-btn" data-copy='[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin" && mkdir -p "$HOME/.gemini/config/plugins" && ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"' type="button">Copy install</button>
+      </div>
     </div>
   </section>
 
@@ -219,7 +320,7 @@
     </article>
 
     <article class="card">
-      <h3>4. One PR label to an isolated environment (Remote Hub)</h3>
+      <h3>4. One PR label to an isolated environment (Cloud Hub)</h3>
       <p>Recorded live against hub.confighub.com: fork a PR space from org rules, validate a change, inspect the exact diff and audit log, and tear it down cleanly.</p>
       <div class="video-box">
         <video controls preload="metadata" playsinline>
@@ -312,17 +413,44 @@
 
 <script>
   const htmlEl = document.documentElement;
-  const themeBtn = document.getElementById("themeBtn");
-  function setTheme(t) {
-    htmlEl.setAttribute("data-theme", t);
-    themeBtn.textContent = t === "dark" ? "Light mode" : "Dark mode";
-    try { localStorage.setItem("ch-demos-theme", t); } catch (e) {}
+  function readTheme() {
+    try {
+      const v = localStorage.getItem("confighub-theme");
+      return v === "light" || v === "dark" ? v : "system";
+    } catch (e) { return "system"; }
   }
-  try {
-    const saved = localStorage.getItem("ch-demos-theme");
-    if (saved === "light" || saved === "dark") setTheme(saved);
-  } catch (e) {}
-  themeBtn.addEventListener("click", () => setTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+  function applyTheme(mode) {
+    if (mode === "system") htmlEl.removeAttribute("data-theme");
+    else htmlEl.setAttribute("data-theme", mode);
+    document.querySelectorAll("[data-theme-switch] button[data-th]").forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-th") === mode));
+    });
+  }
+  document.querySelectorAll("[data-theme-switch]").forEach(sw => {
+    sw.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-th]");
+      if (!btn) return;
+      const mode = btn.getAttribute("data-th");
+      try {
+        if (mode === "system") localStorage.removeItem("confighub-theme");
+        else localStorage.setItem("confighub-theme", mode);
+      } catch (err) {}
+      applyTheme(mode);
+    });
+  });
+  applyTheme(readTheme());
+
+  document.querySelectorAll("[data-install-tab]").forEach(tab => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-install-tab");
+      document.querySelectorAll("[data-install-tab]").forEach(t => {
+        t.setAttribute("aria-selected", String(t.getAttribute("data-install-tab") === target));
+      });
+      document.querySelectorAll("[data-install-pane]").forEach(p => {
+        p.hidden = p.getAttribute("data-install-pane") !== target;
+      });
+    });
+  });
 
   const heroVid = document.getElementById("heroVideo");
   const heroSrc = document.getElementById("heroSource");

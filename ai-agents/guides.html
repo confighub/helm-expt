@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="On-site quick guides for Vercel, Fly.io, Heroku migration, Daytona sandboxes, Unikraft microVMs, and self-hosted Helm + SSO — stay inside Claude Code with compact ASCII cards.">
+<meta name="description" content="On-site quick guides for Vercel, Fly.io, Heroku migration, Daytona sandboxes, Unikraft microVMs, and self-hosted Helm + SSO — stay inside Claude Code, Codex CLI, or Google Antigravity with compact ASCII cards.">
 <title>Quick Guides · ConfigHub for coding agents</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<script src="assets/init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -29,24 +33,33 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">Six real-host guides · Stay inside Claude Code</p>
+      <p class="kicker">Six real-host guides · Claude Code, Codex CLI &amp; Google Antigravity</p>
       <h1>Six real-host guides, one screen each</h1>
-      <p class="lead">Every guide below follows the same pattern: <strong>one prompt to paste in Claude Code</strong>, the <strong>status card you'll see in chat</strong>, <strong>your single approval command</strong>, and <strong>complete on-site step-by-step commands</strong> so you never need to bounce to raw GitHub files.</p>
-      <p class="small" style="margin-top:.75rem;color:#c7d8e8"><strong>Choose your way in:</strong> <a href="first-look.html" style="color:#b5eddb">5-minute first look</a> · <a href="learn.html" style="color:#b5eddb">Step-by-step tutorial</a> · <a href="agentic-ops.html" style="color:#b5eddb">6-slide Agentic Ops story</a> · <strong>Guides by host (this page)</strong></p>
+      <p class="lead">Every guide below follows the same pattern: <strong>one prompt to paste in Claude Code, Codex CLI, or Google Antigravity</strong>, the <strong>status card you'll see in chat</strong>, <strong>your single approval command</strong>, and <strong>complete on-site step-by-step commands</strong> so you never need to bounce to raw GitHub files.</p>
+      <p style="margin-top:.75rem;font-size:.9rem;opacity:.92"><strong>Choose your way in:</strong> <a href="first-look.html">5-minute first look</a> · <a href="learn.html">Step-by-step tutorial</a> · <a href="agentic-ops.html">6-slide Agentic Ops story</a> · <strong>Guides by host (this page)</strong></p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
-  <p class="small" style="margin-top:1rem">Jump to: <a href="#new-app-to-host">Brand-new app → host (4 steps)</a> · <a href="#vercel">Vercel &amp; Stripe</a> · <a href="#fly">Fly.io</a> · <a href="#heroku">Moving off Heroku</a> · <a href="#daytona">Daytona Sandbox</a> · <a href="#unikraft">Unikraft MicroVM</a> · <a href="#helm-sso">Self-Hosted Helm + SSO</a> &nbsp;|&nbsp; New here? <a href="docs/journeys/new-app.html">Deploy your first app</a> · <a href="docs/journeys/existing-app.html">Bring your own app</a> · <a href="docs/journeys/going-back.html">Going back</a></p>
+  <nav class="filter-bar" aria-label="Jump to host guide">
+    <a class="chip" href="#new-app-to-host" style="text-decoration:none">Brand-new app (4 steps)</a>
+    <a class="chip" href="#vercel" style="text-decoration:none">Vercel &amp; Stripe</a>
+    <a class="chip" href="#fly" style="text-decoration:none">Fly.io</a>
+    <a class="chip" href="#heroku" style="text-decoration:none">Moving off Heroku</a>
+    <a class="chip" href="#daytona" style="text-decoration:none">Daytona Sandbox</a>
+    <a class="chip" href="#unikraft" style="text-decoration:none">Unikraft MicroVM</a>
+    <a class="chip" href="#helm-sso" style="text-decoration:none">Self-Hosted Helm + SSO</a>
+  </nav>
+  <p class="small" style="margin-top:.65rem">New here? <a href="docs/journeys/new-app.html">Deploy your first app</a> · <a href="docs/journeys/existing-app.html">Bring your own app</a> · <a href="docs/journeys/going-back.html">Going back</a></p>
 
-  <div class="callout" id="new-app-to-host" style="margin-top:1rem">
-    <strong>Starting from a brand-new local app? New app → Vercel or Fly in 4 exact steps:</strong>
-    <ol class="tight small" style="margin-top:.45rem">
+  <details class="callout" id="new-app-to-host" style="margin-top:1rem">
+    <summary style="cursor:pointer;font-weight:600">Starting from a brand-new local app? (4 steps)</summary>
+    <ol class="tight small" style="margin-top:.55rem">
       <li><strong>Create &amp; link the host app first (in your own terminal):</strong> run <code>vercel link</code> (for Vercel) or <code>fly launch --no-deploy</code> (for Fly.io) so the folder has its linked project / <code>fly.toml</code>. <em>(Remember: <code>cub repo deliver</code> sends approved settings; your host CLI deploys your code.)</em></li>
-      <li><strong>Attach staging + gated production:</strong> run <code>/confighub:staging</code> in Claude Code (or <code>cub repo adopt . --name shop</code>), then start a fresh chat so Claude picks up its scoped agent key. <em>Sandbox note:</em> <code>/confighub:staging</code> starts a Local Hub and writes <code>.claude/settings.local.json</code> with localhost-only sandbox networking so agents cannot hit prod directly — run <code>npm install</code> or host CLIs in your own terminal.</li>
-      <li><strong>Iterate in staging &amp; approve production:</strong> let Claude tune staging freely and propose production edits; approve in your own terminal with <code>cub inbox list --card</code> → <code>cub inbox approve BASE/ORDER</code>.</li>
+      <li><strong>Attach staging + gated production:</strong> run <code>/confighub:staging</code> in Claude Code (or <code>cub repo adopt . --name shop</code>), then start a fresh chat so the agent picks up its scoped key. <em>Sandbox note:</em> <code>/confighub:staging</code> starts a Local Hub and writes <code>.claude/settings.local.json</code> with localhost-only sandbox networking so agents cannot hit prod directly — run <code>npm install</code> or host CLIs in your own terminal.</li>
+      <li><strong>Iterate in staging &amp; approve production:</strong> let the agent tune staging freely and propose production edits; approve in your own terminal with <code>cub inbox list --card</code> → <code>cub inbox approve BASE/ORDER</code>.</li>
       <li><strong>Deliver settings &amp; deploy code:</strong> run <code>cub repo deliver shop</code> to push approved settings 1:1 to Vercel/Fly, then deploy code via <code>vercel --prod</code> or <code>fly deploy</code>.</li>
     </ol>
-  </div>
+  </details>
 </section>
 
 <section id="vercel">
@@ -74,7 +87,10 @@ cub repo deliver shop &amp;&amp; cub repo deliver shop --compare --card</code></
 
 <section id="fly">
   <h2>2. Fly.io (Rails, Node/Express, or any <code>fly.toml</code> app — Machine rollover, zero image rebuilds)</h2>
-  <p class="small">Roll approved production settings across Fly Machines one at a time while keeping stopped standbys stopped and keeping secrets on Fly. <strong>Zero Hub (plugin alone) works today with zero repo changes</strong> even if your app keeps config in <code>.env</code> + <code>fly secrets</code> (and holds <code>fly secrets set -a api-production</code>). Hub-driven Machine rollover reads non-secret keys from <code>.env</code> / <code>fly.toml [env]</code> (keep Fly-reserved <code>FLY_*</code> variables out of adopted app config). <em>Verified scope &amp; sandbox note:</em> live runs in <a href="docs/rails-on-fly.html#testing">Rails &amp; Node on Fly</a> verified both Rails (<code>shop</code> &amp; <code>cart</code>) and two-app Node/Express (<code>node-stg</code> + <code>node-prd</code> on <code>0.11.24-mini.53</code>, preserving the exact Fly image digest across staging rollover, prod approval, and rollback); multi-Machine process groups remain untested. Running <code>/confighub:staging</code> writes <code>.claude/settings.local.json</code> with <code>autoAllowBashIfSandboxed: true</code> by default (set <code>CUB_MINI_AUTO_ALLOW_BASH=0</code> or <code>CUB_MINI_MODE=team</code> to keep Bash prompts).</p>
+  <p class="small">Roll approved production settings across Fly Machines one at a time while keeping stopped standbys stopped and keeping secrets on Fly. <strong>Zero Hub (plugin alone) works today with zero repo changes</strong> even if your app keeps config in <code>.env</code> + <code>fly secrets</code> (and holds <code>fly secrets set -a api-production</code>).</p>
+  <details style="margin:.45rem 0 .65rem"><summary style="cursor:pointer;font-size:.89rem;font-weight:600">Verified scope, caveats &amp; sandbox notes</summary>
+    <p class="small" style="margin-top:.45rem">Hub-driven Machine rollover reads non-secret keys from <code>.env</code> / <code>fly.toml [env]</code> (keep Fly-reserved <code>FLY_*</code> variables out of adopted app config). Live runs in <a href="docs/rails-on-fly.html#testing">Rails &amp; Node on Fly</a> verified both Rails (<code>shop</code> &amp; <code>cart</code>) and two-app Node/Express (<code>node-stg</code> + <code>node-prd</code> on <code>0.11.24-mini.53</code>, preserving the exact Fly image digest across staging rollover, prod approval, and rollback); multi-Machine process groups remain untested. Running <code>/confighub:staging</code> writes <code>.claude/settings.local.json</code> with <code>autoAllowBashIfSandboxed: true</code> by default (set <code>CUB_MINI_AUTO_ALLOW_BASH=0</code> or <code>CUB_MINI_MODE=team</code> to keep Bash prompts).</p>
+  </details>
   <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Set APP_SUPPORT_HOURS to Daily in staging on Fly. Propose the same change for production and show me the approval command.</code></div>
   <pre class="term"><span class="ok">╭─ ConfigHub · Fly Machine rollover ─────────────────────────────╮</span>
 │ ├── staging     <span class="ok">✓ updated by agent</span>   APP_SUPPORT_HOURS="Daily" │
@@ -162,9 +178,12 @@ cub inbox approve shop-uk-base/ORDER_ID &amp;&amp; cub repo deliver shop-uk --co
 </section>
 
 <section id="helm-sso">
-  <h2>6. Platform &amp; GitOps Teams: Self-Hosted Helm + OIDC (Remote Hub)</h2>
-  <p class="small"><strong>For 40+ Helm releases on Argo CD or Flux, the PR is the gate today:</strong> run the standalone inventory binary (<a href="docs/inventory.html">Zero Hub — no plugin, no hub, no 12-chart Local Hub cap</a> — supports layered <code>helm.valueFiles</code>) and add the zero-local-install <a href="docs/review-readme.html">GitHub PR review Action</a> + <code>CODEOWNERS</code> on a branch so every PR shows layered value diffs and reasons while Argo CD / Flux keep deploying from Git (note: <code>review@v0</code> renders up to 12 Applications per single <code>ApplicationSet</code> and counts the rest). When you want deeper governance, classify releases using the Workshop flattening verdicts (<code>safe-to-flatten</code> charts move to signed OCI delivery via <code>cub helm</code> on Argo CD 3.1+; <code>unsafe-to-flatten</code> charts stay explicitly <code>render-late</code>) or add a self-hosted Remote Hub with OIDC (Dex, Okta, Entra ID, Keycloak, or GitHub OIDC).</p>
-  <p class="small"><em>Scope &amp; app-level OCI note:</em> Inventory + PR review work across 40+ Helm <code>values-prod.yaml</code> repos today; automated <code>cub repo deploy-from-hub</code> Git repointing is <strong>Kustomize only</strong> (Remote Hub Helm OCI uses <code>cub helm</code> rendered Units). For application-level structured YAML and K8s 1.36+ immutable OCI Image Volumes (<code>cub bundle</code>), see <a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Story 30</a>, <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a>, <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32</a>, and the <a href="agentic-ops.html">6-slide Agentic Ops visual story →</a> Want copy-ready repo files (<code>.claude/settings.json</code> + <code>AGENTS.md</code> + MCP pairing)? See the <a href="starters.html#gitops-ai-starters">Flux, Argo CD &amp; Sveltos AI starter packs →</a></p>
+  <h2>6. Platform &amp; GitOps Teams: Self-Hosted Helm + OIDC (Cloud Hub)</h2>
+  <p class="small"><strong>For 40+ Helm releases on Argo CD or Flux, the PR is the gate today:</strong> run the standalone <a href="docs/inventory.html">Zero Hub inventory binary</a> plus the zero-local-install <a href="docs/review-readme.html">GitHub PR review Action</a> so every PR shows layered value diffs and reasons while Argo CD or Flux keep syncing from Git. When you want deeper governance, graduate to signed OCI delivery or a self-hosted Cloud Hub with OIDC (Dex, Okta, Entra ID, Keycloak, or GitHub OIDC).</p>
+  <details style="margin:.45rem 0 .65rem"><summary style="cursor:pointer;font-size:.89rem;font-weight:600">Verified scope, caveats &amp; sandbox notes</summary>
+    <p class="small" style="margin-top:.45rem">The standalone inventory binary works offline with no plugin, no hub, and no 12-chart Local Hub cap, supporting layered <code>helm.valueFiles</code> (<code>review@v0</code> renders up to 12 Applications per single <code>ApplicationSet</code> and counts the rest). Classify releases using Workshop flattening verdicts (<code>safe-to-flatten</code> charts move to signed OCI delivery via <code>cub helm</code> on Argo CD 3.1+; <code>unsafe-to-flatten</code> charts stay explicitly <code>render-late</code>). Automated <code>cub repo deploy-from-hub</code> Git repointing is <strong>Kustomize only</strong> (Cloud Hub Helm OCI uses <code>cub helm</code> rendered Units).</p>
+    <p class="small" style="margin-top:.45rem">For application-level structured YAML and K8s 1.36+ immutable OCI Image Volumes (<code>cub bundle</code>), see <a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Story 30</a>, <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a>, <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32</a>, and the <a href="agentic-ops.html">6-slide Agentic Ops visual story →</a> Want copy-ready repo files (<code>.claude/settings.json</code> + <code>AGENTS.md</code> + MCP pairing)? See the <a href="starters.html#gitops-ai-starters">Flux, Argo CD &amp; Sveltos AI starter packs →</a></p>
+  </details>
   <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Map what this GitOps repository deploys with /confighub:inventory, then check what changed in values-prod.yaml (or propose a Kustomize overlay change for approval).</code></div>
   <pre class="term"><span class="ok">╭─ ConfigHub · Argo CD signed OCI bundle &amp; PR audit ─────────────╮</span>
 │ ├── Git → Hub   <span class="ok">✓ uploaded + reason</span>  replicas: 2 → 4           │
@@ -172,12 +191,12 @@ cub inbox approve shop-uk-base/ORDER_ID &amp;&amp; cub repo deliver shop-uk --co
 │ │               └── <span class="dim">your gate: cub variant approve BASE/ORDER</span>  │
 │ └── Argo CD     <span class="ok">✓ cluster sync</span>       pulls approved OCI bundle │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Self-hosted Helm + OIDC (zero outbound data):</strong> Install <code>charts/confighub-hub</code> with your OIDC issuer (Okta, Entra ID, Dex, Keycloak, or GitHub OIDC), then approve production changes via <code>cub inbox approve BASE/ORDER</code> (or <code>cub variant approve</code> + <code>cub release publish</code> on a Remote Hub; every approval binds to an exact revision hash). <a href="docs/self-hosted-helm.html">Self-hosted Helm chart guide →</a> · <a href="docs/security-hub.html">Hub security review →</a> · <a href="hub.html">Remote Hub overview →</a></p>
+  <p class="small"><strong>Self-hosted Helm + OIDC (zero outbound data):</strong> Install <code>charts/confighub-hub</code> with your OIDC issuer (Okta, Entra ID, Dex, Keycloak, or GitHub OIDC), then approve production changes via <code>cub inbox approve BASE/ORDER</code> (or <code>cub variant approve</code> + <code>cub release publish</code> on a Cloud Hub; every approval binds to an exact revision hash). <a href="docs/self-hosted-helm.html">Self-hosted Helm chart guide →</a> · <a href="docs/security-hub.html">Hub security review →</a> · <a href="hub.html">Cloud Hub overview →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>helm upgrade --install confighub ./charts/confighub-hub -n confighub --create-namespace -f values-oidc.yaml
 cub auth login --server https://confighub.internal.example.com
 cub repo record-pr --space platform-audit --repo ORG/REPO --pr 412 --base main --head HEAD --from-github
-# Approve a pending production ChangeOrder on the Remote Hub (publishes signed OCI bundle for Argo CD / Flux):
+# Approve a pending production ChangeOrder on the Cloud Hub (publishes signed OCI bundle for Argo CD / Flux):
 cub variant approve APP-base --change-order APP-base/ORDER --note "Approved under OIDC/SSO"
 cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre></div>
   </details>
@@ -185,7 +204,7 @@ cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre><
   <div class="card" style="margin-top:1.15rem">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem;width:100%">
       <h3>Platform team workflow: CLI vs. Web UI</h3>
-      <div class="tabs" role="tablist" aria-label="Remote hub interface view">
+      <div class="tabs" role="tablist" aria-label="Cloud Hub interface view">
         <button type="button" role="tab" aria-selected="true" data-cliui-tab="cli">CLI</button>
         <button type="button" role="tab" aria-selected="false" data-cliui-tab="ui">Web UI</button>
       </div>
@@ -206,12 +225,12 @@ cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre><
         <li><strong>Live target status:</strong> Check Argo CD / Flux signed OCI digest sync and delivery health across targets.</li>
       </ul>
     </div>
-    <p class="small muted"><strong>Note:</strong> Local Hubs on <code>127.0.0.1</code> stay CLI-first; Remote Hubs (hosted on <code>confighub.com</code> or self-hosted via <code>charts/confighub-hub</code>) add the Web UI.</p>
+    <p class="small muted"><strong>Note:</strong> Local Hub via <code>confighub/cub-server</code> already ships the Web UI and Postgres on <code>127.0.0.1</code>; Cloud Hub (hosted on <code>confighub.com</code> or self-hosted via <code>charts/confighub-hub</code>) adds team OIDC/SSO, RBAC, and multi-host fleet reach.</p>
   </div>
 </section>
 
 <footer>
-  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="stories.html#story-map">Story map</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="swarms.html">Swarms deck</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

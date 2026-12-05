@@ -8,7 +8,7 @@
   "slash_commands": ["/confighub:help", "/confighub:why", "/confighub:changes", "/confighub:inventory", "/confighub:staging", "/confighub:to-hub"],
   "title": "ConfigHub for Coding Agents",
   "base_url": "https://confighub.github.io/helm-expt/ai-agents/",
-  "summary": "Build your app with Claude Code or Codex and keep it easy to change. Durable config for previews, linked starters, and production approvals with no platform to build first.",
+  "summary": "Build your app with Claude Code, Codex, or Google Antigravity and keep it easy to change. Durable config from Zero to Cloud for previews, linked starters, swarms, and production approvals with no platform to build first.",
   "router": "https://confighub.github.io/helm-expt/ai-agents/llms.txt",
   "kubernetes_door": {
     "title": "ConfigHub AI Workshop for Kubernetes",
@@ -22,7 +22,7 @@
       "name": "Zero Hub (ConfigHub Plugin)",
       "url": "https://confighub.github.io/helm-expt/ai-agents/plugin.html",
       "repo": "https://github.com/confighubai/confighub-mini-plugin",
-      "summary": "MIT-licensed hooks, launcher, starters, and deterministic OCI Config Bundle builder (cub bundle init|validate|build|inspect|podspec + PostToolUse --validate-config for K8s 1.36+ volumes[].image) for Claude Code and Codex. Keeps the request with supported setting edits in ~/.confighub (with first-run 30-day Claude transcript backfill and pattern-based credential redaction), zero background processes, and no account."
+      "summary": "MIT-licensed AI plugin v0.99.47 (~4.8 MB, 0 servers) with native hooks, launcher, starters, and deterministic OCI Config Bundle builder (cub bundle init|validate|build|inspect|podspec + PostToolUse --validate-config for K8s 1.36+ volumes[].image) for Claude Code, Codex CLI, and Google Antigravity. Keeps the request with supported setting edits in ~/.confighub (with first-run 30-day Claude transcript backfill and pattern-based credential redaction), zero background processes, and no account."
     },
     {
       "step": 2,
@@ -30,22 +30,22 @@
       "name": "Local Hub (127.0.0.1)",
       "url": "https://confighub.github.io/helm-expt/ai-agents/mini.html",
       "repo": "https://github.com/confighub/cub-server",
-      "summary": "Official Local Hub on 127.0.0.1 via confighub/cub-server (Evaluation License) for base, staging, and live environments, durable previews, linked starters across apps, scoped agent keys, and approved delivery."
+      "summary": "Official Local Hub on loopback 127.0.0.1 via confighub/cub-server (MIT installer plugin; server + PostgreSQL + Web UI under ConfigHub Evaluation License; Apple Silicon Mac, ~125 MB, no Docker; Linux/Intel use Cloud Hub or K8s/kind via cub server install) for base, staging, and live environments, durable previews, linked starters across apps, scoped agent keys, and approved delivery."
     },
     {
       "step": 3,
       "id": "hub",
-      "name": "Remote Hub (Cloud or VPC)",
+      "name": "Cloud Hub (Hosted or VPC)",
       "url": "https://confighub.github.io/helm-expt/ai-agents/hub.html",
       "url_confighub": "https://confighub.github.io/helm-expt/site/confighub.html",
-      "summary": "Move current settings and their reasons to a Remote Hub teammates and CI can reach (confighub.com or self-hosted Helm). Earlier revisions and delivery connections stay on the original hub."
+      "summary": "Move current settings and their reasons to a Cloud Hub teammates and CI can reach (confighub.com or self-hosted Helm). Earlier revisions and delivery connections stay on the original hub."
     }
   ],
   "pages": [
     {
       "path": "index.html",
       "title": "ConfigHub for Coding Agents",
-      "purpose": "Front door for Claude Code and Codex: 5-second visual flow, 3-tab install (Claude Code, Codex pinned v0 clone, Ask your agent via mini.md), four everyday basics, One ConfigHub 3-place hub framing, audited proof strip, and interactive terminal demo."
+      "purpose": "Front door for Claude Code, Codex, and Google Antigravity: 5-second visual flow, 4-tab install (Claude Code, Codex, Antigravity, Ask your agent), four everyday basics, One ConfigHub 3-place hub framing, audited proof strip, and interactive terminal demo."
     },
     {
       "path": "agentic-ops.html",
@@ -89,13 +89,13 @@
     },
     {
       "path": "hub.html",
-      "title": "Remote Hub (Cloud or VPC)",
+      "title": "Cloud Hub (Hosted or VPC)",
       "purpose": "Team approvals, PR-triggered isolated environments, shared starters across many apps, and bridge to Kubernetes."
     },
     {
       "path": "plugins.html",
       "title": "Integrations",
-      "purpose": "Composable integrations that pair with starters (ConfigHub, nono sandbox, Daytona, Vercel, Fly, Unikraft, AWS SSM)."
+      "purpose": "Composable integrations that pair with starters (Claude Code, Codex CLI, Google Antigravity, nono sandbox, Daytona, Vercel, Fly, Unikraft, AWS SSM)."
     },
     {
       "path": "starters.html",
@@ -105,7 +105,7 @@
     {
       "path": "stories.html",
       "title": "User stories",
-      "purpose": "25 audited first-use stories (mini 13.01-24.03, including Friday preview and Workshop Redis handoff) plus 31 filterable field walkthroughs (including Stories 29-32)."
+      "purpose": "25 audited first-use stories (mini 13.01-24.03, including Friday preview and Workshop Redis handoff) plus 35 field walkthroughs (Stories 29-35)."
     },
     {
       "path": "docs/examples/walkthroughs/story-29-share-working-env.html",
@@ -150,12 +150,12 @@
     {
       "path": "learn.html",
       "title": "Learn ConfigHub, step by step",
-      "purpose": "Plain-English step-by-step guide from Zero Hub plugin to Local Hub previews, gated production, real hosts, and Remote Hub."
+      "purpose": "Plain-English step-by-step guide from Zero Hub plugin to Local Hub previews, gated production, real hosts, and Cloud Hub."
     },
     {
       "path": "docs/install-mini.html",
       "title": "Install Local Hub (confighub/cub-server)",
-      "purpose": "Install and run Local Hub via cub plugin install confighub/cub-server && cub server local up (or cub local start), licensing boundary, and uninstall steps."
+      "purpose": "Install and run Local Hub via cub plugin install confighub/cub-server && cub server local up (or cub local start; Apple Silicon Mac, ~125 MB on 127.0.0.1, Evaluation License; Linux/Intel use Cloud Hub or K8s/kind), licensing boundary, and uninstall steps."
     },
     {
       "path": "docs/AGENTS.html",
@@ -164,8 +164,8 @@
     },
     {
       "path": "docs/cub-mini-and-cub.html",
-      "title": "7-noun cub CLI reference (Zero, Local & Remote Hub)",
-      "purpose": "Complete command reference across the 7 canonical cub <noun> <verb> groups, compatibility aliases, and Remote Hub commands."
+      "title": "7-noun cub CLI reference (Zero, Local & Cloud Hub)",
+      "purpose": "Complete command reference across the 7 canonical cub <noun> <verb> groups, compatibility aliases, and Cloud Hub commands."
     },
     {
       "path": "docs/security.html",

@@ -18,7 +18,7 @@
   --terminal-muted: #c6bfb4;
   --mint: #6ee7a8;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --gutter: clamp(1rem, 4vw, 3rem);
 }
 @media (prefers-color-scheme: dark) {
@@ -111,7 +111,7 @@ section { scroll-margin-block-start: 1rem; }
 }
 .layers i:last-child::after { content: ""; position: absolute; inset: 16% 59% 16% 14%; border: 1.5px solid #ffd4be; background: #f2713844; border-radius: 3px; }
 
-.wrap > section { padding-block: clamp(2rem, 3.6vw, 3.3rem); border-bottom: 1px solid var(--line); }
+.wrap > section { padding-block: clamp(2.25rem, 4vw, 3.6rem); border-bottom: 1px solid var(--line); }
 .wrap > section:first-of-type { padding-top: 0; }
 section > h2 + p { margin-top: .65rem; color: var(--muted); }
 
@@ -132,10 +132,11 @@ section > h2 + p { margin-top: .65rem; color: var(--muted); }
 
 .tabs { display: inline-flex; gap: .16rem; padding: .2rem; background: var(--soft); border-radius: .5rem; }
 .tabs button { border: 0; background: transparent; color: var(--muted); font-size: .85rem; font-weight: 600; border-radius: .35rem; padding: .48rem .85rem; }
-.tabs button:is([aria-selected="true"], [aria-pressed="true"]) { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px #0b22352b; }
+.tabs button:is([aria-selected="true"], [aria-pressed="true"]) { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(20, 19, 17, 0.16); }
 
 .filter-bar { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
-.chip { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: .34rem .8rem; font-size: .84rem; font-weight: 600; }
+.chip { display: inline-flex; align-items: center; text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: .34rem .8rem; font-size: .84rem; font-weight: 600; }
+a.chip:hover { border-color: var(--link); color: var(--link); text-decoration: none; }
 .chip[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
 
 .snip { position: relative; width: 100%; min-width: 0; border-radius: .48rem; background: var(--terminal); color: var(--terminal-ink); margin-block: .55rem; }
@@ -152,7 +153,7 @@ pre.term { border-radius: .48rem; background: var(--terminal); color: var(--term
 .buttons { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; padding: .58rem .92rem; border: 1px solid var(--line); border-radius: .38rem; color: var(--ink); background: var(--surface); text-decoration: none; font-weight: 600; font-size: .9rem; }
 .btn.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
-.btn:hover { box-shadow: 0 2px 6px #14223822; text-decoration: underline; }
+.btn:hover { box-shadow: 0 2px 6px rgba(20, 19, 17, 0.14); text-decoration: underline; }
 
 .tablewrap { overflow-x: auto; margin-top: 1.15rem; }
 table { width: 100%; border-collapse: collapse; font-size: .93rem; }
@@ -179,9 +180,10 @@ ul.tight li + li { margin-top: .4rem; }
 .doc-body ul, .doc-body ol { max-width: 74ch; padding-left: 1.35rem; margin-block: .6rem; }
 .doc-body li + li { margin-top: .38rem; }
 .doc-body hr { border: 0; border-top: 1px solid var(--line); margin-block: 1.8rem; }
-.doc-body details { margin-block: 1rem; padding: .85rem 1.05rem; background: var(--surface); border: 1px solid var(--line); border-radius: .55rem; }
-.doc-body details summary { cursor: pointer; font-weight: 600; }
-.doc-body details > :not(summary):first-of-type { margin-top: .75rem; }
+details { margin-block: 1rem; padding: .85rem 1.05rem; background: var(--surface); border: 1px solid var(--line); border-radius: .55rem; }
+details summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+details summary:hover { color: var(--link); }
+details > :not(summary):first-of-type { margin-top: .75rem; }
 .doc-body blockquote.callout { margin-block: 1rem; }
 .doc-body blockquote.callout > p:first-child { margin-top: 0; }
 .slide-frame { margin-top: 1rem; border-radius: .65rem; overflow: hidden; border: 1px solid var(--line); background: #11100f; box-shadow: 0 10px 26px rgba(17, 16, 15, .18); }

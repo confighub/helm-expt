@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Install the MIT open-source ConfigHub plugin for Claude Code or Codex. Zero background servers, local history in ~/.confighub, OCI Config Bundles, and optional MCP and PR guardrails.">
+<meta name="description" content="Install the MIT open-source ConfigHub plugin (v0.99.47) for Claude Code, Codex CLI, or Google Antigravity. Zero background servers, local history in ~/.confighub, OCI Config Bundles, and optional MCP and PR guardrails.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <title>The Plugin · ConfigHub for coding agents</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -44,7 +46,7 @@
   <p>If you’re considering an undo, open a fresh chat in the app folder and ask about the original change.</p>
   <div class="two">
     <div class="card">
-      <span class="badge ok">Paste into Claude Code or Codex</span>
+      <span class="badge ok">Paste into Claude Code, Codex, or Antigravity</span>
       <h3>Ask why before undoing</h3>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>I'm thinking of undoing our last settings change. Why did we make it, and where does this app use it? Just show me for now.</code></div>
       <p class="small">Works locally with no hub and no account. You can also run <code>/confighub:changes</code> in Claude Code.</p>
@@ -84,26 +86,33 @@
 </section>
 
 <section id="clients">
-  <h2>Claude Code and Codex CLI capabilities</h2>
-  <p>Both clients recover the full history of untracked or uncommitted settings edits in a fresh chat. Pre-edit warnings differ because each client exposes different hook points.</p>
+  <h2>Claude Code, Codex CLI &amp; Google Antigravity capabilities</h2>
+  <p>All three consoles share one MIT plugin (<code>v0.99.47</code>) and recover the full history of untracked or uncommitted settings edits in a fresh chat or sibling git worktree. Pre-edit warnings differ because each client exposes different hook points.</p>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>Capability</th><th>Claude Code</th><th>Codex CLI</th></tr></thead>
+      <thead><tr><th>Capability</th><th>Claude Code</th><th>Codex CLI</th><th>Google Antigravity</th></tr></thead>
       <tbody>
-        <tr><td><strong>Install</strong></td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin</code> then <code>claude plugin install confighub@confighub</code></td><td>Pinned <code>git clone --depth 1 --branch v0</code> + <code>confighub agent setup</code> with fail-closed <code>SHA256SUMS</code> (no <code>curl | bash</code>), then approve <code>/hooks</code> once (<a href="docs/codex.html#set-it-up">Codex setup</a> · <a href="mini.md"><code>mini.md</code></a>)</td></tr>
-        <tr><td><strong>Record edit and prompt</strong></td><td>Recorded on edit; fresh session sees prior reasons automatically</td><td><code>apply_patch</code> edits recorded right after they run; fresh session recovers them</td></tr>
-        <tr><td><strong>Warn before undoing an edit</strong></td><td>Warns before overwriting an earlier uncommitted change</td><td>Recovers the history after the turn; see <a href="docs/how-it-works.html#client-capabilities">capability matrix</a></td></tr>
-        <tr><td><strong>Inspect directly</strong></td><td><code>/confighub:why NAME</code> and <code>/confighub:changes</code> (or <code>cub agent why NAME</code>)</td><td><code>cub agent changes</code> (or <code>~/.codex/confighub/bin/confighub agent changes</code>)</td></tr>
-        <tr><td><strong>MCP tool checks</strong></td><td><code>cub agent checks</code> (log calls, warn once, catch repeats, or ask before running)</td><td>Supported with a local MCP server</td></tr>
+        <tr><td><strong>Install</strong></td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin</code> then <code>claude plugin install confighub@confighub</code></td><td>Pinned <code>git clone --depth 1 --branch v0</code> + <code>confighub agent setup</code> with fail-closed <code>SHA256SUMS</code> (no <code>curl | bash</code>), then approve <code>/hooks</code> once (<a href="docs/codex.html#set-it-up">Codex setup</a> · <a href="mini.md"><code>mini.md</code></a>)</td><td>Clone <code>--branch v0</code> and symlink <code>plugins/confighub</code> into <code>~/.gemini/config/plugins/confighub</code> (native <code>hooks.json</code> → <code>confighub mini hook --agy</code>; <a href="mini.md"><code>mini.md</code></a>)</td></tr>
+        <tr><td><strong>Record edit and prompt</strong></td><td>Recorded on edit; fresh session sees prior reasons automatically</td><td><code>apply_patch</code> edits recorded right after they run; fresh session recovers them</td><td>Native <code>hooks.json</code> records file/shell config edits into the same shared journal</td></tr>
+        <tr><td><strong>Warn before undoing an edit</strong></td><td>Warns before overwriting an earlier uncommitted change</td><td>Recovers the history after the turn; see <a href="docs/how-it-works.html#client-capabilities">capability matrix</a></td><td>Holds silent cross-console reverts before writing and obeys <code>cub agent halt</code></td></tr>
+        <tr><td><strong>Inspect directly</strong></td><td><code>/confighub:why NAME</code> and <code>/confighub:changes</code> (or <code>cub agent why NAME</code>)</td><td><code>cub agent changes</code> (or <code>~/.codex/confighub/bin/confighub agent changes</code>)</td><td><code>cub agent why NAME</code> and <code>cub agent changes</code> (<a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Story 35</a>)</td></tr>
+        <tr><td><strong>MCP tool checks</strong></td><td><code>cub agent checks</code> (log calls, warn once, catch repeats, or ask before running)</td><td>Supported with a local MCP server</td><td>Supported via native hooks &amp; <code>cub agent checks</code></td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
 <section id="guardrails">
-  <h2>Zero Hub guardrails (before you add a Local or Remote Hub)</h2>
-  <p><strong>Free &amp; offline:</strong> Zero Hub (the plugin alone) and Local Hub are free and open source (hosted Remote Hubs on <code>confighub.com</code> are a separate commercial product, or self-host free with Helm). Runs locally in <strong>16–25 ms median</strong> with no background servers or outbound network calls (<a href="docs/security.html">security &amp; privacy review →</a>).</p>
-  <p><strong>Zero Hub commands (no hub download needed):</strong> <code>cub agent</code> (<code>why</code>, <code>changes</code>, <code>card</code>, <code>lock</code>, <code>undo</code>, <code>halt</code>, <code>permissions</code>, <code>checks</code>), <code>cub env</code> (<code>share</code>, <code>join</code>, <code>exec</code>, <code>shell</code>), <code>cub bundle</code> (<code>init</code>, <code>validate</code>, <code>build</code>, <code>inspect</code>, <code>podspec</code>), and <code>cub repo</code> (<code>inventory</code>, <code>review</code>, <code>starter-export</code>) all work with zero servers (legacy <code>cub mini ...</code> stays as a compatibility alias; hub commands like <code>cub repo adopt</code>, <code>cub env preview</code>, <code>cub inbox list</code>, <code>cub inbox approve</code>, and <code>cub repo deliver</code> use a Local or Remote Hub).</p>
+  <h2>Zero Hub guardrails (before you add a Local or Cloud Hub)</h2>
+  <p><strong>Free &amp; offline:</strong> Zero Hub is the MIT-licensed AI plugin <code>v0.99.47</code> (~4.8 MB, 0 servers, runs locally in <strong>16–25 ms median</strong> with zero outbound network calls; <a href="docs/security.html">security &amp; privacy review →</a>). Optional Local Hub (<code>confighub/cub-server</code>, ConfigHub Evaluation License, Apple Silicon Mac, ~125 MB on <code>127.0.0.1</code>) and Cloud Hub (<code>confighub.com</code> or self-hosted Helm) are distributed separately.</p>
+  <p><strong>Zero Hub commands (no hub download needed):</strong></p>
+  <ul class="tight small">
+    <li><strong><code>cub agent</code>:</strong> <code>why</code>, <code>changes</code>, <code>card</code>, <code>lock</code>, <code>undo</code>, <code>halt</code>, <code>permissions</code>, <code>checks</code></li>
+    <li><strong><code>cub env</code>:</strong> <code>share</code>, <code>join</code>, <code>exec</code>, <code>shell</code> (in-memory env sharing &amp; safe test sandbox boot)</li>
+    <li><strong><code>cub bundle</code>:</strong> <code>init</code>, <code>validate</code>, <code>build</code>, <code>inspect</code>, <code>podspec</code> (OCI Config Bundles)</li>
+    <li><strong><code>cub repo</code>:</strong> <code>inventory</code>, <code>review</code>, <code>starter-export</code></li>
+  </ul>
+  <p class="small">Hub commands (<code>cub repo adopt</code>, <code>cub env preview</code>, <code>cub inbox list</code>/<code>approve</code>, <code>cub repo deliver</code>) use a Local or Cloud Hub; legacy <code>cub mini ...</code> remains a silent alias. <a href="reference.html#commands">Full command reference →</a></p>
   <p class="small"><strong>6 Claude Code slash commands:</strong> <code>/confighub:help</code> · <code>/confighub:why</code> · <code>/confighub:changes</code> · <code>/confighub:inventory</code> · <code>/confighub:staging</code> · <code>/confighub:to-hub</code>. <strong>Team policy in one switch:</strong> Set <code>CUB_MINI_MODE=team</code> (or <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand backfill) in Claude Code’s <code>env</code> settings to disable transcript backfill, enforce strict production holds on <em>every</em> attempt, and keep sandbox Bash prompts on.</p>
   <div class="grid3">
     <div class="card">
@@ -131,9 +140,9 @@ cub repo starter-export --out starter.yaml</code></pre></div>
   <div class="rung-next">
     <div>
       <h3>Ready for isolated previews, staging, and production approval gates?</h3>
-      <p class="small">Connect the plugin to a free Local Hub on <code>127.0.0.1</code> (no Docker, no account) — or jump straight to a Remote Hub (cloud or self-hosted Helm).</p>
+      <p class="small">Connect the plugin to a Local Hub on <code>127.0.0.1</code> (Apple Silicon Mac, ~125 MB, no Docker or account) — or jump straight to a Cloud Hub (hosted or self-hosted Helm).</p>
     </div>
-    <p class="buttons" style="margin:0"><a class="btn primary" href="mini.html">Local Hub (127.0.0.1) →</a> <a class="btn" href="hub.html">Remote Hub (Cloud / VPC) →</a></p>
+    <p class="buttons" style="margin:0"><a class="btn primary" href="mini.html">Local Hub (127.0.0.1) →</a> <a class="btn" href="hub.html">Cloud Hub (Cloud / VPC) →</a></p>
   </div>
 </section>
 

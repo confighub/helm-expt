@@ -1,6 +1,6 @@
 # ConfigHub for Coding Agents: Setup & Ongoing Session Guide
 
-> Free, open-source (MIT) plugin and on-ramp to **ConfigHub** for Claude Code, Codex CLI, and coding-agent workflows: tracked config reasons across chats, pre-write undo protection, isolated previews, and human-approved production rollouts.
+> Free, open-source (MIT) plugin (`v0.99.47`, ~4.8 MB) and Zero-to-Cloud on-ramp to **ConfigHub** for Claude Code, Codex CLI, Google Antigravity, and coding-agent workflows: tracked config reasons across chats, pre-write undo protection, isolated previews, and human-approved production rollouts.
 
 ## HARD RULES FOR AGENTS (READ FIRST — STOP BEFORE RUNNING ANYTHING)
 1. **Person runs install — NEVER run `claude plugin marketplace add` or `claude plugin install` unattended.** Hand the command to the human (or open a 1-file `.claude/settings.json` PR with the Consent Card below).
@@ -9,9 +9,9 @@
 4. **Hard-gate boundary:** Production approval is only a hard gate when raw host production credentials (e.g. logged-in `vercel` / `fly` CLI) are kept out of the agent's shell. When the agent holds provider creds, recommend `CUB_MINI_MODE=team` and running host deploys in the owner's terminal.
 
 ## Trust, License & Footprint
-- **License & org:** Free & open source (MIT) Zero-Hub client plugin published under [`confighubai`](https://github.com/confighubai/confighub-mini-plugin) (ConfigHub's official AI org; client binary only, zero server). Optional Local Hub server binaries come from the official [`confighub/cub-server`](https://github.com/confighub/cub-server) plugin (`cub plugin install confighub/cub-server && cub server local up`) under ConfigHub's Evaluation License; hosted Remote Hubs are on `confighub.com`.
-- **Zero Hub → Local Hub → Remote Hub (same 7 `cub <noun> <verb>` groups):** Start with Zero Hub (plugin alone), add a Local Hub on `127.0.0.1` via `cub server local up` / `cub local start` / `/confighub:staging`, or graduate to a Remote Hub (`confighub.com` or self-hosted Helm) via `/confighub:to-hub` or `cub local to-hub` (`cub mini ...` stays as a compatibility alias).
-- **Footprint & overhead:** Zero Hub runs only on this laptop with no background servers, no account, and no outbound network calls (`~20 ms` median pre-tool hook, `~100–175 ms` once a Local Hub is attached, fail-closed `SHA256SUMS` check). Optional Local Hub (`cub server local up` / `cub local start`) runs the official ConfigHub server, PostgreSQL, and Web UI on `127.0.0.1` (no Docker) and `/confighub:staging` restricts Claude's sandbox network to localhost (run `npm install` or host CLIs in your own terminal).
+- **License & org:** Free & open source (MIT) Zero-Hub client plugin (`v0.99.47`, ~4.8 MB) published under [`confighubai`](https://github.com/confighubai/confighub-mini-plugin) (ConfigHub's official AI org; client binary only, zero server). Optional Local Hub server binaries come from the official [`confighub/cub-server`](https://github.com/confighub/cub-server) plugin (`cub plugin install confighub/cub-server && cub server local up`) under ConfigHub's Evaluation License (Apple Silicon Mac, ~125 MB, loopback `127.0.0.1`, no Docker; Linux and Intel Mac use Cloud Hub or K8s/`kind` via `cub server install`); hosted Cloud Hubs are on `confighub.com`.
+- **Zero Hub → Local Hub → Cloud Hub (same 7 `cub <noun> <verb>` groups):** Start offline with Zero Hub (plugin alone), add an optional Local Hub on `127.0.0.1` via `cub server local up` / `cub local start` / `/confighub:staging`, or scale directly to a Cloud Hub (`confighub.com` or self-hosted Helm) via `/confighub:to-hub` or `cub local to-hub` (`cub mini ...` stays as a compatibility alias).
+- **Footprint & overhead:** Zero Hub starts offline with no background servers, no account, and no outbound network calls, scaling cleanly from Zero to Cloud (`~20 ms` median pre-tool hook, `~100–175 ms` once a Local Hub is attached, fail-closed `SHA256SUMS` check). Optional Local Hub (`cub server local up` / `cub local start`) runs the official ConfigHub server, PostgreSQL, and Web UI on `127.0.0.1` (Apple Silicon Mac, ~125 MB, no Docker; Linux/Intel use Cloud Hub or K8s/`kind`) and `/confighub:staging` restricts Claude's sandbox network to localhost (run `npm install` or host CLIs in your own terminal).
 - **Storage:** Local history lives in `~/.confighub/agent-changes` on this machine. Run `/confighub:help` anytime inside Claude Code for a 1-screen repo capabilities menu.
 
 ---
@@ -42,7 +42,7 @@ Present this summary to the human and wait for `y/n` approval (or offer a PR):
 
 ```text
 ConfigHub plugin setup summary:
-- Installs: confighub@confighub (MIT open-source plugin, SHA256SUMS fail-closed, runs only on this laptop)
+- Installs: confighub@confighub (MIT open-source plugin v0.99.47, ~4.8 MB, SHA256SUMS fail-closed, Zero-to-Cloud — starts offline with zero servers)
 - Local state: ~/.confighub/agent-changes (no background servers, no account, zero outbound network calls)
 - Repo changes: optional .claude/settings.json + 5-line AGENTS.md rule (zero app code changes)
 - Uninstall: remove .claude/settings.json entry (or run `claude plugin uninstall confighub@confighub`) and `rm -rf ~/.confighub/agent-changes`
@@ -91,7 +91,15 @@ Review the manual clone, checksum, and removal steps at `https://confighub.githu
 "$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup
 ```
 
-### Cursor, Antigravity, Windsurf & Other Agent Harnesses
+### Google Antigravity (native plugin, `v0.99.47`)
+Installs the native `hooks.json` plugin (`confighub mini hook --agy`) into `~/.gemini/config/plugins/confighub`:
+
+```sh
+[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
+mkdir -p "$HOME/.gemini/config/plugins" && ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"
+```
+
+### Cursor, Windsurf & Other Agent Harnesses
 Append the 5-line `AGENTS.md` rule in Step 4 and optionally generate a stack-specific recipe using `https://confighub.github.io/helm-expt/ai-agents/recipes/template.md`.
 
 ---

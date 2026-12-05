@@ -5,44 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Three short exercises for coding agents: remember why a setting changed, try a change or Friday’s settings in a preview, and reuse a working setup on your next app.">
   <title>Three things to try first · ConfigHub</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+  <script src="assets/init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <style>
 :root {
   color-scheme: light;
-  --paper: #f8f9fb;
-  --surface: #fff;
-  --ink: #18243a;
-  --muted: #4e5f75;
-  --line: #d0d9e4;
-  --soft: #eaf0f6;
-  --link: #264d9b;
-  --primary: #244896;
-  --on-primary: #fff;
-  --positive: #13593f;
-  --positive-bg: #e1f4eb;
-  --caution: #70460b;
-  --caution-bg: #fff1d2;
-  --terminal: #142238;
-  --terminal-ink: #f0f5fc;
-  --terminal-muted: #b3c6dd;
-  --mint: #93e9c9;
+  --paper: #f8f6f2;
+  --surface: #ffffff;
+  --ink: #141311;
+  --muted: #555048;
+  --line: #dcd6cb;
+  --soft: #efeae1;
+  --link: #b83b04;
+  --primary: #b83b04;
+  --on-primary: #ffffff;
+  --positive: #146c35;
+  --positive-bg: #eefaf2;
+  --caution: #7c4a03;
+  --caution-bg: #fef3dc;
+  --terminal: #171614;
+  --terminal-ink: #faf8f5;
+  --terminal-muted: #c6bfb4;
+  --mint: #6ee7a8;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --gutter: clamp(1rem, 4vw, 3rem);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #101a2a; --surface: #172337; --ink: #f0f4fb; --muted: #becde0;
-    --line: #384961; --soft: #223247; --link: #9ec7ff; --primary: #b3d2ff; --on-primary: #152944;
-    --positive: #a1eccd; --positive-bg: #193e34; --caution: #f8d791; --caution-bg: #3e3322;
+    --paper: #11100f; --surface: #201e1b; --ink: #faf8f5; --muted: #bab3a8;
+    --line: #35312b; --soft: #191715; --link: #ff9c6e; --primary: #c94610; --on-primary: #ffffff;
+    --positive: #8ef2bd; --positive-bg: rgba(110, 231, 168, 0.12); --caution: #f8d791; --caution-bg: rgba(248, 215, 145, 0.14);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #101a2a; --surface: #172337; --ink: #f0f4fb; --muted: #becde0;
-  --line: #384961; --soft: #223247; --link: #9ec7ff; --primary: #b3d2ff; --on-primary: #152944;
-  --positive: #a1eccd; --positive-bg: #193e34; --caution: #f8d791; --caution-bg: #3e3322;
+  --paper: #11100f; --surface: #201e1b; --ink: #faf8f5; --muted: #bab3a8;
+  --line: #35312b; --soft: #191715; --link: #ff9c6e; --primary: #c94610; --on-primary: #ffffff;
+  --positive: #8ef2bd; --positive-bg: rgba(110, 231, 168, 0.12); --caution: #f8d791; --caution-bg: rgba(248, 215, 145, 0.14);
 }
 *, *::before, *::after { box-sizing: border-box; }
 body {
@@ -60,7 +64,7 @@ p { max-width: 74ch; }
 p + p { margin-top: .72rem; }
 a { color: var(--link); text-underline-offset: .19em; text-decoration-thickness: .075em; }
 a:hover { text-decoration-thickness: .13em; }
-:where(a, button):focus-visible { outline: 3px solid #688ffd; outline-offset: 3px; }
+:where(a, button):focus-visible { outline: 3px solid #f27138; outline-offset: 3px; }
 button { font: inherit; cursor: pointer; }
 code, pre, samp { font-family: var(--mono); }
 code, samp { font-size: .89em; overflow-wrap: anywhere; }
@@ -75,35 +79,37 @@ section { scroll-margin-block-start: 1rem; }
   position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center;
   grid-template-columns: minmax(0, 1fr) minmax(10rem, 26%);
   gap: clamp(1rem, 3.7vw, 3.8rem); padding: clamp(1.6rem, 4.2vw, 3.8rem);
-  color: #fff; background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
+  color: #faf8f5; background: linear-gradient(112deg, #11100f 8%, #1d1a17 65%, #2b1f18);
+  border: 1px solid #35312b;
   border-radius: .85rem;
 }
 .cover::before {
   content: ""; position: absolute; z-index: -1; inset: 0 0 0 42%;
-  background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
+  background-image: linear-gradient(#f2713816 1px, transparent 1px), linear-gradient(90deg, #f2713816 1px, transparent 1px);
   background-size: 24px 24px; mask-image: linear-gradient(90deg, transparent, #000 52%);
 }
 .cover h1 { max-width: 19ch; font-size: clamp(2.35rem, 4.6vw, 4.35rem); line-height: 1.02; letter-spacing: -.055em; font-weight: 600; }
-.cover .lead { max-width: 65ch; color: #d5e2ef; font-size: clamp(1rem, 1.35vw, 1.18rem); line-height: 1.55; margin-top: 1.1rem; }
+.cover .lead { max-width: 65ch; color: #e2dcd2; font-size: clamp(1rem, 1.35vw, 1.18rem); line-height: 1.55; margin-top: 1.1rem; }
+.cover a { color: #ff9c6e; }
 .layers { position: relative; width: min(100%, 15rem); height: 9.9rem; justify-self: center; }
 .layers i {
   position: absolute; left: 50%; top: 50%; width: 69%; height: 69%; border-radius: 12px;
   transform: translate(-50%, -50%) rotate(-32deg) skewX(22deg) scaleY(.7);
-  border: 1.5px solid #769bba; background: #26425b; box-shadow: 0 8px 12px #07132338;
+  border: 1.5px solid #504a41; background: #23211e; box-shadow: 0 8px 12px #00000048;
 }
 .layers i:first-child { margin-top: 1.8rem; }
-.layers i:nth-child(2) { margin-top: .45rem; background: #336478; border-color: #77b3bf; }
+.layers i:nth-child(2) { margin-top: .45rem; background: #2d251f; border-color: #8c624c; }
 .layers i:last-child {
-  margin-top: -.95rem; border-color: #a5f0dc;
-  background: repeating-linear-gradient(0deg, transparent 0 17px, #b7f9de3d 17px 18px), linear-gradient(115deg, #368a89, #285a73);
+  margin-top: -.95rem; border-color: #f27138;
+  background: repeating-linear-gradient(0deg, transparent 0 17px, #ff9c6e26 17px 18px), linear-gradient(115deg, #c94610, #4a2617);
 }
-.layers i:last-child::after { content: ""; position: absolute; inset: 16% 59% 16% 14%; border: 1.5px solid #c3f6e8; background: #95e8d055; border-radius: 3px; }
+.layers i:last-child::after { content: ""; position: absolute; inset: 16% 59% 16% 14%; border: 1.5px solid #ffd4be; background: #f2713844; border-radius: 3px; }
 .tabs { display: inline-flex; gap: .16rem; padding: .2rem; background: var(--soft); border-radius: .5rem; }
 .tabs button, .demo-tabs button { border: 0; background: transparent; color: var(--muted); font-size: .85rem; font-weight: 600; line-height: 1.25; }
 .tabs button { border-radius: .35rem; padding: .55rem .9rem; }
-.tabs button:is([aria-selected="true"], [aria-pressed="true"]) { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px #0b22352b; }
-.copy-btn { background: #253a53; color: #f1f6ff; border: 1px solid #526780; border-radius: .3rem; padding: .3rem .55rem; font: 550 .75rem/1.25 var(--sans); }
-.copy-btn:hover { background: #354f6d; }
+.tabs button:is([aria-selected="true"], [aria-pressed="true"]) { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(17, 16, 15, .18); }
+.copy-btn { background: #282521; color: #faf8f5; border: 1px solid #504a41; border-radius: .3rem; padding: .3rem .55rem; font: 550 .75rem/1.25 var(--sans); }
+.copy-btn:hover { background: #3a352f; }
 .snip { position: relative; min-width: 0; border-radius: .48rem; background: var(--terminal); color: var(--terminal-ink); }
 .snip pre, pre.term, .out { font: .84rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .snip pre { padding: .9rem 1rem; }
@@ -124,7 +130,7 @@ footer { color: var(--muted); font-size: .9rem; padding-block: 1.7rem 2.6rem; li
 header { padding-top: 0; }
 .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .65rem 1.25rem; padding-block: 1rem; }
 .eyebrow { display: inline-flex; align-items: center; gap: .65rem; font-size: .91rem; font-weight: 600; letter-spacing: -.015em; text-decoration: none; color: var(--ink); }
-.eyebrow::before { content: ""; width: 1.6rem; height: 1.6rem; border-radius: .42rem; background: linear-gradient(150deg, transparent 32%, #99e9ca 32% 42%, transparent 42% 52%, #9ae7cf 52% 62%, transparent 62%), #18354d; }
+.eyebrow::before { content: ""; width: 1.6rem; height: 1.6rem; border-radius: .42rem; background: linear-gradient(150deg, transparent 32%, #f27138 32% 42%, transparent 42% 52%, #ff9c6e 52% 62%, transparent 62%), #171614; }
 .topnav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .85rem; }
 .topnav a { display: inline-flex; align-items: center; text-decoration: none; color: var(--muted); font-size: .86rem; font-weight: 550; padding: .22rem .1rem; }
 .topnav a:hover { color: var(--link); text-decoration: underline; }
@@ -145,7 +151,9 @@ header .cover h1 { max-width: 16ch; }
 .setup-box { margin-top: 1.15rem; }
 .setup-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: .75rem; }
 .setup-title { font-weight: 650; font-size: 1.12rem; }
-html[data-client="claude"] .only-codex, html[data-client="codex"] .only-claude { display: none; }
+html[data-client="claude"] .only-codex, html[data-client="claude"] .only-agy,
+html[data-client="codex"] .only-claude, html[data-client="codex"] .only-agy,
+html[data-client="agy"] .only-claude, html[data-client="agy"] .only-codex { display: none; }
 html[data-start-mode="new"] .only-existing, html[data-start-mode="existing"] .only-new { display: none; }
 .mode-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .8rem; margin-bottom: .5rem; }
 .friday-box { margin-top: 1.35rem; padding: 1rem 1.15rem; border: 1px solid var(--line); border-left: 3px solid var(--link); border-radius: .55rem; background: var(--soft); }
@@ -172,15 +180,16 @@ html[data-start-mode="new"] .only-existing, html[data-start-mode="existing"] .on
 .result { border-top: 3px solid var(--link); }
 .result-title { margin-bottom: .7rem; }
 .out { border-radius: .44rem; background: var(--terminal); color: var(--terminal-ink); padding: .9rem 1rem; margin: .65rem 0; }
-.out .ok { color: var(--mint); } .out .dim { color: var(--terminal-muted); } .out .wait { color: #f6d68e; }
+.out .ok { color: var(--mint); } .out .dim { color: var(--terminal-muted); } .out .wait { color: #f8d791; }
 .story-foot { max-width: none; margin-top: 1.5rem; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 .ops-grid { margin-top: 1.25rem; }
 .ops-card p { margin-top: .55rem; }
 footer > a:first-child { font-weight: 650; }
 .story > .problem { margin-top: .7rem; padding: .7rem .95rem; border-left: 3px solid var(--link); background: var(--soft); border-radius: 0 .35rem .35rem 0; color: var(--ink); }
-.host-try { padding: .7rem 0; border-bottom: 1px solid var(--line); }
-.host-try summary { cursor: pointer; font-weight: 600; }
-.host-try[open] > .snip, .host-try > p { margin-top: .6rem; }
+.host-pills { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .95rem; }
+.host-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: .89rem; font-weight: 600; transition: border-color 140ms ease, color 140ms ease; }
+.host-pill:hover { border-color: var(--link); color: var(--link); }
+.host-pill span { color: var(--muted); font-weight: 500; }
 .story > .problem + p { margin-top: .75rem; color: var(--muted); }
 @media (max-width: 48rem) { .arch-grid, .story-body, .ops-grid, .next-grid { grid-template-columns: 1fr; } }
 @media (max-width: 32rem) { .steps > li { padding-left: 2.15rem; } .jumps { display: grid; } }
@@ -207,18 +216,18 @@ footer > a:first-child { font-weight: 650; }
     <div class="cover">
       <div>
         <h1>Three things to try first</h1>
-        <p class="lead">No fiddly env variables, no breaking things, and always easy to go back. Stay inside Claude Code or Codex: start in five minutes offline with one setting, then try isolated previews or reuse a working setup on your next app.</p>
-        <p class="small" style="margin-top:.75rem;color:#c7d8e8"><strong>Choose your way in:</strong> <strong>5-minute first look (this page)</strong> · <a href="learn.html" style="color:#b5eddb">Step-by-step tutorial</a> · <a href="agentic-ops.html" style="color:#b5eddb">6-slide Agentic Ops visual story</a> · <a href="guides.html" style="color:#b5eddb">Six 1-screen guides by host</a> · <a href="docs/journeys/new-app.html" style="color:#b5eddb">New app</a> · <a href="docs/journeys/existing-app.html" style="color:#b5eddb">Existing app</a></p>
+        <p class="lead">No fiddly env variables, no breaking things, and always easy to go back. Stay inside Claude Code, Codex, or Antigravity: start offline with Zero Hub, add an optional Local Hub for isolated previews, or scale straight to Cloud Hub.</p>
       </div>
       <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
 
     <div class="setup-box" id="setup">
       <div class="setup-head">
-        <p class="setup-title">Add ConfigHub to Claude Code or Codex (macOS &amp; Linux · free, open-source · runs only on your laptop, no servers or account)</p>
+        <p class="setup-title">Add ConfigHub to Claude Code, Codex, or Antigravity (macOS &amp; Linux · MIT-licensed AI plugin v0.99.47 · Zero Hub offline to Cloud Hub)</p>
         <div class="tabs" role="group" aria-label="Choose your coding agent">
           <button type="button" data-set-client="claude" aria-pressed="true">Claude Code</button>
           <button type="button" data-set-client="codex" aria-pressed="false">Codex CLI</button>
+          <button type="button" data-set-client="agy" aria-pressed="false">Antigravity</button>
         </div>
       </div>
 
@@ -239,6 +248,15 @@ footer > a:first-child { font-weight: 650; }
         </div>
         <p class="small" style="margin:.35rem 0 0">In Codex CLI, run <code>/hooks</code>, approve the ConfigHub hooks once, then open a fresh chat in your project folder. (<a href="docs/codex.html#set-it-up">Checksum &amp; removal steps</a> · <a href="mini.md">Agent setup via <code>mini.md</code></a>)</p>
       </div>
+
+      <div class="only-agy">
+        <div class="snip">
+          <span class="prompt-label">Terminal (Google Antigravity plugin install)</span>
+          <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
+mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"</code></pre>
+        </div>
+        <p class="small" style="margin:.35rem 0 0">Symlinks the MIT-licensed ConfigHub plugin into Google Antigravity, then start a fresh session in your project folder. (<a href="mini.md">Agent setup via <code>mini.md</code></a> · <a href="docs/security.html">Security review →</a>)</p>
+      </div>
     </div>
 
     <ul class="jumps">
@@ -251,23 +269,23 @@ footer > a:first-child { font-weight: 650; }
   </header>
 
   <section class="story" id="remember">
-    <p class="tag">01 · Zero Hub (plugin alone) · Runs only on your laptop · No servers, no account</p>
+    <p class="tag">01 · Zero Hub (plugin alone) · Start offline · Zero servers, zero account</p>
     <h2>Find out why a setting changed—even from before you installed</h2>
     <p class="problem">Git shows the edit after you commit. The plugin keeps the request with supported edits in <code>~/.confighub</code> right away, and can also recover edits from your last 30 days of local Claude Code sessions.</p>
 
-    <div class="friday-box" id="backfill-first" style="margin:.9rem 0 1.25rem">
-      <h3>Already have a real mystery in <code>.env.local</code>? Try this first (30 seconds)</h3>
+    <details class="adv-details" id="backfill-first" style="margin:.9rem 0 1.25rem">
+      <summary>Already have a real mystery in <code>.env.local</code>? Try this first (30 seconds)</summary>
       <p>If Claude Code edited a config file in your project during the last 30 days, open <code>claude</code> in that repo right after installing and ask:</p>
       <div class="snip"><span class="prompt-label">Ask in your existing repo</span><pre><code>Why did NEXT_PUBLIC_API_URL (or another setting in .env.local) change last week? Show me the old value, new value, and what was asked.</code></pre></div>
       <p class="small"><strong>What success looks like:</strong> ConfigHub recovers the old value → new value and quotes the exact earlier prompt (e.g. <em>“point staging preview at the EU endpoint”</em>), with credentials automatically redacted. <strong>If no reason was ever stated</strong> in the earlier chat (or the edit happened outside Claude Code), it says so plainly instead of guessing. <em>Privacy control:</em> set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> to backfill only when you ask, or <code>CUB_MINI_EARLIER_SESSIONS=0</code> / <code>CUB_MINI_MODE=team</code> before opening a folder to skip reading earlier transcripts (<a href="docs/security.html">Security review →</a>).</p>
-    </div>
+    </details>
 
     <p><strong>Starting in an empty folder?</strong> Ask for one uncommitted change, then open a fresh session in the same folder. <strong>Your agent</strong> makes the edit and later explains it from the local record.</p>
 
     <div class="story-body">
       <ol class="steps">
         <li>
-          <p><strong>Open <code class="only-claude">claude</code><code class="only-codex">codex</code> in any project or empty folder</strong> and ask for a small config change (uses <code>app-config.json</code> to avoid Claude Code’s default <code>.env</code> permission prompt):</p>
+          <p><strong>Open <code class="only-claude">claude</code><code class="only-codex">codex</code><code class="only-agy">antigravity</code> in any project or empty folder</strong> and ask for a small config change (uses <code>app-config.json</code> to avoid Claude Code’s default <code>.env</code> permission prompt):</p>
           <div class="snip">
             <span class="prompt-label">Ask in Session 1</span>
             <pre><code>Create app-config.json with {"cache": false}, then turn cache to true for Saturday’s sale and leave it uncommitted.</code></pre>
@@ -282,6 +300,7 @@ footer > a:first-child { font-weight: 650; }
           </div>
           <p class="small only-claude">ConfigHub automatically supplies the recorded change and reason to your fresh chat. You can also inspect it directly with <code>/confighub:why cache</code>.</p>
           <p class="small only-codex">You can also inspect the record in Terminal with <code>cub agent changes</code> (or <code>~/.codex/confighub/bin/confighub agent changes</code>).</p>
+          <p class="small only-agy">Antigravity reads the recorded change and reason from the plugin automatically, or you can inspect it in Terminal with <code>cub agent why cache</code>.</p>
         </li>
       </ol>
 
@@ -296,8 +315,8 @@ footer > a:first-child { font-weight: 650; }
         <p class="small">Works offline with zero servers; delete <code>app-config.json</code> whenever you finish.</p>
       </aside>
     </div>
-    <div class="friday-box" id="card-legend" style="margin-top:1.25rem">
-      <h3>How to read every ConfigHub card</h3>
+    <details class="adv-details" id="card-legend" style="margin-top:1.25rem">
+      <summary>How to read every ConfigHub card (<code>✓ recorded</code>, <code>⏳ waiting</code>, <code>↻ syncing</code>)</summary>
       <table style="width:100%;border-collapse:collapse;font-size:.92rem;margin-top:.45rem">
         <tbody>
           <tr style="border-top:1px solid var(--line)">
@@ -317,16 +336,16 @@ footer > a:first-child { font-weight: 650; }
           </tr>
         </tbody>
       </table>
-    </div>
+    </details>
     <p class="story-foot">More detail: <a href="docs/try-the-plugin.html#try-it-in-five-minutes">Five-minute plugin guide</a> · <a href="stories.html#first-experiences">Audited first-use stories</a> · <a href="docs/evidence.html">Measured runs with and without the plugin</a></p>
   </section>
 
   <section class="story" id="preview">
-    <p class="tag">02 · Local Hub (127.0.0.1) · Safe previews &amp; saved settings</p>
+    <p class="tag">02 · Optional Local Hub (127.0.0.1) · Safe previews &amp; saved settings</p>
     <h2>Try a change in a running preview before shipping it</h2>
-    <p class="problem">Testing a setting or reproducing a bug usually means touching the running app you already rely on. With a Local Hub, previews run on their own settings and tomorrow’s chat still knows where to find them.</p>
+    <p class="problem">Testing a setting or reproducing a bug usually means touching the running app you already rely on. With an optional Local Hub (or Cloud Hub), previews run on their own settings and tomorrow’s chat still knows where to find them.</p>
     <div class="mini-note">
-      <p><strong>What’s added in Exercises 2 &amp; 3:</strong> Your agent starts a Local Hub (<code>cub local start</code> — an auto-managed, free local store on <code>127.0.0.1</code>, no Docker, no account). Three plain environments: <strong>preview</strong> (temporary test copy on its own port), <strong>staging</strong> (shared test copy your agent can update freely), and <strong>production</strong> (protected copy that waits for your approval).</p>
+      <p><strong>What’s added in Exercises 2 &amp; 3:</strong> Your agent starts an optional Local Hub (<code>cub local start</code> via <code>confighub/cub-server</code> — Apple Silicon Mac, ~125 MB, loopback <code>127.0.0.1</code>, no Docker, no account; Linux and Intel Macs use Cloud Hub or K8s/kind). Three plain environments: <strong>preview</strong> (temporary test copy on its own port), <strong>staging</strong> (shared test copy your agent can update freely), and <strong>production</strong> (protected copy that waits for your approval).</p>
     </div>
 
     <div class="story-body">
@@ -340,7 +359,7 @@ footer > a:first-child { font-weight: 650; }
             </div>
           </div>
           <div class="only-new">
-            <p class="small">Open <code class="only-claude">claude</code><code class="only-codex">codex</code> in an empty folder and ask:</p>
+            <p class="small">Open <code class="only-claude">claude</code><code class="only-codex">codex</code><code class="only-agy">antigravity</code> in an empty folder and ask:</p>
             <div class="snip">
               <span class="prompt-label">Ask your agent</span>
               <pre><code>Build a small greeting app using ConfigHub. Give it a configurable greeting and run it locally.</code></pre>
@@ -358,6 +377,7 @@ footer > a:first-child { font-weight: 650; }
         <li>
           <p class="only-claude"><strong>Start a fresh Claude Code chat in the same folder</strong> (Claude Code reads new folder permissions on startup, loading a restricted key that lets it edit staging without touching production) and ask:</p>
           <p class="only-codex"><strong>For the new app, open its scoped session</strong> using the <code>run-codex</code> command printed at the end of Step 1, then ask:</p>
+          <p class="only-agy"><strong>Start a fresh Antigravity session in the same folder</strong> (using the scoped staging key created in Step 1) and ask:</p>
           <div class="snip">
             <span class="prompt-label">Ask your agent</span>
             <pre><code>Try a warmer greeting in a preview and show me the preview link alongside staging.</code></pre>
@@ -385,12 +405,12 @@ footer > a:first-child { font-weight: 650; }
       </aside>
     </div>
 
-    <div class="friday-box" id="friday-preview">
-      <h3>Or reopen Friday’s production settings as a preview</h3>
+    <details class="adv-details" id="friday-preview">
+      <summary>Or reopen Friday’s production settings as a preview</summary>
       <p>If your hub already held production settings on Friday, run today’s app code against Friday’s saved settings without touching live production:</p>
       <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>Open Friday’s production settings as a new preview.</code></pre></div>
       <p class="small">In the recorded run, Friday’s lower retry limit left the sample job queued in the preview while production kept delivering on attempt four. <a href="mini.html#see-both">More preview examples</a> · <a href="stories.html#first-experiences">See the published run in Stories</a></p>
-    </div>
+    </details>
 
     <p class="story-foot">Step-by-step guides: <a href="docs/journeys/new-app.html">New app in Claude Code</a> · <a href="docs/journeys/existing-app.html#run-a-preview-of-my-app">Attach an existing app</a> · <a href="docs/codex.html#try-a-change-and-start-a-second-app">Preview &amp; second app in Codex</a></p>
   </section>
@@ -410,7 +430,7 @@ footer > a:first-child { font-weight: 650; }
           </div>
         </li>
         <li>
-          <p>Open a new <code class="only-claude">claude</code><code class="only-codex">codex</code> chat in a new empty folder (any name, e.g. <code>catalog</code>) and ask it to inherit from your first app:</p>
+          <p>Open a new <code class="only-claude">claude</code><code class="only-codex">codex</code><code class="only-agy">antigravity</code> chat in a new empty folder (any name, e.g. <code>catalog</code>) and ask it to inherit from your first app:</p>
           <div class="snip"><span class="prompt-label">Ask your agent</span>
             <pre><code>Build a small catalog service linked to my first app’s ConfigHub defaults so it inherits the greeting while keeping its own port and title. Run it with staging settings and show me the response.</code></pre>
           </div>
@@ -451,44 +471,26 @@ footer > a:first-child { font-weight: 650; }
 │ 3. ConfigHub hub     <span class="wait">⏳ proposal kept (staging=240, prod=120)</span>   │
 │                      └── <span class="dim">reason: "Queue spike load test"</span>       │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></div>
-    <p>Open your app folder, choose your provider, and copy the prompt. Each guide lists the sample app and sign-in you’ll need.</p>
-    <details id="try-fly" class="host-try">
-      <summary>Fly.io · Share settings across Machines and gate production</summary>
-      <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>Set APP_SUPPORT_HOURS to Daily in staging on Fly. Propose the same change for production and show me the approval command.</code></pre></div>
-      <p>Don’t have a Fly app yet? Ask Claude to deploy a tiny 1-endpoint Rails app with <code>APP_SUPPORT_HOURS = "Weekdays"</code> under <code>[env]</code> in <code>fly.toml</code>, then run <code>/confighub:staging</code>. <a href="guides.html#fly">Fly quick guide →</a></p>
-    </details>
-    <details id="try-vercel" class="host-try">
-      <summary>Vercel · Try a shorter cache for a sale</summary>
-      <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>Prices change more often during the sale. Try a 30-second price cache in a Vercel preview. Show me the cache headers from the preview and the live shop. Leave the production change for me to approve.</code></pre></div>
-      <p>Vercel runs the preview. ConfigHub keeps the proposed value and reason, and checks your approval before updating production. In the sale example, the preview served a 30-second cache header while the live shop still served 60. <a href="guides.html#vercel">Vercel quick guide →</a></p>
-    </details>
-    <details id="try-daytona" class="host-try">
-      <summary>Daytona · Keep the experiment after deleting the sandbox</summary>
-      <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>The queue spiked. In a disposable Daytona sandbox, run the same jobs at 120 and 240 per batch. Show me the difference and save the change and its reason for review before you delete the sandbox.</code></pre></div>
-      <p>Daytona runs the job. ConfigHub brings the winning setting and its reason home for review. After the test sandbox was deleted, the hub held the proposal with 240 in staging and 120 in production. <a href="guides.html#daytona">Daytona quick guide →</a></p>
-    </details>
-    <details id="try-heroku" class="host-try">
-      <summary>Heroku · Compare config vars with Fly or Vercel before moving anything</summary>
-      <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>Compare my Heroku app HEROKU_APP with Fly app FLY_APP without changing anything, and show me the safe secret copy command.</code></pre></div>
-      <p>Runs a zero-hub read-only comparison across Heroku and Fly/Vercel and builds a secret copy command whose credential values stay off your terminal and off third-party servers. <a href="guides.html#heroku">Heroku quick guide →</a></p>
-    </details>
-    <details id="try-unikraft" class="host-try">
-      <summary>Unikraft · Rehearse an incident notice</summary>
-      <div class="snip"><span class="prompt-label">Ask your agent</span><pre><code>Checkout is delayed. Show me our incident notice on Unikraft staging using the same image as production. Read both notices back to me. I’ll decide whether to publish it.</code></pre></div>
-      <p>Unikraft runs two instances on the exact same image. ConfigHub keeps the proposed notice behind your approval before rolling production over. In the example, staging warned of a checkout delay while production still said “Orders ship as usual.” <a href="guides.html#unikraft">Unikraft quick guide →</a></p>
-    </details>
+    <p>Pick your host for the 1-screen guide, ready-to-copy prompt, and sign-in prerequisites:</p>
+    <div class="host-pills" aria-label="Host quick guides">
+      <a class="host-pill" id="try-vercel" href="guides.html#vercel">Vercel <span>· Preview cache &amp; gated prod →</span></a>
+      <a class="host-pill" id="try-fly" href="guides.html#fly">Fly.io <span>· Shared Machines &amp; prod approval →</span></a>
+      <a class="host-pill" id="try-daytona" href="guides.html#daytona">Daytona <span>· Keep settings after sandbox wipe →</span></a>
+      <a class="host-pill" id="try-heroku" href="guides.html#heroku">Heroku <span>· Compare &amp; migrate config vars →</span></a>
+      <a class="host-pill" id="try-unikraft" href="guides.html#unikraft">Unikraft <span>· Same-image staging rollover →</span></a>
+    </div>
     <p class="story-foot">Wiring payments, databases, AI, email, or sandboxes? See <strong>Stripe</strong>, <strong>Supabase</strong>, <strong>OpenAI</strong>, <strong>Resend Mail</strong>, and <strong><code>nono</code> OS sandbox</strong> starters alongside Fly, Argo CD, and Flux on <a href="starters.html#shipped">Config Starters &amp; recipes →</a></p>
   </section>
 
   <section class="more" id="same-hub">
     <h2>When your team joins</h2>
-    <p>Move from your Local Hub to a Remote Hub on <code>confighub.com</code> or your own server with your current settings, reasons, and compact revision history intact (<a href="hub.html">how Remote Hub &amp; SSO work</a> · <a href="docs/from-plugin-to-confighub.html">graduation guide</a>). Teammates and CI then <a href="docs/examples/walkthroughs/story-22-priya-slack.html">approve changes as named owners</a> and manage <a href="docs/examples/walkthroughs/story-24-company-base.html">one base across ten services</a>. See the <a href="docs/cub-mini-and-cub.html">7-noun <code>cub</code> CLI reference</a> for the commands.</p>
-    <p>Already using Redis in the Kubernetes Workshop? <a href="../site/redis-walkthrough.html#local-to-shared">Follow the same Redis package from Local Hub to Remote Hub</a>. The staging change kept its reason, and the cluster had two ready read replicas after approval.</p>
+    <p>Move from Zero Hub or Local Hub to a Cloud Hub on <code>confighub.com</code> or your own server with your current settings, reasons, and compact revision history intact (<a href="hub.html">how Cloud Hub &amp; SSO work</a> · <a href="docs/from-plugin-to-confighub.html">graduation guide</a>). Teammates and CI then <a href="docs/examples/walkthroughs/story-22-priya-slack.html">approve changes as named owners</a> and manage <a href="docs/examples/walkthroughs/story-24-company-base.html">one base across ten services</a>. See the <a href="docs/cub-mini-and-cub.html">7-noun <code>cub</code> CLI reference</a> for the commands.</p>
+    <p>Already using Redis in the Kubernetes Workshop? <a href="../site/redis-walkthrough.html#local-to-shared">Follow the same Redis package from Local Hub to Cloud Hub</a>. The staging change kept its reason, and the cluster had two ready read replicas after approval.</p>
   </section>
 
   <section class="more" id="operations">
     <h2 id="two-things-to-try-next">Where to go next</h2>
-    <p>Explore ready-to-use starters, 31+ audited field walkthroughs &amp; stories, or integrations for your stack.</p>
+    <p>Explore ready-to-use starters, 35 field walkthroughs &amp; stories, or integrations for your stack.</p>
     <div class="next-grid">
       <article class="ops-card">
         <h3>Starters &amp; add-ons</h3>
@@ -496,8 +498,8 @@ footer > a:first-child { font-weight: 650; }
         <p><a href="starters.html">Browse Starters &amp; recipes →</a></p>
       </article>
       <article class="ops-card">
-        <h3>31+ audited field stories</h3>
-        <p>See every walkthrough from empty folder to Story 29 key-to-key env sharing, Stories 30–32 immutable OCI Config Bundles, and the 6-slide Agentic Ops visual story.</p>
+        <h3>35 field walkthroughs</h3>
+        <p>See every walkthrough from empty folder to Story 29 key-to-key env sharing, Stories 30–32 immutable OCI Config Bundles, Stories 33–35, and the 6-slide Agentic Ops visual story.</p>
         <p><a href="stories.html">Explore Field Stories →</a> · <a href="agentic-ops.html">Agentic Ops slides →</a></p>
       </article>
       <article class="ops-card">
@@ -512,7 +514,7 @@ footer > a:first-child { font-weight: 650; }
       <div class="ops-grid">
         <article class="ops-card">
           <h3>Restart a Temporal worker during a rollout</h3>
-          <p><strong>You</strong> choose the local rehearsal and ask what happens if the worker restarts while a change is waiting. Requires mini, Go, Python 3, and the Temporal CLI.</p>
+          <p><strong>You</strong> choose the local rehearsal and ask what happens if the worker restarts while a change is waiting. Requires Local Hub, Go, Python 3, and the Temporal CLI.</p>
           <p><strong>Your agent</strong> shows the old retry limit while approval is pending, one attempt after approval, and a refusal if policy differs.</p>
           <p><a href="docs/examples/walkthroughs/starter-temporal-worker.html#restart-the-temporal-worker-during-a-rollout">Run the Temporal worker rehearsal</a></p>
         </article>
@@ -579,7 +581,7 @@ footer > a:first-child { font-weight: 650; }
 
     var buttons = document.querySelectorAll("[data-set-client]");
     function setClient(client) {
-      if (client !== "claude" && client !== "codex") return;
+      if (client !== "claude" && client !== "codex" && client !== "agy") return;
       root.setAttribute("data-client", client);
       buttons.forEach(function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-set-client") === client ? "true" : "false");
@@ -587,7 +589,8 @@ footer > a:first-child { font-weight: 650; }
       try { localStorage.setItem("confighub-client", client); } catch (e) {}
     }
     try {
-      var saved = (location.hash === "#codex" && "codex") || localStorage.getItem("confighub-client");
+      var hashClient = location.hash === "#codex" ? "codex" : (location.hash === "#agy" ? "agy" : null);
+      var saved = hashClient || localStorage.getItem("confighub-client");
       if (saved) setClient(saved);
     } catch (e) {}
     buttons.forEach(function (b) {

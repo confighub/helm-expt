@@ -1,98 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="DM Sans, system-ui, -apple-system, BlinkMacSystemFont, sans-serif">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#10253a"/>
+      <stop offset="0%" stop-color="#11100f"/>
+      <stop offset="100%" stop-color="#1c1916"/>
     </linearGradient>
     <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6ee7a8"/>
     </marker>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <text x="56" y="62" fill="#34d399" font-size="15" font-weight="700" letter-spacing="2">ENTERPRISE + AI DEMO  ·  NEW 12-FACTOR + ISOLATED ENVS</text>
-  <text x="56" y="106" fill="#f8fafc" font-size="33" font-weight="700">PR Label (or Claude) → Isolated Env → SRE Approval → Vanish</text>
+  <text x="56" y="62" fill="#6ee7a8" font-size="15" font-weight="700" letter-spacing="2">ENTERPRISE + AI DEMO  ·  NEW 12-FACTOR + ISOLATED ENVS</text>
+  <text x="56" y="106" fill="#faf8f5" font-size="33" font-weight="700">PR Label (or Claude) → Isolated Env → SRE Approval → Vanish</text>
 
   <!-- 5 cards -->
   <g transform="translate(56,154)">
-    <rect x="0" y="0" width="194" height="254" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-    <text x="18" y="36" fill="#34d399" font-size="14" font-weight="700">1. TRIGGER</text>
-    <text x="18" y="68" fill="#f8fafc" font-size="19" font-weight="700">Label or Prompt</text>
-    <text x="18" y="104" fill="#cbd5e1" font-size="14">Add one PR label</text>
-    <text x="18" y="126" fill="#cbd5e1" font-size="14">(10 open PRs = 10</text>
-    <text x="18" y="148" fill="#cbd5e1" font-size="14">isolated envs) OR</text>
-    <text x="18" y="170" fill="#cbd5e1" font-size="14">ask Claude:</text>
-    <text x="18" y="200" fill="#93c5fd" font-size="13" font-family="monospace">“fork checkout-api</text>
-    <text x="18" y="220" fill="#93c5fd" font-size="13" font-family="monospace">with 2× batch”</text>
+    <rect x="0" y="0" width="194" height="254" rx="12" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="18" y="36" fill="#6ee7a8" font-size="14" font-weight="700">1. TRIGGER</text>
+    <text x="18" y="68" fill="#faf8f5" font-size="19" font-weight="700">Label or Prompt</text>
+    <text x="18" y="104" fill="#d6cfc4" font-size="14">Add one PR label</text>
+    <text x="18" y="126" fill="#d6cfc4" font-size="14">(10 open PRs = 10</text>
+    <text x="18" y="148" fill="#d6cfc4" font-size="14">isolated envs) OR</text>
+    <text x="18" y="170" fill="#d6cfc4" font-size="14">ask Claude:</text>
+    <text x="18" y="200" fill="#ff9c6e" font-size="13" font-family="monospace">“fork checkout-api</text>
+    <text x="18" y="220" fill="#ff9c6e" font-size="13" font-family="monospace">with 2× batch”</text>
 
-    <line x1="194" y1="127" x2="218" y2="127" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+    <line x1="194" y1="127" x2="218" y2="127" stroke="#6ee7a8" stroke-width="2.5" marker-end="url(#arrTeal)"/>
 
-    <rect x="222" y="0" width="196" height="254" rx="12" fill="#123140" stroke="#34d399" stroke-width="2"/>
-    <text x="240" y="36" fill="#6ee7b7" font-size="14" font-weight="700">2. CONFIGHUB HUB</text>
+    <rect x="222" y="0" width="196" height="254" rx="12" fill="#261b15" stroke="#6ee7a8" stroke-width="2"/>
+    <text x="240" y="36" fill="#8ef2bd" font-size="14" font-weight="700">2. CONFIGHUB HUB</text>
     <text x="240" y="68" fill="#ffffff" font-size="19" font-weight="700">10 Isolated Envs</text>
-    <text x="240" y="104" fill="#d1fae5" font-size="14">• Own UI &amp; login</text>
-    <text x="240" y="130" fill="#d1fae5" font-size="14">• Inherits org rules</text>
-    <text x="240" y="156" fill="#d1fae5" font-size="14">• Fails closed on</text>
-    <text x="252" y="176" fill="#d1fae5" font-size="14">policy violation</text>
-    <text x="240" y="212" fill="#cbd5e1" font-size="13">Zero risk to prod</text>
-    <text x="240" y="230" fill="#cbd5e1" font-size="13">(compute cost only)</text>
+    <text x="240" y="104" fill="#dcfce7" font-size="14">• Own UI &amp; login</text>
+    <text x="240" y="130" fill="#dcfce7" font-size="14">• Inherits org rules</text>
+    <text x="240" y="156" fill="#dcfce7" font-size="14">• Fails closed on</text>
+    <text x="252" y="176" fill="#dcfce7" font-size="14">policy violation</text>
+    <text x="240" y="212" fill="#d6cfc4" font-size="13">Zero risk to prod</text>
+    <text x="240" y="230" fill="#d6cfc4" font-size="13">(compute cost only)</text>
 
-    <line x1="418" y1="127" x2="442" y2="127" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+    <line x1="418" y1="127" x2="442" y2="127" stroke="#6ee7a8" stroke-width="2.5" marker-end="url(#arrTeal)"/>
 
-    <rect x="446" y="0" width="196" height="254" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-    <text x="464" y="36" fill="#34d399" font-size="14" font-weight="700">3. NEW 12-FACTOR</text>
-    <text x="464" y="68" fill="#f8fafc" font-size="19" font-weight="700">Validate &amp; Queue</text>
-    <text x="464" y="102" fill="#cbd5e1" font-size="14">Edit structured YAML;</text>
-    <text x="464" y="124" fill="#cbd5e1" font-size="14">PostToolUse auto-runs</text>
-    <text x="464" y="148" fill="#93c5fd" font-size="13" font-family="monospace">--validate-config</text>
-    <text x="464" y="184" fill="#e2e8f0" font-size="14">Queues exact diff +</text>
-    <text x="464" y="206" fill="#6ee7b7" font-size="13" font-weight="600">reason in cub inbox</text>
-    <text x="464" y="230" fill="#cbd5e1" font-size="13">zero prod write access</text>
+    <rect x="446" y="0" width="196" height="254" rx="12" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="464" y="36" fill="#6ee7a8" font-size="14" font-weight="700">3. NEW 12-FACTOR</text>
+    <text x="464" y="68" fill="#faf8f5" font-size="19" font-weight="700">Validate &amp; Queue</text>
+    <text x="464" y="102" fill="#d6cfc4" font-size="14">Edit structured YAML;</text>
+    <text x="464" y="124" fill="#d6cfc4" font-size="14">PostToolUse auto-runs</text>
+    <text x="464" y="148" fill="#ff9c6e" font-size="13" font-family="monospace">--validate-config</text>
+    <text x="464" y="184" fill="#e8e2d9" font-size="14">Queues exact diff +</text>
+    <text x="464" y="206" fill="#8ef2bd" font-size="13" font-weight="600">reason in cub inbox</text>
+    <text x="464" y="230" fill="#d6cfc4" font-size="13">zero prod write access</text>
 
-    <line x1="642" y1="127" x2="666" y2="127" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+    <line x1="642" y1="127" x2="666" y2="127" stroke="#6ee7a8" stroke-width="2.5" marker-end="url(#arrTeal)"/>
 
-    <rect x="670" y="0" width="196" height="254" rx="12" fill="#123140" stroke="#34d399" stroke-width="2"/>
-    <text x="688" y="36" fill="#6ee7b7" font-size="14" font-weight="700">4. SRE APPROVAL</text>
+    <rect x="670" y="0" width="196" height="254" rx="12" fill="#261b15" stroke="#6ee7a8" stroke-width="2"/>
+    <text x="688" y="36" fill="#8ef2bd" font-size="14" font-weight="700">4. SRE APPROVAL</text>
     <text x="688" y="68" fill="#ffffff" font-size="19" font-weight="700">Signed OCI Prod</text>
-    <text x="688" y="102" fill="#d1fae5" font-size="14">SRE approves exact</text>
-    <text x="688" y="124" fill="#d1fae5" font-size="14">diff in cub inbox;</text>
-    <text x="688" y="146" fill="#d1fae5" font-size="14">logged in cub audit.</text>
-    <text x="688" y="182" fill="#d1fae5" font-size="14">Mounts immutable OCI</text>
-    <text x="688" y="204" fill="#6ee7b7" font-size="13.5" font-family="monospace">at /etc/&lt;app&gt;/</text>
-    <text x="688" y="230" fill="#f8fafc" font-size="13" font-weight="600">0 Docker rebuilds</text>
+    <text x="688" y="102" fill="#dcfce7" font-size="14">SRE approves exact</text>
+    <text x="688" y="124" fill="#dcfce7" font-size="14">diff in cub inbox;</text>
+    <text x="688" y="146" fill="#dcfce7" font-size="14">logged in cub audit.</text>
+    <text x="688" y="182" fill="#dcfce7" font-size="14">Mounts immutable OCI</text>
+    <text x="688" y="204" fill="#8ef2bd" font-size="13.5" font-family="monospace">at /etc/&lt;app&gt;/</text>
+    <text x="688" y="230" fill="#faf8f5" font-size="13" font-weight="600">0 Docker rebuilds</text>
 
-    <line x1="866" y1="127" x2="890" y2="127" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+    <line x1="866" y1="127" x2="890" y2="127" stroke="#6ee7a8" stroke-width="2.5" marker-end="url(#arrTeal)"/>
 
-    <rect x="894" y="0" width="194" height="254" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-    <text x="912" y="36" fill="#94a3b8" font-size="14" font-weight="700">5. CLEAN TEARDOWN</text>
-    <text x="912" y="68" fill="#f8fafc" font-size="19" font-weight="700">Env Vanishes</text>
-    <text x="912" y="104" fill="#cbd5e1" font-size="14">Remove the PR label</text>
-    <text x="912" y="126" fill="#cbd5e1" font-size="14">or close the PR.</text>
-    <text x="912" y="166" fill="#e2e8f0" font-size="14">Entire isolated env</text>
-    <text x="912" y="188" fill="#e2e8f0" font-size="14">tears down cleanly</text>
-    <text x="912" y="210" fill="#cbd5e1" font-size="13">with zero drift left.</text>
+    <rect x="894" y="0" width="194" height="254" rx="12" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="912" y="36" fill="#b5aea3" font-size="14" font-weight="700">5. CLEAN TEARDOWN</text>
+    <text x="912" y="68" fill="#faf8f5" font-size="19" font-weight="700">Env Vanishes</text>
+    <text x="912" y="104" fill="#d6cfc4" font-size="14">Remove the PR label</text>
+    <text x="912" y="126" fill="#d6cfc4" font-size="14">or close the PR.</text>
+    <text x="912" y="166" fill="#e8e2d9" font-size="14">Entire isolated env</text>
+    <text x="912" y="188" fill="#e8e2d9" font-size="14">tears down cleanly</text>
+    <text x="912" y="210" fill="#d6cfc4" font-size="13">with zero drift left.</text>
   </g>
 
   <!-- 3 Value Pillars at bottom -->
   <g transform="translate(56,450)">
-    <rect x="0" y="0" width="346" height="128" rx="10" fill="#162235" stroke="#334155" stroke-width="1.5"/>
-    <text x="20" y="34" fill="#34d399" font-size="15" font-weight="700">AVOIDS BACKSTAGE BLOAT</text>
-    <text x="20" y="64" fill="#e2e8f0" font-size="14">Self-service “vending machine”</text>
-    <text x="20" y="86" fill="#cbd5e1" font-size="14">right inside GitHub PRs &amp; Claude</text>
-    <text x="20" y="108" fill="#cbd5e1" font-size="13">without building an internal portal.</text>
+    <rect x="0" y="0" width="346" height="128" rx="10" fill="#191715" stroke="#35312b" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#6ee7a8" font-size="15" font-weight="700">AVOIDS BACKSTAGE BLOAT</text>
+    <text x="20" y="64" fill="#e8e2d9" font-size="14">Self-service “vending machine”</text>
+    <text x="20" y="86" fill="#d6cfc4" font-size="14">right inside GitHub PRs &amp; Claude</text>
+    <text x="20" y="108" fill="#d6cfc4" font-size="13">without building an internal portal.</text>
 
-    <rect x="371" y="0" width="346" height="128" rx="10" fill="#162235" stroke="#334155" stroke-width="1.5"/>
-    <text x="391" y="34" fill="#34d399" font-size="15" font-weight="700">BEATS kubectl-ai / RAW MCP</text>
-    <text x="391" y="64" fill="#e2e8f0" font-size="14">Zero live prod write access for AI;</text>
-    <text x="391" y="86" fill="#cbd5e1" font-size="14">New 12-Factor --validate-config +</text>
-    <text x="391" y="108" fill="#cbd5e1" font-size="13">hard policy &amp; cub inbox approval.</text>
+    <rect x="371" y="0" width="346" height="128" rx="10" fill="#191715" stroke="#35312b" stroke-width="1.5"/>
+    <text x="391" y="34" fill="#6ee7a8" font-size="15" font-weight="700">BEATS kubectl-ai / RAW MCP</text>
+    <text x="391" y="64" fill="#e8e2d9" font-size="14">Zero live prod write access for AI;</text>
+    <text x="391" y="86" fill="#d6cfc4" font-size="14">New 12-Factor --validate-config +</text>
+    <text x="391" y="108" fill="#d6cfc4" font-size="13">hard policy &amp; cub inbox approval.</text>
 
-    <rect x="742" y="0" width="346" height="128" rx="10" fill="#162235" stroke="#334155" stroke-width="1.5"/>
-    <text x="762" y="34" fill="#34d399" font-size="15" font-weight="700">WHY A CLOUD HUB WINS</text>
-    <text x="762" y="64" fill="#e2e8f0" font-size="14">Reachable immediately by PRs,</text>
-    <text x="762" y="86" fill="#cbd5e1" font-size="14">teammates, CI &amp; Flux/Argo—plus</text>
-    <text x="762" y="108" fill="#cbd5e1" font-size="13">full cub audit trail across clusters.</text>
+    <rect x="742" y="0" width="346" height="128" rx="10" fill="#191715" stroke="#35312b" stroke-width="1.5"/>
+    <text x="762" y="34" fill="#6ee7a8" font-size="15" font-weight="700">WHY A CLOUD HUB WINS</text>
+    <text x="762" y="64" fill="#e8e2d9" font-size="14">Reachable immediately by PRs,</text>
+    <text x="762" y="86" fill="#d6cfc4" font-size="14">teammates, CI &amp; Flux/Argo—plus</text>
+    <text x="762" y="108" fill="#d6cfc4" font-size="13">full cub audit trail across clusters.</text>
   </g>
 
-  <text x="56" y="636" fill="#94a3b8" font-size="14">confighub.com  ·  New 12-Factor (--validate-config + /etc/&lt;app&gt;/ OCI)  ·  Open-Source Plugin v0.99.42</text>
+  <text x="56" y="636" fill="#b5aea3" font-size="14">confighub.com  ·  New 12-Factor (--validate-config + /etc/&lt;app&gt;/ OCI)  ·  Open-Source Plugin v0.99.42</text>
 </svg>

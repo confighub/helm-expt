@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="DM Sans, system-ui, -apple-system, BlinkMacSystemFont, sans-serif">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#11223b"/>
+      <stop offset="0%" stop-color="#11100f"/>
+      <stop offset="100%" stop-color="#1c1916"/>
     </linearGradient>
     <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6ee7a8"/>
     </marker>
     <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
@@ -14,59 +14,59 @@
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
 
-  <text x="56" y="58" fill="#34d399" font-size="15" font-weight="700" letter-spacing="2">SLIDE 2 · DROP-IN EVERYWHERE (v0.99.47 MIT)</text>
-  <text x="56" y="100" fill="#f8fafc" font-size="33" font-weight="700">One ~4.8 MB plugin across 100% of leading AI consoles</text>
+  <text x="56" y="58" fill="#6ee7a8" font-size="15" font-weight="700" letter-spacing="2">SLIDE 2 · DROP-IN EVERYWHERE (v0.99.47 MIT)</text>
+  <text x="56" y="100" fill="#faf8f5" font-size="33" font-weight="700">One ~4.8 MB plugin across 100% of leading AI consoles</text>
 
   <!-- 3 Console cards -->
   <g transform="translate(56,136)">
-    <rect x="0" y="0" width="342" height="128" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
-    <text x="20" y="34" fill="#6ee7b7" font-size="13" font-weight="700" letter-spacing="1">CONSOLE 1</text>
+    <rect x="0" y="0" width="342" height="128" rx="12" fill="#1c1a17" stroke="#6ee7a8" stroke-width="2"/>
+    <text x="20" y="34" fill="#8ef2bd" font-size="13" font-weight="700" letter-spacing="1">CONSOLE 1</text>
     <text x="20" y="64" fill="#ffffff" font-size="22" font-weight="700">Claude Code</text>
-    <text x="20" y="92" fill="#cbd5e1" font-size="14" font-family="monospace">hooks/hooks.json</text>
-    <text x="20" y="114" fill="#94a3b8" font-size="13">claude plugin install confighub@confighub</text>
+    <text x="20" y="92" fill="#d6cfc4" font-size="14" font-family="monospace">hooks/hooks.json</text>
+    <text x="20" y="114" fill="#b5aea3" font-size="13">claude plugin install confighub@confighub</text>
 
-    <rect x="373" y="0" width="342" height="128" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-    <text x="393" y="34" fill="#7dd3fc" font-size="13" font-weight="700" letter-spacing="1">CONSOLE 2</text>
+    <rect x="373" y="0" width="342" height="128" rx="12" fill="#1c1a17" stroke="#f27138" stroke-width="2"/>
+    <text x="393" y="34" fill="#ff9c6e" font-size="13" font-weight="700" letter-spacing="1">CONSOLE 2</text>
     <text x="393" y="64" fill="#ffffff" font-size="22" font-weight="700">Codex CLI</text>
-    <text x="393" y="92" fill="#cbd5e1" font-size="14" font-family="monospace">hooks/codex-hooks.json</text>
-    <text x="393" y="114" fill="#94a3b8" font-size="13">confighub agent setup (--codex)</text>
+    <text x="393" y="92" fill="#d6cfc4" font-size="14" font-family="monospace">hooks/codex-hooks.json</text>
+    <text x="393" y="114" fill="#b5aea3" font-size="13">confighub agent setup (--codex)</text>
 
-    <rect x="746" y="0" width="342" height="128" rx="12" fill="#1e293b" stroke="#c084fc" stroke-width="2"/>
+    <rect x="746" y="0" width="342" height="128" rx="12" fill="#1c1a17" stroke="#c084fc" stroke-width="2"/>
     <text x="766" y="34" fill="#d8b4fe" font-size="13" font-weight="700" letter-spacing="1">CONSOLE 3</text>
     <text x="766" y="64" fill="#ffffff" font-size="22" font-weight="700">Google Antigravity</text>
-    <text x="766" y="92" fill="#cbd5e1" font-size="14" font-family="monospace">hooks.json (hook --agy)</text>
-    <text x="766" y="114" fill="#94a3b8" font-size="13">~/.gemini/config/plugins/confighub</text>
+    <text x="766" y="92" fill="#d6cfc4" font-size="14" font-family="monospace">hooks.json (hook --agy)</text>
+    <text x="766" y="114" fill="#b5aea3" font-size="13">~/.gemini/config/plugins/confighub</text>
   </g>
 
   <!-- Converging lines -->
-  <line x1="227" y1="264" x2="227" y2="306" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrTeal)"/>
-  <line x1="600" y1="264" x2="600" y2="306" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrTeal)"/>
-  <line x1="973" y1="264" x2="973" y2="306" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+  <line x1="227" y1="264" x2="227" y2="306" stroke="#6ee7a8" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+  <line x1="600" y1="264" x2="600" y2="306" stroke="#6ee7a8" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+  <line x1="973" y1="264" x2="973" y2="306" stroke="#6ee7a8" stroke-width="2.5" marker-end="url(#arrTeal)"/>
 
   <!-- Shared Zero Hub bus -->
   <g transform="translate(56,312)">
-    <rect x="0" y="0" width="1088" height="92" rx="12" fill="#132f3d" stroke="#34d399" stroke-width="2.5"/>
-    <text x="24" y="36" fill="#6ee7b7" font-size="15" font-weight="700">SHARED DURABLE CONFIG FLOOR · ZERO HUB (~20 ms / hook · 0 servers · macOS &amp; Linux)</text>
-    <text x="24" y="66" fill="#f8fafc" font-size="16">Sibling git worktrees share <tspan font-family="monospace" fill="#d1fae5">~/.confighub/agent-changes</tspan> via <tspan font-family="monospace" fill="#d1fae5">--git-common-dir</tspan> with per-file timestamp watermarks</text>
+    <rect x="0" y="0" width="1088" height="92" rx="12" fill="#261b15" stroke="#6ee7a8" stroke-width="2.5"/>
+    <text x="24" y="36" fill="#8ef2bd" font-size="15" font-weight="700">SHARED DURABLE CONFIG FLOOR · ZERO HUB (~20 ms / hook · 0 servers · macOS &amp; Linux)</text>
+    <text x="24" y="66" fill="#faf8f5" font-size="16">Sibling git worktrees share <tspan font-family="monospace" fill="#dcfce7">~/.confighub/agent-changes</tspan> via <tspan font-family="monospace" fill="#dcfce7">--git-common-dir</tspan> with per-file timestamp watermarks</text>
   </g>
 
   <!-- Live cross-console proof -->
   <g transform="translate(56,432)">
-    <rect x="0" y="0" width="528" height="206" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-    <text x="22" y="34" fill="#34d399" font-size="14" font-weight="700" letter-spacing="1">VERIFIED CROSS-WORKTREE &amp; CROSS-CONSOLE HANDOFF</text>
-    <text x="22" y="66" fill="#f8fafc" font-size="16" font-weight="700">1. Worker A (Antigravity, worktree main)</text>
-    <text x="22" y="90" fill="#cbd5e1" font-size="14">Sets <tspan font-family="monospace" fill="#6ee7b7">REPLICAS=3</tspan> — prompt: "Scale for Saturday flash sale"</text>
-    <text x="22" y="128" fill="#f8fafc" font-size="16" font-weight="700">2. Worker B (Claude Code or Antigravity, worktree worker-b)</text>
+    <rect x="0" y="0" width="528" height="206" rx="12" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="22" y="34" fill="#6ee7a8" font-size="14" font-weight="700" letter-spacing="1">VERIFIED CROSS-WORKTREE &amp; CROSS-CONSOLE HANDOFF</text>
+    <text x="22" y="66" fill="#faf8f5" font-size="16" font-weight="700">1. Worker A (Antigravity, worktree main)</text>
+    <text x="22" y="90" fill="#d6cfc4" font-size="14">Sets <tspan font-family="monospace" fill="#8ef2bd">REPLICAS=3</tspan> — prompt: "Scale for Saturday flash sale"</text>
+    <text x="22" y="128" fill="#faf8f5" font-size="16" font-weight="700">2. Worker B (Claude Code or Antigravity, worktree worker-b)</text>
     <text x="22" y="152" fill="#fca5a5" font-size="14">Tries silent reset <tspan font-family="monospace">REPLICAS=3 → 1</tspan> on "clean up defaults"</text>
     <rect x="22" y="166" width="484" height="28" rx="6" fill="#450a0a" stroke="#f87171"/>
     <text x="34" y="185" fill="#fecaca" font-size="13" font-family="monospace">HELD (deny): set to 3 when asked "Saturday flash sale"</text>
 
-    <rect x="560" y="0" width="528" height="206" rx="12" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/>
+    <rect x="560" y="0" width="528" height="206" rx="12" fill="#1c1a17" stroke="#f87171" stroke-width="1.5"/>
     <text x="582" y="34" fill="#fca5a5" font-size="14" font-weight="700" letter-spacing="1">ONE GLOBAL KILL-SWITCH &amp; FIELD LOCKS</text>
     <text x="582" y="68" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace">cub agent halt</text>
-    <text x="582" y="94" fill="#cbd5e1" font-size="14">Creates <tspan font-family="monospace" fill="#fde68a">~/.confighub/halt</tspan> — denies the very next tool call</text>
-    <text x="582" y="114" fill="#cbd5e1" font-size="14">in every hooked Claude Code, Codex, and Antigravity worker.</text>
+    <text x="582" y="94" fill="#d6cfc4" font-size="14">Creates <tspan font-family="monospace" fill="#fde68a">~/.confighub/halt</tspan> — denies the very next tool call</text>
+    <text x="582" y="114" fill="#d6cfc4" font-size="14">in every hooked Claude Code, Codex, and Antigravity worker.</text>
     <text x="582" y="152" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace">cub agent lock KEY</text>
-    <text x="582" y="178" fill="#cbd5e1" font-size="14">Locks critical keys across all parallel worktrees &amp; consoles.</text>
+    <text x="582" y="178" fill="#d6cfc4" font-size="14">Locks critical keys across all parallel worktrees &amp; consoles.</text>
   </g>
 </svg>

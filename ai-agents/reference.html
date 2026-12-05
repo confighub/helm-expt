@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Command cheat sheet for the 6 /confighub:* slash commands and 7 canonical cub <noun> <verb> groups across Zero Hub, Local Hub, and Remote Hub, plus glossary and agent indexes.">
+<meta name="description" content="Command cheat sheet for the 6 /confighub:* slash commands and 7 canonical cub <noun> <verb> groups across Zero Hub, Local Hub, and Cloud Hub, plus glossary and agent indexes.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <title>Reference &amp; Agent Index · ConfigHub for coding agents</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -31,8 +33,12 @@
     <div>
       <p class="kicker">Commands · Security &amp; trust · Guides · Machine index</p>
       <h1>Docs &amp; reference for humans and coding agents</h1>
-      <p class="lead">The 6 Claude slash commands, 7 canonical <code>cub &lt;noun&gt; &lt;verb&gt;</code> groups across Zero Hub → Local Hub → Remote Hub, security docs, host guides, and machine-readable indexes.</p>
-      <p class="small" style="margin-top:.75rem;color:#c7d8e8"><strong>Quick doors:</strong> <a href="storyboards.html" style="color:#b5eddb">4 interactive storyboards</a> · <a href="agentic-ops.html" style="color:#b5eddb">6-slide Agentic Ops story</a> · <a href="swarms.html" style="color:#b5eddb">5-slide Swarms deck</a> · <a href="stories.html#story-map" style="color:#b5eddb">Zero → Cloud story table</a> · <a href="docs/security.html" style="color:#b5eddb">Security review (plugin)</a> · <a href="docs/security-hub.html" style="color:#b5eddb">Security review (hub)</a> · <a href="trust.html" style="color:#b5eddb">Proof &amp; limits</a> · <a href="guides.html" style="color:#b5eddb">Host guides</a> · <a href="plugin.html" style="color:#b5eddb">Zero Hub</a> / <a href="mini.html" style="color:#b5eddb">Local Hub</a> / <a href="hub.html" style="color:#b5eddb">Remote Hub</a> · <a href="mini.md" style="color:#b5eddb"><code>mini.md</code></a> · <a href="auth.md" style="color:#b5eddb"><code>auth.md</code></a> · <a href="llms.txt" style="color:#b5eddb"><code>llms.txt</code></a></p>
+      <p class="lead">The 6 Claude slash commands, 7 canonical <code>cub &lt;noun&gt; &lt;verb&gt;</code> groups across Zero Hub → Local Hub → Cloud Hub, security docs, host guides, and machine-readable indexes.</p>
+      <div style="margin-top:.85rem;font-size:.89rem;line-height:1.65">
+        <p><strong>Visual Decks &amp; Stories:</strong> <a href="storyboards.html">4 interactive storyboards</a> · <a href="agentic-ops.html">6-slide Agentic Ops story</a> · <a href="swarms.html">5-slide Swarms deck</a> · <a href="stories.html#story-map">Zero → Cloud story table</a></p>
+        <p style="margin-top:.25rem"><strong>Security &amp; Stages:</strong> <a href="docs/security.html">Security review (plugin)</a> · <a href="docs/security-hub.html">Security review (hub)</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="guides.html">Host guides</a> · <a href="plugin.html">Zero Hub</a> / <a href="mini.html">Local Hub</a> / <a href="hub.html">Cloud Hub</a></p>
+        <p style="margin-top:.25rem"><strong>Agent Machine Files:</strong> <a href="mini.md"><code>mini.md</code></a> · <a href="auth.md"><code>auth.md</code></a> · <a href="llms.txt"><code>llms.txt</code></a></p>
+      </div>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -44,12 +50,12 @@
     <div class="card">
       <h3>Claude Code slash commands (6)</h3>
       <ul class="tight">
-        <li><code>/confighub:help</code> — print a 1-screen, repo-aware menu across Zero Hub, Local Hub, and Remote Hub (backed by <code>cub agent card --guide</code>).</li>
+        <li><code>/confighub:help</code> — print a 1-screen, repo-aware menu across Zero Hub, Local Hub, and Cloud Hub (backed by <code>cub agent card --guide</code>).</li>
         <li><code>/confighub:why NAME</code> — show every change to one setting and why (<code>cub agent why NAME</code>).</li>
         <li><code>/confighub:changes</code> — list recorded config edits and their prompts (<code>cub agent changes</code>).</li>
         <li><code>/confighub:inventory</code> — list what the repo deploys and how (<code>cub repo inventory</code>).</li>
         <li><code>/confighub:staging</code> — step up from Zero Hub to a Local Hub with staging, live, and production approvals.</li>
-        <li><code>/confighub:to-hub</code> — graduate Zero/Local Hub records and apps up to a Remote Hub (<code>cub local to-hub</code>).</li>
+        <li><code>/confighub:to-hub</code> — graduate Zero/Local Hub records and apps up to a Cloud Hub (<code>cub local to-hub</code>).</li>
       </ul>
       <p class="small"><em>CLI-only agent/starter commands:</em> use <code>cub agent permissions</code>, <code>cub agent checks</code>, and <code>cub repo starter</code> directly in terminal.</p>
     </div>
@@ -59,10 +65,10 @@
         <li><strong><code>cub env</code> (Zero Hub + Hub preview):</strong> <code>share</code>, <code>join</code>, <code>exec</code>, <code>preview</code>, <code>shell</code>, <code>try</code> — in-memory env sharing (<a href="docs/examples/walkthroughs/story-29-share-working-env.html">Story 29</a>), test-mode sandbox boot with <code>--capture</code>, and isolated local previews.</li>
         <li><strong><code>cub bundle</code> (Zero Hub):</strong> <code>init</code>, <code>validate</code>, <code>build</code>, <code>inspect</code>, <code>podspec</code> — deterministic, non-secret OCI Config Bundles for Kubernetes 1.36+ <code>volumes[].image</code> (<a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a> · <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32</a>).</li>
         <li><strong><code>cub agent</code> (Zero Hub + Hub keys):</strong> <code>why</code>, <code>changes</code> (<code>--export-html</code> / <code>--export-md</code>), <code>lock</code>, <code>undo</code>, <code>halt</code>, <code>card</code>, <code>permissions</code>, <code>checks</code>, <code>require-approval</code>, <code>reach</code>, <code>revoke</code>, <code>auth</code>, <code>setup</code>.</li>
-        <li><strong><code>cub repo</code> (Zero → Local/Remote):</strong> <code>inventory</code>, <code>review</code>, <code>adopt</code>, <code>deliver</code> (<code>--compare --card</code>), <code>rollback</code>, <code>upload</code> (<code>--roll-on-configmap</code>), <code>set</code>, <code>status</code>, <code>drift</code>, <code>upgrade</code>, <code>starter</code>, <code>starter-export</code>, <code>deploy-from-hub</code>, <code>back-to-git</code>.</li>
-        <li><strong><code>cub secret</code> (Local/Remote Hub):</strong> <code>set</code>, <code>list</code>, <code>files</code>, <code>pull</code>, <code>pull-key</code> — local/dev owner-only Spaces hidden from agent keys (in teams/prod use external secret refs like <code>vault://</code> or <code>1password://</code>).</li>
-        <li><strong><code>cub inbox</code> (Local/Remote Hub):</strong> <code>list</code> (<code>--card</code>), <code>approve ID --note "Why"</code>, <code>refuse ID --reason "Why"</code>, <code>review</code>.</li>
-        <li><strong><code>cub local</code> (Local ↔ Remote):</strong> <code>start</code>, <code>stop</code>, <code>status</code>, <code>uninstall</code>, <code>connect</code>, <code>offer</code>, <code>copy</code>, <code>to-hub</code>.</li>
+        <li><strong><code>cub repo</code> (Zero → Local/Cloud):</strong> <code>inventory</code>, <code>review</code>, <code>adopt</code>, <code>deliver</code> (<code>--compare --card</code>), <code>rollback</code>, <code>upload</code> (<code>--roll-on-configmap</code>), <code>set</code>, <code>status</code>, <code>drift</code>, <code>upgrade</code>, <code>starter</code>, <code>starter-export</code>, <code>deploy-from-hub</code>, <code>back-to-git</code>.</li>
+        <li><strong><code>cub secret</code> (Local/Cloud Hub):</strong> <code>set</code>, <code>list</code>, <code>files</code>, <code>pull</code>, <code>pull-key</code> — local/dev owner-only Spaces hidden from agent keys (in teams/prod use external secret refs like <code>vault://</code> or <code>1password://</code>).</li>
+        <li><strong><code>cub inbox</code> (Local/Cloud Hub):</strong> <code>list</code> (<code>--card</code>), <code>approve ID --note "Why"</code>, <code>refuse ID --reason "Why"</code>, <code>review</code>.</li>
+        <li><strong><code>cub local</code> (Local ↔ Cloud):</strong> <code>start</code>, <code>stop</code>, <code>status</code>, <code>uninstall</code>, <code>connect</code>, <code>offer</code>, <code>copy</code>, <code>to-hub</code>.</li>
       </ul>
       <p class="small"><em>Compatibility &amp; relay note:</em> legacy <code>cub mini ...</code> commands remain supported as a silent alias. Self-hosted <code>agentauth-server</code> relay works today for <code>cub agent auth</code> and <code>cub env share</code>/<code>join</code> (<a href="auth.md"><code>auth.md</code></a>); hosted <code>confighub.com</code> endpoints are <strong>Provisional</strong>. <a href="docs/cub-mini-and-cub.html">Full CLI mapping →</a></p>
     </div>
@@ -84,7 +90,7 @@
     <table>
       <thead><tr><th>Word</th><th>What it means</th></tr></thead>
       <tbody>
-        <tr><td><strong>Hub</strong></td><td>The ConfigHub server that holds revisions, reasons, and approvals: either a free Local Hub on <code>127.0.0.1</code> or a Remote Hub (hosted or self-hosted).</td></tr>
+        <tr><td><strong>Hub</strong></td><td>The ConfigHub server that holds revisions, reasons, and approvals: either a Local Hub on <code>127.0.0.1</code> or a Cloud Hub (hosted or self-hosted).</td></tr>
         <tr><td><strong>Component</strong></td><td>One app or service (such as <code>shop</code>), grouping its shared base, environment variants (<code>staging</code>, <code>live</code>), and linked settings.</td></tr>
         <tr><td><strong>Space</strong></td><td>A folder in a hub (such as <code>shop-base</code>, <code>shop-staging</code>, or <code>shop-live</code>) that holds configuration Units and their revision history.</td></tr>
         <tr><td><strong>Unit</strong></td><td>One configuration file or resource inside a Space (for example <code>app</code> or <code>web-service</code>), tracked by numbered revisions as changes are made.</td></tr>
@@ -101,7 +107,7 @@
 
 <section id="agents">
   <h2>Machine-readable index for coding agents</h2>
-  <p>Point Claude Code, Codex, or any shell-capable agent straight at these raw files:</p>
+  <p>Point Claude Code, Codex, Google Antigravity, or any shell-capable agent straight at these raw files:</p>
   <div class="grid3">
     <div class="card">
       <h3><code>llms.txt</code> &amp; <code>catalog.json</code></h3>
@@ -122,7 +128,7 @@
 </section>
 
 <footer>
-  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="swarms.html">Swarms deck</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
 </footer>
 </div>
 <script src="assets/site.js"></script>

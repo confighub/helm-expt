@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Run a shared ConfigHub hub on confighub.com or self-hosted in your VPC. Per-agent keys, PR-triggered isolated environments, Slack/GitHub approvals, and shared bases across apps.">
-<title>Remote Hub (Cloud or VPC) · ConfigHub for coding agents</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<title>Cloud Hub (Hosted or VPC) · ConfigHub for coding agents</title>
+<script src="assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -29,18 +31,18 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">Remote Hub · Cloud or self-hosted VPC · Same cub commands</p>
-      <h1>Remote Hub for teams, PR environments, and fleets</h1>
-      <p class="lead">Start here on day 1 as a team — or graduate cleanly from your laptop Local Hub with <code>/confighub:to-hub</code> or <code>cub local to-hub</code> without starting over. The same 7 <code>cub &lt;noun&gt; &lt;verb&gt;</code> groups and starters stay consistent across Zero, Local, and Remote Hub (see <a href="docs/cub-mini-and-cub.html"><code>cub</code> command reference</a>).</p>
+      <p class="kicker">Cloud Hub · Hosted or self-hosted VPC · Same cub commands</p>
+      <h1>Cloud Hub for teams, PR environments, and fleets</h1>
+      <p class="lead">Start here on day 1 as a team — or graduate cleanly from your laptop Local Hub with <code>/confighub:to-hub</code> or <code>cub local to-hub</code> without starting over. The same 7 <code>cub &lt;noun&gt; &lt;verb&gt;</code> groups and starters stay consistent across Zero, Local, and Cloud Hub (see <a href="docs/cub-mini-and-cub.html"><code>cub</code> command reference</a>).</p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
 </section>
 
 <section id="what-changes">
-  <h2>What a Remote Hub adds (and when to start here directly)</h2>
-  <p><strong>Already a team or regulated org?</strong> Start directly on a Remote Hub (hosted on <code>confighub.com</code> or self-hosted via Helm + OIDC/SSO) so your full revision history and team approvals live in one place from day 1. Solo developers can start with Zero Hub or Local Hub on their laptop and graduate up later.</p>
-  <p class="small"><strong>CLI naming:</strong> <code>cub</code> is ConfigHub’s single CLI across Zero Hub, Local Hub, and Remote Hub (<code>cub env</code>, <code>cub bundle</code>, <code>cub agent</code>, <code>cub repo</code>, <code>cub secret</code>, <code>cub inbox</code>, <code>cub local</code>; legacy <code>cub mini ...</code> remains a compatibility alias).</p>
+  <h2>What a Cloud Hub adds (and when to start here directly)</h2>
+  <p><strong>Already a team or regulated org?</strong> Start directly on a Cloud Hub (hosted on <code>confighub.com</code> or self-hosted via Helm + OIDC/SSO) so your full revision history and team approvals live in one place from day 1. Solo developers can start with Zero Hub or Local Hub on their laptop and graduate up later.</p>
+  <p class="small"><strong>CLI naming:</strong> <code>cub</code> is ConfigHub’s single CLI across Zero Hub, Local Hub, and Cloud Hub (<code>cub env</code>, <code>cub bundle</code>, <code>cub agent</code>, <code>cub repo</code>, <code>cub secret</code>, <code>cub inbox</code>, <code>cub local</code>; legacy <code>cub mini ...</code> remains a compatibility alias).</p>
   <div class="grid3">
     <div class="card">
       <h3>One key per agent, instant revocation</h3>
@@ -83,7 +85,7 @@ cub release publish shop-live --revision ChangeOrder:shop-base/ORDER</code></pre
         <li><strong>Live target status:</strong> Inspect connected delivery targets (OCI digests for Argo CD/Flux, Vercel, Fly, or AWS Parameter Store) and roll back to an earlier revision.</li>
       </ul>
     </div>
-    <p class="small muted"><strong>Note:</strong> Local <code>127.0.0.1</code> hubs stay CLI-first; Remote Hubs (hosted or self-hosted) add the Web UI alongside the same <code>cub</code> CLI.</p>
+    <p class="small muted"><strong>Note:</strong> Local Hub already includes Web UI + PostgreSQL on <code>127.0.0.1</code>; Cloud Hub (hosted or self-hosted) adds team SSO, org RBAC, and multi-host fleets alongside the same <code>cub</code> CLI and Web UI.</p>
   </div>
 </section>
 
@@ -96,7 +98,7 @@ cub release publish shop-live --revision ChangeOrder:shop-base/ORDER</code></pre
       <ul class="tight">
         <li><strong>Hosted:</strong> Sign in to <a href="https://confighub.com/sign-up">confighub.com</a> and connect with <code>cub</code>.</li>
         <li><strong>Self-hosted Helm + OIDC/SSO:</strong> Deploy <a href="docs/self-hosted-helm.html"><code>charts/confighub-hub</code></a> in your own cluster with OIDC/SSO and zero outbound data (<a href="docs/security-hub.html">hub security review</a>).</li>
-        <li><strong>Licensing:</strong> <a href="https://github.com/confighubai/confighub-mini"><code>confighubai/confighub-mini</code></a> (Go CLI &amp; local hub), plugin, hooks, starters, the <code>charts/confighub-hub</code> Helm chart, <a href="https://github.com/confighub/ui">Web UI</a>, and <a href="https://github.com/confighub/sdk">Go</a>/<a href="https://github.com/confighub/js-sdk">JS</a> SDKs are MIT open source; self-hosted Enterprise / SaaS plans cover commercial fleet governance and support.</li>
+        <li><strong>Licensing:</strong> <a href="https://github.com/confighubai/confighub-mini"><code>confighubai/confighub-mini</code></a> (MIT Go CLI &amp; AI plugin source; separate server distribution retired in favor of <code>confighub/cub-server</code>), plugin, hooks, starters, the <code>charts/confighub-hub</code> Helm chart, <a href="https://github.com/confighub/ui">Web UI</a>, and <a href="https://github.com/confighub/sdk">Go</a>/<a href="https://github.com/confighub/js-sdk">JS</a> SDKs are MIT open source; <code>confighub/cub-server</code> Local Hub runs under the ConfigHub Evaluation License, and Cloud Hub / self-hosted Enterprise plans cover commercial fleet governance and support.</li>
       </ul>
       <p class="small"><a href="docs/from-plugin-to-confighub.html">Full laptop-to-shared-hub guide</a></p>
     </div>

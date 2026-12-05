@@ -5,44 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ship faster with coding agents—learn ConfigHub step by step in plain English: no fiddly env variables, safe previews, human-approved production, deploy to any service, and always easy to go back.">
   <title>Learn ConfigHub, step by step · ConfigHub</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+  <script src="assets/init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <style>
 :root {
   color-scheme: light;
-  --paper: #f8f9fb;
-  --surface: #fff;
-  --ink: #18243a;
-  --muted: #4e5f75;
-  --line: #d0d9e4;
-  --soft: #eaf0f6;
-  --link: #264d9b;
-  --primary: #244896;
-  --on-primary: #fff;
-  --positive: #13593f;
-  --positive-bg: #e1f4eb;
-  --caution: #70460b;
-  --caution-bg: #fff1d2;
-  --terminal: #142238;
-  --terminal-ink: #f0f5fc;
-  --terminal-muted: #b3c6dd;
-  --mint: #93e9c9;
+  --paper: #f8f6f2;
+  --surface: #ffffff;
+  --ink: #141311;
+  --muted: #555048;
+  --line: #dcd6cb;
+  --soft: #efeae1;
+  --link: #b83b04;
+  --primary: #b83b04;
+  --on-primary: #ffffff;
+  --positive: #146c35;
+  --positive-bg: #eefaf2;
+  --caution: #7c4a03;
+  --caution-bg: #fef3dc;
+  --terminal: #171614;
+  --terminal-ink: #faf8f5;
+  --terminal-muted: #c6bfb4;
+  --mint: #6ee7a8;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --gutter: clamp(1rem, 4vw, 3rem);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #101a2a; --surface: #172337; --ink: #f0f4fb; --muted: #becde0;
-    --line: #384961; --soft: #223247; --link: #9ec7ff; --primary: #b3d2ff; --on-primary: #152944;
-    --positive: #a1eccd; --positive-bg: #193e34; --caution: #f8d791; --caution-bg: #3e3322;
+    --paper: #11100f; --surface: #201e1b; --ink: #faf8f5; --muted: #bab3a8;
+    --line: #35312b; --soft: #191715; --link: #ff9c6e; --primary: #c94610; --on-primary: #ffffff;
+    --positive: #8ef2bd; --positive-bg: rgba(110, 231, 168, 0.12); --caution: #f8d791; --caution-bg: rgba(248, 215, 145, 0.14);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #101a2a; --surface: #172337; --ink: #f0f4fb; --muted: #becde0;
-  --line: #384961; --soft: #223247; --link: #9ec7ff; --primary: #b3d2ff; --on-primary: #152944;
-  --positive: #a1eccd; --positive-bg: #193e34; --caution: #f8d791; --caution-bg: #3e3322;
+  --paper: #11100f; --surface: #201e1b; --ink: #faf8f5; --muted: #bab3a8;
+  --line: #35312b; --soft: #191715; --link: #ff9c6e; --primary: #c94610; --on-primary: #ffffff;
+  --positive: #8ef2bd; --positive-bg: rgba(110, 231, 168, 0.12); --caution: #f8d791; --caution-bg: rgba(248, 215, 145, 0.14);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -59,7 +63,7 @@ p { max-width: 72ch; }
 p + p { margin-top: .72rem; }
 a { color: var(--link); text-underline-offset: .19em; text-decoration-thickness: .075em; }
 a:hover { text-decoration-thickness: .13em; }
-:where(a, button):focus-visible { outline: 3px solid #688ffd; outline-offset: 3px; }
+:where(a, button):focus-visible { outline: 3px solid #f27138; outline-offset: 3px; }
 button { font: inherit; cursor: pointer; }
 code, pre, samp { font-family: var(--mono); }
 code, samp { font-size: .88em; overflow-wrap: anywhere; }
@@ -73,37 +77,41 @@ pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
 /* Top bar */
 .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .65rem 1.25rem; padding-block: 1rem; }
 .eyebrow { display: inline-flex; align-items: center; gap: .65rem; font-size: .91rem; font-weight: 600; letter-spacing: -.015em; text-decoration: none; color: var(--ink); }
-.eyebrow::before { content: ""; width: 1.6rem; height: 1.6rem; border-radius: .42rem; background: linear-gradient(150deg, transparent 32%, #99e9ca 32% 42%, transparent 42% 52%, #9ae7cf 52% 62%, transparent 62%), #18354d; }
+.eyebrow::before { content: ""; width: 1.6rem; height: 1.6rem; border-radius: .42rem; background: linear-gradient(150deg, transparent 32%, #f27138 32% 42%, transparent 42% 52%, #ff9c6e 52% 62%, transparent 62%), #171614; }
 .topnav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .85rem; }
 .topnav a { display: inline-flex; align-items: center; text-decoration: none; color: var(--muted); font-size: .86rem; font-weight: 550; padding: .22rem .1rem; }
 .topnav a:hover, .topnav a[aria-current="page"] { color: var(--link); text-decoration: underline; }
 .themesw { display: inline-flex; align-items: center; gap: .12rem; padding: .16rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--soft); margin-left: .2rem; }
 .themesw button { border: 0; background: transparent; color: var(--muted); font: 550 .74rem/1 var(--sans); padding: .28rem .46rem; border-radius: .3rem; }
-.themesw button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px #0b223520; }
+.themesw button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .16); }
 
 /* Cover */
 .cover {
   position: relative; isolation: isolate; overflow: hidden;
   padding: clamp(1.6rem, 4vw, 3.1rem);
-  color: #fff; background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
+  color: #faf8f5; background: linear-gradient(112deg, #11100f 8%, #1d1a17 65%, #2b1f18);
+  border: 1px solid #35312b;
   border-radius: .85rem;
 }
 .cover::before {
   content: ""; position: absolute; z-index: -1; inset: 0 0 0 42%;
-  background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
+  background-image: linear-gradient(#f2713816 1px, transparent 1px), linear-gradient(90deg, #f2713816 1px, transparent 1px);
   background-size: 24px 24px; mask-image: linear-gradient(90deg, transparent, #000 52%);
 }
 .cover h1 { max-width: 24ch; font-size: clamp(2.1rem, 4.2vw, 3.55rem); line-height: 1.05; letter-spacing: -.045em; font-weight: 600; }
-.cover .lead { max-width: 68ch; color: #d5e2ef; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.56; margin-top: .95rem; }
+.cover .lead { max-width: 68ch; color: #e2dcd2; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.56; margin-top: .95rem; }
+.cover .cover-links { margin-top: .85rem; color: #e2dcd2; }
+.cover .cover-links a { color: #ff9c6e; }
 .payoffs {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: .7rem; margin-top: 1.35rem;
 }
 .payoff {
-  background: #ffffff10; border: 1px solid #ffffff24; border-radius: .6rem;
-  padding: .75rem .85rem; font-size: .85rem; line-height: 1.44; color: #dbe7f4;
+  background: rgba(255, 255, 255, .06); border: 1px solid #35312b; border-radius: .6rem;
+  padding: .75rem .85rem; font-size: .85rem; line-height: 1.44; color: #e2dcd2;
 }
-.payoff strong { display: block; color: #fff; font-size: .88rem; margin-bottom: .18rem; }
+.payoff strong { display: block; color: #faf8f5; font-size: .88rem; margin-bottom: .18rem; }
+.payoff code { background: rgba(255, 255, 255, .12); color: #faf8f5; }
 
 /* Main two-column layout: sticky rail + tutorial body */
 .guide-layout {
@@ -181,15 +189,20 @@ pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
 }
 .checkpoint strong { display: block; font-size: .95rem; margin-bottom: .2rem; }
 .checkpoint p { color: var(--ink); font-size: .93rem; max-width: none; }
+.checkpoint ul.go-back-list { color: var(--ink); font-size: .93rem; margin: .45rem 0 0; padding-left: 1.25rem; }
+.checkpoint ul.go-back-list li + li { margin-top: .38rem; }
+.step-details { margin-top: .85rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--paper); padding: .75rem 1rem; }
+.step-details > summary { cursor: pointer; font-weight: 600; color: var(--ink); font-size: .94rem; }
+.step-details[open] > summary { margin-bottom: .75rem; }
 
 /* Code snippets & ASCII cards */
-.tabs { display: inline-flex; gap: .16rem; padding: .2rem; background: var(--soft); border-radius: .5rem; margin-bottom: .7rem; }
+.tabs { display: inline-flex; flex-wrap: wrap; gap: .16rem; padding: .2rem; background: var(--soft); border-radius: .5rem; margin-bottom: .7rem; }
 .tabs button { border: 0; background: transparent; color: var(--muted); font-size: .83rem; font-weight: 600; border-radius: .35rem; padding: .42rem .8rem; }
-.tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px #0b22352b; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(17, 16, 15, .18); }
 
 .snip { position: relative; min-width: 0; border-radius: .5rem; background: var(--terminal); color: var(--terminal-ink); margin-top: .5rem; }
 .snip pre { margin: 0; padding: .82rem 1rem; font: .83rem/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
-.snip.prompt pre { color: #e9f7ff; }
+.snip.prompt pre { color: #faf8f5; }
 .snip.card-out pre {
   font-size: clamp(.66rem, 1.05vw, .78rem);
   line-height: 1.48;
@@ -199,10 +212,10 @@ pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
 }
 .copy-btn {
   position: absolute; right: .5rem; top: .5rem;
-  background: #253a53; color: #f1f6ff; border: 1px solid #526780;
+  background: #282521; color: #faf8f5; border: 1px solid #504a41;
   border-radius: .3rem; padding: .26rem .52rem; font: 550 .73rem/1.25 var(--sans);
 }
-.copy-btn:hover { background: #354f6d; }
+.copy-btn:hover { background: #3a352f; }
 .snip:has(.copy-btn) pre { padding-right: 4rem; }
 
 /* Tables */
@@ -250,13 +263,13 @@ footer p { max-width: none; }
 
 <section class="cover">
   <h1>Learn ConfigHub, step by step.</h1>
-  <p class="lead">Ship faster with coding agents—with <strong>durable config</strong> that remembers every setting and why it changed. Each step takes 2–3 minutes, and you can stop after Step 2 or Step 4 and already have daily superpowers.</p>
-  <p class="small" style="margin-top:.85rem;color:#c7d8e8"><strong>Choose your way in:</strong> <a href="first-look.html" style="color:#b5eddb">5-minute first look</a> · <strong>Step-by-step tutorial (this page)</strong> · <a href="agentic-ops.html" style="color:#b5eddb">6-slide Agentic Ops visual story</a> · <a href="guides.html" style="color:#b5eddb">Six 1-screen guides by host (Vercel, Fly, Heroku, Daytona, K8s)</a></p>
+  <p class="lead">Ship faster with coding agents—with <strong>durable config</strong> from Zero to Cloud. Start offline with zero servers, add an optional Local Hub when you want previews, and scale seamlessly to Cloud Hub.</p>
+  <p class="small cover-links"><strong>Choose your way in:</strong> <a href="first-look.html">5-minute first look</a> · <strong>Step-by-step tutorial (this page)</strong> · <a href="agentic-ops.html">6-slide Agentic Ops visual story</a> · <a href="guides.html">Six 1-screen guides by host (Vercel, Fly, Heroku, Daytona, K8s)</a></p>
   <div class="payoffs" aria-label="Four everyday basics">
-    <div class="payoff"><strong>No fiddly env variables</strong>Stop juggling mystery <code>.env</code> files and dashboards—every setting keeps its value and <em>why</em> across chats.</div>
-    <div class="payoff"><strong>Change things without breaking</strong>Test ideas in isolated previews, keep earlier edits intact, and approve production on your terms.</div>
-    <div class="payoff"><strong>Deploy to any service easily</strong>Ship cleanly to Vercel, Fly, Heroku, Unikraft, or Kubernetes—and migrate across services keeping your config.</div>
-    <div class="payoff"><strong>Always easy to go back</strong>Roll back a setting, undo only config edits (<code>cub agent undo</code>), or export plain files and leave anytime.</div>
+    <div class="payoff"><strong>Deploy your app</strong>Ship cleanly to Vercel, Fly, Heroku, Unikraft, or Kubernetes—and migrate across hosts keeping your approved config.</div>
+    <div class="payoff"><strong>Check &amp; fix your env</strong>Catch drift and mystery <code>.env</code> changes across chats; every setting keeps its value and <em>why</em>, with clean <code>cub agent undo</code>.</div>
+    <div class="payoff"><strong>Get &amp; share the right env</strong>Preview safely, approve production on your terms, and share working staging envs in memory without <code>.env</code> files in Slack.</div>
+    <div class="payoff"><strong>Copy &amp; adapt working setups</strong>Reuse proven starters and linked defaults across projects while keeping each app’s own overrides.</div>
   </div>
 </section>
 
@@ -288,9 +301,9 @@ footer p { max-width: none; }
       <li><a href="#step-7"><span class="num">7</span>Migrate across services</a></li>
     </ol>
 
-    <div class="rail-part">Part 4 · Remote Hub &amp; going back</div>
+    <div class="rail-part">Part 4 · Cloud Hub &amp; going back</div>
     <ol>
-      <li><a href="#step-8"><span class="num">8</span>Upgrades &amp; Remote Hub</a></li>
+      <li><a href="#step-8"><span class="num">8</span>Upgrades &amp; Cloud Hub</a></li>
       <li><a href="#go-back"><span class="num">↩</span>Easy to go back</a></li>
       <li><a href="#cheat-sheet"><span class="num">★</span>Cheat sheet</a></li>
     </ol>
@@ -303,13 +316,14 @@ footer p { max-width: none; }
   <main>
     <!-- Step 0: Install -->
     <article class="step-card" id="install" style="margin-top:0">
-      <div class="step-kicker"><span class="step-badge">Before you start</span><span>10 seconds · macOS &amp; Linux · runs only on your laptop, no servers or account</span></div>
+      <div class="step-kicker"><span class="step-badge">Before you start</span><span>10 seconds · macOS &amp; Linux · MIT-licensed AI plugin v0.99.47 (~4.8 MB) · Zero Hub offline to Cloud Hub</span></div>
       <h3>Install the free, open-source plugin</h3>
-      <p>Start with just the plugin (<a href="docs/security.html">Security review →</a>). Runs offline on your machine with no account, no background servers, and no Docker.</p>
+      <p>Start offline with zero servers and no account (<a href="docs/security.html">Security review →</a>). Add an optional Local Hub or scale straight to Cloud Hub whenever you need one.</p>
       <div class="beat">
         <div class="tabs" role="tablist" aria-label="Choose your coding agent">
           <button type="button" role="tab" aria-selected="true" data-client-tab="claude">Claude Code</button>
           <button type="button" role="tab" aria-selected="false" data-client-tab="codex">Codex CLI</button>
+          <button type="button" role="tab" aria-selected="false" data-client-tab="agy">Antigravity</button>
           <button type="button" role="tab" aria-selected="false" data-client-tab="agent">Ask your agent (<code>mini.md</code>)</button>
         </div>
         <div data-client-pane="claude">
@@ -325,6 +339,13 @@ footer p { max-width: none; }
           </div>
           <p class="small" style="margin-top:.45rem">Pinned <code>v0</code> clone with fail-closed <code>SHA256SUMS</code> (no <code>curl | bash</code>). Then run <code>/hooks</code> once in Codex to approve ConfigHub hooks (<a href="docs/codex.html#set-it-up">checksum &amp; removal steps</a>).</p>
         </div>
+        <div data-client-pane="agy" hidden>
+          <div class="snip">
+            <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
+mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"</code></pre>
+          </div>
+          <p class="small" style="margin-top:.45rem">Symlinks the MIT-licensed AI plugin (v0.99.47, ~4.8 MB) into Google Antigravity, then start a fresh session in your project folder.</p>
+        </div>
         <div data-client-pane="agent" hidden>
           <div class="snip">
             <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md and set up ConfigHub for this repo. Show me the license, local footprint, and ask before installing.</code></pre>
@@ -336,7 +357,7 @@ footer p { max-width: none; }
 
     <!-- PART 1 -->
     <div class="part-head">
-      <h2>Part 1 · Zero Hub (your laptop, zero servers)</h2>
+      <h2>Part 1 · Zero Hub (offline, zero servers)</h2>
       <span class="part-tag">~4 minutes · Zero Hub</span>
     </div>
 
@@ -346,18 +367,18 @@ footer p { max-width: none; }
 
       <div class="beat">
         <span class="beat-label">The moment</span>
-        <p>Fiddly <code>.env</code> files and config tweaks are the easiest thing to lose track of. Yesterday’s chat turned on a setting for a weekend sale and left it uncommitted. Today you open a fresh chat—and instead of hunting through <code>.env</code> files or guessing why the flag is on, your agent picks up right where you left off.</p>
+        <p>Yesterday’s chat flipped a setting for a sale and left it uncommitted. Today’s fresh chat picks up right where you left off—no hunting through <code>.env</code> files.</p>
       </div>
 
       <div class="beat">
         <span class="beat-label">Try this</span>
         <ol>
-          <li>Open Claude Code (or Codex) in any folder and ask:
+          <li>In Claude Code, Codex, or Antigravity, ask:
             <div class="snip prompt"><pre><code>Create app-config.json with {"cache": false}, then turn cache to true for Saturday’s sale and leave it uncommitted.</code></pre></div>
           </li>
-          <li>Close that chat, open a <strong>brand-new chat</strong> in the same folder, and ask:
+          <li>Open a <strong>brand-new chat</strong> in the same folder and ask:
             <div class="snip prompt"><pre><code>Why is the cache on?</code></pre></div>
-            <p class="small" style="margin-top:.4rem">You can also type <code>/confighub:why cache</code> in Claude Code, or run <code>cub agent why cache</code> / <code>cub agent changes</code> in Terminal.</p>
+            <p class="small" style="margin-top:.4rem">Or inspect directly via <code>/confighub:why cache</code> or <code>cub agent why cache</code>.</p>
           </li>
         </ol>
       </div>
@@ -374,7 +395,7 @@ footer p { max-width: none; }
       </div>
 
       <div class="learned">
-        <strong>What you just learned:</strong> Your settings now have a memory that outlives any single chat. Git tracks committed code; ConfigHub quietly records <strong>each setting change and the reason behind it</strong> locally (<code>~/.confighub/agent-changes</code>, 30-day local retention; durable in PostgreSQL once connected to a hub)—even for uncommitted edits or <code>.env</code> files Git ignores. <em>(Pattern-based secret redaction skips named secrets and credentials; avoid pasting unnamed secrets—see <a href="docs/security.html">Security review</a>.)</em>
+        <strong>What you just learned:</strong> Every setting keeps its value and <em>why</em> in <code>~/.confighub/agent-changes</code> (30-day local retention; durable in PostgreSQL with a hub), even for uncommitted or <code>.gitignore</code>d <code>.env</code> files—with automatic named-secret redaction (<a href="docs/security.html">Security review</a>).
       </div>
     </article>
 
@@ -384,37 +405,36 @@ footer p { max-width: none; }
 
       <div class="beat">
         <span class="beat-label">The moment</span>
-        <p>You want your coding agent to make changes fast—without breaking your app, silently overwriting an earlier tweak, pushing straight to production, or making it hard to go back if you don’t like the result.</p>
+        <p>Let agents move fast without silently overwriting earlier tweaks, pushing straight to production, or making rollbacks painful.</p>
       </div>
 
       <div class="beat">
         <span class="beat-label">Try this</span>
         <ol>
-          <li><strong>Keep earlier edits intact:</strong> In that fresh chat, ask your agent to turn <code>cache</code> back to <code>false</code>. In Claude Code, ConfigHub surfaces the earlier value and your Saturday sale reason <em>before</em> overwriting it. <em>(<code>10/10</code> on uncommitted <code>.env</code> recovery across fresh chats, and <code>0</code> of <code>190</code> silent undos vs <code>144</code> of <code>190</code> without it on pre-deploy live-cluster conflict checks—<a href="trust.html#measured">see evidence &amp; method</a>.)</em></li>
-          <li><strong>Approve production on your terms:</strong> Zero Hub (the plugin alone) refuses direct production secret/env commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>, <code>unikraft instances run -e</code>) once so the agent pauses and asks you (plain <code>fly deploy</code> / <code>vercel --prod</code> are not blocked by hooks); adding a Local Hub in Part 2 enforces a hard server-side approval gate where the agent proposes and <strong>you approve (<code>cub inbox approve BASE/ORDER</code>) and deliver (<code>cub repo deliver</code>) in your terminal</strong>.</li>
-          <li><strong>Lock sensitive keys:</strong> Freeze any key you want untouched until you say otherwise:
+          <li><strong>Keep earlier edits intact:</strong> Ask your fresh chat to set <code>cache</code> back to <code>false</code>. ConfigHub surfaces the Saturday sale reason <em>before</em> overwriting (<code>10/10</code> uncommitted <code>.env</code> recovery; <code>0/190</code> silent undos vs. <code>144/190</code> without—<a href="trust.html#measured">method</a>).</li>
+          <li><strong>Gate production writes:</strong> Zero Hub pauses direct prod secret/env writes (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>) so the agent asks first. Adding a Local or Cloud Hub enforces server-side approval (<code>cub inbox approve</code> + <code>cub repo deliver</code>).</li>
+          <li><strong>Lock sensitive keys:</strong> Freeze any key until you unlock it (inspect via <code>cub agent card</code>):
             <div class="snip"><pre><code>cub agent lock STRIPE_MODE --reason "Keep test mode"</code></pre></div>
-            <p class="small" style="margin-top:.35rem">Inspect active locks and recent reasons anytime with <code>cub agent card</code>; unlock later with <code>cub agent lock --unlock STRIPE_MODE</code>.</p>
           </li>
-          <li><strong>Undo only config edits cleanly:</strong> Preview reverting agent config changes while leaving your source code untouched:
+          <li><strong>Undo config edits alone:</strong> Revert agent config changes without touching source code:
             <div class="snip"><pre><code>cub agent undo --dry-run</code></pre></div>
           </li>
         </ol>
       </div>
 
       <div class="learned">
-        <strong>What you just learned:</strong> Confidence comes built in—no giant <code>CLAUDE.md</code> required. Every chat builds on your earlier decisions, production writes wait for your yes, sensitive keys stay locked, and config reverts stay clean.
+        <strong>What you just learned:</strong> Every chat respects earlier decisions, production writes wait for your yes, sensitive keys stay locked, and config reverts stay clean.
       </div>
     </article>
 
     <div class="checkpoint">
       <strong>Checkpoint 1 — You already have daily superpowers.</strong>
-      <p>With just Steps 1 and 2, every chat remembers <em>why</em>, earlier edits stay intact, direct production writes wait for you, and config-only undo is one command away—100% offline with zero servers. Stop here if you like, or continue to Part 2 for live previews and a dedicated staging → production workflow.</p>
+      <p>With Steps 1–2, every chat remembers <em>why</em>, earlier edits stay intact, direct production writes wait for you, and config-only undo is one command away—100% offline with zero servers. Stop here, continue to Part 2 for an optional Local Hub, or jump straight to Cloud Hub in Part 4.</p>
     </div>
 
     <!-- PART 2 -->
     <div class="part-head">
-      <h2>Part 2 · Local Hub (durable config &amp; safe environments)</h2>
+      <h2>Part 2 · Optional Local Hub (durable config &amp; safe environments)</h2>
       <span class="part-tag">~6 minutes · Local Hub</span>
     </div>
 
@@ -432,7 +452,7 @@ footer p { max-width: none; }
         <ol>
           <li>Inside an app folder (like a tiny <code>greeter</code> app), type:
             <div class="snip prompt"><pre><code>/confighub:staging</code></pre></div>
-            <p class="small" style="margin-top:.35rem">On first use, this starts the lightweight Local Hub (<code>cub local start</code>)—still on your laptop, no account or Docker.</p>
+            <p class="small" style="margin-top:.35rem">On first use, this starts an optional Local Hub (<code>cub local start</code> via <code>confighub/cub-server</code> — Apple Silicon Mac, ~125 MB, loopback <code>127.0.0.1</code>, no Docker or account; Linux and Intel Macs use Cloud Hub or K8s/kind).</p>
           </li>
           <li>Ask your agent:
             <div class="snip prompt"><pre><code>Try a warmer greeting in preview.</code></pre></div>
@@ -494,162 +514,158 @@ footer p { max-width: none; }
 
     <div class="checkpoint">
       <strong>Checkpoint 2 — A complete local workflow for solo builders.</strong>
-      <p>You now have cross-session memory, isolated local previews, fast staging iteration, and human-approved production rollouts right on your laptop. Continue to Part 3 when you connect live cloud hosts, sandboxes, or multiple apps.</p>
+      <p>You now have cross-session memory, isolated local previews, fast staging iteration, and human-approved production rollouts, ready to scale to Cloud Hub anytime. Continue to Part 3 when you connect live cloud hosts, sandboxes, or multiple apps.</p>
     </div>
 
     <!-- PART 3 -->
     <div class="part-head">
       <h2>Part 3 · Deploy anywhere &amp; move services</h2>
-      <span class="part-tag">~9 minutes · beyond your laptop</span>
+      <span class="part-tag">~9 minutes · hosts &amp; sandboxes</span>
     </div>
 
     <article class="step-card" id="step-5">
       <div class="step-kicker"><span class="step-badge">Step 5</span><span>3 minutes</span></div>
       <h3>Deploy apps to any service easily (and stay in sync)</h3>
-
-      <div class="beat">
-        <span class="beat-label">The moment</span>
-        <p>Deploying an app shouldn’t mean clicking through fiddly env-variable screens on every cloud dashboard. Whether your app runs on Vercel, Fly.io, Heroku, Unikraft, or Kubernetes, you want to deploy cleanly with your approved settings—and know immediately if anything live ever drifts.</p>
-      </div>
-
-      <div class="beat">
-        <span class="beat-label">Try this</span>
-        <ol>
-          <li>Connect your app’s host target: run <code>/confighub:staging</code> in Claude Code (or <code>cub repo adopt . --name APP</code> in your terminal), then follow your platform’s guide (<a href="docs/nextjs-on-vercel.html">Vercel</a> · <a href="docs/rails-on-fly.html">Fly</a> · <a href="docs/heroku.html">Heroku</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">Unikraft</a>).</li>
-          <li>Compare approved config against what is actually running live:
-            <div class="snip"><pre><code>cub repo deliver --compare --card</code></pre></div>
-          </li>
-        </ol>
-      </div>
-
-      <div class="learned">
-        <strong>What you just learned:</strong> ConfigHub works <em>beside</em> Git and your hosting platform—never replacing them. And because your approved settings live in durable config rather than only inside one vendor’s dashboard, you stay in sync today and stay free to move hosts tomorrow.
-      </div>
+      <p>Ship approved settings to Vercel, Fly.io, Heroku, Unikraft, or Kubernetes—and catch live host drift immediately without clicking through vendor dashboards.</p>
+      <details class="step-details">
+        <summary>Show Step 5 commands &amp; host guides</summary>
+        <div class="beat">
+          <span class="beat-label">Try this</span>
+          <ol>
+            <li>Connect your app’s host target: run <code>/confighub:staging</code> in Claude Code (or <code>cub repo adopt . --name APP</code> in your terminal), then follow your platform’s guide (<a href="docs/nextjs-on-vercel.html">Vercel</a> · <a href="docs/rails-on-fly.html">Fly</a> · <a href="docs/heroku.html">Heroku</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">Unikraft</a>).</li>
+            <li>Compare approved config against what is actually running live:
+              <div class="snip"><pre><code>cub repo deliver --compare --card</code></pre></div>
+            </li>
+          </ol>
+        </div>
+        <div class="learned">
+          <strong>What you just learned:</strong> ConfigHub works <em>beside</em> Git and your hosting platform—your approved settings live in durable config rather than only inside one vendor’s dashboard.
+        </div>
+      </details>
     </article>
 
     <article class="step-card" id="step-6">
       <div class="step-kicker"><span class="step-badge">Step 6</span><span>3 minutes</span></div>
       <h3>Keep your best settings when sandboxes vanish</h3>
-
-      <div class="beat">
-        <span class="beat-label">The moment</span>
-        <p>You run coding agents inside disposable cloud sandboxes (like Daytona) so they can experiment freely. When the agent finds the winning setting and the sandbox is deleted, you want that setting—and the reason it worked—waiting for you back home.</p>
-      </div>
-
-      <div class="beat">
-        <span class="beat-label">Try this</span>
-        <ol>
-          <li>Run a preview inside a Daytona sandbox with staging’s settings (no production credentials or ConfigHub key inside the sandbox):
-            <div class="snip"><pre><code>cub env preview --staging --daytona SANDBOX</code></pre></div>
-          </li>
-          <li>Tear down the sandbox—then inspect your settings back in ConfigHub. The winning value and the reason it worked are still there, ready for your review (<a href="docs/examples/walkthroughs/starter-daytona.html">Daytona guide</a> · <a href="docs/ci-and-sandboxes.html">CI &amp; sandboxes</a>).</li>
-        </ol>
-      </div>
-
-      <div class="learned">
-        <strong>What you just learned:</strong> Ephemeral chats and disposable sandboxes are meant to come and go. Your durable config—and the story of <em>why</em> each setting works—outlives them all.
-      </div>
+      <p>Run coding agents inside disposable cloud sandboxes (like Daytona) and bring the winning setting—and why it worked—home before tearing the sandbox down.</p>
+      <details class="step-details">
+        <summary>Show Step 6 sandbox preview steps</summary>
+        <div class="beat">
+          <span class="beat-label">Try this</span>
+          <ol>
+            <li>Run a preview inside a Daytona sandbox with staging’s settings (no production credentials or ConfigHub key inside the sandbox):
+              <div class="snip"><pre><code>cub env preview --staging --daytona SANDBOX</code></pre></div>
+            </li>
+            <li>Tear down the sandbox—then inspect your settings back in ConfigHub. The winning value and the reason it worked are still there, ready for your review (<a href="docs/examples/walkthroughs/starter-daytona.html">Daytona guide</a> · <a href="docs/ci-and-sandboxes.html">CI &amp; sandboxes</a>).</li>
+          </ol>
+        </div>
+        <div class="learned">
+          <strong>What you just learned:</strong> Ephemeral chats and disposable sandboxes come and go; durable config—and the story of <em>why</em> each setting works—outlives them all.
+        </div>
+      </details>
     </article>
 
     <article class="step-card" id="step-7">
       <div class="step-kicker"><span class="step-badge">Step 7</span><span>3 minutes</span></div>
       <h3>Migrate across services keeping your config</h3>
-
-      <div class="beat">
-        <span class="beat-label">The moment</span>
-        <p>You’re ready to move an app to a new host (say, Heroku to Fly.io or Vercel)—or launch a second service that shares your proven baseline settings—without hand-copying 30 env vars or losing the history behind them.</p>
-      </div>
-
-      <div class="beat">
-        <span class="beat-label">Try this</span>
-        <ul>
-          <li><strong>Move an existing app to a new host:</strong> Connect your new host target and deliver your approved durable config 1:1—keeping every environment (<code>staging</code> / <code>production</code>), value, and reason intact (<a href="docs/heroku.html">Heroku → Fly/Vercel</a>).</li>
-          <li><strong>Launch your next app—or let a colleague fork yours:</strong>
-            <div class="snip"><pre><code>cub local start-from EXISTING_APP</code></pre></div>
-            <p class="small" style="margin-top:.35rem">Your new app (or a colleague’s fork of your app) inherits shared defaults and reasons while keeping its own overrides—so when you ship updates later, they get your improvements without losing their changes (<a href="starters.html">Starters</a> · <a href="docs/examples/walkthroughs/story-02-keep-your-changes.html">Colleague fork walkthrough</a>).</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="learned">
-        <strong>What you just learned:</strong> Your configuration belongs to <strong>your app</strong>, not to one platform’s dashboard. Migrating across services or spinning up your next app becomes fast, clean, and repeatable.
-      </div>
+      <p>Move an app from Heroku to Fly.io or Vercel—or copy a proven baseline to a second service—keeping every environment, override, and reason intact.</p>
+      <details class="step-details">
+        <summary>Show Step 7 migration &amp; copy steps</summary>
+        <div class="beat">
+          <span class="beat-label">Try this</span>
+          <ul>
+            <li><strong>Move an existing app to a new host:</strong> Connect your new host target and deliver your approved durable config 1:1—keeping every environment (<code>staging</code> / <code>production</code>), value, and reason intact (<a href="docs/heroku.html">Heroku → Fly/Vercel</a>).</li>
+            <li><strong>Copy &amp; adapt a working setup for your next app:</strong>
+              <div class="snip"><pre><code>cub local copy EXISTING_APP NEW_APP</code></pre></div>
+              <p class="small" style="margin-top:.35rem">Or apply a reusable 1-file starter with <code>cub repo starter</code>. Your new app (or a colleague’s fork) inherits shared defaults and reasons while keeping its own overrides (<a href="starters.html">Starters</a> · <a href="docs/examples/walkthroughs/story-02-keep-your-changes.html">Colleague fork walkthrough</a>).</p>
+            </li>
+          </ul>
+        </div>
+        <div class="learned">
+          <strong>What you just learned:</strong> Your configuration belongs to <strong>your app</strong>, not one platform’s dashboard. Migrating hosts or spinning up your next app stays fast, clean, and repeatable.
+        </div>
+      </details>
     </article>
 
     <!-- PART 4 -->
     <div class="part-head">
-      <h2>Part 4 · Remote Hub, upgrades &amp; growing up</h2>
+      <h2>Part 4 · Cloud Hub, upgrades &amp; growing up</h2>
       <span class="part-tag">5 minutes · when you’re ready</span>
     </div>
 
     <article class="step-card" id="step-8">
       <div class="step-kicker"><span class="step-badge">Step 8</span><span>5 minutes</span></div>
       <h3>Upgrade cleanly and grow into a team</h3>
+      <p>Take upstream starter or Helm chart upgrades while keeping your overrides—or graduate straight from Zero Hub or Local Hub into a team Cloud Hub.</p>
+      <details class="step-details">
+        <summary>Show 5 ways to share &amp; grow + Zero-to-Cloud comparison</summary>
+        <div class="beat">
+          <span class="beat-label">Five ways to share or grow — Zero Hub until you want Cloud Hub</span>
+          <ol>
+            <li><strong>Share what worked offline (Zero Hub):</strong> paste a secret-redacted diff card into Slack or a PR (<code>cub agent changes --export-md diff.md</code>), export a credential-free 1-file MIT starter (<code>cub repo starter-export</code>), or open a 1-file <code>.claude/settings.json</code> PR with an Approval Card (<a href="stories.html#share-what-worked">Sharing workflows →</a>).</li>
+            <li><strong>Map any unfamiliar GitOps repo (read-only):</strong> run <code>/confighub:inventory</code> (or <code>cub repo inventory</code>) before anyone edits a file (<a href="docs/inventory.html">Inventory</a>).</li>
+            <li><strong>Show recorded reasons on every GitHub PR:</strong> add the <a href="docs/review-readme.html">GitHub PR review Action</a> so teammates see every changed setting and <em>why</em>—even without a hub.</li>
+            <li><strong>Take upstream updates while keeping your overrides:</strong> when a starter or <a href="docs/your-own-chart.html">Helm chart</a> updates, ConfigHub previews incoming changes while preserving your custom values and reasons.</li>
+            <li><strong>Graduate to Cloud Hub (opt-in):</strong> run <code>/confighub:to-hub</code> (or <code>cub local to-hub</code>) to copy local history into a <strong>Cloud Hub</strong> (<a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a> or <a href="https://docs.confighub.com">confighub.com</a>) so the exact same durable config becomes <strong>shared operational truth</strong> across your team and fleet (<a href="docs/cub-mini-and-cub.html">CLI command reference</a>).</li>
+          </ol>
+        </div>
 
-      <div class="beat">
-        <span class="beat-label">The moment</span>
-        <p>An upstream starter or Helm chart ships a new release (and you want the upgrade while keeping all your overrides)—or teammates, pull requests, and CI agents join the project.</p>
-      </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Same durable config</th><th>1 app today (Zero Hub + Local Hub)</th><th>1,000 apps tomorrow (Cloud Hub + <code>cub</code>)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Operational truth</strong></td><td>No fiddly <code>.env</code> files—settings &amp; reasons survive chats, sandboxes, and host switches.</td><td>Query across every app, cloud, and cluster (<code>cub resource list --where ...</code>, <code>cub unit blame</code>).</td></tr>
+              <tr><td><strong>Creation &amp; reuse</strong></td><td>Copy a working app or let a colleague fork yours keeping their overrides.</td><td>Golden bases across a fleet: push one fix to 50 services while each app’s overrides stay intact.</td></tr>
+              <tr><td><strong>Built-in guardrails</strong></td><td>Agents update staging, production waits for your yes, keys lock, easy <code>cub agent undo</code>.</td><td>Named human approvers, per-agent keys, instant revocation, signed audit trail, OIDC/SSO.</td></tr>
+              <tr><td><strong>Sandboxes to hand</strong></td><td>Local port previews, Friday replays, disposable Daytona sandboxes.</td><td>Unattended CI agents running for weeks, plus OCI delivery to Argo CD / Flux.</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-      <div class="beat">
-        <span class="beat-label">Five ways to share or grow — Zero Hub until you want a Remote Hub</span>
-        <ol>
-          <li><strong>Share what worked offline (Zero Hub):</strong> paste a secret-redacted diff card into Slack or a PR (<code>cub agent changes --export-md diff.md</code>), export a credential-free 1-file MIT starter (<code>cub repo starter-export</code>), or open a 1-file <code>.claude/settings.json</code> PR with an Approval Card (<a href="stories.html#share-what-worked">Sharing workflows →</a>).</li>
-          <li><strong>Map any unfamiliar GitOps repo (read-only):</strong> run <code>/confighub:inventory</code> (or <code>cub repo inventory</code>) before anyone edits a file (<a href="docs/inventory.html">Inventory</a>).</li>
-          <li><strong>Show recorded reasons on every GitHub PR:</strong> add the <a href="docs/review-readme.html">GitHub PR review Action</a> so teammates see every changed setting and <em>why</em>—even without a hub.</li>
-          <li><strong>Take upstream updates while keeping your overrides:</strong> when a starter or <a href="docs/your-own-chart.html">Helm chart</a> updates, ConfigHub previews incoming changes while preserving your custom values and reasons.</li>
-          <li><strong>Graduate from laptop to team (opt-in):</strong> run <code>/confighub:to-hub</code> (or <code>cub local to-hub</code>) to copy local history into a <strong>Remote Hub</strong> (<a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a> or optional <a href="https://docs.confighub.com">confighub.com</a>) so the exact same durable config becomes <strong>shared operational truth</strong> across your team and fleet (<a href="docs/cub-mini-and-cub.html">CLI command reference</a>).</li>
-        </ol>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Same durable config</th><th>1 app today (Zero Hub + Local Hub)</th><th>1,000 apps tomorrow (Remote Hub + <code>cub</code>)</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Operational truth</strong></td><td>No fiddly <code>.env</code> files—settings &amp; reasons survive chats, sandboxes, and host switches.</td><td>Query across every app, cloud, and cluster (<code>cub resource list --where ...</code>, <code>cub unit blame</code>).</td></tr>
-            <tr><td><strong>Creation &amp; reuse</strong></td><td>Start a second app or let a colleague fork yours keeping their overrides.</td><td>Golden bases across a fleet: push one fix to 50 services while each app’s overrides stay intact.</td></tr>
-            <tr><td><strong>Built-in guardrails</strong></td><td>Agents update staging, production waits for your yes, keys lock, easy <code>cub agent undo</code>.</td><td>Named human approvers, per-agent keys, instant revocation, signed audit trail, OIDC/SSO.</td></tr>
-            <tr><td><strong>Sandboxes to hand</strong></td><td>Local port previews, Friday replays, disposable Daytona sandboxes.</td><td>Unattended CI agents running for weeks, plus OCI delivery to Argo CD / Flux.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="learned">
-        <strong>What you just learned:</strong> You never have to start over. The same 10-second plugin grows smoothly from Zero Hub to Local Hub to a full team Remote Hub and Kubernetes fleet.
-      </div>
+        <div class="learned">
+          <strong>What you just learned:</strong> You never have to start over. The same 10-second plugin grows smoothly from Zero Hub to optional Local Hub to Cloud Hub and a Kubernetes fleet.
+        </div>
+      </details>
     </article>
 
     <div class="checkpoint" id="go-back" style="scroll-margin-top:1.25rem">
       <strong>Always easy to go back — zero lock-in.</strong>
-      <p>Made a change you don’t like? Run <code>cub agent undo</code> to revert only config edits while keeping your code, or roll back to any earlier approved setting. Want to stop using ConfigHub completely? Export your settings as plain files (<code>cub repo back-to-git</code>), run <code>cub local uninstall --delete-data</code>, and delete local plugin records with <code>rm -rf ~/.confighub/agent-changes</code>—your repo, Git history, and hosting platform keep working as normal (<a href="docs/journeys/going-back.html">Going back guide →</a>).</p>
+      <ul class="go-back-list">
+        <li><strong>Undo config edits alone:</strong> Run <code>cub agent undo</code> to revert only config changes while keeping your source code, or roll back to any approved revision.</li>
+        <li><strong>Export plain files anytime:</strong> Run <code>cub repo back-to-git</code> to write everything back to plain files in your repo.</li>
+        <li><strong>Uninstall cleanly:</strong> Run <code>cub local uninstall --delete-data</code> and <code>rm -rf ~/.confighub/agent-changes</code>—Git and your host keep working as normal (<a href="docs/journeys/going-back.html">Going back guide →</a>).</li>
+      </ul>
     </div>
 
     <!-- Cheat Sheet -->
     <article class="step-card" id="cheat-sheet">
       <div class="step-kicker"><span class="step-badge">Cheat sheet</span><span>Everything you unlocked on one card (7 nouns · 6 slash commands)</span></div>
       <h3>Commands at a glance</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>What you want to do</th><th>Command</th></tr></thead>
-          <tbody>
-            <tr><td>See everything ConfigHub can do in this repo</td><td><code>/confighub:help</code> <em>(or <code>cub agent card --guide</code>)</em></td></tr>
-            <tr><td>See why a setting changed</td><td><code>/confighub:why SETTING</code> <em>(or <code>cub agent why SETTING</code>)</em></td></tr>
-            <tr><td>Summarize all agent config edits in this folder</td><td><code>/confighub:changes</code> <em>(or <code>cub agent changes</code>)</em></td></tr>
-            <tr><td>Lock a sensitive key against agent edits</td><td><code>cub agent lock KEY --reason "..."</code></td></tr>
-            <tr><td>Export a redacted diff card for Slack or a PR (Zero Hub)</td><td><code>cub agent changes --export-md diff.md</code></td></tr>
-            <tr><td>Export non-secret defaults &amp; reasons as a 1-file MIT starter</td><td><code>cub repo starter-export --out starter.yaml</code></td></tr>
-            <tr><td>Build &amp; validate an immutable OCI Config Bundle (K8s 1.36+)</td><td><code>cub bundle build config --out dist/app.oci</code> (<a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a>)</td></tr>
-            <tr><td>Undo only config edits (leave code untouched)</td><td><code>cub agent undo --dry-run</code> <em>(or <code>cub agent undo</code>)</em></td></tr>
-            <tr><td>Add previews, staging, and gated production (Local Hub)</td><td><code>/confighub:staging</code> <em>(or <code>cub local start</code>)</em></td></tr>
-            <tr><td>Review &amp; approve changes waiting for you</td><td><code>cub inbox list --card</code> → <code>cub inbox approve BASE/ORDER</code></td></tr>
-            <tr><td>Check live host vs. approved config (1:1 drift)</td><td><code>cub repo deliver --compare --card</code></td></tr>
-            <tr><td>Start a new app inheriting shared defaults</td><td><code>cub local start-from APP</code> <em>(or <code>cub repo starter</code>)</em></td></tr>
-            <tr><td>Map an unfamiliar GitOps repo (read-only)</td><td><code>/confighub:inventory</code> <em>(or <code>cub repo inventory</code>)</em></td></tr>
-            <tr><td>Copy local history into a Remote Hub</td><td><code>/confighub:to-hub</code> <em>(or <code>cub local to-hub</code>)</em></td></tr>
-            <tr><td>Remove everything cleanly</td><td><code>cub local uninstall --delete-data</code> (<a href="docs/journeys/going-back.html">Going back</a>)</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <details class="step-details">
+        <summary>Commands at a glance (15 commands)</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>What you want to do</th><th>Command</th></tr></thead>
+            <tbody>
+              <tr><td>See everything ConfigHub can do in this repo</td><td><code>/confighub:help</code> <em>(or <code>cub agent card --guide</code>)</em></td></tr>
+              <tr><td>See why a setting changed</td><td><code>/confighub:why SETTING</code> <em>(or <code>cub agent why SETTING</code>)</em></td></tr>
+              <tr><td>Summarize all agent config edits in this folder</td><td><code>/confighub:changes</code> <em>(or <code>cub agent changes</code>)</em></td></tr>
+              <tr><td>Lock a sensitive key against agent edits</td><td><code>cub agent lock KEY --reason "..."</code></td></tr>
+              <tr><td>Export a redacted diff card for Slack or a PR (Zero Hub)</td><td><code>cub agent changes --export-md diff.md</code></td></tr>
+              <tr><td>Export non-secret defaults &amp; reasons as a 1-file MIT starter</td><td><code>cub repo starter-export --out starter.yaml</code></td></tr>
+              <tr><td>Build &amp; validate an immutable OCI Config Bundle (K8s 1.36+)</td><td><code>cub bundle build config --out dist/app.oci</code> (<a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a>)</td></tr>
+              <tr><td>Undo only config edits (leave code untouched)</td><td><code>cub agent undo --dry-run</code> <em>(or <code>cub agent undo</code>)</em></td></tr>
+              <tr><td>Add previews, staging, and gated production (Local Hub)</td><td><code>/confighub:staging</code> <em>(or <code>cub local start</code>)</em></td></tr>
+              <tr><td>Review &amp; approve changes waiting for you</td><td><code>cub inbox list --card</code> → <code>cub inbox approve BASE/ORDER</code></td></tr>
+              <tr><td>Check live host vs. approved config (1:1 drift)</td><td><code>cub repo deliver --compare --card</code></td></tr>
+              <tr><td>Copy &amp; adapt a working setup for a new app</td><td><code>cub local copy APP NEW_APP</code> <em>(or <code>cub repo starter</code>)</em></td></tr>
+              <tr><td>Map an unfamiliar GitOps repo (read-only)</td><td><code>/confighub:inventory</code> <em>(or <code>cub repo inventory</code>)</em></td></tr>
+              <tr><td>Copy local history into a Cloud Hub</td><td><code>/confighub:to-hub</code> <em>(or <code>cub local to-hub</code>)</em></td></tr>
+              <tr><td>Remove everything cleanly</td><td><code>cub local uninstall --delete-data</code> (<a href="docs/journeys/going-back.html">Going back</a>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
       <p class="small" style="margin-top:1rem">
         <strong>Next:</strong> <a href="first-look.html">Three 5-minute exercises</a> · <a href="starters.html">Starters &amp; GitOps AI packs</a> (<a href="docs/examples/walkthroughs/starter-flux-ai.html">Flux</a> · <a href="docs/examples/walkthroughs/starter-argocd-ai.html">Argo CD</a> · <a href="docs/examples/walkthroughs/starter-sveltos-ai.html">Sveltos</a>) · <a href="guides.html">Guides by stack</a> · <a href="docs/words.html">Words (Glossary)</a> · <a href="reference.html">All docs</a>
       </p>
