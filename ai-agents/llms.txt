@@ -27,7 +27,7 @@ The 7 canonical `cub <noun> <verb>` command groups (`cub mini ...` remains a sil
 - `cub bundle` (`init`, `validate`, `build`, `inspect`, `podspec`) — Zero Hub
 - `cub agent` (`why`, `changes`, `lock`, `undo`, `halt`, `card`, `permissions`, `checks`, `require-approval`, `reach`, `revoke`, `auth`, `setup`) — Zero Hub (+ Hub keys)
 - `cub repo` (`inventory`, `review`, `adopt`, `deliver`, `rollback`, `upload`, `set`, `status`, `drift`, `upgrade`, `starter`, `starter-export`, `deploy-from-hub`, `back-to-git`) — Zero → Local/Cloud
-- `cub secret` (`set`, `list`, `files`, `pull`, `pull-key`) — Local/Cloud Hub
+- `cub secret` — official `confighub/cub-secret` plugin (`v0.1.0` early preview, MIT: `cub plugin install confighub/cub-secret && cub secret list`) lists ESO `ExternalSecret` and CSI `SecretProviderClass` (AWS/Vault) secret references across ConfigHub Units with zero plaintext values stored or cluster/cloud creds (`secretsbot` status/vet/set planned); legacy local-dev owner-only Space helpers (`set`, `files`, `pull`, `pull-key`) remain strictly for local dev.
 - `cub inbox` (`list`, `approve`, `refuse`, `review`) — Local/Cloud Hub
 - `cub local` (`start`, `stop`, `status`, `uninstall`, `connect`, `offer`, `copy`, `to-hub`) — Local ↔ Cloud
 

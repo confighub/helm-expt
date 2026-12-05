@@ -83,7 +83,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
       <div class="card">
         <span class="badge soft">2 · Pluggable Secrets &amp; Brokers</span>
         <h3>External Vault/gateway — or optional dev relay</h3>
-        <p class="small">ConfigHub Server is <strong>not</strong> SOPS, Vault, or an LLM gateway. Teams point secret refs at <code>vault://</code>, <code>1password://</code>, AWS/GCP Secret Manager, or External Secrets, and point <code>OPENAI_BASE_URL</code> at their own gateway (LiteLLM, Cloudflare AI Gateway). The standalone <code>agentauth-server</code> relay is only an optional zero-infra dev bridge for Tier 2 X25519 handoff or Tier 3 test proxy tokens.</p>
+        <p class="small">ConfigHub Server is <strong>not</strong> SOPS, Vault, or an LLM gateway. Teams point secret refs at <code>vault://</code>, <code>1password://</code>, AWS/GCP Secret Manager, ESO, or Secrets Store CSI Driver (and can inspect every named secret key across Units via <code>cub plugin install confighub/cub-secret &amp;&amp; cub secret list</code>, <code>v0.1.0</code> early preview, with zero cluster/cloud creds), and point <code>OPENAI_BASE_URL</code> at their own gateway (LiteLLM, Cloudflare AI Gateway). The standalone <code>agentauth-server</code> relay is only an optional zero-infra dev bridge for Tier 2 X25519 handoff or Tier 3 test proxy tokens.</p>
       </div>
       <div class="card">
         <span class="badge soft">3 · Runtime CLI Spoke</span>
