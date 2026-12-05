@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "static-passwords-r001"
+spec:
+  variant: "../../../variants/static-passwords/variant.yaml"
+  revision: "r001"
+  digest: "a8f729f70f94ef87653d80886453cc88aac0623741cf4d49eaa7b06188e5ff02"
+  digestInputs:
+    recipeSHA256: "f2b89eaa3dceb2755c97a291e57d6836836f0d72b523ed6b3712a7106aca1755"
+    variantSHA256: "2e6b9e1d945f10e7ec754ccc22532b2d2e67b899725aa4d9cdf546e9bfb6eea7"
+    effectiveValuesSHA256: "902eb7925353e8c3cec1aa6049847eec98602674310e7d9485e96e3650ebec79"
+    rendererSHA256: "5c7201e34962ec7b6216bef8811ca3569ea9e9632f53c90247d215523f0de22b"
+    renderedObjectSetSHA256: "bb1d3efb0b6918cd137c11b8e802ce026b55c78c6c1ee25b0b78d8049e80a2ba"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 8
