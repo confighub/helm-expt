@@ -9,7 +9,7 @@
 
 ## 3-Layer Component Boundary
 - **ConfigHub Core** owns structured non-secret config (`Units`, `Variants`, `NeedsProvides`, `ChangeOrders`) — never plaintext secrets or LLM traffic.
-- **Secrets & API Brokering (pluggable):** In teams/production, point secret refs at `vault://`, `1password://`, AWS/GCP Secret Manager, or External Secrets, and point `OPENAI_BASE_URL` at your existing gateway (LiteLLM, Cloudflare AI Gateway). The standalone `agentauth-server` relay is strictly an optional zero-infra dev bridge for two devs without Vault/a gateway yet.
+- **Secrets & API Brokering (pluggable):** In teams/production, point secret refs at `vault://`, `1password://`, AWS/GCP Secret Manager, External Secrets Operator (ESO), or Secrets Store CSI Driver, and point `OPENAI_BASE_URL` at your existing gateway (LiteLLM, Cloudflare AI Gateway). Install the official [`confighub/cub-secret`](https://github.com/confighub/cub-secret) plugin (`v0.1.0` early preview, MIT: `cub plugin install confighub/cub-secret && cub secret list`) to inventory every ESO/CSI secret key, store, and mounting Pod straight from ConfigHub Units with zero cluster or cloud credentials (`secretsbot` status/vet/set coming next). The standalone `agentauth-server` relay is strictly an optional zero-infra dev bridge for two devs without Vault/a gateway yet.
 - **Runtime CLI Spoke (`confighub` / `cub`):** Resolves config + credentials strictly in child process memory (zero `.env` on disk).
 
 ---
