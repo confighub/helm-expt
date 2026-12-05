@@ -36,11 +36,11 @@
 <h1 id="durable-config--cloud-hub-gateway-fencing-for-google-ax-sandboxes">Durable Config &amp; Cloud Hub Gateway Fencing for Google AX Sandboxes</h1>
 <p><a href="https://github.com/google/ax">Google AX (<code>google/ax</code>)</a> runs autonomous coding agents inside sandboxed <code>Workspace</code> pods with snapshot/suspend/resume/fork and an egress-fencing <code>Gateway</code>. ConfigHub plugs underneath AX with zero forks to <code>google/ax</code> across four progressive layers: pre-warm the ~4.8 MB MIT Zero-Hub Linux plugin during <code>Workspace.spec.setup</code> so snapshots keep hooks across <code>ax suspend</code> → <code>ax resume</code>, keep live secrets off <code>/workspace</code> via <code>Gateway</code> header injection to a Cloud/VPC Hub, capture diffs on teardown via <code>cub env exec --mode test --capture</code>, and govern <code>ax.io/v1alpha1</code> manifests themselves as a ConfigHub Component.</p>
 <h2 id="quick-start">Quick start</h2>
-<p>You need: the MIT ConfigHub plugin (<strong>Zero Hub <code>v0.99.47+</code></strong>) and the four <code>ax.io/v1alpha1</code> reference manifests (no <code>google/ax</code> fork required).</p>
+<p>You need: the MIT ConfigHub plugin (<strong>Zero Hub <code>v0.99.48+</code></strong>) and the four <code>ax.io/v1alpha1</code> reference manifests (no <code>google/ax</code> fork required).</p>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Layer A: Pre-warm Zero Hub in <code>Workspace</code></td><td>Add <code>Workspace.spec.setup.files</code> (<code>.claude/settings.json</code>) + <code>setup.commands</code> downloading SHA-256-verified <code>confighub-linux-&lt;arch&gt;.gz</code> (step 1)</td><td>&quot;Write an <code>ax.io/v1alpha1</code> <code>Workspace</code> manifest that pre-warms ConfigHub Zero Hub (<code>v0.99.47</code>) in <code>/workspace</code> with zero Postgres per pod.&quot;</td></tr>
+<tr><td>Layer A: Pre-warm Zero Hub in <code>Workspace</code></td><td>Add <code>Workspace.spec.setup.files</code> (<code>.claude/settings.json</code>) + <code>setup.commands</code> downloading SHA-256-verified <code>confighub-linux-&lt;arch&gt;.gz</code> (step 1)</td><td>&quot;Write an <code>ax.io/v1alpha1</code> <code>Workspace</code> manifest that pre-warms ConfigHub Zero Hub (<code>v0.99.48</code>) in <code>/workspace</code> with zero Postgres per pod.&quot;</td></tr>
 <tr><td>Layer B: Host sandbox capture</td><td>Run <code>cub env exec --mode test --capture</code> with <code>GOOGLE_AX_HANDOFF_CAPTURE=true</code> (step 2)</td><td>&quot;Wrap the AX sandbox launch in <code>cub env exec --mode test --capture</code> so live keys stay out and winning config diffs flush on <code>SIGTERM</code>.&quot;</td></tr>
 <tr><td>Layer C: Cloud Hub <code>Gateway</code> fencing</td><td>Allow egress only to <code>hub.confighub.com</code> and inject the scoped token via <code>effects.replaceHeaders</code> (step 3)</td><td>&quot;Create an AX <code>Gateway</code> manifest that injects the scoped ConfigHub token outside <code>/workspace</code> and blocks all other egress.&quot;</td></tr>
 <tr><td>Layer D: Govern AX manifests as a Component</td><td>Package <code>Workspace</code>, <code>Gateway</code>, and <code>Model</code> under <code>base</code> → <code>staging</code> → <code>live</code> (step 4)</td><td>&quot;Put our <code>ax.io/v1alpha1</code> <code>Workspace</code>, <code>Gateway</code>, and <code>Model</code> manifests under ConfigHub so widening egress or changing a model requires <code>cub inbox approve</code>.&quot;</td></tr>
@@ -53,7 +53,7 @@
 <h2 id="human">Human</h2>
 <h3 id="what-you-need">What you need</h3>
 <ul class="tight">
-<li>The MIT ConfigHub plugin (<strong>Zero Hub <code>v0.99.47+</code></strong>)</li>
+<li>The MIT ConfigHub plugin (<strong>Zero Hub <code>v0.99.48+</code></strong>)</li>
 <li>Optional: <code>ax</code> CLI + a Kubernetes/<code>kind</code> cluster for live <code>Workspace</code>/<code>Gateway</code> execution, and a Cloud or VPC Hub (<code>hub.confighub.com</code> or self-hosted Helm)</li>
 </ul>
 <h3 id="steps">Steps</h3>
@@ -83,7 +83,7 @@ spec:
       - |
         set -euo pipefail
         ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
-        BASE=&quot;https://github.com/confighubai/confighub-mini-plugin/releases/download/v0.99.47&quot;
+        BASE=&quot;https://github.com/confighubai/confighub-mini-plugin/releases/download/v0.99.48&quot;
         mkdir -p /workspace/.confighub/bin
         curl -fsSL &quot;$BASE/SHA256SUMS&quot; -o /tmp/SHA256SUMS
         curl -fsSL &quot;$BASE/confighub-linux-${ARCH}.gz&quot; -o &quot;/workspace/.confighub/bin/confighub-linux-${ARCH}.gz&quot;
@@ -132,7 +132,7 @@ grep -q &quot;sha256sum -c&quot; workspace-zero-hub.yaml &amp;&amp; grep -q &quo
 </ul>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">
-<p>Author the Google AX Workspace (pre-warmed Zero Hub v0.99.47) and Gateway (Cloud Hub replaceHeaders fencing) manifests in ~/ax-confighub-demo and verify cub env exec --mode test executes with test-mode AX env variables.</p>
+<p>Author the Google AX Workspace (pre-warmed Zero Hub v0.99.48) and Gateway (Cloud Hub replaceHeaders fencing) manifests in ~/ax-confighub-demo and verify cub env exec --mode test executes with test-mode AX env variables.</p>
 </blockquote>
 <p>This proves: Google AX workspaces pre-warm Zero Hub once in <code>spec.setup</code>, preserve config hooks across suspend/resume/fork with zero Postgres per pod, and reach Cloud/VPC Hub through <code>Gateway</code> header injection with no live token on <code>/workspace</code>.</p>
 </details>
