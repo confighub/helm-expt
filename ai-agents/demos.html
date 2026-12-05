@@ -69,35 +69,40 @@
     -webkit-font-smoothing: antialiased;
   }
   :where(a, button):focus-visible { outline: 3px solid #f27138; outline-offset: 3px; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 24px 80px; }
-  header {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 40px;
+  .wrap { width: min(100% - 2 * clamp(1rem, 4vw, 3rem), 74rem); margin-inline: auto; padding-bottom: 80px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: .65rem 1.25rem; padding-block: 1rem; margin-bottom: 2rem;
   }
-  .brand {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-weight: 700; font-size: 1rem; color: var(--text); text-decoration: none;
+  .topbar .eyebrow {
+    display: inline-flex; align-items: center; gap: .65rem;
+    font-size: .91rem; font-weight: 600; letter-spacing: -.015em;
+    text-decoration: none; color: var(--text); margin: 0;
   }
-  .brand svg { width: 20px; height: 20px; color: var(--link); flex-shrink: 0; }
-  nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; }
-  nav a {
-    color: var(--muted); text-decoration: none; padding: 4px 0; font-weight: 500;
+  .topbar .eyebrow::before {
+    content: ""; width: 1.6rem; height: 1.6rem; border-radius: .42rem; flex-shrink: 0;
+    background: linear-gradient(150deg, transparent 32%, #f27138 32% 42%, transparent 42% 52%, #ff9c6e 52% 62%, transparent 62%), #171614;
   }
-  nav a:hover { color: var(--link); text-decoration: underline; }
+  .topnav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .85rem; }
+  .topnav a {
+    display: inline-flex; align-items: center; text-decoration: none;
+    color: var(--muted); font-size: .86rem; font-weight: 550; padding: .22rem .1rem;
+  }
+  .topnav a:hover { color: var(--link); text-decoration: underline; }
   .themesw {
-    display: inline-flex; gap: 2px; padding: 2px;
-    border: 1px solid var(--border); border-radius: 6px; background: var(--soft);
+    display: inline-flex; gap: .12rem; padding: .16rem;
+    border: 1px solid var(--border); border-radius: .45rem; background: var(--soft);
   }
   .themesw button {
     border: 0; background: transparent; color: var(--muted);
-    font: 600 0.76rem/1 var(--sans); padding: 5px 8px; border-radius: 4px; cursor: pointer;
+    font: 600 .74rem/1 var(--sans); padding: .3rem .48rem; border-radius: .3rem; cursor: pointer;
   }
   .themesw button[aria-pressed="true"] {
     background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .16);
   }
 
   .hero { margin-bottom: 56px; }
-  .eyebrow { font-size: 0.85rem; color: var(--link); font-weight: 600; margin: 0 0 10px; }
+  .kicker { font-size: 0.85rem; color: var(--link); font-weight: 600; margin: 0 0 10px; }
   h1 { margin: 0 0 14px; font-size: clamp(1.85rem, 3.2vw, 2.5rem); line-height: 1.18; letter-spacing: -0.025em; }
   .lead { margin: 0 0 24px; color: var(--muted); font-size: 1.05rem; max-width: 68ch; }
   .video-box {
@@ -191,21 +196,14 @@
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <a class="brand" href="./">
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="2" y="3" width="16" height="3" rx="1" fill="currentColor" opacity="0.45"/>
-        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="currentColor" opacity="0.72"/>
-        <rect x="2" y="14" width="16" height="3" rx="1" fill="currentColor"/>
-      </svg>
-      <span>ConfigHub</span>
-    </a>
-    <nav>
-      <a href="storyboards.html">Interactive storyboards</a>
-      <a href="#examples">Short examples</a>
-      <a href="#slides">Slides</a>
+  <header class="topbar">
+    <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
+    <nav class="topnav" aria-label="Primary navigation">
       <a href="learn.html">Learn</a>
       <a href="stories.html">Stories</a>
+      <a href="starters.html">Starters</a>
+      <a href="reference.html">Docs</a>
+      <a href="../site/">K8s Workshop</a>
       <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
         <button type="button" data-th="light" aria-pressed="false">Light</button>
         <button type="button" data-th="system" aria-pressed="true">Auto</button>
@@ -215,7 +213,7 @@
   </header>
 
   <section class="hero">
-    <p class="eyebrow">Zero Hub → Local Hub → Cloud Hub · Silent · Slow pace</p>
+    <p class="kicker">Zero Hub → Local Hub → Cloud Hub · Silent · Slow pace</p>
     <h1>Your, and your agent’s, source of truth. Don’t worry about it.</h1>
     <p class="lead">If you only watch one link, watch this one. Every clip is silent, paced so you can read every line, and explains each step with a simple card before running the command.</p>
     <div class="video-box">
@@ -406,7 +404,7 @@
   </section>
 
   <footer>
-    <span>ConfigHub · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="agentic-ops.html">Visual story</a></span>
+    <span>ConfigHub · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="storyboards.html">Storyboards</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="swarms.html">Swarms deck</a> · <a href="plugins.html">Plugins</a> · <a href="reference.html">Docs</a></span>
     <span><a href="https://confighub.com">confighub.com</a></span>
   </footer>
 </div>
