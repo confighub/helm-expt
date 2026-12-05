@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#11223b"/>
+    </linearGradient>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+
+  <text x="56" y="58" fill="#34d399" font-size="15" font-weight="700" letter-spacing="2">SLIDE 3 · TOPOLOGIES &amp; STAGES</text>
+  <text x="56" y="100" fill="#f8fafc" font-size="33" font-weight="700">From 1 machine → disposable sandboxes → N-machine fleets</text>
+
+  <!-- Column 1: 1 Machine -->
+  <g transform="translate(56,136)">
+    <rect x="0" y="0" width="336" height="444" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <rect x="18" y="18" width="160" height="28" rx="6" fill="#065f46"/>
+    <text x="30" y="37" fill="#6ee7b7" font-size="13" font-weight="700">1 MACHINE · WORKTREES</text>
+    <text x="18" y="76" fill="#ffffff" font-size="22" font-weight="700">Laptop Swarms</text>
+    <text x="18" y="102" fill="#94a3b8" font-size="14">Antigravity · Claude Code · Codex</text>
+
+    <line x1="18" y1="120" x2="318" y2="120" stroke="#334155"/>
+    <text x="18" y="148" fill="#6ee7b7" font-size="13" font-weight="700">STAGE THAT FITS</text>
+    <text x="18" y="174" fill="#f8fafc" font-size="16" font-weight="700">Zero Hub → Local Hub</text>
+    <text x="18" y="196" fill="#cbd5e1" font-size="13">MIT plugin (~4.8 MB) + optional</text>
+    <text x="18" y="214" fill="#cbd5e1" font-size="13">cub-server (Apple Silicon, 127.0.0.1)</text>
+
+    <line x1="18" y1="234" x2="318" y2="234" stroke="#334155"/>
+    <text x="18" y="262" fill="#6ee7b7" font-size="13" font-weight="700">WHAT WORKS TRANSPARENTLY</text>
+    <text x="18" y="288" fill="#e2e8f0" font-size="14">• Shared journal via --git-common-dir</text>
+    <text x="18" y="314" fill="#e2e8f0" font-size="14">• Silent-undo holds across worktrees</text>
+    <text x="18" y="340" fill="#e2e8f0" font-size="14">• Watermarked peer edits mid-session</text>
+    <text x="18" y="366" fill="#e2e8f0" font-size="14">• Step up to Local Hub for 3-way</text>
+    <text x="28" y="386" fill="#e2e8f0" font-size="14">merge, previews &amp; scoped keys</text>
+
+    <rect x="18" y="402" width="300" height="28" rx="6" fill="#0f172a"/>
+    <text x="30" y="421" fill="#6ee7b7" font-size="12" font-family="monospace">0 servers · ~20 ms/hook · offline</text>
+  </g>
+
+  <line x1="392" y1="358" x2="424" y2="358" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+
+  <!-- Column 2: Disposable Sandboxes -->
+  <g transform="translate(432,136)">
+    <rect x="0" y="0" width="336" height="444" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="18" y="18" width="186" height="28" rx="6" fill="#0c4a6e"/>
+    <text x="30" y="37" fill="#7dd3fc" font-size="13" font-weight="700">DISPOSABLE SANDBOXES</text>
+    <text x="18" y="76" fill="#ffffff" font-size="22" font-weight="700">Ephemeral Runs</text>
+    <text x="18" y="102" fill="#94a3b8" font-size="14">Daytona · google/ax · Unikraft · nono</text>
+
+    <line x1="18" y1="120" x2="318" y2="120" stroke="#334155"/>
+    <text x="18" y="148" fill="#7dd3fc" font-size="13" font-weight="700">STAGE THAT FITS</text>
+    <text x="18" y="174" fill="#f8fafc" font-size="16" font-weight="700">Zero Hub + cub env exec</text>
+    <text x="18" y="196" fill="#cbd5e1" font-size="13">Capture diffs before sandbox vanishes;</text>
+    <text x="18" y="214" fill="#cbd5e1" font-size="13">pre-warm binary in Workspace snapshot</text>
+
+    <line x1="18" y1="234" x2="318" y2="234" stroke="#334155"/>
+    <text x="18" y="262" fill="#7dd3fc" font-size="13" font-weight="700">WHAT WORKS TRANSPARENTLY</text>
+    <text x="18" y="288" fill="#e2e8f0" font-size="14">• Live secrets blocked before boot</text>
+    <text x="18" y="314" fill="#e2e8f0" font-size="14">• --capture saves diff + why on SIGTERM</text>
+    <text x="18" y="340" fill="#e2e8f0" font-size="14">• Hooks persist across ax suspend/resume</text>
+    <text x="18" y="366" fill="#e2e8f0" font-size="14">• Zero GitHub egress at runtime;</text>
+    <text x="28" y="386" fill="#e2e8f0" font-size="14">zero Postgres per sandbox pod</text>
+
+    <rect x="18" y="402" width="300" height="28" rx="6" fill="#0f172a"/>
+    <text x="30" y="421" fill="#7dd3fc" font-size="12" font-family="monospace">cub env exec --mode test --capture</text>
+  </g>
+
+  <line x1="768" y1="358" x2="800" y2="358" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+
+  <!-- Column 3: N Machines & Cloud Fleets -->
+  <g transform="translate(808,136)">
+    <rect x="0" y="0" width="336" height="444" rx="12" fill="#132f3d" stroke="#34d399" stroke-width="2.5"/>
+    <rect x="18" y="18" width="196" height="28" rx="6" fill="#065f46"/>
+    <text x="30" y="37" fill="#6ee7b7" font-size="13" font-weight="700">N MACHINES · CLOUD FLEETS</text>
+    <text x="18" y="76" fill="#ffffff" font-size="22" font-weight="700">Multi-Host Swarms</text>
+    <text x="18" y="102" fill="#a7f3d0" font-size="14">c3agent · AX K8s · CI Matrix · Temporal</text>
+
+    <line x1="18" y1="120" x2="318" y2="120" stroke="#1e4e5f"/>
+    <text x="18" y="148" fill="#6ee7b7" font-size="13" font-weight="700">STAGE THAT FITS</text>
+    <text x="18" y="174" fill="#ffffff" font-size="16" font-weight="700">MIT Plugin + Cloud / VPC Hub</text>
+    <text x="18" y="196" fill="#d1fae5" font-size="13">hub.confighub.com or self-hosted Helm</text>
+    <text x="18" y="214" fill="#d1fae5" font-size="13">+ OIDC SSO (no local disk limit)</text>
+
+    <line x1="18" y1="234" x2="318" y2="234" stroke="#1e4e5f"/>
+    <text x="18" y="262" fill="#6ee7b7" font-size="13" font-weight="700">WHAT WORKS TRANSPARENTLY</text>
+    <text x="18" y="288" fill="#ffffff" font-size="14">• Per-worker scoped keys (no self-approve)</text>
+    <text x="18" y="314" fill="#ffffff" font-size="14">• AX Gateway injects Hub token off-disk</text>
+    <text x="18" y="340" fill="#ffffff" font-size="14">• Named human cub inbox approve gate</text>
+    <text x="18" y="366" fill="#ffffff" font-size="14">• Immutable OCI Config Bundles +</text>
+    <text x="28" y="386" fill="#ffffff" font-size="14">versioned swarm roles/models</text>
+
+    <rect x="18" y="402" width="300" height="28" rx="6" fill="#0b1f29"/>
+    <text x="30" y="421" fill="#6ee7b7" font-size="12" font-family="monospace">cub inbox approve &lt;change-order&gt;</text>
+  </g>
+
+  <text x="56" y="628" fill="#94a3b8" font-size="15">Same 7-noun CLI (<tspan font-family="monospace" fill="#e2e8f0">env · bundle · agent · repo · secret · inbox · local</tspan>) and same MIT plugin binary across every topology.</text>
+</svg>
