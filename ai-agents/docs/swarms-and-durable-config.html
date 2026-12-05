@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Durable Config &amp; Agent Swarms — ConfigHub for coding agents documentation (docs/swarms-and-durable-config.md).">
+<title>Durable Config &amp; Agent Swarms · ConfigHub for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · Durable config for coding agents</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../learn.html">Learn</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/swarms-and-durable-config.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/swarms-and-durable-config.md">Source on GitHub →</a>
+  </div>
+<h1 id="durable-config--agent-swarms">Durable Config &amp; Agent Swarms</h1>
+<p><strong>Short answer:</strong> ConfigHub is <strong>not</strong> a live swarm message board or task-coordination bus. It <strong>is</strong> the durable configuration, intent, and approval floor underneath any swarm.</p>
+<p>A swarm board coordinates <em>work in flight</em> (task briefs, <code>@mentions</code>, wakeups, heartbeats, claims, code collaboration). ConfigHub governs <em>what the system is supposed to be</em> (settings, per-value reasons, environment variants, 3-way merges, and human production approvals).</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>EPHEMERAL (come and go)                        DURABLE (ConfigHub)
+───────────────────────────────────────────    ──────────────────────────────────────────
+Swarm workers / worktrees / chats / sandboxes ─▶ Zero Hub (hooks) ─▶ Local Hub ─▶ Cloud Hub
+                                                 ├── settings + exact reason (&quot;why&quot;)
+                                                 ├── cross-worktree memory &amp; undo guard
+                                                 ├── shared defaults -&gt; staging / live
+                                                 └── cryptographic human approval gate</code></pre></div>
+<h2 id="clean-split-swarm-board-vs-confighub">Clean split: Swarm Board vs. ConfigHub</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Concern</th><th>Swarm board / orchestrator</th><th>ConfigHub</th></tr></thead>
+<tbody>
+<tr><td>Briefs, <code>@mentions</code>, wakeups, heartbeats, worker status</td><td><strong>Owner</strong></td><td>No</td></tr>
+<tr><td>Task queues, leases, retries, sub-task handoffs</td><td><strong>Owner</strong></td><td>No</td></tr>
+<tr><td>Intermediate reasoning &amp; source-code collaboration</td><td><strong>Owner</strong> (+ Git)</td><td>No</td></tr>
+<tr><td>Durable config/infra state &amp; per-value <code>&quot;why&quot;</code></td><td>Reads from hub</td><td><strong>Owner</strong></td></tr>
+<tr><td>Parallel config merge &amp; same-field conflict refusal</td><td>Surfaces/triggers</td><td><strong>Owner</strong></td></tr>
+<tr><td>Scoped worker keys, policy triggers, human prod approval</td><td>Enforced around workers</td><td><strong>Owner</strong></td></tr>
+<tr><td>Swarm roster, prompt, model, and limit configuration</td><td>Consumes approved rev</td><td><strong>Owner</strong></td></tr>
+</tbody>
+</table></div>
+<p>Why not put swarm chatter in ConfigHub?</p>
+<ol class="tight">
+<li><strong>Store what explains, not everything:</strong> high-frequency chat and heartbeat streams bury the small set of decisions that explain why a setting has its value.</li>
+<li><strong>Keep the core small:</strong> swarm boards need push wakeups, leases, and threaded chat; ConfigHub primitives (<code>Space</code>, <code>Unit</code>, <code>Revision</code>, <code>ChangeOrder</code>, <code>Trigger</code>, OCI Bundles) are built for structured configuration and approval gates.</li>
+<li><strong>Speed, token cost, and prompt-injection surface:</strong> running durable config transparently <em>around</em> workers via hooks avoids turning a shared config store into a peer-to-peer prompt-injection bus.</li>
+</ol>
+<h2 id="swarm-topologies-1-machine-vs-sandboxes-vs-multi-machine-fleets">Swarm topologies: 1 machine vs. sandboxes vs. multi-machine fleets</h2>
+<p>ConfigHub is model- and runtime-agnostic. Plain Gemini / Antigravity, Claude Code agent teams, Codex parallel worktrees, Daytona sandboxes, <code>c3agent</code>, and <code>google/ax</code> all use the exact same three-stage progression:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Swarm setup</th><th>Examples</th><th>Stage that fits</th><th>What works transparently</th></tr></thead>
+<tbody>
+<tr><td><strong>1 machine (shared disk &amp; git worktrees)</strong></td><td>Antigravity / Gemini swarms, Claude Code subagents &amp; teams, Codex parallel worktrees</td><td><strong>Zero Hub</strong> (<code>v0.99.46+</code>) → <strong>Local Hub</strong> (<code>cub-server</code>, Apple Silicon Mac)</td><td>Zero Hub hooks share <code>~/.confighub/agent-changes</code> across sibling git worktrees via <code>--git-common-dir</code> and watermark peer edits per file so workers see each other's uncommitted config changes and reasons before commit (~20 ms/hook). Step up to Local Hub for 3-way merge, previews, and scoped keys.</td></tr>
+<tr><td><strong>1 laptop + disposable sandboxes</strong></td><td>Local agent spawning Daytona, Unikraft, Docker, or <code>nono</code> sandboxes that vanish on exit</td><td><strong>Zero Hub</strong> (<code>cub env exec --capture</code>) → <strong>Local Hub</strong> or <strong>Cloud Hub</strong></td><td><code>cub env exec --mode test --capture</code> keeps live credentials out of the sandbox and saves the winning config diff + rationale before teardown.</td></tr>
+<tr><td><strong>2+ machines, cloud sandboxes, or CI fleets</strong></td><td>Remote Daytona workspaces, GitHub Actions matrix agents, <code>c3agent</code> pods, <code>google/ax</code> Substrate actors, Temporal workers</td><td><strong>Cloud Hub</strong> (<code>confighub.com</code> or self-hosted Helm + OIDC)</td><td>Local disk (<code>~/.confighub</code>) and loopback <code>127.0.0.1</code> Local Hub stop at one machine. Cloud Hub gives every remote worker its own scoped key, shared desired state, human prod approvals (<code>cub inbox approve</code>), and immutable OCI Config Bundles.</td></tr>
+</tbody>
+</table></div>
+<h2 id="what-works-transparently-at-zero-hub-v09946-macos--linux">What works transparently at Zero Hub (<code>v0.99.46+</code>, macOS &amp; Linux)</h2>
+<p>With only the MIT plugin hooks installed (zero servers, zero prompt changes):</p>
+<ul class="tight">
+<li><strong>Cross-worktree file memory (<code>--git-common-dir</code>):</strong> when Worker A edits <code>.env</code> or <code>k8s/app.yaml</code> in worktree 1 (uncommitted), Worker B reading that file in worktree 2 automatically receives Worker A's edit and quoted reason.</li>
+<li><strong>Watermarked mid-session peer updates:</strong> <code>giveHistory</code> tracks the latest-seen timestamp per file per session, staying silent on repeat reads unless a peer worker wrote a newer config change.</li>
+<li><strong>Pre-edit undo protection, field locks &amp; global halt:</strong> <code>askBeforeUndo</code> holds silent reverts of peer workers' reasoned edits once in Claude Code's <code>PreToolUse</code> (including across sibling worktrees); <code>cub agent lock KEY</code> locks fields across all workers; <code>cub agent halt</code> / <code>touch ~/.confighub/halt</code> stops every hooked worker immediately.</li>
+<li><strong>Git-carried reasons (opt-in):</strong> <code>CUB_MINI_RECORD_IN_REPO=1</code> commits signed <code>.cub-mini/changes/&lt;session&gt;.record</code> entries so reasons travel across branches and machines even before adopting a hub.</li>
+</ul>
+<h2 id="when-to-step-up-from-zero-hub--local-hub--cloud-hub">When to step up from Zero Hub → Local Hub → Cloud Hub</h2>
+<p>Keep Zero Hub transparent as long as workers share one machine and only need shared config memory and advisory guardrails. Graduate when the swarm hits one of these triggers:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Trigger</th><th>Why Zero Hub stops here</th><th>Next stage</th></tr></thead>
+<tbody>
+<tr><td>Parallel workers editing the same app's settings</td><td>Warns on undo; no 3-way config merge or isolated preview/staging/live copies</td><td><strong>Local Hub</strong> (<code>cub server local up</code>, Apple Silicon Mac) or <strong>Cloud Hub</strong></td></tr>
+<tr><td>Hard production approval gate</td><td>Local hooks are advisory when workers share OS credentials</td><td><strong>Local Hub</strong> or <strong>Cloud Hub</strong> with per-worker scoped keys + <code>cub inbox approve</code></td></tr>
+<tr><td>Workers across containers, Daytona Cloud, CI, or multiple hosts</td><td><code>~/.confighub/agent-changes</code> is local disk only</td><td><strong>Cloud Hub</strong> (<code>confighub.com</code> or self-hosted Helm)</td></tr>
+<tr><td>Org-wide policy triggers &amp; immutable fleet delivery</td><td>Local <code>--validate-config</code> only; no org triggers or OCI release lifecycle</td><td><strong>Cloud Hub</strong> + <code>cub bundle</code> OCI Config Bundles</td></tr>
+</tbody>
+</table></div>
+<h2 id="pairing-with-agent-runtimes-c3agent-googleax-orchestrators">Pairing with agent runtimes (<code>c3agent</code>, <code>google/ax</code>, orchestrators)</h2>
+<p>Agent platforms sit at three distinct layers rather than competing as one tool:</p>
+<ol class="tight">
+<li><strong>Compute &amp; swarm steering:</strong> <code>google/ax</code> (K8s/Substrate actors, suspend/resume/fork, task steering), Temporal, or a local harness.</li>
+<li><strong>Team dispatch, threads, roles, &amp; session handoff:</strong> <code>c3agent</code> (Slack channels, role-bound workstreams, terminal takeover) or a swarm message board.</li>
+<li><strong>Durable config, per-value intent, &amp; production gates:</strong> <strong>ConfigHub</strong> — embed the MIT Zero Hub plugin (<code>darwin</code>/<code>linux</code>, ~4.8 MB) inside workspaces/pods for passive config memory, and point <code>cub</code> at a <strong>Cloud Hub</strong> (or <strong>Local Hub</strong> on Apple Silicon Macs) with per-worker scoped keys for <code>ChangeOrder</code> production approvals.</li>
+</ol>
+<h2 id="related-docs">Related docs</h2>
+<ul class="tight">
+<li><a href="why-durable-config.html">Why durable config</a></li>
+<li><a href="how-it-works.html">How the Claude plugin works</a></li>
+<li><a href="approvals.html">Approvals</a></li>
+<li><a href="agents-that-run-for-weeks.html">Agents that run for weeks</a></li>
+<li><a href="install-mini.html">Install the Local Hub (<code>cub-server</code>)</a></li>
+<li><a href="ci-and-sandboxes.html">CI and sandboxes</a></li>
+</ul>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../index.html">Overview</a> · <a href="../learn.html">Learn</a> · <a href="../stories.html">Stories</a> · <a href="../agentic-ops.html">Agentic Ops</a> · <a href="../starters.html">Starters</a> · <a href="../reference.html">Docs</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../../site/">K8s Workshop</a> · <a href="../mini.md">mini.md</a> · <a href="../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/swarms-and-durable-config.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
