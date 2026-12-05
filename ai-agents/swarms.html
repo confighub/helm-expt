@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="5-slide pitch deck for Durable Config under Agent Swarms & Sandboxes: 3-layer stack, one MIT plugin across Claude Code, Codex & Google Antigravity, scaling from 1 machine to disposable sandboxes to N-machine fleets (c3agent, google/ax, Daytona).">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<meta name="description" content="5-slide visual guide: how ConfigHub keeps parallel AI agents and sandboxes from breaking each other's config across Claude Code, Codex CLI, and Google Antigravity — from one laptop to cloud fleets.">
 <title>Swarms &amp; Sandboxes Pitch Deck · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="assets/init.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
@@ -31,69 +31,85 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">Pitch Deck · 5 Architecture Slides · Claude Code · Codex · Google Antigravity</p>
-      <h1>Durable config under every swarm &amp; sandbox.</h1>
-      <p class="lead">ConfigHub is <strong>not</strong> another swarm message board or sandbox runtime. It is the <strong>durable configuration, intent, and approval floor</strong> underneath them — one ~4.8 MB MIT plugin (<code>v0.99.48</code>) that drops into Claude Code, Codex CLI, and Google Antigravity and scales cleanly from <strong>1 laptop → disposable sandboxes → N-machine cloud fleets</strong>.</p>
+      <p class="kicker">5-Slide Guide · Claude Code · Codex CLI · Google Antigravity</p>
+      <h1>Keep parallel agents from breaking each other’s config.</h1>
+      <p class="lead">When several agents work across chats, git worktrees, or sandboxes, they overwrite each other’s fixes and lose tuned settings on teardown. ConfigHub remembers every setting and why it changed — and gates production — from one laptop to cloud fleets.</p>
       <p class="buttons">
-        <a class="btn primary" href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Story 35 (Cross-console swarms) →</a>
-        <a class="btn" href="docs/examples/walkthroughs/story-33-c3agent-durable-config.html">Story 33 (<code>c3agent</code>)</a>
-        <a class="btn" href="docs/examples/walkthroughs/story-34-google-ax-durable-config.html">Story 34 (<code>google/ax</code>)</a>
+        <a class="btn primary" href="./#install">Install in 30 seconds →</a>
         <a class="btn" href="storyboards.html">Interactive storyboards</a>
-        <a class="btn" href="agentic-ops.html">Agentic Ops deck</a>
+        <a class="btn" href="stories.html#story-map">Zero → Cloud story table</a>
       </p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
+
+  <div class="grid3" style="margin-top:1.5rem">
+    <div class="card">
+      <span class="badge wait">The problem</span>
+      <h3>Parallel agents step on each other</h3>
+      <p class="small">Agent A tunes a setting for an incident. Ten minutes later, Agent B in another worktree resets it — or a disposable sandbox exits and takes your working config with it.</p>
+    </div>
+    <div class="card">
+      <span class="badge ok">How ConfigHub helps</span>
+      <h3>Shared memory + real prod gates</h3>
+      <p class="small">One ~4.8 MB MIT-licensed AI plugin (<code>v0.99.48</code>) shares uncommitted config reasons across consoles, pauses silent resets, and holds production for human approval.</p>
+    </div>
+    <div class="card">
+      <span class="badge soft">Why pick ConfigHub</span>
+      <h3>Works with the tools you already run</h3>
+      <p class="small">Drop into Claude Code, Codex CLI, Google Antigravity, Daytona, <code>google/ax</code>, and <code>c3agent</code> in seconds — start free offline and scale straight to Cloud Hub.</p>
+    </div>
+  </div>
 </section>
 
 <section id="slide-1">
-  <h2>1. The 3-layer stack: Swarm boards vs. Sandboxes vs. Durable Config</h2>
-  <p>Swarm boards (<code>c3agent</code>, task queues, <code>@mentions</code>) coordinate <em>work in flight</em>. Sandbox runtimes (<code>google/ax</code>, Daytona, Temporal, local worktrees) run and steer <em>ephemeral compute</em>. ConfigHub governs <em>what the system is supposed to be</em> — operational settings, per-value reasons, <code>base</code>/<code>staging</code>/<code>live</code> variants, and cryptographic human approvals that outlive tasks and clusters.</p>
+  <h2>1. How the stack fits together</h2>
+  <p>Keep your existing agent boards and sandboxes — add ConfigHub underneath so operational settings, reasons, and approvals outlive every chat and container.</p>
   <div class="slide-frame">
     <a href="assets/slides/swarms-01-three-layers.svg" target="_blank" rel="noopener" title="Open full-size SVG">
-      <img src="assets/slides/swarms-01-three-layers.svg" width="1200" height="675" alt="Three-layer agent stack diagram showing Layer 3 Team Dispatch and Swarm Boards (c3agent), Layer 2 Compute Sandboxes and Worktrees (google/ax, Daytona, Temporal), and Layer 1 ConfigHub Durable Config and Approval Floor">
+      <img src="assets/slides/swarms-01-three-layers.svg" width="1200" height="675" alt="Three-layer agent fleet stack: Layer 3 coordinates work in flight (c3agent, swarm boards), Layer 2 runs isolated sandboxes and worktrees (google/ax, Daytona, Temporal), and Layer 1 ConfigHub keeps durable config, reasons, and human approvals">
     </a>
   </div>
   <div class="slide-actions small">
-    <span>Related: <a href="docs/swarms-and-durable-config.html">Full swarms architecture guide →</a></span>
+    <span>Related: <a href="docs/swarms-and-durable-config.html">Swarms architecture guide →</a></span>
     <span><a href="assets/slides/swarms-01-three-layers.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/swarms-01-three-layers.svg" download>Download SVG →</a></span>
   </div>
 </section>
 
 <section id="slide-2">
-  <h2>2. Drop-in everywhere: one ~4.8 MB MIT plugin across 100% of leading AI consoles</h2>
-  <p>Starting in <code>v0.99.48</code>, one MIT plugin ships native hooks for <strong>Claude Code</strong>, <strong>Codex CLI</strong>, and <strong>Google Antigravity</strong> (<code>--agy</code>). Sibling git worktrees share uncommitted reasons via <code>--git-common-dir</code>, hold silent cross-console reverts before writing, and obey one global kill-switch (<code>cub agent halt</code>).</p>
+  <h2>2. One plugin across Claude Code, Codex &amp; Google Antigravity</h2>
+  <p>Install one ~4.8 MB MIT-licensed AI plugin and every agent shares uncommitted config reasons across git worktrees, pauses silent reverts, and obeys <code>cub agent halt</code>.</p>
   <div class="slide-frame">
     <a href="assets/slides/swarms-02-three-consoles-one-plugin.svg" target="_blank" rel="noopener" title="Open full-size SVG">
-      <img src="assets/slides/swarms-02-three-consoles-one-plugin.svg" width="1200" height="675" loading="lazy" alt="Diagram showing Claude Code, Codex CLI, and Google Antigravity all feeding one shared Zero Hub durable config journal across sibling git worktrees with silent-undo protection and global cub agent halt">
+      <img src="assets/slides/swarms-02-three-consoles-one-plugin.svg" width="1200" height="675" loading="lazy" alt="One ~4.8 MB MIT-licensed AI plugin connecting Claude Code, Codex CLI, and Google Antigravity to shared cross-worktree config memory, silent-revert protection, and global cub agent halt">
     </a>
   </div>
   <div class="slide-actions small">
-    <span>Related: <a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Story 35: Cross-console swarms walkthrough →</a> · <a href="./#install">Install tabs →</a></span>
+    <span>Related: <a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Story 35: Cross-console swarms →</a> · <a href="./#install">Install tabs →</a></span>
     <span><a href="assets/slides/swarms-02-three-consoles-one-plugin.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/swarms-02-three-consoles-one-plugin.svg" download>Download SVG →</a></span>
   </div>
 </section>
 
 <section id="slide-3">
-  <h2>3. Scaling topologies: 1 machine → disposable sandboxes → N-machine fleets</h2>
-  <p>The exact same MIT client binary and 7-noun <code>cub</code> CLI (<code>env</code>, <code>bundle</code>, <code>agent</code>, <code>repo</code>, <code>secret</code>, <code>inbox</code>, <code>local</code>) carry a team across all three topologies — with zero prompt rewrites and zero PostgreSQL embedded inside Linux sandbox pods.</p>
+  <h2>3. Scales with you: 1 laptop → sandboxes → cloud fleets</h2>
+  <p>Start offline on one machine, capture tuned config from disposable sandboxes before teardown, and graduate cleanly to Cloud Hub across multi-host fleets.</p>
   <div class="slide-frame">
     <a href="assets/slides/swarms-03-one-machine-to-n-to-sandbox.svg" target="_blank" rel="noopener" title="Open full-size SVG">
-      <img src="assets/slides/swarms-03-one-machine-to-n-to-sandbox.svg" width="1200" height="675" loading="lazy" alt="Three-column progression from 1 Machine Git Worktrees (Zero Hub to Local Hub) to Disposable Sandboxes (Daytona, google/ax, Unikraft via cub env exec) to N-Machine Cloud Fleets (c3agent, AX Kubernetes, CI matrix on Cloud or VPC Hub)">
+      <img src="assets/slides/swarms-03-one-machine-to-n-to-sandbox.svg" width="1200" height="675" loading="lazy" alt="Three-stage scaling path from 1 laptop with git worktrees (Zero Hub to optional Local Hub) to disposable sandboxes (Daytona, google/ax, Unikraft) to N-machine cloud fleets on Cloud Hub">
     </a>
   </div>
   <div class="slide-actions small">
-    <span>Related: <a href="docs/install-mini.html">Local Hub (<code>cub-server</code>)</a> · <a href="docs/ci-and-sandboxes.html">CI &amp; sandboxes</a> · <a href="hub.html">Cloud &amp; self-hosted Hub</a></span>
+    <span>Related: <a href="docs/install-mini.html">Optional Local Hub</a> · <a href="docs/ci-and-sandboxes.html">CI &amp; sandboxes</a> · <a href="hub.html">Cloud Hub</a></span>
     <span><a href="assets/slides/swarms-03-one-machine-to-n-to-sandbox.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/swarms-03-one-machine-to-n-to-sandbox.svg" download>Download SVG →</a></span>
   </div>
 </section>
 
 <section id="slide-4">
-  <h2>4. Reference blueprints: <code>c3agent</code> + <code>google/ax</code> + ConfigHub</h2>
-  <p>Both integrations respect hard architectural boundaries: Temporal and Postgres keep live <code>c3agent</code> workstream status (no chat bloat in ConfigHub), Linux AX and <code>c3agent</code> pods embed only the ~4.8 MB SHA-256-verified MIT Linux binary, and live Hub credentials stay off <code>/workspace</code> via AX <code>Gateway</code> <code>replaceHeaders</code>.</p>
+  <h2>4. Ready-to-run blueprints: <code>c3agent</code> + <code>google/ax</code></h2>
+  <p>Both runtimes embed only the ~4.8 MB MIT Linux plugin locally, keep live credentials off sandbox disks, and gate production rollouts through Cloud Hub.</p>
   <div class="slide-frame">
     <a href="assets/slides/swarms-04-c3agent-and-google-ax.svg" target="_blank" rel="noopener" title="Open full-size SVG">
-      <img src="assets/slides/swarms-04-c3agent-and-google-ax.svg" width="1200" height="675" loading="lazy" alt="Side-by-side reference blueprints for confighubai/c3agent (baked MIT Linux plugin, team mode, Slack hook notices, cub inbox approve) and google/ax (4 layers: Workspace.spec.setup pre-warm, cub env exec, Gateway replaceHeaders, and ConfigHub Component for ax.io/v1alpha1 manifests)">
+      <img src="assets/slides/swarms-04-c3agent-and-google-ax.svg" width="1200" height="675" loading="lazy" alt="Side-by-side blueprints for c3agent Slack workstreams (baked MIT Linux plugin, Slack warnings, cub inbox approve) and google/ax sandboxes (pre-warmed Workspace setup, Gateway header injection, governed AX manifests)">
     </a>
   </div>
   <div class="slide-actions small">
@@ -103,15 +119,15 @@
 </section>
 
 <section id="slide-5">
-  <h2>5. Why it is compelling: four unfair advantages for AI teams</h2>
-  <p>Durable config under swarms is not a speculative platform pitch — it starts as a 30-second offline drop-in that stops parallel agents from stepping on each other today, gives security teams a hard non-bypassable production approval gate, and creates a natural Zero Hub → Local Hub → Cloud Hub expansion path.</p>
+  <h2>5. Why teams pick ConfigHub for every swarm</h2>
+  <p>Four practical reasons engineering and security teams standardize on ConfigHub underneath their AI agents.</p>
   <div class="slide-frame">
     <a href="assets/slides/swarms-05-why-compelling.svg" target="_blank" rel="noopener" title="Open full-size SVG">
-      <img src="assets/slides/swarms-05-why-compelling.svg" width="1200" height="675" loading="lazy" alt="Four compelling points: zero-friction wedge across 100 percent of leading consoles, fixes real swarm silent-undo pain today, hard security boundary CISOs sign off on, and natural Zero Hub to Local Hub to Cloud Hub land-and-expand ladder">
+      <img src="assets/slides/swarms-05-why-compelling.svg" width="1200" height="675" loading="lazy" alt="Four reasons teams pick ConfigHub: works in 30 seconds across Claude Code, Codex, and Antigravity; stops silent config overwrites across worktrees and sandboxes; enforces real human production approval gates; scales smoothly from Zero Hub to Cloud Hub">
     </a>
   </div>
   <div class="slide-actions small">
-    <span>Related: <a href="trust.html#measured">440-session measured benchmark →</a> · <a href="agentic-ops.html">Agentic Ops 6-slide deck →</a></span>
+    <span>Related: <a href="trust.html#measured">440-session benchmark →</a> · <a href="agentic-ops.html">Agentic Ops 6-slide deck →</a></span>
     <span><a href="assets/slides/swarms-05-why-compelling.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/swarms-05-why-compelling.svg" download>Download SVG →</a></span>
   </div>
 </section>
