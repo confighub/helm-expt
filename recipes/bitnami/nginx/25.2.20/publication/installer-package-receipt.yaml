@@ -1,0 +1,71 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "bitnami-nginx-25.2.20"
+spec:
+  chart:
+    name: "nginx"
+    repository: "bitnami"
+    version: "25.2.20"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/bitnami/nginx/25.2.20 -o <tmp>/nginx-25.2.20.tgz"
+    sha256: "c0d8625bded85eb6513f344379313011055ee1cabd8e3eb91cb077c48fa59129"
+  package:
+    name: "bitnami-nginx"
+    path: "packages/bitnami/nginx/25.2.20"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "d3a9ab1b8b0aeec2f262b04d9680da8b12fba740f344b235ee40efff36c85afe"
+        bytes: 247
+      -
+        path: "bases/existing-tls-ingress/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/existing-tls-ingress/upstream.yaml"
+        sha256: "c83327252a5f6631cfc16da807ef6b09f2accbf6783704051322c4206afe4b9b"
+        bytes: 8044
+      -
+        path: "bases/http-clusterip/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/http-clusterip/upstream.yaml"
+        sha256: "e6d313d64b5b20a29a3ac672b6187707c70497c4ade0dffc8335a6dd1f3f3944"
+        bytes: 7287
+      -
+        path: "collector/target-facts.sh"
+        sha256: "c8077e26daa353736af17b31c7e47891de44587a083c7ddce8e697981b204b35"
+        bytes: 2736
+      -
+        path: "installer.yaml"
+        sha256: "c1ab6ee67f2c9a30e7114dc257891812d03f11577488b51aecbb42ffa100d2dc"
+        bytes: 1315
+    version: "v25.2.20"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||nginx"
+      base: "http-clusterip"
+      command: "cub installer setup --pull packages/bitnami/nginx/25.2.20 --base http-clusterip --work-dir <tmp> --non-interactive --namespace nginx"
+      cubInstallObjectCountIncludingSupport: 6
+      helmReleaseObjectCount: 5
+      semanticObjectMatches: "5/5"
+      separatedSecretCount: 0
+      targetFactMode: "not-required"
+      targetFactsBound: false
+      variant: "http-clusterip"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||nginx"
+      base: "existing-tls-ingress"
+      command: "cub installer setup --pull packages/bitnami/nginx/25.2.20 --base existing-tls-ingress --work-dir <tmp> --non-interactive --namespace nginx"
+      cubInstallObjectCountIncludingSupport: 7
+      helmReleaseObjectCount: 6
+      semanticObjectMatches: "6/6"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "existing-tls-ingress"
