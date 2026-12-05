@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "no-crds-r001"
+spec:
+  variant: "../../../variants/no-crds/variant.yaml"
+  revision: "r001"
+  digest: "6d27e6fea09154f35d9cdf17b2739468c12edd44c26e4548cb5cadb5fd4cb6cb"
+  digestInputs:
+    recipeSHA256: "9b2a4be52529b763e15285dc8ca4ed7eab6a2806d3348e3a1be3cdb15517c7a0"
+    variantSHA256: "1bcb331af86e99784e563d2e65d0467426e515e3a4dbd087894f4239db1a123e"
+    effectiveValuesSHA256: "d3ca88453c0299fbd8c46cb9856495ef8b26eb2bdccce0cf311303b577ab31e5"
+    rendererSHA256: "5c7201e34962ec7b6216bef8811ca3569ea9e9632f53c90247d215523f0de22b"
+    renderedObjectSetSHA256: "92f9f0f117d4bbde0c511a294bdbefc67aca5e0de4a691dd7ec955c319c26290"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 51
