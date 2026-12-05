@@ -8,46 +8,41 @@
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
 
-  <text x="56" y="58" fill="#6ee7a8" font-size="15" font-weight="700" letter-spacing="2">SLIDE 5 · WHY IT IS COMPELLING</text>
-  <text x="56" y="100" fill="#faf8f5" font-size="33" font-weight="700">Four reasons AI teams adopt ConfigHub under every swarm</text>
+  <text x="64" y="62" fill="#ff9c6e" font-size="15" font-weight="700" letter-spacing="2">SLIDE 5 · WHY PICK CONFIGHUB</text>
+  <text x="64" y="106" fill="#faf8f5" font-size="34" font-weight="700">Four reasons teams standardize on ConfigHub</text>
 
-  <!-- 2x2 grid of compelling points -->
-  <g transform="translate(56,136)">
+  <g transform="translate(64,144)">
     <!-- Card 1 -->
-    <rect x="0" y="0" width="528" height="202" rx="12" fill="#1c1a17" stroke="#6ee7a8" stroke-width="2"/>
-    <text x="24" y="38" fill="#8ef2bd" font-size="14" font-weight="700" letter-spacing="1">01 · ZERO-FRICTION WEDGE (100% OF LEADING CONSOLES)</text>
-    <text x="24" y="72" fill="#ffffff" font-size="22" font-weight="700">Drop in once. Zero prompt rewrites.</text>
-    <text x="24" y="106" fill="#d6cfc4" font-size="15">One ~4.8 MB MIT plugin works out of the box in Claude Code,</text>
-    <text x="24" y="130" fill="#d6cfc4" font-size="15">Codex CLI, and Google Antigravity — solo or in parallel swarms.</text>
-    <text x="24" y="166" fill="#b5aea3" font-size="14">No server, no Docker, no account, ~20 ms/hook overhead.</text>
+    <rect x="0" y="0" width="520" height="196" rx="14" fill="#1c1a17" stroke="#6ee7a8" stroke-width="2"/>
+    <text x="28" y="42" fill="#8ef2bd" font-size="14" font-weight="700" letter-spacing="1">01 · WORKS IN 30 SECONDS</text>
+    <text x="28" y="82" fill="#ffffff" font-size="24" font-weight="700">One plugin. All 3 AI consoles.</text>
+    <text x="28" y="120" fill="#d6cfc4" font-size="16">Drop into Claude Code, Codex CLI &amp; Google Antigravity</text>
+    <text x="28" y="148" fill="#d6cfc4" font-size="16">with zero servers, zero prompt rewrites, ~20 ms/hook.</text>
 
     <!-- Card 2 -->
-    <rect x="560" y="0" width="528" height="202" rx="12" fill="#1c1a17" stroke="#f27138" stroke-width="2"/>
-    <text x="584" y="38" fill="#ff9c6e" font-size="14" font-weight="700" letter-spacing="1">02 · FIXES REAL SWARM PAIN TODAY</text>
-    <text x="584" y="72" fill="#ffffff" font-size="22" font-weight="700">Workers stop undoing each other.</text>
-    <text x="584" y="106" fill="#d6cfc4" font-size="15">Parallel worktrees share uncommitted config edits &amp; reasons</text>
-    <text x="584" y="130" fill="#d6cfc4" font-size="15">before commit; silent resets are held with the exact quote.</text>
-    <text x="584" y="166" fill="#b5aea3" font-size="14">Disposable sandboxes capture winning diffs before teardown.</text>
+    <rect x="552" y="0" width="520" height="196" rx="14" fill="#1c1a17" stroke="#f27138" stroke-width="2"/>
+    <text x="580" y="42" fill="#ff9c6e" font-size="14" font-weight="700" letter-spacing="1">02 · FIXES REAL SWARM PAIN</text>
+    <text x="580" y="82" fill="#ffffff" font-size="24" font-weight="700">Agents stop undoing each other.</text>
+    <text x="580" y="120" fill="#d6cfc4" font-size="16">Worktrees share uncommitted config edits &amp; reasons;</text>
+    <text x="580" y="148" fill="#d6cfc4" font-size="16">sandboxes capture winning diffs before teardown.</text>
 
     <!-- Card 3 -->
-    <rect x="0" y="226" width="528" height="202" rx="12" fill="#1c1a17" stroke="#fbbf24" stroke-width="2"/>
-    <text x="24" y="264" fill="#fde68a" font-size="14" font-weight="700" letter-spacing="1">03 · HARD SECURITY BOUNDARY CISOs SIGN OFF ON</text>
-    <text x="24" y="298" fill="#ffffff" font-size="22" font-weight="700">Chat text never approves production.</text>
-    <text x="24" y="332" fill="#d6cfc4" font-size="15">Scoped worker keys + AX Gateway header injection keep raw</text>
-    <text x="24" y="356" fill="#d6cfc4" font-size="15">credentials off disk; server refuses agent self-approval.</text>
-    <text x="24" y="392" fill="#b5aea3" font-size="14">One command (cub agent halt) stops every console on the host.</text>
+    <rect x="0" y="222" width="520" height="196" rx="14" fill="#1c1a17" stroke="#fbbf24" stroke-width="2"/>
+    <text x="28" y="264" fill="#fde68a" font-size="14" font-weight="700" letter-spacing="1">03 · REAL PRODUCTION SAFETY</text>
+    <text x="28" y="304" fill="#ffffff" font-size="24" font-weight="700">Hard human approval gates.</text>
+    <text x="28" y="342" fill="#d6cfc4" font-size="16">Scoped worker keys + off-disk Gateway tokens +</text>
+    <text x="28" y="370" fill="#d6cfc4" font-size="16">named human cub inbox approve &amp; global halt.</text>
 
     <!-- Card 4 -->
-    <rect x="560" y="226" width="528" height="202" rx="12" fill="#261b15" stroke="#6ee7a8" stroke-width="2.5"/>
-    <text x="584" y="264" fill="#8ef2bd" font-size="14" font-weight="700" letter-spacing="1">04 · NATURAL LAND-AND-EXPAND LADDER</text>
-    <text x="584" y="298" fill="#ffffff" font-size="22" font-weight="700">Zero Hub → Local Hub → Cloud Hub.</text>
-    <text x="584" y="332" fill="#dcfce7" font-size="15">Start free on 1 laptop (Zero Hub MIT) → graduate to Local Hub</text>
-    <text x="584" y="356" fill="#dcfce7" font-size="15">for 3-way merges → land Cloud/VPC Hub at 2+ machines or CI.</text>
-    <text x="584" y="392" fill="#a7f3cb" font-size="14">Complements c3agent, google/ax, Daytona &amp; Temporal — zero rip-and-replace.</text>
+    <rect x="552" y="222" width="520" height="196" rx="14" fill="#261b15" stroke="#f27138" stroke-width="2.5"/>
+    <text x="580" y="264" fill="#ff9c6e" font-size="14" font-weight="700" letter-spacing="1">04 · ZERO TO CLOUD LADDER</text>
+    <text x="580" y="304" fill="#ffffff" font-size="24" font-weight="700">Start free. Scale without switching.</text>
+    <text x="580" y="342" fill="#ffd4be" font-size="16">Begin with the MIT Zero-Hub plugin on 1 laptop and</text>
+    <text x="580" y="370" fill="#ffd4be" font-size="16">grow smoothly to Cloud Hub across teams and fleets.</text>
   </g>
 
   <!-- Bottom CTA bar -->
-  <rect x="56" y="592" width="1088" height="52" rx="10" fill="#163626" stroke="#6ee7a8" stroke-width="1.5"/>
-  <text x="84" y="624" fill="#ffffff" font-size="16" font-weight="700">Try it in 30 seconds:</text>
-  <text x="268" y="624" fill="#dcfce7" font-size="15" font-family="monospace">confighubai/confighub-mini-plugin (v0.99.48 MIT) · Claude Code · Codex · Antigravity</text>
+  <rect x="64" y="588" width="1072" height="54" rx="10" fill="#163626" stroke="#6ee7a8" stroke-width="1.5"/>
+  <text x="92" y="621" fill="#ffffff" font-size="16" font-weight="700">Start in 30 seconds:</text>
+  <text x="268" y="621" fill="#dcfce7" font-size="15" font-family="monospace">confighubai/confighub-mini-plugin (v0.99.48 MIT) · Claude Code · Codex · Antigravity</text>
 </svg>
