@@ -88,11 +88,15 @@
   var clientPanes = document.querySelectorAll("[data-client-pane]");
   var setClientBtns = document.querySelectorAll("[data-set-client]");
   var hasAgentPane = Boolean(document.querySelector('[data-client-pane="agent"]'));
+  var hasAgyPane = Boolean(document.querySelector('[data-client-pane="agy"]'));
 
   function setClient(c) {
-    if (c !== "claude" && c !== "codex" && c !== "agent") return;
+    if (c !== "claude" && c !== "codex" && c !== "agy" && c !== "agent") return;
 
     if (c === "agent" && !hasAgentPane) {
+      c = "claude";
+    }
+    if (c === "agy" && !hasAgyPane) {
       c = "claude";
     }
 
@@ -125,12 +129,18 @@
   try {
     var hashClient =
       (location.hash === "#agent" && hasAgentPane && "agent") ||
+      (location.hash === "#agy" && hasAgyPane && "agy") ||
       (location.hash === "#codex" && "codex") ||
       (location.hash === "#claude" && "claude");
 
     var savedClient = hashClient || localStorage.getItem("confighub-client");
 
-    if (savedClient === "codex" || savedClient === "claude" || (savedClient === "agent" && hasAgentPane)) {
+    if (
+      savedClient === "codex" ||
+      savedClient === "claude" ||
+      (savedClient === "agy" && hasAgyPane) ||
+      (savedClient === "agent" && hasAgentPane)
+    ) {
       initialClient = savedClient;
     }
   } catch (err) {

@@ -52,9 +52,9 @@
 <h2 id="on-confighub-mini-ask-for-it">On confighub mini: ask for it</h2>
 <p>In Claude Code, in the folder of the app your agents work on:</p>
 <ol class="tight">
-<li>Type <code>/confighub:staging</code>. It starts a hub and gives the app a staging and a production copy of its settings, with production behind your approval. Your agent's next sessions in the folder get a key of their own, which can change staging and only propose for production. It approves nothing: where production's first settings wait for you, it ends with the one command to approve them in a terminal of your own. It reads <code>.env</code>-style settings files (<code>.env</code>, <code>app.env</code>, <code>.env.staging</code>, <code>.env.production</code>, <code>.env.prod</code>). For other files, such as Kubernetes manifests, start the hub with <code>bin/confighub mini get</code> from the Claude plugin in a terminal, then ask in your own words: <em>&quot;Make changes to production wait for my approval; agents may only propose them.&quot;</em></li>
+<li>Type <code>/confighub:staging</code>. It starts a Local Hub (via official <code>confighub/cub-server</code> on Apple Silicon Macs, or connects to your signed-in Cloud Hub on Linux/Intel Mac) and gives the app a staging and a production copy of its settings, with production behind your approval. Your agent's next sessions in the folder get a key of their own, which can change staging and only propose for production. It approves nothing: where production's first settings wait for you, it ends with the one command to approve them in a terminal of your own. It reads <code>.env</code>-style settings files (<code>.env</code>, <code>app.env</code>, <code>.env.staging</code>, <code>.env.production</code>, <code>.env.prod</code>). For other files, such as Kubernetes manifests, start the hub with <code>cub local start</code> (<code>cub plugin install confighub/cub-server &amp;&amp; cub server local up</code>) in a terminal, then ask in your own words: <em>&quot;Make changes to production wait for my approval; agents may only propose them.&quot;</em></li>
 <li>Start a new Claude Code session in the folder. From then on, every Claude Code session there runs on the agent's own key: it can propose, and it cannot approve.</li>
-<li>Ask for changes as you always have. The agent edits the files, then proposes them. At the end of its turn you see one line: <em>&quot;A change to production (APP-live) waits for your approval: … To approve it: ~/.confighub/mini/confighub-mini-VERSION-OS-ARCH/bin/cub inbox approve …&quot;</em>. The command names the local hub's own <code>cub</code> by its full path, so it runs in a terminal as printed.</li>
+<li>Ask for changes as you always have. The agent edits the files, then proposes them. At the end of its turn you see one line: <em>&quot;A change to production (APP-live) waits for your approval: … To approve it: cub inbox approve …&quot;</em>. Run the command as printed in a terminal of your own.</li>
 <li>In a terminal, approve it: <code>cub inbox approve</code>. It shows what the change would do and asks you first. Asking stops an agent's ordinary shell, but it is not what keeps the agent out: an agent on your own sign-in could pass <code>--yes</code> or fake a terminal. What does is the key of its own from step 1, whose approval the hub refuses. Or refuse it: <code>cub inbox refuse --reason &quot;why&quot;</code>. This updates the approved configuration. Production uses it when its deployment path reads that revision; verify the running service as described below.</li>
 </ol>
 <p>You learn no command until the moment you need it. The steps below are the same, by hand.</p>
@@ -100,7 +100,7 @@ CUB_CONFIG=~/.confighub-agent-bot CUB_CONTEXT=bot cub repo upload api --change-d
   Deployment/api/spec.replicas: 2 → 4
 
 Production keeps its current settings until you approve this change. To see the change and approve it:
-  ~/.confighub/mini/confighub-mini-VERSION-OS-ARCH/bin/cub inbox approve api-base/upload-20261112-055043-twx5</code></pre></div>
+  cub inbox approve api-base/upload-20261112-055043-twx5</code></pre></div>
 <p>If the agent tries to approve its own change, or to write <code>api-live</code>, it is refused:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini: ConfigHub did not take your approval: only a person named as an approver for production can approve this change, and bot is not one. Nothing was changed</code></pre></div></li>
 <li>You approve it, with a note that says why:
@@ -169,11 +169,11 @@ CUB_CONFIG=~/.confighub-agent-bot cub auth login --private-key=$HOME/.confighub/
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub function set --space api-base --unit api --change-desc &quot;Four for the sale&quot; set-replicas 4
 cub changeorder create --space api-base sale-4 --component api \
   --change-workflow workflows/api-live-approval --description &quot;Four for the sale&quot;</code></pre></div>
-<p>Its own <code>cub variant approve</code> is refused, and so is a write to <code>api-live</code>.</p></li>
+<p>Its own <code>cub inbox approve</code> is refused, and so is a write to <code>api-live</code>.</p></li>
 <li>You read the change:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit diff --space api-live api --with-unit api-base/api</code></pre></div></li>
 <li>You approve it, with a note that says why:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve api-base --change-order api-base/sale-4 --note &quot;Checked: four is right for the sale&quot;</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve api-base/sale-4 --note &quot;Checked: four is right for the sale&quot;</code></pre></div></li>
 <li>You promote it. Until you approve, the promotion is refused.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant promote api-live --change-order api-base/sale-4</code></pre></div></li>
 <li>You release it:
@@ -202,7 +202,7 @@ cub changeorder create --space api-base sale-4 --component api \
   It proposes for production, from the app's files:
     RATE_LIMIT_PER_MINUTE: 60 → 600
 …</code></pre></div>
-<p>The request was made with the asking agent's own key, and it covers the one value the change makes. An order that names a request the hub cannot back is marked <code>REFUSED</code>, with why, and <code>cub inbox approve</code> does not approve it. After you approve, <code>cub repo receipts notes-live</code> keeps who asked and who proposed. This works on one hub only, and only <code>cub mini</code> checks it (<a href="limits.html">limits</a>).</p>
+<p>The request was made with the asking agent's own key, and it covers the one value the change makes. An order that names a request the hub cannot back is marked <code>REFUSED</code>, with why, and <code>cub inbox approve</code> does not approve it. After you approve, <code>cub repo status notes-live</code> (and the hub revision history) keeps who asked and who proposed. This works on one hub only, and only <code>cub mini</code> checks it (<a href="limits.html">limits</a>).</p>
 <h2 id="what-you-are-told-and-nothing-else">What you are told, and nothing else</h2>
 <p>With the gate on and the agent on a key of its own, the Claude plugin tells you four things, each one line that Claude Code shows you at the end of the agent's turn and does not give the agent:</p>
 <ul class="tight">
@@ -222,7 +222,7 @@ cub changeorder create --space api-base sale-4 --component api \
 <ol class="tight">
 <li>The change is made in the hub, approved and promoted, as above.</li>
 <li>The person who approved it writes the approved copy out for Git, and commits it on a branch:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>confighub mini copy api --variant live --to-dir deploy/api</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local copy api --variant live --to-dir deploy/api</code></pre></div>
 <p>This writes a folder for each Space, such as <code>deploy/api/api-live/</code>, and a <code>CHANGES.md</code> that says why each value is set. Argo CD or Flux deploys <code>deploy/api/api-live/</code>. The check reads all of <code>deploy/api</code>.</p></li>
 <li>A pull request from that branch runs <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/approval-check/confighub-approval.yml">the workflow</a>. It compares <code>deploy/api</code> with the hub's copy of <code>api-live</code>, value by value. It then sets the status &quot;ConfigHub: api-live&quot; on the commit.</li>
 <li>Branch protection requires that status, so only the approved copy merges.</li>

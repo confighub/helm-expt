@@ -55,7 +55,7 @@
     <summary style="cursor:pointer;font-weight:600">Starting from a brand-new local app? (4 steps)</summary>
     <ol class="tight small" style="margin-top:.55rem">
       <li><strong>Create &amp; link the host app first (in your own terminal):</strong> run <code>vercel link</code> (for Vercel) or <code>fly launch --no-deploy</code> (for Fly.io) so the folder has its linked project / <code>fly.toml</code>. <em>(Remember: <code>cub repo deliver</code> sends approved settings; your host CLI deploys your code.)</em></li>
-      <li><strong>Attach staging + gated production:</strong> run <code>/confighub:staging</code> in Claude Code (or <code>cub repo adopt . --name shop</code>), then start a fresh chat so the agent picks up its scoped key. <em>Sandbox note:</em> <code>/confighub:staging</code> starts a Local Hub and writes <code>.claude/settings.local.json</code> with localhost-only sandbox networking so agents cannot hit prod directly — run <code>npm install</code> or host CLIs in your own terminal.</li>
+      <li><strong>Attach staging + gated production:</strong> run <code>/confighub:staging</code> in Claude Code (or <code>cub repo adopt . --name shop</code>), then start a fresh chat so the agent picks up its scoped key. <em>Local Hub prerequisite:</em> Local Hub (<code>confighub/cub-server</code>, Evaluation License, ~125 MB download / ~490 MB on disk after first start) requires an <strong>Apple Silicon Mac</strong>; Linux and Intel Mac users connect to a Cloud Hub (or K8s/<code>kind</code> via <code>cub server install</code>). <em>Sandbox note:</em> <code>/confighub:staging</code> writes <code>.claude/settings.local.json</code> with localhost-only sandbox networking so agents cannot hit prod directly — run <code>npm install</code> or host CLIs in your own terminal.</li>
       <li><strong>Iterate in staging &amp; approve production:</strong> let the agent tune staging freely and propose production edits; approve in your own terminal with <code>cub inbox list --card</code> → <code>cub inbox approve BASE/ORDER</code>.</li>
       <li><strong>Deliver settings &amp; deploy code:</strong> run <code>cub repo deliver shop</code> to push approved settings 1:1 to Vercel/Fly, then deploy code via <code>vercel --prod</code> or <code>fly deploy</code>.</li>
     </ol>
@@ -73,7 +73,7 @@
 │                 ├── <span class="dim">live host target: Vercel production (fra1)</span>   │
 │                 └── <span class="dim">your gate: cub inbox approve BASE/ORDER</span>     │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Prerequisites:</strong> Vercel CLI (<code>vercel link</code> in your app folder), Python 3 (used by the provider helper scripts), then <code>/confighub:staging</code> in Claude Code. Set <code>CUB_MINI_STARTERS</code> when enabling built-in YAML starters; pass <code>--live</code> to <code>cub repo adopt</code> when connecting direct live delivery as in the walkthrough. Get the exact <code>BASE/ORDER</code> ID from <code>cub inbox list</code>. (<a href="starters.html#starter-stripe">Stripe payment defaults</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">Full walkthrough →</a>)</p>
+  <p class="small"><strong>Prerequisites:</strong> Vercel CLI (<code>vercel link</code> in your app folder), Python 3 (used by the provider helper scripts), then <code>/confighub:staging</code> in Claude Code (Local Hub requires an Apple Silicon Mac; Linux/Intel Mac use Cloud Hub). Set <code>CUB_MINI_STARTERS</code> when enabling built-in YAML starters; pass <code>--live</code> to <code>cub repo adopt</code> when connecting direct live delivery as in the walkthrough. Get the exact <code>BASE/ORDER</code> ID from <code>cub inbox list</code>. (<a href="starters.html#starter-stripe">Stripe payment defaults</a> · <a href="docs/examples/walkthroughs/starter-vercel.html">Full walkthrough →</a>)</p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>vercel link &amp;&amp; cub repo adopt . --name shop --live
 cub repo set shop EDGE_CACHE_SECONDS=30 STRIPE_MODE=test --variant staging --change-desc "Sale preview + test keys"
@@ -98,7 +98,7 @@ cub repo deliver shop &amp;&amp; cub repo deliver shop --compare --card</code></
 │                 ├── <span class="dim">live host target: Fly app (same image)</span>     │
 │                 └── <span class="dim">your gate: cub inbox approve BASE/ORDER</span>    │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Prerequisites:</strong> <code>flyctl auth whoami</code>, a <code>fly.toml</code> with an <code>[env]</code> block, and <code>/confighub:staging</code>. Get the exact <code>BASE/ORDER</code> ID from <code>cub inbox list</code>. <a href="docs/rails-on-fly.html">Full guide →</a></p>
+  <p class="small"><strong>Prerequisites:</strong> <code>flyctl auth whoami</code>, a <code>fly.toml</code> with an <code>[env]</code> block, and <code>/confighub:staging</code> (Local Hub requires an Apple Silicon Mac; Linux/Intel Mac use Cloud Hub). Get the exact <code>BASE/ORDER</code> ID from <code>cub inbox list</code>. <a href="docs/rails-on-fly.html">Full guide →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (single app or separate staging + production Fly apps)</summary>
     <pre class="term"><code># Single Fly app (Rails, Node/Express, Go, Python — reads [env] in fly.toml):
 cub repo adopt . --name support-api --live
@@ -110,8 +110,8 @@ cub inbox approve support-api-base/ORDER_ID
 cub repo deliver support-api &amp;&amp; cub repo deliver support-api --compare --card
 
 # Two separate Fly apps (each folder has its own fly.toml + .env):
-cub repo adopt ./app-stg --name api-staging --approve &amp;&amp; cub repo deliver api-staging
-cub repo adopt ./app-prd --name api-production --approve &amp;&amp; cub repo deliver api-production --compare --card</code></pre>
+cub repo adopt ./app-stg --name api-staging &amp;&amp; cub repo deliver api-staging
+cub repo adopt ./app-prd --name api-production &amp;&amp; cub repo deliver api-production --compare --card</code></pre>
   </details>
 </section>
 
@@ -167,7 +167,7 @@ cub agent undo --dry-run   # revert only config if needed</code></pre></div>
 │                 ├── <span class="dim">live host target: Unikraft production</span>      │
 │                 └── <span class="dim">your gate: cub inbox approve BASE/ORDER</span>    │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Prerequisites:</strong> Unikraft CLI (<code>kraft</code>), Local Hub (<code>/confighub:staging</code>). Get the exact <code>BASE/ORDER</code> ID from <code>cub inbox list</code>. <a href="docs/examples/walkthroughs/starter-unikraft.html">Full Unikraft walkthrough →</a></p>
+  <p class="small"><strong>Prerequisites:</strong> Unikraft CLI (<code>kraft</code>), Local Hub (<code>/confighub:staging</code> — Apple Silicon Mac; Linux/Intel Mac use Cloud Hub). Get the exact <code>BASE/ORDER</code> ID from <code>cub inbox list</code>. <a href="docs/examples/walkthroughs/starter-unikraft.html">Full Unikraft walkthrough →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt . --name shop-uk --live
 cub repo set shop-uk INCIDENT_BANNER=Delayed --variant staging --change-desc "Incident notice"
@@ -188,16 +188,16 @@ cub inbox approve shop-uk-base/ORDER_ID &amp;&amp; cub repo deliver shop-uk --co
   <pre class="term"><span class="ok">╭─ ConfigHub · Argo CD signed OCI bundle &amp; PR audit ─────────────╮</span>
 │ ├── Git → Hub   <span class="ok">✓ uploaded + reason</span>  replicas: 2 → 4           │
 │ ├── Approval    <span class="wait">⏳ waiting for you</span>   prod stays at 2           │
-│ │               └── <span class="dim">your gate: cub variant approve BASE/ORDER</span>  │
+│ │               └── <span class="dim">your gate: cub inbox approve BASE/ORDER</span>    │
 │ └── Argo CD     <span class="ok">✓ cluster sync</span>       pulls approved OCI bundle │
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></pre>
-  <p class="small"><strong>Self-hosted Helm + OIDC (zero outbound data):</strong> Install <code>charts/confighub-hub</code> with your OIDC issuer (Okta, Entra ID, Dex, Keycloak, or GitHub OIDC), then approve production changes via <code>cub inbox approve BASE/ORDER</code> (or <code>cub variant approve</code> + <code>cub release publish</code> on a Cloud Hub; every approval binds to an exact revision hash). <a href="docs/self-hosted-helm.html">Self-hosted Helm chart guide →</a> · <a href="docs/security-hub.html">Hub security review →</a> · <a href="hub.html">Cloud Hub overview →</a></p>
+  <p class="small"><strong>Self-hosted Helm + OIDC (zero outbound data):</strong> Install <code>charts/confighub-hub</code> with your OIDC issuer (Okta, Entra ID, Dex, Keycloak, or GitHub OIDC), then approve production changes via <code>cub inbox approve BASE/ORDER</code> and publish the approved revision via <code>cub release publish</code> (every approval binds to an exact revision hash). <a href="docs/self-hosted-helm.html">Self-hosted Helm chart guide →</a> · <a href="docs/security-hub.html">Hub security review →</a> · <a href="hub.html">Cloud Hub overview →</a></p>
   <details style="margin:.45rem 0 0"><summary style="cursor:pointer;font-weight:600">Step-by-step terminal commands (stay on-site)</summary>
     <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>helm upgrade --install confighub ./charts/confighub-hub -n confighub --create-namespace -f values-oidc.yaml
 cub auth login --server https://confighub.internal.example.com
 cub repo record-pr --space platform-audit --repo ORG/REPO --pr 412 --base main --head HEAD --from-github
 # Approve a pending production ChangeOrder on the Cloud Hub (publishes signed OCI bundle for Argo CD / Flux):
-cub variant approve APP-base --change-order APP-base/ORDER --note "Approved under OIDC/SSO"
+cub inbox approve APP-base/ORDER --note "Approved under OIDC/SSO"
 cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre></div>
   </details>
 
@@ -214,7 +214,7 @@ cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre><
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub resource list --where "Labels.cluster = 'prod-eu'"
 cub unit blame app --space APP-live
 cub unit set-guard app --space APP-live --guard ":app:spec.template.spec.containers.*.image=Compliance=Locked"
-cub variant approve APP-base --change-order APP-base/ORDER --note "Approved under OIDC/SSO"
+cub inbox approve APP-base/ORDER --note "Approved under OIDC/SSO"
 cub release publish APP-live --revision ChangeOrder:APP-base/ORDER</code></pre></div>
     </div>
     <div data-cliui-pane="ui" hidden style="width:100%">

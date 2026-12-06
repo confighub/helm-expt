@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A first run of confighub mini — ConfigHub for coding agents documentation (docs/try-confighub-mini.md).">
-<title>A first run of confighub mini · ConfigHub for coding agents</title>
+<meta name="description" content="A first run of the Local Hub — ConfigHub for coding agents documentation (docs/try-confighub-mini.md).">
+<title>A first run of the Local Hub · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../assets/init.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -33,11 +33,11 @@
     <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/try-confighub-mini.md</code></span>
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-confighub-mini.md">Source on GitHub →</a>
   </div>
-<h1 id="a-first-run-of-confighub-mini">A first run of confighub mini</h1>
-<p>This page is for someone trying the local hub for the first time, on their own machine. A <strong>hub</strong> is a ConfigHub server and database that stores your app's settings, the reason for each value, and who approved each change. The local hub (<code>confighub mini</code>) is ConfigHub made small enough to run on one machine, with no Docker, no cluster and no account. You install it, try one short story, put your agents' record into the hub if you have one, and tell us how it went.</p>
+<h1 id="a-first-run-of-the-local-hub">A first run of the Local Hub</h1>
+<p>This page is for someone trying the Local Hub for the first time, on their own machine. A <strong>hub</strong> is a ConfigHub server and database that stores your app's settings, the reason for each value, and who approved each change. The Local Hub comes exclusively from official <strong><code>confighub/cub-server</code></strong> (Apple Silicon Macs only, Evaluation License, loopback <code>127.0.0.1</code>, stored in <code>~/.confighub/local</code> — ~125 MB download / ~490 MB on disk after first start; Linux and Intel Mac users use <strong>Cloud Hub</strong> via <code>cub auth login</code> or a local <code>kind</code> cluster). You install it, try one short story, put your agents' record into the hub if you have one, and tell us how it went.</p>
 <p>The words on this page are explained in <a href="README.html#words">the glossary</a>.</p>
 <h2 id="install-it">Install it</h2>
-<p>In a terminal, run <code>bin/confighub mini get</code> from the Claude plugin, or follow <a href="install-mini.html">the install steps</a> up to and including <code>cub space list</code>. In Claude Code, <code>/confighub:staging</code>, typed in an app's folder, installs and starts the hub too, and also gives that app a staging and a production copy of its settings. To type <code>cub</code> yourself, put the package's folder first on your path: <code>export PATH=&quot;$HOME/.confighub/mini/confighub-mini-VERSION-OS-ARCH/bin:$PATH&quot;</code>.</p>
+<p>In a terminal (Apple Silicon Mac), run <code>cub plugin install confighub/cub-server &amp;&amp; cub server local up</code> (or <code>cub local start</code>), or follow <a href="install-mini.html">the install steps</a> up to and including <code>cub space list</code>. In Claude Code, <code>/confighub:staging</code>, typed in an app's folder, starts the Local Hub too and gives that app a staging and a production copy of its settings. On Linux or Intel Mac, sign in to a <strong>Cloud Hub</strong> with <code>cub auth login</code> or deploy into a local <code>kind</code> cluster with <code>cub server install -i</code>.</p>
 <h2 id="try-one-story">Try one story</h2>
 <p>Each walkthrough shows every command and what it prints, and removes what it made at the end:</p>
 <ul class="tight">

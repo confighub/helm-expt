@@ -1025,6 +1025,10 @@
   </header>
 
   <main class="main-wrap">
+    <span id="env-share" hidden></span>
+    <span id="oci-bundle" hidden></span>
+    <span id="claude-guardrails" hidden></span>
+    <span id="pqc-fleet" hidden></span>
     <section class="control-bar" aria-label="Storyboard navigation">
       <div class="left-controls">
         <nav class="step-nav" id="stepNav" aria-label="Story steps"></nav>
@@ -2000,11 +2004,11 @@
             stage: "APPROVED",
             mood: "pass",
             live: "100% NIST PQC · AUDITED IN cub audit",
-            title: "SecOps reviews cub inbox, approves via cub variant approve → fleet pulls OCI",
+            title: "SecOps reviews cub inbox, approves via cub inbox approve → fleet pulls OCI",
             takeaway: "<strong>PROVEN COMPLIANCE</strong> One approval rolls dev → staging → prod via Flux/Argo/Sveltos/K8s 1.36+, with every cluster & sha256 digest logged in cub audit.",
             cta: "Replay from Story 1 →",
             nextStory: "env-share",
-            cmd: "cub variant approve pqc-prod --change-order pqc-base/pqc-2026-12 --note \"NIST PQC\" && cub audit report SpaceChanges --space pqc-prod --since 2026-12-01T00:00:00Z",
+            cmd: "cub inbox approve pqc-base/pqc-2026-12 --note \"NIST PQC\" && cub audit report SpaceChanges --space pqc-prod --since 2026-12-01T00:00:00Z",
             counters: [
               { label: "Legacy TLSv1.2", val: "0", cls: "good" },
               { label: "NIST PQC Fleet", val: "100% (412/412)", cls: "good" },
@@ -2012,7 +2016,7 @@
             ],
             term: [
               { cls: "term-cmd", text: "$ cub inbox list   # review pending change order pqc-base/pqc-2026-12" },
-              { cls: "term-cmd", text: "$ cub variant approve pqc-prod --change-order pqc-base/pqc-2026-12 --note \"NIST PQC\"" },
+              { cls: "term-cmd", text: "$ cub inbox approve pqc-base/pqc-2026-12 --note \"NIST PQC\"" },
               { cls: "term-ok",  text: "✓ Published signed OCI: ghcr.io/acme/pqc-tls-policy@sha256:9e7b571e (412/412 rolled)" },
               { cls: "term-cmd", text: "$ cub audit report SpaceChanges --space pqc-prod --since 2026-12-01T00:00:00Z" },
               { cls: "term-ok",  text: "✓ 0 legacy ciphers live · signed audit report exported" }

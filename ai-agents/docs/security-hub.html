@@ -34,11 +34,11 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/security-hub.md">Source on GitHub →</a>
   </div>
 <h1 id="for-a-security-review-the-confighub-hub-local-and-self-hosted">For a security review: the ConfigHub hub (local and self-hosted)</h1>
-<p>This page is for a platform or security team reviewing the ConfigHub hub itself — either the local hub (<code>confighub mini</code>) on a developer's laptop or a self-hosted ConfigHub hub in your own Kubernetes cluster. For what the Claude Code plugin does on a developer's computer with no hub, see <a href="security.html">For a security review: what the Claude plugin does</a>.</p>
+<p>This page is for a platform or security team reviewing the ConfigHub hub itself — either the Local Hub (<code>confighub/cub-server</code>) on a developer's laptop or a self-hosted ConfigHub hub in your own Kubernetes cluster. For what the Claude Code plugin does on a developer's computer with no hub, see <a href="security.html">For a security review: what the Claude plugin does</a>.</p>
 <p>A <strong>hub</strong> is a ConfigHub server and PostgreSQL database that stores your apps' settings, the reason for each value, and an immutable record of who approved each change.</p>
 <h2 id="network-surface">Network surface</h2>
 <ul class="tight">
-<li><strong>Local hub (<code>confighub mini</code>):</strong> The ConfigHub server and its bundled PostgreSQL listen on loopback (<code>127.0.0.1</code>) only, on randomly chosen local ports. Nothing listens on external network interfaces, no Docker daemon is required, and no account or outbound cloud connection is needed once downloaded.</li>
+<li><strong>Local Hub (<code>confighub/cub-server</code>):</strong> Apple Silicon Macs only, <a href="https://github.com/confighub/cub-server/blob/main/EVALUATION-LICENSE.txt">Evaluation License</a> (free for local development and evaluation; not for production hosting; full terms shown on install). The ConfigHub server, Web UI, and bundled PostgreSQL listen on loopback (<code>127.0.0.1</code>) only, stored in <code>~/.confighub/local</code> (<strong>~125 MB download; ~490 MB on disk after first start including download cache</strong>). Nothing listens on external network interfaces, no Docker daemon is required, and no account or outbound cloud connection is needed once downloaded. Linux and Intel Mac users use <strong>Cloud Hub</strong> (<code>cub auth login</code>) or a local <code>kind</code> cluster.</li>
 <li><p><strong>Self-hosted hub in Kubernetes:</strong></p>
 <ul class="tight">
 <li><strong>Install:</strong> Packaged <a href="charts/confighub-hub/README.html">Helm chart (<code>charts/confighub-hub/</code>)</a> (<a href="self-hosted-helm.html">install, upgrade, and backup guide</a>).</li>
@@ -56,7 +56,7 @@
 <li><code>PullRequestReview</code> attestations (<code>cub repo record-pr</code>) recording repository, PR number, base and head commits, author, GitHub approvers, changed file/value counts, redacted summary note, and the SHA-256 digest of the redacted review.</li>
 <li><code>AgentRecord</code> and <code>ModelUse</code> attestations (when turned on) recording signed agent session digests and token counts.</li>
 </ul></li>
-<li><strong>Data location (local hub):</strong> All state for a local hub lives under <code>~/.confighub/servers/&lt;name&gt;/</code> (PostgreSQL data directory, server logs, PID files, and runtime metadata). Your repository files are not rewritten.</li>
+<li><strong>Data location (Local Hub):</strong> All state for the Local Hub lives under <code>~/.confighub/local</code> (PostgreSQL data directory, server logs, PID files, download cache, and <code>EVALUATION-LICENSE.txt</code>). Your repository files are not rewritten.</li>
 </ul>
 <h2 id="credential-redaction-and-boundaries">Credential redaction and boundaries</h2>
 <ul class="tight">
@@ -67,9 +67,9 @@
 </ul>
 <h2 id="binaries-upgrades-and-backups">Binaries, upgrades, and backups</h2>
 <ul class="tight">
-<li><strong>Verification:</strong> Each local hub release publishes <code>SHA256SUMS</code> alongside the platform archives (<a href="install-mini.html#the-current-release">current release</a>). <code>bin/confighub mini get</code> verifies the downloaded archive against its checksum before unpacking.</li>
+<li><strong>Verification &amp; source:</strong> The Local Hub is installed exclusively from official <a href="https://github.com/confighub/cub-server"><code>confighub/cub-server</code></a> (<code>cub plugin install confighub/cub-server &amp;&amp; cub server local up</code>; <a href="install-mini.html#the-current-release">current release</a>). The MIT Zero-Hub plugin (<code>confighubai/confighub-mini-plugin</code>) ships prebuilt client binaries verified against <code>SHA256SUMS</code> before unpacking and never redistributes the server binary.</li>
 <li><strong>macOS note:</strong> macOS binaries are currently not Apple-notarized (downloaded via <code>curl</code>, they run without Gatekeeper prompts).</li>
-<li><strong>Upgrades (local hub):</strong> Installing a newer <code>confighub mini</code> package migrates an existing local hub's PostgreSQL schema in place on the first <code>cub mini</code> command, preserving all Spaces, Units, revisions, waiting orders, and attestations.</li>
+<li><strong>Upgrades (Local Hub):</strong> Run <code>cub plugin upgrade server &amp;&amp; cub server local up --upgrade</code> to migrate an existing Local Hub's PostgreSQL schema in place, preserving all Spaces, Units, revisions, waiting orders, and attestations.</li>
 <li><strong>Backups and exit:</strong> Export any app back to plain files with <code>cub local copy APP --variant live --to-dir DIR</code>, or hand a GitOps app back to Git with <code>cub repo back-to-git APP --variant live --repo DIR</code> without restarting pods.</li>
 </ul>
 <h2 id="stopping-and-removing-a-local-hub">Stopping and removing a local hub</h2>

@@ -213,7 +213,7 @@ cub release publish api-live</code></pre></div>
 <p>Argo CD pulls the release from <code>oci://oci.hub.confighub.com:443/space/api-live</code>.</p></li>
 <li>Set up the approval gate with <code>cub</code> alone, as in <a href="approvals.html#on-hosted-confighub-or-your-own-server-with-cub-alone">approvals</a>.</li>
 <li>After the approval, promote the change and release it, by its change order:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve api-base --change-order api-base/sale-4 --note &quot;Checked: four is right for the sale&quot;
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve api-base/sale-4 --note &quot;Checked: four is right for the sale&quot;
 cub variant promote api-live --change-order api-base/sale-4
 cub release publish api-live --revision ChangeOrder:api-base/sale-4</code></pre></div></li>
 </ol>
