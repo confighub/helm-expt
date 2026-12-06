@@ -19,9 +19,9 @@ Use this surface (`https://confighub.github.io/helm-expt/ai-agents/`) when a use
   ```sh
   claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub
   ```
-  - Add `--scope project` for a single repository; opt out of the 30-day local transcript backfill with `CUB_MINI_EARLIER_SESSIONS=0` (or `CUB_MINI_MODE=team`).
+  - Add `--scope project` for a single repository; earlier local chat transcripts are **not** scanned by default (opt in with `CUB_MINI_EARLIER_SESSIONS=lazy` or `=1`; set `CUB_MINI_MODE=team` for strict prod holds).
   - **Marketplace clash check:** Check `claude plugin marketplace list` first; if `confighub` already points to `confighub/confighub-skills`, stop and ask the user before installing.
-- **Codex CLI:** Use the pinned `git clone --depth 1 --branch v0` + `confighub agent setup` flow (fail-closed `SHA256SUMS`, no `curl | bash`) documented in `https://confighub.github.io/helm-expt/ai-agents/mini.md` and `https://confighub.github.io/helm-expt/ai-agents/docs/codex.html#set-it-up`.
+- **Codex CLI:** Use the pinned `git clone --depth 1 --branch v0` + `confighub agent setup` flow (fail-closed `SHA256SUMS` binary check; hook wrappers fail open so a bad binary never locks out the editor; no `curl | bash`) documented in `https://confighub.github.io/helm-expt/ai-agents/mini.md` and `https://confighub.github.io/helm-expt/ai-agents/docs/codex.html#set-it-up`.
 - **Google Antigravity (native `hooks.json`, `v0.99.51`):** Clone `--branch v0` and symlink `plugins/confighub` into `~/.gemini/config/plugins/confighub` (`confighub mini hook --agy`), documented in `https://confighub.github.io/helm-expt/ai-agents/mini.md`.
 - **Slash commands vs. `cub` CLI:** In Claude Code, start with `/confighub:why` and `/confighub:changes` (no `cub` install needed). For `cub ...` terminal commands and Local/Cloud Hub, install the `cub` CLI v0.11+ from `https://docs.confighub.com` (or run the plugin's bundled `confighub` binary).
 

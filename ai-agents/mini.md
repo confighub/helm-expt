@@ -13,7 +13,7 @@
 - **Slash commands vs. `cub` CLI:** In Claude Code, start with `/confighub:why` and `/confighub:changes` (no `cub` install needed). For `cub ...` terminal commands and Local/Cloud Hub, install the `cub` CLI v0.11+ from [`https://docs.confighub.com`](https://docs.confighub.com) (or run the plugin's bundled `confighub` binary).
 - **Verified `v0.99.51` holds (default mode):** Pre-write undo hold (`CUB_MINI_STOP_BEFORE_UNDO`, on by default) pauses silent overwrites of earlier uncommitted config edits across same-turn retries (**6/6 kept on Sonnet**). Production hold blocks direct production env/secret commands (`fly secrets set`/`import`, `fly deploy -e`, `vercel env add ... production`, `vercel deploy --prod -e`, `npx`/`pnpm dlx`/`bunx` wrappers, `heroku config:set`) across same-turn retries until you explicitly confirm in a new prompt (every attempt under `CUB_MINI_MODE=team` or `CUB_MINI_HOLD_PRODUCTION=strict`).
 - **Zero Hub → Local Hub → Cloud Hub (same 7 `cub <noun> <verb>` groups):** Start offline with Zero Hub (plugin alone), add an optional Local Hub on `127.0.0.1` via `cub server local up` / `cub local start` / `/confighub:staging`, or scale directly to a Cloud Hub (`confighub.com` or self-hosted Helm) via `/confighub:to-hub` or `cub local to-hub` (`cub mini ...` stays as a compatibility alias).
-- **Footprint & overhead:** Zero Hub starts offline with no background servers, no account, and no outbound network calls, scaling cleanly from Zero to Cloud (`~20 ms` median pre-tool hook, `~100–175 ms` once a Local Hub is attached, fail-closed `SHA256SUMS` check). Optional Local Hub (`cub server local up` / `cub local start`) runs the official OSS ConfigHub server, PostgreSQL, and Web UI on `127.0.0.1` (Apple Silicon Mac, ~125 MB download / ~490 MB on disk after first start including download cache, no Docker; Linux/Intel use Cloud Hub or K8s/`kind`) and `/confighub:staging` restricts Claude's sandbox network to localhost (run `npm install` or host CLIs in your own terminal).
+- **Footprint & overhead:** Zero Hub starts offline with no background servers, no account, and no outbound network calls, scaling cleanly from Zero to Cloud (`~20 ms` median pre-tool hook, `~100–175 ms` once a Local Hub is attached, fail-closed `SHA256SUMS` binary check with fail-open hook wrappers so a broken binary never locks out the editor). Optional Local Hub (`cub server local up` / `cub local start`) runs the official OSS ConfigHub server, PostgreSQL, and Web UI on `127.0.0.1` (Apple Silicon Mac, ~125 MB download / ~490 MB on disk after first start including download cache, no Docker; Linux/Intel use Cloud Hub or K8s/`kind`) and `/confighub:staging` restricts Claude's sandbox network to localhost (run `npm install` or host CLIs in your own terminal).
 - **Storage & privacy-first defaults:** Local history lives in `~/.confighub/agent-changes` on this machine (30-day retention). Earlier local chat transcripts are **not** scanned by default (opt in with `CUB_MINI_EARLIER_SESSIONS=lazy` or `=1` if you want to backfill the last 30 days; recalled history is sent to the model provider as context), and `/confighub:staging` leaves `autoAllowBashIfSandboxed: false` by default so Bash confirmation prompts stay on. Run `/confighub:help` anytime inside Claude Code for a 1-screen repo capabilities menu.
 
 ---
@@ -44,10 +44,10 @@ Present this summary to the human and wait for `y/n` approval (or offer a PR):
 
 ```text
 ConfigHub plugin setup summary:
-- Installs: confighub@confighub (MIT open-source plugin v0.99.51, ~7 MB, SHA256SUMS fail-closed, Zero-to-Cloud — starts offline with zero servers)
+- Installs: confighub@confighub (MIT open-source plugin v0.99.51, ~7 MB gzipped per platform, fail-closed SHA256SUMS binary check; hook wrappers fail open, Zero-to-Cloud — starts offline with zero servers)
 - Local state & privacy defaults: writes ~/.confighub/agent-changes (no background servers, no account, zero outbound network calls); earlier local chat transcripts are NOT scanned by default (opt in with CUB_MINI_EARLIER_SESSIONS=lazy or =1), and Bash confirmation prompts stay enabled by default.
 - Repo changes: optional .claude/settings.json + 5-line AGENTS.md rule (zero app code changes)
-- Uninstall: remove .claude/settings.json entry (or run `claude plugin uninstall confighub@confighub`) and `rm -rf ~/.confighub/agent-changes`
+- Uninstall: `claude plugin uninstall confighub@confighub && claude plugin marketplace remove confighub` (Codex: `agent setup --remove`; Antigravity: `rm -f ~/.gemini/config/plugins/confighub`), remove `.claude/settings.local.json`, `cub local uninstall --delete-data` (if Local Hub was started), and `rm -rf ~/.confighub/agent-changes`
 Proceed? [y/n]
 ```
 
@@ -62,7 +62,7 @@ First run `claude plugin marketplace list` to confirm `confighub` does not alrea
 claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub
 ```
 
-Add `--scope project` to limit installation to this repository. Set `CUB_MINI_EARLIER_SESSIONS=lazy` for on-demand transcript lookup instead of 30-day backfill.
+Add `--scope project` to limit installation to this repository. Earlier local transcripts are not scanned by default (opt in with `CUB_MINI_EARLIER_SESSIONS=lazy` for on-demand lookup or `=1` for a one-time 30-day scan).
 
 ### Claude Code (team or PR-based handoff)
 Open a branch/PR adding `.claude/settings.json` (omit `"env"` for solo defaults):

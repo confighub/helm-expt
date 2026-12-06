@@ -6,14 +6,15 @@
     {
       "id": "confighub-coding-agents",
       "name": "ConfigHub for Coding Agents",
-      "description": "Apps-first durable configuration for Claude Code and Codex: remember uncommitted setting changes and their reasons, run isolated local or Daytona previews, gate production behind owner approval, and reuse versioned starters across apps.",
+      "description": "Apps-first durable configuration for Claude Code, Codex CLI, and Google Antigravity: remember uncommitted setting changes and their reasons, run isolated local or Daytona previews, gate production behind owner approval, and reuse versioned starters across apps.",
       "llmsTxt": "https://confighub.github.io/helm-expt/ai-agents/llms.txt",
       "agentSetup": "https://confighub.github.io/helm-expt/ai-agents/mini.md",
       "catalogJson": "https://confighub.github.io/helm-expt/ai-agents/catalog.json",
       "docs": "https://confighub.github.io/helm-expt/ai-agents/",
       "install": {
         "claudeCode": "claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub",
-        "codexCli": "[ -d \"$HOME/confighub-mini-plugin\" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin \"$HOME/confighub-mini-plugin\" && \"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub\" mini codex-setup"
+        "codexCli": "[ -d \"$HOME/confighub-mini-plugin\" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin \"$HOME/confighub-mini-plugin\" && \"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub\" agent setup",
+        "googleAntigravity": "[ -d \"$HOME/confighub-mini-plugin\" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin \"$HOME/confighub-mini-plugin\" && mkdir -p \"$HOME/.gemini/config/plugins\" && ln -sfn \"$HOME/confighub-mini-plugin/plugins/confighub\" \"$HOME/.gemini/config/plugins/confighub\""
       }
     },
     {

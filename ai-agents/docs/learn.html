@@ -57,9 +57,10 @@
 <p>Install the <strong>free, open-source plugin</strong> once (<strong>macOS &amp; Linux only</strong>; <a href="security.html">Security review</a>). It runs completely offline with <strong>zero background servers to start</strong>—no account, no Docker.</p>
 <p><strong>Claude Code:</strong></p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre></div>
-<p><strong>Codex CLI:</strong></p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>curl -sSfL https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/install-codex.sh | bash</code></pre></div>
-<p><em>(In Codex, run <code>/hooks</code> once afterward to approve ConfigHub hooks. See <a href="codex.html#set-it-up">Codex setup</a> for manual clone &amp; checksum steps.)</em></p>
+<p><strong>Codex CLI (no <code>curl | bash</code>, pinned <code>v0</code> + <code>SHA256SUMS</code>):</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>[ -d &quot;$HOME/confighub-mini-plugin&quot; ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin.git &quot;$HOME/confighub-mini-plugin&quot; &amp;&amp;
+  &quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup</code></pre></div>
+<p><em>(In Codex, run <code>/hooks</code> once afterward to approve ConfigHub hooks. See <a href="codex.html#set-it-up">Codex setup</a> for update and uninstall steps.)</em></p>
 <blockquote class="callout">
 <p><strong>Good to know before installing:</strong> Earlier local chat transcripts are <strong>not</strong> scanned by default (set <code>CUB_MINI_EARLIER_SESSIONS=1</code> or <code>lazy</code> if you want to backfill the last 30 days). Add <code>--scope project</code> to install for one repo only. Secret values matching credential patterns are redacted—avoid pasting unnamed secrets (<a href="security.html">Security review</a>).</p>
 </blockquote>
