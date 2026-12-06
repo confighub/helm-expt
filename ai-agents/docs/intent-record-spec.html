@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Agent Config Intent Record & Interop Spec (v1) — open MIT JSONL, --json envelope, in-toto/DSSE, and OSC 7501 wire formats.">
+<title>Agent Config Intent Record & Interop Spec (v1) · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<script src="../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · Durable config for coding agents</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../learn.html">Learn</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/intent-record-spec.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/intent-record-spec.md">Source on GitHub →</a>
+  </div>
+<h1 id="agent-config-intent-record-interop-spec-v1">Agent Config Intent Record &amp; Interop Spec (v1)</h1>
+<p>This page defines the open, MIT-licensed file, JSON, attestation, and terminal-signal formats shipped by <code>confighub-plugin</code> (<code>v0.99.53+</code>). Any coding-agent harness, sandbox, terminal multiplexer, or CI check can read, verify, or emit these formats with zero ConfigHub server and zero proprietary SDK.</p>
+<h2 id="1-on-disk-session-journal-entries-jsonl-cub-mini-changes-session-record">1. On-disk session journal (<code>entries.jsonl</code> / <code>.cub-mini/changes/&lt;session&gt;.record</code>)</h2>
+<p>Each coding-agent session writes one UTF-8 JSON Lines (<code>.jsonl</code>) file per session under <code>$CUB_MINI_CHANGES_DIR/&lt;project-key&gt;/&lt;session&gt;/entries.jsonl</code> (default <code>$HOME/.confighub/agent-changes/&lt;project-key&gt;/&lt;session&gt;/entries.jsonl</code>), or inside the repository at <code>.cub-mini/changes/&lt;session&gt;.record</code> when <code>CUB_MINI_RECORD_IN_REPO=1</code>.</p>
+<p>One line is one <code>Entry</code>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code class="language-json">{
+  &quot;at&quot;: &quot;2026-12-06T22:10:04Z&quot;,
+  &quot;what&quot;: &quot;change&quot;,
+  &quot;file&quot;: &quot;app-config.json&quot;,
+  &quot;kind&quot;: &quot;json&quot;,
+  &quot;values&quot;: [
+    {
+      &quot;path&quot;: &quot;RATE_LIMIT&quot;,
+      &quot;old&quot;: &quot;100&quot;,
+      &quot;new&quot;: &quot;600&quot;,
+      &quot;reason&quot;: &quot;Raise RATE_LIMIT for Saturday&#x27;s sale&quot;
+    }
+  ]
+}</code></pre></div>
+<h3 id="entry-fields"><code>Entry</code> fields</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>at</code></td><td>RFC 3339 UTC timestamp</td><td>yes</td><td>When the hook observed the event.</td></tr>
+<tr><td><code>what</code></td><td>string</td><td>yes</td><td>Event discriminator: <code>prompt</code>, <code>change</code>, <code>command</code>, <code>said</code>, <code>decision</code>, <code>model</code>, or <code>usage</code>.</td></tr>
+<tr><td><code>text</code></td><td>string</td><td>no</td><td>Prompt text, assistant summary, or decision note (truncated at 1,500 bytes; credentials scrubbed).</td></tr>
+<tr><td><code>file</code></td><td>string</td><td>no</td><td>Repository-relative config file path (<code>.env</code>, JSON, YAML, Helm, Terraform, etc.).</td></tr>
+<tr><td><code>kind</code></td><td>string</td><td>no</td><td>Detected config format (<code>env</code>, <code>json</code>, <code>yaml</code>, <code>toml</code>, <code>hcl</code>, <code>k8s</code>, etc.).</td></tr>
+<tr><td><code>values</code></td><td><code>Value[]</code></td><td>no</td><td>Structured per-key diff entries for <code>what: &quot;change&quot;</code> or config-mutating commands.</td></tr>
+<tr><td><code>whole</code></td><td>bool</td><td>no</td><td><code>true</code> when the file changed but could not be parsed into structured key/value paths.</td></tr>
+<tr><td><code>agent</code></td><td>string</td><td>no</td><td>Subagent identifier when a delegated subagent made the edit.</td></tr>
+<tr><td><code>outside</code></td><td>string</td><td>no</td><td>Best-effort source when an edit occurred outside a hooked agent session.</td></tr>
+<tr><td><code>command</code></td><td>object</td><td>no</td><td>Observed CLI invocation for <code>what: &quot;command&quot;</code> (with credential arguments scrubbed).</td></tr>
+<tr><td><code>usage</code></td><td>object</td><td>no</td><td>Model token/cost usage snapshot when <code>CUB_MINI_USAGE</code> is enabled.</td></tr>
+<tr><td><code>revisions</code></td><td>array</td><td>no</td><td>Hub revision references when connected to a Cloud or Local Hub.</td></tr>
+<tr><td><code>turn</code></td><td>string</td><td>no</td><td>Turn identifier linking cost/usage entries back to a request turn.</td></tr>
+</tbody></table></div>
+<h3 id="value-fields"><code>Value</code> fields</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>string</td><td>yes</td><td>Key or structured field path (e.g. <code>RATE_LIMIT</code>, <code>Deployment/api/spec.replicas</code>).</td></tr>
+<tr><td><code>old</code></td><td>string</td><td>no</td><td>Prior value before the edit (omitted when <code>hidden: true</code> or newly added).</td></tr>
+<tr><td><code>new</code></td><td>string</td><td>no</td><td>New value after the edit (omitted when <code>hidden: true</code> or removed).</td></tr>
+<tr><td><code>hidden</code></td><td>bool</td><td>no</td><td><code>true</code> for redacted credentials — neither <code>old</code> nor <code>new</code> is persisted.</td></tr>
+<tr><td><code>reason</code></td><td>string</td><td>no</td><td>Explicit reason recorded for this value.</td></tr>
+<tr><td><code>unknown</code></td><td>bool</td><td>no</td><td><code>true</code> when a CLI mutated a key whose value came from stdin/file rather than argv.</td></tr>
+<tr><td><code>chose</code></td><td>string</td><td>no</td><td>Agent&#x27;s own summary of what it chose in that turn.</td></tr>
+<tr><td><code>weighed</code></td><td>string</td><td>no</td><td>Alternatives the agent considered or set aside in that turn.</td></tr>
+</tbody></table></div>
+<h2 id="2-tamper-evident-attestation-in-toto-dsse-cosign">2. Tamper-evident attestation (in-toto + DSSE + <code>cosign</code>)</h2>
+<p>By default (<code>CUB_MINI_SIGN=1</code>), each entry is chained and signed into <code>signatures.jsonl</code> beside the session folder (or <code>&lt;session&gt;.record.intoto.json</code> when <code>CUB_MINI_RECORD_IN_REPO=1</code>) as a standard <strong>in-toto statement</strong> wrapped in a <strong>DSSE envelope</strong>:</p>
+<ul class="tight">
+<li><strong>Predicate type:</strong> <code>https://confighub.com/agent-changes/record/v1</code></li>
+<li><strong>Verification without ConfigHub:</strong></li>
+</ul>
+<p>```sh</p>
+<p>cub agent changes --signing-key &gt; key.pem</p>
+<p>cosign verify-blob-attestation \</p>
+<p>--key key.pem \</p>
+<p>--type https://confighub.com/agent-changes/record/v1 \</p>
+<p>--signature .cub-mini/changes/SESSION.record.intoto.json \</p>
+<p>--insecure-ignore-tlog \</p>
+<p>.cub-mini/changes/SESSION.record</p>
+<p>```</p>
+<p>See <a href="signed-records.html">Signed records</a> for verification semantics and CI exit codes.</p>
+<h2 id="3-cli-json-envelope-json">3. CLI JSON envelope (<code>--json</code>)</h2>
+<p>Both <code>cub agent changes --json</code> and <code>cub agent why &lt;KEY&gt; --json</code> emit a single bounded, deterministic JSON object (<code>ChangesEnvelope</code>). When an agent harness environment variable (<code>CLAUDECODE</code>, <code>CLAUDE_CODE_ENTRYPOINT</code>, <code>CODEX_CI</code>, <code>CODEX_SANDBOX</code>, or <code>CONFIGHUB_AGENT_MODE</code>) is set and <code>--limit</code> is omitted, <code>agentMode</code> is <code>true</code> and results cap at 50 rows with <code>truncated: true</code>.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code class="language-json">{
+  &quot;project&quot;: &quot;/work/payments-api&quot;,
+  &quot;query&quot;: &quot;RATE_LIMIT&quot;,
+  &quot;agentMode&quot;: false,
+  &quot;limit&quot;: 50,
+  &quot;total&quot;: 1,
+  &quot;truncated&quot;: false,
+  &quot;changes&quot;: [
+    {
+      &quot;file&quot;: &quot;app-config.json&quot;,
+      &quot;key&quot;: &quot;RATE_LIMIT&quot;,
+      &quot;from&quot;: &quot;100&quot;,
+      &quot;to&quot;: &quot;600&quot;,
+      &quot;asked&quot;: &quot;Raise RATE_LIMIT from 100 to 600 in app-config.json for Saturday&#x27;s sale.&quot;,
+      &quot;session&quot;: &quot;sess-1&quot;,
+      &quot;at&quot;: &quot;2026-12-06T22:10:04Z&quot;
+    }
+  ]
+}</code></pre></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Field (<code>ChangeRecord</code>)</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>file</code></td><td>string</td><td>Relative config file path.</td></tr>
+<tr><td><code>key</code></td><td>string</td><td>Key or structured field path.</td></tr>
+<tr><td><code>from</code> / <code>to</code></td><td>string (optional)</td><td>Prior and new values; both omitted when <code>hidden: true</code>.</td></tr>
+<tr><td><code>hidden</code></td><td>bool (optional)</td><td><code>true</code> if credential redaction suppressed the values.</td></tr>
+<tr><td><code>asked</code></td><td>string (optional)</td><td>User prompt that initiated the edit.</td></tr>
+<tr><td><code>reason</code></td><td>string (optional)</td><td>Recorded rationale for the key.</td></tr>
+<tr><td><code>session</code></td><td>string (optional)</td><td>Originating session ID.</td></tr>
+<tr><td><code>outside</code></td><td>string (optional)</td><td>Source when changed outside a hooked agent session.</td></tr>
+<tr><td><code>at</code></td><td>RFC 3339 UTC timestamp</td><td>Timestamp of the change.</td></tr>
+</tbody></table></div>
+<h2 id="4-terminal-hold-signals-osc-7501">4. Terminal hold signals (OSC 7501)</h2>
+<p>Starting in <code>v0.99.53</code>, whenever a <code>PreToolUse</code> hook denies an edit or production command, the plugin writes one <strong>OSC 7501 Program Status Protocol</strong> escape sequence directly to <code>/dev/tty</code> (<code>O_WRONLY|O_NOCTTY|O_NONBLOCK</code>, never <code>stdout</code> or <code>stderr</code>):</p>
+<ul class="tight">
+<li>**Hold fired (<code>PreToolUse</code> deny):**</li>
+</ul>
+<p>```text</p>
+<p>ESC ] 7501 ; state=blocked:kind=permission:app=confighub:id=confighub-hold:msg=&lt;base64-std&gt; ESC \</p>
+<p>```</p>
+<p><code>msg</code> is standard Base64 of a single-line, credential-scrubbed summary capped at 120 Unicode runes (e.g. <code>ConfigHub: held direct prod command (fly secrets)</code>).</p>
+<ul class="tight">
+<li>**Hold cleared (<code>UserPromptSubmit</code>):**</li>
+</ul>
+<p>```text</p>
+<p>ESC ] 7501 ; state=clear:app=confighub:id=confighub-hold ESC \</p>
+<p>```</p>
+<ul class="tight">
+<li><strong>Opt-out &amp; safety:</strong> Set <code>CUB_MINI_OSC7501=0</code> to disable. Emission is automatically suppressed when <code>CI=true|1|yes</code> or when no controlling <code>/dev/tty</code> exists.</li>
+</ul>
+<p>Any terminal or multiplexer implementing OSC 7501 (Superlogical Rex, Ghostty / <code>libghostty</code>, Kitty, Zellij) consumes these signals out of the box — see <a href="rex.html">Rex + OSC 7501</a>.</p>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../index.html">Overview</a> · <a href="../learn.html">Learn</a> · <a href="../stories.html">Stories</a> · <a href="../agentic-ops.html">Agentic Ops</a> · <a href="../swarms.html">Swarms deck</a> · <a href="../starters.html">Starters</a> · <a href="../reference.html">Docs</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../../site/">K8s Workshop</a> · <a href="../mini.md">mini.md</a> · <a href="../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/intent-record-spec.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
