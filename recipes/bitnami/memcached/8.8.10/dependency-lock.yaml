@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "DependencyLock"
+metadata:
+  name: "bitnami-memcached-8-8-10"
+spec:
+  chart: "bitnami/memcached"
+  version: "8.8.10"
+  dependencies:
+    -
+      name: "common"
+      version: "2.41.0"
+      repository: "oci://registry-1.docker.io/bitnamicharts"
+      tags:
+        - "bitnami-common"
+  chartLockProvenance:
+    status: "source-derived-from-packaged-chart-yaml"
+    packageSHA256: "180d1a27033b08edcea890e4cc25b278fe29f8b5f66c05a204765a42f007674a"
+    packageContainsChartLock: false
+    dependencySource: "Chart.yaml dependencies from the chart package recorded in source-lock.yaml"

@@ -26,6 +26,7 @@ const chart = {
 
 const versionExpectations = {
   "1.16.3": { defaultObjects: 20, eksInferenceObjects: 20 },
+  "1.28.0": { defaultObjects: 20, eksInferenceObjects: 20 },
 };
 const artifactPackageSHA256 = "3d76c60ddb8f3272236e0408899eddbb1710f6f59c6464bda43162d94d8a6054";
 const artifactManifestDigest = "sha256:77d88dd5a04ccc913da49bdb19dc962c83ac67579c0ae061f8c2aaf5ed12365c";

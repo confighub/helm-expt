@@ -1,0 +1,25 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "nginx-http-clusterip-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.30.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "5bd2a7747612148d1e35f2ecd482904722322bf05e5ff2dc6884b2bdfdefaa1f"
+    dependencyLockSHA256: "7ee03ebdd866be909a52b6e53b852e203e5ab55589d29737392cf6155d911f1f"
+    effectiveValuesSHA256: "481c27757c189d07b743e23b829efe034f942940796d5607474d10e23ec83a66"
+  outputs:
+    renderedObjectSetSHA256: "2ed94ec60dc8b71896ecd2e12c15bce638bb9315f42673857cfb1605a8fd06db"
+    renderedObjectInventorySHA256: "8b5a703c4d37cb8d6d2112d11b2e03c7cdd4c722cd6599b8c0a141c27176e16f"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 5
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

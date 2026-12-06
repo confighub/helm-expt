@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "http-clusterip-r001"
+spec:
+  variant: "../../../variants/http-clusterip/variant.yaml"
+  revision: "r001"
+  digest: "8eafa31afcf2150175e50c8fb32dc062fb716d3d7aa8bcb9fcdedbdecf66b3f9"
+  digestInputs:
+    recipeSHA256: "9c1427cfd0600038b7d75f74b7feaa0d68d904e2ba20d011475777ef0969fd3b"
+    variantSHA256: "3f1ccc4fef5167aa9703f54afaf6649e2bb4cc1190b8217bf3c9e0e01cc581bd"
+    effectiveValuesSHA256: "481c27757c189d07b743e23b829efe034f942940796d5607474d10e23ec83a66"
+    rendererSHA256: "5c7201e34962ec7b6216bef8811ca3569ea9e9632f53c90247d215523f0de22b"
+    renderedObjectSetSHA256: "2ed94ec60dc8b71896ecd2e12c15bce638bb9315f42673857cfb1605a8fd06db"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 5

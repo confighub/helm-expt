@@ -1,0 +1,45 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "crossplane-stable-crossplane-2-5-0"
+spec:
+  chart:
+    repository: "crossplane-stable"
+    name: "crossplane"
+    version: "2.5.0"
+  package:
+    path: "packages/crossplane-stable/crossplane/2.5.0"
+    name: "crossplane-stable-crossplane"
+    version: "v2.5.0"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "22b05dc8493b07304a88fa5afb6187f6154b6f21863f81bdb79a90c467f79ddc"
+        bytes: 208
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "d4e6cfe9263eb1e2b64cb23c50db28477897eedf9f181ef038c9de4104f13782"
+        bytes: 28220
+      -
+        path: "installer.yaml"
+        sha256: "ef903eb3375716a52a4feeec872eaf5605367fffc186c4d7b734c600cdf60fea"
+        bytes: 338
+  deterministicBundle:
+    command: "cub installer package packages/crossplane-stable/crossplane/2.5.0 -o <tmp>/crossplane-stable-crossplane-2-5-0.tgz"
+    sha256: "d7d8b75586584e3f2825acd286212389ebb3c8fff4280e5d5c20e6e726ad8bc2"
+    byteIdenticalAcrossTwoLocalBundles: true
+  setupChecks:
+    -
+      variant: "default"
+      base: "default"
+      command: "cub installer setup --pull packages/crossplane-stable/crossplane/2.5.0 --base default --work-dir <tmp> --non-interactive --namespace default"
+      helmReleaseObjectCount: 23
+      cubInstallObjectCountIncludingSupport: 24
+      semanticObjectMatches: "23/23"
+      separatedSecretCount: 3
+      allowedCubOnlyObjects:
+        - "v1|Namespace||default"
