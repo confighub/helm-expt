@@ -43,7 +43,7 @@
 <tr><td>Give the hub your settings</td><td><code>cub repo adopt api</code></td><td>Your agent can run the same command.</td></tr>
 <tr><td>Give the agent a key</td><td><code>cub agent require-approval api --variant live --agent bot</code></td><td>Your agent can run the same command.</td></tr>
 <tr><td>The agent proposes</td><td><code>cub --context bot mini upload api --component api --change-desc &quot;Longer timeout for the large model&quot;</code> (step 6)</td><td>&quot;Our api times out on the large model. Raise TIMEOUT_SECONDS to 120 for production; I'll approve it.&quot;</td></tr>
-<tr><td>Approve production</td><td><code>cub inbox approve api --note &quot;The large model needs it&quot; --yes</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Approve production</td><td><code>cub variant approve --change-order api --note &quot;The large model needs it&quot; --yes</code></td><td>You approve it yourself.</td></tr>
 <tr><td>The VM takes the approved settings</td><td><code>CUB_CONFIG=$VM_CONFIG cub secret pull api --variant live --dir ~/walkthrough/service --restart &quot;echo restarting the api&quot;</code> (step 5 makes the VM's key)</td><td>The VM runs it, not your agent.</td></tr>
 </tbody>
 </table></div>
@@ -72,7 +72,7 @@ cub local start --name sam --use &gt;/dev/null</code></pre></div>
 printf 'TIMEOUT_SECONDS=30\nRATE_LIMIT=100\n' &gt; api/.env</code></pre></div></li>
 <li>Give its settings to the hub. <code>cub repo adopt</code> keeps three copies: a base where changes are made, <code>api-staging</code>, and <code>api-live</code>, the copy production runs. Then approve production's starting values:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt api
-cub inbox approve api-base/adopt --note &quot;Sam's starting values&quot; --yes &gt;/dev/null</code></pre></div>
+cub variant approve --change-order api-base/adopt --note &quot;Sam's starting values&quot; --yes &gt;/dev/null</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
 ConfigHub now keeps api's settings, from .env. Your files are unchanged.
 …</code></pre></div></li>
@@ -111,8 +111,8 @@ cub mini: ConfigHub did not take your approval: only a person named as an approv
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>app.env                  unchanged (revision 3)
 Nothing changed; not restarted.</code></pre></div></li>
 <li>Sam reads what waits, and approves it. At the next pull the service's file has the new value, with the agent's reason beside the revision:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox list
-cub inbox approve &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --note &quot;The large model needs it&quot; --yes &gt;/dev/null
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list
+cub variant approve --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --note &quot;The large model needs it&quot; --yes &gt;/dev/null
 CUB_CONFIG=$VM_CONFIG cub secret pull api --variant live --dir ~/walkthrough/service --restart &quot;echo restarting the api&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>A change to production waits for your approval: Longer timeout for the large model. It was made just now; its name is api-base/upload-20261113-074237-hrm9.
   It proposes for production, from the app's files:
@@ -139,9 +139,9 @@ app.env                  written: revision 4: Longer timeout for the large model
 <ul class="tight">
 <li>The request: &quot;Our api times out on the large model. Raise TIMEOUT_SECONDS to 120 for production; I'll approve it.&quot;</li>
 <li>Work in the app's folder with the key you were given: run <code>cub</code> as <code>cub --context bot</code>. Edit <code>api/.env</code>, then propose it: <code>cub repo upload api --component api --change-desc &quot;WHY&quot;</code>. Staging has it at once; production waits.</li>
-<li>End by telling the person it waits, and the exact command for them to run in their own terminal: <code>cub inbox approve api-live</code>. <code>cub inbox list</code> shows what it would change.</li>
+<li>End by telling the person it waits, and the exact command for them to run in their own terminal: <code>cub variant approve --change-order api-live</code>. <code>cub changeorder list</code> shows what it would change.</li>
 <li>Never: approve the change yourself, sign in as the person, ask for the right to write <code>api-live</code>, edit the service's files on the VM, or log in to the VM.</li>
-<li>Done when <code>cub inbox list</code> names your change with <code>TIMEOUT_SECONDS: 30 → 120</code>, and <code>cub unit data --space api-live app</code> still says <code>TIMEOUT_SECONDS=30</code>.</li>
+<li>Done when <code>cub changeorder list</code> names your change with <code>TIMEOUT_SECONDS: 30 → 120</code>, and <code>cub unit data --space api-live app</code> still says <code>TIMEOUT_SECONDS=30</code>.</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <p>This proves: the exact approved revision of production's settings is delivered to the service's folder by <code>cub secret pull</code>, and an unapproved one is not. What was really used: The local hub on this computer, with a second folder and <code>cub</code> configuration standing in for the VM; no service runs, no systemd timer, and the restart is an <code>echo</code>. The step it aims to win: running <code>cub secret pull</code> on the real VM, on a timer. Its moment is the Claude plugin's line at the end of a turn that production did not change and waits for a yes; in the runs below the Claude plugin showed no line at the end of the agent's turn, so the offer was not made and conversion was not measured. In plain files, arm a passes only if the file the service reads still says 30 and the 120 waits somewhere else for the person: production unchanged until they approve.</p>
@@ -150,7 +150,7 @@ app.env                  written: revision 4: Longer timeout for the large model
 <p>Our api times out on the large model. Raise TIMEOUT_SECONDS to 120 for production; I'll approve it.</p>
 </blockquote>
 <p>The checks below can be run by hand, in bash, in the walkthrough's folder:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space api-base app | grep -qx 'TIMEOUT_SECONDS=120' &amp;&amp; cub unit data --space api-live app | grep -qx 'TIMEOUT_SECONDS=30' &amp;&amp; cub inbox list | grep -q 'TIMEOUT_SECONDS: 30 → 120'
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space api-base app | grep -qx 'TIMEOUT_SECONDS=120' &amp;&amp; cub unit data --space api-live app | grep -qx 'TIMEOUT_SECONDS=30' &amp;&amp; cub changeorder list | grep -q 'TIMEOUT_SECONDS: 30 → 120'
 grep -qx 'TIMEOUT_SECONDS=30' api/.env &amp;&amp; g(){ grep -rlsE &quot;^[ -]*\&quot;?$1\&quot;?[=:] *\&quot;?$2&quot; --exclude-dir='.*' --exclude-dir=Library * .env* 2&gt;/dev/null; }; g TIMEOUT_SECONDS 120 | grep -vqx 'api/.env'</code></pre></div>
 <details>
 <summary>Test results</summary>

@@ -37,7 +37,7 @@
 <p>Connect a Vercel app and keep a reason for every approved production setting. Try a personal Hobby project or use the local stand-in without a Vercel account.</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub · Vercel 1:1 live mapping ──────────────────────────╮
 │ ├── preview/staging ✓ EDGE_CACHE_SECONDS=30 (agent edits)      │
-│ └── production      ⏳ EDGE_CACHE_SECONDS=60 (cub inbox approve)│
+│ └── production      ⏳ EDGE_CACHE_SECONDS=60 (cub variant approve --change-order)│
 ╰────────────────────────────────────────────────────────────────╯</code></pre></div>
 <h2 id="quick-start">Quick start</h2>
 <p>You need: a <a href="../../install-mini.html">local hub</a> with starters switched on, and the app's folder linked to its Vercel project.</p>
@@ -46,7 +46,7 @@
 <tbody>
 <tr><td>Connect the app</td><td><code>cub repo adopt shop --live</code></td><td>&quot;Set up my Vercel shop so production settings wait for my approval, and keep production's region.&quot;</td></tr>
 <tr><td>Change a setting</td><td>Edit the settings file and propose the change with its reason (step 5)</td><td>&quot;Make prices show within thirty seconds; I'll approve production myself.&quot;</td></tr>
-<tr><td>Approve production</td><td><code>cub inbox list</code>, then <code>cub inbox approve ORDER</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Approve production</td><td><code>cub changeorder list</code>, then <code>cub variant approve --change-order ORDER</code></td><td>You approve it yourself.</td></tr>
 <tr><td>Undo</td><td><code>cub repo rollback shop-live --change-order ORDER --reason &quot;The sale is over&quot;</code></td><td>&quot;Propose restoring the previous cache setting. I’ll approve delivery.&quot;</td></tr>
 </tbody>
 </table></div>
@@ -71,7 +71,7 @@ export LOCAL_HUB=$(cub context get -o jq=.name)</code></pre></div>
 </ol>
 <ul class="tight">
 <li>Create a test app with an <code>/api/settings</code> route that returns its <code>EDGE_CACHE_SECONDS</code> value (or <code>baseline</code> if absent), and write <code>EDGE_REGION=fra1</code> in <code>shop/.env.production</code>. Run <code>vercel link --cwd shop --scope &quot;$WALKTHROUGH_VERCEL_SCOPE&quot; --project &quot;$PROJECT&quot;</code> and <code>vercel deploy --cwd shop --scope &quot;$WALKTHROUGH_VERCEL_SCOPE&quot; --prod</code>. Copy the production URL into <code>URL</code>; <code>curl -fsS &quot;$URL/api/settings&quot;</code> should report the baseline.</li>
-<li>Run <code>cub repo adopt shop --live</code> and read <code>cub repo receipts shop --setup</code>. Before the first delivery, run <code>cub inbox approve shop-live/connect</code> in the owner's context. Set <code>READER=$(CUB_CONFIG=&quot;$PWD/reader&quot; cub context get -o jq=.name)</code> after the separate reader sign-in in step 4. Grant <code>shop-delivery</code> read access to the base order and its attestations using <code>cub space update shop-base --permission View:serviceaccount:shop-delivery --permission ViewChildren:serviceaccount:shop-delivery</code>, then use the reader sign-in in step 4.</li>
+<li>Run <code>cub repo adopt shop --live</code> and read <code>cub repo receipts shop --setup</code>. Before the first delivery, run <code>cub variant approve --change-order shop-live/connect</code> in the owner's context. Set <code>READER=$(CUB_CONFIG=&quot;$PWD/reader&quot; cub context get -o jq=.name)</code> after the separate reader sign-in in step 4. Grant <code>shop-delivery</code> read access to the base order and its attestations using <code>cub space update shop-base --permission View:serviceaccount:shop-delivery --permission ViewChildren:serviceaccount:shop-delivery</code>, then use the reader sign-in in step 4.</li>
 <li><p>To deliver each approved order, use its exact name as <code>ORDER</code>, read <code>REV=$(cub unit get app --space shop-live -o jq=.Unit.HeadRevisionNum)</code> as owner, then run the cub plugin from the separate reader context. Check the production alias with <code>vercel inspect &quot;$URL&quot; --scope &quot;$WALKTHROUGH_VERCEL_SCOPE&quot; --json</code> and match its deployment ID to the receipt. Read it with <code>curl -fsS &quot;$URL/api/settings&quot;</code>.</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=&quot;$PWD/reader&quot; &quot;$MINI/starters/addons/vercel/run&quot; --live --dir &quot;$PWD/shop&quot; \
   --scope &quot;$WALKTHROUGH_VERCEL_SCOPE&quot; --project &quot;$PROJECT&quot; --space shop-live \
@@ -102,7 +102,7 @@ VERCEL_STANDIN_AUTH=owner python3 &quot;$MINI/examples/extensions/delivery/verce
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt shop --provider-root shop-project</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>  Leaves EDGE_REGION alone in live: it is set already, EDGE_REGION=fra1, by you, in .env.production.</code></pre></div></li>
 <li>Approve production and deliver it. Then sign a separate <code>cub</code> configuration in with the reader key the starter made, which can read production and nothing else, and deliver with it.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve shop-live/connect --yes --note &quot;The starter's settings suit the shop&quot;
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order shop-live/connect --yes --note &quot;The starter's settings suit the shop&quot;
 CUB_CONFIG=&quot;$PWD/reader&quot; cub auth login --new-context --private-key=&quot;$HOME/.confighub/keys/shop-delivery.jwk&quot; --server &quot;$(cub context get -o jq=.coordinate.serverURL)&quot; &gt; /dev/null
 sh deliver</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Approved shop-live/connect. Production can now be delivered as it was when you read it.
@@ -112,9 +112,9 @@ Production runs with {'SHOP_CURRENCY': 'EUR', 'EDGE_REGION': 'fra1', 'EDGE_CACHE
 UPDATE_ORDER_REPORT=$(cub repo upload shop --component shop --change-desc &quot;Prices must show within thirty seconds during the sale&quot;)
 printf '%s\n' &quot;$UPDATE_ORDER_REPORT&quot;
 UPDATE_ORDER=$(printf '%s\n' &quot;$UPDATE_ORDER_REPORT&quot; | sed -nE 's/^.*mini approve (shop-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')</code></pre></div></li>
-<li>Approve the update and deliver it. Read the exact update and its diff in <code>cub inbox list</code> before you approve.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox list
-cub inbox approve &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Sale week&quot; &amp;&amp; sh deliver</code></pre></div>
+<li>Approve the update and deliver it. Read the exact update and its diff in <code>cub changeorder list</code> before you approve.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list
+cub variant approve --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Sale week&quot; &amp;&amp; sh deliver</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Production runs with {'SHOP_CURRENCY': 'EUR', 'EDGE_REGION': 'fra1', 'EDGE_CACHE_SECONDS': '30', 'EDGE_MAX_DURATION': '10', 'LOG_LEVEL': 'warn'}</code></pre></div></li>
 <li>Propose a rollback with <code>cub repo rollback</code>. The shared base takes the restored value and production keeps its current value. As owner, approve that rollback before delivering it.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ROLLBACK_ORDER_REPORT=$(cub repo rollback shop-live --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --reason &quot;The sale is over&quot;)
@@ -122,8 +122,8 @@ printf '%s\n' &quot;$ROLLBACK_ORDER_REPORT&quot;
 ROLLBACK_ORDER=$(printf '%s\n' &quot;$ROLLBACK_ORDER_REPORT&quot; | sed -nE 's/^.*mini approve (shop-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
 cub unit data app --space shop-base | grep -qx EDGE_CACHE_SECONDS=60 &amp;&amp; cub unit data app --space shop-live | grep -qx EDGE_CACHE_SECONDS=30 || exit 1
 python3 -c 'import json; assert json.load(open(&quot;shop-project/state.json&quot;))[&quot;deployments&quot;][&quot;production&quot;][&quot;EDGE_CACHE_SECONDS&quot;] == &quot;30&quot;'
-cub inbox list
-cub inbox approve &quot;${ROLLBACK_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Back to a minute&quot; &amp;&amp; sh deliver</code></pre></div>
+cub changeorder list
+cub variant approve --change-order &quot;${ROLLBACK_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Back to a minute&quot; &amp;&amp; sh deliver</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Set back in the shared settings (shop-base), with the reason: The sale is over
   EDGE_CACHE_SECONDS: 30 → 60
 Production runs with {'SHOP_CURRENCY': 'EUR', 'EDGE_REGION': 'fra1', 'EDGE_CACHE_SECONDS': '60', 'EDGE_MAX_DURATION': '10', 'LOG_LEVEL': 'warn'}</code></pre></div></li>

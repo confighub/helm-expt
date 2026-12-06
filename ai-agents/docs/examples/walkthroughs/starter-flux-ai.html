@@ -77,7 +77,7 @@ cp examples/gitops-ai/flux/skills/flux-with-confighub/SKILL.md .claude/skills/fl
 <ul class="tight">
 <li><strong>Use Flux CLI / Flux MCP</strong> for live cluster reconciliation, <code>Kustomization</code> and <code>HelmRelease</code> health, and cluster events.</li>
 <li><strong>Use ConfigHub</strong> (<code>/confighub:inventory</code>, <code>/confighub:why</code>, <code>cub repo upload --change-desc</code>) for repo mapping, cross-environment diffs, change history, and Kustomize production proposals.</li>
-<li><strong>Never</strong> run <code>cub inbox approve</code>, <code>cub repo deploy-from-hub</code>, or <code>kubectl apply</code> against a production cluster yourself. Always hand the exact printed <code>cub inbox approve BASE/ORDER</code> command to the person.</li>
+<li><strong>Never</strong> run <code>cub variant approve --change-order</code>, <code>cub repo deploy-from-hub</code>, or <code>kubectl apply</code> against a production cluster yourself. Always hand the exact printed <code>cub variant approve --change-order BASE/ORDER</code> command to the person.</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">

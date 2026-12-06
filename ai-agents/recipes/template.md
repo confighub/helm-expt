@@ -49,7 +49,7 @@ List the exact files or directories that identify this stack (for example: `fly.
 
 ## 4. Production Approval Gate
 - Commands agents must NEVER run directly against production (e.g., `fly secrets set`, `vercel env add ... production`, `kubectl apply` on prod context).
-- Exact proposal flow (`--change-desc "<reason>"`) and human-only approval command (`cub inbox approve <BASE/ORDER>` + human delivery command).
+- Exact proposal flow (`--change-desc "<reason>"`) and human-only approval command (`cub variant approve --change-order <BASE/ORDER>` + human delivery command).
 
 ## 5. PR Config Receipt
 Before opening a pull request that changes configuration, attach a secret-redacted receipt:

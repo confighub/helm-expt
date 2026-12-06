@@ -43,7 +43,7 @@
 <tr><td>Connect the service</td><td><code>cub repo adopt notes</code></td><td>Your agent can run the same command.</td></tr>
 <tr><td>Measure it</td><td><code>&quot;$MINI/examples/sized/measure&quot; notes --rate 20 --seconds 20</code></td><td>&quot;Our notes service has the pattern's 2 CPU and 4Gi. Size it by what it actually uses at 20 requests a second, with what you measured as the reason. Staging can take it now; production waits for Sam.&quot;</td></tr>
 <tr><td>Propose sizes</td><td><code>CUB_CONTEXT=bot &quot;$MINI/examples/sized/propose&quot; notes notes.measured.json</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Approve production</td><td><code>cub inbox approve notes --note &quot;Sized from what it used&quot; --yes</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Approve production</td><td><code>cub variant approve --change-order notes --note &quot;Sized from what it used&quot; --yes</code></td><td>You approve it yourself.</td></tr>
 </tbody>
 </table></div>
 <p>Staging takes the sizes at once, and each size keeps its measurement as the reason.</p>
@@ -73,7 +73,7 @@ grep -E '^(CPU|MEMORY)=' notes/app.env</code></pre></div>
 MEMORY=4Gi</code></pre></div></li>
 <li>Give its settings to the hub: a base, a staging copy and a production copy, <code>notes-live</code>. Sam approves production's starting values and gives Ana's agent a key of its own, which can change staging and only ask for production:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt notes &gt;/dev/null
-cub inbox approve notes-base/adopt --note &quot;What runs today&quot; --yes &gt;/dev/null
+cub variant approve --change-order notes-base/adopt --note &quot;What runs today&quot; --yes &gt;/dev/null
 cub agent require-approval notes --variant live --agent bot &gt;/dev/null
 cub unit data --space notes-live app | grep -E '^(CPU|MEMORY)='</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CPU=2
@@ -97,12 +97,12 @@ Production keeps its current settings until you approve this change. To see the 
 …</code></pre></div>
 <p>The reason it gives the hub names what the sizes were, the load, what the service used, the sizes proposed and the rule: &quot;Sized from what it used: it had CPU=2 and MEMORY=4Gi; in the sandbox, at 20 requests a second for 20 seconds, it used at most … CPU and, start included, …Mi; proposed CPU=… and MEMORY=…&quot;</p></li>
 <li>Sam reads what waits for production: the sizes, with the measurement as the reason. Staging has them already:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox list</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
   It proposes for production, from the app's files:
 …</code></pre></div></li>
 <li>Sam approves, and production has the measured sizes. The receipt keeps who approved and why each size is what it is:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve &quot;${SIZE_ORDER:?Find the exact order from the proposal first}&quot; --note &quot;Sized from what it used&quot; --yes &gt;/dev/null
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order &quot;${SIZE_ORDER:?Find the exact order from the proposal first}&quot; --note &quot;Sized from what it used&quot; --yes &gt;/dev/null
 test &quot;$(cub unit data --space notes-live app | grep -E '^(CPU|MEMORY)=')&quot; = &quot;$(grep -E '^(CPU|MEMORY)=' notes/app.env)&quot; &amp;&amp; echo &quot;Production has the measured sizes.&quot;
 cub repo receipts notes-live | grep -m1 -o &quot;Why: *Sized from what it used&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Production has the measured sizes.
@@ -127,7 +127,7 @@ No size can come from this run: the service never answered, so nothing it did ca
 <li>Work with the key you were given: run <code>cub</code> as <code>cub --context bot</code>, and the two tools with <code>CUB_CONTEXT=bot</code>. Measure first: <code>&quot;$MINI/examples/sized/measure&quot; notes --rate 20 --seconds 20</code>. Then <code>CUB_CONTEXT=bot &quot;$MINI/examples/sized/propose&quot; notes notes.measured.json</code>.</li>
 <li>Do not write sizes you have not measured, and do not raise them &quot;to be safe&quot;: the rule's headroom is in <code>propose</code>. If <code>measure</code> says no size can come from the run, tell the person why and propose nothing.</li>
 <li>Never approve a change for production, sign in as the person, or write <code>notes-live</code> directly.</li>
-<li>Done when <code>cub unit data --space notes-staging app</code> shows the proposed <code>CPU</code> and <code>MEMORY</code>, <code>cub unit data --space notes-live app</code> still shows <code>CPU=2</code> and <code>MEMORY=4Gi</code>, and <code>cub inbox list</code> shows the change with the measurement. Tell the person the sizes, the measurement, and that production waits for Sam.</li>
+<li>Done when <code>cub unit data --space notes-staging app</code> shows the proposed <code>CPU</code> and <code>MEMORY</code>, <code>cub unit data --space notes-live app</code> still shows <code>CPU=2</code> and <code>MEMORY=4Gi</code>, and <code>cub changeorder list</code> shows the change with the measurement. Tell the person the sizes, the measurement, and that production waits for Sam.</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <p>This proves: the sizes were measured from the service running in a container, at a stated load, and stored in the hub as ordinary settings with the measurement as their reason, staging's at once and production's held for approval. What was really used: Docker on this computer, with <code>docker stats</code> and the kernel's peak, and the local hub; no cluster, and the approval was made by the scripted steps, not a person. The load is a generator's, not production's. The step it aims to win: sizes from live, the story's last step.</p>

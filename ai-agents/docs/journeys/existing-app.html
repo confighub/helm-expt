@@ -84,14 +84,14 @@
 <p>Edit files with your agent as usual. Your agent uploads changes with <code>cub repo upload APP-FOLDER --component APP --change-desc &quot;WHY&quot;</code>:</p>
 <ul class="tight">
 <li><strong><code>staging</code></strong> updates immediately.</li>
-<li><strong><code>live</code> (production)</strong> stays unchanged and creates a pending change order. Run <code>cub inbox list</code> in your terminal to inspect, then <code>cub inbox approve</code> or <code>cub inbox refuse APP-base/ORDER --reason &quot;WHY&quot;</code>.</li>
+<li><strong><code>live</code> (production)</strong> stays unchanged and creates a pending change order. Run <code>cub changeorder list</code> in your terminal to inspect, then <code>cub variant approve --change-order</code> or <code>cub variant approve --change-order APP-base/ORDER --reject --note &quot;WHY&quot;</code>.</li>
 <li><strong>Connected deployment:</strong> Running services read approved <code>live</code> values once you connect delivery (<a href="../agent-workflow.html#where-the-app-runs">where the app runs</a> · <a href="gitops-app.html">Argo CD / Flux repos</a> · <a href="../approvals.html#verify-the-result">verify live state</a>).</li>
 </ul>
 <h2 id="what-you-have-now--what-to-try-next">What you have now &amp; what to try next</h2>
 <p>You have unchanged source files, <code>base</code> / <code>staging</code> / <code>live</code> copies in your local hub, a scoped <code>APP-agent</code> key that can propose but never approve production, and a local prompt history record.</p>
 <p>Try next in the same repo:</p>
 <ol class="tight">
-<li>Ask the agent to raise a limit for production → run <code>cub inbox list</code> in your terminal to approve or refuse it.</li>
+<li>Ask the agent to raise a limit for production → run <code>cub changeorder list</code> in your terminal to approve or refuse it.</li>
 <li>Type <code>/confighub:why SETTING_NAME</code> in Claude Code to see every change and prompt behind it.</li>
 <li>Run <code>cub repo status APP</code> (or <code>cub agent card</code>) to inspect copies, keys, rules, and overrides.</li>
 </ol>

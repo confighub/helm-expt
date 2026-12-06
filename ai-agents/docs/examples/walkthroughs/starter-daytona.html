@@ -40,7 +40,7 @@
 │ ├── 1. sandbox  ● daytona/dev-box  BATCH_SIZE: 120 → 240 ✓     │
 │ ├── 2. teardown ✗ sandbox deleted  container &amp; local disk wiped│
 │ └── 3. durable  ⏳ prod waiting    staging=240 · prod=120 (1:1)│
-│                 └── your gate: cub inbox approve APP            │
+│                 └── your gate: cub variant approve --change-order APP            │
 ╰────────────────────────────────────────────────────────────────╯</code></pre></div>
 <h2 id="quick-start">Quick start</h2>
 <p>You need: Claude Code with the <a href="../../plugin-readme.html#install">ConfigHub plugin</a>, the <code>daytona</code> command signed in (<code>daytona login</code>), and a started sandbox that holds a copy of your app, as it does for your agent's work.</p>
@@ -50,7 +50,7 @@
 <tr><td>Connect your app</td><td><code>/confighub:staging</code> in the app's folder, in Claude Code</td><td>You type it yourself.</td></tr>
 <tr><td>Run it in your sandbox</td><td><code>cub env preview --staging --daytona SANDBOX</code> or <code>confighub mini exec --app APP --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- daytona exec -- CMD</code></td><td>&quot;Run this app in my Daytona sandbox dev-box in test mode, block live keys, and save tuned settings.&quot;</td></tr>
 <tr><td>Try a change</td><td><code>cub repo set APP KEY=VALUE --variant staging --change-desc &quot;Why&quot;</code>, then run it again</td><td>&quot;Try a batch limit of 240 in staging because the queue spiked, run it in the sandbox again, and propose it for production.&quot;</td></tr>
-<tr><td>Approve or refuse</td><td><code>cub inbox approve APP</code> or <code>cub inbox refuse APP --reason &quot;Why&quot;</code></td><td>You decide yourself.</td></tr>
+<tr><td>Approve or refuse</td><td><code>cub variant approve --change-order APP</code> or <code>cub variant approve --change-order APP --reject --note &quot;Why&quot;</code></td><td>You decide yourself.</td></tr>
 <tr><td>Reach from cloud sandboxes (shared hub)</td><td><code>cub context create shared --server https://hub.confighub.com &amp;&amp; cub --context shared auth login</code> (or your self-hosted hub URL), then copy the app up with <code>cub local copy</code></td><td>&quot;Copy this app to my <code>shared</code> hub context so cloud Daytona sandboxes can reach staging without my laptop.&quot;</td></tr>
 </tbody>
 </table></div>

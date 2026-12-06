@@ -111,7 +111,7 @@
 cub server local up   # or: cub local start
 cub repo adopt . --name myapp
 cub agent require-approval myapp --variant live --agent myapp-agent
-cub inbox list</code></pre></div>
+cub changeorder list</code></pre></div>
       <p class="small"><a href="docs/install-mini.html">Install Local Hub (<code>cub-server</code>)</a> · <a href="docs/ci-and-sandboxes.html">CI &amp; sandboxes</a></p>
     </div>
   </div>
@@ -120,8 +120,8 @@ cub inbox list</code></pre></div>
 <section id="approvals">
   <h2>Review, approve, refuse, or roll back</h2>
   <p>The agent proposes changes using its own scoped key. You inspect and decide in your own terminal using the order IDs shown below.</p>
-    <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox list</code></pre></div>
-  <p>Review the proposed values. To approve one, run <code>cub inbox approve BASE/ORDER</code> with the exact ID shown. To decline it, run <code>cub inbox refuse BASE/ORDER --reason "Why"</code>. You can leave it pending and come back later.</p>
+    <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list</code></pre></div>
+  <p>Review the proposed values. To approve one, run <code>cub variant approve --change-order BASE/ORDER</code> with the exact ID shown. To decline it, run <code>cub variant approve --change-order BASE/ORDER --reject --note "Why"</code>. You can leave it pending and come back later.</p>
   <p>To undo an approved change, run <code>cub repo rollback APP-live --change-order BASE/ORDER --reason "Why"</code> with your app and order. Review the new proposal before production changes.</p>
   <div class="callout">
     <strong>No lock-in and a clean exit ramp.</strong> Your original files are never modified during adopt. At any point you can export every setting back to plain files (<code>cub repo back-to-git</code>) and stop or remove the Local Hub (<code>cub local stop</code> / <code>cub local uninstall --delete-data</code>). <a href="docs/journeys/going-back.html">Going back and uninstalling</a> · <a href="docs/approvals.html">Approvals detail</a>.

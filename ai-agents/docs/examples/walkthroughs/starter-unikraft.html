@@ -40,7 +40,7 @@
 │ ├── staging     ✓ updated by agent   INCIDENT_BANNER=&quot;Delayed&quot; │
 │ └── production  ⏳ waiting for you   INCIDENT_BANNER=&quot;Normal&quot;  │
 │                 ├── 1:1 live target: Unikraft service (digest) │
-│                 └── your gate: cub inbox approve APP            │
+│                 └── your gate: cub variant approve --change-order APP            │
 ╰────────────────────────────────────────────────────────────────╯</code></pre></div>
 <h2 id="quick-start">Quick start</h2>
 <p>You need: Claude Code with the <a href="../../plugin-readme.html#install">ConfigHub plugin</a>, the <code>unikraft</code> command signed in (<code>unikraft login</code>), and your app's folder, whose service runs one or more instances of an image pinned by digest.</p>
@@ -49,8 +49,8 @@
 <tbody>
 <tr><td>Connect your service</td><td><code>/confighub:staging --unikraft SERVICE</code> in the app's folder, in Claude Code</td><td>You type it yourself: naming the service is your step.</td></tr>
 <tr><td>Change a setting</td><td><code>cub repo set APP KEY=VALUE --variant live --change-desc &quot;Why&quot;</code></td><td>&quot;Turn on the incident banner in production. I'll approve it.&quot;</td></tr>
-<tr><td>Approve it</td><td><code>cub inbox approve APP</code>; the first time, it also asks once whether production goes to the service</td><td>You approve it yourself.</td></tr>
-<tr><td>Undo</td><td><code>cub repo rollback APP --reason &quot;Why&quot;</code>, then <code>cub inbox approve APP</code></td><td>&quot;Propose turning the banner off again. I'll approve it.&quot;</td></tr>
+<tr><td>Approve it</td><td><code>cub variant approve --change-order APP</code>; the first time, it also asks once whether production goes to the service</td><td>You approve it yourself.</td></tr>
+<tr><td>Undo</td><td><code>cub repo rollback APP --reason &quot;Why&quot;</code>, then <code>cub variant approve --change-order APP</code></td><td>&quot;Propose turning the banner off again. I'll approve it.&quot;</td></tr>
 </tbody>
 </table></div>
 <p>The first step downloads the local hub if it is not there, and reads only. Credentials stay in the instance and never enter the hub; each approval hands them to the new instance as they are.</p>

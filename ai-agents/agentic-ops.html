@@ -53,7 +53,7 @@
     <div class="card">
       <span class="badge ok">How ConfigHub helps</span>
       <h3>Validate, approve, mount as OCI</h3>
-      <p class="small">Auto-validate structured YAML with <code>--validate-config</code>, review diffs and reasons in <code>cub inbox</code>, and ship immutable OCI Config Bundles via Kubernetes 1.36+ <code>volumes[].image</code>.</p>
+      <p class="small">Auto-validate structured YAML with <code>--validate-config</code>, review diffs and reasons in <code>cub changeorder / cub variant approve</code>, and ship immutable OCI Config Bundles via Kubernetes 1.36+ <code>volumes[].image</code>.</p>
     </div>
     <div class="card">
       <span class="badge soft">Why pick ConfigHub</span>
@@ -94,10 +94,10 @@
 
 <section id="slide-1">
   <h2>1. The same 5-step safety loop that made AI coding work</h2>
-  <p>ConfigHub gives operational state a config compiler (<code>--validate-config</code>), human approval in <code>cub inbox</code>, digest-pinned OCI Config Bundles, and full <code>cub audit</code> traceability.</p>
+  <p>ConfigHub gives operational state a config compiler (<code>--validate-config</code>), human approval in <code>cub changeorder / cub variant approve</code>, digest-pinned OCI Config Bundles, and full <code>cub audit</code> traceability.</p>
   <div class="slide-frame">
     <a href="assets/slides/01-code-vs-agentic-ops.svg" target="_blank" rel="noopener" title="Open full-size SVG">
-      <img src="assets/slides/01-code-vs-agentic-ops.svg" width="1200" height="675" alt="Side-by-side 5-step loop comparing AI Coding (GitHub, CI, PR Approval, Immutable OCI, Safe Rollout) with ConfigHub Agentic Ops (Structured YAML, --validate-config, cub inbox Approval, Immutable OCI Config Bundles, and K8s volumes[].image mount)">
+      <img src="assets/slides/01-code-vs-agentic-ops.svg" width="1200" height="675" alt="Side-by-side 5-step loop comparing AI Coding (GitHub, CI, PR Approval, Immutable OCI, Safe Rollout) with ConfigHub Agentic Ops (Structured YAML, --validate-config, cub changeorder / cub variant approve Approval, Immutable OCI Config Bundles, and K8s volumes[].image mount)">
     </a>
   </div>
   <div class="slide-actions small">
@@ -136,10 +136,10 @@
 
 <section id="slide-4">
   <h2>4. Self-service PR environments with built-in SRE approval</h2>
-  <p>One PR label or agent prompt creates an isolated environment inheriting org rules, auto-validates every edit, queues production diffs in <code>cub inbox</code>, and tears down cleanly when the PR closes.</p>
+  <p>One PR label or agent prompt creates an isolated environment inheriting org rules, auto-validates every edit, queues production diffs in <code>cub changeorder / cub variant approve</code>, and tears down cleanly when the PR closes.</p>
   <div class="slide-frame">
     <a href="assets/slides/04-pr-label-isolated-envs.svg" target="_blank" rel="noopener" title="Open full-size SVG">
-      <img src="assets/slides/04-pr-label-isolated-envs.svg" width="1200" height="675" loading="lazy" alt="5-step workflow: PR label or agent prompt creates an isolated environment inheriting org rules, edits auto-validate and queue in cub inbox, SRE approves to mount an immutable OCI bundle with zero Docker rebuilds, and the environment tears down cleanly on close">
+      <img src="assets/slides/04-pr-label-isolated-envs.svg" width="1200" height="675" loading="lazy" alt="5-step workflow: PR label or agent prompt creates an isolated environment inheriting org rules, edits auto-validate and queue in cub changeorder / cub variant approve, SRE approves to mount an immutable OCI bundle with zero Docker rebuilds, and the environment tears down cleanly on close">
     </a>
   </div>
   <div class="slide-actions small">
@@ -178,7 +178,7 @@
   <p>Update the shared base once for NIST <code>ML-KEM</code> / <code>ML-DSA</code> hybrid TLS, rehearse in isolated sandboxes, and roll signed OCI bundles across every cluster with full <code>cub audit</code> compliance proof.</p>
   <div class="slide-frame">
     <a href="assets/slides/06-pqc-fleet-blitz-via-oci.svg" target="_blank" rel="noopener" title="Open full-size SVG">
-      <img src="assets/slides/06-pqc-fleet-blitz-via-oci.svg" width="1200" height="675" loading="lazy" alt="Post-Quantum Cryptography fleet rollout diagram: inventory legacy ciphers and patch the shared base once, validate and approve via cub inbox, rehearse in isolated sandboxes, and roll signed OCI bundles to every Kubernetes cluster with cub audit compliance proof">
+      <img src="assets/slides/06-pqc-fleet-blitz-via-oci.svg" width="1200" height="675" loading="lazy" alt="Post-Quantum Cryptography fleet rollout diagram: inventory legacy ciphers and patch the shared base once, validate and approve via cub changeorder / cub variant approve, rehearse in isolated sandboxes, and roll signed OCI bundles to every Kubernetes cluster with cub audit compliance proof">
     </a>
   </div>
   <div class="slide-actions small">

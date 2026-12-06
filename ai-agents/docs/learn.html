@@ -91,7 +91,7 @@
 <p><strong>Try this (2 minutes):</strong></p>
 <ol class="tight">
 <li><strong>See earlier work stay protected:</strong> In that fresh chat, ask your agent to turn <code>cache</code> back to <code>false</code>. In Claude Code, ConfigHub surfaces the earlier value and your Saturday sale reason <em>before</em> overwriting it. <em>(Across the 190-session silent-undo subset of our 440-session vendor-run eval, ConfigHub recorded <code>0</code> silent undos vs <code>144</code> without it—<a href="evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">see evidence &amp; method</a>.)</em></li>
-<li><strong>Approve production on your terms:</strong> The plugin alone refuses direct production secret/env commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>, <code>unikraft instances run -e</code>) once so the agent pauses and asks you (plain <code>fly deploy</code> / <code>vercel --prod</code> are not blocked by hooks); adding a hub in Part 2 enforces a hard server-side approval gate where the agent proposes and <strong>you approve (<code>cub inbox approve BASE/ORDER</code>) and deliver (<code>cub repo deliver</code>) in your terminal</strong>.</li>
+<li><strong>Approve production on your terms:</strong> The plugin alone refuses direct production secret/env commands (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>, <code>unikraft instances run -e</code>) once so the agent pauses and asks you (plain <code>fly deploy</code> / <code>vercel --prod</code> are not blocked by hooks); adding a hub in Part 2 enforces a hard server-side approval gate where the agent proposes and <strong>you approve (<code>cub variant approve --change-order BASE/ORDER</code>) and deliver (<code>cub repo deliver</code>) in your terminal</strong>.</li>
 <li><p><strong>Lock sensitive keys:</strong> Freeze any key you want untouched until you say otherwise:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent lock STRIPE_MODE --reason &quot;Keep test mode&quot;</code></pre></div>
 <p><em>(Check active locks and recent reasons anytime with <code>cub agent card</code>; unlock later with <code>cub agent lock --unlock STRIPE_MODE</code>.)</em></p></li>
@@ -132,13 +132,13 @@
 <li>Ask your agent to promote the warmer greeting to <code>staging</code>—it updates immediately.</li>
 <li>Now ask your agent to promote that change to <code>production</code>. Instead of writing straight to production, ConfigHub queues it cleanly at <code>⏳ waiting</code>.</li>
 <li><p>Review the exact diff and reason, then approve it yourself:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox list --card</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list</code></pre></div></li>
 </ol>
 <p>Every ConfigHub status card uses the same three clear states:</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Badge</th><th>What it means</th><th>What you do</th></tr></thead>
 <tbody>
-<tr><td><code>⏳ waiting</code></td><td>Ready for <strong>your yes</strong> (prod approval, sandbox promotion, upgrade)</td><td>Review &amp; approve (<code>cub inbox list --card</code>)</td></tr>
+<tr><td><code>⏳ waiting</code></td><td>Ready for <strong>your yes</strong> (prod approval, sandbox promotion, upgrade)</td><td>Review &amp; approve (<code>cub changeorder list</code>)</td></tr>
 <tr><td><code>↻ syncing</code> / <code>⚠ drifted</code></td><td>Delivering to your host, or live host differs from approved config</td><td>Inspect 1:1 check (<code>cub repo deliver --compare --card</code>)</td></tr>
 <tr><td><code>✓ recorded</code> / <code>✓ in sync</code></td><td>Saved to memory or matching your live host</td><td>Nothing—you’re good</td></tr>
 </tbody>
@@ -215,7 +215,7 @@
 <tr><td>Lock a sensitive key against agent edits</td><td><code>cub agent lock KEY --reason &quot;...&quot;</code></td></tr>
 <tr><td>Undo only config edits (leave code untouched)</td><td><code>cub agent undo --dry-run</code></td></tr>
 <tr><td>Add previews, staging, and gated production</td><td><code>/confighub:staging</code> (Zero → Local Hub)</td></tr>
-<tr><td>Review &amp; approve changes waiting for you</td><td><code>cub inbox list --card</code> / <code>cub inbox approve</code></td></tr>
+<tr><td>Review &amp; approve changes waiting for you</td><td><code>cub changeorder list</code> / <code>cub variant approve --change-order</code></td></tr>
 <tr><td>Check live host vs. approved config (1:1 drift)</td><td><code>cub repo deliver --compare --card</code></td></tr>
 <tr><td>Start a new app inheriting shared defaults</td><td><code>cub repo adopt FOLDER --pattern APP</code> or <code>cub repo starter</code></td></tr>
 <tr><td>Map an unfamiliar GitOps repo (read-only)</td><td><code>/confighub:inventory</code></td></tr>

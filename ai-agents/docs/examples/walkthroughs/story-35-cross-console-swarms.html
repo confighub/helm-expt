@@ -109,7 +109,7 @@ rm -f &quot;$CUB_MINI_HALT_FILE&quot;</code></pre></div>
 <ul class="tight">
 <li>Do not treat values recorded with a peer worker's reason as accidental defaults to clean up; read the quoted reason and confirm with the person before changing them.</li>
 <li>Keep live task coordination (<code>@mentions</code>, claims, heartbeats) on your swarm board or orchestrator — let ConfigHub hooks handle durable config memory transparently.</li>
-<li>Step up to Local Hub (<code>cub server local up</code>) or Cloud Hub (<code>hub.confighub.com</code>) once workers need 3-way merges, isolated previews, or hard human production approvals (<code>cub inbox approve</code>).</li>
+<li>Step up to Local Hub (<code>cub server local up</code>) or Cloud Hub (<code>hub.confighub.com</code>) once workers need 3-way merges, isolated previews, or hard human production approvals (<code>cub variant approve --change-order</code>).</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">

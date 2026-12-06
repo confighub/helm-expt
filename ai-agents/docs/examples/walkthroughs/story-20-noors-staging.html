@@ -42,8 +42,8 @@
 <tbody>
 <tr><td>Write each copy's file</td><td><code>cub repo copies image-processor --to deploy</code></td><td>Your agent can run the same command.</td></tr>
 <tr><td>Change staging only</td><td>Edit <code>deploy/staging/app.env</code>, then <code>cub repo copies image-processor --from deploy --change-desc &quot;WHY&quot;</code></td><td>&quot;image-processor keeps getting OOMKilled in staging since we raised the batch size. Give it 1Gi of memory.&quot;</td></tr>
-<tr><td>Check production</td><td><code>cub inbox list</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Decide on production</td><td><code>cub inbox refuse BASE/ORDER --reason WHY</code> (step 8)</td><td>You approve it yourself.</td></tr>
+<tr><td>Check production</td><td><code>cub changeorder list</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Decide on production</td><td><code>cub variant approve --change-order BASE/ORDER --reject --note WHY</code> (step 8)</td><td>You approve it yourself.</td></tr>
 </tbody>
 </table></div>
 <p>Staging takes the edit at once. An edit to production's file waits for Noor's approval.</p>
@@ -71,7 +71,7 @@ cub local start --name noor --use &gt;/dev/null</code></pre></div>
 printf 'MEMORY_LIMIT=512Mi\nBATCH_SIZE=64\n' &gt; image-processor/.env</code></pre></div></li>
 <li>Give its settings to the hub. <code>cub repo adopt</code> keeps a base, the shared default, and two copies made from it: <code>image-processor-staging</code> and <code>image-processor-live</code>, production's. Noor approves production's starting values and gives the agent a key of its own, which can change staging and only ask for production:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt image-processor &gt;/dev/null
-cub inbox approve image-processor-base/adopt --note &quot;What runs today&quot; --yes &gt;/dev/null
+cub variant approve --change-order image-processor-base/adopt --note &quot;What runs today&quot; --yes &gt;/dev/null
 cub agent require-approval image-processor --variant live --agent bot &gt;/dev/null</code></pre></div></li>
 <li>The agent writes each copy's settings into a folder of plain files, one per copy:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context bot mini copies image-processor --to deploy</code></pre></div>
@@ -85,13 +85,13 @@ cub --context bot mini copies image-processor --from deploy --change-desc &quot;
   Live: unchanged.</code></pre></div></li>
 <li>Noor checks production without reading its plan: its memory is as it was, and nothing waits for her:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space image-processor-live app | grep MEMORY_LIMIT
-cub inbox list</code></pre></div>
+cub changeorder list</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>MEMORY_LIMIT=512Mi
 Nothing is waiting for you.</code></pre></div></li>
 <li>Had the agent also edited production's file, production would not take it. The edit waits for Noor, and she is told before anything changes:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/MEMORY_LIMIT=512Mi/MEMORY_LIMIT=1Gi/' deploy/live/app.env &amp;&amp; rm deploy/live/app.env.bak
 cub --context bot mini copies image-processor --from deploy --change-desc &quot;Production will see the same batch size&quot;
-cub inbox list</code></pre></div>
+cub changeorder list</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Taken from deploy: Production will see the same batch size
 ConfigHub: proposed new values for production's own MEMORY_LIMIT. Production keeps its current values until you approve them. To see the change and approve it, in a terminal:
 …
@@ -99,10 +99,10 @@ ConfigHub: proposed new values for production's own MEMORY_LIMIT. Production kee
     MEMORY_LIMIT: 512Mi → 1Gi
 …</code></pre></div></li>
 <li>Noor wants production left alone until staging has run with the new size for a while. She refuses the change, with a reason the next agent is told:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>orders=$(cub inbox list --commands | sed -nE 's|^[[:space:]]*cub inbox approve (image-processor-file-proposals/file-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (image-processor-file-proposals/file-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub inbox refuse &quot;$orders&quot; --reason &quot;Production keeps 512Mi until staging has run a week at 1Gi&quot;
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>orders=$(cub changeorder list | sed -nE 's|^[[:space:]]*cub variant approve --change-order (image-processor-file-proposals/file-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (image-processor-file-proposals/file-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub variant approve --change-order BASE/ORDER --reject &quot;$orders&quot; --reason &quot;Production keeps 512Mi until staging has run a week at 1Gi&quot;
 cub unit data --space image-processor-live app | grep MEMORY_LIMIT</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
-Production (image-processor-live) does not get it, and the next production change proposed from the app's files starts again from what production holds. If the value is proposed again, `cub inbox list` shows it as refused, with your reason. Review the exact order and its diff; use `cub inbox refuse BASE/ORDER --reason WHY` only for that order, never the no-order shorthand.
+Production (image-processor-live) does not get it, and the next production change proposed from the app's files starts again from what production holds. If the value is proposed again, `cub changeorder list` shows it as refused, with your reason. Review the exact order and its diff; use `cub variant approve --change-order BASE/ORDER --reject --note WHY` only for that order, never the no-order shorthand.
 MEMORY_LIMIT=512Mi</code></pre></div>
 <p>The shared default was never touched: an edit to production's file is a proposal for production alone.</p></li>
 </ol>

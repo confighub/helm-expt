@@ -43,7 +43,7 @@
 <tr><td>Connect the app</td><td><code>cub repo adopt shop-addons</code></td><td>&quot;Connect shop-addons with Stripe, Supabase, Resend, or OpenAI starters; keep staging in test/sandbox mode and hold production for my approval.&quot;</td></tr>
 <tr><td>Guard a sandbox run</td><td><code>confighub mini exec --app shop-addons --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- CMD</code></td><td>&quot;Boot my test command in <code>--mode test</code>, refuse any live keys, and capture tuned settings.&quot;</td></tr>
 <tr><td>Change a setting</td><td>Edit <code>shop-addons/.env</code>, then <code>cub repo upload shop-addons --change-desc &quot;Raise mail rate limit for launch&quot;</code></td><td>&quot;Raise MAIL_RATE_LIMIT_PER_MIN from 30 to 120 for launch and hold production for my approval.&quot;</td></tr>
-<tr><td>Approve production</td><td><code>cub inbox approve BASE/ORDER</code> (step 4)</td><td>You approve it yourself.</td></tr>
+<tr><td>Approve production</td><td><code>cub variant approve --change-order BASE/ORDER</code> (step 4)</td><td>You approve it yourself.</td></tr>
 <tr><td>Undo</td><td><code>cub repo rollback shop-addons-live --change-order BASE/ORDER --reason &quot;Return to 30/min after launch&quot;</code></td><td>&quot;Undo the mail rate limit increase in production; return to 30 per minute.&quot;</td></tr>
 </tbody>
 </table></div>
@@ -78,20 +78,20 @@ EOF
 printf 'STRIPE_MODE=test\nMAIL_DELIVERY_MODE=sandbox\n' &gt; shop-addons/.env.staging</code></pre></div></li>
 <li>Deploy it: adopt <code>shop-addons</code> into the local hub so <code>base</code>, <code>staging</code>, and <code>live</code> copies are created with defaults and plain-English reasons, then approve the initial production revision:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt shop-addons
-cub inbox approve shop-addons-base/adopt --note &quot;Initial add-on settings for production&quot; --yes
+cub variant approve --change-order shop-addons-base/adopt --note &quot;Initial add-on settings for production&quot; --yes
 cub secret pull shop-addons --variant live --dir shop-addons-running</code></pre></div></li>
-<li>Update it: raise <code>MAIL_RATE_LIMIT_PER_MIN</code> to <code>120</code> for launch, upload with a reason, inspect <code>cub inbox list</code>, and approve the exact order:
+<li>Update it: raise <code>MAIL_RATE_LIMIT_PER_MIN</code> to <code>120</code> for launch, upload with a reason, inspect <code>cub changeorder list</code>, and approve the exact order:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/MAIL_RATE_LIMIT_PER_MIN=30/MAIL_RATE_LIMIT_PER_MIN=120/' shop-addons/.env &amp;&amp; rm -f shop-addons/.env.bak
 UPDATE=$(cub repo upload shop-addons --change-desc &quot;Raise mail rate limit for launch&quot;)
 UPDATE_ORDER=$(printf '%s\n' &quot;$UPDATE&quot; | sed -nE 's/^.*mini approve (shop-addons-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
-cub inbox list
-cub inbox approve &quot;${UPDATE_ORDER:?Review the update first}&quot; --yes --note &quot;Approved launch mail limit&quot;
+cub changeorder list
+cub variant approve --change-order &quot;${UPDATE_ORDER:?Review the update first}&quot; --yes --note &quot;Approved launch mail limit&quot;
 cub secret pull shop-addons --variant live --dir shop-addons-running</code></pre></div></li>
 <li>Undo the update in production via <code>cub repo rollback</code> and approve the rollback order:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ROLLBACK=$(cub repo rollback shop-addons-live --change-order &quot;${UPDATE_ORDER:?Run the update first}&quot; --reason &quot;Return to 30/min after launch&quot;)
 ROLLBACK_ORDER=$(printf '%s\n' &quot;$ROLLBACK&quot; | sed -nE 's/^.*mini approve (shop-addons-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
-cub inbox list
-cub inbox approve &quot;${ROLLBACK_ORDER:?Review the rollback first}&quot; --yes --note &quot;Back to 30/min&quot;
+cub changeorder list
+cub variant approve --change-order &quot;${ROLLBACK_ORDER:?Review the rollback first}&quot; --yes --note &quot;Back to 30/min&quot;
 cub secret pull shop-addons --variant live --dir shop-addons-running</code></pre></div></li>
 <li>Move it to your team's shared hub (<code>shared</code> context), keeping every setting, reason, and the live approval gate:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export PREFIX=&quot;${WALKTHROUGH_PREFIX:-$USER-}&quot;
@@ -111,7 +111,7 @@ cub changeworkflow delete --space workflows shop-addons-file-review</code></pre>
 <h2 id="agent">Agent</h2>
 <p>For an AI agent doing these jobs for a person:</p>
 <ul class="tight">
-<li><strong>Deploy:</strong> <code>cub repo adopt shop-addons</code>. Keep <code>STRIPE_MODE=test</code> and <code>MAIL_DELIVERY_MODE=sandbox</code> in staging, and hand the person the exact <code>BASE/ORDER</code> from <code>cub inbox list</code> to approve production.</li>
+<li><strong>Deploy:</strong> <code>cub repo adopt shop-addons</code>. Keep <code>STRIPE_MODE=test</code> and <code>MAIL_DELIVERY_MODE=sandbox</code> in staging, and hand the person the exact <code>BASE/ORDER</code> from <code>cub changeorder list</code> to approve production.</li>
 <li><strong>Update:</strong> edit <code>shop-addons/.env</code>, run <code>cub repo upload shop-addons --change-desc &quot;WHY&quot;</code>, and hand the person the exact <code>BASE/ORDER</code> to approve.</li>
 <li><strong>Undo:</strong> restore the previous value or propose a rollback with a reason, and hand the person the exact rollback order to approve.</li>
 <li><strong>Move:</strong> copy to the <code>shared</code> context and verify <code>RequireChangeWorkflow</code> is <code>true</code> without modifying production.</li>

@@ -52,7 +52,7 @@
         <ul class="mh-hero-list">
           <li><strong>Never lose a fix across chats:</strong> every setting change and its reason is recorded automatically — and a pre-write hook stops later chats from silently undoing it (<strong>6/6 kept on Sonnet</strong>).</li>
           <li><strong>Hard stop on accidental production edits:</strong> blocks direct production env commands (<code>fly secrets</code>, <code>vercel env</code>, <code>heroku config:set</code>, <code>npx</code> wrappers) across same-turn retries until you explicitly confirm.</li>
-          <li><strong>Preview &amp; ship approved settings safely:</strong> test edits in isolated staging, approve production diffs in <code>cub inbox</code>, and deliver approved settings to Vercel, Fly, Heroku, Unikraft, or Kubernetes (ConfigHub manages settings; your host CLI deploys code).</li>
+          <li><strong>Preview &amp; ship approved settings safely:</strong> test edits in isolated staging, approve production diffs in <code>cub changeorder / cub variant approve</code>, and deliver approved settings to Vercel, Fly, Heroku, Unikraft, or Kubernetes (ConfigHub manages settings; your host CLI deploys code).</li>
           <li><strong>Ready for swarms, sandboxes &amp; OCI:</strong> scales from one <code>.env</code> app to parallel worktrees, Daytona / <code>google/ax</code>, and Kubernetes 1.36+ OCI Config Bundles.</li>
         </ul>
         <div class="mh-actions">
@@ -351,9 +351,9 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
                 <span class="mh-step-title">Review &amp; approve production</span>
               </div>
               <div class="snip">
-                <button type="button" class="copy-btn" data-copy aria-label="Copy cub inbox approve commands">Copy</button>
-                <pre><code>cub inbox list --card
-cub inbox approve BASE/ORDER</code></pre>
+                <button type="button" class="copy-btn" data-copy aria-label="Copy cub variant approve --change-order commands">Copy</button>
+                <pre><code>cub changeorder list
+cub variant approve --change-order BASE/ORDER</code></pre>
               </div>
               <p class="mh-step-result"><strong>What happens:</strong> Staging updates immediately while prod blocks self-approval until you confirm. Use <code>cub repo deliver</code> to sync approved settings 1:1 to Vercel, Fly, or Unikraft.</p>
             </div>
@@ -389,7 +389,7 @@ cub inbox approve BASE/ORDER</code></pre>
                 <button type="button" class="copy-btn" data-copy aria-label="Copy sandbox test wrapper command">Copy</button>
                 <pre><code>cub env exec --app shop --mode test --capture -- daytona exec -- npm test</code></pre>
               </div>
-              <p class="mh-step-result"><strong>After teardown:</strong> Live keys stay blocked via <code>--mode test</code> &amp; <code>cub agent lock</code>; winning diffs land in <code>cub inbox list --card</code> and graduate via <code>cub local to-hub</code>.</p>
+              <p class="mh-step-result"><strong>After teardown:</strong> Live keys stay blocked via <code>--mode test</code> &amp; <code>cub agent lock</code>; winning diffs land in <code>cub changeorder list</code> and graduate via <code>cub local to-hub</code>.</p>
             </div>
 
             <div class="mh-step-box mh-step-box-cmd">
@@ -639,10 +639,10 @@ cub env join "$INVITE_URL" --as bob -- npm run dev</code></pre>
               </div>
               <div class="mh-cmd-card">
                 <div class="mh-cmd-head">
-                  <span class="mh-cmd-name">cub inbox</span>
+                  <span class="mh-cmd-name">cub changeorder / cub variant approve</span>
                   <span class="mh-badge">Local / Cloud Hub</span>
                 </div>
-                <div class="mh-cmd-verbs">list, approve, refuse, review</div>
+                <div class="mh-cmd-verbs"><code>cub changeorder list</code>, <code>cub changeorder get</code>, <code>cub variant approve --change-order BASE/ORDER [--reject --note WHY]</code></div>
               </div>
               <div class="mh-cmd-card">
                 <div class="mh-cmd-head">

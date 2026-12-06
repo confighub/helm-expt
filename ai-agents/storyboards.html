@@ -1867,7 +1867,7 @@
           inventory: { col: 0, name: "Fleet Crypto Inventory", defaultRows: ["Queries all Spaces & clusters", "Finds TLSv1.2 / RSA-2048"] },
           base_unit: { col: 0, name: "Shared Base TLS Policy", defaultRows: ["Single source of truth", "0 repo PRs needed"] },
           pqc_gate:  { col: 1, name: "PQC Policy Trigger", defaultRows: ["NIST FIPS 203 + FIPS 204", "Blocks classical TLSv1.2"] },
-          cub_inbox: { col: 1, name: "cub inbox & cub audit", defaultRows: ["SecOps approves exact diff", "Signed OCI sha256 receipt"] },
+          cub_inbox: { col: 1, name: "cub changeorder / cub variant approve & cub audit", defaultRows: ["SecOps approves exact diff", "Signed OCI sha256 receipt"] },
           sb_pool:   { col: 2, name: "App Sandboxes (PR Envs)", defaultRows: ["Mounts OCI @ /etc/envoy/pqc", "Zero Docker rebuilds"] },
           k8s_fleet: { col: 2, name: "K8s Fleet (dev→prod)", defaultRows: ["Flux / Argo / Sveltos / 1.36+", "412 services rolled cleanly"] }
         },
@@ -1965,7 +1965,7 @@
             live: "PATCHED ONCE · PQC VALIDATED ✓",
             title: "Patch shared base once to TLSv1.3 + X25519MLKEM768 + ML-DSA-65",
             takeaway: "<strong>ONE EDIT, NOT 400 PRS</strong> Update the company base once. ConfigHub validates it green and builds ONE signed, digest-pinned OCI artifact.",
-            cta: "Review & approve in cub inbox →",
+            cta: "Review & approve in cub changeorder / cub variant approve →",
             cmd: "cub bundle build pqc-bundle --out pqc-oci --app edge-gateway-pqc --tag pqc-2026.12",
             counters: [
               { label: "Base Patch", val: "1 EDIT", cls: "good" },
@@ -1976,7 +1976,7 @@
               { cls: "term-cmd", text: "$ cub bundle build pqc-bundle --out pqc-oci --tag pqc-2026.12" },
               { cls: "term-ok",  text: "✓ PQC validator PASSED: TLSv1.3 + X25519MLKEM768 + ML-DSA-65" },
               { cls: "term-ok",  text: "Built deterministic OCI bundle: sha256:9e7b571e1ad687af..." },
-              { cls: "term-warn", text: "Queued for SecOps approval in cub inbox (no agent self-approval)." }
+              { cls: "term-warn", text: "Queued for SecOps approval in cub changeorder / cub variant approve (no agent self-approval)." }
             ],
             nodeStates: {
               inventory: { cls: "n-dim", pill: "READY" },
@@ -1986,7 +1986,7 @@
               sb_pool:   { cls: "n-active", pill: "REHEARSING", rows: ["Mounted /etc/envoy/pqc ✓"] },
               k8s_fleet: { cls: "n-dim", pill: "AWAITING" }
             },
-            flow: { from: "pqc_gate", to: "cub_inbox", mode: "pass", label: "Validated OCI sha256:9e7b571e queued in cub inbox" },
+            flow: { from: "pqc_gate", to: "cub_inbox", mode: "pass", label: "Validated OCI sha256:9e7b571e queued in cub changeorder / cub variant approve" },
             previewUrl: "pqc-bundle/envoy-tls.yaml · PQC READY",
             preview: {
               banner: { cls: "info", text: "VALIDATED & REHEARSED: Sandbox handshake verified before prod approval." },
@@ -2004,19 +2004,19 @@
             stage: "APPROVED",
             mood: "pass",
             live: "100% NIST PQC · AUDITED IN cub audit",
-            title: "SecOps reviews cub inbox, approves via cub inbox approve → fleet pulls OCI",
+            title: "SecOps reviews cub changeorder / cub variant approve, approves via cub variant approve --change-order → fleet pulls OCI",
             takeaway: "<strong>PROVEN COMPLIANCE</strong> One approval rolls dev → staging → prod via Flux/Argo/Sveltos/K8s 1.36+, with every cluster & sha256 digest logged in cub audit.",
             cta: "Replay from Story 1 →",
             nextStory: "env-share",
-            cmd: "cub inbox approve pqc-base/pqc-2026-12 --note \"NIST PQC\" && cub audit report SpaceChanges --space pqc-prod --since 2026-12-01T00:00:00Z",
+            cmd: "cub variant approve --change-order pqc-base/pqc-2026-12 --note \"NIST PQC\" && cub audit report SpaceChanges --space pqc-prod --since 2026-12-01T00:00:00Z",
             counters: [
               { label: "Legacy TLSv1.2", val: "0", cls: "good" },
               { label: "NIST PQC Fleet", val: "100% (412/412)", cls: "good" },
               { label: "Repo PRs Opened", val: "0", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub inbox list   # review pending change order pqc-base/pqc-2026-12" },
-              { cls: "term-cmd", text: "$ cub inbox approve pqc-base/pqc-2026-12 --note \"NIST PQC\"" },
+              { cls: "term-cmd", text: "$ cub changeorder list   # review pending change order pqc-base/pqc-2026-12" },
+              { cls: "term-cmd", text: "$ cub variant approve --change-order pqc-base/pqc-2026-12 --note \"NIST PQC\"" },
               { cls: "term-ok",  text: "✓ Published signed OCI: ghcr.io/acme/pqc-tls-policy@sha256:9e7b571e (412/412 rolled)" },
               { cls: "term-cmd", text: "$ cub audit report SpaceChanges --space pqc-prod --since 2026-12-01T00:00:00Z" },
               { cls: "term-ok",  text: "✓ 0 legacy ciphers live · signed audit report exported" }

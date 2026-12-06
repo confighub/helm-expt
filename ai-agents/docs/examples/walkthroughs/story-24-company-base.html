@@ -44,7 +44,7 @@
 <tr><td>Change the base once</td><td><code>cub repo set company KEY=VALUE --variant base --change-desc &quot;WHY&quot;</code></td><td>&quot;Make warn the default log level for every service on the company base, and give them all HEALTH_PATH=/healthz. Don't touch what any service set for itself.&quot;</td></tr>
 <tr><td>Every app takes it</td><td><code>cub repo upgrade company-base/app --dry-run</code>, then <code>cub repo upgrade company-base/app --change-desc &quot;WHY&quot;</code></td><td>Your agent can run the same command.</td></tr>
 <tr><td>See where a value came from</td><td><code>cub unit blame app --space billing-base</code></td><td>Your agent can run the same command.</td></tr>
-<tr><td>Production waits</td><td><code>cub inbox list</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Production waits</td><td><code>cub changeorder list</code></td><td>You approve it yourself.</td></tr>
 </tbody>
 </table></div>
 <p>Each app keeps the values it set itself.</p>
@@ -107,7 +107,7 @@ cb4aaaf U HEALTH_PATH set-string-path admin@local.confighub.dev company-base 4 j
 <li>Staging takes the bump by one promotion; production waits for Priya:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo promote billing-staging --change-desc &quot;Staging takes company base 2&quot; | tail -1
 cub unit data --space billing-staging app | grep HEALTH_PATH
-cub inbox list | sed -n 1p</code></pre></div>
+cub changeorder list | sed -n 1p</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Done. Each copy kept its own values.
 HEALTH_PATH=/healthz
 3 proposed changes wait for your approval, making 3 different changes.</code></pre></div></li>
@@ -115,14 +115,14 @@ HEALTH_PATH=/healthz
 <h3 id="undo-it">Undo it</h3>
 <p><code>cub local uninstall --name priya --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
 <h3 id="what-you-have-now">What you have now</h3>
-<p>One base and three apps made from it. One change to the base reached every app, and each app's own values stayed its own, with <code>cub unit blame</code> saying which value came from where. Production still waits for Priya's approval, one change order per app; <code>cub inbox list</code> lists each change order as it was made, not everything a promotion now would carry.</p>
+<p>One base and three apps made from it. One change to the base reached every app, and each app's own values stayed its own, with <code>cub unit blame</code> saying which value came from where. Production still waits for Priya's approval, one change order per app; <code>cub changeorder list</code> lists each change order as it was made, not everything a promotion now would carry.</p>
 <p>The full story runs ten apps on the team's a shared hub on confighub.com, where the same commands run with <code>--context</code> naming the shared hub. <a href="../../from-plugin-to-confighub.html">From your laptop to a shared hub</a> covers moving there. To share a hardened app's non-secret defaults and reasons across repos without any hosted account, run <code>confighub mini starter-export --out company-starter.yaml</code> to write a 1-file MIT starter YAML you can commit straight to Git.</p>
 <h2 id="agent">Agent</h2>
 <p>For an AI agent working for the platform team.</p>
 <ul class="tight">
 <li>The request: &quot;Make warn the default log level for every service on the company base, and give them all HEALTH_PATH=/healthz. Don't touch what any service set for itself.&quot;</li>
 <li>Change the base once, each value with its reason: <code>cub repo set company KEY=VALUE --variant base --change-desc &quot;WHY&quot;</code>. Then <code>cub repo upgrade company-base/app --dry-run</code>, read it, and <code>cub repo upgrade company-base/app --change-desc &quot;WHY&quot;</code>.</li>
-<li>Never edit an app's own values to match, approve production, or promote production. Staging can take it with <code>cub repo promote APP-staging</code>; production is the person's: tell them <code>cub inbox list</code> lists what waits.</li>
+<li>Never edit an app's own values to match, approve production, or promote production. Staging can take it with <code>cub repo promote APP-staging</code>; production is the person's: tell them <code>cub changeorder list</code> lists what waits.</li>
 <li>Done when each app's base (<code>cub unit data --space APP-base app</code>) has <code>HEALTH_PATH=/healthz</code>, and billing still has <code>LOG_LEVEL=debug</code>.</li>
 </ul>
 <h2 id="testing">Testing</h2>
