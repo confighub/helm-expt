@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "argocd-image-updater"
+spec:
+  chart: "argo-cd/argocd-image-updater"
+  version: "1.5.0"
+  packagePath: "packages/argo-cd/argocd-image-updater/1.5.0"
+  tag: "v1.5.0"
+  reference: "ghcr.io/confighub/packages/argocd-image-updater:v1.5.0"
+  immutableReference: "ghcr.io/confighub/packages/argocd-image-updater@sha256:e3db14250e2f592714a74972622400201a11a6d31bbf277864699c0d2d46f3c2"
+  manifestDigest: "sha256:e3db14250e2f592714a74972622400201a11a6d31bbf277864699c0d2d46f3c2"
+  layerDigest: "sha256:06ea2326a4858883c30ce9a5e84834688a47fb36e57a74a1456e56ec4bfd52f0"
+  installCommand: "cub package install argocd-image-updater:v1.5.0 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:e3db14250e2f592714a74972622400201a11a6d31bbf277864699c0d2d46f3c2"
+  observedAt: "2026-12-06T13:56:35.898Z"
+status:
+  result: "pass"
