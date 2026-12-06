@@ -35,9 +35,9 @@
   </div>
 <h1 id="keep-c3agent-workstreams-from-undoing-each-others-config">Keep <code>c3agent</code> Workstreams From Undoing Each Other’s Config</h1>
 <p>On <strong>Monday</strong>, a <code>c3agent</code> workstream in Slack bumps <code>TIMEOUT=30</code> (or <code>CACHE=on</code>) to survive a traffic spike. On <strong>Thursday</strong>, a fresh workstream spins up in a new pod to clean up the service—it has zero memory of Monday’s Slack thread, sees the setting looks odd, and quietly reverts it or runs a direct production CLI command.</p>
-<p>Drop ConfigHub’s ~7 MB MIT Claude Code plugin (<strong>Zero Hub <code>v0.99.52</code></strong>, zero server, zero Postgres, zero network calls) into a <code>c3agent</code> workstream—<strong>starting on the existing Docker image with zero <code>Dockerfile</code> changes</strong>—so every config edit records <em>what changed + why</em>, Claude’s <code>PreToolUse</code> hook stops silent reverts and direct prod commands before they run, and teams can optionally add out-of-band <code>cub variant approve --change-order</code> later.</p>
+<p>Drop ConfigHub’s ~7 MB MIT Claude Code plugin (<strong>Zero Hub <code>v0.99.53</code></strong>, zero server, zero Postgres, zero network calls) into a <code>c3agent</code> workstream—<strong>starting on the existing Docker image with zero <code>Dockerfile</code> changes</strong>—so every config edit records <em>what changed + why</em>, Claude’s <code>PreToolUse</code> hook stops silent reverts and direct prod commands before they run, and teams can optionally add out-of-band <code>cub variant approve --change-order</code> later.</p>
 <h2 id="quick-start">Quick start</h2>
-<p>You need: an existing <code>c3agent</code> workstream (or test repo) and the MIT ConfigHub plugin (<strong><code>v0.99.52</code></strong>, zero server).</p>
+<p>You need: an existing <code>c3agent</code> workstream (or test repo) and the MIT ConfigHub plugin (<strong><code>v0.99.53</code></strong>, zero server).</p>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -55,7 +55,7 @@
 <h3 id="what-you-need">What you need</h3>
 <ul class="tight">
 <li>Any existing <code>c3agent</code> setup or Linux container running Claude Code (no image rebuild required to test)</li>
-<li>ConfigHub Zero-Hub MIT plugin (<code>v0.99.52</code>, ~7 MB gzipped per platform, zero server, zero Postgres)</li>
+<li>ConfigHub Zero-Hub MIT plugin (<code>v0.99.53</code>, ~7 MB gzipped per platform, zero server, zero Postgres)</li>
 <li>Optional (only when you want server-side production gates): a Cloud or VPC Hub (<code>hub.confighub.com</code> or self-hosted Helm)</li>
 </ul>
 <h3 id="clean-boundary-c3agent-vs-confighub">Clean boundary: <code>c3agent</code> vs. ConfigHub</h3>
@@ -96,11 +96,11 @@ cat .env</code></pre></div></li>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list
 # After reviewing the exact diff and reason:
 # cub variant approve --change-order BASE/ORDER</code></pre></div></li>
-<li><strong>Optional — only after testing on the existing image, bake the plugin into <code>Dockerfile</code>:</strong> If you want every non-bare <code>c3agent</code> workstream to get the plugin offline with zero marketplace fetch, download <code>confighubai/confighub-mini-plugin@v0.99.52</code> in <code>Dockerfile</code>, verify <code>confighub-linux-{arm64,amd64}.gz</code> against <code>SHA256SUMS</code>, unpack into <code>/usr/local/lib/confighub-plugin</code>, and pass <code>--plugin-dir /usr/local/lib/confighub-plugin</code> (with <code>C3_DISABLE_CONFIGHUB_PLUGIN=1</code> as an instant kill switch):
+<li><strong>Optional — only after testing on the existing image, bake the plugin into <code>Dockerfile</code>:</strong> If you want every non-bare <code>c3agent</code> workstream to get the plugin offline with zero marketplace fetch, download <code>confighubai/confighub-mini-plugin@v0.99.53</code> in <code>Dockerfile</code>, verify <code>confighub-linux-{arm64,amd64}.gz</code> against <code>SHA256SUMS</code>, unpack into <code>/usr/local/lib/confighub-plugin</code>, and pass <code>--plugin-dir /usr/local/lib/confighub-plugin</code> (with <code>C3_DISABLE_CONFIGHUB_PLUGIN=1</code> as an instant kill switch):
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/c3agent-demo
 cat &gt; Dockerfile.snippet &lt;&lt;'EOF'
-ARG CONFIGHUB_PLUGIN_VERSION=v0.99.52
-# Pin the exact arm64/amd64 digests from the v0.99.52 release SHA256SUMS
+ARG CONFIGHUB_PLUGIN_VERSION=v0.99.53
+# Pin the exact arm64/amd64 digests from the v0.99.53 release SHA256SUMS
 ARG CONFIGHUB_PLUGIN_SHA256_ARM64=591d7fa813b31b12d06890eec680309b5c4fbe9e3c49189543b291dc5dcac54c
 ARG CONFIGHUB_PLUGIN_SHA256_AMD64=fd3dc2c5d9951cb2358ed0b757c59bb6e5414316848e90ddf6bee2db01212f41
 RUN set -eux; \
@@ -129,7 +129,7 @@ test -f .claude/settings.json &amp;&amp; test -f .env &amp;&amp; echo &quot;c3ag
 </ul>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">
-<p>Set up a zero-Dockerfile-change test workspace in ~/c3agent-demo/workstream with .claude/settings.json (CUB_MINI_MODE=team), a sample .env, and an optional SHA-256-verified v0.99.52 Dockerfile.snippet.</p>
+<p>Set up a zero-Dockerfile-change test workspace in ~/c3agent-demo/workstream with .claude/settings.json (CUB_MINI_MODE=team), a sample .env, and an optional SHA-256-verified v0.99.53 Dockerfile.snippet.</p>
 </blockquote>
 <p>This proves: a <code>c3agent</code> workstream can test Zero-Hub config memory, silent-undo holds, and strict production command blocks on the existing Docker image in 2 minutes (~7 MB MIT client binary, zero Postgres, zero <code>c3agent</code> code changes) before deciding whether to bake it in or add Cloud Hub <code>cub variant approve --change-order</code> gates.</p>
 </details>
