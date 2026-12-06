@@ -133,7 +133,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
   </div>
   <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-top:.65rem">
     <input type="search" data-story-search="story-map" placeholder="Search stories (e.g. Slack, Grafana, AX, OCI, rollback, VM)…" aria-label="Search progression map" style="flex:1;min-width:220px;max-width:420px;padding:.45rem .7rem;border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem">
-    <span class="small muted" data-filter-count="story-map" data-filter-noun="entries">Showing 26 of 26 entries</span>
+    <span class="small muted" data-filter-count="story-map" data-filter-noun="grouped rows (35 stories total)">Showing 26 of 26 grouped rows (35 stories total)</span>
     <button type="button" class="chip" data-story-reset="story-map">Reset</button>
   </div>
 
@@ -315,12 +315,12 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
           <td style="padding:.6rem .75rem">Alert owners in Slack without letting chat text approve prod; record GitHub PR diffs + approvers under SSO.</td>
           <td style="padding:.6rem .75rem">Signed approval attestation</td>
         </tr>
-        <tr data-tier="cloud" data-tags="swarms platform">
-          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge wait">3 · Cloud Hub</span></td>
+        <tr data-tier="zero cloud" data-tags="swarms platform">
+          <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge ok">1 → 3 · Zero → Cloud</span></td>
           <td style="padding:.6rem .75rem"><strong>Swarm pods (<code>c3agent</code>)</strong></td>
           <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-33-c3agent-durable-config.html">33. <code>c3agent</code> workstreams</a></td>
-          <td style="padding:.6rem .75rem">Bake ~7 MB MIT Linux plugin into pods (0 Postgres), post hook warnings to Slack &amp; gate prod in hub.</td>
-          <td style="padding:.6rem .75rem">Linux Zero Hub + <code>cub inbox approve</code></td>
+          <td style="padding:.6rem .75rem">Test on the existing Docker image first: stop Thursday’s workstream from silently reverting Monday’s config fix, then optionally add <code>cub inbox approve</code>.</td>
+          <td style="padding:.6rem .75rem"><code>.claude/settings.json</code> + <code>cub inbox approve</code></td>
         </tr>
         <tr data-tier="cloud" data-tags="swarms platform">
           <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge wait">3 · Cloud Hub</span></td>
@@ -500,8 +500,8 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
       </div>
       <div class="card" data-tags="approvals fleets">
         <span class="badge ok">Zero Hub · Story 33 · c3agent</span>
-        <h3><code>c3agent</code> workstreams + Zero Hub &amp; prod gates</h3>
-        <p class="small">Bake the ~7 MB MIT Zero-Hub Linux plugin into <code>c3agent</code>’s <code>agent-runtime</code>, surface hook notices in Slack threads, and enforce out-of-band <code>cub inbox approve</code> production gates.</p>
+        <h3>Keep <code>c3agent</code> workstreams from undoing each other’s config</h3>
+        <p class="small">Test on the existing <code>c3agent</code> Docker image with 1-file <code>.claude/settings.json</code> (zero server, zero Postgres): stop Thursday’s workstream from silently reverting Monday’s fix, then optionally add <code>cub inbox approve</code>.</p>
         <p class="small"><a href="docs/examples/walkthroughs/story-33-c3agent-durable-config.html">Read walkthrough</a></p>
       </div>
       <div class="card" data-tags="approvals fleets">
