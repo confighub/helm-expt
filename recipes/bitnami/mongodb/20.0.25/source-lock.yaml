@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "bitnami-mongodb-20.0.25"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "bitnami"
+  repositoryURL: "https://charts.bitnami.com/bitnami"
+  chart: "mongodb"
+  version: "20.0.25"
+  appVersion: "9.0.8"
+  packageSHA256: "73bb5c5b2857d3f67b801da54349c444ffd0e0e921b814f71904e09d4a70a919"
+  packageBytes: 130848
+  exactArtifact:
+    url: "oci://registry-1.docker.io/bitnamicharts/mongodb:20.0.25"
+    sha256: "73bb5c5b2857d3f67b801da54349c444ffd0e0e921b814f71904e09d4a70a919"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/static-passwords/r001/receipts/render-receipt.yaml"
