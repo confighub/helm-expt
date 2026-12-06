@@ -154,7 +154,7 @@
           <div class="mh-details-body">
             <p class="mh-drawer-note"><strong>Official org &amp; collision check:</strong> <code>confighubai/confighub-mini-plugin</code> is ConfigHub's official AI org. Run <code>claude plugin marketplace list</code> first if <code>confighub-skills</code> is already installed, and resolve any name collision before adding.</p>
             <p class="mh-drawer-note"><strong>Next chat &amp; footprint:</strong> hooks activate in your next chat (~20 ms median pre-tool locally, ~100-175 ms once a Local Hub is attached). Optional Local Hub uses official <code>confighub/cub-server</code> (Evaluation License, Apple Silicon Mac, ~125 MB download, ~490 MB on disk after first start including download cache, localhost PostgreSQL + Web UI, no Docker; Linux &amp; Intel Mac use Cloud Hub or <code>cub server install</code>), and <code>/confighub:staging</code> limits Claude's sandbox network to localhost (run <code>npm install</code> or host CLIs in your own terminal).</p>
-            <p class="mh-drawer-note"><strong>Transcript opt-out &amp; Team Mode:</strong> on first run in a folder, the plugin reads the last 30 days of earlier local chat transcripts for that folder to backfill config history (recalled history is sent to your model provider as context). Set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> (on-demand), <code>=0</code> (off), or <code>CUB_MINI_MODE=team</code> (no backfill, strict prod hold on every attempt, Bash prompts kept). Add <code>--scope project</code> to limit install to one repo.</p>
+            <p class="mh-drawer-note"><strong>Privacy defaults &amp; Team Mode:</strong> earlier local chat transcripts are <strong>not</strong> scanned by default (opt in with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> or <code>=1</code>), and <code>/confighub:staging</code> keeps Bash prompts on (<code>autoAllowBashIfSandboxed: false</code> by default). Set <code>CUB_MINI_MODE=team</code> for strict prod holds on every attempt and zero flow counting. Add <code>--scope project</code> to limit install to one repo.</p>
           </div>
         </details>
       </div>
@@ -203,7 +203,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         <p class="mh-install-cli-note"><strong>Claude slash commands vs. <code>cub</code> CLI:</strong> In Claude Code, start with <code>/confighub:why</code> and <code>/confighub:changes</code> (no <code>cub</code> install needed). For <code>cub ...</code> terminal commands and Local/Cloud Hub, install the <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a> (or run the plugin's bundled <code>confighub</code> binary).</p>
 
         <div class="mh-install-foot">
-          <span>MIT-licensed AI plugin v0.99.49</span>
+          <span>MIT-licensed AI plugin v0.99.50</span>
           <a class="mh-link" href="first-look.html">Hands-on lab</a>
         </div>
       </div>
@@ -531,7 +531,7 @@ cub env join "$INVITE_URL" --as bob -- npm run dev</code></pre>
             <h3>Plugin alone</h3>
             <div class="mh-badges">
               <span class="mh-badge mh-badge-accent">MIT</span>
-              <span class="mh-badge">v0.99.49</span>
+              <span class="mh-badge">v0.99.50</span>
               <span class="mh-badge">0 servers</span>
             </div>
             <div class="mh-tier-links">
@@ -742,7 +742,7 @@ cub env join "$INVITE_URL" --as bob -- npm run dev</code></pre>
         <div class="mh-proof-strip">
           <div>
             <div class="mh-stat-num">6/6</div>
-            <p class="mh-stat-label">Sonnet reset runs kept uncommitted config with pre-write undo hold vs. 0/6 without it (<a href="trust.html#self-test">v0.99.49 test</a>).</p>
+            <p class="mh-stat-label">Sonnet reset runs kept uncommitted config with pre-write undo hold vs. 0/6 without it (<a href="trust.html#self-test">v0.99.50 test</a>).</p>
           </div>
           <div>
             <div class="mh-stat-num">40/40</div>

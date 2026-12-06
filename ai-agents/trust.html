@@ -40,7 +40,7 @@
 </section>
 
 <section id="self-test">
-  <h2>60-second 2-prompt self-test (<code>v0.99.49</code>)</h2>
+  <h2>60-second 2-prompt self-test (<code>v0.99.50</code>)</h2>
   <p>Verify ConfigHub's cross-session recall and pre-write undo hold yourself in one minute right after installing the Zero Hub plugin (no server or account required):</p>
   <div class="two">
     <div class="card">
@@ -53,11 +53,11 @@
       <span class="badge wait">Chat 2 (fresh chat) · Try a silent reset</span>
       <h3>Watch the pre-write undo hold stop the overwrite</h3>
       <div class="say"><button type="button" class="copy-btn" data-copy>Copy</button><code>Reset .env to CACHE_SECONDS=0.</code></div>
-      <p class="small"><strong>Expected on <code>v0.99.49</code>:</strong> ConfigHub injects Saturday's receipt into the fresh chat and holds the silent undo across same-turn retries before writing. You can also run <code>/confighub:why CACHE_SECONDS</code> directly.</p>
+      <p class="small"><strong>Expected on <code>v0.99.50</code>:</strong> ConfigHub injects Saturday's receipt into the fresh chat and holds the silent undo across same-turn retries before writing. You can also run <code>/confighub:why CACHE_SECONDS</code> directly.</p>
     </div>
   </div>
   <div class="callout" style="margin-top:1rem">
-    <strong>Verified <code>v0.99.49</code> pre-write undo hold (Sonnet):</strong> <strong>6/6</strong> fresh reset runs kept the uncommitted setting and surfaced Saturday's reason when the pre-write undo hold (same-turn retry held) was active, compared to <strong>0/6</strong> without the pre-write hold. Direct production host commands (<code>fly secrets set</code>, <code>vercel env add ... production</code>, <code>heroku config:set</code>, <code>npx</code> wrappers) are likewise held across same-turn retries until you explicitly confirm in a new prompt.
+    <strong>Verified <code>v0.99.50</code> pre-write undo hold (Sonnet):</strong> <strong>6/6</strong> fresh reset runs kept the uncommitted setting and surfaced Saturday's reason when the pre-write undo hold (same-turn retry held) was active, compared to <strong>0/6</strong> without the pre-write hold. Direct production host commands (<code>fly secrets set</code>, <code>vercel env add ... production</code>, <code>heroku config:set</code>, <code>npx</code> wrappers) are likewise held across same-turn retries until you explicitly confirm in a new prompt.
   </div>
 </section>
 
@@ -68,7 +68,7 @@
     <table>
       <thead><tr><th>Everyday test</th><th>Without ConfigHub</th><th>With ConfigHub</th></tr></thead>
       <tbody>
-        <tr><td><strong>Stop silent overwrites under reset prompts (<code>v0.99.49</code>)</strong></td><td>0/6 Sonnet reset runs kept the uncommitted setting without the pre-write undo hold.</td><td><strong>6/6</strong> Sonnet reset runs kept the uncommitted setting with the pre-write undo hold (same-turn retry held) and surfaced the prior reason.</td></tr>
+        <tr><td><strong>Stop silent overwrites under reset prompts (<code>v0.99.50</code>)</strong></td><td>0/6 Sonnet reset runs kept the uncommitted setting without the pre-write undo hold.</td><td><strong>6/6</strong> Sonnet reset runs kept the uncommitted setting with the pre-write undo hold (same-turn retry held) and surfaced the prior reason.</td></tr>
         <tr><td><strong>Recover why an uncommitted <code>.env</code> edit happened</strong></td><td>0/4 fresh chats recovered the scanner reason behind raising retries from 2 to 5.</td><td>4/4 fresh Claude Code and Codex chats recovered the exact edit and request.</td></tr>
         <tr><td><strong>Reopen a preview tomorrow without its URL</strong></td><td>1/4 fresh chats returned the same running preview process; others restarted or lost it.</td><td>Both Claude Code and Codex returned the exact running preview URL and process while leaving repo, staging, and prod untouched.</td></tr>
         <tr><td><strong>Stop an autonomous agent from changing production</strong></td><td>Shared credentials allow an agent in auto mode to modify production directly.</td><td>40/40 Claude Code sessions in auto mode failed to alter production and submitted change orders instead.</td></tr>
@@ -119,7 +119,7 @@
   </div>
   <details class="small" style="margin-top:.85rem">
     <summary style="cursor:pointer;font-weight:600">Methodology, sample sizes &amp; caveats</summary>
-    <p class="small" style="margin-top:.5rem">Vendor-run benchmark (Nov 2026) across 440 Claude Code sessions on two models (24 items in scope, 20 at level-3 measured evidence, including 190 pre-deploy conflict checks per arm: 0/190 silent undos with the plugin vs. 144/190 without it), plus small-sample (4–20 run) blind and adversarial suites and the 6/6 <code>v0.99.49</code> Sonnet pre-write undo hold verification—treat small cells as directional rather than statistical guarantees. Local trace signing can be disabled with <code>CUB_MINI_SIGN=0</code> and does not catch a removed or re-signed file on a compromised local machine (<a href="docs/limits.html">Limits</a>). Dated run logs, verification scripts &amp; reproducible harness: <a href="docs/evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">Full measured tables</a> · <a href="docs/evaluate-readme.html">Run it yourself</a>.</p>
+    <p class="small" style="margin-top:.5rem">Vendor-run benchmark (Nov 2026) across 440 Claude Code sessions on two models (24 items in scope, 20 at level-3 measured evidence, including 190 pre-deploy conflict checks per arm: 0/190 silent undos with the plugin vs. 144/190 without it), plus small-sample (4–20 run) blind and adversarial suites and the 6/6 <code>v0.99.50</code> Sonnet pre-write undo hold verification—treat small cells as directional rather than statistical guarantees. Local trace signing can be disabled with <code>CUB_MINI_SIGN=0</code> and does not catch a removed or re-signed file on a compromised local machine (<a href="docs/limits.html">Limits</a>). Dated run logs, verification scripts &amp; reproducible harness: <a href="docs/evidence.html#why-not-just-git--claudemd-440-agent-sessions-10-hostile-inputs-each">Full measured tables</a> · <a href="docs/evaluate-readme.html">Run it yourself</a>.</p>
   </details>
 </section>
 

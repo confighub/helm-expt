@@ -61,7 +61,7 @@
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>curl -sSfL https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/install-codex.sh | bash</code></pre></div>
 <p><em>(In Codex, run <code>/hooks</code> once afterward to approve ConfigHub hooks. See <a href="codex.html#set-it-up">Codex setup</a> for manual clone &amp; checksum steps.)</em></p>
 <blockquote class="callout">
-<p><strong>Good to know before installing:</strong> On first use in a folder, the plugin reads the last 30 days of local Claude Code transcripts for that folder so you can immediately ask why last week’s edit happened (opt out with <code>CUB_MINI_EARLIER_SESSIONS=0</code>). Add <code>--scope project</code> to install for one repo only. Secret values matching credential patterns are redacted—avoid pasting unnamed secrets (<a href="security.html">Security review</a>).</p>
+<p><strong>Good to know before installing:</strong> Earlier local chat transcripts are <strong>not</strong> scanned by default (set <code>CUB_MINI_EARLIER_SESSIONS=1</code> or <code>lazy</code> if you want to backfill the last 30 days). Add <code>--scope project</code> to install for one repo only. Secret values matching credential patterns are redacted—avoid pasting unnamed secrets (<a href="security.html">Security review</a>).</p>
 </blockquote>
 <hr>
 <h2 id="part-1--your-laptop-zero-servers">Part 1 · Your laptop, zero servers</h2>

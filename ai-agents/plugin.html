@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Install the MIT open-source ConfigHub plugin (v0.99.49) for Claude Code, Codex CLI, or Google Antigravity. Zero background servers, local history in ~/.confighub, pre-write undo holds, OCI Config Bundles, and optional MCP and PR guardrails.">
+<meta name="description" content="Install the MIT open-source ConfigHub plugin (v0.99.50) for Claude Code, Codex CLI, or Google Antigravity. Zero background servers, local history in ~/.confighub, pre-write undo holds, OCI Config Bundles, and optional MCP and PR guardrails.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <title>The Plugin · ConfigHub for coding agents</title>
 <script src="assets/init.js"></script>
@@ -70,7 +70,7 @@
       <ul class="tight">
         <li><strong>Supported edits:</strong> Changed keys in <code>.env</code>, Compose, Terraform, GitHub Actions, Kubernetes YAML, Helm values, and Kustomize files, plus state-changing CLI commands (<code>vercel</code>, <code>fly</code>, <code>aws ssm</code>, <code>kubectl</code>, <code>helm</code>, <code>terraform</code>, <code>cub</code>) and MCP tool calls.</li>
         <li><strong>Quoted prompts:</strong> The request you gave the agent and the reason it stated, signed on disk.</li>
-        <li><strong>First-run 30-day transcript read (Claude Code):</strong> On first use in a folder, the plugin reads the last 30 days of local Claude Code session transcripts for that folder so your very first chat already knows why recent settings changed before you installed the plugin (and recalled history is sent to your model provider as context). Set <code>CUB_MINI_EARLIER_SESSIONS=0</code> or <code>CUB_MINI_MODE=team</code> to turn backfill off completely.</li>
+        <li><strong>Optional 30-day transcript backfill (off by default):</strong> Earlier local Claude Code transcripts are <strong>not</strong> scanned unless you explicitly opt in via <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> (on-demand) or <code>CUB_MINI_EARLIER_SESSIONS=1</code> (first session). When opted in, recalled history is sent to your model provider as context.</li>
       </ul>
     </div>
     <div class="card">
@@ -87,7 +87,7 @@
 
 <section id="clients">
   <h2>Claude Code, Codex CLI &amp; Google Antigravity capabilities</h2>
-  <p>All three consoles share one MIT plugin (<code>v0.99.49</code>) and recover the full history of untracked or uncommitted settings edits in a fresh chat or sibling git worktree. Pre-edit warnings differ because each client exposes different hook points.</p>
+  <p>All three consoles share one MIT plugin (<code>v0.99.50</code>) and recover the full history of untracked or uncommitted settings edits in a fresh chat or sibling git worktree. Pre-edit warnings differ because each client exposes different hook points.</p>
   <div class="tablewrap">
     <table>
       <thead><tr><th>Capability</th><th>Claude Code</th><th>Codex CLI</th><th>Google Antigravity</th></tr></thead>
@@ -104,7 +104,7 @@
 
 <section id="guardrails">
   <h2>Zero Hub guardrails (before you add a Local or Cloud Hub)</h2>
-  <p><strong>Free &amp; offline:</strong> Zero Hub is the MIT-licensed AI plugin <code>v0.99.49</code> (~7 MB, 0 servers, runs locally in <strong>16–25 ms median</strong> with zero outbound network calls; <a href="docs/security.html">security &amp; privacy review →</a>). In Claude Code, start with <code>/confighub:why</code> and <code>/confighub:changes</code> (no <code>cub</code> install needed); for <code>cub ...</code> terminal commands and Local/Cloud Hub, install the <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a> (or use the plugin's bundled <code>confighub</code> binary). Optional Local Hub (<code>confighub/cub-server</code>, ConfigHub Evaluation License, Apple Silicon Mac, ~125 MB download / ~490 MB on disk after first start including download cache on <code>127.0.0.1</code>) and Cloud Hub (<code>confighub.com</code> or self-hosted Helm) are distributed separately.</p>
+  <p><strong>Free &amp; offline:</strong> Zero Hub is the MIT-licensed AI plugin <code>v0.99.50</code> (~7 MB, 0 servers, runs locally in <strong>16–25 ms median</strong> with zero outbound network calls; <a href="docs/security.html">security &amp; privacy review →</a>). In Claude Code, start with <code>/confighub:why</code> and <code>/confighub:changes</code> (no <code>cub</code> install needed); for <code>cub ...</code> terminal commands and Local/Cloud Hub, install the <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a> (or use the plugin's bundled <code>confighub</code> binary). Optional Local Hub (<code>confighub/cub-server</code>, ConfigHub Evaluation License, Apple Silicon Mac, ~125 MB download / ~490 MB on disk after first start including download cache on <code>127.0.0.1</code>) and Cloud Hub (<code>confighub.com</code> or self-hosted Helm) are distributed separately.</p>
   <p><strong>Zero Hub commands (no hub download needed):</strong></p>
   <ul class="tight small">
     <li><strong><code>cub agent</code>:</strong> <code>why</code>, <code>changes</code>, <code>card</code>, <code>lock</code>, <code>undo</code>, <code>halt</code>, <code>permissions</code>, <code>checks</code></li>
