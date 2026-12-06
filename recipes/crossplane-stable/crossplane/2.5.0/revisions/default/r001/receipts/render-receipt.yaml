@@ -1,0 +1,30 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "crossplane-stable-crossplane-2-5-0-default-r001"
+  labels:
+    confighub.io/chart-ref: "crossplane-stable/crossplane"
+    confighub.io/chart-version: "2.5.0"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.30.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "d94bef01729465dfa6c6026ab6107c48e22575d945b105024735a94adb85c9ba"
+    dependencyLockSHA256: "b319bffe5a048654eefc58ffbecc727d461fccf5ff5808ba56dc92d9daf33ae3"
+    effectiveValuesSHA256: "7e6fa03c854c62a2e08dd28560c33e6c7658fc112cf15c757081a41d785f1cd7"
+  outputs:
+    renderedObjectSetSHA256: "d4e6cfe9263eb1e2b64cb23c50db28477897eedf9f181ef038c9de4104f13782"
+    renderedObjectInventorySHA256: "d2849aa48ba287c89d13f359f5994e73b7bf6be1665cc24a7dd5f97f47d16c73"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 23
+    renderedSecretCount: 3
+    secretCountSeparatedByCubInstall: 3

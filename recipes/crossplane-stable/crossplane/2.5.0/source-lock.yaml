@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "crossplane-stable-crossplane-2-5-0"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "crossplane-stable"
+  repositoryURL: "https://charts.crossplane.io/stable"
+  chart: "crossplane"
+  ref: "crossplane-stable/crossplane"
+  version: "2.5.0"
+  appVersion: "2.5.0"
+  packageSHA256: "bba8762b21d33c766fb32f23a18c4af34fabeeb59e90a8e7f2a3f3c55ca1e882"
+  packageBytes: 15676
+  capturedAt: "generated-by-next80-full-proof-harness"
