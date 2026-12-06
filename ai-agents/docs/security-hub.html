@@ -38,7 +38,7 @@
 <p>A <strong>hub</strong> is a ConfigHub server and PostgreSQL database that stores your apps' settings, the reason for each value, and an immutable record of who approved each change.</p>
 <h2 id="network-surface">Network surface</h2>
 <ul class="tight">
-<li><strong>Local Hub (<code>confighub/cub-server</code>):</strong> Apple Silicon Macs only, <a href="https://github.com/confighub/cub-server/blob/main/EVALUATION-LICENSE.txt">Evaluation License</a> (free for local development and evaluation; not for production hosting; full terms shown on install). The ConfigHub server, Web UI, and bundled PostgreSQL listen on loopback (<code>127.0.0.1</code>) only, stored in <code>~/.confighub/local</code> (<strong>~125 MB download; ~490 MB on disk after first start including download cache</strong>). Nothing listens on external network interfaces, no Docker daemon is required, and no account or outbound cloud connection is needed once downloaded. Linux and Intel Mac users use <strong>Cloud Hub</strong> (<code>cub auth login</code>) or a local <code>kind</code> cluster.</li>
+<li><strong>Local Hub (<code>confighub/cub-server</code>):</strong> Apple Silicon Macs only, OSS (<a href="https://github.com/confighub/confighub"><code>confighub/confighub</code></a>). The ConfigHub server, Web UI, and bundled PostgreSQL listen on loopback (<code>127.0.0.1</code>) only, stored in <code>~/.confighub/local</code> (<strong>~125 MB download; ~490 MB on disk after first start including download cache</strong>). Nothing listens on external network interfaces, no Docker daemon is required, and no account or outbound cloud connection is needed once downloaded. Linux and Intel Mac users use <strong>Cloud Hub</strong> (<code>cub auth login</code>) or a local <code>kind</code> cluster.</li>
 <li><p><strong>Self-hosted hub in Kubernetes:</strong></p>
 <ul class="tight">
 <li><strong>Install:</strong> Packaged <a href="charts/confighub-hub/README.html">Helm chart (<code>charts/confighub-hub/</code>)</a> (<a href="self-hosted-helm.html">install, upgrade, and backup guide</a>).</li>
@@ -56,7 +56,7 @@
 <li><code>PullRequestReview</code> attestations (<code>cub repo record-pr</code>) recording repository, PR number, base and head commits, author, GitHub approvers, changed file/value counts, redacted summary note, and the SHA-256 digest of the redacted review.</li>
 <li><code>AgentRecord</code> and <code>ModelUse</code> attestations (when turned on) recording signed agent session digests and token counts.</li>
 </ul></li>
-<li><strong>Data location (Local Hub):</strong> All state for the Local Hub lives under <code>~/.confighub/local</code> (PostgreSQL data directory, server logs, PID files, download cache, and <code>EVALUATION-LICENSE.txt</code>). Your repository files are not rewritten.</li>
+<li><strong>Data location (Local Hub):</strong> All state for the Local Hub lives under <code>~/.confighub/local</code> (PostgreSQL data directory, server logs, PID files, and download cache). Your repository files are not rewritten.</li>
 </ul>
 <h2 id="credential-redaction-and-boundaries">Credential redaction and boundaries</h2>
 <ul class="tight">
