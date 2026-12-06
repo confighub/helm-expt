@@ -1,0 +1,44 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderedObjectInventory"
+metadata:
+  name: "bitnami-memcached-8-8-10-default-r001"
+  labels:
+    confighub.io/chart-ref: "bitnami/memcached"
+    confighub.io/chart-version: "8.8.10"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  source: "rendered/release-objects.yaml"
+  sourceSHA256: "2a8cc7133534587cd82b5e621cc2149fd1db6bcc9373b1bdb9a5564d295b583f"
+  objectCount: 5
+  objects:
+    -
+      apiVersion: "apps/v1"
+      identity: "apps/v1|Deployment|default|memcached"
+      kind: "Deployment"
+      name: "memcached"
+      namespace: "default"
+    -
+      apiVersion: "networking.k8s.io/v1"
+      identity: "networking.k8s.io/v1|NetworkPolicy|default|memcached"
+      kind: "NetworkPolicy"
+      name: "memcached"
+      namespace: "default"
+    -
+      apiVersion: "policy/v1"
+      identity: "policy/v1|PodDisruptionBudget|default|memcached"
+      kind: "PodDisruptionBudget"
+      name: "memcached"
+      namespace: "default"
+    -
+      apiVersion: "v1"
+      identity: "v1|ServiceAccount|default|memcached"
+      kind: "ServiceAccount"
+      name: "memcached"
+      namespace: "default"
+    -
+      apiVersion: "v1"
+      identity: "v1|Service|default|memcached"
+      kind: "Service"
+      name: "memcached"
+      namespace: "default"

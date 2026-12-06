@@ -1,0 +1,23 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "default-r001"
+  labels:
+    confighub.io/chart-ref: "bitnami/memcached"
+    confighub.io/chart-version: "8.8.10"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  variant: "../../../variants/default/variant.yaml"
+  revision: "r001"
+  digest: "7a802f06c1a5e5eafea4932ebaba05afb4a2f1e8db32c3bd15d55b0bd8b6818e"
+  digestInputs:
+    recipeSHA256: "9d475deeffb9e768059df1c21c26405ff8ed03cae2da9b3e1b3ab7a7aa4f362a"
+    variantSHA256: "c12f201d6417efbe85295bec315b76620c4b2f5aa830b23526930f8d9099d5cc"
+    effectiveValuesSHA256: "e33de3677c5f823838cc0bc2dddad21bc06ec5c44a48116d615df266add11cdf"
+    rendererSHA256: "5c7201e34962ec7b6216bef8811ca3569ea9e9632f53c90247d215523f0de22b"
+    renderedObjectSetSHA256: "2a8cc7133534587cd82b5e621cc2149fd1db6bcc9373b1bdb9a5564d295b583f"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 5
