@@ -48,8 +48,12 @@
               Argo CD / Flux clusters  ·  Vercel / Fly / VMs</code></pre></div>
 <h2 id="install-with-helm">Install with Helm</h2>
 <p>The Helm chart is packaged in <a href="charts/confighub-hub/README.html"><code>charts/confighub-hub/</code></a>:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>helm install confighub ./charts/confighub-hub \
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code># Supply your registry's ConfigHub server image via --set image.repository / image.tag
+# (the chart's default confighub-selfhosted:v0.11.1 is a local placeholder):
+helm install confighub ./charts/confighub-hub \
   --namespace confighub --create-namespace \
+  --set image.repository=&lt;YOUR_REGISTRY&gt;/confighub-server \
+  --set image.tag=&lt;TAG&gt; \
   --set oidc.issuer=https://idp.internal.example.com/dex \
   --set oidc.audience=confighub-cli \
   --set ingress.enabled=true \
