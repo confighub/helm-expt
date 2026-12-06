@@ -51,7 +51,11 @@
   </nav>
   <p class="small" style="margin-top:.65rem">New here? <a href="docs/journeys/new-app.html">Deploy your first app</a> · <a href="docs/journeys/existing-app.html">Bring your own app</a> · <a href="docs/journeys/going-back.html">Going back</a></p>
 
-  <details class="callout" id="new-app-to-host" style="margin-top:1rem">
+  <div class="callout" style="margin-top:.85rem">
+    <strong>Universal Hub ladder (macOS, Linux &amp; sandboxes):</strong> Start anywhere with <strong>Stage 1: Zero Hub (MIT plugin)</strong> on macOS &amp; Linux. For staging/prod approval gates below, <strong>Cloud Hub</strong> (<code>hub.confighub.com</code> or self-hosted Helm) is the universal path working identically on <strong>macOS (Apple Silicon &amp; Intel), Linux, sandboxes, and <code>c3agent</code> pods</strong>. <strong>Local Hub</strong> (<code>confighub/cub-server</code>, OSS, <code>127.0.0.1</code>, zero account, zero Docker) is an optional offline laptop mode for <strong>Apple Silicon Macs</strong> (<a href="hub.html">Cloud Hub →</a> · <a href="mini.html">Local Hub →</a>).
+  </div>
+
+  <details class="callout" id="new-app-to-host" style="margin-top:.75rem">
     <summary style="cursor:pointer;font-weight:600">Starting from a brand-new local app? (4 steps)</summary>
     <ol class="tight small" style="margin-top:.55rem">
       <li><strong>Create &amp; link the host app first (in your own terminal):</strong> run <code>vercel link</code> (for Vercel) or <code>fly launch --no-deploy</code> (for Fly.io) so the folder has its linked project / <code>fly.toml</code>. <em>(Remember: <code>cub repo deliver</code> sends approved settings; your host CLI deploys your code.)</em></li>

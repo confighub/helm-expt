@@ -316,7 +316,7 @@ footer p { max-width: none; }
   <main>
     <!-- Step 0: Install -->
     <article class="step-card" id="install" style="margin-top:0">
-      <div class="step-kicker"><span class="step-badge">Before you start</span><span>10 seconds · macOS &amp; Linux · MIT-licensed AI plugin v0.99.51 (~7 MB) · Zero Hub offline to Cloud Hub</span></div>
+      <div class="step-kicker"><span class="step-badge">Before you start</span><span>10 seconds · macOS &amp; Linux · MIT-licensed AI plugin v0.99.52 (~7 MB) · Zero Hub offline to Cloud Hub</span></div>
       <h3>Install the free, open-source plugin</h3>
       <p>Start offline with zero servers and no account (<a href="docs/security.html">Security review →</a>). Add an optional Local Hub or scale straight to Cloud Hub whenever you need one.</p>
       <div class="beat">
@@ -330,21 +330,21 @@ footer p { max-width: none; }
           <div class="snip">
             <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
           </div>
-          <p class="small" style="margin-top:.45rem">On first use in a folder, checks the last 30 days of local Claude Code transcripts so you can ask why last week’s edit happened (set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand only, <code>=0</code> to opt out, or <code>CUB_MINI_MODE=team</code> to disable backfill and enforce strict prod holds every time). Add <code>--scope project</code> for one repo only.</p>
+          <p class="small" style="margin-top:.45rem">Zero network · MIT · <code>--scope project</code> for 1 repo · 1-command uninstall. Earlier local Claude Code transcripts are <strong>not</strong> scanned by default (opt in with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand lookup or <code>=1</code>; set <code>CUB_MINI_MODE=team</code> for strict prod holds every time).</p>
         </div>
         <div data-client-pane="codex" hidden>
           <div class="snip">
             <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
 "$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup</code></pre>
           </div>
-          <p class="small" style="margin-top:.45rem">Pinned <code>v0</code> clone with fail-closed <code>SHA256SUMS</code> (no <code>curl | bash</code>). Then run <code>/hooks</code> once in Codex to approve ConfigHub hooks (<a href="docs/codex.html#set-it-up">checksum &amp; removal steps</a>).</p>
+          <p class="small" style="margin-top:.45rem"><strong>2. Open <code>codex</code>, run <code>/hooks</code>, and approve ConfigHub once.</strong> <em>(macOS tested · post-edit recall.)</em> Pinned <code>v0</code> clone with fail-closed <code>SHA256SUMS</code> (no <code>curl | bash</code>); zero <code>cub</code> install needed — inspect in Terminal with <code>~/.codex/confighub/bin/confighub agent changes</code> (<a href="docs/codex.html#set-it-up">checksum &amp; removal steps</a>).</p>
         </div>
         <div data-client-pane="agy" hidden>
           <div class="snip">
             <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
 mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"</code></pre>
           </div>
-          <p class="small" style="margin-top:.45rem">Symlinks the MIT-licensed AI plugin (v0.99.51, ~7 MB) into Google Antigravity, then start a fresh session in your project folder.</p>
+          <p class="small" style="margin-top:.45rem">Symlinks the MIT-licensed AI plugin (<code>v0.99.52</code>, ~7 MB) into Google Antigravity — <strong>hooks activate immediately in your next session with zero <code>cub</code> install</strong>. For terminal commands, run <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes</code> (or install <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a>).</p>
         </div>
         <div data-client-pane="agent" hidden>
           <div class="snip">
