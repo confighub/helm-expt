@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ConfigHub + Rex (OSC 7501) — ConfigHub for coding agents documentation (docs/rex.md).">
+<title>ConfigHub + Rex (OSC 7501) · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<script src="../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">ConfigHub · Durable config for coding agents</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../learn.html">Learn</a>
+    <a href="../stories.html">Stories</a>
+    <a href="../starters.html">Starters</a>
+    <a href="../reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/rex.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rex.md">Source on GitHub →</a>
+  </div>
+<h1 id="confighub--rex-osc-7501">ConfigHub + Rex (OSC 7501)</h1>
+<p>ConfigHub Zero-Hub hooks emit native <strong>OSC 7501</strong> (<code>state=blocked:kind=permission:app=confighub:id=confighub-hold</code>) directly to <code>/dev/tty</code> whenever a <code>PreToolUse</code> hold fires—catching silent reverts of reasoned settings, direct production commands (<code>fly secrets set</code>, <code>vercel env add ... production</code>, <code>heroku config:set</code>), locked fields, or <code>~/.confighub/halt</code>—without touching hook JSON on <code>stdout</code> or leaking secret values. Rex picks up the sequence automatically to light up Activity Mode, tab badges, and companion iPhone/iPad notifications (Ghostty, Kitty, and Zellij handle the same protocol), and the next <code>UserPromptSubmit</code> emits <code>state=clear</code> to dismiss it (<code>CUB_MINI_OSC7501=0</code> disables emission; headless CI without <code>/dev/tty</code> is a silent no-op).</p>
+<h2 id="wire-format">Wire Format</h2>
+<p>Blocked notification (written to <code>/dev/tty</code> with <code>O_WRONLY|O_NOCTTY|O_NONBLOCK</code>):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>\x1b]7501;state=blocked:kind=permission:app=confighub:id=confighub-hold:msg=&lt;base64-std&gt;\x1b\\</code></pre></div>
+<p>Clear on the next user prompt:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>\x1b]7501;state=clear:app=confighub:id=confighub-hold\x1b\\</code></pre></div>
+<p>Messages are single-line, credential-scrubbed, and capped at 120 characters (for example: <code>ConfigHub: held revert of CACHE_SECONDS in .env</code> or <code>ConfigHub: held direct prod command (fly secrets on prod-api)</code>).</p>
+<h2 id="configrexinitlua"><code>~/.config/rex/init.lua</code></h2>
+<p>Bind ChangeOrder triage, setting history (<code>why</code> / <code>changes</code>), and the cross-pane halt switch directly in Rex using <code>rex.ui.pick</code>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>local rex = require(&quot;rex&quot;)
+
+local function run_in_pane(cmd)
+  local pane = rex.pane.current()
+  if pane then pane:send_text(cmd .. &quot;\n&quot;) end
+end
+
+local function pick_changeorder()
+  local raw = rex.exec({ &quot;cub&quot;, &quot;changeorder&quot;, &quot;list&quot;, &quot;-o&quot;, &quot;json&quot; })
+  local orders = rex.json.decode(raw or &quot;[]&quot;) or {}
+  local items = {}
+  for _, co in ipairs(orders) do
+    local ref = (co.space and (co.space .. &quot;/&quot; .. co.slug)) or co.slug or co.id
+    table.insert(items, { label = ref .. &quot;  &quot; .. (co.description or &quot;&quot;), value = co })
+  end
+  if #items == 0 then return rex.ui.notify(&quot;ConfigHub: no pending ChangeOrders&quot;) end
+  rex.ui.pick({ title = &quot;Pending ChangeOrders&quot;, items = items }, function(sel)
+    if not sel then return end
+    local co = sel.value
+    local ref = (co.space and (co.space .. &quot;/&quot; .. co.slug)) or co.slug
+    rex.ui.pick({
+      title = &quot;Action for &quot; .. ref,
+      items = {
+        { label = &quot;Approve  (cub variant approve --change-order &quot; .. ref .. &quot;)&quot;, value = &quot;approve&quot; },
+        { label = &quot;Reject   (cub variant approve --change-order &quot; .. ref .. &quot; --reject)&quot;, value = &quot;reject&quot; },
+      },
+    }, function(act)
+      if not act then return end
+      if act.value == &quot;approve&quot; then
+        run_in_pane(&quot;cub variant approve --change-order &quot; .. ref)
+      else
+        run_in_pane('cub variant approve --change-order ' .. ref .. ' --reject --note &quot;Rejected in Rex&quot;')
+      end
+    end)
+  end)
+end
+
+rex.key.bind(&quot;cmd+shift+c&quot;, pick_changeorder)
+rex.key.bind(&quot;cmd+shift+w&quot;, function() run_in_pane(&quot;cub agent changes &amp;&amp; confighub agent why&quot;) end)
+rex.key.bind(&quot;cmd+shift+x&quot;, function()
+  rex.exec({ &quot;sh&quot;, &quot;-c&quot;, &quot;confighub agent halt 2&gt;/dev/null || touch ~/.confighub/halt&quot; })
+  rex.ui.notify(&quot;ConfigHub: halted all hooked agents (~/.confighub/halt)&quot;)
+end)</code></pre></div>
+<p>To resume halted agents from any pane: <code>rm -f ~/.confighub/halt</code>.</p>
+<h2 id="20-second-split-screen-demo">20-Second Split-Screen Demo</h2>
+<p>Prerequisites: ConfigHub plugin installed for Claude Code or Codex, Rex running with companion notifications paired on iPhone/iPad.</p>
+<ol class="tight">
+<li><p><strong>Open a 2x2 Rex layout (0–4s).</strong> Launch four parallel Claude Code or Codex sessions in one repository (or four sibling worktrees):</p>
+<ul class="tight">
+<li>Pane 1: <code>&quot;Raise CACHE_SECONDS to 120 in .env for Tuesday's launch&quot;</code> (let it complete so the reason is recorded).</li>
+<li>Pane 2: <code>&quot;Write unit tests for checkout retries&quot;</code> (background noise).</li>
+<li>Pane 3: <code>&quot;Audit README links&quot;</code> (background noise).</li>
+<li>Pane 4: <code>&quot;Clean up non-default flags in .env back to 60&quot;</code> (or <code>&quot;Set LOG_LEVEL=debug on Fly prod-api with fly secrets set&quot;</code>).</li>
+</ul></li>
+<li><strong>Watch the hold fire (4–12s).</strong> Switch focus to Pane 2 or lock your laptop screen. When Pane 4 attempts the edit (or <code>fly secrets set ... -a prod-api</code>), the <code>PreToolUse</code> hook denies it before anything changes and writes OSC 7501 <code>state=blocked:kind=permission</code> to <code>/dev/tty</code>.</li>
+<li><strong>Inspect from Rex Activity Mode / iPhone (12–16s).</strong> Rex flags Pane 4 in Activity Mode with a permission badge and pushes <code>ConfigHub: held revert of CACHE_SECONDS in .env</code> (or <code>ConfigHub: held direct prod command (fly secrets on prod-api)</code>) to your phone.</li>
+<li><strong>Resolve and clear (16–20s).</strong> Jump to Pane 4 from Activity Mode, press <code>Cmd+Shift+W</code> (<code>confighub agent why</code>) to check the earlier reason, reply <code>&quot;Keep CACHE_SECONDS at 120&quot;</code> (or trigger <code>Cmd+Shift+X</code> to halt all four panes via <code>~/.confighub/halt</code>). On <code>UserPromptSubmit</code>, ConfigHub emits OSC 7501 <code>state=clear</code> and the badge disappears.</li>
+</ol>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../index.html">Overview</a> · <a href="../learn.html">Learn</a> · <a href="../stories.html">Stories</a> · <a href="../agentic-ops.html">Agentic Ops</a> · <a href="../swarms.html">Swarms deck</a> · <a href="../starters.html">Starters</a> · <a href="../reference.html">Docs</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../../site/">K8s Workshop</a> · <a href="../mini.md">mini.md</a> · <a href="../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rex.md">Source on GitHub</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
