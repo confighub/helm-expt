@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallGate"
+metadata:
+  name: "nginx-existing-tls-ingress-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderedObjectSetSHA256: "efeff61f1f613e94c9dab90563a9b54f94c8edda150beac9c70555ddbde9ced2"
+  decision: "warn"
+  allowedScopes:
+    - "local-test"
+  blockedScopes:
+    - "production"
+  reasons:
+    - "Helm equivalence passed for existing-tls-ingress"
+    - "Default generated TLS is either disabled or replaced by explicit target Secret requirements"
+    - "Helm hook behavior needs explicit lifecycle policy before production"
+    - "NGINX deployment, NetworkPolicy, PDB, service exposure, ingress, and extension slots need production review"
+    - "requires target Secrets nginx/nginx-backend-tls and nginx/nginx-ingress-tls before apply"
