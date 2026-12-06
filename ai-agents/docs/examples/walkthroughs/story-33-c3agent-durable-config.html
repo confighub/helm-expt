@@ -78,7 +78,7 @@ cat &gt; .claude/settings.json &lt;&lt;'EOF'
   &quot;enabledPlugins&quot;: { &quot;confighub@confighub&quot;: true },
   &quot;env&quot;: {
     &quot;CUB_MINI_MODE&quot;: &quot;team&quot;,
-    &quot;CUB_MINI_CHANGES_DIR&quot;: &quot;.confighub/agent-changes&quot;
+    &quot;CUB_MINI_RECORD_IN_REPO&quot;: &quot;1&quot;
   }
 }
 EOF
@@ -91,7 +91,7 @@ cat .claude/settings.json</code></pre></div></li>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/c3agent-demo/workstream
 printf 'TIMEOUT=30\nCACHE=on\n' &gt; .env
 cat .env</code></pre></div></li>
-<li><strong>Keep config memory attached to the workstream (or commits) across pod restarts:</strong> Point <code>CUB_MINI_CHANGES_DIR</code> inside the mounted workstream directory (<code>.confighub/agent-changes</code>), or set <code>CUB_MINI_RECORD_IN_REPO=1</code> so redacted <code>.cub-mini/changes/*.record</code> files travel with git commits across completely separate pods.</li>
+<li><strong>Keep config memory attached to the workstream (or commits) across pod restarts:</strong> The plugin stores its local journal in <code>${CUB_CONFIG:-$HOME/.confighub}/agent-changes</code>. Inside ephemeral <code>c3agent</code> pods, either symlink <code>${CUB_CONFIG:-$HOME/.confighub}/agent-changes</code> to <code>&lt;workspace&gt;/work/.confighub/agent-changes</code> on the mounted workstream volume (the pattern used by a <code>c3agent</code> role wrapper), or set <code>CUB_MINI_RECORD_IN_REPO=1</code> so redacted <code>.cub-mini/changes/*.record</code> files travel with git commits across completely separate pods.</li>
 <li><strong>Optional — add hard production approvals when a team connects a Cloud Hub:</strong> Keep live production credentials out of the pod and give the workstream only a scoped non-production <code>cub</code> token. Staging updates apply immediately; production changes wait until a human approves out of band:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list
 # After reviewing the exact diff and reason:
