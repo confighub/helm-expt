@@ -55,8 +55,8 @@
 <h2 id="an-app-that-starts-its-own-hub">An app that starts its own hub</h2>
 <p>George made a start page for his team. You run your own copy. The example carries no setup of its own: it uses the local hub it came in, and starts a hub the first time you run it. You never type a <code>cub</code> command.</p>
 <ol class="tight">
-<li>Install the local hub, if you have not: run <code>bin/confighub mini get</code> from the Claude plugin in a terminal (<a href="../install-mini.html">install</a>).</li>
-<li>From the package's folder, <code>~/.confighub/mini/confighub-mini-VERSION-PLATFORM</code>, go to the example and open your page:
+<li>Install the Local Hub via official <code>confighub/cub-server</code>, if you have not: run <code>cub plugin install confighub/cub-server &amp;&amp; cub server local up</code> (or <code>cub local start</code> on Apple Silicon Mac; see <a href="../install-mini.html">install</a>).</li>
+<li>Open the bundled example and start your page:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd examples/startpage
 ./startpage</code></pre></div>
 <p>The page opens in your browser.</p></li>

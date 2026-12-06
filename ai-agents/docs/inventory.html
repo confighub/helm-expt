@@ -89,7 +89,7 @@ Values agents changed, latest first (from the record)
 <h2 id="how-to-run-it">How to run it</h2>
 <ul class="tight">
 <li>In Claude Code, with the Claude plugin installed: type <code>/confighub:inventory</code> in the repository.</li>
-<li>In a terminal: from the Claude plugin's folder, run <code>bin/confighub mini inventory DIR</code>, where <code>DIR</code> is the repository. Without <code>DIR</code>, it reads the current folder.</li>
+<li>In a terminal: run <code>cub repo inventory DIR</code> (or <code>bin/confighub repo inventory DIR</code> from the Claude plugin's folder), where <code>DIR</code> is the repository. Without <code>DIR</code>, it reads the current folder.</li>
 <li>Without installing the plugin: see the next section.</li>
 </ul>
 <h2 id="without-installing-the-plugin">Without installing the plugin</h2>
@@ -147,7 +147,7 @@ Values that differ between environments (charts/monitoring)
 <h2 id="what-it-does-not-do">What it does not do</h2>
 <ul class="tight">
 <li><strong>It reads one repository.</strong> A folder deployed from another repository, by an Argo CD Application or a Flux source kept there, shows as deployed by nothing.</li>
-<li><strong>It reads files, not clusters.</strong> It says what the repository asks for, not what is running. To list what was set on a cluster outside Git, and who set it, run <code>bin/confighub mini drift --dir DIR</code>, which reads the cluster and changes nothing.</li>
+<li><strong>It reads files, not clusters.</strong> It says what the repository asks for, not what is running. To list what was set on a cluster outside Git, and who set it, run <code>cub repo drift --dir DIR</code> (or <code>bin/confighub repo drift --dir DIR</code>), which reads the cluster and changes nothing.</li>
 <li><strong>It does not know which clusters have a label.</strong> For a clusters generator, it says which label picks the clusters; Argo CD keeps the list. Merge generators, and pull request, Git hosting service and plugin generators, are described but not filled in. An ApplicationSet kept inside a chart's templates is not read.</li>
 <li><strong>It does not check sources.</strong> It does not check that a Helm repository, an OCI registry or a branch it names exists.</li>
 </ul>

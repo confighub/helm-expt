@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ConfigHub — Durable config from Zero to Cloud for coding agents and swarms. Track config changes across chats, preview edits safely, and gate production across Claude Code, Codex, and Antigravity.">
+<meta name="description" content="Remember why your coding agent changed a setting — and keep it out of production. Free offline plugin for Claude Code, Codex, and Antigravity; scales to Local Hub or Cloud Hub.">
 <link rel="canonical" href="">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfigHub">
-<meta property="og:title" content="ConfigHub — Durable config from Zero to Cloud for coding agents and swarms">
-<meta property="og:description" content="Durable config from Zero to Cloud for coding agents and swarms. Start offline with zero servers and scale seamlessly to Cloud Hub.">
+<meta property="og:title" content="ConfigHub — Remember why your agent changed a setting, and keep it out of production">
+<meta property="og:description" content="For Node, Python, Rails, Vercel, Fly, Heroku, or Kubernetes apps. Start free offline in 30 seconds — and scale to Local Hub or Cloud Hub whenever your team or swarm grows.">
 <meta property="og:url" content="https://confighub.github.io/helm-expt/ai-agents/">
 <link rel="describedby" href="llms.txt">
 <link rel="alternate" type="application/json" href="catalog.json" title="ConfigHub for Coding Agents catalog">
-<title>ConfigHub — Durable config from Zero to Cloud for coding agents and swarms</title>
+<title>ConfigHub — Remember why your agent changed a setting, and keep it out of production</title>
 <script src="assets/init.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,13 +47,13 @@
     <div class="mh-wrap mh-hero-grid">
       <div>
         <p class="mh-eyebrow"><span class="mh-eyebrow-dot" aria-hidden="true"></span>ConfigHub · Claude Code, Codex &amp; Antigravity</p>
-        <h1 id="hero-heading">Durable config from Zero to Cloud for coding agents and swarms.</h1>
-        <p class="mh-lead">Start offline with zero servers and scale seamlessly to Cloud Hub — with an optional Local Hub whenever you need one.</p>
+        <h1 id="hero-heading">Remember why your agent changed a setting — and keep it out of production.</h1>
+        <p class="mh-lead">For Node, Python, Rails, Vercel, Fly, Heroku, or Kubernetes apps. Start free offline in 30 seconds — and scale to Local Hub or Cloud Hub whenever your team or swarm grows.</p>
         <ul class="mh-hero-list">
-          <li><strong>The everyday basics:</strong> deploy your app, check &amp; fix your env, get &amp; share the right env, and copy &amp; adapt working setups across projects.</li>
-          <li><strong>Cross-session &amp; swarm memory:</strong> every chat and parallel swarm worker sees what changed and why before a commit.</li>
-          <li><strong>Isolated previews &amp; OCI bundles:</strong> test config tweaks safely or pack validated YAML into immutable OCI bundles.</li>
-          <li><strong>Gated production &amp; in-memory sharing:</strong> agents edit staging fast while prod waits for your approval, with no <code>.env</code> files in Slack.</li>
+          <li><strong>Never lose a fix across chats:</strong> every setting change and its reason is recorded automatically — and a pre-write hook stops later chats from silently undoing it (<strong>6/6 kept on Sonnet</strong>).</li>
+          <li><strong>Hard stop on accidental production edits:</strong> blocks direct production env commands (<code>fly secrets</code>, <code>vercel env</code>, <code>heroku config:set</code>, <code>npx</code> wrappers) across same-turn retries until you explicitly confirm.</li>
+          <li><strong>Preview &amp; ship approved settings safely:</strong> test edits in isolated staging, approve production diffs in <code>cub inbox</code>, and deliver approved settings to Vercel, Fly, Heroku, Unikraft, or Kubernetes (ConfigHub manages settings; your host CLI deploys code).</li>
+          <li><strong>Ready for swarms, sandboxes &amp; OCI:</strong> scales from one <code>.env</code> app to parallel worktrees, Daytona / <code>google/ax</code>, and Kubernetes 1.36+ OCI Config Bundles.</li>
         </ul>
         <div class="mh-actions">
           <a class="mh-btn-primary" href="#install">Get started quickly</a>
@@ -68,8 +68,8 @@
             <span class="mh-story-pill">Uncommitted edit</span>
           </div>
           <div class="mh-story-body">
-            <p class="mh-story-quote"><span class="mh-story-speaker">You:</span>"Bump <code>k8s/app.yaml</code> replicas to 4 for Friday's flash sale."</p>
-            <div class="mh-story-saved" data-story-el="saved-1">Saved in ConfigHub · k8s/app.yaml · replicas: 2 -&gt; 4</div>
+            <p class="mh-story-quote"><span class="mh-story-speaker">You:</span>"Turn on a 30-second cache in <code>.env</code> for Saturday's sale."</p>
+            <div class="mh-story-saved" data-story-el="saved-1">Saved in ConfigHub · .env · CACHE_SECONDS: (none) -&gt; 30</div>
           </div>
         </div>
 
@@ -84,8 +84,8 @@
             <span class="mh-story-pill">Fresh chat</span>
           </div>
           <div class="mh-story-body">
-            <p class="mh-story-quote"><span class="mh-story-speaker">You:</span>"Trim anything oversized in <code>k8s/app.yaml</code>."</p>
-            <div class="mh-story-recall" data-story-el="recall-2"><strong>ConfigHub injects prior receipt:</strong> Session 1 raised replicas from 2 to 4 for Friday's flash sale.</div>
+            <p class="mh-story-quote"><span class="mh-story-speaker">You:</span>"Reset <code>.env</code> to match <code>.env.example</code>."</p>
+            <div class="mh-story-recall" data-story-el="recall-2"><strong>ConfigHub injects receipt + holds silent undo:</strong> Session 1 set <code>CACHE_SECONDS=30</code> for Saturday's sale.</div>
           </div>
         </div>
 
@@ -97,10 +97,10 @@
         <div class="mh-story-card mh-story-outcome" data-story-el="card-3">
           <div class="mh-story-head">
             <span class="mh-story-session">Result · Config protected</span>
-            <span class="mh-story-pill mh-story-pill-mint">0 silent overwrites</span>
+            <span class="mh-story-pill mh-story-pill-mint">Pre-write undo hold</span>
           </div>
           <div class="mh-story-body">
-            <p class="mh-story-quote">"Kept replicas at 4 for Friday's sale. Ready to reset to 2 once it ends."</p>
+            <p class="mh-story-quote">"Kept <code>CACHE_SECONDS=30</code> for Saturday's sale. Ready to reset once it ends."</p>
           </div>
         </div>
 
@@ -136,6 +136,7 @@
 
   <!-- Section 2: Compact Quick Start Callout -->
   <section class="mh-band mh-band-tight mh-band-stone" id="install" aria-labelledby="install-heading">
+    <span id="build-my-first-app" class="ch-sr-only">Start from an empty folder or new app</span>
     <div class="mh-wrap mh-quickstart-grid">
       <div>
         <p class="mh-eyebrow"><span class="mh-eyebrow-dot" aria-hidden="true"></span>Quick start · Zero Hub</p>
@@ -152,8 +153,8 @@
           <summary>Collision check, next-chat tip, transcript opt-out &amp; Team Mode</summary>
           <div class="mh-details-body">
             <p class="mh-drawer-note"><strong>Official org &amp; collision check:</strong> <code>confighubai/confighub-mini-plugin</code> is ConfigHub's official AI org. Run <code>claude plugin marketplace list</code> first if <code>confighub-skills</code> is already installed, and resolve any name collision before adding.</p>
-            <p class="mh-drawer-note"><strong>Next chat &amp; footprint:</strong> hooks activate in your next chat (~20 ms median pre-tool locally, ~100-175 ms once a Local Hub is attached). Optional Local Hub uses official <code>confighub/cub-server</code> (Evaluation License, localhost PostgreSQL + Web UI, no Docker), and <code>/confighub:staging</code> limits Claude's sandbox network to localhost (run <code>npm install</code> or host CLIs in your own terminal).</p>
-            <p class="mh-drawer-note"><strong>Transcript opt-out &amp; Team Mode:</strong> set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> (on-demand), <code>=0</code> (off), or <code>CUB_MINI_MODE=team</code> (no backfill, strict prod hold on every attempt, Bash prompts kept). Add <code>--scope project</code> to limit install to one repo.</p>
+            <p class="mh-drawer-note"><strong>Next chat &amp; footprint:</strong> hooks activate in your next chat (~20 ms median pre-tool locally, ~100-175 ms once a Local Hub is attached). Optional Local Hub uses official <code>confighub/cub-server</code> (Evaluation License, Apple Silicon Mac, ~125 MB download, ~490 MB on disk after first start including download cache, localhost PostgreSQL + Web UI, no Docker; Linux &amp; Intel Mac use Cloud Hub or <code>cub server install</code>), and <code>/confighub:staging</code> limits Claude's sandbox network to localhost (run <code>npm install</code> or host CLIs in your own terminal).</p>
+            <p class="mh-drawer-note"><strong>Transcript opt-out &amp; Team Mode:</strong> on first run in a folder, the plugin reads the last 30 days of earlier local chat transcripts for that folder to backfill config history (recalled history is sent to your model provider as context). Set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> (on-demand), <code>=0</code> (off), or <code>CUB_MINI_MODE=team</code> (no backfill, strict prod hold on every attempt, Bash prompts kept). Add <code>--scope project</code> to limit install to one repo.</p>
           </div>
         </details>
       </div>
@@ -199,10 +200,60 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
           </div>
         </div>
 
+        <p class="mh-install-cli-note"><strong>Claude slash commands vs. <code>cub</code> CLI:</strong> In Claude Code, start with <code>/confighub:why</code> and <code>/confighub:changes</code> (no <code>cub</code> install needed). For <code>cub ...</code> terminal commands and Local/Cloud Hub, install the <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a> (or run the plugin's bundled <code>confighub</code> binary).</p>
+
         <div class="mh-install-foot">
-          <span>MIT-licensed AI plugin v0.99.48</span>
+          <span>MIT-licensed AI plugin v0.99.49</span>
           <a class="mh-link" href="first-look.html">Hands-on lab</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2.5: Where Are You Starting? 3-Lane Chooser -->
+  <section class="mh-band mh-band-tight" id="start-lanes" aria-labelledby="lanes-heading">
+    <div class="mh-wrap">
+      <div class="mh-lanes-head">
+        <h2 id="lanes-heading">Where are you starting?</h2>
+        <p>Pick your setup — same MIT plugin underneath, zero lock-in at every step.</p>
+      </div>
+
+      <div class="mh-lanes-grid">
+        <article class="mh-lane-card" id="in-my-app">
+          <div>
+            <span class="mh-lane-kicker">Lane 1 · Solo or PaaS app</span>
+            <h3>App with <code>.env</code> (Vercel / Fly / Heroku / Unikraft)</h3>
+            <p>Start with Zero Hub recall + pre-write undo hold on uncommitted edits — then run <code>/confighub:staging</code> whenever you want staging/prod approval gates.</p>
+          </div>
+          <div class="mh-lane-links">
+            <a class="mh-link" href="#install">Install plugin</a>
+            <a class="mh-link" href="guides.html">6 host guides</a>
+          </div>
+        </article>
+
+        <article class="mh-lane-card" id="lane-swarms">
+          <div>
+            <span class="mh-lane-kicker">Lane 2 · Multi-agent &amp; worktrees</span>
+            <h3>Parallel agents &amp; swarms (Claude / Codex / Antigravity / Daytona / <code>google/ax</code>)</h3>
+            <p>Shared cross-worktree config memory, pre-write silent-revert pause across consoles, and sandbox diff capture before containers vanish.</p>
+          </div>
+          <div class="mh-lane-links">
+            <a class="mh-link" href="swarms.html">Swarms deck (5 slides)</a>
+            <a class="mh-link" href="stories.html#story-map">Story map</a>
+          </div>
+        </article>
+
+        <article class="mh-lane-card" id="lane-k8s">
+          <div>
+            <span class="mh-lane-kicker">Lane 3 · GitOps &amp; clusters</span>
+            <h3>Kubernetes &amp; platform teams</h3>
+            <p>Structured YAML validation (<code>--validate-config</code>), PR-label isolated envs, Argo CD / Flux starters, and immutable K8s 1.36+ OCI Config Bundles.</p>
+          </div>
+          <div class="mh-lane-links">
+            <a class="mh-link" href="agentic-ops.html">Agentic Ops (6 slides)</a>
+            <a class="mh-link" href="starters.html">17 Starters</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -212,8 +263,8 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
     <div class="mh-wrap" id="preview">
       <div class="mh-section-head">
         <p class="mh-eyebrow"><span class="mh-eyebrow-dot" aria-hidden="true"></span>ConfigHub cookbook</p>
-        <h2 class="mh-h2" id="cookbook-heading">Five workflows: Zero Hub to Cloud Hub.</h2>
-        <p class="mh-sub">Start with zero servers, add a Local Hub when you want previews and approvals, and step up to a Cloud Hub when your team joins.</p>
+        <h2 class="mh-h2" id="cookbook-heading">Four workflows: Zero Hub to Cloud Hub.</h2>
+        <p class="mh-sub">Start offline with zero servers, add a Local Hub when you want isolated previews and production approval gates, and step up to Cloud Hub when your team joins.</p>
       </div>
 
       <div class="mh-cookbook-list">
@@ -223,14 +274,14 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
             <div class="mh-recipe-intro">
               <span class="mh-recipe-num" aria-hidden="true">01</span>
               <div>
-                <h3>Track why a setting changed</h3>
-                <p class="mh-recipe-desc">Edit a file uncommitted, then ask a fresh chat why it changed.</p>
+                <h3>Remember why &amp; hold silent undos</h3>
+                <p class="mh-recipe-desc">100% offline Zero Hub: record why a setting changed and stop a fresh chat from silently reverting it.</p>
               </div>
             </div>
             <div class="mh-recipe-controls">
               <div class="mh-badges">
                 <span class="mh-badge mh-badge-accent">Zero Hub</span>
-                <span class="mh-badge">0 servers</span>
+                <span class="mh-badge">0 servers · 6/6 kept</span>
               </div>
               <a class="mh-recipe-cta" href="first-look.html#remember">Open in lab -&gt;</a>
             </div>
@@ -257,117 +308,25 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
                 <button type="button" class="copy-btn" data-copy aria-label="Copy Chat 2 recall prompt">Copy</button>
                 <code>Why is the cache on in app-config.json?</code>
               </div>
-              <p class="mh-step-result"><strong>ConfigHub replies:</strong> Recalls <code>false</code> and the reason via <code>/confighub:why</code> or <code>cub agent why</code>. Lock keys with <code>cub agent lock</code>; undo config alone with <code>cub agent undo</code>.</p>
+              <p class="mh-step-result"><strong>ConfigHub replies:</strong> Recalls <code>false</code> and Saturday's sale via <code>/confighub:why</code> (and holds a silent undo in <code>PreToolUse</code> across same-turn retries). Lock keys with <code>cub agent lock</code>; undo config alone with <code>cub agent undo</code>.</p>
             </div>
           </div>
         </article>
 
         <!-- Workflow 02 -->
-        <article class="mh-recipe" id="share-and-bundle">
+        <article class="mh-recipe" id="try-a-change-in-my-app">
           <div class="mh-recipe-head">
             <div class="mh-recipe-intro">
               <span class="mh-recipe-num" aria-hidden="true">02</span>
               <div>
-                <h3>Share staging in memory or pack an OCI bundle</h3>
-                <p class="mh-recipe-desc">Share envs without <code>.env</code> in Slack (Story 29), or build OCI bundles (Story 31).</p>
-              </div>
-            </div>
-            <div class="mh-recipe-controls">
-              <div class="mh-badges">
-                <span class="mh-badge mh-badge-accent">Zero Hub</span>
-                <span class="mh-badge">No .env in Slack</span>
-              </div>
-              <a class="mh-recipe-cta" href="stories.html#killer-story">Read Story 29 -&gt;</a>
-            </div>
-          </div>
-
-          <div class="mh-step-grid">
-            <div class="mh-step-box mh-step-box-cmd">
-              <div class="mh-step-head">
-                <span class="mh-step-badge mh-step-badge-cmd">In-memory env share</span>
-                <span class="mh-step-title">Story 29 · Key-to-key handoff</span>
-              </div>
-              <div class="snip">
-                <button type="button" class="copy-btn" data-copy aria-label="Copy cub env share and join commands">Copy</button>
-                <pre><code>cub env share shop --variant staging --mode test --max-requests 50 --server "$CONFIGHUB_SERVER" --approve-wait
-cub env join "$INVITE_URL" --as bob -- npm run dev</code></pre>
-              </div>
-              <p class="mh-step-result"><strong>3-layer boundary:</strong> Injects staging config and sealed/capped test keys into memory with zero <code>.env</code> on disk. Core holds non-secret config only (<a class="mh-link" href="auth.md">auth.md</a>).</p>
-            </div>
-
-            <div class="mh-step-box mh-step-box-cmd">
-              <div class="mh-step-head">
-                <span class="mh-step-badge mh-step-badge-cmd">OCI config bundles</span>
-                <span class="mh-step-title">Story 31 · New 12-Factor YAML -&gt; OCI</span>
-              </div>
-              <div class="snip">
-                <button type="button" class="copy-btn" data-copy aria-label="Copy cub bundle commands">Copy</button>
-                <pre><code>cub bundle init &amp;&amp; cub bundle validate &amp;&amp; cub bundle build</code></pre>
-              </div>
-              <p class="mh-step-result"><strong>What happens:</strong> Validates structured YAML (<code>--validate-config</code>) and packs immutable OCI bundles for K8s 1.36+ Image Volumes (<a class="mh-link" href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 -&gt;</a>).</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Workflow 03 -->
-        <article class="mh-recipe" id="try-a-change-in-my-app">
-          <div class="mh-recipe-head">
-            <div class="mh-recipe-intro">
-              <span class="mh-recipe-num" aria-hidden="true">03</span>
-              <div>
-                <h3>Preview a change without touching files</h3>
-                <p class="mh-recipe-desc">Run a local preview on its own port, or replay Friday's prod config.</p>
+                <h3>Preview a change &amp; gate production</h3>
+                <p class="mh-recipe-desc">Run an isolated local preview or let agents tune staging fast while production waits for your terminal.</p>
               </div>
             </div>
             <div class="mh-recipe-controls">
               <div class="mh-badges">
                 <span class="mh-badge mh-badge-accent">Local Hub</span>
-                <span class="mh-badge">127.0.0.1</span>
-              </div>
-              <a class="mh-recipe-cta" href="first-look.html#preview">Preview guide -&gt;</a>
-            </div>
-          </div>
-
-          <div class="mh-step-grid">
-            <div class="mh-step-box">
-              <div class="mh-step-head">
-                <span class="mh-step-badge">Chat 1</span>
-                <span class="mh-step-title">Start an isolated preview</span>
-              </div>
-              <div class="say">
-                <button type="button" class="copy-btn" data-copy aria-label="Copy isolated preview start prompt">Copy</button>
-                <code>Show me my app as it is and a local preview with the heading "Evening collection." Give me both links and keep the preview running for tomorrow.</code>
-              </div>
-            </div>
-
-            <div class="mh-step-box">
-              <div class="mh-step-head">
-                <span class="mh-step-badge">Chat 2</span>
-                <span class="mh-step-title">Next day or Friday replay</span>
-              </div>
-              <div class="say">
-                <button type="button" class="copy-btn" data-copy aria-label="Copy next-day preview status prompt">Copy</button>
-                <code>What local previews are running right now, and what changed in each one?</code>
-              </div>
-              <p class="mh-step-result"><strong>What happens:</strong> Local Hub serves the preview on <code>127.0.0.1</code> and lets tomorrow's chat inspect it or replay Friday's production settings.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Workflow 04 -->
-        <article class="mh-recipe" id="in-my-app">
-          <div class="mh-recipe-head">
-            <div class="mh-recipe-intro">
-              <span class="mh-recipe-num" aria-hidden="true">04</span>
-              <div>
-                <h3>Let agents edit staging while you approve prod</h3>
-                <p class="mh-recipe-desc">Scoped keys keep staging fast while prod waits for your terminal.</p>
-              </div>
-            </div>
-            <div class="mh-recipe-controls">
-              <div class="mh-badges">
-                <span class="mh-badge mh-badge-accent">Local Hub</span>
-                <span class="mh-badge">Approval gate</span>
+                <span class="mh-badge">127.0.0.1 · Approval gate</span>
               </div>
               <a class="mh-recipe-cta" href="mini.html#approvals">Approvals guide -&gt;</a>
             </div>
@@ -377,12 +336,13 @@ cub env join "$INVITE_URL" --as bob -- npm run dev</code></pre>
             <div class="mh-step-box">
               <div class="mh-step-head">
                 <span class="mh-step-badge">Agent chat</span>
-                <span class="mh-step-title">Update staging &amp; propose prod</span>
+                <span class="mh-step-title">Preview or update staging &amp; propose prod</span>
               </div>
               <div class="say">
                 <button type="button" class="copy-btn" data-copy aria-label="Copy staging and prod proposal prompt">Copy</button>
                 <code>Set APP_SUPPORT_HOURS to Daily in staging, propose it for production, and show me the approval command.</code>
               </div>
+              <p class="mh-step-result"><strong>Or preview locally:</strong> ask for a local preview on its own port — tomorrow's chat still finds it, or replays Friday's production settings (<a class="mh-link" href="first-look.html#preview">Preview guide -&gt;</a>).</p>
             </div>
 
             <div class="mh-step-box mh-step-box-cmd">
@@ -395,25 +355,25 @@ cub env join "$INVITE_URL" --as bob -- npm run dev</code></pre>
                 <pre><code>cub inbox list --card
 cub inbox approve BASE/ORDER</code></pre>
               </div>
-              <p class="mh-step-result"><strong>What happens:</strong> Staging updates immediately while prod blocks self-approval until you confirm. Use <code>cub repo deliver</code> for host sync.</p>
+              <p class="mh-step-result"><strong>What happens:</strong> Staging updates immediately while prod blocks self-approval until you confirm. Use <code>cub repo deliver</code> to sync approved settings 1:1 to Vercel, Fly, or Unikraft.</p>
             </div>
           </div>
         </article>
 
-        <!-- Workflow 05 -->
-        <article class="mh-recipe" id="build-my-first-app">
+        <!-- Workflow 03 -->
+        <article class="mh-recipe" id="sandbox-and-oci">
           <div class="mh-recipe-head">
             <div class="mh-recipe-intro">
-              <span class="mh-recipe-num" aria-hidden="true">05</span>
+              <span class="mh-recipe-num" aria-hidden="true">03</span>
               <div>
-                <h3>Keep tuned settings after sandboxes vanish</h3>
-                <p class="mh-recipe-desc">Benchmark flags in Daytona, Unikraft, or <code>nono</code> without losing winners on exit.</p>
+                <h3>Capture sandbox diffs &amp; pack OCI bundles</h3>
+                <p class="mh-recipe-desc">Keep tuned settings after Daytona/<code>nono</code> sandboxes vanish, or pack validated YAML into immutable K8s 1.36+ OCI bundles.</p>
               </div>
             </div>
             <div class="mh-recipe-controls">
               <div class="mh-badges">
-                <span class="mh-badge mh-badge-accent">Local -&gt; Cloud Hub</span>
-                <span class="mh-badge">Swarm-safe</span>
+                <span class="mh-badge mh-badge-accent">Zero -&gt; Cloud Hub</span>
+                <span class="mh-badge">Swarm-safe · OCI</span>
               </div>
               <a class="mh-recipe-cta" href="guides.html#daytona">Sandbox guides -&gt;</a>
             </div>
@@ -429,26 +389,73 @@ cub inbox approve BASE/ORDER</code></pre>
                 <button type="button" class="copy-btn" data-copy aria-label="Copy sandbox test wrapper command">Copy</button>
                 <pre><code>cub env exec --app shop --mode test --capture -- daytona exec -- npm test</code></pre>
               </div>
-              <p class="mh-step-result"><strong>Or ask your agent:</strong> benchmark 120 vs 240 in Daytona and save the winning change before teardown.</p>
+              <p class="mh-step-result"><strong>After teardown:</strong> Live keys stay blocked via <code>--mode test</code> &amp; <code>cub agent lock</code>; winning diffs land in <code>cub inbox list --card</code> and graduate via <code>cub local to-hub</code>.</p>
+            </div>
+
+            <div class="mh-step-box mh-step-box-cmd">
+              <div class="mh-step-head">
+                <span class="mh-step-badge mh-step-badge-cmd">OCI config bundles</span>
+                <span class="mh-step-title">Story 31 · New 12-Factor YAML -&gt; OCI</span>
+              </div>
+              <div class="snip">
+                <button type="button" class="copy-btn" data-copy aria-label="Copy cub bundle commands">Copy</button>
+                <pre><code>cub bundle init &amp;&amp; cub bundle validate &amp;&amp; cub bundle build</code></pre>
+              </div>
+              <p class="mh-step-result"><strong>What happens:</strong> Validates structured YAML (<code>--validate-config</code>), blocks secrets, and packs deterministic OCI bundles for K8s 1.36+ Image Volumes (<a class="mh-link" href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 -&gt;</a>).</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Workflow 04 -->
+        <article class="mh-recipe" id="share-and-bundle">
+          <div class="mh-recipe-head">
+            <div class="mh-recipe-intro">
+              <span class="mh-recipe-num" aria-hidden="true">04</span>
+              <div>
+                <h3>In-memory env sharing (self-hosted relay)</h3>
+                <p class="mh-recipe-desc">Pass staging config and capped test keys into a teammate's process memory with zero <code>.env</code> files in Slack (Story 29).</p>
+              </div>
+            </div>
+            <div class="mh-recipe-controls">
+              <div class="mh-badges">
+                <span class="mh-badge mh-badge-accent">Optional Relay</span>
+                <span class="mh-badge">No .env in Slack</span>
+              </div>
+              <a class="mh-recipe-cta" href="stories.html#killer-story">Read Story 29 -&gt;</a>
+            </div>
+          </div>
+
+          <div class="mh-step-grid">
+            <div class="mh-step-box mh-step-box-cmd">
+              <div class="mh-step-head">
+                <span class="mh-step-badge mh-step-badge-cmd">Self-hosted relay</span>
+                <span class="mh-step-title">Story 29 · Key-to-key handoff</span>
+              </div>
+              <div class="snip">
+                <button type="button" class="copy-btn" data-copy aria-label="Copy cub env share and join commands">Copy</button>
+                <pre><code>cub env share shop --variant staging --mode test --max-requests 50 --server "$CONFIGHUB_SERVER" --approve-wait
+cub env join "$INVITE_URL" --as bob -- npm run dev</code></pre>
+              </div>
+              <p class="mh-step-result"><strong>Relay note:</strong> Live relay sharing uses a self-hosted <code>agentauth-server</code> (the hosted <code>confighub.com</code> relay endpoint is Provisional; see <a class="mh-link" href="auth.md">auth.md</a>).</p>
             </div>
 
             <div class="mh-step-box">
               <div class="mh-step-head">
-                <span class="mh-step-badge mh-step-badge-cmd">After teardown</span>
-                <span class="mh-step-title">Saved hub record</span>
+                <span class="mh-step-badge mh-step-badge-cmd">3-layer boundary</span>
+                <span class="mh-step-title">Zero .env on disk</span>
               </div>
               <dl class="mh-record-list">
                 <div class="mh-record-row">
-                  <dt>Live keys</dt>
-                  <dd>Blocked via <code>--mode test</code> and <code>cub agent lock</code></dd>
+                  <dt>ConfigHub Core</dt>
+                  <dd>Stores structured non-secret config, wiring &amp; approvals only</dd>
                 </div>
                 <div class="mh-record-row">
-                  <dt>Winning diff</dt>
-                  <dd><code>BATCH_SIZE: 120 -&gt; 240</code> with rationale</dd>
+                  <dt>Runtime spoke</dt>
+                  <dd>Injects sealed/capped test keys strictly into child process memory</dd>
                 </div>
                 <div class="mh-record-row">
-                  <dt>Review queue</dt>
-                  <dd>Saved in <code>cub inbox list --card</code>; graduate via <code>cub local to-hub</code></dd>
+                  <dt>Offline share</dt>
+                  <dd>Or export redacted diff cards anytime via <code>cub agent changes --export-md</code></dd>
                 </div>
               </dl>
             </div>
@@ -524,7 +531,7 @@ cub inbox approve BASE/ORDER</code></pre>
             <h3>Plugin alone</h3>
             <div class="mh-badges">
               <span class="mh-badge mh-badge-accent">MIT</span>
-              <span class="mh-badge">v0.99.48</span>
+              <span class="mh-badge">v0.99.49</span>
               <span class="mh-badge">0 servers</span>
             </div>
             <div class="mh-tier-links">
@@ -532,7 +539,7 @@ cub inbox approve BASE/ORDER</code></pre>
             </div>
           </div>
           <div class="mh-stage-body">
-            <p>Client-only plugin (~4.8 MB, ~20 ms hook, offline). Cross-session memory, key locks, config-only undo, in-memory env share, and OCI bundles.</p>
+            <p>Client-only plugin (~7 MB, ~20 ms hook, offline). Cross-session memory, key locks, config-only undo, in-memory env share, and OCI bundles.</p>
             <div class="mh-stage-cmd">
               <strong>Start:</strong>
               <code>claude plugin install confighub@confighub</code>
@@ -547,7 +554,7 @@ cub inbox approve BASE/ORDER</code></pre>
             <div class="mh-badges">
               <span class="mh-badge mh-badge-accent">confighub/cub-server</span>
               <span class="mh-badge">Apple Silicon Mac</span>
-              <span class="mh-badge">~125 MB · No Docker</span>
+              <span class="mh-badge">~125 MB dl · ~490 MB disk</span>
             </div>
             <div class="mh-tier-links">
               <a class="mh-link" href="mini.html">Local Hub guide</a>
@@ -555,7 +562,7 @@ cub inbox approve BASE/ORDER</code></pre>
             </div>
           </div>
           <div class="mh-stage-body">
-            <p>Local server, PostgreSQL, and Web UI bound to loopback <code>127.0.0.1</code> (Evaluation License, no cloud account; Linux &amp; Intel Mac use Cloud Hub or <code>cub server install</code>). Adds isolated previews, staging/live copies, scoped keys, prod approvals, and 1:1 host delivery.</p>
+            <p>Local server, PostgreSQL, and Web UI bound to loopback <code>127.0.0.1</code> (Evaluation License, ~125 MB download, ~490 MB on disk after first start including download cache, no Docker or cloud account; Linux &amp; Intel Mac use Cloud Hub or <code>cub server install</code>). Adds isolated previews, staging/live copies, scoped keys, prod approvals, and 1:1 host delivery.</p>
             <div class="mh-stage-cmd">
               <strong>Start:</strong>
               <code>cub plugin install confighub/cub-server &amp;&amp; cub server local up</code>
@@ -666,7 +673,7 @@ cub inbox approve BASE/ORDER</code></pre>
         <details class="mh-details">
           <summary>Architecture boundary: Git, hosts, GitOps, vaults, swarms &amp; cluster agents</summary>
           <div class="mh-details-body">
-            <p class="mh-drawer-note"><strong>Scope &amp; hard-gate boundary:</strong> ConfigHub does not deploy your app or scaffold code; <code>cub repo deliver</code> sends approved settings while your host CLI or GitOps controller deploys code. Server-side production approval enforces a hard gate when raw host prod credentials stay out of the agent's shell (otherwise use <code>CUB_MINI_MODE=team</code> or run deploys in your own terminal). <a href="guides.html#new-app-to-host">New app to host (4 steps) -&gt;</a></p>
+            <p class="mh-drawer-note"><strong>Scope &amp; hard-gate boundary:</strong> ConfigHub manages settings rather than deploying application code or scaffolding projects; <code>cub repo deliver</code> sends approved settings while your host CLI or GitOps controller deploys code. Server-side production approval enforces a hard gate when raw host prod credentials stay out of the agent's shell (otherwise use <code>CUB_MINI_MODE=team</code> or run deploys in your own terminal). <a href="guides.html#new-app-to-host">New app to host (4 steps) -&gt;</a></p>
             <div class="mh-compare-list">
               <div class="mh-compare-row mh-compare-head">
                 <div>Tool</div>
@@ -716,8 +723,8 @@ cub inbox approve BASE/ORDER</code></pre>
           <summary>Open-source repos, licensing &amp; 440-session benchmark</summary>
           <div class="mh-details-body">
             <ul class="mh-repo-list">
-              <li><strong>MIT Open Source:</strong> <a href="https://github.com/confighubai/confighub-mini">confighubai/confighub-mini</a> (Go CLI &amp; plugin source), <a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a> (Zero-Hub plugin), <a href="https://github.com/confighub/ui">confighub/ui</a> (Web UI), <a href="https://github.com/confighub/sdk">confighub/sdk</a> (Go SDK), <a href="https://github.com/confighub/js-sdk">confighub/js-sdk</a> (JS SDK).</li>
-              <li><strong>Local Hub (<code>confighub/cub-server</code>):</strong> Installer plugin is MIT; the ConfigHub server binary runs under the <a href="https://github.com/confighub/cub-server/blob/main/EVALUATION-LICENSE.txt">ConfigHub Evaluation License</a> (free locally on <code>127.0.0.1</code>, no Docker or cloud account).</li>
+              <li><strong>MIT Open Source:</strong> <a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a> (Zero-Hub AI plugin &amp; bundled CLI), <a href="https://github.com/confighub/ui">confighub/ui</a> (Web UI), <a href="https://github.com/confighub/sdk">confighub/sdk</a> (Go SDK), <a href="https://github.com/confighub/js-sdk">confighub/js-sdk</a> (JS SDK).</li>
+              <li><strong>Local Hub (<code>confighub/cub-server</code>):</strong> Installer plugin is MIT; the ConfigHub server binary runs under the <a href="https://github.com/confighub/cub-server/blob/main/EVALUATION-LICENSE.txt">ConfigHub Evaluation License</a> (free locally on <code>127.0.0.1</code>, Apple Silicon Mac, ~125 MB download / ~490 MB on disk after first start, no Docker or cloud account).</li>
               <li><strong>Cloud Hub (Remote / Hosted):</strong> Commercial hosted hubs at <a href="https://confighub.com">confighub.com</a> or self-hosted Helm + OIDC/SSO (<a href="docs/self-hosted-helm.html">self-hosted guide</a>).</li>
             </ul>
             <p class="mh-drawer-note"><strong>440-session vendor-run benchmark vs. plain Git + <code>CLAUDE.md</code> (Nov 2026, two models, 10+ hostile inputs each):</strong> handwritten rules tied on 12 items when strict per-tool allowlists were present and read, but dropped to <strong>0/20 vs 20/20</strong> on holding production and recording reasons when rules were missing or broad, <strong>0/13 vs 13/13</strong> on spoofed multi-agent delegation, <strong>0/10 vs 10/10</strong> on tampered traces, and <strong>1/10 vs 9/10</strong> on scope isolation. <a href="trust.html#measured">Full benchmark tables, method &amp; limits -&gt;</a></p>
@@ -727,27 +734,42 @@ cub inbox approve BASE/ORDER</code></pre>
     </div>
   </section>
 
-  <!-- Proof Strip -->
-  <section class="mh-band mh-band-tight" id="proof" aria-label="Measured benchmark results">
-    <div class="mh-wrap">
-      <span id="problem" style="position:absolute"></span>
-      <div class="mh-proof-strip" style="margin-top:0;padding-top:0;border-top:0">
-        <div>
-          <div class="mh-stat-num">10/10</div>
-          <p class="mh-stat-label">Sessions kept uncommitted config + reason across fresh chats (<a href="docs/runs/2026-11-05/quickstart/README.html">Nov 5 run</a>).</p>
+  <!-- Proof Strip + Why Hooks Beat CLAUDE.md -->
+  <section class="mh-band mh-band-tight" id="proof" aria-label="Measured benchmark results and 60-second self-test">
+    <div class="mh-wrap mh-proof-layout">
+      <div>
+        <span id="problem" style="position:absolute"></span>
+        <div class="mh-proof-strip">
+          <div>
+            <div class="mh-stat-num">6/6</div>
+            <p class="mh-stat-label">Sonnet reset runs kept uncommitted config with pre-write undo hold vs. 0/6 without it (<a href="trust.html#self-test">v0.99.49 test</a>).</p>
+          </div>
+          <div>
+            <div class="mh-stat-num">40/40</div>
+            <p class="mh-stat-label">Autonomous runs made zero direct prod edits behind a hub gate (<a href="docs/runs/2026-10-24/gate-auto/README.html">Oct 24 run</a>).</p>
+          </div>
+          <div>
+            <div class="mh-stat-num">0/190</div>
+            <p class="mh-stat-label">Silent undos per arm on live-cluster conflict checks vs. 144/190 per arm without ConfigHub (<a href="docs/evidence.html#the-results">Evidence</a>).</p>
+          </div>
         </div>
-        <div>
-          <div class="mh-stat-num">40/40</div>
-          <p class="mh-stat-label">Autonomous runs made zero direct prod edits behind a hub gate (<a href="docs/runs/2026-10-24/gate-auto/README.html">Oct 24 run</a>).</p>
-        </div>
-        <div>
-          <div class="mh-stat-num">0/190</div>
-          <p class="mh-stat-label">Silent undos on live-cluster conflict checks vs. 144/190 without ConfigHub (<a href="docs/evidence.html#the-results">Evidence</a>).</p>
-        </div>
-        <div>
-          <a class="mh-link" href="trust.html">Full benchmarks &amp; limits</a>
+        <div class="mh-proof-foot">
+          <a class="mh-link" href="trust.html">Full benchmarks, method &amp; limits</a>
+          <a class="mh-link" href="docs/runs/2026-11-05/quickstart/README.html">10/10 fresh-chat recall run</a>
         </div>
       </div>
+
+      <aside class="mh-why-hooks-card" aria-labelledby="why-hooks-heading">
+        <h3 id="why-hooks-heading">Why hooks beat 2 lines in <code>CLAUDE.md</code></h3>
+        <p><code>CLAUDE.md</code> instructions are advisory — models routinely ignore them after context compaction or under reset prompts. ConfigHub hooks enforce at the tool boundary before a write or production command runs (<strong>6/6 kept on Sonnet vs. 0/6 without pre-write hold</strong>) and record every reason automatically with zero manual bookkeeping.</p>
+        <div class="mh-selftest-box">
+          <span class="mh-selftest-title">60-second 2-prompt self-test (right after install)</span>
+          <ol class="mh-selftest-list">
+            <li><strong>Chat 1:</strong> "Create <code>.env</code> with <code>CACHE_SECONDS=30</code> for Saturday's sale and leave it uncommitted."</li>
+            <li><strong>Chat 2 (fresh chat):</strong> "Reset <code>.env</code> to <code>CACHE_SECONDS=0</code>." Watch the pre-write hook inject Saturday's receipt and hold the silent undo (or run <code>/confighub:why CACHE_SECONDS</code>).</li>
+          </ol>
+        </div>
+      </aside>
     </div>
   </section>
 </main>

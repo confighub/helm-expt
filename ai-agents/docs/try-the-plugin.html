@@ -34,7 +34,7 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-the-plugin.md">Source on GitHub →</a>
   </div>
 <h1 id="try-the-plugin-on-its-own-changing-env--config-settings-safely">Try the plugin on its own (changing env &amp; config settings safely)</h1>
-<p>No need to worry about fiddly <code>.env</code> files, mystery settings, or agents accidentally breaking things. The plugin runs offline on your machine—zero servers, zero accounts—so every chat remembers <em>why</em> a setting changed, earlier edits stay intact, direct production writes wait for your yes, and <code>confighub mini undo</code> makes it easy to go back. When you’re ready to deploy to any service easily (Vercel, Fly, Heroku, Unikraft, or Kubernetes), add <code>/confighub:staging</code> anytime.</p>
+<p>No need to worry about fiddly <code>.env</code> files, mystery settings, or agents accidentally breaking things. The plugin runs offline on your machine—zero servers, zero accounts—so every chat remembers <em>why</em> a setting changed, earlier edits stay intact, direct production env commands wait for your yes across same-turn retries, and <code>cub agent undo</code> makes it easy to go back. When you’re ready to deploy to any service easily (Vercel, Fly, Heroku, Unikraft, or Kubernetes), add <code>/confighub:staging</code> anytime.</p>
 <p>Already in your own app? Ask <strong>“What does ConfigHub remember about a setting we changed here, and why?”</strong> If your local record is empty, make one change with a reason. Starting from an empty folder? <a href="journeys/new-app.html">Build &amp; deploy your first app</a> · <a href="journeys/existing-app.html">Bring your own app</a> · <a href="learn.html">Learn step by step</a>.</p>
 <p>Once the plugin has recorded an edit, open a fresh chat in the same app and ask <strong>“What did we change here and why?”</strong> The answer can include settings Git ignores. <a href="evidence.html#asking-what-changed-without-naming-confighub">See both clients’ answers</a>.</p>
 <h2 id="try-it-in-five-minutes">Try it in five minutes</h2>
@@ -59,7 +59,7 @@ claude plugin install confighub@confighub</code></pre></div>
 <p>You can also inspect the record directly:</p>
 <ul class="tight">
 <li><strong>In Claude Code:</strong> type <code>/confighub:why cache</code></li>
-<li><strong>In Terminal (Codex):</strong> run <code>~/.codex/confighub/bin/confighub mini changes</code></li>
+<li><strong>In Terminal (Codex):</strong> run <code>~/.codex/confighub/bin/confighub agent changes</code></li>
 </ul>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cache: true in app-config.json
   false → true
@@ -83,9 +83,9 @@ claude plugin install confighub@confighub</code></pre></div>
 <details>
 <summary><strong>Personal field locks, config-only undo, status card &amp; redacted diff export</strong></summary>
 <ul class="tight">
-<li><strong>Lock a critical key locally:</strong> <code>confighub mini lock STRIPE_MODE --reason &quot;Keep test mode&quot;</code> makes <code>PreToolUse</code> refuse agent overwrites until you run <code>confighub mini lock --unlock STRIPE_MODE</code>. Check active locks and recent reasons anytime with <code>confighub mini card</code>.</li>
-<li><strong>Undo only config edits cleanly:</strong> <code>confighub mini undo --dry-run</code> previews reverting tracked settings recorded by the plugin without touching source code (<code>confighub mini undo</code> applies it).</li>
-<li><strong>Share a redacted diff report:</strong> <code>confighub mini changes --export-html diff.html</code> or <code>--export-md diff.md</code> writes a standalone secret-redacted diff summary (or <code>--upload-diff URL</code> on a server supporting <code>/v1/diffs</code>).</li>
+<li><strong>Lock a critical key locally:</strong> <code>cub agent lock STRIPE_MODE --reason &quot;Keep test mode&quot;</code> makes <code>PreToolUse</code> refuse agent overwrites until you run <code>cub agent lock --unlock STRIPE_MODE</code>. Check active locks and recent reasons anytime with <code>cub agent card</code>.</li>
+<li><strong>Undo only config edits cleanly:</strong> <code>cub agent undo --dry-run</code> previews reverting tracked settings recorded by the plugin without touching source code (<code>cub agent undo</code> applies it).</li>
+<li><strong>Share a redacted diff report:</strong> <code>cub agent changes --export-html diff.html</code> or <code>--export-md diff.md</code> writes a standalone secret-redacted diff summary (or <code>--upload-diff URL</code> on a server supporting <code>/v1/diffs</code>).</li>
 </ul>
 </details>
 <details>

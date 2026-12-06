@@ -76,7 +76,7 @@
 </blockquote>
 <h2 id="what-it-takes">What it takes</h2>
 <ul class="tight">
-<li><strong>Local hub download:</strong> Downloaded once into <code>~/.confighub/mini</code> (<a href="../install-mini.html#the-current-release">package size</a>); runs ConfigHub and PostgreSQL as two local <code>127.0.0.1</code> processes. No Docker, no account.</li>
+<li><strong>Local Hub download:</strong> Installed via official <strong><code>confighub/cub-server</code></strong> (<code>cub plugin install confighub/cub-server &amp;&amp; cub server local up</code> or <code>/confighub:staging</code> / <code>cub local start</code>), <strong>Apple Silicon Macs only</strong>, Evaluation License (free for local development and evaluation; not for production hosting; full terms shown on install), loopback <code>127.0.0.1</code>, stored in <code>~/.confighub/local</code> (<strong>~125 MB download; ~490 MB on disk after first start including download cache</strong>; <a href="../install-mini.html#the-current-release">details</a>). Linux and Intel Mac users use <strong>Cloud Hub</strong> (<code>cub auth login</code>) or a local <code>kind</code> cluster.</li>
 <li><strong>Repository footprint:</strong> Your existing config files are <strong>not modified</strong>. Only <code>.confighub-app</code> is tracked in Git; <code>.claude/settings.local.json</code> (which scopes Claude sessions to the agent key) is added to <code>.git/info/exclude</code>.</li>
 <li><strong>Kustomize requirement:</strong> Needs <code>kubectl</code> or <code>kustomize</code> on <code>PATH</code> to render overlays.</li>
 </ul>
@@ -93,7 +93,7 @@
 <ol class="tight">
 <li>Ask the agent to raise a limit for production → run <code>cub inbox list</code> in your terminal to approve or refuse it.</li>
 <li>Type <code>/confighub:why SETTING_NAME</code> in Claude Code to see every change and prompt behind it.</li>
-<li>Run <code>cub repo receipts APP --setup</code> to inspect copies, keys, rules, and overrides.</li>
+<li>Run <code>cub repo status APP</code> (or <code>cub agent card</code>) to inspect copies, keys, rules, and overrides.</li>
 </ol>
 <p>More walkthroughs: <a href="../examples/walkthroughs/story-13-first-hour.html">Your first hour</a> · <a href="../examples/walkthroughs/story-20-noors-staging.html">Staging-only memory bump</a> · <a href="../examples/walkthroughs/starter-web.html">Web starter</a> · <a href="../examples/walkthroughs/starter-kustomize-argocd.html">Argo CD</a> · <a href="../examples/walkthroughs/starter-kustomize-flux.html">Flux</a> · <a href="going-back.html">Going back / uninstall</a> · <a href="../README.html#words">Glossary</a>.</p>
 <hr>
@@ -132,7 +132,7 @@
 <li><strong>A secret-looking value was skipped:</strong> Keep secrets out of <code>.env</code> and set them with <code>cub secret set</code> in your own terminal.</li>
 <li><strong>Values in the hub don't match files:</strong> Re-run <code>cub repo adopt APP-FOLDER --dry-run</code> or export hub copies with <code>cub repo copies APP --to DIR</code>.</li>
 <li><strong>Agent asks for production write access or your login:</strong> Say <strong>no</strong>—that would bypass the approval gate. Paste the <code>CLAUDE.md</code> / <code>AGENTS.md</code> instructions printed by <code>cub agent require-approval</code> so the agent proposes via change orders instead.</li>
-<li><strong>Undo everything:</strong> Your original files were never modified. Run <code>confighub mini undo</code> to revert only config edits, or follow <a href="going-back.html">going back</a> to export plain files and delete <code>.confighub-app</code>.</li>
+<li><strong>Undo everything:</strong> Your original files were never modified. Run <code>cub agent undo</code> to revert only config edits, or follow <a href="going-back.html">going back</a> to export plain files and delete <code>.confighub-app</code>.</li>
 </ul>
 </details>
 <h2 id="deploy-to-any-service-next">Deploy to any service next</h2>

@@ -151,6 +151,7 @@ header .cover h1 { max-width: 16ch; }
 .setup-box { margin-top: 1.15rem; }
 .setup-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: .75rem; }
 .setup-title { font-weight: 650; font-size: 1.12rem; }
+.sr-sep { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 html[data-client="claude"] .only-codex, html[data-client="claude"] .only-agy,
 html[data-client="codex"] .only-claude, html[data-client="codex"] .only-agy,
 html[data-client="agy"] .only-claude, html[data-client="agy"] .only-codex { display: none; }
@@ -223,11 +224,11 @@ footer > a:first-child { font-weight: 650; }
 
     <div class="setup-box" id="setup">
       <div class="setup-head">
-        <p class="setup-title">Add ConfigHub to Claude Code, Codex, or Antigravity (macOS &amp; Linux · MIT-licensed AI plugin v0.99.48 · Zero Hub offline to Cloud Hub)</p>
+        <p class="setup-title">Add ConfigHub to Claude Code, Codex, or Antigravity (macOS &amp; Linux · MIT-licensed AI plugin v0.99.49 · Zero Hub offline to Cloud Hub)</p>
         <div class="tabs" role="group" aria-label="Choose your coding agent">
-          <button type="button" data-set-client="claude" aria-pressed="true">Claude Code</button>
-          <button type="button" data-set-client="codex" aria-pressed="false">Codex CLI</button>
-          <button type="button" data-set-client="agy" aria-pressed="false">Antigravity</button>
+          <button type="button" data-set-client="claude" aria-pressed="true" aria-label="Claude Code">Claude Code</button><span class="sr-sep"> · </span>
+          <button type="button" data-set-client="codex" aria-pressed="false" aria-label="Codex CLI">Codex CLI</button><span class="sr-sep"> · </span>
+          <button type="button" data-set-client="agy" aria-pressed="false" aria-label="Antigravity">Antigravity</button>
         </div>
       </div>
 
@@ -285,7 +286,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
     <div class="story-body">
       <ol class="steps">
         <li>
-          <p><strong>Open <code class="only-claude">claude</code><code class="only-codex">codex</code><code class="only-agy">antigravity</code> in any project or empty folder</strong> and ask for a small config change (uses <code>app-config.json</code> to avoid Claude Code’s default <code>.env</code> permission prompt):</p>
+          <p><strong>Open <code class="only-claude">claude</code> <span class="sr-sep">· </span><code class="only-codex">codex</code> <span class="sr-sep">· </span><code class="only-agy">antigravity</code> in any project or empty folder</strong> and ask for a small config change (uses <code>app-config.json</code> to avoid Claude Code’s default <code>.env</code> permission prompt):</p>
           <div class="snip">
             <span class="prompt-label">Ask in Session 1</span>
             <pre><code>Create app-config.json with {"cache": false}, then turn cache to true for Saturday’s sale and leave it uncommitted.</code></pre>
@@ -345,7 +346,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
     <h2>Try a change in a running preview before shipping it</h2>
     <p class="problem">Testing a setting or reproducing a bug usually means touching the running app you already rely on. With an optional Local Hub (or Cloud Hub), previews run on their own settings and tomorrow’s chat still knows where to find them.</p>
     <div class="mini-note">
-      <p><strong>What’s added in Exercises 2 &amp; 3:</strong> Your agent starts an optional Local Hub (<code>cub local start</code> via <code>confighub/cub-server</code> — Apple Silicon Mac, ~125 MB, loopback <code>127.0.0.1</code>, no Docker, no account; Linux and Intel Macs use Cloud Hub or K8s/kind). Three plain environments: <strong>preview</strong> (temporary test copy on its own port), <strong>staging</strong> (shared test copy your agent can update freely), and <strong>production</strong> (protected copy that waits for your approval).</p>
+      <p><strong>What’s added in Exercises 2 &amp; 3:</strong> Your agent starts an optional Local Hub (<code>cub local start</code> via <code>confighub/cub-server</code> — Evaluation License, Apple Silicon Mac, ~125 MB download, ~490 MB on disk after first start including download cache, loopback <code>127.0.0.1</code>, no Docker, no account; Linux and Intel Macs use Cloud Hub or K8s/kind). Three plain environments: <strong>preview</strong> (temporary test copy on its own port), <strong>staging</strong> (shared test copy your agent can update freely), and <strong>production</strong> (protected copy that waits for your approval).</p>
     </div>
 
     <div class="story-body">
@@ -359,7 +360,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
             </div>
           </div>
           <div class="only-new">
-            <p class="small">Open <code class="only-claude">claude</code><code class="only-codex">codex</code><code class="only-agy">antigravity</code> in an empty folder and ask:</p>
+            <p class="small">Open <code class="only-claude">claude</code> <span class="sr-sep">· </span><code class="only-codex">codex</code> <span class="sr-sep">· </span><code class="only-agy">antigravity</code> in an empty folder and ask:</p>
             <div class="snip">
               <span class="prompt-label">Ask your agent</span>
               <pre><code>Build a small greeting app using ConfigHub. Give it a configurable greeting and run it locally.</code></pre>
@@ -430,7 +431,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
           </div>
         </li>
         <li>
-          <p>Open a new <code class="only-claude">claude</code><code class="only-codex">codex</code><code class="only-agy">antigravity</code> chat in a new empty folder (any name, e.g. <code>catalog</code>) and ask it to inherit from your first app:</p>
+          <p>Open a new <code class="only-claude">claude</code> <span class="sr-sep">· </span><code class="only-codex">codex</code> <span class="sr-sep">· </span><code class="only-agy">antigravity</code> chat in a new empty folder (any name, e.g. <code>catalog</code>) and ask it to inherit from your first app:</p>
           <div class="snip"><span class="prompt-label">Ask your agent</span>
             <pre><code>Build a small catalog service linked to my first app’s ConfigHub defaults so it inherits the greeting while keeping its own port and title. Run it with staging settings and show me the response.</code></pre>
           </div>

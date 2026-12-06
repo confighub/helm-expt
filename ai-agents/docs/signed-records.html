@@ -39,7 +39,7 @@
 <p>Nothing is asked of you or the agent. <code>CUB_MINI_SIGN=0</code> turns it off.</p>
 <h2 id="checking-the-record">Checking the record</h2>
 <p>Run:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>bin/confighub mini changes --verify</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent changes --verify</code></pre></div>
 <p>You will see something like:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>The records of /work/shop:
   ok   session 255c6769: 1 turn signed, unchanged since (key e6ce0a1eb16e)
@@ -61,7 +61,7 @@ NOT  session s1: removed: the folder's list of signatures has 7 signatures of it
 <ol class="tight">
 <li>Keep the record in the repository with <code>CUB_MINI_RECORD_IN_REPO=1</code>. Each <code>.cub-mini/changes/SESSION.record</code> then has its signature beside it, <code>SESSION.record.intoto.json</code>, committed with it.</li>
 <li>Write out this machine's public key, and check the record against it:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>bin/confighub mini changes --signing-key &gt; key.pem
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent changes --signing-key &gt; key.pem
 cosign verify-blob-attestation --key key.pem --type https://confighub.com/agent-changes/record/v1 \
   --signature .cub-mini/changes/SESSION.record.intoto.json --insecure-ignore-tlog .cub-mini/changes/SESSION.record</code></pre></div></li>
 </ol>
