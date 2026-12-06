@@ -40,7 +40,7 @@
 <h3 id="in-zero-hub-plugin-only-vs-terminal-cli">In Zero Hub (plugin-only) vs. terminal CLI</h3>
 <ul class="tight">
 <li><strong>In Zero Hub (plugin-only):</strong> Use the 6 Claude slash commands (<code>/confighub:why</code>, <code>/confighub:changes</code>, <code>/confighub:help</code>, <code>/confighub:inventory</code>, <code>/confighub:staging</code>, <code>/confighub:to-hub</code>) — no separate <code>cub</code> install needed.</li>
-<li><strong>In your terminal:</strong> Either install the full <code>cub</code> CLI (<code>v0.11+</code>, see <a href="https://docs.confighub.com">docs.confighub.com</a>) <strong>or</strong> run the plugin's bundled <code>confighub</code> binary directly (or link it with <code>confighub local shim</code>).</li>
+<li><strong>In your terminal:</strong> Install the real, up-to-date <code>cub</code> CLI (<code>v0.11+</code>, <code>curl -fsSL https://hub.confighub.com/cub/install.sh | sh</code> — see <a href="https://docs.confighub.com">docs.confighub.com</a>); when you first run a hub or <code>cub secret</code> command interactively, the plugin also prompts <code>Install ConfigHub open source tools? [y/N]</code> to install <code>cub</code> plus <code>confighub/cub-server</code> and <code>confighub/cub-secret</code> progressively and register itself with <code>cub</code>.</li>
 </ul>
 <h3 id="which-cli-does-what">Which CLI does what?</h3>
 <div class="tablewrap"><table>
