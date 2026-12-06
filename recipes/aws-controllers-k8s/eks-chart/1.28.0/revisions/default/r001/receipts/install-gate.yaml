@@ -1,0 +1,17 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallGate"
+metadata:
+  name: "ack-eks-default-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderedObjectSetSHA256: "ee77145e28d054d63756413a140b1522affccc7450422f8ec0c921fb443ad455"
+  decision: "warn"
+  allowedScopes:
+    - "local-test"
+  blockedScopes:
+    - "production"
+  reasons:
+    - "Helm equivalence passed for default"
+    - "cluster-scoped RBAC needs production review"
+    - "the ten CRDs need the bundle-side ordering declaration (crds/controller split) before flattened delivery"
+    - "deletionPolicy delete is the chart default, so flattening this base under a pruning reconciler inherits AWS-resource deletion on prune; AWS_REGION renders empty and the controller relies on ambient region and identity configuration"
