@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "generated_at": "2026-12-06",
   "local_hub_plugin": "confighub/cub-server",
-  "plugin_version": "0.99.51",
+  "plugin_version": "0.99.52",
   "canonical_cli": "cub",
   "canonical_nouns": ["env", "bundle", "agent", "repo", "secret", "changeorder", "variant", "local"],
   "slash_commands": ["/confighub:help", "/confighub:why", "/confighub:changes", "/confighub:inventory", "/confighub:staging", "/confighub:to-hub"],
@@ -19,26 +19,26 @@
     {
       "step": 1,
       "id": "plugin",
-      "name": "Zero Hub (ConfigHub Plugin)",
+      "name": "Zero Hub (ConfigHub Plugin — Universal Offline Start)",
       "url": "https://confighub.github.io/helm-expt/ai-agents/plugin.html",
       "repo": "https://github.com/confighubai/confighub-mini-plugin",
-      "summary": "MIT-licensed AI plugin v0.99.51 (~7 MB gzipped per platform, 0 servers) with native hooks, launcher, starters, and deterministic OCI Config Bundle builder (cub bundle init|validate|build|inspect|podspec + PostToolUse --validate-config for K8s 1.36+ volumes[].image) for Claude Code, Codex CLI, and Google Antigravity. Keeps the request with supported setting edits in ~/.confighub (pattern-based credential redaction; earlier local chat transcripts off by default, opt in with CUB_MINI_EARLIER_SESSIONS=lazy or =1), zero background processes, and no account."
+      "summary": "Universal 10-second offline start on macOS & Linux: MIT-licensed AI plugin v0.99.52 (~7 MB gzipped per platform, 0 servers) with native hooks, launcher, starters, read-only repo inventory, and deterministic OCI Config Bundle builder (cub bundle init|validate|build|inspect|podspec + PostToolUse --validate-config for K8s 1.36+ volumes[].image) for Claude Code, Codex CLI, and Google Antigravity. Keeps the request with supported setting edits in ~/.confighub (pattern-based credential redaction; earlier local chat transcripts off by default, opt in with CUB_MINI_EARLIER_SESSIONS=lazy or =1), zero background processes, and no account."
     },
     {
       "step": 2,
-      "id": "mini",
-      "name": "Local Hub (127.0.0.1)",
-      "url": "https://confighub.github.io/helm-expt/ai-agents/mini.html",
-      "repo": "https://github.com/confighub/cub-server",
-      "summary": "Official OSS Local Hub on loopback 127.0.0.1 via confighub/cub-server (ConfigHub server + PostgreSQL + Web UI; Apple Silicon Mac, ~125 MB, no Docker; Linux/Intel use Cloud Hub or K8s/kind via cub server install) for base, staging, and live environments, durable previews, linked starters across apps, scoped agent keys, and approved delivery."
+      "id": "hub",
+      "name": "Cloud Hub (Universal Shared Hub — Hosted or Self-Hosted Helm)",
+      "url": "https://confighub.github.io/helm-expt/ai-agents/hub.html",
+      "url_confighub": "https://confighub.github.io/helm-expt/site/confighub.html",
+      "summary": "Universal shared staging and production Hub (hub.confighub.com or self-hosted Helm + OIDC) working identically on macOS (Apple Silicon & Intel), Linux, sandboxes, and c3agent pods. Adds base/staging/live environments, PR-triggered isolated envs, named human approvals, CI agents, and signed audit trails."
     },
     {
       "step": 3,
-      "id": "hub",
-      "name": "Cloud Hub (Hosted or VPC)",
-      "url": "https://confighub.github.io/helm-expt/ai-agents/hub.html",
-      "url_confighub": "https://confighub.github.io/helm-expt/site/confighub.html",
-      "summary": "Move current settings and their reasons to a Cloud Hub teammates and CI can reach (confighub.com or self-hosted Helm). Earlier revisions and delivery connections stay on the original hub."
+      "id": "mini",
+      "name": "Local Hub (Optional Offline Laptop Mode on 127.0.0.1)",
+      "url": "https://confighub.github.io/helm-expt/ai-agents/mini.html",
+      "repo": "https://github.com/confighub/cub-server",
+      "summary": "Optional offline laptop mode via official OSS confighub/cub-server on loopback 127.0.0.1 (ConfigHub server + PostgreSQL + Web UI; Apple Silicon Mac, ~125 MB download / ~490 MB on disk after first start, zero account, zero Docker) for local previews, staging/live environments, scoped agent keys, and approved delivery; graduate to Cloud Hub anytime via cub local to-hub."
     }
   ],
   "pages": [
@@ -145,7 +145,7 @@
     {
       "path": "docs/examples/walkthroughs/story-35-cross-console-swarms.html",
       "title": "Story 35: One MIT Plugin Across Claude Code, Codex & Antigravity Swarms",
-      "purpose": "Drop one MIT plugin (v0.99.51) into Claude Code, Codex CLI, and Google Antigravity, share uncommitted config reasons across sibling git worktrees, block silent reverts, and halt all consoles with cub agent halt."
+      "purpose": "Drop one MIT plugin (v0.99.52) into Claude Code, Codex CLI, and Google Antigravity, share uncommitted config reasons across sibling git worktrees, block silent reverts, and halt all consoles with cub agent halt."
     },
     {
       "path": "reference.html",

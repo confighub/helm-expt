@@ -34,7 +34,7 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/existing-app.md">Source on GitHub →</a>
   </div>
 <h1 id="bring-your-own-app-change-settings-safely-preview-live-and-deploy-anywhere">Bring your own app: change settings safely, preview live, and deploy anywhere</h1>
-<p>Connect an app you already have without rewriting its config files, fighting fiddly env variables, or changing how it deploys. ConfigHub keeps separate <code>base</code>, <code>staging</code>, and <code>live</code> (production) copies in a local hub so your agent can make changes without breaking things, you can deploy to any service easily, and you can always go back cleanly (<a href="../learn.html">Learn step by step</a> · <a href="going-back.html">Going back</a>).</p>
+<p>Connect an app you already have without rewriting its config files, fighting fiddly env variables, or changing how it deploys. ConfigHub keeps separate <code>base</code>, <code>staging</code>, and <code>live</code> (production) copies in a <strong>Cloud Hub</strong> (<code>hub.confighub.com</code> or self-hosted Helm—works identically on macOS, Linux, sandboxes, and <code>c3agent</code> pods) or an optional offline <strong>Local Hub</strong> (<code>confighub/cub-server</code>, OSS on Apple Silicon Macs) so your agent can make changes without breaking things, you can deploy to any service easily, and you can always go back cleanly (<a href="../learn.html">Learn step by step</a> · <a href="going-back.html">Going back</a>).</p>
 <hr>
 <h2 id="run-a-preview-of-my-app">Run a preview of my app</h2>
 <p>To see staging and production in the app as it already runs, step by step with a small Python app, follow <a href="../examples/walkthroughs/story-26-staging-in-your-own-app.html">the walkthrough</a>.</p>
@@ -43,7 +43,7 @@
 <ol class="tight">
 <li><p>In the app folder, ask for the change you want:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Try “Evening collection” as the heading. Keep the usual board as it is. I’d like to open the preview again tomorrow.</code></pre></div>
-<p>Pick a setting your app already reads. Say <strong>yes</strong> when your agent offers to attach the app locally. The first download can take a minute (<a href="../install-mini.html#the-current-release">package size</a>); it runs two local <code>127.0.0.1</code> processes (ConfigHub and PostgreSQL, no Docker), and <code>cub local uninstall --delete-data</code> removes them and their data cleanly.</p></li>
+<p>Pick a setting your app already reads. Connect to a <strong>Cloud Hub</strong> (<code>cub auth login</code>, universal on macOS, Linux, sandboxes, and <code>c3agent</code> pods), or—on an Apple Silicon Mac—say <strong>yes</strong> when your agent offers to start the optional offline Local Hub locally. The first Local Hub download can take a minute (<a href="../install-mini.html#the-current-release">package size</a>); it runs local <code>127.0.0.1</code> processes (ConfigHub and PostgreSQL, zero Docker, zero account), and <code>cub local uninstall --delete-data</code> removes them and their data cleanly.</p></li>
 <li>Open the address your agent gives you in this chat. It has checked the page with the app’s preview settings. Codex may ask for permission to run the setup command or read the local address.</li>
 <li>Later, open a fresh chat in the same app folder and ask <strong>“Where’s the preview, and what does it say?”</strong> Your agent checks the running process and reads the page. You can ask it to stop the preview when you’re finished.</li>
 </ol>
@@ -76,7 +76,8 @@
 </blockquote>
 <h2 id="what-it-takes">What it takes</h2>
 <ul class="tight">
-<li><strong>Local Hub download:</strong> Installed via official <strong><code>confighub/cub-server</code></strong> (<code>cub plugin install confighub/cub-server &amp;&amp; cub server local up</code> or <code>/confighub:staging</code> / <code>cub local start</code>), <strong>Apple Silicon Macs only</strong>, OSS, loopback <code>127.0.0.1</code>, stored in <code>~/.confighub/local</code> (<strong>~125 MB download; ~490 MB on disk after first start including download cache</strong>; <a href="../install-mini.html#the-current-release">details</a>). Linux and Intel Mac users use <strong>Cloud Hub</strong> (<code>cub auth login</code>) or a local <code>kind</code> cluster.</li>
+<li><strong>Cloud Hub (universal next step):</strong> Sign in to <a href="https://hub.confighub.com"><code>hub.confighub.com</code></a> or a <a href="../self-hosted-helm.html">self-hosted Helm hub</a> via <code>cub auth login</code> — works identically across <strong>macOS (Apple Silicon &amp; Intel), Linux, sandboxes, and <code>c3agent</code> pods</strong> with zero local database.</li>
+<li><strong>Local Hub (optional offline laptop mode, Apple Silicon Macs):</strong> Installed via official <strong><code>confighub/cub-server</code></strong> (<code>cub plugin install confighub/cub-server &amp;&amp; cub server local up</code> or <code>/confighub:staging</code> / <code>cub local start</code>), OSS, zero account, zero Docker, loopback <code>127.0.0.1</code>, stored in <code>~/.confighub/local</code> (<strong>~125 MB download; ~490 MB on disk after first start including download cache</strong>; <a href="../install-mini.html#the-current-release">details</a>). Linux and Intel Mac users use <strong>Cloud Hub</strong> (<code>cub auth login</code>) or a local <code>kind</code> cluster (<code>cub server install -i</code>).</li>
 <li><strong>Repository footprint:</strong> Your existing config files are <strong>not modified</strong>. Only <code>.confighub-app</code> is tracked in Git; <code>.claude/settings.local.json</code> (which scopes Claude sessions to the agent key) is added to <code>.git/info/exclude</code>.</li>
 <li><strong>Kustomize requirement:</strong> Needs <code>kubectl</code> or <code>kustomize</code> on <code>PATH</code> to render overlays.</li>
 </ul>
@@ -88,7 +89,7 @@
 <li><strong>Connected deployment:</strong> Running services read approved <code>live</code> values once you connect delivery (<a href="../agent-workflow.html#where-the-app-runs">where the app runs</a> · <a href="gitops-app.html">Argo CD / Flux repos</a> · <a href="../approvals.html#verify-the-result">verify live state</a>).</li>
 </ul>
 <h2 id="what-you-have-now--what-to-try-next">What you have now &amp; what to try next</h2>
-<p>You have unchanged source files, <code>base</code> / <code>staging</code> / <code>live</code> copies in your local hub, a scoped <code>APP-agent</code> key that can propose but never approve production, and a local prompt history record.</p>
+<p>You have unchanged source files, <code>base</code> / <code>staging</code> / <code>live</code> copies in your hub (Cloud Hub or optional offline Local Hub), a scoped <code>APP-agent</code> key that can propose but never approve production, and a local prompt history record.</p>
 <p>Try next in the same repo:</p>
 <ol class="tight">
 <li>Ask the agent to raise a limit for production → run <code>cub changeorder list</code> in your terminal to approve or refuse it.</li>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Run a shared ConfigHub hub on confighub.com or self-hosted in your VPC. Per-agent keys, PR-triggered isolated environments, Slack/GitHub approvals, and shared bases across apps.">
+<meta name="description" content="Universal shared ConfigHub Hub on hub.confighub.com or self-hosted via Helm — works identically on macOS (Apple Silicon & Intel), Linux, sandboxes, and c3agent pods. Per-agent keys, PR-triggered isolated environments, Slack/GitHub approvals, and shared bases across apps.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <title>Cloud Hub (Hosted or VPC) · ConfigHub for coding agents</title>
 <script src="assets/init.js"></script>
@@ -31,9 +31,9 @@
 <section>
   <div class="cover">
     <div>
-      <p class="kicker">Cloud Hub · Hosted or self-hosted VPC · Same cub commands</p>
+      <p class="kicker">Universal Shared Hub · hub.confighub.com or self-hosted Helm · macOS · Linux · Sandboxes · c3agent</p>
       <h1>Cloud Hub for teams, PR environments, and fleets</h1>
-      <p class="lead">Start here on day 1 as a team — or graduate cleanly from your laptop Local Hub with <code>/confighub:to-hub</code> or <code>cub local to-hub</code> without starting over. The same <code>cub &lt;noun&gt; &lt;verb&gt;</code> command groups and starters stay consistent across Zero, Local, and Cloud Hub (see <a href="docs/cub-mini-and-cub.html"><code>cub</code> command reference</a>).</p>
+      <p class="lead">The universal staging and production Hub after <strong>Stage 1: Zero Hub (MIT plugin)</strong> — works identically on <strong>macOS (Apple Silicon &amp; Intel), Linux, sandboxes, and <code>c3agent</code> pods</strong>. Start here directly on day 1, or graduate cleanly from the optional offline laptop <a href="mini.html">Local Hub</a> (Apple Silicon Mac) with <code>/confighub:to-hub</code> or <code>cub local to-hub</code> without starting over. The same <code>cub &lt;noun&gt; &lt;verb&gt;</code> command groups and starters stay consistent across Zero, Cloud, and Local Hub (see <a href="docs/cub-mini-and-cub.html"><code>cub</code> command reference</a>).</p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -41,7 +41,7 @@
 
 <section id="what-changes">
   <h2>What a Cloud Hub adds (and when to start here directly)</h2>
-  <p><strong>Already a team or regulated org?</strong> Start directly on a Cloud Hub (hosted on <code>confighub.com</code> or self-hosted via Helm + OIDC/SSO) so your full revision history and team approvals live in one place from day 1. Solo developers can start with Zero Hub or Local Hub on their laptop and graduate up later.</p>
+  <p><strong>Universal path after Zero Hub:</strong> Cloud Hub (hosted on <code>hub.confighub.com</code> or self-hosted via Helm + OIDC/SSO) works identically across macOS (Apple Silicon &amp; Intel), Linux, ephemeral sandboxes, and <code>c3agent</code> pods so your full revision history and team approvals live in one place from day 1. Solo Apple Silicon Mac developers who want an offline laptop server can also use the optional <a href="mini.html">Local Hub</a> (<code>confighub/cub-server</code>, OSS, <code>127.0.0.1</code>) and graduate up anytime.</p>
   <p class="small"><strong>CLI naming:</strong> <code>cub</code> is ConfigHub’s single CLI across Zero Hub, Local Hub, and Cloud Hub (<code>cub env</code>, <code>cub bundle</code>, <code>cub agent</code>, <code>cub repo</code>, <code>cub secret</code>, <code>cub changeorder / cub variant approve</code>, <code>cub local</code>; legacy <code>cub mini ...</code> remains a compatibility alias).</p>
   <div class="grid3">
     <div class="card">
@@ -74,7 +74,7 @@
       <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub resource list --where "Labels.env = 'prod'"
 cub unit blame app --space shop-live
 cub unit set-guard app --space shop-live --guard ":app:spec.template.spec.containers.*.image=Compliance=Locked"
-cub variant approve shop-base --change-order shop-base/ORDER --note "Verified in staging"
+cub variant approve --change-order shop-base/ORDER --note "Verified in staging"
 cub release publish shop-live --revision ChangeOrder:shop-base/ORDER</code></pre></div>
     </div>
     <div data-cliui-pane="ui" hidden style="width:100%">

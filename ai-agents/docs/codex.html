@@ -42,6 +42,9 @@
   &quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup</code></pre></div></li>
 <li><strong>Approve hooks once in Codex CLI:</strong> open <code>codex</code>, run <code>/hooks</code>, review and approve the ConfigHub hooks, then start a <strong>fresh <code>codex</code> session</strong> in your project folder.</li>
 </ol>
+<blockquote class="callout">
+<p><strong>Using Zero-Hub CLI commands without installing <code>cub</code>:</strong> <code>agent setup</code> installs the Zero-Hub binary at <code>~/.codex/confighub/bin/confighub</code> (and your clone has it at <code>$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub</code>). If <code>cub</code> is not installed on your <code>PATH</code> yet, invoke Zero-Hub commands directly via <code>~/.codex/confighub/bin/confighub</code> (for example <code>~/.codex/confighub/bin/confighub agent why KEY</code>, <code>agent changes</code>, <code>agent lock</code>, <code>agent undo</code>, or <code>repo inventory</code>) so you never hit <code>command not found: cub</code>. When you are ready for a <strong>Cloud Hub</strong> (<code>hub.confighub.com</code> or self-hosted Helm—universal across macOS, Linux, sandboxes, and <code>c3agent</code> pods) or the optional offline <strong>Local Hub</strong> (<code>confighub/cub-server</code> on Apple Silicon Macs), install <code>cub</code> v0.11+ (<code>curl -fsSL https://hub.confighub.com/cub/install.sh | sh</code>).</p>
+</blockquote>
 <p><strong>What to try first:</strong></p>
 <ul class="tight">
 <li><strong>In your app:</strong> Ask “What does ConfigHub remember about a setting we changed here, and why?” If your record is empty, the five-minute example gives you your first edit.</li>
@@ -81,8 +84,9 @@
 </ol>
 <p>See <a href="agent-workflow.html">normal app workflow behavior</a> and the <a href="how-it-works.html#client-capabilities">client capability matrix</a> for details on what Codex hooks record vs. refuse.</p>
 <h2 id="read-the-record">Read the record</h2>
-<p>Inspect what Codex sessions changed and why from your Terminal inside any project folder (<code>agent setup</code> places the CLI at <code>~/.codex/confighub/bin/confighub</code>):</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>~/.codex/confighub/bin/confighub agent changes</code></pre></div>
+<p>Inspect what Codex sessions changed and why from your Terminal inside any project folder—no separate <code>cub</code> install needed (<code>agent setup</code> places the binary at <code>~/.codex/confighub/bin/confighub</code>, or use <code>$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub</code> directly):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>~/.codex/confighub/bin/confighub agent changes
+~/.codex/confighub/bin/confighub agent why SETTING_NAME</code></pre></div>
 <p>For <code>.env</code> files, this compares before/after values and shows the prompt behind each edit—even when the repo has no Git commits or Codex edited the file via Python.</p>
 </section>
 
