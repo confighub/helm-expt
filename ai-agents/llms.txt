@@ -112,6 +112,8 @@ Approval Card (paste into PR description):
 - `docs/limits.html`: Honest limits and what ConfigHub does not claim.
 - `docs/words.html`: Glossary (`hub`, `base`, `variant`, `unit`, `Space`, `change order`).
 - `docs/codex.html`: Codex CLI setup, hooks approval, manual clone, and removal.
+- `docs/rex.html`: ConfigHub + Rex (OSC 7501) integration — native `/dev/tty` `state=blocked` / `state=clear` hold signals (`v0.99.53+`), reference `~/.config/rex/init.lua`, and 20-second 4-pane split-screen demo.
+- `docs/intent-record-spec.html`: Open MIT Agent Config Intent Record & Interop Spec (v1) — `entries.jsonl` `Entry`/`Value` schema, in-toto/DSSE `cosign` attestation, `--json` `ChangesEnvelope`, and OSC 7501 wire format.
 - `docs/inventory.html`: Read-only GitOps inventory (standalone binary or `/confighub:inventory`, works for Helm & Kustomize Argo apps).
 - `docs/your-own-chart.html`: Tracking custom Helm values across upstream chart upgrades (`cub helm`).
 - `docs/gitops-over-oci.html`: Argo CD (v3.1+) and Flux pulling approved OCI releases.
