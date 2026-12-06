@@ -53,7 +53,7 @@
 <li>For <strong>Helm <code>values-*.yaml</code> repos</strong>, use ConfigHub read-only (inventory, ignored-key checks, PR review comments, and <code>cub helm</code> value tracking) while Argo CD keeps syncing from Git.</li>
 <li>For <strong>Kustomize repos</strong> (Argo CD 3.1+), you may adopt with the <code>kustomize-argocd</code> starter and propose changes via <code>cub repo upload</code> with a clear <code>--change-desc</code>.</li>
 </ul></li>
-<li><strong>Never write directly to production clusters.</strong> Do not run <code>argocd app sync --force</code>, <code>kubectl apply</code>, <code>kubectl patch</code>, <code>cub inbox approve</code>, or <code>cub repo deploy-from-hub</code>. Always leave the printed <code>cub inbox approve BASE/ORDER</code> command for the human owner.</li>
+<li><strong>Never write directly to production clusters.</strong> Do not run <code>argocd app sync --force</code>, <code>kubectl apply</code>, <code>kubectl patch</code>, <code>cub variant approve --change-order</code>, or <code>cub repo deploy-from-hub</code>. Always leave the printed <code>cub variant approve --change-order BASE/ORDER</code> command for the human owner.</li>
 <li><strong>Always state why.</strong> Every config edit or <code>cub repo upload</code> must include the business or operational reason so the next agent or on-call engineer can trace the change without digging through old chats.</li>
 </ol>
 </section>

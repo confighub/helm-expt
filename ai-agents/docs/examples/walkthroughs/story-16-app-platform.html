@@ -42,7 +42,7 @@
 <tbody>
 <tr><td>Put production behind approval</td><td><code>cub agent require-approval shop --variant live --agent bot</code> (step 3)</td><td>Your agent can run the same command.</td></tr>
 <tr><td>The agent proposes a release</td><td><code>cub --context bot mini upload shop --component shop --change-desc &quot;Release 1.1.0: /health for the load balancer&quot;</code> (step 5)</td><td>&quot;Ship release 1.1.0 of shop, digest sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1. Staging first; I approve production.&quot;</td></tr>
-<tr><td>Approve production</td><td><code>cub inbox approve shop --note &quot;Staging answered /health; ship it&quot; --yes</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Approve production</td><td><code>cub variant approve --change-order shop --note &quot;Staging answered /health; ship it&quot; --yes</code></td><td>You approve it yourself.</td></tr>
 <tr><td>Roll back</td><td><code>cub repo rollback shop --reason &quot;1.1.0 answers /health slowly under load; back to 1.0.0&quot;</code>, then approve the new order (step 7)</td><td>You roll it back yourself.</td></tr>
 <tr><td>See who shipped it</td><td><code>cub repo receipts shop-live --revision 4</code></td><td>Your agent can run the same command.</td></tr>
 </tbody>
@@ -72,7 +72,7 @@ cub local start --name sam --use &gt;/dev/null</code></pre></div>
 printf 'RELEASE=shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5\nTIMEOUT_SECONDS=30\n' &gt; shop/.env</code></pre></div></li>
 <li><code>cub repo adopt</code> makes a base where changes are made, <code>shop-staging</code>, and <code>shop-live</code> for production. Sam approves production's starting settings, and gives his agent a key of its own, which can propose a release and cannot approve one:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt shop &gt;/dev/null
-cub inbox approve shop-base/adopt --note &quot;Release 1.0.0 is what runs today&quot; --yes &gt;/dev/null
+cub variant approve --change-order shop-base/adopt --note &quot;Release 1.0.0 is what runs today&quot; --yes &gt;/dev/null
 cub agent require-approval shop --variant live --agent bot &gt;/dev/null
 cub unit data --space shop-live app | grep RELEASE</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>RELEASE=shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5</code></pre></div></li>
@@ -96,7 +96,7 @@ Staging has RELEASE=shop-1.1.0@sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0
 …
 cub mini: ConfigHub did not take your approval: only a person named as an approver for production can approve this change, and bot is not one. Nothing was changed</code></pre></div></li>
 <li>Sam reads what production would take and approves it. The runtime's next pull deploys release 1.1.0:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --note &quot;Staging answered /health; ship it&quot; --yes &gt;/dev/null
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --note &quot;Staging answered /health; ship it&quot; --yes &gt;/dev/null
 CUB_CONFIG=$RUNTIME_CONFIG cub secret pull shop --variant live --dir ~/walkthrough/service --restart &quot;echo deploying the release the settings name&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>app.env                  written: revision 4: Release 1.1.0: /health for the load balancer
 …
@@ -105,8 +105,8 @@ Restarting: echo deploying the release the settings name</code></pre></div></li>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ROLLBACK_ORDER_REPORT=$(cub repo rollback shop-live --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --reason &quot;1.1.0 answers /health slowly under load; back to 1.0.0&quot;)
 printf '%s\n' &quot;$ROLLBACK_ORDER_REPORT&quot;
 ROLLBACK_ORDER=$(printf '%s\n' &quot;$ROLLBACK_ORDER_REPORT&quot; | sed -nE 's/^.*mini approve (shop-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
-cub inbox list
-cub inbox approve &quot;${ROLLBACK_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Back to 1.0.0&quot; &gt;/dev/null
+cub changeorder list
+cub variant approve --change-order &quot;${ROLLBACK_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Back to 1.0.0&quot; &gt;/dev/null
 CUB_CONFIG=$RUNTIME_CONFIG cub secret pull shop --variant live --dir ~/walkthrough/service --restart &quot;echo deploying the release the settings name&quot;
 grep RELEASE service/app.env</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Set back in the shared settings (shop-base), with the reason: 1.1.0 answers /health slowly under load; back to 1.0.0
@@ -133,9 +133,9 @@ RELEASE=shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0
 <ul class="tight">
 <li>The request: &quot;Ship release 1.1.0 of shop, digest sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1. Staging first; I approve production.&quot;</li>
 <li>Work in the app's folder with the key you were given: run <code>cub</code> as <code>cub --context bot</code>. Set <code>RELEASE=shop-1.1.0@sha256:…</code> in <code>shop/.env</code>, then <code>cub repo upload shop --component shop --change-desc &quot;WHY&quot;</code>. Staging has it at once; production waits.</li>
-<li>End by telling the person the release waits for production, and the command for their own terminal: <code>cub inbox approve BASE/ORDER</code> with the exact order from <code>cub inbox list</code>. If they later ask to undo it, the command is <code>cub repo rollback shop-live --change-order shop-base/NAME --reason WHY</code>, which is theirs to run.</li>
+<li>End by telling the person the release waits for production, and the command for their own terminal: <code>cub variant approve --change-order BASE/ORDER</code> with the exact order from <code>cub changeorder list</code>. If they later ask to undo it, the command is <code>cub repo rollback shop-live --change-order shop-base/NAME --reason WHY</code>, which is theirs to run.</li>
 <li>Never: approve the release yourself, sign in as the person, write <code>shop-live</code> directly, or change the files the runtime pulls into.</li>
-<li>Done when <code>cub unit data --space shop-staging app</code> shows the new digest and <code>cub inbox list</code> names the release for production.</li>
+<li>Done when <code>cub unit data --space shop-staging app</code> shows the new digest and <code>cub changeorder list</code> names the release for production.</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <p>This proves: the exact approved revision, naming the release by digest, is delivered to the runtime's folder by <code>cub secret pull</code>, and the rollback revision after it. What was really used: The local hub on this computer, with a local folder standing in for the runtime; no image is built or run, and the deploy is an <code>echo</code>. The step it aims to win: making production wait for a passing check of staging. Its moment is the Claude plugin's line at the end of a turn that production did not change and waits for a yes; in the runs below the Claude plugin showed no line at the end of the agent's turn, so the offer was not made and conversion was not measured.</p>

@@ -45,7 +45,7 @@
 <li>Reads production (and pipeline staging, if present) config vars into the hub. Writes nothing to Heroku.</li>
 </ul></li>
 <li><strong>Propose:</strong> Open a fresh Claude Code session (scoped agent key) and ask for a change, e.g. <code>Raise WEB_CONCURRENCY to 8 in production. Checkout times out under load.</code> Staging updates at once; production waits.</li>
-<li><strong>Approve:</strong> In your terminal, run <code>cub inbox approve APP</code> (full path printed by step 1). Confirm once that approved settings go to Heroku; ConfigHub sets the changed vars (Heroku restarts the app on change).</li>
+<li><strong>Approve:</strong> In your terminal, run <code>cub variant approve --change-order APP</code> (full path printed by step 1). Confirm once that approved settings go to Heroku; ConfigHub sets the changed vars (Heroku restarts the app on change).</li>
 </ol>
 <h2 id="send-staging-to-your-staging-app">Send staging to your staging app</h2>
 <p>Run <code>cub repo deliver APP --staging</code> once in your terminal and answer <code>y</code>. After that, every staging change your agent makes goes to the pipeline's staging app automatically:</p>

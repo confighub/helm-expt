@@ -213,7 +213,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
           <td style="padding:.6rem .75rem"><strong>Deploy app (first hour)</strong></td>
           <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-13-first-hour.html">13. Sam’s first hour</a></td>
           <td style="padding:.6rem .75rem">Start a laptop hub with staging vs. prod and prove an agent cannot self-approve production.</td>
-          <td style="padding:.6rem .75rem"><code>cub server local up</code> + <code>cub inbox</code></td>
+          <td style="padding:.6rem .75rem"><code>cub server local up</code> + <code>cub changeorder / cub variant approve</code></td>
         </tr>
         <tr data-tier="local" data-tags="right-env deploy">
           <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge soft">2 · Local Hub</span></td>
@@ -319,8 +319,8 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
           <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge ok">1 → 3 · Zero → Cloud</span></td>
           <td style="padding:.6rem .75rem"><strong>Swarm pods (<code>c3agent</code>)</strong></td>
           <td style="padding:.6rem .75rem"><a href="docs/examples/walkthroughs/story-33-c3agent-durable-config.html">33. <code>c3agent</code> workstreams</a></td>
-          <td style="padding:.6rem .75rem">Test on the existing Docker image first: stop Thursday’s workstream from silently reverting Monday’s config fix, then optionally add <code>cub inbox approve</code>.</td>
-          <td style="padding:.6rem .75rem"><code>.claude/settings.json</code> + <code>cub inbox approve</code></td>
+          <td style="padding:.6rem .75rem">Test on the existing Docker image first: stop Thursday’s workstream from silently reverting Monday’s config fix, then optionally add <code>cub variant approve --change-order</code>.</td>
+          <td style="padding:.6rem .75rem"><code>.claude/settings.json</code> + <code>cub variant approve --change-order</code></td>
         </tr>
         <tr data-tier="cloud" data-tags="swarms platform">
           <td style="padding:.6rem .75rem;white-space:nowrap"><span class="badge wait">3 · Cloud Hub</span></td>
@@ -501,7 +501,7 @@ OPENAI_API_KEY=<span class="ok">ch_proxy_9c4e...</span>  <span class="dim"># Ali
       <div class="card" data-tags="approvals fleets">
         <span class="badge ok">Zero Hub · Story 33 · c3agent</span>
         <h3>Keep <code>c3agent</code> workstreams from undoing each other’s config</h3>
-        <p class="small">Test on the existing <code>c3agent</code> Docker image with 1-file <code>.claude/settings.json</code> (zero server, zero Postgres): stop Thursday’s workstream from silently reverting Monday’s fix, then optionally add <code>cub inbox approve</code>.</p>
+        <p class="small">Test on the existing <code>c3agent</code> Docker image with 1-file <code>.claude/settings.json</code> (zero server, zero Postgres): stop Thursday’s workstream from silently reverting Monday’s fix, then optionally add <code>cub variant approve --change-order</code>.</p>
         <p class="small"><a href="docs/examples/walkthroughs/story-33-c3agent-durable-config.html">Read walkthrough</a></p>
       </div>
       <div class="card" data-tags="approvals fleets">

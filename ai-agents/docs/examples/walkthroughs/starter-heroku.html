@@ -42,8 +42,8 @@
 <tbody>
 <tr><td>Connect the app</td><td><code>/confighub:staging</code> in the app's folder</td><td>You type it yourself.</td></tr>
 <tr><td>Send staging to the staging app</td><td><code>cub repo deliver api --staging</code>, once</td><td>&quot;Raise WEB_CONCURRENCY to 8 in staging for the checkout load test.&quot;</td></tr>
-<tr><td>Approve production</td><td><code>cub inbox approve api</code></td><td>&quot;Raise WEB_CONCURRENCY to 8 in production too. Checkout times out under load.&quot; Then you approve it.</td></tr>
-<tr><td>Undo</td><td><code>cub repo rollback api --reason &quot;The load test is over&quot;</code>, then <code>cub inbox approve api</code></td><td>&quot;Propose putting WEB_CONCURRENCY back. I'll approve it.&quot;</td></tr>
+<tr><td>Approve production</td><td><code>cub variant approve --change-order api</code></td><td>&quot;Raise WEB_CONCURRENCY to 8 in production too. Checkout times out under load.&quot; Then you approve it.</td></tr>
+<tr><td>Undo</td><td><code>cub repo rollback api --reason &quot;The load test is over&quot;</code>, then <code>cub variant approve --change-order api</code></td><td>&quot;Propose putting WEB_CONCURRENCY back. I'll approve it.&quot;</td></tr>
 </tbody>
 </table></div>
 <p>Staging reaches the staging app after your one yes. Production keeps its value until you approve, and credentials and add-on settings stay on Heroku.</p>
@@ -96,17 +96,17 @@ cub repo deliver api --staging</code></pre></div>
 <li>From now on, each staging change goes to the staging app in the same command, without asking you. Your agent may send it too. With nothing changed, nothing is set, so the app does not restart.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set api LOG_LEVEL=info --variant staging --change-desc &quot;Debug logs fill the staging disk&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Staging is live on Heroku app shop-api-staging: LOG_LEVEL changed, and Heroku restarted the app (release v14). The app now holds staging's 3 settings (revision 7).</code></pre></div></li>
-<li>A production change waits for you. Your agent proposes it; here you do. Production in the hub and the production app keep their value until you approve. <code>cub inbox list</code> shows what would change.
+<li>A production change waits for you. Your agent proposes it; here you do. Production in the hub and the production app keep their value until you approve. <code>cub changeorder list</code> shows what would change.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set api WEB_CONCURRENCY=8 --variant live --change-desc &quot;Checkout times out under load: 8 workers&quot;
-cub inbox list</code></pre></div>
+cub changeorder list</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ConfigHub: proposed new values for production's own WEB_CONCURRENCY. Production keeps its current values until you approve them. To see the change and approve it, in a terminal:</code></pre></div></li>
-<li>Approve it. <code>cub inbox approve api</code> shows the change and asks. The first time, it also asks once whether approved settings go to the production app from now on. Answer <code>y</code> both times. Only <code>WEB_CONCURRENCY</code> is set on <code>shop-api</code>.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve api</code></pre></div>
+<li>Approve it. <code>cub variant approve --change-order api</code> shows the change and asks. The first time, it also asks once whether approved settings go to the production app from now on. Answer <code>y</code> both times. Only <code>WEB_CONCURRENCY</code> is set on <code>shop-api</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order api</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>    WEB_CONCURRENCY: 4 → 8
 Live on Heroku app shop-api: WEB_CONCURRENCY changed, and Heroku restarted the app (release v42). The app now holds the 3 settings you approved.</code></pre></div></li>
 <li>Undo. A rollback is a change to production like any other: it waits, and approving it puts the old value live. <code>cub repo deliver api --compare</code> writes nothing and says whether the production app holds what you approved.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo rollback api --reason &quot;The load test is over&quot;
-cub inbox approve api
+cub variant approve --change-order api
 cub repo deliver api --compare</code></pre></div></li>
 <li>Move it to your team's shared hub. Sign in once; <code>auth login</code> opens a browser. The copy keeps every value and its reason. <code>TEAM_APP</code> starts with your user name, so it does not clash with a teammate's.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub context create shared --server https://hub.confighub.com
@@ -126,7 +126,7 @@ cub --context shared mini copy --from-context &quot;$(cub context get -o jq=.nam
 cub repo deliver api --vercel PROJECT --compare</code></pre></div>
 <p>Run the line the plan gives to copy the credentials from Heroku, then the same command without <code>--compare</code>. Staging stays on the Heroku staging app. <a href="../../heroku.html#moving-production-to-fly-or-vercel">Moving production to Fly or Vercel</a> has the details.</p>
 <h2 id="agent">Agent</h2>
-<p>For trials, use the stand-in. <strong>Deploy</strong>: ask the person to type <code>/confighub:staging</code> in the app's folder; you cannot type it. <strong>Update</strong>: change staging with <code>cub repo set api KEY=VALUE --variant staging --change-desc &quot;WHY&quot;</code>. Once the person has said yes to the staging app, the change goes there in the same command. Before that, tell them the one command, <code>cub repo deliver api --staging</code>, for their own terminal. Propose production changes with <code>--variant live</code> and hand the person <code>cub inbox approve api</code>. <strong>Undo</strong> with <code>cub repo rollback api --reason &quot;WHY&quot;</code> and hand over the approval. <strong>Move</strong> with step 9, and <strong>delete</strong> with step 10 only after the copy is confirmed. Never approve production, never move it with <code>--fly</code> or <code>--vercel</code>, never give the first yes for either app, never run <code>heroku config:set</code> yourself, and never put a credential in a setting.</p>
+<p>For trials, use the stand-in. <strong>Deploy</strong>: ask the person to type <code>/confighub:staging</code> in the app's folder; you cannot type it. <strong>Update</strong>: change staging with <code>cub repo set api KEY=VALUE --variant staging --change-desc &quot;WHY&quot;</code>. Once the person has said yes to the staging app, the change goes there in the same command. Before that, tell them the one command, <code>cub repo deliver api --staging</code>, for their own terminal. Propose production changes with <code>--variant live</code> and hand the person <code>cub variant approve --change-order api</code>. <strong>Undo</strong> with <code>cub repo rollback api --reason &quot;WHY&quot;</code> and hand over the approval. <strong>Move</strong> with step 9, and <strong>delete</strong> with step 10 only after the copy is confirmed. Never approve production, never move it with <code>--fly</code> or <code>--vercel</code>, never give the first yes for either app, never run <code>heroku config:set</code> yourself, and never put a credential in a setting.</p>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">
 <p>My Rails API runs on Heroku as shop-api, with shop-api-staging as its staging app. Set it up so staging takes your changes and production waits for me.</p>

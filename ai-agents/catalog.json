@@ -4,7 +4,7 @@
   "local_hub_plugin": "confighub/cub-server",
   "plugin_version": "0.99.51",
   "canonical_cli": "cub",
-  "canonical_nouns": ["env", "bundle", "agent", "repo", "secret", "inbox", "local"],
+  "canonical_nouns": ["env", "bundle", "agent", "repo", "secret", "changeorder", "variant", "local"],
   "slash_commands": ["/confighub:help", "/confighub:why", "/confighub:changes", "/confighub:inventory", "/confighub:staging", "/confighub:to-hub"],
   "title": "ConfigHub for Coding Agents",
   "base_url": "https://confighub.github.io/helm-expt/ai-agents/",
@@ -135,7 +135,7 @@
     {
       "path": "docs/examples/walkthroughs/story-33-c3agent-durable-config.html",
       "title": "Story 33: c3agent Workstreams with Zero Hub & Hard Prod Gates",
-      "purpose": "Bake the ~7 MB MIT Zero-Hub Linux plugin into c3agent's agent-runtime, isolate workstream journals in team mode, surface hook notices in Slack, and gate prod via cub inbox approve."
+      "purpose": "Bake the ~7 MB MIT Zero-Hub Linux plugin into c3agent's agent-runtime, isolate workstream journals in team mode, surface hook notices in Slack, and gate prod via cub variant approve --change-order."
     },
     {
       "path": "docs/examples/walkthroughs/story-34-google-ax-durable-config.html",
@@ -169,8 +169,8 @@
     },
     {
       "path": "docs/cub-mini-and-cub.html",
-      "title": "7-noun cub CLI reference (Zero, Local & Cloud Hub)",
-      "purpose": "Complete command reference across the 7 canonical cub <noun> <verb> groups, compatibility aliases, and Cloud Hub commands."
+      "title": "cub CLI reference (Zero, Local & Cloud Hub)",
+      "purpose": "Complete command reference across canonical cub <noun> <verb> groups, core cub ChangeOrder approvals, compatibility aliases, and Cloud Hub commands."
     },
     {
       "path": "docs/security.html",

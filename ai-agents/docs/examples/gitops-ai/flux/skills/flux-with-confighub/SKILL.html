@@ -49,7 +49,7 @@
 <li>Edit the Kustomize base or overlay and commit normally.</li>
 <li><p>Propose the change to ConfigHub with its reason:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo upload APP --component APP --change-desc &quot;Why this change is needed&quot;</code></pre></div></li>
-<li>Staging takes the update; production waits as a change order. Hand the exact printed <code>cub inbox approve BASE/ORDER</code> command to the person.</li>
+<li>Staging takes the update; production waits as a change order. Hand the exact printed <code>cub variant approve --change-order BASE/ORDER</code> command to the person.</li>
 </ol></li>
 </ul>
 <h2 id="3-show-a-compact-status-card">3. Show a compact status card</h2>
@@ -59,11 +59,11 @@
 │ ├── Flux MCP    ✓ prod synced (rev main@a1b2c3d)               │
 │ ├── Staging     ✓ updated by agent   ORDER_LIMIT: 100 → 250    │
 │ └── Production  ⏳ waiting for you   prod stays at 100         │
-│                 └── your gate: cub inbox approve BASE/ORDER     │
+│                 └── your gate: cub variant approve --change-order BASE/ORDER     │
 ╰────────────────────────────────────────────────────────────────╯</code></pre></div>
 <h2 id="4-strict-boundaries">4. Strict boundaries</h2>
 <ul class="tight">
-<li>Never run <code>cub inbox approve</code>, <code>cub repo deploy-from-hub</code>, or <code>cub repo back-to-git</code> yourself.</li>
+<li>Never run <code>cub variant approve --change-order</code>, <code>cub repo deploy-from-hub</code>, or <code>cub repo back-to-git</code> yourself.</li>
 <li>Never bypass Flux with <code>kubectl apply</code> or <code>kubectl edit</code> on a production cluster.</li>
 <li>Never put plaintext Kubernetes <code>Secret</code> values in manifests or change descriptions.</li>
 </ul>

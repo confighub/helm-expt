@@ -142,7 +142,7 @@ spec:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=~/.confighub-agent-bot CUB_CONTEXT=bot cub changeorder create --space api-base sale-4 --component api --change-workflow workflows/api-live-approval --description &quot;Four for the sale&quot;</code></pre></div>
 <p>The agent's change waits. Nothing is released, and the cluster still runs 2 replicas.</p></li>
 <li>As yourself, approve the change and promote it to the live copy:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve api-live --note &quot;Checked: four is right for the sale&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order api-live --note &quot;Checked: four is right for the sale&quot;</code></pre></div>
 <p>It shows the change and asks first. ConfigHub releases the change, and k8sbot asks Flux to deploy it. Shortly after, the cluster runs 4 replicas.</p></li>
 </ol>
 <h2 id="step-4-self-heal">Step 4: Self-heal</h2>
@@ -162,7 +162,7 @@ spec:
 <li>Ask for it with a change order:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder create --space api-base back-to-2 --component api --change-workflow workflows/api-live-approval --description &quot;The sale is over&quot;</code></pre></div></li>
 <li>Approve and promote it:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve api-base/back-to-2 --note &quot;Back to two&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order api-base/back-to-2 --note &quot;Back to two&quot;</code></pre></div>
 <p>Shortly after, the cluster runs 2 replicas again.</p></li>
 </ol>
 <p><code>cub variant demote</code> restores the earlier revision in the hub, but it is not the way back here. Where approval is required, ConfigHub releases only what an approved change order covers. So the way back is a change order, as above.</p>
@@ -213,7 +213,7 @@ cub release publish api-live</code></pre></div>
 <p>Argo CD pulls the release from <code>oci://oci.hub.confighub.com:443/space/api-live</code>.</p></li>
 <li>Set up the approval gate with <code>cub</code> alone, as in <a href="approvals.html#on-hosted-confighub-or-your-own-server-with-cub-alone">approvals</a>.</li>
 <li>After the approval, promote the change and release it, by its change order:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve api-base/sale-4 --note &quot;Checked: four is right for the sale&quot;
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order api-base/sale-4 --note &quot;Checked: four is right for the sale&quot;
 cub variant promote api-live --change-order api-base/sale-4
 cub release publish api-live --revision ChangeOrder:api-base/sale-4</code></pre></div></li>
 </ol>

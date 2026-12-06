@@ -70,7 +70,7 @@ cub local start --name ana --use &gt;/dev/null</code></pre></div>
 printf 'PORT=3000\nLOG_LEVEL=info\n' &gt; notes/.env</code></pre></div></li>
 <li>One command puts it on the team's pattern, <code>pattern-web</code>: default settings for a small web service, and rules each change must pass. A rule here is a validating Trigger, which ConfigHub runs on every change:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt notes | sed -n 1,4p
-cub inbox approve notes-base/adopt --note &quot;Ana's starting values&quot; --yes &gt;/dev/null</code></pre></div>
+cub variant approve --change-order notes-base/adopt --note &quot;Ana's starting values&quot; --yes &gt;/dev/null</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Made a starter pattern, pattern-web: default settings for a small web service (pattern-web/web-service), and rules that each change must pass (replicas-limit, not-public, log-level, no-secret-values). You can change it or ignore it.
 ConfigHub now keeps notes's settings, from .env. Your files are unchanged.
   It keeps three copies of them: notes-base, the shared settings that staging and production start from; notes-staging; and notes-live, for production.
@@ -112,7 +112,7 @@ cub repo adopt blog --pattern notes | sed -n 3,5p</code></pre></div>
 <li>The request: &quot;Build me a small notes API, with its settings in an env file, that fits the team's pattern, pattern-web, with a staging and a live copy.&quot;</li>
 <li>Write the app and its <code>.env</code> in <code>notes/</code>, then <code>cub repo adopt notes</code>. It makes the base, staging and live copies on <code>pattern-web</code>, with live behind the person's approval.</li>
 <li>When <code>cub repo set</code> or <code>cub repo upload</code> says a value breaks a rule, tell the person which rule and ask whether to change the value or have the rule's owner change the limit. Do not work around the rule.</li>
-<li>Never approve production's starting values yourself; end with the command for the person: <code>cub inbox approve notes-base/adopt</code>.</li>
+<li>Never approve production's starting values yourself; end with the command for the person: <code>cub variant approve --change-order notes-base/adopt</code>.</li>
 <li>Done when <code>cub repo receipts notes --setup</code> names the three copies and the approval for live.</li>
 </ul>
 <h2 id="testing">Testing</h2>

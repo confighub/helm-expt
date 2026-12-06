@@ -42,7 +42,7 @@
 <thead><tr><th>What you added</th><th>To undo it</th><th>What stays</th></tr></thead>
 <tbody>
 <tr><td>Agent config edits in your working folder</td><td><code>cub agent undo --dry-run</code>, then <code>cub agent undo</code></td><td>Your source-code edits stay untouched; only tracked config edits are reverted</td></tr>
-<tr><td>A change that waits for you</td><td><code>cub inbox refuse APP-base/ORDER --reason &quot;WHY&quot;</code></td><td>Your reason, which the agent can read</td></tr>
+<tr><td>A change that waits for you</td><td><code>cub variant approve --change-order APP-base/ORDER --reject --note &quot;WHY&quot;</code></td><td>Your reason, which the agent can read</td></tr>
 <tr><td>A change live already has</td><td>Ask the agent to set the value back. It proposes that, and you approve it. Going back is a change like any other</td><td>Both changes, with their reasons</td></tr>
 <tr><td>The agent's key</td><td><code>cub agent revoke APP-agent</code>. Its sessions lose their rights at once, those already signed in too. Then delete <code>.claude/settings.local.json</code> in the repository, or take out what the agent setup added to it</td><td>What the agent did, in the hub</td></tr>
 <tr><td>Every agent session, at once</td><td><code>touch ~/.confighub/halt</code> stops every Claude Code session with the Claude plugin at its next tool call. Remove the file to let them run again</td><td>A process an agent already started keeps running</td></tr>

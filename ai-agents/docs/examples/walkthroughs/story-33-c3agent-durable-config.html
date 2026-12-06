@@ -35,7 +35,7 @@
   </div>
 <h1 id="keep-c3agent-workstreams-from-undoing-each-others-config">Keep <code>c3agent</code> Workstreams From Undoing Each Other’s Config</h1>
 <p>On <strong>Monday</strong>, a <code>c3agent</code> workstream in Slack bumps <code>TIMEOUT=30</code> (or <code>CACHE=on</code>) to survive a traffic spike. On <strong>Thursday</strong>, a fresh workstream spins up in a new pod to clean up the service—it has zero memory of Monday’s Slack thread, sees the setting looks odd, and quietly reverts it or runs a direct production CLI command.</p>
-<p>Drop ConfigHub’s ~7 MB MIT Claude Code plugin (<strong>Zero Hub <code>v0.99.51</code></strong>, zero server, zero Postgres, zero network calls) into a <code>c3agent</code> workstream—<strong>starting on the existing Docker image with zero <code>Dockerfile</code> changes</strong>—so every config edit records <em>what changed + why</em>, Claude’s <code>PreToolUse</code> hook stops silent reverts and direct prod commands before they run, and teams can optionally add out-of-band <code>cub inbox approve</code> later.</p>
+<p>Drop ConfigHub’s ~7 MB MIT Claude Code plugin (<strong>Zero Hub <code>v0.99.51</code></strong>, zero server, zero Postgres, zero network calls) into a <code>c3agent</code> workstream—<strong>starting on the existing Docker image with zero <code>Dockerfile</code> changes</strong>—so every config edit records <em>what changed + why</em>, Claude’s <code>PreToolUse</code> hook stops silent reverts and direct prod commands before they run, and teams can optionally add out-of-band <code>cub variant approve --change-order</code> later.</p>
 <h2 id="quick-start">Quick start</h2>
 <p>You need: an existing <code>c3agent</code> workstream (or test repo) and the MIT ConfigHub plugin (<strong><code>v0.99.51</code></strong>, zero server).</p>
 <div class="tablewrap"><table>
@@ -44,7 +44,7 @@
 <tr><td>Try on existing <code>c3agent</code> image</td><td>Add <code>.claude/settings.json</code> enabling <code>confighub@confighub</code> with <code>CUB_MINI_MODE=team</code> (step 1)</td><td>&quot;Enable the ConfigHub plugin in <code>.claude/settings.json</code> with <code>CUB_MINI_MODE=team</code> for this repo.&quot;</td></tr>
 <tr><td>Test Monday → Thursday undo guard</td><td>Change <code>.env</code> in session 1, then try to revert it in a fresh session (step 2)</td><td>&quot;Check why <code>TIMEOUT</code> changed before reverting <code>.env</code>.&quot;</td></tr>
 <tr><td>Inspect config history anytime</td><td>Run <code>cub agent changes</code> or <code>/confighub:why TIMEOUT</code> (step 3)</td><td>&quot;Show every recorded config change and reason in this workstream.&quot;</td></tr>
-<tr><td>Optional: add hard prod approvals</td><td>Give the pod a scoped non-prod <code>cub</code> key; human runs <code>cub inbox approve</code> (step 4)</td><td>&quot;Propose the production change to ConfigHub and show the <code>cub inbox approve</code> command.&quot;</td></tr>
+<tr><td>Optional: add hard prod approvals</td><td>Give the pod a scoped non-prod <code>cub</code> key; human runs <code>cub variant approve --change-order</code> (step 4)</td><td>&quot;Propose the production change to ConfigHub and show the <code>cub variant approve --change-order</code> command.&quot;</td></tr>
 </tbody>
 </table></div>
 <p>Without ConfigHub: <code>c3agent</code> pods are disposable and Slack threads don’t give the next Claude session a structured config memory or a pre-write stop before it reverts an earlier fix or runs a production command.</p>
@@ -62,7 +62,7 @@
 <ul class="tight">
 <li><strong><code>c3agent</code> owns:</strong> Slack threads, workstreams, pods, git worktrees, and live task coordination.</li>
 <li><strong>ConfigHub Zero Hub owns:</strong> Recording <em>what config value changed and why</em> (<code>&lt;workDir&gt;/.confighub/agent-changes</code>) and enforcing Claude Code’s <code>PreToolUse</code> undo and production-command holds (~20 ms locally, zero daemon, zero code changes inside <code>c3agent</code>).</li>
-<li><strong>ConfigHub Cloud Hub (optional later):</strong> Hard server-side approvals (<code>cub inbox approve</code>) so a casual <code>&quot;yes&quot;</code> in Slack never replaces an out-of-band production gate.</li>
+<li><strong>ConfigHub Cloud Hub (optional later):</strong> Hard server-side approvals (<code>cub variant approve --change-order</code>) so a casual <code>&quot;yes&quot;</code> in Slack never replaces an out-of-band production gate.</li>
 </ul>
 <h3 id="steps">Steps</h3>
 <ol class="tight">
@@ -93,9 +93,9 @@ printf 'TIMEOUT=30\nCACHE=on\n' &gt; .env
 cat .env</code></pre></div></li>
 <li><strong>Keep config memory attached to the workstream (or commits) across pod restarts:</strong> Point <code>CUB_MINI_CHANGES_DIR</code> inside the mounted workstream directory (<code>.confighub/agent-changes</code>), or set <code>CUB_MINI_RECORD_IN_REPO=1</code> so redacted <code>.cub-mini/changes/*.record</code> files travel with git commits across completely separate pods.</li>
 <li><strong>Optional — add hard production approvals when a team connects a Cloud Hub:</strong> Keep live production credentials out of the pod and give the workstream only a scoped non-production <code>cub</code> token. Staging updates apply immediately; production changes wait until a human approves out of band:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox list --card
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list
 # After reviewing the exact diff and reason:
-# cub inbox approve BASE/ORDER</code></pre></div></li>
+# cub variant approve --change-order BASE/ORDER</code></pre></div></li>
 <li><strong>Optional — only after testing on the existing image, bake the plugin into <code>Dockerfile</code>:</strong> If you want every non-bare <code>c3agent</code> workstream to get the plugin offline with zero marketplace fetch, download <code>confighubai/confighub-mini-plugin@v0.99.51</code> in <code>Dockerfile</code>, verify <code>confighub-linux-{arm64,amd64}.gz</code> against <code>SHA256SUMS</code>, unpack into <code>/usr/local/lib/confighub-plugin</code>, and pass <code>--plugin-dir /usr/local/lib/confighub-plugin</code> (with <code>C3_DISABLE_CONFIGHUB_PLUGIN=1</code> as an instant kill switch):
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/c3agent-demo
 cat &gt; Dockerfile.snippet &lt;&lt;'EOF'
@@ -124,13 +124,13 @@ test -f .claude/settings.json &amp;&amp; test -f .env &amp;&amp; echo &quot;c3ag
 <li>Test with <code>.claude/settings.json</code> (or a mounted plugin directory) on the existing image before proposing <code>Dockerfile</code> changes.</li>
 <li>Keep live Slack chatter, heartbeats, and workstream state in <code>c3agent</code>—never put them in ConfigHub.</li>
 <li>Never run a Local Hub Postgres instance inside a Linux <code>c3agent</code> pod; use the MIT Zero-Hub plugin locally and point <code>cub</code> at a Cloud or VPC Hub over HTTPS when server-side approvals are needed.</li>
-<li>Treat a Slack <code>&quot;yes&quot;</code> message as conversation context only—surface the exact <code>cub inbox approve BASE/ORDER</code> command for the human owner.</li>
+<li>Treat a Slack <code>&quot;yes&quot;</code> message as conversation context only—surface the exact <code>cub variant approve --change-order BASE/ORDER</code> command for the human owner.</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">
 <p>Set up a zero-Dockerfile-change test workspace in ~/c3agent-demo/workstream with .claude/settings.json (CUB_MINI_MODE=team), a sample .env, and an optional SHA-256-verified v0.99.51 Dockerfile.snippet.</p>
 </blockquote>
-<p>This proves: a <code>c3agent</code> workstream can test Zero-Hub config memory, silent-undo holds, and strict production command blocks on the existing Docker image in 2 minutes (~7 MB MIT client binary, zero Postgres, zero <code>c3agent</code> code changes) before deciding whether to bake it in or add Cloud Hub <code>cub inbox approve</code> gates.</p>
+<p>This proves: a <code>c3agent</code> workstream can test Zero-Hub config memory, silent-undo holds, and strict production command blocks on the existing Docker image in 2 minutes (~7 MB MIT client binary, zero Postgres, zero <code>c3agent</code> code changes) before deciding whether to bake it in or add Cloud Hub <code>cub variant approve --change-order</code> gates.</p>
 </details>
 </section>
 

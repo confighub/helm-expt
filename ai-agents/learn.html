@@ -412,7 +412,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         <span class="beat-label">Try this</span>
         <ol>
           <li><strong>Keep earlier edits intact:</strong> Ask your fresh chat to set <code>cache</code> back to <code>false</code>. ConfigHub surfaces the Saturday sale reason <em>before</em> overwriting (<code>10/10</code> uncommitted <code>.env</code> recovery; <code>0/190</code> silent undos vs. <code>144/190</code> without—<a href="trust.html#measured">method</a>).</li>
-          <li><strong>Gate production writes:</strong> Zero Hub pauses direct prod secret/env writes (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>) so the agent asks first. Adding a Local or Cloud Hub enforces server-side approval (<code>cub inbox approve</code> + <code>cub repo deliver</code>).</li>
+          <li><strong>Gate production writes:</strong> Zero Hub pauses direct prod secret/env writes (<code>fly secrets set</code>, <code>heroku config:set</code>, <code>vercel env add ... production</code>) so the agent asks first. Adding a Local or Cloud Hub enforces server-side approval (<code>cub variant approve --change-order</code> + <code>cub repo deliver</code>).</li>
           <li><strong>Lock sensitive keys:</strong> Freeze any key until you unlock it (inspect via <code>cub agent card</code>):
             <div class="snip"><pre><code>cub agent lock STRIPE_MODE --reason "Keep test mode"</code></pre></div>
           </li>
@@ -491,7 +491,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
           <li>Ask your agent to promote the warmer greeting to <code>staging</code>—it updates immediately.</li>
           <li>Now ask your agent to promote that change to <code>production</code>. Instead of writing straight to production, ConfigHub queues it cleanly at <code>⏳ waiting</code>.</li>
           <li>Review the exact diff and reason, then approve it yourself:
-            <div class="snip"><pre><code>cub inbox list --card</code></pre></div>
+            <div class="snip"><pre><code>cub changeorder list</code></pre></div>
           </li>
         </ol>
       </div>
@@ -500,7 +500,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         <table>
           <thead><tr><th>Card badge</th><th>What it means</th><th>What you do</th></tr></thead>
           <tbody>
-            <tr><td><code>⏳ waiting</code></td><td>Ready for <strong>your yes</strong> (prod approval, sandbox promotion, upgrade)</td><td>Review &amp; approve (<code>cub inbox list --card</code> → <code>cub inbox approve BASE/ORDER</code>)</td></tr>
+            <tr><td><code>⏳ waiting</code></td><td>Ready for <strong>your yes</strong> (prod approval, sandbox promotion, upgrade)</td><td>Review &amp; approve (<code>cub changeorder list</code> → <code>cub variant approve --change-order BASE/ORDER</code>)</td></tr>
             <tr><td><code>↻ syncing</code> / <code>⚠ drifted</code></td><td>Delivering to your host, or live host differs from approved config</td><td>Inspect 1:1 check (<code>cub repo deliver --compare --card</code>)</td></tr>
             <tr><td><code>✓ recorded</code> / <code>✓ in sync</code></td><td>Saved to memory or matching your live host</td><td>Nothing—you’re good</td></tr>
           </tbody>
@@ -639,7 +639,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
 
     <!-- Cheat Sheet -->
     <article class="step-card" id="cheat-sheet">
-      <div class="step-kicker"><span class="step-badge">Cheat sheet</span><span>Everything you unlocked on one card (7 nouns · 6 slash commands)</span></div>
+      <div class="step-kicker"><span class="step-badge">Cheat sheet</span><span>Everything you unlocked on one card (<code>cub</code> CLI · 6 slash commands)</span></div>
       <h3>Commands at a glance</h3>
       <details class="step-details">
         <summary>Commands at a glance (15 commands)</summary>
@@ -656,7 +656,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
               <tr><td>Build &amp; validate an immutable OCI Config Bundle (K8s 1.36+)</td><td><code>cub bundle build config --out dist/app.oci</code> (<a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a>)</td></tr>
               <tr><td>Undo only config edits (leave code untouched)</td><td><code>cub agent undo --dry-run</code> <em>(or <code>cub agent undo</code>)</em></td></tr>
               <tr><td>Add previews, staging, and gated production (Local Hub)</td><td><code>/confighub:staging</code> <em>(or <code>cub local start</code>)</em></td></tr>
-              <tr><td>Review &amp; approve changes waiting for you</td><td><code>cub inbox list --card</code> → <code>cub inbox approve BASE/ORDER</code></td></tr>
+              <tr><td>Review &amp; approve changes waiting for you</td><td><code>cub changeorder list</code> → <code>cub variant approve --change-order BASE/ORDER</code></td></tr>
               <tr><td>Check live host vs. approved config (1:1 drift)</td><td><code>cub repo deliver --compare --card</code></td></tr>
               <tr><td>Copy &amp; adapt a working setup for a new app</td><td><code>cub local copy APP NEW_APP</code> <em>(or <code>cub repo starter</code>)</em></td></tr>
               <tr><td>Map an unfamiliar GitOps repo (read-only)</td><td><code>/confighub:inventory</code> <em>(or <code>cub repo inventory</code>)</em></td></tr>

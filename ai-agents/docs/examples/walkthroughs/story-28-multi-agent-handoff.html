@@ -50,7 +50,7 @@
 <tr><td>Agent 1 ships to staging</td><td><code>CUB_CONTEXT=claude-dev cub repo set fx-api FX_POLL_INTERVAL_MS=1000 --variant staging --change-desc &quot;1s live FX ticker&quot;</code></td><td>&quot;Set <code>FX_POLL_INTERVAL_MS=1000</code> in staging with a clear reason.&quot;</td></tr>
 <tr><td>Agent 2 inspects cold and hardens</td><td><code>CUB_CONTEXT=codex-ops cub revision list --space fx-api-staging app</code> then propose hardening to <code>live</code></td><td>&quot;Inspect what changed in staging, harden rate limits and cache for prod, and propose it for approval.&quot;</td></tr>
 <tr><td>Agent 3 fixes 2 AM incident cold</td><td><code>CUB_CONTEXT=agy-oncall cub revision list --space fx-api-live app</code> then propose <code>FX_CACHE_TTL_SEC=15</code></td><td>&quot;Check <code>fx-api-live</code> history for why 429s started and propose a surgical fix without reverting the ticker or touching <code>FX_SPREAD_BPS</code>.&quot;</td></tr>
-<tr><td>Human approves production</td><td><code>cub inbox approve ORDER</code> (agents are refused by the hub)</td><td>You approve production yourself.</td></tr>
+<tr><td>Human approves production</td><td><code>cub variant approve --change-order ORDER</code> (agents are refused by the hub)</td><td>You approve production yourself.</td></tr>
 </tbody>
 </table></div>
 <p>Without ConfigHub: each agent only sees its own local chat transcript and static Git files, so an on-call agent at 2 AM has to guess why a setting exists or blindly revert a whole release.</p>
@@ -65,7 +65,7 @@
 <ol class="tight">
 <li>Adopt <code>fx-api</code> and create three scoped agent keys:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt . --name fx-api
-cub inbox approve fx-api --yes
+cub variant approve --change-order fx-api --yes
 cub agent require-approval fx-api --variant live --agent claude-dev --try staging
 cub agent require-approval fx-api --variant live --agent codex-ops
 cub agent require-approval fx-api --variant live --agent agy-oncall</code></pre></div></li>
@@ -80,7 +80,7 @@ CUB_CONFIG=&quot;$HOME/.confighub-agent-codex-ops&quot; CUB_CONTEXT=codex-ops \
   cub repo set fx-api FX_POLL_INTERVAL_MS=1000 FX_RATE_LIMIT_RPM=10 FX_CACHE_TTL_SEC=0 --variant live \
   --change-desc &quot;codex-ops: carry 1s ticker, enforce 10 RPM per-pod vendor cap, disable stale quote cache&quot;</code></pre></div></li>
 <li>Verify that <code>codex-ops</code> cannot self-approve any waiting order, then approve the hardened release as the human owner:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve fx-api-file-proposals/ORDER --yes</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order fx-api-file-proposals/ORDER --yes</code></pre></div></li>
 <li>As <code>agy-oncall</code> (2 AM cold start, zero shared chat), read <code>fx-api-live</code> history and propose the surgical forward fix <code>FX_CACHE_TTL_SEC=15</code>; approve as the human owner and confirm <code>FX_POLL_INTERVAL_MS=1000</code>, <code>FX_RATE_LIMIT_RPM=10</code>, <code>FX_CACHE_TTL_SEC=15</code>, and <code>FX_SPREAD_BPS=25</code>:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=&quot;$HOME/.confighub-agent-agy-oncall&quot; CUB_CONTEXT=agy-oncall \
   cub revision list --space fx-api-live app

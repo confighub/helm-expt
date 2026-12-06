@@ -53,7 +53,7 @@
 <li>For <strong><code>HelmRelease</code>-heavy repos</strong>, use ConfigHub read-only (inventory, values diff across environments, PR review comments) and keep Flux reconciling from Git. Do not propose switching a <code>HelmRelease</code> pipeline to rendered OCI delivery unless the person explicitly asks to migrate away from Helm releases.</li>
 <li>For <strong>Kustomize repos</strong>, you may adopt with the <code>kustomize-flux</code> starter and propose changes via <code>cub repo upload</code> with a clear <code>--change-desc</code>.</li>
 </ul></li>
-<li><strong>Never write directly to production clusters.</strong> Do not run <code>kubectl apply</code>, <code>kubectl patch</code>, <code>flux reconcile</code> on production to force an unapproved manifest, or <code>cub inbox approve</code> / <code>cub repo deploy-from-hub</code>. Always leave the printed <code>cub inbox approve BASE/ORDER</code> command for the human owner.</li>
+<li><strong>Never write directly to production clusters.</strong> Do not run <code>kubectl apply</code>, <code>kubectl patch</code>, <code>flux reconcile</code> on production to force an unapproved manifest, or <code>cub variant approve --change-order</code> / <code>cub repo deploy-from-hub</code>. Always leave the printed <code>cub variant approve --change-order BASE/ORDER</code> command for the human owner.</li>
 <li><strong>Always state why.</strong> Every config edit or <code>cub repo upload</code> must include the business or operational reason so the next agent or on-call engineer can trace the change without digging through old chats.</li>
 </ol>
 </section>

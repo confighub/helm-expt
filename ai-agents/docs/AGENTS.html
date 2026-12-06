@@ -53,7 +53,7 @@
 <ul class="tight">
 <li>Change staging and the base freely, and always give the reason (<code>--change-desc</code>).</li>
 <li>Propose a production change. You cannot approve one, and you should not try: your key does not allow it, and the person's yes is the point.</li>
-<li>When something waits for the person, show the exact order and the command to review and approve it, such as <code>cub inbox approve BASE/ORDER</code>. Use the full launcher path printed by ConfigHub when it gives one. <code>cub inbox list</code> lists the orders and what would change.</li>
+<li>When something waits for the person, show the exact order and the command to review and approve it, such as <code>cub variant approve --change-order BASE/ORDER</code>. Use the full launcher path printed by ConfigHub when it gives one. <code>cub changeorder list</code> lists the orders and what would change.</li>
 <li>If the person refused a value, you are told their reason. Do not propose the same value again without new information.</li>
 <li>Never put a password or token in a plain config setting. Use <a href="https://github.com/confighub/cub-secret"><code>confighub/cub-secret</code></a> for ESO/CSI secret references (or your host's secret store); for local-dev hubs, <code>cub secret set</code> isolates values in an owner-only Space that agent keys cannot read.</li>
 <li><strong>Marketplace clash check:</strong> Before suggesting <code>claude plugin install confighub@confighub</code>, check <code>claude plugin marketplace list</code>. If an existing <code>confighub</code> marketplace points to <code>confighub/confighub-skills</code>, <strong>stop and ask the person</strong> before installing (<a href="try-the-plugin.html#try-it-in-five-minutes">migration note</a>).</li>
@@ -95,12 +95,12 @@
 <tr><td>Install plugin or type slash commands</td><td><strong>Person</strong></td><td><code>claude plugin install confighub@confighub</code> (add <code>--scope project</code> for one repo) · <code>/confighub:staging</code></td></tr>
 <tr><td>Clear macOS Gatekeeper quarantine (manual download)</td><td><strong>Person</strong></td><td><code>xattr -dr com.apple.quarantine .</code> (only after verifying <code>SHA256SUMS</code>)</td></tr>
 <tr><td>Set up approval gate &amp; scoped agent key</td><td><strong>Person</strong></td><td><code>cub agent require-approval APP --variant live --agent APP-agent</code></td></tr>
-<tr><td>Approve, refuse, or deliver a production change</td><td><strong>Person</strong></td><td><code>cub inbox list --card</code>, then <code>cub inbox approve BASE/ORDER</code> and <code>cub repo deliver</code> (or <code>cub inbox refuse BASE/ORDER --reason &quot;...&quot;</code>)</td></tr>
+<tr><td>Approve, refuse, or deliver a production change</td><td><strong>Person</strong></td><td><code>cub changeorder list</code>, then <code>cub variant approve --change-order BASE/ORDER</code> and <code>cub repo deliver</code> (or <code>cub variant approve --change-order BASE/ORDER --reject --note &quot;...&quot;</code>)</td></tr>
 <tr><td>Edit staging / base &amp; propose production</td><td><strong>Agent</strong></td><td><code>cub repo set APP KEY=VALUE --variant staging --change-desc &quot;WHY&quot;</code> / <code>cub repo upload</code> (always pass <code>--variant</code> and <code>--change-desc</code>)</td></tr>
 </tbody>
 </table></div>
 <h2 id="the-commands">The commands</h2>
-<p>Every workflow across <strong>Zero Hub</strong>, <strong>Local Hub</strong>, and <strong>Cloud Hub</strong> uses the <strong>7 canonical <code>cub &lt;noun&gt; &lt;verb&gt;</code> groups</strong> (<code>cub env</code>, <code>cub bundle</code>, <code>cub agent</code>, <code>cub repo</code>, <code>cub secret</code>, <code>cub inbox</code>, <code>cub local</code>; <code>cub mini ...</code> remains a silent compatibility alias). Plain <code>cub</code> can do all hub operations on any hub; <a href="cub-mini-and-cub.html">7-noun CLI &amp; plain <code>cub</code></a> shows both.</p>
+<p>Every workflow across <strong>Zero Hub</strong>, <strong>Local Hub</strong>, and <strong>Cloud Hub</strong> uses these <strong>canonical <code>cub &lt;noun&gt; &lt;verb&gt;</code> groups</strong> (<code>cub env</code>, <code>cub bundle</code>, <code>cub agent</code>, <code>cub repo</code>, <code>cub secret</code>, <code>cub local</code>, plus core <code>cub changeorder list</code> and <code>cub variant approve --change-order</code>; <code>cub mini ...</code> remains a silent compatibility alias for plugin commands). Plain <code>cub</code> can do all hub operations on any hub; <a href="cub-mini-and-cub.html"><code>cub</code> CLI &amp; plain <code>cub</code></a> shows both.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Command</th><th>Stage</th><th>What it does</th></tr></thead>
 <tbody>
@@ -109,13 +109,13 @@
 <tr><td><code>cub agent why | changes | lock | undo | permissions | checks | require-approval</code></td><td>Zero Hub (+ Hub keys)</td><td>Cross-session memory, field locks, config-only undo, permissions/MCP checks, scoped agent keys</td></tr>
 <tr><td><code>cub repo inventory | adopt | upload | set | deliver | rollback | starter | starter-export</code></td><td>Zero → Local/Cloud</td><td>Map GitOps repos, connect apps into base/staging/live, set values with reasons, deliver 1:1</td></tr>
 <tr><td><code>cub secret</code> (<code>confighub/cub-secret</code>; local-dev <code>set | list | files | pull | pull-key</code>)</td><td>Local / Cloud Hub</td><td>ESO/CSI secret references (zero plaintext in ConfigHub Core), plus optional local-dev isolated owner-only Space</td></tr>
-<tr><td><code>cub inbox list | approve | refuse | review</code></td><td>Local / Cloud Hub</td><td>Decision Inbox: inspect pending proposals and approve or refuse them (person commands)</td></tr>
+<tr><td><code>cub changeorder list | approve | refuse | review</code></td><td>Local / Cloud Hub</td><td>ChangeOrder approvals: inspect pending proposals and approve or refuse them (person commands)</td></tr>
 <tr><td><code>cub local start | stop | status | uninstall | connect | offer | copy | to-hub | start-from</code></td><td>Local ↔ Cloud</td><td>Manage the Local Hub on <code>127.0.0.1</code>, start an app from an existing app, and graduate to a Cloud Hub</td></tr>
 </tbody>
 </table></div>
 <p>In Claude Code, the plugin adds 6 slash commands. The person types them; an agent cannot, so tell the person which one to type:</p>
 <ul class="tight">
-<li><code>/confighub:help</code>: 1-screen, repo-aware menu of Zero Hub → Local Hub → Cloud Hub and the 7 <code>cub</code> noun groups.</li>
+<li><code>/confighub:help</code>: 1-screen, repo-aware menu of Zero Hub → Local Hub → Cloud Hub and the <code>cub</code> command groups.</li>
 <li><code>/confighub:why NAME</code>: every change to one setting, with what was asked each time.</li>
 <li><code>/confighub:changes</code>: what agents changed in this folder, and why.</li>
 <li><code>/confighub:inventory</code>: what the repository deploys, and what deploys it (read-only).</li>

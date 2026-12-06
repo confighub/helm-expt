@@ -42,7 +42,7 @@
 <tbody>
 <tr><td>Connect the app</td><td><code>cub repo adopt menu</code></td><td>&quot;Deploy my menu service: keep its settings in a staging and a production copy, and production should change only when I approve.&quot;</td></tr>
 <tr><td>Change a setting</td><td>Edit <code>menu/.env</code>, then <code>cub repo upload menu --change-desc &quot;Warnings alone hide what customers do&quot;</code></td><td>&quot;Production should log at info, not warn. Make that change for menu.&quot;</td></tr>
-<tr><td>Approve production</td><td><code>cub inbox approve menu</code> (step 5)</td><td>You approve it yourself.</td></tr>
+<tr><td>Approve production</td><td><code>cub variant approve --change-order menu</code> (step 5)</td><td>You approve it yourself.</td></tr>
 <tr><td>Undo</td><td><code>cub repo rollback menu --reason &quot;Info logs show customer emails&quot;</code></td><td>&quot;Undo that log level change in production; info logs show customer emails.&quot;</td></tr>
 </tbody>
 </table></div>
@@ -76,32 +76,32 @@ printf 'LOG_LEVEL=debug\n' &gt; menu/.env.staging</code></pre></div></li>
 …
   Leaves PORT alone: it is set already, PORT=5000, by you, in .env.
 …
-  Production takes the shared settings only after you approve them. To see them and approve them, in a terminal of your own: ~/.confighub/mini/cub inbox approve menu-live</code></pre></div></li>
+  Production takes the shared settings only after you approve them. To see them and approve them, in a terminal of your own: ~/.confighub/mini/cub variant approve --change-order menu-live</code></pre></div></li>
 <li>Deploy it, part two: approve production's first settings, and write them where the service reads them. <code>cub secret pull</code> writes live's settings as <code>menu-running/app.env</code>; start the service from that file as you do now.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve menu-base/adopt --note &quot;First settings for production&quot; --yes
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order menu-base/adopt --note &quot;First settings for production&quot; --yes
 cub secret pull menu --variant live --dir menu-running</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
 Approved menu-base/adopt.
 …
 app.env written: revision 3: menu's settings, from .env, with .env.staging for staging</code></pre></div></li>
-<li>Update it: production should log more. Change the file and upload it with your reason. The commands save the exact order printed by the upload. Staging keeps <code>debug</code>. Read the production diff in <code>cub inbox list</code> before you proceed.
+<li>Update it: production should log more. Change the file and upload it with your reason. The commands save the exact order printed by the upload. Staging keeps <code>debug</code>. Read the production diff in <code>cub changeorder list</code> before you proceed.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'PORT=5000\nLOG_LEVEL=info\nMENU_SOURCE=kitchen.json\n' &gt; menu/.env
 UPDATE=$(cub repo upload menu --change-desc &quot;Warnings alone hide what customers do&quot;)
 printf '%s\n' &quot;$UPDATE&quot;
 UPDATE_ORDER=$(printf '%s\n' &quot;$UPDATE&quot; | sed -nE 's/^.*mini approve (menu-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
 test -n &quot;$UPDATE_ORDER&quot;
-cub inbox list</code></pre></div>
+cub changeorder list</code></pre></div>
 <p>If the order shows <code>warn → info</code> and you want that change, approve it and pull the approved settings:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve &quot;${UPDATE_ORDER:?Review the update first}&quot; --yes --note &quot;Info logs are fine in production&quot;
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order &quot;${UPDATE_ORDER:?Review the update first}&quot; --yes --note &quot;Info logs are fine in production&quot;
 cub secret pull menu --variant live --dir menu-running</code></pre></div></li>
 <li>Undo the update in production. <code>cub repo rollback</code> sets back only what the update changed and creates a <strong>new</strong> order. Read that order before you proceed.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ROLLBACK=$(cub repo rollback menu-live --change-order &quot;${UPDATE_ORDER:?Run the update first}&quot; --reason &quot;Info logs show customer emails&quot;)
 printf '%s\n' &quot;$ROLLBACK&quot;
 ROLLBACK_ORDER=$(printf '%s\n' &quot;$ROLLBACK&quot; | sed -nE 's/^.*mini approve (menu-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
 test -n &quot;$ROLLBACK_ORDER&quot;
-cub inbox list</code></pre></div>
+cub changeorder list</code></pre></div>
 <p>If the rollback shows <code>info → warn</code> and you want that change, approve it and pull the restored settings:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub inbox approve &quot;${ROLLBACK_ORDER:?Review the rollback first}&quot; --yes --note &quot;Back to warnings&quot;
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order &quot;${ROLLBACK_ORDER:?Review the rollback first}&quot; --yes --note &quot;Back to warnings&quot;
 cub secret pull menu --variant live --dir menu-running</code></pre></div></li>
 <li>Move it to your team's shared hub. Sign in once (<code>auth login</code> opens a browser). The app's name there, <code>TEAM_APP</code>, starts with your user name, so it does not clash with a teammate's.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub context create shared --server https://hub.confighub.com
@@ -131,13 +131,13 @@ cub changeworkflow delete --space workflows menu-file-review</code></pre></div><
 <h2 id="agent">Agent</h2>
 <p>For an AI agent doing these jobs for a person: run the Human steps' commands, adjusted to their app.</p>
 <ul class="tight">
-<li><strong>Deploy:</strong> <code>cub repo adopt FOLDER</code>. End your message with one sentence on what the person has now, in their words (for example, that production cannot change without them), and the exact <code>BASE/ORDER</code> from <code>cub inbox list</code>; tell the person to review that order and use <code>cub inbox approve BASE/ORDER</code>. Never use the no-order shorthand.</li>
-<li><strong>Update:</strong> change the app's file, then <code>cub repo upload FOLDER --change-desc &quot;WHY&quot;</code>. End the same way, with the exact <code>BASE/ORDER</code> printed for the reviewed upload, then have the person use <code>cub inbox approve BASE/ORDER</code>.</li>
+<li><strong>Deploy:</strong> <code>cub repo adopt FOLDER</code>. End your message with one sentence on what the person has now, in their words (for example, that production cannot change without them), and the exact <code>BASE/ORDER</code> from <code>cub changeorder list</code>; tell the person to review that order and use <code>cub variant approve --change-order BASE/ORDER</code>. Never use the no-order shorthand.</li>
+<li><strong>Update:</strong> change the app's file, then <code>cub repo upload FOLDER --change-desc &quot;WHY&quot;</code>. End the same way, with the exact <code>BASE/ORDER</code> printed for the reviewed upload, then have the person use <code>cub variant approve --change-order BASE/ORDER</code>.</li>
 <li><strong>Undo:</strong> put the file back as it was and upload it again, with the reason. End the same way with the exact order ID and diff-specific approval command.</li>
 <li><strong>Move:</strong> run step 8 with the shared hub's context, then read live back, and step 9, which only reads, to see that production waits; never make a change there to test it. If it does not, say so plainly.</li>
 <li><strong>Delete:</strong> step 10, only once the shared hub holds the app. Never delete the person's files.</li>
 </ul>
-<p>Approving production is the person's, so give them the one command and nothing beside it. Never put a password or token in a setting. You are done when <code>cub unit data app --space APP-live</code> shows what the person asked for, or, for a change that waits, when <code>cub inbox list</code> shows it.</p>
+<p>Approving production is the person's, so give them the one command and nothing beside it. Never put a password or token in a setting. You are done when <code>cub unit data app --space APP-live</code> shows what the person asked for, or, for a change that waits, when <code>cub changeorder list</code> shows it.</p>
 <h2 id="testing">Testing</h2>
 <p>A fresh-profile run on the published local hub package on 15 November caught two breaks: a stale output quote and a literal <code>ORDER</code> placeholder. After the fix, all scripted steps passed in 71 seconds, including update and rollback. The shared-hub step used a second disposable local hub for this run. Each task below is given to an agent in the folder that holds <code>menu</code>, after the steps before it. When a change waits for production, the person approves it.</p>
 <blockquote class="callout">
