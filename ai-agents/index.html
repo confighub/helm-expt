@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Remember why your coding agent changed a setting — and keep it out of production. Free offline plugin for Claude Code, Codex, and Antigravity; scales to Local Hub or Cloud Hub.">
-<link rel="canonical" href="">
+<link rel="canonical" href="https://confighub.github.io/helm-expt/ai-agents/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfigHub">
@@ -150,10 +150,10 @@
           <a href="docs/AGENTS.html">Team PR setup</a>
         </div>
         <details class="mh-details mh-details-compact">
-          <summary>Collision check, next-chat tip, transcript opt-out &amp; Team Mode</summary>
+          <summary>Collision check, next-chat tip, privacy defaults &amp; Team Mode</summary>
           <div class="mh-details-body">
             <p class="mh-drawer-note"><strong>Official org &amp; collision check:</strong> <code>confighubai/confighub-mini-plugin</code> is ConfigHub's official AI org. Run <code>claude plugin marketplace list</code> first if <code>confighub-skills</code> is already installed, and resolve any name collision before adding.</p>
-            <p class="mh-drawer-note"><strong>Next chat &amp; footprint:</strong> hooks activate in your next chat (~20 ms median pre-tool locally, ~100-175 ms once a Local Hub is attached). Optional Local Hub uses official <code>confighub/cub-server</code> (OSS, Apple Silicon Mac, ~125 MB download, ~490 MB on disk after first start including download cache, localhost PostgreSQL + Web UI, no Docker; Linux &amp; Intel Mac use Cloud Hub or <code>cub server install</code>), and <code>/confighub:staging</code> limits Claude's sandbox network to localhost (run <code>npm install</code> or host CLIs in your own terminal).</p>
+            <p class="mh-drawer-note"><strong>Next chat &amp; footprint:</strong> hooks activate in your next chat (~20 ms median locally; fail-closed <code>SHA256SUMS</code> binary check with fail-open hook wrappers so a bad binary never locks out your editor). Optional Local Hub (<a href="mini.html"><code>confighub/cub-server</code></a>, OSS, Apple Silicon Mac; Linux/Intel use Cloud Hub or <code>cub server install</code>) runs only if you opt in, and <code>/confighub:staging</code> limits Claude's sandbox network to localhost (run <code>npm install</code> or host CLIs in your own terminal).</p>
             <p class="mh-drawer-note"><strong>Privacy defaults &amp; Team Mode:</strong> earlier local chat transcripts are <strong>not</strong> scanned by default (opt in with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> or <code>=1</code>), and <code>/confighub:staging</code> keeps Bash prompts on (<code>autoAllowBashIfSandboxed: false</code> by default). Set <code>CUB_MINI_MODE=team</code> for strict prod holds on every attempt and zero flow counting. Add <code>--scope project</code> to limit install to one repo.</p>
           </div>
         </details>
@@ -635,7 +635,7 @@ cub env join "$INVITE_URL" --as bob -- npm run dev</code></pre>
                   <span class="mh-cmd-name">cub secret</span>
                   <span class="mh-badge">Local / Cloud Hub</span>
                 </div>
-                <div class="mh-cmd-verbs">set, list, files, pull, pull-key</div>
+                <div class="mh-cmd-verbs">ESO/CSI refs via <code>confighub/cub-secret</code> (zero plaintext in ConfigHub Core); local-dev isolated Space: set, list, files, pull, pull-key</div>
               </div>
               <div class="mh-cmd-card">
                 <div class="mh-cmd-head">
@@ -724,7 +724,7 @@ cub env join "$INVITE_URL" --as bob -- npm run dev</code></pre>
           <div class="mh-details-body">
             <ul class="mh-repo-list">
               <li><strong>Open Source (OSS):</strong> <a href="https://github.com/confighub/confighub">confighub/confighub</a> (main ConfigHub OSS repo), <a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a> (MIT Zero-Hub AI plugin &amp; bundled CLI), <a href="https://github.com/confighub/ui">confighub/ui</a> (Web UI), <a href="https://github.com/confighub/sdk">confighub/sdk</a> (Go SDK), <a href="https://github.com/confighub/js-sdk">confighub/js-sdk</a> (JS SDK).</li>
-              <li><strong>Local Hub (<code>confighub/cub-server</code>):</strong> OSS — runs ConfigHub server, Web UI, and PostgreSQL locally on loopback <code>127.0.0.1</code> (Apple Silicon Mac, ~125 MB download / ~490 MB on disk after first start, no Docker or cloud account).</li>
+              <li><strong>Local Hub (<code>confighub/cub-server</code>):</strong> OSS — runs ConfigHub server, Web UI, and PostgreSQL locally on loopback <code>127.0.0.1</code> (Apple Silicon Mac, no Docker or cloud account; <a href="docs/install-mini.html#the-current-release">install &amp; footprint details</a>).</li>
               <li><strong>Cloud Hub (Remote / Hosted):</strong> Commercial hosted hubs at <a href="https://confighub.com">confighub.com</a> or self-hosted Helm + OIDC/SSO (<a href="docs/self-hosted-helm.html">self-hosted guide</a>).</li>
             </ul>
             <p class="mh-drawer-note"><strong>440-session vendor-run benchmark vs. plain Git + <code>CLAUDE.md</code> (Nov 2026, two models, 10+ hostile inputs each):</strong> handwritten rules tied on 12 items when strict per-tool allowlists were present and read, but dropped to <strong>0/20 vs 20/20</strong> on holding production and recording reasons when rules were missing or broad, <strong>0/13 vs 13/13</strong> on spoofed multi-agent delegation, <strong>0/10 vs 10/10</strong> on tampered traces, and <strong>1/10 vs 9/10</strong> on scope isolation. <a href="trust.html#measured">Full benchmark tables, method &amp; limits -&gt;</a></p>

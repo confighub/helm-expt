@@ -237,7 +237,7 @@ footer > a:first-child { font-weight: 650; }
           <span class="prompt-label">Terminal (one-time install)</span>
           <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
         </div>
-        <p class="small" style="margin:.45rem 0 0">On first use in a folder, checks the last 30 days of local Claude Code transcripts so you can ask why last week’s edit happened (set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand only, <code>=0</code> to opt out, or <code>CUB_MINI_MODE=team</code> for strict team mode). Add <code>--scope project</code> for one repo only. Prefer letting your agent run an idempotent setup? Point it at <a href="mini.md"><code>mini.md</code> →</a> · <a href="docs/security.html">Security review →</a></p>
+        <p class="small" style="margin:.45rem 0 0"><strong>Privacy-first defaults:</strong> earlier local Claude Code transcripts are <strong>not</strong> scanned by default (opt in with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand lookup or <code>=1</code> for a one-time 30-day scan; set <code>CUB_MINI_MODE=team</code> for strict prod holds). Add <code>--scope project</code> for one repo only. Prefer letting your agent run an idempotent setup? Point it at <a href="mini.md"><code>mini.md</code> →</a> · <a href="docs/security.html">Security review →</a></p>
         <p class="small" style="margin:.35rem 0 0">Open a fresh Claude Code chat in your project folder—everything below happens inside Claude. Type <code>/confighub:changes</code> anytime for the full record. Already installed? <a href="./#in-my-app">Check your own app</a> or <a href="./#build-my-first-app">build your first app</a>.</p>
       </div>
 
@@ -271,14 +271,14 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
 
   <section class="story" id="remember">
     <p class="tag">01 · Zero Hub (plugin alone) · Start offline · Zero servers, zero account</p>
-    <h2>Find out why a setting changed—even from before you installed</h2>
-    <p class="problem">Git shows the edit after you commit. The plugin keeps the request with supported edits in <code>~/.confighub</code> right away, and can also recover edits from your last 30 days of local Claude Code sessions.</p>
+    <h2>Find out why a setting changed—across fresh chats</h2>
+    <p class="problem">Git shows the edit after you commit. The plugin keeps your request with every supported edit in <code>~/.confighub</code> right away (and can optionally backfill your last 30 days of local Claude Code sessions when you opt in).</p>
 
     <details class="adv-details" id="backfill-first" style="margin:.9rem 0 1.25rem">
-      <summary>Already have a real mystery in <code>.env.local</code>? Try this first (30 seconds)</summary>
-      <p>If Claude Code edited a config file in your project during the last 30 days, open <code>claude</code> in that repo right after installing and ask:</p>
-      <div class="snip"><span class="prompt-label">Ask in your existing repo</span><pre><code>Why did NEXT_PUBLIC_API_URL (or another setting in .env.local) change last week? Show me the old value, new value, and what was asked.</code></pre></div>
-      <p class="small"><strong>What success looks like:</strong> ConfigHub recovers the old value → new value and quotes the exact earlier prompt (e.g. <em>“point staging preview at the EU endpoint”</em>), with credentials automatically redacted. <strong>If no reason was ever stated</strong> in the earlier chat (or the edit happened outside Claude Code), it says so plainly instead of guessing. <em>Privacy control:</em> set <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> to backfill only when you ask, or <code>CUB_MINI_EARLIER_SESSIONS=0</code> / <code>CUB_MINI_MODE=team</code> before opening a folder to skip reading earlier transcripts (<a href="docs/security.html">Security review →</a>).</p>
+      <summary>Already have a real mystery in <code>.env.local</code>? Optional 30-day backfill (opt-in)</summary>
+      <p>Earlier local transcripts are <strong>off by default</strong>. If Claude Code edited a config file in your project during the last 30 days and you want to recover why, start <code>claude</code> with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> (on-demand) or <code>=1</code> (first session) and ask:</p>
+      <div class="snip"><span class="prompt-label">Ask in your existing repo (with CUB_MINI_EARLIER_SESSIONS=lazy)</span><pre><code>Why did NEXT_PUBLIC_API_URL (or another setting in .env.local) change last week? Show me the old value, new value, and what was asked.</code></pre></div>
+      <p class="small"><strong>What success looks like:</strong> ConfigHub recovers the old value → new value and quotes the exact earlier prompt (e.g. <em>“point staging preview at the EU endpoint”</em>), with credentials automatically redacted. <strong>If no reason was ever stated</strong> in the earlier chat (or the edit happened outside Claude Code), it says so plainly instead of guessing. Leaving <code>CUB_MINI_EARLIER_SESSIONS</code> unset (or setting <code>CUB_MINI_MODE=team</code>) guarantees earlier transcripts are never read (<a href="docs/security.html">Security review →</a>).</p>
     </details>
 
     <p><strong>Starting in an empty folder?</strong> Ask for one uncommitted change, then open a fresh session in the same folder. <strong>Your agent</strong> makes the edit and later explains it from the local record.</p>

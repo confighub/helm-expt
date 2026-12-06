@@ -37,13 +37,9 @@
 <p>Codex runs hooks configured in its own settings directory rather than plugin-bundled hooks. One setup command installs the ConfigHub binary (<code>~/.codex/confighub/bin/confighub</code>), hooks, and shared app workflow into Codex.</p>
 <h2 id="set-it-up">Set it up</h2>
 <ol class="tight">
-<li><strong>Install hooks and workflow</strong> (paste in Terminal from any folder; requires Git and Codex CLI):
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>curl -sSfL https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/install-codex.sh | bash</code></pre></div>
-<details>
-<summary>Prefer to clone and run manually without <code>curl | bash</code>?</summary>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin.git &quot;$HOME/confighub-mini-plugin&quot; &amp;&amp;
-  &quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; mini codex-setup</code></pre></div>
-</details></li>
+<li><strong>Install hooks and workflow</strong> (paste in Terminal from any folder; requires Git and Codex CLI — pinned to tag <code>v0</code>, fail-closed <code>SHA256SUMS</code> verification, no <code>curl | bash</code>):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>[ -d &quot;$HOME/confighub-mini-plugin&quot; ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin.git &quot;$HOME/confighub-mini-plugin&quot; &amp;&amp;
+  &quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup</code></pre></div></li>
 <li><strong>Approve hooks once in Codex CLI:</strong> open <code>codex</code>, run <code>/hooks</code>, review and approve the ConfigHub hooks, then start a <strong>fresh <code>codex</code> session</strong> in your project folder.</li>
 </ol>
 <p><strong>What to try first:</strong></p>
@@ -59,9 +55,9 @@
 <li><p><strong>Update to the latest <code>v0</code> release:</strong></p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>git -C &quot;$HOME/confighub-mini-plugin&quot; fetch origin refs/tags/v0 &amp;&amp;
   git -C &quot;$HOME/confighub-mini-plugin&quot; switch --detach FETCH_HEAD &amp;&amp;
-  &quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; mini codex-setup</code></pre></div>
+  &quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup</code></pre></div>
 <p>Then review any changed hooks in <code>/hooks</code> and start a fresh session.</p></li>
-<li><strong>Uninstall:</strong> Run <code>&quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; mini codex-setup --remove</code>. This removes the hooks, <code>~/.codex/confighub</code> binary copy, and unmodified app workflow (any custom or edited personal skill is preserved).</li>
+<li><strong>Uninstall:</strong> Run <code>&quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup --remove</code> (or <code>mini codex-setup --remove</code>). This removes the hooks, <code>~/.codex/confighub</code> binary copy, and unmodified app workflow (any custom or edited personal skill is preserved).</li>
 </ul>
 </details>
 <hr>

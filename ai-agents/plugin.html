@@ -66,7 +66,7 @@
   <div class="two">
     <div class="card">
       <span class="badge ok">Recorded locally</span>
-      <h3>Config keys, prompts &amp; 30-day first-run backfill</h3>
+      <h3>Config keys, prompts &amp; optional 30-day backfill</h3>
       <ul class="tight">
         <li><strong>Supported edits:</strong> Changed keys in <code>.env</code>, Compose, Terraform, GitHub Actions, Kubernetes YAML, Helm values, and Kustomize files, plus state-changing CLI commands (<code>vercel</code>, <code>fly</code>, <code>aws ssm</code>, <code>kubectl</code>, <code>helm</code>, <code>terraform</code>, <code>cub</code>) and MCP tool calls.</li>
         <li><strong>Quoted prompts:</strong> The request you gave the agent and the reason it stated, signed on disk.</li>
@@ -79,7 +79,7 @@
       <ul class="tight">
         <li><strong>Credential redaction:</strong> Named secret keys, <code>fly secrets set</code> values, and values matching password, API key, token, or connection-string patterns are redacted rather than stored in plain text (pattern-based—an unnamed pasted secret is kept as written; see <a href="docs/security.html">Security review</a> and <a href="docs/how-it-works.html">how it works</a>).</li>
         <li><strong>No raw dumps:</strong> Full file copies and raw command stdout are not stored; ordinary code edits outside config files are skipped.</li>
-        <li><strong>Turn off or delete anytime:</strong> Opt out of the 30-day transcript backfill with <code>CUB_MINI_EARLIER_SESSIONS=0</code>, stop every Claude Code tool call immediately with <code>touch ~/.confighub/halt</code>, silence hub tips with <code>CUB_MINI_TIPS=0</code>, wipe a folder’s record with <code>cub agent changes --forget</code>, or uninstall and run <code>rm -rf ~/.confighub/agent-changes</code>.</li>
+        <li><strong>Turn off or delete anytime:</strong> Earlier transcripts stay off by default (opt in only with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> or <code>=1</code>); stop every Claude Code tool call immediately with <code>touch ~/.confighub/halt</code>, silence hub tips with <code>CUB_MINI_TIPS=0</code>, wipe a folder’s record with <code>cub agent changes --forget</code>, or uninstall and run <code>rm -rf ~/.confighub/agent-changes</code>.</li>
       </ul>
     </div>
   </div>
@@ -104,7 +104,7 @@
 
 <section id="guardrails">
   <h2>Zero Hub guardrails (before you add a Local or Cloud Hub)</h2>
-  <p><strong>Free &amp; offline:</strong> Zero Hub is the MIT-licensed AI plugin <code>v0.99.51</code> (~7 MB, 0 servers, runs locally in <strong>16–25 ms median</strong> with zero outbound network calls; <a href="docs/security.html">security &amp; privacy review →</a>). In Claude Code, start with <code>/confighub:why</code> and <code>/confighub:changes</code> (no <code>cub</code> install needed); for <code>cub ...</code> terminal commands and Local/Cloud Hub, install the <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a> (or use the plugin's bundled <code>confighub</code> binary). Optional Local Hub (<code>confighub/cub-server</code>, OSS, Apple Silicon Mac, ~125 MB download / ~490 MB on disk after first start including download cache on <code>127.0.0.1</code>) and Cloud Hub (<code>confighub.com</code> or self-hosted Helm) are distributed separately.</p>
+  <p><strong>Free &amp; offline:</strong> Zero Hub is the MIT-licensed AI plugin <code>v0.99.51</code> (~7 MB gzipped per platform, 0 servers, runs locally in <strong>16–25 ms median</strong> with zero outbound network calls; fail-closed <code>SHA256SUMS</code> binary check with fail-open hook wrappers so a broken binary never locks out your editor; <a href="docs/security.html">security &amp; privacy review →</a>). In Claude Code, start with <code>/confighub:why</code> and <code>/confighub:changes</code> (no <code>cub</code> install needed); for <code>cub ...</code> terminal commands and Local/Cloud Hub, install the <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a> (or use the plugin's bundled <code>confighub</code> binary). Optional Local Hub (<a href="mini.html"><code>confighub/cub-server</code></a>, OSS, Apple Silicon Mac) and Cloud Hub (<a href="hub.html"><code>confighub.com</code></a> or self-hosted Helm) are distributed separately.</p>
   <p><strong>Zero Hub commands (no hub download needed):</strong></p>
   <ul class="tight small">
     <li><strong><code>cub agent</code>:</strong> <code>why</code>, <code>changes</code>, <code>card</code>, <code>lock</code>, <code>undo</code>, <code>halt</code>, <code>permissions</code>, <code>checks</code></li>
@@ -113,7 +113,7 @@
     <li><strong><code>cub repo</code>:</strong> <code>inventory</code>, <code>review</code>, <code>starter-export</code></li>
   </ul>
   <p class="small">Hub commands (<code>cub repo adopt</code>, <code>cub env preview</code>, <code>cub inbox list</code>/<code>approve</code>, <code>cub repo deliver</code>) use a Local or Cloud Hub; legacy <code>cub mini ...</code> remains a silent alias. <a href="reference.html#commands">Full command reference →</a></p>
-  <p class="small"><strong>6 Claude Code slash commands:</strong> <code>/confighub:help</code> · <code>/confighub:why</code> · <code>/confighub:changes</code> · <code>/confighub:inventory</code> · <code>/confighub:staging</code> · <code>/confighub:to-hub</code>. <strong>Team policy in one switch:</strong> Set <code>CUB_MINI_MODE=team</code> (or <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand backfill) in Claude Code’s <code>env</code> settings to disable transcript backfill, enforce strict production holds on <em>every</em> attempt, and keep sandbox Bash prompts on.</p>
+  <p class="small"><strong>6 Claude Code slash commands:</strong> <code>/confighub:help</code> · <code>/confighub:why</code> · <code>/confighub:changes</code> · <code>/confighub:inventory</code> · <code>/confighub:staging</code> · <code>/confighub:to-hub</code>. <strong>Team policy in one switch:</strong> Set <code>CUB_MINI_MODE=team</code> in Claude Code’s <code>env</code> settings to enforce strict production holds on <em>every</em> attempt, disable local flow counts, and lock <code>EARLIER_SESSIONS=0</code> and <code>AUTO_ALLOW_BASH=0</code> (both already off by default).</p>
   <div class="grid3">
     <div class="card">
       <h3>Personal field locks &amp; config-only undo</h3>
