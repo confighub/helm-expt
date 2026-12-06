@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "bitnami-postgresql-18.12.32"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "bitnami"
+  repositoryURL: "https://charts.bitnami.com/bitnami"
+  chart: "postgresql"
+  version: "18.12.32"
+  appVersion: "18.7.0"
+  packageSHA256: "c131034cf518e3f1337494d2de470c7e1e09940a16f86a35690d0de37e21a96c"
+  packageBytes: 91253
+  exactArtifact:
+    url: "oci://registry-1.docker.io/bitnamicharts/postgresql:18.12.32"
+    sha256: "c131034cf518e3f1337494d2de470c7e1e09940a16f86a35690d0de37e21a96c"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/static-passwords/r001/receipts/render-receipt.yaml"
