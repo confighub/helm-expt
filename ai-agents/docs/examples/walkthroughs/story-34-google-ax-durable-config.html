@@ -34,7 +34,7 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-34-google-ax-durable-config.md">Source on GitHub →</a>
   </div>
 <h1 id="durable-config--cloud-hub-gateway-fencing-for-google-ax-sandboxes">Durable Config &amp; Cloud Hub Gateway Fencing for Google AX Sandboxes</h1>
-<p><a href="https://github.com/google/ax">Google AX (<code>google/ax</code>)</a> runs autonomous coding agents inside sandboxed <code>Workspace</code> pods with snapshot/suspend/resume/fork and an egress-fencing <code>Gateway</code>. ConfigHub plugs underneath AX with zero forks to <code>google/ax</code> across four progressive layers: pre-warm the ~4.8 MB MIT Zero-Hub Linux plugin during <code>Workspace.spec.setup</code> so snapshots keep hooks across <code>ax suspend</code> → <code>ax resume</code>, keep live secrets off <code>/workspace</code> via <code>Gateway</code> header injection to a Cloud/VPC Hub, capture diffs on teardown via <code>cub env exec --mode test --capture</code>, and govern <code>ax.io/v1alpha1</code> manifests themselves as a ConfigHub Component.</p>
+<p><a href="https://github.com/google/ax">Google AX (<code>google/ax</code>)</a> runs autonomous coding agents inside sandboxed <code>Workspace</code> pods with snapshot/suspend/resume/fork and an egress-fencing <code>Gateway</code>. ConfigHub plugs underneath AX with zero forks to <code>google/ax</code> across four progressive layers: pre-warm the ~7 MB (gzipped per platform) MIT Zero-Hub Linux plugin during <code>Workspace.spec.setup</code> so snapshots keep hooks across <code>ax suspend</code> → <code>ax resume</code>, keep live secrets off <code>/workspace</code> via <code>Gateway</code> header injection to a Cloud/VPC Hub, capture diffs on teardown via <code>cub env exec --mode test --capture</code>, and govern <code>ax.io/v1alpha1</code> manifests themselves as a ConfigHub Component.</p>
 <h2 id="quick-start">Quick start</h2>
 <p>You need: the MIT ConfigHub plugin (<strong>Zero Hub <code>v0.99.48+</code></strong>) and the four <code>ax.io/v1alpha1</code> reference manifests (no <code>google/ax</code> fork required).</p>
 <div class="tablewrap"><table>
@@ -58,7 +58,7 @@
 </ul>
 <h3 id="steps">Steps</h3>
 <ol class="tight">
-<li><strong>Layer A — Pre-warm Zero Hub inside <code>Workspace.spec.setup</code> (persists across <code>ax suspend</code> → <code>ax resume</code> → <code>ax fork</code>):</strong> Because AX snapshots <code>/workspace</code> after <code>Workspace.spec.setup</code>, downloading and SHA-256-verifying the ~4.8 MB MIT Linux binary once during setup means runtime Tasks need <strong>zero GitHub egress</strong> and <strong>zero Postgres per pod</strong>:
+<li><strong>Layer A — Pre-warm Zero Hub inside <code>Workspace.spec.setup</code> (persists across <code>ax suspend</code> → <code>ax resume</code> → <code>ax fork</code>):</strong> Because AX snapshots <code>/workspace</code> after <code>Workspace.spec.setup</code>, downloading and SHA-256-verifying the ~7 MB (gzipped per platform) MIT Linux binary once during setup means runtime Tasks need <strong>zero GitHub egress</strong> and <strong>zero Postgres per pod</strong>:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/ax-confighub-demo &amp;&amp; cd ~/ax-confighub-demo
 cat &gt; workspace-zero-hub.yaml &lt;&lt;'EOF'
 apiVersion: ax.io/v1alpha1
