@@ -205,7 +205,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         <p class="mh-install-cli-note"><strong>Slash commands vs. <code>cub</code> CLI:</strong> In Claude Code, start with <code>/confighub:why</code> and <code>/confighub:changes</code> (zero <code>cub</code> install needed). For optional <code>cub ...</code> terminal commands or Hub workflows, use the plugin's bundled <code>confighub</code> binary (<code>$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub</code> or <code>~/.codex/confighub/bin/confighub</code>) or install <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a>.</p>
 
         <div class="mh-install-foot">
-          <span>MIT-licensed AI plugin v0.99.53</span>
+          <span>MIT-licensed AI plugin v0.99.54</span>
           <a class="mh-link" href="first-look.html">Hands-on lab</a>
         </div>
       </div>
@@ -259,6 +259,54 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
             <a class="mh-link" href="starters.html">17 Starters</a>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2.75: What teams try first, and where each falls short -->
+  <section class="mh-band mh-band-tight mh-band-stone" id="compare" aria-labelledby="compare-heading">
+    <div class="mh-wrap">
+      <div class="mh-lanes-head">
+        <h2 id="compare-heading">What teams try first — and where each falls short.</h2>
+        <p>Keep your Git worktrees and secrets manager; add ConfigHub underneath for operational config intent and production gates. <a href="swarms.html">See the animated multi-agent topology →</a></p>
+      </div>
+      <div style="overflow-x:auto;margin-top:1rem">
+        <table style="width:100%;border-collapse:collapse;font-size:.92rem;text-align:left">
+          <thead>
+            <tr style="border-bottom:1px solid var(--mh-line,rgba(128,128,128,.25))">
+              <th scope="col" style="padding:.65rem .75rem;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;opacity:.7">Approach</th>
+              <th scope="col" style="padding:.65rem .75rem;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;opacity:.7">What it does well</th>
+              <th scope="col" style="padding:.65rem .75rem;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;opacity:.7">Where it falls short for multi-agent config</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--mh-line,rgba(128,128,128,.2))">
+              <th scope="row" style="padding:.7rem .75rem;width:24%">Git worktrees &amp; agent boards<br><span style="font-weight:400;font-size:.82rem;opacity:.75">Conductor, Claude Squad, <code>c3agent</code></span></th>
+              <td style="padding:.7rem .75rem">Isolates code branches cleanly per agent.</td>
+              <td style="padding:.7rem .75rem">Leaves uncommitted settings, git-ignored <code>.env</code> files, and live staging/prod state outside Git (144/190 silent reverts in conflict runs).</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--mh-line,rgba(128,128,128,.2))">
+              <th scope="row" style="padding:.7rem .75rem">Shared logs or markdown notes<br><span style="font-weight:400;font-size:.82rem;opacity:.75"><code>HANDOFF.md</code>, Obsidian, <code>MEMORY.md</code></span></th>
+              <td style="padding:.7rem .75rem">Zero setup to start sharing context.</td>
+              <td style="padding:.7rem .75rem">Pollutes every context window, drifts across teams, and cannot enforce diffs, schemas, or deploy gates.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--mh-line,rgba(128,128,128,.2))">
+              <th scope="row" style="padding:.7rem .75rem">Copying <code>.env</code> files across machines</th>
+              <td style="padding:.7rem .75rem">Fast for one developer on one laptop.</td>
+              <td style="padding:.7rem .75rem">Breaks across disposable sandboxes and remote hosts, loses why values changed, and risks live keys on ephemeral disks.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--mh-line,rgba(128,128,128,.2))">
+              <th scope="row" style="padding:.7rem .75rem">Secrets managers<br><span style="font-weight:400;font-size:.82rem;opacity:.75">1Password, Infisical, Doppler, Vault</span></th>
+              <td style="padding:.7rem .75rem">Best-in-class credential storage and brokering. Keep using yours.</td>
+              <td style="padding:.7rem .75rem">Built for secret delivery, not operational config intent, cross-agent diffs, or human deployment approvals.</td>
+            </tr>
+            <tr style="background:rgba(184,59,4,.07)">
+              <th scope="row" style="padding:.75rem;color:#b83b04">ConfigHub</th>
+              <td style="padding:.75rem">Single structured, relational source of truth across agents and machines.</td>
+              <td style="padding:.75rem">Works beside worktrees and your vault: agents read/write config with reasons, staging syncs fast, production waits for approval in the Web GUI or <code>cub inbox list</code>.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -528,7 +576,7 @@ cub repo starter-export --out starter.yaml</code></pre>
             <h3>Plugin alone (universal offline start)</h3>
             <div class="mh-badges">
               <span class="mh-badge mh-badge-accent">MIT</span>
-              <span class="mh-badge">v0.99.53</span>
+              <span class="mh-badge">v0.99.54</span>
               <span class="mh-badge">macOS &amp; Linux · 0 servers</span>
             </div>
             <div class="mh-tier-links">
