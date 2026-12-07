@@ -9,6 +9,86 @@
 <script src="../assets/init.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
+<style>
+.rx-tl-stage {
+  margin: 1.25rem 0 1rem;
+  padding: clamp(0.5rem, 1.4vw, 0.85rem);
+  background: var(--surface, #141821);
+  border: 1px solid var(--border, #272e3f);
+  border-radius: 0.75rem;
+}
+.rx-tl-svg { display: block; width: 100%; height: auto; }
+.rx-tl-win { fill: #171614; stroke: #2e2b26; stroke-width: 1.5; }
+.rx-tl-spine-lbl {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em; fill: #a8a29e;
+}
+.rx-tl-track { stroke: #57534e; stroke-width: 3.5; stroke-linecap: round; }
+.rx-tl-track-warn { stroke: #f59e0b; stroke-dasharray: 7 5; }
+.rx-tl-track-ok { stroke: #4ade80; }
+.rx-tl-card { stroke-width: 2; }
+.rx-tl-card-ok { fill: #12241a; stroke: #22c55e; }
+.rx-tl-card-hold { fill: #2f1611; stroke: #f59e0b; }
+.rx-tl-pill-ok { fill: #15803d; }
+.rx-tl-pill-warn { fill: #b45309; }
+.rx-tl-pill-accent { fill: #b83b04; }
+.rx-tl-pill-txt {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px; font-weight: 700; fill: #ffffff;
+}
+.rx-tl-code {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px; font-weight: 500; fill: #faf8f5;
+}
+.rx-tl-lbl {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px; font-weight: 600;
+}
+.rx-tl-ok { fill: #86efac; }
+.rx-tl-warn { fill: #fcd34d; }
+.rx-tl-err { fill: #fca5a5; }
+.rx-tl-arrow { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.rx-tl-arrow-ok { stroke: #4ade80; }
+.rx-tl-arrow-err { stroke: #f87171; }
+.rx-tl-arrow-warn { stroke: #fbbf24; }
+.rx-tl-arrow-back { stroke: #fbbf24; stroke-dasharray: 6 5; }
+.rx-tl-head-muted { fill: #a8a29e; }
+.rx-tl-head-ok { fill: #4ade80; }
+.rx-tl-head-err { fill: #f87171; }
+.rx-tl-head-warn { fill: #fbbf24; }
+.rx-tl-node-ok { fill: #15803d; }
+.rx-tl-node-caught { fill: #b45309; stroke: #fca5a5; stroke-width: 2; }
+.rx-tl-node-prod { fill: #15803d; stroke: #4ade80; stroke-width: 2; }
+.rx-tl-node-txt {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; font-weight: 700; fill: #ffffff;
+}
+.rx-tl-summary { margin: 0.75rem 0 1.5rem; font-size: 0.96rem; color: var(--muted, #8b95a7); }
+.rx-tl-mobile {
+  display: none; list-style: none; margin: 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 2px solid var(--border, #334155);
+}
+.rx-tl-mobile li { position: relative; padding: 0 0 0.9rem 0.6rem; }
+.rx-tl-mobile li:last-child { padding-bottom: 0; }
+.rx-tl-mobile li::before {
+  content: ""; position: absolute; left: -1.6rem; top: 0.35rem;
+  width: 0.65rem; height: 0.65rem; border-radius: 999px; background: #e05a22;
+}
+.rx-tl-mobile p { margin: 0.3rem 0 0; font-size: 0.94rem; line-height: 1.45; }
+.rx-tl-tag {
+  display: inline-block; padding: 0.16rem 0.55rem; border-radius: 999px;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem; font-weight: 700; color: #ffffff;
+}
+.rx-tl-tag-ok { background: #15803d; }
+.rx-tl-tag-warn { background: #b45309; }
+.rx-tl-tag-accent { background: #b83b04; }
+@media (max-width: 679px) {
+  .rx-tl-svg { display: none; }
+  .rx-tl-mobile { display: block; }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -57,6 +137,98 @@
     <li><strong>Rex</strong> flags Pane 4 (<code>Activity: 1 blocked</code>) and alerts your phone; <strong>ConfigHub Web GUI</strong> shows the exact <code>2 → 4</code> diff.</li>
     <li><strong>Pane 4</strong> keeps <code>replicas: 4</code> and updates only the timeout; one tap approves prod.</li>
   </ol>
+
+  <h2 id="how-the-timing-works">How the timing works (why worktrees alone miss this)</h2>
+  <figure class="rx-tl-stage">
+    <svg class="rx-tl-svg" viewBox="0 0 1000 390" role="img" aria-labelledby="rx-tl-title rx-tl-desc">
+      <title id="rx-tl-title">Timeline showing how ConfigHub catches a cross-pane revert and routes the lock reason back</title>
+      <desc id="rx-tl-desc">At 10:02 Pane 1 scales checkout-api replicas from 2 to 4 and sets a Friday sale lock on the shared timeline. At 10:11 Pane 4 pushes a 30s webhook timeout from an old branch still set to 2 replicas. ConfigHub checks back against the 10:02 lock, catches the revert, and sends the lock reason back. At 10:12 it keeps replicas at 4 and pushes only timeout 30s forward into Staging. At 10:13 one approval ships both changes to Production.</desc>
+
+      <rect class="rx-tl-win" x="4" y="4" width="992" height="382" rx="12"/>
+
+      <text class="rx-tl-spine-lbl" x="500" y="42" text-anchor="middle">SHARED CONFIGHUB TIMELINE · WHAT GETS CAUGHT</text>
+      <line class="rx-tl-track" x1="28" y1="198" x2="84" y2="198"/>
+      <line class="rx-tl-track" x1="210" y1="198" x2="334" y2="198"/>
+      <path class="rx-tl-head-muted" d="M 342 198 L 330 192 V 204 Z"/>
+      <line class="rx-tl-track rx-tl-track-warn" x1="500" y1="198" x2="612" y2="198"/>
+      <path class="rx-tl-head-warn" d="M 620 198 L 608 192 V 204 Z"/>
+      <line class="rx-tl-track rx-tl-track-ok" x1="766" y1="198" x2="802" y2="198"/>
+      <path class="rx-tl-head-ok" d="M 810 198 L 798 192 V 204 Z"/>
+      <line class="rx-tl-track rx-tl-track-ok" x1="962" y1="198" x2="976" y2="198"/>
+      <path class="rx-tl-head-ok" d="M 984 198 L 972 191 V 205 Z"/>
+
+      <rect class="rx-tl-card rx-tl-card-ok" x="24" y="22" width="244" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-ok" x="38" y="34" width="186" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="131" y="49" text-anchor="middle">10:02 · PANE 1 (CLAUDE)</text>
+      <text class="rx-tl-code" x="38" y="77">Scales replicas 2 → 4</text>
+      <text class="rx-tl-code rx-tl-warn" x="38" y="100">Locks 4 ("Friday sale")</text>
+
+      <rect class="rx-tl-card rx-tl-card-ok" x="720" y="22" width="256" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-accent" x="734" y="34" width="178" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="823" y="49" text-anchor="middle">10:13 · YOU APPROVE</text>
+      <text class="rx-tl-code" x="734" y="77">1 tap: Mac, Android, iOS</text>
+      <text class="rx-tl-code rx-tl-ok" x="734" y="100">4 replicas + 30s → PROD</text>
+
+      <rect class="rx-tl-card rx-tl-card-hold" x="128" y="278" width="296" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="142" y="290" width="206" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="245" y="305" text-anchor="middle">10:11 · STALE WORKTREE</text>
+      <text class="rx-tl-code" x="142" y="333">Adds Stripe timeout = 30s</text>
+      <text class="rx-tl-code rx-tl-err" x="142" y="356">Old branch sets replicas = 2</text>
+
+      <rect class="rx-tl-card rx-tl-card-ok" x="556" y="278" width="292" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-ok" x="570" y="290" width="196" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="668" y="305" text-anchor="middle">10:12 · AGENT AUTO-FIX</text>
+      <text class="rx-tl-code" x="570" y="333">Reads lock · keeps replicas = 4</text>
+      <text class="rx-tl-code rx-tl-ok" x="570" y="356">Pushes timeout = 30s cleanly</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 146 114 V 175"/>
+      <path class="rx-tl-head-ok" d="M 146 183 L 139 171 H 153 Z"/>
+      <text class="rx-tl-lbl rx-tl-ok" x="134" y="152" text-anchor="end">sets lock</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-err" d="M 376 278 V 221"/>
+      <path class="rx-tl-head-err" d="M 376 213 L 369 225 H 383 Z"/>
+      <text class="rx-tl-lbl rx-tl-err" x="364" y="250" text-anchor="end">tries replicas = 2</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-back" d="M 412 183 Q 296 132 182 177"/>
+      <path class="rx-tl-head-warn" d="M 174 181 L 189 182 L 182 170 Z"/>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="292" y="96" width="254" height="26" rx="13"/>
+      <text class="rx-tl-pill-txt" x="419" y="113" text-anchor="middle">← Checks 10:02 lock ("Friday sale")</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-warn" d="M 454 213 C 454 244, 578 234, 578 270"/>
+      <path class="rx-tl-head-warn" d="M 578 278 L 571 266 H 585 Z"/>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="438" y="232" width="182" height="24" rx="12"/>
+      <text class="rx-tl-pill-txt" x="529" y="248" text-anchor="middle">↩ Blocks &amp; sends reason</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 692 278 V 221"/>
+      <path class="rx-tl-head-ok" d="M 692 213 L 685 225 H 699 Z"/>
+      <text class="rx-tl-lbl rx-tl-ok" x="706" y="250">timeout = 30s only</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 886 183 V 122"/>
+      <path class="rx-tl-head-ok" d="M 886 114 L 879 126 H 893 Z"/>
+      <text class="rx-tl-lbl rx-tl-ok" x="874" y="152" text-anchor="end">ships both</text>
+
+      <rect class="rx-tl-node rx-tl-node-ok" x="86" y="183" width="120" height="30" rx="15"/>
+      <text class="rx-tl-node-txt" x="146" y="202" text-anchor="middle">10:02 · LOCKED</text>
+
+      <rect class="rx-tl-node rx-tl-node-caught" x="344" y="183" width="152" height="30" rx="15"/>
+      <text class="rx-tl-node-txt" x="420" y="202" text-anchor="middle">10:11 · ✕ CAUGHT</text>
+
+      <rect class="rx-tl-node rx-tl-node-ok" x="622" y="183" width="140" height="30" rx="15"/>
+      <text class="rx-tl-node-txt" x="692" y="202" text-anchor="middle">10:12 · MERGED</text>
+
+      <rect class="rx-tl-node rx-tl-node-prod" x="812" y="183" width="148" height="30" rx="15"/>
+      <text class="rx-tl-node-txt" x="886" y="202" text-anchor="middle">10:13 · PROD LIVE</text>
+    </svg>
+
+    <ol class="rx-tl-mobile" aria-label="ConfigHub cross-pane conflict timeline">
+      <li><span class="rx-tl-tag rx-tl-tag-ok">10:02 · LOCKED</span><p>Pane 1 raises checkout capacity to 4 replicas and attaches the Friday sale lock.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-warn">10:11 · STALE PUSH</span><p>Another pane adds a 30s Stripe timeout from an older branch still carrying 2 replicas.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-warn">↩ CAUGHT &amp; SENT BACK</span><p>ConfigHub checks the 10:02 lock, stops the revert in 19 ms, and sends Pane 1's reason back.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-ok">10:12 · MERGED FORWARD</span><p>The agent keeps 4 replicas and pushes only the 30s timeout cleanly to Staging.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-accent">10:13 · PROD LIVE</span><p>You approve once on Mac, Android, or iPhone to ship both changes together.</p></li>
+    </ol>
+  </figure>
+  <p class="rx-tl-summary">Worktrees separate files, yet only a shared config plane catches cross-pane reverts and sends the exact reason back before anything breaks.</p>
 
   <h2 id="second-demo-quota-rollover">Second Demo: Quota Rollover (Claude → Codex → Antigravity) &amp; Seamless Upgrade</h2>
   <p>Claude hits quota mid-flight without writing a <code>handoff.md</code> — Codex opens cold with zero Claude history, Antigravity stays synced on the same 7 MB plugin, and one command upgrades Zero Hub straight into Cloud Hub:</p>
