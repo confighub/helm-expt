@@ -52,7 +52,7 @@
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent require-approval COMPONENT --variant live --agent bot</code></pre></div>
 <p>With that key, the agent may change the base, ask for a change with a change order, and read the copy that runs. It cannot approve, promote, or write the copy that runs. Its changes are recorded as revisions made by it, not by you. A session that the agent signs in with its key lasts up to 24 hours.</p>
 <p>The command also writes the Claude Code settings that start the agent's sessions on that key, with your own sign-in kept out of their reach. Start each agent session with:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>env -u CUB_CONFIG -u CUB_CONTEXT claude --settings ~/.confighub-agent-bot/claude-settings.json</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent run claude --agent bot        # or: cub agent run codex --agent bot</code></pre></div>
 <p>A <code>CUB_CONFIG</code> or <code>CUB_CONTEXT</code> set in your shell would win over the file's, which is why <code>env -u</code> removes them. If one does reach the agent, the sandbox still refuses it your configuration, and the agent can't use your sign-in. In the app's own folder, the Claude plugin gives a new session the agent's settings even when your shell sets <code>CUB_CONFIG</code>.</p>
 <p>On a shared hub on confighub.com, the same steps with <code>cub</code> alone are in <a href="approvals.html">approvals</a>.</p>
 <h3 id="who-agreed-require-approval-of-the-exact-change">Who agreed: require approval of the exact change</h3>
