@@ -43,7 +43,7 @@
 <tbody>
 <tr><td><strong>Zero-Hub plugin (Claude Code · Codex · Antigravity)</strong> (<code>v0.99.53</code>)</td><td><a href="https://github.com/confighubai/confighub-mini-plugin/releases"><code>confighubai/confighub-mini-plugin/releases</code></a> (~7 MB gzipped, macOS &amp; Linux, zero server)</td><td>MIT</td></tr>
 <tr><td><strong>Cloud / Self-Hosted Hub</strong> <em>(universal next step)</em></td><td><a href="https://hub.confighub.com"><code>hub.confighub.com</code></a> or <a href="self-hosted-helm.html">self-hosted Helm</a> (macOS Apple Silicon &amp; Intel, Linux, sandboxes, <code>c3agent</code> pods)</td><td>OSS (<a href="https://github.com/confighub/confighub"><code>confighub/confighub</code></a>) / Hosted</td></tr>
-<tr><td><strong>Official Local Hub installer</strong> <em>(optional offline mode, Apple Silicon Macs)</em> (<code>cub-server v0.5.1+</code>)</td><td><code>cub plugin install confighub/cub-server</code> (<a href="https://github.com/confighub/cub-server"><code>confighub/cub-server</code></a>; Apple Silicon Macs only, ~125 MB download / ~490 MB on disk after first start including download cache, loopback <code>127.0.0.1</code>, stored in <code>~/.confighub/local</code>)</td><td>OSS (<a href="https://github.com/confighub/confighub"><code>confighub/confighub</code></a>)</td></tr>
+<tr><td><strong>Official Local Hub installer</strong> <em>(optional offline mode, Apple Silicon Macs)</em> (<code>cub-server v0.5.1+</code>)</td><td><code>cub plugin install server</code> (<a href="https://github.com/confighub/cub-server"><code>confighub/cub-server</code></a>; Apple Silicon Macs only, ~125 MB download / ~490 MB on disk after first start including download cache, loopback <code>127.0.0.1</code>, stored in <code>~/.confighub/local</code>)</td><td>OSS (<a href="https://github.com/confighub/confighub"><code>confighub/confighub</code></a>)</td></tr>
 <tr><td><strong>Full <code>cub</code> CLI</strong></td><td><code>v0.11</code> or later (<a href="https://docs.confighub.com"><code>docs.confighub.com</code></a>)</td><td>MIT</td></tr>
 </tbody>
 </table></div>
@@ -69,7 +69,7 @@
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
 claude plugin install confighub@confighub</code></pre></div></li>
 <li><p>Install the official <code>cub-server</code> plugin and start your Local Hub:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub plugin install confighub/cub-server
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub plugin install server
 cub server local up</code></pre></div>
 <p><em>(Once <code>cub</code> is installed, <code>cub local start</code>, <code>cub local status</code>, <code>cub local open</code>, <code>cub local stop</code>, and <code>cub local uninstall --delete-data</code> delegate directly to <code>cub server local up|status|open|down|down --purge</code>.)</em></p></li>
 <li>Inside Claude Code, run <code>/confighub:staging</code> in your app folder to create <code>base</code>, <code>staging</code>, and approval-gated <code>live</code> copies on the hub, or <code>/confighub:to-hub</code> to push local change history to either your Local Hub or Cloud Hub.</li>
@@ -77,7 +77,7 @@ cub server local up</code></pre></div>
 <h2 id="install-by-hand-without-the-plugin">Install by hand, without the plugin</h2>
 <p>These commands work directly in any terminal without Claude Code:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code># 1. Install the official server plugin for cub
-cub plugin install confighub/cub-server
+cub plugin install server
 
 # 2. Start ConfigHub server + Web UI + PostgreSQL locally (Apple Silicon macOS, ~45s first run)
 cub server local up
@@ -87,11 +87,11 @@ cub space list
 cub server local status
 cub server local open</code></pre></div>
 <p>For Linux or Intel macOS (uses Docker + <code>kubectl</code>):</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub plugin install confighub/cub-server
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub plugin install server
 cub server install -i</code></pre></div>
 <h2 id="upgrade-the-local-hub-or-plugin">Upgrade the Local Hub or plugin</h2>
 <p>To upgrade the <code>cub-server</code> plugin and move your Local Hub instance to the newest ConfigHub release:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub plugin upgrade server
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub plugin install server
 cub server local up --upgrade</code></pre></div>
 <p>To upgrade the Claude Code Zero-Hub plugin:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace update confighub
@@ -106,7 +106,7 @@ claude plugin update confighub@confighub</code></pre></div>
 <h2 id="in-a-container-or-a-ci-job">In a container or a CI job</h2>
 <ul class="tight">
 <li><strong>Zero-Hub CI &amp; PR review (no server needed):</strong> the MIT plugin binary runs offline (<code>cub bundle validate</code>, <code>cub bundle build</code>, <code>cub repo inventory</code>, <code>cub repo review</code>).</li>
-<li><strong>Hub-backed CI &amp; PR audit:</strong> sign in to a Cloud Hub (<code>hub.confighub.com</code> or self-hosted Helm) or deploy an ephemeral cluster with <code>cub plugin install confighub/cub-server &amp;&amp; cub server install -i</code>. See <a href="ci-and-sandboxes.html">CI and sandboxes</a>.</li>
+<li><strong>Hub-backed CI &amp; PR audit:</strong> sign in to a Cloud Hub (<code>hub.confighub.com</code> or self-hosted Helm) or deploy an ephemeral cluster with <code>cub plugin install server &amp;&amp; cub server install -i</code>. See <a href="ci-and-sandboxes.html">CI and sandboxes</a>.</li>
 </ul>
 <h2 id="what-the-package-contains">What the package contains</h2>
 <ul class="tight">

@@ -64,8 +64,8 @@ kubectl -n flux-system delete ocirepository APP-live</code></pre></div>
 <ul class="tight">
 <li><p>On <strong>Apple Silicon Macs</strong>, explain the Local Hub download via official <code>confighub/cub-server</code> (~125 MB download; ~490 MB on disk after first start in <code>~/.confighub/local</code>, OSS, loopback <code>127.0.0.1</code>). Start it only if the person already asked for ConfigHub, or accepted this setup:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local start
-# (delegates to: cub plugin install confighub/cub-server &amp;&amp; cub server local up)</code></pre></div></li>
-<li>On <strong>Linux or Intel Macs</strong>, guide the person to connect to a <strong>Cloud Hub</strong> (<code>cub auth login</code>) or deploy into a local <code>kind</code> cluster (<code>cub plugin install confighub/cub-server &amp;&amp; cub server install -i</code>).</li>
+# (delegates to: cub plugin install server &amp;&amp; cub server local up)</code></pre></div></li>
+<li>On <strong>Linux or Intel Macs</strong>, guide the person to connect to a <strong>Cloud Hub</strong> (<code>cub auth login</code>) or deploy into a local <code>kind</code> cluster (<code>cub plugin install server &amp;&amp; cub server install -i</code>).</li>
 </ul>
 <p>Claude Code sets <code>CLAUDE_PLUGIN_ROOT</code> for the plugin's hooks and commands only, so it is empty in a shell you run yourself. There, the plugin gives each session its bundled program by its full path, as <code>CONFIGHUB_PLUGIN_PROGRAM</code> (do not search <code>~/.claude</code> for it). In Codex hook-only setup, the bundled binary is <code>${CODEX_HOME:-$HOME/.codex}/confighub/bin/confighub</code>. A restricted agent with an existing app must use its configured hub, not install another. Once <code>cub local start</code> finishes on Apple Silicon Mac, the Local Hub runs on <code>127.0.0.1</code> and <code>cub</code> is signed in automatically. Run <code>cub local start</code> again after a reboot to restart it.</p>
 <h2 id="2-make-the-apps-copies">2. Make the app's copies</h2>

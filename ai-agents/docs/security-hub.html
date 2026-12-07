@@ -67,9 +67,9 @@
 </ul>
 <h2 id="binaries-upgrades-and-backups">Binaries, upgrades, and backups</h2>
 <ul class="tight">
-<li><strong>Verification &amp; source:</strong> The Local Hub is installed exclusively from official <a href="https://github.com/confighub/cub-server"><code>confighub/cub-server</code></a> (<code>cub plugin install confighub/cub-server &amp;&amp; cub server local up</code>; <a href="install-mini.html#the-current-release">current release</a>). The MIT Zero-Hub plugin (<code>confighubai/confighub-mini-plugin</code>) ships prebuilt client binaries verified against <code>SHA256SUMS</code> before unpacking and never redistributes the server binary.</li>
+<li><strong>Verification &amp; source:</strong> The Local Hub is installed exclusively from official <a href="https://github.com/confighub/cub-server"><code>confighub/cub-server</code></a> (<code>cub plugin install server &amp;&amp; cub server local up</code>; <a href="install-mini.html#the-current-release">current release</a>). The MIT Zero-Hub plugin (<code>confighubai/confighub-mini-plugin</code>) ships prebuilt client binaries verified against <code>SHA256SUMS</code> before unpacking and never redistributes the server binary.</li>
 <li><strong>macOS note:</strong> macOS binaries are currently not Apple-notarized (downloaded via <code>curl</code>, they run without Gatekeeper prompts).</li>
-<li><strong>Upgrades (Local Hub):</strong> Run <code>cub plugin upgrade server &amp;&amp; cub server local up --upgrade</code> to migrate an existing Local Hub's PostgreSQL schema in place, preserving all Spaces, Units, revisions, waiting orders, and attestations.</li>
+<li><strong>Upgrades (Local Hub):</strong> Run <code>cub plugin install server &amp;&amp; cub server local up --upgrade</code> to migrate an existing Local Hub's PostgreSQL schema in place, preserving all Spaces, Units, revisions, waiting orders, and attestations.</li>
 <li><strong>Backups and exit:</strong> Export any app back to plain files with <code>cub local copy APP --variant live --to-dir DIR</code>, or hand a GitOps app back to Git with <code>cub repo back-to-git APP --variant live --repo DIR</code> without restarting pods.</li>
 </ul>
 <h2 id="stopping-and-removing-a-local-hub">Stopping and removing a local hub</h2>
