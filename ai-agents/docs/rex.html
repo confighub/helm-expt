@@ -41,6 +41,12 @@
 <p>Clear on the next user prompt:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>\x1b]7501;state=clear:app=confighub:id=confighub-hold\x1b\\</code></pre></div>
 <p>Messages are single-line, credential-scrubbed, and capped at 120 characters (for example: <code>ConfigHub: held revert of CACHE_SECONDS in .env</code> or <code>ConfigHub: held direct prod command (fly secrets on prod-api)</code>).</p>
+<h2 id="reviewing-approving-pending-changeorders">Reviewing &amp; Approving Pending ChangeOrders</h2>
+<p>When an agent proposes a production change to a Cloud Hub or Local Hub, you have two ways to review the exact diff, reason, and origin—and approve or reject:</p>
+<ul class="tight">
+<li><strong>Interactive Web GUI (desktop or phone):</strong> Open <a href="https://hub.confighub.com"><code>hub.confighub.com</code></a> (Cloud Hub) or run <code>cub server local open</code> (Local Hub) to review diffs and approve interactively in the ConfigHub web UI.</li>
+<li><strong>Terminal / Rex (<code>cub</code> v0.11.33+):</strong> Run <code>cub inbox list</code> to list every ChangeOrder and ChangeSet waiting on you or your Groups (longest wait first), or bind <code>cub changeorder list</code> and <code>cub variant approve --change-order</code> directly in Rex below.</li>
+</ul>
 <h2 id="configrexinitlua"><code>~/.config/rex/init.lua</code></h2>
 <p>Bind ChangeOrder triage, setting history (<code>why</code> / <code>changes</code>), and the cross-pane halt switch directly in Rex using <code>rex.ui.pick</code>:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>local rex = require(&quot;rex&quot;)
@@ -68,11 +74,14 @@ local function pick_changeorder()
       items = {
         { label = &quot;Approve  (cub variant approve --change-order &quot; .. ref .. &quot;)&quot;, value = &quot;approve&quot; },
         { label = &quot;Reject   (cub variant approve --change-order &quot; .. ref .. &quot; --reject)&quot;, value = &quot;reject&quot; },
+        { label = &quot;Open Local Hub Web GUI  (cub server local open)&quot;, value = &quot;gui&quot; },
       },
     }, function(act)
       if not act then return end
       if act.value == &quot;approve&quot; then
         run_in_pane(&quot;cub variant approve --change-order &quot; .. ref)
+      elseif act.value == &quot;gui&quot; then
+        run_in_pane(&quot;cub server local open&quot;)
       else
         run_in_pane('cub variant approve --change-order ' .. ref .. ' --reject --note &quot;Rejected in Rex&quot;')
       end
