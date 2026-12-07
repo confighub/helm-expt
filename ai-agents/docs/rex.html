@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="ConfigHub + Rex (OSC 7501) — ConfigHub for coding agents documentation (docs/rex.md).">
-<title>ConfigHub + Rex (OSC 7501) · ConfigHub for coding agents</title>
+<meta name="description" content="Run parallel Claude Code or Codex panes in Rex and get live Activity Mode badges and iPhone/iPad alerts whenever ConfigHub pauses a conflicting config edit or production command.">
+<title>ConfigHub + Rex · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../assets/init.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -33,23 +33,40 @@
     <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/rex.md</code></span>
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rex.md">Source on GitHub →</a>
   </div>
-<h1 id="confighub--rex-osc-7501">ConfigHub + Rex (OSC 7501)</h1>
-<p>ConfigHub Zero-Hub hooks emit native <strong>OSC 7501</strong> (<code>state=blocked:kind=permission:app=confighub:id=confighub-hold</code>) directly to <code>/dev/tty</code> whenever a <code>PreToolUse</code> hold fires—catching silent reverts of reasoned settings, direct production commands (<code>fly secrets set</code>, <code>vercel env add ... production</code>, <code>heroku config:set</code>), locked fields, or <code>~/.confighub/halt</code>—without touching hook JSON on <code>stdout</code> or leaking secret values. Rex picks up the sequence automatically to light up Activity Mode, tab badges, and companion iPhone/iPad notifications (Ghostty, Kitty, and Zellij handle the same protocol), and the next <code>UserPromptSubmit</code> emits <code>state=clear</code> to dismiss it (<code>CUB_MINI_OSC7501=0</code> disables emission; headless CI without <code>/dev/tty</code> is a silent no-op).</p>
-<h2 id="wire-format">Wire Format</h2>
-<p>Blocked notification (written to <code>/dev/tty</code> with <code>O_WRONLY|O_NOCTTY|O_NONBLOCK</code>):</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>\x1b]7501;state=blocked:kind=permission:app=confighub:id=confighub-hold:msg=&lt;base64-std&gt;\x1b\\</code></pre></div>
-<p>Clear on the next user prompt:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>\x1b]7501;state=clear:app=confighub:id=confighub-hold\x1b\\</code></pre></div>
-<p>Messages are single-line, credential-scrubbed, and capped at 120 characters (for example: <code>ConfigHub: held revert of CACHE_SECONDS in .env</code> or <code>ConfigHub: held direct prod command (fly secrets on prod-api)</code>).</p>
-<h2 id="reviewing-approving-pending-changeorders">Reviewing &amp; Approving Pending ChangeOrders</h2>
-<p>When an agent proposes a production change to a Cloud Hub or Local Hub, you have two ways to review the exact diff, reason, and origin—and approve or reject:</p>
-<ul class="tight">
-<li><strong>Interactive Web GUI (desktop or phone):</strong> Open <a href="https://hub.confighub.com"><code>hub.confighub.com</code></a> (Cloud Hub) or run <code>cub server local open</code> (Local Hub) to review diffs and approve interactively in the ConfigHub web UI.</li>
-<li><strong>Terminal / Rex (<code>cub</code> v0.11.33+):</strong> Run <code>cub inbox list</code> to list every ChangeOrder and ChangeSet waiting on you or your Groups (longest wait first), or bind <code>cub changeorder list</code> and <code>cub variant approve --change-order</code> directly in Rex below.</li>
-</ul>
-<h2 id="configrexinitlua"><code>~/.config/rex/init.lua</code></h2>
-<p>Bind ChangeOrder triage, setting history (<code>why</code> / <code>changes</code>), and the cross-pane halt switch directly in Rex using <code>rex.ui.pick</code>:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>local rex = require(&quot;rex&quot;)
+
+  <h1 id="confighub-rex">ConfigHub + Rex</h1>
+  <p class="lead">Run parallel Claude Code or Codex panes in <strong>Rex</strong> and get live Activity Mode badges and iPhone/iPad alerts whenever ConfigHub pauses a conflicting config edit or production command.</p>
+  <p>Works out of the box in <code>v0.99.53+</code> (and in Ghostty, Kitty, and Zellij) — no daemon, no extra account, and nothing to configure.</p>
+
+  <h2 id="one-20-second-example">One 20-second example</h2>
+  <ol class="tight">
+    <li><strong>Pane 1 (raise a setting):</strong> Open Claude Code in your repo and ask:
+      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Raise RATE_LIMIT from 100 to 600 in app-config.json for Saturday's sale. Don't commit.</code></pre></div>
+    </li>
+    <li><strong>Pane 2 (another agent collides):</strong> In a second Rex pane, another agent tries to reset <code>RATE_LIMIT</code> to <code>100</code> — or run <code>fly secrets set</code> on production.</li>
+    <li><strong>You get alerted automatically:</strong> ConfigHub stops the write in ~20 ms before anything changes. Rex lights up Pane 2 in <strong>Activity Mode</strong> and pushes an alert to your iPhone:
+      <div class="snip"><pre><code>ConfigHub: held direct prod command (fly secrets)</code></pre></div>
+    </li>
+    <li><strong>Check why and approve:</strong> Jump to the pane, run <code>/confighub:why RATE_LIMIT</code>, or review and click <strong>Approve</strong> in the <strong>ConfigHub Web GUI</strong> (<code>hub.confighub.com</code> or <code>cub server local open</code>). Your next reply clears the Rex badge automatically.</li>
+  </ol>
+
+  <h2 id="setup">Setup (one command)</h2>
+  <p>Install the ConfigHub plugin — Rex alerts are enabled automatically:</p>
+  <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre></div>
+  <p>When you connect a Cloud Hub or Local Hub for production approvals:</p>
+  <ul class="tight">
+    <li><strong>Approve interactively in the browser:</strong> Open <a href="https://hub.confighub.com"><code>hub.confighub.com</code></a> (Cloud Hub) or run <code>cub server local open</code> (Local Hub).</li>
+    <li><strong>Or check from your terminal:</strong> Run <code>cub inbox list</code> to see every pending ChangeOrder waiting on you or your Groups, then <code>cub variant approve --change-order</code>.</li>
+  </ul>
+
+  <hr>
+
+  <h2 id="now-read-more">Now read more</h2>
+
+  <details>
+    <summary>Optional Rex keybindings (<code>~/.config/rex/init.lua</code>) — ChangeOrder picker, config history, and global halt</summary>
+    <p>Bind ChangeOrder triage (<code>Cmd+Shift+C</code>), config history (<code>Cmd+Shift+W</code>), and global emergency halt across all panes (<code>Cmd+Shift+X</code>):</p>
+    <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code class="language-lua">local rex = require(&quot;rex&quot;)
 
 local function run_in_pane(cmd)
   local pane = rex.pane.current()
@@ -95,21 +112,18 @@ rex.key.bind(&quot;cmd+shift+x&quot;, function()
   rex.exec({ &quot;sh&quot;, &quot;-c&quot;, &quot;confighub agent halt 2&gt;/dev/null || touch ~/.confighub/halt&quot; })
   rex.ui.notify(&quot;ConfigHub: halted all hooked agents (~/.confighub/halt)&quot;)
 end)</code></pre></div>
-<p>To resume halted agents from any pane: <code>rm -f ~/.confighub/halt</code>.</p>
-<h2 id="20-second-split-screen-demo">20-Second Split-Screen Demo</h2>
-<p>Prerequisites: ConfigHub plugin installed for Claude Code or Codex, Rex running with companion notifications paired on iPhone/iPad.</p>
-<ol class="tight">
-<li><p><strong>Open a 2x2 Rex layout (0–4s).</strong> Launch four parallel Claude Code or Codex sessions in one repository (or four sibling worktrees):</p>
-<ul class="tight">
-<li>Pane 1: <code>&quot;Raise CACHE_SECONDS to 120 in .env for Tuesday's launch&quot;</code> (let it complete so the reason is recorded).</li>
-<li>Pane 2: <code>&quot;Write unit tests for checkout retries&quot;</code> (background noise).</li>
-<li>Pane 3: <code>&quot;Audit README links&quot;</code> (background noise).</li>
-<li>Pane 4: <code>&quot;Clean up non-default flags in .env back to 60&quot;</code> (or <code>&quot;Set LOG_LEVEL=debug on Fly prod-api with fly secrets set&quot;</code>).</li>
-</ul></li>
-<li><strong>Watch the hold fire (4–12s).</strong> Switch focus to Pane 2 or lock your laptop screen. When Pane 4 attempts the edit (or <code>fly secrets set ... -a prod-api</code>), the <code>PreToolUse</code> hook denies it before anything changes and writes OSC 7501 <code>state=blocked:kind=permission</code> to <code>/dev/tty</code>.</li>
-<li><strong>Inspect from Rex Activity Mode / iPhone (12–16s).</strong> Rex flags Pane 4 in Activity Mode with a permission badge and pushes <code>ConfigHub: held revert of CACHE_SECONDS in .env</code> (or <code>ConfigHub: held direct prod command (fly secrets on prod-api)</code>) to your phone.</li>
-<li><strong>Resolve and clear (16–20s).</strong> Jump to Pane 4 from Activity Mode, press <code>Cmd+Shift+W</code> (<code>confighub agent why</code>) to check the earlier reason, reply <code>&quot;Keep CACHE_SECONDS at 120&quot;</code> (or trigger <code>Cmd+Shift+X</code> to halt all four panes via <code>~/.confighub/halt</code>). On <code>UserPromptSubmit</code>, ConfigHub emits OSC 7501 <code>state=clear</code> and the badge disappears.</li>
-</ol>
+    <p>To resume halted agents from any pane: <code>rm -f ~/.confighub/halt</code>.</p>
+  </details>
+
+  <details>
+    <summary>How the alert signal works (OSC 7501 wire format &amp; opt-out)</summary>
+    <p>Whenever a <code>PreToolUse</code> hold fires, ConfigHub writes a standard <strong>OSC 7501</strong> status sequence directly to <code>/dev/tty</code> (never <code>stdout</code> or <code>stderr</code>, credential-scrubbed, capped at 120 characters). Headless CI without a TTY is a silent no-op, and <code>CUB_MINI_OSC7501=0</code> turns it off.</p>
+    <ul class="tight">
+      <li><strong>Blocked:</strong> <code>\x1b]7501;state=blocked:kind=permission:app=confighub:id=confighub-hold:msg=&lt;base64&gt;\x1b\\</code></li>
+      <li><strong>Cleared (on next prompt):</strong> <code>\x1b]7501;state=clear:app=confighub:id=confighub-hold\x1b\\</code></li>
+    </ul>
+    <p>Full schema and open wire formats: <a href="intent-record-spec.html">Open Agent Config Intent Record &amp; OSC 7501 Spec →</a></p>
+  </details>
 </section>
 
 <footer>
