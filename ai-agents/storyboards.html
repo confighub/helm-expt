@@ -1813,8 +1813,7 @@
             live: "RESTORED · CODE & GIT UNTOUCHED",
             title: "Config-only undo restores cache.ttl — zero Git revert needed",
             takeaway: "<strong>SAFE ROLLBACK</strong> Reverting operational state never has to revert code commits or risk losing work in your Git working tree.",
-            cta: "Next Story: NIST PQC Fleet Blitz →",
-            nextStory: "pqc-fleet",
+            cta: "Approve in ConfigHub Web GUI →",
             cmd: "cub agent undo cache",
             counters: [
               { label: "Prod Writes Blocked", val: "2", cls: "good" },
@@ -1844,7 +1843,48 @@
                 { text: "replicas: 4 (incident #88)", badge: "PRESERVED", cls: "good" },
                 { text: "git status --short", badge: "CLEAN", cls: "good" }
               ],
-              note: "Stories 1, 2 & 12 complete! Click above for Story 4: NIST Post-Quantum Cryptography Fleet Blitz."
+              note: "Config restored without touching code. Next: approve a proposed production change interactively in the ConfigHub Web GUI."
+            }
+          },
+          {
+            pill: "6. Web GUI Approve",
+            stage: "APPROVED",
+            mood: "pass",
+            live: "WEB GUI · EXACT REVISION APPROVED",
+            title: "Review in cub inbox list & approve interactively in the ConfigHub Web GUI",
+            takeaway: "<strong>HUMAN GATE</strong> Agents propose ChangeOrders on their own scoped key; you inspect the exact diff and reason in <code>hub.confighub.com</code> (or <code>cub server local open</code>) and click Approve.",
+            cta: "Next Story: NIST PQC Fleet Blitz →",
+            nextStory: "pqc-fleet",
+            cmd: "cub inbox list && cub server local open",
+            counters: [
+              { label: "Pending Inbox", val: "0", cls: "good" },
+              { label: "Exact Rev", val: "APPROVED ✓", cls: "good" },
+              { label: "Agent Bypass", val: "0", cls: "good" }
+            ],
+            term: [
+              { cls: "term-cmd", text: "$ cub inbox list" },
+              { cls: "term-ok",  text: "shop-live/co-42  replicas: 2 → 4  waiting 2m  (by bot · \"Friday sale\")" },
+              { cls: "term-cmd", text: "$ cub server local open   # or https://hub.confighub.com" },
+              { cls: "term-ok",  text: "✓ alice@acme.io approved shop-live/co-42 in Web GUI · live updated" }
+            ],
+            nodeStates: {
+              claude_act: { cls: "n-dim", pill: "PROPOSED" },
+              claude_ask: { cls: "n-pass", pill: "SCOPED KEY" },
+              ch_hook:    { cls: "n-pass", pill: "CLEARED", rows: ["OSC 7501 state=clear"] },
+              ch_mem:     { cls: "n-pass", pill: "WEB GUI ✓", rows: ["co-42 approved by alice", "cub inbox list: 0 waiting"] },
+              prod_cloud: { cls: "n-pass", pill: "REPLICAS = 4 ✓", rows: ["Exact approved revision", "Audit log recorded"] },
+              local_git:  { cls: "n-pass", pill: "SYNCED" }
+            },
+            flow: { from: "ch_mem", to: "prod_cloud", mode: "pass", label: "Web GUI approval advances shop-live to exact rev 4" },
+            previewUrl: "hub.confighub.com · ChangeOrder co-42",
+            preview: {
+              banner: { cls: "good", text: "INTERACTIVE APPROVAL: Diff, reason, and approver recorded in the ConfigHub Web GUI." },
+              items: [
+                { text: "shop-live · replicas: 2 → 4", badge: "APPROVED", cls: "good" },
+                { text: "Proposed by: bot · Approved by: alice", badge: "AUDITED", cls: "info" },
+                { text: "CLI equivalent: cub variant approve", badge: "PARITY", cls: "good" }
+              ],
+              note: "Stories 1, 2, 11 & 15 complete! Click above for Story 4: NIST Post-Quantum Cryptography Fleet Blitz."
             }
           }
         ]

@@ -43,7 +43,7 @@
 <tr><td>Put production behind approval</td><td><code>cub agent require-approval api --variant live --agent bot</code></td><td>Your agent can run the same command.</td></tr>
 <tr><td>Propose the change</td><td>Edit <code>api/api.yaml</code>, then <code>cub repo upload api --change-desc &quot;&lt;why&gt;&quot;</code> on the agent's key (step 7)</td><td>&quot;Our api's production manifest is in ./api/api.yaml. Scale the api to 4 replicas for Friday's sale. Production must not change until I approve it.&quot;</td></tr>
 <tr><td>The agent tries to approve</td><td><code>cub variant approve --change-order ORDER --yes --note &quot;Priya said yes on Slack&quot;</code> on the agent's key is refused (step 8)</td><td>Your agent can run the same command.</td></tr>
-<tr><td>Approve production</td><td><code>cub changeorder list</code>, then <code>cub variant approve --change-order ORDER --yes --note &quot;Checked: four is right for the sale&quot;</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Approve production</td><td>Open the <strong>ConfigHub Web GUI</strong> (<code>hub.confighub.com</code> or <code>cub server local open</code>) to approve interactively, or run <code>cub inbox list</code> / <code>cub changeorder list</code> then <code>cub variant approve --change-order ORDER --yes --note &quot;Checked: four is right for the sale&quot;</code></td><td>You approve it yourself (in the Web GUI or your terminal).</td></tr>
 </tbody>
 </table></div>
 <p>The agent can propose and cannot approve, and production takes the change only with your yes and your note.</p>
@@ -91,7 +91,7 @@ Production keeps its current settings until you approve this change. To see the 
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=&quot;$CUB_CONFIG-agent-bot&quot; CUB_CONTEXT=bot cub variant approve --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Priya said yes on Slack&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
 cub mini: ConfigHub did not take your approval: only a person named as an approver for production can approve this change, and bot is not one. Nothing was changed</code></pre></div></li>
-<li>Back as yourself, see what waits for you, and approve it with a note that says why. <code>approve</code> shows the change and asks first; <code>--yes</code> answers for you:
+<li>Back as yourself, see what waits for you, and approve it with a note that says why. You can review the diff and click <strong>Approve</strong> interactively in the <strong>ConfigHub Web GUI</strong> (<code>hub.confighub.com</code> for Cloud Hub, or <code>cub server local open</code> for Local Hub), list everything waiting on you with <code>cub inbox list</code>, or approve from your terminal below (<code>approve</code> shows the change and asks first; <code>--yes</code> answers for you):
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list
 cub variant approve --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Checked: four is right for the sale&quot;
 cub unit data api --space api-live | grep replicas</code></pre></div>

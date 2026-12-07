@@ -40,7 +40,7 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>See what waits for you</td><td><code>cub changeorder list</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>See what waits for you</td><td><code>cub inbox list</code> (or <code>cub changeorder list</code>, or interactively in the <strong>ConfigHub Web GUI</strong> via <code>hub.confighub.com</code> / <code>cub server local open</code>)</td><td>Your agent can list pending orders; only you can approve or reject.</td></tr>
 <tr><td>Refuse it with a reason</td><td><code>cub variant approve --change-order api-live --reject --note &quot;120 s hides the slow model; fix the model first&quot;</code></td><td>You refuse it yourself.</td></tr>
 <tr><td>The agent proposes again</td><td><code>cub --context bot mini upload api --component api --change-desc &quot;Raise the timeout to 180 s for the large model&quot;</code></td><td>&quot;The large model still times out. Raise TIMEOUT_SECONDS to 180 for production.&quot;</td></tr>
 <tr><td>Ask for a key for a VM</td><td><code>cub secret pull-key vm api --variant live</code></td><td>Your agent can run the same command.</td></tr>
