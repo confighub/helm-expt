@@ -252,6 +252,98 @@
     <li><strong>Pane 4 (Zero → Cloud Hub)</strong> runs <code>confighub repo adopt &amp;&amp; cub local push</code> — installs real <code>cub</code> + <code>server</code> plugin, auto-carries Claude's "why", opens <code>ChangeOrder co-43</code>, and approves prod with one tap on mobile Web GUI.</li>
   </ol>
 
+  <h3 id="quota-rollover-timing">How quota rollover timing works (Zero Hub → Cloud Hub)</h3>
+  <figure class="rx-tl-stage">
+    <svg class="rx-tl-svg" viewBox="0 0 1000 390" role="img" aria-labelledby="rx-tl2-title rx-tl2-desc">
+      <title id="rx-tl2-title">Timeline showing seamless quota rollover from Claude Code to Codex and Antigravity, then one-command upgrade to Cloud Hub</title>
+      <desc id="rx-tl2-desc">At 14:02 Claude Code sets a local dev DB and RATE_LIMIT=600, saves the reason in ~/.confighub/agent-changes, and hits quota mid-flight with no handoff file. At 14:06 Codex CLI opens cold and tries resetting .env back to defaults. ConfigHub checks back against Claude's 14:02 record, stops the overwrite in 19 ms, and sends the reason to Codex. At 14:07 Codex keeps Claude's settings, writes only STRIPE_TIMEOUT=30s, and Antigravity stays synced on the same 7 MB plugin. At 14:09 cub local push carries the history to hub.confighub.com for one-tap production approval.</desc>
+
+      <rect class="rx-tl-win" x="4" y="4" width="992" height="382" rx="12"/>
+
+      <text class="rx-tl-spine-lbl" x="500" y="42" text-anchor="middle">SHARED LEDGER · CLAUDE → CODEX → AGY → CLOUD HUB</text>
+      <line class="rx-tl-track" x1="28" y1="198" x2="84" y2="198"/>
+      <line class="rx-tl-track" x1="210" y1="198" x2="334" y2="198"/>
+      <path class="rx-tl-head-muted" d="M 342 198 L 330 192 V 204 Z"/>
+      <line class="rx-tl-track rx-tl-track-warn" x1="500" y1="198" x2="606" y2="198"/>
+      <path class="rx-tl-head-warn" d="M 614 198 L 602 192 V 204 Z"/>
+      <line class="rx-tl-track rx-tl-track-ok" x1="774" y1="198" x2="802" y2="198"/>
+      <path class="rx-tl-head-ok" d="M 810 198 L 798 192 V 204 Z"/>
+      <line class="rx-tl-track rx-tl-track-ok" x1="964" y1="198" x2="976" y2="198"/>
+      <path class="rx-tl-head-ok" d="M 984 198 L 972 191 V 205 Z"/>
+
+      <rect class="rx-tl-card rx-tl-card-hold" x="20" y="22" width="262" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="34" y="34" width="212" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="140" y="49" text-anchor="middle">14:02 · CLAUDE (QUOTA HIT)</text>
+      <text class="rx-tl-code" x="34" y="77">Sets dev DB &amp; RATE_LIMIT=600</text>
+      <text class="rx-tl-code rx-tl-err" x="34" y="100">Stops mid-flight (no handoff)</text>
+
+      <rect class="rx-tl-card rx-tl-card-ok" x="716" y="22" width="260" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-accent" x="730" y="34" width="194" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="827" y="49" text-anchor="middle">14:09 · CUB LOCAL PUSH</text>
+      <text class="rx-tl-code" x="730" y="77">Auto-carries "why" → co-43</text>
+      <text class="rx-tl-code rx-tl-ok" x="730" y="100">1 tap Web GUI → PROD LIVE</text>
+
+      <rect class="rx-tl-card rx-tl-card-hold" x="118" y="278" width="306" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="132" y="290" width="218" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="241" y="305" text-anchor="middle">14:06 · CODEX (COLD START)</text>
+      <text class="rx-tl-code" x="132" y="333">Adds STRIPE_TIMEOUT = 30s</text>
+      <text class="rx-tl-code rx-tl-err" x="132" y="356">Tries resetting .env defaults</text>
+
+      <rect class="rx-tl-card rx-tl-card-ok" x="550" y="278" width="304" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-ok" x="564" y="290" width="212" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="670" y="305" text-anchor="middle">14:07 · CODEX + AGY SYNCED</text>
+      <text class="rx-tl-code" x="564" y="333">Keeps dev DB &amp; RATE_LIMIT=600</text>
+      <text class="rx-tl-code rx-tl-ok" x="564" y="356">Writes TIMEOUT=30s · AGY synced</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 146 114 V 175"/>
+      <path class="rx-tl-head-ok" d="M 146 183 L 139 171 H 153 Z"/>
+      <text class="rx-tl-lbl rx-tl-ok" x="134" y="152" text-anchor="end">saves why</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-err" d="M 376 278 V 221"/>
+      <path class="rx-tl-head-err" d="M 376 213 L 369 225 H 383 Z"/>
+      <text class="rx-tl-lbl rx-tl-err" x="364" y="250" text-anchor="end">tries reset</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-back" d="M 412 183 Q 296 132 182 177"/>
+      <path class="rx-tl-head-warn" d="M 174 181 L 189 182 L 182 170 Z"/>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="296" y="96" width="268" height="26" rx="13"/>
+      <text class="rx-tl-pill-txt" x="430" y="113" text-anchor="middle">← Checks 14:02 record ("flash sale")</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-warn" d="M 454 213 C 454 244, 578 234, 578 270"/>
+      <path class="rx-tl-head-warn" d="M 578 278 L 571 266 H 585 Z"/>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="430" y="232" width="198" height="24" rx="12"/>
+      <text class="rx-tl-pill-txt" x="529" y="248" text-anchor="middle">↩ Blocks (19 ms) + reason</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 694 278 V 221"/>
+      <path class="rx-tl-head-ok" d="M 694 213 L 687 225 H 701 Z"/>
+      <text class="rx-tl-lbl rx-tl-ok" x="708" y="250">timeout = 30s only</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 886 183 V 122"/>
+      <path class="rx-tl-head-ok" d="M 886 114 L 879 126 H 893 Z"/>
+      <text class="rx-tl-lbl rx-tl-ok" x="874" y="152" text-anchor="end">adopt + push</text>
+
+      <rect class="rx-tl-node rx-tl-node-ok" x="86" y="183" width="120" height="30" rx="15"/>
+      <text class="rx-tl-node-txt" x="146" y="202" text-anchor="middle">14:02 · SAVED</text>
+
+      <rect class="rx-tl-node rx-tl-node-caught" x="344" y="183" width="152" height="30" rx="15"/>
+      <text class="rx-tl-node-txt" x="420" y="202" text-anchor="middle">14:06 · ✕ CAUGHT</text>
+
+      <rect class="rx-tl-node rx-tl-node-ok" x="616" y="183" width="156" height="30" rx="15"/>
+      <text class="rx-tl-node-txt" x="694" y="202" text-anchor="middle">14:07 · ROLLED OVER</text>
+
+      <rect class="rx-tl-node rx-tl-node-prod" x="812" y="183" width="150" height="30" rx="15"/>
+      <text class="rx-tl-node-txt" x="887" y="202" text-anchor="middle">14:09 · CLOUD LIVE</text>
+    </svg>
+
+    <ol class="rx-tl-mobile" aria-label="Quota rollover timeline">
+      <li><span class="rx-tl-tag rx-tl-tag-warn">14:02 · CLAUDE HITS QUOTA</span><p>Claude sets dev DB &amp; <code>RATE_LIMIT=600</code> (saved in 18 ms), then stops mid-flight with no <code>handoff.md</code>.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-warn">14:06 · CODEX COLD START</span><p>Codex opens cold with zero Claude history and tries resetting <code>.env</code> back to defaults.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-warn">↩ CAUGHT IN 19 MS</span><p>The same 7 MB plugin checks Claude's 14:02 record, stops the reset, and quotes the reason verbatim.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-ok">14:07 · ROLLED OVER</span><p>Codex keeps Claude's settings, writes only <code>STRIPE_TIMEOUT=30s</code>, and Antigravity stays synced automatically.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-accent">14:09 · CLOUD LIVE</span><p><code>confighub repo adopt &amp;&amp; cub local push</code> carries the history straight to <code>hub.confighub.com</code> for one-tap approval.</p></li>
+    </ol>
+  </figure>
+  <p class="rx-tl-summary">No <code>handoff.md</code>, no git commit, and zero <code>cub</code> required to survive a mid-flight quota hit — and one command carries the full history straight into <code>hub.confighub.com</code>.</p>
+
   <h2 id="setup">Install (one command)</h2>
   <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre></div>
   <p class="small muted">Works automatically in Rex, Ghostty, Kitty, and Zellij (<code>v0.99.53+</code>) — zero extra setup, zero servers required locally.</p>
