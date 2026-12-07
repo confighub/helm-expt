@@ -172,8 +172,8 @@
 
   <figure class="topo" data-topo>
     <svg class="topo-svg" viewBox="0 0 1000 510" role="img" aria-labelledby="topo-title topo-desc">
-      <title id="topo-title">Coding agents, human approval gate, and GitOps/CLI delivery backed by ConfigHub</title>
-      <desc id="topo-desc">Claude Code, Codex CLI, and Google Antigravity write intent down to ConfigHub and read synced rev #14 back up. Dev/Preview auto-syncs, Staging reconciles via Flux/Argo/CLI, and Production waits at the Human Gate (Web GUI or cub inbox list) before rolling out.</desc>
+      <title id="topo-title">Coding agents, human approval gate, and direct delivery backed by ConfigHub</title>
+      <desc id="topo-desc">Claude Code, Codex CLI, and Google Antigravity write intent down to ConfigHub and read synced rev #14 back up. Dev/Preview auto-syncs, Staging delivers via CLI or OCI (no GitOps required), and Production waits at the Human Gate (Web GUI or cub inbox list) before rolling out.</desc>
 
       <text class="topo-col" x="16" y="24">Agents across machines</text>
       <text class="topo-col" x="509" y="24" text-anchor="middle">Approval &amp; Delivery</text>
@@ -240,7 +240,7 @@
 
       <!-- Labels -->
       <text class="topo-way" x="509" y="70" text-anchor="middle">direct push</text>
-      <text class="topo-way" x="388" y="168" text-anchor="middle">reconcile</text>
+      <text class="topo-way" x="388" y="168" text-anchor="middle">deliver</text>
       <text class="topo-way" x="112" y="343">↓ write intent</text>
       <text class="topo-way" x="112" y="359">↑ read synced truth</text>
       <text class="topo-way" x="414" y="349">Web GUI / CLI</text>
@@ -279,8 +279,8 @@
       </g>
       <g class="topo-node" data-node="flux" data-s="ok" transform="translate(538 136)">
         <rect class="topo-card" width="160" height="184" rx="10"/>
-        <text class="topo-name" x="14" y="23">Flux / Argo</text>
-        <text class="topo-how" x="146" y="22" text-anchor="end">or CLI</text>
+        <text class="topo-name" x="14" y="23">Delivery</text>
+        <text class="topo-how" x="146" y="22" text-anchor="end">CLI / OCI</text>
         <line class="topo-hair" x1="14" y1="88" x2="146" y2="88"/>
         <text class="topo-how" x="80" y="120" text-anchor="middle">after approval</text>
       </g>
