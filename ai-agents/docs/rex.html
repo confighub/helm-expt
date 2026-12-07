@@ -58,6 +58,28 @@
     <li><strong>Pane 4</strong> keeps <code>replicas: 4</code> and updates only the timeout; one tap approves prod.</li>
   </ol>
 
+  <h2 id="second-demo-quota-rollover">Second Demo: Quota Rollover (Claude → Codex → Antigravity) &amp; Seamless Upgrade</h2>
+  <p>Claude hits quota mid-flight without writing a <code>handoff.md</code> — Codex opens cold with zero Claude history, Antigravity stays synced on the same 7 MB plugin, and one command upgrades Zero Hub straight into Cloud Hub:</p>
+
+  <div class="slide-frame">
+    <video autoplay loop muted playsinline controls preload="metadata"
+           poster="../assets/rex-quota-rollover-poster.png"
+           style="display:block;width:100%;height:auto;border-radius:.55rem">
+      <source src="../assets/rex-quota-rollover-demo.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="slide-actions small">
+    <span>Works on Android, iPhone &amp; desktop · 308 KB H.264 MP4</span>
+    <span><a href="../assets/rex-quota-rollover-demo.mp4" download>Download MP4 →</a></span>
+  </div>
+
+  <ol class="tight">
+    <li><strong>Pane 1 (Claude Code)</strong> sets <code>DB_HOST=localhost:5432</code> &amp; <code>RATE_LIMIT=600</code> (saved in 18 ms), then hits its rate limit mid-flight with no commit and no handoff file.</li>
+    <li><strong>Pane 2 (Codex CLI)</strong> opens cold and tries to reset <code>.env</code> — blocked in <strong>19 ms</strong> (<code>HELD · OSC 7501</code>), quoting Claude's exact reason verbatim, then updates only <code>STRIPE_TIMEOUT=30s</code>.</li>
+    <li><strong>Pane 3 (Antigravity)</strong> shares the same 7 MB binary and <code>~/.confighub/agent-changes</code> ledger across all three tools automatically.</li>
+    <li><strong>Pane 4 (Zero → Cloud Hub)</strong> runs <code>confighub repo adopt &amp;&amp; cub local push</code> — installs real <code>cub</code> + <code>server</code> plugin, auto-carries Claude's "why", opens <code>ChangeOrder co-43</code>, and approves prod with one tap on mobile Web GUI.</li>
+  </ol>
+
   <h2 id="setup">Install (one command)</h2>
   <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre></div>
   <p class="small muted">Works automatically in Rex, Ghostty, Kitty, and Zellij (<code>v0.99.53+</code>) — zero extra setup, zero servers required locally.</p>
