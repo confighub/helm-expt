@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Agent Config Intent Record & Interop Spec (v1) — open MIT JSONL, --json envelope, in-toto/DSSE, and OSC 7501 wire formats.">
+<meta name="description" content="Agent Config Intent Record & Interop Spec (v1) — open MIT JSONL, --json envelope, in-toto/DSSE, 3-layer return-address provenance, and OSC 7501 wire formats.">
 <title>Agent Config Intent Record & Interop Spec (v1) · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../assets/init.js"></script>
@@ -34,7 +34,7 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/intent-record-spec.md">Source on GitHub →</a>
   </div>
 <h1 id="agent-config-intent-record-interop-spec-v1">Agent Config Intent Record &amp; Interop Spec (v1)</h1>
-<p>This page defines the open, MIT-licensed file, JSON, attestation, and terminal-signal formats shipped by <code>confighub-plugin</code> (<code>v0.99.53+</code>). Any coding-agent harness, sandbox, terminal multiplexer, or CI check can read, verify, or emit these formats with zero ConfigHub server and zero proprietary SDK.</p>
+<p>This page defines the open, MIT-licensed file, JSON, attestation, and terminal-signal formats shipped by <code>confighub-plugin</code> (<code>v0.99.54+</code>). Any coding-agent harness, sandbox, terminal multiplexer, or CI check can read, verify, or emit these formats with zero ConfigHub server and zero proprietary SDK.</p>
 <h2 id="1-on-disk-session-journal-entries-jsonl-cub-mini-changes-session-record">1. On-disk session journal (<code>entries.jsonl</code> / <code>.cub-mini/changes/&lt;session&gt;.record</code>)</h2>
 <p>Each coding-agent session writes one UTF-8 JSON Lines (<code>.jsonl</code>) file per session under <code>$CUB_MINI_CHANGES_DIR/&lt;project-key&gt;/&lt;session&gt;/entries.jsonl</code> (default <code>$HOME/.confighub/agent-changes/&lt;project-key&gt;/&lt;session&gt;/entries.jsonl</code>), or inside the repository at <code>.cub-mini/changes/&lt;session&gt;.record</code> when <code>CUB_MINI_RECORD_IN_REPO=1</code>.</p>
 <p>One line is one <code>Entry</code>:</p>
@@ -149,6 +149,23 @@
 <li><strong>Opt-out &amp; safety:</strong> Set <code>CUB_MINI_OSC7501=0</code> to disable. Emission is automatically suppressed when <code>CI=true|1|yes</code> or when no controlling <code>/dev/tty</code> exists.</li>
 </ul>
 <p>Any terminal or multiplexer implementing OSC 7501 (Superlogical Rex, Ghostty / <code>libghostty</code>, Kitty, Zellij) consumes these signals out of the box — see <a href="rex.html">Rex + OSC 7501</a>.</p>
+<h2 id="5-three-layer-attribution-automatic-return-address-v0-99-54">5. Three-layer attribution &amp; automatic return address (<code>v0.99.54+</code>)</h2>
+<p>When an operator sees a change in the ConfigHub Web GUI (<code>hub.confighub.com</code> or <code>cub server local open</code>) or <code>cub audit get</code>, answering <em>who</em>, <em>why</em>, and <em>where to resume</em> requires three distinct layers:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Layer</th><th>Question answered</th><th>Mechanism</th></tr></thead><tbody>
+<tr><td><strong>1. Identity &amp; Auth</strong></td><td>Who is allowed to write?</td><td>Cryptographic <strong>ServiceAccount</strong> keypair (or human login). Never a self-declared env var.</td></tr>
+<tr><td><strong>2. Task &amp; Intent</strong></td><td>What human request or task caused the change?</td><td><code>--change-desc</code>, <code>ChangeOrder</code>/<code>ChangeSet</code>, and local <code>asked</code> / <code>reason</code> / <code>chose</code> / <code>weighed</code> fields.</td></tr>
+<tr><td><strong>3. Return Address</strong></td><td>Which harness, machine, and session ran it?</td><td><code>CONFIGHUB_AGENT</code> (<code>claude-&lt;host&gt;-&lt;short-session-id&gt;</code>) and <code>CONFIGHUB_SESSION_ID</code> (<code>&lt;full-session-id&gt;</code>).</td></tr>
+</tbody></table></div>
+<p>Starting in <code>v0.99.54</code>, Claude Code&#x27;s <code>SessionStart</code> hook writes both return-address variables into <code>$CLAUDE_ENV_FILE</code> automatically (when not already set by the user), using Go&#x27;s <code>os.Hostname()</code> so macOS sessions work even when shell <code>$HOSTNAME</code> is unset. Any <code>cub</code> command (<code>v0.11.31+</code>) invoked inside that session then stamps <code>User-Agent: cub/v0.11.x (agent: claude-&lt;host&gt;-&lt;short-id&gt;)</code> into <code>cub revision get</code>, <code>cub audit get</code>, and the ConfigHub Web GUI so an operator can trace a change straight back to the originating machine and session (<code>claude --resume &lt;CONFIGHUB_SESSION_ID&gt;</code>).</p>
+<h2 id="6-relational-operational-memory-vs-flat-markdown-notes">6. Relational operational memory vs. flat markdown notes</h2>
+<p>Generic agent memory layers and flat <code>HANDOFF.md</code> / Obsidian vaults tend to fail across teams for two reasons: prose summaries decay across chained handoffs, and unlinked notes go stale while bloating every context window.</p>
+<p>ConfigHub takes a narrower, relational approach:</p>
+<ul class="tight">
+<li><strong>Git, PRs, and issues</strong> stay the owner of application source code and code design docs.</li>
+<li><strong>ConfigHub</strong> stores <strong>operational &amp; configuration memory</strong> — rationales (<code>reason</code>), weighed alternatives (<code>chose</code> / <code>weighed</code>), refused <code>ChangeOrder</code> notes, and guardrail intents — **linked directly to the live <code>Space</code>, <code>Component</code>, <code>Unit</code>, and <code>Field</code> paths they govern**.</li>
+<li>Because every record is keyed to a real object in the relational graph, hooks and CLI/MCP lookups surface only the memories attached to the exact <code>Unit</code> or file an agent is about to edit (graph-scoped progressive disclosure), and human-gated workflows (<code>cub draft propose</code>, <code>cub inbox list</code>, ConfigHub Web GUI) promote validated session findings into shared team state.</li>
+</ul>
 </section>
 
 <footer>
