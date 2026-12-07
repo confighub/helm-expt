@@ -20,6 +20,10 @@ user's files, then escalate only as far as the actual question needs. `cub`
 and the cub workshop plugin are the same commands a person would type by
 hand, so use them directly instead of inventing an API.
 
+When you run a `cub` command that writes, set `CONFIGHUB_AGENT` to your name
+and pass `--change-desc` with the reason. With that variable set, `cub` refuses
+a write without a reason and never prompts.
+
 ## Read The Catalog First
 
 Nothing in this section needs an account, a plugin, or a cluster.

@@ -787,9 +787,10 @@ kubectl get deployment,service,pods -n acme-web</code></pre>
 <h2 id="teardown">Teardown</h2>
 <p>Only remove the resources created by this walkthrough:</p>
 <pre><code>cub cluster down --name demo
-cub space delete acme-web-dev --recursive
+cub space delete acme-web-dev --recursive-force
 cub space delete acme-web-base --recursive</code></pre>
-<p>If deletion is refused, read the named dependency or gate instead of forcing a broad cleanup.</p>
+<p>Step 5 published a Release from <code>acme-web-dev</code>. Since ConfigHub v0.11.27 a published Release puts a delete gate on each Unit it deploys, so <code>--recursive</code> refuses that Space. The cluster is already gone, so <code>--recursive-force</code> deletes the Space and its gated Units. Use it only on the Space this walkthrough made. Add <code>--dry-run</code> first to see what it would delete. The Base was never published, so <code>--recursive</code> still works for it.</p>
+<p>If any other deletion is refused, read the named dependency or gate instead of forcing a broad cleanup.</p>
     </article>
   </main>
   <footer><p>Generated from the committed markdown file <code>docs/user/app-to-live-walkthrough.md</code>. The source file is the authoritative version.</p></footer>

@@ -62,7 +62,7 @@ cub space list -o json
 
 The installer plugin is released for macOS and Linux on AMD64 and ARM64.
 `cub plugin install` downloads the matching binary. For a later release, run
-`cub plugin upgrade installer`. An early source-built copy may need to be
+the same `cub plugin install` line again. It upgrades in place. An early source-built copy may need to be
 uninstalled once before the released plugin can be installed.
 
 `cub installer setup` shells out to `kustomize build`; the first setup fails if
