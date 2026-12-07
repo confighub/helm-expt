@@ -186,8 +186,8 @@
   var CAPTIONS = [
     "Claude Code writes timeout: 30s with a reason. ConfigHub checks it and records rev #14.",
     "Codex CLI and Google Antigravity read rev #14 back from ConfigHub. No raw logs land in their context.",
-    "Claude Code pushes straight to Dev / Preview. Flux, Argo, or CLI pulls rev #14 from ConfigHub into Staging.",
-    "Production waits at the Human Gate (Web GUI or cub inbox list; OSC 7501 alerts Rex/Ghostty). Once approved, rev #14 rolls out."
+    "Claude Code pushes straight to Dev / Preview. Staging delivers rev #14 via CLI or OCI (no GitOps required; Flux/Argo optional).",
+    "Production waits at the Human Gate (Web GUI or cub inbox list; OSC 7501 alerts Rex/Ghostty). Once approved, rev #14 rolls out directly."
   ];
 
   // When each track draws, in milliseconds from the start of the cycle.
