@@ -9,16 +9,18 @@
 // promote steps (DEPLOY_WALK) ran the cluster, the release and the promotion
 // with the page's own names. An output comes from one of the two logs. The
 // builder checks each against its log, so the page cannot print a command or
-// an output that no source holds.
+// an output that no source holds. A third log (CLEANUP_WALK) ran the clean-up
+// after ConfigHub put a delete gate on released Units, and the roll-back.
 
 import { DEPLOY_WALK } from "./entry-next-steps.mjs";
 
 export const DEPLOY_ONE_ENTRY = "bitnami-nginx-24-0-2-http-clusterip";
 export const DEPLOY_ONE_WALK_PATH = "docs/user/live-walk-entry-steps-2026-10-08.md";
 export const DEPLOY_ONE_RELEASE_WALK_PATH = DEPLOY_WALK.path;
+export const DEPLOY_ONE_CLEANUP_WALK_PATH = "docs/user/live-walk-release-gate-cleanup-2026-12-08.md";
+const CLEANUP_DATE = "2026-12-08";
 
 const WALK_DATE = "2026-10-08";
-const WALK_ANCHOR = "entry-a-bitnami-nginx-24-0-2-http-clusterip";
 const SPACE = "<your-space>";
 const CLUSTER = "workshop";
 
@@ -65,14 +67,25 @@ const RELEASE_STATEMENTS = [
   "It created the `dev` variant only.",
 ];
 
-// A command from the first walk's log, written with the listing's names.
-const WALK_COMMANDS = {
-  removeApplication: `cub unit delete --space ${CLUSTER}-argo-apps ${SPACE}-dev`,
-  publishApps: `cub release publish ${CLUSTER}-argo-apps`,
-  deleteDev: `cub space delete --recursive ${SPACE}-dev`,
-  deleteBase: `cub space delete --recursive ${SPACE}`,
+// A command from the clean-up run's log, written with the page's names.
+const CLEANUP_COMMANDS = {
+  previewDev: `cub variant delete ${SPACE}-dev --force --dry-run`, // cub-surface-ignore: needs cub v0.11.27 or later, and tests/cub-help-surface.json still records v0.8.7
+  deleteDev: `cub variant delete ${SPACE}-dev --force`, // cub-surface-ignore: needs cub v0.11.27 or later, and tests/cub-help-surface.json still records v0.8.7
+  deleteBase: `cub variant delete ${SPACE}`, // cub-surface-ignore: needs cub v0.11.27 or later, and tests/cub-help-surface.json still records v0.8.7
   clusterDown: `cub cluster down --name ${CLUSTER} --delete-config`,
+  oldDelete: `cub unit delete --space ${CLUSTER}-argo-apps ${SPACE}-dev`,
 };
+
+// Sentences of the clean-up run's log that the prose on this page restates.
+const CLEANUP_STATEMENTS = [
+  "This is a dated record of one run. It is not a Guide and it is not a receipt for the entry.",
+  "Refused with exit status 6. The Unit had the `Released` delete gate.",
+  "The `nginx` Namespace was gone too.",
+  "Worked without `--force`. The base was never published.",
+];
+
+// The name the clean-up run used where this page prints a placeholder.
+const CLEANUP_SPACE = "walk-nginx";
 
 // Output the first walk's log holds, line for line.
 const WALK_OUTPUT = {
@@ -87,7 +100,6 @@ const WALK_STATEMENTS = [
   "The retained file holds 5 objects. The installer rendered 6, because it adds a Namespace.",
   "The digest matches the listing.",
   "prints the Argo CD admin password to the terminal",
-  "The cluster kept the workload. Fourteen minutes later the nginx Application and its two pods were still there",
   "The root Application's sync policy is `{\"automated\":{\"selfHeal\":true}, ...}` with no prune",
 ];
 
@@ -100,11 +112,8 @@ const OBJECT_KINDS = [
   ["ServiceAccount", "serviceaccount-nginx-nginx"],
 ];
 
-function asWalked(command) {
-  return command
-    .replaceAll(`${CLUSTER}-argo-apps`, `${WALK_CLUSTER}-argo-apps`)
-    .replaceAll(`--name ${CLUSTER}`, `--name ${WALK_CLUSTER}`)
-    .replaceAll(SPACE, WALK_SPACE);
+function asCleaned(command) {
+  return command.replaceAll(SPACE, CLEANUP_SPACE);
 }
 
 /**
@@ -113,15 +122,19 @@ function asWalked(command) {
  * walk's log and releaseLog the text of the deploy and promote run's log. The three helpers are the generator's own, so the page's command
  * blocks, tables and agent box match the rest of the site.
  */
-export function deployOneThingGuide({ listing, walkLog, releaseLog, check, commandBlock, markdownLikeTable, agentNote }) {
+export function deployOneThingGuide({ listing, walkLog, releaseLog, cleanupLog, check, commandBlock, markdownLikeTable, agentNote }) {
   const id = listing.identity.id;
   check(id === DEPLOY_ONE_ENTRY, `the deploy-one-thing Guide reads ${DEPLOY_ONE_ENTRY}, and was given ${id}`);
 
   const section = walkLog.slice(walkLog.indexOf("## Entry A."), walkLog.indexOf("## Entry B."));
   check(section.length > 0, `${DEPLOY_ONE_WALK_PATH} has no Entry A section`);
-  for (const [name, command] of Object.entries(WALK_COMMANDS)) {
-    const walked = asWalked(command);
-    check(walkLog.includes(`$ ${walked}`), `${DEPLOY_ONE_WALK_PATH} does not hold the command the Guide prints as ${name}: ${walked}`);
+  for (const [name, command] of Object.entries(CLEANUP_COMMANDS)) {
+    const ran = asCleaned(command);
+    check(cleanupLog.includes(`$ ${ran} `), `${DEPLOY_ONE_CLEANUP_WALK_PATH} does not hold the command the Guide prints as ${name}: ${ran}`);
+  }
+  const flatCleanup = cleanupLog.replace(/\s+/g, " ");
+  for (const statement of CLEANUP_STATEMENTS) {
+    check(flatCleanup.includes(statement), `${DEPLOY_ONE_CLEANUP_WALK_PATH} no longer says what the Guide restates: ${statement}`);
   }
   for (const line of Object.values(WALK_OUTPUT).flat()) {
     check(section.includes(`\n${line}\n`), `${DEPLOY_ONE_WALK_PATH} does not hold the output line the Guide quotes: ${line}`);
@@ -180,9 +193,9 @@ export function deployOneThingGuide({ listing, walkLog, releaseLog, check, comma
 
   const entryPage = `./charts/${listing.identity.page.split("/").pop()}`;
   const entrySteps = `${entryPage}#use-in-confighub`;
-  const walkPage = `./d/${DEPLOY_ONE_WALK_PATH.replace(/\.md$/, ".html")}`;
   const releasePage = `./d/${DEPLOY_ONE_RELEASE_WALK_PATH.replace(/\.md$/, ".html")}`;
   const releaseDate = DEPLOY_WALK.date;
+  const cleanupPage = `./d/${DEPLOY_ONE_CLEANUP_WALK_PATH.replace(/\.md$/, ".html")}`;
   const kinds = OBJECT_KINDS.map(([kind]) => kind);
   const kindList = `${kinds.slice(0, -1).map((kind) => `a ${kind}`).join(", ")} and a ${kinds.at(-1)}`;
 
@@ -290,17 +303,16 @@ export function deployOneThingGuide({ listing, walkLog, releaseLog, check, comma
     </section>
     <section aria-labelledby="go-back">
       <h2 id="go-back">6. Go back</h2>
-      <p><a href="${walkPage}#${WALK_ANCHOR}">The walk of ${WALK_DATE}</a> removed this entry from ConfigHub with the first four commands, and it removed the cluster with the fifth. They delete what the earlier commands created, so run them only on names you chose.</p>
+      <p>To remove everything, run the commands below. They delete what the earlier commands created, so run them only on names you chose.</p>
       ${commandBlock([
-        { comment: "remove the Argo CD Application Unit from the cluster's apps Space", cmd: WALK_COMMANDS.removeApplication },
-        { comment: "publish the apps Space without it", cmd: WALK_COMMANDS.publishApps },
-        { comment: "delete the dev Space", cmd: WALK_COMMANDS.deleteDev },
-        { comment: "delete the base Space", cmd: WALK_COMMANDS.deleteBase },
-        { comment: "delete the kind cluster and the two Spaces that came with it", cmd: WALK_COMMANDS.clusterDown },
+        { comment: "see what deleting the dev variant would remove", cmd: CLEANUP_COMMANDS.previewDev },
+        { comment: "take the entry off the cluster and delete the dev variant", cmd: CLEANUP_COMMANDS.deleteDev },
+        { comment: "delete the base", cmd: CLEANUP_COMMANDS.deleteBase },
+        { comment: "delete the kind cluster and the two Spaces that came with it", cmd: CLEANUP_COMMANDS.clusterDown },
       ])}
-      <p>The apps Space takes the cluster's name, so it is <code>${CLUSTER}-argo-apps</code> here.</p>
-      <p>Deleting the ConfigHub side did not remove the workload. Fourteen minutes later the Application and its two pods were still on the cluster, because the root Application does not prune.</p>
-      <p>The walk recorded no command that removes the workload and keeps the cluster. It also recorded no clean-up for the files the look wrote on the machine.</p>
+      <p>A published Release protects each Unit it deployed, so a plain delete of the dev variant is refused. <code>--force</code> first takes the entry off the cluster: it empties the Argo CD Application Unit, publishes the apps Space and waits for Argo CD to delete the Application with everything it deployed. In <a href="${cleanupPage}">the run of ${CLEANUP_DATE}</a> the command finished in eight seconds, and six seconds after that the Deployment, the Service and the <code>nginx</code> Namespace were all gone. The base was never published, so it needs no <code>--force</code>.</p>
+      <p>Older versions of this page deleted the Application Unit with <code>${CLEANUP_COMMANDS.oldDelete.replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</code>. Since ConfigHub v0.11.27 that command is refused with exit status 6, and the run of ${CLEANUP_DATE} recorded the refusal.</p>
+      <p>The run recorded no clean-up for the files the look wrote on the machine.</p>
     </section>
 `;
 

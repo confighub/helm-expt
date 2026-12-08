@@ -8,7 +8,7 @@ right now": a doc is **review-due** when an evidence source it links to
 changed more recently than the doc itself.
 
 Colored rendering: [freshness.html](freshness.html) (open in a browser).
-Snapshot as of 2026-12-08 (commit `03cd49f5b2`). Refresh with `npm run doc-freshness` - cheap, ride
+Snapshot as of 2026-12-08 (commit `dd6e4d5c84`). Refresh with `npm run doc-freshness` - cheap, ride
 it on any docs PR. The verifier gates completeness (every authored doc is in
 the snapshot) without breaking the build as history moves.
 
@@ -23,10 +23,10 @@ cosmetic edit.
 
 | Metric | Count |
 | --- | ---: |
-| Authored docs tracked | 501 |
-| Fresh (no linked source newer than the doc) | 66 |
+| Authored docs tracked | 504 |
+| Fresh (no linked source newer than the doc) | 68 |
 | **Review-due** | 99 |
-| No linked evidence sources (cannot auto-trigger) | 336 |
+| No linked evidence sources (cannot auto-trigger) | 337 |
 
 ## Review queue
 
@@ -449,6 +449,7 @@ into this freshness model.
 - [docs/user/live-walk-gpu-operator-upgrade-delete-2026-10-11.md](../../docs/user/live-walk-gpu-operator-upgrade-delete-2026-10-11.md)
 - [docs/user/live-walk-kai-scheduler-install-hooks-2026-10-11.md](../../docs/user/live-walk-kai-scheduler-install-hooks-2026-10-11.md)
 - [docs/user/live-walk-plan-step-2026-11-02.md](../../docs/user/live-walk-plan-step-2026-11-02.md)
+- [docs/user/live-walk-release-gate-cleanup-2026-12-08.md](../../docs/user/live-walk-release-gate-cleanup-2026-12-08.md)
 - [docs/user/live-walk-scout-v3-2026-12-08.md](../../docs/user/live-walk-scout-v3-2026-12-08.md)
 - [docs/user/live-walk-test-a-plan-gpu-operator-2026-10-10.md](../../docs/user/live-walk-test-a-plan-gpu-operator-2026-10-10.md)
 - [docs/user/live-walk-test-plain-objects-2026-10-11.md](../../docs/user/live-walk-test-plain-objects-2026-10-11.md)
