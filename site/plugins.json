@@ -206,7 +206,7 @@
     {
       "id": "argo",
       "name": "Argo CD",
-      "summary": "Onboards an Argo CD estate into ConfigHub and hands it over without recreating anything; each generated Application becomes a Unit reading its own Space, and argobot reports live status back.",
+      "summary": "Onboards an Argo CD estate into ConfigHub and hands it over without recreating anything; each generated Application becomes a Unit reading its own Space, and k8sbot reports live status back.",
       "state": "released",
       "commands": [
         "cub argo"
@@ -214,17 +214,17 @@
       "repository": "confighub/examples",
       "address": "https://github.com/confighub/examples/tree/main/cub-argo",
       "release": {
-        "date": "2026-10-26",
-        "tag": "cub-argo-v0.4.1"
+        "date": "2026-12-08",
+        "tag": "cub-argo-v0.5.0"
       },
-      "install": "cub plugin install confighub/examples@cub-argo-v0.4.1 --name argo",
-      "note": "Start with plan, which needs no account and changes no cluster. Argo CD pulls as a service account, not a worker. Live status is recorded on each release by argobot (argobot.sh installs v0.2.3, on a Channel), or by cub argo status --watch --hard-refresh where argobot is not running; both make each release land at once. Needs cub v0.8.13 or newer for service-account tokens; live status needs ConfigHub v0.8.2 or newer.",
+      "install": "cub plugin install confighub/examples@cub-argo-v0.5.0 --name argo",
+      "note": "Start with plan, which needs no account and changes no cluster. Argo CD pulls as a service account, not a worker. Live status is recorded on each release by k8sbot (k8sbot.sh installs v0.2.14, on a Channel, and replaces an argobot that an earlier cub argo installed), or by cub argo status --watch --hard-refresh where k8sbot is not running; both make each release land at once. Written for ConfigHub v0.11.27 or later; 0.4.1 and earlier fail on ConfigHub v0.10 or later.",
       "guide": {
         "address": "https://confighub.github.io/helm-expt/site/bring-argo-into-confighub.html",
         "title": "Bring your Argo CD apps into ConfigHub"
       },
       "next": {
-        "command": "cub plugin install confighub/examples@cub-argo-v0.4.1 --name argo"
+        "command": "cub plugin install confighub/examples@cub-argo-v0.5.0 --name argo"
       }
     },
     {
@@ -238,17 +238,17 @@
       "repository": "confighub/examples",
       "address": "https://github.com/confighub/examples/tree/main/cub-flux",
       "release": {
-        "date": "2026-10-26",
-        "tag": "cub-flux-v0.5.1"
+        "date": "2026-12-08",
+        "tag": "cub-flux-v0.5.2"
       },
-      "install": "cub plugin install confighub/examples@cub-flux-v0.5.1 --name flux",
-      "note": "Start with plan, which changes no cluster. Healthy is reported only for layers that check their workloads with wait or healthChecks; review bootstrap ownership before handover. Flux pulls as a service account, not a worker. fluxbot.sh runs the live-status reporter on the cluster, as one pod signed in with that account's key; cub flux status --watch is the same reporter run by hand. The Healthy gate reads what they record. Needs cub v0.8.13 or newer for service-account tokens; live status needs ConfigHub v0.8.2 or newer.",
+      "install": "cub plugin install confighub/examples@cub-flux-v0.5.2 --name flux",
+      "note": "Start with plan, which changes no cluster. Healthy is reported only for layers that check their workloads with wait or healthChecks; review bootstrap ownership before handover. Flux pulls as a service account, not a worker. fluxbot.sh runs the live-status reporter on the cluster, as one pod signed in with that account's key; cub flux status --watch is the same reporter run by hand. The Healthy gate reads what they record. Written for ConfigHub v0.11.27 or later; 0.5.1 and earlier fail on ConfigHub v0.10 or later.",
       "guide": {
         "address": "https://confighub.github.io/helm-expt/site/bring-flux-into-confighub.html",
         "title": "Bring your Flux fleet into ConfigHub"
       },
       "next": {
-        "command": "cub plugin install confighub/examples@cub-flux-v0.5.1 --name flux"
+        "command": "cub plugin install confighub/examples@cub-flux-v0.5.2 --name flux"
       }
     }
   ]
