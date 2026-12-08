@@ -729,7 +729,7 @@
 <p>Parity with Helm is not the product benefit by itself. It is the migration assurance check: before ConfigHub adds value, the user needs to know that the ConfigHub path did not quietly change the starting objects. The product value is what becomes possible after that check: recorded render inputs, explicit variants, safer upgrade review, policy gates, GitOps handoff, observations, and operations on visible desired state.</p>
 <p>A one-shot upload only becomes durable when its source inputs are captured. For Helm that means chart source, version, release name, namespace, values files, <code>--set</code> flags, capability assumptions, and generated facts. For AICR it means the recipe, component versions, remaining inputs, generated bundle, and checksums. The source-neutral base-variant record keeps those facts beside the literal objects.</p>
 <h2 id="not-a-replacement-for-the-fast-paths">Not A Replacement For The Fast Paths</h2>
-<p><code>cub helm template</code> is the fast local render path for an arbitrary chart. Use it when the user wants to inspect what a chart produces, debug values, or create a regular Helm baseline without a ConfigHub server connection.</p>
+<p>Plain <code>helm template</code> is the fast local render path for an arbitrary chart. Use it when the user wants to inspect what a chart produces, debug values, or create a regular Helm baseline without a ConfigHub server connection. <code>cub helm template</code> previews what <code>cub helm install</code> would store, needs a server connection, and writes nothing.</p>
 <p><code>cub helm install</code> is the fast Helm-to-ConfigHub path. It stores the chart, values, and options in a Helm source Space and the rendered objects in a base Space. It does not create a maintained catalog package or apply to Kubernetes.</p>
 <p><code>cub variant upload</code> is the fast ConfigHub action path. Use it when the user has rendered files or a literal configuration OCI and wants ConfigHub Units now.</p>
 <p>When a user already has a GitOps source, read its source and rendered objects through the current controller or Kubernetes API. Store the reviewed YAML with <code>cub variant upload</code>. cub v0.2.9 does not provide a one-step GitOps importer.</p>
@@ -741,7 +741,8 @@ Which changes are base variants and which are post-render variants?
 What can be promoted safely across environments?
 What was scanned, approved, applied, observed, and supported?</code></pre>
 <p>Command routing:</p>
-<table><thead><tr><th>Need</th><th>Use</th></tr></thead><tbody><tr><td>Render and inspect an arbitrary Helm chart locally.</td><td><code>cub helm template</code></td></tr>
+<table><thead><tr><th>Need</th><th>Use</th></tr></thead><tbody><tr><td>Render and inspect an arbitrary Helm chart locally.</td><td><code>helm template</code></td></tr>
+<tr><td>Preview what storing a chart in ConfigHub would change.</td><td><code>cub helm template</code></td></tr>
 <tr><td>Store an arbitrary chart and its rendered base in ConfigHub.</td><td><code>cub helm install</code></td></tr>
 <tr><td>Load rendered files or a literal OCI bundle into ConfigHub Units now.</td><td><code>cub variant upload --component &lt;name&gt; --variant &lt;name&gt; &lt;files-or-oci-ref&gt;</code></td></tr>
 <tr><td>Maintain a reviewed, variant-aware catalog entry.</td><td><code>cub installer</code> recipe/package path</td></tr>

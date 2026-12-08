@@ -724,7 +724,8 @@
 <p><b>UNOFFICIAL/EXPERIMENTAL</b></p>
 
 <h2 id="short-version">Short Version</h2>
-<table><thead><tr><th>User goal</th><th>Use</th></tr></thead><tbody><tr><td>See what an arbitrary Helm chart and values render, without ConfigHub state.</td><td><code>cub helm template</code></td></tr>
+<table><thead><tr><th>User goal</th><th>Use</th></tr></thead><tbody><tr><td>See what an arbitrary Helm chart and values render, without ConfigHub state.</td><td><code>helm template</code> (plain Helm)</td></tr>
+<tr><td>See which Units <code>cub helm install</code> would create, update or empty, without writing anything.</td><td><code>cub helm template</code></td></tr>
 <tr><td>Store an arbitrary Helm chart, its inputs, and its rendered base in ConfigHub.</td><td><code>cub helm install</code></td></tr>
 <tr><td>Load rendered files or a literal configuration OCI into ConfigHub Units.</td><td><code>cub variant upload --component &lt;name&gt; --variant &lt;name&gt; &lt;files-or-oci-ref&gt;</code></td></tr>
 <tr><td>Use a maintained catalog entry with supported bases, receipts, scans, and live evidence.</td><td><code>cub installer setup --pull &lt;installer OCI ref&gt; --base &lt;base&gt;</code></td></tr>
@@ -735,13 +736,14 @@
 <tr><td>Bring an existing Argo, Flux, KRM, rendered-manifest, app, platform, stack, or live-cluster estate into the model.</td><td>Read or export it from its current controller, upload the reviewed YAML with <code>cub variant upload</code>, then decide whether to keep it or build a maintained recipe.</td></tr>
 <tr><td>Prove a repo artifact or live lane has not drifted.</td><td>the relevant <code>npm run ...</code> verifier</td></tr></tbody></table><p class="install-cub-note installer-command-note"><strong>Here is what the command does.</strong> cub installer is an open-source plugin for the cub CLI. cub installer setup pulls a catalog package and writes its Kubernetes files locally, leaving delivery to kubectl, Argo CD or Flux. The generated scripts stop before doing any work when the plugin or <code>kustomize</code> is missing.</p>
 
-<p><code>cub helm</code> and <code>cub installer</code> are preparation tools. <code>cub helm template</code> previews an arbitrary chart and values. <code>cub helm install</code> records its source and rendered base in ConfigHub. <code>cub installer</code> reads a maintained catalog package with named configurations and recorded requirements.</p>
+<p><code>cub helm</code> and <code>cub installer</code> are preparation tools. <code>cub helm template</code> previews what <code>cub helm install</code> would store, and writes nothing. <code>cub helm install</code> records its source and rendered base in ConfigHub. <code>cub installer</code> reads a maintained catalog package with named configurations and recorded requirements.</p>
 <p>The <a href="https://docs.confighub.com/get-started/tutorial/">official ConfigHub tutorial</a> teaches the product journey after configuration enters ConfigHub. New users do not need to compare the two plugins before following that tutorial.</p>
 <p>A one-shot render is only operationally safe if its inputs are recorded. For a Helm chart, that means chart source, version, release name, namespace, values files, <code>--set</code> flags, capability assumptions, CRD choices, and generated facts. The catalog recipe path records those inputs today. A one-shot upload must keep its own source record if upgrades and reinstalls are expected to be repeatable.</p>
 <h2 id="what-to-check-next">What To Check Next</h2>
 <p>Each command path leaves the user at a different proof level. Check the matching surface before making a stronger claim.</p>
 <p>If the first question is &quot;can I use this chart?&quot;, start with the generated <a href="https://github.com/confighub/helm-expt/blob/main/data/chart-use-guide/summary.md">Chart Use Guide</a>. It tells you whether the chart is a public catalog entry, a promotion-review candidate, a better-base-variant task, or a limitation-decision row. Then choose the command path below.</p>
-<table><thead><tr><th>After this path</th><th>Check</th><th>What you can claim</th></tr></thead><tbody><tr><td><code>cub helm template</code></td><td>The rendered output and any local diff or schema check you ran.</td><td>You inspected a Helm render. No ConfigHub or live-cluster claim is implied.</td></tr>
+<table><thead><tr><th>After this path</th><th>Check</th><th>What you can claim</th></tr></thead><tbody><tr><td><code>helm template</code></td><td>The rendered output and any local diff or schema check you ran.</td><td>You inspected a Helm render. No ConfigHub or live-cluster claim is implied.</td></tr>
+<tr><td><code>cub helm template</code></td><td>The Units it says the install would create, update or empty.</td><td>You previewed an install. Nothing was written to ConfigHub, and no live-cluster claim is implied.</td></tr>
 <tr><td><code>cub helm install</code></td><td>The <code>&lt;component&gt;-helm</code> source Space, <code>&lt;component&gt;-base</code> rendered Space, and their Units.</td><td>ConfigHub stores the chart inputs and rendered base. No maintained catalog or Kubernetes delivery claim is implied.</td></tr>
 <tr><td><code>cub variant upload</code></td><td>ConfigHub Space and Unit list, source reference or OCI digest, labels, and diffs.</td><td>Rendered configuration became ConfigHub Units once. No maintained recipe or catalog support claim is implied.</td></tr>
 <tr><td><code>cub installer setup --pull ... --base ...</code></td><td>Per-chart <code>CATALOG.md</code>, <code>helm-equivalence-receipt.yaml</code>, and <code>data/outcome-coverage/base-outcomes.csv</code>.</td><td>The selected base has a recorded recipe/package proof and render-parity status.</td></tr>
@@ -753,7 +755,8 @@
 <tr><td>Two-cluster live parity</td><td><code>data/live-kind-parity/summary.md</code> and the row receipt.</td><td>Regular Helm and <code>cub installer</code> reached the recorded live outcome for that exact chart/base row.</td></tr></tbody></table>
 <h2 id="graduation-path">Graduation Path</h2>
 <p>A user can move through these paths over time. They do not need to choose the full catalog model on day one.</p>
-<table><thead><tr><th>Stage</th><th>Command path</th><th>Result</th></tr></thead><tbody><tr><td>Inspect</td><td><code>cub helm template</code></td><td>Render an arbitrary chart locally and see the Kubernetes objects.</td></tr>
+<table><thead><tr><th>Stage</th><th>Command path</th><th>Result</th></tr></thead><tbody><tr><td>Inspect</td><td><code>helm template</code></td><td>Render an arbitrary chart locally and see the Kubernetes objects.</td></tr>
+<tr><td>Preview an adoption</td><td><code>cub helm template</code></td><td>See which Units <code>cub helm install</code> would write, without writing them.</td></tr>
 <tr><td>Adopt an arbitrary Helm chart</td><td><code>cub helm install</code></td><td>Store a HelmSource Unit and the rendered base Units in two ConfigHub Spaces.</td></tr>
 <tr><td>Adopt files or OCI</td><td><code>cub variant upload --component &lt;name&gt; --variant &lt;name&gt; &lt;files-or-oci-ref&gt;</code></td><td>Load rendered files or a literal configuration OCI into ConfigHub Units.</td></tr>
 <tr><td>Use a maintained catalog entry</td><td><code>cub installer setup --pull &lt;installer OCI ref&gt; --base &lt;base&gt; [--output-oci &lt;path-or-ref&gt;]</code></td><td>Start from a reviewed recipe/package base with locks, values, labels, receipts, and checks; optionally keep the selected result as OCI.</td></tr>
@@ -765,13 +768,15 @@
 <p>The important boundary is whether the user wants a one-time representation or a maintained artifact. Direct commands are good for one-time representation. Catalog entries are for repeatable bases, variant support, updates, patches, and proof.</p>
 <p>For concrete &quot;you should see something like this&quot; checks after each command, use <a href="expected-results-and-clusters.html">Expected Results And Clusters</a>. It also explains when users need no cluster, a local kind cluster, their own Kubernetes cluster, or a temporary cluster created by <code>cub cluster up</code>.</p>
 <h2 id="command-roles">Command Roles</h2>
-<h3 id="cub-helm-template"><code>cub helm template</code></h3>
-<p>Use this when you want a fast local Helm render through the <code>cub-helm</code> plugin.</p>
-<p>It renders a chart to stdout or files. It can use values files and <code>--set</code> flags. It does not require a ConfigHub server connection.</p>
+<h3 id="helm-template"><code>helm template</code></h3>
+<p>Use plain Helm when you want a local render of an arbitrary chart. It renders to stdout, or to one file per object with <code>--output-dir</code>. It takes values files and <code>--set</code> flags, and it needs no ConfigHub server connection.</p>
 <p>Good for:</p>
-<ul><li>inspecting chart output;</li><li>debugging Helm values;</li><li>creating a plain Helm baseline;</li><li>checking CRD/resource split;</li><li>producing input for a future import or analysis flow.</li></ul>
-<p>It does not create a maintained recipe, supported base variants, scan receipts, upload receipts, or a ConfigHub operating record.</p>
+<ul><li>inspecting chart output;</li><li>debugging Helm values;</li><li>creating a plain Helm baseline;</li><li>producing input for <code>cub config check</code>, <code>cub variant upload</code> or another review.</li></ul>
+<p>It leaves the chart's <code>crds/</code> directory out unless you pass <code>--include-crds</code>, and it renders hook manifests as ordinary documents. It creates no recipe, scan receipt, upload receipt or ConfigHub record.</p>
+<h3 id="cub-helm-template"><code>cub helm template</code></h3>
+<p>Use this to see what <code>cub helm install</code> would do before you run it. It renders the chart on your machine, asks the server which Units the upload would create, update or empty in the Component's base Space, and writes nothing. It is the same as <code>cub helm install --dry-run</code> and takes the same flags, so it needs a ConfigHub server connection.</p>
 <p>Hook manifests are dropped by default. <code>--include-hooks</code> keeps them as ordinary resources but does not run Helm's hook lifecycle. CRDs are included unless <code>--skip-crds</code> is set. Charts that depend on live <code>lookup</code> results or non-default capabilities are outside this direct path.</p>
+<p>Earlier releases of the <code>cub-helm</code> plugin used <code>cub helm template</code> for a local render with <code>--output-dir</code>. That flag is gone, and the plugin's own help now points to <code>helm template</code> for the rendered YAML.</p>
 <h3 id="cub-helm-install"><code>cub helm install</code></h3>
 <p>Use this when you want to store an arbitrary Helm chart and its inputs in ConfigHub without first building a maintained catalog package.</p>
 <p>The command creates two Spaces:</p>
@@ -816,7 +821,8 @@
 <tr><td>Platform or stack</td><td>Represent multiple chart bases and app objects as one graph.</td><td>Components, labels, Spaces, targets, and links show what belongs together.</td></tr></tbody></table>
 <p>Only graduate to a <code>cub installer</code> recipe when the app needs a maintained render path, future chart refreshes, and catalog-grade proof.</p>
 <h2 id="routing-table">Routing Table</h2>
-<table><thead><tr><th>Request</th><th>Route</th></tr></thead><tbody><tr><td>&quot;Show me what this arbitrary chart and values produce.&quot;</td><td><code>cub helm template</code></td></tr>
+<table><thead><tr><th>Request</th><th>Route</th></tr></thead><tbody><tr><td>&quot;Show me what this arbitrary chart and values produce.&quot;</td><td><code>helm template</code></td></tr>
+<tr><td>&quot;Show me what storing this chart in ConfigHub would change.&quot;</td><td><code>cub helm template</code></td></tr>
 <tr><td>&quot;Store this arbitrary chart and values in ConfigHub.&quot;</td><td><code>cub helm install</code></td></tr>
 <tr><td>&quot;Load these rendered files or this literal OCI bundle into ConfigHub.&quot;</td><td><code>cub variant upload --component &lt;name&gt; --variant &lt;name&gt; &lt;files-or-oci-ref&gt;</code></td></tr>
 <tr><td>&quot;Use the supported Redis catalog entry.&quot;</td><td><code>cub installer setup --pull oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bitnami-redis:25.5.3@sha256:a216ce212424e05b341ef5000f1798e6014b72b8bc3dce9f315285871037af2a --base default</code></td></tr>
