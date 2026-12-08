@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="20-second real-world demo: four parallel Claude Code and Codex panes in Rex catch a checkout-api flash-sale silent revert in 19 ms, emit OSC 7501 alerts, and approve production in the ConfigHub Web GUI on Android, iOS, or desktop.">
-<title>ConfigHub + Rex · ConfigHub for coding agents</title>
+<meta name="description" content="Three 16-second real-world ConfigHub + Rex demos covering all 7 cross-agent handoff challenges — from Plugin (Zero Hub mode) on one laptop up to full ConfigHub Cloud Hub for teams and remote agents.">
+<title>ConfigHub + Rex · 3-Demo Ladder (Steps 1–7) · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../assets/init.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
 .rx-tl-stage {
-  margin: 1.25rem 0 1rem;
+  margin: 1.15rem 0 0.85rem;
   padding: clamp(0.5rem, 1.4vw, 0.85rem);
   background: var(--surface, #141821);
   border: 1px solid var(--border, #272e3f);
@@ -63,7 +63,7 @@
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px; font-weight: 700; fill: #ffffff;
 }
-.rx-tl-summary { margin: 0.75rem 0 1.5rem; font-size: 0.96rem; color: var(--muted, #8b95a7); }
+.rx-tl-summary { margin: 0.65rem 0 1.75rem; font-size: 0.96rem; color: var(--muted, #8b95a7); }
 .rx-tl-mobile {
   display: none; list-style: none; margin: 0;
   padding: 0.25rem 0 0.25rem 1.25rem;
@@ -84,6 +84,14 @@
 .rx-tl-tag-ok { background: #15803d; }
 .rx-tl-tag-warn { background: #b45309; }
 .rx-tl-tag-accent { background: #b83b04; }
+.rx-jump {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 1.4rem;
+}
+.rx-jump a {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem; padding: 0.35rem 0.7rem; border-radius: 999px;
+  border: 1px solid var(--border, #2e374d); text-decoration: none;
+}
 @media (max-width: 679px) {
   .rx-tl-svg { display: none; }
   .rx-tl-mobile { display: block; }
@@ -111,42 +119,52 @@
 <section class="doc-body">
   <div class="doc-meta">
     <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/rex.md</code></span>
-    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/rex.md">Source on GitHub →</a>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/context-handoff-scorecard.md">7-Step Scorecard on GitHub →</a>
   </div>
 
-  <h1 id="confighub-rex">ConfigHub + Rex</h1>
-  <p class="lead">Run parallel Claude Code or Codex panes in <strong>Rex</strong> — when one agent tries to undo another's config, ConfigHub stops it in ~20 ms, flags the pane, and lets you approve production from your phone or desktop.</p>
+  <h1 id="confighub-rex">ConfigHub + Rex: 3 Demos Covering All 7 Handoff Steps</h1>
+  <p class="lead">Three real, non-contrived 16-second demos ordered by complexity — starting with just <strong>Plugin (Zero Hub mode)</strong> (no hub, no sign-in, no <code>cub</code> install) and stepping up seamlessly to full <strong>ConfigHub Cloud Hub</strong> for teams and remote agents.</p>
+
+  <div class="rx-jump">
+    <a href="#demo-1-same-branch">Demo 1 · Same Branch, Zero Git Conflict (Steps 1, 3, 4, 5)</a>
+    <a href="#demo-2-quota-rollover">Demo 2 · Mid-Flight Quota Rollover (Steps 2, 4, 5)</a>
+    <a href="#demo-3-team-cloud-hub">Demo 3 · Team + Remote Sandbox on Cloud Hub (Steps 6 &amp; 7)</a>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- DEMO 1                                                             -->
+  <!-- ================================================================== -->
+  <h2 id="demo-1-same-branch">Demo 1: Same Branch, Zero Git Conflict <em>(Plugin — Zero Hub mode · Steps 1, 3, 4, 5)</em></h2>
+  <p>No contrived unmerged-branch Kubernetes deploy: both agents work on the <strong>exact same branch</strong>. <code>.env</code> is <code>.gitignore</code>d (so Git cannot raise a merge conflict), normal code edits stay 100% silent, and direct PaaS prod pushes (<code>fly secrets set</code>) are blocked deterministically.</p>
 
   <div class="slide-frame">
     <video autoplay loop muted playsinline controls preload="metadata"
-           poster="../assets/rex-live-catch-poster.png?v=2"
+           poster="../assets/rex-live-catch-poster.png?v=3"
            style="display:block;width:100%;height:auto;border-radius:.55rem">
-      <source src="../assets/rex-confighub-20s-demo.mp4?v=2" type="video/mp4">
-      <img src="../assets/rex-live-catch.svg?v=2" width="1200" height="640" alt="ConfigHub + Rex 20-second demo: checkout-api flash-sale collision caught in 19 ms, OSC 7501 alert, and ConfigHub Web GUI approval">
+      <source src="../assets/rex-confighub-20s-demo.mp4?v=3" type="video/mp4">
     </video>
   </div>
   <div class="slide-actions small">
-    <span>Tap fullscreen on Android or iPhone to pause/scrub · 297 KB H.264 MP4</span>
-    <span><a href="../assets/rex-confighub-20s-demo.mp4?v=2" download>Download MP4 →</a> · <a href="../assets/rex-live-catch.svg?v=2" target="_blank" rel="noopener">Open vector SVG ↗</a></span>
+    <span>Tap fullscreen on Android or iPhone to pause/scrub · 280 KB H.264 MP4</span>
+    <span><a href="../assets/rex-confighub-20s-demo.mp4?v=3" download>Download Demo 1 MP4 →</a></span>
   </div>
 
-  <h2 id="what-happens">What happens (20 seconds)</h2>
   <ol class="tight">
-    <li><strong>Pane 1</strong> scales <code>checkout-api</code> from <code>2 → 4</code> replicas for Friday's flash sale and opens prod <code>ChangeOrder co-42</code>.</li>
-    <li><strong>Pane 4</strong> adds <code>STRIPE_WEBHOOK_TIMEOUT=30s</code> from a stale worktree (<code>replicas: 2</code>) — blocked in <strong>19 ms</strong> before anything deploys.</li>
-    <li><strong>Rex</strong> flags Pane 4 (<code>Activity: 1 blocked</code>) and alerts your phone; <strong>ConfigHub Web GUI</strong> shows the exact <code>2 → 4</code> diff.</li>
-    <li><strong>Pane 4</strong> keeps <code>replicas: 4</code> and updates only the timeout; one tap approves prod.</li>
+    <li><strong>Step 1 (Zero context bloat):</strong> Pane 2 edits <code>checkout/retry_test.go</code> — the ConfigHub hook stays <strong>100% silent</strong> (0 extra tokens, no <code>HANDOFF.md</code> loaded).</li>
+    <li><strong>Step 3 (Intent &amp; rejected choices):</strong> Pane 1 tries <code>RATE_LIMIT=1000</code> in <code>.env</code> (hits upstream 429) and settles on <code>600</code>. Later, Codex on the <strong>same branch</strong> syncs <code>.env</code> with defaults and tries resetting <code>600 → 100</code> — blocked in <strong>19 ms</strong>, quoting both why <code>600</code> was chosen and why <code>1000</code> was rejected.</li>
+    <li><strong>Step 4 (Cross-harness rules, not prose <code>AGENTS.md</code>):</strong> The same hook deterministically blocks <code>fly secrets set ... -a checkout-prod</code> and emits <strong>OSC 7501</strong> to Rex.</li>
+    <li><strong>Step 5 (No meta-GUI lock-in):</strong> Native Claude Code, Codex CLI, and Antigravity inside Rex — one open MIT 7 MB binary underneath all three.</li>
   </ol>
 
-  <h2 id="how-the-timing-works">How the timing works (why worktrees alone miss this)</h2>
+  <h3 id="demo-1-timing">Demo 1 Timing Flow (Same Branch · Zero Git Conflict Possible)</h3>
   <figure class="rx-tl-stage">
-    <svg class="rx-tl-svg" viewBox="0 0 1000 390" role="img" aria-labelledby="rx-tl-title rx-tl-desc">
-      <title id="rx-tl-title">Timeline showing how ConfigHub catches a cross-pane revert and routes the lock reason back</title>
-      <desc id="rx-tl-desc">At 10:02 Pane 1 scales checkout-api replicas from 2 to 4 and sets a Friday sale lock on the shared timeline. At 10:11 Pane 4 pushes a 30s webhook timeout from an old branch still set to 2 replicas. ConfigHub checks back against the 10:02 lock, catches the revert, and sends the lock reason back. At 10:12 it keeps replicas at 4 and pushes only timeout 30s forward into Staging. At 10:13 one approval ships both changes to Production.</desc>
+    <svg class="rx-tl-svg" viewBox="0 0 1000 390" role="img" aria-labelledby="rx-tl1-title rx-tl1-desc">
+      <title id="rx-tl1-title">Demo 1 timing flow: same branch .env reset and direct fly secrets push caught in 19 ms with zero hub</title>
+      <desc id="rx-tl1-desc">At 10:02 Claude tests RATE_LIMIT=1000 (hits 429) and chooses 600 in .gitignored .env, while normal code edits add 0 tokens. At 10:11 Codex on the same branch syncs .env and tries resetting to 100 plus fly secrets set. ConfigHub checks the 10:02 record, blocks both in 19 ms, and emits OSC 7501. At 10:12 Codex keeps 600 and writes only STRIPE_TIMEOUT=30s. All proved locally in Plugin (Zero Hub mode).</desc>
 
       <rect class="rx-tl-win" x="4" y="4" width="992" height="382" rx="12"/>
+      <text class="rx-tl-spine-lbl" x="500" y="42" text-anchor="middle">PLUGIN (ZERO HUB) · SAME BRANCH · STEPS 1,3,4,5</text>
 
-      <text class="rx-tl-spine-lbl" x="500" y="42" text-anchor="middle">SHARED CONFIGHUB TIMELINE · WHAT GETS CAUGHT</text>
       <line class="rx-tl-track" x1="28" y1="198" x2="84" y2="198"/>
       <line class="rx-tl-track" x1="210" y1="198" x2="334" y2="198"/>
       <path class="rx-tl-head-muted" d="M 342 198 L 330 192 V 204 Z"/>
@@ -154,50 +172,50 @@
       <path class="rx-tl-head-warn" d="M 620 198 L 608 192 V 204 Z"/>
       <line class="rx-tl-track rx-tl-track-ok" x1="766" y1="198" x2="802" y2="198"/>
       <path class="rx-tl-head-ok" d="M 810 198 L 798 192 V 204 Z"/>
-      <line class="rx-tl-track rx-tl-track-ok" x1="962" y1="198" x2="976" y2="198"/>
+      <line class="rx-tl-track rx-tl-track-ok" x1="964" y1="198" x2="976" y2="198"/>
       <path class="rx-tl-head-ok" d="M 984 198 L 972 191 V 205 Z"/>
 
-      <rect class="rx-tl-card rx-tl-card-ok" x="24" y="22" width="244" height="92" rx="10"/>
-      <rect class="rx-tl-pill rx-tl-pill-ok" x="38" y="34" width="186" height="22" rx="11"/>
-      <text class="rx-tl-pill-txt" x="131" y="49" text-anchor="middle">10:02 · PANE 1 (CLAUDE)</text>
-      <text class="rx-tl-code" x="38" y="77">Scales replicas 2 → 4</text>
-      <text class="rx-tl-code rx-tl-warn" x="38" y="100">Locks 4 ("Friday sale")</text>
+      <rect class="rx-tl-card rx-tl-card-ok" x="20" y="22" width="268" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-ok" x="34" y="34" width="214" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="141" y="49" text-anchor="middle">10:02 · CLAUDE (.ENV · STEP 3)</text>
+      <text class="rx-tl-code" x="34" y="77">weighed 1000→429 · chose 600</text>
+      <text class="rx-tl-code rx-tl-ok" x="34" y="100">Code edits: 0 tokens (Step 1)</text>
 
-      <rect class="rx-tl-card rx-tl-card-ok" x="720" y="22" width="256" height="92" rx="10"/>
-      <rect class="rx-tl-pill rx-tl-pill-accent" x="734" y="34" width="178" height="22" rx="11"/>
-      <text class="rx-tl-pill-txt" x="823" y="49" text-anchor="middle">10:13 · YOU APPROVE</text>
-      <text class="rx-tl-code" x="734" y="77">1 tap: Mac, Android, iOS</text>
-      <text class="rx-tl-code rx-tl-ok" x="734" y="100">4 replicas + 30s → PROD</text>
+      <rect class="rx-tl-card rx-tl-card-ok" x="714" y="22" width="262" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-accent" x="728" y="34" width="214" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="835" y="49" text-anchor="middle">10:13 · ZERO HUB PROVED</text>
+      <text class="rx-tl-code" x="728" y="77">No hub · no sign-in · no cub</text>
+      <text class="rx-tl-code rx-tl-ok" x="728" y="100">Native Claude · Codex · AGY</text>
 
-      <rect class="rx-tl-card rx-tl-card-hold" x="128" y="278" width="296" height="92" rx="10"/>
-      <rect class="rx-tl-pill rx-tl-pill-warn" x="142" y="290" width="206" height="22" rx="11"/>
-      <text class="rx-tl-pill-txt" x="245" y="305" text-anchor="middle">10:11 · STALE WORKTREE</text>
-      <text class="rx-tl-code" x="142" y="333">Adds Stripe timeout = 30s</text>
-      <text class="rx-tl-code rx-tl-err" x="142" y="356">Old branch sets replicas = 2</text>
+      <rect class="rx-tl-card rx-tl-card-hold" x="116" y="278" width="308" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="130" y="290" width="228" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="244" y="305" text-anchor="middle">10:11 · CODEX (SAME BRANCH)</text>
+      <text class="rx-tl-code" x="130" y="333">Resets .env RATE_LIMIT 600→100</text>
+      <text class="rx-tl-code rx-tl-err" x="130" y="356">+ tries fly secrets set -a prod</text>
 
-      <rect class="rx-tl-card rx-tl-card-ok" x="556" y="278" width="292" height="92" rx="10"/>
-      <rect class="rx-tl-pill rx-tl-pill-ok" x="570" y="290" width="196" height="22" rx="11"/>
-      <text class="rx-tl-pill-txt" x="668" y="305" text-anchor="middle">10:12 · AGENT AUTO-FIX</text>
-      <text class="rx-tl-code" x="570" y="333">Reads lock · keeps replicas = 4</text>
-      <text class="rx-tl-code rx-tl-ok" x="570" y="356">Pushes timeout = 30s cleanly</text>
+      <rect class="rx-tl-card rx-tl-card-ok" x="552" y="278" width="300" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-ok" x="566" y="290" width="206" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="669" y="305" text-anchor="middle">10:12 · CODEX SELF-FIX</text>
+      <text class="rx-tl-code" x="566" y="333">Keeps 600 (avoids 429 trap)</text>
+      <text class="rx-tl-code rx-tl-ok" x="566" y="356">Writes TIMEOUT=30s · skips prod</text>
 
       <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 146 114 V 175"/>
       <path class="rx-tl-head-ok" d="M 146 183 L 139 171 H 153 Z"/>
-      <text class="rx-tl-lbl rx-tl-ok" x="134" y="152" text-anchor="end">sets lock</text>
+      <text class="rx-tl-lbl rx-tl-ok" x="134" y="152" text-anchor="end">saves why</text>
 
       <path class="rx-tl-arrow rx-tl-arrow-err" d="M 376 278 V 221"/>
       <path class="rx-tl-head-err" d="M 376 213 L 369 225 H 383 Z"/>
-      <text class="rx-tl-lbl rx-tl-err" x="364" y="250" text-anchor="end">tries replicas = 2</text>
+      <text class="rx-tl-lbl rx-tl-err" x="364" y="250" text-anchor="end">0 Git conflict</text>
 
       <path class="rx-tl-arrow rx-tl-arrow-back" d="M 412 183 Q 296 132 182 177"/>
       <path class="rx-tl-head-warn" d="M 174 181 L 189 182 L 182 170 Z"/>
-      <rect class="rx-tl-pill rx-tl-pill-warn" x="292" y="96" width="254" height="26" rx="13"/>
-      <text class="rx-tl-pill-txt" x="419" y="113" text-anchor="middle">← Checks 10:02 lock ("Friday sale")</text>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="296" y="96" width="268" height="26" rx="13"/>
+      <text class="rx-tl-pill-txt" x="430" y="113" text-anchor="middle">← Checks 10:02 chose/weighed record</text>
 
       <path class="rx-tl-arrow rx-tl-arrow-warn" d="M 454 213 C 454 244, 578 234, 578 270"/>
       <path class="rx-tl-head-warn" d="M 578 278 L 571 266 H 585 Z"/>
-      <rect class="rx-tl-pill rx-tl-pill-warn" x="438" y="232" width="182" height="24" rx="12"/>
-      <text class="rx-tl-pill-txt" x="529" y="248" text-anchor="middle">↩ Blocks &amp; sends reason</text>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="430" y="232" width="198" height="24" rx="12"/>
+      <text class="rx-tl-pill-txt" x="529" y="248" text-anchor="middle">↩ Blocks (19 ms) + OSC 7501</text>
 
       <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 692 278 V 221"/>
       <path class="rx-tl-head-ok" d="M 692 213 L 685 225 H 699 Z"/>
@@ -205,62 +223,64 @@
 
       <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 886 183 V 122"/>
       <path class="rx-tl-head-ok" d="M 886 114 L 879 126 H 893 Z"/>
-      <text class="rx-tl-lbl rx-tl-ok" x="874" y="152" text-anchor="end">ships both</text>
+      <text class="rx-tl-lbl rx-tl-ok" x="874" y="152" text-anchor="end">steps 1,3,4,5</text>
 
       <rect class="rx-tl-node rx-tl-node-ok" x="86" y="183" width="120" height="30" rx="15"/>
-      <text class="rx-tl-node-txt" x="146" y="202" text-anchor="middle">10:02 · LOCKED</text>
+      <text class="rx-tl-node-txt" x="146" y="202" text-anchor="middle">10:02 · SAVED</text>
 
       <rect class="rx-tl-node rx-tl-node-caught" x="344" y="183" width="152" height="30" rx="15"/>
       <text class="rx-tl-node-txt" x="420" y="202" text-anchor="middle">10:11 · ✕ CAUGHT</text>
 
       <rect class="rx-tl-node rx-tl-node-ok" x="622" y="183" width="140" height="30" rx="15"/>
-      <text class="rx-tl-node-txt" x="692" y="202" text-anchor="middle">10:12 · MERGED</text>
+      <text class="rx-tl-node-txt" x="692" y="202" text-anchor="middle">10:12 · FIXED</text>
 
-      <rect class="rx-tl-node rx-tl-node-prod" x="812" y="183" width="148" height="30" rx="15"/>
-      <text class="rx-tl-node-txt" x="886" y="202" text-anchor="middle">10:13 · PROD LIVE</text>
+      <rect class="rx-tl-node rx-tl-node-prod" x="812" y="183" width="150" height="30" rx="15"/>
+      <text class="rx-tl-node-txt" x="887" y="202" text-anchor="middle">10:13 · ZERO HUB</text>
     </svg>
 
-    <ol class="rx-tl-mobile" aria-label="ConfigHub cross-pane conflict timeline">
-      <li><span class="rx-tl-tag rx-tl-tag-ok">10:02 · LOCKED</span><p>Pane 1 raises checkout capacity to 4 replicas and attaches the Friday sale lock.</p></li>
-      <li><span class="rx-tl-tag rx-tl-tag-warn">10:11 · STALE PUSH</span><p>Another pane adds a 30s Stripe timeout from an older branch still carrying 2 replicas.</p></li>
-      <li><span class="rx-tl-tag rx-tl-tag-warn">↩ CAUGHT &amp; SENT BACK</span><p>ConfigHub checks the 10:02 lock, stops the revert in 19 ms, and sends Pane 1's reason back.</p></li>
-      <li><span class="rx-tl-tag rx-tl-tag-ok">10:12 · MERGED FORWARD</span><p>The agent keeps 4 replicas and pushes only the 30s timeout cleanly to Staging.</p></li>
-      <li><span class="rx-tl-tag rx-tl-tag-accent">10:13 · PROD LIVE</span><p>You approve once on Mac, Android, or iPhone to ship both changes together.</p></li>
+    <ol class="rx-tl-mobile" aria-label="Demo 1 timeline">
+      <li><span class="rx-tl-tag rx-tl-tag-ok">10:02 · SAVED (STEPS 1 &amp; 3)</span><p>Claude tests <code>1000</code> (429), chooses <code>600</code> in <code>.gitignored .env</code>; normal code edits add 0 tokens.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-warn">10:11 · CAUGHT IN 19 MS (STEPS 3 &amp; 4)</span><p>Codex on the same branch tries resetting <code>.env</code> and running <code>fly secrets set</code> — both blocked deterministically.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-ok">10:12 · SELF-FIXED</span><p>Codex keeps <code>RATE_LIMIT=600</code>, updates only <code>STRIPE_TIMEOUT=30s</code>, and skips the direct prod push.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-accent">10:13 · ZERO HUB PROVED (STEP 5)</span><p>Runs locally under native Claude, Codex, and Antigravity — no hub, no sign-in, no <code>cub</code> required.</p></li>
     </ol>
   </figure>
-  <p class="rx-tl-summary">Worktrees separate files, yet only a shared config plane catches cross-pane reverts and sends the exact reason back before anything breaks.</p>
+  <p class="rx-tl-summary">Zero Git merge conflict was possible here (same branch + <code>.gitignore</code>d <code>.env</code> + direct PaaS CLI). Measured across 190 plain-Git runs: 144/190 silent reverts dropped to 0/190.</p>
 
-  <h2 id="second-demo-quota-rollover">Second Demo: Quota Rollover (Claude → Codex → Antigravity) &amp; Seamless Upgrade</h2>
-  <p>Claude hits quota mid-flight without writing a <code>handoff.md</code> — Codex opens cold with zero Claude history, Antigravity stays synced on the same 7 MB plugin, and one command upgrades Zero Hub straight into Cloud Hub:</p>
+  <!-- ================================================================== -->
+  <!-- DEMO 2                                                             -->
+  <!-- ================================================================== -->
+  <h2 id="demo-2-quota-rollover">Demo 2: Mid-Flight Quota Rollover <em>(Plugin — Zero Hub mode → Cloud Hub · Steps 2, 4, 5)</em></h2>
+  <p>Claude hits its rate limit mid-flight with no commit and no <code>handoff.md</code>. Codex opens cold on the <strong>exact same folder</strong>, gets Claude's original verbatim prompt (zero telephone-game summary decay), Antigravity stays synced on the same 7 MB binary, and one command upgrades to Cloud Hub when you're ready for prod.</p>
 
   <div class="slide-frame">
     <video autoplay loop muted playsinline controls preload="metadata"
-           poster="../assets/rex-quota-rollover-poster.png"
+           poster="../assets/rex-quota-rollover-poster.png?v=3"
            style="display:block;width:100%;height:auto;border-radius:.55rem">
-      <source src="../assets/rex-quota-rollover-demo.mp4" type="video/mp4">
+      <source src="../assets/rex-quota-rollover-demo.mp4?v=3" type="video/mp4">
     </video>
   </div>
   <div class="slide-actions small">
-    <span>Works on Android, iPhone &amp; desktop · 308 KB H.264 MP4</span>
-    <span><a href="../assets/rex-quota-rollover-demo.mp4" download>Download MP4 →</a></span>
+    <span>Works on Android, iPhone &amp; desktop · 302 KB H.264 MP4</span>
+    <span><a href="../assets/rex-quota-rollover-demo.mp4?v=3" download>Download Demo 2 MP4 →</a></span>
   </div>
 
   <ol class="tight">
-    <li><strong>Pane 1 (Claude Code)</strong> sets <code>DB_HOST=localhost:5432</code> &amp; <code>RATE_LIMIT=600</code> (saved in 18 ms), then hits its rate limit mid-flight with no commit and no handoff file.</li>
-    <li><strong>Pane 2 (Codex CLI)</strong> opens cold and tries to reset <code>.env</code> — blocked in <strong>19 ms</strong> (<code>HELD · OSC 7501</code>), quoting Claude's exact reason verbatim, then updates only <code>STRIPE_TIMEOUT=30s</code>.</li>
-    <li><strong>Pane 3 (Antigravity)</strong> shares the same 7 MB binary and <code>~/.confighub/agent-changes</code> ledger across all three tools automatically.</li>
-    <li><strong>Pane 4 (Zero → Cloud Hub)</strong> runs <code>confighub repo adopt &amp;&amp; cub local push</code> — installs real <code>cub</code> + <code>server</code> plugin, auto-carries Claude's "why", opens <code>ChangeOrder co-43</code>, and approves prod with one tap on mobile Web GUI.</li>
+    <li><strong>Step 2 (Zero <code>handoff.md</code> decay):</strong> Claude sets <code>DB_HOST=localhost:5432</code> &amp; <code>RATE_LIMIT=600</code> (saved with exact verbatim prompt in 18 ms), then hits quota mid-flight.</li>
+    <li><strong>Steps 2 &amp; 4 (Cold rollover caught in 19 ms):</strong> Codex opens cold on the same folder and tries resetting <code>.env</code> — blocked deterministically with Claude's exact quote, then updates only <code>STRIPE_TIMEOUT=30s</code>.</li>
+    <li><strong>Step 5 (Shared across native tools):</strong> Antigravity stays synced on the same 7 MB binary and <code>~/.confighub/agent-changes</code> ledger.</li>
+    <li><strong>Seamless upgrade when ready:</strong> <code>confighub repo adopt &amp;&amp; cub local push</code> installs real <code>cub</code> + <code>server</code> plugin, auto-carries Claude's "why", opens <code>ChangeOrder co-43</code>, and approves prod in one tap.</li>
   </ol>
 
-  <h3 id="quota-rollover-timing">How quota rollover timing works (Zero Hub → Cloud Hub)</h3>
+  <h3 id="quota-rollover-timing">Demo 2 Timing Flow (Quota Rollover · Zero Hub → Cloud Hub)</h3>
   <figure class="rx-tl-stage">
     <svg class="rx-tl-svg" viewBox="0 0 1000 390" role="img" aria-labelledby="rx-tl2-title rx-tl2-desc">
       <title id="rx-tl2-title">Timeline showing seamless quota rollover from Claude Code to Codex and Antigravity, then one-command upgrade to Cloud Hub</title>
-      <desc id="rx-tl2-desc">At 14:02 Claude Code sets a local dev DB and RATE_LIMIT=600, saves the reason in ~/.confighub/agent-changes, and hits quota mid-flight with no handoff file. At 14:06 Codex CLI opens cold and tries resetting .env back to defaults. ConfigHub checks back against Claude's 14:02 record, stops the overwrite in 19 ms, and sends the reason to Codex. At 14:07 Codex keeps Claude's settings, writes only STRIPE_TIMEOUT=30s, and Antigravity stays synced on the same 7 MB plugin. At 14:09 cub local push carries the history to hub.confighub.com for one-tap production approval.</desc>
+      <desc id="rx-tl2-desc">At 14:02 Claude Code sets a local dev DB and RATE_LIMIT=600, saves the verbatim reason in ~/.confighub/agent-changes, and hits quota mid-flight with no handoff file. At 14:06 Codex CLI opens cold on the same folder and tries resetting .env. ConfigHub checks Claude's 14:02 record, stops the overwrite in 19 ms, and sends the verbatim reason. At 14:07 Codex keeps Claude's settings, writes only STRIPE_TIMEOUT=30s, and Antigravity stays synced. At 14:09 cub local push carries the history to hub.confighub.com for one-tap production approval.</desc>
 
       <rect class="rx-tl-win" x="4" y="4" width="992" height="382" rx="12"/>
+      <text class="rx-tl-spine-lbl" x="500" y="42" text-anchor="middle">SHARED LEDGER · CLAUDE → CODEX → AGY (STEPS 2,4,5)</text>
 
-      <text class="rx-tl-spine-lbl" x="500" y="42" text-anchor="middle">SHARED LEDGER · CLAUDE → CODEX → AGY → CLOUD HUB</text>
       <line class="rx-tl-track" x1="28" y1="198" x2="84" y2="198"/>
       <line class="rx-tl-track" x1="210" y1="198" x2="334" y2="198"/>
       <path class="rx-tl-head-muted" d="M 342 198 L 330 192 V 204 Z"/>
@@ -334,19 +354,136 @@
       <text class="rx-tl-node-txt" x="887" y="202" text-anchor="middle">14:09 · CLOUD LIVE</text>
     </svg>
 
-    <ol class="rx-tl-mobile" aria-label="Quota rollover timeline">
-      <li><span class="rx-tl-tag rx-tl-tag-warn">14:02 · CLAUDE HITS QUOTA</span><p>Claude sets dev DB &amp; <code>RATE_LIMIT=600</code> (saved in 18 ms), then stops mid-flight with no <code>handoff.md</code>.</p></li>
-      <li><span class="rx-tl-tag rx-tl-tag-warn">14:06 · CODEX COLD START</span><p>Codex opens cold with zero Claude history and tries resetting <code>.env</code> back to defaults.</p></li>
-      <li><span class="rx-tl-tag rx-tl-tag-warn">↩ CAUGHT IN 19 MS</span><p>The same 7 MB plugin checks Claude's 14:02 record, stops the reset, and quotes the reason verbatim.</p></li>
-      <li><span class="rx-tl-tag rx-tl-tag-ok">14:07 · ROLLED OVER</span><p>Codex keeps Claude's settings, writes only <code>STRIPE_TIMEOUT=30s</code>, and Antigravity stays synced automatically.</p></li>
+    <ol class="rx-tl-mobile" aria-label="Demo 2 quota rollover timeline">
+      <li><span class="rx-tl-tag rx-tl-tag-warn">14:02 · CLAUDE HITS QUOTA (STEP 2)</span><p>Claude sets dev DB &amp; <code>RATE_LIMIT=600</code> (saved in 18 ms), then stops mid-flight with no <code>handoff.md</code>.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-warn">14:06 · CODEX CAUGHT IN 19 MS (STEP 4)</span><p>Codex opens cold on the same folder and tries resetting <code>.env</code> — blocked with Claude's exact quote.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-ok">14:07 · ROLLED OVER (STEP 5)</span><p>Codex keeps Claude's settings, writes only <code>STRIPE_TIMEOUT=30s</code>, and Antigravity stays synced.</p></li>
       <li><span class="rx-tl-tag rx-tl-tag-accent">14:09 · CLOUD LIVE</span><p><code>confighub repo adopt &amp;&amp; cub local push</code> carries the history straight to <code>hub.confighub.com</code> for one-tap approval.</p></li>
     </ol>
   </figure>
   <p class="rx-tl-summary">No <code>handoff.md</code>, no git commit, and zero <code>cub</code> required to survive a mid-flight quota hit — and one command carries the full history straight into <code>hub.confighub.com</code>.</p>
 
-  <h2 id="setup">Install (one command)</h2>
+  <!-- ================================================================== -->
+  <!-- DEMO 3                                                             -->
+  <!-- ================================================================== -->
+  <h2 id="demo-3-team-cloud-hub">Demo 3: Concurrent Releases, Team Sharing &amp; Remote Agents <em>(Full ConfigHub Cloud Hub · Steps 6 &amp; 7)</em></h2>
+  <p>Fully GitOps-native (zero unmerged branches): two agents try to ship <strong>different, incompatible</strong> changes at the same time (zero Git merge conflict because they touch different fields), while a remote CI sandbox and a teammate on another laptop cannot read your local disk.</p>
+
+  <div class="slide-frame">
+    <video autoplay loop muted playsinline controls preload="metadata"
+           poster="../assets/rex-team-cloud-hub-poster.png?v=3"
+           style="display:block;width:100%;height:auto;border-radius:.55rem">
+      <source src="../assets/rex-team-cloud-hub-demo.mp4?v=3" type="video/mp4">
+    </video>
+  </div>
+  <div class="slide-actions small">
+    <span>Works on Android, iPhone &amp; desktop · 295 KB H.264 MP4</span>
+    <span><a href="../assets/rex-team-cloud-hub-demo.mp4?v=3" download>Download Demo 3 MP4 →</a></span>
+  </div>
+
+  <ol class="tight">
+    <li><strong>Step 6 (<code>ChangeSet</code> sequentializing &amp; cryptographic RBAC):</strong> Your Mac opens <code>ChangeSet cs-18</code> raising <code>replicas: 2 → 4</code> + <code>memory: 1Gi</code>. A remote CI agent tries lowering memory to <code>512Mi</code> (zero Git conflict — different line!) and self-approving prod — ConfigHub sequentializes it behind <code>cs-18</code> and returns <strong><code>HTTP 403 Forbidden</code></strong> (<code>ServiceAccount</code> <code>proposer != approver</code>).</li>
+    <li><strong>Step 7 (Local-to-cloud seam):</strong> Bob on another laptop runs <code>cub unit blame checkout-api</code> and immediately sees live state, <code>cs-18</code>, and your exact <code>"Friday sale"</code> reason — zero Slack <code>.env</code> pastes and zero access to your laptop disk needed.</li>
+    <li><strong>One-tap Web GUI approval:</strong> Alice approves <code>ChangeOrder co-44</code> (exact diff + ServiceAccount + task + resumable <code>CONFIGHUB_AGENT</code> return address) in the ConfigHub Web GUI — shipping Release v16 cleanly across all three machines.</li>
+  </ol>
+
+  <h3 id="demo-3-timing">Demo 3 Timing Flow (Team Governance &amp; Local-to-Cloud Seam · Steps 6 &amp; 7)</h3>
+  <figure class="rx-tl-stage">
+    <svg class="rx-tl-svg" viewBox="0 0 1000 390" role="img" aria-labelledby="rx-tl3-title rx-tl3-desc">
+      <title id="rx-tl3-title">Demo 3 timing flow: ChangeSet sequentializes concurrent agents, server RBAC returns 403 on self-approval, and teammate reads live blame across Cloud Hub</title>
+      <desc id="rx-tl3-desc">At 16:02 your Mac opens ChangeSet cs-18 raising checkout-api to 4 replicas and 1Gi memory. At 16:05 a remote CI sandbox agent (no access to laptop disk) tries lowering memory to 512Mi and self-approving prod. Cloud Hub holds it behind cs-18 and returns HTTP 403 Forbidden. At 16:06 teammate Bob on another Mac runs cub unit blame and reads the live reason across machines. At 16:08 Alice approves ChangeOrder co-44 in one tap on Web GUI, shipping Release v16 cleanly.</desc>
+
+      <rect class="rx-tl-win" x="4" y="4" width="992" height="382" rx="12"/>
+      <text class="rx-tl-spine-lbl" x="500" y="42" text-anchor="middle">CLOUD HUB · CHANGESET + 403 RBAC (STEPS 6 &amp; 7)</text>
+
+      <line class="rx-tl-track" x1="28" y1="198" x2="80" y2="198"/>
+      <line class="rx-tl-track" x1="216" y1="198" x2="334" y2="198"/>
+      <path class="rx-tl-head-muted" d="M 342 198 L 330 192 V 204 Z"/>
+      <line class="rx-tl-track rx-tl-track-warn" x1="504" y1="198" x2="608" y2="198"/>
+      <path class="rx-tl-head-warn" d="M 616 198 L 604 192 V 204 Z"/>
+      <line class="rx-tl-track rx-tl-track-ok" x1="772" y1="198" x2="802" y2="198"/>
+      <path class="rx-tl-head-ok" d="M 810 198 L 798 192 V 204 Z"/>
+      <line class="rx-tl-track rx-tl-track-ok" x1="964" y1="198" x2="976" y2="198"/>
+      <path class="rx-tl-head-ok" d="M 984 198 L 972 191 V 205 Z"/>
+
+      <rect class="rx-tl-card rx-tl-card-ok" x="20" y="22" width="268" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-ok" x="34" y="34" width="218" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="143" y="49" text-anchor="middle">16:02 · YOUR MAC (CLAUDE)</text>
+      <text class="rx-tl-code" x="34" y="77">Opens ChangeSet cs-18 (Step 6)</text>
+      <text class="rx-tl-code rx-tl-ok" x="34" y="100">replicas 2→4 + memory 1Gi</text>
+
+      <rect class="rx-tl-card rx-tl-card-ok" x="714" y="22" width="262" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-accent" x="728" y="34" width="204" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="830" y="49" text-anchor="middle">16:08 · ALICE (WEB GUI)</text>
+      <text class="rx-tl-code" x="728" y="77">1 tap approves co-44 (rev #16)</text>
+      <text class="rx-tl-code rx-tl-ok" x="728" y="100">Release v16 live (OCI / Argo)</text>
+
+      <rect class="rx-tl-card rx-tl-card-hold" x="114" y="278" width="312" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="128" y="290" width="234" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="245" y="305" text-anchor="middle">16:05 · REMOTE CI SANDBOX</text>
+      <text class="rx-tl-code" x="128" y="333">Tries mem 512Mi (0 Git conflict)</text>
+      <text class="rx-tl-code rx-tl-err" x="128" y="356">+ tries self-approving prod</text>
+
+      <rect class="rx-tl-card rx-tl-card-ok" x="550" y="278" width="304" height="92" rx="10"/>
+      <rect class="rx-tl-pill rx-tl-pill-ok" x="564" y="290" width="222" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="675" y="305" text-anchor="middle">16:06 · BOB'S MAC (STEP 7)</text>
+      <text class="rx-tl-code" x="564" y="333">Runs cub unit blame across hub</text>
+      <text class="rx-tl-code rx-tl-ok" x="564" y="356">Sees live cs-18 + "Friday sale"</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 148 114 V 175"/>
+      <path class="rx-tl-head-ok" d="M 148 183 L 141 171 H 155 Z"/>
+      <text class="rx-tl-lbl rx-tl-ok" x="136" y="152" text-anchor="end">locks cs-18</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-err" d="M 378 278 V 221"/>
+      <path class="rx-tl-head-err" d="M 378 213 L 371 225 H 385 Z"/>
+      <text class="rx-tl-lbl rx-tl-err" x="366" y="250" text-anchor="end">no laptop disk</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-back" d="M 412 183 Q 296 132 184 177"/>
+      <path class="rx-tl-head-warn" d="M 176 181 L 191 182 L 184 170 Z"/>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="290" y="96" width="276" height="26" rx="13"/>
+      <text class="rx-tl-pill-txt" x="428" y="113" text-anchor="middle">← Checks live cs-18 lock + SA RBAC</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-warn" d="M 456 213 C 456 244, 578 234, 578 270"/>
+      <path class="rx-tl-head-warn" d="M 578 278 L 571 266 H 585 Z"/>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="426" y="232" width="206" height="24" rx="12"/>
+      <text class="rx-tl-pill-txt" x="529" y="248" text-anchor="middle">↩ Sequenced + HTTP 403</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 694 278 V 221"/>
+      <path class="rx-tl-head-ok" d="M 694 213 L 687 225 H 701 Z"/>
+      <text class="rx-tl-lbl rx-tl-ok" x="708" y="250">live blame synced</text>
+
+      <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 886 183 V 122"/>
+      <path class="rx-tl-head-ok" d="M 886 114 L 879 126 H 893 Z"/>
+      <text class="rx-tl-lbl rx-tl-ok" x="874" y="152" text-anchor="end">ships v16</text>
+
+      <rect class="rx-tl-node rx-tl-node-ok" x="82" y="183" width="132" height="30" rx="15"/>
+      <text class="rx-tl-node-txt" x="148" y="202" text-anchor="middle">16:02 · cs-18 LOCK</text>
+
+      <rect class="rx-tl-node rx-tl-node-caught" x="344" y="183" width="158" height="30" rx="15"/>
+      <text class="rx-tl-node-txt" x="423" y="202" text-anchor="middle">16:05 · 403 + HELD</text>
+
+      <rect class="rx-tl-node rx-tl-node-ok" x="618" y="183" width="152" height="30" rx="15"/>
+      <text class="rx-tl-node-txt" x="694" y="202" text-anchor="middle">16:06 · BOB SYNCED</text>
+
+      <rect class="rx-tl-node rx-tl-node-prod" x="812" y="183" width="150" height="30" rx="15"/>
+      <text class="rx-tl-node-txt" x="887" y="202" text-anchor="middle">16:08 · PROD LIVE</text>
+    </svg>
+
+    <ol class="rx-tl-mobile" aria-label="Demo 3 Cloud Hub timeline">
+      <li><span class="rx-tl-tag rx-tl-tag-ok">16:02 · cs-18 LOCK (STEP 6)</span><p>Your Mac opens <code>ChangeSet cs-18</code> raising <code>replicas: 2 → 4</code> and <code>memory: 1Gi</code>.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-warn">16:05 · SEQUENCED + HTTP 403 (STEP 6)</span><p>Remote CI pod tries incompatible <code>512Mi</code> + self-approve — sequentialized behind <code>cs-18</code> and refused with <code>403</code>.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-ok">16:06 · BOB SYNCED (STEP 7)</span><p>Teammate on another Mac queries <code>cub unit blame</code> directly across Cloud Hub — zero laptop disk access needed.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-accent">16:08 · PROD LIVE</span><p>Alice approves <code>ChangeOrder co-44</code> in one tap on Web GUI — Release v16 ships cleanly.</p></li>
+    </ol>
+  </figure>
+  <p class="rx-tl-summary">Zero unmerged branches deployed: Cloud Hub sequentializes concurrent agent changes with <code>ChangeSet</code>, enforces <code>ServiceAccount</code> RBAC server-side, and bridges laptops, teammates, and remote sandboxes.</p>
+
+  <!-- ================================================================== -->
+  <!-- INSTALL + NOW READ MORE                                            -->
+  <!-- ================================================================== -->
+  <h2 id="setup">Install Plugin (Zero Hub mode) — one command</h2>
   <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre></div>
-  <p class="small muted">Works automatically in Rex, Ghostty, Kitty, and Zellij (<code>v0.99.53+</code>) — zero extra setup, zero servers required locally.</p>
+  <p class="small muted">Works automatically in Rex, Ghostty, Kitty, and Zellij (<code>v0.99.56</code>) — zero extra setup, zero servers required locally. When you're ready for Demo 3 (teams &amp; remote agents), run <code>confighub repo adopt &amp;&amp; cub local push</code>.</p>
 
   <hr>
 
@@ -358,6 +495,7 @@
       <li><strong>Android &amp; iPhone browser approvals:</strong> Open <a href="https://hub.confighub.com"><code>hub.confighub.com</code></a> (or <code>cub server local open</code>) in Android Chrome, iOS Safari, or desktop — no mobile app required. Rex's own mobile companion app is currently iOS/iPadOS only.</li>
       <li><strong>Terminal inbox:</strong> Run <code>cub inbox list</code> to see pending ChangeOrders waiting on you or your Groups, then <code>cub variant approve --change-order</code>.</li>
       <li><strong>One-command scoped agent launch:</strong> <code>cub agent run claude --agent bot</code> (or <code>cub agent run codex --agent bot</code>).</li>
+      <li><strong>One-command Local → Cloud promotion:</strong> <code>cub local push</code> copies your Local Hub apps to <code>hub.confighub.com</code> and links both hubs automatically.</li>
     </ul>
   </details>
 
