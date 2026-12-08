@@ -945,24 +945,21 @@ poddisruptionbudget.policy/nginx   N/A             1                 1          
     </section>
     <section aria-labelledby="go-back">
       <h2 id="go-back">6. Go back</h2>
-      <p><a href="./d/docs/user/live-walk-entry-steps-2026-10-08.html#entry-a-bitnami-nginx-24-0-2-http-clusterip">The walk of 2026-10-08</a> removed this entry from ConfigHub with the first four commands, and it removed the cluster with the fifth. They delete what the earlier commands created, so run them only on names you chose.</p>
-      <pre class="terminal-body"><code><span class="term-comment"># remove the Argo CD Application Unit from the cluster's apps Space</span>
-<span class="term-prompt">$</span> cub unit delete --space workshop-argo-apps &lt;your-space&gt;-dev
+      <p>To remove everything, run the commands below. They delete what the earlier commands created, so run them only on names you chose.</p>
+      <pre class="terminal-body"><code><span class="term-comment"># see what deleting the dev variant would remove</span>
+<span class="term-prompt">$</span> cub variant delete &lt;your-space&gt;-dev --force --dry-run
 
-<span class="term-comment"># publish the apps Space without it</span>
-<span class="term-prompt">$</span> cub release publish workshop-argo-apps
+<span class="term-comment"># take the entry off the cluster and delete the dev variant</span>
+<span class="term-prompt">$</span> cub variant delete &lt;your-space&gt;-dev --force
 
-<span class="term-comment"># delete the dev Space</span>
-<span class="term-prompt">$</span> cub space delete --recursive &lt;your-space&gt;-dev
-
-<span class="term-comment"># delete the base Space</span>
-<span class="term-prompt">$</span> cub space delete --recursive &lt;your-space&gt;
+<span class="term-comment"># delete the base</span>
+<span class="term-prompt">$</span> cub variant delete &lt;your-space&gt;
 
 <span class="term-comment"># delete the kind cluster and the two Spaces that came with it</span>
 <span class="term-prompt">$</span> cub cluster down --name workshop --delete-config</code></pre>
-      <p>The apps Space takes the cluster's name, so it is <code>workshop-argo-apps</code> here.</p>
-      <p>Deleting the ConfigHub side did not remove the workload. Fourteen minutes later the Application and its two pods were still on the cluster, because the root Application does not prune.</p>
-      <p>The walk recorded no command that removes the workload and keeps the cluster. It also recorded no clean-up for the files the look wrote on the machine.</p>
+      <p>A published Release protects each Unit it deployed, so a plain delete of the dev variant is refused. <code>--force</code> first takes the entry off the cluster: it empties the Argo CD Application Unit, publishes the apps Space and waits for Argo CD to delete the Application with everything it deployed. In <a href="./d/docs/user/live-walk-release-gate-cleanup-2026-12-08.html">the run of 2026-12-08</a> the command finished in eight seconds, and six seconds after that the Deployment, the Service and the <code>nginx</code> Namespace were all gone. The base was never published, so it needs no <code>--force</code>.</p>
+      <p>Older versions of this page deleted the Application Unit with <code>cub unit delete --space workshop-argo-apps &lt;your-space&gt;-dev</code>. Since ConfigHub v0.11.27 that command is refused with exit status 6, and the run of 2026-12-08 recorded the refusal.</p>
+      <p>The run recorded no clean-up for the files the look wrote on the machine.</p>
     </section>
   </main>
 </div>
