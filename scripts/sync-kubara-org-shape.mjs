@@ -504,6 +504,7 @@ function applyContract() {
       contractPath,
       "--toolchain",
       CONTRACT_TOOLCHAIN,
+      // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
       "--provider",
       CONTRACT_PROVIDER,
       ...labelArgs(expectedLabels),
@@ -530,6 +531,7 @@ function applyContract() {
       CONTRACT_SPACE,
       CONTRACT_UNIT,
       contractPath,
+      // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
       "--provider",
       CONTRACT_PROVIDER,
       "--change-desc",
@@ -552,6 +554,7 @@ function applyContract() {
       "--space",
       CONTRACT_SPACE,
       CONTRACT_UNIT,
+      // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
       "--provider",
       CONTRACT_PROVIDER,
       ...labelArgs(expectedLabels),

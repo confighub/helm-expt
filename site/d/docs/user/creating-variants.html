@@ -844,10 +844,10 @@ cub variant promote &lt;downstream-space&gt; \
 -&gt; apply/publish to the target
 -&gt; live observation</code></pre>
 <p>This is not a hidden Helm upgrade. Helm-render-changing choices still belong in the <code>cub installer</code> recipe/package path. <code>cub variant promote</code> carries the reviewed ConfigHub changes into derived variants so staging, production, and customer Spaces can move in controlled waves.</p>
-<p>When a downstream variant intentionally owns a field differently from the upstream, record that boundary explicitly. <code>cub unit set-protection</code> marks a path as protected, and its <code>--unprotect</code> flag reopens the path for future upstream merges:</p>
-<pre><code>cub unit set-protection &lt;unit&gt; --space &lt;downstream-space&gt; \
-  --protect &quot;apps/v1/Deployment:monitoring/prometheus-server:spec.replicas&quot;</code></pre>
-<p>This command form was run on 2026-10-08 with cub v0.8.7. The protected path kept its value through a promotion, and an unprotected change to the same Unit arrived. The <a href="live-run-log-2026-10-08.html">run log</a> shows both. The command replaces <code>cub unit set-predicates</code>, which the CLI no longer has.</p>
+<p>When a downstream variant intentionally owns a field differently from the upstream, record that boundary explicitly. <code>cub unit set-guard</code> puts an <code>Override=Upstream</code> guard on the path, so an upstream merge does not overwrite it, and <code>--remove-guard</code> reopens the path:</p>
+<pre><code>cub unit set-guard &lt;unit&gt; --space &lt;downstream-space&gt; \
+  --guard &quot;apps/v1/Deployment:monitoring/prometheus-server:spec.replicas=Override=Upstream&quot;</code></pre>
+<p>The <a href="live-run-log-2026-10-08.html">run of 2026-10-08</a>, with cub v0.8.7, used the older <code>set-protection</code> command with <code>--protect</code>. The protected path kept its value through a promotion, and an unprotected change to the same Unit arrived. cub v0.11 marks <code>set-protection</code> as deprecated and names the <code>set-guard</code> form above. That form comes from the CLI's own notice, and no run on this site has used it yet.</p>
 <p>That makes promotion safer because local ownership is represented as ConfigHub data, not as an undocumented patch.</p>
 <p>The consolidated promotion model is in <a href="../reference/variant-promotion-model.html">Variant Promotion Model</a>. Current evidence shows server-side promotion mechanics for the primary top-20 rows, but those rows remain watch-grade until the changeset-bound path tracked in <a href="https://github.com/confighub/helm-expt/issues/682">#682</a> is fixed and rerun.</p>
 <h2 id="delivery-prerequisites">Delivery Prerequisites</h2>

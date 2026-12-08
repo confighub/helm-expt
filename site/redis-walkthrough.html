@@ -928,16 +928,15 @@ cub installer upload --work-dir ./redis --space my-redis \
 
 # Record one exact change in ConfigHub: two Redis replicas.
 cub k8s get sts --space my-redis
-cub run set-replicas --space my-redis \
-    --unit &lt;replica-statefulset-unit&gt; --replicas 2 \
-    --change-desc "Keep two Redis replicas through chart upgrades" --wait
+cub function set --space my-redis --unit &lt;replica-statefulset-unit&gt; \
+    --change-desc "Keep two Redis replicas through chart upgrades" set-replicas 2
 
 # Pull 27.0.0. setup reads upload.yaml; plan shows the comparison.
 cub installer setup --pull oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bitnami-redis:27.0.0@sha256:d38f3fecadcc4c4cb26d9fb6c1fc58402c7dfa1cf08673afe7b00041c7614ae6 \
     --work-dir ./redis --reuse --non-interactive --namespace redis
 cub installer plan --work-dir ./redis
 cub installer upload --work-dir ./redis --yes</code></pre>
-      <p>The recorded run upgraded the chart from 25.5.3 to 27.0.0 and Redis from 8.6.3 to 8.8.0. The newer base did not change <code>spec.replicas</code>, so the recorded value remained two. A change to a field that the newer base also changes must be reviewed in the plan before upload. <code>setup</code> re-enters from <code>upload.yaml</code>, and <code>upload</code> compares the new package output with the recorded Units.</p>
+      <p>The recorded run set the replicas with the older <code>run</code> command, which cub v0.11.21 removed. The <code>cub function set</code> line above makes the same change on current cub. The recorded run upgraded the chart from 25.5.3 to 27.0.0 and Redis from 8.6.3 to 8.8.0. The newer base did not change <code>spec.replicas</code>, so the recorded value remained two. A change to a field that the newer base also changes must be reviewed in the plan before upload. <code>setup</code> re-enters from <code>upload.yaml</code>, and <code>upload</code> compares the new package output with the recorded Units.</p>
     </div>
   </div>
 

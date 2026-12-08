@@ -68,8 +68,10 @@ function leg(mode, source, ok, reason, obs) {
 function publishToOci(wspace, target) {
   tsh("cub", ["space", "create", wspace]);
   const w = tsh("cub", ["unit", "create", "--space", wspace, "hook-workload",
+    // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
     join(repoRoot, FIXTURE, "workload.yaml"), "--target", target]);
   const h = tsh("cub", ["unit", "create", "--space", wspace, "hook-job",
+    // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
     join(repoRoot, FIXTURE, "hook-job.yaml"), "--target", target]);
   if (!w.ok || !h.ok) return { ok: false, reason: `unit create failed: ${(w.out + h.out).slice(0, 180)}` };
   const rt = tsh("cub", ["space", "update", wspace, "--release-target", target]);

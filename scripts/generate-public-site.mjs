@@ -5672,9 +5672,10 @@ function howItWorksHtml() {
 
   <section aria-labelledby="rollback">
     <h2 id="rollback">4. Roll back</h2>
-    <p>Roll back moves a Unit's head to a revision that already ran, so publishing again releases exactly those bytes. It restores configuration only. It cannot undo a database migration or any other change outside those objects, so review data changes before you roll back.</p>
+    <p>Start with a revert. It takes back one change as a new revision and keeps everything done since. A restore moves a Unit's head to a revision that already ran, so publishing again releases exactly those bytes. Both change configuration only. It cannot undo a database migration or any other change outside those objects, so review data changes before you roll back.</p>
     ${markdownLikeTable([
       ["Level", "Do this", "Command", "What you get"],
+      ["Basic", "Take back one change", "<code>cub unit revert --space cart-demo-dev retail-deployment-cart HeadRevisionNum</code>", "A new revision takes back the latest change and keeps the rest; publish again to release it. <a href=\"./d/docs/user/live-walk-release-gate-cleanup-2026-12-08.html\">A run on 2026-12-08</a> did this to an nginx Deployment on a kind cluster."],
       ["Advanced", "Roll back", "<code>cub unit update --space cart-demo-dev retail-deployment-cart --restore 2</code>", "The Unit's head moves to the recorded revision; publish again to release it."],
     ], { rawThirdColumn: true, rawFourthColumn: true })}
     <p><a href="./operate-a-fleet.html#ops">Rehearse a rollback before you need it</a>, or follow <a href="./redis-walkthrough.html">the Redis rollback example</a>.</p>
@@ -5940,16 +5941,15 @@ cub installer upload --work-dir ./redis --space my-redis \\
 
 # Record one exact change in ConfigHub: two Redis replicas.
 cub k8s get sts --space my-redis
-cub run set-replicas --space my-redis \\
-    --unit &lt;replica-statefulset-unit&gt; --replicas 2 \\
-    --change-desc "Keep two Redis replicas through chart upgrades" --wait
+cub function set --space my-redis --unit &lt;replica-statefulset-unit&gt; \\
+    --change-desc "Keep two Redis replicas through chart upgrades" set-replicas 2
 
 # Pull 27.0.0. setup reads upload.yaml; plan shows the comparison.
 cub installer setup --pull ${REDIS_27_INSTALLER_PINNED_OCI_REF} \\
     --work-dir ./redis --reuse --non-interactive --namespace redis
 cub installer plan --work-dir ./redis
 cub installer upload --work-dir ./redis --yes</code></pre>
-      <p>The recorded run upgraded the chart from 25.5.3 to 27.0.0 and Redis from 8.6.3 to 8.8.0. The newer base did not change <code>spec.replicas</code>, so the recorded value remained two. A change to a field that the newer base also changes must be reviewed in the plan before upload. <code>setup</code> re-enters from <code>upload.yaml</code>, and <code>upload</code> compares the new package output with the recorded Units.</p>
+      <p>The recorded run set the replicas with the older <code>run</code> command, which cub v0.11.21 removed. The <code>cub function set</code> line above makes the same change on current cub. The recorded run upgraded the chart from 25.5.3 to 27.0.0 and Redis from 8.6.3 to 8.8.0. The newer base did not change <code>spec.replicas</code>, so the recorded value remained two. A change to a field that the newer base also changes must be reviewed in the plan before upload. <code>setup</code> re-enters from <code>upload.yaml</code>, and <code>upload</code> compares the new package output with the recorded Units.</p>
     </div>
   </div>
 

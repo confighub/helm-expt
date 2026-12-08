@@ -314,6 +314,7 @@ function runChart(chart) {
     `Variant=${defaultBase}`,
     "--unit-label",
     `Proof=${proofLabel}`,
+    // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
     "--retry",
   ];
   const uploadRun = run("cub", uploadArgs, { logRoot, name: "08-install-upload" });
@@ -695,6 +696,7 @@ function runSafeOps({ chart, representative, selector, space, proofLabel, logRoo
   check(reviewedAfter.id === reviewedUnit.id, `${chart.slug} Unit identity changed during approval`);
   check(reviewedAfter.headRevisionNum === reviewedRevision, `${chart.slug} Unit head changed during approval`);
   const applyDryRun = applyBoundaryMoved();
+  // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
   const cancelRun = run("cub", ["unit", "cancel", "--space", space, "--where", selector], {
     logRoot,
     name: "24-unit-cancel",
@@ -736,6 +738,7 @@ function runSafeOps({ chart, representative, selector, space, proofLabel, logRoo
       message: shortSummary(applyOutput),
     },
     cancel: {
+      // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
       command: `cub unit cancel --space ${space} --where "${selector}"`,
       result: cancelRun.status === 0 ? "pass" : "fail",
       message: shortSummary(cancelRun.stdout || cancelRun.stderr),

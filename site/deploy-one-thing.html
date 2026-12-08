@@ -945,6 +945,12 @@ poddisruptionbudget.policy/nginx   N/A             1                 1          
     </section>
     <section aria-labelledby="go-back">
       <h2 id="go-back">6. Go back</h2>
+      <p>To take back one change, revert it and publish again. In the run of 2026-12-08 this put the Deployment back from two replicas to one.</p>
+      <pre class="terminal-body"><code><span class="term-comment"># take back the latest change to the Unit, as a new revision</span>
+<span class="term-prompt">$</span> cub unit revert --space &lt;your-space&gt;-dev nginx HeadRevisionNum
+
+<span class="term-comment"># release the result</span>
+<span class="term-prompt">$</span> cub release publish &lt;your-space&gt;-dev</code></pre>
       <p>To remove everything, run the commands below. They delete what the earlier commands created, so run them only on names you chose.</p>
       <pre class="terminal-body"><code><span class="term-comment"># see what deleting the dev variant would remove</span>
 <span class="term-prompt">$</span> cub variant delete &lt;your-space&gt;-dev --force --dry-run
