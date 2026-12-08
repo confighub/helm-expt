@@ -121,6 +121,7 @@ const DOC_AREA = {
   "docs/user/live-walk-cub-package-install-2026-11-26.md": "operate",
   "docs/user/live-walk-entry-deploy-promote-2026-11-27.md": "operate",
   "docs/user/live-walk-release-gate-cleanup-2026-12-08.md": "operate",
+  "docs/user/live-walk-scout-v3-2026-12-08.md": "operate",
   "docs/user/live-walk-bundle-route-2026-11-02.md": "operate",
   "docs/user/live-walk-plan-step-2026-11-02.md": "operate",
   "docs/user/live-walk-bundle-sample-2026-11-02.md": "operate",

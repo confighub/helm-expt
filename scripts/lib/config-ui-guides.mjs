@@ -1,6 +1,7 @@
 // Introductory paths based on released Scout and Commander documentation.
 // Keep cluster observation separate from intended configuration and mutation.
-const scoutSource = 'https://github.com/confighub/cub-scout/blob/v2.12.4';
+const scoutSource = 'https://github.com/confighub/cub-scout/blob/v3.3.0';
+const scoutRunLog = 'https://github.com/confighub/helm-expt/blob/main/docs/user/live-walk-scout-v3-2026-12-08.md';
 const commanderSource = 'https://github.com/confighub/cub-commander/blob/v0.3.0';
 
 export function scoutUiGuide() {
@@ -13,7 +14,7 @@ export function scoutUiGuide() {
       <p><strong>You need:</strong> the <a href="./try.html#install-cub">cub CLI</a>, kubectl and read access to a Kubernetes cluster. No cluster yet? Start with a <a href="./guides.html#guides-journeys">local demo</a>; this Guide is for an existing cluster.</p>
       <p>First check the context name below. Stop if it is not the cluster you intend to inspect; select the right kubeconfig before continuing.</p>
       <pre><code>kubectl config current-context
-cub plugin install confighub/cub-scout@v2.12.4
+cub plugin install confighub/cub-scout@v3.3.0
 cub scout map</code></pre>
       <p><strong>Your first result:</strong> an interactive terminal map of the objects Scout can read. Choose one familiar workload and look for its namespace and ownership. You have made no deployment or ConfigHub change.</p>
       <p>If the map is empty or access is refused, check the context and permissions. Missing observations do not mean that the cluster is empty or healthy. Use the map’s displayed help for navigation.</p>
@@ -31,7 +32,7 @@ cub scout gitops status</code></pre>
       <h2 id="scout-next">3. Choose where the change belongs</h2>
       <p>If Git and Argo CD or Flux own the object, inspect that source before changing live YAML. A reconciler can overwrite a direct edit. If ConfigHub holds the intended configuration, continue with <a href="./view-and-change-config-with-uis.html">the official ConfigHub GUI</a>.</p>
       <p>For a reviewed move into ConfigHub, use the <a href="./bring-argo-into-confighub.html">Argo CD</a> or <a href="./bring-flux-into-confighub.html">Flux</a> Guide. That is a separate decision from viewing your cluster.</p>
-      <details><summary>Versions and deeper reference</summary><p>This introduction follows <a href="${scoutSource}/README.md">Scout v2.12.4</a>. See its <a href="${scoutSource}/docs/getting-started/start-here.md">getting-started guide</a> for additional workflows. These instructions were checked against released documentation; this page does not record a new live-cluster trial. Avoid sharing raw observations containing private operational information.</p></details>
+      <details><summary>Versions and deeper reference</summary><p>This introduction follows <a href="${scoutSource}/README.md">Scout v3.3.0</a>. See its <a href="${scoutSource}/docs/getting-started/start-here.md">getting-started guide</a> for additional workflows. <a href="${scoutRunLog}">A run on 2026-12-08</a> checked these commands against v3.3.0 on a local kind cluster with Argo CD. It did not drive the interactive map. <code>cub scout map list</code> prints the same inventory as plain text. Avoid sharing raw observations containing private operational information.</p></details>
     </section>`,
   };
 }
