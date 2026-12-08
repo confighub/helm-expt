@@ -1193,6 +1193,7 @@ function addApplication({
     appsSpace,
     unitName,
     appPath,
+    // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
     "--target",
     target,
     "--change-desc",

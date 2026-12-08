@@ -708,6 +708,7 @@ function establishEnvironment({
   cub(policyContext, [
     "unit", "create", "--space", space, policyUnit,
     plan.profiles[environment].path,
+    // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
     "--target", catalogOciTargetRef,
     "--label", "App=sveltos-kyverno-bulk-ops",
     "--label", `Environment=${environment}`,

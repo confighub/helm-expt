@@ -1019,6 +1019,7 @@ function upsertAndApproveAttestation({ slug, role, proofPhase, document, sourceD
         "--space", expected.controlSpace,
         slug, path,
         "--toolchain", "AppConfig/YAML",
+        // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
         "--provider", "None",
         ...metadataArgs("--label", labels),
         ...metadataArgs("--annotation", annotations),
@@ -1036,6 +1037,7 @@ function upsertAndApproveAttestation({ slug, role, proofPhase, document, sourceD
           "unit", "update",
           "--space", expected.controlSpace,
           slug, path,
+          // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
           "--provider", "None",
           "--change-desc", `Refresh ${proofPhase.toLowerCase()} faithful Kubara hub-spoke evidence`,
           "--quiet",

@@ -893,10 +893,10 @@
 
   <section aria-labelledby="rollback">
     <h2 id="rollback">4. Roll back</h2>
-    <p>Roll back moves a Unit's head to a revision that already ran, so publishing again releases exactly those bytes. It restores configuration only. It cannot undo a database migration or any other change outside those objects, so review data changes before you roll back.</p>
+    <p>Start with a revert. It takes back one change as a new revision and keeps everything done since. A restore moves a Unit's head to a revision that already ran, so publishing again releases exactly those bytes. Both change configuration only. It cannot undo a database migration or any other change outside those objects, so review data changes before you roll back.</p>
     <div class="card"><table>
         <thead><tr><th>Level</th><th>Do this</th><th>Command</th><th>What you get</th></tr></thead>
-        <tbody><tr><td>Advanced</td><td>Roll back</td><td><code>cub unit update --space cart-demo-dev retail-deployment-cart --restore 2</code></td><td>The Unit's head moves to the recorded revision; publish again to release it.</td></tr></tbody>
+        <tbody><tr><td>Basic</td><td>Take back one change</td><td><code>cub unit revert --space cart-demo-dev retail-deployment-cart HeadRevisionNum</code></td><td>A new revision takes back the latest change and keeps the rest; publish again to release it. <a href="./d/docs/user/live-walk-release-gate-cleanup-2026-12-08.html">A run on 2026-12-08</a> did this to an nginx Deployment on a kind cluster.</td></tr><tr><td>Advanced</td><td>Roll back</td><td><code>cub unit update --space cart-demo-dev retail-deployment-cart --restore 2</code></td><td>The Unit's head moves to the recorded revision; publish again to release it.</td></tr></tbody>
       </table></div>
       <style>
         table { border-collapse: collapse; width: 100%; }

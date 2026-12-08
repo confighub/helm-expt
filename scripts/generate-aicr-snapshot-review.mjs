@@ -271,9 +271,9 @@ function buildReview({
           purpose: "Keep the two observations and their accepted interpretation as non-deployable Units for later comparison.",
           commands: [
             "cub space create aicr-node-review --component aicr-node-state --variant reviewed --stage Review",
-            `cub unit create --space aicr-node-review --provider None baseline-snapshot ${baselinePathForRecord}`,
-            `cub unit create --space aicr-node-review --provider None target-snapshot ${targetPathForRecord}`,
-            `cub unit create --space aicr-node-review --provider None snapshot-review ${reviewPathForRecord}`,
+            `cub unit create --space aicr-node-review --unreleasable baseline-snapshot ${baselinePathForRecord}`,
+            `cub unit create --space aicr-node-review --unreleasable target-snapshot ${targetPathForRecord}`,
+            `cub unit create --space aicr-node-review --unreleasable snapshot-review ${reviewPathForRecord}`,
           ],
         },
       },

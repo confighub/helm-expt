@@ -238,7 +238,7 @@ export function scanText(file, text, snapshot, { groups, unknownCommands = true,
       if (prose) continue;
       const entry = snapshot.commands[path];
       if (!entry) continue;
-      const allowed = new Set(entry.flags);
+      const allowed = new Set([...entry.flags, ...(entry.hiddenFlags ?? [])]);
       for (const token of tokens.slice(cursor)) {
         // A bare "--" ends the command's own flags; function arguments follow.
         if (token === "--") break;

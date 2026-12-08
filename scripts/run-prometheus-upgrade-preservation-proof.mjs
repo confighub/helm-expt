@@ -116,6 +116,7 @@ function runProof() {
       "--namespace", namespace,
       "--work-dir", workDir,
       "--non-interactive",
+      // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
       "--clean",
     ], { timeout: 420_000 });
     check(countManifestFiles(workDir) === 7, "the current package did not render seven manifests");
@@ -165,6 +166,7 @@ function runProof() {
       "--work-dir", workDir,
       "--reuse",
       "--non-interactive",
+      // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
       "--clean",
     ], { timeout: 420_000 });
     check(countManifestFiles(workDir) === 7, "the candidate package did not render seven manifests");

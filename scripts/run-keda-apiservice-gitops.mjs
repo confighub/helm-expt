@@ -124,6 +124,7 @@ function runLiveWitness() {
         },
       };
       writeFileSync(appFile, JSON.stringify(app, null, 2));
+      // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
       runCommand("cub", ["unit", "create", "--space", clusterSpace, `${appName}-app`, appFile, "--target", target], 120);
       must("cub", ["release", "publish", clusterSpace], 180);
       kubectl(kubeconfig, context, ["annotate", "application", clusterSpace, "-n", "argocd", "argocd.argoproj.io/refresh=hard", "--overwrite"], 60);

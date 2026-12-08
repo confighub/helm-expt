@@ -102,7 +102,7 @@ example in `data/config-workshop-command-contract/`.
 | Stage | Status | Example command |
 | --- | --- | --- |
 | select | real work | `cub installer inspect oci://<package-ref> --json` |
-| materialize | real work for Helm, recorded no-op for already-rendered YAML | `cub helm template nginx nginx --repo https://charts.bitnami.com/bitnami --version 24.0.2 --namespace nginx --values reviewed-values.yaml --output-dir ./rendered` |
+| materialize | real work for Helm, recorded no-op for already-rendered YAML | `helm template nginx nginx --repo https://charts.bitnami.com/bitnami --version 24.0.2 --namespace nginx --values reviewed-values.yaml --output-dir ./rendered` |
 | check | local advisory | `cub check --format json --output cub-check.json ./rendered` |
 | record | machine-readable | `node scripts/create-config-workshop-result.mjs --candidate ./rendered --cub-check cub-check.json --output workshop-result.json` |
 | retain | managed, dry-run first | `cub variant upload --dry-run --component <name> --variant <name> --space <space> ./rendered` |

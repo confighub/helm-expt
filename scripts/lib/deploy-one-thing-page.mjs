@@ -69,9 +69,11 @@ const RELEASE_STATEMENTS = [
 
 // A command from the clean-up run's log, written with the page's names.
 const CLEANUP_COMMANDS = {
-  previewDev: `cub variant delete ${SPACE}-dev --force --dry-run`, // cub-surface-ignore: needs cub v0.11.27 or later, and tests/cub-help-surface.json still records v0.8.7
-  deleteDev: `cub variant delete ${SPACE}-dev --force`, // cub-surface-ignore: needs cub v0.11.27 or later, and tests/cub-help-surface.json still records v0.8.7
-  deleteBase: `cub variant delete ${SPACE}`, // cub-surface-ignore: needs cub v0.11.27 or later, and tests/cub-help-surface.json still records v0.8.7
+  revert: `cub unit revert --space ${SPACE}-dev nginx HeadRevisionNum`,
+  publishDev: `cub release publish ${SPACE}-dev`,
+  previewDev: `cub variant delete ${SPACE}-dev --force --dry-run`,
+  deleteDev: `cub variant delete ${SPACE}-dev --force`,
+  deleteBase: `cub variant delete ${SPACE}`,
   clusterDown: `cub cluster down --name ${CLUSTER} --delete-config`,
   oldDelete: `cub unit delete --space ${CLUSTER}-argo-apps ${SPACE}-dev`,
 };
@@ -303,6 +305,11 @@ export function deployOneThingGuide({ listing, walkLog, releaseLog, cleanupLog, 
     </section>
     <section aria-labelledby="go-back">
       <h2 id="go-back">6. Go back</h2>
+      <p>To take back one change, revert it and publish again. In the run of ${CLEANUP_DATE} this put the Deployment back from two replicas to one.</p>
+      ${commandBlock([
+        { comment: "take back the latest change to the Unit, as a new revision", cmd: CLEANUP_COMMANDS.revert },
+        { comment: "release the result", cmd: CLEANUP_COMMANDS.publishDev },
+      ])}
       <p>To remove everything, run the commands below. They delete what the earlier commands created, so run them only on names you chose.</p>
       ${commandBlock([
         { comment: "see what deleting the dev variant would remove", cmd: CLEANUP_COMMANDS.previewDev },

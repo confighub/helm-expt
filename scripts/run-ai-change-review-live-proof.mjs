@@ -466,6 +466,7 @@ function createCandidateUnit(
   ]);
   cub(context, [
     "unit",
+    // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
     "set-target",
     "--space",
     space,

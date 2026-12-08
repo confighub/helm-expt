@@ -255,7 +255,7 @@ function checkItems(items, snapshot, { file, assumeCub }) {
   }
   const entry = snapshot.commands[path];
   if (!entry) return { status: "checked", violations };
-  const allowed = new Set(entry.flags);
+  const allowed = new Set([...entry.flags, ...(entry.hiddenFlags ?? [])]);
   for (const item of items.slice(cursor)) {
     if (item.kind !== "lit") continue;
     const flag = item.text.match(/^(--[a-z][a-z0-9-]*)/)?.[1];
@@ -364,7 +364,7 @@ export function scanScriptSource(file, source, snapshot) {
     if (token.type === "id" && variables.has(token.text) && tokens[at + 1]?.text === "." && tokens[at + 2]?.text === "push" && tokens[at + 3]?.text === "(") {
       const close = closer(tokens, at + 3);
       const { path, entry } = variables.get(token.text);
-      const allowed = new Set(entry.flags);
+      const allowed = new Set([...entry.flags, ...(entry.hiddenFlags ?? [])]);
       const global = new Set(snapshot.globalFlags);
       for (let inner = at + 4; inner < close; inner += 1) {
         const literal = tokens[inner];

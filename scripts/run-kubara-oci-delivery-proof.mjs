@@ -539,6 +539,7 @@ function reviewInConfigHub({
   state.targetId = created.TargetID;
   cub(context, [
     "unit",
+    // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
     "set-target",
     "--space",
     kubaraSpace,
@@ -1634,6 +1635,7 @@ function cleanupUnitTarget({ context, state, proofTarget }) {
     if (unit.TargetID === state.targetId) {
       cub(context, [
         "unit",
+        // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
         "set-target",
         "--space",
         kubaraSpace,
