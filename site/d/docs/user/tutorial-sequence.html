@@ -749,7 +749,7 @@ export PATH=&quot;$HOME/go/bin:$PATH&quot;
 
 cub context get -o json
 cub space list -o json</code></pre>
-<p>The installer plugin is released for macOS and Linux on AMD64 and ARM64. <code>cub plugin install</code> downloads the matching binary. For a later release, run <code>cub plugin upgrade installer</code>. An early source-built copy may need to be uninstalled once before the released plugin can be installed.</p>
+<p>The installer plugin is released for macOS and Linux on AMD64 and ARM64. <code>cub plugin install</code> downloads the matching binary. For a later release, run the same <code>cub plugin install</code> line again. It upgrades in place. An early source-built copy may need to be uninstalled once before the released plugin can be installed.</p>
 <p><code>cub installer setup</code> shells out to <code>kustomize build</code>; the first setup fails if <code>kustomize</code> is not on <code>PATH</code>. The tutorials do not require <code>helm</code>.</p>
 <p><code>cub context get -o json</code> proves a context is selected. <code>cub space list -o json</code> is the useful auth check for the upload tutorials. If it fails with an authentication problem, run:</p>
 <pre><code>cub auth login</code></pre>

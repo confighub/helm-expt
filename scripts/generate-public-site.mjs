@@ -2459,6 +2459,8 @@ function buildLlmsTxt() {
 
 ConfigHub is a hosted service that stores finished Kubernetes YAML, one object at a time, with every change and the reason for it. Argo CD or Flux pull it from ConfigHub the way they pull a chart from an OCI registry, in place of the Git folder they read today. This site, the ConfigHub Workshop, is a public set of examples for that service. Local cub checks and the Workshop Catalog are free with no account, exported bundles stay standard Kubernetes YAML and OCI with no lock-in, and ConfigHub Spaces, Targets, Triggers and Workers are created via cub CLI commands, onboarding scripts or the API rather than declarative YAML files today (see [Common questions](${SITE_BASE_URL}ask.html#faq)). [How ConfigHub works](${SITE_BASE_URL}how-confighub-works.html) says where release, promote, approve and roll back fit, and the [official ConfigHub tutorial](https://docs.confighub.com/get-started/tutorial/) takes one component from its first upload to production.
 
+An agent that runs \`cub\` should set \`CONFIGHUB_AGENT\` to its name on every command. With it set, \`cub\` never prompts and refuses a write that has no \`--change-desc\`, so give each write a reason. ConfigHub then shows which changes an agent made.
+
 - [Configs](${SITE_BASE_URL}configs.json): the Configs section, one row per Catalog entry with its format, version, base, object count, flattening verdict and listing URL. Schema: ${SITE_BASE_URL}configs.schema.json.
 - [Stacks](${SITE_BASE_URL}stacks.json): the Stacks section, one row per shipped stack with its parts, whether each part was checked, and the cub stack check command to try it. Schema: ${SITE_BASE_URL}stacks.schema.json.
 - [Apps](${SITE_BASE_URL}apps.json): the Apps section, one row per worked example app with its delivery, its default-branch address and the commit it was last checked at. Schema: ${SITE_BASE_URL}apps.schema.json.
@@ -5075,7 +5077,7 @@ ${INSTALLER_PLUGIN_INSTALL_COMMAND}
 cub installer version
 kustomize version</code></pre>
     <p>The plugin release contains the program for your operating system. You do not need Go.</p>
-    <p>If cub is already installed, run <code>cub upgrade</code> first. Upgrade the plugin separately with <code>cub plugin upgrade installer</code>.</p>
+    <p>If cub is already installed, run <code>cub upgrade</code> first. Run the same <code>cub plugin install</code> line again to upgrade the plugin.</p>
     <p>If <code>kustomize version</code> fails, follow the <a href="${KUSTOMIZE_INSTALL_URL}">official Kustomize installation instructions</a>.</p>
     ${installerCommandNoteHtml()}
   </section>
@@ -5862,7 +5864,7 @@ export PATH="$HOME/.confighub/bin:$PATH"
 ${INSTALLER_PLUGIN_INSTALL_COMMAND}
 cub installer version
 kustomize version</code></pre>
-  <p>The cub installation script puts the CLI at <code>~/.confighub/bin/cub</code>. <code>cub plugin install</code> downloads the release for your operating system and architecture. If cub is already installed, run <code>cub upgrade</code> first. Upgrade the plugin separately with <code>cub plugin upgrade installer</code>. If <code>kustomize version</code> fails, use the <a href="${KUSTOMIZE_INSTALL_URL}">official kustomize installation instructions</a>; Go is not required to install cub installer. If you installed an early source build with no recorded source, run <code>cub plugin uninstall installer</code> once, then repeat the install command above. Full cub setup notes are in the <a href="${confighubOutboundUrl(CONFIGHUB_DOCS_SETUP_URL, "try")}">ConfigHub docs</a>.</p>
+  <p>The cub installation script puts the CLI at <code>~/.confighub/bin/cub</code>. <code>cub plugin install</code> downloads the release for your operating system and architecture. If cub is already installed, run <code>cub upgrade</code> first. Run the same <code>cub plugin install</code> line again to upgrade the plugin. If <code>kustomize version</code> fails, use the <a href="${KUSTOMIZE_INSTALL_URL}">official kustomize installation instructions</a>; Go is not required to install cub installer. If you installed an early source build with no recorded source, run <code>cub plugin uninstall installer</code> once, then repeat the install command above. Full cub setup notes are in the <a href="${confighubOutboundUrl(CONFIGHUB_DOCS_SETUP_URL, "try")}">ConfigHub docs</a>.</p>
   <p>The catalog paths on this page run on your laptop and need no sign-in anywhere.</p>
   ${installerCommandNoteHtml()}
 
