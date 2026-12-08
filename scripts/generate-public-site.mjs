@@ -24,7 +24,7 @@ import { appLearningPathsHtml } from "./lib/app-learning-paths.mjs";
 import { BEFORE_AFTER_PAGES, beforeAfterAssets, beforeAfterGalleryHtml, beforeAfterPage, GPU_ENTRY, SIMPLE_PAGES, simpleBeforeAfterPage } from "./lib/before-after-pages.mjs";
 import { gitopsOnboardingGuide, sveltosOnboardingGuide } from "./lib/gitops-onboarding-pages.mjs";
 import { upstreamObservation } from "./lib/upstream-availability.mjs";
-import { deployOneThingGuide, DEPLOY_ONE_ENTRY, DEPLOY_ONE_RELEASE_WALK_PATH, DEPLOY_ONE_WALK_PATH } from "./lib/deploy-one-thing-page.mjs";
+import { deployOneThingGuide, DEPLOY_ONE_CLEANUP_WALK_PATH, DEPLOY_ONE_ENTRY, DEPLOY_ONE_RELEASE_WALK_PATH, DEPLOY_ONE_WALK_PATH } from "./lib/deploy-one-thing-page.mjs";
 import { eksInferencePage, EKS_INFERENCE_CHARTS, EKS_INFERENCE_CLOSURE, EKS_INFERENCE_MANIFEST, EKS_INFERENCE_PAGE_FILE, EKS_INFERENCE_PAGE_TITLE, EKS_INFERENCE_RUN_LOG } from "./lib/eks-inference-page.mjs";
 import { nvkePage, NVKE_PAGE_FILE, NVKE_PAGE_TITLE } from "./lib/nvke-page.mjs";
 import { AREAS, AREA_LABELS, areaForDoc, isContributorDoc } from "./lib/doc-area-map.mjs";
@@ -8761,12 +8761,13 @@ function gitopsOnboardingHtml(kind) {
 }
 
 // The Guide that follows one Catalog entry from its exact objects to a release.
-// Its commands come from the entry's listing and from two dated logs.
+// Its commands come from the entry's listing and from three dated logs.
 function deployOneThingHtml() {
   return splitGuideHtml(deployOneThingGuide({
     listing: readListingFile(DEPLOY_ONE_ENTRY),
     walkLog: readFileSync(join(repoRoot, DEPLOY_ONE_WALK_PATH), "utf8"),
     releaseLog: readFileSync(join(repoRoot, DEPLOY_ONE_RELEASE_WALK_PATH), "utf8"),
+    cleanupLog: readFileSync(join(repoRoot, DEPLOY_ONE_CLEANUP_WALK_PATH), "utf8"),
     check,
     commandBlock,
     markdownLikeTable,
