@@ -49,6 +49,7 @@ import {
   write,
   writeYaml,
 } from "./proof-common.mjs";
+import { adoptSetNamespace, checkNamespaceMove, hasNamespaceStep, namespaceTransformers, takesNamespaceStep } from "./namespace-step.mjs";
 import { verifyEffectiveValuesBinding } from "./effective-values-binding.mjs";
 import { installerPackageVersion } from "./installer-package-version.mjs";
 import { testEffectiveValuesBinding } from "../../tests/effective-values-binding.test.mjs";
@@ -561,6 +562,24 @@ function generateProof(ctx) {
   console.log(`Wrote ${relativeRepo(proofRoot)}`);
 }
 
+// The kit gives a package the set-namespace step, ahead of any transformer the
+// declaration lists, so the namespace asked for at install is the one the
+// objects get, with a step for each object the chart renders elsewhere. Two kinds of package are left as they are: a version published
+// before the step, which is never rebuilt
+// (data/package-updates/published-without-namespace-step.yaml), and a
+// declaration that lists set-namespace itself.
+function kitAddsNamespaceStep(ctx) {
+  const { chart } = ctx;
+  return !hasNamespaceStep(ctx.spec.packageTransformers) && takesNamespaceStep(chart.repository, chart.name, chart.version);
+}
+
+function packageTransformers(ctx) {
+  const declared = ctx.spec.packageTransformers ?? [];
+  if (!kitAddsNamespaceStep(ctx)) return declared;
+  const rendered = ctx.variants.map((variant) => readFileSync(join(revisionRoot(ctx, variant.name), "rendered", "release-objects.yaml"), "utf8"));
+  return [...namespaceTransformers(ctx.chartRef, ctx.chart.namespace, rendered), ...declared];
+}
+
 function generatePackage(ctx) {
   const { chart, variants, packageRoot, packageRelative, receiptPath } = ctx;
   verifyProof(ctx);
@@ -589,7 +608,7 @@ function generatePackage(ctx) {
             },
           }
         : {}),
-      ...(ctx.spec.packageTransformers?.length ? { transformers: ctx.spec.packageTransformers } : {}),
+      ...(packageTransformers(ctx).length ? { transformers: packageTransformers(ctx) } : {}),
     },
   });
   if (variants.some((variant) => hasTargetFacts(variant))) {
@@ -885,10 +904,12 @@ function verifyPackage(ctx) {
   if (ctx.spec.packageInputs?.length) {
     check(stableJson(installer.spec.inputs ?? []) === stableJson(ctx.spec.packageInputs), "package inputs must match proof spec");
   }
-  if (ctx.spec.packageTransformers?.length) {
+  if (packageTransformers(ctx).length) {
     check(
-      stableJson(installer.spec.transformers ?? []) === stableJson(ctx.spec.packageTransformers),
-      "package transformers must match proof spec",
+      stableJson(installer.spec.transformers ?? []) === stableJson(packageTransformers(ctx)),
+      kitAddsNamespaceStep(ctx)
+        ? "package transformers must be the set-namespace step followed by the proof spec's"
+        : "package transformers must match proof spec",
     );
   }
   for (const variant of variants) {
@@ -1047,6 +1068,10 @@ function verifySetupVariant(ctx, tempRoot, variant, receipt) {
   const cubFiles = objectFilesFromDirs([join(workDir, "out", "manifests"), join(workDir, "out", "secrets")]);
   const cubYaml = cubFiles.map((file) => file.yaml).join("\n---\n");
   const semantic = canonicalObjectMaps(helmYaml, cubYaml);
+  if (kitAddsNamespaceStep(ctx)) {
+    adoptSetNamespace(semantic, chart.namespace);
+    checkNamespaceMove({ ref: `${ctx.chartRef} ${variant.name}`, namespace: chart.namespace, packageRoot: ctx.packageRoot, base: variant.base, tempRoot });
+  }
   const helmObjects = new Set(Object.keys(semantic.helm));
   const cubObjects = new Set(Object.keys(semantic.cub));
   check(helmObjects.size === variant.expectedObjectCount, `${variant.name} Helm object count mismatch`);
