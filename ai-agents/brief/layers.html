@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="03 · The Reframe: Build config confidence in 3 layers — Plugin (Zero Hub mode), Local Hub, and Cloud Hub.">
+<title>04 · Build Confidence in Layers · ConfigHub Editorial Brief</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">CONFIG IS THE NEW BOTTLENECK</span>
+  </header>
+
+  <nav class="pager-top" aria-label="Brief pages">
+    <a href="index.html">01 Short version</a>
+    <a href="problem.html">02 Problem</a>
+    <a href="ownership.html">03 Ownership</a>
+    <a href="layers.html" aria-current="page">04 Layers</a>
+    <a href="demos.html">05 Demos</a>
+    <a class="pager-back" href="../index.html">Full site ↗</a>
+  </nav>
+
+  <p class="kicker">03 · The reframe</p>
+  <h1>The real bottleneck is config confidence.</h1>
+
+  <div class="quote-band">
+    There's no agent you can't let touch config. There's only config you haven't <em>guarded</em> yet.
+  </div>
+
+  <p class="lead">Nobody sets up Spaces, Units, and ChangeWorkflows before they have felt config pain. Push deterministic checks down to a 7 MB local binary first, and add hub governance only when you need team sharing or hard production boundaries.</p>
+
+  <p class="prompt-q">What would you need to see to trust an agent change you didn't watch live?</p>
+
+  <section class="band" aria-label="Three-layer confidence stack">
+    <p class="band-kicker">Build confidence in layers · Read it bottom up</p>
+    <div class="layers">
+      <div class="layer-box layer-3">
+        <span class="layer-tag">Layer 3</span>
+        <span class="layer-name">Cloud Hub</span>
+        <span class="layer-desc">Human Web GUI approval, 403 ServiceAccount RBAC, remote sandboxes &amp; team ChangeSets</span>
+      </div>
+      <div class="layer-box layer-2">
+        <span class="layer-tag">Layer 2</span>
+        <span class="layer-name">Local Hub</span>
+        <span class="layer-desc">Official <code>cub-server local</code>, staging/prod Variants, auto-carried history, <code>cub local push</code></span>
+      </div>
+      <div class="layer-box layer-1">
+        <span class="layer-tag">Layer 1</span>
+        <span class="layer-name">Plugin (Zero Hub mode)</span>
+        <span class="layer-desc">7 MB MIT binary, ~20 ms <code>PreToolUse</code> holds, Claude + Codex + Antigravity, OSC 7501</span>
+      </div>
+    </div>
+  </section>
+  <p class="source-note">One binary, one open MIT intent-record format — add layers without rewriting your repo or changing agents.</p>
+
+  <div class="cols-3">
+    <div class="ruled-col">
+      <p class="col-kicker">One install from Claude</p>
+      <p>Start with just the 7 MB plugin — zero <code>cub</code>, zero account. When you want a hub, typing <code>y</code> installs real <code>cub</code> + <code>server</code> plugin automatically.</p>
+    </div>
+    <div class="ruled-col">
+      <p class="col-kicker">One install from cub</p>
+      <p>Already use ConfigHub? Core <code>cub --help-overview</code>, <code>cub unit blame</code>, and <code>cub agent run</code> work straight out of the box.</p>
+    </div>
+    <div class="ruled-col">
+      <p class="col-kicker">Three fields on every change</p>
+      <p><strong>Auth</strong> (ServiceAccount), <strong>Intent</strong> (task + prompt), and <strong>Return address</strong> (<code>CONFIGHUB_AGENT</code> auto-exported on startup).</p>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>CONFIGHUB.COM · EDITORIAL BRIEF</span>
+    <span class="foot-nav">
+      <a href="ownership.html">← 03</a>
+      <span>04 / 05</span>
+      <a href="demos.html">05 Demos →</a>
+    </span>
+  </footer>
+</main>
+</body>
+</html>

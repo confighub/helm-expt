@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="02 · Ownership Matrix: Decide cleanly what Git owns, what Plugin (Zero Hub mode) owns locally, and what Cloud Hub owns for teams and remote agents.">
+<title>03 · Who Owns What · ConfigHub Editorial Brief</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">CONFIG IS THE NEW BOTTLENECK</span>
+  </header>
+
+  <nav class="pager-top" aria-label="Brief pages">
+    <a href="index.html">01 Short version</a>
+    <a href="problem.html">02 Problem</a>
+    <a href="ownership.html" aria-current="page">03 Ownership</a>
+    <a href="layers.html">04 Layers</a>
+    <a href="demos.html">05 Demos</a>
+    <a class="pager-back" href="../index.html">Full site ↗</a>
+  </nav>
+
+  <p class="kicker">02 · Who owns what</p>
+  <h1>Seven handoff jobs. Give each one to the right layer.</h1>
+  <p class="lead">Ordered from simplest to full team scale — starting with just <strong>Plugin (Zero Hub mode)</strong> (no hub, no sign-in) and stepping up seamlessly to full <strong>ConfigHub Cloud Hub</strong>.</p>
+
+  <section class="band" aria-label="Ownership matrix">
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>Handoff challenge</th>
+          <th>Git</th>
+          <th>Plugin<br>(Zero Hub)</th>
+          <th>Cloud Hub</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Source code, PRs &amp; design ADRs</td>
+          <td><span class="sq sq-git" title="Owns it"></span></td>
+          <td><span class="sq sq-dot"></span></td>
+          <td><span class="sq sq-dot"></span></td>
+        </tr>
+        <tr>
+          <td>01 · Zero context bloat &amp; cache intact<small>Silent on code; injects only on touched config</small></td>
+          <td><span class="sq sq-dot"></span></td>
+          <td><span class="sq sq-plugin" title="Owns it"></span></td>
+          <td><span class="sq sq-backup-hub" title="Backs it up"></span></td>
+        </tr>
+        <tr>
+          <td>02 · Zero handoff.md decay<small>Exact diffs + verbatim prompt across quota hits</small></td>
+          <td><span class="sq sq-dot"></span></td>
+          <td><span class="sq sq-plugin" title="Owns it"></span></td>
+          <td><span class="sq sq-backup-hub" title="Backs it up"></span></td>
+        </tr>
+        <tr>
+          <td>03 · Intent &amp; rejected choices<small>Preserves chose + weighed (e.g. 1000 → 429)</small></td>
+          <td><span class="sq sq-dot"></span></td>
+          <td><span class="sq sq-plugin" title="Owns it"></span></td>
+          <td><span class="sq sq-backup-hub" title="Backs it up"></span></td>
+        </tr>
+        <tr>
+          <td>04 · Cross-harness rule enforcement<small>20 ms Go hooks under Claude, Codex &amp; AGY</small></td>
+          <td><span class="sq sq-dot"></span></td>
+          <td><span class="sq sq-plugin" title="Owns it"></span></td>
+          <td><span class="sq sq-backup-hub" title="Backs it up"></span></td>
+        </tr>
+        <tr>
+          <td>05 · No wrapper lock-in (harness squeeze)<small>Runs invisibly inside first-party CLIs &amp; Rex</small></td>
+          <td><span class="sq sq-dot"></span></td>
+          <td><span class="sq sq-plugin" title="Owns it"></span></td>
+          <td><span class="sq sq-backup-hub" title="Backs it up"></span></td>
+        </tr>
+        <tr>
+          <td>06 · Team ChangeSets &amp; 403 prod RBAC<small>Sequentializes concurrent releases; proposer != approver</small></td>
+          <td><span class="sq sq-dot"></span></td>
+          <td><span class="sq sq-dot"></span></td>
+          <td><span class="sq sq-hub" title="Owns it"></span></td>
+        </tr>
+        <tr>
+          <td>07 · Local-to-cloud seam &amp; remote agents<small>Teammates &amp; CI sandboxes share live blame</small></td>
+          <td><span class="sq sq-dot"></span></td>
+          <td><span class="sq sq-dot"></span></td>
+          <td><span class="sq sq-hub" title="Owns it"></span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="matrix-legend">
+      <span><i class="lg-solid"></i> Owns it</span>
+      <span><i class="lg-hollow"></i> Extends &amp; backs it up</span>
+    </div>
+  </section>
+
+  <div class="cols-3">
+    <div class="ruled-col">
+      <p class="col-kicker">Git</p>
+      <p>Keep source code, PR discussions, ADRs, and research notebooks in Git. Nothing in ConfigHub asks you to move code out of Git.</p>
+    </div>
+    <div class="ruled-col">
+      <p class="col-kicker">Plugin (Zero Hub mode)</p>
+      <p>Solves challenges 01–05 on a single laptop with zero sign-in and no <code>cub</code> install — stopping silent reverts in 20 ms across Claude, Codex, and Antigravity.</p>
+    </div>
+    <div class="ruled-col">
+      <p class="col-kicker">Cloud Hub</p>
+      <p>Takes over cleanly at 06–07: sequentializes concurrent agent releases, enforces cryptographic <code>ServiceAccount</code> gates, and connects remote sandboxes.</p>
+    </div>
+  </div>
+
+  <div class="warm-box">
+    <p class="box-kicker">Full 7-step reference</p>
+    <p>See the companion table with direct demo links on GitHub: <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/context-handoff-scorecard.md">docs/context-handoff-scorecard.md →</a></p>
+  </div>
+
+  <footer class="foot">
+    <span>CONFIGHUB.COM · EDITORIAL BRIEF</span>
+    <span class="foot-nav">
+      <a href="problem.html">← 02</a>
+      <span>03 / 05</span>
+      <a href="layers.html">04 Layers →</a>
+    </span>
+  </footer>
+</main>
+</body>
+</html>
