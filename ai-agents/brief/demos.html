@@ -37,7 +37,7 @@
   <p class="lead">Every clip below runs on a real developer failure mode — separate-worktree <code>.env</code> clobbers on an innocent billing PR, mid-flight quota rollovers, and concurrent Cloud Hub releases — with zero contrived deploys.</p>
 
   <section class="term-band" aria-label="What a reviewer sees">
-    <p class="term-kicker">What the hook &amp; hub enforce · Verified v0.99.56</p>
+    <p class="term-kicker">What the hook &amp; hub enforce · Verified v0.99.57</p>
     <div class="term-row"><span class="term-ok"><b>✓</b> normal code edit</span><span class="term-val">0 extra tokens (hook stays silent)</span></div>
     <div class="term-row"><span class="term-ok"><b>✓</b> .env reset (600 → 100)</span><span class="term-val">blocked in 19 ms; quoted chose + weighed</span></div>
     <div class="term-row"><span class="term-ok"><b>✓</b> fly secrets set -a prod</span><span class="term-val">held in Go hook + OSC 7501 to Rex</span></div>
@@ -62,12 +62,12 @@
       <span class="demo-tag">Plugin (Zero Hub) → Cloud Hub · Steps 2, 4, 5</span>
     </div>
     <p class="demo-caption">Claude hits quota without writing <code>handoff.md</code>; Codex opens cold, receives Claude's verbatim quote, Antigravity stays synced, and <code>cub local push</code> upgrades in one command.</p>
-    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/rex-quota-rollover-poster.png?v=3">
-      <source src="../assets/rex-quota-rollover-demo.mp4?v=3" type="video/mp4">
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/rex-quota-rollover-poster.png?v=4">
+      <source src="../assets/rex-quota-rollover-demo.mp4?v=4" type="video/mp4">
     </video>
   </article>
 
-  <article class="demo-block" style="border-bottom:none;padding-bottom:0">
+  <article class="demo-block">
     <div class="demo-meta">
       <h2>03 · Concurrent releases &amp; remote agents</h2>
       <span class="demo-tag">Full ConfigHub Cloud Hub · Steps 6 &amp; 7</span>
@@ -75,6 +75,28 @@
     <p class="demo-caption"><code>ChangeSet cs-18</code> sequentializes incompatible edits across machines, server RBAC returns <code>403</code> on remote self-approval, and Bob runs live <code>cub unit blame</code> from another laptop.</p>
     <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/rex-team-cloud-hub-poster.png?v=3">
       <source src="../assets/rex-team-cloud-hub-demo.mp4?v=3" type="video/mp4">
+    </video>
+  </article>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>04 · 3-agent Cloud Hub coordination (Claude + Codex + AGY)</h2>
+      <span class="demo-tag">Plugin v0.99.57 + Cloud Hub</span>
+    </div>
+    <p class="demo-caption">Zero ConfigHub prompt pasting: all 3 harnesses auto-stamp <code>claude-mac-a7f3</code>, <code>codex-mac-9b1c</code>, and <code>agy-mac-f42e</code> with clickable <code>session_id</code> back-links and read-only <code>cub agent status</code>.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/david-3-agent-poster.png?v=1">
+      <source src="../assets/david-3-agent-cloud-hub.mp4?v=1" type="video/mp4">
+    </video>
+  </article>
+
+  <article class="demo-block" style="border-bottom:none;padding-bottom:0">
+    <div class="demo-meta">
+      <h2>05 · Side-by-side: Plain Git vs. Plugin + ConfigHub</h2>
+      <span class="demo-tag">3 Separate Worktrees · 0 Git Conflicts vs. 0 Reverts</span>
+    </div>
+    <p class="demo-caption">The exact same 3-agent task across <code>wt/flash-sale</code>, <code>wt/billing-pr</code>, and <code>wt/perf</code> — showing how plain Git ships a silent OOM + 429 incident with 0 merge conflicts while ConfigHub ships cleanly in 1 tap.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/git-vs-confighub-poster.png?v=1">
+      <source src="../assets/git-vs-confighub-side-by-side.mp4?v=1" type="video/mp4">
     </video>
   </article>
 
