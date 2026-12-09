@@ -722,14 +722,15 @@
   <main>
     <article class="doc-body">
 
-<p><code>cub helm template</code> is the fast local render path:</p>
-<pre><code>chart + values + flags -&gt; rendered Kubernetes objects on disk/stdout</code></pre>
-<p>It is useful for inspection, debugging, CRD/resource split checks, and as the regular Helm baseline for equivalence receipts.</p>
+<p>Plain <code>helm template</code> is the fast local render path:</p>
+<pre><code>chart + values + flags -&gt; rendered Kubernetes objects on stdout</code></pre>
+<p>It is useful for inspection, debugging, CRD/resource split checks, and as the regular Helm baseline for equivalence receipts. It needs no ConfigHub server. Pass <code>--include-crds</code> to keep the chart's <code>crds/</code> directory in the output.</p>
+<p><code>cub helm template</code> is not a local renderer in the current plugin. It previews what <code>cub helm install</code> would create, update or empty, writes nothing, and needs a server connection. Earlier releases rendered locally, so notes dated before December 2026 may use it that way.</p>
 <p><code>cub helm install</code> is the fast ConfigHub action path:</p>
 <pre><code>chart + values + flags
 -&gt; &lt;component&gt;-helm Space with a HelmSource Unit
 -&gt; &lt;component&gt;-base Space with rendered Kubernetes Units</code></pre>
-<p>That is useful for storing an arbitrary chart and its inputs without first building a maintained catalog package. The base is untargeted. If no namespace is supplied, it uses <code>confighubplaceholder</code> until a deployment variant supplies the real namespace.</p>
+<p>That is useful for storing an arbitrary chart and its inputs without first building a maintained catalog package. The base is untargeted. The chart is rendered into its release namespace, <code>--namespace</code>, which defaults to the release name, so the base carries a real namespace rather than a placeholder.</p>
 <p>The direct command drops Helm hooks by default. <code>--include-hooks</code> keeps them as ordinary resources but does not run their Helm lifecycle. It includes CRDs unless <code>--skip-crds</code> is set. It cannot render charts that require live <code>lookup</code> results or non-default capability information.</p>
 <p>The maintained recipe path is different:</p>
 <p class="install-cub-note">New to <code>cub</code>? <a href="../../../try.html#install-cub">Install the cub CLI</a> first. Public catalog packages pull and render anonymously, and you sign in only once a command saves or changes ConfigHub data.</p>
