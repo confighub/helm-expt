@@ -31,9 +31,11 @@ literal objects.
 
 ## Not A Replacement For The Fast Paths
 
-`cub helm template` is the fast local render path for an arbitrary chart. Use it when the user wants
+Plain `helm template` is the fast local render path for an arbitrary chart. Use it when the user wants
 to inspect what a chart produces, debug values, or create a regular Helm
-baseline without a ConfigHub server connection.
+baseline without a ConfigHub server connection. `cub helm template` previews
+what `cub helm install` would store, needs a server connection, and writes
+nothing.
 
 `cub helm install` is the fast Helm-to-ConfigHub path. It stores the chart,
 values, and options in a Helm source Space and the rendered objects in a base
@@ -63,7 +65,8 @@ Command routing:
 
 | Need | Use |
 | --- | --- |
-| Render and inspect an arbitrary Helm chart locally. | `cub helm template` |
+| Render and inspect an arbitrary Helm chart locally. | `helm template` |
+| Preview what storing a chart in ConfigHub would change. | `cub helm template` |
 | Store an arbitrary chart and its rendered base in ConfigHub. | `cub helm install` |
 | Load rendered files or a literal OCI bundle into ConfigHub Units now. | `cub variant upload --component <name> --variant <name> <files-or-oci-ref>` |
 | Maintain a reviewed, variant-aware catalog entry. | `cub installer` recipe/package path |

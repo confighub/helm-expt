@@ -9493,7 +9493,7 @@ function chooseToolGuideHtml() {
       ["Tool", "Use it when", "What you get"],
       ["<code>cub config</code>, the workshop plugin", "You want the free path on a config, an app, or a stack: check, render, publish, verify, and upload.", "The objects and what a source hides, a CHECKED or REFUSED verdict on a stack, and a verified image with <code>--out oci://…</code>. No account."],
       ["<code>cub installer</code>", "You want a maintained catalog package with named bases, receipts, and an upgrade path.", "Render a reviewed preset and deliver it as a controller-native OCI, verified as it is pushed. Free on any catalog package. <code>cub package install</code> puts a catalog package into a ConfigHub Space in one command."],
-      ["<code>cub helm</code>", "You have an arbitrary chart and want a fast render or to store it in ConfigHub.", "<code>cub helm template</code> renders locally; <code>cub helm install</code> records the source and rendered base as Units. Preparation, not a catalog entry."],
+      ["<code>cub helm</code>", "You have an arbitrary chart and want a fast render or to store it in ConfigHub.", "Plain <code>helm template</code> renders locally. <code>cub helm template</code> previews what <code>cub helm install</code> would store and writes nothing. <code>cub helm install</code> records the source and rendered base as Units. Preparation, not a catalog entry."],
       ["The browser check", "You want to inspect rendered YAML without installing anything.", `An object review in your browser and a handoff prompt for your own AI. <a href="./ask.html">Is my configuration right?</a>`],
       ["Your own AI assistant", "You want an assistant to run the investigation and keep it tied to records.", `It renders, checks, proposes a candidate, or completes the ConfigHub handoff; you still check the files and diffs. <a href="./ai.html">Your assistant</a>`],
     ], { rawFirstColumn: true, rawThirdColumn: true })}
@@ -9514,7 +9514,8 @@ function chooseToolGuideHtml() {
     <p>You can move through these paths over time. You do not need the full catalog model on day one.</p>
     ${markdownLikeTable([
       ["Stage", "Command path", "Result"],
-      ["Inspect", "<code>cub helm template</code>", "Render an arbitrary chart locally and see the Kubernetes objects."],
+      ["Inspect", "<code>helm template</code>", "Render an arbitrary chart locally and see the Kubernetes objects."],
+      ["Preview an adoption", "<code>cub helm template</code>", "See which Units <code>cub helm install</code> would write, without writing them. It needs a ConfigHub connection."],
       ["Adopt a chart", "<code>cub helm install</code>", "Store a HelmSource Unit and the rendered base Units in two ConfigHub Spaces."],
       ["Adopt files or OCI", "<code>cub variant upload</code>", "Load rendered files or a literal configuration OCI into ConfigHub Units."],
       ["Use a maintained entry", "<code>cub installer setup --pull &lt;installer OCI ref&gt; --base &lt;base&gt;</code>", "Start from a reviewed package base with locks, values, receipts, and checks."],
@@ -9525,8 +9526,8 @@ function chooseToolGuideHtml() {
     <h3 id="not-in-catalog">When your chart is not in the catalog</h3>
     <p>When the exact chart and variant you want is not in the catalog, you render your own and bring it in. ConfigHub never needs one of our images to run a chart. Which path you take depends on what you mean to do.</p>
     <ul>
-      <li><strong>Just check it.</strong> Render it with <code>cub helm template</code> locally, or use the <a href="./ask.html">browser check</a>. No packaging, no account.</li>
-      <li><strong>Render and deliver it your way.</strong> Your own chart has no catalog package to pull, so render it with <code>cub helm template</code>, then deliver the reviewed objects as OCI. <code>cub installer</code> pulls a catalog package that already ships an image; it cannot pull a chart that has none.</li>
+      <li><strong>Just check it.</strong> Render it locally with plain <code>helm template</code>, or use the <a href="./ask.html">browser check</a>. No packaging, no account.</li>
+      <li><strong>Render and deliver it your way.</strong> Your own chart has no catalog package to pull, so render it with plain <code>helm template</code>, then deliver the reviewed objects as OCI. To store it in ConfigHub instead, preview the change with <code>cub helm template</code> and then run <code>cub helm install</code>. <code>cub installer</code> pulls a catalog package that already ships an image; it cannot pull a chart that has none.</li>
       <li><strong>Manage it in ConfigHub.</strong> <code>cub helm install</code> records the chart straight into Units, and from there you release, promote, and gate it.</li>
       <li><strong>Add it to the tested catalog for everyone.</strong> Send it through the <a href="https://github.com/confighub/helm-expt/issues/new?template=problem-chart.yml">problem chart template</a>, and a maintainer renders, checks, and publishes it as a base variant.</li>
     </ul>
@@ -11895,7 +11896,7 @@ Rendered 0 secret(s)</code></pre>
       <p><a href="./d/docs/demo/c3agent/fleet-config.html"><strong>Read the c3agent walkthrough</strong></a> · <a href="https://github.com/confighub/helm-expt/tree/main/examples/c3agent/fleet-config">Open the source files</a> · <a href="./d/data/c3agent-configuration-proof/summary.html">Check the live proof</a></p>
 
       <h3 id="bring-your-own">Bring your own Helm chart and values</h3>
-      <p>Render your own chart with <code>cub helm template</code>, check the exact objects on <a href="./ask.html#ai-values">Check my config</a>, then keep the result as files, as OCI, or in ConfigHub with <code>cub helm install</code>. <a href="./choose-a-tool.html#not-in-catalog">See the four paths for a chart the catalog does not have</a>, and <a href="./config.html#formats">where each setting belongs</a>. The <a href="./d/data/byo-helm-values-review/summary.html">worked NGINX review</a> starts with AI-written values, keeps the requested replica count, and corrects six settings before deployment.</p>
+      <p>Render your own chart with plain <code>helm template</code>, check the exact objects on <a href="./ask.html#ai-values">Check my config</a>, then keep the result as files, as OCI, or in ConfigHub with <code>cub helm install</code>, which <code>cub helm template</code> previews first. <a href="./choose-a-tool.html#not-in-catalog">See the four paths for a chart the catalog does not have</a>, and <a href="./config.html#formats">where each setting belongs</a>. The <a href="./d/data/byo-helm-values-review/summary.html">worked NGINX review</a> starts with AI-written values, keeps the requested replica count, and corrects six settings before deployment.</p>
     </section>
 
     <section aria-labelledby="start-modes">
