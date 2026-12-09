@@ -69,6 +69,7 @@ export function hasNamespaceStep(transformers) {
 }
 
 let registered;
+let handWritten;
 
 // The package versions published without the step, as packages/<repo>/<chart>/<version>.
 export function publishedWithoutNamespaceStep() {
@@ -77,13 +78,22 @@ export function publishedWithoutNamespaceStep() {
   const doc = existsSync(path) ? readYaml(path) : null;
   check(doc?.kind === "PackagesPublishedWithoutNamespaceStep", `${NAMESPACE_STEP_REGISTER}: expected kind PackagesPublishedWithoutNamespaceStep`);
   registered = new Set(doc.spec?.packages ?? []);
+  handWritten = new Set(doc.spec?.handWritten ?? []);
   return registered;
 }
 
+// The published versions whose step was written by hand.
+export function handWrittenNamespaceStep() {
+  publishedWithoutNamespaceStep();
+  return handWritten;
+}
+
 // Whether a generator gives this package version the step: every version does,
-// except the ones published before it.
+// except the ones published before it and the ones whose step was written by
+// hand.
 export function takesNamespaceStep(repository, chart, version) {
-  return !publishedWithoutNamespaceStep().has(`packages/${repository}/${chart}/${version}`);
+  const rel = `packages/${repository}/${chart}/${version}`;
+  return !publishedWithoutNamespaceStep().has(rel) && !handWrittenNamespaceStep().has(rel);
 }
 
 function sortedJSON(value) {

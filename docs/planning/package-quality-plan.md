@@ -125,11 +125,13 @@ are.
   `argo-cd-helm` sits beside `argocd`. The Catalog's Crossplane package is no
   longer published, and `data/ghcr-packages/not-published.yaml` records why
   (#2526).
-- **The namespace step, for one generator.** The generator that builds 69 of
-  the 110 affected charts now gives each new package version a namespace of
-  its own and the step that sets it, and checks that every object moves
-  (#2528). [Package updates](../reference/package-updates.md#the-namespace-step)
-  describes it.
+- **The namespace step, in every generator.** Every package version built
+  from now on carries the step that sets the namespace, with a step for each
+  object a chart renders into another namespace on purpose, and a check that
+  every object moves (#2528, then the proof kit and the successor track).
+  The 164 versions published without the step are listed and never rebuilt.
+  [Package updates](../reference/package-updates.md#the-namespace-step)
+  describes it. Three charts that nothing rebuilds still need it by hand.
 - **The nightly update.** It had ended red for eleven nights and its pull
   request had gone unmerged, so no chart had moved to a newer version. It now
   finishes its view refresh and ends red only for a new failure (#2527).
@@ -204,10 +206,12 @@ Points 4 to 7 are still open.
 
 ## Order of work
 
-1. Fix the namespace step in every package. The fix arrives with each chart's
-   next version, because a published version is never rebuilt. One generator
-   is done (#2528). Seven more build the other 41 charts. A chart with no newer
-   upstream version needs a package revision.
+1. Fix the namespace step in every package. The generators are done. The fix
+   arrives with each chart's next version, because a published version is
+   never rebuilt. Still to do: the three charts nothing rebuilds
+   (`bitnami/contour`, `bitnami/redis`, `projectcalico/tigera-operator`), the
+   Kubara, NVIDIA and AICR charts, whose next version a person adds, and any
+   chart with no newer upstream version, which needs a package revision.
 2. Take two or three packages through the maintainers' path: install the
    guardrails, upload the package, release it to a cluster, and record what
    the guardrails found. Show the maintainers the findings and the number of

@@ -98,22 +98,47 @@ previous version has.
 
 ### The namespace step
 
-A `next80` package built before December 2026 was rendered into the `default`
-namespace and has no step that sets the namespace, so `--namespace` at install
-is ignored (#2521). A published version is never rebuilt, so the fix arrives
-with each chart's next version:
+A package built before December 2026 has no step that sets the namespace, so
+`--namespace` at install is ignored and the objects stay in the namespace the
+chart was rendered into (#2521). A published version is never rebuilt, so the
+fix arrives with each chart's next version.
 
-- When the update moves a corpus row that names no namespace, it gives the row
-  the chart's own name as its namespace, as `cub helm install` does. A row that
-  already names a namespace keeps it.
-- The generator renders a row with a namespace into that namespace and adds a
-  `set-namespace` step to `installer.yaml`.
-- It then sets the package up a second time into a namespace no chart uses.
-  An object left in the rendered namespace fails the chart. The package receipt
-  records the result under `namespaceMove`, with a count of any other
-  namespace field that still names the rendered namespace.
+[`data/package-updates/published-without-namespace-step.yaml`](../../data/package-updates/published-without-namespace-step.yaml)
+lists the 164 package versions published without the step. Nothing is added to
+it. `node scripts/generate-package-upstreams.mjs --verify` fails on a package
+version that lacks the step and is not listed, and on a listed version that
+has it.
 
-The other families are not changed yet.
+Every version built after those carries the step
+([`scripts/lib/namespace-step.mjs`](../../scripts/lib/namespace-step.mjs)):
+
+- **The step.** `installer.yaml` gains a `set-namespace` transformer, which
+  sets the namespace asked for at install on every namespaced resource and on
+  RBAC subjects.
+- **Objects the chart puts elsewhere.** A chart may render a few objects into
+  another namespace on purpose, as cert-manager renders its leader-election
+  Roles into `kube-system`. `set-namespace` would move them, so each one gets
+  a step after it that puts the object back. The subjects of a RoleBinding
+  put back this way still follow the install namespace, where the
+  ServiceAccount is. The steps are derived from the render.
+- **The comparison with Helm.** The step writes a namespace where the chart
+  left one off: on an object, or on a ServiceAccount subject of a binding.
+  Those fields are accepted. Any other difference still fails.
+- **The move check.** The package is set up a second time into a namespace no
+  chart uses. An object left in the rendered namespace fails the chart.
+
+Which generators apply it:
+
+| Family | How a version gets the step |
+| --- | --- |
+| `proof-kit`, and every declaration on `scripts/lib/proof-kit.mjs`, which includes the Kubara and NVIDIA lists | The kit adds the step to every version that is not on the list, ahead of any transformer the declaration names. A declaration that names `set-namespace` itself is left as it is. |
+| `next80` | The update gives a corpus row that names no namespace the chart's own name, as `cub helm install` does. The generator renders the row into that namespace and adds the step. The package receipt records the move check under `namespaceMove`. |
+| `successor-track` | The same, and a version that is not on the list must name a namespace other than `default`. |
+| `bespoke` | Nothing rebuilds these three charts, so each needs the step written by hand in its next version. |
+
+The Kubara, NVIDIA and AICR lists hold versions that a catalog or an entry
+pins. A newer version of one of those charts gets the step when a person adds
+it.
 
 A declaration that pins its upstream archive by a constant SHA-256 (the ACK
 charts) or decides a base by a list of versions (kube-prometheus-stack's

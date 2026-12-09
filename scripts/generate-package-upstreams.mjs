@@ -28,7 +28,7 @@ import {
   nameProblems,
   shortNames,
 } from "./lib/ghcr-packages.mjs";
-import { NAMESPACE_STEP_REGISTER, publishedWithoutNamespaceStep } from "./lib/namespace-step.mjs";
+import { NAMESPACE_STEP_REGISTER, handWrittenNamespaceStep, publishedWithoutNamespaceStep } from "./lib/namespace-step.mjs";
 import { check, readYaml, repoRoot } from "./lib/proof-common.mjs";
 
 const mode = process.argv[2] ?? "--verify";
@@ -134,6 +134,10 @@ function namespaceStepProblems(entries) {
     }
   }
   for (const rel of listed) if (!seen.has(rel)) problems.push(`${rel} is listed and has no package`);
+  for (const rel of handWrittenNamespaceStep()) {
+    if (!seen.has(rel)) problems.push(`${rel} is listed as hand-written and has no package`);
+    else if (listed.has(rel)) problems.push(`${rel} is in both lists`);
+  }
   return problems;
 }
 

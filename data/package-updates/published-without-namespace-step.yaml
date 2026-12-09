@@ -178,3 +178,10 @@ spec:
     - "packages/velero/velero/12.1.0"
     - "packages/vm/victoria-logs-single/0.12.5"
     - "packages/vm/victoria-metrics-single/0.39.0"
+  # Versions whose set-namespace step was written by hand, before the
+  # generators wrote it. They are published, so the proof kit leaves them as
+  # they are.
+  handWritten:
+    - "packages/grafana/grafana/10.5.15"
+    - "packages/prometheus-community/prometheus/29.8.0"
+    - "packages/secrets-store-csi-driver/secrets-store-csi-driver/1.6.0"
