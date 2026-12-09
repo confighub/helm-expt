@@ -1,6 +1,6 @@
 import { scanDocs, localScanPolicy } from "./lib/local-rendered-object-scan.mjs";
 import { leadingBlankLinePruneMatches } from "./lib/variant-semantic-normalization.mjs";
-import { adoptSetNamespace, checkNamespaceMove, namespaceTransformers } from "./lib/namespace-step.mjs";
+import { adoptSetNamespace, checkNamespaceMove, namespaceTransformers, takesNamespaceStep } from "./lib/namespace-step.mjs";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, cpSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -479,10 +479,9 @@ function writePackageAndRunCub(chart, paths, releaseObjects, objects) {
           description: `${chart.ref} default variant rendered from ${chart.ref}@${chart.version}`,
         },
       ],
-      // A row the corpus gives its own namespace is rendered into it, and its
-      // package carries set-namespace, so the namespace asked for at install
-      // is the one the objects get. A row left on "default" keeps the package
-      // it was published with: a published version is never rebuilt.
+      // The package carries set-namespace, so the namespace asked for at
+      // install is the one the objects get. A version published before the
+      // step keeps the package it was published with.
       ...(hasNamespaceStep(chart) ? { transformers: namespaceTransformers(chart.ref, chart.namespace, [releaseObjects]) } : {}),
     },
   });
@@ -871,9 +870,14 @@ function runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObje
   };
 }
 
-// A corpus row with a namespace of its own gets the set-namespace step.
+// Every version gets the set-namespace step, except the versions published
+// before it (data/package-updates/published-without-namespace-step.yaml). A
+// version with the step is rendered into a namespace of its own, so its row
+// names one.
 function hasNamespaceStep(chart) {
-  return chart.namespace !== "default";
+  if (!takesNamespaceStep(chart.publisher, chart.chart, chart.version)) return false;
+  check(chart.namespace !== "default", `${chart.ref}@${chart.version} gets the set-namespace step, so its corpus row must name a namespace other than "default"`);
+  return true;
 }
 
 function verifyChart(chart, options) {
