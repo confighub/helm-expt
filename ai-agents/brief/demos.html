@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="04 · See It Work: Three 16-second real-world ConfigHub + Rex demos with zero contrived deploys.">
+<title>05 · See It Work · ConfigHub Editorial Brief</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">CONFIG IS THE NEW BOTTLENECK</span>
+  </header>
+
+  <nav class="pager-top" aria-label="Brief pages">
+    <a href="index.html">01 Short version</a>
+    <a href="problem.html">02 Problem</a>
+    <a href="ownership.html">03 Ownership</a>
+    <a href="layers.html">04 Layers</a>
+    <a href="demos.html" aria-current="page">05 Demos</a>
+    <a class="pager-back" href="../index.html">Full site ↗</a>
+  </nav>
+
+  <p class="kicker">04 · Proof it works</p>
+  <h1>Three 16-second demos. Zero contrived deploys.</h1>
+  <p class="lead">Every clip below runs on a real developer failure mode — same-branch <code>.env</code> resets, mid-flight quota rollovers, and concurrent Cloud Hub releases — with zero unmerged Kubernetes branches.</p>
+
+  <section class="term-band" aria-label="What a reviewer sees">
+    <p class="term-kicker">What the hook &amp; hub enforce · Verified v0.99.56</p>
+    <div class="term-row"><span class="term-ok"><b>✓</b> normal code edit</span><span class="term-val">0 extra tokens (hook stays silent)</span></div>
+    <div class="term-row"><span class="term-ok"><b>✓</b> .env reset (600 → 100)</span><span class="term-val">blocked in 19 ms; quoted chose + weighed</span></div>
+    <div class="term-row"><span class="term-ok"><b>✓</b> fly secrets set -a prod</span><span class="term-val">held in Go hook + OSC 7501 to Rex</span></div>
+    <div class="term-row"><span class="term-ok"><b>✓</b> concurrent CI sandbox</span><span class="term-val">sequenced by ChangeSet cs-18 + HTTP 403 SA</span></div>
+    <div class="term-row"><span class="term-ok"><b>→</b> approve prod rev #16</span><span class="term-val">1 tap on Android, iOS, or desktop Web GUI</span></div>
+  </section>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>01 · Same branch, zero Git conflict</h2>
+      <span class="demo-tag">Plugin (Zero Hub mode) · Steps 1, 3, 4, 5</span>
+    </div>
+    <p class="demo-caption">Normal code tests add 0 tokens; same-branch <code>.env</code> reset and direct <code>fly secrets set</code> are caught in 19 ms with rejected-choice recall (<code>1000 → 429</code>).</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/rex-live-catch-poster.png?v=3">
+      <source src="../assets/rex-confighub-20s-demo.mp4?v=3" type="video/mp4">
+    </video>
+  </article>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>02 · Mid-flight quota rollover (Claude → Codex → AGY)</h2>
+      <span class="demo-tag">Plugin (Zero Hub) → Cloud Hub · Steps 2, 4, 5</span>
+    </div>
+    <p class="demo-caption">Claude hits quota without writing <code>handoff.md</code>; Codex opens cold, receives Claude's verbatim quote, Antigravity stays synced, and <code>cub local push</code> upgrades in one command.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/rex-quota-rollover-poster.png?v=3">
+      <source src="../assets/rex-quota-rollover-demo.mp4?v=3" type="video/mp4">
+    </video>
+  </article>
+
+  <article class="demo-block" style="border-bottom:none;padding-bottom:0">
+    <div class="demo-meta">
+      <h2>03 · Concurrent releases &amp; remote agents</h2>
+      <span class="demo-tag">Full ConfigHub Cloud Hub · Steps 6 &amp; 7</span>
+    </div>
+    <p class="demo-caption"><code>ChangeSet cs-18</code> sequentializes incompatible edits across machines, server RBAC returns <code>403</code> on remote self-approval, and Bob runs live <code>cub unit blame</code> from another laptop.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/rex-team-cloud-hub-poster.png?v=3">
+      <source src="../assets/rex-team-cloud-hub-demo.mp4?v=3" type="video/mp4">
+    </video>
+  </article>
+
+  <div class="cols-2">
+    <div class="line-box">
+      <p class="box-kicker">Try Plugin (Zero Hub mode) now</p>
+      <h3>One command. Zero sign-in.</h3>
+      <div class="cmd-box">claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</div>
+    </div>
+    <div class="line-box">
+      <p class="box-kicker">Go deeper</p>
+      <h3>Timing flows &amp; open spec</h3>
+      <p>Full timing diagrams on <a href="../docs/rex.html">docs/rex.html →</a><br>Open MIT record &amp; OSC 7501 spec: <a href="../docs/intent-record-spec.html">intent-record-spec.html →</a><br>Swarms comparison: <a href="../swarms.html">swarms.html →</a></p>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>CONFIGHUB.COM · EDITORIAL BRIEF</span>
+    <span class="foot-nav">
+      <a href="layers.html">← 04</a>
+      <span>05 / 05</span>
+      <a href="index.html">Back to 01 ↺</a>
+    </span>
+  </footer>
+</main>
+</body>
+</html>
