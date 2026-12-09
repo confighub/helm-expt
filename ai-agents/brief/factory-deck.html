@@ -140,24 +140,28 @@ code {
 .step-v-h { font-weight: 600; font-size: 1rem; color: var(--on-dark); margin: 0 0 2px; }
 .step-v-p { font-size: 0.85rem; color: var(--on-dark-muted); margin: 0; line-height: 1.4; }
 
-/* Slide 2: Big stat left + real terminal right */
+/* Slide 2: Plain 3-beat human story left + real terminal right */
 .split-45-55 {
-  display: grid; grid-template-columns: 0.9fr 1.15fr; gap: 44px;
+  display: grid; grid-template-columns: 0.92fr 1.15fr; gap: 44px;
   align-items: center; flex: 1;
 }
-.giant {
-  font-family: var(--display); font-size: 4.1rem; font-weight: 600;
-  line-height: 0.95; letter-spacing: -0.04em; color: var(--accent); margin: 0 0 8px;
+.beats { display: flex; flex-direction: column; gap: 14px; margin: 0 0 22px; }
+.beat { border-left: 2px solid var(--rule); padding-left: 14px; }
+.beat.beat-hit { border-left-color: var(--accent); }
+.beat-t {
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); margin: 0 0 3px;
 }
-.giant-cap { font-size: 0.98rem; line-height: 1.45; color: #3d3935; margin: 0 0 24px; max-width: 30ch; }
+.beat.beat-hit .beat-t { color: var(--accent); font-weight: 600; }
+.beat p { font-size: 0.92rem; line-height: 1.48; color: #2b2825; margin: 0; }
 .stat-mini {
   border-top: 1px solid var(--rule); padding-top: 14px;
   display: flex; gap: 28px;
 }
 .stat-mini b {
-  display: block; font-family: var(--mono); font-size: 1.35rem; color: var(--ink);
+  display: block; font-family: var(--mono); font-size: 1.12rem; color: var(--ink);
 }
-.stat-mini span { font-size: 0.8rem; color: var(--muted); }
+.stat-mini span { font-size: 0.78rem; color: var(--muted); }
 
 .term {
   background: #12141a; color: #e2e8f0; border-radius: 8px;
@@ -359,7 +363,7 @@ body.present .slide.active { display: flex; }
     </div>
   </section>
 
-  <!-- SLIDE 02: STAGE 1 — BIG STAT + REAL TERMINAL CATCH -->
+  <!-- SLIDE 02: STAGE 1 — PLAIN INCIDENT STORY + REAL TERMINAL CATCH -->
   <section class="slide" data-slide="2">
     <div class="hd">
       <span class="wordmark">CONFIGHUB</span>
@@ -367,16 +371,28 @@ body.present .slide.active { display: flex; }
     </div>
     <div>
       <p class="tag">Stage 1 · Local safety</p>
-      <h2>Git tracks code. Config leaks between worktrees.</h2>
+      <h2>One agent fixes checkout. The next quietly undoes it.</h2>
     </div>
     <div class="split-45-55">
       <div>
-        <p class="giant">144 / 190</p>
-        <p class="giant-cap">conflicting two-agent runs on plain Git silently undid prior config with zero merge conflict.</p>
+        <div class="beats">
+          <div class="beat">
+            <p class="beat-t">10:00 AM · Fix checkout</p>
+            <p>You raise <code>RATE_LIMIT</code> from <code>100</code> to <code>600</code> in one worktree after hitting upstream 429s.</p>
+          </div>
+          <div class="beat">
+            <p class="beat-t">10:40 AM · Innocent billing PR</p>
+            <p>A second agent adds a Stripe key, copies <code>.env.example</code>, and resets <code>RATE_LIMIT=100</code>.</p>
+          </div>
+          <div class="beat beat-hit">
+            <p class="beat-t">Why Git misses it</p>
+            <p><code>.env</code> isn't tracked in Git — zero diff, zero merge conflict. Your morning fix vanishes until prod breaks.</p>
+          </div>
+        </div>
         <div class="stat-mini">
-          <div><b>0 / 190</b><span>with local hook</span></div>
-          <div><b>~20 ms</b><span>pre-write check</span></div>
+          <div><b>19 ms</b><span>caught before disk</span></div>
           <div><b>0 tokens</b><span>on normal code</span></div>
+          <div><b>No account</b><span>repo untouched</span></div>
         </div>
       </div>
       <div class="term">
