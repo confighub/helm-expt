@@ -44,7 +44,7 @@ both ways on 2026-09-28 gave the same two objects with different content.
 
 | Source | Processor | Who calls it today |
 | --- | --- | --- |
-| A bare chart: a Flux HelmRelease, an Argo CD `source.chart`, a Sveltos `helmCharts` entry | `cub helm template`, with the rules in `chartrender` | `cub sveltos`. `cub argo` reports a bare chart source rather than rendering it, and `cub flux` lists each layer's HelmReleases |
+| A bare chart: a Flux HelmRelease, an Argo CD `source.chart`, a Sveltos `helmCharts` entry | Helm's own renderer, as plain `helm template` runs it, with the rules in `chartrender` | `cub sveltos`. `cub argo` reports a bare chart source rather than rendering it, and `cub flux` lists each layer's HelmReleases |
 | A Kustomize overlay, with or without `helmCharts` inside | `kustomize build --enable-helm` | `cub argo`, `cub flux` |
 | A platform Kubara generated | `cub stack from-kubara`, which renders each umbrella chart with its generated values | `cub kubara` |
 | An AICR recipe | The AICR bundle step the Catalog records | The Catalog |
@@ -89,7 +89,7 @@ Each one is a render input or a disposition row in the receipt.
    cluster. That makes the source `unsafe-to-flatten` unless a named route supplies
    the value.
 5. **Hooks travel as routes.** A hook is recorded as a route beside the objects, never
-   dropped without a record. `cub helm template` drops hooks unless it is given
+   dropped without a record. `cub helm install` drops hooks unless it is given
    `--include-hooks`, so a caller that relies on it records the dropped hooks.
 6. **Every object has one owner.** When two components of one platform render the
    same object, such as a CRD both a chart and a bootstrap chart carry, one keeps it
@@ -195,9 +195,11 @@ Each open item has an owner.
 - **Overlays have no Catalog verdict.** The Catalog decides verdicts for Helm, AICR,
   Timoni, Kubara and literal YAML. A Kustomize overlay is the main input for Argo CD
   and Flux, and it has none. The Catalog owns this (#2001).
-- **`cub helm template` cannot declare capabilities.** Plain `helm template` takes
-  `--api-versions`, and `cub helm template` has no equivalent. On 2026-09-28 it
-  rendered four of five Kubara charts and failed on traefik for this reason.
+- **`cub helm` cannot declare capabilities.** Plain `helm template` takes
+  `--api-versions`, and neither `cub helm install` nor its `cub helm template`
+  preview has an equivalent. On 2026-09-28 the plugin's renderer handled four of
+  five Kubara charts and failed on traefik for this reason. At that time
+  `cub helm template` was still a local renderer.
   ConfigHub owns this ([confighub/cub-helm#2](https://github.com/confighub/cub-helm/issues/2)).
 - **The plugins move to per-file Units.** `cub kubara` and `cub helm` follow the
   certified bundle spec's ingest contract, as the section above says. Each plugin's

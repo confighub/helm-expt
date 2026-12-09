@@ -3,14 +3,20 @@
 This repo treats Helm import as the path from a Helm render into a maintained
 `cub installer` recipe/package.
 
-`cub helm template` is the fast local render path:
+Plain `helm template` is the fast local render path:
 
 ```text
-chart + values + flags -> rendered Kubernetes objects on disk/stdout
+chart + values + flags -> rendered Kubernetes objects on stdout
 ```
 
 It is useful for inspection, debugging, CRD/resource split checks, and as the
-regular Helm baseline for equivalence receipts.
+regular Helm baseline for equivalence receipts. It needs no ConfigHub server.
+Pass `--include-crds` to keep the chart's `crds/` directory in the output.
+
+`cub helm template` is not a local renderer in the current plugin. It previews
+what `cub helm install` would create, update or empty, writes nothing, and needs
+a server connection. Earlier releases rendered locally, so notes dated before
+December 2026 may use it that way.
 
 `cub helm install` is the fast ConfigHub action path:
 
@@ -21,9 +27,9 @@ chart + values + flags
 ```
 
 That is useful for storing an arbitrary chart and its inputs without first
-building a maintained catalog package. The base is untargeted. If no namespace
-is supplied, it uses `confighubplaceholder` until a deployment variant supplies
-the real namespace.
+building a maintained catalog package. The base is untargeted. The chart is
+rendered into its release namespace, `--namespace`, which defaults to the
+release name, so the base carries a real namespace rather than a placeholder.
 
 The direct command drops Helm hooks by default. `--include-hooks` keeps them as
 ordinary resources but does not run their Helm lifecycle. It includes CRDs

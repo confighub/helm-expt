@@ -189,7 +189,8 @@ Use the shortest command that answers the question you are asking:
 
 | Goal | Command path |
 | --- | --- |
-| See what an arbitrary chart and values render, without ConfigHub state. | `cub helm template` |
+| See what an arbitrary chart and values render, without ConfigHub state. | `helm template` |
+| Preview what storing that chart in ConfigHub would create or change. | `cub helm template`, the same as `cub helm install --dry-run` |
 | Store an arbitrary chart, its inputs, and its rendered base in ConfigHub. | `cub helm install` |
 | Load rendered files or a literal configuration OCI into ConfigHub Units. | `cub variant upload --component <name> --variant <name> <files-or-oci-ref>` |
 | Adopt an existing Argo, Flux, KRM, or rendered-manifest app. | Read or export it from its current controller, then upload the reviewed YAML with `cub variant upload`. |
