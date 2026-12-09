@@ -74,7 +74,9 @@ the guardrails have not run on says so.
 
 Each package gains the step that sets the namespace, so the namespace asked for
 at install is the one the objects carry. This is a defect against the model's
-own placeholder rule, and it does not wait for the rest of this plan.
+own placeholder rule, and it does not wait for the rest of this plan. A
+published version is never rebuilt, so the fix arrives with each chart's next
+version.
 
 ### 3. A hardened preset is the opinionated layer
 
@@ -110,36 +112,64 @@ are.
 
 ## What has been done already
 
-A companion change settles the names. `crossplane`, `metrics-server`, `vpa`,
-`tailscale-operator` and `secretsbot` are listed as names other repositories
-publish. The Catalog's metrics-server
-package takes the name `metrics-server-helm`, as `argo-cd-helm` sits beside
-`argocd`. The Catalog's Crossplane package is no longer published, and
-`data/ghcr-packages/not-published.yaml` records why.
+- **Names.** `crossplane`, `metrics-server`, `vpa`, `tailscale-operator` and
+  `secretsbot` are listed as names other repositories publish. The Catalog's
+  metrics-server package is published as `metrics-server-helm`, as
+  `argo-cd-helm` sits beside `argocd`. The Catalog's Crossplane package is no
+  longer published, and `data/ghcr-packages/not-published.yaml` records why
+  (#2526).
+- **The namespace step, for one generator.** The generator that builds 69 of
+  the 110 affected charts now gives each new package version a namespace of
+  its own and the step that sets it, and checks that every object moves
+  (#2528). [Package updates](../reference/package-updates.md#the-namespace-step)
+  describes it.
+- **The nightly update.** It had ended red for eleven nights and its pull
+  request had gone unmerged, so no chart had moved to a newer version. It now
+  finishes its view refresh and ends red only for a new failure (#2527).
+
+## What the hardened Crossplane package already shows
+
+The [Crossplane package in `confighub/packages`](https://github.com/confighub/packages/tree/main/packages/crossplane)
+answers part of what this plan first asked. It is the worked example of a
+hardened preset.
+
+| Question | What that package does |
+| --- | --- |
+| How is the chart hardened? | A `values.yaml` sets the security context of both Deployments. Steps in `installer.yaml` add what values cannot: a readiness probe, the termination message policy, and Pod Security labels on the Namespace. NetworkPolicies and a default DeploymentRuntimeConfig are added beside the chart's objects. |
+| How is the namespace handled? | The chart is rendered into `crossplane-system`, and a `set-namespace` step sets the namespace again at install, on every namespaced resource and on RBAC subjects. This is what #2528 does. |
+| How is an exception recorded? | As an annotation on the object, `exceptions.guardrails.confighub.com/<rule>`, whose value is the reason. A step in `installer.yaml` writes each one, so the reason is in the package and on the object. |
+| Which rules is it held to? | Its README says the render passes "with every `cub manage` guardrail pack selected". |
+| What runs at every render? | `installer.yaml` lists the validators `vet-schemas`, `vet-merge-keys` and `vet-format`. |
+
+So an exception has a settled form, and the namespace fix matches. A guardrail
+receipt in the Catalog can record a finding as open, or as excepted with the
+annotation's reason.
 
 ## Advice asked of the ConfigHub packages maintainers
 
 These are the points this plan cannot settle alone. Each one changes what gets
 built.
 
-1. **Which rule set is the bar?** The reader ran the cub-manage guardrails.
-   Which rules and which version should a receipt name? Can they run in CI on a
-   base that has no Target, given that the NetworkPolicy rules run only in a
-   Space released to a Target?
-2. **How is an exception recorded?** Several findings read "with no exception
-   explaining why". What form does an exception take, and where does it live so
-   the guardrails accept it and a reader can open it?
-3. **Who builds hardened presets?** `confighub/packages` has built four from
+1. **How does the Catalog run the same rules?** The bar is every `cub manage`
+   guardrail pack. Which command runs them on a rendered base in CI, with no
+   Target, and how is the rule set's version named in a receipt? The
+   NetworkPolicy rules ran only in a Space released to a Target. Is there a way
+   to run them before that?
+2. **Who builds hardened presets?** `confighub/packages` has built four from
    charts this month. One option is that it builds every hardened package and
    the Catalog supplies the as-is render, the findings and the receipts it
    starts from. The other is that the Catalog builds hardened presets to the
-   same bar. Which split avoids two teams hardening one chart?
-4. **Where may an as-is package be published?** The choices are a marked name
+   same bar, with the same exception annotations. Which split avoids two teams
+   hardening one chart?
+3. **Where may an as-is package be published?** The choices are a marked name
    in the shared registry, a registry path of its own, or no publication, with
    the package kept in the repository as evidence.
-5. **Is the namespace fix right?** The plan adds the `set-namespace` step to
-   every package. Should a package also carry its Namespace with Pod Security
-   labels, as the hardened Crossplane package does?
+4. **Should every package carry its Namespace?** The hardened Crossplane
+   package carries its Namespace with Pod Security labels. Should an as-is
+   package do the same, and at which level when the chart's pods would not
+   pass `restricted`?
+5. **Should every package list the three validators?** The Catalog's packages
+   list none in `installer.yaml`.
 6. **What should agents be told?** #2521 gives one sentence. Is there a fuller
    instruction, or a page to point agents at, that says how to meet the bar for
    a chart with no hardened preset?
@@ -148,13 +178,15 @@ built.
 
 ## Order of work
 
-1. Fix the namespace step in every package. Changed bytes ship as package
-   revisions, because a published version is never overwritten.
-2. Agree the rule set and the exception form (points 1 and 2).
+1. Fix the namespace step in every package. The fix arrives with each chart's
+   next version, because a published version is never rebuilt. One generator
+   is done (#2528). Seven more build the other 41 charts. A chart with no newer
+   upstream version needs a package revision.
+2. Agree how the Catalog runs the guardrail packs (point 1).
 3. Record a guardrail receipt for every entry, and show it on pages and
    listings.
-4. Tie publishing to the receipt, once point 4 is settled.
-5. Build hardened presets where point 3 puts them, starting with the charts
+4. Tie publishing to the receipt, once point 3 is settled.
+5. Build hardened presets where point 2 puts them, starting with the charts
    people install most.
 6. Add composition check 7 and the agent instruction.
 
