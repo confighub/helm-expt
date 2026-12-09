@@ -92,6 +92,25 @@ charts are reported as needing a person rather than attempted. For every
 family, `--verify-update` also refuses a new version that lacks a base the
 previous version has.
 
+### The namespace step
+
+A `next80` package built before December 2026 was rendered into the `default`
+namespace and has no step that sets the namespace, so `--namespace` at install
+is ignored (#2521). A published version is never rebuilt, so the fix arrives
+with each chart's next version:
+
+- When the update moves a corpus row that names no namespace, it gives the row
+  the chart's own name as its namespace, as `cub helm install` does. A row that
+  already names a namespace keeps it.
+- The generator renders a row with a namespace into that namespace and adds a
+  `set-namespace` step to `installer.yaml`.
+- It then sets the package up a second time into a namespace no chart uses.
+  An object left in the rendered namespace fails the chart. The package receipt
+  records the result under `namespaceMove`, with a count of any other
+  namespace field that still names the rendered namespace.
+
+The other families are not changed yet.
+
 A declaration that pins its upstream archive by a constant SHA-256 (the ACK
 charts) or decides a base by a list of versions (kube-prometheus-stack's
 existing-Secret base) fails for a new version, and the failure is the report:
