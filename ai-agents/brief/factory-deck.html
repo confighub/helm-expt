@@ -318,39 +318,39 @@ body.present .slide.active { display: flex; }
         </svg>
         CONFIGHUB
       </span>
-      <span>INTERNAL NOTE · DEC 2026</span>
+      <span>CUSTOMER JOURNEY &amp; PLAN · DEC 2026</span>
     </div>
     <div class="cover-grid">
       <div>
-        <p class="tag">One ConfigHub</p>
-        <h1>From local agent guard to AI Operations Factory.</h1>
-        <p class="sub">How a developer walks from a 10-second plugin in their terminal all the way to fleet-wide operational writes across 100 clusters — with Git staying a working two-way door.</p>
+        <p class="tag">The AI Operations Factory</p>
+        <h1>One place to manage config — from your laptop to production.</h1>
+        <p class="sub">AI agents now change software and infrastructure every minute. Git and Helm were built for humans opening pull requests once a week. ConfigHub gives teams one system to store, verify, and safely apply config at any scale.</p>
       </div>
       <div class="steps-v">
         <div>
-          <p class="step-v-t">Day 1 · Solo dev</p>
-          <p class="step-v-h">Stop agents clobbering config</p>
-          <p class="step-v-p">7 MB local plugin, no account, repo untouched.</p>
+          <p class="step-v-t">01 · Solo developer</p>
+          <p class="step-v-h">Protect local config</p>
+          <p class="step-v-p">Stop coding agents from silently undoing working settings.</p>
         </div>
         <div>
-          <p class="step-v-t">Week 1 · Team</p>
-          <p class="step-v-h">Share live config &amp; session intent</p>
-          <p class="step-v-p">Claude, Codex, AGY + CI on one hub; Git still works.</p>
+          <p class="step-v-t">02 · Engineering team</p>
+          <p class="step-v-h">Share one source of truth</p>
+          <p class="step-v-p">Keep laptops, teammates, and cloud agents on the same live config.</p>
         </div>
         <div>
-          <p class="step-v-t">Month 1 · Platform</p>
-          <p class="step-v-h">Execute safe writes across the fleet</p>
-          <p class="step-v-p">CVE fixes &amp; rightsizing that survive Helm upgrades.</p>
+          <p class="step-v-t">03 · Platform &amp; SRE</p>
+          <p class="step-v-h">Patch the whole fleet safely</p>
+          <p class="step-v-p">Apply security and cost fixes across 50 clusters without 50 PRs.</p>
         </div>
         <div>
-          <p class="step-v-t">Quarter 1 · Org</p>
-          <p class="step-v-h">Governed AI Operations Factory</p>
-          <p class="step-v-p">Scoped agent IDs propose; humans approve prod once.</p>
+          <p class="step-v-t">04 · Organization</p>
+          <p class="step-v-h">Govern autonomous agents</p>
+          <p class="step-v-p">Agents propose changes continuously; humans approve prod once.</p>
         </div>
       </div>
     </div>
     <div class="ft">
-      <span>SLIDES 02–05: CUSTOMER POV · SLIDES 06–08: WHAT WE NEED TO BUILD</span>
+      <span>SLIDES 02–05: HOW A CUSTOMER GROWS · SLIDES 06–08: WHAT WE NEED TO BUILD</span>
       <span>01 / 08</span>
     </div>
   </section>
@@ -359,12 +359,12 @@ body.present .slide.active { display: flex; }
   <section class="slide" data-slide="2">
     <div class="hd">
       <span class="wordmark">CONFIGHUB</span>
-      <span>DAY 1 · SOLO DEVELOPER</span>
+      <span>STAGE 1 · SOLO DEVELOPER</span>
     </div>
     <div>
-      <p class="tag">Stage 1 · The local plugin</p>
+      <p class="tag">Day 1 · The local plugin</p>
       <h2>Stop coding agents from breaking your config — in 10 seconds.</h2>
-      <p class="sub">Developers don't adopt a new platform on Day 1. They add one free plugin to Claude Code, Codex, or Antigravity — no account, no server, no changes to Git.</p>
+      <p class="sub">Nobody wants a new platform on Day 1. Developers add one free plugin to Claude Code, Codex, or Antigravity — no account, no server, no changes to Git.</p>
     </div>
     <div class="split-45-55">
       <div class="beats">
@@ -405,46 +405,46 @@ body.present .slide.active { display: flex; }
   <section class="slide" data-slide="3">
     <div class="hd">
       <span class="wordmark">CONFIGHUB</span>
-      <span>WEEK 1 · TEAM + MULTIPLE AGENTS</span>
+      <span>STAGE 2 · ENGINEERING TEAM</span>
     </div>
     <div>
-      <p class="tag">Stage 2 · Shared truth</p>
-      <h2>Your teammates and CI sandboxes can't read your laptop.</h2>
-      <p class="sub">One command moves local history into ConfigHub so everyone — local CLIs, cloud sandboxes, and teammates — sees the same live settings.</p>
+      <p class="tag">Week 1 · Shared live config</p>
+      <h2>Teammates and cloud agents can't read your laptop.</h2>
+      <p class="sub">When more than one person — or a cloud sandbox — works on the same app, one command moves your config into ConfigHub so everyone sees the same live state.</p>
     </div>
     <div class="split-58-42">
       <div class="audit-wrap">
         <div class="audit-hd">
-          <span>hub.confighub.com · storefront</span>
-          <span>3 harnesses, 0 prompt paste</span>
+          <span>CONFIGHUB · STOREFRONT APP</span>
+          <span>LIVE ACTIVITY LOG</span>
         </div>
         <table class="audit-tbl">
           <tr>
-            <td class="a-agent">claude-mac-a7f3<span class="a-sub">10:02 · wt/flash-sale</span></td>
-            <td><code>replicas: 2 → 4</code>, <code>memory: 1Gi</code><span class="a-sub">Opened ChangeSet cs-24 · Friday sale</span></td>
+            <td class="a-agent">Alice · Claude<span class="a-sub">10:02 · laptop</span></td>
+            <td>Raised <code>replicas</code> 2 → 4 and memory to <code>1Gi</code><span class="a-sub">Reason: prepare checkout for Friday sale</span></td>
             <td class="a-st st-ok">staged</td>
           </tr>
           <tr>
-            <td class="a-agent">codex-mac-9b1c<span class="a-sub">10:07 · wt/billing-pr</span></td>
-            <td><code>+STRIPE_WEBHOOK_SECRET</code><span class="a-sub">Kept RATE_LIMIT=600 · session 9b1c8888</span></td>
+            <td class="a-agent">Bob · Codex<span class="a-sub">10:07 · laptop</span></td>
+            <td>Added <code>STRIPE_WEBHOOK_SECRET</code><span class="a-sub">Saw Alice's setting · kept RATE_LIMIT=600</span></td>
             <td class="a-st st-ok">applied</td>
           </tr>
           <tr>
-            <td class="a-agent">agy-mac-f42e<span class="a-sub">10:09 · wt/perf</span></td>
-            <td><code>memory: 512Mi</code> + prod ship<span class="a-sub">Blocked by cs-24 · ServiceAccount 403</span></td>
-            <td class="a-st st-hold">held · 403</td>
+            <td class="a-agent">CI · Antigravity<span class="a-sub">10:09 · cloud sandbox</span></td>
+            <td>Tried to cut memory to <code>512Mi</code> in prod<span class="a-sub">Blocked: conflicting change + no prod permission</span></td>
+            <td class="a-st st-hold">blocked</td>
           </tr>
         </table>
       </div>
       <div class="prose-col">
-        <h3>Every change links back to its session</h3>
-        <p>When something looks odd in the dashboard, you don't see three anonymous commits under "David." You see the exact machine, harness, and <code>session_id</code> to interrogate.</p>
-        <h3>Git stays a live two-way door</h3>
-        <p>Agents talk to ConfigHub over typed API calls. Teammates who still prefer Git can <code>git clone</code>, edit, and <code>git push</code> any environment without giving up field protection or review.</p>
+        <h3>Every change has a clear owner and reason</h3>
+        <p>Instead of guessing who changed a setting or digging through Slack, you see the exact person, AI tool, and explanation behind every edit.</p>
+        <h3>Works for teams with or without GitOps</h3>
+        <p>Teams that don't use Terraform or Helm go straight to ConfigHub. Teams that do keep Git for source code while ConfigHub handles live environments.</p>
       </div>
     </div>
     <div class="ft">
-      <span>CONFIG (.ENV, YAML, TOML) AND AI CONTEXT (AGENTS.MD, RUNBOOKS) TRAVEL TOGETHER</span>
+      <span>CONFIG FILES AND AI CONTEXT (AGENTS.MD, RUNBOOKS) STAY TOGETHER IN ONE PLACE</span>
       <span>03 / 08</span>
     </div>
   </section>
@@ -453,37 +453,37 @@ body.present .slide.active { display: flex; }
   <section class="slide" data-slide="4">
     <div class="hd">
       <span class="wordmark">CONFIGHUB</span>
-      <span>MONTH 1 · PLATFORM &amp; SRE FLEET</span>
+      <span>STAGE 3 · PLATFORM &amp; SRE TEAM</span>
     </div>
     <div>
-      <p class="tag">Stage 3 · Operational write plane</p>
-      <h2>Read-only tools find the fire. Someone still has to make the write.</h2>
-      <p class="sub">CVE scanners, FinOps recommenders, and AI SREs all stop at diagnosis. Here is what changes when post-install operational writes move off Helm/Git PR pipelines:</p>
+      <p class="tag">Month 1 · Fleet-wide changes</p>
+      <h2>Scanners find the problem. ConfigHub safely applies the fix.</h2>
+      <p class="sub">Security scanners, FinOps tools, and AI SREs all stop at diagnosis. Here is what changes when day-to-day operational edits stop going through Helm and GitHub PRs:</p>
     </div>
     <table class="cmp-tbl">
       <thead>
         <tr>
-          <th>Operational task</th>
-          <th>Helm + Git + GitHub PRs today</th>
-          <th>ConfigHub write plane</th>
+          <th>Everyday ops job</th>
+          <th>With Helm &amp; Git PRs today</th>
+          <th>With ConfigHub</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Patch a CVE in an off-the-shelf Helm chart</td>
-          <td>Track down which repos hold chart vs. values, check if the chart even exposes that knob, open N PRs, wait on CI, merge.</td>
-          <td>One query finds every affected workload in milliseconds. One atomic ChangeSet patches all 50 clusters and publishes over OCI.</td>
+          <td>Patch a CVE across third-party Helm charts</td>
+          <td>Hunt across repos to see which chart exposes the knob, open dozens of PRs, wait on CI, and merge one by one.</td>
+          <td>Query every affected service in seconds, apply one verified change across all 50 clusters, and publish immediately.</td>
         </tr>
         <tr>
-          <td>Rightsize CPU &amp; memory across 50 clusters</td>
-          <td>FinOps tool emits a spreadsheet or causes live cluster drift; editing manifests directly gets wiped on the next Helm upgrade.</td>
-          <td>Bulk-apply rightsizing across the fleet and lock those fields with a reason — the next upstream Helm upgrade preserves them.</td>
+          <td>Rightsize CPU and memory across 50 clusters</td>
+          <td>FinOps tools hand you a spreadsheet — or live edits get wiped out the next time someone runs a Helm upgrade.</td>
+          <td>Update limits across the fleet in one step and lock those fields with a reason so future Helm upgrades preserve them.</td>
         </tr>
       </tbody>
     </table>
-    <p class="analogy">Like installing Word on a Mac vs. editing documents with it: Helm and Git handle installation; ConfigHub handles post-install customization and operational writes.</p>
+    <p class="analogy">Think of installing Word on a Mac versus editing documents with it: Helm and Git install the app; ConfigHub manages the live settings afterward.</p>
     <div class="ft">
-      <span>DAY 1 ADDITIVE TO ENTER · DAY 2 AUTHORITATIVE ON POST-INSTALL WRITES</span>
+      <span>ADDITIVE ON DAY 1 · THE SAFE PLACE FOR POST-INSTALL OPERATIONS ON DAY 2</span>
       <span>04 / 08</span>
     </div>
   </section>
@@ -492,20 +492,20 @@ body.present .slide.active { display: flex; }
   <section class="slide dark" data-slide="5">
     <div class="hd">
       <span class="wordmark">CONFIGHUB</span>
-      <span>QUARTER 1 · THE AI OPERATIONS FACTORY</span>
+      <span>STAGE 4 · ORGANIZATION</span>
     </div>
     <div>
-      <p class="tag">Stage 4 · Governed autonomy</p>
-      <h2>Agents propose at machine speed. Humans govern prod in one tap.</h2>
+      <p class="tag">Quarter 1 · The AI Operations Factory</p>
+      <h2>Agents run operations continuously. Humans approve production once.</h2>
     </div>
     <svg viewBox="0 0 1012 184" width="100%" height="184" role="img" aria-label="AI Operations Factory flow" style="margin:6px 0">
       <!-- Box 1: Agents -->
       <rect x="2" y="18" width="218" height="146" rx="6" fill="#1f1d1a" stroke="#3c3832" stroke-width="1.5"/>
-      <text x="18" y="44" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">01 · AGENTS (SCOPED ID)</text>
-      <text x="18" y="72" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Local + Cloud Fleet</text>
+      <text x="18" y="44" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">01 · AI AGENTS</text>
+      <text x="18" y="72" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Local &amp; Cloud Agents</text>
       <text x="18" y="98" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Claude, Codex, AGY, CI</text>
-      <text x="18" y="118" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">ServiceAccount / WAG</text>
-      <text x="18" y="144" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="11">propose only (403 prod)</text>
+      <text x="18" y="118" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Each gets its own identity</text>
+      <text x="18" y="144" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="11">can propose, never push prod</text>
 
       <!-- Arrow 1 -->
       <line x1="220" y1="91" x2="264" y2="91" stroke="#625d57" stroke-width="1.5"/>
@@ -513,23 +513,23 @@ body.present .slide.active { display: flex; }
 
       <!-- Box 2: ConfigHub Control Plane -->
       <rect x="276" y="18" width="248" height="146" rx="6" fill="#1f1d1a" stroke="#e6a817" stroke-width="1.75"/>
-      <text x="292" y="44" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">02 · OPERATIONAL WRITE PLANE</text>
-      <text x="292" y="72" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">ConfigHub Control Plane</text>
-      <text x="292" y="98" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">Atomic multi-service ChangeSets</text>
-      <text x="292" y="118" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">Field locks &amp; policy gates</text>
-      <text x="292" y="144" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="11">exact diff + session_id + why</text>
+      <text x="292" y="44" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">02 · CONFIGHUB</text>
+      <text x="292" y="72" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Verified Change Sets</text>
+      <text x="292" y="98" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">Multi-service atomic updates</text>
+      <text x="292" y="118" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">Field locks &amp; policy checks</text>
+      <text x="292" y="144" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="11">exact diff + actor + reason</text>
 
       <!-- Arrow 2 -->
       <line x1="524" y1="91" x2="568" y2="91" stroke="#625d57" stroke-width="1.5"/>
       <polygon points="568,86 578,91 568,96" fill="#e6a817"/>
 
-      <!-- Box 3: Working Admin -->
+      <!-- Box 3: Human Gate -->
       <rect x="580" y="18" width="204" height="146" rx="6" fill="#1f1d1a" stroke="#679b93" stroke-width="1.5"/>
       <text x="596" y="44" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">03 · HUMAN GATE</text>
-      <text x="596" y="72" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Working Admin</text>
-      <text x="596" y="98" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Web GUI on Mac or phone</text>
-      <text x="596" y="118" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">1-tap ChangeOrder approval</text>
-      <text x="596" y="144" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="11">0 redundant terminal nags</text>
+      <text x="596" y="72" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">One-Tap Approval</text>
+      <text x="596" y="98" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Review on desktop or phone</text>
+      <text x="596" y="118" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Full context, no noisy logs</text>
+      <text x="596" y="144" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="11">approve or reject once</text>
 
       <!-- Arrow 3 -->
       <line x1="784" y1="91" x2="828" y2="91" stroke="#625d57" stroke-width="1.5"/>
@@ -537,84 +537,84 @@ body.present .slide.active { display: flex; }
 
       <!-- Box 4: Delivery -->
       <rect x="840" y="18" width="170" height="146" rx="6" fill="#1f1d1a" stroke="#3c3832" stroke-width="1.5"/>
-      <text x="856" y="44" fill="#a8a29e" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">04 · LIVE FLEET</text>
-      <text x="856" y="72" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Instant OCI</text>
-      <text x="856" y="98" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Argo CD · Flux · CLI</text>
-      <text x="856" y="118" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">100 clusters, 0 build</text>
-      <text x="856" y="144" fill="#f7f5f0" font-family="IBM Plex Mono, monospace" font-size="11">verified &amp; auditable</text>
+      <text x="856" y="44" fill="#a8a29e" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">04 · DELIVERY</text>
+      <text x="856" y="72" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Live Production</text>
+      <text x="856" y="98" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Argo CD, Flux, or CLI</text>
+      <text x="856" y="118" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">100 clusters, zero CI wait</text>
+      <text x="856" y="144" fill="#f7f5f0" font-family="IBM Plex Mono, monospace" font-size="11">instant OCI rollout</text>
     </svg>
     <div class="two-quiet">
       <div>
         <h3>What agents do continuously</h3>
-        <p>Diagnose drift, test changes in isolated previews, open multi-service ChangeSets, and wait cleanly behind policy gates — with zero static prod credentials.</p>
+        <p>Spot drift, test changes in isolated previews, prepare multi-service updates, and wait cleanly for review — without ever holding production credentials.</p>
       </div>
       <div>
-        <h3>What stays strictly human</h3>
-        <p>Production sign-off and timed policy exemptions. One clean diff showing who, which session, and why — approved once on desktop or phone.</p>
+        <h3>What humans keep control of</h3>
+        <p>Production releases and policy exceptions. You review one clear diff showing who changed what and why, then approve it once from your laptop or phone.</p>
       </div>
     </div>
     <div class="ft">
-      <span>END OF CUSTOMER JOURNEY · NEXT 3 SLIDES: WHAT WE NEED TO BUILD TO MAKE IT REAL</span>
+      <span>NEXT 3 SLIDES: WHAT WE NEED TO BUILD TO MAKE THIS JOURNEY REAL</span>
       <span>05 / 08</span>
     </div>
   </section>
 
-  <!-- SLIDE 06: MAKE IT REAL #1 — SVG THREE DOORS DIAGRAM + SPEC SHEET -->
+  <!-- SLIDE 06: MAKE IT REAL #1 — API FIRST, GIT AS EXIT DOOR -->
   <section class="slide" data-slide="6">
     <div class="hd">
       <span class="wordmark">CONFIGHUB</span>
-      <span>MAKE IT REAL · 1 OF 3</span>
+      <span>WHAT WE NEED TO BUILD · 1 OF 3</span>
     </div>
     <div>
-      <p class="tag">Priority #1 · Two-way Git door</p>
-      <h2>Ship <code>PR #6738</code> so Cloud Hub isn't a one-way cliff.</h2>
+      <p class="tag">Decision #1 · Don't make Git the editing loop</p>
+      <h2>Write through ConfigHub. Keep Git only as a safe exit door.</h2>
     </div>
     <div class="split-58-42" style="margin-top:12px;align-items:center">
-      <svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="Three doors into one ConfigHub">
-        <!-- Left 3 doors -->
-        <rect x="4" y="18" width="214" height="78" rx="6" fill="#ffffff" stroke="#d7d3c8" stroke-width="1.5"/>
-        <text x="18" y="42" fill="#b83b04" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">DOOR 1 · AI AGENTS</text>
-        <text x="18" y="64" fill="#171614" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Plugin + cub API</text>
-        <text x="18" y="83" fill="#625d57" font-family="DM Sans, sans-serif" font-size="11.5">Typed writes, 0 Git toil</text>
+      <svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="How users and agents connect to ConfigHub">
+        <!-- Left 3 paths -->
+        <rect x="4" y="18" width="218" height="78" rx="6" fill="#fff7ed" stroke="#b83b04" stroke-width="2"/>
+        <text x="18" y="42" fill="#b83b04" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">PRIMARY · AGENTS &amp; CLI</text>
+        <text x="18" y="64" fill="#171614" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Plugin + ConfigHub API</text>
+        <text x="18" y="83" fill="#44403c" font-family="DM Sans, sans-serif" font-size="11.5">Direct writes, zero Git toil</text>
 
-        <rect x="4" y="124" width="214" height="82" rx="6" fill="#fff7ed" stroke="#b83b04" stroke-width="2"/>
-        <text x="18" y="148" fill="#b83b04" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">DOOR 2 · NEW (PR #6738)</text>
-        <text x="18" y="170" fill="#171614" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">cub variant git</text>
-        <text x="18" y="191" fill="#44403c" font-family="IBM Plex Mono, monospace" font-size="10.5">git clone cub::web/prod</text>
+        <rect x="4" y="124" width="218" height="82" rx="6" fill="#ffffff" stroke="#d7d3c8" stroke-width="1.5"/>
+        <text x="18" y="148" fill="#625d57" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">PRIMARY · OPERATORS</text>
+        <text x="18" y="170" fill="#171614" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Web UI &amp; Automation</text>
+        <text x="18" y="191" fill="#625d57" font-family="DM Sans, sans-serif" font-size="11.5">Bulk edits, links &amp; approvals</text>
 
-        <rect x="4" y="234" width="214" height="78" rx="6" fill="#ffffff" stroke="#d7d3c8" stroke-width="1.5"/>
-        <text x="18" y="258" fill="#625d57" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">DOOR 3 · PLATFORM OPS</text>
-        <text x="18" y="280" fill="#171614" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Web GUI + OCI</text>
-        <text x="18" y="299" fill="#625d57" font-family="DM Sans, sans-serif" font-size="11.5">1-tap approvals &amp; bulk ops</text>
+        <rect x="4" y="234" width="218" height="78" rx="6" fill="#f7f5f0" stroke="#a8a29e" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="18" y="258" fill="#625d57" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">OPTIONAL · NO LOCK-IN</text>
+        <text x="18" y="280" fill="#171614" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Git Import &amp; Export</text>
+        <text x="18" y="299" fill="#625d57" font-family="DM Sans, sans-serif" font-size="11.5">Bring config in, mirror it out</text>
 
         <!-- Converging lines -->
-        <path d="M 218 57 C 265 57, 265 165, 306 165" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
-        <path d="M 218 165 L 306 165" fill="none" stroke="#b83b04" stroke-width="2.2"/>
-        <path d="M 218 273 C 265 273, 265 165, 306 165" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+        <path d="M 222 57 C 268 57, 268 165, 306 165" fill="none" stroke="#b83b04" stroke-width="2.2"/>
+        <path d="M 222 165 L 306 165" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+        <path d="M 222 273 C 268 273, 268 165, 306 165" fill="none" stroke="#a8a29e" stroke-width="1.5" stroke-dasharray="5 4"/>
         <polygon points="306,159 318,165 306,171" fill="#b83b04"/>
 
         <!-- Right unified hub -->
         <rect x="320" y="42" width="234" height="246" rx="8" fill="#151412"/>
         <text x="340" y="76" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">ONE CONFIGHUB</text>
-        <text x="340" y="106" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600">Same Spaces &amp; Units</text>
+        <text x="340" y="106" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600">Live Config Store</text>
         <line x1="340" y1="126" x2="534" y2="126" stroke="#2c2925" stroke-width="1"/>
-        <text x="340" y="154" fill="#d6d3d1" font-family="IBM Plex Mono, monospace" font-size="11.5">• If-Match (DataHash)</text>
-        <text x="340" y="180" fill="#d6d3d1" font-family="IBM Plex Mono, monospace" font-size="11.5">• Atomic ChangeSets</text>
-        <text x="340" y="206" fill="#d6d3d1" font-family="IBM Plex Mono, monospace" font-size="11.5">• Protected overrides</text>
-        <text x="340" y="232" fill="#d6d3d1" font-family="IBM Plex Mono, monospace" font-size="11.5">• ServiceAccount RBAC</text>
-        <text x="340" y="258" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="11.5">• Instant OCI output</text>
+        <text x="340" y="154" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">• Always fresh (no stale clones)</text>
+        <text x="340" y="180" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">• Atomic multi-service updates</text>
+        <text x="340" y="206" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">• Protected fields &amp; policy gates</text>
+        <text x="340" y="232" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">• Scoped agent permissions</text>
+        <text x="340" y="258" fill="#679b93" font-family="DM Sans, sans-serif" font-size="12.5">• Instant OCI delivery</text>
       </svg>
       <div>
-        <p class="sub" style="margin-bottom:14px">Right now <code>PR #6738</code> is a design doc only. Building it makes Git a genuine two-way door into real Cloud Hub.</p>
+        <p class="sub" style="margin-bottom:14px">Asking teams to edit live config with <code>git pull</code> and <code>git push</code> brings back merge conflicts, stale state, and <code>kpt</code> toil.</p>
         <div class="spec-list">
-          <div class="spec-row"><span class="spec-k">Phase 1</span><span><code>cub variant git clone/pull/push</code> over existing <code>GET /unit_data</code> &amp; <code>PUT</code> (~2 weeks).</span></div>
-          <div class="spec-row"><span class="spec-k">Phase 2</span><span><code>git-remote-cub</code> helper for stock <code>git clone / pull / push</code> (~1 week).</span></div>
-          <div class="spec-row"><span class="spec-k">Server diff</span><span><strong>None.</strong> Keeps Auth, OCI, Links, Guards, and per-Unit concurrency intact.</span></div>
+          <div class="spec-row"><span class="spec-k">Live edits</span><span>Always through the ConfigHub API, agents, and automated links — never local Git clones.</span></div>
+          <div class="spec-row"><span class="spec-k">Git's role</span><span>Simple import and export so cautious teams know they can always leave (not the daily editing UI).</span></div>
+          <div class="spec-row"><span class="spec-k">Big upside</span><span>Half of cloud teams don't use IaC today — they go straight from the local plugin to ConfigHub.</span></div>
         </div>
       </div>
     </div>
     <div class="ft">
-      <span>ELIMINATES THE LOCK-IN CLIFF BETWEEN STAGE 1 (LOCAL GIT) AND STAGE 2/3 (CLOUD HUB)</span>
+      <span>CLEAR POSITIONING: GIT IS TOO SLOW FOR AUTONOMOUS AGENTS — CONFIGHUB IS BUILT FOR THEM</span>
       <span>06 / 08</span>
     </div>
   </section>
@@ -623,41 +623,41 @@ body.present .slide.active { display: flex; }
   <section class="slide" data-slide="7">
     <div class="hd">
       <span class="wordmark">CONFIGHUB</span>
-      <span>MAKE IT REAL · 2 OF 3</span>
+      <span>WHAT WE NEED TO BUILD · 2 OF 3</span>
     </div>
     <div>
-      <p class="tag">Priority #2 · Harvest hubx5, skip the rewrite</p>
-      <h2>One ladder, one story, and AI context beside config.</h2>
-      <p class="sub">Don't spend six months replacing Postgres Units with mini git repos. Take the three highest-leverage parts of <code>hubx5</code> and land them directly onto real ConfigHub:</p>
+      <p class="tag">Decision #2 · Keep the core, add what's missing</p>
+      <h2>Take the best ideas from <code>hubx5</code> without rewriting storage.</h2>
+      <p class="sub">Replacing ConfigHub's core storage with mini Git repos would cost months and drop auth, APIs, links, and OCI. We can land the three highest-value ideas directly on existing ConfigHub:</p>
     </div>
     <table class="ledger">
       <thead>
         <tr>
           <th>Move</th>
-          <th>What changes</th>
-          <th>Why it matters for users &amp; agents</th>
+          <th>What we do</th>
+          <th>Why it pays off immediately</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>01 · STORY</td>
-          <td>One vocabulary across site, docs &amp; Slide 3</td>
-          <td>Stop sounding like two products ("mini" vs. "core"). Every surface tells the same progression: <em>additive on Day 1, post-install operational writes on Day 2</em>.</td>
+          <td>Tell one product story everywhere</td>
+          <td>Stop sounding like two separate tools. Website, docs, and demos all show one path: local plugin on Day 1, fleet operations on Day 2.</td>
         </tr>
         <tr>
           <td>02 · CLI UX</td>
-          <td>Port <code>hubx5</code>'s 1–6 clarity into <code>cub</code></td>
-          <td>Grouped <code>--dry-run</code> output at 100+ variants, clean field-path <code>diff</code> and <code>variation</code> reports, and timed policy exemptions (<code>--for 24h</code>).</td>
+          <td>Bring <code>hubx5</code>'s clarity into <code>cub</code></td>
+          <td>Add grouped dry-run summaries at 100+ environments, clean field-by-field diffs, and timed policy exemptions (such as 24-hour overrides).</td>
         </tr>
         <tr>
-          <td>03 · FILES</td>
-          <td>Add media-type resolvers side-by-side</td>
-          <td>Let Spaces carry unstructured AI context (<code>AGENTS.md</code>, runbooks, skills, charts) right next to parsed, indexed config (YAML, <code>.env</code>, TOML).</td>
+          <td>03 · CONTEXT</td>
+          <td>Extend our existing text classifier</td>
+          <td>ConfigHub already supports <code>.md</code> and <code>.txt</code> with YAML frontmatter and text merging — extend suffixes so <code>AGENTS.md</code>, skills, and runbooks live beside config.</td>
         </tr>
       </tbody>
     </table>
     <div class="ft">
-      <span>KEEPS REAL CONFIGHUB'S API, AUTH, OCI &amp; LINKS WHILE ANSWERING DAVE'S AI-CONTEXT NEED</span>
+      <span>WEEKS INSTEAD OF MONTHS · KEEPS EXISTING AUTH, API, LINKS, AND OCI INTACT</span>
       <span>07 / 08</span>
     </div>
   </section>
@@ -666,51 +666,51 @@ body.present .slide.active { display: flex; }
   <section class="slide dark" data-slide="8">
     <div class="hd">
       <span class="wordmark">CONFIGHUB</span>
-      <span>MAKE IT REAL · 3 OF 3</span>
+      <span>WHAT WE NEED TO BUILD · 3 OF 3</span>
     </div>
     <div>
-      <p class="tag">Priority #3 · Close the seams</p>
-      <h2>Four clear lanes. Zero overlap.</h2>
-      <p class="sub">Everything needed to turn this from a pitch into a verified end-to-end flow we can put in front of 10+ external teams:</p>
+      <p class="tag">Execution · Next 3 weeks</p>
+      <h2>Four concrete deliverables to prove this with real teams.</h2>
+      <p class="sub">Stop debating architecture in Slack. Ship these four pieces and put the end-to-end journey in front of 10 external engineering teams:</p>
     </div>
     <table class="own-tbl">
       <thead>
         <tr>
-          <th>Owner</th>
-          <th>Concrete deliverable</th>
-          <th>Seam it closes</th>
+          <th>Area</th>
+          <th>What we ship</th>
+          <th>What it proves</th>
           <th style="text-align:right">Status</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Core <code>cub</code></td>
-          <td>Build <code>PR #6738</code> (<code>cub variant git</code>) + 10-line <code>active-session</code> fallback (<code>#6745</code>) + 2 Helm write demos</td>
-          <td>Real two-way Git door, Codex/AGY identity in core <code>cub</code>, objective CVE &amp; rightsizing proof</td>
+          <td>Core &amp; Demos</td>
+          <td>CVE &amp; rightsizing Helm write demos, Codex/AGY identity in core <code>cub</code>, and classifier suffix support for AI context</td>
+          <td>ConfigHub solves real post-install ops pain faster than Helm/Git PRs and holds AI context beside config</td>
+          <td>IN FLIGHT</td>
+        </tr>
+        <tr>
+          <td>Agent Fleet</td>
+          <td>Scoped agent identities for cloud harnesses plus a clean multi-agent live showcase</td>
+          <td>Multiple AI tools can propose safely in parallel while humans keep one production approval gate</td>
           <td>NEXT UP</td>
         </tr>
         <tr>
-          <td>Agents + site demo</td>
-          <td>Anthropic <strong>WAG</strong> → <code>ServiceAccount</code> spike + upgraded 3-agent live site demo</td>
-          <td>Native workload auth for Claude Managed Agents + zero-boilerplate multi-harness showcase</td>
-          <td>PROPOSED</td>
+          <td>Local Plugin</td>
+          <td>Pause new plugin features and run guided tests with external developers</td>
+          <td>Validates Day 1 local pull and real conversion from laptop plugin to shared Cloud Hub</td>
+          <td>READY ✓</td>
         </tr>
         <tr>
-          <td>Plugin</td>
-          <td>Freeze features at <code>v0.99.57</code> (+ <code>#1113</code> single-click approval) and run external dev tests</td>
-          <td>Proves Day 1 local pull &amp; Cloud Hub conversion with real users instead of internal debates</td>
-          <td>SHIPPED ✓</td>
-        </tr>
-        <tr>
-          <td>All</td>
-          <td>Update Slide 3 + docs to <em>Operational Write Plane / AI Ops Factory</em></td>
-          <td>Ends the additive vs. rip-and-replace tension across sales, VC, and engineering</td>
+          <td>Positioning</td>
+          <td>Align deck, website, and docs around one clear message: <em>AI Operations Factory</em></td>
+          <td>Ends confusion between "additive plugin" and "replace GitOps" across customers and investors</td>
           <td>ALIGNED</td>
         </tr>
       </tbody>
     </table>
     <div class="ft">
-      <span>ONE CONFIGHUB · ZERO MULTI-MONTH REWRITE · EXTERNAL USER SIGNAL IN 2–3 WEEKS</span>
+      <span>ONE PRODUCT · ZERO STORAGE REWRITE · REAL EXTERNAL FEEDBACK IN 3 WEEKS</span>
       <span>08 / 08</span>
     </div>
   </section>
