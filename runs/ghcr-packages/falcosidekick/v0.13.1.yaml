@@ -7,11 +7,11 @@ spec:
   version: "0.13.1"
   packagePath: "packages/falcosecurity/falcosidekick/0.13.1"
   tag: "v0.13.1"
-  reference: "ghcr.io/confighub/packages/falcosidekick:v0.13.1"
-  immutableReference: "ghcr.io/confighub/packages/falcosidekick@sha256:f82e3aa2b97813bfbc01425fd46b7d14f7724b0ea5f3db89478400f9790f28da"
+  reference: "ghcr.io/confighub/workshop-packages/falcosidekick:v0.13.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/falcosidekick@sha256:f82e3aa2b97813bfbc01425fd46b7d14f7724b0ea5f3db89478400f9790f28da"
   manifestDigest: "sha256:f82e3aa2b97813bfbc01425fd46b7d14f7724b0ea5f3db89478400f9790f28da"
   layerDigest: "sha256:638abd6097af428b7302742c9ded92851fe9155af7787d1d9828bbc86752f703"
-  installCommand: "cub package install falcosidekick:v0.13.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/falcosidekick:v0.13.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:f82e3aa2b97813bfbc01425fd46b7d14f7724b0ea5f3db89478400f9790f28da"
-  observedAt: "2026-11-27T19:43:14.068Z"
+  observedAt: "2026-12-09T15:49:35.114Z"
 status:
   result: "pass"

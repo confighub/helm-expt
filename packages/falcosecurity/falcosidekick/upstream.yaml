@@ -8,9 +8,8 @@ repository: https://falcosecurity.github.io/charts
 chart: falcosidekick
 # The newest chart version packaged here.
 version: 0.13.1
-# The name cub finds it by:
-#   cub package install falcosidekick --space <space>
-# which pulls oci://ghcr.io/confighub/packages/falcosidekick:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/falcosidekick:<tag> --space <space>
 name: falcosidekick
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:560b1d513a401058bf332cf85052c6eb761eb4bfe16b267c7774c9a8beb35f91",
+      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/oauth2-proxy-oauth2-proxy-10-7-0-default.yaml",
-      "sha256": "sha256:c87fff4a79308356e757a0c69af59081498cea8b4b30cf3f3622d7578cc0bdd5",
+      "sha256": "sha256:1e916d0ce4929840119f5c03557a71b119a518a75534078e4ba65aafba1e880c",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/oauth2-proxy-oauth2-proxy-10-7-0-default.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -36,7 +36,7 @@
     "name": "oauth2-proxy/oauth2-proxy",
     "version": "10.7.0",
     "reference": "oauth2-proxy/oauth2-proxy@10.7.0",
-    "ociRef": "oci://ghcr.io/confighub/packages/oauth2-proxy:v10.7.0@sha256:bb1d413df85d11af6e663eb555d3c787b68302327a5a8e63e4d3bf82c32ae560",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/oauth2-proxy:v10.7.0@sha256:bb1d413df85d11af6e663eb555d3c787b68302327a5a8e63e4d3bf82c32ae560",
     "record": "data/helm-render-intents/intents/oauth2-proxy-oauth2-proxy-10-7-0-default.yaml",
     "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/oauth2-proxy-oauth2-proxy-10-7-0-default.yaml",
     "selection": {
@@ -92,7 +92,7 @@
     }
   },
   "oci": {
-    "sourcePackageRef": "oci://ghcr.io/confighub/packages/oauth2-proxy:v10.7.0@sha256:bb1d413df85d11af6e663eb555d3c787b68302327a5a8e63e4d3bf82c32ae560",
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/oauth2-proxy:v10.7.0@sha256:bb1d413df85d11af6e663eb555d3c787b68302327a5a8e63e4d3bf82c32ae560",
     "bundles": [
       {
         "role": "source-package",
@@ -438,7 +438,7 @@
         },
         {
           "comment": "render this base from the signed package; step 3 can upload this directory",
-          "command": "cub installer setup --pull oci://ghcr.io/confighub/packages/oauth2-proxy:v10.7.0@sha256:bb1d413df85d11af6e663eb555d3c787b68302327a5a8e63e4d3bf82c32ae560 --base default --work-dir ./oauth2-proxy-oauth2-proxy-10-7-0-default --non-interactive --namespace oauth2-proxy"
+          "command": "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/oauth2-proxy:v10.7.0@sha256:bb1d413df85d11af6e663eb555d3c787b68302327a5a8e63e4d3bf82c32ae560 --base default --work-dir ./oauth2-proxy-oauth2-proxy-10-7-0-default --non-interactive --namespace oauth2-proxy"
         }
       ],
       "notes": [
@@ -478,7 +478,7 @@
         },
         {
           "comment": "put the signed package into a Space in one command: it pulls, renders and uploads",
-          "command": "cub package install oci://ghcr.io/confighub/packages/oauth2-proxy:v10.7.0@sha256:bb1d413df85d11af6e663eb555d3c787b68302327a5a8e63e4d3bf82c32ae560 --base default --space <your-space> --namespace oauth2-proxy --non-interactive",
+          "command": "cub package install oci://ghcr.io/confighub/workshop-packages/oauth2-proxy:v10.7.0@sha256:bb1d413df85d11af6e663eb555d3c787b68302327a5a8e63e4d3bf82c32ae560 --base default --space <your-space> --namespace oauth2-proxy --non-interactive",
           "needsAccount": true,
           "writes": true
         },

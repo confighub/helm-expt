@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>bitnami/mysql</code> 14.0.3, pre-rendered as 7 Kubernetes objects in its <code>existing-secret</code> preset.</p>
-      <p><strong>Install mysql into ConfigHub.</strong> <code>cub package install mysql:v14.0.3 --space mysql --namespace mysql</code></p>
+      <p><strong>Install mysql into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/mysql:v14.0.3 --space mysql --namespace mysql</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/mysql/14.0.3/revisions/existing-secret/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Render it locally (no account).</strong> Pull locally with <code>cub installer</code>. <a href="#use-in-confighub">Five steps below</a>.</p>
@@ -870,7 +870,7 @@
 024c04f020fbe5cc7af518d743a68e055f999e88a6633b278adccc769c1b7fa8  bitnami-mysql-14-0-3-existing-secret.yaml
 
 <span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9 --base existing-secret --work-dir ./bitnami-mysql-14-0-3-existing-secret --non-interactive --namespace mysql</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9 --base existing-secret --work-dir ./bitnami-mysql-14-0-3-existing-secret --non-interactive --namespace mysql</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
@@ -892,7 +892,7 @@
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
-<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9 --base existing-secret --space &lt;your-space&gt; --namespace mysql --non-interactive
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9 --base existing-secret --space &lt;your-space&gt; --namespace mysql --non-interactive
 
 <span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
 <span class="term-prompt">$</span> cub installer upload --work-dir ./bitnami-mysql-14-0-3-existing-secret --space &lt;your-space&gt; --component &lt;your-component&gt;

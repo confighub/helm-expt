@@ -8,9 +8,8 @@ repository: https://charts.jetstack.io
 chart: trust-manager
 # The newest chart version packaged here.
 version: v0.22.1
-# The name cub finds it by:
-#   cub package install trust-manager --space <space>
-# which pulls oci://ghcr.io/confighub/packages/trust-manager:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/trust-manager:<tag> --space <space>
 name: trust-manager
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

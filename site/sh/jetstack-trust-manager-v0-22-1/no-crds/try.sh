@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the no-crds base variant into ./jetstack-trust-manager-v0-22-1-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/trust-manager:v0.22.1@sha256:8cb701174ae0021f4a020f78ce1f0bb148e2da0d40f2a63f49b4adb1faf08983 --base no-crds --work-dir ./jetstack-trust-manager-v0-22-1-no-crds --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/trust-manager:v0.22.1@sha256:8cb701174ae0021f4a020f78ce1f0bb148e2da0d40f2a63f49b4adb1faf08983 --base no-crds --work-dir ./jetstack-trust-manager-v0-22-1-no-crds --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./jetstack-trust-manager-v0-22-1-no-crds/out/manifests

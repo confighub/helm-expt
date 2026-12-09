@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./opencost-opencost-2-5-21-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/opencost:v2.5.21@sha256:731ef4b3c87942176abf364f71b33133c6f318f0805dee084102657ef9dcbf2d --base default --work-dir ./opencost-opencost-2-5-21-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/opencost:v2.5.21@sha256:731ef4b3c87942176abf364f71b33133c6f318f0805dee084102657ef9dcbf2d --base default --work-dir ./opencost-opencost-2-5-21-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./opencost-opencost-2-5-21-default/out/manifests

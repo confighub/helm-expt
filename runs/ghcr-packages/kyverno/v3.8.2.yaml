@@ -7,11 +7,11 @@ spec:
   version: "3.8.2"
   packagePath: "packages/kyverno/kyverno/3.8.2"
   tag: "v3.8.2"
-  reference: "ghcr.io/confighub/packages/kyverno:v3.8.2"
-  immutableReference: "ghcr.io/confighub/packages/kyverno@sha256:21cf507f287d1fdee385e7384c879874659cbfc8926eb01313cf380b2d21bd50"
+  reference: "ghcr.io/confighub/workshop-packages/kyverno:v3.8.2"
+  immutableReference: "ghcr.io/confighub/workshop-packages/kyverno@sha256:21cf507f287d1fdee385e7384c879874659cbfc8926eb01313cf380b2d21bd50"
   manifestDigest: "sha256:21cf507f287d1fdee385e7384c879874659cbfc8926eb01313cf380b2d21bd50"
   layerDigest: "sha256:ff88500d25d55823cfd2c0575aa7d54a0f8152b40097d29fb4f5d75a10bb3da9"
-  installCommand: "cub package install kyverno:v3.8.2 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/kyverno:v3.8.2 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:21cf507f287d1fdee385e7384c879874659cbfc8926eb01313cf380b2d21bd50"
-  observedAt: "2026-11-27T19:43:30.021Z"
+  observedAt: "2026-12-09T15:49:57.461Z"
 status:
   result: "pass"

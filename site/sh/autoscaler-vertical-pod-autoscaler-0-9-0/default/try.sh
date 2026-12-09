@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./autoscaler-vertical-pod-autoscaler-0-9-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/vertical-pod-autoscaler:v0.9.0@sha256:e16dcf411cf4ec428b98df74c123d0134277e9875e827bf2d72f2d9a3fd60454 --base default --work-dir ./autoscaler-vertical-pod-autoscaler-0-9-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/vertical-pod-autoscaler:v0.9.0@sha256:e16dcf411cf4ec428b98df74c123d0134277e9875e827bf2d72f2d9a3fd60454 --base default --work-dir ./autoscaler-vertical-pod-autoscaler-0-9-0-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./autoscaler-vertical-pod-autoscaler-0-9-0-default/out/manifests

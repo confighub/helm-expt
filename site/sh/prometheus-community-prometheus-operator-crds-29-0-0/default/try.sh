@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./prometheus-community-prometheus-operator-crds-29-0-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/prometheus-operator-crds:v29.0.0@sha256:2d19b5fa9d5085952ddda6abf6387e6edca4c1fce88ef21ef733d6f7d9c50cbd --base default --work-dir ./prometheus-community-prometheus-operator-crds-29-0-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v29.0.0@sha256:2d19b5fa9d5085952ddda6abf6387e6edca4c1fce88ef21ef733d6f7d9c50cbd --base default --work-dir ./prometheus-community-prometheus-operator-crds-29-0-0-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./prometheus-community-prometheus-operator-crds-29-0-0-default/out/manifests

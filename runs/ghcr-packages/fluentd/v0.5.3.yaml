@@ -7,11 +7,11 @@ spec:
   version: "0.5.3"
   packagePath: "packages/fluent/fluentd/0.5.3"
   tag: "v0.5.3"
-  reference: "ghcr.io/confighub/packages/fluentd:v0.5.3"
-  immutableReference: "ghcr.io/confighub/packages/fluentd@sha256:50af03843ff9b42f6a8696bb179a8accf7b5ad35328d67b69774c3156dbc0f62"
+  reference: "ghcr.io/confighub/workshop-packages/fluentd:v0.5.3"
+  immutableReference: "ghcr.io/confighub/workshop-packages/fluentd@sha256:50af03843ff9b42f6a8696bb179a8accf7b5ad35328d67b69774c3156dbc0f62"
   manifestDigest: "sha256:50af03843ff9b42f6a8696bb179a8accf7b5ad35328d67b69774c3156dbc0f62"
   layerDigest: "sha256:c4f01992a643a42f4cc35c631ce2810c1b30f68e61feb4a89d135f3b83e09723"
-  installCommand: "cub package install fluentd:v0.5.3 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/fluentd:v0.5.3 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:50af03843ff9b42f6a8696bb179a8accf7b5ad35328d67b69774c3156dbc0f62"
-  observedAt: "2026-11-27T19:43:15.830Z"
+  observedAt: "2026-12-09T15:49:37.065Z"
 status:
   result: "pass"

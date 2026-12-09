@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./bitnami-redis-25-5-3-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f --base default --work-dir ./bitnami-redis-25-5-3-default --non-interactive --namespace redis
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f --base default --work-dir ./bitnami-redis-25-5-3-default --non-interactive --namespace redis
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./bitnami-redis-25-5-3-default --space "${SPACE}"

@@ -8,9 +8,8 @@ repository: https://helm.elastic.co
 chart: eck-operator
 # The newest chart version packaged here.
 version: 3.4.0
-# The name cub finds it by:
-#   cub package install eck-operator --space <space>
-# which pulls oci://ghcr.io/confighub/packages/eck-operator:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/eck-operator:<tag> --space <space>
 name: eck-operator
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

@@ -7,11 +7,11 @@ spec:
   version: "1.2.2"
   packagePath: "packages/argo-cd/argocd-image-updater/1.2.2"
   tag: "v1.2.2"
-  reference: "ghcr.io/confighub/packages/argocd-image-updater:v1.2.2"
-  immutableReference: "ghcr.io/confighub/packages/argocd-image-updater@sha256:6e78d3e592eedcb265e4cff3d9a9982f7583e889ddcf6b2922ca82587c1c626b"
+  reference: "ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.2.2"
+  immutableReference: "ghcr.io/confighub/workshop-packages/argocd-image-updater@sha256:6e78d3e592eedcb265e4cff3d9a9982f7583e889ddcf6b2922ca82587c1c626b"
   manifestDigest: "sha256:6e78d3e592eedcb265e4cff3d9a9982f7583e889ddcf6b2922ca82587c1c626b"
   layerDigest: "sha256:58924e05a6bd04c4403d713fc3636c164db3c279cf02d7e2c30c7656d3773635"
-  installCommand: "cub package install argocd-image-updater:v1.2.2 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.2.2 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:6e78d3e592eedcb265e4cff3d9a9982f7583e889ddcf6b2922ca82587c1c626b"
-  observedAt: "2026-11-27T19:42:48.460Z"
+  observedAt: "2026-12-09T15:49:01.263Z"
 status:
   result: "pass"

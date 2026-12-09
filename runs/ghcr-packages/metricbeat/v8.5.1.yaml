@@ -7,11 +7,11 @@ spec:
   version: "8.5.1"
   packagePath: "packages/elastic/metricbeat/8.5.1"
   tag: "v8.5.1"
-  reference: "ghcr.io/confighub/packages/metricbeat:v8.5.1"
-  immutableReference: "ghcr.io/confighub/packages/metricbeat@sha256:905082511803c541cb5ac3986d893463c68b4a898f30866cf83e625663e6e784"
+  reference: "ghcr.io/confighub/workshop-packages/metricbeat:v8.5.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/metricbeat@sha256:905082511803c541cb5ac3986d893463c68b4a898f30866cf83e625663e6e784"
   manifestDigest: "sha256:905082511803c541cb5ac3986d893463c68b4a898f30866cf83e625663e6e784"
   layerDigest: "sha256:33ed5a57bd1810f9df41837e927fca2ba3a253de5067e9abb57fa4205fc56602"
-  installCommand: "cub package install metricbeat:v8.5.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/metricbeat:v8.5.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:905082511803c541cb5ac3986d893463c68b4a898f30866cf83e625663e6e784"
-  observedAt: "2026-11-27T19:43:10.578Z"
+  observedAt: "2026-12-09T15:49:28.883Z"
 status:
   result: "pass"

@@ -8,9 +8,8 @@ repository: oci://ghcr.io/nvidia/nodewright/charts
 chart: nodewright
 # The newest chart version packaged here.
 version: v0.19.0
-# The name cub finds it by:
-#   cub package install nodewright --space <space>
-# which pulls oci://ghcr.io/confighub/packages/nodewright:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/nodewright:<tag> --space <space>
 name: nodewright
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

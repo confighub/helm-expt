@@ -54,17 +54,11 @@ function upstreamText(entry) {
           "# data/ghcr-packages/not-published.yaml for the reason. The name it would take:",
         ]
       : [
-          "# The name cub finds it by:",
-          `#   cub package install ${entry.name} --space <space>`,
-          `# which pulls oci://${GHCR_PACKAGES_REGISTRY}/${entry.name}:<tag>.`,
+          "# Where it is published, and the command that installs a version:",
+          `#   cub package install oci://${GHCR_PACKAGES_REGISTRY}/${entry.name}:<tag> --space <space>`,
         ]),
-    // cub takes the highest vX.Y.Z tag when no version is named, and a package
-    // revision's tag is not of that form.
     ...(lock.packageRevision
-      ? [
-          `# The newest package is revision ${lock.packageRevision} of ${lock.chartVersion}, which cub installs`,
-          `# only when it is named: cub package install ${entry.name}:${ghcrTag(entry.newest)} --space <space>`,
-        ]
+      ? [`# The newest package is revision ${lock.packageRevision} of ${lock.chartVersion}, published as the tag ${ghcrTag(entry.newest)}.`]
       : []),
     `name: ${entry.name}`,
     "# Every version packaged here: its directory, and the tag it is published as.",

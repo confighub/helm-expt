@@ -8,9 +8,8 @@ repository: https://kubernetes-sigs.github.io/aws-ebs-csi-driver
 chart: aws-ebs-csi-driver
 # The newest chart version packaged here.
 version: 2.68.1
-# The name cub finds it by:
-#   cub package install aws-ebs-csi-driver --space <space>
-# which pulls oci://ghcr.io/confighub/packages/aws-ebs-csi-driver:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:<tag> --space <space>
 name: aws-ebs-csi-driver
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

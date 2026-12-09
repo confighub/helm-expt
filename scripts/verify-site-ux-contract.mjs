@@ -68,10 +68,10 @@ const checks = [
   },
   {
     file: "site/packages.html",
-    terms: ["Install a package", "A package is a Kubernetes app", "curl -fsSL https://hub.confighub.com/cub/install.sh | bash", "cub auth login", "cub package install cert-manager --space cert-manager --namespace cert-manager", "Nothing reaches a cluster until you release it", "cub package show --space cert-manager", "cub cluster up demo",
+    terms: ["Install a package", "A package is a Kubernetes app", "curl -fsSL https://hub.confighub.com/cub/install.sh | bash", "cub auth login", "cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:", "Nothing reaches a cluster until you release it", "cub package show --space cert-manager", "cub cluster up demo",
       "cub variant create dev cert-manager --target demo/target",
       "cub release publish cert-manager/dev", "cub variant promote cert-manager-dev",
-      'id="look-before-you-install"', "cub installer setup --pull oci://ghcr.io/confighub/packages/cert-manager:v1.21.1", "cub plugin install confighub/installer", "cosign verify ghcr.io/confighub/packages/cert-manager:v1.21.1", "packages-publish\\.yml@refs/heads/main", "Where packages come from", 'id="one-form"', "Helm does not run when you install", "Two packages for Argo CD", 'id="every-package"', "model-and-vocabulary.html#installer-packages"],
+      'id="look-before-you-install"', "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1", "cub plugin install confighub/installer", "cosign verify ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1", "packages-publish\\.yml@refs/heads/main", "Where packages come from", 'id="one-form"', "Helm does not run when you install", "Two packages for Argo CD", 'id="every-package"', "model-and-vocabulary.html#installer-packages"],
   },
   {
     file: "site/plugins.html",
@@ -430,7 +430,7 @@ const humanSplitPages = [
 const guideOpeningChecks = [
   {
     file: "site/index.html",
-    headerTerms: ["ConfigHub AI Workshop for Kubernetes", "Ready-made Kubernetes apps, such as cert-manager", "published as a ConfigHub package you install with one command", "cub package install cert-manager --space cert-manager --namespace cert-manager", "hands it to Argo CD or Flux to deploy", '<a class="btn primary" href="./packages.html">Install a package</a>', 'href="./packages.html#every-package"', 'href="./packages.html#look-before-you-install"'],
+    headerTerms: ["ConfigHub AI Workshop for Kubernetes", "Ready-made Kubernetes apps, such as cert-manager", "published as a ConfigHub package you install with one command", "cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:", "hands it to Argo CD or Flux to deploy", '<a class="btn primary" href="./packages.html">Install a package</a>', 'href="./packages.html#every-package"', 'href="./packages.html#look-before-you-install"'],
   },
   {
     file: "site/ask.html",
@@ -944,28 +944,34 @@ if (fs.existsSync(homePath)) {
   }
 }
 
-// The packages page lists every package in ghcr.io/confighub/packages, one row
-// each: the ones this site publishes, read from the list the publish workflow
-// publishes from, and the ones other repositories build, read from
-// data/ghcr-packages/built-elsewhere.yaml.
+// The packages page lists every package, one row each: the ones this site
+// publishes to ghcr.io/confighub/workshop-packages, read from the list the
+// publish workflow publishes from and installed by their full address, and the
+// ones other repositories build in ghcr.io/confighub/packages, read from
+// data/ghcr-packages/built-elsewhere.yaml and installed by name.
 const packagesPagePath = path.join(root, "site/packages.html");
 if (fs.existsSync(packagesPagePath)) {
   const packagesPage = fs.readFileSync(packagesPagePath, "utf8");
   const packages = fs.readFileSync(path.join(root, "data/ghcr-packages/packages.csv"), "utf8").trim().split(/\r?\n/).slice(1).map((line) => {
     const [name, , , newestTag] = line.split(",");
-    // A package revision (a tag ending -r1) is not picked without a version, so its command names it.
-    return { name, namespace: name, version: /-r\d+$/.test(newestTag) ? newestTag : "" };
+    return { name, namespace: name, reference: `oci://ghcr.io/confighub/workshop-packages/${name}:${newestTag}` };
   });
   const elsewhereText = fs.readFileSync(path.join(root, "data/ghcr-packages/built-elsewhere.yaml"), "utf8");
   for (const block of elsewhereText.split(/\n\s*- name: /).slice(1)) {
     const name = block.split("\n")[0].trim();
     const namespace = (block.match(/\n\s*namespace:\s*(\S+)/) ?? [])[1] ?? "";
-    packages.push({ name, namespace });
+    packages.push({ name, namespace, reference: name });
   }
   const rowCount = (packagesPage.match(/<span id="package-/g) ?? []).length;
   if (rowCount !== packages.length) failures.push(`site/packages.html: the Every package table has ${rowCount} rows, and the package lists hold ${packages.length} packages`);
-  for (const { name, namespace, version } of packages) {
-    if (!packagesPage.includes(`<code>cub package install ${name}${version ? `:${version}` : ""} --space ${name} --namespace ${namespace}</code>`)) failures.push(`site/packages.html: no install command for the package ${name}`);
+  for (const { name, namespace, reference } of packages) {
+    if (!packagesPage.includes(`<code>cub package install ${reference} --space ${name} --namespace ${namespace}</code>`)) failures.push(`site/packages.html: no install command for the package ${name}`);
+  }
+  // A bare name is looked up in ghcr.io/confighub/packages, so a catalog
+  // package installed by its bare name would install nothing, or another
+  // repository's package.
+  for (const { name, reference } of packages) {
+    if (reference !== name && packagesPage.includes(`cub package install ${name} `)) failures.push(`site/packages.html: installs the catalog package ${name} by its bare name`);
   }
 }
 

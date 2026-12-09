@@ -8,9 +8,8 @@ repository: https://charts.bitnami.com/bitnami
 chart: zookeeper
 # The newest chart version packaged here.
 version: 13.8.7
-# The name cub finds it by:
-#   cub package install zookeeper --space <space>
-# which pulls oci://ghcr.io/confighub/packages/zookeeper:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/zookeeper:<tag> --space <space>
 name: zookeeper
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

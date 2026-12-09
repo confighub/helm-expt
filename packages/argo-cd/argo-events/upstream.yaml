@@ -8,9 +8,8 @@ repository: https://argoproj.github.io/argo-helm
 chart: argo-events
 # The newest chart version packaged here.
 version: 2.4.21
-# The name cub finds it by:
-#   cub package install argo-events --space <space>
-# which pulls oci://ghcr.io/confighub/packages/argo-events:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/argo-events:<tag> --space <space>
 name: argo-events
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

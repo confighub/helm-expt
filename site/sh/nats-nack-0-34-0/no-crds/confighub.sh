@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the no-crds base variant into ./nats-nack-0-34-0-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/nack:v0.34.0@sha256:9a15421b580106dadf497e3983ff747fcf398545706c73477e4d52fefa472da0 --base no-crds --work-dir ./nats-nack-0-34-0-no-crds --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/nack:v0.34.0@sha256:9a15421b580106dadf497e3983ff747fcf398545706c73477e4d52fefa472da0 --base no-crds --work-dir ./nats-nack-0-34-0-no-crds --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./nats-nack-0-34-0-no-crds --space "${SPACE}"

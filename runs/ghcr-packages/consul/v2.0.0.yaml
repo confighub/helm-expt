@@ -7,11 +7,11 @@ spec:
   version: "2.0.0"
   packagePath: "packages/hashicorp/consul/2.0.0"
   tag: "v2.0.0"
-  reference: "ghcr.io/confighub/packages/consul:v2.0.0"
-  immutableReference: "ghcr.io/confighub/packages/consul@sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e"
+  reference: "ghcr.io/confighub/workshop-packages/consul:v2.0.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/consul@sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e"
   manifestDigest: "sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e"
   layerDigest: "sha256:12178d5673277a878dd4f155fe52aae37d6a35cba0850e512681b0ab96fee15d"
-  installCommand: "cub package install consul:v2.0.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/consul:v2.0.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e"
-  observedAt: "2026-11-27T19:43:22.000Z"
+  observedAt: "2026-12-09T15:49:43.968Z"
 status:
   result: "pass"

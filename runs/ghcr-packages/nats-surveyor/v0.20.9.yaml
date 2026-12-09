@@ -7,11 +7,11 @@ spec:
   version: "0.20.9"
   packagePath: "packages/nats/surveyor/0.20.9"
   tag: "v0.20.9"
-  reference: "ghcr.io/confighub/packages/nats-surveyor:v0.20.9"
-  immutableReference: "ghcr.io/confighub/packages/nats-surveyor@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450"
+  reference: "ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9"
+  immutableReference: "ghcr.io/confighub/workshop-packages/nats-surveyor@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450"
   manifestDigest: "sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450"
   layerDigest: "sha256:f8e87137156dac5b000412493e4e671b859cc365e164aedd2a28db82e6992190"
-  installCommand: "cub package install nats-surveyor:v0.20.9 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450"
-  observedAt: "2026-11-27T19:43:38.349Z"
+  observedAt: "2026-12-09T15:50:09.318Z"
 status:
   result: "pass"

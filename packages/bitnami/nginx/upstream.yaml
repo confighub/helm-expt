@@ -8,9 +8,8 @@ repository: https://charts.bitnami.com/bitnami
 chart: nginx
 # The newest chart version packaged here.
 version: 25.2.19
-# The name cub finds it by:
-#   cub package install bitnami-nginx --space <space>
-# which pulls oci://ghcr.io/confighub/packages/bitnami-nginx:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:<tag> --space <space>
 name: bitnami-nginx
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

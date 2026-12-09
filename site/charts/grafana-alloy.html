@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>grafana/alloy</code> 1.12.1, pre-rendered as 7 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install alloy into ConfigHub.</strong> <code>cub package install alloy:v1.12.1 --space alloy --namespace alloy</code></p>
+      <p><strong>Install alloy into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/alloy:v1.12.1 --space alloy --namespace alloy</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/grafana/alloy/1.12.1/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Needs first.</strong> Nothing. Standard Kubernetes objects apply directly.</p>

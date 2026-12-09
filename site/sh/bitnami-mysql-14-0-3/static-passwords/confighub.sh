@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the static-passwords base variant into ./bitnami-mysql-14-0-3-static-passwords"
-cub installer setup --pull oci://ghcr.io/confighub/packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9 --base static-passwords --work-dir ./bitnami-mysql-14-0-3-static-passwords --non-interactive --namespace mysql
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9 --base static-passwords --work-dir ./bitnami-mysql-14-0-3-static-passwords --non-interactive --namespace mysql
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./bitnami-mysql-14-0-3-static-passwords --space "${SPACE}"

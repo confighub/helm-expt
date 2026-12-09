@@ -7,11 +7,11 @@ spec:
   version: "8.5.1"
   packagePath: "packages/elastic/kibana/8.5.1"
   tag: "v8.5.1"
-  reference: "ghcr.io/confighub/packages/kibana:v8.5.1"
-  immutableReference: "ghcr.io/confighub/packages/kibana@sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1"
+  reference: "ghcr.io/confighub/workshop-packages/kibana:v8.5.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/kibana@sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1"
   manifestDigest: "sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1"
   layerDigest: "sha256:bd3306cc52eaa4535545de7eda7ef977af4b64691962d4bf068ad7b52b68ebe7"
-  installCommand: "cub package install kibana:v8.5.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/kibana:v8.5.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1"
-  observedAt: "2026-11-27T19:43:08.531Z"
+  observedAt: "2026-12-09T15:49:28.539Z"
 status:
   result: "pass"

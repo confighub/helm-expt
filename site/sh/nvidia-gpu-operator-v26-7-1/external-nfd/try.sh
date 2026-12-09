@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the external-nfd base variant into ./nvidia-gpu-operator-v26-7-1-external-nfd"
-cub installer setup --pull oci://ghcr.io/confighub/packages/gpu-operator:v26.7.1@sha256:4ed84ef6638e41bb2df3afb9c4f30012104a079215e39f16445f611ee1053f25 --base external-nfd --work-dir ./nvidia-gpu-operator-v26-7-1-external-nfd --non-interactive --namespace gpu-operator
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.1@sha256:4ed84ef6638e41bb2df3afb9c4f30012104a079215e39f16445f611ee1053f25 --base external-nfd --work-dir ./nvidia-gpu-operator-v26-7-1-external-nfd --non-interactive --namespace gpu-operator
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./nvidia-gpu-operator-v26-7-1-external-nfd/out/manifests

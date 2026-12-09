@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./dex-dex-0-24-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/dex:v0.24.0@sha256:e2202b1edbf744d0adfe6771365bb513965a5f21430bf1688427d52bbcd445d0 --base default --work-dir ./dex-dex-0-24-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/dex:v0.24.0@sha256:e2202b1edbf744d0adfe6771365bb513965a5f21430bf1688427d52bbcd445d0 --base default --work-dir ./dex-dex-0-24-0-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./dex-dex-0-24-0-default/out/manifests

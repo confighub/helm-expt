@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./falcosecurity-falcosidekick-0-13-1-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/falcosidekick:v0.13.1@sha256:f82e3aa2b97813bfbc01425fd46b7d14f7724b0ea5f3db89478400f9790f28da --base default --work-dir ./falcosecurity-falcosidekick-0-13-1-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/falcosidekick:v0.13.1@sha256:f82e3aa2b97813bfbc01425fd46b7d14f7724b0ea5f3db89478400f9790f28da --base default --work-dir ./falcosecurity-falcosidekick-0-13-1-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./falcosecurity-falcosidekick-0-13-1-default --space "${SPACE}"

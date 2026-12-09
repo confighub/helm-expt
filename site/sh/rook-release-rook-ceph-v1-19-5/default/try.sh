@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./rook-release-rook-ceph-v1-19-5-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/rook-ceph:v1.19.5@sha256:802502192cb41a54abb5945298bdab5f0e4ceeaa480a8862341a2cb2df157436 --base default --work-dir ./rook-release-rook-ceph-v1-19-5-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/rook-ceph:v1.19.5@sha256:802502192cb41a54abb5945298bdab5f0e4ceeaa480a8862341a2cb2df157436 --base default --work-dir ./rook-release-rook-ceph-v1-19-5-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./rook-release-rook-ceph-v1-19-5-default/out/manifests

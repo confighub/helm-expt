@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the aicr-eks-training-v0-20-0 base variant into ./k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-19-2-aicr-eks-training-v0-20-0"
-cub installer setup --pull oci://ghcr.io/confighub/packages/k8s-ephemeral-storage-metrics:v1.19.2@sha256:e6c3b48eac0969b12efc8c2e1f59c8f3b80beb446d50dec56c84d12d1c4dd9f0 --base aicr-eks-training-v0-20-0 --work-dir ./k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-19-2-aicr-eks-training-v0-20-0 --non-interactive --namespace monitoring
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/k8s-ephemeral-storage-metrics:v1.19.2@sha256:e6c3b48eac0969b12efc8c2e1f59c8f3b80beb446d50dec56c84d12d1c4dd9f0 --base aicr-eks-training-v0-20-0 --work-dir ./k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-19-2-aicr-eks-training-v0-20-0 --non-interactive --namespace monitoring
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-19-2-aicr-eks-training-v0-20-0 --space "${SPACE}"

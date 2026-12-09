@@ -49,8 +49,8 @@ for exact base-variant evidence.
 | Value model | [recipes/percona/pg-operator/3.0.0/value-model.yaml](value-model.yaml) |
 | Catalog status | [recipes/percona/pg-operator/3.0.0/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/percona/pg-operator/3.0.0/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install pg-operator:v3.0.0 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/pg-operator:v3.0.0@sha256:d4a8211c8be599f062d12fe369a54d3e11df2be5d1a3e73ef62e09415745148b` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/pg-operator:v3.0.0 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/pg-operator:v3.0.0@sha256:d4a8211c8be599f062d12fe369a54d3e11df2be5d1a3e73ef62e09415745148b` |
 | Installer package publication | [runs/ghcr-packages/pg-operator/v3.0.0.yaml](../../../../runs/ghcr-packages/pg-operator/v3.0.0.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/percona-pg-operator:3.0.0@sha256:c3afc463cdf2fe0d978fd0f2513dab3e03279dafbd1827bcb8013cd692173db1` |
 | Installer package source | [packages/percona/pg-operator/3.0.0](../../../../packages/percona/pg-operator/3.0.0) |
@@ -90,18 +90,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install pg-operator:v3.0.0 --space pg-operator --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/pg-operator:v3.0.0 --space pg-operator --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/pg-operator:v3.0.0@sha256:d4a8211c8be599f062d12fe369a54d3e11df2be5d1a3e73ef62e09415745148b --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/pg-operator:v3.0.0@sha256:d4a8211c8be599f062d12fe369a54d3e11df2be5d1a3e73ef62e09415745148b --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/pg-operator@sha256:d4a8211c8be599f062d12fe369a54d3e11df2be5d1a3e73ef62e09415745148b`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/pg-operator@sha256:d4a8211c8be599f062d12fe369a54d3e11df2be5d1a3e73ef62e09415745148b`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

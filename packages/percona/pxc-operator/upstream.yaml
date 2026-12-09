@@ -8,9 +8,8 @@ repository: https://percona.github.io/percona-helm-charts/
 chart: pxc-operator
 # The newest chart version packaged here.
 version: 1.19.1
-# The name cub finds it by:
-#   cub package install pxc-operator --space <space>
-# which pulls oci://ghcr.io/confighub/packages/pxc-operator:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/pxc-operator:<tag> --space <space>
 name: pxc-operator
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

@@ -7,11 +7,11 @@ spec:
   version: "6.17.1"
   packagePath: "packages/grafana/promtail/6.17.1"
   tag: "v6.17.1"
-  reference: "ghcr.io/confighub/packages/promtail:v6.17.1"
-  immutableReference: "ghcr.io/confighub/packages/promtail@sha256:e335ce9a54e56c518f9fecc9eba9afcb784b7593a4e7661185af9c5cb89fb7a1"
+  reference: "ghcr.io/confighub/workshop-packages/promtail:v6.17.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/promtail@sha256:e335ce9a54e56c518f9fecc9eba9afcb784b7593a4e7661185af9c5cb89fb7a1"
   manifestDigest: "sha256:e335ce9a54e56c518f9fecc9eba9afcb784b7593a4e7661185af9c5cb89fb7a1"
   layerDigest: "sha256:5aef405f79c87a119ee89888729566c30e80a86aa8c23c07ceba08f9cf899cc1"
-  installCommand: "cub package install promtail:v6.17.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/promtail:v6.17.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:e335ce9a54e56c518f9fecc9eba9afcb784b7593a4e7661185af9c5cb89fb7a1"
-  observedAt: "2026-11-27T19:43:19.267Z"
+  observedAt: "2026-12-09T15:49:43.234Z"
 status:
   result: "pass"

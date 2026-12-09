@@ -8,9 +8,8 @@ repository: https://aquasecurity.github.io/helm-charts/
 chart: trivy-operator
 # The newest chart version packaged here.
 version: 0.32.1
-# The name cub finds it by:
-#   cub package install trivy-operator --space <space>
-# which pulls oci://ghcr.io/confighub/packages/trivy-operator:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/trivy-operator:<tag> --space <space>
 name: trivy-operator
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

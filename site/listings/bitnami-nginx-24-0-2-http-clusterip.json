@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:560b1d513a401058bf332cf85052c6eb761eb4bfe16b267c7774c9a8beb35f91",
+      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/bitnami-nginx-24-0-2-http-clusterip.yaml",
-      "sha256": "sha256:5a17dc84c05b7bbfb5db7ea5609c9ac1e2e097e23a90727802eb79266ce6b609",
+      "sha256": "sha256:de67db4b7e289f13caacd26eeccebf24a55d6320d1a0b014f8fcb77c7ec4a511",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/bitnami-nginx-24-0-2-http-clusterip.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -36,7 +36,7 @@
     "name": "bitnami/nginx",
     "version": "24.0.2",
     "reference": "bitnami/nginx@24.0.2",
-    "ociRef": "oci://ghcr.io/confighub/packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0",
     "record": "data/helm-render-intents/intents/bitnami-nginx-24-0-2-http-clusterip.yaml",
     "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/bitnami-nginx-24-0-2-http-clusterip.yaml",
     "selection": {
@@ -92,7 +92,7 @@
     }
   },
   "oci": {
-    "sourcePackageRef": "oci://ghcr.io/confighub/packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0",
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0",
     "bundles": [
       {
         "role": "source-package",
@@ -478,7 +478,7 @@
         },
         {
           "comment": "render this base from the signed package; step 3 can upload this directory",
-          "command": "cub installer setup --pull oci://ghcr.io/confighub/packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0 --base http-clusterip --work-dir ./bitnami-nginx-24-0-2-http-clusterip --non-interactive --namespace nginx"
+          "command": "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0 --base http-clusterip --work-dir ./bitnami-nginx-24-0-2-http-clusterip --non-interactive --namespace nginx"
         }
       ],
       "notes": [
@@ -571,7 +571,7 @@
         },
         {
           "comment": "put the signed package into a Space in one command: it pulls, renders and uploads",
-          "command": "cub package install oci://ghcr.io/confighub/packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0 --base http-clusterip --space <your-space> --namespace nginx --non-interactive",
+          "command": "cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0 --base http-clusterip --space <your-space> --namespace nginx --non-interactive",
           "needsAccount": true,
           "writes": true
         },

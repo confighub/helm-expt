@@ -7,11 +7,11 @@ spec:
   version: "29.9.0"
   packagePath: "packages/prometheus-community/prometheus/29.9.0"
   tag: "v29.9.0"
-  reference: "ghcr.io/confighub/packages/prometheus:v29.9.0"
-  immutableReference: "ghcr.io/confighub/packages/prometheus@sha256:9fadf73b91209d98d3ad0e2715ab80c2a8c9d33ea1e88ba34f810470a2b12746"
+  reference: "ghcr.io/confighub/workshop-packages/prometheus:v29.9.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/prometheus@sha256:9fadf73b91209d98d3ad0e2715ab80c2a8c9d33ea1e88ba34f810470a2b12746"
   manifestDigest: "sha256:9fadf73b91209d98d3ad0e2715ab80c2a8c9d33ea1e88ba34f810470a2b12746"
   layerDigest: "sha256:031ad109bc04888d56bed5733de843de967f64b7f2cfdd9c904359c22506ae32"
-  installCommand: "cub package install prometheus:v29.9.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/prometheus:v29.9.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:9fadf73b91209d98d3ad0e2715ab80c2a8c9d33ea1e88ba34f810470a2b12746"
-  observedAt: "2026-11-27T19:43:54.643Z"
+  observedAt: "2026-12-09T15:50:29.971Z"
 status:
   result: "pass"

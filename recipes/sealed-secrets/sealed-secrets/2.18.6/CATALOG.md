@@ -49,8 +49,8 @@ for exact base-variant evidence.
 | Value model | [recipes/sealed-secrets/sealed-secrets/2.18.6/value-model.yaml](value-model.yaml) |
 | Catalog status | [recipes/sealed-secrets/sealed-secrets/2.18.6/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/sealed-secrets/sealed-secrets/2.18.6/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install sealed-secrets:v2.18.6 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/sealed-secrets:v2.18.6@sha256:b425f4a11af901e6ee5dcb0c7b98b7aa124011943a4c3a11c0280b36f138ebfa` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/sealed-secrets:v2.18.6 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/sealed-secrets:v2.18.6@sha256:b425f4a11af901e6ee5dcb0c7b98b7aa124011943a4c3a11c0280b36f138ebfa` |
 | Installer package publication | [runs/ghcr-packages/sealed-secrets/v2.18.6.yaml](../../../../runs/ghcr-packages/sealed-secrets/v2.18.6.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/sealed-secrets-sealed-secrets:2.18.6@sha256:15945be88b50c3b451a86f077258621434e78768b7655be0f758504849af8aa6` |
 | Installer package source | [packages/sealed-secrets/sealed-secrets/2.18.6](../../../../packages/sealed-secrets/sealed-secrets/2.18.6) |
@@ -90,18 +90,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install sealed-secrets:v2.18.6 --space sealed-secrets --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/sealed-secrets:v2.18.6 --space sealed-secrets --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/sealed-secrets:v2.18.6@sha256:b425f4a11af901e6ee5dcb0c7b98b7aa124011943a4c3a11c0280b36f138ebfa --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/sealed-secrets:v2.18.6@sha256:b425f4a11af901e6ee5dcb0c7b98b7aa124011943a4c3a11c0280b36f138ebfa --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/sealed-secrets@sha256:b425f4a11af901e6ee5dcb0c7b98b7aa124011943a4c3a11c0280b36f138ebfa`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/sealed-secrets@sha256:b425f4a11af901e6ee5dcb0c7b98b7aa124011943a4c3a11c0280b36f138ebfa`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

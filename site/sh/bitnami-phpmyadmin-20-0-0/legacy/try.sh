@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the legacy base variant into ./bitnami-phpmyadmin-20-0-0-legacy"
-cub installer setup --pull oci://ghcr.io/confighub/packages/phpmyadmin:v20.0.0@sha256:b09f49035e0c37eff30ca211b53eb94a1c214280e202ff1437f847886810bd8f --base legacy --work-dir ./bitnami-phpmyadmin-20-0-0-legacy --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/phpmyadmin:v20.0.0@sha256:b09f49035e0c37eff30ca211b53eb94a1c214280e202ff1437f847886810bd8f --base legacy --work-dir ./bitnami-phpmyadmin-20-0-0-legacy --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./bitnami-phpmyadmin-20-0-0-legacy/out/manifests

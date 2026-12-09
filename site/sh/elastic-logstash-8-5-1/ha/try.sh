@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the ha base variant into ./elastic-logstash-8-5-1-ha"
-cub installer setup --pull oci://ghcr.io/confighub/packages/logstash:v8.5.1@sha256:152db8eba6155270700cb5cc508ec8c2b0b7d241def20d36b94dec494e45dac8 --base ha --work-dir ./elastic-logstash-8-5-1-ha --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/logstash:v8.5.1@sha256:152db8eba6155270700cb5cc508ec8c2b0b7d241def20d36b94dec494e45dac8 --base ha --work-dir ./elastic-logstash-8-5-1-ha --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./elastic-logstash-8-5-1-ha/out/manifests

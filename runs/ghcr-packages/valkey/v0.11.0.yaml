@@ -7,11 +7,11 @@ spec:
   version: "0.11.0"
   packagePath: "packages/valkey/valkey/0.11.0"
   tag: "v0.11.0"
-  reference: "ghcr.io/confighub/packages/valkey:v0.11.0"
-  immutableReference: "ghcr.io/confighub/packages/valkey@sha256:fb1551e069fa6248ce85abfec11aed5fa67ccab580ffb20ef328abf5c79224cb"
+  reference: "ghcr.io/confighub/workshop-packages/valkey:v0.11.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/valkey@sha256:fb1551e069fa6248ce85abfec11aed5fa67ccab580ffb20ef328abf5c79224cb"
   manifestDigest: "sha256:fb1551e069fa6248ce85abfec11aed5fa67ccab580ffb20ef328abf5c79224cb"
   layerDigest: "sha256:a616bb4adb5f2e16414a199baef2c1f220cc8088450af29b25bbaaa289ac8349"
-  installCommand: "cub package install valkey:v0.11.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/valkey:v0.11.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:fb1551e069fa6248ce85abfec11aed5fa67ccab580ffb20ef328abf5c79224cb"
-  observedAt: "2026-11-27T19:44:04.433Z"
+  observedAt: "2026-12-09T15:50:39.824Z"
 status:
   result: "pass"

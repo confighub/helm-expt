@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the ha base variant into ./bitnami-elasticsearch-22-1-6-ha"
-cub installer setup --pull oci://ghcr.io/confighub/packages/elasticsearch:v22.1.6@sha256:ca175b4de6df70d60d872913a15cfb4ab4eda96c44fd1d80a2f29376cba8a763 --base ha --work-dir ./bitnami-elasticsearch-22-1-6-ha --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/elasticsearch:v22.1.6@sha256:ca175b4de6df70d60d872913a15cfb4ab4eda96c44fd1d80a2f29376cba8a763 --base ha --work-dir ./bitnami-elasticsearch-22-1-6-ha --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./bitnami-elasticsearch-22-1-6-ha/out/manifests

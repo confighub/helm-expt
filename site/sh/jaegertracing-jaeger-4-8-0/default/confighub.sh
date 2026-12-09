@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./jaegertracing-jaeger-4-8-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/jaeger:v4.8.0@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8 --base default --work-dir ./jaegertracing-jaeger-4-8-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/jaeger:v4.8.0@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8 --base default --work-dir ./jaegertracing-jaeger-4-8-0-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./jaegertracing-jaeger-4-8-0-default --space "${SPACE}"

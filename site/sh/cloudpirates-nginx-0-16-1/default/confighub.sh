@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./cloudpirates-nginx-0-16-1-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/cloudpirates-nginx:v0.16.1@sha256:bf39237c23bf915310e9e7b4c8ded8d14bc7285e32142a3a969b53c13fcb2c70 --base default --work-dir ./cloudpirates-nginx-0-16-1-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cloudpirates-nginx:v0.16.1@sha256:bf39237c23bf915310e9e7b4c8ded8d14bc7285e32142a3a969b53c13fcb2c70 --base default --work-dir ./cloudpirates-nginx-0-16-1-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./cloudpirates-nginx-0-16-1-default --space "${SPACE}"

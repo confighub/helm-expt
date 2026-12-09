@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./istio-gateway-1-30-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/istio-gateway:v1.30.0@sha256:6373981fb286500f919e0705dea6aad383812c279ce7098f23d5dee7a12e8353 --base default --work-dir ./istio-gateway-1-30-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/istio-gateway:v1.30.0@sha256:6373981fb286500f919e0705dea6aad383812c279ce7098f23d5dee7a12e8353 --base default --work-dir ./istio-gateway-1-30-0-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./istio-gateway-1-30-0-default/out/manifests

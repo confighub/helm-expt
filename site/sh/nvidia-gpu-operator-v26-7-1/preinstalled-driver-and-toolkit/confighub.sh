@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the preinstalled-driver-and-toolkit base variant into ./nvidia-gpu-operator-v26-7-1-preinstalled-driver-and-toolkit"
-cub installer setup --pull oci://ghcr.io/confighub/packages/gpu-operator:v26.7.1@sha256:4ed84ef6638e41bb2df3afb9c4f30012104a079215e39f16445f611ee1053f25 --base preinstalled-driver-and-toolkit --work-dir ./nvidia-gpu-operator-v26-7-1-preinstalled-driver-and-toolkit --non-interactive --namespace gpu-operator
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.1@sha256:4ed84ef6638e41bb2df3afb9c4f30012104a079215e39f16445f611ee1053f25 --base preinstalled-driver-and-toolkit --work-dir ./nvidia-gpu-operator-v26-7-1-preinstalled-driver-and-toolkit --non-interactive --namespace gpu-operator
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./nvidia-gpu-operator-v26-7-1-preinstalled-driver-and-toolkit --space "${SPACE}"

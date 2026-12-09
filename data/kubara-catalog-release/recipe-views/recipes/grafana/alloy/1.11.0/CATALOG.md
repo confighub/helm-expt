@@ -49,8 +49,8 @@ for exact base-variant evidence.
 | Value model | [recipes/grafana/alloy/1.11.0/value-model.yaml](../../../../../../../recipes/grafana/alloy/1.11.0/value-model.yaml) |
 | Catalog status | [data/kubara-catalog-release/recipe-views/recipes/grafana/alloy/1.11.0/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [data/kubara-catalog-release/recipe-views/recipes/grafana/alloy/1.11.0/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install alloy:v1.11.0 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/alloy:v1.11.0@sha256:c7b932034083033c2dbd41a9c383de3f37864d87efd1682ab658e51a52ea770a` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/alloy:v1.11.0 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/alloy:v1.11.0@sha256:c7b932034083033c2dbd41a9c383de3f37864d87efd1682ab658e51a52ea770a` |
 | Installer package publication | [runs/ghcr-packages/alloy/v1.11.0.yaml](../../../../../../../runs/ghcr-packages/alloy/v1.11.0.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/grafana-alloy:1.11.0@sha256:01110b6ce36bc7f75b9c638d85b49ffc86fe7989016966092b19f3bd04ae8808` |
 | Installer package source | [packages/grafana/alloy/1.11.0](../../../../../../../packages/grafana/alloy/1.11.0) |
@@ -84,18 +84,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install alloy:v1.11.0 --space alloy --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/alloy:v1.11.0 --space alloy --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/alloy:v1.11.0@sha256:c7b932034083033c2dbd41a9c383de3f37864d87efd1682ab658e51a52ea770a --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/alloy:v1.11.0@sha256:c7b932034083033c2dbd41a9c383de3f37864d87efd1682ab658e51a52ea770a --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/alloy@sha256:c7b932034083033c2dbd41a9c383de3f37864d87efd1682ab658e51a52ea770a`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/alloy@sha256:c7b932034083033c2dbd41a9c383de3f37864d87efd1682ab658e51a52ea770a`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

@@ -80,10 +80,9 @@ the published 4.15.1 default base leaves out the Jobs that create the admission
 webhook certificate. `HELM_EXPT_PACKAGE_REVISION=1 node
 scripts/ingress-nginx-proof.mjs` builds and checks the revision.
 
-`cub package install <name>` without a version installs the highest tag of the
-form `vX.Y.Z`, and a revision tag is not of that form. A revision is installed
-by naming it, as in `cub package install ingress-nginx:v4.15.1-r1`, until the
-installer treats a `-rN` tag as a revision of its release.
+A revision is installed like any other version, by the tag at the end of the
+package's address, as in
+`cub package install oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1`.
 
 ## Base patches
 

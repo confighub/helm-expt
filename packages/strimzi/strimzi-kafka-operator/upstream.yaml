@@ -8,9 +8,8 @@ repository: https://strimzi.io/charts/
 chart: strimzi-kafka-operator
 # The newest chart version packaged here.
 version: 1.0.0
-# The name cub finds it by:
-#   cub package install strimzi-kafka-operator --space <space>
-# which pulls oci://ghcr.io/confighub/packages/strimzi-kafka-operator:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/strimzi-kafka-operator:<tag> --space <space>
 name: strimzi-kafka-operator
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

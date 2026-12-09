@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./descheduler-descheduler-0-36-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/descheduler:v0.36.0@sha256:c65becc8ba755fe5e77ecd9937a266f1cea3f3e64eca84906871c947ad326a56 --base default --work-dir ./descheduler-descheduler-0-36-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/descheduler:v0.36.0@sha256:c65becc8ba755fe5e77ecd9937a266f1cea3f3e64eca84906871c947ad326a56 --base default --work-dir ./descheduler-descheduler-0-36-0-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./descheduler-descheduler-0-36-0-default --space "${SPACE}"

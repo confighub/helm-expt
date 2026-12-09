@@ -49,8 +49,8 @@ for exact base-variant evidence.
 | Value model | [recipes/aws-controllers-k8s/iam-chart/1.7.3/value-model.yaml](value-model.yaml) |
 | Catalog status | [recipes/aws-controllers-k8s/iam-chart/1.7.3/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/aws-controllers-k8s/iam-chart/1.7.3/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install ack-iam-controller:v1.7.3 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/ack-iam-controller:v1.7.3@sha256:08ebdbbe384f2aca21fc0bc6cefd42d5ec546f6bf696ebc33e58de2d50bfd243` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.7.3 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.7.3@sha256:08ebdbbe384f2aca21fc0bc6cefd42d5ec546f6bf696ebc33e58de2d50bfd243` |
 | Installer package publication | [runs/ghcr-packages/ack-iam-controller/v1.7.3.yaml](../../../../runs/ghcr-packages/ack-iam-controller/v1.7.3.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aws-controllers-k8s-iam-chart:1.7.3@sha256:bc64855b8024441acf8626c2d586f19661b8750db07eb69064cec52220907aac` |
 | Installer package source | [packages/aws-controllers-k8s/iam-chart/1.7.3](../../../../packages/aws-controllers-k8s/iam-chart/1.7.3) |
@@ -90,18 +90,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install ack-iam-controller:v1.7.3 --space ack-iam-controller --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.7.3 --space ack-iam-controller --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/ack-iam-controller:v1.7.3@sha256:08ebdbbe384f2aca21fc0bc6cefd42d5ec546f6bf696ebc33e58de2d50bfd243 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.7.3@sha256:08ebdbbe384f2aca21fc0bc6cefd42d5ec546f6bf696ebc33e58de2d50bfd243 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/ack-iam-controller@sha256:08ebdbbe384f2aca21fc0bc6cefd42d5ec546f6bf696ebc33e58de2d50bfd243`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/ack-iam-controller@sha256:08ebdbbe384f2aca21fc0bc6cefd42d5ec546f6bf696ebc33e58de2d50bfd243`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

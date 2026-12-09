@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>bitnami/rabbitmq</code> 16.0.14, pre-rendered as 9 Kubernetes objects in its <code>existing-secret</code> preset.</p>
-      <p><strong>Install bitnami-rabbitmq into ConfigHub.</strong> <code>cub package install bitnami-rabbitmq:v16.0.14 --space bitnami-rabbitmq --namespace rabbitmq</code></p>
+      <p><strong>Install bitnami-rabbitmq into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-rabbitmq:v16.0.14 --space bitnami-rabbitmq --namespace rabbitmq</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/rabbitmq/16.0.14/revisions/existing-secret/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Render it locally (no account).</strong> Pull locally with <code>cub installer</code>. <a href="#use-in-confighub">Five steps below</a>.</p>
@@ -870,7 +870,7 @@ cdff3262264844b099e7f4421f1bbd5027360c2d23ba34667506d85255c4b6f2  bitnami-rabbit
 cdff3262264844b099e7f4421f1bbd5027360c2d23ba34667506d85255c4b6f2  bitnami-rabbitmq-16-0-14-existing-secret.yaml
 
 <span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30 --base existing-secret --work-dir ./bitnami-rabbitmq-16-0-14-existing-secret --non-interactive --namespace rabbitmq</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30 --base existing-secret --work-dir ./bitnami-rabbitmq-16-0-14-existing-secret --non-interactive --namespace rabbitmq</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
@@ -892,7 +892,7 @@ cdff3262264844b099e7f4421f1bbd5027360c2d23ba34667506d85255c4b6f2  bitnami-rabbit
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
-<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30 --base existing-secret --space &lt;your-space&gt; --namespace rabbitmq --non-interactive
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30 --base existing-secret --space &lt;your-space&gt; --namespace rabbitmq --non-interactive
 
 <span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
 <span class="term-prompt">$</span> cub installer upload --work-dir ./bitnami-rabbitmq-16-0-14-existing-secret --space &lt;your-space&gt; --component &lt;your-component&gt;

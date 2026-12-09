@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./eks-aws-efa-k8s-device-plugin-v0-5-29-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/aws-efa-k8s-device-plugin:v0.5.29@sha256:fae58dd06ae5ba3f35ceb776658367d9753f2f59488e085e0bfa62b7b4295c14 --base default --work-dir ./eks-aws-efa-k8s-device-plugin-v0-5-29-default --non-interactive --namespace kube-system
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/aws-efa-k8s-device-plugin:v0.5.29@sha256:fae58dd06ae5ba3f35ceb776658367d9753f2f59488e085e0bfa62b7b4295c14 --base default --work-dir ./eks-aws-efa-k8s-device-plugin-v0-5-29-default --non-interactive --namespace kube-system
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./eks-aws-efa-k8s-device-plugin-v0-5-29-default/out/manifests

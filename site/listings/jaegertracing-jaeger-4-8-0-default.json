@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:560b1d513a401058bf332cf85052c6eb761eb4bfe16b267c7774c9a8beb35f91",
+      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/jaegertracing-jaeger-4-8-0-default.yaml",
-      "sha256": "sha256:a41c9ce3758fdb5db51dc8037b4158c51f3a2697099b5ae785e75c01515eb25c",
+      "sha256": "sha256:a3d454dd54cbbda6e0a02d2ca3e16f6fc0ed03a4b02df38aebfa7a661f570edf",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/jaegertracing-jaeger-4-8-0-default.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -36,7 +36,7 @@
     "name": "jaegertracing/jaeger",
     "version": "4.8.0",
     "reference": "jaegertracing/jaeger@4.8.0",
-    "ociRef": "oci://ghcr.io/confighub/packages/jaeger:v4.8.0@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/jaeger:v4.8.0@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8",
     "record": "data/helm-render-intents/intents/jaegertracing-jaeger-4-8-0-default.yaml",
     "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/jaegertracing-jaeger-4-8-0-default.yaml",
     "selection": {
@@ -92,7 +92,7 @@
     }
   },
   "oci": {
-    "sourcePackageRef": "oci://ghcr.io/confighub/packages/jaeger:v4.8.0@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8",
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/jaeger:v4.8.0@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8",
     "bundles": [
       {
         "role": "source-package",
@@ -438,7 +438,7 @@
         },
         {
           "comment": "render this base from the signed package; step 3 can upload this directory",
-          "command": "cub installer setup --pull oci://ghcr.io/confighub/packages/jaeger:v4.8.0@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8 --base default --work-dir ./jaegertracing-jaeger-4-8-0-default --non-interactive --namespace default"
+          "command": "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/jaeger:v4.8.0@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8 --base default --work-dir ./jaegertracing-jaeger-4-8-0-default --non-interactive --namespace default"
         }
       ],
       "notes": [
@@ -478,7 +478,7 @@
         },
         {
           "comment": "put the signed package into a Space in one command: it pulls, renders and uploads",
-          "command": "cub package install oci://ghcr.io/confighub/packages/jaeger:v4.8.0@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8 --base default --space <your-space> --namespace default --non-interactive",
+          "command": "cub package install oci://ghcr.io/confighub/workshop-packages/jaeger:v4.8.0@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8 --base default --space <your-space> --namespace default --non-interactive",
           "needsAccount": true,
           "writes": true
         },

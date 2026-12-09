@@ -7,11 +7,11 @@ spec:
   version: "19.0.7"
   packagePath: "packages/bitnami/mongodb/19.0.7"
   tag: "v19.0.7"
-  reference: "ghcr.io/confighub/packages/mongodb:v19.0.7"
-  immutableReference: "ghcr.io/confighub/packages/mongodb@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b"
+  reference: "ghcr.io/confighub/workshop-packages/mongodb:v19.0.7"
+  immutableReference: "ghcr.io/confighub/workshop-packages/mongodb@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b"
   manifestDigest: "sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b"
   layerDigest: "sha256:3a57a25a2999d7db9571bfcf7b27d121826ed61bc660319b5eb642b557c66db9"
-  installCommand: "cub package install mongodb:v19.0.7 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/mongodb:v19.0.7 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b"
-  observedAt: "2026-11-27T19:42:54.087Z"
+  observedAt: "2026-12-09T15:49:08.932Z"
 status:
   result: "pass"

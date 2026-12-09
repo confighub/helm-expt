@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./nfs-subdir-external-provisioner-nfs-subdir-external-provisioner-4-0-18-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/nfs-subdir-external-provisioner:v4.0.18@sha256:7fb39f34c64d2f0c8276203cb421621eac4a1911667b71a63c3731cd3872b0e8 --base default --work-dir ./nfs-subdir-external-provisioner-nfs-subdir-external-provisioner-4-0-18-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/nfs-subdir-external-provisioner:v4.0.18@sha256:7fb39f34c64d2f0c8276203cb421621eac4a1911667b71a63c3731cd3872b0e8 --base default --work-dir ./nfs-subdir-external-provisioner-nfs-subdir-external-provisioner-4-0-18-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./nfs-subdir-external-provisioner-nfs-subdir-external-provisioner-4-0-18-default/out/manifests

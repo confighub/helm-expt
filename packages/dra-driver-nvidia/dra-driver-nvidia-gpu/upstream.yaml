@@ -8,9 +8,8 @@ repository: oci://registry.k8s.io/dra-driver-nvidia/charts
 chart: dra-driver-nvidia-gpu
 # The newest chart version packaged here.
 version: 0.5.0
-# The name cub finds it by:
-#   cub package install dra-driver-nvidia-gpu --space <space>
-# which pulls oci://ghcr.io/confighub/packages/dra-driver-nvidia-gpu:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/dra-driver-nvidia-gpu:<tag> --space <space>
 name: dra-driver-nvidia-gpu
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

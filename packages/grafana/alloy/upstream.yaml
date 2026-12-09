@@ -8,9 +8,8 @@ repository: https://grafana.github.io/helm-charts
 chart: alloy
 # The newest chart version packaged here.
 version: 1.12.1
-# The name cub finds it by:
-#   cub package install alloy --space <space>
-# which pulls oci://ghcr.io/confighub/packages/alloy:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/alloy:<tag> --space <space>
 name: alloy
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

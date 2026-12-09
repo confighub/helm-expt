@@ -8,9 +8,8 @@ repository: https://istio-release.storage.googleapis.com/charts
 chart: istiod
 # The newest chart version packaged here.
 version: 1.30.0
-# The name cub finds it by:
-#   cub package install istiod --space <space>
-# which pulls oci://ghcr.io/confighub/packages/istiod:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/istiod:<tag> --space <space>
 name: istiod
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

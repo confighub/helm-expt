@@ -7,11 +7,11 @@ spec:
   version: "4.0.18"
   packagePath: "packages/nfs-subdir-external-provisioner/nfs-subdir-external-provisioner/4.0.18"
   tag: "v4.0.18"
-  reference: "ghcr.io/confighub/packages/nfs-subdir-external-provisioner:v4.0.18"
-  immutableReference: "ghcr.io/confighub/packages/nfs-subdir-external-provisioner@sha256:7fb39f34c64d2f0c8276203cb421621eac4a1911667b71a63c3731cd3872b0e8"
+  reference: "ghcr.io/confighub/workshop-packages/nfs-subdir-external-provisioner:v4.0.18"
+  immutableReference: "ghcr.io/confighub/workshop-packages/nfs-subdir-external-provisioner@sha256:7fb39f34c64d2f0c8276203cb421621eac4a1911667b71a63c3731cd3872b0e8"
   manifestDigest: "sha256:7fb39f34c64d2f0c8276203cb421621eac4a1911667b71a63c3731cd3872b0e8"
   layerDigest: "sha256:519bf425c34bb65afdd274190bf320302e5c925a63049f7ca913670104d7e330"
-  installCommand: "cub package install nfs-subdir-external-provisioner:v4.0.18 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/nfs-subdir-external-provisioner:v4.0.18 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:7fb39f34c64d2f0c8276203cb421621eac4a1911667b71a63c3731cd3872b0e8"
-  observedAt: "2026-11-27T19:43:38.579Z"
+  observedAt: "2026-12-09T15:50:07.280Z"
 status:
   result: "pass"

@@ -7,11 +7,11 @@ spec:
   version: "2.2.12"
   packagePath: "packages/stakater/reloader/2.2.12"
   tag: "v2.2.12"
-  reference: "ghcr.io/confighub/packages/reloader:v2.2.12"
-  immutableReference: "ghcr.io/confighub/packages/reloader@sha256:be3625810598bce7de5028ca56e5d75b49c6eecf23f9441543d7324da12fb45e"
+  reference: "ghcr.io/confighub/workshop-packages/reloader:v2.2.12"
+  immutableReference: "ghcr.io/confighub/workshop-packages/reloader@sha256:be3625810598bce7de5028ca56e5d75b49c6eecf23f9441543d7324da12fb45e"
   manifestDigest: "sha256:be3625810598bce7de5028ca56e5d75b49c6eecf23f9441543d7324da12fb45e"
   layerDigest: "sha256:fe73ad4e9a70394e1c6638cbec8a5a2b23026f466a17c8815148babb090277ab"
-  installCommand: "cub package install reloader:v2.2.12 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/reloader:v2.2.12 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:be3625810598bce7de5028ca56e5d75b49c6eecf23f9441543d7324da12fb45e"
-  observedAt: "2026-11-27T19:44:01.658Z"
+  observedAt: "2026-12-09T15:50:36.621Z"
 status:
   result: "pass"

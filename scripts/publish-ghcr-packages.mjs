@@ -1,12 +1,19 @@
 #!/usr/bin/env node
 // Publishes every catalog package version as
-// oci://<REGISTRY>/<name>:v<chart version>, signed keylessly with cosign, so
-// that `cub package install <name>` finds it. REGISTRY defaults to
-// ghcr.io/confighub/packages, the registry cub looks names up in.
+// oci://<REGISTRY>/<name>:v<chart version>, signed keylessly with cosign.
+// REGISTRY defaults to ghcr.io/confighub/workshop-packages, the catalog's own
+// path (scripts/lib/ghcr-packages.mjs says why it is not the path cub looks
+// bare names up in).
 //
 // A version is published once. A tag the registry already has is skipped and
 // never overwritten, so running this again publishes only what is new: a
 // merged package update publishes exactly the version it added.
+//
+// A push can succeed and the signing after it fail, as it did for one version
+// when a new GHCR repository did not serve its first manifest at once. The tag
+// is then in the registry unsigned, and no later run would publish it again.
+// So a tag that has no committed receipt is checked: when its signature does
+// not verify as this workflow, it is signed. The package is not pushed again.
 //
 // Each version is staged before it is built: the staged installer.yaml carries
 // the published name as metadata.name and the tag as installerMetadata.version,
@@ -26,7 +33,7 @@
 // else. A version the registry does not serve yet is reported and skipped.
 //
 // Environment:
-//   REGISTRY    where to publish (default ghcr.io/confighub/packages)
+//   REGISTRY    where to publish (default ghcr.io/confighub/workshop-packages)
 //   SIGN        "false" publishes unsigned, for a trial against a registry of
 //               your own
 //   INSTALLER   the installer binary (default "installer"), the release the
@@ -185,7 +192,7 @@ async function observeVersion(identity, anonymous) {
 }
 
 async function observe(charts) {
-  // Receipts are evidence about the registry cub reads; observing any other
+  // Receipts are evidence about the catalog's own registry path; observing any other
   // registry writes nowhere unless RECEIPTS_DIR says where.
   const receiptsDir = process.env.RECEIPTS_DIR || (registry === GHCR_PACKAGES_REGISTRY ? repoRoot : "");
   const work = mkdtempSync(join(tmpdir(), "ghcr-packages-observe-"));
@@ -226,9 +233,36 @@ async function observe(charts) {
   process.exitCode = tally.failed.length > 0 ? 1 : 0;
 }
 
+// A registry can take a moment to serve a manifest it has just accepted, so
+// signing is tried three times before it counts as failed.
+function signWithRetry(ref) {
+  for (let attempt = 1; ; attempt += 1) {
+    const result = run(installer, ["sign", ref, "--yes"], { allowFailure: true });
+    if (result.status === 0) return;
+    if (attempt === 3) throw new Error(`${installer} sign ${ref} --yes exited ${result.status}\n${result.stderr || result.stdout}`);
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000 * attempt);
+  }
+}
+
+// Receipts are written for the catalog's own registry path only, so a trial
+// against any other registry checks no signatures.
+function lacksReceipt(name, tag) {
+  return registry === GHCR_PACKAGES_REGISTRY && !existsSync(join(repoRoot, ghcrPackageReceiptRel(name, tag)));
+}
+
+function verifies(reference) {
+  const result = run("cosign", [
+    "verify",
+    "--certificate-identity-regexp", GHCR_PACKAGES_IDENTITY_REGEXP,
+    "--certificate-oidc-issuer", GHCR_PACKAGES_OIDC_ISSUER,
+    reference,
+  ], { allowFailure: true });
+  return result.status === 0;
+}
+
 async function publish(selected) {
   const work = mkdtempSync(join(tmpdir(), "ghcr-packages-"));
-  const summary = { published: [], skipped: 0, failed: [] };
+  const summary = { published: [], signed: [], skipped: 0, failed: [] };
   try {
     for (const chart of selected) {
       const name = names.get(chart.ref);
@@ -239,6 +273,16 @@ async function publish(selected) {
         const ref = `oci://${repository}:${tag}`;
         if (existing.has(tag)) {
           summary.skipped += 1;
+          if (mode === "--publish" && sign && lacksReceipt(name, tag) && !verifies(`${repository}:${tag}`)) {
+            try {
+              signWithRetry(ref);
+              console.log(`signed ${ref}, which was published unsigned`);
+              summary.signed.push(ref);
+            } catch (error) {
+              console.error(`FAIL ${chart.ref} ${version}: ${error.message}`);
+              summary.failed.push(`${ref}: ${error.message.split("\n")[0]}`);
+            }
+          }
           continue;
         }
         if (mode === "--plan") {
@@ -252,7 +296,7 @@ async function publish(selected) {
           const archive = join(work, `${name}-${tag}.tgz`);
           run(installer, ["build", stage, "-o", archive]);
           run(installer, ["push", archive, ref]);
-          if (sign) run(installer, ["sign", ref, "--yes"]);
+          if (sign) signWithRetry(ref);
           if (repository.startsWith("ghcr.io/")) {
             const { tags } = await anonymousTags(repository).catch(() => ({ tags: new Set() }));
             if (!tags.has(tag)) {
@@ -273,7 +317,7 @@ async function publish(selected) {
 
   const verb = mode === "--plan" ? "to publish" : "published";
   const lines = [
-    `${summary.published.length} package versions ${verb}, ${summary.skipped} already in ${registry}, ${summary.failed.length} failed.`,
+    `${summary.published.length} package versions ${verb}, ${summary.skipped} already in ${registry}${summary.signed.length ? ` (${summary.signed.length} of them signed now)` : ""}, ${summary.failed.length} failed.`,
     ...summary.failed.map((line) => `- FAIL ${line}`),
   ];
   console.log(lines.join("\n"));

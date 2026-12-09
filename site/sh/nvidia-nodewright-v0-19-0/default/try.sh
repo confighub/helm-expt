@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./nvidia-nodewright-v0-19-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/nodewright:v0.19.0@sha256:1fecb1c5a94f978ba896c6470b408c3ef6f38208b727848d3b6cb1a29409ec8e --base default --work-dir ./nvidia-nodewright-v0-19-0-default --non-interactive --namespace nodewright
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/nodewright:v0.19.0@sha256:1fecb1c5a94f978ba896c6470b408c3ef6f38208b727848d3b6cb1a29409ec8e --base default --work-dir ./nvidia-nodewright-v0-19-0-default --non-interactive --namespace nodewright
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./nvidia-nodewright-v0-19-0-default/out/manifests

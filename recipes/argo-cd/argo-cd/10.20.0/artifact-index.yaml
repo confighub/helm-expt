@@ -65,15 +65,15 @@ spec:
     nextAction: ""
   installerPackage:
     path: "packages/argo-cd/argo-cd/10.20.0"
-    ociRef: "oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29"
-    taggedOciRef: "oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0"
     manifestDigest: "sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29"
     layerDigest: "sha256:90eae4cafd2a23ad7f56bfa3d60e7e5967626d5624979b28d57101a3f505dea2"
     publicationReceipt: "runs/ghcr-packages/argo-cd-helm/v10.20.0.yaml"
     name: "argo-cd-helm"
     tag: "v10.20.0"
-    installCommand: "cub package install argo-cd-helm:v10.20.0 --space <space>"
-    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/argo-cd-helm@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/argo-cd-helm@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29"
     installer: "packages/argo-cd/argo-cd/10.20.0/installer.yaml"
     receipt: "recipes/argo-cd/argo-cd/10.20.0/publication/installer-package-receipt.yaml"
     deterministicBundleSHA256: "197f44568adb3c09886c380107e11613fa3632454b6dc03aa17719e00ecfd85b"
@@ -120,7 +120,7 @@ spec:
         default: true
         description: "argo-cd default variant rendered from argo-cd/argo-cd@10.20.0"
       setupCheck:
-        command: "cub installer setup --pull oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base default --work-dir <tmp> --non-interactive --namespace argocd"
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base default --work-dir <tmp> --non-interactive --namespace argocd"
         helmReleaseObjectCount: 54
         cubInstallObjectCountIncludingSupport: 55
         semanticObjectMatches: "54/54"
@@ -220,7 +220,7 @@ spec:
         default: false
         description: "argo-cd CRDs disabled variant rendered from argo-cd/argo-cd@10.20.0"
       setupCheck:
-        command: "cub installer setup --pull oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base no-crds --work-dir <tmp> --non-interactive --namespace argocd"
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base no-crds --work-dir <tmp> --non-interactive --namespace argocd"
         helmReleaseObjectCount: 51
         cubInstallObjectCountIncludingSupport: 52
         semanticObjectMatches: "51/51"

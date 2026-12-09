@@ -7,11 +7,11 @@ spec:
   version: "0.28.2"
   packagePath: "packages/cloudnative-pg/cloudnative-pg/0.28.2"
   tag: "v0.28.2"
-  reference: "ghcr.io/confighub/packages/cloudnative-pg:v0.28.2"
-  immutableReference: "ghcr.io/confighub/packages/cloudnative-pg@sha256:9771e69482c744aafe536590a435f63206d541c0ef0017c5f47707145f139da2"
+  reference: "ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.28.2"
+  immutableReference: "ghcr.io/confighub/workshop-packages/cloudnative-pg@sha256:9771e69482c744aafe536590a435f63206d541c0ef0017c5f47707145f139da2"
   manifestDigest: "sha256:9771e69482c744aafe536590a435f63206d541c0ef0017c5f47707145f139da2"
   layerDigest: "sha256:3566f497bfa33139932e29caa1d916f6ed2c13affde72c94c16b100b38aaeb88"
-  installCommand: "cub package install cloudnative-pg:v0.28.2 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.28.2 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:9771e69482c744aafe536590a435f63206d541c0ef0017c5f47707145f139da2"
-  observedAt: "2026-11-27T19:43:02.418Z"
+  observedAt: "2026-12-09T15:49:19.856Z"
 status:
   result: "pass"

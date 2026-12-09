@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./external-secrets-external-secrets-2-5-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/external-secrets:v2.5.0@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb --base default --work-dir ./external-secrets-external-secrets-2-5-0-default --non-interactive --namespace external-secrets
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/external-secrets:v2.5.0@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb --base default --work-dir ./external-secrets-external-secrets-2-5-0-default --non-interactive --namespace external-secrets
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./external-secrets-external-secrets-2-5-0-default --space "${SPACE}"

@@ -49,8 +49,8 @@ for exact base-variant evidence.
 | Value model | [recipes/nvidia/gpu-operator/v25.10.1/value-model.yaml](value-model.yaml) |
 | Catalog status | [recipes/nvidia/gpu-operator/v25.10.1/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/nvidia/gpu-operator/v25.10.1/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install gpu-operator:v25.10.1 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/gpu-operator:v25.10.1@sha256:34940c221c3f5b0c0f2cf5b99e1355d2571ec6da72ec4b77c7262c2e5953d4ee` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/gpu-operator:v25.10.1 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/gpu-operator:v25.10.1@sha256:34940c221c3f5b0c0f2cf5b99e1355d2571ec6da72ec4b77c7262c2e5953d4ee` |
 | Installer package publication | [runs/ghcr-packages/gpu-operator/v25.10.1.yaml](../../../../runs/ghcr-packages/gpu-operator/v25.10.1.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nvidia-gpu-operator:v25.10.1@sha256:35774151264bf1b5998330ca4290ae306e89470c7eb05a4e4c8fc18401c9e155` |
 | Installer package source | [packages/nvidia/gpu-operator/v25.10.1](../../../../packages/nvidia/gpu-operator/v25.10.1) |
@@ -114,18 +114,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install gpu-operator:v25.10.1 --space gpu-operator --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/gpu-operator:v25.10.1 --space gpu-operator --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/gpu-operator:v25.10.1@sha256:34940c221c3f5b0c0f2cf5b99e1355d2571ec6da72ec4b77c7262c2e5953d4ee --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v25.10.1@sha256:34940c221c3f5b0c0f2cf5b99e1355d2571ec6da72ec4b77c7262c2e5953d4ee --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/gpu-operator@sha256:34940c221c3f5b0c0f2cf5b99e1355d2571ec6da72ec4b77c7262c2e5953d4ee`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/gpu-operator@sha256:34940c221c3f5b0c0f2cf5b99e1355d2571ec6da72ec4b77c7262c2e5953d4ee`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>bitnami/mongodb</code> 19.1.0, pre-rendered as 10 Kubernetes objects in its <code>existing-secret-replicaset</code> preset.</p>
-      <p><strong>Install mongodb into ConfigHub.</strong> <code>cub package install mongodb:v19.1.0 --space mongodb --namespace mongodb</code></p>
+      <p><strong>Install mongodb into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/mongodb:v19.1.0 --space mongodb --namespace mongodb</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/mongodb/19.1.0/revisions/existing-secret-replicaset/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Render it locally (no account).</strong> Pull locally with <code>cub installer</code>. <a href="#use-in-confighub">Five steps below</a>.</p>
@@ -905,7 +905,7 @@ b39a69abcab4c663d77a1176895385b5c864766a5ac19b16953d3cfd4597adcd  bitnami-mongod
 b39a69abcab4c663d77a1176895385b5c864766a5ac19b16953d3cfd4597adcd  bitnami-mongodb-19-1-0-existing-secret-replicaset.yaml
 
 <span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/packages/mongodb:v19.1.0@sha256:11b7b8cfbb1813ba1f90a1a28fd0ff000caea028caea6fdbe0eeadba6852a136 --base existing-secret-replicaset --work-dir ./bitnami-mongodb-19-1-0-existing-secret-replicaset --non-interactive --namespace mongodb</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/mongodb:v19.1.0@sha256:11b7b8cfbb1813ba1f90a1a28fd0ff000caea028caea6fdbe0eeadba6852a136 --base existing-secret-replicaset --work-dir ./bitnami-mongodb-19-1-0-existing-secret-replicaset --non-interactive --namespace mongodb</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
@@ -933,7 +933,7 @@ b39a69abcab4c663d77a1176895385b5c864766a5ac19b16953d3cfd4597adcd  bitnami-mongod
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
-<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/packages/mongodb:v19.1.0@sha256:11b7b8cfbb1813ba1f90a1a28fd0ff000caea028caea6fdbe0eeadba6852a136 --base existing-secret-replicaset --space &lt;your-space&gt; --namespace mongodb --non-interactive
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/mongodb:v19.1.0@sha256:11b7b8cfbb1813ba1f90a1a28fd0ff000caea028caea6fdbe0eeadba6852a136 --base existing-secret-replicaset --space &lt;your-space&gt; --namespace mongodb --non-interactive
 
 <span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
 <span class="term-prompt">$</span> cub installer upload --work-dir ./bitnami-mongodb-19-1-0-existing-secret-replicaset --space &lt;your-space&gt; --component &lt;your-component&gt;

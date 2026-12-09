@@ -8,9 +8,8 @@ repository: oci://registry-1.docker.io/cloudpirates/rabbitmq
 chart: rabbitmq
 # The newest chart version packaged here.
 version: 0.21.13
-# The name cub finds it by:
-#   cub package install cloudpirates-rabbitmq --space <space>
-# which pulls oci://ghcr.io/confighub/packages/cloudpirates-rabbitmq:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:<tag> --space <space>
 name: cloudpirates-rabbitmq
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>velero/velero</code> 12.1.0, pre-rendered as 23 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install velero into ConfigHub.</strong> <code>cub package install velero:v12.1.0 --space velero --namespace velero</code></p>
+      <p><strong>Install velero into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/velero:v12.1.0 --space velero --namespace velero</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/velero/velero/12.1.0/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Render it locally (no account).</strong> Pull locally with <code>cub installer</code>. <a href="#use-in-confighub">Five steps below</a>.</p>
@@ -887,7 +887,7 @@
 98ae56afed33da670906bb8ea003f7abd1ec19e4bbc42244590bc2e97f772d3f  velero-velero-12-1-0-default.yaml
 
 <span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109 --base default --work-dir ./velero-velero-12-1-0-default --non-interactive --namespace velero</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109 --base default --work-dir ./velero-velero-12-1-0-default --non-interactive --namespace velero</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
@@ -909,7 +909,7 @@
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
-<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109 --base default --space &lt;your-space&gt; --namespace velero --non-interactive
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109 --base default --space &lt;your-space&gt; --namespace velero --non-interactive
 
 <span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
 <span class="term-prompt">$</span> cub installer upload --work-dir ./velero-velero-12-1-0-default --space &lt;your-space&gt; --component &lt;your-component&gt;

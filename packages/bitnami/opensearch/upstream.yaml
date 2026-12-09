@@ -8,9 +8,8 @@ repository: https://charts.bitnami.com/bitnami
 chart: opensearch
 # The newest chart version packaged here.
 version: 2.0.10
-# The name cub finds it by:
-#   cub package install opensearch --space <space>
-# which pulls oci://ghcr.io/confighub/packages/opensearch:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/opensearch:<tag> --space <space>
 name: opensearch
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

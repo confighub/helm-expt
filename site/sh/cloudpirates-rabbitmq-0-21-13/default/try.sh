@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./cloudpirates-rabbitmq-0-21-13-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/cloudpirates-rabbitmq:v0.21.13@sha256:8337f77a74ca90b01e8255c58f797feb6544d7c96d66276fa17efd720d776a78 --base default --work-dir ./cloudpirates-rabbitmq-0-21-13-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:v0.21.13@sha256:8337f77a74ca90b01e8255c58f797feb6544d7c96d66276fa17efd720d776a78 --base default --work-dir ./cloudpirates-rabbitmq-0-21-13-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./cloudpirates-rabbitmq-0-21-13-default/out/manifests

@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>hashicorp/terraform</code> 1.1.2, pre-rendered as 5 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install hashicorp-terraform into ConfigHub.</strong> <code>cub package install hashicorp-terraform:v1.1.2 --space hashicorp-terraform --namespace default</code></p>
+      <p><strong>Install hashicorp-terraform into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/hashicorp-terraform:v1.1.2 --space hashicorp-terraform --namespace default</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/hashicorp/terraform/1.1.2/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Needs first.</strong> 2 Secrets must exist before apply. Terraform CLI credentials mounted at /etc/terraform/.terraformrc.</p>

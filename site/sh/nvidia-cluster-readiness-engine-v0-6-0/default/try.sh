@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./nvidia-cluster-readiness-engine-v0-6-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/cluster-readiness-engine:v0.6.0@sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a --base default --work-dir ./nvidia-cluster-readiness-engine-v0-6-0-default --non-interactive --namespace nvcre
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.6.0@sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a --base default --work-dir ./nvidia-cluster-readiness-engine-v0-6-0-default --non-interactive --namespace nvcre
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./nvidia-cluster-readiness-engine-v0-6-0-default/out/manifests

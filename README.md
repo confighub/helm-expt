@@ -39,7 +39,7 @@ repositories build, such as Argo CD, Flux and Sveltos. One command installs any
 of them into ConfigHub:
 
 ```bash
-cub package install cert-manager --space cert-manager --namespace cert-manager
+cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 --space cert-manager --namespace cert-manager
 ```
 
 How this repository builds and publishes them:
@@ -49,7 +49,7 @@ How this repository builds and publishes them:
   it from the chart's upstream release.
 - A nightly workflow checks every chart for a new release, builds and checks the
   new package, and opens a pull request. Merging it publishes the package to
-  `ghcr.io/confighub/packages/<name>`, signed by the publish workflow. Published
+  `ghcr.io/confighub/workshop-packages/<name>`, signed by the publish workflow. Published
   versions are never overwritten or removed.
 - [Nightly package updates](./docs/reference/package-updates.md) and
   [Installer packages](./docs/user/model-and-vocabulary.md#installer-packages)

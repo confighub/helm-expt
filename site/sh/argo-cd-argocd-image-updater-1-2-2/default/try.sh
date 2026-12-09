@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./argo-cd-argocd-image-updater-1-2-2-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/argocd-image-updater:v1.2.2@sha256:6e78d3e592eedcb265e4cff3d9a9982f7583e889ddcf6b2922ca82587c1c626b --base default --work-dir ./argo-cd-argocd-image-updater-1-2-2-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.2.2@sha256:6e78d3e592eedcb265e4cff3d9a9982f7583e889ddcf6b2922ca82587c1c626b --base default --work-dir ./argo-cd-argocd-image-updater-1-2-2-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./argo-cd-argocd-image-updater-1-2-2-default/out/manifests

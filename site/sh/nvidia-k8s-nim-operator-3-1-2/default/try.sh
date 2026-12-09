@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./nvidia-k8s-nim-operator-3-1-2-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/k8s-nim-operator:v3.1.2@sha256:1cd086887e2e8306294dc65c790cf1a92a83d7d09a9ac52016ce3fcd75f248cb --base default --work-dir ./nvidia-k8s-nim-operator-3-1-2-default --non-interactive --namespace nvidia-nim
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/k8s-nim-operator:v3.1.2@sha256:1cd086887e2e8306294dc65c790cf1a92a83d7d09a9ac52016ce3fcd75f248cb --base default --work-dir ./nvidia-k8s-nim-operator-3-1-2-default --non-interactive --namespace nvidia-nim
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./nvidia-k8s-nim-operator-3-1-2-default/out/manifests

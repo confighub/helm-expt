@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the no-crds base variant into ./external-dns-external-dns-1-21-1-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/external-dns:v1.21.1@sha256:faba9e8ed8830397b849de92de94ed6c8a7b456a8860515a9236ae0ddbd2974b --base no-crds --work-dir ./external-dns-external-dns-1-21-1-no-crds --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/external-dns:v1.21.1@sha256:faba9e8ed8830397b849de92de94ed6c8a7b456a8860515a9236ae0ddbd2974b --base no-crds --work-dir ./external-dns-external-dns-1-21-1-no-crds --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./external-dns-external-dns-1-21-1-no-crds/out/manifests

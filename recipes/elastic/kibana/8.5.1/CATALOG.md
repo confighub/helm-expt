@@ -49,8 +49,8 @@ for exact base-variant evidence.
 | Value model | [recipes/elastic/kibana/8.5.1/value-model.yaml](value-model.yaml) |
 | Catalog status | [recipes/elastic/kibana/8.5.1/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/elastic/kibana/8.5.1/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install kibana:v8.5.1 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/kibana:v8.5.1@sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/kibana:v8.5.1 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/kibana:v8.5.1@sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1` |
 | Installer package publication | [runs/ghcr-packages/kibana/v8.5.1.yaml](../../../../runs/ghcr-packages/kibana/v8.5.1.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/elastic-kibana:8.5.1@sha256:ad45602eaac23f5e9ec2ebef4c00f9cf7a99dee5173755234f598b22df30c9a6` |
 | Installer package source | [packages/elastic/kibana/8.5.1](../../../../packages/elastic/kibana/8.5.1) |
@@ -84,18 +84,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install kibana:v8.5.1 --space kibana --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/kibana:v8.5.1 --space kibana --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/kibana:v8.5.1@sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/kibana:v8.5.1@sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/kibana@sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/kibana@sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

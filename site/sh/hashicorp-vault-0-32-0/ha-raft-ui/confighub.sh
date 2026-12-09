@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the ha-raft-ui base variant into ./hashicorp-vault-0-32-0-ha-raft-ui"
-cub installer setup --pull oci://ghcr.io/confighub/packages/vault:v0.32.0@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a --base ha-raft-ui --work-dir ./hashicorp-vault-0-32-0-ha-raft-ui --non-interactive --namespace vault
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/vault:v0.32.0@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a --base ha-raft-ui --work-dir ./hashicorp-vault-0-32-0-ha-raft-ui --non-interactive --namespace vault
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./hashicorp-vault-0-32-0-ha-raft-ui --space "${SPACE}"

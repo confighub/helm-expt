@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the ha base variant into ./elastic-eck-operator-3-4-0-ha"
-cub installer setup --pull oci://ghcr.io/confighub/packages/eck-operator:v3.4.0@sha256:ba5c168f903397ce2097ccd36efbb9c300e4a0ee56d25dc4b3cd2707248cded0 --base ha --work-dir ./elastic-eck-operator-3-4-0-ha --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/eck-operator:v3.4.0@sha256:ba5c168f903397ce2097ccd36efbb9c300e4a0ee56d25dc4b3cd2707248cded0 --base ha --work-dir ./elastic-eck-operator-3-4-0-ha --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./elastic-eck-operator-3-4-0-ha --space "${SPACE}"

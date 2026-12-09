@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the node-or-cluster-collector base variant into ./elastic-filebeat-8-5-1-node-or-cluster-collector"
-cub installer setup --pull oci://ghcr.io/confighub/packages/filebeat:v8.5.1@sha256:8d07c3cc6d0d78ad22681505d6c2c55633d74473282b511ef490307c776da9be --base node-or-cluster-collector --work-dir ./elastic-filebeat-8-5-1-node-or-cluster-collector --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/filebeat:v8.5.1@sha256:8d07c3cc6d0d78ad22681505d6c2c55633d74473282b511ef490307c776da9be --base node-or-cluster-collector --work-dir ./elastic-filebeat-8-5-1-node-or-cluster-collector --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./elastic-filebeat-8-5-1-node-or-cluster-collector --space "${SPACE}"

@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the aicr-eks-training base variant into ./dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-aicr-eks-training"
-cub installer setup --pull oci://ghcr.io/confighub/packages/dra-driver-nvidia-gpu:v0.5.0@sha256:f5c4712103632e82675da95f20f0fb3cfd1fb3ffd8655f0084294a4e73055d38 --base aicr-eks-training --work-dir ./dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-aicr-eks-training --non-interactive --namespace nvidia-dra-driver
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/dra-driver-nvidia-gpu:v0.5.0@sha256:f5c4712103632e82675da95f20f0fb3cfd1fb3ffd8655f0084294a4e73055d38 --base aicr-eks-training --work-dir ./dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-aicr-eks-training --non-interactive --namespace nvidia-dra-driver
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-aicr-eks-training --space "${SPACE}"

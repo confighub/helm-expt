@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./runix-pgadmin4-1-62-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/pgadmin4:v1.62.0@sha256:5c52065cbbd719aca9924d6ba6d127ae5edfa35d42fa8ec51fae14dcaec55e39 --base default --work-dir ./runix-pgadmin4-1-62-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/pgadmin4:v1.62.0@sha256:5c52065cbbd719aca9924d6ba6d127ae5edfa35d42fa8ec51fae14dcaec55e39 --base default --work-dir ./runix-pgadmin4-1-62-0-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./runix-pgadmin4-1-62-0-default/out/manifests

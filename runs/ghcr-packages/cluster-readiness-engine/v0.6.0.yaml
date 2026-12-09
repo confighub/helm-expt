@@ -7,11 +7,11 @@ spec:
   version: "v0.6.0"
   packagePath: "packages/nvidia/cluster-readiness-engine/v0.6.0"
   tag: "v0.6.0"
-  reference: "ghcr.io/confighub/packages/cluster-readiness-engine:v0.6.0"
-  immutableReference: "ghcr.io/confighub/packages/cluster-readiness-engine@sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a"
+  reference: "ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.6.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/cluster-readiness-engine@sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a"
   manifestDigest: "sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a"
   layerDigest: "sha256:add7e31cd07242aaaf2b70a53a907ce77ec1bb62544c780a80076eab17597d95"
-  installCommand: "cub package install cluster-readiness-engine:v0.6.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.6.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a"
-  observedAt: "2026-11-27T19:43:39.630Z"
+  observedAt: "2026-12-09T15:50:11.633Z"
 status:
   result: "pass"

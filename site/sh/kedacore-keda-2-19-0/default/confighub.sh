@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./kedacore-keda-2-19-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/keda:v2.19.0@sha256:ce1a1c8a77f7ed421d7e40fcc038f342ae242d80e65be0d56061b2da4d8dabfa --base default --work-dir ./kedacore-keda-2-19-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/keda:v2.19.0@sha256:ce1a1c8a77f7ed421d7e40fcc038f342ae242d80e65be0d56061b2da4d8dabfa --base default --work-dir ./kedacore-keda-2-19-0-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./kedacore-keda-2-19-0-default --space "${SPACE}"

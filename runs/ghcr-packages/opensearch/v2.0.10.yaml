@@ -7,11 +7,11 @@ spec:
   version: "2.0.10"
   packagePath: "packages/bitnami/opensearch/2.0.10"
   tag: "v2.0.10"
-  reference: "ghcr.io/confighub/packages/opensearch:v2.0.10"
-  immutableReference: "ghcr.io/confighub/packages/opensearch@sha256:0e6fdc9b2eb17a096c4cee18110f18ab5347fb29f049c7322d005ce07da80c78"
+  reference: "ghcr.io/confighub/workshop-packages/opensearch:v2.0.10"
+  immutableReference: "ghcr.io/confighub/workshop-packages/opensearch@sha256:0e6fdc9b2eb17a096c4cee18110f18ab5347fb29f049c7322d005ce07da80c78"
   manifestDigest: "sha256:0e6fdc9b2eb17a096c4cee18110f18ab5347fb29f049c7322d005ce07da80c78"
   layerDigest: "sha256:0bc5a5375b915d78da1f1c6a7eb3e72a6b309251702a2d30e96a650067b1c3ca"
-  installCommand: "cub package install opensearch:v2.0.10 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/opensearch:v2.0.10 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:0e6fdc9b2eb17a096c4cee18110f18ab5347fb29f049c7322d005ce07da80c78"
-  observedAt: "2026-11-27T19:42:57.558Z"
+  observedAt: "2026-12-09T15:49:13.392Z"
 status:
   result: "pass"

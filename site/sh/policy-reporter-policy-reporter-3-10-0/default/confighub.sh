@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./policy-reporter-policy-reporter-3-10-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/policy-reporter:v3.10.0@sha256:beaa74825e71fe6ab36f5f1ec204be80fea6dcd8073bbc202b1a8b22268b47ac --base default --work-dir ./policy-reporter-policy-reporter-3-10-0-default --non-interactive --namespace policy-reporter
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/policy-reporter:v3.10.0@sha256:beaa74825e71fe6ab36f5f1ec204be80fea6dcd8073bbc202b1a8b22268b47ac --base default --work-dir ./policy-reporter-policy-reporter-3-10-0-default --non-interactive --namespace policy-reporter
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./policy-reporter-policy-reporter-3-10-0-default --space "${SPACE}"

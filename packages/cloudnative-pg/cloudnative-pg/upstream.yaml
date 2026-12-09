@@ -8,9 +8,8 @@ repository: https://cloudnative-pg.github.io/charts
 chart: cloudnative-pg
 # The newest chart version packaged here.
 version: 0.29.2
-# The name cub finds it by:
-#   cub package install cloudnative-pg --space <space>
-# which pulls oci://ghcr.io/confighub/packages/cloudnative-pg:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/cloudnative-pg:<tag> --space <space>
 name: cloudnative-pg
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

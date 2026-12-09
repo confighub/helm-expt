@@ -7,11 +7,11 @@ spec:
   version: "1.62.0"
   packagePath: "packages/runix/pgadmin4/1.62.0"
   tag: "v1.62.0"
-  reference: "ghcr.io/confighub/packages/pgadmin4:v1.62.0"
-  immutableReference: "ghcr.io/confighub/packages/pgadmin4@sha256:5c52065cbbd719aca9924d6ba6d127ae5edfa35d42fa8ec51fae14dcaec55e39"
+  reference: "ghcr.io/confighub/workshop-packages/pgadmin4:v1.62.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/pgadmin4@sha256:5c52065cbbd719aca9924d6ba6d127ae5edfa35d42fa8ec51fae14dcaec55e39"
   manifestDigest: "sha256:5c52065cbbd719aca9924d6ba6d127ae5edfa35d42fa8ec51fae14dcaec55e39"
   layerDigest: "sha256:2009930fd36d588d358c5e2215b29163f9142f86402e04c29f8451e0c9a38b98"
-  installCommand: "cub package install pgadmin4:v1.62.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/pgadmin4:v1.62.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:5c52065cbbd719aca9924d6ba6d127ae5edfa35d42fa8ec51fae14dcaec55e39"
-  observedAt: "2026-11-27T19:43:59.617Z"
+  observedAt: "2026-12-09T15:50:34.903Z"
 status:
   result: "pass"

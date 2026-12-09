@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the legacy base variant into ./bitnami-zookeeper-13-8-7-legacy"
-cub installer setup --pull oci://ghcr.io/confighub/packages/zookeeper:v13.8.7@sha256:951f5a82c20c8b4a644d3344c177c4468acd05bd0d91a62d644f6a723632190b --base legacy --work-dir ./bitnami-zookeeper-13-8-7-legacy --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/zookeeper:v13.8.7@sha256:951f5a82c20c8b4a644d3344c177c4468acd05bd0d91a62d644f6a723632190b --base legacy --work-dir ./bitnami-zookeeper-13-8-7-legacy --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./bitnami-zookeeper-13-8-7-legacy --space "${SPACE}"

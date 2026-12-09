@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./prometheus-community-prometheus-blackbox-exporter-11-18-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/prometheus-blackbox-exporter:v11.18.0@sha256:4d5551df06ad366a94c5ddc42016a2296c890cea87e33dbcc4ac7176732f0c95 --base default --work-dir ./prometheus-community-prometheus-blackbox-exporter-11-18-0-default --non-interactive --namespace monitoring
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/prometheus-blackbox-exporter:v11.18.0@sha256:4d5551df06ad366a94c5ddc42016a2296c890cea87e33dbcc4ac7176732f0c95 --base default --work-dir ./prometheus-community-prometheus-blackbox-exporter-11-18-0-default --non-interactive --namespace monitoring
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./prometheus-community-prometheus-blackbox-exporter-11-18-0-default/out/manifests

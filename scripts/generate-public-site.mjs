@@ -4,7 +4,7 @@ import { join, posix } from "node:path";
 import { check, listFiles, readYaml, repoRoot, sha256, write } from "./lib/proof-common.mjs";
 import { lookupCatalogRecord } from "./lib/catalog-record-lookup.mjs";
 import { installerOciDigestRef, installerOciRef } from "./lib/installer-oci.mjs";
-import { builtElsewhere } from "./lib/ghcr-packages.mjs";
+import { CONFIGHUB_PACKAGES_REGISTRY, GHCR_PACKAGES_REGISTRY, builtElsewhere, ghcrPackageInstallRef } from "./lib/ghcr-packages.mjs";
 import { evaluateKubaraSiteLiveEvidence, kubaraEvidencePill, kubaraEvidenceState, kubaraLiveProofLogs, kubaraRecordedMonth, readKubaraProofStatus } from "./lib/kubara-site-live-evidence.mjs";
 import {
   AICR_CPU_STARTER_LOCAL_OCI_DIGEST,
@@ -629,7 +629,7 @@ const PROMETHEUS_INSTALLER_PINNED_OCI_REF = installerOciDigestRef(
   PROMETHEUS_INSTALLER_MANIFEST_DIGEST,
 );
 const INSTALLER_OCI_AUTH_NOTE =
-  "Catalog packages are published on GitHub's registry, ghcr.io/confighub/packages, with anonymous read access. Installing one into a Space needs a ConfigHub sign-in; the local setup path needs no account and no registry login.";
+  "Catalog packages are published on GitHub's registry, ghcr.io/confighub/workshop-packages, with anonymous read access. Installing one into a Space needs a ConfigHub sign-in; the local setup path needs no account and no registry login.";
 const CONFIGHUB_SIGNUP_URL = "https://hub.confighub.com";
 const CONFIGHUB_ENTERPRISE_URL = "https://confighub.com";
 const CONFIGHUB_BLOG_URL = "https://confighub.com/blog/";
@@ -2466,7 +2466,7 @@ An agent that runs \`cub\` should set \`CONFIGHUB_AGENT\` to its name on every c
 - [Apps](${SITE_BASE_URL}apps.json): the Apps section, one row per worked example app with its delivery, its default-branch address and the commit it was last checked at. Schema: ${SITE_BASE_URL}apps.schema.json.
 - [Plugins](${SITE_BASE_URL}plugins.json): the Plugins section, one row per public cub plugin with its state, latest release and install command. Schema: ${SITE_BASE_URL}plugins.schema.json.
 - [Guides](${SITE_BASE_URL}guides.json): the Guides section, one row per known path an agent walks with a person, grouped by where the reader starts, the five journeys first. Schema: ${SITE_BASE_URL}guides.schema.json.
-- [Install a package](${SITE_BASE_URL}packages.html): every chart in the Catalog is published as a signed ConfigHub package at ghcr.io/confighub/packages/<name>. \`cub package install cert-manager --space cert-manager --namespace cert-manager\` installs one into a ConfigHub Space after \`cub auth login\`. The page also shows how to render a package locally with no account, how to verify its signature with cosign, and a table of every package with its install command; [data/ghcr-packages/packages.csv](${GITHUB_BLOB_BASE_URL}data/ghcr-packages/packages.csv) holds the same list as data.
+- [Install a package](${SITE_BASE_URL}packages.html): every chart in the Catalog is published as a signed ConfigHub package at ghcr.io/confighub/workshop-packages/<name>. \`${packageInstallCommand("cert-manager", "cert-manager", "v1.21.1")}\` installs one into a ConfigHub Space after \`cub auth login\`. The page also shows how to render a package locally with no account, how to verify its signature with cosign, and a table of every package with its install command; [data/ghcr-packages/packages.csv](${GITHUB_BLOB_BASE_URL}data/ghcr-packages/packages.csv) holds the same list as data.
 - [Remember one setting in five minutes](${REMEMBER_SETTING_GUIDE_URL}): install the confighubai/confighub-mini-plugin app plugin for Claude Code or Codex to remember the reason for an uncommitted .env edit, share staging envs in memory ([Story 29](https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-29-share-working-env.html)), or pack New 12-Factor immutable OCI Config Bundles via \`cub mini bundle\` for Kubernetes 1.36+ \`volumes[].image\` ([Story 30](https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-30-yaml-configmap.html), [Story 31](https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-31-oci-config-bundles.html), [Story 32](https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html)). For local app previews, staging and production approvals, the [6-slide Agentic Ops visual story](https://confighub.github.io/helm-expt/ai-agents/agentic-ops.html), and idempotent agent setup ([mini.md](https://confighub.github.io/helm-expt/ai-agents/mini.md)), read [ConfigHub for Coding Agents](https://confighub.github.io/helm-expt/ai-agents/), [its llms.txt](https://confighub.github.io/helm-expt/ai-agents/llms.txt), or [its catalog.json](https://confighub.github.io/helm-expt/ai-agents/catalog.json).
 - [ConfigHub Workshop agent skill](${SITE_BASE_URL}.well-known/agent-skills/config-workshop/SKILL.md): installable instructions for resolving exact Catalog entries, checking user configuration, reviewing promotions, and keeping checks and limits visible.
 - [AI fleet repair and prevention](${SITE_BASE_URL}ai-chaos-in-production.html): recorded kind-fleet demonstration, agent refusal and a separate deterministic parity check. Read the [pinned demo README](${AI_CHAOS_SOURCE}/README.md) and [agent contract](${AI_CHAOS_SOURCE}/agents/README.md) before execution; requires dedicated resources and approval.
@@ -4259,7 +4259,7 @@ ${homeJourneyLinks()}
           <form class="hero-search" id="catalog-search" role="search" action="./charts/index.html" method="get"><input type="search" name="q" aria-label="Search the Catalog" placeholder="Search the Catalog, e.g. cert-manager, ingress-nginx, redis"><button class="btn primary" type="submit">Search the Catalog</button></form>
         </div>
         <div class="hero-start">
-          <pre class="home-cmd"><code>${escapeHtml(packageInstallCommand("cert-manager"))}</code></pre>
+          <pre class="home-cmd"><code>${escapeHtml(packageInstallCommand("cert-manager", "cert-manager", certManagerPackageTag()))}</code></pre>
           <p class="hero-start-line">ConfigHub keeps your Kubernetes configuration with its history, lets you review, change and approve it, and hands it to Argo CD or Flux to deploy.</p>
           <div class="cta-row">
             <a class="btn primary" href="./packages.html">Install a package</a>
@@ -8037,7 +8037,7 @@ function pluginsHtml() {
 `;
 }
 
-// The packages this site publishes to ghcr.io/confighub/packages, one row per
+// The packages this site publishes to ghcr.io/confighub/workshop-packages, one row per
 // package name, read from the list the publish workflow publishes from.
 function ghcrPackageRows() {
   const rows = parseCsv(readFileSync(ghcrPackagesCsvPath, "utf8"));
@@ -8046,8 +8046,24 @@ function ghcrPackageRows() {
   return rows.sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0));
 }
 
-function packageInstallCommand(name, namespace = name, version = "") {
-  return `cub package install ${name}${version ? `:${version}` : ""} --space ${name} --namespace ${namespace}`;
+// A catalog package is installed by its full reference and tag: cub looks a
+// bare name up in ghcr.io/confighub/packages, where only the packages other
+// ConfigHub repositories build are published.
+function packageInstallCommand(name, namespace, version) {
+  check(version, `the install command for ${name} names no version, and a catalog package is installed by its full reference`);
+  return `cub package install ${ghcrPackageInstallRef(name, version)} --space ${name} --namespace ${namespace}`;
+}
+
+// A package another ConfigHub repository builds is installed by its name.
+function namedPackageInstallCommand(name, namespace = name) {
+  return `cub package install ${name} --space ${name} --namespace ${namespace}`;
+}
+
+// The cert-manager version the home page and the packages page install.
+function certManagerPackageTag() {
+  const row = ghcrPackageRows().find((entry) => entry.name === "cert-manager");
+  check(row, "data/ghcr-packages/packages.csv has no cert-manager row, and the site's install example uses it");
+  return row.newest_tag;
 }
 
 // A tag such as v4.15.1-r1 is a rebuild of the same chart version with a fix.
@@ -8063,7 +8079,6 @@ function packagesHtml() {
   const certManager = rows.find((row) => row.name === "cert-manager");
   check(certManager, "packages.html: its examples use cert-manager, and data/ghcr-packages/packages.csv has no cert-manager row");
   check(String(certManager.tags).split(/\s+/).includes("v1.21.1"), "packages.html: its examples were checked with cert-manager v1.21.1, which data/ghcr-packages/packages.csv no longer lists");
-  check(!isPackageRevisionTag(certManager.newest_tag), "packages.html: step 4 installs cert-manager's newest version without naming it, which cub does not do for a package revision");
   const elsewhere = builtElsewhere();
   const revisionRows = rows.filter((row) => isPackageRevisionTag(row.newest_tag));
   const ourRows = rows.map((row) => ({
@@ -8072,7 +8087,7 @@ function packagesHtml() {
       `<span id="package-${escapeHtml(row.name)}"></span><strong>${escapeHtml(row.name)}</strong>`,
       `Helm chart ${escapeHtml(row.chart)}`,
       escapeHtml(row.newest_tag),
-      `<code>${escapeHtml(packageInstallCommand(row.name, row.name, isPackageRevisionTag(row.newest_tag) ? row.newest_tag : ""))}</code>`,
+      `<code>${escapeHtml(packageInstallCommand(row.name, row.name, row.newest_tag))}</code>`,
       chartPages.has(row.chart) ? `<a href="./charts/${escapeHtml(chartPages.get(row.chart))}" aria-label="${escapeHtml(row.chart)} chart page">Chart page</a>` : "",
     ],
   }));
@@ -8082,7 +8097,7 @@ function packagesHtml() {
       `<span id="package-${escapeHtml(entry.name)}"></span><strong>${escapeHtml(entry.name)}</strong>`,
       `${escapeHtml(entry.what)} Built by <a href="https://github.com/${escapeHtml(entry.builtBy)}">${escapeHtml(entry.builtBy)}</a>.`,
       `<a href="https://github.com/orgs/confighub/packages/container/package/packages%2F${escapeHtml(entry.name)}">Versions in the registry</a>`,
-      `<code>${escapeHtml(packageInstallCommand(entry.name, entry.namespace))}</code>`,
+      `<code>${escapeHtml(namedPackageInstallCommand(entry.name, entry.namespace))}</code>`,
       "",
     ],
   }));
@@ -8090,7 +8105,7 @@ function packagesHtml() {
     .sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0))
     .map((row) => row.cells);
   const cosignCommand = [
-    "cosign verify ghcr.io/confighub/packages/cert-manager:v1.21.1 \\",
+    "cosign verify ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 \\",
     "  --certificate-identity-regexp '^https://github.com/confighub/helm-expt/\\.github/workflows/packages-publish\\.yml@refs/heads/main$' \\",
     "  --certificate-oidc-issuer https://token.actions.githubusercontent.com",
   ].join("\n");
@@ -8112,6 +8127,7 @@ function packagesHtml() {
     ${topNav(".")}
     <h1>Install a package</h1>
     <p class="lead">A package is a Kubernetes app, such as cert-manager, made ready for ConfigHub: all the Kubernetes objects it needs, the variants it offers, called bases (for example one without CRDs), and the inputs it asks for when you install it (for example which namespace). Every ConfigHub package is listed here: one for every chart in this site's <a href="./charts/index.html">Catalog</a>, and the ones other ConfigHub repositories build, such as Argo CD, Flux and Sveltos from their own manifests.</p>
+    <p>The two kinds are published in two places. The packages other ConfigHub repositories build are in <code>${CONFIGHUB_PACKAGES_REGISTRY}</code>, and you install one by its name. The packages this site builds from Helm charts are in <code>${GHCR_PACKAGES_REGISTRY}</code>, and you install one by its full address, as below. They are tested here, and most have not yet been checked against ConfigHub's guardrails; each <a href="./charts/index.html">chart page</a> says what was tested.</p>
     <p>ConfigHub keeps your Kubernetes configuration with its history, lets you review, change and approve it, and hands it to Argo CD or Flux to deploy. Five steps take cert-manager from here to a running cluster.</p>
     <ul>
       <li>To see what a package holds first, with no account and no cluster: <a href="#look-before-you-install">look before you install</a>.</li>
@@ -8134,7 +8150,7 @@ export PATH="$HOME/.confighub/bin:$PATH"</code></pre>
     </section>
     <section aria-labelledby="install">
       <h2 id="install">3. Install</h2>
-      <pre><code>${escapeHtml(packageInstallCommand("cert-manager"))}</code></pre>
+      <pre><code>${escapeHtml(packageInstallCommand("cert-manager", "cert-manager", certManagerPackageTag()))}</code></pre>
       <p>This creates the Space cert-manager if it does not exist (a Space is a folder for configuration in ConfigHub), works out every object cert-manager needs, and stores each one there as a Unit (one Kubernetes object kept in ConfigHub) that you can read, change and approve. Nothing reaches a cluster until you release it to one, in step 4.</p>
       <p>If the package needs an input the command does not give, cub asks for it. Kubernetes Secrets the package would create are never uploaded to ConfigHub: cub writes them to a folder on your computer, and you apply the ones the package needs to the cluster yourself.</p>
     </section>
@@ -8149,15 +8165,15 @@ cub release publish cert-manager/dev</code></pre>
     <section aria-labelledby="upgrade">
       <h2 id="upgrade">5. Upgrade later</h2>
       <pre><code>cub package show --space cert-manager
-cub package install cert-manager --space cert-manager
+cub package install ${escapeHtml(ghcrPackageInstallRef("cert-manager", "<newer version>"))} --space cert-manager
 cub variant promote cert-manager-dev
 cub release publish cert-manager/dev</code></pre>
-      <p><code>cub package show</code> says which version is in the Space. When a newer one is published, running the install again into the same Space upgrades it and keeps the inputs you gave the first time. <code>cub variant promote</code> brings the <code>cert-manager-dev</code> copy up to the upgraded Space, keeping any change you made to the copy, and <code>cub release publish</code> sends it to the cluster. To install a particular version, write it after the name, as <code>cert-manager:${escapeHtml(certManager.newest_tag)}</code>; without one, cub installs the newest${revisionRows.length ? ` (except a fixed rebuild such as <code>${escapeHtml(revisionRows[0].name)}:${escapeHtml(revisionRows[0].newest_tag)}</code>, which you name; see <a href="#every-package">Every package</a>)` : ""}.</p>
+      <p><code>cub package show</code> says which version is in the Space. When a newer one is published, installing it into the same Space upgrades the Space and keeps the inputs you gave the first time. The version is the last part of the address, after the colon; <a href="#every-package">Every package</a> shows the newest for each package. <code>cub variant promote</code> brings the <code>cert-manager-dev</code> copy up to the upgraded Space, keeping any change you made to the copy, and <code>cub release publish</code> sends it to the cluster.</p>
     </section>
     <section aria-labelledby="look-before-you-install">
       <h2 id="look-before-you-install">Look before you install (no account needed)</h2>
       <p>This writes every object the package would install as a file on your computer. It needs no account and no cluster, and it changes nothing in ConfigHub.</p>
-      <pre><code>cub installer setup --pull oci://ghcr.io/confighub/packages/cert-manager:v1.21.1 --namespace cert-manager --non-interactive --work-dir cert-manager
+      <pre><code>cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 --namespace cert-manager --non-interactive --work-dir cert-manager
 ls cert-manager/out/manifests</code></pre>
       <p>For cert-manager v1.21.1 that is 41 files, one per Kubernetes object.</p>
       <p class="install-cub-note installer-command-note">${escapeHtml(INSTALLER_COMMAND_NOTE)} If cub says it does not know <code>installer</code>, run <code>${escapeHtml(INSTALLER_PLUGIN_INSTALL_COMMAND)}</code> first.</p>
@@ -8187,7 +8203,7 @@ ls cert-manager/out/manifests</code></pre>
       <h3>What <code>cub package install</code> does</h3>
       <p>It is two steps you could run yourself, plus a record:</p>
       <ol>
-        <li><code>cub installer setup --pull oci://ghcr.io/confighub/packages/cert-manager:v1.21.1 --namespace cert-manager</code> picks a base, sets the namespace and writes plain YAML files on your computer.</li>
+        <li><code>cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 --namespace cert-manager</code> picks a base, sets the namespace and writes plain YAML files on your computer.</li>
         <li><code>cub variant upload</code> with those files stores them in a Space, one Unit per object.</li>
         <li>It records in the Space which base and inputs you chose.</li>
       </ol>
@@ -8201,7 +8217,7 @@ ls cert-manager/out/manifests</code></pre>
     </section>
     <section aria-labelledby="where-packages-come-from">
       <h2 id="where-packages-come-from">Where packages come from</h2>
-      <p>Each package made from a Helm chart is built in this repository from the chart's own upstream release. Its objects are checked against what Helm renders from the same chart, and it is then published to <code>ghcr.io/confighub/packages/&lt;name&gt;</code>. A published version is never overwritten, and older versions stay published.</p>
+      <p>Each package made from a Helm chart is built in this repository from the chart's own upstream release. Its objects are checked against what Helm renders from the same chart, and it is then published to <code>ghcr.io/confighub/workshop-packages/&lt;name&gt;</code>. A published version is never overwritten, and older versions stay published.</p>
       <p>Every night a job checks each chart for a new upstream release. For each chart it can update on its own, it builds and checks the new package and adds it to one pull request; merging that pull request publishes the new version. A chart it cannot update is listed in an issue for a person. <a href="./d/docs/reference/package-updates.html">Nightly package updates</a> says what a night does.</p>
       <p>The other ${elsewhere.length} packages are built and updated by the repository named in their row. <code>argocd</code>, <code>flux</code> and <code>sveltos</code> come from <a href="https://github.com/confighub/packages">github.com/confighub/packages</a>, which builds each one from its project's own install manifests.</p>
     </section>
@@ -8211,11 +8227,11 @@ ls cert-manager/out/manifests</code></pre>
         <li><code>argocd</code> is Argo CD's own install manifests. It is published by ConfigHub's packages repository, <a href="https://github.com/confighub/packages">github.com/confighub/packages</a>, alongside <code>flux</code> and <code>sveltos</code>.</li>
         <li><code>argo-cd-helm</code> is Argo CD's Helm chart, published from this site.</li>
       </ul>
-      <p>Both install with <code>cub package install</code>. Use <code>argocd</code> unless you already run Argo CD from its Helm chart.</p>
+      <p>Both install with <code>cub package install</code>: <code>argocd</code> by its name, and <code>argo-cd-helm</code> by its full address, as its row below shows. Use <code>argocd</code> unless you already run Argo CD from its Helm chart.</p>
     </section>
     <section aria-labelledby="every-package">
       <h2 id="every-package">Every package</h2>
-      <p>All ${rows.length + elsewhere.length} packages in <code>ghcr.io/confighub/packages</code>: ${rows.length} built by this site from Helm charts (${versionCount} versions in all), and ${elsewhere.length} built by other ConfigHub repositories, each named in its row. Each command installs the newest version into a Space named after the package; change the Space or namespace to suit you.${revisionRows.length ? ` A version ending in <code>-r1</code> is a rebuild of the same chart version with a fix; cub does not yet pick it on its own, so its command names it.` : ""} The last column links to the chart's page in the Catalog. <a href="./d/docs/user/model-and-vocabulary.html#installer-packages">Installer packages</a> explains how packages are named, versioned and checked.</p>
+      <p>All ${rows.length + elsewhere.length} packages: ${rows.length} built by this site from Helm charts (${versionCount} versions in all), published in <code>${GHCR_PACKAGES_REGISTRY}</code>, and ${elsewhere.length} built by other ConfigHub repositories, published in <code>${CONFIGHUB_PACKAGES_REGISTRY}</code> and each named in its row. Each command installs the newest version into a Space named after the package; change the Space or namespace to suit you.${revisionRows.length ? ` A version ending in <code>-r1</code> is a rebuild of the same chart version with a fix.` : ""} The last column links to the chart's page in the Catalog. <a href="./d/docs/user/model-and-vocabulary.html#installer-packages">Installer packages</a> explains how packages are named, versioned and checked.</p>
       ${markdownLikeTable([["Package", "What it is", "Newest version", "Install command", "Chart page"], ...tableRows], { rawColumns: [0, 1, 2, 3, 4] })}
     </section>
   </main>
@@ -10607,7 +10623,7 @@ function ociHtml(catalog) {
 
   <section aria-labelledby="signing">
     <h2 id="signing">3. See what a signature actually proves</h2>
-    <p>Every catalog package is published on GitHub's registry, <code>ghcr.io/confighub/packages</code>, by the package publish workflow after a merge, and signed keylessly as that workflow. A committed receipt records each one, read with no credentials and with its signature verified. <a href="./d/docs/reference/installer-package-signing.html">Read how signing works</a>.</p>
+    <p>Every catalog package is published on GitHub's registry, <code>ghcr.io/confighub/workshop-packages</code>, by the package publish workflow after a merge, and signed keylessly as that workflow. A committed receipt records each one, read with no credentials and with its signature verified. <a href="./d/docs/reference/installer-package-signing.html">Read how signing works</a>.</p>
     <p>A user can run <code>cub package install</code>, <code>cub installer inspect</code> or <code>cub installer setup --pull</code> against those packages with no registry login. Nobody pushes them by hand: only the workflow can publish. The copies first published to a Google Artifact Registry repository stay readable there as the earlier location, signed by a Google service account.</p>
     <p>A successful <code>cosign verify</code> proves four things. The named service account signed the exact OCI manifest digest. The signed payload records the expected package path and package SHA-256. The registry served the signature with no credentials when the receipt was written, and Sigstore recorded the signing event. <a href="./d/docs/reference/installer-package-signing.html#what-a-valid-signature-shows">Read the full list</a>.</p>
     <p>It does not show that a selected preset is suitable for a particular cluster. It also does not prove that a hook, CRD, Secret, or later rollout will succeed.</p>
@@ -12302,7 +12318,7 @@ function verifyRetainedGhcrPackage(row) {
     `${row.chart}@${row.version}: catalog GHCR ref differs from its receipt`,
   );
   check(receipt.spec?.signature?.result === "verified" && row.ghcr_verify_command.endsWith(` ${receipt.spec.immutableReference}`), `${row.chart}@${row.version}: GHCR signature is not verified, or its command checks another digest`);
-  check(row.install_command === `cub package install ${row.package_name}:${row.package_tag} --space <space>`, `${row.chart}@${row.version}: install command does not name the GHCR package`);
+  check(row.install_command === `cub package install ${ghcrPackageInstallRef(row.package_name, row.package_tag)} --space <space>`, `${row.chart}@${row.version}: install command does not name the GHCR package`);
   return true;
 }
 
@@ -12494,7 +12510,7 @@ function listingNamespace(listing) {
 
 // The command that installs a package into a Space named after it.
 function versionInstallCommand(row, { base = "", namespace = "" } = {}) {
-  return `cub package install ${row.package_name}:${row.package_tag} --space ${row.package_name}${base && base !== row.default_base ? ` --base ${base}` : ""}${namespace ? ` --namespace ${namespace}` : ""}`;
+  return `cub package install ${ghcrPackageInstallRef(row.package_name, row.package_tag)} --space ${row.package_name}${base && base !== row.default_base ? ` --base ${base}` : ""}${namespace ? ` --namespace ${namespace}` : ""}`;
 }
 
 // How a GHCR package is installed into ConfigHub, said once per page.

@@ -7,11 +7,11 @@ spec:
   version: "1.19.1"
   packagePath: "packages/percona/pxc-operator/1.19.1"
   tag: "v1.19.1"
-  reference: "ghcr.io/confighub/packages/pxc-operator:v1.19.1"
-  immutableReference: "ghcr.io/confighub/packages/pxc-operator@sha256:8d65158eec2ac91f5351cc1a6d0b428df6f6c272c12a0ee4c4250449fe6c528b"
+  reference: "ghcr.io/confighub/workshop-packages/pxc-operator:v1.19.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/pxc-operator@sha256:8d65158eec2ac91f5351cc1a6d0b428df6f6c272c12a0ee4c4250449fe6c528b"
   manifestDigest: "sha256:8d65158eec2ac91f5351cc1a6d0b428df6f6c272c12a0ee4c4250449fe6c528b"
   layerDigest: "sha256:898b8f3050ff775895bc5817f81a655b473482b06564b7d523430780d87e2d2f"
-  installCommand: "cub package install pxc-operator:v1.19.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/pxc-operator:v1.19.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:8d65158eec2ac91f5351cc1a6d0b428df6f6c272c12a0ee4c4250449fe6c528b"
-  observedAt: "2026-11-27T19:43:48.373Z"
+  observedAt: "2026-12-09T15:50:20.547Z"
 status:
   result: "pass"

@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the existing-secret base variant into ./bitnami-mysql-14-0-3-existing-secret"
-cub installer setup --pull oci://ghcr.io/confighub/packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9 --base existing-secret --work-dir ./bitnami-mysql-14-0-3-existing-secret --non-interactive --namespace mysql
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9 --base existing-secret --work-dir ./bitnami-mysql-14-0-3-existing-secret --non-interactive --namespace mysql
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./bitnami-mysql-14-0-3-existing-secret/out/manifests

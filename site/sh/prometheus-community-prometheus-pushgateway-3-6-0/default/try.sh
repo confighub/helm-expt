@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./prometheus-community-prometheus-pushgateway-3-6-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/prometheus-pushgateway:v3.6.0@sha256:7d6a4625094fa584ff3211cd73824448ae6aa1ca738064d39ad17b5e056e34af --base default --work-dir ./prometheus-community-prometheus-pushgateway-3-6-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/prometheus-pushgateway:v3.6.0@sha256:7d6a4625094fa584ff3211cd73824448ae6aa1ca738064d39ad17b5e056e34af --base default --work-dir ./prometheus-community-prometheus-pushgateway-3-6-0-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./prometheus-community-prometheus-pushgateway-3-6-0-default/out/manifests

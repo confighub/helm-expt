@@ -7,11 +7,11 @@ spec:
   version: "4.8.0"
   packagePath: "packages/jaegertracing/jaeger/4.8.0"
   tag: "v4.8.0"
-  reference: "ghcr.io/confighub/packages/jaeger:v4.8.0"
-  immutableReference: "ghcr.io/confighub/packages/jaeger@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8"
+  reference: "ghcr.io/confighub/workshop-packages/jaeger:v4.8.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/jaeger@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8"
   manifestDigest: "sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8"
   layerDigest: "sha256:7d2a135ddb9691e5968183c9693cded8452a942a7496afd74ec8f34d86da3de1"
-  installCommand: "cub package install jaeger:v4.8.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/jaeger:v4.8.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8"
-  observedAt: "2026-11-27T19:43:24.674Z"
+  observedAt: "2026-12-09T15:49:47.464Z"
 status:
   result: "pass"

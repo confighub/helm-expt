@@ -8,9 +8,8 @@ repository: oci://public.ecr.aws/aws-controllers-k8s
 chart: ec2-chart
 # The newest chart version packaged here.
 version: 1.18.4
-# The name cub finds it by:
-#   cub package install ack-ec2-controller --space <space>
-# which pulls oci://ghcr.io/confighub/packages/ack-ec2-controller:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/ack-ec2-controller:<tag> --space <space>
 name: ack-ec2-controller
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

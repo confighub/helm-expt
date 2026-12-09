@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the no-crds base variant into ./elastic-eck-operator-3-4-0-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/eck-operator:v3.4.0@sha256:ba5c168f903397ce2097ccd36efbb9c300e4a0ee56d25dc4b3cd2707248cded0 --base no-crds --work-dir ./elastic-eck-operator-3-4-0-no-crds --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/eck-operator:v3.4.0@sha256:ba5c168f903397ce2097ccd36efbb9c300e4a0ee56d25dc4b3cd2707248cded0 --base no-crds --work-dir ./elastic-eck-operator-3-4-0-no-crds --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./elastic-eck-operator-3-4-0-no-crds/out/manifests

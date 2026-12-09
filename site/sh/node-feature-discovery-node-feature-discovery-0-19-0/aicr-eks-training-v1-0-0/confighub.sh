@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the aicr-eks-training-v1-0-0 base variant into ./node-feature-discovery-node-feature-discovery-0-19-0-aicr-eks-training-v1-0-0"
-cub installer setup --pull oci://ghcr.io/confighub/packages/node-feature-discovery:v0.19.0@sha256:cea7c9e8f01fab415b3cc6ac4959e8a6fe5153e933699b764a6e5349a121a75d --base aicr-eks-training-v1-0-0 --work-dir ./node-feature-discovery-node-feature-discovery-0-19-0-aicr-eks-training-v1-0-0 --non-interactive --namespace node-feature-discovery
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/node-feature-discovery:v0.19.0@sha256:cea7c9e8f01fab415b3cc6ac4959e8a6fe5153e933699b764a6e5349a121a75d --base aicr-eks-training-v1-0-0 --work-dir ./node-feature-discovery-node-feature-discovery-0-19-0-aicr-eks-training-v1-0-0 --non-interactive --namespace node-feature-discovery
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./node-feature-discovery-node-feature-discovery-0-19-0-aicr-eks-training-v1-0-0 --space "${SPACE}"

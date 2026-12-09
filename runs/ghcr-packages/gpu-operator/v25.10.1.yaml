@@ -7,11 +7,11 @@ spec:
   version: "v25.10.1"
   packagePath: "packages/nvidia/gpu-operator/v25.10.1"
   tag: "v25.10.1"
-  reference: "ghcr.io/confighub/packages/gpu-operator:v25.10.1"
-  immutableReference: "ghcr.io/confighub/packages/gpu-operator@sha256:34940c221c3f5b0c0f2cf5b99e1355d2571ec6da72ec4b77c7262c2e5953d4ee"
+  reference: "ghcr.io/confighub/workshop-packages/gpu-operator:v25.10.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/gpu-operator@sha256:34940c221c3f5b0c0f2cf5b99e1355d2571ec6da72ec4b77c7262c2e5953d4ee"
   manifestDigest: "sha256:34940c221c3f5b0c0f2cf5b99e1355d2571ec6da72ec4b77c7262c2e5953d4ee"
   layerDigest: "sha256:06712a6a110ad2f8e44110abba3ac8bcb6c413f45f3c1c17e0d5e63945b16893"
-  installCommand: "cub package install gpu-operator:v25.10.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/gpu-operator:v25.10.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:34940c221c3f5b0c0f2cf5b99e1355d2571ec6da72ec4b77c7262c2e5953d4ee"
-  observedAt: "2026-11-27T19:43:40.220Z"
+  observedAt: "2026-12-09T15:50:10.624Z"
 status:
   result: "pass"

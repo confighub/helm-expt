@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the existing-secret-replicaset base variant into ./bitnami-mongodb-19-0-7-existing-secret-replicaset"
-cub installer setup --pull oci://ghcr.io/confighub/packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b --base existing-secret-replicaset --work-dir ./bitnami-mongodb-19-0-7-existing-secret-replicaset --non-interactive --namespace mongodb
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b --base existing-secret-replicaset --work-dir ./bitnami-mongodb-19-0-7-existing-secret-replicaset --non-interactive --namespace mongodb
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./bitnami-mongodb-19-0-7-existing-secret-replicaset/out/manifests

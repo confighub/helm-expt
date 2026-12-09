@@ -7,11 +7,11 @@ spec:
   version: "0.89.0"
   packagePath: "packages/gitlab/gitlab-runner/0.89.0"
   tag: "v0.89.0"
-  reference: "ghcr.io/confighub/packages/gitlab-runner:v0.89.0"
-  immutableReference: "ghcr.io/confighub/packages/gitlab-runner@sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a"
+  reference: "ghcr.io/confighub/workshop-packages/gitlab-runner:v0.89.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/gitlab-runner@sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a"
   manifestDigest: "sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a"
   layerDigest: "sha256:52df87cf8348ff971fce513edc7ac61c2f7b3a0722e175901a2d268cc7700199"
-  installCommand: "cub package install gitlab-runner:v0.89.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/gitlab-runner:v0.89.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a"
-  observedAt: "2026-11-27T19:43:16.237Z"
+  observedAt: "2026-12-09T15:49:36.736Z"
 status:
   result: "pass"

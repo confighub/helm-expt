@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./elastic-kibana-8-5-1-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/kibana:v8.5.1@sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1 --base default --work-dir ./elastic-kibana-8-5-1-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/kibana:v8.5.1@sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1 --base default --work-dir ./elastic-kibana-8-5-1-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./elastic-kibana-8-5-1-default --space "${SPACE}"

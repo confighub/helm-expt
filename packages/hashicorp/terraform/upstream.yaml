@@ -8,9 +8,8 @@ repository: https://helm.releases.hashicorp.com
 chart: terraform
 # The newest chart version packaged here.
 version: 1.1.2
-# The name cub finds it by:
-#   cub package install hashicorp-terraform --space <space>
-# which pulls oci://ghcr.io/confighub/packages/hashicorp-terraform:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/hashicorp-terraform:<tag> --space <space>
 name: hashicorp-terraform
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

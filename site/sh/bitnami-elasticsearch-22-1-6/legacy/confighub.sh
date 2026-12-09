@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the legacy base variant into ./bitnami-elasticsearch-22-1-6-legacy"
-cub installer setup --pull oci://ghcr.io/confighub/packages/elasticsearch:v22.1.6@sha256:ca175b4de6df70d60d872913a15cfb4ab4eda96c44fd1d80a2f29376cba8a763 --base legacy --work-dir ./bitnami-elasticsearch-22-1-6-legacy --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/elasticsearch:v22.1.6@sha256:ca175b4de6df70d60d872913a15cfb4ab4eda96c44fd1d80a2f29376cba8a763 --base legacy --work-dir ./bitnami-elasticsearch-22-1-6-legacy --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./bitnami-elasticsearch-22-1-6-legacy --space "${SPACE}"

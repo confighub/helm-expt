@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./fluent-fluentd-0-5-3-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/fluentd:v0.5.3@sha256:50af03843ff9b42f6a8696bb179a8accf7b5ad35328d67b69774c3156dbc0f62 --base default --work-dir ./fluent-fluentd-0-5-3-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/fluentd:v0.5.3@sha256:50af03843ff9b42f6a8696bb179a8accf7b5ad35328d67b69774c3156dbc0f62 --base default --work-dir ./fluent-fluentd-0-5-3-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./fluent-fluentd-0-5-3-default/out/manifests

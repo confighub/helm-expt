@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./hashicorp-terraform-1-1-2-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/hashicorp-terraform:v1.1.2@sha256:e4c1bb7b1b79bff716ac86bf5607e49fc904e83a7e9da52d4372ea86c9fbdd06 --base default --work-dir ./hashicorp-terraform-1-1-2-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/hashicorp-terraform:v1.1.2@sha256:e4c1bb7b1b79bff716ac86bf5607e49fc904e83a7e9da52d4372ea86c9fbdd06 --base default --work-dir ./hashicorp-terraform-1-1-2-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./hashicorp-terraform-1-1-2-default --space "${SPACE}"

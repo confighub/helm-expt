@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./jetstack-cert-manager-csi-driver-v0-14-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/cert-manager-csi-driver:v0.14.0@sha256:01fbad8d2b70487cd2f5350abe67ed9e97aa8175c445111e9ae1dce0f8b10489 --base default --work-dir ./jetstack-cert-manager-csi-driver-v0-14-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cert-manager-csi-driver:v0.14.0@sha256:01fbad8d2b70487cd2f5350abe67ed9e97aa8175c445111e9ae1dce0f8b10489 --base default --work-dir ./jetstack-cert-manager-csi-driver-v0-14-0-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./jetstack-cert-manager-csi-driver-v0-14-0-default --space "${SPACE}"

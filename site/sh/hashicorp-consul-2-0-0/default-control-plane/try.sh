@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default-control-plane base variant into ./hashicorp-consul-2-0-0-default-control-plane"
-cub installer setup --pull oci://ghcr.io/confighub/packages/consul:v2.0.0@sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e --base default-control-plane --work-dir ./hashicorp-consul-2-0-0-default-control-plane --non-interactive --namespace consul
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/consul:v2.0.0@sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e --base default-control-plane --work-dir ./hashicorp-consul-2-0-0-default-control-plane --non-interactive --namespace consul
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./hashicorp-consul-2-0-0-default-control-plane/out/manifests

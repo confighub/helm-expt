@@ -443,7 +443,7 @@
           <form class="hero-search" id="catalog-search" role="search" action="./charts/index.html" method="get"><input type="search" name="q" aria-label="Search the Catalog" placeholder="Search the Catalog, e.g. cert-manager, ingress-nginx, redis"><button class="btn primary" type="submit">Search the Catalog</button></form>
         </div>
         <div class="hero-start">
-          <pre class="home-cmd"><code>cub package install cert-manager --space cert-manager --namespace cert-manager</code></pre>
+          <pre class="home-cmd"><code>cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.3 --space cert-manager --namespace cert-manager</code></pre>
           <p class="hero-start-line">ConfigHub keeps your Kubernetes configuration with its history, lets you review, change and approve it, and hands it to Argo CD or Flux to deploy.</p>
           <div class="cta-row">
             <a class="btn primary" href="./packages.html">Install a package</a>

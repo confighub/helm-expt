@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./nats-nats-2-14-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/nats:v2.14.0@sha256:2df68d23252873e33c1481ab5ed25b88be1356bfd3b0549e5ece673a9c3ee144 --base default --work-dir ./nats-nats-2-14-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/nats:v2.14.0@sha256:2df68d23252873e33c1481ab5ed25b88be1356bfd3b0549e5ece673a9c3ee144 --base default --work-dir ./nats-nats-2-14-0-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./nats-nats-2-14-0-default/out/manifests

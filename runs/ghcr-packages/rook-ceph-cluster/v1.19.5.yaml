@@ -7,11 +7,11 @@ spec:
   version: "v1.19.5"
   packagePath: "packages/rook-release/rook-ceph-cluster/v1.19.5"
   tag: "v1.19.5"
-  reference: "ghcr.io/confighub/packages/rook-ceph-cluster:v1.19.5"
-  immutableReference: "ghcr.io/confighub/packages/rook-ceph-cluster@sha256:95ec5165d9b80ef7d692a786af5b108d939d0a4cae851aee0d25279c511f7d33"
+  reference: "ghcr.io/confighub/workshop-packages/rook-ceph-cluster:v1.19.5"
+  immutableReference: "ghcr.io/confighub/workshop-packages/rook-ceph-cluster@sha256:95ec5165d9b80ef7d692a786af5b108d939d0a4cae851aee0d25279c511f7d33"
   manifestDigest: "sha256:95ec5165d9b80ef7d692a786af5b108d939d0a4cae851aee0d25279c511f7d33"
   layerDigest: "sha256:9a1f4d766ad8702b4077999c79a1446dff62307e7a25e3082ad7e9b4a20ddcd5"
-  installCommand: "cub package install rook-ceph-cluster:v1.19.5 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/rook-ceph-cluster:v1.19.5 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:95ec5165d9b80ef7d692a786af5b108d939d0a4cae851aee0d25279c511f7d33"
-  observedAt: "2026-11-27T19:43:59.025Z"
+  observedAt: "2026-12-09T15:50:33.110Z"
 status:
   result: "pass"

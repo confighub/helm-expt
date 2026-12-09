@@ -8,9 +8,8 @@ repository: https://kubernetes-sigs.github.io/descheduler/
 chart: descheduler
 # The newest chart version packaged here.
 version: 0.36.0
-# The name cub finds it by:
-#   cub package install descheduler --space <space>
-# which pulls oci://ghcr.io/confighub/packages/descheduler:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/descheduler:<tag> --space <space>
 name: descheduler
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

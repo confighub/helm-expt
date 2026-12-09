@@ -8,9 +8,8 @@ repository: https://helm.ngc.nvidia.com/nvidia
 chart: k8s-nim-operator
 # The newest chart version packaged here.
 version: 3.1.2
-# The name cub finds it by:
-#   cub package install k8s-nim-operator --space <space>
-# which pulls oci://ghcr.io/confighub/packages/k8s-nim-operator:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/k8s-nim-operator:<tag> --space <space>
 name: k8s-nim-operator
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

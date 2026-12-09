@@ -7,11 +7,11 @@ spec:
   version: "87.15.1"
   packagePath: "packages/prometheus-community/kube-prometheus-stack/87.15.1"
   tag: "v87.15.1"
-  reference: "ghcr.io/confighub/packages/kube-prometheus-stack:v87.15.1"
-  immutableReference: "ghcr.io/confighub/packages/kube-prometheus-stack@sha256:a253094343d45b3f85206fb32fd85faf0ed3ac29b80bfc072a7cf423a84a71c9"
+  reference: "ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v87.15.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/kube-prometheus-stack@sha256:a253094343d45b3f85206fb32fd85faf0ed3ac29b80bfc072a7cf423a84a71c9"
   manifestDigest: "sha256:a253094343d45b3f85206fb32fd85faf0ed3ac29b80bfc072a7cf423a84a71c9"
   layerDigest: "sha256:5ad5f951b67369864f9c43c5f221ef3925ac65a7aa0b876aec3ade76d399895a"
-  installCommand: "cub package install kube-prometheus-stack:v87.15.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v87.15.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:a253094343d45b3f85206fb32fd85faf0ed3ac29b80bfc072a7cf423a84a71c9"
-  observedAt: "2026-11-27T19:43:52.502Z"
+  observedAt: "2026-12-09T15:50:25.099Z"
 status:
   result: "pass"

@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the eks-inference base variant into ./aws-controllers-k8s-iam-chart-1-7-3-eks-inference"
-cub installer setup --pull oci://ghcr.io/confighub/packages/ack-iam-controller:v1.7.3@sha256:08ebdbbe384f2aca21fc0bc6cefd42d5ec546f6bf696ebc33e58de2d50bfd243 --base eks-inference --work-dir ./aws-controllers-k8s-iam-chart-1-7-3-eks-inference --non-interactive --namespace ack-system
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.7.3@sha256:08ebdbbe384f2aca21fc0bc6cefd42d5ec546f6bf696ebc33e58de2d50bfd243 --base eks-inference --work-dir ./aws-controllers-k8s-iam-chart-1-7-3-eks-inference --non-interactive --namespace ack-system
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./aws-controllers-k8s-iam-chart-1-7-3-eks-inference --space "${SPACE}"

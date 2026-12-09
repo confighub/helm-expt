@@ -7,11 +7,11 @@ spec:
   version: "5.3.0"
   packagePath: "packages/prometheus-community/prometheus-adapter/5.3.0"
   tag: "v5.3.0"
-  reference: "ghcr.io/confighub/packages/prometheus-adapter:v5.3.0"
-  immutableReference: "ghcr.io/confighub/packages/prometheus-adapter@sha256:57fa9714a15a2ccc5e68e04e9aac0d05828fc77e325be9b6116640ac90a359cd"
+  reference: "ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.3.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/prometheus-adapter@sha256:57fa9714a15a2ccc5e68e04e9aac0d05828fc77e325be9b6116640ac90a359cd"
   manifestDigest: "sha256:57fa9714a15a2ccc5e68e04e9aac0d05828fc77e325be9b6116640ac90a359cd"
   layerDigest: "sha256:2425f3b767679cf7480fb44a83f7830ef73b9a439d4b9b9659d15ba6bdfdb2d3"
-  installCommand: "cub package install prometheus-adapter:v5.3.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.3.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:57fa9714a15a2ccc5e68e04e9aac0d05828fc77e325be9b6116640ac90a359cd"
-  observedAt: "2026-11-27T19:43:55.417Z"
+  observedAt: "2026-12-09T15:50:28.421Z"
 status:
   result: "pass"

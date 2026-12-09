@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>ingress-nginx/ingress-nginx</code> 4.15.1, pre-rendered as 11 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install ingress-nginx into ConfigHub.</strong> <code>cub package install ingress-nginx:v4.15.1 --space ingress-nginx --namespace ingress-nginx</code></p>
+      <p><strong>Install ingress-nginx into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1 --space ingress-nginx --namespace ingress-nginx</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/ingress-nginx/ingress-nginx/4.15.1/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install) · <a href="../example-ingress-nginx.html">Worked walkthrough</a>.</p>
       <p><strong>Render it locally (no account).</strong> Pull locally with <code>cub installer</code>. <a href="#use-in-confighub">Five steps below</a>.</p>
@@ -870,7 +870,7 @@ ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e  ingress-nginx-
 257503d94cea6b1d59e1564805f03a59c5a2d8fdf2de2b340676df03c295a80d  ingress-nginx-ingress-nginx-4-15-1-default.yaml
 
 <span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38 --base default --work-dir ./ingress-nginx-ingress-nginx-4-15-1-default --non-interactive --namespace ingress-nginx</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38 --base default --work-dir ./ingress-nginx-ingress-nginx-4-15-1-default --non-interactive --namespace ingress-nginx</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
@@ -892,7 +892,7 @@ ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e  ingress-nginx-
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
-<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38 --base default --space &lt;your-space&gt; --namespace ingress-nginx --non-interactive
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38 --base default --space &lt;your-space&gt; --namespace ingress-nginx --non-interactive
 
 <span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
 <span class="term-prompt">$</span> cub installer upload --work-dir ./ingress-nginx-ingress-nginx-4-15-1-default --space &lt;your-space&gt; --component &lt;your-component&gt;

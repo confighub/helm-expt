@@ -8,9 +8,8 @@ repository: https://docs.tigera.io/calico/charts
 chart: tigera-operator
 # The newest chart version packaged here.
 version: v3.32.0
-# The name cub finds it by:
-#   cub package install tigera-operator --space <space>
-# which pulls oci://ghcr.io/confighub/packages/tigera-operator:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/tigera-operator:<tag> --space <space>
 name: tigera-operator
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

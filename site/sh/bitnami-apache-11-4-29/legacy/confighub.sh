@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the legacy base variant into ./bitnami-apache-11-4-29-legacy"
-cub installer setup --pull oci://ghcr.io/confighub/packages/apache:v11.4.29@sha256:7a033772c5d89d24427d23a9b230c05a5523d537b523f2a7f3471515a024a7c3 --base legacy --work-dir ./bitnami-apache-11-4-29-legacy --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/apache:v11.4.29@sha256:7a033772c5d89d24427d23a9b230c05a5523d537b523f2a7f3471515a024a7c3 --base legacy --work-dir ./bitnami-apache-11-4-29-legacy --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./bitnami-apache-11-4-29-legacy --space "${SPACE}"

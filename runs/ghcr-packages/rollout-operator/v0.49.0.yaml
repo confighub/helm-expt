@@ -7,11 +7,11 @@ spec:
   version: "0.49.0"
   packagePath: "packages/grafana/rollout-operator/0.49.0"
   tag: "v0.49.0"
-  reference: "ghcr.io/confighub/packages/rollout-operator:v0.49.0"
-  immutableReference: "ghcr.io/confighub/packages/rollout-operator@sha256:b0b8fe250898bab80633c806f1bfc949c7156df44ae9c538d71d137fe9380f0e"
+  reference: "ghcr.io/confighub/workshop-packages/rollout-operator:v0.49.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/rollout-operator@sha256:b0b8fe250898bab80633c806f1bfc949c7156df44ae9c538d71d137fe9380f0e"
   manifestDigest: "sha256:b0b8fe250898bab80633c806f1bfc949c7156df44ae9c538d71d137fe9380f0e"
   layerDigest: "sha256:040adab4553fcf8641416d9f65d0c1b8d650d69d24ab5721788e6a5e8cae6dd5"
-  installCommand: "cub package install rollout-operator:v0.49.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/rollout-operator:v0.49.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:b0b8fe250898bab80633c806f1bfc949c7156df44ae9c538d71d137fe9380f0e"
-  observedAt: "2026-11-27T19:43:21.282Z"
+  observedAt: "2026-12-09T15:49:42.943Z"
 status:
   result: "pass"

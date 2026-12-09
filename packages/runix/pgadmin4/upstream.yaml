@@ -8,9 +8,8 @@ repository: https://helm.runix.net
 chart: pgadmin4
 # The newest chart version packaged here.
 version: 1.62.0
-# The name cub finds it by:
-#   cub package install pgadmin4 --space <space>
-# which pulls oci://ghcr.io/confighub/packages/pgadmin4:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/pgadmin4:<tag> --space <space>
 name: pgadmin4
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

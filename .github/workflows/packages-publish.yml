@@ -1,15 +1,16 @@
 name: Publish packages
 
 # Publishes every catalog package version the registry does not have yet, as
-# oci://ghcr.io/confighub/packages/<name>:v<chart version>, signed keylessly
-# by this workflow. That is where `cub package install <name>` looks a package
-# up. A published tag is never overwritten, so a push that adds no package
-# version publishes nothing, and a merged package update publishes exactly the
-# version it added.
+# oci://ghcr.io/confighub/workshop-packages/<name>:v<chart version>, signed
+# keylessly by this workflow. A published tag is never overwritten, so a push
+# that adds no package version publishes nothing, and a merged package update
+# publishes exactly the version it added.
 #
-# The packages repository publishes its own packages into the same registry
-# path, under names this repository never takes (scripts/lib/ghcr-packages.mjs
-# keeps the list). GHCR ties each name to the repository that first pushed it.
+# ghcr.io/confighub/packages, where `cub package install <name>` looks a bare
+# name up, holds the packages ConfigHub's packages repository builds and has
+# run against ConfigHub's guardrails. The catalog's packages have not been
+# through that (#2521), so they have their own path, and never take a name the
+# packages repository uses (scripts/lib/ghcr-packages.mjs keeps the list).
 
 on:
   push:
@@ -90,14 +91,4 @@ jobs:
         run: echo "${{ secrets.GITHUB_TOKEN }}" | installer login ghcr.io --username "${{ github.actor }}" --password-stdin
 
       - name: Publish
-        run: node scripts/publish-ghcr-packages.mjs --publish
-
-      # The catalog's packages are moving to their own registry path, so that
-      # ghcr.io/confighub/packages holds only packages that passed ConfigHub's
-      # guardrails (#2521). This step fills the new path with every version;
-      # the catalog's install commands and receipts move to it in a later
-      # change, once the versions are there to read.
-      - name: Publish to the workshop path
-        env:
-          REGISTRY: ghcr.io/confighub/workshop-packages
         run: node scripts/publish-ghcr-packages.mjs --publish

@@ -8,9 +8,8 @@ repository: https://jaegertracing.github.io/helm-charts
 chart: jaeger
 # The newest chart version packaged here.
 version: 4.8.0
-# The name cub finds it by:
-#   cub package install jaeger --space <space>
-# which pulls oci://ghcr.io/confighub/packages/jaeger:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/jaeger:<tag> --space <space>
 name: jaeger
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

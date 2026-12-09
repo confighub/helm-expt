@@ -8,9 +8,8 @@ repository: https://prometheus-community.github.io/helm-charts
 chart: prometheus-node-exporter
 # The newest chart version packaged here.
 version: 4.55.0
-# The name cub finds it by:
-#   cub package install prometheus-node-exporter --space <space>
-# which pulls oci://ghcr.io/confighub/packages/prometheus-node-exporter:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/prometheus-node-exporter:<tag> --space <space>
 name: prometheus-node-exporter
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

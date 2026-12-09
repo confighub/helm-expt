@@ -7,11 +7,11 @@ spec:
   version: "1.16.3"
   packagePath: "packages/aws-controllers-k8s/eks-chart/1.16.3"
   tag: "v1.16.3"
-  reference: "ghcr.io/confighub/packages/ack-eks-controller:v1.16.3"
-  immutableReference: "ghcr.io/confighub/packages/ack-eks-controller@sha256:6fd7021a0cf4e145dde449f4d877f4d4ecfbb919d2c0f8a7fc3a48ddab8265bc"
+  reference: "ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.16.3"
+  immutableReference: "ghcr.io/confighub/workshop-packages/ack-eks-controller@sha256:6fd7021a0cf4e145dde449f4d877f4d4ecfbb919d2c0f8a7fc3a48ddab8265bc"
   manifestDigest: "sha256:6fd7021a0cf4e145dde449f4d877f4d4ecfbb919d2c0f8a7fc3a48ddab8265bc"
   layerDigest: "sha256:7e20f31dbae3d97c2710b7b131d9cb86ed9c7c042e128d7d6d357050d7d20635"
-  installCommand: "cub package install ack-eks-controller:v1.16.3 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.16.3 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:6fd7021a0cf4e145dde449f4d877f4d4ecfbb919d2c0f8a7fc3a48ddab8265bc"
-  observedAt: "2026-11-27T19:42:51.178Z"
+  observedAt: "2026-12-09T15:49:03.448Z"
 status:
   result: "pass"

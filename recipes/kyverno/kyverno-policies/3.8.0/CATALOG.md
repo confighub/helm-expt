@@ -50,8 +50,8 @@ for exact base-variant evidence.
 | GitOps runtime review | [recipes/kyverno/kyverno-policies/3.8.0/gitops-runtime-review.yaml](gitops-runtime-review.yaml) |
 | Catalog status | [recipes/kyverno/kyverno-policies/3.8.0/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/kyverno/kyverno-policies/3.8.0/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install kyverno-policies:v3.8.0 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/kyverno-policies:v3.8.0@sha256:381b4a043f5b1f0ee86087c4cc902c419b4fe40c2b0f111a5835849a0545c5b8` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/kyverno-policies:v3.8.0 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/kyverno-policies:v3.8.0@sha256:381b4a043f5b1f0ee86087c4cc902c419b4fe40c2b0f111a5835849a0545c5b8` |
 | Installer package publication | [runs/ghcr-packages/kyverno-policies/v3.8.0.yaml](../../../../runs/ghcr-packages/kyverno-policies/v3.8.0.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/kyverno-kyverno-policies:3.8.0@sha256:0c781c6839fbfa001648593f415386716ce425483b491593b2338196c93988b4` |
 | Installer package source | [packages/kyverno/kyverno-policies/3.8.0](../../../../packages/kyverno/kyverno-policies/3.8.0) |
@@ -85,18 +85,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install kyverno-policies:v3.8.0 --space kyverno-policies --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/kyverno-policies:v3.8.0 --space kyverno-policies --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/kyverno-policies:v3.8.0@sha256:381b4a043f5b1f0ee86087c4cc902c419b4fe40c2b0f111a5835849a0545c5b8 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/kyverno-policies:v3.8.0@sha256:381b4a043f5b1f0ee86087c4cc902c419b4fe40c2b0f111a5835849a0545c5b8 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/kyverno-policies@sha256:381b4a043f5b1f0ee86087c4cc902c419b4fe40c2b0f111a5835849a0545c5b8`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/kyverno-policies@sha256:381b4a043f5b1f0ee86087c4cc902c419b4fe40c2b0f111a5835849a0545c5b8`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

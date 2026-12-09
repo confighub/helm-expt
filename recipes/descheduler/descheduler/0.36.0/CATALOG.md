@@ -49,8 +49,8 @@ for exact base-variant evidence.
 | Value model | [recipes/descheduler/descheduler/0.36.0/value-model.yaml](value-model.yaml) |
 | Catalog status | [recipes/descheduler/descheduler/0.36.0/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/descheduler/descheduler/0.36.0/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install descheduler:v0.36.0 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/descheduler:v0.36.0@sha256:c65becc8ba755fe5e77ecd9937a266f1cea3f3e64eca84906871c947ad326a56` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/descheduler:v0.36.0 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/descheduler:v0.36.0@sha256:c65becc8ba755fe5e77ecd9937a266f1cea3f3e64eca84906871c947ad326a56` |
 | Installer package publication | [runs/ghcr-packages/descheduler/v0.36.0.yaml](../../../../runs/ghcr-packages/descheduler/v0.36.0.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/descheduler-descheduler:0.36.0@sha256:3d1b7443b1e8ea2d011c2d1791a7ab984f848c70157aed1ef15b2562a11416d2` |
 | Installer package source | [packages/descheduler/descheduler/0.36.0](../../../../packages/descheduler/descheduler/0.36.0) |
@@ -84,18 +84,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install descheduler:v0.36.0 --space descheduler --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/descheduler:v0.36.0 --space descheduler --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/descheduler:v0.36.0@sha256:c65becc8ba755fe5e77ecd9937a266f1cea3f3e64eca84906871c947ad326a56 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/descheduler:v0.36.0@sha256:c65becc8ba755fe5e77ecd9937a266f1cea3f3e64eca84906871c947ad326a56 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/descheduler@sha256:c65becc8ba755fe5e77ecd9937a266f1cea3f3e64eca84906871c947ad326a56`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/descheduler@sha256:c65becc8ba755fe5e77ecd9937a266f1cea3f3e64eca84906871c947ad326a56`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

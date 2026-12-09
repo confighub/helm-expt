@@ -8,9 +8,8 @@ repository: https://open-policy-agent.github.io/gatekeeper/charts
 chart: gatekeeper
 # The newest chart version packaged here.
 version: 3.22.2
-# The name cub finds it by:
-#   cub package install gatekeeper --space <space>
-# which pulls oci://ghcr.io/confighub/packages/gatekeeper:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/gatekeeper:<tag> --space <space>
 name: gatekeeper
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

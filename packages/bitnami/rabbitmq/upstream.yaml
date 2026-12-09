@@ -8,9 +8,8 @@ repository: https://charts.bitnami.com/bitnami
 chart: rabbitmq
 # The newest chart version packaged here.
 version: 16.0.14
-# The name cub finds it by:
-#   cub package install bitnami-rabbitmq --space <space>
-# which pulls oci://ghcr.io/confighub/packages/bitnami-rabbitmq:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-rabbitmq:<tag> --space <space>
 name: bitnami-rabbitmq
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

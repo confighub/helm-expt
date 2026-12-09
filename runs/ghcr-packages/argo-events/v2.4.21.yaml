@@ -7,11 +7,11 @@ spec:
   version: "2.4.21"
   packagePath: "packages/argo-cd/argo-events/2.4.21"
   tag: "v2.4.21"
-  reference: "ghcr.io/confighub/packages/argo-events:v2.4.21"
-  immutableReference: "ghcr.io/confighub/packages/argo-events@sha256:0450f33d53d534b19a08e3ef98a28132b3dc45a8682c18ad8e84885783f005db"
+  reference: "ghcr.io/confighub/workshop-packages/argo-events:v2.4.21"
+  immutableReference: "ghcr.io/confighub/workshop-packages/argo-events@sha256:0450f33d53d534b19a08e3ef98a28132b3dc45a8682c18ad8e84885783f005db"
   manifestDigest: "sha256:0450f33d53d534b19a08e3ef98a28132b3dc45a8682c18ad8e84885783f005db"
   layerDigest: "sha256:ed1c3e53b6ac99bcfcec5fd7311540ff92d21e49051627db97cb9bb7f00a3778"
-  installCommand: "cub package install argo-events:v2.4.21 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/argo-events:v2.4.21 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:0450f33d53d534b19a08e3ef98a28132b3dc45a8682c18ad8e84885783f005db"
-  observedAt: "2026-11-27T19:42:48.692Z"
+  observedAt: "2026-12-09T15:48:57.360Z"
 status:
   result: "pass"

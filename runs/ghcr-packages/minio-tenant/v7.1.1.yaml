@@ -7,11 +7,11 @@ spec:
   version: "7.1.1"
   packagePath: "packages/minio-operator/tenant/7.1.1"
   tag: "v7.1.1"
-  reference: "ghcr.io/confighub/packages/minio-tenant:v7.1.1"
-  immutableReference: "ghcr.io/confighub/packages/minio-tenant@sha256:a53bb2f8ee0292ceae40d5abb0d3c60a3662fb0df7f586e301f75a970444778d"
+  reference: "ghcr.io/confighub/workshop-packages/minio-tenant:v7.1.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/minio-tenant@sha256:a53bb2f8ee0292ceae40d5abb0d3c60a3662fb0df7f586e301f75a970444778d"
   manifestDigest: "sha256:a53bb2f8ee0292ceae40d5abb0d3c60a3662fb0df7f586e301f75a970444778d"
   layerDigest: "sha256:a0f14f40ff29972fc42a7414ee8954513fe6c4fb3823c95ffe177b5cfef8fbf3"
-  installCommand: "cub package install minio-tenant:v7.1.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/minio-tenant:v7.1.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:a53bb2f8ee0292ceae40d5abb0d3c60a3662fb0df7f586e301f75a970444778d"
-  observedAt: "2026-11-27T19:43:36.374Z"
+  observedAt: "2026-12-09T15:50:06.088Z"
 status:
   result: "pass"

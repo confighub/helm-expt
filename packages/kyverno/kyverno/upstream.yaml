@@ -8,9 +8,8 @@ repository: https://kyverno.github.io/kyverno
 chart: kyverno
 # The newest chart version packaged here.
 version: 3.9.0
-# The name cub finds it by:
-#   cub package install kyverno --space <space>
-# which pulls oci://ghcr.io/confighub/packages/kyverno:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/kyverno:<tag> --space <space>
 name: kyverno
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

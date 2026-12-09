@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./valkey-valkey-0-11-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/valkey:v0.11.0@sha256:fb1551e069fa6248ce85abfec11aed5fa67ccab580ffb20ef328abf5c79224cb --base default --work-dir ./valkey-valkey-0-11-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/valkey:v0.11.0@sha256:fb1551e069fa6248ce85abfec11aed5fa67ccab580ffb20ef328abf5c79224cb --base default --work-dir ./valkey-valkey-0-11-0-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./valkey-valkey-0-11-0-default --space "${SPACE}"

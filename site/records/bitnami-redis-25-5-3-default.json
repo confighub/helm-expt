@@ -3,13 +3,13 @@
   "kind": "CatalogRecordLookup",
   "catalog": {
     "path": "data/base-variant-records/records.json",
-    "sha256": "sha256:560b1d513a401058bf332cf85052c6eb761eb4bfe16b267c7774c9a8beb35f91"
+    "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd"
   },
   "recordSchema": "schemas/base-variant-record.schema.json",
   "status": "found",
   "name": "bitnami-redis-25-5-3-default",
   "configurationDigestRole": "canonical-object-set",
-  "selectedRecordSha256": "sha256:81d899fd6e682f8b811cc86d07a28d1ad0ab1782d242a6b8eca853c80007e41e",
+  "selectedRecordSha256": "sha256:28f2f9e0d54d2004da14aa38366ff0c32877af063e503e3f077cee4cadf3330f",
   "record": {
     "apiVersion": "catalog.confighub.com/v1alpha1",
     "kind": "BaseVariantRecord",
@@ -28,7 +28,7 @@
         "name": "bitnami/redis",
         "version": "25.5.3",
         "record": "data/helm-render-intents/intents/bitnami-redis-25-5-3-default.yaml",
-        "packageOciRef": "oci://ghcr.io/confighub/packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f",
+        "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f",
         "selection": {
           "name": "default",
           "kind": "catalog-preset",

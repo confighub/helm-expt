@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the no-crds base variant into ./argo-cd-argo-rollouts-2-40-9-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/argo-rollouts:v2.40.9@sha256:8dd6969b19930a78f7a4976ac13f0a6e02fb2aa2c5d4d9eeeb1d14f1f1ed30b7 --base no-crds --work-dir ./argo-cd-argo-rollouts-2-40-9-no-crds --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.40.9@sha256:8dd6969b19930a78f7a4976ac13f0a6e02fb2aa2c5d4d9eeeb1d14f1f1ed30b7 --base no-crds --work-dir ./argo-cd-argo-rollouts-2-40-9-no-crds --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./argo-cd-argo-rollouts-2-40-9-no-crds/out/manifests

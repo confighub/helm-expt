@@ -17,7 +17,7 @@ each manifest digest keylessly as that workflow. Nobody pushes them by hand
 and no registry credential is stored anywhere: the workflow uses its own
 GitHub token, and Sigstore records the signature against the workflow's
 identity. Installer packages are published separately, to
-`ghcr.io/confighub/packages`.
+`ghcr.io/confighub/workshop-packages`.
 
 Until now these artifacts sat in a Google registry,
 `europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt`, pushed by a
@@ -160,7 +160,7 @@ What still needs a person:
 - The installer package hand publishers (`scripts/publish-installer-oci-packages.mjs`,
   and the Kubara and NVIDIA GPU stack lanes that call it) still publish to the
   Google location and write its receipts. Every package version they publish
-  there is also published to `ghcr.io/confighub/packages` by the package
+  there is also published to `ghcr.io/confighub/workshop-packages` by the package
   publish workflow once merged, and the Catalog names that copy.
 
 - The AICR mirror artifacts are planned and were never published. Their

@@ -8,9 +8,8 @@ repository: https://helm.linkerd.io/stable
 chart: linkerd-crds
 # The newest chart version packaged here.
 version: 1.8.0
-# The name cub finds it by:
-#   cub package install linkerd-crds --space <space>
-# which pulls oci://ghcr.io/confighub/packages/linkerd-crds:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/linkerd-crds:<tag> --space <space>
 name: linkerd-crds
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

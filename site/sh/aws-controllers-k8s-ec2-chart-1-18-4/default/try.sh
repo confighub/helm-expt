@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./aws-controllers-k8s-ec2-chart-1-18-4-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/ack-ec2-controller:v1.18.4@sha256:d1a98ef10b928570c75431a89a256abb0eb553dfbb646a877254660d77a708c3 --base default --work-dir ./aws-controllers-k8s-ec2-chart-1-18-4-default --non-interactive --namespace ack-system
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/ack-ec2-controller:v1.18.4@sha256:d1a98ef10b928570c75431a89a256abb0eb553dfbb646a877254660d77a708c3 --base default --work-dir ./aws-controllers-k8s-ec2-chart-1-18-4-default --non-interactive --namespace ack-system
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./aws-controllers-k8s-ec2-chart-1-18-4-default/out/manifests

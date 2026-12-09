@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./fairwinds-stable-goldilocks-10-3-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/goldilocks:v10.3.0@sha256:66273e31b41a69d4b6d7c132a5083bfcae0d9bf4dbda45353b5aaebc844909ed --base default --work-dir ./fairwinds-stable-goldilocks-10-3-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/goldilocks:v10.3.0@sha256:66273e31b41a69d4b6d7c132a5083bfcae0d9bf4dbda45353b5aaebc844909ed --base default --work-dir ./fairwinds-stable-goldilocks-10-3-0-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./fairwinds-stable-goldilocks-10-3-0-default/out/manifests

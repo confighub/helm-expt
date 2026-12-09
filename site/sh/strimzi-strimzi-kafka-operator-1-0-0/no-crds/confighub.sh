@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the no-crds base variant into ./strimzi-strimzi-kafka-operator-1-0-0-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/strimzi-kafka-operator:v1.0.0@sha256:3f65e8da5b2c1a490e294ff02bf76c25f6e105e866b996a4de068f089c6d0fe8 --base no-crds --work-dir ./strimzi-strimzi-kafka-operator-1-0-0-no-crds --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/strimzi-kafka-operator:v1.0.0@sha256:3f65e8da5b2c1a490e294ff02bf76c25f6e105e866b996a4de068f089c6d0fe8 --base no-crds --work-dir ./strimzi-strimzi-kafka-operator-1-0-0-no-crds --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./strimzi-strimzi-kafka-operator-1-0-0-no-crds --space "${SPACE}"

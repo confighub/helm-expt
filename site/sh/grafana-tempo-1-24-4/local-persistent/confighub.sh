@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the local-persistent base variant into ./grafana-tempo-1-24-4-local-persistent"
-cub installer setup --pull oci://ghcr.io/confighub/packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707 --base local-persistent --work-dir ./grafana-tempo-1-24-4-local-persistent --non-interactive --namespace tempo
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707 --base local-persistent --work-dir ./grafana-tempo-1-24-4-local-persistent --non-interactive --namespace tempo
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./grafana-tempo-1-24-4-local-persistent --space "${SPACE}"

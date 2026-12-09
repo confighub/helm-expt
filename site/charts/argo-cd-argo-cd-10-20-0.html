@@ -741,7 +741,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>argo-cd/argo-cd</code> 10.20.0, pre-rendered as 54 Kubernetes objects in its <code>default</code> preset. (2 presets available.)</p>
-      <p><strong>Install argo-cd-helm into ConfigHub.</strong> <code>cub package install argo-cd-helm:v10.20.0 --space argo-cd-helm --namespace argocd</code></p>
+      <p><strong>Install argo-cd-helm into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0 --space argo-cd-helm --namespace argocd</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argo-cd/10.20.0/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install) · <a href="../example-argo-cd.html">Worked walkthrough</a>.</p>
       <p><strong>Render it locally (no account).</strong> Pull locally with <code>cub installer</code>. <a href="#use-in-confighub">Five steps below</a>.</p>
@@ -778,24 +778,24 @@
     <section aria-labelledby="try-retained-chart">
       <h2 id="try-retained-chart">Try This Chart</h2><p><strong><a href="../d/docs/user/workshop-argocd-hardening-guide.html">Harden Argo CD before production</a>.</strong> Turn security advice into a checked variant of this chart: single sign-on, RBAC and the admin account, compared with the base and kept with a staging and production path.</p>
       <h3>Install it into ConfigHub</h3>
-      <pre><code>cub package install argo-cd-helm:v10.20.0 --space argo-cd-helm --namespace argocd</code></pre>
+      <pre><code>cub package install oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0 --space argo-cd-helm --namespace argocd</code></pre>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <code>cub package install</code> is part of cub, with no plugin to add. <a href="../packages.html">How packages work</a>.</p>
       <h3>Or render it locally</h3>
       <p>Inspect the exact package first, then choose one of the packaged configurations. The version remains readable in the reference, and the manifest digest prevents the registry from returning different package bytes. The setup command renders files locally; it does not apply them to Kubernetes.</p>
       <p class="install-cub-note installer-command-note"><strong>Here is what the command does.</strong> cub installer is an open-source plugin for the cub CLI. cub installer setup pulls a catalog package and writes its Kubernetes files locally, leaving delivery to kubectl, Argo CD or Flux. The generated scripts stop before doing any work when the plugin or <code>kustomize</code> is missing.</p>
-  <pre><code>cub installer inspect oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --json
-cub installer setup --pull oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base default --work-dir ./argo-cd-argo-cd-10-20-0-default --non-interactive</code></pre>
+  <pre><code>cub installer inspect oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --json
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base default --work-dir ./argo-cd-argo-cd-10-20-0-default --non-interactive</code></pre>
       <p><strong>Run shared local configuration checks</strong> after the package has written its Kubernetes YAML:</p>
       <pre><code>cub plugin install confighub/homebrew-tap@cub-scan-v0.7.3 --name scan
 cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</code></pre>
       <p>The check is advisory and does not apply anything.</p>
-      <p>Version tag: <code>oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0</code></p>
-      <p>Exact package: <code>oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29</code></p>
+      <p>Version tag: <code>oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0</code></p>
+      <p>Exact package: <code>oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29</code></p>
       <p>The manifest digest comes from the committed publication receipt. <code>cub installer</code> refuses the pull if that exact manifest is not available.</p>
       <details>
         <summary><strong>Verify the package publisher</strong></summary>
         <p>Run this command with <code>cosign</code>. It checks that the package publish workflow on <code>main</code> of this repository signed this exact manifest digest.</p>
-        <pre><code>cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/argo-cd-helm@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29</code></pre>
+        <pre><code>cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/argo-cd-helm@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29</code></pre>
         <p>A valid signature identifies who signed these package bytes. It does not show that the configuration is suitable for your cluster; use this page's checks and setup instructions for that decision.</p>
         <p><a href="../../runs/ghcr-packages/argo-cd-helm/v10.20.0.yaml">Publication receipt</a> · <a href="https://github.com/confighub/helm-expt/blob/main/.github/workflows/packages-publish.yml">Publish workflow</a></p>
       </details>
@@ -836,7 +836,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
 fc28048aad6b8d9792abeffb70e6ae43ff4436a8168873573ee4e130cfb8b612  argo-cd-argo-cd-10-20-0-default.yaml
 
 <span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base default --work-dir ./argo-cd-argo-cd-10-20-0-default --non-interactive --namespace argocd</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base default --work-dir ./argo-cd-argo-cd-10-20-0-default --non-interactive --namespace argocd</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
@@ -864,7 +864,7 @@ fc28048aad6b8d9792abeffb70e6ae43ff4436a8168873573ee4e130cfb8b612  argo-cd-argo-c
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
-<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base default --space &lt;your-space&gt; --namespace argocd --non-interactive
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base default --space &lt;your-space&gt; --namespace argocd --non-interactive
 
 <span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
 <span class="term-prompt">$</span> cub installer upload --work-dir ./argo-cd-argo-cd-10-20-0-default --space &lt;your-space&gt; --component &lt;your-component&gt;
@@ -929,7 +929,7 @@ fc28048aad6b8d9792abeffb70e6ae43ff4436a8168873573ee4e130cfb8b612  argo-cd-argo-c
 e1ba7cc116bd26a50288a2e038f59f976b4699b2047db1db11a8af1dca6a218f  argo-cd-argo-cd-10-20-0-no-crds.yaml
 
 <span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base no-crds --work-dir ./argo-cd-argo-cd-10-20-0-no-crds --non-interactive --namespace argocd</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base no-crds --work-dir ./argo-cd-argo-cd-10-20-0-no-crds --non-interactive --namespace argocd</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
@@ -957,7 +957,7 @@ e1ba7cc116bd26a50288a2e038f59f976b4699b2047db1db11a8af1dca6a218f  argo-cd-argo-c
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
-<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base no-crds --space &lt;your-space&gt; --namespace argocd --non-interactive
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base no-crds --space &lt;your-space&gt; --namespace argocd --non-interactive
 
 <span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
 <span class="term-prompt">$</span> cub installer upload --work-dir ./argo-cd-argo-cd-10-20-0-no-crds --space &lt;your-space&gt; --component &lt;your-component&gt;
@@ -1134,7 +1134,7 @@ e1ba7cc116bd26a50288a2e038f59f976b4699b2047db1db11a8af1dca6a218f  argo-cd-argo-c
       <h2 id="retained-files">Source And Evidence Files</h2>
       <div class="card"><table>
         <thead><tr><th>Record</th><th>Open</th></tr></thead>
-        <tbody><tr><td>Retained package source</td><td><a href="https://github.com/confighub/helm-expt/tree/main/packages/argo-cd/argo-cd/10.20.0">packages/argo-cd/argo-cd/10.20.0</a></td></tr><tr><td>Machine-readable listing (default)</td><td><a href="../../site/listings/argo-cd-argo-cd-10-20-0-default.json">site/listings/argo-cd-argo-cd-10-20-0-default.json</a></td></tr><tr><td>Machine-readable listing (no-crds)</td><td><a href="../../site/listings/argo-cd-argo-cd-10-20-0-no-crds.json">site/listings/argo-cd-argo-cd-10-20-0-no-crds.json</a></td></tr><tr><td>Installer metadata</td><td><a href="../../packages/argo-cd/argo-cd/10.20.0/installer.yaml">packages/argo-cd/argo-cd/10.20.0/installer.yaml</a></td></tr><tr><td>Publication receipt</td><td><a href="../../runs/ghcr-packages/argo-cd-helm/v10.20.0.yaml">runs/ghcr-packages/argo-cd-helm/v10.20.0.yaml</a></td></tr><tr><td>Version tag</td><td><code>oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0</code></td></tr><tr><td>Exact OCI ref</td><td><code>oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29</code></td></tr><tr><td>Layer digest</td><td><code>sha256:90eae4cafd2a23ad7f56bfa3d60e7e5967626d5624979b28d57101a3f505dea2</code></td></tr><tr><td>Manifest digest</td><td><code>sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29</code></td></tr></tbody>
+        <tbody><tr><td>Retained package source</td><td><a href="https://github.com/confighub/helm-expt/tree/main/packages/argo-cd/argo-cd/10.20.0">packages/argo-cd/argo-cd/10.20.0</a></td></tr><tr><td>Machine-readable listing (default)</td><td><a href="../../site/listings/argo-cd-argo-cd-10-20-0-default.json">site/listings/argo-cd-argo-cd-10-20-0-default.json</a></td></tr><tr><td>Machine-readable listing (no-crds)</td><td><a href="../../site/listings/argo-cd-argo-cd-10-20-0-no-crds.json">site/listings/argo-cd-argo-cd-10-20-0-no-crds.json</a></td></tr><tr><td>Installer metadata</td><td><a href="../../packages/argo-cd/argo-cd/10.20.0/installer.yaml">packages/argo-cd/argo-cd/10.20.0/installer.yaml</a></td></tr><tr><td>Publication receipt</td><td><a href="../../runs/ghcr-packages/argo-cd-helm/v10.20.0.yaml">runs/ghcr-packages/argo-cd-helm/v10.20.0.yaml</a></td></tr><tr><td>Version tag</td><td><code>oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0</code></td></tr><tr><td>Exact OCI ref</td><td><code>oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29</code></td></tr><tr><td>Layer digest</td><td><code>sha256:90eae4cafd2a23ad7f56bfa3d60e7e5967626d5624979b28d57101a3f505dea2</code></td></tr><tr><td>Manifest digest</td><td><code>sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29</code></td></tr></tbody>
       </table></div>
       <style>
         table { border-collapse: collapse; width: 100%; }

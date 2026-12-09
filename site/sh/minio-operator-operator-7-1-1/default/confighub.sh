@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./minio-operator-operator-7-1-1-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/minio-operator:v7.1.1@sha256:efdf0556d18bfa40c180b236176df3246721d4ef76860303f173bb1c19b76d5a --base default --work-dir ./minio-operator-operator-7-1-1-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/minio-operator:v7.1.1@sha256:efdf0556d18bfa40c180b236176df3246721d4ef76860303f173bb1c19b76d5a --base default --work-dir ./minio-operator-operator-7-1-1-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./minio-operator-operator-7-1-1-default --space "${SPACE}"

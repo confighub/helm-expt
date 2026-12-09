@@ -8,9 +8,8 @@ repository: https://prometheus-community.github.io/helm-charts
 chart: prometheus-pushgateway
 # The newest chart version packaged here.
 version: 3.6.0
-# The name cub finds it by:
-#   cub package install prometheus-pushgateway --space <space>
-# which pulls oci://ghcr.io/confighub/packages/prometheus-pushgateway:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/prometheus-pushgateway:<tag> --space <space>
 name: prometheus-pushgateway
 # Every version packaged here: its directory, and the tag it is published as.
 versions:
