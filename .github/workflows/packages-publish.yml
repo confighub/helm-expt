@@ -91,3 +91,13 @@ jobs:
 
       - name: Publish
         run: node scripts/publish-ghcr-packages.mjs --publish
+
+      # The catalog's packages are moving to their own registry path, so that
+      # ghcr.io/confighub/packages holds only packages that passed ConfigHub's
+      # guardrails (#2521). This step fills the new path with every version;
+      # the catalog's install commands and receipts move to it in a later
+      # change, once the versions are there to read.
+      - name: Publish to the workshop path
+        env:
+          REGISTRY: ghcr.io/confighub/workshop-packages
+        run: node scripts/publish-ghcr-packages.mjs --publish
