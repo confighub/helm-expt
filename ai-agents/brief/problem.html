@@ -57,9 +57,9 @@
 
   <div class="cols-2">
     <div class="ruled-col">
-      <p class="col-kicker">Mode one · Same branch, zero conflict</p>
-      <h3>Agent 2 "helpfully" resets what Agent 1 tuned</h3>
-      <p>Claude tests <code>RATE_LIMIT=1000</code> (hits 429), settles on <code>600</code> in <code>.env</code>, and hits quota mid-flight. Codex opens cold on the same branch, sees a non-default number with no explanation, and resets it to <code>100</code>. Git calls it a clean edit.</p>
+      <p class="col-kicker">Mode one · Separate worktrees &amp; .gitignore</p>
+      <h3>An innocent billing PR silently clobbers tuned config</h3>
+      <p>Claude in <code>wt/flash-sale</code> tests <code>RATE_LIMIT=1000</code> (hits 429) and settles on <code>600</code> in <code>.env</code>. Codex opens in a fresh worktree <code>wt/billing-pr</code> to add <code>STRIPE_WEBHOOK_SECRET</code>, rebuilds <code>.env</code> from <code>.env.example</code>, and silently drops <code>RATE_LIMIT</code> back to <code>100</code>. Git never sees it.</p>
     </div>
     <div class="ruled-col">
       <p class="col-kicker">Mode two · Concurrent releases</p>

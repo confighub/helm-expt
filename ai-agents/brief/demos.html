@@ -34,7 +34,7 @@
 
   <p class="kicker">04 · Proof it works</p>
   <h1>Three 16-second demos. Zero contrived deploys.</h1>
-  <p class="lead">Every clip below runs on a real developer failure mode — same-branch <code>.env</code> resets, mid-flight quota rollovers, and concurrent Cloud Hub releases — with zero unmerged Kubernetes branches.</p>
+  <p class="lead">Every clip below runs on a real developer failure mode — separate-worktree <code>.env</code> clobbers on an innocent billing PR, mid-flight quota rollovers, and concurrent Cloud Hub releases — with zero contrived deploys.</p>
 
   <section class="term-band" aria-label="What a reviewer sees">
     <p class="term-kicker">What the hook &amp; hub enforce · Verified v0.99.56</p>
@@ -47,12 +47,12 @@
 
   <article class="demo-block">
     <div class="demo-meta">
-      <h2>01 · Same branch, zero Git conflict</h2>
+      <h2>01 · Separate worktrees, zero Git conflict</h2>
       <span class="demo-tag">Plugin (Zero Hub mode) · Steps 1, 3, 4, 5</span>
     </div>
-    <p class="demo-caption">Normal code tests add 0 tokens; same-branch <code>.env</code> reset and direct <code>fly secrets set</code> are caught in 19 ms with rejected-choice recall (<code>1000 → 429</code>).</p>
-    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/rex-live-catch-poster.png?v=3">
-      <source src="../assets/rex-confighub-20s-demo.mp4?v=3" type="video/mp4">
+    <p class="demo-caption">Normal code tests add 0 tokens; Codex in <code>wt/billing-pr</code> runs an innocent billing PR prompt, rebuilds <code>.gitignore</code>d <code>.env</code> from <code>.env.example</code>, and both the <code>600 → 100</code> clobber and <code>fly secrets set</code> are caught in 19 ms with rejected-choice recall (<code>1000 → 429</code>).</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/rex-live-catch-poster.png?v=4">
+      <source src="../assets/rex-confighub-20s-demo.mp4?v=4" type="video/mp4">
     </video>
   </article>
 
