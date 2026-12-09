@@ -36,10 +36,10 @@
   <h1>The real bottleneck is config confidence.</h1>
 
   <div class="quote-band">
-    There's no agent you can't let touch config. There's only config you haven't <em>guarded</em> yet.
+    Read-only tools diagnose the problem. ConfigHub owns the <em>operational write plane</em> — where safe change actually happens.
   </div>
 
-  <p class="lead">Nobody sets up Spaces, Units, and ChangeWorkflows before they have felt config pain. Push deterministic checks down to a 7 MB local binary first, and add hub governance only when you need team sharing or hard production boundaries.</p>
+  <p class="lead">Keep Git and Helm to build and install; move post-install operational writes (CVE patches, rightsizing, env overrides, multi-agent changes) into the AI Operations Factory. Start additive with a 7 MB local binary on Day 1, and step up to Cloud Hub governance without rip-and-replace.</p>
 
   <p class="prompt-q">What would you need to see to trust an agent change you didn't watch live?</p>
 
@@ -76,7 +76,7 @@
     </div>
     <div class="ruled-col">
       <p class="col-kicker">Three fields on every change</p>
-      <p><strong>Auth</strong> (ServiceAccount), <strong>Intent</strong> (task + prompt), and <strong>Return address</strong> (<code>CONFIGHUB_AGENT</code> auto-exported on startup).</p>
+      <p><strong>Auth</strong> (ServiceAccount), <strong>Intent</strong> (task + prompt), and <strong>Return address</strong> (<code>claude</code> / <code>codex</code> / <code>agy</code> auto-attributed; inspect with <code>cub agent status</code>).</p>
     </div>
   </div>
 

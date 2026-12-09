@@ -371,7 +371,7 @@
 
   <div class="proof-strip">
     <span><strong>Measured:</strong> 144/190 silent reverts without hooks → <strong>0/190</strong> with <code>PreToolUse</code> holds</span>
-    <span><strong>Local hooks:</strong> ~20 ms offline · MIT · ~7 MB · <code>v0.99.56</code></span>
+    <span><strong>Local hooks:</strong> ~20 ms offline · MIT · ~7 MB · <code>v0.99.57</code></span>
     <span><strong>Return address:</strong> auto <code>CONFIGHUB_AGENT</code> + OSC 7501 (<a href="docs/intent-record-spec.html">open spec</a> · <a href="trust.html">proof &amp; limits</a>)</span>
   </div>
 </section>
@@ -418,6 +418,15 @@
       </tbody>
     </table>
   </div>
+
+  <div class="slide-frame" style="margin-top:1.35rem">
+    <video autoplay loop muted playsinline controls preload="metadata"
+           poster="assets/git-vs-confighub-poster.png?v=1"
+           style="display:block;width:100%;height:auto;border-radius:.55rem">
+      <source src="assets/git-vs-confighub-side-by-side.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+  <p class="small muted" style="margin-top:.55rem"><strong>Side-by-side (16s):</strong> The exact same 3-agent task across 3 separate worktrees (<code>wt/flash-sale</code>, <code>wt/billing-pr</code>, <code>wt/perf</code>) on plain Git vs. Plugin (<code>v0.99.57</code>) + ConfigHub. <a href="docs/rex.html#demo-4-david-3-agent">Watch the 3-harness Cloud Hub demo →</a></p>
 </section>
 
 <section id="slide-1">
@@ -436,7 +445,7 @@
 
 <section id="slide-2">
   <h2>2. One plugin across Claude Code, Codex &amp; Google Antigravity</h2>
-  <p>Install one ~7 MB MIT-licensed AI plugin (<code>v0.99.56</code>) and hooks activate immediately with zero <code>cub</code> install (Codex CLI: approve <code>/hooks</code> once, macOS tested) so every agent shares uncommitted config reasons across git worktrees, pauses silent reverts, emits native OSC 7501 alerts to Rex/Ghostty/Zellij, and obeys global halt.</p>
+  <p>Install one ~7 MB MIT-licensed AI plugin (<code>v0.99.57</code>) and hooks activate immediately with zero <code>cub</code> install (Codex CLI: approve <code>/hooks</code> once, macOS tested) so every agent shares uncommitted config reasons across git worktrees, pauses silent reverts, emits native OSC 7501 alerts to Rex/Ghostty/Zellij, and obeys global halt.</p>
   <div class="slide-frame">
     <a href="assets/slides/swarms-02-three-consoles-one-plugin.svg" target="_blank" rel="noopener" title="Open full-size SVG">
       <img src="assets/slides/swarms-02-three-consoles-one-plugin.svg" width="1200" height="675" loading="lazy" alt="One ~7 MB MIT ConfigHub plugin powering Claude Code hooks, Codex CLI hooks, and Google Antigravity native hooks.json, all sharing one durable config journal across git worktrees">
