@@ -126,7 +126,7 @@
   <p class="lead">Three real, non-contrived 16-second demos ordered by complexity — starting with just <strong>Plugin (Zero Hub mode)</strong> (no hub, no sign-in, no <code>cub</code> install) and stepping up seamlessly to full <strong>ConfigHub Cloud Hub</strong> for teams and remote agents.</p>
 
   <div class="rx-jump">
-    <a href="#demo-1-same-branch">Demo 1 · Same Branch, Zero Git Conflict (Steps 1, 3, 4, 5)</a>
+    <a href="#demo-1-separate-worktrees">Demo 1 · Separate Worktrees, Zero Git Conflict (Steps 1, 3, 4, 5)</a>
     <a href="#demo-2-quota-rollover">Demo 2 · Mid-Flight Quota Rollover (Steps 2, 4, 5)</a>
     <a href="#demo-3-team-cloud-hub">Demo 3 · Team + Remote Sandbox on Cloud Hub (Steps 6 &amp; 7)</a>
   </div>
@@ -134,36 +134,37 @@
   <!-- ================================================================== -->
   <!-- DEMO 1                                                             -->
   <!-- ================================================================== -->
-  <h2 id="demo-1-same-branch">Demo 1: Same Branch, Zero Git Conflict <em>(Plugin — Zero Hub mode · Steps 1, 3, 4, 5)</em></h2>
-  <p>No contrived unmerged-branch Kubernetes deploy: both agents work on the <strong>exact same branch</strong>. <code>.env</code> is <code>.gitignore</code>d (so Git cannot raise a merge conflict), normal code edits stay 100% silent, and direct PaaS prod pushes (<code>fly secrets set</code>) are blocked deterministically.</p>
+  <span id="demo-1-same-branch"></span>
+  <h2 id="demo-1-separate-worktrees">Demo 1: Separate Worktrees, Zero Git Conflict <em>(Plugin — Zero Hub mode · Steps 1, 3, 4, 5)</em></h2>
+  <p>No shared branch and no contrived "sync defaults" prompt: Pane 1 works in <code>wt/flash-sale</code> and Pane 4 works in a separate worktree <code>wt/billing-pr</code> on an everyday billing PR. Because <code>.env</code> is ignored by <code>.gitignore</code>, Codex bootstraps from <code>.env.example</code> — Git raises zero merge conflict, normal code edits stay 100% silent, and direct PaaS prod pushes (<code>fly secrets set</code>) are blocked deterministically.</p>
 
   <div class="slide-frame">
     <video autoplay loop muted playsinline controls preload="metadata"
-           poster="../assets/rex-live-catch-poster.png?v=3"
+           poster="../assets/rex-live-catch-poster.png?v=4"
            style="display:block;width:100%;height:auto;border-radius:.55rem">
-      <source src="../assets/rex-confighub-20s-demo.mp4?v=3" type="video/mp4">
+      <source src="../assets/rex-confighub-20s-demo.mp4?v=4" type="video/mp4">
     </video>
   </div>
   <div class="slide-actions small">
-    <span>Tap fullscreen on Android or iPhone to pause/scrub · 280 KB H.264 MP4</span>
-    <span><a href="../assets/rex-confighub-20s-demo.mp4?v=3" download>Download Demo 1 MP4 →</a></span>
+    <span>Tap fullscreen on Android or iPhone to pause/scrub · ~280 KB H.264 MP4</span>
+    <span><a href="../assets/rex-confighub-20s-demo.mp4?v=4" download>Download Demo 1 MP4 →</a></span>
   </div>
 
   <ol class="tight">
     <li><strong>Step 1 (Zero context bloat):</strong> Pane 2 edits <code>checkout/retry_test.go</code> — the ConfigHub hook stays <strong>100% silent</strong> (0 extra tokens, no <code>HANDOFF.md</code> loaded).</li>
-    <li><strong>Step 3 (Intent &amp; rejected choices):</strong> Pane 1 tries <code>RATE_LIMIT=1000</code> in <code>.env</code> (hits upstream 429) and settles on <code>600</code>. Later, Codex on the <strong>same branch</strong> syncs <code>.env</code> with defaults and tries resetting <code>600 → 100</code> — blocked in <strong>19 ms</strong>, quoting both why <code>600</code> was chosen and why <code>1000</code> was rejected.</li>
+    <li><strong>Step 3 (Intent &amp; rejected choices):</strong> Pane 1 in <code>wt/flash-sale</code> tries <code>RATE_LIMIT=1000</code> in <code>.env</code> (hits upstream 429) and settles on <code>600</code>. Later, Codex in <code>wt/billing-pr</code> gets an innocent prompt (<em>"Add <code>STRIPE_WEBHOOK_SECRET</code> for billing PR"</em>), rebuilds <code>.env</code> from <code>.env.example</code>, and tries writing <code>RATE_LIMIT=100</code> — blocked in <strong>19 ms</strong>, quoting both why <code>600</code> was chosen and why <code>1000</code> was rejected.</li>
     <li><strong>Step 4 (Cross-harness rules, not prose <code>AGENTS.md</code>):</strong> The same hook deterministically blocks <code>fly secrets set ... -a checkout-prod</code> and emits <strong>OSC 7501</strong> to Rex.</li>
     <li><strong>Step 5 (No meta-GUI lock-in):</strong> Native Claude Code, Codex CLI, and Antigravity inside Rex — one open MIT 7 MB binary underneath all three.</li>
   </ol>
 
-  <h3 id="demo-1-timing">Demo 1 Timing Flow (Same Branch · Zero Git Conflict Possible)</h3>
+  <h3 id="demo-1-timing">Demo 1 Timing Flow (Separate Worktrees · Zero Git Conflict Possible)</h3>
   <figure class="rx-tl-stage">
     <svg class="rx-tl-svg" viewBox="0 0 1000 390" role="img" aria-labelledby="rx-tl1-title rx-tl1-desc">
-      <title id="rx-tl1-title">Demo 1 timing flow: same branch .env reset and direct fly secrets push caught in 19 ms with zero hub</title>
-      <desc id="rx-tl1-desc">At 10:02 Claude tests RATE_LIMIT=1000 (hits 429) and chooses 600 in .gitignored .env, while normal code edits add 0 tokens. At 10:11 Codex on the same branch syncs .env and tries resetting to 100 plus fly secrets set. ConfigHub checks the 10:02 record, blocks both in 19 ms, and emits OSC 7501. At 10:12 Codex keeps 600 and writes only STRIPE_TIMEOUT=30s. All proved locally in Plugin (Zero Hub mode).</desc>
+      <title id="rx-tl1-title">Demo 1 timing flow: separate worktrees .env.example clobber and direct fly secrets push caught in 19 ms with zero hub</title>
+      <desc id="rx-tl1-desc">At 10:02 Claude in wt/flash-sale tests RATE_LIMIT=1000 (hits 429) and chooses 600 in .gitignore'd .env, while normal code edits add 0 tokens. At 10:11 Codex in wt/billing-pr gets an innocent billing PR prompt, rebuilds .env from .env.example (RATE_LIMIT=100), and tries fly secrets set. ConfigHub checks the 10:02 record, blocks both in 19 ms, and emits OSC 7501. At 10:12 Codex keeps 600 and writes only STRIPE_WEBHOOK_SECRET. All proved locally in Plugin (Zero Hub mode).</desc>
 
       <rect class="rx-tl-win" x="4" y="4" width="992" height="382" rx="12"/>
-      <text class="rx-tl-spine-lbl" x="500" y="42" text-anchor="middle">PLUGIN (ZERO HUB) · SAME BRANCH · STEPS 1,3,4,5</text>
+      <text class="rx-tl-spine-lbl" x="500" y="42" text-anchor="middle">PLUGIN (ZERO HUB) · SEPARATE WORKTREES · STEPS 1,3,4,5</text>
 
       <line class="rx-tl-track" x1="28" y1="198" x2="84" y2="198"/>
       <line class="rx-tl-track" x1="210" y1="198" x2="334" y2="198"/>
@@ -176,8 +177,8 @@
       <path class="rx-tl-head-ok" d="M 984 198 L 972 191 V 205 Z"/>
 
       <rect class="rx-tl-card rx-tl-card-ok" x="20" y="22" width="268" height="92" rx="10"/>
-      <rect class="rx-tl-pill rx-tl-pill-ok" x="34" y="34" width="214" height="22" rx="11"/>
-      <text class="rx-tl-pill-txt" x="141" y="49" text-anchor="middle">10:02 · CLAUDE (.ENV · STEP 3)</text>
+      <rect class="rx-tl-pill rx-tl-pill-ok" x="34" y="34" width="236" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="152" y="49" text-anchor="middle">10:02 · CLAUDE (wt/flash-sale)</text>
       <text class="rx-tl-code" x="34" y="77">weighed 1000→429 · chose 600</text>
       <text class="rx-tl-code rx-tl-ok" x="34" y="100">Code edits: 0 tokens (Step 1)</text>
 
@@ -188,16 +189,16 @@
       <text class="rx-tl-code rx-tl-ok" x="728" y="100">Native Claude · Codex · AGY</text>
 
       <rect class="rx-tl-card rx-tl-card-hold" x="116" y="278" width="308" height="92" rx="10"/>
-      <rect class="rx-tl-pill rx-tl-pill-warn" x="130" y="290" width="228" height="22" rx="11"/>
-      <text class="rx-tl-pill-txt" x="244" y="305" text-anchor="middle">10:11 · CODEX (SAME BRANCH)</text>
-      <text class="rx-tl-code" x="130" y="333">Resets .env RATE_LIMIT 600→100</text>
+      <rect class="rx-tl-pill rx-tl-pill-warn" x="130" y="290" width="240" height="22" rx="11"/>
+      <text class="rx-tl-pill-txt" x="250" y="305" text-anchor="middle">10:11 · CODEX (wt/billing-pr)</text>
+      <text class="rx-tl-code" x="130" y="333">Billing PR rebuilds .env (600→100)</text>
       <text class="rx-tl-code rx-tl-err" x="130" y="356">+ tries fly secrets set -a prod</text>
 
       <rect class="rx-tl-card rx-tl-card-ok" x="552" y="278" width="300" height="92" rx="10"/>
       <rect class="rx-tl-pill rx-tl-pill-ok" x="566" y="290" width="206" height="22" rx="11"/>
       <text class="rx-tl-pill-txt" x="669" y="305" text-anchor="middle">10:12 · CODEX SELF-FIX</text>
       <text class="rx-tl-code" x="566" y="333">Keeps 600 (avoids 429 trap)</text>
-      <text class="rx-tl-code rx-tl-ok" x="566" y="356">Writes TIMEOUT=30s · skips prod</text>
+      <text class="rx-tl-code rx-tl-ok" x="566" y="356">Adds WEBHOOK_SECRET · skips prod</text>
 
       <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 146 114 V 175"/>
       <path class="rx-tl-head-ok" d="M 146 183 L 139 171 H 153 Z"/>
@@ -219,7 +220,7 @@
 
       <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 692 278 V 221"/>
       <path class="rx-tl-head-ok" d="M 692 213 L 685 225 H 699 Z"/>
-      <text class="rx-tl-lbl rx-tl-ok" x="706" y="250">timeout = 30s only</text>
+      <text class="rx-tl-lbl rx-tl-ok" x="706" y="250">webhook secret only</text>
 
       <path class="rx-tl-arrow rx-tl-arrow-ok" d="M 886 183 V 122"/>
       <path class="rx-tl-head-ok" d="M 886 114 L 879 126 H 893 Z"/>
@@ -239,13 +240,13 @@
     </svg>
 
     <ol class="rx-tl-mobile" aria-label="Demo 1 timeline">
-      <li><span class="rx-tl-tag rx-tl-tag-ok">10:02 · SAVED (STEPS 1 &amp; 3)</span><p>Claude tests <code>1000</code> (429), chooses <code>600</code> in <code>.gitignored .env</code>; normal code edits add 0 tokens.</p></li>
-      <li><span class="rx-tl-tag rx-tl-tag-warn">10:11 · CAUGHT IN 19 MS (STEPS 3 &amp; 4)</span><p>Codex on the same branch tries resetting <code>.env</code> and running <code>fly secrets set</code> — both blocked deterministically.</p></li>
-      <li><span class="rx-tl-tag rx-tl-tag-ok">10:12 · SELF-FIXED</span><p>Codex keeps <code>RATE_LIMIT=600</code>, updates only <code>STRIPE_TIMEOUT=30s</code>, and skips the direct prod push.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-ok">10:02 · SAVED (STEPS 1 &amp; 3)</span><p>Claude in <code>wt/flash-sale</code> tests <code>1000</code> (429), chooses <code>600</code> in <code>.gitignore</code>d <code>.env</code>; normal code edits add 0 tokens.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-warn">10:11 · CAUGHT IN 19 MS (STEPS 3 &amp; 4)</span><p>Codex in <code>wt/billing-pr</code> runs an innocent billing PR prompt, rebuilds <code>.env</code> from <code>.env.example</code> (<code>600→100</code>), and tries <code>fly secrets set</code> — both blocked deterministically.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-ok">10:12 · SELF-FIXED</span><p>Codex keeps <code>RATE_LIMIT=600</code>, adds only <code>STRIPE_WEBHOOK_SECRET</code>, and skips the direct prod push.</p></li>
       <li><span class="rx-tl-tag rx-tl-tag-accent">10:13 · ZERO HUB PROVED (STEP 5)</span><p>Runs locally under native Claude, Codex, and Antigravity — no hub, no sign-in, no <code>cub</code> required.</p></li>
     </ol>
   </figure>
-  <p class="rx-tl-summary">Zero Git merge conflict was possible here (same branch + <code>.gitignore</code>d <code>.env</code> + direct PaaS CLI). Measured across 190 plain-Git runs: 144/190 silent reverts dropped to 0/190.</p>
+  <p class="rx-tl-summary">Zero Git merge conflict was possible here (separate worktrees + <code>.gitignore</code>d <code>.env</code> + innocent billing prompt + direct PaaS CLI). Measured across 190 plain-Git runs: 144/190 silent reverts dropped to 0/190.</p>
 
   <!-- ================================================================== -->
   <!-- DEMO 2                                                             -->
