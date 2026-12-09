@@ -8,7 +8,7 @@ right now": a doc is **review-due** when an evidence source it links to
 changed more recently than the doc itself.
 
 Colored rendering: [freshness.html](freshness.html) (open in a browser).
-Snapshot as of 2026-12-08 (commit `dd6e4d5c84`). Refresh with `npm run doc-freshness` - cheap, ride
+Snapshot as of 2026-12-09 (commit `f3bbe8cb06`). Refresh with `npm run doc-freshness` - cheap, ride
 it on any docs PR. The verifier gates completeness (every authored doc is in
 the snapshot) without breaking the build as history moves.
 
@@ -23,8 +23,8 @@ cosmetic edit.
 
 | Metric | Count |
 | --- | ---: |
-| Authored docs tracked | 504 |
-| Fresh (no linked source newer than the doc) | 68 |
+| Authored docs tracked | 503 |
+| Fresh (no linked source newer than the doc) | 67 |
 | **Review-due** | 99 |
 | No linked evidence sources (cannot auto-trigger) | 337 |
 
@@ -63,6 +63,7 @@ most recently changed triggers.
 | [docs/user/generative-gitops-fit.md](../../docs/user/generative-gitops-fit.md) | user | 2026-08-15 | 106 | `data/master-catalog-matrix/matrix.html (2026-11-28)`<br>`data/outcome-evidence-contract/summary.md (2026-11-28)`<br>`data/chart-use-guide/summary.md (2026-10-09)` |
 | [docs/planning/user-journey-test-pathways-plan.md](../../docs/planning/user-journey-test-pathways-plan.md) | planning | 2026-06-21 | 104 | `tests/README.md (2026-10-02)` |
 | [docs/user/pathway-route-hooks-transparently.md](../../docs/user/pathway-route-hooks-transparently.md) | user | 2026-06-21 | 104 | `tests/README.md (2026-10-02)` |
+| [docs/demo/aicr/snapshot-diff.md](../../docs/demo/aicr/snapshot-diff.md) | demo | 2026-09-03 | 97 | `data/aicr-snapshot-review/review.yaml (2026-12-08)` |
 | [docs/planning/next-execution-plan-2026-06-helm-proof.md](../../docs/planning/next-execution-plan-2026-06-helm-proof.md) | planning | 2026-08-24 | 97 | `data/outcome-coverage/summary.md (2026-11-28)`<br>`data/status-dashboard/summary.md (2026-11-28)`<br>`data/next-ten-waves/summary.md (2026-10-09)` |
 | [docs/user/product-support-tiers.md](../../docs/user/product-support-tiers.md) | user | 2026-08-25 | 96 | `data/image-digest-workdown/summary.md (2026-11-28)` |
 | [docs/user/serious-chart-proof.md](../../docs/user/serious-chart-proof.md) | user | 2026-08-24 | 96 | `recipes/prometheus-community/kube-prometheus-stack/85.3.3/CATALOG.md (2026-11-28)` |
@@ -112,7 +113,6 @@ most recently changed triggers.
 | [docs/reference/installer-package-signing.md](../../docs/reference/installer-package-signing.md) | reference | 2026-09-03 | 36 | `data/installer-package-signatures/summary.md (2026-10-09)` |
 | [docs/planning/aicr-track-conclusion.md](../../docs/planning/aicr-track-conclusion.md) | planning | 2026-09-07 | 32 | `data/aicr-platform-evidence/summary.md (2026-10-09)` |
 | [docs/planning/outside-user-test.md](../../docs/planning/outside-user-test.md) | planning | 2026-09-03 | 29 | `tests/README.md (2026-10-02)` |
-| [docs/reference/workshop-in-depth.md](../../docs/reference/workshop-in-depth.md) | reference | 2026-11-02 | 27 | `data/status-dashboard/summary.md (2026-11-28)` |
 | [docs/user/helm-render-intents.md](../../docs/user/helm-render-intents.md) | user | 2026-11-02 | 27 | `data/helm-render-intents/contract-gaps.csv (2026-11-28)`<br>`data/helm-render-intents/contract-gaps.md (2026-11-28)`<br>`data/helm-render-intents/contract.md (2026-11-28)` |
 | [docs/user/prometheus-high-fanout.md](../../docs/user/prometheus-high-fanout.md) | user | 2026-11-02 | 27 | `recipes/prometheus-community/kube-prometheus-stack/85.3.3/CATALOG.md (2026-11-28)` |
 | [docs/user/serverless-mode.md](../../docs/user/serverless-mode.md) | user | 2026-11-02 | 27 | `data/cub-adoption-caveats/summary.md (2026-11-28)` |
