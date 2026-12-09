@@ -95,9 +95,31 @@ function sortedJSON(value) {
 }
 
 // Helm leaves metadata.namespace off an object whose template does not write
-// it, and set-namespace writes it. That one field is the step's intended
-// change, so the Helm side takes it before the two sides are compared.
+// it, and set-namespace writes it. A chart may also leave the namespace off a
+// ServiceAccount subject of a binding, and set-namespace writes that too.
+// Those fields are the step's intended change, so the Helm side takes them
+// before the two sides are compared.
 export function adoptSetNamespace(semantic, namespace) {
+  adoptObjectNamespace(semantic, namespace);
+  for (const key of Object.keys(semantic.helm)) {
+    if (!/\|(Cluster)?RoleBinding\|/.test(key) || !(key in semantic.cub)) continue;
+    const helm = JSON.parse(semantic.helm[key]);
+    const cub = JSON.parse(semantic.cub[key]);
+    if (!Array.isArray(helm.subjects) || !Array.isArray(cub.subjects) || helm.subjects.length !== cub.subjects.length) continue;
+    let adopted = false;
+    helm.subjects.forEach((subject, index) => {
+      if (subject?.kind === "ServiceAccount" && subject.namespace === undefined && cub.subjects[index]?.namespace === namespace) {
+        subject.namespace = namespace;
+        adopted = true;
+      }
+    });
+    if (!adopted) continue;
+    semantic.helm[key] = sortedJSON(helm);
+    semantic.cub[key] = sortedJSON(cub);
+  }
+}
+
+function adoptObjectNamespace(semantic, namespace) {
   for (const key of Object.keys(semantic.helm)) {
     const [apiVersion, kind, objectNamespace, name] = key.split("|");
     if (objectNamespace !== "") continue;
