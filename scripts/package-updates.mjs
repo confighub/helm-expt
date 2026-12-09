@@ -118,6 +118,9 @@ const CORPORA = {
     keyField: "ref",
     generateArgs: (key) => ["--generate", "--only", key],
     verifyArgs: (key) => [["--verify", "--only", key], ["--verify-packages", "--only", key]],
+    // The lane's generator gives a row with a namespace the set-namespace
+    // step, so a new version takes one when its row has none.
+    namespaceStep: true,
   },
   "successor-track": {
     corpusPath: "data/successor-track/corpus.yaml",
@@ -546,11 +549,24 @@ export function setCorpusVersion(rowText, version, appVersion) {
   return next;
 }
 
+// A corpus row with no namespace was rendered into "default", and its package
+// ignores the namespace asked for at install. A new version of such a row
+// takes the chart's own name as its namespace, as `cub helm install` does, and
+// the generator then adds the step that moves it. A row that names its
+// namespace keeps it.
+export function setCorpusNamespace(rowText, namespace) {
+  if (/\n\s+namespace: /.test(rowText)) return rowText;
+  const next = rowText.replace(/(\n(\s+)version: "[^"\n]*")/, `$1\n$2namespace: ${JSON.stringify(namespace)}`);
+  check(next !== rowText, "the corpus row has no version line to put a namespace after");
+  return next;
+}
+
 function updateCorpus(name, chart, upstream, log) {
   const found = corpusRow(name, chart);
   const current = field(found.row, "version");
   check(current === chart.newest, `${found.corpus.corpusPath} holds ${chart.ref} at ${current}, and the newest package is ${chart.newest}`);
   found.rows[found.index] = setCorpusVersion(found.row, upstream.version, upstream.appVersion);
+  if (found.corpus.namespaceStep) found.rows[found.index] = setCorpusNamespace(found.rows[found.index], chart.ref.split("/")[1]);
   writeFileSync(join(repoRoot, found.corpus.corpusPath), found.rows.join("\n"));
   // The lane pulls through the local Helm repository, so its index has to
   // know the new version.
@@ -1219,6 +1235,11 @@ function selfTest() {
   const row = '    - rank: 1\n      key: "a/b"\n      version: "1.0.0"\n      appVersion: "2.0"\n      proofFocus: "x"';
   const bumped = setCorpusVersion(row, "1.1.0", "2.1");
   check(bumped === row.replace('"1.0.0"', '"1.1.0"').replace('"2.0"', '"2.1"'), "corpus bump changed more than version and appVersion");
+
+  // A row with no namespace takes one after its version; a row that names one keeps it.
+  const named = setCorpusNamespace(row, "b");
+  check(named === row.replace('      version: "1.0.0"', '      version: "1.0.0"\n      namespace: "b"'), "a row with no namespace did not take one after its version");
+  check(setCorpusNamespace(named, "other") === named, "a row that names its namespace was changed");
 
   // A version declared pending publication is appended once, to an empty or a filled register.
   const temp = mkdtempSync(join(tmpdir(), "helm-expt-package-updates-self-test-"));
