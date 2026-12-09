@@ -60,8 +60,8 @@ bytes: the GitHub build writes the published name and tag into its
 | --- | ---: |
 | Installer packages | 181 |
 | Public catalog packages | 122 |
-| Published and signed on GitHub's registry | 181 |
-| Not yet published on GitHub's registry | 0 |
+| Published and signed on GitHub's registry | 177 |
+| Not yet published on GitHub's registry | 4 |
 | Also in the earlier Google registry | 180 |
 | Earlier copies with signature receipts | 180 |
 

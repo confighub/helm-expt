@@ -1,0 +1,12 @@
+# Charts this repository packages and does not publish to
+# ghcr.io/confighub/packages. The package directory, its recipe and its
+# receipts stay in the repository as evidence. The publisher skips each chart
+# listed here, and data/ghcr-packages/packages.csv leaves it out.
+#
+# `name` is the name the package would take if it were published again.
+packages:
+  - chart: crossplane-stable/crossplane
+    name: crossplane-helm
+    useInstead: crossplane
+    since: "2026-12-09"
+    why: The package is the chart's default values rendered into the default namespace, and it ignores the namespace asked for at install. confighub/packages publishes a hardened Crossplane package as crossplane (#2521).

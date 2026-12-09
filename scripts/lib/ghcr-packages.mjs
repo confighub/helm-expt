@@ -41,21 +41,42 @@ export function builtElsewhere(path = BUILT_ELSEWHERE_PATH) {
 
 export const RESERVED_NAMES = new Set(builtElsewhere().map((entry) => entry.name));
 
+// Charts packaged here that this repository does not publish, listed in
+// data/ghcr-packages/not-published.yaml with the reason and the package to
+// use instead. The publisher skips them and the package list leaves them out.
+export const NOT_PUBLISHED_PATH = join(repoRoot, "data", "ghcr-packages", "not-published.yaml");
+
+export function notPublished(path = NOT_PUBLISHED_PATH) {
+  const packages = readYaml(path)?.packages ?? [];
+  for (const entry of packages) {
+    if (!entry?.chart || !entry?.name || !entry?.why || !entry?.since) {
+      throw new Error(`${path}: every package needs chart, name, since and why: ${JSON.stringify(entry)}`);
+    }
+  }
+  return new Map(packages.map((entry) => [entry.chart, entry]));
+}
+
+export const NOT_PUBLISHED = notPublished();
+
 // Names chosen by hand where the chart's own name would mislead in a registry
 // shared by every ConfigHub package. Argo CD from the argo-helm chart sits
 // beside `argocd`, which is built from Argo CD's own install manifests and
-// versioned by Argo CD rather than by the chart. The others are charts whose
+// versioned by Argo CD rather than by the chart. Crossplane from its Helm chart
+// sits beside `crossplane`, and metrics-server from its chart beside
+// `metrics-server`; confighub/packages builds both with hardened values. The others are charts whose
 // name says nothing without its repository.
 export const NAME_OVERRIDES = new Map([
   ["argo-cd/argo-cd", "argo-cd-helm"],
   ["aws-controllers-k8s/ec2-chart", "ack-ec2-controller"],
   ["aws-controllers-k8s/eks-chart", "ack-eks-controller"],
   ["aws-controllers-k8s/iam-chart", "ack-iam-controller"],
+  ["crossplane-stable/crossplane", "crossplane-helm"],
   ["fairwinds-stable/vpa", "fairwinds-vpa"],
   ["hashicorp/terraform", "hashicorp-terraform"],
   ["istio/gateway", "istio-gateway"],
   ["minio-operator/operator", "minio-operator"],
   ["minio-operator/tenant", "minio-tenant"],
+  ["metrics-server/metrics-server", "metrics-server-helm"],
   ["nats/surveyor", "nats-surveyor"],
 ]);
 
