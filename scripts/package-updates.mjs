@@ -49,7 +49,9 @@
 // on its own. --report <dir> writes report.json and the pull
 // request body there. --open-issues opens an issue for each failed chart, and
 // keeps one issue listing the charts that moved but need a person, each found
-// by its title so a second night does not open a second issue.
+// by its title so a second night does not open a second issue. The run exits 1
+// for a failure with no issue open before it, and for a failure of the views
+// or the receipts; a chart failure already reported exits 0.
 //
 // The family of a chart is read from the data, not from a list kept here: the
 // README of the newest package names the batch lane that built it, and a chart
@@ -669,7 +671,10 @@ function verifyCommon(chart, version) {
 // the way a maintainer does it: run the derived-view gates, regenerate what
 // they name in chain order, and repeat until they pass. Nothing here lists the
 // views, so a view added to the chain is refreshed without a change here.
-async function refreshViews({ jobs = defaultJobs(), maxPasses = 6 } = {}) {
+// Twelve passes, because a night that records receipts and new versions
+// together moves views that read each other, and six passes left two stale on
+// most such nights. A pass that makes no progress still stops the loop early.
+async function refreshViews({ jobs = defaultJobs(), maxPasses = 12 } = {}) {
   const gates = derivedViewGates();
   const env = { HELM_EXPT_SITE_GENERATED_AT: readFileSync(join(repoRoot, "site", "generated-at.txt"), "utf8").trim() };
   let previous = "";
@@ -1036,7 +1041,13 @@ async function nightlyMode(refs) {
     writeFileSync(join(reportDir, "pr-body.md"), pullRequestBody(report));
   }
   console.log(`\n${recorded.receipts.length} GHCR receipt(s) recorded, ${updated.length} updated, ${failed.length} failed, ${deferred.length} left for a later run, ${waiting.length} moved and need a person; catalog views ${views || "not touched"}`);
-  if (failed.length) process.exit(1);
+  // The run ends red for a failure nobody has been told about yet: a chart
+  // whose issue this run opened, or a failure of the views or the receipts,
+  // which leaves the pull request unable to pass its gates. A chart failure
+  // whose issue was already open stays listed and does not end the run red.
+  const unreported = failed.filter((row) => !row.known || row.family === "views" || row.family === "receipts");
+  if (failed.length !== unreported.length) console.log(`${failed.length - unreported.length} failure(s) already have an open issue`);
+  if (unreported.length) process.exit(1);
 }
 
 function publicationsCommitMessage({ receipts, cleared }) {
@@ -1146,7 +1157,11 @@ function openIssues(report) {
       String(row.log).slice(-6000),
       "```",
     ].join("\n");
-    row.issue = ensureIssue(title, body, { update: false });
+    const issue = ensureIssue(title, body, { update: false });
+    row.issue = issue.url;
+    // A failure whose issue was already open is known: it is listed again and
+    // does not end the run red a second night.
+    row.known = issue.existed;
   }
   if (report.waiting.length) {
     const body = [
@@ -1171,9 +1186,9 @@ function ensureIssue(title, body, { update }) {
     writeFileSync(bodyFile, `${body}\n`);
     if (existing) {
       if (update) execFileSync("gh", ["issue", "edit", String(existing.number), "--body-file", bodyFile], { stdio: "inherit" });
-      return existing.url;
+      return { url: existing.url, existed: true };
     }
-    return execFileSync("gh", ["issue", "create", "--title", title, "--body-file", bodyFile], { encoding: "utf8" }).trim();
+    return { url: execFileSync("gh", ["issue", "create", "--title", title, "--body-file", bodyFile], { encoding: "utf8" }).trim(), existed: false };
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }

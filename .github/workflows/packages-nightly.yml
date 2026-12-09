@@ -229,8 +229,11 @@ jobs:
           path: ${{ runner.temp }}/package-updates/
           if-no-files-found: warn
 
-      - name: End red when an update failed
+      - name: End red when a failure is new
+        # A chart failure whose issue was already open does not end the run
+        # red. A new chart failure does, and so does a failure of the catalog
+        # views or the receipts.
         if: steps.update.outputs.status != '0'
         run: |
-          echo "At least one chart's update failed; each has an issue. The others are in the pull request." >&2
+          echo "A chart's update failed for the first time, or the catalog views or receipts failed. Each has an issue. The other updates are in the pull request." >&2
           exit 1

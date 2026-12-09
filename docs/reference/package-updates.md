@@ -39,7 +39,11 @@ reported, and does not stop the others.
    because a pull request opened with the workflow token starts no checks.
 7. Opens an issue for each chart whose update failed, unless an open issue has
    the same title, and keeps one issue listing the charts that moved but need
-   a person. The run ends red when an update failed.
+   a person. The run ends red when a failure is new: a chart whose issue this
+   run opened, or a failure of the catalog views or the receipts. A chart
+   failure whose issue was already open is listed again in the pull request
+   and does not end the run red, so a red night always means something
+   changed.
 
 Each new version also updates the chart's `packages/<repo>/<chart>/upstream.yaml`
 and `data/ghcr-packages/packages.csv`, which list every version and the tag it
