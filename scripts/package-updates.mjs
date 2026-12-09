@@ -129,6 +129,7 @@ const CORPORA = {
     keyField: "key",
     generateArgs: (key) => ["--generate", "--chart", key],
     verifyArgs: () => [["--verify"], ["--verify-packages"]],
+    namespaceStep: true,
   },
 };
 

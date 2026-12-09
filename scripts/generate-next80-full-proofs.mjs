@@ -32,6 +32,7 @@ import {
 } from "./lib/proof-common.mjs";
 
 import { chartDossierOverlayPath, chartDossierPath } from "./lib/catalog-derived-views.mjs";
+import { adoptSetNamespace, checkNamespaceMove, namespaceTransformers } from "./lib/namespace-step.mjs";
 
 const outputRoot = join(repoRoot, "data", "next80-full-proofs");
 const corpusPath = join(outputRoot, "corpus.yaml");
@@ -48,7 +49,6 @@ if (onlyIndex !== -1 && (!only || only.startsWith("--"))) {
   process.exit(2);
 }
 const kubeVersion = "1.30.0";
-const namespaceProbe = "namespace-move-check";
 const proofTier = "next80-full";
 
 if (mode === "--generate") {
@@ -497,15 +497,7 @@ function writePackageAndRunCub(chart, paths, releaseObjects, objects) {
       // it was published with: a published version is never rebuilt.
       ...(hasNamespaceStep(chart)
         ? {
-            transformers: [
-              {
-                description: "Set the namespace on every namespaced resource and on RBAC subjects.",
-                invocations: [{ name: "set-namespace", args: ["{{ .Namespace }}"] }],
-                toolchain: "Kubernetes/YAML",
-                whereResource: "",
-              },
-            ],
-          }
+            transformers: namespaceTransformers(chart.ref, chart.namespace, [releaseObjects]) }
         : {}),
     },
   });
@@ -854,7 +846,9 @@ function runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObje
     if (semantic.helm[key] !== semantic.cub[key]) semanticDiffs.push(key);
   }
   check(semanticDiffs.length === 0, `${chart.ref} semantic diffs: ${semanticDiffs.join(", ")}`);
-  const namespaceMove = hasNamespaceStep(chart) ? checkNamespaceMove(chart, paths, tempRoot) : null;
+  const namespaceMove = hasNamespaceStep(chart)
+    ? checkNamespaceMove({ ref: chart.ref, namespace: chart.namespace, packageRoot: paths.packageRoot, tempRoot })
+    : null;
   return {
     ...(namespaceMove ? { namespaceMove } : {}),
     cubObjectCount: cubObjects.size,
@@ -868,53 +862,6 @@ function runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObje
 // A corpus row with a namespace of its own gets the set-namespace step.
 function hasNamespaceStep(chart) {
   return chart.namespace !== "default";
-}
-
-function sortedJSON(value) {
-  if (Array.isArray(value)) return `[${value.map(sortedJSON).join(",")}]`;
-  if (value && typeof value === "object") {
-    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${sortedJSON(value[key])}`).join(",")}}`;
-  }
-  return JSON.stringify(value);
-}
-
-// Helm leaves metadata.namespace off an object whose template does not write
-// it, and set-namespace writes it. That one field is the step's intended
-// change, so the Helm side takes it before the two sides are compared.
-function adoptSetNamespace(semantic, namespace) {
-  for (const key of Object.keys(semantic.helm)) {
-    const [apiVersion, kind, objectNamespace, name] = key.split("|");
-    if (objectNamespace !== "") continue;
-    const moved = [apiVersion, kind, namespace, name].join("|");
-    if (!(moved in semantic.cub) || moved in semantic.helm) continue;
-    const doc = JSON.parse(semantic.helm[key]);
-    doc.metadata = { ...(doc.metadata ?? {}), namespace };
-    semantic.cub[moved] = sortedJSON(JSON.parse(semantic.cub[moved]));
-    semantic.helm[moved] = sortedJSON(doc);
-    delete semantic.helm[key];
-  }
-}
-
-// Sets the package up a second time into a namespace no chart uses, and
-// records what moved. An object still in the rendered namespace fails the
-// chart. A namespace field elsewhere that still holds the rendered namespace,
-// such as one inside a custom resource, is recorded and does not fail it.
-function checkNamespaceMove(chart, paths, tempRoot) {
-  const workDir = join(tempRoot, "namespace-move");
-  runCub(["installer", "setup", "--pull", paths.packageRoot, "--base", "default", "--work-dir", workDir, "--non-interactive", "--namespace", namespaceProbe]);
-  const files = objectFilesFromDirs([join(workDir, "out", "manifests"), join(workDir, "out", "secrets")]);
-  const yaml = files.map((file) => file.yaml).join("\n---\n");
-  const identities = Object.keys(canonicalObjectMaps("", yaml).cub);
-  const left = identities.filter((identity) => identity.split("|")[2] === chart.namespace);
-  check(left.length === 0, `${chart.ref} set-namespace left object(s) in ${chart.namespace}: ${left.join(", ")}`);
-  const escaped = chart.namespace.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const fieldsLeft = (yaml.match(new RegExp(`^\\s*-?\\s*namespace:\\s*["']?${escaped}["']?\\s*$`, "gm")) ?? []).length;
-  return {
-    probeNamespace: namespaceProbe,
-    objectsInProbeNamespace: identities.filter((identity) => identity.split("|")[2] === namespaceProbe).length,
-    objectsLeftInRenderedNamespace: 0,
-    namespaceFieldsStillNamingRenderedNamespace: fieldsLeft,
-  };
 }
 
 function verifyChart(chart, options) {

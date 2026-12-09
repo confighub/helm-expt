@@ -28,6 +28,7 @@ import {
   nameProblems,
   shortNames,
 } from "./lib/ghcr-packages.mjs";
+import { NAMESPACE_STEP_REGISTER, publishedWithoutNamespaceStep } from "./lib/namespace-step.mjs";
 import { check, readYaml, repoRoot } from "./lib/proof-common.mjs";
 
 const mode = process.argv[2] ?? "--verify";
@@ -110,7 +111,30 @@ function verify() {
     if (!existsSync(path) || readFileSync(path, "utf8") !== text) stale.push(relative(repoRoot, path));
   }
   check(stale.length === 0, `stale or missing; run node scripts/generate-package-upstreams.mjs --generate:\n  ${stale.join("\n  ")}`);
+  const stepProblems = namespaceStepProblems(entries);
+  check(stepProblems.length === 0, `the set-namespace step (${NAMESPACE_STEP_REGISTER}):\n  ${stepProblems.join("\n  ")}`);
   console.log(`package upstreams verified: ${entries.length} charts, each with one name under ${GHCR_PACKAGES_REGISTRY}`);
+}
+
+// Every package version carries the set-namespace step, except the versions
+// published before it, which the register lists. The register only shrinks:
+// a version that lacks the step and is not listed fails, and so does a listed
+// version that has the step or no package.
+function namespaceStepProblems(entries) {
+  const listed = publishedWithoutNamespaceStep();
+  const problems = [];
+  const seen = new Set();
+  for (const entry of entries) {
+    for (const version of entry.versions) {
+      const rel = `packages/${entry.ref}/${version}`;
+      seen.add(rel);
+      const has = /^\s*-?\s*name:\s*"?set-namespace"?\s*$/m.test(readFileSync(join(entry.dir, version, "installer.yaml"), "utf8"));
+      if (!has && !listed.has(rel)) problems.push(`${rel} has no set-namespace step and was not published without one`);
+      if (has && listed.has(rel)) problems.push(`${rel} is listed as published without the step, and has it`);
+    }
+  }
+  for (const rel of listed) if (!seen.has(rel)) problems.push(`${rel} is listed and has no package`);
+  return problems;
 }
 
 function selfTest() {
