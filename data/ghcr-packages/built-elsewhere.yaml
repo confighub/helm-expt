@@ -19,6 +19,22 @@ packages:
     builtBy: confighub/packages
     namespace: projectsveltos
     what: Sveltos for a management cluster, built from Sveltos's own manifests, with every controller and its CRDs.
+  - name: crossplane
+    builtBy: confighub/packages
+    namespace: crossplane-system
+    what: Crossplane, built from its Helm chart with hardened values, NetworkPolicies and a default DeploymentRuntimeConfig, so it passes ConfigHub's guardrails. An aws component adds the AWS providers.
+  - name: metrics-server
+    builtBy: confighub/packages
+    namespace: metrics-server
+    what: metrics-server, built from its Helm chart. It serves the resource metrics API that the Pod Autoscalers and kubectl top read.
+  - name: vpa
+    builtBy: confighub/packages
+    namespace: vpa
+    what: The Vertical Pod Autoscaler's recommender, built from Kubernetes' Helm chart.
+  - name: tailscale-operator
+    builtBy: confighub/packages
+    namespace: tailscale
+    what: The Tailscale Kubernetes operator, built from its Helm chart.
   - name: k8sbot
     builtBy: confighub/k8sbot
     namespace: confighubbot
@@ -27,6 +43,10 @@ packages:
     builtBy: confighub/argobot
     namespace: argobot
     what: argobot, a ConfigHub bot that runs beside a cluster's GitOps controller. It reads its key from a Secret you create.
+  - name: secretsbot
+    builtBy: confighub/secretsbot
+    namespace: secretsbot
+    what: secretsbot, a ConfigHub bot that checks before a release that every Secret a variant needs can be fulfilled in its cluster, without reading a Secret value.
   - name: registrybot
     builtBy: confighub/registrybot
     namespace: registrybot

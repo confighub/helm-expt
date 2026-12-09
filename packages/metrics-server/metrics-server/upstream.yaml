@@ -9,9 +9,9 @@ chart: metrics-server
 # The newest chart version packaged here.
 version: 3.14.0
 # The name cub finds it by:
-#   cub package install metrics-server --space <space>
-# which pulls oci://ghcr.io/confighub/packages/metrics-server:<tag>.
-name: metrics-server
+#   cub package install metrics-server-helm --space <space>
+# which pulls oci://ghcr.io/confighub/packages/metrics-server-helm:<tag>.
+name: metrics-server-helm
 # Every version packaged here: its directory, and the tag it is published as.
 versions:
   - {directory: 3.13.0, tag: v3.13.0}

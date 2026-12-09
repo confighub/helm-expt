@@ -47,6 +47,7 @@ import {
   GHCR_PACKAGES_IDENTITY_REGEXP,
   GHCR_PACKAGES_OIDC_ISSUER,
   GHCR_PACKAGES_REGISTRY,
+  NOT_PUBLISHED,
   catalogCharts,
   ghcrPackageIdentity,
   ghcrPackageReceiptDoc,
@@ -114,8 +115,13 @@ async function publishedTags(repository) {
   return new Set(result.stdout.split("\n").map((line) => line.trim()).filter(Boolean));
 }
 
-const charts = catalogCharts();
-const names = shortNames(charts);
+const everyChart = catalogCharts();
+const names = shortNames(everyChart);
+// A chart listed in data/ghcr-packages/not-published.yaml is never pushed.
+const charts = everyChart.filter((chart) => !NOT_PUBLISHED.has(chart.ref));
+for (const chart of everyChart) {
+  if (NOT_PUBLISHED.has(chart.ref)) console.log(`${chart.ref}: not published (data/ghcr-packages/not-published.yaml)`);
+}
 const problems = nameProblems(names);
 if (problems.length > 0) {
   console.error(`package names:\n  ${problems.join("\n  ")}`);

@@ -21,6 +21,7 @@ import { join, relative } from "node:path";
 import {
   GHCR_PACKAGES_REGISTRY,
   NAME_OVERRIDES,
+  NOT_PUBLISHED,
   RESERVED_NAMES,
   catalogCharts,
   ghcrTag,
@@ -47,9 +48,16 @@ function upstreamText(entry) {
     `chart: ${lock.chart}`,
     "# The newest chart version packaged here.",
     `version: ${lock.chartVersion ?? lock.version}`,
-    "# The name cub finds it by:",
-    `#   cub package install ${entry.name} --space <space>`,
-    `# which pulls oci://${GHCR_PACKAGES_REGISTRY}/${entry.name}:<tag>.`,
+    ...(NOT_PUBLISHED.has(entry.ref)
+      ? [
+          `# Not published to ${GHCR_PACKAGES_REGISTRY} since ${NOT_PUBLISHED.get(entry.ref).since}; see`,
+          "# data/ghcr-packages/not-published.yaml for the reason. The name it would take:",
+        ]
+      : [
+          "# The name cub finds it by:",
+          `#   cub package install ${entry.name} --space <space>`,
+          `# which pulls oci://${GHCR_PACKAGES_REGISTRY}/${entry.name}:<tag>.`,
+        ]),
     // cub takes the highest vX.Y.Z tag when no version is named, and a package
     // revision's tag is not of that form.
     ...(lock.packageRevision
@@ -86,7 +94,11 @@ function plan() {
   check(problems.length === 0, `package names:\n  ${problems.join("\n  ")}`);
   const entries = charts.map((chart) => ({ ...chart, name: names.get(chart.ref) }));
   const files = new Map(entries.map((entry) => [join(entry.dir, "upstream.yaml"), upstreamText(entry)]));
-  files.set(indexPath, indexText([...entries].sort((a, b) => (a.name < b.name ? -1 : 1))));
+  for (const [ref, entry] of NOT_PUBLISHED) {
+    check(names.get(ref) === entry.name, `${ref}: data/ghcr-packages/not-published.yaml names it ${entry.name}, and its package name is ${names.get(ref)}`);
+  }
+  const published = entries.filter((entry) => !NOT_PUBLISHED.has(entry.ref));
+  files.set(indexPath, indexText([...published].sort((a, b) => (a.name < b.name ? -1 : 1))));
   return { entries, files };
 }
 
