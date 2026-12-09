@@ -140,28 +140,20 @@ code {
 .step-v-h { font-weight: 600; font-size: 1rem; color: var(--on-dark); margin: 0 0 2px; }
 .step-v-p { font-size: 0.85rem; color: var(--on-dark-muted); margin: 0; line-height: 1.4; }
 
-/* Slide 2: Plain 3-beat human story left + real terminal right */
+/* Slide 2: Plain value points left + dead-simple terminal example right */
 .split-45-55 {
-  display: grid; grid-template-columns: 0.92fr 1.15fr; gap: 44px;
-  align-items: center; flex: 1;
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 44px;
+  align-items: center; flex: 1; margin-top: 8px;
 }
-.beats { display: flex; flex-direction: column; gap: 14px; margin: 0 0 22px; }
-.beat { border-left: 2px solid var(--rule); padding-left: 14px; }
+.beats { display: flex; flex-direction: column; gap: 18px; }
+.beat { border-left: 2px solid var(--rule); padding-left: 16px; }
 .beat.beat-hit { border-left-color: var(--accent); }
-.beat-t {
-  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--muted); margin: 0 0 3px;
+.beat-h {
+  font-family: var(--display); font-size: 1.04rem; font-weight: 600;
+  color: var(--ink); margin: 0 0 4px; letter-spacing: -0.01em;
 }
-.beat.beat-hit .beat-t { color: var(--accent); font-weight: 600; }
-.beat p { font-size: 0.92rem; line-height: 1.48; color: #2b2825; margin: 0; }
-.stat-mini {
-  border-top: 1px solid var(--rule); padding-top: 14px;
-  display: flex; gap: 28px;
-}
-.stat-mini b {
-  display: block; font-family: var(--mono); font-size: 1.12rem; color: var(--ink);
-}
-.stat-mini span { font-size: 0.78rem; color: var(--muted); }
+.beat.beat-hit .beat-h { color: var(--accent); }
+.beat p { font-size: 0.91rem; line-height: 1.5; color: #3d3935; margin: 0; }
 
 .term {
   background: #12141a; color: #e2e8f0; border-radius: 8px;
@@ -363,55 +355,48 @@ body.present .slide.active { display: flex; }
     </div>
   </section>
 
-  <!-- SLIDE 02: STAGE 1 — PLAIN INCIDENT STORY + REAL TERMINAL CATCH -->
+  <!-- SLIDE 02: STAGE 1 — CLEAR DAY 1 VALUE + SIMPLE EXAMPLE -->
   <section class="slide" data-slide="2">
     <div class="hd">
       <span class="wordmark">CONFIGHUB</span>
-      <span>DAY 1 · DEVELOPER IN TERMINAL OR IDE</span>
+      <span>DAY 1 · SOLO DEVELOPER</span>
     </div>
     <div>
-      <p class="tag">Stage 1 · Local safety</p>
-      <h2>One agent fixes checkout. The next quietly undoes it.</h2>
+      <p class="tag">Stage 1 · The local plugin</p>
+      <h2>Stop coding agents from breaking your config — in 10 seconds.</h2>
+      <p class="sub">Developers don't adopt a new platform on Day 1. They add one free plugin to Claude Code, Codex, or Antigravity — no account, no server, no changes to Git.</p>
     </div>
     <div class="split-45-55">
-      <div>
-        <div class="beats">
-          <div class="beat">
-            <p class="beat-t">10:00 AM · Fix checkout</p>
-            <p>You raise <code>RATE_LIMIT</code> from <code>100</code> to <code>600</code> in one worktree after hitting upstream 429s.</p>
-          </div>
-          <div class="beat">
-            <p class="beat-t">10:40 AM · Innocent billing PR</p>
-            <p>A second agent adds a Stripe key, copies <code>.env.example</code>, and resets <code>RATE_LIMIT=100</code>.</p>
-          </div>
-          <div class="beat beat-hit">
-            <p class="beat-t">Why Git misses it</p>
-            <p><code>.env</code> isn't tracked in Git — zero diff, zero merge conflict. Your morning fix vanishes until prod breaks.</p>
-          </div>
+      <div class="beats">
+        <div class="beat">
+          <p class="beat-h">Remembers every config decision</p>
+          <p>Tracks changes to <code>.env</code>, YAML, and deploy files — plus <em>why</em> you made them — across every terminal and branch.</p>
         </div>
-        <div class="stat-mini">
-          <div><b>19 ms</b><span>caught before disk</span></div>
-          <div><b>0 tokens</b><span>on normal code</span></div>
-          <div><b>No account</b><span>repo untouched</span></div>
+        <div class="beat beat-hit">
+          <p class="beat-h">Stops silent overwrites before they land</p>
+          <p>When a new session tries to reset a working setting or touch prod, the plugin pauses the write and shows the prior reason.</p>
+        </div>
+        <div class="beat">
+          <p class="beat-h">Zero lock-in, ready to grow</p>
+          <p>Works locally alongside Git with instant undo. Uninstall tomorrow — or push that history to your team when ready.</p>
         </div>
       </div>
       <div class="term">
         <div class="term-hd">
-          <span>Codex CLI · wt/billing-pr</span>
-          <span>Plugin (Zero Hub mode)</span>
+          <span>WHAT IT LOOKS LIKE IN YOUR TERMINAL</span>
+          <span>Claude · Codex · AGY</span>
         </div>
-        <div><span class="t-sky">&gt;</span> Add STRIPE_WEBHOOK_SECRET for billing PR</div>
-        <div class="t-dim">  reading .env.example → writing .env (RATE_LIMIT=100)</div>
-        <div style="margin-top:10px" class="t-bad">✕ PreToolUse hold (19 ms) — stopped before write</div>
-        <div class="t-warn">  .env · RATE_LIMIT would revert 600 → 100</div>
-        <div class="t-dim">  earlier session (wt/flash-sale):</div>
-        <div>  chose 600 · weighed 1000 → hit upstream 429 limit</div>
-        <div style="margin-top:10px" class="t-ok">✓ Kept RATE_LIMIT=600 · added STRIPE_WEBHOOK_SECRET only</div>
-        <div class="t-dim" style="margin-top:8px">No account. No server. Uninstall tomorrow and Git is untouched.</div>
+        <div><span class="t-sky">&gt;</span> "Add the new Stripe webhook key to .env"</div>
+        <div style="margin-top:12px" class="t-warn">⚠ Agent also tried to reset RATE_LIMIT from 600 → 100</div>
+        <div style="margin-top:10px;color:#f8fafc">ConfigHub paused the write:</div>
+        <div class="t-dim">  Yesterday you raised RATE_LIMIT to 600 to stop</div>
+        <div class="t-dim">  checkout 429 errors during the traffic spike.</div>
+        <div style="margin-top:12px" class="t-ok">✓ Kept RATE_LIMIT=600 · added only the Stripe key</div>
+        <div class="t-dim" style="margin-top:12px;padding-top:10px;border-top:1px solid #232938">Plugin (Zero Hub mode) · runs locally · repo untouched</div>
       </div>
     </div>
     <div class="ft">
-      <span>WORKS UNDERNEATH CLAUDE CODE · CODEX CLI · ANTIGRAVITY (v0.99.57, MIT)</span>
+      <span>THE ENTRY DOOR: SOLVE TODAY'S AGENT CONFIG PAIN BEFORE EVER TOUCHING A SERVER</span>
       <span>02 / 08</span>
     </div>
   </section>
