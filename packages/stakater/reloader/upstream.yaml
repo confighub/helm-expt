@@ -8,9 +8,8 @@ repository: https://stakater.github.io/stakater-charts
 chart: reloader
 # The newest chart version packaged here.
 version: 2.2.16
-# The name cub finds it by:
-#   cub package install reloader --space <space>
-# which pulls oci://ghcr.io/confighub/packages/reloader:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/reloader:<tag> --space <space>
 name: reloader
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./karpenter-karpenter-1-14-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/karpenter:v1.14.0@sha256:ed76ef24cdd694540116b0672781fff725c4f23b0fee6b4ff9a85cf577dc980c --base default --work-dir ./karpenter-karpenter-1-14-0-default --non-interactive --namespace kube-system
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/karpenter:v1.14.0@sha256:ed76ef24cdd694540116b0672781fff725c4f23b0fee6b4ff9a85cf577dc980c --base default --work-dir ./karpenter-karpenter-1-14-0-default --non-interactive --namespace kube-system
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./karpenter-karpenter-1-14-0-default/out/manifests

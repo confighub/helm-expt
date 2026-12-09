@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the no-crds base variant into ./hashicorp-terraform-1-1-2-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/hashicorp-terraform:v1.1.2@sha256:e4c1bb7b1b79bff716ac86bf5607e49fc904e83a7e9da52d4372ea86c9fbdd06 --base no-crds --work-dir ./hashicorp-terraform-1-1-2-no-crds --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/hashicorp-terraform:v1.1.2@sha256:e4c1bb7b1b79bff716ac86bf5607e49fc904e83a7e9da52d4372ea86c9fbdd06 --base no-crds --work-dir ./hashicorp-terraform-1-1-2-no-crds --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./hashicorp-terraform-1-1-2-no-crds/out/manifests

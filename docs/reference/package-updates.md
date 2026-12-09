@@ -52,7 +52,7 @@ is published under, in the same commit as the version.
 The job never pushes to `main` and publishes nothing. Merging the pull request
 publishes: the publish workflow publishes every package version the registry
 does not have on a push to `main`, as
-`oci://ghcr.io/confighub/packages/<name>:<tag>`, signed as that workflow. So
+`oci://ghcr.io/confighub/workshop-packages/<name>:<tag>`, signed as that workflow. So
 the pull request is reviewed as a release.
 
 ## What The Reviewer Reads
@@ -144,7 +144,7 @@ cannot commit the receipts of what they publish. The nightly job does it at
 the start of each run, with no credential:
 
 - `node scripts/publish-ghcr-packages.mjs --observe --missing` reads each
-  catalog package version on `ghcr.io/confighub/packages` that has no receipt,
+  catalog package version on `ghcr.io/confighub/workshop-packages` that has no receipt,
   with no credentials, verifies its signature against
   `packages-publish.yml@refs/heads/main`, and writes its receipt.
 - `node scripts/publish-catalog-oci.mjs --observe --missing` does the same for

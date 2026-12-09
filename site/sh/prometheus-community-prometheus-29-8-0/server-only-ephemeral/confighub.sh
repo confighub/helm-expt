@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the server-only-ephemeral base variant into ./prometheus-community-prometheus-29-8-0-server-only-ephemeral"
-cub installer setup --pull oci://ghcr.io/confighub/packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5 --base server-only-ephemeral --work-dir ./prometheus-community-prometheus-29-8-0-server-only-ephemeral --non-interactive --namespace monitoring
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5 --base server-only-ephemeral --work-dir ./prometheus-community-prometheus-29-8-0-server-only-ephemeral --non-interactive --namespace monitoring
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./prometheus-community-prometheus-29-8-0-server-only-ephemeral --space "${SPACE}"

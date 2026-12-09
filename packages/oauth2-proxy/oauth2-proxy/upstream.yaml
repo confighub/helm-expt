@@ -8,9 +8,8 @@ repository: https://oauth2-proxy.github.io/manifests
 chart: oauth2-proxy
 # The newest chart version packaged here.
 version: 10.7.0
-# The name cub finds it by:
-#   cub package install oauth2-proxy --space <space>
-# which pulls oci://ghcr.io/confighub/packages/oauth2-proxy:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/oauth2-proxy:<tag> --space <space>
 name: oauth2-proxy
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

@@ -49,8 +49,8 @@ for exact base-variant evidence.
 | Value model | [recipes/nats/nack/0.34.0/value-model.yaml](value-model.yaml) |
 | Catalog status | [recipes/nats/nack/0.34.0/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/nats/nack/0.34.0/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install nack:v0.34.0 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/nack:v0.34.0@sha256:9a15421b580106dadf497e3983ff747fcf398545706c73477e4d52fefa472da0` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/nack:v0.34.0 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/nack:v0.34.0@sha256:9a15421b580106dadf497e3983ff747fcf398545706c73477e4d52fefa472da0` |
 | Installer package publication | [runs/ghcr-packages/nack/v0.34.0.yaml](../../../../runs/ghcr-packages/nack/v0.34.0.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nats-nack:0.34.0@sha256:0deaa253cfd253e37f1611bceb58425c20ec02f374ea285736b3d31be394028a` |
 | Installer package source | [packages/nats/nack/0.34.0](../../../../packages/nats/nack/0.34.0) |
@@ -90,18 +90,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install nack:v0.34.0 --space nack --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/nack:v0.34.0 --space nack --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/nack:v0.34.0@sha256:9a15421b580106dadf497e3983ff747fcf398545706c73477e4d52fefa472da0 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/nack:v0.34.0@sha256:9a15421b580106dadf497e3983ff747fcf398545706c73477e4d52fefa472da0 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/nack@sha256:9a15421b580106dadf497e3983ff747fcf398545706c73477e4d52fefa472da0`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/nack@sha256:9a15421b580106dadf497e3983ff747fcf398545706c73477e4d52fefa472da0`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the existing-secret base variant into ./bitnami-postgresql-18-6-7-existing-secret"
-cub installer setup --pull oci://ghcr.io/confighub/packages/postgresql:v18.6.7@sha256:ba96ec56f86c900cd4bece06bcd27545cdf2ce6065bcf7153486a62abd89be00 --base existing-secret --work-dir ./bitnami-postgresql-18-6-7-existing-secret --non-interactive --namespace postgresql
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/postgresql:v18.6.7@sha256:ba96ec56f86c900cd4bece06bcd27545cdf2ce6065bcf7153486a62abd89be00 --base existing-secret --work-dir ./bitnami-postgresql-18-6-7-existing-secret --non-interactive --namespace postgresql
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./bitnami-postgresql-18-6-7-existing-secret --space "${SPACE}"

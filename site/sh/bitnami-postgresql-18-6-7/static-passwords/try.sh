@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the static-passwords base variant into ./bitnami-postgresql-18-6-7-static-passwords"
-cub installer setup --pull oci://ghcr.io/confighub/packages/postgresql:v18.6.7@sha256:ba96ec56f86c900cd4bece06bcd27545cdf2ce6065bcf7153486a62abd89be00 --base static-passwords --work-dir ./bitnami-postgresql-18-6-7-static-passwords --non-interactive --namespace postgresql
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/postgresql:v18.6.7@sha256:ba96ec56f86c900cd4bece06bcd27545cdf2ce6065bcf7153486a62abd89be00 --base static-passwords --work-dir ./bitnami-postgresql-18-6-7-static-passwords --non-interactive --namespace postgresql
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./bitnami-postgresql-18-6-7-static-passwords/out/manifests

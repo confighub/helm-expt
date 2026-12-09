@@ -8,9 +8,8 @@ repository: https://charts.bitnami.com/bitnami
 chart: apache
 # The newest chart version packaged here.
 version: 11.4.29
-# The name cub finds it by:
-#   cub package install apache --space <space>
-# which pulls oci://ghcr.io/confighub/packages/apache:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/apache:<tag> --space <space>
 name: apache
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

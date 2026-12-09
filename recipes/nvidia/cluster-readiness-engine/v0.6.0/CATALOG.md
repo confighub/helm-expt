@@ -49,8 +49,8 @@ for exact base-variant evidence.
 | Value model | [recipes/nvidia/cluster-readiness-engine/v0.6.0/value-model.yaml](value-model.yaml) |
 | Catalog status | [recipes/nvidia/cluster-readiness-engine/v0.6.0/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/nvidia/cluster-readiness-engine/v0.6.0/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install cluster-readiness-engine:v0.6.0 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/cluster-readiness-engine:v0.6.0@sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.6.0 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.6.0@sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a` |
 | Installer package publication | [runs/ghcr-packages/cluster-readiness-engine/v0.6.0.yaml](../../../../runs/ghcr-packages/cluster-readiness-engine/v0.6.0.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nvidia-cluster-readiness-engine:v0.6.0@sha256:6a1a75b2d243ee4bd2cbea79a91052dfb36beb3e0bc4da0a03b2b589a4dab501` |
 | Installer package source | [packages/nvidia/cluster-readiness-engine/v0.6.0](../../../../packages/nvidia/cluster-readiness-engine/v0.6.0) |
@@ -84,18 +84,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install cluster-readiness-engine:v0.6.0 --space cluster-readiness-engine --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.6.0 --space cluster-readiness-engine --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/cluster-readiness-engine:v0.6.0@sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.6.0@sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/cluster-readiness-engine@sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/cluster-readiness-engine@sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>kubeflow/kubeflow-trainer</code> 2.2.0, pre-rendered as 28 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install kubeflow-trainer into ConfigHub.</strong> <code>cub package install kubeflow-trainer:v2.2.0 --space kubeflow-trainer --namespace kubeflow</code></p>
+      <p><strong>Install kubeflow-trainer into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/kubeflow-trainer:v2.2.0 --space kubeflow-trainer --namespace kubeflow</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Needs first.</strong> Nothing. Standard Kubernetes objects apply directly.</p>
@@ -875,7 +875,7 @@
 517fb09d2f16a0a4c83b9859ec82b4fddc8ce4c74eb552608c1789df0252b616  kubeflow-kubeflow-trainer-2-2-0-default.yaml
 
 <span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/packages/kubeflow-trainer:v2.2.0@sha256:d230d833dddfd6f821b99e6d3fef3b8baa3a10bcd906c6fdc4eb222252f926b7 --base default --work-dir ./kubeflow-kubeflow-trainer-2-2-0-default --non-interactive --namespace kubeflow</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/kubeflow-trainer:v2.2.0@sha256:d230d833dddfd6f821b99e6d3fef3b8baa3a10bcd906c6fdc4eb222252f926b7 --base default --work-dir ./kubeflow-kubeflow-trainer-2-2-0-default --non-interactive --namespace kubeflow</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
@@ -897,7 +897,7 @@
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
-<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/packages/kubeflow-trainer:v2.2.0@sha256:d230d833dddfd6f821b99e6d3fef3b8baa3a10bcd906c6fdc4eb222252f926b7 --base default --space &lt;your-space&gt; --namespace kubeflow --non-interactive
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/kubeflow-trainer:v2.2.0@sha256:d230d833dddfd6f821b99e6d3fef3b8baa3a10bcd906c6fdc4eb222252f926b7 --base default --space &lt;your-space&gt; --namespace kubeflow --non-interactive
 
 <span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
 <span class="term-prompt">$</span> cub installer upload --work-dir ./kubeflow-kubeflow-trainer-2-2-0-default --space &lt;your-space&gt; --component &lt;your-component&gt;

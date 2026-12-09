@@ -8,9 +8,8 @@ repository: https://charts.longhorn.io
 chart: longhorn
 # The newest chart version packaged here.
 version: 1.12.1
-# The name cub finds it by:
-#   cub package install longhorn --space <space>
-# which pulls oci://ghcr.io/confighub/packages/longhorn:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/longhorn:<tag> --space <space>
 name: longhorn
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

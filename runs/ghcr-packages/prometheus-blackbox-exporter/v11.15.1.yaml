@@ -7,11 +7,11 @@ spec:
   version: "11.15.1"
   packagePath: "packages/prometheus-community/prometheus-blackbox-exporter/11.15.1"
   tag: "v11.15.1"
-  reference: "ghcr.io/confighub/packages/prometheus-blackbox-exporter:v11.15.1"
-  immutableReference: "ghcr.io/confighub/packages/prometheus-blackbox-exporter@sha256:c3145a6ca3e6ff14988019720c0a03705543e13c57849a9b27e6d5b307263d6e"
+  reference: "ghcr.io/confighub/workshop-packages/prometheus-blackbox-exporter:v11.15.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/prometheus-blackbox-exporter@sha256:c3145a6ca3e6ff14988019720c0a03705543e13c57849a9b27e6d5b307263d6e"
   manifestDigest: "sha256:c3145a6ca3e6ff14988019720c0a03705543e13c57849a9b27e6d5b307263d6e"
   layerDigest: "sha256:7603daa433689eec47934ba49d725592aaa8b4227a2ed50b0b9edc5cbd622872"
-  installCommand: "cub package install prometheus-blackbox-exporter:v11.15.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/prometheus-blackbox-exporter:v11.15.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:c3145a6ca3e6ff14988019720c0a03705543e13c57849a9b27e6d5b307263d6e"
-  observedAt: "2026-11-27T19:43:56.275Z"
+  observedAt: "2026-12-09T15:50:29.590Z"
 status:
   result: "pass"

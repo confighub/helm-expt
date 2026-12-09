@@ -7,11 +7,11 @@ spec:
   version: "2.3.0"
   packagePath: "packages/mysql/mysql-operator/2.3.0"
   tag: "v2.3.0"
-  reference: "ghcr.io/confighub/packages/mysql-operator:v2.3.0"
-  immutableReference: "ghcr.io/confighub/packages/mysql-operator@sha256:1b5b4cd74ac616c2b8e60f6e95fd439294ebc0898f027c5ec451f55162e93aa6"
+  reference: "ghcr.io/confighub/workshop-packages/mysql-operator:v2.3.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/mysql-operator@sha256:1b5b4cd74ac616c2b8e60f6e95fd439294ebc0898f027c5ec451f55162e93aa6"
   manifestDigest: "sha256:1b5b4cd74ac616c2b8e60f6e95fd439294ebc0898f027c5ec451f55162e93aa6"
   layerDigest: "sha256:1c8012a0dc831062d6fa06ed23cbcf693739456eab334a11f16d9b45a9aa353e"
-  installCommand: "cub package install mysql-operator:v2.3.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/mysql-operator:v2.3.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:1b5b4cd74ac616c2b8e60f6e95fd439294ebc0898f027c5ec451f55162e93aa6"
-  observedAt: "2026-11-27T19:43:36.924Z"
+  observedAt: "2026-12-09T15:50:06.384Z"
 status:
   result: "pass"

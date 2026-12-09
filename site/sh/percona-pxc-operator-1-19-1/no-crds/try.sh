@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the no-crds base variant into ./percona-pxc-operator-1-19-1-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/pxc-operator:v1.19.1@sha256:8d65158eec2ac91f5351cc1a6d0b428df6f6c272c12a0ee4c4250449fe6c528b --base no-crds --work-dir ./percona-pxc-operator-1-19-1-no-crds --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/pxc-operator:v1.19.1@sha256:8d65158eec2ac91f5351cc1a6d0b428df6f6c272c12a0ee4c4250449fe6c528b --base no-crds --work-dir ./percona-pxc-operator-1-19-1-no-crds --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./percona-pxc-operator-1-19-1-no-crds/out/manifests

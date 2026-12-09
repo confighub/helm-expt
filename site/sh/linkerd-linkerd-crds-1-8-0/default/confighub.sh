@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./linkerd-linkerd-crds-1-8-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/linkerd-crds:v1.8.0@sha256:76dd64d6357398e12ca939982fe6ff7d54b3fa99d64e3fc09b42811977b330d8 --base default --work-dir ./linkerd-linkerd-crds-1-8-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/linkerd-crds:v1.8.0@sha256:76dd64d6357398e12ca939982fe6ff7d54b3fa99d64e3fc09b42811977b330d8 --base default --work-dir ./linkerd-linkerd-crds-1-8-0-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./linkerd-linkerd-crds-1-8-0-default --space "${SPACE}"

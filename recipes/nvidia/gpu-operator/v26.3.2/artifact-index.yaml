@@ -66,15 +66,15 @@ spec:
     nextAction: ""
   installerPackage:
     path: "packages/nvidia/gpu-operator/v26.3.2"
-    ociRef: "oci://ghcr.io/confighub/packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360"
-    taggedOciRef: "oci://ghcr.io/confighub/packages/gpu-operator:v26.3.2"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.3.2"
     manifestDigest: "sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360"
     layerDigest: "sha256:82b9ed2168c942a4b31d4a282f56726b9a955c0133b0f3bac030c9b58306d9c9"
     publicationReceipt: "runs/ghcr-packages/gpu-operator/v26.3.2.yaml"
     name: "gpu-operator"
     tag: "v26.3.2"
-    installCommand: "cub package install gpu-operator:v26.3.2 --space <space>"
-    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/gpu-operator@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.3.2 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/gpu-operator@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360"
     earlierLocation:
       ociRef: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nvidia-gpu-operator:v26.3.2@sha256:866ff5d529383dcdbeb5fd28e152f2a10ab50ce9b45acebf2b5ff2dc95f19767"
       publicationReceipt: "runs/installer-oci/nvidia-gpu-operator/v26.3.2/installer-package-publication-receipt.yaml"
@@ -179,7 +179,7 @@ spec:
         default: true
         description: "gpu-operator chart defaults variant rendered from nvidia/gpu-operator@v26.3.2"
       setupCheck:
-        command: "cub installer setup --pull oci://ghcr.io/confighub/packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360 --base default --work-dir <tmp> --non-interactive --namespace gpu-operator"
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360 --base default --work-dir <tmp> --non-interactive --namespace gpu-operator"
         helmReleaseObjectCount: 24
         cubInstallObjectCountIncludingSupport: 25
         semanticObjectMatches: "24/24"
@@ -286,7 +286,7 @@ spec:
         default: false
         description: "gpu-operator driver 580.105.08 (driver support for this chart version and for any operating system was not checked) variant rendered from nvidia/gpu-operator@v26.3.2"
       setupCheck:
-        command: "cub installer setup --pull oci://ghcr.io/confighub/packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360 --base driver-580.105.08 --work-dir <tmp> --non-interactive --namespace gpu-operator"
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360 --base driver-580.105.08 --work-dir <tmp> --non-interactive --namespace gpu-operator"
         helmReleaseObjectCount: 24
         cubInstallObjectCountIncludingSupport: 25
         semanticObjectMatches: "24/24"
@@ -393,7 +393,7 @@ spec:
         default: false
         description: "gpu-operator driver 595.91.07 (driver support for this chart version and for any operating system was not checked) variant rendered from nvidia/gpu-operator@v26.3.2"
       setupCheck:
-        command: "cub installer setup --pull oci://ghcr.io/confighub/packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360 --base driver-595.91.07 --work-dir <tmp> --non-interactive --namespace gpu-operator"
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360 --base driver-595.91.07 --work-dir <tmp> --non-interactive --namespace gpu-operator"
         helmReleaseObjectCount: 24
         cubInstallObjectCountIncludingSupport: 25
         semanticObjectMatches: "24/24"
@@ -500,7 +500,7 @@ spec:
         default: false
         description: "gpu-operator pre-installed NVIDIA driver variant rendered from nvidia/gpu-operator@v26.3.2"
       setupCheck:
-        command: "cub installer setup --pull oci://ghcr.io/confighub/packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360 --base preinstalled-driver --work-dir <tmp> --non-interactive --namespace gpu-operator"
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360 --base preinstalled-driver --work-dir <tmp> --non-interactive --namespace gpu-operator"
         helmReleaseObjectCount: 24
         cubInstallObjectCountIncludingSupport: 25
         semanticObjectMatches: "24/24"
@@ -607,7 +607,7 @@ spec:
         default: false
         description: "gpu-operator pre-installed NVIDIA driver and container toolkit variant rendered from nvidia/gpu-operator@v26.3.2"
       setupCheck:
-        command: "cub installer setup --pull oci://ghcr.io/confighub/packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360 --base preinstalled-driver-and-toolkit --work-dir <tmp> --non-interactive --namespace gpu-operator"
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360 --base preinstalled-driver-and-toolkit --work-dir <tmp> --non-interactive --namespace gpu-operator"
         helmReleaseObjectCount: 24
         cubInstallObjectCountIncludingSupport: 25
         semanticObjectMatches: "24/24"
@@ -687,7 +687,7 @@ spec:
         default: false
         description: "gpu-operator Node Feature Discovery already in the cluster variant rendered from nvidia/gpu-operator@v26.3.2"
       setupCheck:
-        command: "cub installer setup --pull oci://ghcr.io/confighub/packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360 --base external-nfd --work-dir <tmp> --non-interactive --namespace gpu-operator"
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360 --base external-nfd --work-dir <tmp> --non-interactive --namespace gpu-operator"
         helmReleaseObjectCount: 9
         cubInstallObjectCountIncludingSupport: 10
         semanticObjectMatches: "9/9"

@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the no-crds base variant into ./fairwinds-stable-vpa-4-11-0-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/fairwinds-vpa:v4.11.0@sha256:7cc3c4b224e8609c4a224b969710707266eed7875ea3c35a06dc152ef1da5129 --base no-crds --work-dir ./fairwinds-stable-vpa-4-11-0-no-crds --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/fairwinds-vpa:v4.11.0@sha256:7cc3c4b224e8609c4a224b969710707266eed7875ea3c35a06dc152ef1da5129 --base no-crds --work-dir ./fairwinds-stable-vpa-4-11-0-no-crds --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./fairwinds-stable-vpa-4-11-0-no-crds/out/manifests

@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the no-crds base variant into ./prometheus-community-kube-prometheus-stack-85-3-3-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/kube-prometheus-stack:v85.3.3@sha256:27200adce3d7c5fa9cde7d9e8219d605c6b7c14e092925e69c208784cdd6c2cf --base no-crds --work-dir ./prometheus-community-kube-prometheus-stack-85-3-3-no-crds --non-interactive --namespace monitoring
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v85.3.3@sha256:27200adce3d7c5fa9cde7d9e8219d605c6b7c14e092925e69c208784cdd6c2cf --base no-crds --work-dir ./prometheus-community-kube-prometheus-stack-85-3-3-no-crds --non-interactive --namespace monitoring
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./prometheus-community-kube-prometheus-stack-85-3-3-no-crds/out/manifests

@@ -8,9 +8,8 @@ repository: https://opencost.github.io/opencost-helm-chart
 chart: opencost
 # The newest chart version packaged here.
 version: 2.5.21
-# The name cub finds it by:
-#   cub package install opencost --space <space>
-# which pulls oci://ghcr.io/confighub/packages/opencost:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/opencost:<tag> --space <space>
 name: opencost
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

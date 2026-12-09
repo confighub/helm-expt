@@ -7,11 +7,11 @@ spec:
   version: "1.0.14"
   packagePath: "packages/argo-cd/argo-workflows/1.0.14"
   tag: "v1.0.14"
-  reference: "ghcr.io/confighub/packages/argo-workflows:v1.0.14"
-  immutableReference: "ghcr.io/confighub/packages/argo-workflows@sha256:f6a22eb8cc16af1f13603058f5d55e5f4c798b1b1107e20550b3761facb5e8e4"
+  reference: "ghcr.io/confighub/workshop-packages/argo-workflows:v1.0.14"
+  immutableReference: "ghcr.io/confighub/workshop-packages/argo-workflows@sha256:f6a22eb8cc16af1f13603058f5d55e5f4c798b1b1107e20550b3761facb5e8e4"
   manifestDigest: "sha256:f6a22eb8cc16af1f13603058f5d55e5f4c798b1b1107e20550b3761facb5e8e4"
   layerDigest: "sha256:3bd7dc159bbe787a7332a12de45606e3a3ae39fb49817c1252a05d019b284142"
-  installCommand: "cub package install argo-workflows:v1.0.14 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/argo-workflows:v1.0.14 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:f6a22eb8cc16af1f13603058f5d55e5f4c798b1b1107e20550b3761facb5e8e4"
-  observedAt: "2026-11-27T19:42:48.359Z"
+  observedAt: "2026-12-09T15:49:02.622Z"
 status:
   result: "pass"

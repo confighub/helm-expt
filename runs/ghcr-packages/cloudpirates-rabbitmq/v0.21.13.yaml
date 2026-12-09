@@ -7,11 +7,11 @@ spec:
   version: "0.21.13"
   packagePath: "packages/cloudpirates/rabbitmq/0.21.13"
   tag: "v0.21.13"
-  reference: "ghcr.io/confighub/packages/cloudpirates-rabbitmq:v0.21.13"
-  immutableReference: "ghcr.io/confighub/packages/cloudpirates-rabbitmq@sha256:8337f77a74ca90b01e8255c58f797feb6544d7c96d66276fa17efd720d776a78"
+  reference: "ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:v0.21.13"
+  immutableReference: "ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq@sha256:8337f77a74ca90b01e8255c58f797feb6544d7c96d66276fa17efd720d776a78"
   manifestDigest: "sha256:8337f77a74ca90b01e8255c58f797feb6544d7c96d66276fa17efd720d776a78"
   layerDigest: "sha256:e65fa6eaefe445c3dc40b48e6610e12a16a03ddfc20de4f7bac2753526349d32"
-  installCommand: "cub package install cloudpirates-rabbitmq:v0.21.13 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:v0.21.13 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:8337f77a74ca90b01e8255c58f797feb6544d7c96d66276fa17efd720d776a78"
-  observedAt: "2026-11-27T19:43:04.867Z"
+  observedAt: "2026-12-09T15:49:21.571Z"
 status:
   result: "pass"

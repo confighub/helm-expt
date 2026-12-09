@@ -51,8 +51,8 @@ for exact base-variant evidence.
 | Weirdness and mitigations | [recipes/prometheus-community/prometheus/29.8.0/weirdness-and-mitigations.md](weirdness-and-mitigations.md) |
 | Catalog status | [recipes/prometheus-community/prometheus/29.8.0/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/prometheus-community/prometheus/29.8.0/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install prometheus:v29.8.0 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/prometheus:v29.8.0 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5` |
 | Installer package publication | [runs/ghcr-packages/prometheus/v29.8.0.yaml](../../../../runs/ghcr-packages/prometheus/v29.8.0.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/prometheus-community-prometheus:29.8.0@sha256:2e329a09d75c78f2b078df4314a18a7ef1259082bc7f0cca9a62642e62113af3` |
 | Installer package source | [packages/prometheus-community/prometheus/29.8.0](../../../../packages/prometheus-community/prometheus/29.8.0) |
@@ -92,18 +92,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install prometheus:v29.8.0 --space prometheus --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/prometheus:v29.8.0 --space prometheus --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/prometheus@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/prometheus@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

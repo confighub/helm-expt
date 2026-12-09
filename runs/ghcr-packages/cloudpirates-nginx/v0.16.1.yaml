@@ -7,11 +7,11 @@ spec:
   version: "0.16.1"
   packagePath: "packages/cloudpirates/nginx/0.16.1"
   tag: "v0.16.1"
-  reference: "ghcr.io/confighub/packages/cloudpirates-nginx:v0.16.1"
-  immutableReference: "ghcr.io/confighub/packages/cloudpirates-nginx@sha256:bf39237c23bf915310e9e7b4c8ded8d14bc7285e32142a3a969b53c13fcb2c70"
+  reference: "ghcr.io/confighub/workshop-packages/cloudpirates-nginx:v0.16.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/cloudpirates-nginx@sha256:bf39237c23bf915310e9e7b4c8ded8d14bc7285e32142a3a969b53c13fcb2c70"
   manifestDigest: "sha256:bf39237c23bf915310e9e7b4c8ded8d14bc7285e32142a3a969b53c13fcb2c70"
   layerDigest: "sha256:39069c5cfaa14d7482dd2ee21c994b6fe067fd8332da65b7daf2305ff0baf643"
-  installCommand: "cub package install cloudpirates-nginx:v0.16.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-nginx:v0.16.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:bf39237c23bf915310e9e7b4c8ded8d14bc7285e32142a3a969b53c13fcb2c70"
-  observedAt: "2026-11-27T19:43:03.000Z"
+  observedAt: "2026-12-09T15:49:21.699Z"
 status:
   result: "pass"

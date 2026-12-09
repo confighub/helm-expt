@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the ha base variant into ./prometheus-community-alertmanager-1-37-0-ha"
-cub installer setup --pull oci://ghcr.io/confighub/packages/alertmanager:v1.37.0@sha256:6cf9736b2ca80b814959f88ba7bc177f5e603e5aec34a24a6155bb96cae54fcb --base ha --work-dir ./prometheus-community-alertmanager-1-37-0-ha --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/alertmanager:v1.37.0@sha256:6cf9736b2ca80b814959f88ba7bc177f5e603e5aec34a24a6155bb96cae54fcb --base ha --work-dir ./prometheus-community-alertmanager-1-37-0-ha --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./prometheus-community-alertmanager-1-37-0-ha --space "${SPACE}"

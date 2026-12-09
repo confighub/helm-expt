@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>dra-driver-nvidia/dra-driver-nvidia-gpu</code> 0.5.0, pre-rendered as 21 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install dra-driver-nvidia-gpu into ConfigHub.</strong> <code>cub package install dra-driver-nvidia-gpu:v0.5.0 --space dra-driver-nvidia-gpu --namespace nvidia-dra-driver</code></p>
+      <p><strong>Install dra-driver-nvidia-gpu into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/dra-driver-nvidia-gpu:v0.5.0 --space dra-driver-nvidia-gpu --namespace nvidia-dra-driver</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Needs first.</strong> Nothing. Standard Kubernetes objects apply directly.</p>

@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./cloudpirates-rabbitmq-0-21-13-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/cloudpirates-rabbitmq:v0.21.13@sha256:8337f77a74ca90b01e8255c58f797feb6544d7c96d66276fa17efd720d776a78 --base default --work-dir ./cloudpirates-rabbitmq-0-21-13-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:v0.21.13@sha256:8337f77a74ca90b01e8255c58f797feb6544d7c96d66276fa17efd720d776a78 --base default --work-dir ./cloudpirates-rabbitmq-0-21-13-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./cloudpirates-rabbitmq-0-21-13-default --space "${SPACE}"

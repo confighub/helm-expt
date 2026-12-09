@@ -8,9 +8,8 @@ repository: https://grafana.github.io/helm-charts
 chart: rollout-operator
 # The newest chart version packaged here.
 version: 0.49.0
-# The name cub finds it by:
-#   cub package install rollout-operator --space <space>
-# which pulls oci://ghcr.io/confighub/packages/rollout-operator:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/rollout-operator:<tag> --space <space>
 name: rollout-operator
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

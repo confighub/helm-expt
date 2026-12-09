@@ -7,11 +7,11 @@ spec:
   version: "25.5.3"
   packagePath: "packages/bitnami/redis/25.5.3"
   tag: "v25.5.3"
-  reference: "ghcr.io/confighub/packages/bitnami-redis:v25.5.3"
-  immutableReference: "ghcr.io/confighub/packages/bitnami-redis@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f"
+  reference: "ghcr.io/confighub/workshop-packages/bitnami-redis:v25.5.3"
+  immutableReference: "ghcr.io/confighub/workshop-packages/bitnami-redis@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f"
   manifestDigest: "sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f"
   layerDigest: "sha256:2aa9623275f6e9965155b4800d1e0c170985a7fde8251094c657aa39f2a66ce8"
-  installCommand: "cub package install bitnami-redis:v25.5.3 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-redis:v25.5.3 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f"
-  observedAt: "2026-11-27T19:43:00.260Z"
+  observedAt: "2026-12-09T15:49:17.608Z"
 status:
   result: "pass"

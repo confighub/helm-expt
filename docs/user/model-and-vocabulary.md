@@ -164,7 +164,7 @@ ways end in the same place.
 | Installer package | `cub package install` | The verdict forbids a bundle, or the package asks for inputs or cluster facts. |
 
 ```bash
-cub package install cert-manager:v1.21.0 --space cert-manager --namespace cert-manager
+cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.0 --space cert-manager --namespace cert-manager
 ```
 
 `cub package install` pulls the package, asks for its inputs, renders the chosen
@@ -179,7 +179,7 @@ It is what makes an upgrade one command. Installing a newer version into the sam
 Space reads the record, keeps your answers and updates the base:
 
 ```bash
-cub package install cert-manager:v1.21.1 --space cert-manager
+cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 --space cert-manager
 ```
 
 The record is never delivered. `cub variant create` does not copy it,
@@ -225,17 +225,20 @@ carry them out.
 ## Installer packages
 
 ConfigHub's installer packages come from two repositories. Both use the same
-format, the same installer and the same registry, `ghcr.io/confighub/packages`,
-which is where `cub package install <name>` looks a name up. They differ in
-where a package's objects come from.
+format and the same installer. They differ in where a package's objects come
+from, what it has been checked against, and where it is published.
 
-| Repository | Builds packages for | Takes the objects from |
-| --- | --- | --- |
-| `confighub/packages` | Software whose project publishes its own install manifests: Argo CD, Flux, Sveltos | Those manifests, copied at each upstream release |
-| This Catalog | Software installed from a Helm chart: 124 charts, 181 chart versions | The chart, flattened once per preset |
+| Repository | Builds packages for | Takes the objects from | Publishes to | Installed by |
+| --- | --- | --- | --- | --- |
+| `confighub/packages` | Argo CD, Flux and Sveltos from their projects' own install manifests, and a few Helm charts with hardened values, such as Crossplane | Those manifests or that chart, at each upstream release | `ghcr.io/confighub/packages` | Name: `cub package install argocd` |
+| This Catalog | Software installed from a Helm chart: 124 charts, 181 chart versions | The chart, flattened once per preset | `ghcr.io/confighub/workshop-packages` | Full address: `cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1` |
 
-`confighub/packages` plans chart packages as its "Helm charts" milestone. This
-Catalog is where they are built.
+`cub package install <name>` looks a bare name up in
+`ghcr.io/confighub/packages`. A package there has been run against ConfigHub's
+guardrails. A Catalog package has been tested as its chart page says, and most
+have not yet been run against the guardrails, so the Catalog publishes to its
+own path. Until December 2026 it published to `ghcr.io/confighub/packages` as
+well, and those older copies are no longer updated.
 
 ### Package names
 
@@ -247,12 +250,12 @@ There are three exceptions:
   `cloudpirates-redis` are.
 - **Unclear names:** a chart whose name means nothing without its repository
   gets a fuller one, such as `minio-operator` or `ack-iam-controller`.
-- **Reserved names:** a name another repository already publishes is never
-  taken.
+- **Reserved names:** a name `confighub/packages` already publishes is never
+  taken, so one name never means two packages.
 
-A package's version is its chart's version with a leading `v`. Without a
-version, `cub` installs the newest, and every version the Catalog keeps stays
-installable by name.
+A package's version is its chart's version with a leading `v`. It is the tag at
+the end of the package's address, and every version the Catalog keeps stays
+installable.
 [`data/ghcr-packages/packages.csv`](../../data/ghcr-packages/packages.csv)
 lists every name with its chart and versions. Each chart's directory also holds
 an `upstream.yaml` with the same facts, such as
@@ -277,7 +280,7 @@ published once and never overwritten. The signature names the workflow, so you
 can check where a package came from:
 
 ```bash
-cosign verify ghcr.io/confighub/packages/cert-manager:v1.21.1 \
+cosign verify ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 \
   --certificate-identity-regexp '^https://github.com/confighub/helm-expt/\.github/workflows/packages-publish\.yml@refs/heads/main$' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
@@ -292,13 +295,13 @@ recording its manifest digest, read with no credentials, and its signature,
 verified against the workflow. The nightly package job writes those receipts
 for whatever was published since its last run and carries them in its pull
 request, so no person commits them. Every Catalog page, chart map and record
-names a version by its GHCR package, with `cub package install <name>:<tag>`
-as the command and the digest-pinned reference for anyone who wants exact
-bytes:
+names a version by its GHCR package, with `cub package install` and the
+package's address as the command, and the digest-pinned reference for anyone
+who wants exact bytes:
 
 ```bash
-cub package install cert-manager:v1.21.1 --space cert-manager --namespace cert-manager
-cub installer inspect oci://ghcr.io/confighub/packages/cert-manager:v1.21.1@sha256:<manifest digest> --json
+cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 --space cert-manager --namespace cert-manager
+cub installer inspect oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1@sha256:<manifest digest> --json
 ```
 
 The same packages were first published to a Google registry,
@@ -389,7 +392,7 @@ older names, and the last column says where a word means something else.
 
 | Word | Meaning | Don't confuse it with |
 | --- | --- | --- |
-| Installer package | One OCI artifact that holds every preset of a chart version, published as `ghcr.io/confighub/packages/<name>`. `cub package install` flattens one preset and loads it. | An OCI bundle, which holds one recipe's objects. |
+| Installer package | One OCI artifact that holds every preset of a chart version, published as `ghcr.io/confighub/workshop-packages/<name>` by this Catalog, or `ghcr.io/confighub/packages/<name>` by `confighub/packages`. `cub package install` flattens one preset and loads it. | An OCI bundle, which holds one recipe's objects. |
 | Installer record | The hidden Unit named `installer` that a package install writes beside the base: the package, its version, the preset and the answers. It is never delivered. | The installer package itself. |
 | OCI bundle | The flattened objects of one recipe, in one OCI artifact, with a plan if they need one. | AICR's **bundle**, the output of `aicr bundle`. Whether to rename either one is an open decision. |
 | Plan | The steps that objects cannot carry. Records call them routes. | `cub fleet plan` and the other `plan` commands, which preview a change. `helm-plan.yaml`, which is a Catalog record about a chart. |

@@ -7,11 +7,11 @@ spec:
   version: "41.0.2"
   packagePath: "packages/traefik/traefik/41.0.2"
   tag: "v41.0.2"
-  reference: "ghcr.io/confighub/packages/traefik:v41.0.2"
-  immutableReference: "ghcr.io/confighub/packages/traefik@sha256:740850f521fe40a8fa44ac7bc023fd4d3eff3de4739adac38f716da49d43a666"
+  reference: "ghcr.io/confighub/workshop-packages/traefik:v41.0.2"
+  immutableReference: "ghcr.io/confighub/workshop-packages/traefik@sha256:740850f521fe40a8fa44ac7bc023fd4d3eff3de4739adac38f716da49d43a666"
   manifestDigest: "sha256:740850f521fe40a8fa44ac7bc023fd4d3eff3de4739adac38f716da49d43a666"
   layerDigest: "sha256:f24e37943132ae7df856cceb7a2c1f03f3d9079affc065f6e724a696087ef881"
-  installCommand: "cub package install traefik:v41.0.2 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/traefik:v41.0.2 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:740850f521fe40a8fa44ac7bc023fd4d3eff3de4739adac38f716da49d43a666"
-  observedAt: "2026-11-27T19:44:03.549Z"
+  observedAt: "2026-12-09T15:50:40.586Z"
 status:
   result: "pass"

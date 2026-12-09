@@ -7,11 +7,11 @@ spec:
   version: "10.0.3"
   packagePath: "packages/bitnami/spark/10.0.3"
   tag: "v10.0.3"
-  reference: "ghcr.io/confighub/packages/spark:v10.0.3"
-  immutableReference: "ghcr.io/confighub/packages/spark@sha256:4b7d3352f4263426fdb74ae4edc5ee722feef05699ecd09cc0dedca224fa0a95"
+  reference: "ghcr.io/confighub/workshop-packages/spark:v10.0.3"
+  immutableReference: "ghcr.io/confighub/workshop-packages/spark@sha256:4b7d3352f4263426fdb74ae4edc5ee722feef05699ecd09cc0dedca224fa0a95"
   manifestDigest: "sha256:4b7d3352f4263426fdb74ae4edc5ee722feef05699ecd09cc0dedca224fa0a95"
   layerDigest: "sha256:edc478b7b0db5e36dcbeeb74a10967d9cb1d8d646fd02b51567d4548fb120d38"
-  installCommand: "cub package install spark:v10.0.3 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/spark:v10.0.3 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:4b7d3352f4263426fdb74ae4edc5ee722feef05699ecd09cc0dedca224fa0a95"
-  observedAt: "2026-11-27T19:43:02.236Z"
+  observedAt: "2026-12-09T15:49:18.520Z"
 status:
   result: "pass"

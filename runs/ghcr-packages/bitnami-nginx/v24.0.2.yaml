@@ -7,11 +7,11 @@ spec:
   version: "24.0.2"
   packagePath: "packages/bitnami/nginx/24.0.2"
   tag: "v24.0.2"
-  reference: "ghcr.io/confighub/packages/bitnami-nginx:v24.0.2"
-  immutableReference: "ghcr.io/confighub/packages/bitnami-nginx@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0"
+  reference: "ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.2"
+  immutableReference: "ghcr.io/confighub/workshop-packages/bitnami-nginx@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0"
   manifestDigest: "sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0"
   layerDigest: "sha256:f02230d2cd5fbcfd39857470cff4267f5fa30bcf0b9b6b31a0afb31186396034"
-  installCommand: "cub package install bitnami-nginx:v24.0.2 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.2 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0"
-  observedAt: "2026-11-27T19:42:56.872Z"
+  observedAt: "2026-12-09T15:49:12.515Z"
 status:
   result: "pass"

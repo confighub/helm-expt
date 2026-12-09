@@ -8,9 +8,8 @@ repository: https://percona.github.io/percona-helm-charts/
 chart: psmdb-operator
 # The newest chart version packaged here.
 version: 1.23.0
-# The name cub finds it by:
-#   cub package install psmdb-operator --space <space>
-# which pulls oci://ghcr.io/confighub/packages/psmdb-operator:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/psmdb-operator:<tag> --space <space>
 name: psmdb-operator
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

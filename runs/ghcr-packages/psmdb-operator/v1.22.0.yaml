@@ -7,11 +7,11 @@ spec:
   version: "1.22.0"
   packagePath: "packages/percona/psmdb-operator/1.22.0"
   tag: "v1.22.0"
-  reference: "ghcr.io/confighub/packages/psmdb-operator:v1.22.0"
-  immutableReference: "ghcr.io/confighub/packages/psmdb-operator@sha256:3cb086f9d2bbc672222badcab0f307381d63d889b364afb1d0f258e7ec67d0cb"
+  reference: "ghcr.io/confighub/workshop-packages/psmdb-operator:v1.22.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/psmdb-operator@sha256:3cb086f9d2bbc672222badcab0f307381d63d889b364afb1d0f258e7ec67d0cb"
   manifestDigest: "sha256:3cb086f9d2bbc672222badcab0f307381d63d889b364afb1d0f258e7ec67d0cb"
   layerDigest: "sha256:ff22196ab9da5aefcfbd4af87c923aa287b0b3c4ede9a4af6694d1a749e677e8"
-  installCommand: "cub package install psmdb-operator:v1.22.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/psmdb-operator:v1.22.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:3cb086f9d2bbc672222badcab0f307381d63d889b364afb1d0f258e7ec67d0cb"
-  observedAt: "2026-11-27T19:43:47.751Z"
+  observedAt: "2026-12-09T15:50:20.103Z"
 status:
   result: "pass"

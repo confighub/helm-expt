@@ -8,9 +8,8 @@ repository: https://charts.jetstack.io
 chart: cert-manager-csi-driver
 # The newest chart version packaged here.
 version: v0.14.0
-# The name cub finds it by:
-#   cub package install cert-manager-csi-driver --space <space>
-# which pulls oci://ghcr.io/confighub/packages/cert-manager-csi-driver:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager-csi-driver:<tag> --space <space>
 name: cert-manager-csi-driver
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

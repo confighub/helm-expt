@@ -62,15 +62,15 @@ spec:
     nextAction: "add at least one user-shaped variant before catalog promotion"
   installerPackage:
     path: "packages/gitlab/gitlab-runner/0.89.0"
-    ociRef: "oci://ghcr.io/confighub/packages/gitlab-runner:v0.89.0@sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a"
-    taggedOciRef: "oci://ghcr.io/confighub/packages/gitlab-runner:v0.89.0"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/gitlab-runner:v0.89.0@sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/gitlab-runner:v0.89.0"
     manifestDigest: "sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a"
     layerDigest: "sha256:52df87cf8348ff971fce513edc7ac61c2f7b3a0722e175901a2d268cc7700199"
     publicationReceipt: "runs/ghcr-packages/gitlab-runner/v0.89.0.yaml"
     name: "gitlab-runner"
     tag: "v0.89.0"
-    installCommand: "cub package install gitlab-runner:v0.89.0 --space <space>"
-    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/gitlab-runner@sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/gitlab-runner:v0.89.0 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/gitlab-runner@sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a"
     earlierLocation:
       ociRef: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/gitlab-gitlab-runner:0.89.0@sha256:859e448412141120ea26e90c4d80fb772755dd6bc5f579a70ddd3c321da5fa7a"
       publicationReceipt: "runs/installer-oci/gitlab-gitlab-runner/0.89.0/installer-package-publication-receipt.yaml"
@@ -105,7 +105,7 @@ spec:
         default: true
         description: "gitlab/gitlab-runner default variant rendered from gitlab/gitlab-runner@0.89.0"
       setupCheck:
-        command: "cub installer setup --pull oci://ghcr.io/confighub/packages/gitlab-runner:v0.89.0@sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a --base default --work-dir <tmp> --non-interactive --namespace default"
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gitlab-runner:v0.89.0@sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a --base default --work-dir <tmp> --non-interactive --namespace default"
         helmReleaseObjectCount: 2
         cubInstallObjectCountIncludingSupport: 3
         semanticObjectMatches: "2/2"

@@ -8,9 +8,8 @@ repository: https://helm.elastic.co
 chart: filebeat
 # The newest chart version packaged here.
 version: 8.5.1
-# The name cub finds it by:
-#   cub package install filebeat --space <space>
-# which pulls oci://ghcr.io/confighub/packages/filebeat:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/filebeat:<tag> --space <space>
 name: filebeat
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

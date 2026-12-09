@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the no-crds base variant into ./grafana-rollout-operator-0-49-0-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/rollout-operator:v0.49.0@sha256:b0b8fe250898bab80633c806f1bfc949c7156df44ae9c538d71d137fe9380f0e --base no-crds --work-dir ./grafana-rollout-operator-0-49-0-no-crds --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/rollout-operator:v0.49.0@sha256:b0b8fe250898bab80633c806f1bfc949c7156df44ae9c538d71d137fe9380f0e --base no-crds --work-dir ./grafana-rollout-operator-0-49-0-no-crds --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./grafana-rollout-operator-0-49-0-no-crds --space "${SPACE}"

@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default-reviewed base variant into ./nats-surveyor-0-20-9-default-reviewed"
-cub installer setup --pull oci://ghcr.io/confighub/packages/nats-surveyor:v0.20.9@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450 --base default-reviewed --work-dir ./nats-surveyor-0-20-9-default-reviewed --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450 --base default-reviewed --work-dir ./nats-surveyor-0-20-9-default-reviewed --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./nats-surveyor-0-20-9-default-reviewed --space "${SPACE}"

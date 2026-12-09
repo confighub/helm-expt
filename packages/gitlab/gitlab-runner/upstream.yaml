@@ -8,9 +8,8 @@ repository: https://charts.gitlab.io
 chart: gitlab-runner
 # The newest chart version packaged here.
 version: 0.89.0
-# The name cub finds it by:
-#   cub package install gitlab-runner --space <space>
-# which pulls oci://ghcr.io/confighub/packages/gitlab-runner:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/gitlab-runner:<tag> --space <space>
 name: gitlab-runner
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

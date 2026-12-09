@@ -7,11 +7,11 @@ spec:
   version: "1.19.2"
   packagePath: "packages/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2"
   tag: "v1.19.2"
-  reference: "ghcr.io/confighub/packages/k8s-ephemeral-storage-metrics:v1.19.2"
-  immutableReference: "ghcr.io/confighub/packages/k8s-ephemeral-storage-metrics@sha256:e6c3b48eac0969b12efc8c2e1f59c8f3b80beb446d50dec56c84d12d1c4dd9f0"
+  reference: "ghcr.io/confighub/workshop-packages/k8s-ephemeral-storage-metrics:v1.19.2"
+  immutableReference: "ghcr.io/confighub/workshop-packages/k8s-ephemeral-storage-metrics@sha256:e6c3b48eac0969b12efc8c2e1f59c8f3b80beb446d50dec56c84d12d1c4dd9f0"
   manifestDigest: "sha256:e6c3b48eac0969b12efc8c2e1f59c8f3b80beb446d50dec56c84d12d1c4dd9f0"
   layerDigest: "sha256:154b8edca534e3bd050732247536f532c3ff7119efd59b34ff958598c8a47b08"
-  installCommand: "cub package install k8s-ephemeral-storage-metrics:v1.19.2 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/k8s-ephemeral-storage-metrics:v1.19.2 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:e6c3b48eac0969b12efc8c2e1f59c8f3b80beb446d50dec56c84d12d1c4dd9f0"
-  observedAt: "2026-11-27T19:43:26.764Z"
+  observedAt: "2026-12-09T15:49:52.229Z"
 status:
   result: "pass"

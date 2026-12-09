@@ -49,8 +49,8 @@ for exact base-variant evidence.
 | Value model | [recipes/aws-controllers-k8s/eks-chart/1.16.3/value-model.yaml](value-model.yaml) |
 | Catalog status | [recipes/aws-controllers-k8s/eks-chart/1.16.3/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/aws-controllers-k8s/eks-chart/1.16.3/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install ack-eks-controller:v1.16.3 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/ack-eks-controller:v1.16.3@sha256:6fd7021a0cf4e145dde449f4d877f4d4ecfbb919d2c0f8a7fc3a48ddab8265bc` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.16.3 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.16.3@sha256:6fd7021a0cf4e145dde449f4d877f4d4ecfbb919d2c0f8a7fc3a48ddab8265bc` |
 | Installer package publication | [runs/ghcr-packages/ack-eks-controller/v1.16.3.yaml](../../../../runs/ghcr-packages/ack-eks-controller/v1.16.3.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aws-controllers-k8s-eks-chart:1.16.3@sha256:eb94b9abf66765bdab5f22a07d826f4ef60de76ce241e052d633fc9a512775a4` |
 | Installer package source | [packages/aws-controllers-k8s/eks-chart/1.16.3](../../../../packages/aws-controllers-k8s/eks-chart/1.16.3) |
@@ -90,18 +90,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install ack-eks-controller:v1.16.3 --space ack-eks-controller --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.16.3 --space ack-eks-controller --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/ack-eks-controller:v1.16.3@sha256:6fd7021a0cf4e145dde449f4d877f4d4ecfbb919d2c0f8a7fc3a48ddab8265bc --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.16.3@sha256:6fd7021a0cf4e145dde449f4d877f4d4ecfbb919d2c0f8a7fc3a48ddab8265bc --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/ack-eks-controller@sha256:6fd7021a0cf4e145dde449f4d877f4d4ecfbb919d2c0f8a7fc3a48ddab8265bc`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/ack-eks-controller@sha256:6fd7021a0cf4e145dde449f4d877f4d4ecfbb919d2c0f8a7fc3a48ddab8265bc`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

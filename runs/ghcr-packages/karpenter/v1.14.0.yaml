@@ -7,11 +7,11 @@ spec:
   version: "1.14.0"
   packagePath: "packages/karpenter/karpenter/1.14.0"
   tag: "v1.14.0"
-  reference: "ghcr.io/confighub/packages/karpenter:v1.14.0"
-  immutableReference: "ghcr.io/confighub/packages/karpenter@sha256:ed76ef24cdd694540116b0672781fff725c4f23b0fee6b4ff9a85cf577dc980c"
+  reference: "ghcr.io/confighub/workshop-packages/karpenter:v1.14.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/karpenter@sha256:ed76ef24cdd694540116b0672781fff725c4f23b0fee6b4ff9a85cf577dc980c"
   manifestDigest: "sha256:ed76ef24cdd694540116b0672781fff725c4f23b0fee6b4ff9a85cf577dc980c"
   layerDigest: "sha256:1ed4583141c23f7a992d982428651f5ad972eb3b87d29e21680a5bd5e270d956"
-  installCommand: "cub package install karpenter:v1.14.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/karpenter:v1.14.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:ed76ef24cdd694540116b0672781fff725c4f23b0fee6b4ff9a85cf577dc980c"
-  observedAt: "2026-11-27T19:43:27.856Z"
+  observedAt: "2026-12-09T15:49:55.500Z"
 status:
   result: "pass"

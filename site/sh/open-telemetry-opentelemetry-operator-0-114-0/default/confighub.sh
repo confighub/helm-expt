@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./open-telemetry-opentelemetry-operator-0-114-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/opentelemetry-operator:v0.114.0@sha256:10b8c19c061ecd12604a36af141d00d41c99c872aa5c6b4411d1456c1ab24e25 --base default --work-dir ./open-telemetry-opentelemetry-operator-0-114-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/opentelemetry-operator:v0.114.0@sha256:10b8c19c061ecd12604a36af141d00d41c99c872aa5c6b4411d1456c1ab24e25 --base default --work-dir ./open-telemetry-opentelemetry-operator-0-114-0-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./open-telemetry-opentelemetry-operator-0-114-0-default --space "${SPACE}"

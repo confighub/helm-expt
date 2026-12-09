@@ -49,8 +49,8 @@ for exact base-variant evidence.
 | Value model | [recipes/prometheus-community/kube-prometheus-stack/84.4.0/value-model.yaml](value-model.yaml) |
 | Catalog status | [recipes/prometheus-community/kube-prometheus-stack/84.4.0/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/prometheus-community/kube-prometheus-stack/84.4.0/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install kube-prometheus-stack:v84.4.0 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/kube-prometheus-stack:v84.4.0@sha256:fd62d9f200df2a8a10494301ef27c766c17f09b4ff9fe2791305164b71016b65` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v84.4.0 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v84.4.0@sha256:fd62d9f200df2a8a10494301ef27c766c17f09b4ff9fe2791305164b71016b65` |
 | Installer package publication | [runs/ghcr-packages/kube-prometheus-stack/v84.4.0.yaml](../../../../runs/ghcr-packages/kube-prometheus-stack/v84.4.0.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/prometheus-community-kube-prometheus-stack:84.4.0@sha256:e466955464cf236106ed17b445bc7e918386b508ab3a5bd9bfa578e5546468c8` |
 | Installer package source | [packages/prometheus-community/kube-prometheus-stack/84.4.0](../../../../packages/prometheus-community/kube-prometheus-stack/84.4.0) |
@@ -96,18 +96,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install kube-prometheus-stack:v84.4.0 --space kube-prometheus-stack --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v84.4.0 --space kube-prometheus-stack --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/kube-prometheus-stack:v84.4.0@sha256:fd62d9f200df2a8a10494301ef27c766c17f09b4ff9fe2791305164b71016b65 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v84.4.0@sha256:fd62d9f200df2a8a10494301ef27c766c17f09b4ff9fe2791305164b71016b65 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/kube-prometheus-stack@sha256:fd62d9f200df2a8a10494301ef27c766c17f09b4ff9fe2791305164b71016b65`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/kube-prometheus-stack@sha256:fd62d9f200df2a8a10494301ef27c766c17f09b4ff9fe2791305164b71016b65`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

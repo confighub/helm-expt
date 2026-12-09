@@ -8,9 +8,8 @@ repository: https://helm.releases.hashicorp.com
 chart: vault
 # The newest chart version packaged here.
 version: 0.32.0
-# The name cub finds it by:
-#   cub package install vault --space <space>
-# which pulls oci://ghcr.io/confighub/packages/vault:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/vault:<tag> --space <space>
 name: vault
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

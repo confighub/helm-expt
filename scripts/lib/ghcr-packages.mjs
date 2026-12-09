@@ -1,6 +1,12 @@
 // Names, tags and staging for publishing the catalog's installer packages to
-// ghcr.io/confighub/packages/<name>, the one place `cub package install <name>`
-// looks a package up by name.
+// ghcr.io/confighub/workshop-packages/<name>.
+//
+// `cub package install <name>` looks a bare name up in
+// ghcr.io/confighub/packages, which holds the packages ConfigHub's packages
+// repository builds and has run against ConfigHub's guardrails. The catalog's
+// packages have not been through that (#2521), so they are published under
+// their own path and installed by their full reference:
+// `cub package install oci://ghcr.io/confighub/workshop-packages/<name>:<tag>`.
 //
 // The catalog keeps one directory per chart version under
 // packages/<repo>/<chart>/<version>/. Each chart is published as one OCI
@@ -14,7 +20,10 @@ import { join } from "node:path";
 
 import { readYaml, readYamlText, repoRoot, trackedExists, writeYaml } from "./proof-common.mjs";
 
-export const GHCR_PACKAGES_REGISTRY = "ghcr.io/confighub/packages";
+export const GHCR_PACKAGES_REGISTRY = "ghcr.io/confighub/workshop-packages";
+// Where `cub package install <name>` looks a bare name up: the packages other
+// ConfigHub repositories build, listed in data/ghcr-packages/built-elsewhere.yaml.
+export const CONFIGHUB_PACKAGES_REGISTRY = "ghcr.io/confighub/packages";
 export const GHCR_PACKAGES_WORKFLOW = ".github/workflows/packages-publish.yml";
 export const GHCR_PACKAGES_IDENTITY_REGEXP = "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$";
 export const GHCR_PACKAGES_OIDC_ISSUER = "https://token.actions.githubusercontent.com";
@@ -23,9 +32,8 @@ export const GHCR_PACKAGES_RECEIPT_KIND = "GhcrPackagePublicationReceipt";
 
 // Packages other repositories build and publish under ghcr.io/confighub/packages,
 // listed in data/ghcr-packages/built-elsewhere.yaml. The catalog lists them
-// beside its own, and a chart may never take one of their names: GHCR ties a
-// package name to the repository that first pushed it and refuses a push from
-// any other repository.
+// beside its own, and a chart never takes one of their names, so that one name
+// never means two different packages in the two registry paths.
 export const BUILT_ELSEWHERE_PATH = join(repoRoot, "data", "ghcr-packages", "built-elsewhere.yaml");
 
 export function builtElsewhere(path = BUILT_ELSEWHERE_PATH) {
@@ -58,8 +66,8 @@ export function notPublished(path = NOT_PUBLISHED_PATH) {
 
 export const NOT_PUBLISHED = notPublished();
 
-// Names chosen by hand where the chart's own name would mislead in a registry
-// shared by every ConfigHub package. Argo CD from the argo-helm chart sits
+// Names chosen by hand where the chart's own name would mislead beside the
+// packages in ghcr.io/confighub/packages. Argo CD from the argo-helm chart sits
 // beside `argocd`, which is built from Argo CD's own install manifests and
 // versioned by Argo CD rather than by the chart. Crossplane from its Helm chart
 // sits beside `crossplane`, and metrics-server from its chart beside
@@ -211,8 +219,15 @@ export function stagePackage(source, dest, { name, tag }) {
 
 export const ghcrPackageReceiptRel = (name, tag) => `${GHCR_PACKAGES_RECEIPT_ROOT}/${name}/${tag}.yaml`;
 
+// The reference `cub package install` takes for a catalog package. A bare name
+// is looked up in ghcr.io/confighub/packages, so the catalog's packages are
+// named in full, with their tag.
+export function ghcrPackageInstallRef(name, tag) {
+  return `oci://${GHCR_PACKAGES_REGISTRY}/${name}:${tag}`;
+}
+
 export function ghcrPackageInstallCommand(name, tag, space = "<space>") {
-  return `cub package install ${name}:${tag} --space ${space}`;
+  return `cub package install ${ghcrPackageInstallRef(name, tag)} --space ${space}`;
 }
 
 export function ghcrPackageVerifyCommand(immutableReference) {

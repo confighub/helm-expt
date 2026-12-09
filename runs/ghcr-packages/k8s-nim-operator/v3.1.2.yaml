@@ -7,11 +7,11 @@ spec:
   version: "3.1.2"
   packagePath: "packages/nvidia/k8s-nim-operator/3.1.2"
   tag: "v3.1.2"
-  reference: "ghcr.io/confighub/packages/k8s-nim-operator:v3.1.2"
-  immutableReference: "ghcr.io/confighub/packages/k8s-nim-operator@sha256:1cd086887e2e8306294dc65c790cf1a92a83d7d09a9ac52016ce3fcd75f248cb"
+  reference: "ghcr.io/confighub/workshop-packages/k8s-nim-operator:v3.1.2"
+  immutableReference: "ghcr.io/confighub/workshop-packages/k8s-nim-operator@sha256:1cd086887e2e8306294dc65c790cf1a92a83d7d09a9ac52016ce3fcd75f248cb"
   manifestDigest: "sha256:1cd086887e2e8306294dc65c790cf1a92a83d7d09a9ac52016ce3fcd75f248cb"
   layerDigest: "sha256:c73a42b46950f04fa1efc5efbe7f0423bb7852621d09dc535b06066c80ef829f"
-  installCommand: "cub package install k8s-nim-operator:v3.1.2 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/k8s-nim-operator:v3.1.2 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:1cd086887e2e8306294dc65c790cf1a92a83d7d09a9ac52016ce3fcd75f248cb"
-  observedAt: "2026-11-27T19:43:42.385Z"
+  observedAt: "2026-12-09T15:50:13.481Z"
 status:
   result: "pass"

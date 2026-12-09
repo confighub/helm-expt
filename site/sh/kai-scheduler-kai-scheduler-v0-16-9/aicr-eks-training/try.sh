@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the aicr-eks-training base variant into ./kai-scheduler-kai-scheduler-v0-16-9-aicr-eks-training"
-cub installer setup --pull oci://ghcr.io/confighub/packages/kai-scheduler:v0.16.9@sha256:2a1a31d900f268647c9efc9e0b691df4a5247cb7ebfb393e6a6d16d63d9b6259 --base aicr-eks-training --work-dir ./kai-scheduler-kai-scheduler-v0-16-9-aicr-eks-training --non-interactive --namespace kai-scheduler
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/kai-scheduler:v0.16.9@sha256:2a1a31d900f268647c9efc9e0b691df4a5247cb7ebfb393e6a6d16d63d9b6259 --base aicr-eks-training --work-dir ./kai-scheduler-kai-scheduler-v0-16-9-aicr-eks-training --non-interactive --namespace kai-scheduler
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./kai-scheduler-kai-scheduler-v0-16-9-aicr-eks-training/out/manifests

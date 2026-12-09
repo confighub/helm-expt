@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>jetstack/cert-manager</code> v1.21.1, pre-rendered as 40 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install cert-manager into ConfigHub.</strong> <code>cub package install cert-manager:v1.21.1 --space cert-manager --namespace cert-manager</code></p>
+      <p><strong>Install cert-manager into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 --space cert-manager --namespace cert-manager</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.1/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install) · <a href="../example-cert-manager.html">Worked walkthrough</a>.</p>
       <p><strong>Needs first.</strong> Apply the missing CRDs server-side and leave existing CRDs under their current owner. Wait for every CRD to become established before the workload.</p>

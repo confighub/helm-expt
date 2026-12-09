@@ -7,11 +7,11 @@ spec:
   version: "2.5.0"
   packagePath: "packages/external-secrets/external-secrets/2.5.0"
   tag: "v2.5.0"
-  reference: "ghcr.io/confighub/packages/external-secrets:v2.5.0"
-  immutableReference: "ghcr.io/confighub/packages/external-secrets@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb"
+  reference: "ghcr.io/confighub/workshop-packages/external-secrets:v2.5.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/external-secrets@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb"
   manifestDigest: "sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb"
   layerDigest: "sha256:532dfb680111169860bc91a089cb8b360b6d33d55473939193b5a6587a9fae6a"
-  installCommand: "cub package install external-secrets:v2.5.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/external-secrets:v2.5.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb"
-  observedAt: "2026-11-27T19:43:10.848Z"
+  observedAt: "2026-12-09T15:49:30.395Z"
 status:
   result: "pass"

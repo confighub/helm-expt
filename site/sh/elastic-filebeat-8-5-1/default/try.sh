@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./elastic-filebeat-8-5-1-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/filebeat:v8.5.1@sha256:8d07c3cc6d0d78ad22681505d6c2c55633d74473282b511ef490307c776da9be --base default --work-dir ./elastic-filebeat-8-5-1-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/filebeat:v8.5.1@sha256:8d07c3cc6d0d78ad22681505d6c2c55633d74473282b511ef490307c776da9be --base default --work-dir ./elastic-filebeat-8-5-1-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./elastic-filebeat-8-5-1-default/out/manifests

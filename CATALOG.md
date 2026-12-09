@@ -65,26 +65,26 @@ The `Start Base Status` column uses the same generated readiness labels.
 
 | Chart | Start With | Start Base Status | Evidence | Hard Gap | Variants | Installer OCI | Catalog |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bitnami/redis@25.5.3 | reuse-existing-secret | render-only | live-helm-vs-confighub-parity | - | default, reuse-existing-secret | `oci://ghcr.io/confighub/packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f` | [CATALOG.md](recipes/bitnami/redis/25.5.3/CATALOG.md) |
-| metrics-server/metrics-server@3.13.0 | default | start-here | live-helm-vs-confighub-parity | existing-secret (chart ships no Secret toggle) | default, external-tls-ca | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.13.0@sha256:682e4610d70e6ad31dfc87c1a04ec2172cd2e5446ae3ff1e2ecaa8c6c2356127` | [CATALOG.md](recipes/metrics-server/metrics-server/3.13.0/CATALOG.md) |
-| ingress-nginx/ingress-nginx@4.15.1 | internal-clusterip | start-here | live-helm-vs-confighub-parity | - | default, admission-disabled, internal-clusterip | `oci://ghcr.io/confighub/packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38` | [CATALOG.md](recipes/ingress-nginx/ingress-nginx/4.15.1/CATALOG.md) |
-| jetstack/cert-manager@v1.20.2 | crds-enabled | start-here | live-helm-vs-confighub-parity | - | default, crds-enabled | `oci://ghcr.io/confighub/packages/cert-manager:v1.20.2@sha256:9e611f6573fdf19f9f532482ea00d527ed6351acae979c6d15a0055d77921ef5` | [CATALOG.md](recipes/jetstack/cert-manager/v1.20.2/CATALOG.md) |
-| external-secrets/external-secrets@2.5.0 | default | start-here | live-helm-vs-confighub-parity | - | default, no-crds | `oci://ghcr.io/confighub/packages/external-secrets:v2.5.0@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb` | [CATALOG.md](recipes/external-secrets/external-secrets/2.5.0/CATALOG.md) |
-| argo-cd/argo-cd@9.5.15 | default | start-here | live-helm-vs-confighub-parity | ha (curated proof lane - bespoke teaching needed) | default, no-crds | `oci://ghcr.io/confighub/packages/argo-cd-helm:v9.5.15@sha256:99905bdd2e18e2a2dd221b57a9ced594e610b7db551ae5667e935be17f5b798e` | [CATALOG.md](recipes/argo-cd/argo-cd/9.5.15/CATALOG.md) |
-| bitnami/postgresql@18.6.7 | existing-secret | render-only | live-helm-vs-confighub-parity | ha (curated proof lane - bespoke teaching needed) | static-passwords, existing-secret | `oci://ghcr.io/confighub/packages/postgresql:v18.6.7@sha256:ba96ec56f86c900cd4bece06bcd27545cdf2ce6065bcf7153486a62abd89be00` | [CATALOG.md](recipes/bitnami/postgresql/18.6.7/CATALOG.md) |
-| bitnami/rabbitmq@16.0.14 | existing-secret | start-here | live-helm-vs-confighub-parity | ha (curated proof lane - bespoke teaching needed) | static-passwords, existing-secret | `oci://ghcr.io/confighub/packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30` | [CATALOG.md](recipes/bitnami/rabbitmq/16.0.14/CATALOG.md) |
-| prometheus-community/kube-prometheus-stack@85.3.3 | default | render-only | live-helm-vs-confighub-parity | - | default, no-crds | `oci://ghcr.io/confighub/packages/kube-prometheus-stack:v85.3.3@sha256:27200adce3d7c5fa9cde7d9e8219d605c6b7c14e092925e69c208784cdd6c2cf` | [CATALOG.md](recipes/prometheus-community/kube-prometheus-stack/85.3.3/CATALOG.md) |
-| grafana/loki@7.0.0 | single-binary-filesystem | start-here | live-helm-vs-confighub-parity | - | single-binary-filesystem, simple-scalable-minio | `oci://ghcr.io/confighub/packages/loki:v7.0.0@sha256:7aff5d06c8c241f307494406f7119da9e74c5a6871de2ff7da9e385a1abf3f2a` | [CATALOG.md](recipes/grafana/loki/7.0.0/CATALOG.md) |
-| longhorn/longhorn@1.11.2 | default | start-here | live-helm-vs-confighub-parity | - | default, ui-ingress | `oci://ghcr.io/confighub/packages/longhorn:v1.11.2@sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67` | [CATALOG.md](recipes/longhorn/longhorn/1.11.2/CATALOG.md) |
-| bitnami/mysql@14.0.3 | existing-secret | start-here | live-helm-vs-confighub-parity | ha (curated proof lane - bespoke teaching needed) | static-passwords, existing-secret | `oci://ghcr.io/confighub/packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9` | [CATALOG.md](recipes/bitnami/mysql/14.0.3/CATALOG.md) |
-| grafana/grafana@10.5.15 | existing-secret-ingress | start-here | live-helm-vs-confighub-parity | - | static-passwords, existing-secret-ingress | `oci://ghcr.io/confighub/packages/grafana:v10.5.15@sha256:6b4a5d1ebf104fb5214504017f3bea306aa604e97aa2b7830248da821232c3c3` | [CATALOG.md](recipes/grafana/grafana/10.5.15/CATALOG.md) |
-| hashicorp/vault@0.32.0 | default | start-here | live-helm-vs-confighub-parity | - | dev-mode, default, ha-raft-ui | `oci://ghcr.io/confighub/packages/vault:v0.32.0@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a` | [CATALOG.md](recipes/hashicorp/vault/0.32.0/CATALOG.md) |
-| secrets-store-csi-driver/secrets-store-csi-driver@1.6.0 | default | start-here | live-helm-vs-confighub-parity | - | default, sync-secret-rotation | `oci://ghcr.io/confighub/packages/secrets-store-csi-driver:v1.6.0@sha256:211ddeff91a62d8477c5c740421bc9db8dd897b10a7295d1f3c2860e70ed8e2a` | [CATALOG.md](recipes/secrets-store-csi-driver/secrets-store-csi-driver/1.6.0/CATALOG.md) |
-| prometheus-community/prometheus@29.8.0 | server-only-ephemeral | render-only | live-helm-vs-confighub-parity | ha (curated proof lane - bespoke teaching needed) | default, server-only-ephemeral | `oci://ghcr.io/confighub/packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5` | [CATALOG.md](recipes/prometheus-community/prometheus/29.8.0/CATALOG.md) |
-| bitnami/mongodb@19.0.7 | existing-secret-replicaset | render-only | live-helm-vs-confighub-parity | - | static-passwords, existing-secret-replicaset | `oci://ghcr.io/confighub/packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b` | [CATALOG.md](recipes/bitnami/mongodb/19.0.7/CATALOG.md) |
-| bitnami/nginx@24.0.2 | http-clusterip | render-only | live-helm-vs-confighub-parity | existing-secret (chart ships no Secret toggle) | http-clusterip, existing-tls-ingress | `oci://ghcr.io/confighub/packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0` | [CATALOG.md](recipes/bitnami/nginx/24.0.2/CATALOG.md) |
-| grafana/tempo@1.24.4 | local-persistent | start-here | live-helm-vs-confighub-parity | ha (tempo single-binary chart; HA is the separate tempo-distributed chart) | local-persistent, s3-query-observability | `oci://ghcr.io/confighub/packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707` | [CATALOG.md](recipes/grafana/tempo/1.24.4/CATALOG.md) |
-| hashicorp/consul@2.0.0 | default-control-plane | start-here | live-helm-vs-confighub-parity | ha (curated proof lane - bespoke teaching needed) | default-control-plane, secure-mesh-existing-secrets | `oci://ghcr.io/confighub/packages/consul:v2.0.0@sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e` | [CATALOG.md](recipes/hashicorp/consul/2.0.0/CATALOG.md) |
+| bitnami/redis@25.5.3 | reuse-existing-secret | render-only | live-helm-vs-confighub-parity | - | default, reuse-existing-secret | `oci://ghcr.io/confighub/workshop-packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f` | [CATALOG.md](recipes/bitnami/redis/25.5.3/CATALOG.md) |
+| metrics-server/metrics-server@3.13.0 | default | start-here | live-helm-vs-confighub-parity | existing-secret (chart ships no Secret toggle) | default, external-tls-ca | `oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.0@sha256:3d2a407aad9d398b31c30146e9ea58e429cbfbddef0fbe21d768c73cb0500dfc` | [CATALOG.md](recipes/metrics-server/metrics-server/3.13.0/CATALOG.md) |
+| ingress-nginx/ingress-nginx@4.15.1 | internal-clusterip | start-here | live-helm-vs-confighub-parity | - | default, admission-disabled, internal-clusterip | `oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38` | [CATALOG.md](recipes/ingress-nginx/ingress-nginx/4.15.1/CATALOG.md) |
+| jetstack/cert-manager@v1.20.2 | crds-enabled | start-here | live-helm-vs-confighub-parity | - | default, crds-enabled | `oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.20.2@sha256:9e611f6573fdf19f9f532482ea00d527ed6351acae979c6d15a0055d77921ef5` | [CATALOG.md](recipes/jetstack/cert-manager/v1.20.2/CATALOG.md) |
+| external-secrets/external-secrets@2.5.0 | default | start-here | live-helm-vs-confighub-parity | - | default, no-crds | `oci://ghcr.io/confighub/workshop-packages/external-secrets:v2.5.0@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb` | [CATALOG.md](recipes/external-secrets/external-secrets/2.5.0/CATALOG.md) |
+| argo-cd/argo-cd@9.5.15 | default | start-here | live-helm-vs-confighub-parity | ha (curated proof lane - bespoke teaching needed) | default, no-crds | `oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v9.5.15@sha256:99905bdd2e18e2a2dd221b57a9ced594e610b7db551ae5667e935be17f5b798e` | [CATALOG.md](recipes/argo-cd/argo-cd/9.5.15/CATALOG.md) |
+| bitnami/postgresql@18.6.7 | existing-secret | render-only | live-helm-vs-confighub-parity | ha (curated proof lane - bespoke teaching needed) | static-passwords, existing-secret | `oci://ghcr.io/confighub/workshop-packages/postgresql:v18.6.7@sha256:ba96ec56f86c900cd4bece06bcd27545cdf2ce6065bcf7153486a62abd89be00` | [CATALOG.md](recipes/bitnami/postgresql/18.6.7/CATALOG.md) |
+| bitnami/rabbitmq@16.0.14 | existing-secret | start-here | live-helm-vs-confighub-parity | ha (curated proof lane - bespoke teaching needed) | static-passwords, existing-secret | `oci://ghcr.io/confighub/workshop-packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30` | [CATALOG.md](recipes/bitnami/rabbitmq/16.0.14/CATALOG.md) |
+| prometheus-community/kube-prometheus-stack@85.3.3 | default | render-only | live-helm-vs-confighub-parity | - | default, no-crds | `oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v85.3.3@sha256:27200adce3d7c5fa9cde7d9e8219d605c6b7c14e092925e69c208784cdd6c2cf` | [CATALOG.md](recipes/prometheus-community/kube-prometheus-stack/85.3.3/CATALOG.md) |
+| grafana/loki@7.0.0 | single-binary-filesystem | start-here | live-helm-vs-confighub-parity | - | single-binary-filesystem, simple-scalable-minio | `oci://ghcr.io/confighub/workshop-packages/loki:v7.0.0@sha256:7aff5d06c8c241f307494406f7119da9e74c5a6871de2ff7da9e385a1abf3f2a` | [CATALOG.md](recipes/grafana/loki/7.0.0/CATALOG.md) |
+| longhorn/longhorn@1.11.2 | default | start-here | live-helm-vs-confighub-parity | - | default, ui-ingress | `oci://ghcr.io/confighub/workshop-packages/longhorn:v1.11.2@sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67` | [CATALOG.md](recipes/longhorn/longhorn/1.11.2/CATALOG.md) |
+| bitnami/mysql@14.0.3 | existing-secret | start-here | live-helm-vs-confighub-parity | ha (curated proof lane - bespoke teaching needed) | static-passwords, existing-secret | `oci://ghcr.io/confighub/workshop-packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9` | [CATALOG.md](recipes/bitnami/mysql/14.0.3/CATALOG.md) |
+| grafana/grafana@10.5.15 | existing-secret-ingress | start-here | live-helm-vs-confighub-parity | - | static-passwords, existing-secret-ingress | `oci://ghcr.io/confighub/workshop-packages/grafana:v10.5.15@sha256:6b4a5d1ebf104fb5214504017f3bea306aa604e97aa2b7830248da821232c3c3` | [CATALOG.md](recipes/grafana/grafana/10.5.15/CATALOG.md) |
+| hashicorp/vault@0.32.0 | default | start-here | live-helm-vs-confighub-parity | - | dev-mode, default, ha-raft-ui | `oci://ghcr.io/confighub/workshop-packages/vault:v0.32.0@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a` | [CATALOG.md](recipes/hashicorp/vault/0.32.0/CATALOG.md) |
+| secrets-store-csi-driver/secrets-store-csi-driver@1.6.0 | default | start-here | live-helm-vs-confighub-parity | - | default, sync-secret-rotation | `oci://ghcr.io/confighub/workshop-packages/secrets-store-csi-driver:v1.6.0@sha256:211ddeff91a62d8477c5c740421bc9db8dd897b10a7295d1f3c2860e70ed8e2a` | [CATALOG.md](recipes/secrets-store-csi-driver/secrets-store-csi-driver/1.6.0/CATALOG.md) |
+| prometheus-community/prometheus@29.8.0 | server-only-ephemeral | render-only | live-helm-vs-confighub-parity | ha (curated proof lane - bespoke teaching needed) | default, server-only-ephemeral | `oci://ghcr.io/confighub/workshop-packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5` | [CATALOG.md](recipes/prometheus-community/prometheus/29.8.0/CATALOG.md) |
+| bitnami/mongodb@19.0.7 | existing-secret-replicaset | render-only | live-helm-vs-confighub-parity | - | static-passwords, existing-secret-replicaset | `oci://ghcr.io/confighub/workshop-packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b` | [CATALOG.md](recipes/bitnami/mongodb/19.0.7/CATALOG.md) |
+| bitnami/nginx@24.0.2 | http-clusterip | render-only | live-helm-vs-confighub-parity | existing-secret (chart ships no Secret toggle) | http-clusterip, existing-tls-ingress | `oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0` | [CATALOG.md](recipes/bitnami/nginx/24.0.2/CATALOG.md) |
+| grafana/tempo@1.24.4 | local-persistent | start-here | live-helm-vs-confighub-parity | ha (tempo single-binary chart; HA is the separate tempo-distributed chart) | local-persistent, s3-query-observability | `oci://ghcr.io/confighub/workshop-packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707` | [CATALOG.md](recipes/grafana/tempo/1.24.4/CATALOG.md) |
+| hashicorp/consul@2.0.0 | default-control-plane | start-here | live-helm-vs-confighub-parity | ha (curated proof lane - bespoke teaching needed) | default-control-plane, secure-mesh-existing-secrets | `oci://ghcr.io/confighub/workshop-packages/consul:v2.0.0@sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e` | [CATALOG.md](recipes/hashicorp/consul/2.0.0/CATALOG.md) |
 
 ### Start Base Status Labels
 
@@ -108,7 +108,7 @@ Start base readiness: render-only
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: -
-Installer package OCI: `oci://ghcr.io/confighub/packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f`
 Source package: [packages/bitnami/redis/25.5.3](packages/bitnami/redis/25.5.3)
 Per-chart catalog: [CATALOG.md](recipes/bitnami/redis/25.5.3/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/bitnami/redis/25.5.3/helm-pain-report.yaml)
@@ -117,9 +117,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install bitnami-redis:v25.5.3 --space bitnami-redis --base reuse-existing-secret --namespace redis
+cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-redis:v25.5.3 --space bitnami-redis --base reuse-existing-secret --namespace redis
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f --base reuse-existing-secret --work-dir <tmp> --non-interactive --namespace redis
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f --base reuse-existing-secret --work-dir <tmp> --non-interactive --namespace redis
 ```
 
 Variants:
@@ -157,7 +157,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: existing-secret (chart ships no Secret toggle)
-Installer package OCI: `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.13.0@sha256:682e4610d70e6ad31dfc87c1a04ec2172cd2e5446ae3ff1e2ecaa8c6c2356127`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.0@sha256:3d2a407aad9d398b31c30146e9ea58e429cbfbddef0fbe21d768c73cb0500dfc`
 Source package: [packages/metrics-server/metrics-server/3.13.0](packages/metrics-server/metrics-server/3.13.0)
 Per-chart catalog: [CATALOG.md](recipes/metrics-server/metrics-server/3.13.0/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/metrics-server/metrics-server/3.13.0/helm-pain-report.yaml)
@@ -165,7 +165,10 @@ Helm pain report: [helm-pain-report.yaml](recipes/metrics-server/metrics-server/
 Start here:
 
 ```sh
-cub installer setup --pull oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.13.0@sha256:682e4610d70e6ad31dfc87c1a04ec2172cd2e5446ae3ff1e2ecaa8c6c2356127 --base default --work-dir <tmp> --non-interactive --namespace kube-system
+# install into a ConfigHub Space
+cub package install oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.0 --space metrics-server-helm --base default --namespace kube-system
+# or render locally from the exact package, with no Space
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.0@sha256:3d2a407aad9d398b31c30146e9ea58e429cbfbddef0fbe21d768c73cb0500dfc --base default --work-dir <tmp> --non-interactive --namespace kube-system
 ```
 
 Variants:
@@ -203,7 +206,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 3/3; ConfigHub 3/3; local live 3/3; GitOps live 3/3; live parity 3/3
 Hard gap: -
-Installer package OCI: `oci://ghcr.io/confighub/packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38`
 Source package: [packages/ingress-nginx/ingress-nginx/4.15.1](packages/ingress-nginx/ingress-nginx/4.15.1)
 Per-chart catalog: [CATALOG.md](recipes/ingress-nginx/ingress-nginx/4.15.1/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/ingress-nginx/ingress-nginx/4.15.1/helm-pain-report.yaml)
@@ -212,9 +215,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install ingress-nginx:v4.15.1 --space ingress-nginx --base internal-clusterip --namespace ingress-nginx
+cub package install oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1 --space ingress-nginx --base internal-clusterip --namespace ingress-nginx
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38 --base internal-clusterip --work-dir <tmp> --non-interactive --namespace ingress-nginx
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38 --base internal-clusterip --work-dir <tmp> --non-interactive --namespace ingress-nginx
 ```
 
 Variants:
@@ -264,7 +267,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: -
-Installer package OCI: `oci://ghcr.io/confighub/packages/cert-manager:v1.20.2@sha256:9e611f6573fdf19f9f532482ea00d527ed6351acae979c6d15a0055d77921ef5`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.20.2@sha256:9e611f6573fdf19f9f532482ea00d527ed6351acae979c6d15a0055d77921ef5`
 Source package: [packages/jetstack/cert-manager/v1.20.2](packages/jetstack/cert-manager/v1.20.2)
 Per-chart catalog: [CATALOG.md](recipes/jetstack/cert-manager/v1.20.2/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/jetstack/cert-manager/v1.20.2/helm-pain-report.yaml)
@@ -273,9 +276,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install cert-manager:v1.20.2 --space cert-manager --base crds-enabled --namespace cert-manager
+cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.20.2 --space cert-manager --base crds-enabled --namespace cert-manager
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/cert-manager:v1.20.2@sha256:9e611f6573fdf19f9f532482ea00d527ed6351acae979c6d15a0055d77921ef5 --base crds-enabled --work-dir <tmp> --non-interactive --namespace cert-manager
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.20.2@sha256:9e611f6573fdf19f9f532482ea00d527ed6351acae979c6d15a0055d77921ef5 --base crds-enabled --work-dir <tmp> --non-interactive --namespace cert-manager
 ```
 
 Variants:
@@ -313,7 +316,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: -
-Installer package OCI: `oci://ghcr.io/confighub/packages/external-secrets:v2.5.0@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/external-secrets:v2.5.0@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb`
 Source package: [packages/external-secrets/external-secrets/2.5.0](packages/external-secrets/external-secrets/2.5.0)
 Per-chart catalog: [CATALOG.md](recipes/external-secrets/external-secrets/2.5.0/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/external-secrets/external-secrets/2.5.0/helm-pain-report.yaml)
@@ -322,9 +325,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install external-secrets:v2.5.0 --space external-secrets --base default --namespace external-secrets
+cub package install oci://ghcr.io/confighub/workshop-packages/external-secrets:v2.5.0 --space external-secrets --base default --namespace external-secrets
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/external-secrets:v2.5.0@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb --base default --work-dir <tmp> --non-interactive --namespace external-secrets
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/external-secrets:v2.5.0@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb --base default --work-dir <tmp> --non-interactive --namespace external-secrets
 ```
 
 Variants:
@@ -362,7 +365,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 1/2; GitOps live 2/2; live parity 2/2
 Hard gap: ha (curated proof lane - bespoke teaching needed)
-Installer package OCI: `oci://ghcr.io/confighub/packages/argo-cd-helm:v9.5.15@sha256:99905bdd2e18e2a2dd221b57a9ced594e610b7db551ae5667e935be17f5b798e`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v9.5.15@sha256:99905bdd2e18e2a2dd221b57a9ced594e610b7db551ae5667e935be17f5b798e`
 Source package: [packages/argo-cd/argo-cd/9.5.15](packages/argo-cd/argo-cd/9.5.15)
 Per-chart catalog: [CATALOG.md](recipes/argo-cd/argo-cd/9.5.15/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/argo-cd/argo-cd/9.5.15/helm-pain-report.yaml)
@@ -371,9 +374,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install argo-cd-helm:v9.5.15 --space argo-cd-helm --base default --namespace argocd
+cub package install oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v9.5.15 --space argo-cd-helm --base default --namespace argocd
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/argo-cd-helm:v9.5.15@sha256:99905bdd2e18e2a2dd221b57a9ced594e610b7db551ae5667e935be17f5b798e --base default --work-dir <tmp> --non-interactive --namespace argocd
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v9.5.15@sha256:99905bdd2e18e2a2dd221b57a9ced594e610b7db551ae5667e935be17f5b798e --base default --work-dir <tmp> --non-interactive --namespace argocd
 ```
 
 Variants:
@@ -411,7 +414,7 @@ Start base readiness: render-only
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: ha (curated proof lane - bespoke teaching needed)
-Installer package OCI: `oci://ghcr.io/confighub/packages/postgresql:v18.6.7@sha256:ba96ec56f86c900cd4bece06bcd27545cdf2ce6065bcf7153486a62abd89be00`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/postgresql:v18.6.7@sha256:ba96ec56f86c900cd4bece06bcd27545cdf2ce6065bcf7153486a62abd89be00`
 Source package: [packages/bitnami/postgresql/18.6.7](packages/bitnami/postgresql/18.6.7)
 Per-chart catalog: [CATALOG.md](recipes/bitnami/postgresql/18.6.7/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/bitnami/postgresql/18.6.7/helm-pain-report.yaml)
@@ -420,9 +423,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install postgresql:v18.6.7 --space postgresql --base existing-secret --namespace postgresql
+cub package install oci://ghcr.io/confighub/workshop-packages/postgresql:v18.6.7 --space postgresql --base existing-secret --namespace postgresql
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/postgresql:v18.6.7@sha256:ba96ec56f86c900cd4bece06bcd27545cdf2ce6065bcf7153486a62abd89be00 --base existing-secret --work-dir <tmp> --non-interactive --namespace postgresql
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/postgresql:v18.6.7@sha256:ba96ec56f86c900cd4bece06bcd27545cdf2ce6065bcf7153486a62abd89be00 --base existing-secret --work-dir <tmp> --non-interactive --namespace postgresql
 ```
 
 Variants:
@@ -460,7 +463,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: ha (curated proof lane - bespoke teaching needed)
-Installer package OCI: `oci://ghcr.io/confighub/packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30`
 Source package: [packages/bitnami/rabbitmq/16.0.14](packages/bitnami/rabbitmq/16.0.14)
 Per-chart catalog: [CATALOG.md](recipes/bitnami/rabbitmq/16.0.14/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/bitnami/rabbitmq/16.0.14/helm-pain-report.yaml)
@@ -469,9 +472,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install bitnami-rabbitmq:v16.0.14 --space bitnami-rabbitmq --base existing-secret --namespace rabbitmq
+cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-rabbitmq:v16.0.14 --space bitnami-rabbitmq --base existing-secret --namespace rabbitmq
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30 --base existing-secret --work-dir <tmp> --non-interactive --namespace rabbitmq
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30 --base existing-secret --work-dir <tmp> --non-interactive --namespace rabbitmq
 ```
 
 Variants:
@@ -509,7 +512,7 @@ Start base readiness: render-only
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: -
-Installer package OCI: `oci://ghcr.io/confighub/packages/kube-prometheus-stack:v85.3.3@sha256:27200adce3d7c5fa9cde7d9e8219d605c6b7c14e092925e69c208784cdd6c2cf`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v85.3.3@sha256:27200adce3d7c5fa9cde7d9e8219d605c6b7c14e092925e69c208784cdd6c2cf`
 Source package: [packages/prometheus-community/kube-prometheus-stack/85.3.3](packages/prometheus-community/kube-prometheus-stack/85.3.3)
 Per-chart catalog: [CATALOG.md](recipes/prometheus-community/kube-prometheus-stack/85.3.3/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/prometheus-community/kube-prometheus-stack/85.3.3/helm-pain-report.yaml)
@@ -518,9 +521,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install kube-prometheus-stack:v85.3.3 --space kube-prometheus-stack --base default --namespace monitoring
+cub package install oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v85.3.3 --space kube-prometheus-stack --base default --namespace monitoring
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/kube-prometheus-stack:v85.3.3@sha256:27200adce3d7c5fa9cde7d9e8219d605c6b7c14e092925e69c208784cdd6c2cf --base default --work-dir <tmp> --non-interactive --namespace monitoring
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v85.3.3@sha256:27200adce3d7c5fa9cde7d9e8219d605c6b7c14e092925e69c208784cdd6c2cf --base default --work-dir <tmp> --non-interactive --namespace monitoring
 ```
 
 Variants:
@@ -558,7 +561,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: -
-Installer package OCI: `oci://ghcr.io/confighub/packages/loki:v7.0.0@sha256:7aff5d06c8c241f307494406f7119da9e74c5a6871de2ff7da9e385a1abf3f2a`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/loki:v7.0.0@sha256:7aff5d06c8c241f307494406f7119da9e74c5a6871de2ff7da9e385a1abf3f2a`
 Source package: [packages/grafana/loki/7.0.0](packages/grafana/loki/7.0.0)
 Per-chart catalog: [CATALOG.md](recipes/grafana/loki/7.0.0/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/grafana/loki/7.0.0/helm-pain-report.yaml)
@@ -567,9 +570,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install loki:v7.0.0 --space loki --base single-binary-filesystem --namespace loki
+cub package install oci://ghcr.io/confighub/workshop-packages/loki:v7.0.0 --space loki --base single-binary-filesystem --namespace loki
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/loki:v7.0.0@sha256:7aff5d06c8c241f307494406f7119da9e74c5a6871de2ff7da9e385a1abf3f2a --base single-binary-filesystem --work-dir <tmp> --non-interactive --namespace loki
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/loki:v7.0.0@sha256:7aff5d06c8c241f307494406f7119da9e74c5a6871de2ff7da9e385a1abf3f2a --base single-binary-filesystem --work-dir <tmp> --non-interactive --namespace loki
 ```
 
 Variants:
@@ -607,7 +610,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: -
-Installer package OCI: `oci://ghcr.io/confighub/packages/longhorn:v1.11.2@sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/longhorn:v1.11.2@sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67`
 Source package: [packages/longhorn/longhorn/1.11.2](packages/longhorn/longhorn/1.11.2)
 Per-chart catalog: [CATALOG.md](recipes/longhorn/longhorn/1.11.2/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/longhorn/longhorn/1.11.2/helm-pain-report.yaml)
@@ -616,9 +619,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install longhorn:v1.11.2 --space longhorn --base default --namespace longhorn-system
+cub package install oci://ghcr.io/confighub/workshop-packages/longhorn:v1.11.2 --space longhorn --base default --namespace longhorn-system
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/longhorn:v1.11.2@sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67 --base default --work-dir <tmp> --non-interactive --namespace longhorn-system
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/longhorn:v1.11.2@sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67 --base default --work-dir <tmp> --non-interactive --namespace longhorn-system
 ```
 
 Variants:
@@ -656,7 +659,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: ha (curated proof lane - bespoke teaching needed)
-Installer package OCI: `oci://ghcr.io/confighub/packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9`
 Source package: [packages/bitnami/mysql/14.0.3](packages/bitnami/mysql/14.0.3)
 Per-chart catalog: [CATALOG.md](recipes/bitnami/mysql/14.0.3/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/bitnami/mysql/14.0.3/helm-pain-report.yaml)
@@ -665,9 +668,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install mysql:v14.0.3 --space mysql --base existing-secret --namespace mysql
+cub package install oci://ghcr.io/confighub/workshop-packages/mysql:v14.0.3 --space mysql --base existing-secret --namespace mysql
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9 --base existing-secret --work-dir <tmp> --non-interactive --namespace mysql
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9 --base existing-secret --work-dir <tmp> --non-interactive --namespace mysql
 ```
 
 Variants:
@@ -705,7 +708,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: -
-Installer package OCI: `oci://ghcr.io/confighub/packages/grafana:v10.5.15@sha256:6b4a5d1ebf104fb5214504017f3bea306aa604e97aa2b7830248da821232c3c3`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/grafana:v10.5.15@sha256:6b4a5d1ebf104fb5214504017f3bea306aa604e97aa2b7830248da821232c3c3`
 Source package: [packages/grafana/grafana/10.5.15](packages/grafana/grafana/10.5.15)
 Per-chart catalog: [CATALOG.md](recipes/grafana/grafana/10.5.15/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/grafana/grafana/10.5.15/helm-pain-report.yaml)
@@ -714,9 +717,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install grafana:v10.5.15 --space grafana --base existing-secret-ingress --namespace grafana
+cub package install oci://ghcr.io/confighub/workshop-packages/grafana:v10.5.15 --space grafana --base existing-secret-ingress --namespace grafana
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/grafana:v10.5.15@sha256:6b4a5d1ebf104fb5214504017f3bea306aa604e97aa2b7830248da821232c3c3 --base existing-secret-ingress --work-dir <tmp> --non-interactive --namespace grafana
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/grafana:v10.5.15@sha256:6b4a5d1ebf104fb5214504017f3bea306aa604e97aa2b7830248da821232c3c3 --base existing-secret-ingress --work-dir <tmp> --non-interactive --namespace grafana
 ```
 
 Variants:
@@ -754,7 +757,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 3/3; ConfigHub 3/3; local live 2/3; GitOps live 2/3; live parity 2/3
 Hard gap: -
-Installer package OCI: `oci://ghcr.io/confighub/packages/vault:v0.32.0@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/vault:v0.32.0@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a`
 Source package: [packages/hashicorp/vault/0.32.0](packages/hashicorp/vault/0.32.0)
 Per-chart catalog: [CATALOG.md](recipes/hashicorp/vault/0.32.0/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/hashicorp/vault/0.32.0/helm-pain-report.yaml)
@@ -763,9 +766,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install vault:v0.32.0 --space vault --base default --namespace vault
+cub package install oci://ghcr.io/confighub/workshop-packages/vault:v0.32.0 --space vault --base default --namespace vault
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/vault:v0.32.0@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a --base default --work-dir <tmp> --non-interactive --namespace vault
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/vault:v0.32.0@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a --base default --work-dir <tmp> --non-interactive --namespace vault
 ```
 
 Variants:
@@ -815,7 +818,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: -
-Installer package OCI: `oci://ghcr.io/confighub/packages/secrets-store-csi-driver:v1.6.0@sha256:211ddeff91a62d8477c5c740421bc9db8dd897b10a7295d1f3c2860e70ed8e2a`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/secrets-store-csi-driver:v1.6.0@sha256:211ddeff91a62d8477c5c740421bc9db8dd897b10a7295d1f3c2860e70ed8e2a`
 Source package: [packages/secrets-store-csi-driver/secrets-store-csi-driver/1.6.0](packages/secrets-store-csi-driver/secrets-store-csi-driver/1.6.0)
 Per-chart catalog: [CATALOG.md](recipes/secrets-store-csi-driver/secrets-store-csi-driver/1.6.0/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/secrets-store-csi-driver/secrets-store-csi-driver/1.6.0/helm-pain-report.yaml)
@@ -824,9 +827,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install secrets-store-csi-driver:v1.6.0 --space secrets-store-csi-driver --base default --namespace kube-system
+cub package install oci://ghcr.io/confighub/workshop-packages/secrets-store-csi-driver:v1.6.0 --space secrets-store-csi-driver --base default --namespace kube-system
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/secrets-store-csi-driver:v1.6.0@sha256:211ddeff91a62d8477c5c740421bc9db8dd897b10a7295d1f3c2860e70ed8e2a --base default --work-dir <tmp> --non-interactive --namespace kube-system
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/secrets-store-csi-driver:v1.6.0@sha256:211ddeff91a62d8477c5c740421bc9db8dd897b10a7295d1f3c2860e70ed8e2a --base default --work-dir <tmp> --non-interactive --namespace kube-system
 ```
 
 Variants:
@@ -864,7 +867,7 @@ Start base readiness: render-only
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: ha (curated proof lane - bespoke teaching needed)
-Installer package OCI: `oci://ghcr.io/confighub/packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5`
 Source package: [packages/prometheus-community/prometheus/29.8.0](packages/prometheus-community/prometheus/29.8.0)
 Per-chart catalog: [CATALOG.md](recipes/prometheus-community/prometheus/29.8.0/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/prometheus-community/prometheus/29.8.0/helm-pain-report.yaml)
@@ -873,9 +876,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install prometheus:v29.8.0 --space prometheus --base server-only-ephemeral --namespace monitoring
+cub package install oci://ghcr.io/confighub/workshop-packages/prometheus:v29.8.0 --space prometheus --base server-only-ephemeral --namespace monitoring
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5 --base server-only-ephemeral --work-dir <tmp> --non-interactive --namespace monitoring
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5 --base server-only-ephemeral --work-dir <tmp> --non-interactive --namespace monitoring
 ```
 
 Variants:
@@ -913,7 +916,7 @@ Start base readiness: render-only
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: -
-Installer package OCI: `oci://ghcr.io/confighub/packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b`
 Source package: [packages/bitnami/mongodb/19.0.7](packages/bitnami/mongodb/19.0.7)
 Per-chart catalog: [CATALOG.md](recipes/bitnami/mongodb/19.0.7/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/bitnami/mongodb/19.0.7/helm-pain-report.yaml)
@@ -922,9 +925,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install mongodb:v19.0.7 --space mongodb --base existing-secret-replicaset --namespace mongodb
+cub package install oci://ghcr.io/confighub/workshop-packages/mongodb:v19.0.7 --space mongodb --base existing-secret-replicaset --namespace mongodb
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b --base existing-secret-replicaset --work-dir <tmp> --non-interactive --namespace mongodb
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b --base existing-secret-replicaset --work-dir <tmp> --non-interactive --namespace mongodb
 ```
 
 Variants:
@@ -962,7 +965,7 @@ Start base readiness: render-only
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 2/2; GitOps live 2/2; live parity 2/2
 Hard gap: existing-secret (chart ships no Secret toggle)
-Installer package OCI: `oci://ghcr.io/confighub/packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0`
 Source package: [packages/bitnami/nginx/24.0.2](packages/bitnami/nginx/24.0.2)
 Per-chart catalog: [CATALOG.md](recipes/bitnami/nginx/24.0.2/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/bitnami/nginx/24.0.2/helm-pain-report.yaml)
@@ -971,9 +974,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install bitnami-nginx:v24.0.2 --space bitnami-nginx --base http-clusterip --namespace nginx
+cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.2 --space bitnami-nginx --base http-clusterip --namespace nginx
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0 --base http-clusterip --work-dir <tmp> --non-interactive --namespace nginx
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0 --base http-clusterip --work-dir <tmp> --non-interactive --namespace nginx
 ```
 
 Variants:
@@ -1011,7 +1014,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 1/2; GitOps live 1/2; live parity 1/2
 Hard gap: ha (tempo single-binary chart; HA is the separate tempo-distributed chart)
-Installer package OCI: `oci://ghcr.io/confighub/packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707`
 Source package: [packages/grafana/tempo/1.24.4](packages/grafana/tempo/1.24.4)
 Per-chart catalog: [CATALOG.md](recipes/grafana/tempo/1.24.4/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/grafana/tempo/1.24.4/helm-pain-report.yaml)
@@ -1020,9 +1023,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install tempo:v1.24.4 --space tempo --base local-persistent --namespace tempo
+cub package install oci://ghcr.io/confighub/workshop-packages/tempo:v1.24.4 --space tempo --base local-persistent --namespace tempo
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707 --base local-persistent --work-dir <tmp> --non-interactive --namespace tempo
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707 --base local-persistent --work-dir <tmp> --non-interactive --namespace tempo
 ```
 
 Variants:
@@ -1060,7 +1063,7 @@ Start base readiness: start-here
 Strongest evidence: live-helm-vs-confighub-parity
 Proof lanes: render parity 2/2; ConfigHub 2/2; local live 1/2; GitOps live 1/2; live parity 1/2
 Hard gap: ha (curated proof lane - bespoke teaching needed)
-Installer package OCI: `oci://ghcr.io/confighub/packages/consul:v2.0.0@sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e`
+Installer package OCI: `oci://ghcr.io/confighub/workshop-packages/consul:v2.0.0@sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e`
 Source package: [packages/hashicorp/consul/2.0.0](packages/hashicorp/consul/2.0.0)
 Per-chart catalog: [CATALOG.md](recipes/hashicorp/consul/2.0.0/CATALOG.md)
 Helm pain report: [helm-pain-report.yaml](recipes/hashicorp/consul/2.0.0/helm-pain-report.yaml)
@@ -1069,9 +1072,9 @@ Start here:
 
 ```sh
 # install into a ConfigHub Space
-cub package install consul:v2.0.0 --space consul --base default-control-plane --namespace consul
+cub package install oci://ghcr.io/confighub/workshop-packages/consul:v2.0.0 --space consul --base default-control-plane --namespace consul
 # or render locally from the exact package, with no Space
-cub installer setup --pull oci://ghcr.io/confighub/packages/consul:v2.0.0@sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e --base default-control-plane --work-dir <tmp> --non-interactive --namespace consul
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/consul:v2.0.0@sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e --base default-control-plane --work-dir <tmp> --non-interactive --namespace consul
 ```
 
 Variants:
@@ -1112,184 +1115,184 @@ need catalog promotion review before support is claimed.
 
 | Chart | Status | Bucket | Evidence | Start With | Package OCI | Hard Gap | Catalog |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bitnami/redis@25.5.3 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | reuse-existing-secret | `oci://ghcr.io/confighub/packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f` | - | [CATALOG.md](recipes/bitnami/redis/25.5.3/CATALOG.md) |
-| metrics-server/metrics-server@3.13.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.13.0@sha256:682e4610d70e6ad31dfc87c1a04ec2172cd2e5446ae3ff1e2ecaa8c6c2356127` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/metrics-server/metrics-server/3.13.0/CATALOG.md) |
-| ingress-nginx/ingress-nginx@4.15.1 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | internal-clusterip | `oci://ghcr.io/confighub/packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38` | - | [CATALOG.md](recipes/ingress-nginx/ingress-nginx/4.15.1/CATALOG.md) |
-| jetstack/cert-manager@v1.20.2 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | crds-enabled | `oci://ghcr.io/confighub/packages/cert-manager:v1.20.2@sha256:9e611f6573fdf19f9f532482ea00d527ed6351acae979c6d15a0055d77921ef5` | - | [CATALOG.md](recipes/jetstack/cert-manager/v1.20.2/CATALOG.md) |
-| external-secrets/external-secrets@2.5.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/external-secrets:v2.5.0@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb` | - | [CATALOG.md](recipes/external-secrets/external-secrets/2.5.0/CATALOG.md) |
-| argo-cd/argo-cd@9.5.15 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/argo-cd-helm:v9.5.15@sha256:99905bdd2e18e2a2dd221b57a9ced594e610b7db551ae5667e935be17f5b798e` | ha (curated proof lane - bespoke teaching needed) | [CATALOG.md](recipes/argo-cd/argo-cd/9.5.15/CATALOG.md) |
-| bitnami/postgresql@18.6.7 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | existing-secret | `oci://ghcr.io/confighub/packages/postgresql:v18.6.7@sha256:ba96ec56f86c900cd4bece06bcd27545cdf2ce6065bcf7153486a62abd89be00` | ha (curated proof lane - bespoke teaching needed) | [CATALOG.md](recipes/bitnami/postgresql/18.6.7/CATALOG.md) |
-| bitnami/rabbitmq@16.0.14 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | existing-secret | `oci://ghcr.io/confighub/packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30` | ha (curated proof lane - bespoke teaching needed) | [CATALOG.md](recipes/bitnami/rabbitmq/16.0.14/CATALOG.md) |
-| prometheus-community/kube-prometheus-stack@85.3.3 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/kube-prometheus-stack:v85.3.3@sha256:27200adce3d7c5fa9cde7d9e8219d605c6b7c14e092925e69c208784cdd6c2cf` | - | [CATALOG.md](recipes/prometheus-community/kube-prometheus-stack/85.3.3/CATALOG.md) |
-| grafana/loki@7.0.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | single-binary-filesystem | `oci://ghcr.io/confighub/packages/loki:v7.0.0@sha256:7aff5d06c8c241f307494406f7119da9e74c5a6871de2ff7da9e385a1abf3f2a` | - | [CATALOG.md](recipes/grafana/loki/7.0.0/CATALOG.md) |
-| longhorn/longhorn@1.11.2 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/longhorn:v1.11.2@sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67` | - | [CATALOG.md](recipes/longhorn/longhorn/1.11.2/CATALOG.md) |
-| bitnami/mysql@14.0.3 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | existing-secret | `oci://ghcr.io/confighub/packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9` | ha (curated proof lane - bespoke teaching needed) | [CATALOG.md](recipes/bitnami/mysql/14.0.3/CATALOG.md) |
-| grafana/grafana@10.5.15 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | existing-secret-ingress | `oci://ghcr.io/confighub/packages/grafana:v10.5.15@sha256:6b4a5d1ebf104fb5214504017f3bea306aa604e97aa2b7830248da821232c3c3` | - | [CATALOG.md](recipes/grafana/grafana/10.5.15/CATALOG.md) |
-| hashicorp/vault@0.32.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/vault:v0.32.0@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a` | - | [CATALOG.md](recipes/hashicorp/vault/0.32.0/CATALOG.md) |
-| secrets-store-csi-driver/secrets-store-csi-driver@1.6.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/secrets-store-csi-driver:v1.6.0@sha256:211ddeff91a62d8477c5c740421bc9db8dd897b10a7295d1f3c2860e70ed8e2a` | - | [CATALOG.md](recipes/secrets-store-csi-driver/secrets-store-csi-driver/1.6.0/CATALOG.md) |
-| prometheus-community/prometheus@29.8.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | server-only-ephemeral | `oci://ghcr.io/confighub/packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5` | ha (curated proof lane - bespoke teaching needed) | [CATALOG.md](recipes/prometheus-community/prometheus/29.8.0/CATALOG.md) |
-| bitnami/mongodb@19.0.7 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | existing-secret-replicaset | `oci://ghcr.io/confighub/packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b` | - | [CATALOG.md](recipes/bitnami/mongodb/19.0.7/CATALOG.md) |
-| bitnami/nginx@24.0.2 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | http-clusterip | `oci://ghcr.io/confighub/packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/nginx/24.0.2/CATALOG.md) |
-| grafana/tempo@1.24.4 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | local-persistent | `oci://ghcr.io/confighub/packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707` | ha (tempo single-binary chart; HA is the separate tempo-distributed chart) | [CATALOG.md](recipes/grafana/tempo/1.24.4/CATALOG.md) |
-| hashicorp/consul@2.0.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default-control-plane | `oci://ghcr.io/confighub/packages/consul:v2.0.0@sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e` | ha (curated proof lane - bespoke teaching needed) | [CATALOG.md](recipes/hashicorp/consul/2.0.0/CATALOG.md) |
-| argo-cd/argo-cd@10.1.3 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/argo-cd-helm:v10.1.3@sha256:7431e6cdbd7a91a6b02f3f62adfdc6be5f29ff083ea536571159d923adba0aaf` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/argo-cd/argo-cd/10.1.3/CATALOG.md) |
-| argo-cd/argo-cd@10.2.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/argo-cd-helm:v10.2.1@sha256:b4ca81e720ebd1a195d1a97f65b1c7d6cb054fd5981e80fb3d607ec9e98172bb` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/argo-cd/argo-cd/10.2.1/CATALOG.md) |
-| external-secrets/external-secrets@2.7.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/external-secrets:v2.7.0@sha256:f1a948c312b1f03c2720a3738c6b584b0b97f3bff0adc3d5928a1c59fbc87761` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/external-secrets/external-secrets/2.7.0/CATALOG.md) |
-| external-secrets/external-secrets@2.8.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/external-secrets:v2.8.0@sha256:4a4394f82b53fffab0b95733152a80c3fed84cdc72e39b09bc4429bae0051748` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/external-secrets/external-secrets/2.8.0/CATALOG.md) |
-| grafana/alloy@1.11.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/alloy:v1.11.0@sha256:c7b932034083033c2dbd41a9c383de3f37864d87efd1682ab658e51a52ea770a` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/grafana/alloy/1.11.0/CATALOG.md) |
-| grafana/loki@7.1.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/loki:v7.1.0@sha256:cdb7cf1e2c3741ca04897daadde7f1c66335bfa43ef5afe4099fe7e290d613a1` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/grafana/loki/7.1.0/CATALOG.md) |
-| jetstack/cert-manager@v1.21.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/cert-manager:v1.21.0@sha256:fbe39726d4146e107f692ef1841b57bbf27570a4a49ae25b89979d9feb28d0cd` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/jetstack/cert-manager/v1.21.0/CATALOG.md) |
-| kyverno/kyverno-policies@3.8.2 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/kyverno-policies:v3.8.2@sha256:ea27c9f7ca2c4947b826fd21de4350f0fb3c54f202e213769dc4544f15c76b44` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/kyverno/kyverno-policies/3.8.2/CATALOG.md) |
-| kyverno/kyverno@3.8.2 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/kyverno:v3.8.2@sha256:21cf507f287d1fdee385e7384c879874659cbfc8926eb01313cf380b2d21bd50` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/kyverno/kyverno/3.8.2/CATALOG.md) |
-| longhorn/longhorn@1.12.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/longhorn:v1.12.0@sha256:d9e3f68993dfdb7d0f23cef168135633a63302ce0624153d5fcebe18ac34443c` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/longhorn/longhorn/1.12.0/CATALOG.md) |
-| metallb/metallb@0.16.1 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/metallb:v0.16.1@sha256:01f137f8067b6c5390509cdfe051ada3c4e2dc2f0066ff56f690abd7cd79e77b` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/metallb/metallb/0.16.1/CATALOG.md) |
-| metrics-server/metrics-server@3.13.1 | catalog-candidate | - | - | default | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.13.1@sha256:ae2c7fad50add92edd4864cfe08ec92c46eb041d9e8f7014a4504a77297b409f` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/metrics-server/metrics-server/3.13.1/CATALOG.md) |
-| oauth2-proxy/oauth2-proxy@10.7.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/oauth2-proxy:v10.7.0@sha256:bb1d413df85d11af6e663eb555d3c787b68302327a5a8e63e4d3bf82c32ae560` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/oauth2-proxy/oauth2-proxy/10.7.0/CATALOG.md) |
-| policy-reporter/policy-reporter@3.9.1 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/policy-reporter:v3.9.1@sha256:ea3a17de77d3575076f97d19390e47f41ca0ef4a4c7450e8dd5bcb6cefe26af1` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/policy-reporter/policy-reporter/3.9.1/CATALOG.md) |
-| prometheus-community/kube-prometheus-stack@87.15.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/kube-prometheus-stack:v87.15.1@sha256:a253094343d45b3f85206fb32fd85faf0ed3ac29b80bfc072a7cf423a84a71c9` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/prometheus-community/kube-prometheus-stack/87.15.1/CATALOG.md) |
-| prometheus-community/kube-prometheus-stack@87.19.2 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/kube-prometheus-stack:v87.19.2@sha256:c6efc87e7fed1b1c8f7b6072c2264a312f50d7b6bc9f7a1bf040f96fe4051297` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/prometheus-community/kube-prometheus-stack/87.19.2/CATALOG.md) |
-| prometheus-community/prometheus-blackbox-exporter@11.15.1 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/prometheus-blackbox-exporter:v11.15.1@sha256:c3145a6ca3e6ff14988019720c0a03705543e13c57849a9b27e6d5b307263d6e` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/prometheus-community/prometheus-blackbox-exporter/11.15.1/CATALOG.md) |
-| stakater/reloader@2.2.14 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/reloader:v2.2.14@sha256:549bc2e8d0cf16eaa90b64e9b68c183de66d6aa11d885e5aac603e8bd0ad891d` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/stakater/reloader/2.2.14/CATALOG.md) |
-| traefik/traefik@41.0.2 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/traefik:v41.0.2@sha256:740850f521fe40a8fa44ac7bc023fd4d3eff3de4739adac38f716da49d43a666` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/traefik/traefik/41.0.2/CATALOG.md) |
-| velero/velero@12.1.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/velero/velero/12.1.0/CATALOG.md) |
-| aqua/trivy-operator@0.32.1 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/trivy-operator:v0.32.1@sha256:7e349c9b338908232ab79a54ece2767575d4cfd2e4a81647d0239b20b99f58d1` | - | [CATALOG.md](recipes/aqua/trivy-operator/0.32.1/CATALOG.md) |
-| argo-cd/argo-cd@10.20.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29` | - | [CATALOG.md](recipes/argo-cd/argo-cd/10.20.0/CATALOG.md) |
-| argo-cd/argo-cd@10.7.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/argo-cd-helm:v10.7.0@sha256:cd2dc9e7bcffdb1fb892993eab2d9dc7be36ca73c87849bd3f9a395ac4c2e4e5` | - | [CATALOG.md](recipes/argo-cd/argo-cd/10.7.0/CATALOG.md) |
-| argo-cd/argo-cd@9.5.17 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/argo-cd-helm:v9.5.17@sha256:fe4ceda053593289aea2e12da5a65360c22cf171dd1e9d6ff3944cb59f7d5df4` | - | [CATALOG.md](recipes/argo-cd/argo-cd/9.5.17/CATALOG.md) |
-| argo-cd/argo-events@2.4.21 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/argo-events:v2.4.21@sha256:0450f33d53d534b19a08e3ef98a28132b3dc45a8682c18ad8e84885783f005db` | - | [CATALOG.md](recipes/argo-cd/argo-events/2.4.21/CATALOG.md) |
-| argo-cd/argo-rollouts@2.40.9 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/argo-rollouts:v2.40.9@sha256:8dd6969b19930a78f7a4976ac13f0a6e02fb2aa2c5d4d9eeeb1d14f1f1ed30b7` | - | [CATALOG.md](recipes/argo-cd/argo-rollouts/2.40.9/CATALOG.md) |
-| argo-cd/argo-workflows@1.0.14 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/argo-workflows:v1.0.14@sha256:f6a22eb8cc16af1f13603058f5d55e5f4c798b1b1107e20550b3761facb5e8e4` | - | [CATALOG.md](recipes/argo-cd/argo-workflows/1.0.14/CATALOG.md) |
-| argo-cd/argocd-image-updater@1.2.2 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/argocd-image-updater:v1.2.2@sha256:6e78d3e592eedcb265e4cff3d9a9982f7583e889ddcf6b2922ca82587c1c626b` | no-crds (template-baked CRDs; no clean chart toggle yet) | [CATALOG.md](recipes/argo-cd/argocd-image-updater/1.2.2/CATALOG.md) |
-| autoscaler/cluster-autoscaler@9.57.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/cluster-autoscaler:v9.57.0@sha256:bd6321569236ba1310d90223d45b5333acfd86c6111bdc39153bf6a1d025b1fa` | - | [CATALOG.md](recipes/autoscaler/cluster-autoscaler/9.57.0/CATALOG.md) |
-| autoscaler/vertical-pod-autoscaler@0.9.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/vertical-pod-autoscaler:v0.9.0@sha256:e16dcf411cf4ec428b98df74c123d0134277e9875e827bf2d72f2d9a3fd60454` | - | [CATALOG.md](recipes/autoscaler/vertical-pod-autoscaler/0.9.0/CATALOG.md) |
-| aws-controllers-k8s/ec2-chart@1.18.4 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/ack-ec2-controller:v1.18.4@sha256:d1a98ef10b928570c75431a89a256abb0eb553dfbb646a877254660d77a708c3` | - | [CATALOG.md](recipes/aws-controllers-k8s/ec2-chart/1.18.4/CATALOG.md) |
-| aws-controllers-k8s/eks-chart@1.16.3 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/ack-eks-controller:v1.16.3@sha256:6fd7021a0cf4e145dde449f4d877f4d4ecfbb919d2c0f8a7fc3a48ddab8265bc` | - | [CATALOG.md](recipes/aws-controllers-k8s/eks-chart/1.16.3/CATALOG.md) |
-| aws-controllers-k8s/iam-chart@1.7.3 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/ack-iam-controller:v1.7.3@sha256:08ebdbbe384f2aca21fc0bc6cefd42d5ec546f6bf696ebc33e58de2d50bfd243` | - | [CATALOG.md](recipes/aws-controllers-k8s/iam-chart/1.7.3/CATALOG.md) |
-| aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/aws-ebs-csi-driver:v2.59.0@sha256:bd14d5f4650e45fe83ee3d35139cefa308424ebba21bec401a94b861da4cd00e` | - | [CATALOG.md](recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0/CATALOG.md) |
-| aws-ebs-csi-driver/aws-ebs-csi-driver@2.60.1 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/packages/aws-ebs-csi-driver:v2.60.1@sha256:f73bc079d243a235e5b03ef0559a644c6080ca6ffb85a4452ee16f344b6ab24a` | - | [CATALOG.md](recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.60.1/CATALOG.md) |
-| bitnami/apache@11.4.29 | proof-grade | limitation-decision-first | local-kubernetes-live | default | `oci://ghcr.io/confighub/packages/apache:v11.4.29@sha256:7a033772c5d89d24427d23a9b230c05a5523d537b523f2a7f3471515a024a7c3` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/apache/11.4.29/CATALOG.md) |
-| bitnami/contour@21.1.4 | proof-grade | limitation-decision-first | two-cluster-kind-parity | default | `oci://ghcr.io/confighub/packages/contour:v21.1.4@sha256:29bfe42a66fec9f4e9d94b620853915cfba05cc67b5fc24702d9d559b1e25a59` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/contour/21.1.4/CATALOG.md) |
-| bitnami/elasticsearch@22.1.6 | proof-grade | limitation-decision-first | local-kubernetes-live | default | `oci://ghcr.io/confighub/packages/elasticsearch:v22.1.6@sha256:ca175b4de6df70d60d872913a15cfb4ab4eda96c44fd1d80a2f29376cba8a763` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/elasticsearch/22.1.6/CATALOG.md) |
-| bitnami/memcached@8.5.5 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/memcached:v8.5.5@sha256:a84973a47bdff47c1ed09b350a3f44f5c2409d57d45e0750029ad2d3045a7157` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/memcached/8.5.5/CATALOG.md) |
-| bitnami/mongodb@19.0.9 | catalog-candidate | - | - | existing-secret-replicaset | `oci://ghcr.io/confighub/packages/mongodb:v19.0.9@sha256:7091e6d9cf346125321c1043e4684a459ed61d4f3fc1806a9125398a997c839c` | - | [CATALOG.md](recipes/bitnami/mongodb/19.0.9/CATALOG.md) |
-| bitnami/mongodb@19.1.0 | catalog-candidate | - | - | existing-secret-replicaset | `oci://ghcr.io/confighub/packages/mongodb:v19.1.0@sha256:11b7b8cfbb1813ba1f90a1a28fd0ff000caea028caea6fdbe0eeadba6852a136` | - | [CATALOG.md](recipes/bitnami/mongodb/19.1.0/CATALOG.md) |
-| bitnami/nginx@24.0.4 | catalog-candidate | - | - | http-clusterip | `oci://ghcr.io/confighub/packages/bitnami-nginx:v24.0.4@sha256:b9bd2662c75e13374bfa4b7e5720e635183018876eb1146b519b750c227ad7fb` | - | [CATALOG.md](recipes/bitnami/nginx/24.0.4/CATALOG.md) |
-| bitnami/nginx@25.0.0 | catalog-candidate | - | - | http-clusterip | `oci://ghcr.io/confighub/packages/bitnami-nginx:v25.0.0@sha256:33f86268b804fd49da59d2a45c6645c1942a6b259219757cd20d73f61a489808` | - | [CATALOG.md](recipes/bitnami/nginx/25.0.0/CATALOG.md) |
-| bitnami/opensearch@2.0.10 | proof-grade | promote-after-review | local-kubernetes-live | default | `oci://ghcr.io/confighub/packages/opensearch:v2.0.10@sha256:0e6fdc9b2eb17a096c4cee18110f18ab5347fb29f049c7322d005ce07da80c78` | - | [CATALOG.md](recipes/bitnami/opensearch/2.0.10/CATALOG.md) |
-| bitnami/phpmyadmin@20.0.0 | proof-grade | limitation-decision-first | local-kubernetes-live | default | `oci://ghcr.io/confighub/packages/phpmyadmin:v20.0.0@sha256:b09f49035e0c37eff30ca211b53eb94a1c214280e202ff1437f847886810bd8f` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/phpmyadmin/20.0.0/CATALOG.md) |
-| bitnami/postgresql@18.6.10 | catalog-candidate | - | - | existing-secret | `oci://ghcr.io/confighub/packages/postgresql:v18.6.10@sha256:e47591ac28ac2d9a67ff3b7df0d7da564c9e948410cda644cd7eea57f3d560f3` | - | [CATALOG.md](recipes/bitnami/postgresql/18.6.10/CATALOG.md) |
-| bitnami/postgresql@18.7.0 | catalog-candidate | - | - | existing-secret | `oci://ghcr.io/confighub/packages/postgresql:v18.7.0@sha256:40d2f3d8b167f4d9c95b95e32250c6fd292a778cc3fdd93bbbe795476cd5dd7c` | - | [CATALOG.md](recipes/bitnami/postgresql/18.7.0/CATALOG.md) |
-| bitnami/redis@27.0.0 | catalog-candidate | - | - | reuse-existing-secret | `oci://ghcr.io/confighub/packages/bitnami-redis:v27.0.0@sha256:dbd4b911f409488209fe8ade9d45c81a195b5da0106a7ae781b99c9462f66691` | - | [CATALOG.md](recipes/bitnami/redis/27.0.0/CATALOG.md) |
-| bitnami/spark@10.0.3 | proof-grade | limitation-decision-first | local-kubernetes-live | default | `oci://ghcr.io/confighub/packages/spark:v10.0.3@sha256:4b7d3352f4263426fdb74ae4edc5ee722feef05699ecd09cc0dedca224fa0a95` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/spark/10.0.3/CATALOG.md) |
-| bitnami/zookeeper@13.8.7 | proof-grade | limitation-decision-first | local-kubernetes-live | default | `oci://ghcr.io/confighub/packages/zookeeper:v13.8.7@sha256:951f5a82c20c8b4a644d3344c177c4468acd05bd0d91a62d644f6a723632190b` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/zookeeper/13.8.7/CATALOG.md) |
-| cloudnative-pg/cloudnative-pg@0.28.2 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/cloudnative-pg:v0.28.2@sha256:9771e69482c744aafe536590a435f63206d541c0ef0017c5f47707145f139da2` | - | [CATALOG.md](recipes/cloudnative-pg/cloudnative-pg/0.28.2/CATALOG.md) |
-| cloudnative-pg/cloudnative-pg@0.29.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/cloudnative-pg:v0.29.0@sha256:0b81eaf4a0ef721ee0f3d1f5dadb5fa801dd3bf60c6948079fac4f2c183749ef` | - | [CATALOG.md](recipes/cloudnative-pg/cloudnative-pg/0.29.0/CATALOG.md) |
-| cloudpirates/nginx@0.16.1 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/cloudpirates-nginx:v0.16.1@sha256:bf39237c23bf915310e9e7b4c8ded8d14bc7285e32142a3a969b53c13fcb2c70` | - | [CATALOG.md](recipes/cloudpirates/nginx/0.16.1/CATALOG.md) |
-| cloudpirates/rabbitmq@0.21.13 | proof-grade | promote-after-review | render-parity | default | `oci://ghcr.io/confighub/packages/cloudpirates-rabbitmq:v0.21.13@sha256:8337f77a74ca90b01e8255c58f797feb6544d7c96d66276fa17efd720d776a78` | - | [CATALOG.md](recipes/cloudpirates/rabbitmq/0.21.13/CATALOG.md) |
-| cloudpirates/redis@0.34.11 | proof-grade | promote-after-review | render-parity | default | `oci://ghcr.io/confighub/packages/cloudpirates-redis:v0.34.11@sha256:71421fdfe6d7fd137c7014449150967d2ba6278927749786c95367e408fbfb6e` | - | [CATALOG.md](recipes/cloudpirates/redis/0.34.11/CATALOG.md) |
-| coredns/coredns@1.45.2 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/coredns:v1.45.2@sha256:81d61eda614fc017bdbd858a710a9d27ac2c4d369a77589e10d742595414664b` | - | [CATALOG.md](recipes/coredns/coredns/1.45.2/CATALOG.md) |
+| bitnami/redis@25.5.3 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | reuse-existing-secret | `oci://ghcr.io/confighub/workshop-packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f` | - | [CATALOG.md](recipes/bitnami/redis/25.5.3/CATALOG.md) |
+| metrics-server/metrics-server@3.13.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.0@sha256:3d2a407aad9d398b31c30146e9ea58e429cbfbddef0fbe21d768c73cb0500dfc` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/metrics-server/metrics-server/3.13.0/CATALOG.md) |
+| ingress-nginx/ingress-nginx@4.15.1 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | internal-clusterip | `oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38` | - | [CATALOG.md](recipes/ingress-nginx/ingress-nginx/4.15.1/CATALOG.md) |
+| jetstack/cert-manager@v1.20.2 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | crds-enabled | `oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.20.2@sha256:9e611f6573fdf19f9f532482ea00d527ed6351acae979c6d15a0055d77921ef5` | - | [CATALOG.md](recipes/jetstack/cert-manager/v1.20.2/CATALOG.md) |
+| external-secrets/external-secrets@2.5.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/external-secrets:v2.5.0@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb` | - | [CATALOG.md](recipes/external-secrets/external-secrets/2.5.0/CATALOG.md) |
+| argo-cd/argo-cd@9.5.15 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v9.5.15@sha256:99905bdd2e18e2a2dd221b57a9ced594e610b7db551ae5667e935be17f5b798e` | ha (curated proof lane - bespoke teaching needed) | [CATALOG.md](recipes/argo-cd/argo-cd/9.5.15/CATALOG.md) |
+| bitnami/postgresql@18.6.7 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | existing-secret | `oci://ghcr.io/confighub/workshop-packages/postgresql:v18.6.7@sha256:ba96ec56f86c900cd4bece06bcd27545cdf2ce6065bcf7153486a62abd89be00` | ha (curated proof lane - bespoke teaching needed) | [CATALOG.md](recipes/bitnami/postgresql/18.6.7/CATALOG.md) |
+| bitnami/rabbitmq@16.0.14 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | existing-secret | `oci://ghcr.io/confighub/workshop-packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30` | ha (curated proof lane - bespoke teaching needed) | [CATALOG.md](recipes/bitnami/rabbitmq/16.0.14/CATALOG.md) |
+| prometheus-community/kube-prometheus-stack@85.3.3 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v85.3.3@sha256:27200adce3d7c5fa9cde7d9e8219d605c6b7c14e092925e69c208784cdd6c2cf` | - | [CATALOG.md](recipes/prometheus-community/kube-prometheus-stack/85.3.3/CATALOG.md) |
+| grafana/loki@7.0.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | single-binary-filesystem | `oci://ghcr.io/confighub/workshop-packages/loki:v7.0.0@sha256:7aff5d06c8c241f307494406f7119da9e74c5a6871de2ff7da9e385a1abf3f2a` | - | [CATALOG.md](recipes/grafana/loki/7.0.0/CATALOG.md) |
+| longhorn/longhorn@1.11.2 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/longhorn:v1.11.2@sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67` | - | [CATALOG.md](recipes/longhorn/longhorn/1.11.2/CATALOG.md) |
+| bitnami/mysql@14.0.3 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | existing-secret | `oci://ghcr.io/confighub/workshop-packages/mysql:v14.0.3@sha256:3c72e1c46034bcbeb759237da02a4ba9736ec972e2170b862a17ab7138a6d6f9` | ha (curated proof lane - bespoke teaching needed) | [CATALOG.md](recipes/bitnami/mysql/14.0.3/CATALOG.md) |
+| grafana/grafana@10.5.15 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | existing-secret-ingress | `oci://ghcr.io/confighub/workshop-packages/grafana:v10.5.15@sha256:6b4a5d1ebf104fb5214504017f3bea306aa604e97aa2b7830248da821232c3c3` | - | [CATALOG.md](recipes/grafana/grafana/10.5.15/CATALOG.md) |
+| hashicorp/vault@0.32.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/vault:v0.32.0@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a` | - | [CATALOG.md](recipes/hashicorp/vault/0.32.0/CATALOG.md) |
+| secrets-store-csi-driver/secrets-store-csi-driver@1.6.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/secrets-store-csi-driver:v1.6.0@sha256:211ddeff91a62d8477c5c740421bc9db8dd897b10a7295d1f3c2860e70ed8e2a` | - | [CATALOG.md](recipes/secrets-store-csi-driver/secrets-store-csi-driver/1.6.0/CATALOG.md) |
+| prometheus-community/prometheus@29.8.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | server-only-ephemeral | `oci://ghcr.io/confighub/workshop-packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5` | ha (curated proof lane - bespoke teaching needed) | [CATALOG.md](recipes/prometheus-community/prometheus/29.8.0/CATALOG.md) |
+| bitnami/mongodb@19.0.7 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | existing-secret-replicaset | `oci://ghcr.io/confighub/workshop-packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b` | - | [CATALOG.md](recipes/bitnami/mongodb/19.0.7/CATALOG.md) |
+| bitnami/nginx@24.0.2 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | http-clusterip | `oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/nginx/24.0.2/CATALOG.md) |
+| grafana/tempo@1.24.4 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | local-persistent | `oci://ghcr.io/confighub/workshop-packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707` | ha (tempo single-binary chart; HA is the separate tempo-distributed chart) | [CATALOG.md](recipes/grafana/tempo/1.24.4/CATALOG.md) |
+| hashicorp/consul@2.0.0 | catalog-supported | try-from-public-catalog | live-helm-vs-confighub-parity | default-control-plane | `oci://ghcr.io/confighub/workshop-packages/consul:v2.0.0@sha256:cd9acaf54da1520129fbdc6690916d711467184a9b5fd298480b5a5a31ca7a3e` | ha (curated proof lane - bespoke teaching needed) | [CATALOG.md](recipes/hashicorp/consul/2.0.0/CATALOG.md) |
+| argo-cd/argo-cd@10.1.3 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.1.3@sha256:7431e6cdbd7a91a6b02f3f62adfdc6be5f29ff083ea536571159d923adba0aaf` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/argo-cd/argo-cd/10.1.3/CATALOG.md) |
+| argo-cd/argo-cd@10.2.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.2.1@sha256:b4ca81e720ebd1a195d1a97f65b1c7d6cb054fd5981e80fb3d607ec9e98172bb` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/argo-cd/argo-cd/10.2.1/CATALOG.md) |
+| external-secrets/external-secrets@2.7.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/external-secrets:v2.7.0@sha256:f1a948c312b1f03c2720a3738c6b584b0b97f3bff0adc3d5928a1c59fbc87761` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/external-secrets/external-secrets/2.7.0/CATALOG.md) |
+| external-secrets/external-secrets@2.8.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/external-secrets:v2.8.0@sha256:4a4394f82b53fffab0b95733152a80c3fed84cdc72e39b09bc4429bae0051748` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/external-secrets/external-secrets/2.8.0/CATALOG.md) |
+| grafana/alloy@1.11.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/alloy:v1.11.0@sha256:c7b932034083033c2dbd41a9c383de3f37864d87efd1682ab658e51a52ea770a` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/grafana/alloy/1.11.0/CATALOG.md) |
+| grafana/loki@7.1.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/loki:v7.1.0@sha256:cdb7cf1e2c3741ca04897daadde7f1c66335bfa43ef5afe4099fe7e290d613a1` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/grafana/loki/7.1.0/CATALOG.md) |
+| jetstack/cert-manager@v1.21.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.0@sha256:fbe39726d4146e107f692ef1841b57bbf27570a4a49ae25b89979d9feb28d0cd` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/jetstack/cert-manager/v1.21.0/CATALOG.md) |
+| kyverno/kyverno-policies@3.8.2 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/kyverno-policies:v3.8.2@sha256:ea27c9f7ca2c4947b826fd21de4350f0fb3c54f202e213769dc4544f15c76b44` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/kyverno/kyverno-policies/3.8.2/CATALOG.md) |
+| kyverno/kyverno@3.8.2 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/kyverno:v3.8.2@sha256:21cf507f287d1fdee385e7384c879874659cbfc8926eb01313cf380b2d21bd50` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/kyverno/kyverno/3.8.2/CATALOG.md) |
+| longhorn/longhorn@1.12.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/longhorn:v1.12.0@sha256:d9e3f68993dfdb7d0f23cef168135633a63302ce0624153d5fcebe18ac34443c` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/longhorn/longhorn/1.12.0/CATALOG.md) |
+| metallb/metallb@0.16.1 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/metallb:v0.16.1@sha256:01f137f8067b6c5390509cdfe051ada3c4e2dc2f0066ff56f690abd7cd79e77b` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/metallb/metallb/0.16.1/CATALOG.md) |
+| metrics-server/metrics-server@3.13.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.1@sha256:8b3d126b1bf1b9e4c8dc16079c7353f690ce84eae300287a3d0b999a06cc3f1f` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/metrics-server/metrics-server/3.13.1/CATALOG.md) |
+| oauth2-proxy/oauth2-proxy@10.7.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/oauth2-proxy:v10.7.0@sha256:bb1d413df85d11af6e663eb555d3c787b68302327a5a8e63e4d3bf82c32ae560` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/oauth2-proxy/oauth2-proxy/10.7.0/CATALOG.md) |
+| policy-reporter/policy-reporter@3.9.1 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/policy-reporter:v3.9.1@sha256:ea3a17de77d3575076f97d19390e47f41ca0ef4a4c7450e8dd5bcb6cefe26af1` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/policy-reporter/policy-reporter/3.9.1/CATALOG.md) |
+| prometheus-community/kube-prometheus-stack@87.15.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v87.15.1@sha256:a253094343d45b3f85206fb32fd85faf0ed3ac29b80bfc072a7cf423a84a71c9` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/prometheus-community/kube-prometheus-stack/87.15.1/CATALOG.md) |
+| prometheus-community/kube-prometheus-stack@87.19.2 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v87.19.2@sha256:c6efc87e7fed1b1c8f7b6072c2264a312f50d7b6bc9f7a1bf040f96fe4051297` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/prometheus-community/kube-prometheus-stack/87.19.2/CATALOG.md) |
+| prometheus-community/prometheus-blackbox-exporter@11.15.1 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/prometheus-blackbox-exporter:v11.15.1@sha256:c3145a6ca3e6ff14988019720c0a03705543e13c57849a9b27e6d5b307263d6e` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/prometheus-community/prometheus-blackbox-exporter/11.15.1/CATALOG.md) |
+| stakater/reloader@2.2.14 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/reloader:v2.2.14@sha256:549bc2e8d0cf16eaa90b64e9b68c183de66d6aa11d885e5aac603e8bd0ad891d` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/stakater/reloader/2.2.14/CATALOG.md) |
+| traefik/traefik@41.0.2 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/traefik:v41.0.2@sha256:740850f521fe40a8fa44ac7bc023fd4d3eff3de4739adac38f716da49d43a666` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/traefik/traefik/41.0.2/CATALOG.md) |
+| velero/velero@12.1.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109` | - | [CATALOG.md](data/kubara-catalog-release/recipe-views/recipes/velero/velero/12.1.0/CATALOG.md) |
+| aqua/trivy-operator@0.32.1 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/trivy-operator:v0.32.1@sha256:7e349c9b338908232ab79a54ece2767575d4cfd2e4a81647d0239b20b99f58d1` | - | [CATALOG.md](recipes/aqua/trivy-operator/0.32.1/CATALOG.md) |
+| argo-cd/argo-cd@10.20.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29` | - | [CATALOG.md](recipes/argo-cd/argo-cd/10.20.0/CATALOG.md) |
+| argo-cd/argo-cd@10.7.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.7.0@sha256:cd2dc9e7bcffdb1fb892993eab2d9dc7be36ca73c87849bd3f9a395ac4c2e4e5` | - | [CATALOG.md](recipes/argo-cd/argo-cd/10.7.0/CATALOG.md) |
+| argo-cd/argo-cd@9.5.17 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v9.5.17@sha256:fe4ceda053593289aea2e12da5a65360c22cf171dd1e9d6ff3944cb59f7d5df4` | - | [CATALOG.md](recipes/argo-cd/argo-cd/9.5.17/CATALOG.md) |
+| argo-cd/argo-events@2.4.21 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/argo-events:v2.4.21@sha256:0450f33d53d534b19a08e3ef98a28132b3dc45a8682c18ad8e84885783f005db` | - | [CATALOG.md](recipes/argo-cd/argo-events/2.4.21/CATALOG.md) |
+| argo-cd/argo-rollouts@2.40.9 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.40.9@sha256:8dd6969b19930a78f7a4976ac13f0a6e02fb2aa2c5d4d9eeeb1d14f1f1ed30b7` | - | [CATALOG.md](recipes/argo-cd/argo-rollouts/2.40.9/CATALOG.md) |
+| argo-cd/argo-workflows@1.0.14 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/argo-workflows:v1.0.14@sha256:f6a22eb8cc16af1f13603058f5d55e5f4c798b1b1107e20550b3761facb5e8e4` | - | [CATALOG.md](recipes/argo-cd/argo-workflows/1.0.14/CATALOG.md) |
+| argo-cd/argocd-image-updater@1.2.2 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.2.2@sha256:6e78d3e592eedcb265e4cff3d9a9982f7583e889ddcf6b2922ca82587c1c626b` | no-crds (template-baked CRDs; no clean chart toggle yet) | [CATALOG.md](recipes/argo-cd/argocd-image-updater/1.2.2/CATALOG.md) |
+| autoscaler/cluster-autoscaler@9.57.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/cluster-autoscaler:v9.57.0@sha256:bd6321569236ba1310d90223d45b5333acfd86c6111bdc39153bf6a1d025b1fa` | - | [CATALOG.md](recipes/autoscaler/cluster-autoscaler/9.57.0/CATALOG.md) |
+| autoscaler/vertical-pod-autoscaler@0.9.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/vertical-pod-autoscaler:v0.9.0@sha256:e16dcf411cf4ec428b98df74c123d0134277e9875e827bf2d72f2d9a3fd60454` | - | [CATALOG.md](recipes/autoscaler/vertical-pod-autoscaler/0.9.0/CATALOG.md) |
+| aws-controllers-k8s/ec2-chart@1.18.4 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/ack-ec2-controller:v1.18.4@sha256:d1a98ef10b928570c75431a89a256abb0eb553dfbb646a877254660d77a708c3` | - | [CATALOG.md](recipes/aws-controllers-k8s/ec2-chart/1.18.4/CATALOG.md) |
+| aws-controllers-k8s/eks-chart@1.16.3 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.16.3@sha256:6fd7021a0cf4e145dde449f4d877f4d4ecfbb919d2c0f8a7fc3a48ddab8265bc` | - | [CATALOG.md](recipes/aws-controllers-k8s/eks-chart/1.16.3/CATALOG.md) |
+| aws-controllers-k8s/iam-chart@1.7.3 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.7.3@sha256:08ebdbbe384f2aca21fc0bc6cefd42d5ec546f6bf696ebc33e58de2d50bfd243` | - | [CATALOG.md](recipes/aws-controllers-k8s/iam-chart/1.7.3/CATALOG.md) |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.59.0@sha256:bd14d5f4650e45fe83ee3d35139cefa308424ebba21bec401a94b861da4cd00e` | - | [CATALOG.md](recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0/CATALOG.md) |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.60.1 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.60.1@sha256:f73bc079d243a235e5b03ef0559a644c6080ca6ffb85a4452ee16f344b6ab24a` | - | [CATALOG.md](recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.60.1/CATALOG.md) |
+| bitnami/apache@11.4.29 | proof-grade | limitation-decision-first | local-kubernetes-live | default | `oci://ghcr.io/confighub/workshop-packages/apache:v11.4.29@sha256:7a033772c5d89d24427d23a9b230c05a5523d537b523f2a7f3471515a024a7c3` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/apache/11.4.29/CATALOG.md) |
+| bitnami/contour@21.1.4 | proof-grade | limitation-decision-first | two-cluster-kind-parity | default | `oci://ghcr.io/confighub/workshop-packages/contour:v21.1.4@sha256:29bfe42a66fec9f4e9d94b620853915cfba05cc67b5fc24702d9d559b1e25a59` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/contour/21.1.4/CATALOG.md) |
+| bitnami/elasticsearch@22.1.6 | proof-grade | limitation-decision-first | local-kubernetes-live | default | `oci://ghcr.io/confighub/workshop-packages/elasticsearch:v22.1.6@sha256:ca175b4de6df70d60d872913a15cfb4ab4eda96c44fd1d80a2f29376cba8a763` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/elasticsearch/22.1.6/CATALOG.md) |
+| bitnami/memcached@8.5.5 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/memcached:v8.5.5@sha256:a84973a47bdff47c1ed09b350a3f44f5c2409d57d45e0750029ad2d3045a7157` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/memcached/8.5.5/CATALOG.md) |
+| bitnami/mongodb@19.0.9 | catalog-candidate | - | - | existing-secret-replicaset | `oci://ghcr.io/confighub/workshop-packages/mongodb:v19.0.9@sha256:7091e6d9cf346125321c1043e4684a459ed61d4f3fc1806a9125398a997c839c` | - | [CATALOG.md](recipes/bitnami/mongodb/19.0.9/CATALOG.md) |
+| bitnami/mongodb@19.1.0 | catalog-candidate | - | - | existing-secret-replicaset | `oci://ghcr.io/confighub/workshop-packages/mongodb:v19.1.0@sha256:11b7b8cfbb1813ba1f90a1a28fd0ff000caea028caea6fdbe0eeadba6852a136` | - | [CATALOG.md](recipes/bitnami/mongodb/19.1.0/CATALOG.md) |
+| bitnami/nginx@24.0.4 | catalog-candidate | - | - | http-clusterip | `oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.4@sha256:b9bd2662c75e13374bfa4b7e5720e635183018876eb1146b519b750c227ad7fb` | - | [CATALOG.md](recipes/bitnami/nginx/24.0.4/CATALOG.md) |
+| bitnami/nginx@25.0.0 | catalog-candidate | - | - | http-clusterip | `oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v25.0.0@sha256:33f86268b804fd49da59d2a45c6645c1942a6b259219757cd20d73f61a489808` | - | [CATALOG.md](recipes/bitnami/nginx/25.0.0/CATALOG.md) |
+| bitnami/opensearch@2.0.10 | proof-grade | promote-after-review | local-kubernetes-live | default | `oci://ghcr.io/confighub/workshop-packages/opensearch:v2.0.10@sha256:0e6fdc9b2eb17a096c4cee18110f18ab5347fb29f049c7322d005ce07da80c78` | - | [CATALOG.md](recipes/bitnami/opensearch/2.0.10/CATALOG.md) |
+| bitnami/phpmyadmin@20.0.0 | proof-grade | limitation-decision-first | local-kubernetes-live | default | `oci://ghcr.io/confighub/workshop-packages/phpmyadmin:v20.0.0@sha256:b09f49035e0c37eff30ca211b53eb94a1c214280e202ff1437f847886810bd8f` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/phpmyadmin/20.0.0/CATALOG.md) |
+| bitnami/postgresql@18.6.10 | catalog-candidate | - | - | existing-secret | `oci://ghcr.io/confighub/workshop-packages/postgresql:v18.6.10@sha256:e47591ac28ac2d9a67ff3b7df0d7da564c9e948410cda644cd7eea57f3d560f3` | - | [CATALOG.md](recipes/bitnami/postgresql/18.6.10/CATALOG.md) |
+| bitnami/postgresql@18.7.0 | catalog-candidate | - | - | existing-secret | `oci://ghcr.io/confighub/workshop-packages/postgresql:v18.7.0@sha256:40d2f3d8b167f4d9c95b95e32250c6fd292a778cc3fdd93bbbe795476cd5dd7c` | - | [CATALOG.md](recipes/bitnami/postgresql/18.7.0/CATALOG.md) |
+| bitnami/redis@27.0.0 | catalog-candidate | - | - | reuse-existing-secret | `oci://ghcr.io/confighub/workshop-packages/bitnami-redis:v27.0.0@sha256:dbd4b911f409488209fe8ade9d45c81a195b5da0106a7ae781b99c9462f66691` | - | [CATALOG.md](recipes/bitnami/redis/27.0.0/CATALOG.md) |
+| bitnami/spark@10.0.3 | proof-grade | limitation-decision-first | local-kubernetes-live | default | `oci://ghcr.io/confighub/workshop-packages/spark:v10.0.3@sha256:4b7d3352f4263426fdb74ae4edc5ee722feef05699ecd09cc0dedca224fa0a95` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/spark/10.0.3/CATALOG.md) |
+| bitnami/zookeeper@13.8.7 | proof-grade | limitation-decision-first | local-kubernetes-live | default | `oci://ghcr.io/confighub/workshop-packages/zookeeper:v13.8.7@sha256:951f5a82c20c8b4a644d3344c177c4468acd05bd0d91a62d644f6a723632190b` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/bitnami/zookeeper/13.8.7/CATALOG.md) |
+| cloudnative-pg/cloudnative-pg@0.28.2 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.28.2@sha256:9771e69482c744aafe536590a435f63206d541c0ef0017c5f47707145f139da2` | - | [CATALOG.md](recipes/cloudnative-pg/cloudnative-pg/0.28.2/CATALOG.md) |
+| cloudnative-pg/cloudnative-pg@0.29.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.29.0@sha256:0b81eaf4a0ef721ee0f3d1f5dadb5fa801dd3bf60c6948079fac4f2c183749ef` | - | [CATALOG.md](recipes/cloudnative-pg/cloudnative-pg/0.29.0/CATALOG.md) |
+| cloudpirates/nginx@0.16.1 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/cloudpirates-nginx:v0.16.1@sha256:bf39237c23bf915310e9e7b4c8ded8d14bc7285e32142a3a969b53c13fcb2c70` | - | [CATALOG.md](recipes/cloudpirates/nginx/0.16.1/CATALOG.md) |
+| cloudpirates/rabbitmq@0.21.13 | proof-grade | promote-after-review | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:v0.21.13@sha256:8337f77a74ca90b01e8255c58f797feb6544d7c96d66276fa17efd720d776a78` | - | [CATALOG.md](recipes/cloudpirates/rabbitmq/0.21.13/CATALOG.md) |
+| cloudpirates/redis@0.34.11 | proof-grade | promote-after-review | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis:v0.34.11@sha256:71421fdfe6d7fd137c7014449150967d2ba6278927749786c95367e408fbfb6e` | - | [CATALOG.md](recipes/cloudpirates/redis/0.34.11/CATALOG.md) |
+| coredns/coredns@1.45.2 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/coredns:v1.45.2@sha256:81d61eda614fc017bdbd858a710a9d27ac2c4d369a77589e10d742595414664b` | - | [CATALOG.md](recipes/coredns/coredns/1.45.2/CATALOG.md) |
 | crossplane-stable/crossplane@2.3.1 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/crossplane-stable-crossplane:2.3.1@sha256:fe65a685251072dfacd02537aaea511371f70117324c5c6151bceb919756a616` | - | [CATALOG.md](recipes/crossplane-stable/crossplane/2.3.1/CATALOG.md) |
-| descheduler/descheduler@0.36.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/descheduler:v0.36.0@sha256:c65becc8ba755fe5e77ecd9937a266f1cea3f3e64eca84906871c947ad326a56` | - | [CATALOG.md](recipes/descheduler/descheduler/0.36.0/CATALOG.md) |
-| dex/dex@0.24.0 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/packages/dex:v0.24.0@sha256:e2202b1edbf744d0adfe6771365bb513965a5f21430bf1688427d52bbcd445d0` | - | [CATALOG.md](recipes/dex/dex/0.24.0/CATALOG.md) |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/dra-driver-nvidia-gpu:v0.4.1@sha256:d63673d2615dca05bcab5ccb3961ec97226184b48e7325ed6f5d59c599da0f98` | - | [CATALOG.md](recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1/CATALOG.md) |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/dra-driver-nvidia-gpu:v0.5.0@sha256:f5c4712103632e82675da95f20f0fb3cfd1fb3ffd8655f0084294a4e73055d38` | - | [CATALOG.md](recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0/CATALOG.md) |
-| eks/aws-efa-k8s-device-plugin@v0.5.29 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/aws-efa-k8s-device-plugin:v0.5.29@sha256:fae58dd06ae5ba3f35ceb776658367d9753f2f59488e085e0bfa62b7b4295c14` | - | [CATALOG.md](recipes/eks/aws-efa-k8s-device-plugin/v0.5.29/CATALOG.md) |
-| elastic/eck-operator@3.4.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/eck-operator:v3.4.0@sha256:ba5c168f903397ce2097ccd36efbb9c300e4a0ee56d25dc4b3cd2707248cded0` | - | [CATALOG.md](recipes/elastic/eck-operator/3.4.0/CATALOG.md) |
-| elastic/filebeat@8.5.1 | proof-grade | promote-after-review | in-confighub-proof | default | `oci://ghcr.io/confighub/packages/filebeat:v8.5.1@sha256:8d07c3cc6d0d78ad22681505d6c2c55633d74473282b511ef490307c776da9be` | - | [CATALOG.md](recipes/elastic/filebeat/8.5.1/CATALOG.md) |
-| elastic/kibana@8.5.1 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/packages/kibana:v8.5.1@sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1` | - | [CATALOG.md](recipes/elastic/kibana/8.5.1/CATALOG.md) |
-| elastic/logstash@8.5.1 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/logstash:v8.5.1@sha256:152db8eba6155270700cb5cc508ec8c2b0b7d241def20d36b94dec494e45dac8` | - | [CATALOG.md](recipes/elastic/logstash/8.5.1/CATALOG.md) |
-| elastic/metricbeat@8.5.1 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/packages/metricbeat:v8.5.1@sha256:905082511803c541cb5ac3986d893463c68b4a898f30866cf83e625663e6e784` | - | [CATALOG.md](recipes/elastic/metricbeat/8.5.1/CATALOG.md) |
-| external-dns/external-dns@1.21.1 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/external-dns:v1.21.1@sha256:faba9e8ed8830397b849de92de94ed6c8a7b456a8860515a9236ae0ddbd2974b` | - | [CATALOG.md](recipes/external-dns/external-dns/1.21.1/CATALOG.md) |
-| external-secrets/external-secrets@2.10.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/external-secrets:v2.10.0@sha256:a847593d370f86911620b0f19fa3f1ea19f9afe6a079ee52ac35e4b78d364fbd` | - | [CATALOG.md](recipes/external-secrets/external-secrets/2.10.0/CATALOG.md) |
-| fairwinds-stable/goldilocks@10.3.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/goldilocks:v10.3.0@sha256:66273e31b41a69d4b6d7c132a5083bfcae0d9bf4dbda45353b5aaebc844909ed` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/fairwinds-stable/goldilocks/10.3.0/CATALOG.md) |
-| fairwinds-stable/vpa@4.11.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/fairwinds-vpa:v4.11.0@sha256:7cc3c4b224e8609c4a224b969710707266eed7875ea3c35a06dc152ef1da5129` | - | [CATALOG.md](recipes/fairwinds-stable/vpa/4.11.0/CATALOG.md) |
-| falcosecurity/falco@9.0.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/falco:v9.0.0@sha256:17bc18c0895ef6020fc4976c52dd9c37f31247179dc6f415900c8323315b9ad3` | - | [CATALOG.md](recipes/falcosecurity/falco/9.0.0/CATALOG.md) |
-| falcosecurity/falcosidekick@0.13.1 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/falcosidekick:v0.13.1@sha256:f82e3aa2b97813bfbc01425fd46b7d14f7724b0ea5f3db89478400f9790f28da` | - | [CATALOG.md](recipes/falcosecurity/falcosidekick/0.13.1/CATALOG.md) |
-| fluent/fluent-bit@0.57.6 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/fluent-bit:v0.57.6@sha256:5c3cd9ba76826509df482ff735183638d77d83b96ca966201871f62e3f7864ea` | - | [CATALOG.md](recipes/fluent/fluent-bit/0.57.6/CATALOG.md) |
-| fluent/fluentd@0.5.3 | proof-grade | needs-useful-variant | two-cluster-kind-parity | default | `oci://ghcr.io/confighub/packages/fluentd:v0.5.3@sha256:50af03843ff9b42f6a8696bb179a8accf7b5ad35328d67b69774c3156dbc0f62` | - | [CATALOG.md](recipes/fluent/fluentd/0.5.3/CATALOG.md) |
-| gatekeeper/gatekeeper@3.22.2 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/gatekeeper:v3.22.2@sha256:608e779b1c55a7c92dd2e660198fd41aa5f75141d45a166548e52db39ce1ec7e` | - | [CATALOG.md](recipes/gatekeeper/gatekeeper/3.22.2/CATALOG.md) |
-| gitlab/gitlab-runner@0.89.0 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/packages/gitlab-runner:v0.89.0@sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a` | - | [CATALOG.md](recipes/gitlab/gitlab-runner/0.89.0/CATALOG.md) |
-| grafana/alloy@1.12.1 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/alloy:v1.12.1@sha256:854d386eb65b6163afaecf21f4653fba06522ac9c0c15816e69723a55ef10964` | - | [CATALOG.md](recipes/grafana/alloy/1.12.1/CATALOG.md) |
-| grafana/alloy@1.8.2 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/alloy:v1.8.2@sha256:14efca9d42ff199bcc64b8065dfc44e9c94bd820e2cd90ab48b0e568fcef4102` | - | [CATALOG.md](recipes/grafana/alloy/1.8.2/CATALOG.md) |
-| grafana/loki@7.3.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/loki:v7.3.0@sha256:429c098f35e16a0a1851f38e2dd4d204e91028921aa37c52dbb0b232fd5cc2c4` | - | [CATALOG.md](recipes/grafana/loki/7.3.0/CATALOG.md) |
-| grafana/promtail@6.17.1 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/promtail:v6.17.1@sha256:e335ce9a54e56c518f9fecc9eba9afcb784b7593a4e7661185af9c5cb89fb7a1` | - | [CATALOG.md](recipes/grafana/promtail/6.17.1/CATALOG.md) |
-| grafana/pyroscope@2.0.2 | proof-grade | limitation-decision-first | two-cluster-kind-parity | default | `oci://ghcr.io/confighub/packages/pyroscope:v2.0.2@sha256:56e56426ee1f2d649bdf08991da65fa80f7969786fb91fe1753e991599ec7e66` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/grafana/pyroscope/2.0.2/CATALOG.md) |
-| grafana/rollout-operator@0.49.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/rollout-operator:v0.49.0@sha256:b0b8fe250898bab80633c806f1bfc949c7156df44ae9c538d71d137fe9380f0e` | - | [CATALOG.md](recipes/grafana/rollout-operator/0.49.0/CATALOG.md) |
-| haproxytech/kubernetes-ingress@1.52.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/kubernetes-ingress:v1.52.0@sha256:61712a9fd7cf6fde96066738daea296ad17c8598244a8c09518ef2672cc2edc0` | - | [CATALOG.md](recipes/haproxytech/kubernetes-ingress/1.52.0/CATALOG.md) |
-| hashicorp/terraform@1.1.2 | proof-grade | promote-after-review | in-confighub-proof | default | `oci://ghcr.io/confighub/packages/hashicorp-terraform:v1.1.2@sha256:e4c1bb7b1b79bff716ac86bf5607e49fc904e83a7e9da52d4372ea86c9fbdd06` | - | [CATALOG.md](recipes/hashicorp/terraform/1.1.2/CATALOG.md) |
-| istio/gateway@1.30.0 | proof-grade | promote-after-review | in-confighub-proof | default | `oci://ghcr.io/confighub/packages/istio-gateway:v1.30.0@sha256:6373981fb286500f919e0705dea6aad383812c279ce7098f23d5dee7a12e8353` | - | [CATALOG.md](recipes/istio/gateway/1.30.0/CATALOG.md) |
-| istio/istiod@1.30.0 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/packages/istiod:v1.30.0@sha256:fa43441c76b72e895418de4148a1df3a241bca0dcb0c0bd0abd587031750fc57` | - | [CATALOG.md](recipes/istio/istiod/1.30.0/CATALOG.md) |
-| jaegertracing/jaeger-operator@2.57.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/jaeger-operator:v2.57.0@sha256:745fc9d4ed67cb2774bc045a9ee675bb09d715a76f4c112da73ae9e308c1fed7` | - | [CATALOG.md](recipes/jaegertracing/jaeger-operator/2.57.0/CATALOG.md) |
-| jaegertracing/jaeger@4.8.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/jaeger:v4.8.0@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/jaegertracing/jaeger/4.8.0/CATALOG.md) |
-| jetstack/cert-manager-csi-driver@v0.14.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/cert-manager-csi-driver:v0.14.0@sha256:01fbad8d2b70487cd2f5350abe67ed9e97aa8175c445111e9ae1dce0f8b10489` | - | [CATALOG.md](recipes/jetstack/cert-manager-csi-driver/v0.14.0/CATALOG.md) |
-| jetstack/cert-manager@v1.21.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/cert-manager:v1.21.1@sha256:4fb4f934a1791d6bccf34cd316f5bdacd01448da67f1bc1339a9ccddf74b723c` | - | [CATALOG.md](recipes/jetstack/cert-manager/v1.21.1/CATALOG.md) |
-| jetstack/trust-manager@v0.22.1 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/trust-manager:v0.22.1@sha256:8cb701174ae0021f4a020f78ce1f0bb148e2da0d40f2a63f49b4adb1faf08983` | - | [CATALOG.md](recipes/jetstack/trust-manager/v0.22.1/CATALOG.md) |
-| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/k8s-ephemeral-storage-metrics:v1.19.2@sha256:e6c3b48eac0969b12efc8c2e1f59c8f3b80beb446d50dec56c84d12d1c4dd9f0` | - | [CATALOG.md](recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2/CATALOG.md) |
-| kai-scheduler/kai-scheduler@v0.14.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/kai-scheduler:v0.14.1@sha256:154b4d44ff1fb860a2bd12dc255b255c37d904a9ba0a1c95c71e5ce6b04740e0` | - | [CATALOG.md](recipes/kai-scheduler/kai-scheduler/v0.14.1/CATALOG.md) |
-| kai-scheduler/kai-scheduler@v0.16.9 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/kai-scheduler:v0.16.9@sha256:2a1a31d900f268647c9efc9e0b691df4a5247cb7ebfb393e6a6d16d63d9b6259` | - | [CATALOG.md](recipes/kai-scheduler/kai-scheduler/v0.16.9/CATALOG.md) |
-| karpenter/karpenter@1.14.0 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/karpenter:v1.14.0@sha256:ed76ef24cdd694540116b0672781fff725c4f23b0fee6b4ff9a85cf577dc980c` | - | [CATALOG.md](recipes/karpenter/karpenter/1.14.0/CATALOG.md) |
-| kedacore/keda@2.19.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/keda:v2.19.0@sha256:ce1a1c8a77f7ed421d7e40fcc038f342ae242d80e65be0d56061b2da4d8dabfa` | - | [CATALOG.md](recipes/kedacore/keda/2.19.0/CATALOG.md) |
-| kubeflow/kubeflow-trainer@2.2.0 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/kubeflow-trainer:v2.2.0@sha256:d230d833dddfd6f821b99e6d3fef3b8baa3a10bcd906c6fdc4eb222252f926b7` | - | [CATALOG.md](recipes/kubeflow/kubeflow-trainer/2.2.0/CATALOG.md) |
-| kyverno/kyverno-policies@3.8.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/kyverno-policies:v3.8.0@sha256:381b4a043f5b1f0ee86087c4cc902c419b4fe40c2b0f111a5835849a0545c5b8` | - | [CATALOG.md](recipes/kyverno/kyverno-policies/3.8.0/CATALOG.md) |
-| kyverno/kyverno-policies@3.9.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/kyverno-policies:v3.9.0@sha256:c4b7287064e42b0ac43cf6d1c2a1452f7ec2666bf0506d2eaffdd9fa53fc654f` | - | [CATALOG.md](recipes/kyverno/kyverno-policies/3.9.0/CATALOG.md) |
-| kyverno/kyverno@3.8.1 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/kyverno:v3.8.1@sha256:8cd77fd290ab9d896a04299f087a7fc4e925e810db844665e8befcee7705430c` | - | [CATALOG.md](recipes/kyverno/kyverno/3.8.1/CATALOG.md) |
-| kyverno/kyverno@3.9.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/kyverno:v3.9.0@sha256:8921285f688873d2313d30aa6e5c99df41354e741421f03238343b849c2a17c5` | - | [CATALOG.md](recipes/kyverno/kyverno/3.9.0/CATALOG.md) |
-| linkerd/linkerd-crds@1.8.0 | proof-grade | needs-useful-variant | two-cluster-kind-parity | default | `oci://ghcr.io/confighub/packages/linkerd-crds:v1.8.0@sha256:76dd64d6357398e12ca939982fe6ff7d54b3fa99d64e3fc09b42811977b330d8` | - | [CATALOG.md](recipes/linkerd/linkerd-crds/1.8.0/CATALOG.md) |
-| longhorn/longhorn@1.12.1 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/longhorn:v1.12.1@sha256:617b2aa407c54c4a645624bbc05a1e4cf3aa44c762684e06d6ba4bfebaebb6b5` | - | [CATALOG.md](recipes/longhorn/longhorn/1.12.1/CATALOG.md) |
-| metrics-server/metrics-server@3.14.0 | catalog-candidate | - | - | default | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.14.0@sha256:806f198aca52dc7db180a04354dd7895873cad5c1811a45532d7e27077e3a0a3` | - | [CATALOG.md](recipes/metrics-server/metrics-server/3.14.0/CATALOG.md) |
-| minio-operator/operator@7.1.1 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/minio-operator:v7.1.1@sha256:efdf0556d18bfa40c180b236176df3246721d4ef76860303f173bb1c19b76d5a` | no-crds (template-baked CRDs; no clean chart toggle yet) | [CATALOG.md](recipes/minio-operator/operator/7.1.1/CATALOG.md) |
-| minio-operator/tenant@7.1.1 | proof-grade | needs-useful-variant | two-cluster-kind-parity | default | `oci://ghcr.io/confighub/packages/minio-tenant:v7.1.1@sha256:a53bb2f8ee0292ceae40d5abb0d3c60a3662fb0df7f586e301f75a970444778d` | - | [CATALOG.md](recipes/minio-operator/tenant/7.1.1/CATALOG.md) |
-| mysql/mysql-operator@2.3.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/mysql-operator:v2.3.0@sha256:1b5b4cd74ac616c2b8e60f6e95fd439294ebc0898f027c5ec451f55162e93aa6` | - | [CATALOG.md](recipes/mysql/mysql-operator/2.3.0/CATALOG.md) |
-| nats/nack@0.34.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/nack:v0.34.0@sha256:9a15421b580106dadf497e3983ff747fcf398545706c73477e4d52fefa472da0` | - | [CATALOG.md](recipes/nats/nack/0.34.0/CATALOG.md) |
-| nats/nats@2.14.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/nats:v2.14.0@sha256:2df68d23252873e33c1481ab5ed25b88be1356bfd3b0549e5ece673a9c3ee144` | - | [CATALOG.md](recipes/nats/nats/2.14.0/CATALOG.md) |
-| nats/surveyor@0.20.9 | proof-grade | promote-after-review | in-confighub-proof | default | `oci://ghcr.io/confighub/packages/nats-surveyor:v0.20.9@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450` | - | [CATALOG.md](recipes/nats/surveyor/0.20.9/CATALOG.md) |
-| nfs-subdir-external-provisioner/nfs-subdir-external-provisioner@4.0.18 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/packages/nfs-subdir-external-provisioner:v4.0.18@sha256:7fb39f34c64d2f0c8276203cb421621eac4a1911667b71a63c3731cd3872b0e8` | - | [CATALOG.md](recipes/nfs-subdir-external-provisioner/nfs-subdir-external-provisioner/4.0.18/CATALOG.md) |
-| node-feature-discovery/node-feature-discovery@0.19.0 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/node-feature-discovery:v0.19.0@sha256:cea7c9e8f01fab415b3cc6ac4959e8a6fe5153e933699b764a6e5349a121a75d` | - | [CATALOG.md](recipes/node-feature-discovery/node-feature-discovery/0.19.0/CATALOG.md) |
-| nvidia/cluster-readiness-engine@v0.6.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/cluster-readiness-engine:v0.6.0@sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a` | - | [CATALOG.md](recipes/nvidia/cluster-readiness-engine/v0.6.0/CATALOG.md) |
-| nvidia/gpu-operator@v25.10.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/gpu-operator:v25.10.1@sha256:34940c221c3f5b0c0f2cf5b99e1355d2571ec6da72ec4b77c7262c2e5953d4ee` | - | [CATALOG.md](recipes/nvidia/gpu-operator/v25.10.1/CATALOG.md) |
-| nvidia/gpu-operator@v26.3.2 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360` | - | [CATALOG.md](recipes/nvidia/gpu-operator/v26.3.2/CATALOG.md) |
-| nvidia/gpu-operator@v26.3.3 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/gpu-operator:v26.3.3@sha256:f9562ec32d98a81f28ba2bf5a38ce9c18f347af8809958b966c0f7081dfe7a6d` | - | [CATALOG.md](recipes/nvidia/gpu-operator/v26.3.3/CATALOG.md) |
-| nvidia/gpu-operator@v26.7.1 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/gpu-operator:v26.7.1@sha256:4ed84ef6638e41bb2df3afb9c4f30012104a079215e39f16445f611ee1053f25` | - | [CATALOG.md](recipes/nvidia/gpu-operator/v26.7.1/CATALOG.md) |
-| nvidia/k8s-nim-operator@3.1.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/k8s-nim-operator:v3.1.0@sha256:263730dd9bd0def4d13539aab07e1feea79492cdad875fa1fa7f44281a0d2b97` | - | [CATALOG.md](recipes/nvidia/k8s-nim-operator/3.1.0/CATALOG.md) |
-| nvidia/k8s-nim-operator@3.1.2 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/k8s-nim-operator:v3.1.2@sha256:1cd086887e2e8306294dc65c790cf1a92a83d7d09a9ac52016ce3fcd75f248cb` | - | [CATALOG.md](recipes/nvidia/k8s-nim-operator/3.1.2/CATALOG.md) |
-| nvidia/nodewright@v0.17.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/nodewright:v0.17.1@sha256:abec22230d8240a9e275d634a976ed05f267fd3036f7866075ebb9507038442e` | - | [CATALOG.md](recipes/nvidia/nodewright/v0.17.1/CATALOG.md) |
-| nvidia/nodewright@v0.19.0 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/nodewright:v0.19.0@sha256:1fecb1c5a94f978ba896c6470b408c3ef6f38208b727848d3b6cb1a29409ec8e` | - | [CATALOG.md](recipes/nvidia/nodewright/v0.19.0/CATALOG.md) |
-| nvidia/nvidia-device-plugin@0.19.3 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/nvidia-device-plugin:v0.19.3@sha256:8b8b53ef42b75acd08a25bcae6df592c53096dc0177e02d393821ef97ba8c4f3` | - | [CATALOG.md](recipes/nvidia/nvidia-device-plugin/0.19.3/CATALOG.md) |
-| nvidia/nvsentinel@v1.20.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/nvsentinel:v1.20.0@sha256:8c298a0ab44f554c515ca838daed0308e8bbd469e449a9b6b8319caa8845c802` | - | [CATALOG.md](recipes/nvidia/nvsentinel/v1.20.0/CATALOG.md) |
-| nvidia/nvsentinel@v1.25.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/nvsentinel:v1.25.0@sha256:6f4535bf812888a1c3b80429225b42d0a77f8afbeafa15d0e2e1002d35f4f9d3` | - | [CATALOG.md](recipes/nvidia/nvsentinel/v1.25.0/CATALOG.md) |
-| nvidia/nvsentinel@v1.26.0 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/packages/nvsentinel:v1.26.0@sha256:6c35b6bd95699815b1394bf476373fab41239bd93677371745751a7bd3992ba5` | - | [CATALOG.md](recipes/nvidia/nvsentinel/v1.26.0/CATALOG.md) |
-| nvidia/nvsentinel@v1.9.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/nvsentinel:v1.9.0@sha256:28a31f4888eb6839fa4b840382cf6ea6ad51a08195dfc573d69ac7f1f9826107` | - | [CATALOG.md](recipes/nvidia/nvsentinel/v1.9.0/CATALOG.md) |
-| open-telemetry/opentelemetry-operator@0.114.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/opentelemetry-operator:v0.114.0@sha256:10b8c19c061ecd12604a36af141d00d41c99c872aa5c6b4411d1456c1ab24e25` | - | [CATALOG.md](recipes/open-telemetry/opentelemetry-operator/0.114.0/CATALOG.md) |
-| opencost/opencost@2.5.21 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/packages/opencost:v2.5.21@sha256:731ef4b3c87942176abf364f71b33133c6f318f0805dee084102657ef9dcbf2d` | - | [CATALOG.md](recipes/opencost/opencost/2.5.21/CATALOG.md) |
-| percona/pg-operator@3.0.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/pg-operator:v3.0.0@sha256:d4a8211c8be599f062d12fe369a54d3e11df2be5d1a3e73ef62e09415745148b` | - | [CATALOG.md](recipes/percona/pg-operator/3.0.0/CATALOG.md) |
-| percona/psmdb-operator@1.22.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/psmdb-operator:v1.22.0@sha256:3cb086f9d2bbc672222badcab0f307381d63d889b364afb1d0f258e7ec67d0cb` | - | [CATALOG.md](recipes/percona/psmdb-operator/1.22.0/CATALOG.md) |
-| percona/psmdb-operator@1.23.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/psmdb-operator:v1.23.0@sha256:e32fcfcf5d611c7307968ecbd0301ee0106ad2305e0010cf99c3328a2102b4f2` | - | [CATALOG.md](recipes/percona/psmdb-operator/1.23.0/CATALOG.md) |
-| percona/pxc-operator@1.19.1 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/pxc-operator:v1.19.1@sha256:8d65158eec2ac91f5351cc1a6d0b428df6f6c272c12a0ee4c4250449fe6c528b` | - | [CATALOG.md](recipes/percona/pxc-operator/1.19.1/CATALOG.md) |
-| policy-reporter/policy-reporter@3.10.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/policy-reporter:v3.10.0@sha256:beaa74825e71fe6ab36f5f1ec204be80fea6dcd8073bbc202b1a8b22268b47ac` | - | [CATALOG.md](recipes/policy-reporter/policy-reporter/3.10.0/CATALOG.md) |
-| projectcalico/tigera-operator@v3.32.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/tigera-operator:v3.32.0@sha256:d3e129a914498070c0792d7ac804edf48dff3a4464eb961677af1a9805d90ab2` | - | [CATALOG.md](recipes/projectcalico/tigera-operator/v3.32.0/CATALOG.md) |
-| prometheus-community/alertmanager@1.37.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/alertmanager:v1.37.0@sha256:6cf9736b2ca80b814959f88ba7bc177f5e603e5aec34a24a6155bb96cae54fcb` | - | [CATALOG.md](recipes/prometheus-community/alertmanager/1.37.0/CATALOG.md) |
-| prometheus-community/kube-prometheus-stack@84.4.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/kube-prometheus-stack:v84.4.0@sha256:fd62d9f200df2a8a10494301ef27c766c17f09b4ff9fe2791305164b71016b65` | - | [CATALOG.md](recipes/prometheus-community/kube-prometheus-stack/84.4.0/CATALOG.md) |
-| prometheus-community/kube-prometheus-stack@86.1.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/kube-prometheus-stack:v86.1.0@sha256:fc41c0ca1314a1586300279791d82e2c45fc63841b03eeb0804fba1a9723509b` | - | [CATALOG.md](recipes/prometheus-community/kube-prometheus-stack/86.1.0/CATALOG.md) |
-| prometheus-community/kube-prometheus-stack@88.6.3 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/kube-prometheus-stack:v88.6.3@sha256:bd17a6b056c031e067590a6315db7ba80bb103e94314328f20fc1814ebff4aa0` | - | [CATALOG.md](recipes/prometheus-community/kube-prometheus-stack/88.6.3/CATALOG.md) |
-| prometheus-community/kube-state-metrics@7.4.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/kube-state-metrics:v7.4.0@sha256:2e3c35170be8a38d360ef6fb8fae6859d8b01aa01bd34103b06c8c069d984de0` | - | [CATALOG.md](recipes/prometheus-community/kube-state-metrics/7.4.0/CATALOG.md) |
-| prometheus-community/prometheus-adapter@5.3.0 | proof-grade | not-ready | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/prometheus-adapter:v5.3.0@sha256:57fa9714a15a2ccc5e68e04e9aac0d05828fc77e325be9b6116640ac90a359cd` | - | [CATALOG.md](recipes/prometheus-community/prometheus-adapter/5.3.0/CATALOG.md) |
-| prometheus-community/prometheus-blackbox-exporter@11.10.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/prometheus-blackbox-exporter:v11.10.0@sha256:4de3f14cd6a354d878e2101078543dc66cbb3c129899c697d63ad886118c6f37` | - | [CATALOG.md](recipes/prometheus-community/prometheus-blackbox-exporter/11.10.0/CATALOG.md) |
-| prometheus-community/prometheus-blackbox-exporter@11.18.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/prometheus-blackbox-exporter:v11.18.0@sha256:4d5551df06ad366a94c5ddc42016a2296c890cea87e33dbcc4ac7176732f0c95` | - | [CATALOG.md](recipes/prometheus-community/prometheus-blackbox-exporter/11.18.0/CATALOG.md) |
-| prometheus-community/prometheus-node-exporter@4.55.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/prometheus-node-exporter:v4.55.0@sha256:b59533411a149e19928d61efeeb8c78c1b8e95093c4e98e417db75871044d1e5` | - | [CATALOG.md](recipes/prometheus-community/prometheus-node-exporter/4.55.0/CATALOG.md) |
-| prometheus-community/prometheus-operator-crds@28.0.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/prometheus-operator-crds:v28.0.1@sha256:d1d77f2d31a9f35156b8277a5767e6371a19d4a20e6658c7e5ae19aed18da678` | - | [CATALOG.md](recipes/prometheus-community/prometheus-operator-crds/28.0.1/CATALOG.md) |
-| prometheus-community/prometheus-operator-crds@29.0.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/prometheus-operator-crds:v29.0.0@sha256:2d19b5fa9d5085952ddda6abf6387e6edca4c1fce88ef21ef733d6f7d9c50cbd` | - | [CATALOG.md](recipes/prometheus-community/prometheus-operator-crds/29.0.0/CATALOG.md) |
-| prometheus-community/prometheus-pushgateway@3.6.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/prometheus-pushgateway:v3.6.0@sha256:7d6a4625094fa584ff3211cd73824448ae6aa1ca738064d39ad17b5e056e34af` | - | [CATALOG.md](recipes/prometheus-community/prometheus-pushgateway/3.6.0/CATALOG.md) |
-| prometheus-community/prometheus@29.9.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/packages/prometheus:v29.9.0@sha256:9fadf73b91209d98d3ad0e2715ab80c2a8c9d33ea1e88ba34f810470a2b12746` | - | [CATALOG.md](recipes/prometheus-community/prometheus/29.9.0/CATALOG.md) |
-| rook-release/rook-ceph-cluster@v1.19.5 | proof-grade | needs-useful-variant | local-kubernetes-live | default | `oci://ghcr.io/confighub/packages/rook-ceph-cluster:v1.19.5@sha256:95ec5165d9b80ef7d692a786af5b108d939d0a4cae851aee0d25279c511f7d33` | - | [CATALOG.md](recipes/rook-release/rook-ceph-cluster/v1.19.5/CATALOG.md) |
-| rook-release/rook-ceph@v1.19.5 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/rook-ceph:v1.19.5@sha256:802502192cb41a54abb5945298bdab5f0e4ceeaa480a8862341a2cb2df157436` | no-crds (template-baked CRDs; no clean chart toggle yet) | [CATALOG.md](recipes/rook-release/rook-ceph/v1.19.5/CATALOG.md) |
-| runix/pgadmin4@1.62.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/pgadmin4:v1.62.0@sha256:5c52065cbbd719aca9924d6ba6d127ae5edfa35d42fa8ec51fae14dcaec55e39` | - | [CATALOG.md](recipes/runix/pgadmin4/1.62.0/CATALOG.md) |
-| sealed-secrets/sealed-secrets@2.18.6 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/sealed-secrets:v2.18.6@sha256:b425f4a11af901e6ee5dcb0c7b98b7aa124011943a4c3a11c0280b36f138ebfa` | - | [CATALOG.md](recipes/sealed-secrets/sealed-secrets/2.18.6/CATALOG.md) |
-| stakater/reloader@2.2.12 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/reloader:v2.2.12@sha256:be3625810598bce7de5028ca56e5d75b49c6eecf23f9441543d7324da12fb45e` | - | [CATALOG.md](recipes/stakater/reloader/2.2.12/CATALOG.md) |
-| stakater/reloader@2.2.16 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/reloader:v2.2.16@sha256:7aadcdbb573aef383790b45c110ad8e728190c6ab22abfd9de9479b9c64fc402` | - | [CATALOG.md](recipes/stakater/reloader/2.2.16/CATALOG.md) |
-| strimzi/strimzi-kafka-operator@1.0.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/strimzi-kafka-operator:v1.0.0@sha256:3f65e8da5b2c1a490e294ff02bf76c25f6e105e866b996a4de068f089c6d0fe8` | - | [CATALOG.md](recipes/strimzi/strimzi-kafka-operator/1.0.0/CATALOG.md) |
-| traefik/traefik@40.2.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/packages/traefik:v40.2.0@sha256:071be19434f6cebeb38d5ba1e24bde461761dce02913ebefa975823ff2d0ca52` | - | [CATALOG.md](recipes/traefik/traefik/40.2.0/CATALOG.md) |
-| traefik/traefik@41.4.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/traefik:v41.4.0@sha256:823849a629fe434aedd151aeb753b2e1a650cbe2f36c8ce7e8f75dcf1e46dd35` | - | [CATALOG.md](recipes/traefik/traefik/41.4.0/CATALOG.md) |
-| valkey/valkey@0.11.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/packages/valkey:v0.11.0@sha256:fb1551e069fa6248ce85abfec11aed5fa67ccab580ffb20ef328abf5c79224cb` | - | [CATALOG.md](recipes/valkey/valkey/0.11.0/CATALOG.md) |
-| velero/velero@12.0.1 | proof-grade | promote-after-review | in-confighub-proof | default | `oci://ghcr.io/confighub/packages/velero:v12.0.1@sha256:8350533c4df2b805bf9a1f35ff79e22d99bd3e3e6c87b5e36d22e144b309371c` | - | [CATALOG.md](recipes/velero/velero/12.0.1/CATALOG.md) |
-| vm/victoria-logs-single@0.12.5 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/victoria-logs-single:v0.12.5@sha256:38f09fe2fa038edb5bc191ae1e5b2beaa0e469fed976969b2ef0edd20ce5b8c2` | - | [CATALOG.md](recipes/vm/victoria-logs-single/0.12.5/CATALOG.md) |
-| vm/victoria-metrics-single@0.39.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/packages/victoria-metrics-single:v0.39.0@sha256:99801c3e1c5f64c71e4f3e088c33e07b49a09932bd10493ffaef4d35c89b856b` | - | [CATALOG.md](recipes/vm/victoria-metrics-single/0.39.0/CATALOG.md) |
+| descheduler/descheduler@0.36.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/descheduler:v0.36.0@sha256:c65becc8ba755fe5e77ecd9937a266f1cea3f3e64eca84906871c947ad326a56` | - | [CATALOG.md](recipes/descheduler/descheduler/0.36.0/CATALOG.md) |
+| dex/dex@0.24.0 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/workshop-packages/dex:v0.24.0@sha256:e2202b1edbf744d0adfe6771365bb513965a5f21430bf1688427d52bbcd445d0` | - | [CATALOG.md](recipes/dex/dex/0.24.0/CATALOG.md) |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/dra-driver-nvidia-gpu:v0.4.1@sha256:d63673d2615dca05bcab5ccb3961ec97226184b48e7325ed6f5d59c599da0f98` | - | [CATALOG.md](recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1/CATALOG.md) |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/dra-driver-nvidia-gpu:v0.5.0@sha256:f5c4712103632e82675da95f20f0fb3cfd1fb3ffd8655f0084294a4e73055d38` | - | [CATALOG.md](recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0/CATALOG.md) |
+| eks/aws-efa-k8s-device-plugin@v0.5.29 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/aws-efa-k8s-device-plugin:v0.5.29@sha256:fae58dd06ae5ba3f35ceb776658367d9753f2f59488e085e0bfa62b7b4295c14` | - | [CATALOG.md](recipes/eks/aws-efa-k8s-device-plugin/v0.5.29/CATALOG.md) |
+| elastic/eck-operator@3.4.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/eck-operator:v3.4.0@sha256:ba5c168f903397ce2097ccd36efbb9c300e4a0ee56d25dc4b3cd2707248cded0` | - | [CATALOG.md](recipes/elastic/eck-operator/3.4.0/CATALOG.md) |
+| elastic/filebeat@8.5.1 | proof-grade | promote-after-review | in-confighub-proof | default | `oci://ghcr.io/confighub/workshop-packages/filebeat:v8.5.1@sha256:8d07c3cc6d0d78ad22681505d6c2c55633d74473282b511ef490307c776da9be` | - | [CATALOG.md](recipes/elastic/filebeat/8.5.1/CATALOG.md) |
+| elastic/kibana@8.5.1 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/workshop-packages/kibana:v8.5.1@sha256:573fb3224dcd4ba1b9176be0a0879a76657b5b2c2c1520127a58f04403a563d1` | - | [CATALOG.md](recipes/elastic/kibana/8.5.1/CATALOG.md) |
+| elastic/logstash@8.5.1 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/logstash:v8.5.1@sha256:152db8eba6155270700cb5cc508ec8c2b0b7d241def20d36b94dec494e45dac8` | - | [CATALOG.md](recipes/elastic/logstash/8.5.1/CATALOG.md) |
+| elastic/metricbeat@8.5.1 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/workshop-packages/metricbeat:v8.5.1@sha256:905082511803c541cb5ac3986d893463c68b4a898f30866cf83e625663e6e784` | - | [CATALOG.md](recipes/elastic/metricbeat/8.5.1/CATALOG.md) |
+| external-dns/external-dns@1.21.1 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/external-dns:v1.21.1@sha256:faba9e8ed8830397b849de92de94ed6c8a7b456a8860515a9236ae0ddbd2974b` | - | [CATALOG.md](recipes/external-dns/external-dns/1.21.1/CATALOG.md) |
+| external-secrets/external-secrets@2.10.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/external-secrets:v2.10.0@sha256:a847593d370f86911620b0f19fa3f1ea19f9afe6a079ee52ac35e4b78d364fbd` | - | [CATALOG.md](recipes/external-secrets/external-secrets/2.10.0/CATALOG.md) |
+| fairwinds-stable/goldilocks@10.3.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/goldilocks:v10.3.0@sha256:66273e31b41a69d4b6d7c132a5083bfcae0d9bf4dbda45353b5aaebc844909ed` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/fairwinds-stable/goldilocks/10.3.0/CATALOG.md) |
+| fairwinds-stable/vpa@4.11.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/fairwinds-vpa:v4.11.0@sha256:7cc3c4b224e8609c4a224b969710707266eed7875ea3c35a06dc152ef1da5129` | - | [CATALOG.md](recipes/fairwinds-stable/vpa/4.11.0/CATALOG.md) |
+| falcosecurity/falco@9.0.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/falco:v9.0.0@sha256:17bc18c0895ef6020fc4976c52dd9c37f31247179dc6f415900c8323315b9ad3` | - | [CATALOG.md](recipes/falcosecurity/falco/9.0.0/CATALOG.md) |
+| falcosecurity/falcosidekick@0.13.1 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/falcosidekick:v0.13.1@sha256:f82e3aa2b97813bfbc01425fd46b7d14f7724b0ea5f3db89478400f9790f28da` | - | [CATALOG.md](recipes/falcosecurity/falcosidekick/0.13.1/CATALOG.md) |
+| fluent/fluent-bit@0.57.6 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/fluent-bit:v0.57.6@sha256:5c3cd9ba76826509df482ff735183638d77d83b96ca966201871f62e3f7864ea` | - | [CATALOG.md](recipes/fluent/fluent-bit/0.57.6/CATALOG.md) |
+| fluent/fluentd@0.5.3 | proof-grade | needs-useful-variant | two-cluster-kind-parity | default | `oci://ghcr.io/confighub/workshop-packages/fluentd:v0.5.3@sha256:50af03843ff9b42f6a8696bb179a8accf7b5ad35328d67b69774c3156dbc0f62` | - | [CATALOG.md](recipes/fluent/fluentd/0.5.3/CATALOG.md) |
+| gatekeeper/gatekeeper@3.22.2 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/gatekeeper:v3.22.2@sha256:608e779b1c55a7c92dd2e660198fd41aa5f75141d45a166548e52db39ce1ec7e` | - | [CATALOG.md](recipes/gatekeeper/gatekeeper/3.22.2/CATALOG.md) |
+| gitlab/gitlab-runner@0.89.0 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/workshop-packages/gitlab-runner:v0.89.0@sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a` | - | [CATALOG.md](recipes/gitlab/gitlab-runner/0.89.0/CATALOG.md) |
+| grafana/alloy@1.12.1 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/alloy:v1.12.1@sha256:854d386eb65b6163afaecf21f4653fba06522ac9c0c15816e69723a55ef10964` | - | [CATALOG.md](recipes/grafana/alloy/1.12.1/CATALOG.md) |
+| grafana/alloy@1.8.2 | proof-grade | - | - | default | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/grafana-alloy:1.8.2@sha256:cc9dcba1e9400579cac0968b166baf86e98b80d3394993171616ea8374eeb314` | - | [CATALOG.md](recipes/grafana/alloy/1.8.2/CATALOG.md) |
+| grafana/loki@7.3.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/loki:v7.3.0@sha256:429c098f35e16a0a1851f38e2dd4d204e91028921aa37c52dbb0b232fd5cc2c4` | - | [CATALOG.md](recipes/grafana/loki/7.3.0/CATALOG.md) |
+| grafana/promtail@6.17.1 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/promtail:v6.17.1@sha256:e335ce9a54e56c518f9fecc9eba9afcb784b7593a4e7661185af9c5cb89fb7a1` | - | [CATALOG.md](recipes/grafana/promtail/6.17.1/CATALOG.md) |
+| grafana/pyroscope@2.0.2 | proof-grade | limitation-decision-first | two-cluster-kind-parity | default | `oci://ghcr.io/confighub/workshop-packages/pyroscope:v2.0.2@sha256:56e56426ee1f2d649bdf08991da65fa80f7969786fb91fe1753e991599ec7e66` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/grafana/pyroscope/2.0.2/CATALOG.md) |
+| grafana/rollout-operator@0.49.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/rollout-operator:v0.49.0@sha256:b0b8fe250898bab80633c806f1bfc949c7156df44ae9c538d71d137fe9380f0e` | - | [CATALOG.md](recipes/grafana/rollout-operator/0.49.0/CATALOG.md) |
+| haproxytech/kubernetes-ingress@1.52.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/kubernetes-ingress:v1.52.0@sha256:61712a9fd7cf6fde96066738daea296ad17c8598244a8c09518ef2672cc2edc0` | - | [CATALOG.md](recipes/haproxytech/kubernetes-ingress/1.52.0/CATALOG.md) |
+| hashicorp/terraform@1.1.2 | proof-grade | promote-after-review | in-confighub-proof | default | `oci://ghcr.io/confighub/workshop-packages/hashicorp-terraform:v1.1.2@sha256:e4c1bb7b1b79bff716ac86bf5607e49fc904e83a7e9da52d4372ea86c9fbdd06` | - | [CATALOG.md](recipes/hashicorp/terraform/1.1.2/CATALOG.md) |
+| istio/gateway@1.30.0 | proof-grade | promote-after-review | in-confighub-proof | default | `oci://ghcr.io/confighub/workshop-packages/istio-gateway:v1.30.0@sha256:6373981fb286500f919e0705dea6aad383812c279ce7098f23d5dee7a12e8353` | - | [CATALOG.md](recipes/istio/gateway/1.30.0/CATALOG.md) |
+| istio/istiod@1.30.0 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/workshop-packages/istiod:v1.30.0@sha256:fa43441c76b72e895418de4148a1df3a241bca0dcb0c0bd0abd587031750fc57` | - | [CATALOG.md](recipes/istio/istiod/1.30.0/CATALOG.md) |
+| jaegertracing/jaeger-operator@2.57.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/jaeger-operator:v2.57.0@sha256:745fc9d4ed67cb2774bc045a9ee675bb09d715a76f4c112da73ae9e308c1fed7` | - | [CATALOG.md](recipes/jaegertracing/jaeger-operator/2.57.0/CATALOG.md) |
+| jaegertracing/jaeger@4.8.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/jaeger:v4.8.0@sha256:a5898edd3f5a1492c289bb729ecbc7bd22afbfc2180d25a67a85693deb51fcb8` | existing-secret (chart ships no Secret toggle) | [CATALOG.md](recipes/jaegertracing/jaeger/4.8.0/CATALOG.md) |
+| jetstack/cert-manager-csi-driver@v0.14.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/cert-manager-csi-driver:v0.14.0@sha256:01fbad8d2b70487cd2f5350abe67ed9e97aa8175c445111e9ae1dce0f8b10489` | - | [CATALOG.md](recipes/jetstack/cert-manager-csi-driver/v0.14.0/CATALOG.md) |
+| jetstack/cert-manager@v1.21.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1@sha256:4fb4f934a1791d6bccf34cd316f5bdacd01448da67f1bc1339a9ccddf74b723c` | - | [CATALOG.md](recipes/jetstack/cert-manager/v1.21.1/CATALOG.md) |
+| jetstack/trust-manager@v0.22.1 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/trust-manager:v0.22.1@sha256:8cb701174ae0021f4a020f78ce1f0bb148e2da0d40f2a63f49b4adb1faf08983` | - | [CATALOG.md](recipes/jetstack/trust-manager/v0.22.1/CATALOG.md) |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/k8s-ephemeral-storage-metrics:v1.19.2@sha256:e6c3b48eac0969b12efc8c2e1f59c8f3b80beb446d50dec56c84d12d1c4dd9f0` | - | [CATALOG.md](recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2/CATALOG.md) |
+| kai-scheduler/kai-scheduler@v0.14.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/kai-scheduler:v0.14.1@sha256:154b4d44ff1fb860a2bd12dc255b255c37d904a9ba0a1c95c71e5ce6b04740e0` | - | [CATALOG.md](recipes/kai-scheduler/kai-scheduler/v0.14.1/CATALOG.md) |
+| kai-scheduler/kai-scheduler@v0.16.9 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/kai-scheduler:v0.16.9@sha256:2a1a31d900f268647c9efc9e0b691df4a5247cb7ebfb393e6a6d16d63d9b6259` | - | [CATALOG.md](recipes/kai-scheduler/kai-scheduler/v0.16.9/CATALOG.md) |
+| karpenter/karpenter@1.14.0 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/karpenter:v1.14.0@sha256:ed76ef24cdd694540116b0672781fff725c4f23b0fee6b4ff9a85cf577dc980c` | - | [CATALOG.md](recipes/karpenter/karpenter/1.14.0/CATALOG.md) |
+| kedacore/keda@2.19.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/keda:v2.19.0@sha256:ce1a1c8a77f7ed421d7e40fcc038f342ae242d80e65be0d56061b2da4d8dabfa` | - | [CATALOG.md](recipes/kedacore/keda/2.19.0/CATALOG.md) |
+| kubeflow/kubeflow-trainer@2.2.0 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/kubeflow-trainer:v2.2.0@sha256:d230d833dddfd6f821b99e6d3fef3b8baa3a10bcd906c6fdc4eb222252f926b7` | - | [CATALOG.md](recipes/kubeflow/kubeflow-trainer/2.2.0/CATALOG.md) |
+| kyverno/kyverno-policies@3.8.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/kyverno-policies:v3.8.0@sha256:381b4a043f5b1f0ee86087c4cc902c419b4fe40c2b0f111a5835849a0545c5b8` | - | [CATALOG.md](recipes/kyverno/kyverno-policies/3.8.0/CATALOG.md) |
+| kyverno/kyverno-policies@3.9.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/kyverno-policies:v3.9.0@sha256:c4b7287064e42b0ac43cf6d1c2a1452f7ec2666bf0506d2eaffdd9fa53fc654f` | - | [CATALOG.md](recipes/kyverno/kyverno-policies/3.9.0/CATALOG.md) |
+| kyverno/kyverno@3.8.1 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/kyverno:v3.8.1@sha256:8cd77fd290ab9d896a04299f087a7fc4e925e810db844665e8befcee7705430c` | - | [CATALOG.md](recipes/kyverno/kyverno/3.8.1/CATALOG.md) |
+| kyverno/kyverno@3.9.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/kyverno:v3.9.0@sha256:8921285f688873d2313d30aa6e5c99df41354e741421f03238343b849c2a17c5` | - | [CATALOG.md](recipes/kyverno/kyverno/3.9.0/CATALOG.md) |
+| linkerd/linkerd-crds@1.8.0 | proof-grade | needs-useful-variant | two-cluster-kind-parity | default | `oci://ghcr.io/confighub/workshop-packages/linkerd-crds:v1.8.0@sha256:76dd64d6357398e12ca939982fe6ff7d54b3fa99d64e3fc09b42811977b330d8` | - | [CATALOG.md](recipes/linkerd/linkerd-crds/1.8.0/CATALOG.md) |
+| longhorn/longhorn@1.12.1 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/longhorn:v1.12.1@sha256:617b2aa407c54c4a645624bbc05a1e4cf3aa44c762684e06d6ba4bfebaebb6b5` | - | [CATALOG.md](recipes/longhorn/longhorn/1.12.1/CATALOG.md) |
+| metrics-server/metrics-server@3.14.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.14.0@sha256:1eaabcc8a7d87070773790ae58e741104143197d769dcd1614c74e2b4595ccc0` | - | [CATALOG.md](recipes/metrics-server/metrics-server/3.14.0/CATALOG.md) |
+| minio-operator/operator@7.1.1 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/minio-operator:v7.1.1@sha256:efdf0556d18bfa40c180b236176df3246721d4ef76860303f173bb1c19b76d5a` | no-crds (template-baked CRDs; no clean chart toggle yet) | [CATALOG.md](recipes/minio-operator/operator/7.1.1/CATALOG.md) |
+| minio-operator/tenant@7.1.1 | proof-grade | needs-useful-variant | two-cluster-kind-parity | default | `oci://ghcr.io/confighub/workshop-packages/minio-tenant:v7.1.1@sha256:a53bb2f8ee0292ceae40d5abb0d3c60a3662fb0df7f586e301f75a970444778d` | - | [CATALOG.md](recipes/minio-operator/tenant/7.1.1/CATALOG.md) |
+| mysql/mysql-operator@2.3.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/mysql-operator:v2.3.0@sha256:1b5b4cd74ac616c2b8e60f6e95fd439294ebc0898f027c5ec451f55162e93aa6` | - | [CATALOG.md](recipes/mysql/mysql-operator/2.3.0/CATALOG.md) |
+| nats/nack@0.34.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/nack:v0.34.0@sha256:9a15421b580106dadf497e3983ff747fcf398545706c73477e4d52fefa472da0` | - | [CATALOG.md](recipes/nats/nack/0.34.0/CATALOG.md) |
+| nats/nats@2.14.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/nats:v2.14.0@sha256:2df68d23252873e33c1481ab5ed25b88be1356bfd3b0549e5ece673a9c3ee144` | - | [CATALOG.md](recipes/nats/nats/2.14.0/CATALOG.md) |
+| nats/surveyor@0.20.9 | proof-grade | promote-after-review | in-confighub-proof | default | `oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450` | - | [CATALOG.md](recipes/nats/surveyor/0.20.9/CATALOG.md) |
+| nfs-subdir-external-provisioner/nfs-subdir-external-provisioner@4.0.18 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/workshop-packages/nfs-subdir-external-provisioner:v4.0.18@sha256:7fb39f34c64d2f0c8276203cb421621eac4a1911667b71a63c3731cd3872b0e8` | - | [CATALOG.md](recipes/nfs-subdir-external-provisioner/nfs-subdir-external-provisioner/4.0.18/CATALOG.md) |
+| node-feature-discovery/node-feature-discovery@0.19.0 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/node-feature-discovery:v0.19.0@sha256:cea7c9e8f01fab415b3cc6ac4959e8a6fe5153e933699b764a6e5349a121a75d` | - | [CATALOG.md](recipes/node-feature-discovery/node-feature-discovery/0.19.0/CATALOG.md) |
+| nvidia/cluster-readiness-engine@v0.6.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.6.0@sha256:443bf15c743552fe576cb7b981b058d5d7b08b984e0e7633e2156489ab72374a` | - | [CATALOG.md](recipes/nvidia/cluster-readiness-engine/v0.6.0/CATALOG.md) |
+| nvidia/gpu-operator@v25.10.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/gpu-operator:v25.10.1@sha256:34940c221c3f5b0c0f2cf5b99e1355d2571ec6da72ec4b77c7262c2e5953d4ee` | - | [CATALOG.md](recipes/nvidia/gpu-operator/v25.10.1/CATALOG.md) |
+| nvidia/gpu-operator@v26.3.2 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.3.2@sha256:2d0d1f63a9d708d1965b616a9fba297d1b5cf163a16ae2e44498d955a4173360` | - | [CATALOG.md](recipes/nvidia/gpu-operator/v26.3.2/CATALOG.md) |
+| nvidia/gpu-operator@v26.3.3 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.3.3@sha256:f9562ec32d98a81f28ba2bf5a38ce9c18f347af8809958b966c0f7081dfe7a6d` | - | [CATALOG.md](recipes/nvidia/gpu-operator/v26.3.3/CATALOG.md) |
+| nvidia/gpu-operator@v26.7.1 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.1@sha256:4ed84ef6638e41bb2df3afb9c4f30012104a079215e39f16445f611ee1053f25` | - | [CATALOG.md](recipes/nvidia/gpu-operator/v26.7.1/CATALOG.md) |
+| nvidia/k8s-nim-operator@3.1.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/k8s-nim-operator:v3.1.0@sha256:263730dd9bd0def4d13539aab07e1feea79492cdad875fa1fa7f44281a0d2b97` | - | [CATALOG.md](recipes/nvidia/k8s-nim-operator/3.1.0/CATALOG.md) |
+| nvidia/k8s-nim-operator@3.1.2 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/k8s-nim-operator:v3.1.2@sha256:1cd086887e2e8306294dc65c790cf1a92a83d7d09a9ac52016ce3fcd75f248cb` | - | [CATALOG.md](recipes/nvidia/k8s-nim-operator/3.1.2/CATALOG.md) |
+| nvidia/nodewright@v0.17.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/nodewright:v0.17.1@sha256:abec22230d8240a9e275d634a976ed05f267fd3036f7866075ebb9507038442e` | - | [CATALOG.md](recipes/nvidia/nodewright/v0.17.1/CATALOG.md) |
+| nvidia/nodewright@v0.19.0 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/nodewright:v0.19.0@sha256:1fecb1c5a94f978ba896c6470b408c3ef6f38208b727848d3b6cb1a29409ec8e` | - | [CATALOG.md](recipes/nvidia/nodewright/v0.19.0/CATALOG.md) |
+| nvidia/nvidia-device-plugin@0.19.3 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/nvidia-device-plugin:v0.19.3@sha256:8b8b53ef42b75acd08a25bcae6df592c53096dc0177e02d393821ef97ba8c4f3` | - | [CATALOG.md](recipes/nvidia/nvidia-device-plugin/0.19.3/CATALOG.md) |
+| nvidia/nvsentinel@v1.20.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.20.0@sha256:8c298a0ab44f554c515ca838daed0308e8bbd469e449a9b6b8319caa8845c802` | - | [CATALOG.md](recipes/nvidia/nvsentinel/v1.20.0/CATALOG.md) |
+| nvidia/nvsentinel@v1.25.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.25.0@sha256:6f4535bf812888a1c3b80429225b42d0a77f8afbeafa15d0e2e1002d35f4f9d3` | - | [CATALOG.md](recipes/nvidia/nvsentinel/v1.25.0/CATALOG.md) |
+| nvidia/nvsentinel@v1.26.0 | catalog-candidate | not-ready | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.26.0@sha256:6c35b6bd95699815b1394bf476373fab41239bd93677371745751a7bd3992ba5` | - | [CATALOG.md](recipes/nvidia/nvsentinel/v1.26.0/CATALOG.md) |
+| nvidia/nvsentinel@v1.9.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.9.0@sha256:28a31f4888eb6839fa4b840382cf6ea6ad51a08195dfc573d69ac7f1f9826107` | - | [CATALOG.md](recipes/nvidia/nvsentinel/v1.9.0/CATALOG.md) |
+| open-telemetry/opentelemetry-operator@0.114.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/opentelemetry-operator:v0.114.0@sha256:10b8c19c061ecd12604a36af141d00d41c99c872aa5c6b4411d1456c1ab24e25` | - | [CATALOG.md](recipes/open-telemetry/opentelemetry-operator/0.114.0/CATALOG.md) |
+| opencost/opencost@2.5.21 | proof-grade | needs-useful-variant | in-confighub-proof | default | `oci://ghcr.io/confighub/workshop-packages/opencost:v2.5.21@sha256:731ef4b3c87942176abf364f71b33133c6f318f0805dee084102657ef9dcbf2d` | - | [CATALOG.md](recipes/opencost/opencost/2.5.21/CATALOG.md) |
+| percona/pg-operator@3.0.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/pg-operator:v3.0.0@sha256:d4a8211c8be599f062d12fe369a54d3e11df2be5d1a3e73ef62e09415745148b` | - | [CATALOG.md](recipes/percona/pg-operator/3.0.0/CATALOG.md) |
+| percona/psmdb-operator@1.22.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/psmdb-operator:v1.22.0@sha256:3cb086f9d2bbc672222badcab0f307381d63d889b364afb1d0f258e7ec67d0cb` | - | [CATALOG.md](recipes/percona/psmdb-operator/1.22.0/CATALOG.md) |
+| percona/psmdb-operator@1.23.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/psmdb-operator:v1.23.0@sha256:e32fcfcf5d611c7307968ecbd0301ee0106ad2305e0010cf99c3328a2102b4f2` | - | [CATALOG.md](recipes/percona/psmdb-operator/1.23.0/CATALOG.md) |
+| percona/pxc-operator@1.19.1 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/pxc-operator:v1.19.1@sha256:8d65158eec2ac91f5351cc1a6d0b428df6f6c272c12a0ee4c4250449fe6c528b` | - | [CATALOG.md](recipes/percona/pxc-operator/1.19.1/CATALOG.md) |
+| policy-reporter/policy-reporter@3.10.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/policy-reporter:v3.10.0@sha256:beaa74825e71fe6ab36f5f1ec204be80fea6dcd8073bbc202b1a8b22268b47ac` | - | [CATALOG.md](recipes/policy-reporter/policy-reporter/3.10.0/CATALOG.md) |
+| projectcalico/tigera-operator@v3.32.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/tigera-operator:v3.32.0@sha256:d3e129a914498070c0792d7ac804edf48dff3a4464eb961677af1a9805d90ab2` | - | [CATALOG.md](recipes/projectcalico/tigera-operator/v3.32.0/CATALOG.md) |
+| prometheus-community/alertmanager@1.37.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/alertmanager:v1.37.0@sha256:6cf9736b2ca80b814959f88ba7bc177f5e603e5aec34a24a6155bb96cae54fcb` | - | [CATALOG.md](recipes/prometheus-community/alertmanager/1.37.0/CATALOG.md) |
+| prometheus-community/kube-prometheus-stack@84.4.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v84.4.0@sha256:fd62d9f200df2a8a10494301ef27c766c17f09b4ff9fe2791305164b71016b65` | - | [CATALOG.md](recipes/prometheus-community/kube-prometheus-stack/84.4.0/CATALOG.md) |
+| prometheus-community/kube-prometheus-stack@86.1.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v86.1.0@sha256:fc41c0ca1314a1586300279791d82e2c45fc63841b03eeb0804fba1a9723509b` | - | [CATALOG.md](recipes/prometheus-community/kube-prometheus-stack/86.1.0/CATALOG.md) |
+| prometheus-community/kube-prometheus-stack@88.6.3 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v88.6.3@sha256:bd17a6b056c031e067590a6315db7ba80bb103e94314328f20fc1814ebff4aa0` | - | [CATALOG.md](recipes/prometheus-community/kube-prometheus-stack/88.6.3/CATALOG.md) |
+| prometheus-community/kube-state-metrics@7.4.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/kube-state-metrics:v7.4.0@sha256:2e3c35170be8a38d360ef6fb8fae6859d8b01aa01bd34103b06c8c069d984de0` | - | [CATALOG.md](recipes/prometheus-community/kube-state-metrics/7.4.0/CATALOG.md) |
+| prometheus-community/prometheus-adapter@5.3.0 | proof-grade | not-ready | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.3.0@sha256:57fa9714a15a2ccc5e68e04e9aac0d05828fc77e325be9b6116640ac90a359cd` | - | [CATALOG.md](recipes/prometheus-community/prometheus-adapter/5.3.0/CATALOG.md) |
+| prometheus-community/prometheus-blackbox-exporter@11.10.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/prometheus-blackbox-exporter:v11.10.0@sha256:4de3f14cd6a354d878e2101078543dc66cbb3c129899c697d63ad886118c6f37` | - | [CATALOG.md](recipes/prometheus-community/prometheus-blackbox-exporter/11.10.0/CATALOG.md) |
+| prometheus-community/prometheus-blackbox-exporter@11.18.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/prometheus-blackbox-exporter:v11.18.0@sha256:4d5551df06ad366a94c5ddc42016a2296c890cea87e33dbcc4ac7176732f0c95` | - | [CATALOG.md](recipes/prometheus-community/prometheus-blackbox-exporter/11.18.0/CATALOG.md) |
+| prometheus-community/prometheus-node-exporter@4.55.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/prometheus-node-exporter:v4.55.0@sha256:b59533411a149e19928d61efeeb8c78c1b8e95093c4e98e417db75871044d1e5` | - | [CATALOG.md](recipes/prometheus-community/prometheus-node-exporter/4.55.0/CATALOG.md) |
+| prometheus-community/prometheus-operator-crds@28.0.1 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v28.0.1@sha256:d1d77f2d31a9f35156b8277a5767e6371a19d4a20e6658c7e5ae19aed18da678` | - | [CATALOG.md](recipes/prometheus-community/prometheus-operator-crds/28.0.1/CATALOG.md) |
+| prometheus-community/prometheus-operator-crds@29.0.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v29.0.0@sha256:2d19b5fa9d5085952ddda6abf6387e6edca4c1fce88ef21ef733d6f7d9c50cbd` | - | [CATALOG.md](recipes/prometheus-community/prometheus-operator-crds/29.0.0/CATALOG.md) |
+| prometheus-community/prometheus-pushgateway@3.6.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/prometheus-pushgateway:v3.6.0@sha256:7d6a4625094fa584ff3211cd73824448ae6aa1ca738064d39ad17b5e056e34af` | - | [CATALOG.md](recipes/prometheus-community/prometheus-pushgateway/3.6.0/CATALOG.md) |
+| prometheus-community/prometheus@29.9.0 | catalog-candidate | - | - | default | `oci://ghcr.io/confighub/workshop-packages/prometheus:v29.9.0@sha256:9fadf73b91209d98d3ad0e2715ab80c2a8c9d33ea1e88ba34f810470a2b12746` | - | [CATALOG.md](recipes/prometheus-community/prometheus/29.9.0/CATALOG.md) |
+| rook-release/rook-ceph-cluster@v1.19.5 | proof-grade | needs-useful-variant | local-kubernetes-live | default | `oci://ghcr.io/confighub/workshop-packages/rook-ceph-cluster:v1.19.5@sha256:95ec5165d9b80ef7d692a786af5b108d939d0a4cae851aee0d25279c511f7d33` | - | [CATALOG.md](recipes/rook-release/rook-ceph-cluster/v1.19.5/CATALOG.md) |
+| rook-release/rook-ceph@v1.19.5 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/rook-ceph:v1.19.5@sha256:802502192cb41a54abb5945298bdab5f0e4ceeaa480a8862341a2cb2df157436` | no-crds (template-baked CRDs; no clean chart toggle yet) | [CATALOG.md](recipes/rook-release/rook-ceph/v1.19.5/CATALOG.md) |
+| runix/pgadmin4@1.62.0 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/pgadmin4:v1.62.0@sha256:5c52065cbbd719aca9924d6ba6d127ae5edfa35d42fa8ec51fae14dcaec55e39` | - | [CATALOG.md](recipes/runix/pgadmin4/1.62.0/CATALOG.md) |
+| sealed-secrets/sealed-secrets@2.18.6 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/sealed-secrets:v2.18.6@sha256:b425f4a11af901e6ee5dcb0c7b98b7aa124011943a4c3a11c0280b36f138ebfa` | - | [CATALOG.md](recipes/sealed-secrets/sealed-secrets/2.18.6/CATALOG.md) |
+| stakater/reloader@2.2.12 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/reloader:v2.2.12@sha256:be3625810598bce7de5028ca56e5d75b49c6eecf23f9441543d7324da12fb45e` | - | [CATALOG.md](recipes/stakater/reloader/2.2.12/CATALOG.md) |
+| stakater/reloader@2.2.16 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/reloader:v2.2.16@sha256:7aadcdbb573aef383790b45c110ad8e728190c6ab22abfd9de9479b9c64fc402` | - | [CATALOG.md](recipes/stakater/reloader/2.2.16/CATALOG.md) |
+| strimzi/strimzi-kafka-operator@1.0.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/strimzi-kafka-operator:v1.0.0@sha256:3f65e8da5b2c1a490e294ff02bf76c25f6e105e866b996a4de068f089c6d0fe8` | - | [CATALOG.md](recipes/strimzi/strimzi-kafka-operator/1.0.0/CATALOG.md) |
+| traefik/traefik@40.2.0 | proof-grade | - | - | default | `oci://ghcr.io/confighub/workshop-packages/traefik:v40.2.0@sha256:071be19434f6cebeb38d5ba1e24bde461761dce02913ebefa975823ff2d0ca52` | - | [CATALOG.md](recipes/traefik/traefik/40.2.0/CATALOG.md) |
+| traefik/traefik@41.4.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/traefik:v41.4.0@sha256:823849a629fe434aedd151aeb753b2e1a650cbe2f36c8ce7e8f75dcf1e46dd35` | - | [CATALOG.md](recipes/traefik/traefik/41.4.0/CATALOG.md) |
+| valkey/valkey@0.11.0 | proof-grade | needs-useful-variant | render-parity | default | `oci://ghcr.io/confighub/workshop-packages/valkey:v0.11.0@sha256:fb1551e069fa6248ce85abfec11aed5fa67ccab580ffb20ef328abf5c79224cb` | - | [CATALOG.md](recipes/valkey/valkey/0.11.0/CATALOG.md) |
+| velero/velero@12.0.1 | proof-grade | promote-after-review | in-confighub-proof | default | `oci://ghcr.io/confighub/workshop-packages/velero:v12.0.1@sha256:8350533c4df2b805bf9a1f35ff79e22d99bd3e3e6c87b5e36d22e144b309371c` | - | [CATALOG.md](recipes/velero/velero/12.0.1/CATALOG.md) |
+| vm/victoria-logs-single@0.12.5 | proof-grade | needs-useful-variant | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/victoria-logs-single:v0.12.5@sha256:38f09fe2fa038edb5bc191ae1e5b2beaa0e469fed976969b2ef0edd20ce5b8c2` | - | [CATALOG.md](recipes/vm/victoria-logs-single/0.12.5/CATALOG.md) |
+| vm/victoria-metrics-single@0.39.0 | proof-grade | promote-after-review | live-helm-vs-confighub-parity | default | `oci://ghcr.io/confighub/workshop-packages/victoria-metrics-single:v0.39.0@sha256:99801c3e1c5f64c71e4f3e088c33e07b49a09932bd10493ffaef4d35c89b856b` | - | [CATALOG.md](recipes/vm/victoria-metrics-single/0.39.0/CATALOG.md) |

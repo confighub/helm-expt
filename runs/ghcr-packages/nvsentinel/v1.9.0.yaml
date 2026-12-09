@@ -7,11 +7,11 @@ spec:
   version: "v1.9.0"
   packagePath: "packages/nvidia/nvsentinel/v1.9.0"
   tag: "v1.9.0"
-  reference: "ghcr.io/confighub/packages/nvsentinel:v1.9.0"
-  immutableReference: "ghcr.io/confighub/packages/nvsentinel@sha256:28a31f4888eb6839fa4b840382cf6ea6ad51a08195dfc573d69ac7f1f9826107"
+  reference: "ghcr.io/confighub/workshop-packages/nvsentinel:v1.9.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/nvsentinel@sha256:28a31f4888eb6839fa4b840382cf6ea6ad51a08195dfc573d69ac7f1f9826107"
   manifestDigest: "sha256:28a31f4888eb6839fa4b840382cf6ea6ad51a08195dfc573d69ac7f1f9826107"
   layerDigest: "sha256:099f3852e37c9977d19f5796d4f40c6004cace89069c400c32ead9ce5069f7ef"
-  installCommand: "cub package install nvsentinel:v1.9.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.9.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:28a31f4888eb6839fa4b840382cf6ea6ad51a08195dfc573d69ac7f1f9826107"
-  observedAt: "2026-11-27T19:43:44.185Z"
+  observedAt: "2026-12-09T15:50:15.186Z"
 status:
   result: "pass"

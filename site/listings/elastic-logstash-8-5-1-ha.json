@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:560b1d513a401058bf332cf85052c6eb761eb4bfe16b267c7774c9a8beb35f91",
+      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/elastic-logstash-8-5-1-ha.yaml",
-      "sha256": "sha256:2c9c0fb4570072785f368e2007aeac277254e0b5c526054493173751016e71b6",
+      "sha256": "sha256:696aeef3e3f6d259daeb8a6bb87bff2d35032cae6579713dc7fae5352c6c55f3",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/elastic-logstash-8-5-1-ha.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -36,7 +36,7 @@
     "name": "elastic/logstash",
     "version": "8.5.1",
     "reference": "elastic/logstash@8.5.1",
-    "ociRef": "oci://ghcr.io/confighub/packages/logstash:v8.5.1@sha256:152db8eba6155270700cb5cc508ec8c2b0b7d241def20d36b94dec494e45dac8",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/logstash:v8.5.1@sha256:152db8eba6155270700cb5cc508ec8c2b0b7d241def20d36b94dec494e45dac8",
     "record": "data/helm-render-intents/intents/elastic-logstash-8-5-1-ha.yaml",
     "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/elastic-logstash-8-5-1-ha.yaml",
     "selection": {
@@ -91,7 +91,7 @@
     }
   },
   "oci": {
-    "sourcePackageRef": "oci://ghcr.io/confighub/packages/logstash:v8.5.1@sha256:152db8eba6155270700cb5cc508ec8c2b0b7d241def20d36b94dec494e45dac8",
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/logstash:v8.5.1@sha256:152db8eba6155270700cb5cc508ec8c2b0b7d241def20d36b94dec494e45dac8",
     "bundles": [
       {
         "role": "source-package",

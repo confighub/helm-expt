@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the static-passwords base variant into ./grafana-grafana-10-5-15-static-passwords"
-cub installer setup --pull oci://ghcr.io/confighub/packages/grafana:v10.5.15@sha256:6b4a5d1ebf104fb5214504017f3bea306aa604e97aa2b7830248da821232c3c3 --base static-passwords --work-dir ./grafana-grafana-10-5-15-static-passwords --non-interactive --namespace grafana
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/grafana:v10.5.15@sha256:6b4a5d1ebf104fb5214504017f3bea306aa604e97aa2b7830248da821232c3c3 --base static-passwords --work-dir ./grafana-grafana-10-5-15-static-passwords --non-interactive --namespace grafana
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./grafana-grafana-10-5-15-static-passwords/out/manifests

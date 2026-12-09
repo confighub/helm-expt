@@ -51,8 +51,8 @@ for exact base-variant evidence.
 | Weirdness and mitigations | [recipes/bitnami/mongodb/19.0.7/weirdness-and-mitigations.md](weirdness-and-mitigations.md) |
 | Catalog status | [recipes/bitnami/mongodb/19.0.7/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/bitnami/mongodb/19.0.7/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install mongodb:v19.0.7 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/mongodb:v19.0.7 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b` |
 | Installer package publication | [runs/ghcr-packages/mongodb/v19.0.7.yaml](../../../../runs/ghcr-packages/mongodb/v19.0.7.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bitnami-mongodb:19.0.7@sha256:1cf506fe86a28ec2fe06badacd29ee69e35747d2a228f040af432ea3c6f65c35` |
 | Installer package source | [packages/bitnami/mongodb/19.0.7](../../../../packages/bitnami/mongodb/19.0.7) |
@@ -92,18 +92,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install mongodb:v19.0.7 --space mongodb --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/mongodb:v19.0.7 --space mongodb --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/mongodb:v19.0.7@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/mongodb@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/mongodb@sha256:23c993363973c64d37e17b5383502e6a8ec181c5d97412ade2c8ab0f56d0d66b`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

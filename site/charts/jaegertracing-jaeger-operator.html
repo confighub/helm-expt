@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>jaegertracing/jaeger-operator</code> 2.57.0, pre-rendered as 11 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install jaeger-operator into ConfigHub.</strong> <code>cub package install jaeger-operator:v2.57.0 --space jaeger-operator --namespace default</code></p>
+      <p><strong>Install jaeger-operator into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/jaeger-operator:v2.57.0 --space jaeger-operator --namespace default</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jaegertracing/jaeger-operator/2.57.0/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Needs first.</strong> Apply the missing CRDs server-side and leave existing CRDs under their current owner. Wait for every CRD to become established before the workload.</p>

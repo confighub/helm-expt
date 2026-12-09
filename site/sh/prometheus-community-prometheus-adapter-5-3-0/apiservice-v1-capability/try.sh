@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the apiservice-v1-capability base variant into ./prometheus-community-prometheus-adapter-5-3-0-apiservice-v1-capability"
-cub installer setup --pull oci://ghcr.io/confighub/packages/prometheus-adapter:v5.3.0@sha256:57fa9714a15a2ccc5e68e04e9aac0d05828fc77e325be9b6116640ac90a359cd --base apiservice-v1-capability --work-dir ./prometheus-community-prometheus-adapter-5-3-0-apiservice-v1-capability --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.3.0@sha256:57fa9714a15a2ccc5e68e04e9aac0d05828fc77e325be9b6116640ac90a359cd --base apiservice-v1-capability --work-dir ./prometheus-community-prometheus-adapter-5-3-0-apiservice-v1-capability --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./prometheus-community-prometheus-adapter-5-3-0-apiservice-v1-capability/out/manifests

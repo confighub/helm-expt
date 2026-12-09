@@ -8,9 +8,8 @@ repository: oci://registry-1.docker.io/cloudpirates/redis
 chart: redis
 # The newest chart version packaged here.
 version: 0.34.11
-# The name cub finds it by:
-#   cub package install cloudpirates-redis --space <space>
-# which pulls oci://ghcr.io/confighub/packages/cloudpirates-redis:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis:<tag> --space <space>
 name: cloudpirates-redis
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

@@ -7,11 +7,11 @@ spec:
   version: "4.15.1"
   packagePath: "packages/ingress-nginx/ingress-nginx/4.15.1"
   tag: "v4.15.1"
-  reference: "ghcr.io/confighub/packages/ingress-nginx:v4.15.1"
-  immutableReference: "ghcr.io/confighub/packages/ingress-nginx@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38"
+  reference: "ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/ingress-nginx@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38"
   manifestDigest: "sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38"
   layerDigest: "sha256:22a45237159170207709b899a6041f667b79ec6a14ae6fd7788d2575b1caeb3e"
-  installCommand: "cub package install ingress-nginx:v4.15.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38"
-  observedAt: "2026-11-27T19:43:24.052Z"
+  observedAt: "2026-12-09T15:49:46.543Z"
 status:
   result: "pass"

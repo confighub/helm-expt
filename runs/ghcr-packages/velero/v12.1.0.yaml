@@ -7,11 +7,11 @@ spec:
   version: "12.1.0"
   packagePath: "packages/velero/velero/12.1.0"
   tag: "v12.1.0"
-  reference: "ghcr.io/confighub/packages/velero:v12.1.0"
-  immutableReference: "ghcr.io/confighub/packages/velero@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109"
+  reference: "ghcr.io/confighub/workshop-packages/velero:v12.1.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/velero@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109"
   manifestDigest: "sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109"
   layerDigest: "sha256:ae3d4dee771d4abd12cc8fb6c99deda580225019a1a887d5f9fc2080f4bc4022"
-  installCommand: "cub package install velero:v12.1.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/velero:v12.1.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109"
-  observedAt: "2026-11-27T19:44:05.076Z"
+  observedAt: "2026-12-09T15:50:41.274Z"
 status:
   result: "pass"

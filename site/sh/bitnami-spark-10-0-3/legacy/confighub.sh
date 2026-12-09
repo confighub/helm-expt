@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the legacy base variant into ./bitnami-spark-10-0-3-legacy"
-cub installer setup --pull oci://ghcr.io/confighub/packages/spark:v10.0.3@sha256:4b7d3352f4263426fdb74ae4edc5ee722feef05699ecd09cc0dedca224fa0a95 --base legacy --work-dir ./bitnami-spark-10-0-3-legacy --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/spark:v10.0.3@sha256:4b7d3352f4263426fdb74ae4edc5ee722feef05699ecd09cc0dedca224fa0a95 --base legacy --work-dir ./bitnami-spark-10-0-3-legacy --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./bitnami-spark-10-0-3-legacy --space "${SPACE}"

@@ -8,9 +8,8 @@ repository: https://haproxytech.github.io/helm-charts
 chart: kubernetes-ingress
 # The newest chart version packaged here.
 version: 1.52.0
-# The name cub finds it by:
-#   cub package install kubernetes-ingress --space <space>
-# which pulls oci://ghcr.io/confighub/packages/kubernetes-ingress:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/kubernetes-ingress:<tag> --space <space>
 name: kubernetes-ingress
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

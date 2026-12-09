@@ -8,9 +8,8 @@ repository: https://kyverno.github.io/policy-reporter
 chart: policy-reporter
 # The newest chart version packaged here.
 version: 3.10.0
-# The name cub finds it by:
-#   cub package install policy-reporter --space <space>
-# which pulls oci://ghcr.io/confighub/packages/policy-reporter:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/policy-reporter:<tag> --space <space>
 name: policy-reporter
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

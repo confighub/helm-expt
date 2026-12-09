@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the cluster-metrics-readonly base variant into ./prometheus-community-kube-state-metrics-7-4-0-cluster-metrics-readonly"
-cub installer setup --pull oci://ghcr.io/confighub/packages/kube-state-metrics:v7.4.0@sha256:2e3c35170be8a38d360ef6fb8fae6859d8b01aa01bd34103b06c8c069d984de0 --base cluster-metrics-readonly --work-dir ./prometheus-community-kube-state-metrics-7-4-0-cluster-metrics-readonly --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/kube-state-metrics:v7.4.0@sha256:2e3c35170be8a38d360ef6fb8fae6859d8b01aa01bd34103b06c8c069d984de0 --base cluster-metrics-readonly --work-dir ./prometheus-community-kube-state-metrics-7-4-0-cluster-metrics-readonly --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./prometheus-community-kube-state-metrics-7-4-0-cluster-metrics-readonly/out/manifests

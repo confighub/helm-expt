@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the single-binary-filesystem base variant into ./grafana-loki-7-0-0-single-binary-filesystem"
-cub installer setup --pull oci://ghcr.io/confighub/packages/loki:v7.0.0@sha256:7aff5d06c8c241f307494406f7119da9e74c5a6871de2ff7da9e385a1abf3f2a --base single-binary-filesystem --work-dir ./grafana-loki-7-0-0-single-binary-filesystem --non-interactive --namespace loki
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/loki:v7.0.0@sha256:7aff5d06c8c241f307494406f7119da9e74c5a6871de2ff7da9e385a1abf3f2a --base single-binary-filesystem --work-dir ./grafana-loki-7-0-0-single-binary-filesystem --non-interactive --namespace loki
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./grafana-loki-7-0-0-single-binary-filesystem --space "${SPACE}"

@@ -8,9 +8,8 @@ repository: https://kubernetes-sigs.github.io/node-feature-discovery/charts
 chart: node-feature-discovery
 # The newest chart version packaged here.
 version: 0.19.0
-# The name cub finds it by:
-#   cub package install node-feature-discovery --space <space>
-# which pulls oci://ghcr.io/confighub/packages/node-feature-discovery:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/node-feature-discovery:<tag> --space <space>
 name: node-feature-discovery
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

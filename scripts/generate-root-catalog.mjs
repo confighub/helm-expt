@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { TOP20_CONFIGHUB_PROOF_CHARTS } from "./lib/top20-confighub-proof.mjs";
 import { check, readYaml, relativeRepo, repoRoot, write } from "./lib/proof-common.mjs";
 import { installerOciConsumerRef } from "./lib/installer-oci-publication.mjs";
+import { GHCR_PACKAGES_REGISTRY } from "./lib/ghcr-packages.mjs";
 import { catalogDerivedPaths } from "./lib/catalog-derived-views.mjs";
 
 const mode = process.argv[2] ?? "--generate";
@@ -185,7 +186,7 @@ function chartSection(entry) {
     ...(entry.packageName
       ? [
         "# install into a ConfigHub Space",
-        `cub package install ${entry.packageName}:${entry.packageTag} --space ${entry.packageName} --base ${entry.startVariant} --namespace ${entry.namespace}`,
+        `cub package install oci://${GHCR_PACKAGES_REGISTRY}/${entry.packageName}:${entry.packageTag} --space ${entry.packageName} --base ${entry.startVariant} --namespace ${entry.namespace}`,
         "# or render locally from the exact package, with no Space",
       ]
       : []),

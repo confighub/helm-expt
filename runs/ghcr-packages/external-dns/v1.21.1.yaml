@@ -7,11 +7,11 @@ spec:
   version: "1.21.1"
   packagePath: "packages/external-dns/external-dns/1.21.1"
   tag: "v1.21.1"
-  reference: "ghcr.io/confighub/packages/external-dns:v1.21.1"
-  immutableReference: "ghcr.io/confighub/packages/external-dns@sha256:faba9e8ed8830397b849de92de94ed6c8a7b456a8860515a9236ae0ddbd2974b"
+  reference: "ghcr.io/confighub/workshop-packages/external-dns:v1.21.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/external-dns@sha256:faba9e8ed8830397b849de92de94ed6c8a7b456a8860515a9236ae0ddbd2974b"
   manifestDigest: "sha256:faba9e8ed8830397b849de92de94ed6c8a7b456a8860515a9236ae0ddbd2974b"
   layerDigest: "sha256:5db3852e15bb654e3190130be666f5967b47d7742ea95e99c13fa9a8c5c52d5f"
-  installCommand: "cub package install external-dns:v1.21.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/external-dns:v1.21.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:faba9e8ed8830397b849de92de94ed6c8a7b456a8860515a9236ae0ddbd2974b"
-  observedAt: "2026-11-27T19:43:10.775Z"
+  observedAt: "2026-12-09T15:49:30.230Z"
 status:
   result: "pass"

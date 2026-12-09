@@ -49,8 +49,8 @@ for exact base-variant evidence.
 | Value model | [recipes/nvidia/nodewright/v0.17.1/value-model.yaml](value-model.yaml) |
 | Catalog status | [recipes/nvidia/nodewright/v0.17.1/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/nvidia/nodewright/v0.17.1/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install nodewright:v0.17.1 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/nodewright:v0.17.1@sha256:abec22230d8240a9e275d634a976ed05f267fd3036f7866075ebb9507038442e` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/nodewright:v0.17.1 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/nodewright:v0.17.1@sha256:abec22230d8240a9e275d634a976ed05f267fd3036f7866075ebb9507038442e` |
 | Installer package publication | [runs/ghcr-packages/nodewright/v0.17.1.yaml](../../../../runs/ghcr-packages/nodewright/v0.17.1.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nvidia-nodewright:v0.17.1@sha256:a087936fec519d6a0897726c585069849eaa58c35c34b2052c6afd3b50935cab` |
 | Installer package source | [packages/nvidia/nodewright/v0.17.1](../../../../packages/nvidia/nodewright/v0.17.1) |
@@ -90,18 +90,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install nodewright:v0.17.1 --space nodewright --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/nodewright:v0.17.1 --space nodewright --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/nodewright:v0.17.1@sha256:abec22230d8240a9e275d634a976ed05f267fd3036f7866075ebb9507038442e --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/nodewright:v0.17.1@sha256:abec22230d8240a9e275d634a976ed05f267fd3036f7866075ebb9507038442e --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/nodewright@sha256:abec22230d8240a9e275d634a976ed05f267fd3036f7866075ebb9507038442e`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/nodewright@sha256:abec22230d8240a9e275d634a976ed05f267fd3036f7866075ebb9507038442e`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

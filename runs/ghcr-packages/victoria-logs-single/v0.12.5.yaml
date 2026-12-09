@@ -7,11 +7,11 @@ spec:
   version: "0.12.5"
   packagePath: "packages/vm/victoria-logs-single/0.12.5"
   tag: "v0.12.5"
-  reference: "ghcr.io/confighub/packages/victoria-logs-single:v0.12.5"
-  immutableReference: "ghcr.io/confighub/packages/victoria-logs-single@sha256:38f09fe2fa038edb5bc191ae1e5b2beaa0e469fed976969b2ef0edd20ce5b8c2"
+  reference: "ghcr.io/confighub/workshop-packages/victoria-logs-single:v0.12.5"
+  immutableReference: "ghcr.io/confighub/workshop-packages/victoria-logs-single@sha256:38f09fe2fa038edb5bc191ae1e5b2beaa0e469fed976969b2ef0edd20ce5b8c2"
   manifestDigest: "sha256:38f09fe2fa038edb5bc191ae1e5b2beaa0e469fed976969b2ef0edd20ce5b8c2"
   layerDigest: "sha256:75fb46b84acaec776d1c92e3a3481a7daa2e37792bb7907917a7dfe277594f65"
-  installCommand: "cub package install victoria-logs-single:v0.12.5 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/victoria-logs-single:v0.12.5 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:38f09fe2fa038edb5bc191ae1e5b2beaa0e469fed976969b2ef0edd20ce5b8c2"
-  observedAt: "2026-11-27T19:44:05.862Z"
+  observedAt: "2026-12-09T15:50:43.311Z"
 status:
   result: "pass"

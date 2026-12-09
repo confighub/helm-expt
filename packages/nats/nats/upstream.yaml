@@ -8,9 +8,8 @@ repository: https://nats-io.github.io/k8s/helm/charts/
 chart: nats
 # The newest chart version packaged here.
 version: 2.14.0
-# The name cub finds it by:
-#   cub package install nats --space <space>
-# which pulls oci://ghcr.io/confighub/packages/nats:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/nats:<tag> --space <space>
 name: nats
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

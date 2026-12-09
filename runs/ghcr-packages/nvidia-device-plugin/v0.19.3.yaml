@@ -7,11 +7,11 @@ spec:
   version: "0.19.3"
   packagePath: "packages/nvidia/nvidia-device-plugin/0.19.3"
   tag: "v0.19.3"
-  reference: "ghcr.io/confighub/packages/nvidia-device-plugin:v0.19.3"
-  immutableReference: "ghcr.io/confighub/packages/nvidia-device-plugin@sha256:8b8b53ef42b75acd08a25bcae6df592c53096dc0177e02d393821ef97ba8c4f3"
+  reference: "ghcr.io/confighub/workshop-packages/nvidia-device-plugin:v0.19.3"
+  immutableReference: "ghcr.io/confighub/workshop-packages/nvidia-device-plugin@sha256:8b8b53ef42b75acd08a25bcae6df592c53096dc0177e02d393821ef97ba8c4f3"
   manifestDigest: "sha256:8b8b53ef42b75acd08a25bcae6df592c53096dc0177e02d393821ef97ba8c4f3"
   layerDigest: "sha256:98e632df412a6613a92247cb4120f4ccf81a6cc083fb2cb53b49230b017250a7"
-  installCommand: "cub package install nvidia-device-plugin:v0.19.3 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/nvidia-device-plugin:v0.19.3 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:8b8b53ef42b75acd08a25bcae6df592c53096dc0177e02d393821ef97ba8c4f3"
-  observedAt: "2026-11-27T19:43:43.980Z"
+  observedAt: "2026-12-09T15:50:15.079Z"
 status:
   result: "pass"

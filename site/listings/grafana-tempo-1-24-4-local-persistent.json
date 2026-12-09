@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:560b1d513a401058bf332cf85052c6eb761eb4bfe16b267c7774c9a8beb35f91",
+      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/grafana-tempo-1-24-4-local-persistent.yaml",
-      "sha256": "sha256:34881a2816b86c55919af6b14acbe82ca8b2e636fb14fba1691f159d882528b4",
+      "sha256": "sha256:584b76a7f74ab81e3042a673f86bbe3e2295bb5fcc9fc3f82a7ba328752dadf0",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/grafana-tempo-1-24-4-local-persistent.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -36,7 +36,7 @@
     "name": "grafana/tempo",
     "version": "1.24.4",
     "reference": "grafana/tempo@1.24.4",
-    "ociRef": "oci://ghcr.io/confighub/packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707",
     "record": "data/helm-render-intents/intents/grafana-tempo-1-24-4-local-persistent.yaml",
     "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/grafana-tempo-1-24-4-local-persistent.yaml",
     "selection": {
@@ -92,7 +92,7 @@
     }
   },
   "oci": {
-    "sourcePackageRef": "oci://ghcr.io/confighub/packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707",
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707",
     "bundles": [
       {
         "role": "source-package",

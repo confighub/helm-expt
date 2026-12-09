@@ -7,11 +7,11 @@ spec:
   version: "0.32.0"
   packagePath: "packages/hashicorp/vault/0.32.0"
   tag: "v0.32.0"
-  reference: "ghcr.io/confighub/packages/vault:v0.32.0"
-  immutableReference: "ghcr.io/confighub/packages/vault@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a"
+  reference: "ghcr.io/confighub/workshop-packages/vault:v0.32.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/vault@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a"
   manifestDigest: "sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a"
   layerDigest: "sha256:dfaf75f0bff74b2a385d7c4e0dce515f9eca7cda60be16a5bd6465bb77114b29"
-  installCommand: "cub package install vault:v0.32.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/vault:v0.32.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a"
-  observedAt: "2026-11-27T19:43:22.168Z"
+  observedAt: "2026-12-09T15:49:46.497Z"
 status:
   result: "pass"

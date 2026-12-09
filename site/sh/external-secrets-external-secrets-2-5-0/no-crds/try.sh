@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the no-crds base variant into ./external-secrets-external-secrets-2-5-0-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/external-secrets:v2.5.0@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb --base no-crds --work-dir ./external-secrets-external-secrets-2-5-0-no-crds --non-interactive --namespace external-secrets
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/external-secrets:v2.5.0@sha256:96a836a741789de4ec810585923d6774cc63c459f949be65ee2e4f894a1417eb --base no-crds --work-dir ./external-secrets-external-secrets-2-5-0-no-crds --non-interactive --namespace external-secrets
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./external-secrets-external-secrets-2-5-0-no-crds/out/manifests

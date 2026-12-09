@@ -7,11 +7,11 @@ spec:
   version: "v0.5.29"
   packagePath: "packages/eks/aws-efa-k8s-device-plugin/v0.5.29"
   tag: "v0.5.29"
-  reference: "ghcr.io/confighub/packages/aws-efa-k8s-device-plugin:v0.5.29"
-  immutableReference: "ghcr.io/confighub/packages/aws-efa-k8s-device-plugin@sha256:fae58dd06ae5ba3f35ceb776658367d9753f2f59488e085e0bfa62b7b4295c14"
+  reference: "ghcr.io/confighub/workshop-packages/aws-efa-k8s-device-plugin:v0.5.29"
+  immutableReference: "ghcr.io/confighub/workshop-packages/aws-efa-k8s-device-plugin@sha256:fae58dd06ae5ba3f35ceb776658367d9753f2f59488e085e0bfa62b7b4295c14"
   manifestDigest: "sha256:fae58dd06ae5ba3f35ceb776658367d9753f2f59488e085e0bfa62b7b4295c14"
   layerDigest: "sha256:e5f1c5a69e636daa258825f91cda76cc7e3e3cc61a11b677a873610fd96074bb"
-  installCommand: "cub package install aws-efa-k8s-device-plugin:v0.5.29 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/aws-efa-k8s-device-plugin:v0.5.29 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:fae58dd06ae5ba3f35ceb776658367d9753f2f59488e085e0bfa62b7b4295c14"
-  observedAt: "2026-11-27T19:43:07.851Z"
+  observedAt: "2026-12-09T15:49:25.692Z"
 status:
   result: "pass"

@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./aqua-trivy-operator-0-32-1-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/trivy-operator:v0.32.1@sha256:7e349c9b338908232ab79a54ece2767575d4cfd2e4a81647d0239b20b99f58d1 --base default --work-dir ./aqua-trivy-operator-0-32-1-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/trivy-operator:v0.32.1@sha256:7e349c9b338908232ab79a54ece2767575d4cfd2e4a81647d0239b20b99f58d1 --base default --work-dir ./aqua-trivy-operator-0-32-1-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./aqua-trivy-operator-0-32-1-default --space "${SPACE}"

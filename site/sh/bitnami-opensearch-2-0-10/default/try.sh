@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./bitnami-opensearch-2-0-10-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/opensearch:v2.0.10@sha256:0e6fdc9b2eb17a096c4cee18110f18ab5347fb29f049c7322d005ce07da80c78 --base default --work-dir ./bitnami-opensearch-2-0-10-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/opensearch:v2.0.10@sha256:0e6fdc9b2eb17a096c4cee18110f18ab5347fb29f049c7322d005ce07da80c78 --base default --work-dir ./bitnami-opensearch-2-0-10-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./bitnami-opensearch-2-0-10-default/out/manifests

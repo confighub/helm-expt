@@ -8,9 +8,8 @@ repository: https://charts.rook.io/release
 chart: rook-ceph
 # The newest chart version packaged here.
 version: v1.19.5
-# The name cub finds it by:
-#   cub package install rook-ceph --space <space>
-# which pulls oci://ghcr.io/confighub/packages/rook-ceph:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/rook-ceph:<tag> --space <space>
 name: rook-ceph
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

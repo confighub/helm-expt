@@ -3,8 +3,8 @@
 **UNOFFICIAL/EXPERIMENTAL**
 
 These are the catalog's earlier package references, in a Google registry. The
-same packages are now published under `ghcr.io/confighub/packages`, where
-`cub package install <name>` finds them; see
+same packages are now published under `ghcr.io/confighub/workshop-packages`
+and installed by their full address; see
 [installer packages](model-and-vocabulary.md#installer-packages).
 
 The catalog should let a user try a chart without cloning this repo. That is

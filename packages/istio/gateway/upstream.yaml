@@ -8,9 +8,8 @@ repository: https://istio-release.storage.googleapis.com/charts
 chart: gateway
 # The newest chart version packaged here.
 version: 1.30.0
-# The name cub finds it by:
-#   cub package install istio-gateway --space <space>
-# which pulls oci://ghcr.io/confighub/packages/istio-gateway:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/istio-gateway:<tag> --space <space>
 name: istio-gateway
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./elastic-metricbeat-8-5-1-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/metricbeat:v8.5.1@sha256:905082511803c541cb5ac3986d893463c68b4a898f30866cf83e625663e6e784 --base default --work-dir ./elastic-metricbeat-8-5-1-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/metricbeat:v8.5.1@sha256:905082511803c541cb5ac3986d893463c68b4a898f30866cf83e625663e6e784 --base default --work-dir ./elastic-metricbeat-8-5-1-default --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./elastic-metricbeat-8-5-1-default --space "${SPACE}"

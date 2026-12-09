@@ -8,9 +8,8 @@ repository: https://charts.bitnami.com/bitnami
 chart: elasticsearch
 # The newest chart version packaged here.
 version: 22.1.6
-# The name cub finds it by:
-#   cub package install elasticsearch --space <space>
-# which pulls oci://ghcr.io/confighub/packages/elasticsearch:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/elasticsearch:<tag> --space <space>
 name: elasticsearch
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

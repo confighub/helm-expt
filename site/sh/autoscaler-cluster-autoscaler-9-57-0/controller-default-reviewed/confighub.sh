@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the controller-default-reviewed base variant into ./autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed"
-cub installer setup --pull oci://ghcr.io/confighub/packages/cluster-autoscaler:v9.57.0@sha256:bd6321569236ba1310d90223d45b5333acfd86c6111bdc39153bf6a1d025b1fa --base controller-default-reviewed --work-dir ./autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cluster-autoscaler:v9.57.0@sha256:bd6321569236ba1310d90223d45b5333acfd86c6111bdc39153bf6a1d025b1fa --base controller-default-reviewed --work-dir ./autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed --space "${SPACE}"

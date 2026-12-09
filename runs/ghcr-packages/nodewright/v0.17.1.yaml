@@ -7,11 +7,11 @@ spec:
   version: "v0.17.1"
   packagePath: "packages/nvidia/nodewright/v0.17.1"
   tag: "v0.17.1"
-  reference: "ghcr.io/confighub/packages/nodewright:v0.17.1"
-  immutableReference: "ghcr.io/confighub/packages/nodewright@sha256:abec22230d8240a9e275d634a976ed05f267fd3036f7866075ebb9507038442e"
+  reference: "ghcr.io/confighub/workshop-packages/nodewright:v0.17.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/nodewright@sha256:abec22230d8240a9e275d634a976ed05f267fd3036f7866075ebb9507038442e"
   manifestDigest: "sha256:abec22230d8240a9e275d634a976ed05f267fd3036f7866075ebb9507038442e"
   layerDigest: "sha256:6435d871d38ae785a17d3eaeba403cf72c920c7d801e53aa1380d1d8e5a18d8b"
-  installCommand: "cub package install nodewright:v0.17.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/nodewright:v0.17.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:abec22230d8240a9e275d634a976ed05f267fd3036f7866075ebb9507038442e"
-  observedAt: "2026-11-27T19:43:42.987Z"
+  observedAt: "2026-12-09T15:50:15.482Z"
 status:
   result: "pass"

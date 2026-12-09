@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./prometheus-community-alertmanager-1-37-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/alertmanager:v1.37.0@sha256:6cf9736b2ca80b814959f88ba7bc177f5e603e5aec34a24a6155bb96cae54fcb --base default --work-dir ./prometheus-community-alertmanager-1-37-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/alertmanager:v1.37.0@sha256:6cf9736b2ca80b814959f88ba7bc177f5e603e5aec34a24a6155bb96cae54fcb --base default --work-dir ./prometheus-community-alertmanager-1-37-0-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./prometheus-community-alertmanager-1-37-0-default/out/manifests

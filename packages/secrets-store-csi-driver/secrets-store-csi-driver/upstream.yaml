@@ -8,9 +8,8 @@ repository: https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts
 chart: secrets-store-csi-driver
 # The newest chart version packaged here.
 version: 1.6.0
-# The name cub finds it by:
-#   cub package install secrets-store-csi-driver --space <space>
-# which pulls oci://ghcr.io/confighub/packages/secrets-store-csi-driver:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/secrets-store-csi-driver:<tag> --space <space>
 name: secrets-store-csi-driver
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the legacy base variant into ./bitnami-contour-21-1-4-legacy"
-cub installer setup --pull oci://ghcr.io/confighub/packages/contour:v21.1.4@sha256:29bfe42a66fec9f4e9d94b620853915cfba05cc67b5fc24702d9d559b1e25a59 --base legacy --work-dir ./bitnami-contour-21-1-4-legacy --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/contour:v21.1.4@sha256:29bfe42a66fec9f4e9d94b620853915cfba05cc67b5fc24702d9d559b1e25a59 --base legacy --work-dir ./bitnami-contour-21-1-4-legacy --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./bitnami-contour-21-1-4-legacy --space "${SPACE}"

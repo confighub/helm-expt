@@ -7,11 +7,11 @@ spec:
   version: "16.0.14"
   packagePath: "packages/bitnami/rabbitmq/16.0.14"
   tag: "v16.0.14"
-  reference: "ghcr.io/confighub/packages/bitnami-rabbitmq:v16.0.14"
-  immutableReference: "ghcr.io/confighub/packages/bitnami-rabbitmq@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30"
+  reference: "ghcr.io/confighub/workshop-packages/bitnami-rabbitmq:v16.0.14"
+  immutableReference: "ghcr.io/confighub/workshop-packages/bitnami-rabbitmq@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30"
   manifestDigest: "sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30"
   layerDigest: "sha256:e99f00329d516ee1cbe4587bc0f4cd2fc4dbbd3fa9ca1a088a44753c1d660677"
-  installCommand: "cub package install bitnami-rabbitmq:v16.0.14 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-rabbitmq:v16.0.14 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30"
-  observedAt: "2026-11-27T19:42:59.743Z"
+  observedAt: "2026-12-09T15:49:17.454Z"
 status:
   result: "pass"

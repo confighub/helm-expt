@@ -8,9 +8,8 @@ repository: https://percona.github.io/percona-helm-charts/
 chart: pg-operator
 # The newest chart version packaged here.
 version: 3.0.0
-# The name cub finds it by:
-#   cub package install pg-operator --space <space>
-# which pulls oci://ghcr.io/confighub/packages/pg-operator:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/pg-operator:<tag> --space <space>
 name: pg-operator
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

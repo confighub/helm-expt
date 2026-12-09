@@ -8,9 +8,8 @@ repository: https://valkey.io/valkey-helm/
 chart: valkey
 # The newest chart version packaged here.
 version: 0.11.0
-# The name cub finds it by:
-#   cub package install valkey --space <space>
-# which pulls oci://ghcr.io/confighub/packages/valkey:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/valkey:<tag> --space <space>
 name: valkey
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

@@ -7,11 +7,11 @@ spec:
   version: "v0.22.1"
   packagePath: "packages/jetstack/trust-manager/v0.22.1"
   tag: "v0.22.1"
-  reference: "ghcr.io/confighub/packages/trust-manager:v0.22.1"
-  immutableReference: "ghcr.io/confighub/packages/trust-manager@sha256:8cb701174ae0021f4a020f78ce1f0bb148e2da0d40f2a63f49b4adb1faf08983"
+  reference: "ghcr.io/confighub/workshop-packages/trust-manager:v0.22.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/trust-manager@sha256:8cb701174ae0021f4a020f78ce1f0bb148e2da0d40f2a63f49b4adb1faf08983"
   manifestDigest: "sha256:8cb701174ae0021f4a020f78ce1f0bb148e2da0d40f2a63f49b4adb1faf08983"
   layerDigest: "sha256:6696ac5f69f90748dcf8d098f5ffbc4394b262bfb8d333258a6c38a70f65119b"
-  installCommand: "cub package install trust-manager:v0.22.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/trust-manager:v0.22.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:8cb701174ae0021f4a020f78ce1f0bb148e2da0d40f2a63f49b4adb1faf08983"
-  observedAt: "2026-11-27T19:43:26.799Z"
+  observedAt: "2026-12-09T15:49:52.550Z"
 status:
   result: "pass"

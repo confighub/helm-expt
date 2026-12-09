@@ -8,9 +8,8 @@ repository: https://prometheus-community.github.io/helm-charts
 chart: kube-prometheus-stack
 # The newest chart version packaged here.
 version: 88.6.3
-# The name cub finds it by:
-#   cub package install kube-prometheus-stack --space <space>
-# which pulls oci://ghcr.io/confighub/packages/kube-prometheus-stack:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:<tag> --space <space>
 name: kube-prometheus-stack
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

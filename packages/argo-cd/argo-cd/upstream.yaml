@@ -8,9 +8,8 @@ repository: https://argoproj.github.io/argo-helm
 chart: argo-cd
 # The newest chart version packaged here.
 version: 10.20.0
-# The name cub finds it by:
-#   cub package install argo-cd-helm --space <space>
-# which pulls oci://ghcr.io/confighub/packages/argo-cd-helm:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:<tag> --space <space>
 name: argo-cd-helm
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

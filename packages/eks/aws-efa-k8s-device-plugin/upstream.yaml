@@ -8,9 +8,8 @@ repository: https://aws.github.io/eks-charts
 chart: aws-efa-k8s-device-plugin
 # The newest chart version packaged here.
 version: v0.5.29
-# The name cub finds it by:
-#   cub package install aws-efa-k8s-device-plugin --space <space>
-# which pulls oci://ghcr.io/confighub/packages/aws-efa-k8s-device-plugin:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/aws-efa-k8s-device-plugin:<tag> --space <space>
 name: aws-efa-k8s-device-plugin
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

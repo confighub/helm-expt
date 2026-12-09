@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./eks-aws-efa-k8s-device-plugin-v0-5-29-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/aws-efa-k8s-device-plugin:v0.5.29@sha256:fae58dd06ae5ba3f35ceb776658367d9753f2f59488e085e0bfa62b7b4295c14 --base default --work-dir ./eks-aws-efa-k8s-device-plugin-v0-5-29-default --non-interactive --namespace kube-system
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/aws-efa-k8s-device-plugin:v0.5.29@sha256:fae58dd06ae5ba3f35ceb776658367d9753f2f59488e085e0bfa62b7b4295c14 --base default --work-dir ./eks-aws-efa-k8s-device-plugin-v0-5-29-default --non-interactive --namespace kube-system
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./eks-aws-efa-k8s-device-plugin-v0-5-29-default --space "${SPACE}"

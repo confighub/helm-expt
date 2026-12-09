@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the aicr-eks-training base variant into ./nvidia-gpu-operator-v26-7-1-aicr-eks-training"
-cub installer setup --pull oci://ghcr.io/confighub/packages/gpu-operator:v26.7.1@sha256:4ed84ef6638e41bb2df3afb9c4f30012104a079215e39f16445f611ee1053f25 --base aicr-eks-training --work-dir ./nvidia-gpu-operator-v26-7-1-aicr-eks-training --non-interactive --namespace gpu-operator
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.1@sha256:4ed84ef6638e41bb2df3afb9c4f30012104a079215e39f16445f611ee1053f25 --base aicr-eks-training --work-dir ./nvidia-gpu-operator-v26-7-1-aicr-eks-training --non-interactive --namespace gpu-operator
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./nvidia-gpu-operator-v26-7-1-aicr-eks-training/out/manifests

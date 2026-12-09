@@ -8,9 +8,8 @@ repository: https://kubernetes.github.io/autoscaler
 chart: vertical-pod-autoscaler
 # The newest chart version packaged here.
 version: 0.9.0
-# The name cub finds it by:
-#   cub package install vertical-pod-autoscaler --space <space>
-# which pulls oci://ghcr.io/confighub/packages/vertical-pod-autoscaler:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/vertical-pod-autoscaler:<tag> --space <space>
 name: vertical-pod-autoscaler
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

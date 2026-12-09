@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the no-crds base variant into ./grafana-pyroscope-2-0-2-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/pyroscope:v2.0.2@sha256:56e56426ee1f2d649bdf08991da65fa80f7969786fb91fe1753e991599ec7e66 --base no-crds --work-dir ./grafana-pyroscope-2-0-2-no-crds --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/pyroscope:v2.0.2@sha256:56e56426ee1f2d649bdf08991da65fa80f7969786fb91fe1753e991599ec7e66 --base no-crds --work-dir ./grafana-pyroscope-2-0-2-no-crds --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./grafana-pyroscope-2-0-2-no-crds/out/manifests

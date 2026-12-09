@@ -8,9 +8,8 @@ repository: https://open-telemetry.github.io/opentelemetry-helm-charts
 chart: opentelemetry-operator
 # The newest chart version packaged here.
 version: 0.114.0
-# The name cub finds it by:
-#   cub package install opentelemetry-operator --space <space>
-# which pulls oci://ghcr.io/confighub/packages/opentelemetry-operator:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/opentelemetry-operator:<tag> --space <space>
 name: opentelemetry-operator
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

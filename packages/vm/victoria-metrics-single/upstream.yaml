@@ -8,9 +8,8 @@ repository: https://victoriametrics.github.io/helm-charts
 chart: victoria-metrics-single
 # The newest chart version packaged here.
 version: 0.39.0
-# The name cub finds it by:
-#   cub package install victoria-metrics-single --space <space>
-# which pulls oci://ghcr.io/confighub/packages/victoria-metrics-single:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/victoria-metrics-single:<tag> --space <space>
 name: victoria-metrics-single
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

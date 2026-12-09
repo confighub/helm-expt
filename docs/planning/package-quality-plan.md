@@ -54,8 +54,9 @@ Three more facts matter.
   that the scan was "checked", which means it ran.
 - The local scan in each `scan-receipt.yaml` flags any ClusterRole. It does not
   read the verbs, the security context or the NetworkPolicies.
-- The publisher reads no status. Every package directory is pushed to
-  `ghcr.io/confighub/packages`, whatever its support level.
+- The publisher reads no status. Every package directory is pushed, whatever
+  its support level. Until 9 December 2026 it was pushed to
+  `ghcr.io/confighub/packages`, the path the hardened packages use.
 
 Whether `--namespace` is ignored on all 164 package versions has not been
 tested. The missing step is the reason it was ignored on Crossplane.
@@ -63,6 +64,10 @@ tested. The missing step is the reason it was ignored on Crossplane.
 ## The proposal
 
 ### 1. Every as-is entry says what the guardrails found
+
+The maintainers' advice changes how this starts. It begins with two or three
+packages and widens from there; see
+[What the maintainers advised](#what-the-maintainers-advised).
 
 An as-is entry is a chart flattened with its default values. It stays in the
 Catalog as evidence and as a starting point. Each one gains a guardrail receipt
@@ -90,6 +95,8 @@ a reason, as the Argo CD security decision already does.
 A preset is published under a shared name in `ghcr.io/confighub/packages` only
 when its guardrail receipt is clean or every finding has a recorded decision.
 The publisher computes this from the receipt. Nobody asserts it for one entry.
+Until then the Catalog's packages are published in a path of their own,
+`ghcr.io/confighub/workshop-packages`.
 
 ### 5. A stack refuses undecided parts, and agents are told
 
@@ -127,6 +134,13 @@ are.
   request had gone unmerged, so no chart had moved to a newer version. It now
   finishes its view refresh and ends red only for a new failure (#2527).
 
+- **A registry path of its own.** The Catalog's packages are published to
+  `ghcr.io/confighub/workshop-packages` and installed by their full address.
+  `ghcr.io/confighub/packages`, where `cub package install <name>` looks a
+  bare name up, is left to the packages that passed the guardrails. The
+  copies the Catalog published there earlier are no longer updated, and the
+  packages maintainers may delete them.
+
 ## What the hardened Crossplane package already shows
 
 The [Crossplane package in `confighub/packages`](https://github.com/confighub/packages/tree/main/packages/crossplane)
@@ -161,9 +175,9 @@ built.
    starts from. The other is that the Catalog builds hardened presets to the
    same bar, with the same exception annotations. Which split avoids two teams
    hardening one chart?
-3. **Where may an as-is package be published?** The choices are a marked name
-   in the shared registry, a registry path of its own, or no publication, with
-   the package kept in the repository as evidence.
+3. **Where may an as-is package be published?** The choices were a marked
+   name in the shared registry, a registry path of its own, or no publication,
+   with the package kept in the repository as evidence.
 4. **Should every package carry its Namespace?** The hardened Crossplane
    package carries its Namespace with Pod Security labels. Should an as-is
    package do the same, and at which level when the chart's pods would not
@@ -176,18 +190,35 @@ built.
 7. **Should a stack refuse an undecided part?** Or is a warning enough while
    most entries have no receipt?
 
+## What the maintainers advised
+
+The packages maintainers answered the first three points on 9 December 2026.
+
+| Point | Advice | What follows |
+| --- | --- | --- |
+| 1. How the Catalog runs the same rules | Run `cub manage guardrails install` before uploading any package. Then upload the package into ConfigHub and release it into a cluster, because that is also how a package is shown to work at all. | There is no check that runs on a rendered base alone. A guardrail receipt comes from a live run, and live runs here go one at a time. The cub release this repository pins has no `cub manage` command, so the first step is to find the release that does. |
+| 2. Who builds hardened presets | Nobody at scale yet. Hundreds of packages cannot be reviewed by a person, and the process is not yet trusted. Bring two or three packages up to the bar, widen a little, and repeat. Add a check that exceptions are not being added everywhere. | The plan starts with two or three packages. Each guardrail receipt counts its exceptions, and a gate limits or reviews that count. |
+| 3. Where an as-is package may be published | Under a different prefix while quality is in doubt. | Done: `ghcr.io/confighub/workshop-packages`. |
+
+Points 4 to 7 are still open.
+
 ## Order of work
 
 1. Fix the namespace step in every package. The fix arrives with each chart's
    next version, because a published version is never rebuilt. One generator
    is done (#2528). Seven more build the other 41 charts. A chart with no newer
    upstream version needs a package revision.
-2. Agree how the Catalog runs the guardrail packs (point 1).
-3. Record a guardrail receipt for every entry, and show it on pages and
-   listings.
-4. Tie publishing to the receipt, once point 3 is settled.
-5. Build hardened presets where point 2 puts them, starting with the charts
-   people install most.
+2. Take two or three packages through the maintainers' path: install the
+   guardrails, upload the package, release it to a cluster, and record what
+   the guardrails found. Show the maintainers the findings and the number of
+   exceptions before widening.
+3. Add the check on exceptions, so a package cannot pass by excepting every
+   rule.
+4. Widen a few packages at a time. Record a guardrail receipt for each, and
+   show it on pages and listings.
+5. Move a package to `ghcr.io/confighub/packages` only when its receipt is
+   clean or every finding has a recorded decision, and the maintainers agree
+   to the name.
 6. Add composition check 7 and the agent instruction.
 
 ## Related

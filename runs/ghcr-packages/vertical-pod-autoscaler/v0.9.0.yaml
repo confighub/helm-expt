@@ -7,11 +7,11 @@ spec:
   version: "0.9.0"
   packagePath: "packages/autoscaler/vertical-pod-autoscaler/0.9.0"
   tag: "v0.9.0"
-  reference: "ghcr.io/confighub/packages/vertical-pod-autoscaler:v0.9.0"
-  immutableReference: "ghcr.io/confighub/packages/vertical-pod-autoscaler@sha256:e16dcf411cf4ec428b98df74c123d0134277e9875e827bf2d72f2d9a3fd60454"
+  reference: "ghcr.io/confighub/workshop-packages/vertical-pod-autoscaler:v0.9.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/vertical-pod-autoscaler@sha256:e16dcf411cf4ec428b98df74c123d0134277e9875e827bf2d72f2d9a3fd60454"
   manifestDigest: "sha256:e16dcf411cf4ec428b98df74c123d0134277e9875e827bf2d72f2d9a3fd60454"
   layerDigest: "sha256:5015523464e99d9b3b24ef355de09dccd5bf3cd06049c43dd7a3b4e8fd632e19"
-  installCommand: "cub package install vertical-pod-autoscaler:v0.9.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/vertical-pod-autoscaler:v0.9.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:e16dcf411cf4ec428b98df74c123d0134277e9875e827bf2d72f2d9a3fd60454"
-  observedAt: "2026-11-27T19:42:51.035Z"
+  observedAt: "2026-12-09T15:49:01.999Z"
 status:
   result: "pass"

@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>kai-scheduler/kai-scheduler</code> v0.16.9, pre-rendered as 37 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install kai-scheduler into ConfigHub.</strong> <code>cub package install kai-scheduler:v0.16.9 --space kai-scheduler --namespace kai-scheduler</code></p>
+      <p><strong>Install kai-scheduler into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/kai-scheduler:v0.16.9 --space kai-scheduler --namespace kai-scheduler</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/kai-scheduler/kai-scheduler/v0.16.9/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Needs first.</strong> Before an install or an upgrade, move the CRDs forward and migrate topologies. Helm runs these in hook-weight order before it applies the chart's objects.</p>

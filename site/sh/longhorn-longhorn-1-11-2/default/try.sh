@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./longhorn-longhorn-1-11-2-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/longhorn:v1.11.2@sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67 --base default --work-dir ./longhorn-longhorn-1-11-2-default --non-interactive --namespace longhorn-system
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/longhorn:v1.11.2@sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67 --base default --work-dir ./longhorn-longhorn-1-11-2-default --non-interactive --namespace longhorn-system
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./longhorn-longhorn-1-11-2-default/out/manifests

@@ -7,11 +7,11 @@ spec:
   version: "1.24.4"
   packagePath: "packages/grafana/tempo/1.24.4"
   tag: "v1.24.4"
-  reference: "ghcr.io/confighub/packages/tempo:v1.24.4"
-  immutableReference: "ghcr.io/confighub/packages/tempo@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707"
+  reference: "ghcr.io/confighub/workshop-packages/tempo:v1.24.4"
+  immutableReference: "ghcr.io/confighub/workshop-packages/tempo@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707"
   manifestDigest: "sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707"
   layerDigest: "sha256:78bd5fef71c75b12f187ee20255b9d1b486bf23298429af65f40ca7a3fd38c21"
-  installCommand: "cub package install tempo:v1.24.4 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/tempo:v1.24.4 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707"
-  observedAt: "2026-11-27T19:43:21.319Z"
+  observedAt: "2026-12-09T15:49:43.455Z"
 status:
   result: "pass"

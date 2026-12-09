@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the no-crds base variant into ./bitnami-contour-21-1-4-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/contour:v21.1.4@sha256:29bfe42a66fec9f4e9d94b620853915cfba05cc67b5fc24702d9d559b1e25a59 --base no-crds --work-dir ./bitnami-contour-21-1-4-no-crds --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/contour:v21.1.4@sha256:29bfe42a66fec9f4e9d94b620853915cfba05cc67b5fc24702d9d559b1e25a59 --base no-crds --work-dir ./bitnami-contour-21-1-4-no-crds --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./bitnami-contour-21-1-4-no-crds/out/manifests

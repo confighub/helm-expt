@@ -13,7 +13,7 @@ spec:
     name: "jetstack/cert-manager"
     version: "v1.20.2"
     record: "data/helm-render-intents/intents/jetstack-cert-manager-v1-20-2-crds-enabled.yaml"
-    packageOciRef: "oci://ghcr.io/confighub/packages/cert-manager:v1.20.2@sha256:9e611f6573fdf19f9f532482ea00d527ed6351acae979c6d15a0055d77921ef5"
+    packageOciRef: "oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.20.2@sha256:9e611f6573fdf19f9f532482ea00d527ed6351acae979c6d15a0055d77921ef5"
     selection:
       name: "crds-enabled"
       kind: "catalog-preset"

@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./nvidia-nvsentinel-v1-26-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/nvsentinel:v1.26.0@sha256:6c35b6bd95699815b1394bf476373fab41239bd93677371745751a7bd3992ba5 --base default --work-dir ./nvidia-nvsentinel-v1-26-0-default --non-interactive --namespace nvsentinel
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.26.0@sha256:6c35b6bd95699815b1394bf476373fab41239bd93677371745751a7bd3992ba5 --base default --work-dir ./nvidia-nvsentinel-v1-26-0-default --non-interactive --namespace nvsentinel
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./nvidia-nvsentinel-v1-26-0-default/out/manifests

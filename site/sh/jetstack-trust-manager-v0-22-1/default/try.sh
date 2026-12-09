@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./jetstack-trust-manager-v0-22-1-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/trust-manager:v0.22.1@sha256:8cb701174ae0021f4a020f78ce1f0bb148e2da0d40f2a63f49b4adb1faf08983 --base default --work-dir ./jetstack-trust-manager-v0-22-1-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/trust-manager:v0.22.1@sha256:8cb701174ae0021f4a020f78ce1f0bb148e2da0d40f2a63f49b4adb1faf08983 --base default --work-dir ./jetstack-trust-manager-v0-22-1-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./jetstack-trust-manager-v0-22-1-default/out/manifests

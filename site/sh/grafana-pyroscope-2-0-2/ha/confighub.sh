@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the ha base variant into ./grafana-pyroscope-2-0-2-ha"
-cub installer setup --pull oci://ghcr.io/confighub/packages/pyroscope:v2.0.2@sha256:56e56426ee1f2d649bdf08991da65fa80f7969786fb91fe1753e991599ec7e66 --base ha --work-dir ./grafana-pyroscope-2-0-2-ha --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/pyroscope:v2.0.2@sha256:56e56426ee1f2d649bdf08991da65fa80f7969786fb91fe1753e991599ec7e66 --base ha --work-dir ./grafana-pyroscope-2-0-2-ha --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./grafana-pyroscope-2-0-2-ha --space "${SPACE}"

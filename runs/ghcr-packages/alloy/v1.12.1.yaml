@@ -7,11 +7,11 @@ spec:
   version: "1.12.1"
   packagePath: "packages/grafana/alloy/1.12.1"
   tag: "v1.12.1"
-  reference: "ghcr.io/confighub/packages/alloy:v1.12.1"
-  immutableReference: "ghcr.io/confighub/packages/alloy@sha256:854d386eb65b6163afaecf21f4653fba06522ac9c0c15816e69723a55ef10964"
+  reference: "ghcr.io/confighub/workshop-packages/alloy:v1.12.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/alloy@sha256:854d386eb65b6163afaecf21f4653fba06522ac9c0c15816e69723a55ef10964"
   manifestDigest: "sha256:854d386eb65b6163afaecf21f4653fba06522ac9c0c15816e69723a55ef10964"
   layerDigest: "sha256:6d5f02c67b48b3a3062c7a9b08f2758ba8baddef497446ce47c3c5dfb65a25fd"
-  installCommand: "cub package install alloy:v1.12.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/alloy:v1.12.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:854d386eb65b6163afaecf21f4653fba06522ac9c0c15816e69723a55ef10964"
-  observedAt: "2026-11-27T19:43:16.821Z"
+  observedAt: "2026-12-09T15:49:39.413Z"
 status:
   result: "pass"

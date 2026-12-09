@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the existing-secret base variant into ./bitnami-rabbitmq-16-0-14-existing-secret"
-cub installer setup --pull oci://ghcr.io/confighub/packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30 --base existing-secret --work-dir ./bitnami-rabbitmq-16-0-14-existing-secret --non-interactive --namespace rabbitmq
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/bitnami-rabbitmq:v16.0.14@sha256:5fb192f66f915a59685dc5e1160b49ed9be06b10200b2dfdcfc2e1739d3a0d30 --base existing-secret --work-dir ./bitnami-rabbitmq-16-0-14-existing-secret --non-interactive --namespace rabbitmq
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./bitnami-rabbitmq-16-0-14-existing-secret --space "${SPACE}"

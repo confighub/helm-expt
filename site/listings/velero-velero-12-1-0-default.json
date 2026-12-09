@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:560b1d513a401058bf332cf85052c6eb761eb4bfe16b267c7774c9a8beb35f91",
+      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/velero-velero-12-1-0-default.yaml",
-      "sha256": "sha256:de8955f60d012ea6c14d8324fcfda00ee19b1b42805516df3b0460aa41d8909d",
+      "sha256": "sha256:a0acb5f495e9d63faf0a8f2cf09e11999f6a6eb66fec3cf00eb3e82157eccf9e",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/velero-velero-12-1-0-default.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -36,7 +36,7 @@
     "name": "velero/velero",
     "version": "12.1.0",
     "reference": "velero/velero@12.1.0",
-    "ociRef": "oci://ghcr.io/confighub/packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109",
     "record": "data/helm-render-intents/intents/velero-velero-12-1-0-default.yaml",
     "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/velero-velero-12-1-0-default.yaml",
     "selection": {
@@ -92,7 +92,7 @@
     }
   },
   "oci": {
-    "sourcePackageRef": "oci://ghcr.io/confighub/packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109",
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109",
     "bundles": [
       {
         "role": "source-package",
@@ -438,7 +438,7 @@
         },
         {
           "comment": "render this base from the signed package; step 3 can upload this directory",
-          "command": "cub installer setup --pull oci://ghcr.io/confighub/packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109 --base default --work-dir ./velero-velero-12-1-0-default --non-interactive --namespace velero"
+          "command": "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109 --base default --work-dir ./velero-velero-12-1-0-default --non-interactive --namespace velero"
         }
       ],
       "notes": [
@@ -502,7 +502,7 @@
         },
         {
           "comment": "put the signed package into a Space in one command: it pulls, renders and uploads",
-          "command": "cub package install oci://ghcr.io/confighub/packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109 --base default --space <your-space> --namespace velero --non-interactive",
+          "command": "cub package install oci://ghcr.io/confighub/workshop-packages/velero:v12.1.0@sha256:68ff855f40f1d44e3cc8336c673a927196b3a70f65df463bd5522ec79a095109 --base default --space <your-space> --namespace velero --non-interactive",
           "needsAccount": true,
           "writes": true
         },

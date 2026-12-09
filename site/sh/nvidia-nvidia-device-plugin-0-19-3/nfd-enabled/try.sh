@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the nfd-enabled base variant into ./nvidia-nvidia-device-plugin-0-19-3-nfd-enabled"
-cub installer setup --pull oci://ghcr.io/confighub/packages/nvidia-device-plugin:v0.19.3@sha256:8b8b53ef42b75acd08a25bcae6df592c53096dc0177e02d393821ef97ba8c4f3 --base nfd-enabled --work-dir ./nvidia-nvidia-device-plugin-0-19-3-nfd-enabled --non-interactive --namespace gpu-operator
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/nvidia-device-plugin:v0.19.3@sha256:8b8b53ef42b75acd08a25bcae6df592c53096dc0177e02d393821ef97ba8c4f3 --base nfd-enabled --work-dir ./nvidia-nvidia-device-plugin-0-19-3-nfd-enabled --non-interactive --namespace gpu-operator
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./nvidia-nvidia-device-plugin-0-19-3-nfd-enabled/out/manifests

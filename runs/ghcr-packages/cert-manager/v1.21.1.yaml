@@ -7,11 +7,11 @@ spec:
   version: "v1.21.1"
   packagePath: "packages/jetstack/cert-manager/v1.21.1"
   tag: "v1.21.1"
-  reference: "ghcr.io/confighub/packages/cert-manager:v1.21.1"
-  immutableReference: "ghcr.io/confighub/packages/cert-manager@sha256:4fb4f934a1791d6bccf34cd316f5bdacd01448da67f1bc1339a9ccddf74b723c"
+  reference: "ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/cert-manager@sha256:4fb4f934a1791d6bccf34cd316f5bdacd01448da67f1bc1339a9ccddf74b723c"
   manifestDigest: "sha256:4fb4f934a1791d6bccf34cd316f5bdacd01448da67f1bc1339a9ccddf74b723c"
   layerDigest: "sha256:fdfae3d2ab36502b6634386808079bb504011b37d13a7739995433a0fb20c3c6"
-  installCommand: "cub package install cert-manager:v1.21.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:4fb4f934a1791d6bccf34cd316f5bdacd01448da67f1bc1339a9ccddf74b723c"
-  observedAt: "2026-11-27T19:42:40.271Z"
+  observedAt: "2026-12-09T15:49:51.327Z"
 status:
   result: "pass"

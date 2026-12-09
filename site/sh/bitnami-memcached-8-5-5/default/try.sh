@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./bitnami-memcached-8-5-5-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/memcached:v8.5.5@sha256:a84973a47bdff47c1ed09b350a3f44f5c2409d57d45e0750029ad2d3045a7157 --base default --work-dir ./bitnami-memcached-8-5-5-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/memcached:v8.5.5@sha256:a84973a47bdff47c1ed09b350a3f44f5c2409d57d45e0750029ad2d3045a7157 --base default --work-dir ./bitnami-memcached-8-5-5-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./bitnami-memcached-8-5-5-default/out/manifests

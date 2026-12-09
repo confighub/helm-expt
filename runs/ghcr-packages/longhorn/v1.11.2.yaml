@@ -7,11 +7,11 @@ spec:
   version: "1.11.2"
   packagePath: "packages/longhorn/longhorn/1.11.2"
   tag: "v1.11.2"
-  reference: "ghcr.io/confighub/packages/longhorn:v1.11.2"
-  immutableReference: "ghcr.io/confighub/packages/longhorn@sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67"
+  reference: "ghcr.io/confighub/workshop-packages/longhorn:v1.11.2"
+  immutableReference: "ghcr.io/confighub/workshop-packages/longhorn@sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67"
   manifestDigest: "sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67"
   layerDigest: "sha256:d85c97809f7e0fb5e491cdc8035f4b8f37e1cf51578f518f38d9e593089f098e"
-  installCommand: "cub package install longhorn:v1.11.2 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/longhorn:v1.11.2 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:d7117fae9bcc789db08e87c8dfc8548228b7d6fa2e5237c1edef943a0d8c3d67"
-  observedAt: "2026-11-27T19:43:32.677Z"
+  observedAt: "2026-12-09T15:49:59.609Z"
 status:
   result: "pass"

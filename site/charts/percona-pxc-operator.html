@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>percona/pxc-operator</code> 1.19.1, pre-rendered as 7 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install pxc-operator into ConfigHub.</strong> <code>cub package install pxc-operator:v1.19.1 --space pxc-operator --namespace default</code></p>
+      <p><strong>Install pxc-operator into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/pxc-operator:v1.19.1 --space pxc-operator --namespace default</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/percona/pxc-operator/1.19.1/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Render it locally (no account).</strong> Pull locally with <code>cub installer</code>. <a href="#use-in-confighub">Five steps below</a>.</p>
@@ -868,7 +868,7 @@ ee1aa1c285ef83592cb2488116b126c13c4b3311f0e8a153b9bd6699ae566488  percona-pxc-op
 769b3b65e8543cd4ae04c498b6793f5f9e84b611bff8ec07b7fbaa5efaac8dc6  percona-pxc-operator-1-19-1-default.yaml
 
 <span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/packages/pxc-operator:v1.19.1@sha256:8d65158eec2ac91f5351cc1a6d0b428df6f6c272c12a0ee4c4250449fe6c528b --base default --work-dir ./percona-pxc-operator-1-19-1-default --non-interactive --namespace default</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/pxc-operator:v1.19.1@sha256:8d65158eec2ac91f5351cc1a6d0b428df6f6c272c12a0ee4c4250449fe6c528b --base default --work-dir ./percona-pxc-operator-1-19-1-default --non-interactive --namespace default</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
@@ -890,7 +890,7 @@ ee1aa1c285ef83592cb2488116b126c13c4b3311f0e8a153b9bd6699ae566488  percona-pxc-op
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
-<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/packages/pxc-operator:v1.19.1@sha256:8d65158eec2ac91f5351cc1a6d0b428df6f6c272c12a0ee4c4250449fe6c528b --base default --space &lt;your-space&gt; --namespace default --non-interactive
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/pxc-operator:v1.19.1@sha256:8d65158eec2ac91f5351cc1a6d0b428df6f6c272c12a0ee4c4250449fe6c528b --base default --space &lt;your-space&gt; --namespace default --non-interactive
 
 <span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
 <span class="term-prompt">$</span> cub installer upload --work-dir ./percona-pxc-operator-1-19-1-default --space &lt;your-space&gt; --component &lt;your-component&gt;

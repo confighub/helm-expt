@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the internal-clusterip base variant into ./ingress-nginx-ingress-nginx-4-15-1-internal-clusterip"
-cub installer setup --pull oci://ghcr.io/confighub/packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38 --base internal-clusterip --work-dir ./ingress-nginx-ingress-nginx-4-15-1-internal-clusterip --non-interactive --namespace ingress-nginx
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1@sha256:644621e316d9bd6c2803b7f1677cb2aee6d074432bdea9156e65c06794a1fe38 --base internal-clusterip --work-dir ./ingress-nginx-ingress-nginx-4-15-1-internal-clusterip --non-interactive --namespace ingress-nginx
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./ingress-nginx-ingress-nginx-4-15-1-internal-clusterip/out/manifests

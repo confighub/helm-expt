@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./grafana-alloy-1-12-1-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/alloy:v1.12.1@sha256:854d386eb65b6163afaecf21f4653fba06522ac9c0c15816e69723a55ef10964 --base default --work-dir ./grafana-alloy-1-12-1-default --non-interactive --namespace alloy
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/alloy:v1.12.1@sha256:854d386eb65b6163afaecf21f4653fba06522ac9c0c15816e69723a55ef10964 --base default --work-dir ./grafana-alloy-1-12-1-default --non-interactive --namespace alloy
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./grafana-alloy-1-12-1-default/out/manifests

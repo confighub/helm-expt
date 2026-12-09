@@ -8,9 +8,8 @@ repository: https://charts.fairwinds.com/stable
 chart: goldilocks
 # The newest chart version packaged here.
 version: 10.3.0
-# The name cub finds it by:
-#   cub package install goldilocks --space <space>
-# which pulls oci://ghcr.io/confighub/packages/goldilocks:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/goldilocks:<tag> --space <space>
 name: goldilocks
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

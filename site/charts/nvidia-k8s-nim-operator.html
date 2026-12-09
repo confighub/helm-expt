@@ -766,7 +766,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> <code>nvidia/k8s-nim-operator</code> 3.1.2, pre-rendered as 17 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install k8s-nim-operator into ConfigHub.</strong> <code>cub package install k8s-nim-operator:v3.1.2 --space k8s-nim-operator --namespace nvidia-nim</code></p>
+      <p><strong>Install k8s-nim-operator into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/k8s-nim-operator:v3.1.2 --space k8s-nim-operator --namespace nvidia-nim</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
       <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/k8s-nim-operator/3.1.2/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Needs first.</strong> Nothing. Standard Kubernetes objects apply directly.</p>

@@ -7,11 +7,11 @@ spec:
   version: "8.5.1"
   packagePath: "packages/elastic/logstash/8.5.1"
   tag: "v8.5.1"
-  reference: "ghcr.io/confighub/packages/logstash:v8.5.1"
-  immutableReference: "ghcr.io/confighub/packages/logstash@sha256:152db8eba6155270700cb5cc508ec8c2b0b7d241def20d36b94dec494e45dac8"
+  reference: "ghcr.io/confighub/workshop-packages/logstash:v8.5.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/logstash@sha256:152db8eba6155270700cb5cc508ec8c2b0b7d241def20d36b94dec494e45dac8"
   manifestDigest: "sha256:152db8eba6155270700cb5cc508ec8c2b0b7d241def20d36b94dec494e45dac8"
   layerDigest: "sha256:99f13315b2ef63db4a8fab6bc5678de28525defb9cc9876c980b44daf5b66349"
-  installCommand: "cub package install logstash:v8.5.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/logstash:v8.5.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:152db8eba6155270700cb5cc508ec8c2b0b7d241def20d36b94dec494e45dac8"
-  observedAt: "2026-11-27T19:43:10.447Z"
+  observedAt: "2026-12-09T15:49:31.068Z"
 status:
   result: "pass"

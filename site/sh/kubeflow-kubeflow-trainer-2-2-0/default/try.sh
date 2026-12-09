@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./kubeflow-kubeflow-trainer-2-2-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/kubeflow-trainer:v2.2.0@sha256:d230d833dddfd6f821b99e6d3fef3b8baa3a10bcd906c6fdc4eb222252f926b7 --base default --work-dir ./kubeflow-kubeflow-trainer-2-2-0-default --non-interactive --namespace kubeflow
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/kubeflow-trainer:v2.2.0@sha256:d230d833dddfd6f821b99e6d3fef3b8baa3a10bcd906c6fdc4eb222252f926b7 --base default --work-dir ./kubeflow-kubeflow-trainer-2-2-0-default --non-interactive --namespace kubeflow
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./kubeflow-kubeflow-trainer-2-2-0-default/out/manifests

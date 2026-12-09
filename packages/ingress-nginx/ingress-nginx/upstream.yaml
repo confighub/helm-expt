@@ -8,11 +8,9 @@ repository: https://kubernetes.github.io/ingress-nginx
 chart: ingress-nginx
 # The newest chart version packaged here.
 version: 4.15.1
-# The name cub finds it by:
-#   cub package install ingress-nginx --space <space>
-# which pulls oci://ghcr.io/confighub/packages/ingress-nginx:<tag>.
-# The newest package is revision 1 of 4.15.1, which cub installs
-# only when it is named: cub package install ingress-nginx:v4.15.1-r1 --space <space>
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/ingress-nginx:<tag> --space <space>
+# The newest package is revision 1 of 4.15.1, published as the tag v4.15.1-r1.
 name: ingress-nginx
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

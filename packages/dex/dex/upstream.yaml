@@ -8,9 +8,8 @@ repository: https://charts.dexidp.io
 chart: dex
 # The newest chart version packaged here.
 version: 0.24.0
-# The name cub finds it by:
-#   cub package install dex --space <space>
-# which pulls oci://ghcr.io/confighub/packages/dex:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/dex:<tag> --space <space>
 name: dex
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

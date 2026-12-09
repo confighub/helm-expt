@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./gitlab-gitlab-runner-0-89-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/gitlab-runner:v0.89.0@sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a --base default --work-dir ./gitlab-gitlab-runner-0-89-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gitlab-runner:v0.89.0@sha256:c7e2dd82b911ec8f3510b0b179835df8cf196a5d809ce25b1ef0333d54863d4a --base default --work-dir ./gitlab-gitlab-runner-0-89-0-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./gitlab-gitlab-runner-0-89-0-default/out/manifests

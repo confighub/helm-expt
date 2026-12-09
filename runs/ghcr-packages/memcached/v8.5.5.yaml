@@ -7,11 +7,11 @@ spec:
   version: "8.5.5"
   packagePath: "packages/bitnami/memcached/8.5.5"
   tag: "v8.5.5"
-  reference: "ghcr.io/confighub/packages/memcached:v8.5.5"
-  immutableReference: "ghcr.io/confighub/packages/memcached@sha256:a84973a47bdff47c1ed09b350a3f44f5c2409d57d45e0750029ad2d3045a7157"
+  reference: "ghcr.io/confighub/workshop-packages/memcached:v8.5.5"
+  immutableReference: "ghcr.io/confighub/workshop-packages/memcached@sha256:a84973a47bdff47c1ed09b350a3f44f5c2409d57d45e0750029ad2d3045a7157"
   manifestDigest: "sha256:a84973a47bdff47c1ed09b350a3f44f5c2409d57d45e0750029ad2d3045a7157"
   layerDigest: "sha256:6f1ed65775824b2994faa3fed19646ca5d1e6ae7faa388963155ef1b84bc7321"
-  installCommand: "cub package install memcached:v8.5.5 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/memcached:v8.5.5 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:a84973a47bdff47c1ed09b350a3f44f5c2409d57d45e0750029ad2d3045a7157"
-  observedAt: "2026-11-27T19:42:54.116Z"
+  observedAt: "2026-12-09T15:49:06.973Z"
 status:
   result: "pass"

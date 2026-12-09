@@ -8,9 +8,8 @@ repository: oci://ghcr.io/traefik/helm
 chart: traefik
 # The newest chart version packaged here.
 version: 41.4.0
-# The name cub finds it by:
-#   cub package install traefik --space <space>
-# which pulls oci://ghcr.io/confighub/packages/traefik:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/traefik:<tag> --space <space>
 name: traefik
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

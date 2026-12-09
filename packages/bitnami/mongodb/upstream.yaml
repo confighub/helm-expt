@@ -8,9 +8,8 @@ repository: https://charts.bitnami.com/bitnami
 chart: mongodb
 # The newest chart version packaged here.
 version: 20.0.23
-# The name cub finds it by:
-#   cub package install mongodb --space <space>
-# which pulls oci://ghcr.io/confighub/packages/mongodb:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/mongodb:<tag> --space <space>
 name: mongodb
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

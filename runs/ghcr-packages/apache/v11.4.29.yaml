@@ -7,11 +7,11 @@ spec:
   version: "11.4.29"
   packagePath: "packages/bitnami/apache/11.4.29"
   tag: "v11.4.29"
-  reference: "ghcr.io/confighub/packages/apache:v11.4.29"
-  immutableReference: "ghcr.io/confighub/packages/apache@sha256:7a033772c5d89d24427d23a9b230c05a5523d537b523f2a7f3471515a024a7c3"
+  reference: "ghcr.io/confighub/workshop-packages/apache:v11.4.29"
+  immutableReference: "ghcr.io/confighub/workshop-packages/apache@sha256:7a033772c5d89d24427d23a9b230c05a5523d537b523f2a7f3471515a024a7c3"
   manifestDigest: "sha256:7a033772c5d89d24427d23a9b230c05a5523d537b523f2a7f3471515a024a7c3"
   layerDigest: "sha256:a58881d50d9713a24115868aa43233bfa24c94201234c606d22964cac44429ee"
-  installCommand: "cub package install apache:v11.4.29 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/apache:v11.4.29 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:7a033772c5d89d24427d23a9b230c05a5523d537b523f2a7f3471515a024a7c3"
-  observedAt: "2026-11-27T19:42:53.878Z"
+  observedAt: "2026-12-09T15:49:06.540Z"
 status:
   result: "pass"

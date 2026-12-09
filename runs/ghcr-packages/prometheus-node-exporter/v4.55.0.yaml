@@ -7,11 +7,11 @@ spec:
   version: "4.55.0"
   packagePath: "packages/prometheus-community/prometheus-node-exporter/4.55.0"
   tag: "v4.55.0"
-  reference: "ghcr.io/confighub/packages/prometheus-node-exporter:v4.55.0"
-  immutableReference: "ghcr.io/confighub/packages/prometheus-node-exporter@sha256:b59533411a149e19928d61efeeb8c78c1b8e95093c4e98e417db75871044d1e5"
+  reference: "ghcr.io/confighub/workshop-packages/prometheus-node-exporter:v4.55.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/prometheus-node-exporter@sha256:b59533411a149e19928d61efeeb8c78c1b8e95093c4e98e417db75871044d1e5"
   manifestDigest: "sha256:b59533411a149e19928d61efeeb8c78c1b8e95093c4e98e417db75871044d1e5"
   layerDigest: "sha256:722f379325b80582b09c1909cac0a9014d7a51f7e71fcc35b3887b260000108d"
-  installCommand: "cub package install prometheus-node-exporter:v4.55.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/prometheus-node-exporter:v4.55.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:b59533411a149e19928d61efeeb8c78c1b8e95093c4e98e417db75871044d1e5"
-  observedAt: "2026-11-27T19:43:56.641Z"
+  observedAt: "2026-12-09T15:50:31.963Z"
 status:
   result: "pass"

@@ -7,11 +7,11 @@ spec:
   version: "1.30.0"
   packagePath: "packages/istio/gateway/1.30.0"
   tag: "v1.30.0"
-  reference: "ghcr.io/confighub/packages/istio-gateway:v1.30.0"
-  immutableReference: "ghcr.io/confighub/packages/istio-gateway@sha256:6373981fb286500f919e0705dea6aad383812c279ce7098f23d5dee7a12e8353"
+  reference: "ghcr.io/confighub/workshop-packages/istio-gateway:v1.30.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/istio-gateway@sha256:6373981fb286500f919e0705dea6aad383812c279ce7098f23d5dee7a12e8353"
   manifestDigest: "sha256:6373981fb286500f919e0705dea6aad383812c279ce7098f23d5dee7a12e8353"
   layerDigest: "sha256:b8365d64270054c0c8a3da72b54d6828e2ec515fcf15cf7c52d2ee33dd22db9d"
-  installCommand: "cub package install istio-gateway:v1.30.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/istio-gateway:v1.30.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:6373981fb286500f919e0705dea6aad383812c279ce7098f23d5dee7a12e8353"
-  observedAt: "2026-11-27T19:43:24.003Z"
+  observedAt: "2026-12-09T15:49:49.744Z"
 status:
   result: "pass"

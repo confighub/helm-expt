@@ -49,8 +49,8 @@ for exact base-variant evidence.
 | Value model | [recipes/argo-cd/argo-cd/10.20.0/value-model.yaml](value-model.yaml) |
 | Catalog status | [recipes/argo-cd/argo-cd/10.20.0/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/argo-cd/argo-cd/10.20.0/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install argo-cd-helm:v10.20.0 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29` |
 | Installer package publication | [runs/ghcr-packages/argo-cd-helm/v10.20.0.yaml](../../../../runs/ghcr-packages/argo-cd-helm/v10.20.0.yaml) |
 | Installer package source | [packages/argo-cd/argo-cd/10.20.0](../../../../packages/argo-cd/argo-cd/10.20.0) |
 | Installer package receipt | [recipes/argo-cd/argo-cd/10.20.0/publication/installer-package-receipt.yaml](publication/installer-package-receipt.yaml) |
@@ -89,18 +89,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install argo-cd-helm:v10.20.0 --space argo-cd-helm --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0 --space argo-cd-helm --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/argo-cd-helm@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/argo-cd-helm@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

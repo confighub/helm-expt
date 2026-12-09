@@ -8,9 +8,8 @@ repository: oci://registry-1.docker.io/cloudpirates/nginx
 chart: nginx
 # The newest chart version packaged here.
 version: 0.16.1
-# The name cub finds it by:
-#   cub package install cloudpirates-nginx --space <space>
-# which pulls oci://ghcr.io/confighub/packages/cloudpirates-nginx:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-nginx:<tag> --space <space>
 name: cloudpirates-nginx
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

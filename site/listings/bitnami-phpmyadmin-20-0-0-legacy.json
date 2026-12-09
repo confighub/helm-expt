@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:560b1d513a401058bf332cf85052c6eb761eb4bfe16b267c7774c9a8beb35f91",
+      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/bitnami-phpmyadmin-20-0-0-legacy.yaml",
-      "sha256": "sha256:e0ed03f46221ced60d89f42e9ef33e60b274a1409e1cf18ee657cfd8640e10cf",
+      "sha256": "sha256:86e4965e21e4f62327304c589d9fe033f94291d844a4744718263d2ce03acbaa",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/bitnami-phpmyadmin-20-0-0-legacy.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -36,7 +36,7 @@
     "name": "bitnami/phpmyadmin",
     "version": "20.0.0",
     "reference": "bitnami/phpmyadmin@20.0.0",
-    "ociRef": "oci://ghcr.io/confighub/packages/phpmyadmin:v20.0.0@sha256:b09f49035e0c37eff30ca211b53eb94a1c214280e202ff1437f847886810bd8f",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/phpmyadmin:v20.0.0@sha256:b09f49035e0c37eff30ca211b53eb94a1c214280e202ff1437f847886810bd8f",
     "record": "data/helm-render-intents/intents/bitnami-phpmyadmin-20-0-0-legacy.yaml",
     "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/bitnami-phpmyadmin-20-0-0-legacy.yaml",
     "selection": {
@@ -91,7 +91,7 @@
     }
   },
   "oci": {
-    "sourcePackageRef": "oci://ghcr.io/confighub/packages/phpmyadmin:v20.0.0@sha256:b09f49035e0c37eff30ca211b53eb94a1c214280e202ff1437f847886810bd8f",
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/phpmyadmin:v20.0.0@sha256:b09f49035e0c37eff30ca211b53eb94a1c214280e202ff1437f847886810bd8f",
     "bundles": [
       {
         "role": "source-package",
@@ -444,7 +444,7 @@
         },
         {
           "comment": "render this base from the signed package; step 3 can upload this directory",
-          "command": "cub installer setup --pull oci://ghcr.io/confighub/packages/phpmyadmin:v20.0.0@sha256:b09f49035e0c37eff30ca211b53eb94a1c214280e202ff1437f847886810bd8f --base legacy --work-dir ./bitnami-phpmyadmin-20-0-0-legacy --non-interactive --namespace default"
+          "command": "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/phpmyadmin:v20.0.0@sha256:b09f49035e0c37eff30ca211b53eb94a1c214280e202ff1437f847886810bd8f --base legacy --work-dir ./bitnami-phpmyadmin-20-0-0-legacy --non-interactive --namespace default"
         }
       ],
       "notes": [
@@ -501,7 +501,7 @@
         },
         {
           "comment": "put the signed package into a Space in one command: it pulls, renders and uploads",
-          "command": "cub package install oci://ghcr.io/confighub/packages/phpmyadmin:v20.0.0@sha256:b09f49035e0c37eff30ca211b53eb94a1c214280e202ff1437f847886810bd8f --base legacy --space <your-space> --namespace default --non-interactive",
+          "command": "cub package install oci://ghcr.io/confighub/workshop-packages/phpmyadmin:v20.0.0@sha256:b09f49035e0c37eff30ca211b53eb94a1c214280e202ff1437f847886810bd8f --base legacy --space <your-space> --namespace default --non-interactive",
           "needsAccount": true,
           "writes": true
         },

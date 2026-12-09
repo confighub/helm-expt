@@ -8,9 +8,8 @@ repository: https://jaegertracing.github.io/helm-charts
 chart: jaeger-operator
 # The newest chart version packaged here.
 version: 2.57.0
-# The name cub finds it by:
-#   cub package install jaeger-operator --space <space>
-# which pulls oci://ghcr.io/confighub/packages/jaeger-operator:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/jaeger-operator:<tag> --space <space>
 name: jaeger-operator
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

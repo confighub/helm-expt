@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the dev-mode base variant into ./hashicorp-vault-0-32-0-dev-mode"
-cub installer setup --pull oci://ghcr.io/confighub/packages/vault:v0.32.0@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a --base dev-mode --work-dir ./hashicorp-vault-0-32-0-dev-mode --non-interactive --namespace vault
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/vault:v0.32.0@sha256:92ff740422b96797f9258841952df40f8627517f2a07ac0ca6669e7fc206c45a --base dev-mode --work-dir ./hashicorp-vault-0-32-0-dev-mode --non-interactive --namespace vault
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./hashicorp-vault-0-32-0-dev-mode/out/manifests

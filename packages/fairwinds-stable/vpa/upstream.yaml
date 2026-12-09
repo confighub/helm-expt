@@ -8,9 +8,8 @@ repository: https://charts.fairwinds.com/stable
 chart: vpa
 # The newest chart version packaged here.
 version: 4.11.0
-# The name cub finds it by:
-#   cub package install fairwinds-vpa --space <space>
-# which pulls oci://ghcr.io/confighub/packages/fairwinds-vpa:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/fairwinds-vpa:<tag> --space <space>
 name: fairwinds-vpa
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

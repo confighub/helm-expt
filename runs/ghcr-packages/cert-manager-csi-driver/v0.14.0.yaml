@@ -7,11 +7,11 @@ spec:
   version: "v0.14.0"
   packagePath: "packages/jetstack/cert-manager-csi-driver/v0.14.0"
   tag: "v0.14.0"
-  reference: "ghcr.io/confighub/packages/cert-manager-csi-driver:v0.14.0"
-  immutableReference: "ghcr.io/confighub/packages/cert-manager-csi-driver@sha256:01fbad8d2b70487cd2f5350abe67ed9e97aa8175c445111e9ae1dce0f8b10489"
+  reference: "ghcr.io/confighub/workshop-packages/cert-manager-csi-driver:v0.14.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/cert-manager-csi-driver@sha256:01fbad8d2b70487cd2f5350abe67ed9e97aa8175c445111e9ae1dce0f8b10489"
   manifestDigest: "sha256:01fbad8d2b70487cd2f5350abe67ed9e97aa8175c445111e9ae1dce0f8b10489"
   layerDigest: "sha256:0e7e2fa1a27f0d47d72df636b7fe26f478b0b1f11a66ccaeb27cb5c387afd854"
-  installCommand: "cub package install cert-manager-csi-driver:v0.14.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager-csi-driver:v0.14.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:01fbad8d2b70487cd2f5350abe67ed9e97aa8175c445111e9ae1dce0f8b10489"
-  observedAt: "2026-11-27T19:43:25.262Z"
+  observedAt: "2026-12-09T15:49:52.590Z"
 status:
   result: "pass"

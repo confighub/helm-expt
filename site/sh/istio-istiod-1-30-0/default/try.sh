@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./istio-istiod-1-30-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/istiod:v1.30.0@sha256:fa43441c76b72e895418de4148a1df3a241bca0dcb0c0bd0abd587031750fc57 --base default --work-dir ./istio-istiod-1-30-0-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/istiod:v1.30.0@sha256:fa43441c76b72e895418de4148a1df3a241bca0dcb0c0bd0abd587031750fc57 --base default --work-dir ./istio-istiod-1-30-0-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./istio-istiod-1-30-0-default/out/manifests

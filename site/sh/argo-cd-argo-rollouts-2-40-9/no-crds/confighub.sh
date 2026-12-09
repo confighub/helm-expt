@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the no-crds base variant into ./argo-cd-argo-rollouts-2-40-9-no-crds"
-cub installer setup --pull oci://ghcr.io/confighub/packages/argo-rollouts:v2.40.9@sha256:8dd6969b19930a78f7a4976ac13f0a6e02fb2aa2c5d4d9eeeb1d14f1f1ed30b7 --base no-crds --work-dir ./argo-cd-argo-rollouts-2-40-9-no-crds --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.40.9@sha256:8dd6969b19930a78f7a4976ac13f0a6e02fb2aa2c5d4d9eeeb1d14f1f1ed30b7 --base no-crds --work-dir ./argo-cd-argo-rollouts-2-40-9-no-crds --non-interactive --namespace default
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./argo-cd-argo-rollouts-2-40-9-no-crds --space "${SPACE}"

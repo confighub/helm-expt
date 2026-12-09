@@ -8,9 +8,8 @@ repository: https://charts.jetstack.io
 chart: cert-manager
 # The newest chart version packaged here.
 version: v1.21.3
-# The name cub finds it by:
-#   cub package install cert-manager --space <space>
-# which pulls oci://ghcr.io/confighub/packages/cert-manager:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:<tag> --space <space>
 name: cert-manager
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

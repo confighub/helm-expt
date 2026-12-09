@@ -50,8 +50,8 @@ for exact base-variant evidence.
 | GitOps runtime review | [recipes/bitnami/nginx/25.0.0/gitops-runtime-review.yaml](gitops-runtime-review.yaml) |
 | Catalog status | [recipes/bitnami/nginx/25.0.0/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/bitnami/nginx/25.0.0/helm-pain-report.yaml](helm-pain-report.yaml) |
-| Install into a Space | `cub package install bitnami-nginx:v25.0.0 --space <space>` |
-| Installer package OCI | `oci://ghcr.io/confighub/packages/bitnami-nginx:v25.0.0@sha256:33f86268b804fd49da59d2a45c6645c1942a6b259219757cd20d73f61a489808` |
+| Install into a Space | `cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v25.0.0 --space <space>` |
+| Installer package OCI | `oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v25.0.0@sha256:33f86268b804fd49da59d2a45c6645c1942a6b259219757cd20d73f61a489808` |
 | Installer package publication | [runs/ghcr-packages/bitnami-nginx/v25.0.0.yaml](../../../../runs/ghcr-packages/bitnami-nginx/v25.0.0.yaml) |
 | Earlier location | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bitnami-nginx:25.0.0@sha256:69f2ad1adc8f92a5453bebb34bd5bfec6673d944447114879efb52a12d11fb70` |
 | Installer package source | [packages/bitnami/nginx/25.0.0](../../../../packages/bitnami/nginx/25.0.0) |
@@ -91,18 +91,18 @@ Install the package into a ConfigHub Space, which renders it and uploads
 one Unit per resource:
 
 ```sh
-cub package install bitnami-nginx:v25.0.0 --space bitnami-nginx --base <variant> --namespace <namespace>
+cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v25.0.0 --space bitnami-nginx --base <variant> --namespace <namespace>
 ```
 
 Or render it locally from the exact package bytes, with no Space:
 
 ```sh
-cub installer setup --pull oci://ghcr.io/confighub/packages/bitnami-nginx:v25.0.0@sha256:33f86268b804fd49da59d2a45c6645c1942a6b259219757cd20d73f61a489808 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v25.0.0@sha256:33f86268b804fd49da59d2a45c6645c1942a6b259219757cd20d73f61a489808 --base <variant> --work-dir <tmp> --non-interactive --namespace <namespace>
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
 the public package users pull, signed by the package publish workflow; check it with
-`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/packages/bitnami-nginx@sha256:33f86268b804fd49da59d2a45c6645c1942a6b259219757cd20d73f61a489808`. The `packages/...` path is the repo source path
+`cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/bitnami-nginx@sha256:33f86268b804fd49da59d2a45c6645c1942a6b259219757cd20d73f61a489808`. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

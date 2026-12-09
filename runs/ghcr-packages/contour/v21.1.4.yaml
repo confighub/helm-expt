@@ -7,11 +7,11 @@ spec:
   version: "21.1.4"
   packagePath: "packages/bitnami/contour/21.1.4"
   tag: "v21.1.4"
-  reference: "ghcr.io/confighub/packages/contour:v21.1.4"
-  immutableReference: "ghcr.io/confighub/packages/contour@sha256:29bfe42a66fec9f4e9d94b620853915cfba05cc67b5fc24702d9d559b1e25a59"
+  reference: "ghcr.io/confighub/workshop-packages/contour:v21.1.4"
+  immutableReference: "ghcr.io/confighub/workshop-packages/contour@sha256:29bfe42a66fec9f4e9d94b620853915cfba05cc67b5fc24702d9d559b1e25a59"
   manifestDigest: "sha256:29bfe42a66fec9f4e9d94b620853915cfba05cc67b5fc24702d9d559b1e25a59"
   layerDigest: "sha256:572ae671c6a706c23b529ccc1efe26ed21a6e3ca77cbb7ac2a3ba3fe867becd0"
-  installCommand: "cub package install contour:v21.1.4 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/contour:v21.1.4 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:29bfe42a66fec9f4e9d94b620853915cfba05cc67b5fc24702d9d559b1e25a59"
-  observedAt: "2026-11-27T19:42:54.527Z"
+  observedAt: "2026-12-09T15:49:06.106Z"
 status:
   result: "pass"

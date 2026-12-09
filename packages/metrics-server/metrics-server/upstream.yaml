@@ -8,9 +8,8 @@ repository: https://kubernetes-sigs.github.io/metrics-server/
 chart: metrics-server
 # The newest chart version packaged here.
 version: 3.14.0
-# The name cub finds it by:
-#   cub package install metrics-server-helm --space <space>
-# which pulls oci://ghcr.io/confighub/packages/metrics-server-helm:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:<tag> --space <space>
 name: metrics-server-helm
 # Every version packaged here: its directory, and the tag it is published as.
 versions:

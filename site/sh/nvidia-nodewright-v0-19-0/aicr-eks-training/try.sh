@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the aicr-eks-training base variant into ./nvidia-nodewright-v0-19-0-aicr-eks-training"
-cub installer setup --pull oci://ghcr.io/confighub/packages/nodewright:v0.19.0@sha256:1fecb1c5a94f978ba896c6470b408c3ef6f38208b727848d3b6cb1a29409ec8e --base aicr-eks-training --work-dir ./nvidia-nodewright-v0-19-0-aicr-eks-training --non-interactive --namespace nodewright
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/nodewright:v0.19.0@sha256:1fecb1c5a94f978ba896c6470b408c3ef6f38208b727848d3b6cb1a29409ec8e --base aicr-eks-training --work-dir ./nvidia-nodewright-v0-19-0-aicr-eks-training --non-interactive --namespace nodewright
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./nvidia-nodewright-v0-19-0-aicr-eks-training/out/manifests

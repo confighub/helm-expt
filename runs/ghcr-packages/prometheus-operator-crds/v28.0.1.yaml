@@ -7,11 +7,11 @@ spec:
   version: "28.0.1"
   packagePath: "packages/prometheus-community/prometheus-operator-crds/28.0.1"
   tag: "v28.0.1"
-  reference: "ghcr.io/confighub/packages/prometheus-operator-crds:v28.0.1"
-  immutableReference: "ghcr.io/confighub/packages/prometheus-operator-crds@sha256:d1d77f2d31a9f35156b8277a5767e6371a19d4a20e6658c7e5ae19aed18da678"
+  reference: "ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v28.0.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/prometheus-operator-crds@sha256:d1d77f2d31a9f35156b8277a5767e6371a19d4a20e6658c7e5ae19aed18da678"
   manifestDigest: "sha256:d1d77f2d31a9f35156b8277a5767e6371a19d4a20e6658c7e5ae19aed18da678"
   layerDigest: "sha256:abb0c46ad169ac59c7e57f8e6674d1c25ed93fa7eb8f738eb1528e26504c495c"
-  installCommand: "cub package install prometheus-operator-crds:v28.0.1 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v28.0.1 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:d1d77f2d31a9f35156b8277a5767e6371a19d4a20e6658c7e5ae19aed18da678"
-  observedAt: "2026-11-27T19:43:57.556Z"
+  observedAt: "2026-12-09T15:50:30.867Z"
 status:
   result: "pass"

@@ -7,11 +7,11 @@ spec:
   version: "2.14.0"
   packagePath: "packages/nats/nats/2.14.0"
   tag: "v2.14.0"
-  reference: "ghcr.io/confighub/packages/nats:v2.14.0"
-  immutableReference: "ghcr.io/confighub/packages/nats@sha256:2df68d23252873e33c1481ab5ed25b88be1356bfd3b0549e5ece673a9c3ee144"
+  reference: "ghcr.io/confighub/workshop-packages/nats:v2.14.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/nats@sha256:2df68d23252873e33c1481ab5ed25b88be1356bfd3b0549e5ece673a9c3ee144"
   manifestDigest: "sha256:2df68d23252873e33c1481ab5ed25b88be1356bfd3b0549e5ece673a9c3ee144"
   layerDigest: "sha256:8ceba0d4dd3978bb0e71646c7dabeaa1ab6062a199a0d4b11270ab2658d74654"
-  installCommand: "cub package install nats:v2.14.0 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/nats:v2.14.0 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:2df68d23252873e33c1481ab5ed25b88be1356bfd3b0549e5ece673a9c3ee144"
-  observedAt: "2026-11-27T19:43:37.655Z"
+  observedAt: "2026-12-09T15:50:07.733Z"
 status:
   result: "pass"

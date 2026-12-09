@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./argo-cd-argo-cd-9-5-15-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/argo-cd-helm:v9.5.15@sha256:99905bdd2e18e2a2dd221b57a9ced594e610b7db551ae5667e935be17f5b798e --base default --work-dir ./argo-cd-argo-cd-9-5-15-default --non-interactive --namespace argocd
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v9.5.15@sha256:99905bdd2e18e2a2dd221b57a9ced594e610b7db551ae5667e935be17f5b798e --base default --work-dir ./argo-cd-argo-cd-9-5-15-default --non-interactive --namespace argocd
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./argo-cd-argo-cd-9-5-15-default/out/manifests

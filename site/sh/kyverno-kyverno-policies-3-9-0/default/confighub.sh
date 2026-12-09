@@ -34,7 +34,7 @@ if ! cub auth status >/dev/null 2>&1; then
 fi
 
 say "Render the default base variant into ./kyverno-kyverno-policies-3-9-0-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/kyverno-policies:v3.9.0@sha256:c4b7287064e42b0ac43cf6d1c2a1452f7ec2666bf0506d2eaffdd9fa53fc654f --base default --work-dir ./kyverno-kyverno-policies-3-9-0-default --non-interactive --namespace kyverno
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/kyverno-policies:v3.9.0@sha256:c4b7287064e42b0ac43cf6d1c2a1452f7ec2666bf0506d2eaffdd9fa53fc654f --base default --work-dir ./kyverno-kyverno-policies-3-9-0-default --non-interactive --namespace kyverno
 
 say "Upload the rendered objects to Space ${SPACE} (created on first upload)"
 cub installer upload --work-dir ./kyverno-kyverno-policies-3-9-0-default --space "${SPACE}"

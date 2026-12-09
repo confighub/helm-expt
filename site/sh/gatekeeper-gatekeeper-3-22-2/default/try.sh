@@ -30,7 +30,7 @@ if ! command -v kubectl >/dev/null 2>&1; then
 fi
 
 say "Pull the package and render the default base variant into ./gatekeeper-gatekeeper-3-22-2-default"
-cub installer setup --pull oci://ghcr.io/confighub/packages/gatekeeper:v3.22.2@sha256:608e779b1c55a7c92dd2e660198fd41aa5f75141d45a166548e52db39ce1ec7e --base default --work-dir ./gatekeeper-gatekeeper-3-22-2-default --non-interactive --namespace default
+cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gatekeeper:v3.22.2@sha256:608e779b1c55a7c92dd2e660198fd41aa5f75141d45a166548e52db39ce1ec7e --base default --work-dir ./gatekeeper-gatekeeper-3-22-2-default --non-interactive --namespace default
 
 say "Read what was rendered; nothing has touched the cluster yet"
 ls ./gatekeeper-gatekeeper-3-22-2-default/out/manifests

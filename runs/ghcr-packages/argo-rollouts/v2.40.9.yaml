@@ -7,11 +7,11 @@ spec:
   version: "2.40.9"
   packagePath: "packages/argo-cd/argo-rollouts/2.40.9"
   tag: "v2.40.9"
-  reference: "ghcr.io/confighub/packages/argo-rollouts:v2.40.9"
-  immutableReference: "ghcr.io/confighub/packages/argo-rollouts@sha256:8dd6969b19930a78f7a4976ac13f0a6e02fb2aa2c5d4d9eeeb1d14f1f1ed30b7"
+  reference: "ghcr.io/confighub/workshop-packages/argo-rollouts:v2.40.9"
+  immutableReference: "ghcr.io/confighub/workshop-packages/argo-rollouts@sha256:8dd6969b19930a78f7a4976ac13f0a6e02fb2aa2c5d4d9eeeb1d14f1f1ed30b7"
   manifestDigest: "sha256:8dd6969b19930a78f7a4976ac13f0a6e02fb2aa2c5d4d9eeeb1d14f1f1ed30b7"
   layerDigest: "sha256:60cb66eca735eab9fd97d73726360580f571bb43f48e898ac945f17ad31e9bef"
-  installCommand: "cub package install argo-rollouts:v2.40.9 --space <space>"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.40.9 --space <space>"
   publisher: ".github/workflows/packages-publish.yml"
   signature:
     result: "verified"
@@ -21,6 +21,6 @@ spec:
   anonymousPull:
     result: "pass"
     digest: "sha256:8dd6969b19930a78f7a4976ac13f0a6e02fb2aa2c5d4d9eeeb1d14f1f1ed30b7"
-  observedAt: "2026-11-27T19:42:48.662Z"
+  observedAt: "2026-12-09T15:49:00.850Z"
 status:
   result: "pass"

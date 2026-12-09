@@ -13,7 +13,7 @@ spec:
     name: "grafana/tempo"
     version: "1.24.4"
     record: "data/helm-render-intents/intents/grafana-tempo-1-24-4-s3-query-observability.yaml"
-    packageOciRef: "oci://ghcr.io/confighub/packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707"
+    packageOciRef: "oci://ghcr.io/confighub/workshop-packages/tempo:v1.24.4@sha256:5c5e9597520f79c574b455cd79e70c87d23fb3fd087a5aa14f8df43932f1f707"
     selection:
       name: "s3-query-observability"
       kind: "catalog-preset"

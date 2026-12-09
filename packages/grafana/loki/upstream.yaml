@@ -8,9 +8,8 @@ repository: https://grafana.github.io/helm-charts
 chart: loki
 # The newest chart version packaged here.
 version: 7.3.0
-# The name cub finds it by:
-#   cub package install loki --space <space>
-# which pulls oci://ghcr.io/confighub/packages/loki:<tag>.
+# Where it is published, and the command that installs a version:
+#   cub package install oci://ghcr.io/confighub/workshop-packages/loki:<tag> --space <space>
 name: loki
 # Every version packaged here: its directory, and the tag it is published as.
 versions:
