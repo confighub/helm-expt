@@ -49,6 +49,7 @@
 <p><strong>Sveltos</strong> delivers and repairs add-ons across Kubernetes cluster fleets (<code>ClusterProfile</code>, <code>Profile</code>, <code>SveltosCluster</code>). <strong>ConfigHub</strong> (<code>cub sveltos</code> + ConfigHub plugin) adds offline fleet planning, rendered object schema checks, staged promotion (<code>staging</code> → <code>prod-eu</code> → <code>prod-us</code>), change reasons, and human approval before production clusters receive a release. Everything lives in <a href="../gitops-ai/sveltos/README.html"><code>examples/gitops-ai/sveltos/</code></a> — ready to test with Sveltos users or adapt as an explicit <code>sveltosctl ai setup</code> opt-in subcommand.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -57,11 +58,11 @@
   </div>
   <div class="wt-card wt-card-good">
     <span class="wt-card-k">With ConfigHub</span>
-    <span class="wt-card-v">Sveltos delivers and repairs add-ons across Kubernetes cluster fleets (ClusterProfile, Profile, SveltosCluster). ConfigHub (cub sveltos + ConfigHub plugin) adds offline fleet planning, rendered object schema checks, stag</span>
+    <span class="wt-card-v">Sveltos delivers and repairs add-ons across Kubernetes cluster fleets (ClusterProfile, Profile, SveltosCluster). ConfigHub (cub sveltos + ConfigHub plugin) adds offline fleet planning, rendered object schema…</span>
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude --dry-run</code>
+    <code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude --dry-run</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,23 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Preview opt-in setup</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Apply repo setup</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Plan &amp; check offline</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Undo repo setup</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude --dry-run</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude --dry-run</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> ./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude --dry-run</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Preview what sveltos-ai-setup.sh would write in this fleet repo without changing anything.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude --dry-run", "raw_hand": "./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude --dry-run", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude", "raw_hand": "./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "kubectl config current-context kubectl get clusterprofiles,sveltosclusters -A -o yaml > my-fleet.yaml", "raw_hand": "kubectl config current-context kubectl get clusterprofiles,sveltosclusters -A -o yaml > my-fleet.yaml", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Preview opt-in setup", "lines": ["./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude --dry-run"], "cmd": "./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude --dry-run", "note": "", "agent": "\"Preview what sveltos-ai-setup.sh would write in this fleet repo without changing anything.\""}, {"label": "Apply repo setup", "lines": ["./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude"], "cmd": "./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude", "note": "", "agent": "\"Apply the project-scoped Sveltos + ConfigHub AI setup for Claude Code.\""}, {"label": "Plan & check offline", "lines": ["cub sveltos plan my-fleet.yaml --stage-label env --stages staging,prod", "cub config check"], "cmd": "cub sveltos plan my-fleet.yaml --stage-label env --stages staging,prod\ncub config check", "note": "", "agent": "\"Run cub sveltos plan on my-fleet.yaml and validate all rendered objects with cub config check before touching a cluster.\""}, {"label": "Undo repo setup", "lines": ["./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --undo --dir ."], "cmd": "./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --undo --dir .", "note": "", "agent": "\"Undo the Sveltos AI setup files from this repo and leave all ClusterProfiles untouched.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -179,6 +181,7 @@ for base in onboard/*/; do name=$(basename &quot;$base&quot;); cub config check 
   <p>Run <code>cub repo inventory</code>, <code>cub repo drift</code>, and <code>cub bundle build</code> locally with zero server, then connect to Cloud Hub for fleet ChangeSets, RBAC/SSO, and one-tap approvals via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -228,18 +231,27 @@ for base in onboard/*/; do name=$(basename &quot;$base&quot;); cub config check 
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

@@ -49,6 +49,7 @@
 <p>Pin <code>OPENAI_MODEL=gpt-4o-mini</code>, timeout, temperature, and retry defaults across preview and staging — share a 50-request expiring proxy with teammates or sandboxes without ever sending your raw <code>OPENAI_API_KEY</code>, and gate production model upgrades behind owner approval.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -61,7 +62,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>starter: openai version: 1 after: [web] owns: [OPENAI_] defaults: - key: OPENAI_MODEL value: gpt-4o-mini reason: Keep staging and preview environments on a fast, low-cost model by default; switch to a larger model only through an approved production change. - key: OPENAI_TIMEOUT_SECONDS value: &quot;30&quot; reason: Bound upstream model request latency to thirty seconds so stalled completions do not exhaust app worker threads. - key: OPENAI_MAX_RETRIES value: &quot;2&quot; reason: Retry transient rate-limit or network errors twice with backoff before failing the request. - key: OPENAI_TEMPERATURE value: &quot;0.2&quot; reason: Keep sampling low and consistent across environments unless a prompt explicitly overrides it. wires: approval: live</code>
+    <code>cub repo attach</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,20 +72,23 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Attach &amp; check keys</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Lock staging model</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Share capped proxy</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Approve live upgrade</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>starter: openai version: 1 after: [web] owns: [OPENAI_] defaults: - key: OPENAI_MODEL value: gpt-4o-mini reason: Keep staging and preview environments on a fast, low-cost model by default; switch to a larger model only through an approved production change. - key: OPENAI_TIMEOUT_SECONDS value: &quot;30&quot; reason: Bound upstream model request latency to thirty seconds so stalled completions do not exhaust app worker threads. - key: OPENAI_MAX_RETRIES value: &quot;2&quot; reason: Retry transient rate-limit or network errors twice with backoff before failing the request. - key: OPENAI_TEMPERATURE value: &quot;0.2&quot; reason: Keep sampling low and consistent across environments unless a prompt explicitly overrides it. wires: approval: live</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>starter: openai version: 1 after: [web] owns: [OPENAI_] defaults: - key: OPENAI_MODEL value: gpt-4o-mini reason: Keep staging and preview environments on a fast, low-cost model by default; switch to a larger model only through an approved production change. - key: OPENAI_TIMEOUT_SECONDS value: &quot;30&quot; reason: Bound upstream model request latency to thirty seconds so stalled completions do not exhaust app worker threads. - key: OPENAI_MAX_RETRIES value: &quot;2&quot; reason: Retry transient rate-limit or network errors twice with backoff before failing the request. - key: OPENAI_TEMPERATURE value: &quot;0.2&quot; reason: Keep sampling low and consistent across environments unless a prompt explicitly overrides it. wires: approval: live</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub repo attach</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Attach ConfigHub guards and check whether any live API key sits in .env.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "starter: openai version: 1 after: [web] owns: [OPENAI_] defaults: - key: OPENAI_MODEL value: gpt-4o-mini reason: Keep staging and preview environments on a fast, low-cost model by default; switch to a larger model only through an approved production change. - key: OPENAI_TIMEOUT_SECONDS value: \"30\" reason: Bound upstream model request latency to thirty seconds so stalled completions do not exhaust app worker threads. - key: OPENAI_MAX_RETRIES value: \"2\" reason: Retry transient rate-limit or network errors twice with backoff before failing the request. - key: OPENAI_TEMPERATURE value: \"0.2\" reason: Keep sampling low and consistent across environments unless a prompt explicitly overrides it. wires: approval: live", "raw_hand": "starter: openai version: 1 after: [web] owns: [OPENAI_] defaults: - key: OPENAI_MODEL value: gpt-4o-mini reason: Keep staging and preview environments on a fast, low-cost model by default; switch to a larger model only through an approved production change. - key: OPENAI_TIMEOUT_SECONDS value: \"30\" reason: Bound upstream model request latency to thirty seconds so stalled completions do not exhaust app worker threads. - key: OPENAI_MAX_RETRIES value: \"2\" reason: Retry transient rate-limit or network errors twice with backoff before failing the request. - key: OPENAI_TEMPERATURE value: \"0.2\" reason: Keep sampling low and consistent across environments unless a prompt explicitly overrides it. wires: approval: live", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Attach & check keys", "lines": ["cub repo attach"], "cmd": "cub repo attach", "note": "", "agent": "\"Attach ConfigHub guards and check whether any live API key sits in .env.\""}, {"label": "Lock staging model", "lines": ["cub agent lock OPENAI_MODEL --reason \"Keep staging on gpt-4o-mini to cap test spend\""], "cmd": "cub agent lock OPENAI_MODEL --reason \"Keep staging on gpt-4o-mini to cap test spend\"", "note": "", "agent": "\"Lock OPENAI_MODEL in staging so later sessions don't silently upgrade it.\""}, {"label": "Share capped proxy", "lines": ["cub env share app --mode test --max-requests 50 --proxy openai=OPENAI_API_KEY"], "cmd": "cub env share app --mode test --max-requests 50 --proxy openai=OPENAI_API_KEY", "note": "", "agent": "\"Share a 50-request, 2-hour OpenAI test proxy with my teammate without sending my key.\""}, {"label": "Approve live upgrade", "lines": ["cub changeorder list", "cub variant approve --change-order ORDER"], "cmd": "cub changeorder list\ncub variant approve --change-order ORDER", "note": "", "agent": "You approve the production model upgrade yourself (CLI or Web GUI)."}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -141,6 +145,7 @@ defaults:
 wires:
   approval: live</code></pre></div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -190,18 +195,27 @@ wires:
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

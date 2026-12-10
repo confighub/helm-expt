@@ -49,6 +49,7 @@
 <p>Editing a Kubernetes <code>ConfigMap</code> in place in etcd creates silent fleet drift: any newly autoscaled or restarted pod boots immediately with the new config while existing pods keep running the old one, and etcd caps <code>ConfigMap</code>s at 1 MiB. When an app follows three simple rules (<strong>New 12-Factor</strong>: read YAML from <code>--config /etc/&lt;app&gt;/&lt;app&gt;.yaml</code>, print defaults via <code>--print-default-config</code>, and validate without side effects via <code>--validate-config</code>), <strong><code>cub bundle build</code></strong> (<strong>Zero Hub</strong> — no hub or cluster required) validates every file, blocks leaked secrets, and packs an immutable <code>sha256</code>-pinned OCI bundle for Kubernetes 1.36+ <code>volumes[].image</code>.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -57,11 +58,11 @@
   </div>
   <div class="wt-card wt-card-good">
     <span class="wt-card-k">With ConfigHub</span>
-    <span class="wt-card-v">Editing a Kubernetes ConfigMap in place in etcd creates silent fleet drift: any newly autoscaled or restarted pod boots immediately with the new config while existing pods keep running the old one, and etcd caps ConfigMa</span>
+    <span class="wt-card-v">Editing a Kubernetes ConfigMap in place in etcd creates silent fleet drift: any newly autoscaled or restarted pod boots immediately with the new config while existing pods keep running the old one, and etcd…</span>
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>mkdir -p ~/oci-bundle-demo/config &amp;&amp; cd ~/oci-bundle-demo cat &gt; main.go &lt;&lt;&#x27;EOF&#x27; package main import ( &quot;flag&quot; &quot;fmt&quot; &quot;os&quot; &quot;strings&quot; ) const defaultYAML = &quot;default_channel: \&quot;#ops-triage\&quot;\nescalation_minutes: 15\n&quot; func main() { cfg := flag.String(&quot;config&quot;, &quot;/etc/oncall-router/oncall-router.yaml&quot;, &quot;config file&quot;) printDef := flag.Bool(&quot;print-default-config&quot;, false, &quot;emit default YAML&quot;) validate := flag.Bool(&quot;validate-config&quot;, false, &quot;validate config without starting&quot;) flag.Parse() if *printDef { fmt.Print(defaultYAML); return } raw, err := os.ReadFile(*cfg) if err != nil || !strings.Contains(string(raw), &quot;default_channel:&quot;) || strings.Contains(string(raw), &quot;escalation_minutes: -&quot;) { fmt.Fprintf(os.Stderr, &quot;invalid config %s\n&quot;, *cfg); os.Exit(1) } if *validate { fmt.Println(&quot;config valid&quot;); return } fmt.Printf(&quot;loaded %d bytes from %s\n&quot;, len(raw), *cfg) } EOF</code>
+    <code>cub bundle init --dir config --mount /etc/oncall-router --validate-cmd &quot;go run ./main.go --validate-config --config config/oncall-router.yaml&quot;</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,23 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Wire validator hook</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Validate before packaging</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Build immutable OCI bundle</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Generate K8s 1.36+ PodSpec</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>mkdir -p ~/oci-bundle-demo/config &amp;&amp; cd ~/oci-bundle-demo cat &gt; main.go &lt;&lt;&#x27;EOF&#x27; package main import ( &quot;flag&quot; &quot;fmt&quot; &quot;os&quot; &quot;strings&quot; ) const defaultYAML = &quot;default_channel: \&quot;#ops-triage\&quot;\nescalation_minutes: 15\n&quot; func main() { cfg := flag.String(&quot;config&quot;, &quot;/etc/oncall-router/oncall-router.yaml&quot;, &quot;config file&quot;) printDef := flag.Bool(&quot;print-default-config&quot;, false, &quot;emit default YAML&quot;) validate := flag.Bool(&quot;validate-config&quot;, false, &quot;validate config without starting&quot;) flag.Parse() if *printDef { fmt.Print(defaultYAML); return } raw, err := os.ReadFile(*cfg) if err != nil || !strings.Contains(string(raw), &quot;default_channel:&quot;) || strings.Contains(string(raw), &quot;escalation_minutes: -&quot;) { fmt.Fprintf(os.Stderr, &quot;invalid config %s\n&quot;, *cfg); os.Exit(1) } if *validate { fmt.Println(&quot;config valid&quot;); return } fmt.Printf(&quot;loaded %d bytes from %s\n&quot;, len(raw), *cfg) } EOF</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>mkdir -p ~/oci-bundle-demo/config &amp;&amp; cd ~/oci-bundle-demo cat &gt; main.go &lt;&lt;&#x27;EOF&#x27; package main import ( &quot;flag&quot; &quot;fmt&quot; &quot;os&quot; &quot;strings&quot; ) const defaultYAML = &quot;default_channel: \&quot;#ops-triage\&quot;\nescalation_minutes: 15\n&quot; func main() { cfg := flag.String(&quot;config&quot;, &quot;/etc/oncall-router/oncall-router.yaml&quot;, &quot;config file&quot;) printDef := flag.Bool(&quot;print-default-config&quot;, false, &quot;emit default YAML&quot;) validate := flag.Bool(&quot;validate-config&quot;, false, &quot;validate config without starting&quot;) flag.Parse() if *printDef { fmt.Print(defaultYAML); return } raw, err := os.ReadFile(*cfg) if err != nil || !strings.Contains(string(raw), &quot;default_channel:&quot;) || strings.Contains(string(raw), &quot;escalation_minutes: -&quot;) { fmt.Fprintf(os.Stderr, &quot;invalid config %s\n&quot;, *cfg); os.Exit(1) } if *validate { fmt.Println(&quot;config valid&quot;); return } fmt.Printf(&quot;loaded %d bytes from %s\n&quot;, len(raw), *cfg) } EOF</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub bundle init --dir config --mount /etc/oncall-router --validate-cmd &quot;go run ./main.go --validate-config --config config/oncall-router.yaml&quot;</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Create .confighub-bundle.yaml for /etc/oncall-router so every edit runs --validate-config automatically.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "mkdir -p ~/oci-bundle-demo/config && cd ~/oci-bundle-demo cat > main.go <<'EOF' package main import ( \"flag\" \"fmt\" \"os\" \"strings\" ) const defaultYAML = \"default_channel: \\\"#ops-triage\\\"\\nescalation_minutes: 15\\n\" func main() { cfg := flag.String(\"config\", \"/etc/oncall-router/oncall-router.yaml\", \"config file\") printDef := flag.Bool(\"print-default-config\", false, \"emit default YAML\") validate := flag.Bool(\"validate-config\", false, \"validate config without starting\") flag.Parse() if *printDef { fmt.Print(defaultYAML); return } raw, err := os.ReadFile(*cfg) if err != nil || !strings.Contains(string(raw), \"default_channel:\") || strings.Contains(string(raw), \"escalation_minutes: -\") { fmt.Fprintf(os.Stderr, \"invalid config %s\\n\", *cfg); os.Exit(1) } if *validate { fmt.Println(\"config valid\"); return } fmt.Printf(\"loaded %d bytes from %s\\n\", len(raw), *cfg) } EOF", "raw_hand": "mkdir -p ~/oci-bundle-demo/config && cd ~/oci-bundle-demo cat > main.go <<'EOF' package main import ( \"flag\" \"fmt\" \"os\" \"strings\" ) const defaultYAML = \"default_channel: \\\"#ops-triage\\\"\\nescalation_minutes: 15\\n\" func main() { cfg := flag.String(\"config\", \"/etc/oncall-router/oncall-router.yaml\", \"config file\") printDef := flag.Bool(\"print-default-config\", false, \"emit default YAML\") validate := flag.Bool(\"validate-config\", false, \"validate config without starting\") flag.Parse() if *printDef { fmt.Print(defaultYAML); return } raw, err := os.ReadFile(*cfg) if err != nil || !strings.Contains(string(raw), \"default_channel:\") || strings.Contains(string(raw), \"escalation_minutes: -\") { fmt.Fprintf(os.Stderr, \"invalid config %s\\n\", *cfg); os.Exit(1) } if *validate { fmt.Println(\"config valid\"); return } fmt.Printf(\"loaded %d bytes from %s\\n\", len(raw), *cfg) } EOF", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "cd ~/oci-bundle-demo go run ./main.go --print-default-config > config/oncall-router.yaml cub bundle init \\ --dir config \\ --mount /etc/oncall-router \\ --validate-cmd \"go run ./main.go --validate-config --config config/oncall-router.yaml\" cat .confighub-bundle.yaml", "raw_hand": "cd ~/oci-bundle-demo go run ./main.go --print-default-config > config/oncall-router.yaml cub bundle init \\ --dir config \\ --mount /etc/oncall-router \\ --validate-cmd \"go run ./main.go --validate-config --config config/oncall-router.yaml\" cat .confighub-bundle.yaml", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "cd ~/oci-bundle-demo cub bundle validate printf 'default_channel: \"#ops-triage\"\\nescalation_minutes: -5\\n' > config/oncall-router.yaml cub bundle validate || echo \"caught invalid config before build\" go run ./main.go --print-default-config > config/oncall-router.yaml cub bundle validate", "raw_hand": "cd ~/oci-bundle-demo cub bundle validate printf 'default_channel: \"#ops-triage\"\\nescalation_minutes: -5\\n' > config/oncall-router.yaml cub bundle validate || echo \"caught invalid config before build\" go run ./main.go --print-default-config > config/oncall-router.yaml cub bundle validate", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Wire validator hook", "lines": ["cub bundle init --dir config --mount /etc/oncall-router --validate-cmd \"go run ./main.go --validate-config --config config/oncall-router.yaml\""], "cmd": "cub bundle init --dir config --mount /etc/oncall-router --validate-cmd \"go run ./main.go --validate-config --config config/oncall-router.yaml\"", "note": "", "agent": "\"Create .confighub-bundle.yaml for /etc/oncall-router so every edit runs --validate-config automatically.\""}, {"label": "Validate before packaging", "lines": ["cub bundle validate"], "cmd": "cub bundle validate", "note": "", "agent": "\"Validate the YAML with --validate-config and reject any leaked secrets.\""}, {"label": "Build immutable OCI bundle", "lines": ["cub bundle build --out dist/oncall-router-bundle.oci", "cub bundle inspect dist/oncall-router-bundle.oci"], "cmd": "cub bundle build --out dist/oncall-router-bundle.oci\ncub bundle inspect dist/oncall-router-bundle.oci", "note": "", "agent": "\"Build a deterministic OCI bundle from config/ and print its sha256: digest.\""}, {"label": "Generate K8s 1.36+ PodSpec", "lines": ["cub bundle podspec --app oncall-router --ref ghcr.io/acme/oncall-router-config@sha256:... --mount /etc/oncall-router"], "cmd": "cub bundle podspec --app oncall-router --ref ghcr.io/acme/oncall-router-config@sha256:... --mount /etc/oncall-router", "note": "", "agent": "\"Generate a hardened Kubernetes 1.36+ volumes[].image PodSpec mounting this OCI bundle read-only at /etc/oncall-router.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -209,6 +211,7 @@ cat k8s-podspec.yaml</code></pre></div></li>
   <p>Run <code>cub repo inventory</code>, <code>cub repo drift</code>, and <code>cub bundle build</code> locally with zero server, then connect to Cloud Hub for fleet ChangeSets, RBAC/SSO, and one-tap approvals via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -258,18 +261,27 @@ cat k8s-podspec.yaml</code></pre></div></li>
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

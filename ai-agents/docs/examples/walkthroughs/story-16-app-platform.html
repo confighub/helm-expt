@@ -49,6 +49,7 @@
 <p>Sam has a service and agents that build it. He wants what a platform gives him: a release he can name, approve and undo, a staging and a production copy, and agents that can propose a release but never ship one. Here one hub does all of that, and a folder on your computer stands in for the machine that runs the service.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -61,7 +62,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot; unset CUB_CONTEXT &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null cub local start --name sam --use &gt;/dev/null</code>
+    <code>cub agent require-approval shop --variant live --agent bot</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,24 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Put production behind approval</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · The agent proposes a release</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Approve production</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Roll back</button>
+        <button type="button" class="wt-step-btn" data-wt-step="4" aria-pressed="false">05 · See who shipped it</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot; unset CUB_CONTEXT &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null cub local start --name sam --use &gt;/dev/null</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot; unset CUB_CONTEXT &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null cub local start --name sam --use &gt;/dev/null</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub agent require-approval shop --variant live --agent bot</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>Your agent can run the same command.</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" export CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT \"$MINI/bin/confighub-mini-app\" mini install-plugin \"$CUB_CONFIG\" >/dev/null cub local start --name sam --use >/dev/null", "raw_hand": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" export CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT \"$MINI/bin/confighub-mini-app\" mini install-plugin \"$CUB_CONFIG\" >/dev/null cub local start --name sam --use >/dev/null", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "mkdir -p ~/walkthrough/shop && cd ~/walkthrough printf 'RELEASE=shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5\\nTIMEOUT_SECONDS=30\\n' > shop/.env", "raw_hand": "mkdir -p ~/walkthrough/shop && cd ~/walkthrough printf 'RELEASE=shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5\\nTIMEOUT_SECONDS=30\\n' > shop/.env", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "cub repo adopt shop >/dev/null cub variant approve --change-order shop-base/adopt --note \"Release 1.0.0 is what runs today\" --yes >/dev/null cub agent require-approval shop --variant live --agent bot >/dev/null cub unit data --space shop-live app | grep RELEASE", "raw_hand": "cub repo adopt shop >/dev/null cub variant approve --change-order shop-base/adopt --note \"Release 1.0.0 is what runs today\" --yes >/dev/null cub agent require-approval shop --variant live --agent bot >/dev/null cub unit data --space shop-live app | grep RELEASE", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Put production behind approval", "lines": ["cub agent require-approval shop --variant live --agent bot"], "cmd": "cub agent require-approval shop --variant live --agent bot", "note": "", "agent": "Your agent can run the same command."}, {"label": "The agent proposes a release", "lines": ["cub --context bot mini upload shop --component shop --change-desc \"Release 1.1.0: /health for the load balancer\""], "cmd": "cub --context bot mini upload shop --component shop --change-desc \"Release 1.1.0: /health for the load balancer\"", "note": "", "agent": "\"Ship release 1.1.0 of shop, digest sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1. Staging first; I approve production.\""}, {"label": "Approve production", "lines": ["cub variant approve --change-order shop --note \"Staging answered /health; ship it\" --yes"], "cmd": "cub variant approve --change-order shop --note \"Staging answered /health; ship it\" --yes", "note": "", "agent": "You approve it yourself."}, {"label": "Roll back", "lines": ["cub repo rollback shop --reason \"1.1.0 answers /health slowly under load; back to 1.0.0\""], "cmd": "cub repo rollback shop --reason \"1.1.0 answers /health slowly under load; back to 1.0.0\"", "note": "cub repo rollback shop --reason \"1.1.0 answers /health slowly under load; back to 1.0.0\", then approve the new order (step 7)", "agent": "You roll it back yourself."}, {"label": "See who shipped it", "lines": ["cub repo receipts shop-live --revision 4"], "cmd": "cub repo receipts shop-live --revision 4", "note": "", "agent": "Your agent can run the same command."}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -262,6 +265,7 @@ grep -rlsE 'shop-1[.]1[.]0@sha256:6d51e2f3' --exclude-dir='.*' --exclude-dir=Lib
   <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub local push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -311,18 +315,27 @@ grep -rlsE 'shop-1[.]1[.]0@sha256:6d51e2f3' --exclude-dir='.*' --exclude-dir=Lib
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

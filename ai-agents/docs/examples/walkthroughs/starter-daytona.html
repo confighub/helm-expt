@@ -56,6 +56,7 @@
 ╰────────────────────────────────────────────────────────────────╯</code></pre></div>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -68,7 +69,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>╭─ ConfigHub · Daytona sandbox handoff ──────────────────────────╮ │ ├── 1. sandbox ● daytona/dev-box BATCH_SIZE: 120 → 240 ✓ │ │ ├── 2. teardown ✗ sandbox deleted container &amp; local disk wiped│ │ └── 3. durable ⏳ prod waiting staging=240 · prod=120 (1:1)│ │ └── your gate: cub variant approve --change-order APP │ ╰────────────────────────────────────────────────────────────────╯</code>
+    <code>/confighub:staging</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -78,22 +79,24 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Connect your app</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Run it in your sandbox</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Try a change</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Approve or refuse</button>
+        <button type="button" class="wt-step-btn" data-wt-step="4" aria-pressed="false">05 · Reach from cloud sandboxes…</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>╭─ ConfigHub · Daytona sandbox handoff ──────────────────────────╮ │ ├── 1. sandbox ● daytona/dev-box BATCH_SIZE: 120 → 240 ✓ │ │ ├── 2. teardown ✗ sandbox deleted container &amp; local disk wiped│ │ └── 3. durable ⏳ prod waiting staging=240 · prod=120 (1:1)│ │ └── your gate: cub variant approve --change-order APP │ ╰────────────────────────────────────────────────────────────────╯</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>╭─ ConfigHub · Daytona sandbox handoff ──────────────────────────╮ │ ├── 1. sandbox ● daytona/dev-box BATCH_SIZE: 120 → 240 ✓ │ │ ├── 2. teardown ✗ sandbox deleted container &amp; local disk wiped│ │ └── 3. durable ⏳ prod waiting staging=240 · prod=120 (1:1)│ │ └── your gate: cub variant approve --change-order APP │ ╰────────────────────────────────────────────────────────────────╯</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> /confighub:staging</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/confighub:staging in the app&#x27;s folder, in Claude Code</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>You type it yourself.</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "╭─ ConfigHub · Daytona sandbox handoff ──────────────────────────╮ │ ├── 1. sandbox ● daytona/dev-box BATCH_SIZE: 120 → 240 ✓ │ │ ├── 2. teardown ✗ sandbox deleted container & local disk wiped│ │ └── 3. durable ⏳ prod waiting staging=240 · prod=120 (1:1)│ │ └── your gate: cub variant approve --change-order APP │ ╰────────────────────────────────────────────────────────────────╯", "raw_hand": "╭─ ConfigHub · Daytona sandbox handoff ──────────────────────────╮ │ ├── 1. sandbox ● daytona/dev-box BATCH_SIZE: 120 → 240 ✓ │ │ ├── 2. teardown ✗ sandbox deleted container & local disk wiped│ │ └── 3. durable ⏳ prod waiting staging=240 · prod=120 (1:1)│ │ └── your gate: cub variant approve --change-order APP │ ╰────────────────────────────────────────────────────────────────╯", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" CUB_MINI_STARTERS=on \"$MINI/bin/confighub-mini-app\" mini install-plugin \"$HOME/.confighub\" cub local start --name batch-sandbox --use export LOCAL_HUB=$(cub context get -o jq=.name) mkdir -p ~/starter-example/batch ~/starter-example/returned; cd ~/starter-example", "raw_hand": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" CUB_MINI_STARTERS=on \"$MINI/bin/confighub-mini-app\" mini install-plugin \"$HOME/.confighub\" cub local start --name batch-sandbox --use export LOCAL_HUB=$(cub context get -o jq=.name) mkdir -p ~/starter-example/batch ~/starter-example/returned; cd ~/starter-example", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "printf 'DAYTONA_BATCH_LIMIT=120\\n' > batch/daytona.env cp batch/daytona.env batch/app.env cub repo adopt batch cub unit get daytona --space starters-base -o jq=.Unit.ToolchainType cub variant approve starters-approved --all --note \"Review the packaged starters\" cub agent require-approval batch --variant live --agent batch-proposer cub local copy batch --to-file \"$PWD/returned/baseline.tar.gz\"", "raw_hand": "printf 'DAYTONA_BATCH_LIMIT=120\\n' > batch/daytona.env cp batch/daytona.env batch/app.env cub repo adopt batch cub unit get daytona --space starters-base -o jq=.Unit.ToolchainType cub variant approve starters-approved --all --note \"Review the packaged starters\" cub agent require-approval batch --variant live --agent batch-proposer cub local copy batch --to-file \"$PWD/returned/baseline.tar.gz\"", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Connect your app", "lines": ["/confighub:staging"], "cmd": "/confighub:staging", "note": "/confighub:staging in the app's folder, in Claude Code", "agent": "You type it yourself."}, {"label": "Run it in your sandbox", "lines": ["cub env preview --staging --daytona SANDBOX", "confighub mini exec --app APP --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- daytona exec -- CMD"], "cmd": "cub env preview --staging --daytona SANDBOX\nconfighub mini exec --app APP --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- daytona exec -- CMD", "note": "", "agent": "\"Run this app in my Daytona sandbox dev-box in test mode, block live keys, and save tuned settings.\""}, {"label": "Try a change", "lines": ["cub repo set APP KEY=VALUE --variant staging --change-desc \"Why\""], "cmd": "cub repo set APP KEY=VALUE --variant staging --change-desc \"Why\"", "note": "cub repo set APP KEY=VALUE --variant staging --change-desc \"Why\", then run it again", "agent": "\"Try a batch limit of 240 in staging because the queue spiked, run it in the sandbox again, and propose it for production.\""}, {"label": "Approve or refuse", "lines": ["cub variant approve --change-order APP", "cub variant approve --change-order APP --reject --note \"Why\""], "cmd": "cub variant approve --change-order APP\ncub variant approve --change-order APP --reject --note \"Why\"", "note": "cub variant approve --change-order APP or cub variant approve --change-order APP --reject --note \"Why\"", "agent": "You decide yourself."}, {"label": "Reach from cloud sandboxes (shared hub)", "lines": ["cub context create shared --server https://hub.confighub.com && cub --context shared auth login", "cub local copy"], "cmd": "cub context create shared --server https://hub.confighub.com && cub --context shared auth login\ncub local copy", "note": "cub context create shared --server https://hub.confighub.com && cub --context shared auth login (or your self-hosted hub URL), then copy the app up with cub…", "agent": "\"Copy this app to my shared hub context so cloud Daytona sandboxes can reach staging without my laptop.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -269,6 +272,7 @@ cub --context shared unit data app --space &quot;$TEAM_APP-live&quot; | grep -Fx
   <p>Promote captured config to a Local Hub or Cloud Hub with <code>cub local push</code> and launch agents with <code>cub agent run claude|codex|agy --test</code> so sandboxes hold only scoped staging credentials.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -318,18 +322,27 @@ cub --context shared unit data app --space &quot;$TEAM_APP-live&quot; | grep -Fx
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

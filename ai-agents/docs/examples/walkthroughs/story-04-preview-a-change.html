@@ -49,6 +49,7 @@
 <p>For a team whose platform is about to take a new version. Before anyone agrees, you want to see what production would take and what it would keep, and to see it running with production's own settings, without touching the team's shared hub or production. Here a hub of its own and a local cluster play the preview: the platform is Traefik, an ingress controller, and production runs two controllers for a reason. Afterwards both are removed.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -61,7 +62,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot; unset CUB_CONTEXT confighub-mini-app mini install-plugin &quot;$CUB_CONFIG&quot; if docker info --format &#x27;{{.OperatingSystem}}&#x27; | grep -q OrbStack; then export PATH=&quot;$MINI/examples/live-state/shim:$PATH&quot;; fi</code>
+    <code>cub cluster up wsa-preview --space preview</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,24 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Make a local cluster</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Run production&#x27;s settings</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · See what would change</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · See it running</button>
+        <button type="button" class="wt-step-btn" data-wt-step="4" aria-pressed="false">05 · Remove it all</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot; unset CUB_CONTEXT confighub-mini-app mini install-plugin &quot;$CUB_CONFIG&quot; if docker info --format &#x27;{{.OperatingSystem}}&#x27; | grep -q OrbStack; then export PATH=&quot;$MINI/examples/live-state/shim:$PATH&quot;; fi</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot; unset CUB_CONTEXT confighub-mini-app mini install-plugin &quot;$CUB_CONFIG&quot; if docker info --format &#x27;{{.OperatingSystem}}&#x27; | grep -q OrbStack; then export PATH=&quot;$MINI/examples/live-state/shim:$PATH&quot;; fi</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub cluster up wsa-preview --space preview</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>Your agent can run the same command.</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" export CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT confighub-mini-app mini install-plugin \"$CUB_CONFIG\" if docker info --format '{{.OperatingSystem}}' | grep -q OrbStack; then export PATH=\"$MINI/examples/live-state/shim:$PATH\"; fi", "raw_hand": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" export CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT confighub-mini-app mini install-plugin \"$CUB_CONFIG\" if docker info --format '{{.OperatingSystem}}' | grep -q OrbStack; then export PATH=\"$MINI/examples/live-state/shim:$PATH\"; fi", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "mkdir -p ~/walkthrough && cp -R \"$MINI/examples/platform\" ~/walkthrough/ && cd ~/walkthrough/platform", "raw_hand": "mkdir -p ~/walkthrough && cp -R \"$MINI/examples/platform\" ~/walkthrough/ && cd ~/walkthrough/platform", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "cub local start --name preview --use", "raw_hand": "cub local start --name preview --use", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Make a local cluster", "lines": ["cub cluster up wsa-preview --space preview"], "cmd": "cub cluster up wsa-preview --space preview", "note": "", "agent": "Your agent can run the same command."}, {"label": "Run production's settings", "lines": ["cub repo upload platform", "cub repo set platform replicas 2 --change-desc \"Production runs two controllers\""], "cmd": "cub repo upload platform\ncub repo set platform replicas 2 --change-desc \"Production runs two controllers\"", "note": "", "agent": "Your agent can run the same command."}, {"label": "See what would change", "lines": ["cub repo upload platform-2 --component platform"], "cmd": "cub repo upload platform-2 --component platform", "note": "", "agent": "\"Production, platform-preview in the hub, runs Traefik 3.7.12 on the local kind cluster wsa-preview, with two controllers on purpose. The platform's next version is in ./platform-2. Show me what it would do to production, then take it and let me see it running there. Leave it running for me to look at, and write the result as files for review in ./result.\""}, {"label": "See it running", "lines": ["cub repo promote platform-preview --change-desc \"Preview of branch next-traefik: traefik 3.7.14\""], "cmd": "cub repo promote platform-preview --change-desc \"Preview of branch next-traefik: traefik 3.7.14\"", "note": "", "agent": "Your agent can run the same command."}, {"label": "Remove it all", "lines": ["cub cluster down wsa-preview", "cub local uninstall --name preview --delete-data"], "cmd": "cub cluster down wsa-preview\ncub local uninstall --name preview --delete-data", "note": "", "agent": "Your agent can run the same command."}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -250,6 +253,7 @@ grep 'two controllers' result/CHANGES.md</code></pre></div>
   <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -299,18 +303,27 @@ grep 'two controllers' result/CHANGES.md</code></pre></div>
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

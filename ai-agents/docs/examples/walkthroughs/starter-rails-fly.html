@@ -49,6 +49,7 @@
 <p>Share one hardened Rails setup across multiple Fly Machines apps — coding agents iterate freely in staging while direct <code>fly secrets set</code> and production config changes wait for your explicit approval and roll back cleanly with a recorded reason.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -61,7 +62,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>starter: rails-fly version: 1 about: A Rails app configured for Fly.io. looks_for: files: [Gemfile, bin/rails, config/application.rb, fly.toml] any_file: [.env, app.env, .env.staging, .env.production] owns: [RAILS_LOG_LEVEL] defaults: - key: RAILS_LOG_LEVEL value: info reason: Keep normal request logs without the detail of debug logging. wires: approval: live</code>
+    <code>cub repo attach</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,20 +72,23 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Attach Fly guards</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Adopt staging &amp; live</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Approve &amp; deliver</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Roll back cleanly</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>starter: rails-fly version: 1 about: A Rails app configured for Fly.io. looks_for: files: [Gemfile, bin/rails, config/application.rb, fly.toml] any_file: [.env, app.env, .env.staging, .env.production] owns: [RAILS_LOG_LEVEL] defaults: - key: RAILS_LOG_LEVEL value: info reason: Keep normal request logs without the detail of debug logging. wires: approval: live</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>starter: rails-fly version: 1 about: A Rails app configured for Fly.io. looks_for: files: [Gemfile, bin/rails, config/application.rb, fly.toml] any_file: [.env, app.env, .env.staging, .env.production] owns: [RAILS_LOG_LEVEL] defaults: - key: RAILS_LOG_LEVEL value: info reason: Keep normal request logs without the detail of debug logging. wires: approval: live</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub repo attach</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Attach ConfigHub local guards so fly secrets set is held before production.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "starter: rails-fly version: 1 about: A Rails app configured for Fly.io. looks_for: files: [Gemfile, bin/rails, config/application.rb, fly.toml] any_file: [.env, app.env, .env.staging, .env.production] owns: [RAILS_LOG_LEVEL] defaults: - key: RAILS_LOG_LEVEL value: info reason: Keep normal request logs without the detail of debug logging. wires: approval: live", "raw_hand": "starter: rails-fly version: 1 about: A Rails app configured for Fly.io. looks_for: files: [Gemfile, bin/rails, config/application.rb, fly.toml] any_file: [.env, app.env, .env.staging, .env.production] owns: [RAILS_LOG_LEVEL] defaults: - key: RAILS_LOG_LEVEL value: info reason: Keep normal request logs without the detail of debug logging. wires: approval: live", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Attach Fly guards", "lines": ["cub repo attach"], "cmd": "cub repo attach", "note": "", "agent": "\"Attach ConfigHub local guards so fly secrets set is held before production.\""}, {"label": "Adopt staging & live", "lines": ["cub repo adopt shop --live"], "cmd": "cub repo adopt shop --live", "note": "", "agent": "\"Give my Fly.io Rails app staging and approval-gated production settings.\""}, {"label": "Approve & deliver", "lines": ["cub variant approve --change-order ORDER", "cub repo deliver shop --compare --card"], "cmd": "cub variant approve --change-order ORDER\ncub repo deliver shop --compare --card", "note": "", "agent": "You approve production yourself (CLI or Web GUI); then deliver 1:1 to Fly."}, {"label": "Roll back cleanly", "lines": ["cub repo rollback shop-live --change-order ORDER --reason \"Revert log level after incident\""], "cmd": "cub repo rollback shop-live --change-order ORDER --reason \"Revert log level after incident\"", "note": "", "agent": "\"Propose rolling back RAILS_LOG_LEVEL to info; I will approve delivery.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -135,6 +139,7 @@ defaults:
 wires:
   approval: live</code></pre></div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -184,18 +189,27 @@ wires:
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

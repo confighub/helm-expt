@@ -49,6 +49,7 @@
 <p>Your billing job retries a failed request five times. For invoice week, you want to try two retries in staging without changing production. This walkthrough shows what the job reads before approval, after approval, and after you restore five retries. It also shows how to hand the settings to a team without handing over your AWS credentials.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -61,7 +62,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; CUB_MINI_STARTERS=on &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$HOME/.confighub&quot; cub local start --name billing --use export LOCAL_HUB=$(cub context get -o jq=.name)</code>
+    <code>cub repo adopt billing --provider-root ssm-account</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,23 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Connect the app</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Change a setting</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Approve production</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Undo</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; CUB_MINI_STARTERS=on &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$HOME/.confighub&quot; cub local start --name billing --use export LOCAL_HUB=$(cub context get -o jq=.name)</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; CUB_MINI_STARTERS=on &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$HOME/.confighub&quot; cub local start --name billing --use export LOCAL_HUB=$(cub context get -o jq=.name)</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub repo adopt billing --provider-root ssm-account</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>cub repo adopt billing --provider-root ssm-account, then approve and deliver (steps 3 and 4)</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Set up my billing function so that every change to production&#x27;s settings waits for my approval, with a reason kept for each value, and deliver production&#x27;s settings to Parameter Store.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" CUB_MINI_STARTERS=on \"$MINI/bin/confighub-mini-app\" mini install-plugin \"$HOME/.confighub\" cub local start --name billing --use export LOCAL_HUB=$(cub context get -o jq=.name)", "raw_hand": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" CUB_MINI_STARTERS=on \"$MINI/bin/confighub-mini-app\" mini install-plugin \"$HOME/.confighub\" cub local start --name billing --use export LOCAL_HUB=$(cub context get -o jq=.name)", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "export MINI=/absolute/path/to/unpacked-confighub-mini mkdir -p ~/starter-example/billing ~/starter-example/ssm-account/bin; cd ~/starter-example printf 'LOG_LEVEL=info\\n' > billing/.env printf 'ConfigHub SSM API stand-in v1\\n' > ssm-account/.ssm-contract-stand-in cp \"$MINI/examples/extensions/delivery/aws-standin\" ssm-account/bin/aws; chmod 700 ssm-account/bin/aws cat > ssm-account/state.json <<'EOF' {\"allowed_prefix\": \"/billing/\", \"writes\": 0, \"parameters\": { \"/billing/staging/INVOICE_DAY\": {\"Type\": \"String\", \"Value\": \"1\"}, \"/billing/production/INVOICE_DAY\": {\"Type\": \"String\", \"Value\": \"1\"}, \"/billing/production/API_TOKEN\": {\"Type\": \"SecureString\", \"Value\": \"unused-stand-in-value\"}}} EOF cat > deliver <<'EOF' CUB_CONFIG=\"$PWD/reader\" AWS_STANDIN_ROLE=owner python3 \"$MINI/examples/extensions/delivery/ssm.py\" apply --provider-root ssm-account --prefix /billing --target production --space billing-live --unit app --receipt receipt.json > /dev/null python3 -c 'import json; p=json.load(open(\"ssm-account/state.json\"))[\"parameters\"]; print(\"Production reads\", {k.split(\"/\")[-1]: v[\"Value\"] for k, v in sorted(p.items()) if k.startswith(\"/billing/production/\") and v[\"Type\"] == \"String\"})' EOF AWS_STANDIN_ROLE=owner python3 \"$MINI/examples/extensions/delivery/ssm.py\" import --provider-root ssm-account --dir billing --prefix /billing", "raw_hand": "export MINI=/absolute/path/to/unpacked-confighub-mini mkdir -p ~/starter-example/billing ~/starter-example/ssm-account/bin; cd ~/starter-example printf 'LOG_LEVEL=info\\n' > billing/.env printf 'ConfigHub SSM API stand-in v1\\n' > ssm-account/.ssm-contract-stand-in cp \"$MINI/examples/extensions/delivery/aws-standin\" ssm-account/bin/aws; chmod 700 ssm-account/bin/aws cat > ssm-account/state.json <<'EOF' {\"allowed_prefix\": \"/billing/\", \"writes\": 0, \"parameters\": { \"/billing/staging/INVOICE_DAY\": {\"Type\": \"String\", \"Value\": \"1\"}, \"/billing/production/INVOICE_DAY\": {\"Type\": \"String\", \"Value\": \"1\"}, \"/billing/production/API_TOKEN\": {\"Type\": \"SecureString\", \"Value\": \"unused-stand-in-value\"}}} EOF cat > deliver <<'EOF' CUB_CONFIG=\"$PWD/reader\" AWS_STANDIN_ROLE=owner python3 \"$MINI/examples/extensions/delivery/ssm.py\" apply --provider-root ssm-account --prefix /billing --target production --space billing-live --unit app --receipt receipt.json > /dev/null python3 -c 'import json; p=json.load(open(\"ssm-account/state.json\"))[\"parameters\"]; print(\"Production reads\", {k.split(\"/\")[-1]: v[\"Value\"] for k, v in sorted(p.items()) if k.startswith(\"/billing/production/\") and v[\"Type\"] == \"String\"})' EOF AWS_STANDIN_ROLE=owner python3 \"$MINI/examples/extensions/delivery/ssm.py\" import --provider-root ssm-account --dir billing --prefix /billing", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "Imported environment files; owner can now run cub repo adopt.", "raw_hand": "Imported environment files; owner can now run cub repo adopt.", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Connect the app", "lines": ["cub repo adopt billing --provider-root ssm-account"], "cmd": "cub repo adopt billing --provider-root ssm-account", "note": "cub repo adopt billing --provider-root ssm-account, then approve and deliver (steps 3 and 4)", "agent": "\"Set up my billing function so that every change to production's settings waits for my approval, with a reason kept for each value, and deliver production's settings to Parameter Store.\""}, {"label": "Change a setting", "lines": ["billing/.env", "cub repo upload billing --component billing --change-desc \"The billing run must fail fast and be started again before invoices go out\""], "cmd": "billing/.env\ncub repo upload billing --component billing --change-desc \"The billing run must fail fast and be started again before invoices go out\"", "note": "", "agent": "\"Make the billing run fail fast, with two retries; I'll approve production myself.\""}, {"label": "Approve production", "lines": ["cub variant approve --change-order BASE/ORDER", "sh deliver"], "cmd": "cub variant approve --change-order BASE/ORDER\nsh deliver", "note": "", "agent": "You approve it yourself."}, {"label": "Undo", "lines": ["cub repo rollback billing-live --change-order ORDER --reason \"Invoices are out; retry as before\""], "cmd": "cub repo rollback billing-live --change-order ORDER --reason \"Invoices are out; retry as before\"", "note": "cub repo rollback billing-live --change-order ORDER --reason \"Invoices are out; retry as before\", then approve and deliver (step 7)", "agent": "\"Undo the retries change in production, and deliver it.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -306,6 +308,7 @@ cub space delete --recursive billing-file-proposals</code></pre></div>
   <p>Move from expiring <code>cub env share --proxy</code> invites to persistent team staging, RBAC, and audited production approvals in one command: <code>cub local push</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -355,18 +358,27 @@ cub space delete --recursive billing-file-proposals</code></pre></div>
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

@@ -49,6 +49,7 @@
 <p>For a platform team that gives several teams the same AI assistant. The assistant's definition is a small settings file: its model, its prompt, its tools and its limits. Support and Research each make it their own, with a reason for each change. When the platform team ships a new version, each team takes it and keeps what it chose, and Research records the evaluation that explains why it stays on the older model.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -61,7 +62,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>export MINI=/absolute/path/to/unpacked-confighub-mini</code>
+    <code>cub variant create support support-assistant-base</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,25 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · A copy for each team</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Each team&#x27;s changes</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · See the next version</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Both teams take it</button>
+        <button type="button" class="wt-step-btn" data-wt-step="4" aria-pressed="false">05 · Record the evaluation</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>export MINI=/absolute/path/to/unpacked-confighub-mini</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>export MINI=/absolute/path/to/unpacked-confighub-mini</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub variant create support support-assistant-base
+<span class="wt-prompt">$</span> cub variant create research support-assistant-base</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Our support assistant&#x27;s definition is support-assistant.yaml in this folder, and the platform team&#x27;s next version is in next/. Give Support and Research their own copy, named support and research. Support may read customers&#x27; tickets because it answers from them. Research keeps model large-2026-09 because its evaluation of the newer model is not finished. Then take the next version for both, and record that Research&#x27;s evaluation of large-2026-11 failed: 2 of 50 answers cite papers that do not exist.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "export MINI=/absolute/path/to/unpacked-confighub-mini", "raw_hand": "export MINI=/absolute/path/to/unpacked-confighub-mini", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "export PATH=\"$MINI/bin:$PATH\" export CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT confighub-mini-app mini install-plugin \"$CUB_CONFIG\"", "raw_hand": "export PATH=\"$MINI/bin:$PATH\" export CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT confighub-mini-app mini install-plugin \"$CUB_CONFIG\"", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "mkdir -p ~/walkthrough && cp -R \"$MINI/examples/agent-config\" ~/walkthrough/ && cd ~/walkthrough/agent-config", "raw_hand": "mkdir -p ~/walkthrough && cp -R \"$MINI/examples/agent-config\" ~/walkthrough/ && cd ~/walkthrough/agent-config", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "A copy for each team", "lines": ["cub variant create support support-assistant-base", "cub variant create research support-assistant-base"], "cmd": "cub variant create support support-assistant-base\ncub variant create research support-assistant-base", "note": "", "agent": "\"Our support assistant's definition is support-assistant.yaml in this folder, and the platform team's next version is in next/. Give Support and Research their own copy, named support and research. Support may read customers' tickets because it answers from them. Research keeps model large-2026-09 because its evaluation of the newer model is not finished. Then take the next version for both, and record that Research's evaluation of large-2026-11 failed: 2 of 50 answers cite papers that do not exist.\""}, {"label": "Each team's changes", "lines": ["cub repo set"], "cmd": "cub repo set", "note": "cub repo set for each change, with the team's reason (step 6)", "agent": "Your agent can run the same command."}, {"label": "See the next version", "lines": ["cub repo upload next/support-assistant.yaml --component support-assistant"], "cmd": "cub repo upload next/support-assistant.yaml --component support-assistant", "note": "", "agent": "Your agent can run the same command."}, {"label": "Both teams take it", "lines": ["cub repo promote support-assistant-support support-assistant-research --change-desc \"Take the platform team's new support assistant\""], "cmd": "cub repo promote support-assistant-support support-assistant-research --change-desc \"Take the platform team's new support assistant\"", "note": "", "agent": "Your agent can run the same command."}, {"label": "Record the evaluation", "lines": ["cub attestation create", "--type Evaluation --reject"], "cmd": "cub attestation create\n--type Evaluation --reject", "note": "", "agent": "Your agent can run the same command."}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -263,6 +267,7 @@ cub attestation list --space support-assistant-research</code></pre></div>
   <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -312,18 +317,27 @@ cub attestation list --space support-assistant-research</code></pre></div>
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

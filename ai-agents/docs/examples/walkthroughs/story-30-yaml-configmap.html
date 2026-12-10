@@ -49,6 +49,7 @@
 <p>Flat <code>KEY=VALUE</code> environment variables break down as soon as a service has nested rules—like an on-call alert router mapping severities, business hours, escalation timeouts, and Slack channels. In this walkthrough, a Go service reads structured YAML (<code>AppConfig/YAML</code>) from <code>/etc/oncall-router/oncall-router.yaml</code>, linked by ConfigHub (<strong>Local Hub</strong> or <strong>Cloud Hub</strong>) into a read-only Kubernetes <code>ConfigMap</code>, with a clear choice between rolling updates (<code>replicas &gt; 1</code>) and opt-in hot reload (<code>replicas = 1</code>).</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -57,11 +58,11 @@
   </div>
   <div class="wt-card wt-card-good">
     <span class="wt-card-k">With ConfigHub</span>
-    <span class="wt-card-v">Flat KEY=VALUE environment variables break down as soon as a service has nested rules—like an on-call alert router mapping severities, business hours, escalation timeouts, and Slack channels. In this walkthrough, a Go se</span>
+    <span class="wt-card-v">Flat KEY=VALUE environment variables break down as soon as a service has nested rules—like an on-call alert router mapping severities, business hours, escalation timeouts, and Slack channels.</span>
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>mkdir -p ~/oncall-router-demo/k8s cat &gt; ~/oncall-router-demo/oncall-router.yaml &lt;&lt;&#x27;EOF&#x27; default_channel: &quot;#ops-triage&quot; routes: - severity: &quot;sev1&quot; slack_channel: &quot;#oncall-urgent&quot; business_hours: &quot;Mon-Fri 09:00-17:00 UTC&quot; escalation_minutes: 15 EOF</code>
+    <code>oncall-router.yaml</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,24 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Store config as YAML</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Pick rollout mode</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Record policy choices</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Update image SHA</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>mkdir -p ~/oncall-router-demo/k8s cat &gt; ~/oncall-router-demo/oncall-router.yaml &lt;&lt;&#x27;EOF&#x27; default_channel: &quot;#ops-triage&quot; routes: - severity: &quot;sev1&quot; slack_channel: &quot;#oncall-urgent&quot; business_hours: &quot;Mon-Fri 09:00-17:00 UTC&quot; escalation_minutes: 15 EOF</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>mkdir -p ~/oncall-router-demo/k8s cat &gt; ~/oncall-router-demo/oncall-router.yaml &lt;&lt;&#x27;EOF&#x27; default_channel: &quot;#ops-triage&quot; routes: - severity: &quot;sev1&quot; slack_channel: &quot;#oncall-urgent&quot; business_hours: &quot;Mon-Fri 09:00-17:00 UTC&quot; escalation_minutes: 15 EOF</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> oncall-router.yaml
+<span class="wt-prompt">$</span> ConfigMap</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>Keep structured routes in oncall-router.yaml and mount a linked ConfigMap at /etc/oncall-router/oncall-router.yaml (step 1)</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Configure this service via a structured YAML file mounted at /etc/oncall-router/oncall-router.yaml instead of flat env vars.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "mkdir -p ~/oncall-router-demo/k8s cat > ~/oncall-router-demo/oncall-router.yaml <<'EOF' default_channel: \"#ops-triage\" routes: - severity: \"sev1\" slack_channel: \"#oncall-urgent\" business_hours: \"Mon-Fri 09:00-17:00 UTC\" escalation_minutes: 15 EOF", "raw_hand": "mkdir -p ~/oncall-router-demo/k8s cat > ~/oncall-router-demo/oncall-router.yaml <<'EOF' default_channel: \"#ops-triage\" routes: - severity: \"sev1\" slack_channel: \"#oncall-urgent\" business_hours: \"Mon-Fri 09:00-17:00 UTC\" escalation_minutes: 15 EOF", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "cat > ~/oncall-router-demo/k8s/deployment.yaml <<'EOF' apiVersion: apps/v1 kind: Deployment metadata: name: oncall-router annotations: confighub.com/policy-intent-replicas: \"Single webhook receiver; alert source retries on restart\" spec: replicas: 1 selector: matchLabels: { app: oncall-router } template: metadata: labels: { app: oncall-router } spec: securityContext: { runAsNonRoot: true } containers: - name: oncall-router image: ghcr.io/acme/oncall-router@sha256:example securityContext: allowPrivilegeEscalation: false readOnlyRootFilesystem: true capabilities: { drop: [ALL] } volumeMounts: - name: config mountPath: /etc/oncall-router readOnly: true volumes: - name: config configMap: { name: oncall-router-config } EOF", "raw_hand": "cat > ~/oncall-router-demo/k8s/deployment.yaml <<'EOF' apiVersion: apps/v1 kind: Deployment metadata: name: oncall-router annotations: confighub.com/policy-intent-replicas: \"Single webhook receiver; alert source retries on restart\" spec: replicas: 1 selector: matchLabels: { app: oncall-router } template: metadata: labels: { app: oncall-router } spec: securityContext: { runAsNonRoot: true } containers: - name: oncall-router image: ghcr.io/acme/oncall-router@sha256:example securityContext: allowPrivilegeEscalation: false readOnlyRootFilesystem: true capabilities: { drop: [ALL] } volumeMounts: - name: config mountPath: /etc/oncall-router readOnly: true volumes: - name: config configMap: { name: oncall-router-config } EOF", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "test -f ~/oncall-router-demo/oncall-router.yaml && test -f ~/oncall-router-demo/k8s/deployment.yaml", "raw_hand": "test -f ~/oncall-router-demo/oncall-router.yaml && test -f ~/oncall-router-demo/k8s/deployment.yaml", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Store config as YAML", "lines": ["oncall-router.yaml", "ConfigMap"], "cmd": "oncall-router.yaml\nConfigMap", "note": "Keep structured routes in oncall-router.yaml and mount a linked ConfigMap at /etc/oncall-router/oncall-router.yaml (step 1)", "agent": "\"Configure this service via a structured YAML file mounted at /etc/oncall-router/oncall-router.yaml instead of flat env vars.\""}, {"label": "Pick rollout mode", "lines": ["cub repo upload --roll-on-configmap", "replicas > 1"], "cmd": "cub repo upload --roll-on-configmap\nreplicas > 1", "note": "Use cub repo upload --roll-on-configmap for replicas > 1, or opt into validated hot reload + /healthz revision for replicas = 1 (step 3)", "agent": "\"Use ConfigMap-hash rolling updates by default; only allow in-place hot reload if the app validates YAML before swapping.\""}, {"label": "Record policy choices", "lines": ["replicas=1"], "cmd": "replicas=1", "note": "Fix Pod Security Standards warnings and annotate deliberate exceptions like replicas=1 (step 4)", "agent": "\"Fix the Pod Security Standards warnings and record an intent annotation explaining why this service runs replicas=1.\""}, {"label": "Update image SHA", "lines": ["CI pushes the image; ConfigHub updates the Deployment image SHA for review (step 5)"], "cmd": "CI pushes the image; ConfigHub updates the Deployment image SHA for review (step 5)", "note": "", "agent": "\"Have CI build and push the image only; let ConfigHub resolve the new SHA into the Deployment for review.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -205,6 +208,7 @@ EOF</code></pre></div></li>
   <p>Run <code>cub repo inventory</code>, <code>cub repo drift</code>, and <code>cub bundle build</code> locally with zero server, then connect to Cloud Hub for fleet ChangeSets, RBAC/SSO, and one-tap approvals via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -254,18 +258,27 @@ EOF</code></pre></div></li>
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {
