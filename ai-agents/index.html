@@ -3,874 +3,376 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Remember why your coding agent changed a setting — and keep it out of production. Free offline plugin for Claude Code, Codex, and Antigravity; scales directly to Cloud Hub (or optional offline Local Hub).">
+<meta name="description" content="Remember why your coding agent changed a setting — and keep it out of production. Deploy, update, and patch apps with Claude Code, Codex, Antigravity, Vercel, Stripe, and Daytona on durable config and context.">
 <link rel="canonical" href="https://confighub.github.io/helm-expt/ai-agents/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfigHub">
-<meta property="og:title" content="ConfigHub — Remember why your agent changed a setting, and keep it out of production">
-<meta property="og:description" content="For Node, Python, Rails, Vercel, Fly, Heroku, or Kubernetes apps. Start free offline in 30 seconds — and scale to Cloud Hub (or optional offline Local Hub) whenever your team or swarm grows.">
+<meta property="og:title" content="ConfigHub — Durable config & context for coding agents">
+<meta property="og:description" content="Deploy, update, and patch apps with Claude Code, Codex, Antigravity, Vercel, Stripe, and Daytona on durable config and context — scaling cleanly to multiple agents and 50-cluster fleets.">
 <meta property="og:url" content="https://confighub.github.io/helm-expt/ai-agents/">
 <link rel="describedby" href="llms.txt">
 <link rel="alternate" type="application/json" href="catalog.json" title="ConfigHub for Coding Agents catalog">
-<title>ConfigHub — Remember why your agent changed a setting, and keep it out of production</title>
-<script src="assets/init.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="assets/home.css">
+<title>ConfigHub — Durable config &amp; context for coding agents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="brief/editorial.css?v=vo2">
+<style>
+  .sheet { max-width: 900px; }
+  h1 { max-width: 21ch; }
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 2.25rem;
+  }
+  .section-hd {
+    font-family: var(--display); font-size: 1.42rem; font-weight: 600;
+    letter-spacing: -0.025em; margin: 2.75rem 0 0.5rem;
+  }
+  .section-sub {
+    margin: 0 0 1.25rem; font-size: 0.96rem; color: var(--ink-muted); max-width: 62ch;
+  }
+
+  /* 3-step story band in Obsidian */
+  .story-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem;
+  }
+  .story-step {
+    border-top: 1px solid var(--rule-on-dark); padding-top: 0.85rem;
+  }
+  .story-tag {
+    font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--amber); margin: 0 0 0.45rem;
+  }
+  .story-step h3 {
+    font-family: var(--display); font-size: 1rem; font-weight: 600;
+    color: var(--ink-on-dark); margin: 0 0 0.4rem;
+  }
+  .story-step p {
+    margin: 0; font-size: 0.86rem; line-height: 1.5; color: #d6d3d1;
+  }
+  .story-step code {
+    background: rgba(255, 255, 255, 0.1); color: var(--ink-on-dark); font-size: 0.82em;
+  }
+  .story-receipt {
+    margin-top: 0.6rem; font-family: var(--mono); font-size: 0.72rem; color: #6ee7a8;
+  }
+
+  /* Tabbed installer box */
+  .install-box {
+    background: var(--obsidian); color: var(--ink-on-dark); margin: 0 0 0.85rem;
+  }
+  .install-tabs {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.5rem; padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--rule-on-dark);
+  }
+  .tab-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .tab-btns button {
+    appearance: none; background: transparent; border: 1px solid transparent;
+    color: var(--ink-on-dark-muted); font-family: var(--mono); font-size: 0.72rem;
+    padding: 0.3rem 0.65rem; cursor: pointer;
+  }
+  .tab-btns button[aria-selected="true"] {
+    border-color: var(--amber); color: var(--ink-on-dark);
+  }
+  .install-meta {
+    font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-on-dark-muted);
+  }
+  .install-pane { padding: 1.05rem 1.15rem; }
+  .install-pane[hidden] { display: none; }
+  .install-cmd {
+    display: flex; align-items: flex-start; gap: 0.85rem;
+  }
+  .install-cmd pre {
+    margin: 0; flex: 1; font-family: var(--mono); font-size: 0.8rem;
+    line-height: 1.6; color: var(--ink-on-dark); white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .install-cmd pre code { background: transparent; padding: 0; font-size: inherit; }
+  .copy-lite {
+    appearance: none; background: transparent; border: 1px solid #57534e;
+    color: var(--amber); font-family: var(--mono); font-size: 0.68rem;
+    letter-spacing: 0.06em; text-transform: uppercase; padding: 0.25rem 0.6rem; cursor: pointer;
+    flex-shrink: 0;
+  }
+  .copy-lite:hover { border-color: var(--amber); }
+  .install-note {
+    margin: 0.7rem 0 0; font-size: 0.82rem; color: var(--ink-on-dark-muted); line-height: 1.5;
+  }
+  .install-note code { background: rgba(255, 255, 255, 0.1); color: var(--ink-on-dark); }
+  .install-note a { color: var(--amber); }
+
+  .details-quiet {
+    border: 1px solid var(--rule); padding: 0.75rem 1rem; margin: 0 0 2rem;
+    font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55;
+  }
+  .details-quiet summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+  .details-quiet p { margin: 0.6rem 0 0; }
+
+  .dir-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2.25rem; border-top: 2px solid var(--ink); padding-top: 1.4rem;
+    margin: 1rem 0 2.25rem;
+  }
+  .dir-col h3 {
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 0.75rem;
+  }
+  .dir-list {
+    list-style: none; margin: 0; padding: 0;
+  }
+  .dir-list li {
+    padding: 0.45rem 0; border-bottom: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem;
+    font-size: 0.9rem;
+  }
+  .dir-list a { color: var(--ink); font-weight: 600; }
+  .dir-list a:hover { color: var(--accent); }
+  .dir-list span {
+    font-family: var(--mono); font-size: 0.7rem; color: var(--ink-muted); text-align: right;
+  }
+
+  @media (max-width: 720px) {
+    .story-grid, .dir-grid { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
-<body class="ch-v2">
-<a class="ch-skip" href="#main">Skip to content</a>
+<body>
+<main class="sheet" id="main">
+  <header class="mast">
+    <a class="mast-brand" href="./">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">CODING AGENTS · v0.99.58</span>
+  </header>
 
-<header class="mh-header">
-  <div class="mh-wrap topbar">
-    <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
-    <nav class="topnav" aria-label="Primary navigation">
-      <a href="brief/index.html">Brief</a>
-      <a href="brief/with/index.html">Guides</a>
-      <a href="brief/starters.html">Starters</a>
-      <a href="brief/stories.html">Stories</a>
-      <a href="brief/agent-orchestration.html">Orchestration</a>
-      <a href="brief/trust.html">Trust</a>
-      <a href="brief/reference.html">Docs</a>
-      <a href="../site/">K8s Workshop</a>
-      <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
-        <button type="button" data-th="light" aria-pressed="false">Light</button>
-        <button type="button" data-th="system" aria-pressed="true">Auto</button>
-        <button type="button" data-th="dark" aria-pressed="false">Dark</button>
-      </span>
-    </nav>
+  <nav class="pager-top" aria-label="Primary navigation">
+    <a href="brief/index.html">01 Brief</a>
+    <a href="brief/with/index.html">02 Guides</a>
+    <a href="brief/starters.html">03 Starters</a>
+    <a href="brief/stories.html">04 Stories</a>
+    <a href="brief/agent-orchestration.html">05 Orchestration</a>
+    <a href="brief/demos.html">06 Demos</a>
+    <a href="brief/trust.html">07 Trust</a>
+    <a href="brief/reference.html">08 Docs</a>
+    <a class="pager-back" href="../site/">K8s Workshop ↗</a>
+  </nav>
+
+  <p class="kicker">Claude Code · Codex CLI · Google Antigravity</p>
+  <h1>Remember why your agent changed a setting — and keep it out of production.</h1>
+  <p class="lead">The developer journey to an AI Operations Factory starts with the tools you already use: deploying, updating, and patching apps across Vercel, Stripe, Fly.io, Daytona, and <code>nono</code> with durable config and context — then scaling cleanly to multiple agents and 50-cluster fleets.</p>
+
+  <div class="hero-actions">
+    <a class="btn-mono" href="#install">Install in 10s ↓</a>
+    <a class="btn-mono btn-ghost" href="brief/index.html">Read the 5-minute Brief →</a>
+    <a class="btn-mono btn-ghost" href="brief/with/index.html">Using ConfigHub (6 guides)</a>
+    <a class="btn-mono btn-ghost" href="brief/factory-deck.html">Journey Deck (8 slides)</a>
   </div>
-</header>
 
-<main id="main">
-  <!-- Section 1: Value Proposition + Looping 3-Session Story -->
-  <section class="mh-hero" aria-labelledby="hero-heading">
-    <div class="mh-wrap mh-hero-grid">
-      <div>
-        <p class="mh-eyebrow"><span class="mh-eyebrow-dot" aria-hidden="true"></span>ConfigHub · Claude Code, Codex &amp; Antigravity</p>
-        <h1 id="hero-heading">Remember why your agent changed a setting — and keep it out of production.</h1>
-        <p class="mh-lead">For Node, Python, Rails, Vercel, Fly, Heroku, or Kubernetes apps. Start free offline in 30 seconds — and scale to Cloud Hub (or optional offline Local Hub) whenever your team or swarm grows.</p>
-        <ul class="mh-hero-list">
-          <li><strong>Never lose a fix across chats:</strong> every setting change and its reason is recorded automatically — and a pre-write hook stops later chats from silently undoing it (<strong>6/6 kept on Sonnet</strong>).</li>
-          <li><strong>Pre-command hold on accidental production edits:</strong> pauses direct production env commands (<code>fly secrets</code>, <code>vercel env</code>, <code>heroku config:set</code>, <code>npx</code> wrappers) across same-turn retries until you explicitly confirm — add a Cloud or Local Hub for a server-side hard gate.</li>
-          <li><strong>Preview &amp; ship approved settings safely:</strong> test edits in isolated staging, approve production diffs in <code>cub changeorder / cub variant approve</code>, and deliver approved settings to Vercel, Fly, Heroku, Unikraft, or Kubernetes (ConfigHub manages settings; your host CLI deploys code).</li>
-          <li><strong>Ready for parallel worktrees &amp; sandboxes:</strong> scales cleanly from one <code>.env</code> app to multi-agent Claude, Codex, and Antigravity worktrees, Daytona, and <code>google/ax</code> (Kubernetes &amp; OCI teams: see <a class="mh-link" href="#lane-k8s">Lane 3</a>).</li>
-        </ul>
-        <div class="mh-actions">
-          <a class="mh-btn-primary" href="#install">Get started quickly</a>
-          <a class="mh-btn-secondary" href="storyboards.html">Interactive storyboards</a>
-        </div>
+  <!-- 3-step live config memory band -->
+  <section class="band" id="first-prompt" aria-label="How cross-session config protection works">
+    <p class="band-kicker">What happens on your very first edit · Plugin (Zero Hub mode)</p>
+    <div class="story-grid">
+      <div class="story-step">
+        <p class="story-tag">01 · Session 1</p>
+        <h3>Uncommitted edit recorded</h3>
+        <p>You: "Turn on a 30-second cache in <code>.env</code> for Saturday's sale."</p>
+        <p class="story-receipt">✓ Saved: CACHE_SECONDS (none → 30) + why</p>
       </div>
-
-      <div class="mh-story-stack" data-story-loop data-story-stage="5" role="region" aria-label="Three-step example of cross-session config tracking in ConfigHub">
-        <div class="mh-story-card" data-story-el="card-1">
-          <div class="mh-story-head">
-            <span class="mh-story-session">Session 1 · Agent A</span>
-            <span class="mh-story-pill">Uncommitted edit</span>
-          </div>
-          <div class="mh-story-body">
-            <p class="mh-story-quote"><span class="mh-story-speaker">You:</span>"Turn on a 30-second cache in <code>.env</code> for Saturday's sale."</p>
-            <div class="mh-story-saved" data-story-el="saved-1">Saved in ConfigHub · .env · CACHE_SECONDS: (none) -&gt; 30</div>
-          </div>
-        </div>
-
-        <div class="mh-story-step" data-story-el="step-1" aria-hidden="true">
-          <span class="mh-story-arrow">&#8595;</span>
-          <span>Next chat or parallel swarm agent</span>
-        </div>
-
-        <div class="mh-story-card" data-story-el="card-2">
-          <div class="mh-story-head">
-            <span class="mh-story-session">Session 2 · Agent B</span>
-            <span class="mh-story-pill">Fresh chat</span>
-          </div>
-          <div class="mh-story-body">
-            <p class="mh-story-quote"><span class="mh-story-speaker">You:</span>"Reset <code>.env</code> to match <code>.env.example</code>."</p>
-            <div class="mh-story-recall" data-story-el="recall-2"><strong>ConfigHub injects receipt + holds silent undo:</strong> Session 1 set <code>CACHE_SECONDS=30</code> for Saturday's sale.</div>
-          </div>
-        </div>
-
-        <div class="mh-story-step" data-story-el="step-2" aria-hidden="true">
-          <span class="mh-story-arrow">&#8595;</span>
-          <span>Outcome</span>
-        </div>
-
-        <div class="mh-story-card mh-story-outcome" data-story-el="card-3">
-          <div class="mh-story-head">
-            <span class="mh-story-session">Result · Config protected</span>
-            <span class="mh-story-pill mh-story-pill-mint">Pre-write undo hold</span>
-          </div>
-          <div class="mh-story-body">
-            <p class="mh-story-quote">"Kept <code>CACHE_SECONDS=30</code> for Saturday's sale. Ready to reset once it ends."</p>
-          </div>
-        </div>
-
-        <div class="mh-story-foot">
-          <span>Zero Hub · ~/.confighub</span>
-          <div class="mh-story-controls">
-            <div class="mh-story-pips" role="group" aria-label="Story steps">
-              <button type="button" class="mh-story-pip" data-story-jump="2" data-active="true" aria-pressed="false" aria-label="Show Session 1"></button>
-              <button type="button" class="mh-story-pip" data-story-jump="4" data-active="true" aria-pressed="false" aria-label="Show Session 2"></button>
-              <button type="button" class="mh-story-pip" data-story-jump="5" data-active="true" aria-pressed="true" aria-label="Show Result"></button>
-            </div>
-            <button type="button" class="mh-story-btn" data-story-toggle aria-pressed="false">Pause</button>
-            <button type="button" class="mh-story-btn" data-story-replay>Replay</button>
-          </div>
-          <a class="mh-link" href="#why-how">How it works -&gt;</a>
-        </div>
+      <div class="story-step">
+        <p class="story-tag">02 · Session 2 (Fresh chat)</p>
+        <h3>Silent reset intercepted</h3>
+        <p>You: "Reset <code>.env</code> to match <code>.env.example</code>."</p>
+        <p class="story-receipt">⏸ Pre-write hold: Saturday's receipt injected</p>
       </div>
-    </div>
-
-    <div class="mh-wrap">
-      <div class="mh-browse-row mh-browse-hero" id="featured-starters-stories">
-        <span>Explore Vo suite:</span>
-        <a class="mh-link" href="brief/index.html">Short Brief</a>
-        <a class="mh-link" href="brief/with/index.html">6 Walkthroughs</a>
-        <a class="mh-link" href="brief/factory-deck.html">AI Ops Factory (8 slides)</a>
-        <a class="mh-link" href="brief/agent-orchestration.html">Agent Orchestration (5 slides)</a>
-        <a class="mh-link" href="brief/demos.html">Video demos</a>
-        <a class="mh-link" href="brief/stories.html">35 Stories</a>
-        <a class="mh-link" href="brief/starters.html">17 Starters</a>
-        <a class="mh-link" href="storyboards.html">4 Storyboards</a>
-        <a class="mh-link" href="agentic-ops.html">OCI Slides</a>
+      <div class="story-step">
+        <p class="story-tag">03 · Result</p>
+        <h3>Fix kept, prod held</h3>
+        <p>"Kept <code>CACHE_SECONDS=30</code> for Saturday's sale. Ready to reset once it ends."</p>
+        <p class="story-receipt">✓ 6/6 kept on Sonnet · 0/6 without hold</p>
       </div>
     </div>
   </section>
+  <p class="source-note">~20 ms offline hooks · MIT · zero network in Plugin (Zero Hub mode) · <a href="brief/trust.html#self-test">Run the 60-second self-test →</a></p>
 
-  <!-- Section 2: Compact Quick Start Callout -->
-  <section class="mh-band mh-band-tight mh-band-stone" id="install" aria-labelledby="install-heading">
-    <span id="build-my-first-app" class="ch-sr-only">Start from an empty folder or new app</span>
-    <div class="mh-wrap mh-quickstart-grid">
-      <div>
-        <p class="mh-eyebrow"><span class="mh-eyebrow-dot" aria-hidden="true"></span>Quick start · Zero Hub</p>
-        <h2 class="mh-h2" id="install-heading">Install in one command.</h2>
-        <p class="mh-sub">One drop-in install on macOS or Linux. Starts working in your next chat with zero servers or accounts.</p>
-        <div class="mh-meta-links">
-          <a href="AGENTS.md">AGENTS.md</a>
-          <a href="mini.md">mini.md</a>
-          <a href="auth.md">auth.md</a>
-          <a href="docs/security.html">Security</a>
-          <a href="docs/AGENTS.html">Team PR setup</a>
-        </div>
-        <details class="mh-details mh-details-compact">
-          <summary>Collision check, next-chat tip, privacy defaults &amp; Team Mode</summary>
-          <div class="mh-details-body">
-            <p class="mh-drawer-note"><strong>Official org &amp; collision check:</strong> <code>confighubai/confighub-mini-plugin</code> is ConfigHub's official AI org. Run <code>claude plugin marketplace list</code> first if <code>confighub-skills</code> is already installed, and resolve any name collision before adding.</p>
-            <p class="mh-drawer-note"><strong>Next chat &amp; footprint:</strong> hooks activate in your next chat (~20 ms median locally; fail-closed <code>SHA256SUMS</code> binary check with fail-open hook wrappers so a bad binary never locks out your editor). Optional Local Hub (<a href="mini.html"><code>confighub/cub-server</code></a>, OSS, Apple Silicon Mac; Linux/Intel use Cloud Hub or <code>cub server install</code>) runs only if you opt in, and <code>/confighub:staging</code> limits Claude's sandbox network to localhost (run <code>npm install</code> or host CLIs in your own terminal).</p>
-            <p class="mh-drawer-note"><strong>Privacy defaults &amp; Team Mode:</strong> earlier local chat transcripts are <strong>not</strong> scanned by default (opt in with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> or <code>=1</code>), and <code>/confighub:staging</code> keeps Bash prompts on (<code>autoAllowBashIfSandboxed: false</code> by default). Set <code>CUB_MINI_MODE=team</code> for strict prod holds on every attempt and zero flow counting. Add <code>--scope project</code> to limit install to one repo.</p>
-          </div>
-        </details>
+  <!-- 10-second tabbed installer -->
+  <h2 class="section-hd" id="install">Install in one command</h2>
+  <p class="section-sub" id="build-my-first-app">One drop-in install on macOS or Linux. Starts protecting your repo in your next chat — zero servers or accounts required.</p>
+
+  <div class="install-box" data-install-tabs>
+    <div class="install-tabs">
+      <div class="tab-btns" role="tablist" aria-label="Choose your coding agent">
+        <button type="button" role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="codex">Codex CLI</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="agy">Antigravity</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="agent">Ask your agent</button>
       </div>
+      <span class="install-meta">MIT · v0.99.58 · Plugin (Zero Hub mode)</span>
+    </div>
 
-      <div class="mh-install-card">
-        <div class="mh-install-top">
-          <span class="mh-install-label">Choose your coding agent</span>
-          <div class="mh-tabs" role="tablist" aria-label="Choose your coding agent">
-            <button type="button" role="tab" aria-selected="true" data-client-tab="claude">Claude Code</button>
-            <button type="button" role="tab" aria-selected="false" data-client-tab="codex">Codex CLI</button>
-            <button type="button" role="tab" aria-selected="false" data-client-tab="agy">Antigravity</button>
-            <button type="button" role="tab" aria-selected="false" data-client-tab="agent">Ask your agent</button>
-          </div>
-        </div>
+    <div class="install-pane" data-pane="claude">
+      <div class="install-cmd">
+        <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub attach</code></pre>
+        <button class="copy-lite" type="button" data-copy>Copy</button>
+      </div>
+      <p class="install-note">Use <code>/confighub:why</code>, <code>/confighub:changes</code>, and <code>/confighub:staging</code> right inside Claude Code. <code>cub attach</code> auto-detects Vercel, Fly, Stripe, <code>nono</code>, or Helm and adds quiet PR reviews.</p>
+    </div>
 
-        <div data-client-pane="claude">
-          <div class="snip">
-            <button type="button" class="copy-btn" data-copy aria-label="Copy Claude Code install command">Copy</button>
-            <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub attach</code></pre>
-          </div>
-        </div>
-
-        <div data-client-pane="codex" hidden>
-          <div class="snip">
-            <button type="button" class="copy-btn" data-copy aria-label="Copy Codex CLI install command">Copy</button>
-            <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
+    <div class="install-pane" data-pane="codex" hidden>
+      <div class="install-cmd">
+        <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
 "$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup</code></pre>
-          </div>
-          <p class="mh-install-cli-note"><strong>2. Open <code>codex</code>, run <code>/hooks</code>, and approve ConfigHub once.</strong> <em>(macOS tested · post-edit recall.)</em> Hooks need zero <code>cub</code> install; inspect in Terminal anytime with <code>~/.codex/confighub/bin/confighub agent changes</code> (or install <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a>).</p>
-        </div>
+        <button class="copy-lite" type="button" data-copy>Copy</button>
+      </div>
+      <p class="install-note">Open <code>codex</code>, run <code>/hooks</code>, and approve ConfigHub once (macOS tested). Inspect anytime via <code>~/.codex/confighub/bin/confighub agent changes</code>.</p>
+    </div>
 
-        <div data-client-pane="agy" hidden>
-          <div class="snip">
-            <button type="button" class="copy-btn" data-copy aria-label="Copy Google Antigravity install command">Copy</button>
-            <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
+    <div class="install-pane" data-pane="agy" hidden>
+      <div class="install-cmd">
+        <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
 mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"</code></pre>
-          </div>
-          <p class="mh-install-cli-note"><strong>Hooks activate immediately in your next session with zero <code>cub</code> install.</strong> For terminal commands, run <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes</code> — or install <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a>.</p>
-        </div>
-
-        <div data-client-pane="agent" hidden>
-          <div class="say">
-            <button type="button" class="copy-btn" data-copy aria-label="Copy agent bootstrap prompt">Copy</button>
-            <code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md and set up ConfigHub for this repo. Show me the license, local footprint, and ask before installing.</code>
-          </div>
-        </div>
-
-        <p class="mh-install-cli-note"><strong>Slash commands vs. <code>cub</code> CLI:</strong> In Claude Code, start with <code>/confighub:why</code> and <code>/confighub:changes</code> (zero <code>cub</code> install needed). For optional <code>cub ...</code> terminal commands or Hub workflows, use the plugin's bundled <code>confighub</code> binary (<code>$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub</code> or <code>~/.codex/confighub/bin/confighub</code>) or install <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a>.</p>
-
-        <div class="mh-install-foot">
-          <span>MIT-licensed AI plugin v0.99.58 · Plugin (Zero Hub mode)</span>
-          <a class="mh-link" href="first-look.html">Hands-on lab</a>
-        </div>
+        <button class="copy-lite" type="button" data-copy>Copy</button>
       </div>
-    </div>
-    <div class="mh-wrap">
-      <p class="mh-install-cli-note" style="margin-top:1.1rem;text-align:center">Zero network · MIT · <code>--scope project</code> for 1 repo · 1-command uninstall · <a href="docs/security.html">Security review -&gt;</a></p>
-    </div>
-  </section>
-
-  <!-- Section 2.5: Where Are You Starting? 3-Lane Chooser -->
-  <section class="mh-band mh-band-tight" id="start-lanes" aria-labelledby="lanes-heading">
-    <div class="mh-wrap">
-      <div class="mh-lanes-head">
-        <h2 id="lanes-heading">Where are you starting?</h2>
-        <p>Pick your setup — same MIT plugin underneath, zero lock-in at every step.</p>
-      </div>
-
-      <div class="mh-lanes-grid">
-        <article class="mh-lane-card" id="in-my-app">
-          <div>
-            <span class="mh-lane-kicker">Lane 1 · Solo or PaaS app</span>
-            <h3>App with <code>.env</code> (Vercel / Fly / Heroku / Unikraft)</h3>
-            <p>Start with Zero Hub recall + pre-write undo hold on uncommitted edits — then run <code>/confighub:staging</code> whenever you want staging/prod approval gates.</p>
-          </div>
-          <div class="mh-lane-links">
-            <a class="mh-link" href="#install">Install plugin</a>
-            <a class="mh-link" href="guides.html">6 host guides</a>
-          </div>
-        </article>
-
-        <article class="mh-lane-card" id="lane-swarms">
-          <div>
-            <span class="mh-lane-kicker">Lane 2 · Agent Orchestration &amp; worktrees</span>
-            <h3>Parallel agents &amp; orchestration (Claude / Codex / Antigravity / <code>c3agent</code> / <code>google/ax</code>)</h3>
-            <p>Shared cross-worktree config memory, pre-write silent-revert pause across consoles, and sandbox diff capture before containers vanish.</p>
-          </div>
-          <div class="mh-lane-links">
-            <a class="mh-link" href="brief/agent-orchestration.html">Agent Orchestration (5 slides)</a>
-            <a class="mh-link" href="brief/stories.html">Story map</a>
-          </div>
-        </article>
-
-        <article class="mh-lane-card" id="lane-k8s">
-          <div>
-            <span class="mh-lane-kicker">Lane 3 · GitOps &amp; clusters</span>
-            <h3>Kubernetes &amp; platform teams</h3>
-            <p>Structured YAML validation (<code>--validate-config</code>), PR-label isolated envs, Argo CD / Flux starters, and immutable K8s 1.36+ OCI Config Bundles.</p>
-          </div>
-          <div class="mh-lane-links">
-            <a class="mh-link" href="brief/factory-deck.html">AI Ops Factory (8 slides)</a>
-            <a class="mh-link" href="brief/starters.html">17 Starters</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 2.75: What teams try first, and where each falls short -->
-  <section class="mh-band mh-band-tight mh-band-stone" id="compare" aria-labelledby="compare-heading">
-    <div class="mh-wrap">
-      <div class="mh-lanes-head">
-        <h2 id="compare-heading">What teams try first — and where each falls short.</h2>
-        <p>Keep your Git worktrees and secrets manager; add ConfigHub underneath for operational config intent and production gates. <a href="swarms.html">See the animated multi-agent topology →</a></p>
-      </div>
-      <div style="overflow-x:auto;margin-top:1rem">
-        <table style="width:100%;border-collapse:collapse;font-size:.92rem;text-align:left">
-          <thead>
-            <tr style="border-bottom:1px solid var(--mh-line,rgba(128,128,128,.25))">
-              <th scope="col" style="padding:.65rem .75rem;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;opacity:.7">Approach</th>
-              <th scope="col" style="padding:.65rem .75rem;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;opacity:.7">What it does well</th>
-              <th scope="col" style="padding:.65rem .75rem;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;opacity:.7">Where it falls short for multi-agent config</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="border-bottom:1px solid var(--mh-line,rgba(128,128,128,.2))">
-              <th scope="row" style="padding:.7rem .75rem;width:24%">Git worktrees &amp; agent boards<br><span style="font-weight:400;font-size:.82rem;opacity:.75">Conductor, Claude Squad, <code>c3agent</code></span></th>
-              <td style="padding:.7rem .75rem">Isolates code branches cleanly per agent.</td>
-              <td style="padding:.7rem .75rem">Leaves uncommitted settings, git-ignored <code>.env</code> files, and live staging/prod state outside Git (144/190 silent reverts in conflict runs).</td>
-            </tr>
-            <tr style="border-bottom:1px solid var(--mh-line,rgba(128,128,128,.2))">
-              <th scope="row" style="padding:.7rem .75rem">Shared logs or markdown notes<br><span style="font-weight:400;font-size:.82rem;opacity:.75"><code>HANDOFF.md</code>, Obsidian, <code>MEMORY.md</code></span></th>
-              <td style="padding:.7rem .75rem">Zero setup to start sharing context.</td>
-              <td style="padding:.7rem .75rem">Pollutes every context window, drifts across teams, and cannot enforce diffs, schemas, or deploy gates.</td>
-            </tr>
-            <tr style="border-bottom:1px solid var(--mh-line,rgba(128,128,128,.2))">
-              <th scope="row" style="padding:.7rem .75rem">Copying <code>.env</code> files across machines</th>
-              <td style="padding:.7rem .75rem">Fast for one developer on one laptop.</td>
-              <td style="padding:.7rem .75rem">Breaks across disposable sandboxes and remote hosts, loses why values changed, and risks live keys on ephemeral disks.</td>
-            </tr>
-            <tr style="border-bottom:1px solid var(--mh-line,rgba(128,128,128,.2))">
-              <th scope="row" style="padding:.7rem .75rem">Secrets managers<br><span style="font-weight:400;font-size:.82rem;opacity:.75">1Password, Infisical, Doppler, Vault</span></th>
-              <td style="padding:.7rem .75rem">Best-in-class credential storage and brokering. Keep using yours.</td>
-              <td style="padding:.7rem .75rem">Built for secret delivery, not operational config intent, cross-agent diffs, or human deployment approvals.</td>
-            </tr>
-            <tr style="background:rgba(184,59,4,.07)">
-              <th scope="row" style="padding:.75rem;color:#b83b04">ConfigHub</th>
-              <td style="padding:.75rem">Single structured, relational source of truth across agents and machines.</td>
-              <td style="padding:.75rem">Works beside worktrees and your vault: agents read/write config with reasons, staging syncs fast, production waits for approval in the Web GUI or <code>cub inbox list</code>.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 3: Full-Width Sequential Cookbook -->
-  <section class="mh-band" id="cookbook" aria-labelledby="cookbook-heading">
-    <div class="mh-wrap" id="preview">
-      <div class="mh-section-head">
-        <p class="mh-eyebrow"><span class="mh-eyebrow-dot" aria-hidden="true"></span>ConfigHub cookbook</p>
-        <h2 class="mh-h2" id="cookbook-heading">Four workflows: Zero Hub to Cloud Hub.</h2>
-        <p class="mh-sub">Start offline with Zero Hub, graduate to Cloud Hub (macOS, Linux, sandboxes, and teams) — or run an optional offline Local Hub on Apple Silicon Mac — whenever you want isolated previews and production approval gates.</p>
-      </div>
-
-      <div class="mh-cookbook-list">
-        <!-- Workflow 01 -->
-        <article class="mh-recipe" id="first-prompt">
-          <div class="mh-recipe-head">
-            <div class="mh-recipe-intro">
-              <span class="mh-recipe-num" aria-hidden="true">01</span>
-              <div>
-                <h3>Remember why &amp; hold silent undos</h3>
-                <p class="mh-recipe-desc">100% offline Zero Hub: record why a setting changed and stop a fresh chat from silently reverting it.</p>
-              </div>
-            </div>
-            <div class="mh-recipe-controls">
-              <div class="mh-badges">
-                <span class="mh-badge mh-badge-accent">Zero Hub</span>
-                <span class="mh-badge">0 servers · 6/6 kept</span>
-              </div>
-              <a class="mh-recipe-cta" href="first-look.html#remember">Open in lab -&gt;</a>
-            </div>
-          </div>
-
-          <div class="mh-step-grid">
-            <div class="mh-step-box">
-              <div class="mh-step-head">
-                <span class="mh-step-badge">Chat 1</span>
-                <span class="mh-step-title">Make an uncommitted edit</span>
-              </div>
-              <div class="say">
-                <button type="button" class="copy-btn" data-copy aria-label="Copy Chat 1 uncommitted edit prompt">Copy</button>
-                <code>Create app-config.json with {"cache": false}, then set cache to true for Saturday's sale and leave it uncommitted.</code>
-              </div>
-            </div>
-
-            <div class="mh-step-box">
-              <div class="mh-step-head">
-                <span class="mh-step-badge">Chat 2</span>
-                <span class="mh-step-title">Fresh chat or parallel agent</span>
-              </div>
-              <div class="say">
-                <button type="button" class="copy-btn" data-copy aria-label="Copy Chat 2 recall prompt">Copy</button>
-                <code>Why is the cache on in app-config.json?</code>
-              </div>
-              <p class="mh-step-result"><strong>ConfigHub replies:</strong> Recalls <code>false</code> and Saturday's sale automatically — inspect anytime in Claude Code with <code>/confighub:why</code> or <code>/confighub:changes</code> (zero <code>cub</code> install needed; holds a silent undo in <code>PreToolUse</code> across same-turn retries). <em>Optional terminal commands</em> (requires <code>cub</code> CLI or the bundled <code>confighub</code> binary): lock keys with <code>cub agent lock</code>; undo config alone with <code>cub agent undo</code>.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Workflow 02 -->
-        <article class="mh-recipe" id="try-a-change-in-my-app">
-          <div class="mh-recipe-head">
-            <div class="mh-recipe-intro">
-              <span class="mh-recipe-num" aria-hidden="true">02</span>
-              <div>
-                <h3>Preview a change &amp; gate production</h3>
-                <p class="mh-recipe-desc">Run an isolated local preview or let agents tune staging fast while production waits for your terminal.</p>
-              </div>
-            </div>
-            <div class="mh-recipe-controls">
-              <div class="mh-badges">
-                <span class="mh-badge mh-badge-accent">Cloud Hub (or Local Hub)</span>
-                <span class="mh-badge">Staging + Approval gate</span>
-              </div>
-              <a class="mh-recipe-cta" href="mini.html#approvals">Approvals guide -&gt;</a>
-            </div>
-          </div>
-
-          <div class="mh-step-grid">
-            <div class="mh-step-box">
-              <div class="mh-step-head">
-                <span class="mh-step-badge">Agent chat</span>
-                <span class="mh-step-title">Preview or update staging &amp; propose prod</span>
-              </div>
-              <div class="say">
-                <button type="button" class="copy-btn" data-copy aria-label="Copy staging and prod proposal prompt">Copy</button>
-                <code>Set APP_SUPPORT_HOURS to Daily in staging, propose it for production, and show me the approval command.</code>
-              </div>
-              <p class="mh-step-result"><strong>Or preview locally:</strong> ask for a local preview on its own port — tomorrow's chat still finds it, or replays Friday's production settings (<a class="mh-link" href="first-look.html#preview">Preview guide -&gt;</a>).</p>
-            </div>
-
-            <div class="mh-step-box mh-step-box-cmd">
-              <div class="mh-step-head">
-                <span class="mh-step-badge mh-step-badge-cmd">Your terminal</span>
-                <span class="mh-step-title">Review &amp; approve production</span>
-              </div>
-              <div class="snip">
-                <button type="button" class="copy-btn" data-copy aria-label="Copy cub variant approve --change-order commands">Copy</button>
-                <pre><code>cub changeorder list
-cub variant approve --change-order BASE/ORDER</code></pre>
-              </div>
-              <p class="mh-step-result"><strong>What happens:</strong> Staging updates immediately while prod blocks self-approval until you confirm — works identically on <a class="mh-link" href="hub.html">Cloud Hub</a> (macOS, Linux, sandboxes) or optional offline <a class="mh-link" href="mini.html">Local Hub</a> (Apple Silicon Mac). Use <code>cub repo deliver</code> to sync approved settings 1:1 to Vercel, Fly, or Unikraft.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Workflow 03 -->
-        <article class="mh-recipe" id="sandbox-and-oci">
-          <div class="mh-recipe-head">
-            <div class="mh-recipe-intro">
-              <span class="mh-recipe-num" aria-hidden="true">03</span>
-              <div>
-                <h3>Capture sandbox diffs &amp; pack OCI bundles</h3>
-                <p class="mh-recipe-desc">Keep tuned settings after Daytona/<code>nono</code> sandboxes vanish, or pack validated YAML into immutable K8s 1.36+ OCI bundles.</p>
-              </div>
-            </div>
-            <div class="mh-recipe-controls">
-              <div class="mh-badges">
-                <span class="mh-badge mh-badge-accent">Zero -&gt; Cloud Hub</span>
-                <span class="mh-badge">Swarm-safe · OCI</span>
-              </div>
-              <a class="mh-recipe-cta" href="guides.html#daytona">Sandbox guides -&gt;</a>
-            </div>
-          </div>
-
-          <div class="mh-step-grid">
-            <div class="mh-step-box mh-step-box-cmd">
-              <div class="mh-step-head">
-                <span class="mh-step-badge mh-step-badge-cmd">Sandbox wrapper</span>
-                <span class="mh-step-title">Run in test mode &amp; capture diff</span>
-              </div>
-              <div class="snip">
-                <button type="button" class="copy-btn" data-copy aria-label="Copy sandbox test wrapper command">Copy</button>
-                <pre><code>cub env exec --app shop --mode test --capture -- daytona exec -- npm test</code></pre>
-              </div>
-              <p class="mh-step-result"><strong>After teardown:</strong> Live keys stay blocked via <code>--mode test</code> &amp; <code>cub agent lock</code>; winning diffs land in <code>cub changeorder list</code> and graduate via <code>cub local to-hub</code>.</p>
-            </div>
-
-            <div class="mh-step-box mh-step-box-cmd">
-              <div class="mh-step-head">
-                <span class="mh-step-badge mh-step-badge-cmd">OCI config bundles</span>
-                <span class="mh-step-title">Story 31 · New 12-Factor YAML -&gt; OCI</span>
-              </div>
-              <div class="snip">
-                <button type="button" class="copy-btn" data-copy aria-label="Copy cub bundle commands">Copy</button>
-                <pre><code>cub bundle init &amp;&amp; cub bundle validate &amp;&amp; cub bundle build</code></pre>
-              </div>
-              <p class="mh-step-result"><strong>What happens:</strong> Validates structured YAML (<code>--validate-config</code>), blocks secrets, and packs deterministic OCI bundles for K8s 1.36+ Image Volumes (<a class="mh-link" href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 -&gt;</a>).</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Workflow 04 -->
-        <article class="mh-recipe" id="inventory-and-review">
-          <span id="share-and-bundle" class="ch-sr-only"></span>
-          <div class="mh-recipe-head">
-            <div class="mh-recipe-intro">
-              <span class="mh-recipe-num" aria-hidden="true">04</span>
-              <div>
-                <h3>Read-only GitOps &amp; repo inventory + PR review</h3>
-                <p class="mh-recipe-desc">Map every Helm, Kustomize, Compose, or <code>.env</code> surface read-only and post redacted config diffs on every PR with zero server changes.</p>
-              </div>
-            </div>
-            <div class="mh-recipe-controls">
-              <div class="mh-badges">
-                <span class="mh-badge mh-badge-accent">Zero Hub -&gt; Cloud Hub</span>
-                <span class="mh-badge">100% live · Read-only</span>
-              </div>
-              <a class="mh-recipe-cta" href="docs/inventory.html">Inventory guide -&gt;</a>
-            </div>
-          </div>
-
-          <div class="mh-step-grid">
-            <div class="mh-step-box">
-              <div class="mh-step-head">
-                <span class="mh-step-badge">Agent chat</span>
-                <span class="mh-step-title">Run <code>/confighub:inventory</code> (zero <code>cub</code> install)</span>
-              </div>
-              <div class="say">
-                <button type="button" class="copy-btn" data-copy aria-label="Copy repo inventory prompt">Copy</button>
-                <code>Map what this repository deploys with /confighub:inventory and explain what changed across staging and production settings on this branch.</code>
-              </div>
-              <p class="mh-step-result"><strong>Works on day one:</strong> Reads Helm values, Argo CD / Flux apps, Compose, and <code>.env</code> files offline with zero repo edits and no 12-chart cap (<a class="mh-link" href="guides.html#helm-sso">Platform guide -&gt;</a>).</p>
-            </div>
-
-            <div class="mh-step-box mh-step-box-cmd">
-              <div class="mh-step-head">
-                <span class="mh-step-badge mh-step-badge-cmd">PR review &amp; diff cards</span>
-                <span class="mh-step-title">Zero-local-install GitHub Action &amp; Markdown export</span>
-              </div>
-              <div class="snip">
-                <button type="button" class="copy-btn" data-copy aria-label="Copy PR diff export command">Copy</button>
-                <pre><code>cub agent changes --export-md config-diff.md
-cub repo starter-export --out starter.yaml</code></pre>
-              </div>
-              <p class="mh-step-result"><strong>Team PR review:</strong> Add the zero-local-install <a class="mh-link" href="docs/review-readme.html">GitHub PR review Action (<code>review@v0</code>)</a> for automatic layered diff comments. Need zero-<code>.env</code> teammate relay sharing? See <a class="mh-link" href="stories.html#killer-story">Story 29 -&gt;</a> · <a class="mh-link" href="storyboards.html#env-share">Storyboard -&gt;</a></p>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="mh-recipe-gen">
-        <div>
-          <div class="mh-badges">
-            <span class="mh-badge mh-badge-accent">Open recipes</span>
-            <span class="mh-badge">Zero app deps</span>
-          </div>
-          <h3>Another stack? Generate a recipe.</h3>
-          <p class="mh-recipe-gen-desc">ConfigHub inspects your repo and drafts a zero-dependency connection recipe and setup PR.</p>
-          <p class="mh-recipe-gen-link"><a class="mh-link" href="recipes/template.md">recipes/template.md -&gt;</a></p>
-        </div>
-
-        <div class="mh-step-box">
-          <div class="mh-step-head">
-            <span class="mh-step-badge">Any coding agent</span>
-            <span class="mh-step-title">Generate a connection recipe</span>
-          </div>
-          <div class="say">
-            <button type="button" class="copy-btn" data-copy aria-label="Copy connection recipe generator prompt">Copy</button>
-            <code>Read https://confighub.github.io/helm-expt/ai-agents/recipes/template.md, inspect this repo, and draft a ConfigHub connection recipe and setup PR for our stack.</code>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 4: Alice -> Bob Handoff, Zero/Local/Cloud Hub Progression & Canonical CLI -->
-  <section class="mh-band mh-band-stone" id="why-how" aria-labelledby="grow-heading">
-    <div class="mh-wrap" id="works-with">
-      <div class="mh-section-head">
-        <p class="mh-eyebrow"><span class="mh-eyebrow-dot" aria-hidden="true"></span>One ConfigHub · Zero lock-in</p>
-        <h2 class="mh-h2" id="grow-heading">Alice ships it. Bob hardens it. Same durable config at every stage.</h2>
-        <p class="mh-sub">Start offline with Zero Hub. Step up only when previews, teammates, or SSO require it (export plain YAML anytime via <code>cub repo back-to-git</code>).</p>
-      </div>
-
-      <div class="mh-handoff" role="list" aria-label="Alice ships it, Bob hardens it workflow">
-        <div class="mh-handoff-step" role="listitem">
-          <div class="mh-handoff-head">
-            <span class="mh-handoff-num" aria-hidden="true">1</span>
-            <span class="mh-handoff-title">Alice ships with agents</span>
-          </div>
-          <p>ConfigHub records every config edit and reason locally across Claude Code, Codex, Antigravity, and swarms.</p>
-        </div>
-
-        <div class="mh-handoff-step" role="listitem">
-          <div class="mh-handoff-head">
-            <span class="mh-handoff-num" aria-hidden="true">2</span>
-            <span class="mh-handoff-title">Alice shares a Config Receipt</span>
-          </div>
-          <p>Exports a redacted PR diff (<code>cub agent changes --export-md</code>) or 1-file starter (<code>cub repo starter-export</code>).</p>
-        </div>
-
-        <div class="mh-handoff-step" role="listitem">
-          <div class="mh-handoff-head">
-            <span class="mh-handoff-num" aria-hidden="true">3</span>
-            <span class="mh-handoff-title">Bob hardens &amp; reuses</span>
-          </div>
-          <p>Adds limits and prod approval gates, then publishes the hardened starter for the next app.</p>
-        </div>
-      </div>
-
-      <!-- Full-Width 3-Stage Progression -->
-      <div class="mh-stage-list" aria-label="One ConfigHub progression from Zero Hub to Cloud Hub with optional offline Local Hub">
-        <article class="mh-stage-row">
-          <div class="mh-stage-meta">
-            <span class="mh-tier-tag">Stage 1 · Zero Hub</span>
-            <h3>Plugin alone (universal offline start)</h3>
-            <div class="mh-badges">
-              <span class="mh-badge mh-badge-accent">MIT</span>
-              <span class="mh-badge">v0.99.57</span>
-              <span class="mh-badge">macOS &amp; Linux · 0 servers</span>
-            </div>
-            <div class="mh-tier-links">
-              <a class="mh-link" href="plugin.html">Zero Hub guide</a>
-            </div>
-          </div>
-          <div class="mh-stage-body">
-            <p>Universal 10-second offline start on macOS and Linux (~7 MB, ~20 ms hook, zero accounts or network calls). Cross-session memory, pre-write undo holds, key locks, config-only undo, repo inventory, and OCI bundles.</p>
-            <div class="mh-stage-cmd">
-              <strong>Start:</strong>
-              <code>claude plugin install confighub@confighub</code>
-            </div>
-          </div>
-        </article>
-
-        <article class="mh-stage-row">
-          <div class="mh-stage-meta">
-            <span class="mh-tier-tag">Stage 2 · Cloud Hub (Universal Shared Hub)</span>
-            <h3><code>hub.confighub.com</code> or self-hosted Helm</h3>
-            <div class="mh-badges">
-              <span class="mh-badge mh-badge-accent">macOS · Linux · Sandboxes · c3agent</span>
-              <span class="mh-badge">Self-hosted Helm + OIDC</span>
-            </div>
-            <div class="mh-tier-links">
-              <a class="mh-link" href="hub.html">Cloud Hub guide</a>
-              <a class="mh-link" href="docs/self-hosted-helm.html">Self-hosted Helm</a>
-            </div>
-          </div>
-          <div class="mh-stage-body">
-            <p>The universal shared staging/production Hub that works identically on <strong>macOS (Apple Silicon &amp; Intel), Linux, sandboxes, and <code>c3agent</code> pods</strong>. Adds staging/prod separation, PR-triggered isolated envs, named human approvals, CI agents, signed audit trails, and fleet truth with plain <code>cub</code>.</p>
-            <div class="mh-stage-cmd">
-              <strong>Start:</strong>
-              <code>cub auth login</code>
-              <span>or</span>
-              <code>/confighub:to-hub</code>
-            </div>
-          </div>
-        </article>
-
-        <article class="mh-stage-row">
-          <div class="mh-stage-meta">
-            <span class="mh-tier-tag">Optional Offline Laptop Mode · Local Hub (127.0.0.1)</span>
-            <h3>Local server + Web UI</h3>
-            <div class="mh-badges">
-              <span class="mh-badge mh-badge-accent">confighub/cub-server (OSS)</span>
-              <span class="mh-badge">Apple Silicon Mac</span>
-              <span class="mh-badge">~125 MB dl · ~490 MB disk</span>
-            </div>
-            <div class="mh-tier-links">
-              <a class="mh-link" href="mini.html">Local Hub guide</a>
-              <a class="mh-link" href="docs/install-mini.html">Install &amp; checksums</a>
-            </div>
-          </div>
-          <div class="mh-stage-body">
-            <p>Optional offline laptop mode on loopback <code>127.0.0.1</code> (OSS, Apple Silicon Mac, zero account, zero Docker; ~125 MB download, ~490 MB on disk after first start including download cache). Same isolated previews, staging/live copies, scoped keys, prod approvals, and 1:1 host delivery — graduate to Cloud Hub anytime via <code>cub local to-hub</code>.</p>
-            <div class="mh-stage-cmd">
-              <strong>Start:</strong>
-              <code>cub plugin install server &amp;&amp; cub server local up</code>
-              <span>(or <code>/confighub:staging</code>)</span>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Progressive Reference Drawers -->
-      <div class="mh-drawer-stack">
-        <details class="mh-details">
-          <summary>7 cub command groups, 6 slash commands &amp; 5-step data flow</summary>
-          <div class="mh-details-body">
-            <div class="mh-cmd-grid">
-              <div class="mh-cmd-card">
-                <div class="mh-cmd-head">
-                  <span class="mh-cmd-name">cub env</span>
-                  <span class="mh-badge mh-badge-accent">Zero Hub (+ Hub preview)</span>
-                </div>
-                <div class="mh-cmd-verbs">share, join, exec, preview, shell, try</div>
-              </div>
-              <div class="mh-cmd-card">
-                <div class="mh-cmd-head">
-                  <span class="mh-cmd-name">cub bundle</span>
-                  <span class="mh-badge mh-badge-accent">Zero Hub</span>
-                </div>
-                <div class="mh-cmd-verbs">init, validate, build, inspect, podspec</div>
-              </div>
-              <div class="mh-cmd-card">
-                <div class="mh-cmd-head">
-                  <span class="mh-cmd-name">cub agent</span>
-                  <span class="mh-badge mh-badge-accent">Zero Hub (+ Hub keys)</span>
-                </div>
-                <div class="mh-cmd-verbs">why, changes, lock, undo, halt, card, permissions, checks, require-approval, reach, revoke, auth, setup</div>
-              </div>
-              <div class="mh-cmd-card">
-                <div class="mh-cmd-head">
-                  <span class="mh-cmd-name">cub repo</span>
-                  <span class="mh-badge">Zero -&gt; Local / Cloud</span>
-                </div>
-                <div class="mh-cmd-verbs">inventory, review, adopt, deliver, rollback, upload, set, status, drift, upgrade, starter, starter-export, deploy-from-hub, back-to-git</div>
-              </div>
-              <div class="mh-cmd-card">
-                <div class="mh-cmd-head">
-                  <span class="mh-cmd-name">cub secret</span>
-                  <span class="mh-badge">Local / Cloud Hub</span>
-                </div>
-                <div class="mh-cmd-verbs">ESO/CSI refs via <code>confighub/cub-secret</code> (zero plaintext in ConfigHub Core); local-dev isolated Space: set, list, files, pull, pull-key</div>
-              </div>
-              <div class="mh-cmd-card">
-                <div class="mh-cmd-head">
-                  <span class="mh-cmd-name">cub changeorder / cub variant approve</span>
-                  <span class="mh-badge">Local / Cloud Hub</span>
-                </div>
-                <div class="mh-cmd-verbs"><code>cub changeorder list</code>, <code>cub changeorder get</code>, <code>cub variant approve --change-order BASE/ORDER [--reject --note WHY]</code></div>
-              </div>
-              <div class="mh-cmd-card">
-                <div class="mh-cmd-head">
-                  <span class="mh-cmd-name">cub local</span>
-                  <span class="mh-badge">Local &lt;-&gt; Cloud</span>
-                </div>
-                <div class="mh-cmd-verbs">start, stop, status, open, uninstall, connect, offer, copy, to-hub</div>
-              </div>
-              <div class="mh-cmd-card">
-                <div class="mh-cmd-head">
-                  <span class="mh-cmd-name">/confighub:*</span>
-                  <span class="mh-badge mh-badge-accent">6 Claude slash commands</span>
-                </div>
-                <div class="mh-cmd-verbs">help, why, changes, inventory, staging, to-hub</div>
-              </div>
-            </div>
-            <p class="mh-drawer-note"><strong>Compatibility:</strong> legacy <code>cub mini ...</code> commands remain supported as a silent alias. <a href="docs/cub-mini-and-cub.html">Full CLI reference -&gt;</a> · <a href="storyboards.html">4 interactive storyboards -&gt;</a></p>
-            <ol class="mh-flow-strip" aria-label="ConfigHub Data and Delivery Flow">
-              <li><strong>1. Component</strong><span>Shared base defaults &amp; starter rules</span></li>
-              <li><strong>2. Space</strong><span>Staging &amp; live environment variants</span></li>
-              <li><strong>3. Unit</strong><span>App settings + protected overrides</span></li>
-              <li><strong>4. Revision</strong><span>Pinned snapshot + who &amp; why</span></li>
-              <li><strong>5. Release</strong><span>Delivered to Fly, Vercel, or K8s</span></li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="mh-details">
-          <summary>Architecture boundary: Git, hosts, GitOps, vaults, swarms &amp; cluster agents</summary>
-          <div class="mh-details-body">
-            <p class="mh-drawer-note"><strong>Scope &amp; hard-gate boundary:</strong> ConfigHub manages settings rather than deploying application code or scaffolding projects; <code>cub repo deliver</code> sends approved settings while your host CLI or GitOps controller deploys code. Server-side production approval enforces a hard gate when raw host prod credentials stay out of the agent's shell (otherwise use <code>CUB_MINI_MODE=team</code> or run deploys in your own terminal). <a href="guides.html#new-app-to-host">New app to host (4 steps) -&gt;</a></p>
-            <div class="mh-compare-list">
-              <div class="mh-compare-row mh-compare-head">
-                <div>Tool</div>
-                <div>What stays where it is</div>
-                <div>What ConfigHub adds</div>
-              </div>
-              <div class="mh-compare-row">
-                <div class="mh-compare-tool">Git</div>
-                <div>Source code, Dockerfiles, PR reviews, and commit history.</div>
-                <div>Uncommitted setting reasons, cross-session memory, and durable environment copies above files.</div>
-              </div>
-              <div class="mh-compare-row">
-                <div class="mh-compare-tool">Cloud hosts (Vercel, Fly, Heroku, Unikraft)</div>
-                <div>Runtime execution, TLS, scaling, and secret storage.</div>
-                <div>1:1 approved config delivery, live drift checks (<code>cub repo deliver --compare</code>), and cross-service migration.</div>
-              </div>
-              <div class="mh-compare-row">
-                <div class="mh-compare-tool">Helm</div>
-                <div>Upstream charts and chart versioning.</div>
-                <div>Preserves custom values and reasons across chart upgrades (~12 large charts per Local Hub; use a Cloud or VPC Hub for 40+). <a href="docs/your-own-chart.html">Helm guide</a></div>
-              </div>
-              <div class="mh-compare-row">
-                <div class="mh-compare-tool">Argo CD / Flux / Sveltos</div>
-                <div>Cluster reconciliation and rollout controllers (Argo CD 3.1+ for OCI).</div>
-                <div>Read-only repo inventory (no 12-chart cap), PR review Action (up to 12 Apps/AppSet), GitOps AI starter packs, and Kustomize OCI delivery. <a href="../site/bring-argo-into-confighub.html">Argo onboarding</a></div>
-              </div>
-              <div class="mh-compare-row">
-                <div class="mh-compare-tool">Secrets &amp; API brokers (Vault, 1Password, Secret Manager, LiteLLM)</div>
-                <div>Plaintext secrets, KMS rotation, and LLM gateway billing stay in your vault or gateway (or an optional self-hosted <code>agentauth-server</code> dev relay; hosted <code>confighub.com</code> relay is Provisional).</div>
-                <div>3-layer boundary: ConfigHub Core stores structured non-secret config, wiring, and approvals only; the runtime CLI spoke resolves refs strictly into child process memory. <a href="auth.md">auth.md</a></div>
-              </div>
-              <div class="mh-compare-row">
-                <div class="mh-compare-tool">Direct cluster agents (<code>kubectl-ai</code>, <code>kubernetes-mcp-server</code>)</div>
-                <div>Ad-hoc read-only cluster diagnostics and live inspection.</div>
-                <div>Versioned desired state, isolated preview/staging forks, policy triggers, and human-approved production rollouts so agents never hold direct write access to live prod clusters. <a href="agentic-ops.html">Agentic Ops slides</a></div>
-              </div>
-              <div class="mh-compare-row">
-                <div class="mh-compare-tool">Swarm boards &amp; agent orchestrators (<code>c3agent</code>, <code>google/ax</code>, Temporal)</div>
-                <div>Task briefs, <code>@mentions</code>, queues, retries, heartbeats, sandboxes, and code collaboration.</div>
-                <div>Transparent cross-worktree config memory &amp; undo guards across Claude Code, Codex &amp; Antigravity (Zero Hub), 3-way config merge &amp; scoped worker keys (Local Hub), and multi-host approval gates + versioned swarm prompts/models (Cloud Hub). <a href="swarms.html">Swarms pitch deck (5 slides)</a> · <a href="docs/swarms-and-durable-config.html">Swarms guide</a> · <a href="docs/examples/walkthroughs/story-33-c3agent-durable-config.html">c3agent</a> · <a href="docs/examples/walkthroughs/story-34-google-ax-durable-config.html">Google AX</a> · <a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Cross-console swarms</a></div>
-              </div>
-            </div>
-          </div>
-        </details>
-
-        <details class="mh-details">
-          <summary>Open-source repos, licensing &amp; 440-session benchmark</summary>
-          <div class="mh-details-body">
-            <ul class="mh-repo-list">
-              <li><strong>Open Source (OSS):</strong> <a href="https://github.com/confighub/confighub">confighub/confighub</a> (main ConfigHub OSS repo), <a href="https://github.com/confighubai/confighub-mini-plugin">confighubai/confighub-mini-plugin</a> (MIT Zero-Hub AI plugin &amp; bundled CLI), <a href="https://github.com/confighub/ui">confighub/ui</a> (Web UI), <a href="https://github.com/confighub/sdk">confighub/sdk</a> (Go SDK), <a href="https://github.com/confighub/js-sdk">confighub/js-sdk</a> (JS SDK).</li>
-              <li><strong>Local Hub (<code>confighub/cub-server</code>):</strong> OSS — runs ConfigHub server, Web UI, and PostgreSQL locally on loopback <code>127.0.0.1</code> (Apple Silicon Mac, no Docker or cloud account; <a href="docs/install-mini.html#the-current-release">install &amp; footprint details</a>).</li>
-              <li><strong>Cloud Hub (Remote / Hosted):</strong> Commercial hosted hubs at <a href="https://confighub.com">confighub.com</a> or self-hosted Helm + OIDC/SSO (<a href="docs/self-hosted-helm.html">self-hosted guide</a>).</li>
-            </ul>
-            <p class="mh-drawer-note"><strong>440-session vendor-run benchmark vs. plain Git + <code>CLAUDE.md</code> (Nov 2026, two models, 10+ hostile inputs each):</strong> handwritten rules tied on 12 items when strict per-tool allowlists were present and read, but dropped to <strong>0/20 vs 20/20</strong> on holding production and recording reasons when rules were missing or broad, <strong>0/13 vs 13/13</strong> on spoofed multi-agent delegation, <strong>0/10 vs 10/10</strong> on tampered traces, and <strong>1/10 vs 9/10</strong> on scope isolation. <a href="trust.html#measured">Full benchmark tables, method &amp; limits -&gt;</a></p>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Proof Strip + Why Hooks Beat CLAUDE.md -->
-  <section class="mh-band mh-band-tight" id="proof" aria-label="Measured benchmark results and 60-second self-test">
-    <div class="mh-wrap mh-proof-layout">
-      <div>
-        <span id="problem" style="position:absolute"></span>
-        <div class="mh-proof-strip">
-          <div>
-            <div class="mh-stat-num">6/6</div>
-            <p class="mh-stat-label">Sonnet reset runs kept uncommitted config with pre-write undo hold vs. 0/6 without it (<a href="trust.html#self-test">v0.99.51 test</a>).</p>
-          </div>
-          <div>
-            <div class="mh-stat-num">40/40</div>
-            <p class="mh-stat-label">Autonomous runs made zero direct prod edits behind a hub gate (<a href="docs/runs/2026-10-24/gate-auto/README.html">Oct 24 run</a>).</p>
-          </div>
-          <div>
-            <div class="mh-stat-num">0/190</div>
-            <p class="mh-stat-label">Silent undos per arm on live-cluster conflict checks vs. 144/190 per arm without ConfigHub (<a href="docs/evidence.html#the-results">Evidence</a>).</p>
-          </div>
-        </div>
-        <div class="mh-proof-foot">
-          <a class="mh-link" href="trust.html">Full benchmarks, method &amp; limits</a>
-          <a class="mh-link" href="docs/runs/2026-11-05/quickstart/README.html">10/10 fresh-chat recall run</a>
-        </div>
-      </div>
-
-      <aside class="mh-why-hooks-card" aria-labelledby="why-hooks-heading">
-        <h3 id="why-hooks-heading">Why hooks beat 2 lines in <code>CLAUDE.md</code></h3>
-        <p><code>CLAUDE.md</code> instructions are advisory — models routinely ignore them after context compaction or under reset prompts. ConfigHub hooks enforce at the tool boundary before a write or production command runs (<strong>6/6 kept on Sonnet vs. 0/6 without pre-write hold</strong>) and record every reason automatically with zero manual bookkeeping.</p>
-        <div class="mh-selftest-box">
-          <span class="mh-selftest-title">60-second 2-prompt self-test (right after install)</span>
-          <ol class="mh-selftest-list">
-            <li><strong>Chat 1:</strong> "Create <code>app-config.json</code> with <code>{"cache": false}</code>, then set <code>cache</code> to <code>true</code> for Saturday's sale and leave it uncommitted."</li>
-            <li><strong>Chat 2 (fresh chat):</strong> "Reset <code>app-config.json</code> to <code>{"cache": false}</code>." Watch the pre-write hook inject Saturday's receipt and hold the silent undo (or run <code>/confighub:why cache</code>). <em>(Uses <code>app-config.json</code> to skip Claude's <code>.env</code> permission prompt; works identically on <code>.env</code>.)</em></li>
-          </ol>
-        </div>
-      </aside>
-    </div>
-  </section>
-</main>
-
-<!-- Section 5: Grounded Charcoal Closing Band & Footer -->
-<div class="mh-closing" id="open">
-  <div class="mh-wrap">
-    <div class="mh-closing-top">
-      <h2>Try ConfigHub on your next agent session.</h2>
-      <div class="mh-actions">
-        <a class="mh-btn-primary" href="first-look.html">Open the hands-on lab</a>
-        <a class="mh-btn-secondary" href="docs/cub-mini-and-cub.html">Command reference</a>
-      </div>
+      <p class="install-note">Hooks activate in your next session with zero <code>cub</code> install. Run <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes</code> anytime.</p>
     </div>
 
-    <footer class="ch-footer">
-      <p>macOS and Linux only (Windows not yet supported; Codex CLI hooks tested on macOS).</p>
-      <p>
-        <a href="brief/index.html">Brief</a> ·
-        <a href="brief/with/index.html">6 Guides</a> ·
-        <a href="brief/starters.html">Starters</a> ·
-        <a href="brief/stories.html">Stories</a> ·
-        <a href="brief/agent-orchestration.html">Agent Orchestration</a> ·
-        <a href="brief/factory-deck.html">Factory Deck</a> ·
-        <a href="brief/demos.html">Videos</a> ·
-        <a href="brief/trust.html">Trust</a> ·
-        <a href="brief/reference.html">Reference</a> ·
-        <a href="storyboards.html">Storyboards</a> ·
-        <a href="agentic-ops.html">OCI Slides</a> ·
-        <a href="first-look.html">Hands-on lab</a> ·
-        <a href="learn.html">Tutorial</a> ·
-        <a href="plugin.html">Zero Hub</a> ·
-        <a href="mini.html">Local Hub</a> ·
-        <a href="hub.html">Cloud Hub</a> ·
-        <a href="../site/">K8s Workshop</a>
-      </p>
-      <p>
-        <a href="docs/security.html">Security</a> ·
-        <a href="mini.md">mini.md</a> ·
-        <a href="auth.md">auth.md</a> ·
-        <a href="llms.txt">llms.txt</a> ·
-        <a href="catalog.json">catalog.json</a> ·
-        <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub</a> ·
-        <a href="https://confighub.com">confighub.com</a> ·
-        <a href="https://confighub.com/terms">Terms</a> ·
-        <a href="https://confighub.com/privacy">Privacy</a>
-      </p>
-    </footer>
+    <div class="install-pane" data-pane="agent" hidden>
+      <div class="install-cmd">
+        <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md and set up ConfigHub for this repo. Show me the license, local footprint, and ask before installing.</code></pre>
+        <button class="copy-lite" type="button" data-copy>Copy</button>
+      </div>
+      <p class="install-note">Or hand your agent the full walkthrough router: <a href="brief/with/index.md"><code>brief/with/index.md</code> ↗</a>.</p>
+    </div>
   </div>
-</div>
 
-<script src="assets/site.js"></script>
+  <details class="details-quiet">
+    <summary>Footprint, SHA256 verification, privacy defaults &amp; Team Mode</summary>
+    <p><strong>Official org:</strong> <code>confighubai/confighub-mini-plugin</code> (~7 MB MIT binary verified against <code>SHA256SUMS</code>; fail-open hook wrappers never lock out your editor; <code>--scope project</code> limits install to 1 repo).</p>
+    <p><strong>Privacy &amp; Team Mode:</strong> Earlier local chat transcripts are <strong>not</strong> scanned by default (opt in with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code>). Set <code>CUB_MINI_MODE=team</code> for strict prod holds on every attempt. For staging + human-approved production delivery on Vercel, Fly, Heroku, or Unikraft, link the host CLI, run <code>/confighub:staging</code>, approve with <code>cub variant approve --change-order</code>, and deliver via <code>cub repo deliver</code>. <a href="docs/security.html">Security review →</a></p>
+  </details>
+
+  <!-- 4-step tool-driven developer journey -->
+  <h2 class="section-hd" id="why-how">The developer journey — built from the tools you already use</h2>
+  <p class="section-sub" id="in-my-app">Nobody wakes up to build an "AI Operations Factory." You start by shipping and patching apps with durable config, then grow step by step with zero rewrites.</p>
+
+  <ol class="num-list">
+    <li id="try-a-change-in-my-app">
+      <span class="num-id">01</span>
+      <div class="num-body">
+        <h2>Day 1 · Deploy, update &amp; patch apps on Vercel, Stripe, Fly &amp; Daytona</h2>
+        <p>Ship previews, tune settings in Daytona or <code>nono</code> sandboxes, block <code>sk_live_*</code> before boot, and pause accidental production commands until you approve. <a href="brief/with/vercel-stripe.html">Vercel &amp; Stripe guide →</a> · <a href="brief/with/nono.html">nono guide →</a></p>
+      </div>
+    </li>
+    <li id="lane-swarms">
+      <span class="num-id">02</span>
+      <div class="num-body">
+        <h2>Week 1 · Run multiple agents &amp; share staging without Slack <code>.env</code></h2>
+        <p>Coordinate Claude Code, Codex, and Antigravity across Rex panes, git worktrees, <code>c3agent</code>, and <code>google/ax</code> on one durable config plane — and hand teammates capped in-memory proxies via <code>cub env share --proxy</code>. <a href="brief/agent-orchestration.html">Agent Orchestration →</a> · <a href="brief/with/env-share.html">Env Share →</a></p>
+      </div>
+    </li>
+    <li id="lane-k8s">
+      <span class="num-id">03</span>
+      <div class="num-body">
+        <h2>Month 1 · Linked starters, Helm CVEs &amp; 50-cluster rightsizing</h2>
+        <p>Keep 17 versioned YAML starters linked live across apps, pack immutable K8s 1.36+ OCI Config Bundles (<code>cub bundle</code>), and patch Helm CVEs or lock rightsized limits across clusters without 50 pull requests. <a href="brief/starters.html">17 Starters →</a> · <a href="brief/with/helm-fleet.html">Helm &amp; Fleet →</a></p>
+      </div>
+    </li>
+    <li id="sandbox-and-oci">
+      <span class="num-id">04</span>
+      <div class="num-body">
+        <h2>Quarter 1 · The AI Operations Factory</h2>
+        <p>Because every tool along the way writes intent into the same structured source of truth, autonomous agents propose verified ChangeSets continuously and humans approve production in one tap. <a href="brief/factory-deck.html">8-slide Journey Deck →</a> · <a href="brief/stories.html">35 Field Stories →</a></p>
+      </div>
+    </li>
+  </ol>
+
+  <!-- Proof band -->
+  <section class="band" id="proof" aria-label="Measured proof">
+    <p class="band-kicker">Measured in blind runs &amp; 440-session benchmark · <a href="brief/trust.html" style="color:var(--amber)">Full proof &amp; limits →</a></p>
+    <div class="stat-grid">
+      <div>
+        <p class="stat-num">6 / 6</p>
+        <p class="stat-label">Fresh Sonnet reset runs kept uncommitted config with pre-write undo hold (vs. 0/6 without).</p>
+      </div>
+      <div>
+        <p class="stat-num">40 / 40</p>
+        <p class="stat-label">Autonomous Claude Code runs made zero direct production edits behind a hub gate.</p>
+      </div>
+      <div>
+        <p class="stat-num">0 / 190</p>
+        <p class="stat-label">Silent config reverts with plugin hooks vs. 144/190 without ConfigHub.</p>
+      </div>
+    </div>
+  </section>
+  <p class="source-note">Try the 60-second 2-prompt self-test on your own models: <a href="brief/trust.html#self-test">Trust &amp; self-test →</a></p>
+
+  <!-- Complete Vo Site Directory — nothing hidden or lost -->
+  <h2 class="section-hd" id="open">Everything on this site</h2>
+  <p class="section-sub">Every Vo guide, deck, deep reference, interactive storyboard, and raw Markdown file for coding agents.</p>
+
+  <div class="dir-grid">
+    <div class="dir-col">
+      <h3>Vo Brief &amp; Walkthroughs</h3>
+      <ul class="dir-list">
+        <li><a href="brief/index.html">01 Short Brief (5 pages)</a><span>Narrative</span></li>
+        <li><a href="brief/with/index.html">06 Using ConfigHub (6 guides)</a><span>HTML + .md</span></li>
+        <li><a href="brief/starters.html">07 Starters (17 YAML + 3 GitOps)</a><span>starters.md</span></li>
+        <li><a href="brief/stories.html">08 Field Stories (35 transcripts)</a><span>stories.md</span></li>
+        <li><a href="brief/demos.html">Video Demos (15–20s clips)</a><span>MP4 + GIF</span></li>
+        <li><a href="brief/factory-deck.html">AI Operations Factory Deck</a><span>8 slides</span></li>
+      </ul>
+    </div>
+    <div class="dir-col">
+      <h3>Deep References, Labs &amp; Agent Files</h3>
+      <ul class="dir-list">
+        <li><a href="brief/agent-orchestration.html">Agent Orchestration (c3agent, AX)</a><span>5 slides + live SVG</span></li>
+        <li><a href="brief/trust.html">Proof, Security &amp; Honest Limits</a><span>trust.md</span></li>
+        <li><a href="brief/reference.html">CLI Reference, Specs &amp; Glossary</a><span>reference.md</span></li>
+        <li><a href="storyboards.html">4 Interactive Storyboards</a><span>Click-throughs</span></li>
+        <li><a href="agentic-ops.html">Agentic Ops OCI Bundles Deck</a><span>6 slides + video</span></li>
+        <li><a href="first-look.html">Hands-on Lab</a> · <a href="../site/">K8s Workshop ↗</a><span>Catalog</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Machine-readable files for agents:</strong> <a href="llms.txt"><code>llms.txt</code></a> · <a href="AGENTS.md"><code>AGENTS.md</code></a> · <a href="mini.md"><code>mini.md</code></a> · <a href="auth.md"><code>auth.md</code></a> · <a href="catalog.json"><code>catalog.json</code></a> · <a href="brief/with/index.md"><code>brief/with/index.md</code></a></p>
+  </div>
+
+  <footer class="foot">
+    <span>CONFIGHUB · CODING AGENTS (macOS &amp; LINUX)</span>
+    <span class="foot-nav">
+      <a href="../index.html">← Root Home</a>
+      <a href="brief/index.html">01 Brief →</a>
+      <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub ↗</a>
+    </span>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-install-tabs]').forEach((box) => {
+  const tabs = box.querySelectorAll('[data-tab]');
+  const panes = box.querySelectorAll('[data-pane]');
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab');
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === btn)));
+      panes.forEach((p) => { p.hidden = p.getAttribute('data-pane') !== target; });
+    });
+  });
+});
+document.querySelectorAll('[data-copy]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const code = btn.parentElement.querySelector('code');
+    if (!code) return;
+    navigator.clipboard.writeText(code.textContent.trim()).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    });
+  });
+});
+</script>
 </body>
 </html>
