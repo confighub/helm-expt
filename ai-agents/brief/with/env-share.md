@@ -22,11 +22,12 @@ Target: Share non-secret staging config + E2E-sealed test keys or request-capped
 ## 3. Commands
 
 ```bash
-# Owner shares non-secret staging env + capped OpenAI & Stripe test proxies:
+# Owner shares non-secret staging env + capped OpenAI & Stripe test proxies
+# (defaults to live stateless relay https://confighub-env-relay.fly.dev; override with --server or CONFIGHUB_ENV_RELAY):
 cub env share <app> --mode test --ttl 7200 --max-requests 50 \
   --proxy openai=OPENAI_API_KEY \
   --proxy stripe=STRIPE_TEST_KEY \
-  --server <relay-url> --approve-wait
+  --approve-wait
 
 # Teammate or sandbox joins strictly in memory:
 cub env join <invite-url> -- npm run dev
