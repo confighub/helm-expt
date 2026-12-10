@@ -17,7 +17,7 @@
 <script src="assets/init.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="assets/home.css">
 </head>
 <body class="ch-v2">
@@ -27,10 +27,13 @@
   <div class="mh-wrap topbar">
     <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
     <nav class="topnav" aria-label="Primary navigation">
-      <a href="learn.html">Learn</a>
-      <a href="stories.html">Stories</a>
-      <a href="starters.html">Starters</a>
-      <a href="reference.html">Docs</a>
+      <a href="brief/index.html">Brief</a>
+      <a href="brief/with/index.html">Guides</a>
+      <a href="brief/starters.html">Starters</a>
+      <a href="brief/stories.html">Stories</a>
+      <a href="brief/agent-orchestration.html">Orchestration</a>
+      <a href="brief/trust.html">Trust</a>
+      <a href="brief/reference.html">Docs</a>
       <a href="../site/">K8s Workshop</a>
       <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
         <button type="button" data-th="light" aria-pressed="false">Light</button>
@@ -122,14 +125,16 @@
 
     <div class="mh-wrap">
       <div class="mh-browse-row mh-browse-hero" id="featured-starters-stories">
-        <span>Explore more:</span>
-        <a class="mh-link" href="agentic-ops.html">Agentic Ops (6 slides)</a>
-        <a class="mh-link" href="swarms.html">Swarms deck (5 slides)</a>
-        <a class="mh-link" href="demos.html">Video demos</a>
-        <a class="mh-link" href="stories.html">35 Stories</a>
-        <a class="mh-link" href="starters.html">17 Starters</a>
-        <a class="mh-link" href="guides.html">6 Guides</a>
+        <span>Explore Vo suite:</span>
+        <a class="mh-link" href="brief/index.html">Short Brief</a>
+        <a class="mh-link" href="brief/with/index.html">6 Walkthroughs</a>
+        <a class="mh-link" href="brief/factory-deck.html">AI Ops Factory (8 slides)</a>
+        <a class="mh-link" href="brief/agent-orchestration.html">Agent Orchestration (5 slides)</a>
+        <a class="mh-link" href="brief/demos.html">Video demos</a>
+        <a class="mh-link" href="brief/stories.html">35 Stories</a>
+        <a class="mh-link" href="brief/starters.html">17 Starters</a>
         <a class="mh-link" href="storyboards.html">4 Storyboards</a>
+        <a class="mh-link" href="agentic-ops.html">OCI Slides</a>
       </div>
     </div>
   </section>
@@ -173,7 +178,7 @@
         <div data-client-pane="claude">
           <div class="snip">
             <button type="button" class="copy-btn" data-copy aria-label="Copy Claude Code install command">Copy</button>
-            <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
+            <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub attach</code></pre>
           </div>
         </div>
 
@@ -205,7 +210,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         <p class="mh-install-cli-note"><strong>Slash commands vs. <code>cub</code> CLI:</strong> In Claude Code, start with <code>/confighub:why</code> and <code>/confighub:changes</code> (zero <code>cub</code> install needed). For optional <code>cub ...</code> terminal commands or Hub workflows, use the plugin's bundled <code>confighub</code> binary (<code>$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub</code> or <code>~/.codex/confighub/bin/confighub</code>) or install <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a>.</p>
 
         <div class="mh-install-foot">
-          <span>MIT-licensed AI plugin v0.99.57</span>
+          <span>MIT-licensed AI plugin v0.99.58 · Plugin (Zero Hub mode)</span>
           <a class="mh-link" href="first-look.html">Hands-on lab</a>
         </div>
       </div>
@@ -238,13 +243,13 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
 
         <article class="mh-lane-card" id="lane-swarms">
           <div>
-            <span class="mh-lane-kicker">Lane 2 · Multi-agent &amp; worktrees</span>
-            <h3>Parallel agents &amp; swarms (Claude / Codex / Antigravity / Daytona / <code>google/ax</code>)</h3>
+            <span class="mh-lane-kicker">Lane 2 · Agent Orchestration &amp; worktrees</span>
+            <h3>Parallel agents &amp; orchestration (Claude / Codex / Antigravity / <code>c3agent</code> / <code>google/ax</code>)</h3>
             <p>Shared cross-worktree config memory, pre-write silent-revert pause across consoles, and sandbox diff capture before containers vanish.</p>
           </div>
           <div class="mh-lane-links">
-            <a class="mh-link" href="swarms.html">Swarms deck (5 slides)</a>
-            <a class="mh-link" href="stories.html#story-map">Story map</a>
+            <a class="mh-link" href="brief/agent-orchestration.html">Agent Orchestration (5 slides)</a>
+            <a class="mh-link" href="brief/stories.html">Story map</a>
           </div>
         </article>
 
@@ -255,8 +260,8 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
             <p>Structured YAML validation (<code>--validate-config</code>), PR-label isolated envs, Argo CD / Flux starters, and immutable K8s 1.36+ OCI Config Bundles.</p>
           </div>
           <div class="mh-lane-links">
-            <a class="mh-link" href="agentic-ops.html">Agentic Ops (6 slides)</a>
-            <a class="mh-link" href="starters.html">17 Starters</a>
+            <a class="mh-link" href="brief/factory-deck.html">AI Ops Factory (8 slides)</a>
+            <a class="mh-link" href="brief/starters.html">17 Starters</a>
           </div>
         </article>
       </div>
@@ -833,20 +838,22 @@ cub repo starter-export --out starter.yaml</code></pre>
     <footer class="ch-footer">
       <p>macOS and Linux only (Windows not yet supported; Codex CLI hooks tested on macOS).</p>
       <p>
+        <a href="brief/index.html">Brief</a> ·
+        <a href="brief/with/index.html">6 Guides</a> ·
+        <a href="brief/starters.html">Starters</a> ·
+        <a href="brief/stories.html">Stories</a> ·
+        <a href="brief/agent-orchestration.html">Agent Orchestration</a> ·
+        <a href="brief/factory-deck.html">Factory Deck</a> ·
+        <a href="brief/demos.html">Videos</a> ·
+        <a href="brief/trust.html">Trust</a> ·
+        <a href="brief/reference.html">Reference</a> ·
+        <a href="storyboards.html">Storyboards</a> ·
+        <a href="agentic-ops.html">OCI Slides</a> ·
+        <a href="first-look.html">Hands-on lab</a> ·
+        <a href="learn.html">Tutorial</a> ·
         <a href="plugin.html">Zero Hub</a> ·
         <a href="mini.html">Local Hub</a> ·
         <a href="hub.html">Cloud Hub</a> ·
-        <a href="learn.html">Tutorial</a> ·
-        <a href="stories.html">Stories</a> ·
-        <a href="starters.html">Starters</a> ·
-        <a href="guides.html">Guides</a> ·
-        <a href="agentic-ops.html">Agentic Ops</a> ·
-        <a href="swarms.html">Swarms deck</a> ·
-        <a href="demos.html">Videos</a> ·
-        <a href="plugins.html">Plugins</a> ·
-        <a href="stories.html#story-map">Story map</a> ·
-        <a href="storyboards.html">Storyboards</a> ·
-        <a href="trust.html">Trust</a> ·
         <a href="../site/">K8s Workshop</a>
       </p>
       <p>

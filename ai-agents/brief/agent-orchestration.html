@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every agent, every machine, always in sync: how ConfigHub keeps parallel AI agents, worktrees, and disposable sandboxes (c3agent, google/ax, Daytona) from breaking each other's config.">
+<title>Agent Orchestration · ConfigHub Brief</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css">
+<style>
+  /* Swiss Editorial styling for the interactive topology & slide stack */
+  .topo {
+    --topo-stage: var(--paper-warm);
+    --topo-card: #ffffff;
+    --topo-ink: #171614;
+    --topo-ink-2: #171614;
+    --topo-muted: #57534e;
+    --topo-line: #d6d3cd;
+    --topo-hair: #e5e2dc;
+    --topo-chip: #f5f4ef;
+    --topo-on: #ffffff;
+    --topo-accent: #b83b04;
+    --topo-accent-line: #b83b04;
+    --topo-accent-hi: #e05a22;
+    --topo-fresh: #9c3002;
+    --topo-ok: #15803d;
+    --topo-ok-line: #15803d;
+    --topo-hold: #b45309;
+    --topo-hold-line: #b45309;
+    --topo-rev-bg: #ffffff;
+    --topo-rev-ink: #8a2c02;
+    margin: 0 0 1.25rem;
+    padding: 1rem;
+    background: var(--topo-stage);
+    border: 1px solid #d6d3cd;
+  }
+  .topo-svg { display: block; width: 100%; height: auto; }
+  .topo-svg text { font-family: var(--sans); }
+  .topo-col { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; fill: var(--topo-muted); }
+  .topo-card { fill: var(--topo-card); stroke: var(--topo-line); stroke-width: 1.5; transition: stroke 260ms ease, stroke-width 260ms ease; }
+  .topo-name { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; fill: var(--topo-ink); }
+  .topo-sub { font-size: 12.5px; font-weight: 500; fill: var(--topo-muted); }
+  .topo-how { font-size: 12px; font-weight: 500; fill: var(--topo-muted); }
+  .topo-pill { fill: var(--topo-chip); stroke: var(--topo-line); stroke-width: 1; transition: fill 260ms ease, stroke 260ms ease; }
+  .topo-svg .topo-pill-text { font-family: var(--mono); font-size: 11.5px; font-weight: 500; fill: var(--topo-ink-2); transition: fill 260ms ease; }
+  .topo-node[data-s="active"] .topo-card { stroke: var(--topo-accent-line); stroke-width: 2.5; }
+  .topo-node[data-s="active"] .topo-pill { fill: var(--topo-accent); stroke: var(--topo-accent); }
+  .topo-node[data-s="ok"] .topo-card { stroke: var(--topo-ok-line); stroke-width: 2; }
+  .topo-node[data-s="ok"] .topo-pill { fill: var(--topo-ok); stroke: var(--topo-ok); }
+  .topo-node[data-s="hold"] .topo-card { stroke: var(--topo-hold-line); stroke-width: 2.5; }
+  .topo-node[data-s="hold"] .topo-pill { fill: var(--topo-hold); stroke: var(--topo-hold); }
+  .topo-node[data-s="active"] .topo-pill-text,
+  .topo-node[data-s="ok"] .topo-pill-text,
+  .topo-node[data-s="hold"] .topo-pill-text { fill: var(--topo-on); }
+  .topo-gate[data-s="idle"] .topo-card { stroke: var(--topo-hold-line); stroke-dasharray: 5 4; }
+  .topo-hub-card { fill: var(--topo-card); stroke: var(--topo-accent-line); stroke-width: 2; }
+  .topo-hub-head { fill: var(--topo-accent); }
+  .topo-hub-name { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; fill: var(--topo-on); }
+  .topo-hub-sub { font-size: 14px; font-weight: 600; fill: var(--topo-on); }
+  .topo-rev { fill: var(--topo-rev-bg); }
+  .topo-svg .topo-rev-text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--topo-rev-ink); }
+  .topo-svg .topo-label { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--topo-muted); }
+  .topo-svg .topo-comp { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--topo-ink); }
+  .topo-hair { stroke: var(--topo-hair); stroke-width: 1; }
+  .topo-svg .topo-key { font-family: var(--mono); font-size: 12.5px; fill: var(--topo-muted); }
+  .topo-svg .topo-val { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--topo-ink); }
+  .topo-hub[data-rev="14"] .topo-val-old { fill: var(--topo-muted); }
+  .topo-hub[data-rev="14"] .topo-val-new,
+  .topo-hub[data-rev="14"] .topo-val-reason { fill: var(--topo-fresh); }
+  .topo-guard rect { fill: var(--topo-chip); stroke: var(--topo-line); stroke-width: 1; transition: fill 260ms ease, stroke 260ms ease; }
+  .topo-guard text { font-size: 12px; font-weight: 600; fill: var(--topo-ink-2); transition: fill 260ms ease; }
+  .topo-guard[data-on="1"] rect { fill: var(--topo-ok); stroke: var(--topo-ok); }
+  .topo-guard[data-on="1"] text { fill: var(--topo-on); }
+  .topo-rail { fill: none; stroke: var(--topo-line); stroke-width: 2; }
+  .topo-flow { fill: none; stroke: var(--topo-accent-line); stroke-width: 3.5; transition: stroke 260ms ease; }
+  .topo-head { fill: var(--topo-line); transition: fill 260ms ease; }
+  .topo-track[data-done="1"] .topo-head { fill: var(--topo-accent-line); }
+  .topo-track[data-c="ok"] .topo-flow { stroke: var(--topo-ok-line); }
+  .topo-track[data-c="ok"][data-done="1"] .topo-head { fill: var(--topo-ok-line); }
+  .topo-track[data-c="hold"] .topo-flow { stroke: var(--topo-hold-line); }
+  .topo-track[data-c="hold"][data-done="1"] .topo-head { fill: var(--topo-hold-line); }
+  .topo-svg .topo-way { font-family: var(--mono); font-size: 11.5px; font-weight: 500; fill: var(--topo-muted); }
+  .topo-packet { fill: var(--topo-accent-hi); stroke: var(--topo-card); stroke-width: 2; opacity: 0; }
+  .topo-packet[data-on="1"] { opacity: 1; }
+  .topo-bar { display: flex; gap: 0.45rem; align-items: stretch; margin-top: 0.85rem; }
+  .topo-phases { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; }
+  .topo-phase, .topo-toggle {
+    position: relative; min-height: 40px; padding: 0.45rem 0.65rem 0.55rem;
+    background: #ffffff; border: 1px solid #d6d3cd;
+    font-family: var(--mono); font-size: 0.7rem; font-weight: 500; line-height: 1.3; text-align: left; color: var(--ink-muted); cursor: pointer;
+  }
+  .topo-phase::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 2.5px;
+    background: var(--accent); transform: scaleX(var(--topo-fill, 0)); transform-origin: left center;
+  }
+  .topo-phase[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+  .topo-toggle { min-width: 4.8rem; text-align: center; }
+  .topo-caption { margin-top: 0.65rem; font-size: 0.88rem; color: var(--ink-muted); }
+  .topo-caption:empty { display: none; }
+
+  .section-hd {
+    font-family: var(--display); font-size: 1.38rem; font-weight: 600;
+    letter-spacing: -0.02em; margin: 2.6rem 0 0.5rem;
+  }
+  .section-sub { margin: 0 0 1.25rem; font-size: 0.95rem; color: var(--ink-muted); max-width: 60ch; }
+  .slide-box { border: 1px solid #d6d3cd; background: #11100f; margin: 0.85rem 0 0.45rem; }
+  .slide-box img, .slide-box video { display: block; width: 100%; height: auto; }
+  .slide-meta {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;
+    font-family: var(--mono); font-size: 0.72rem; color: var(--ink-muted); margin-bottom: 2rem;
+  }
+  .tbl-clean tr.is-us td { background: var(--paper-warm); }
+  .tbl-clean tr.is-us td:first-child { color: var(--accent); }
+  .cmd-panel-wrap { background: var(--obsidian); color: var(--ink-on-dark); margin: 1rem 0 0.75rem; }
+  .cmd-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--rule-on-dark); }
+  .cmd-tabs button {
+    background: transparent; border: 1px solid transparent; padding: 0.32rem 0.7rem;
+    font-family: var(--mono); font-size: 0.72rem; color: var(--ink-on-dark-muted); cursor: pointer;
+  }
+  .cmd-tabs button[aria-selected="true"] { border-color: var(--amber); color: var(--ink-on-dark); }
+  .cmd-row { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.95rem 1.05rem; }
+  .cmd-row code { flex: 1; background: transparent; padding: 0; font-size: 0.8rem; line-height: 1.6; color: var(--ink-on-dark); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .topo-copy {
+    background: transparent; border: 1px solid #57534e; color: var(--amber);
+    font-family: var(--mono); font-size: 0.68rem; padding: 0.25rem 0.6rem; cursor: pointer; text-transform: uppercase;
+  }
+  @media (max-width: 700px) {
+    .topo-bar { flex-direction: column; }
+    .topo-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">AGENT ORCHESTRATION · MULTI-AGENT TOPOLOGY</span>
+  </header>
+
+  <nav class="pager-top" aria-label="Brief pages">
+    <a href="index.html">01 Brief</a>
+    <a href="problem.html">02 Problem</a>
+    <a href="ownership.html">03 Ownership</a>
+    <a href="layers.html">04 Layers</a>
+    <a href="demos.html">05 Demos</a>
+    <a href="with/index.html">06 Guides</a>
+    <a href="starters.html">07 Starters</a>
+    <a href="stories.html">08 Stories</a>
+    <a class="pager-back" href="reference.html">Ref ↗</a>
+  </nav>
+
+  <p class="kicker">Deep Reference · Agent Orchestration</p>
+  <h1>Every agent, every machine, always in sync.</h1>
+  <p class="lead">When parallel coding agents run across git worktrees, disposable sandboxes (<code>c3agent</code>, <code>google/ax</code>, Daytona), or remote hosts, they silently overwrite each other's config and lose tuned settings on teardown. ConfigHub is the single structured source of truth underneath every agent — with ~20 ms pre-write holds, schema checks, and human production approvals.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Wiring multi-agent orchestration?</strong> Hand the complete topology and blueprint spec to your agent.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/agent-orchestration.md and configure multi-agent ConfigHub coordination across our worktrees or sandboxes.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="agent-orchestration.md">agent-orchestration.md ↗</a>
+    </div>
+  </div>
+
+  <!-- Interactive 4-phase topology diagram -->
+  <figure class="topo" data-topo>
+    <svg class="topo-svg" viewBox="0 0 1000 510" role="img" aria-labelledby="topo-title topo-desc">
+      <title id="topo-title">Coding agents, human approval gate, and direct delivery backed by ConfigHub</title>
+      <desc id="topo-desc">Claude Code, Codex CLI, and Google Antigravity write intent down to ConfigHub and read synced rev #14 back up. Dev/Preview auto-syncs, Staging delivers via CLI or OCI, and Production waits at the Human Gate before rolling out.</desc>
+      <text class="topo-col" x="16" y="24">Agents across machines</text>
+      <text class="topo-col" x="509" y="24" text-anchor="middle">Approval &amp; Delivery</text>
+      <text class="topo-col" x="984" y="24" text-anchor="end">Target environments</text>
+
+      <g class="topo-track" data-track="write" data-c="accent" data-on="1" data-done="1">
+        <path class="topo-rail" d="M32 134 V362"/><path class="topo-flow" d="M32 134 V362"/>
+        <path class="topo-head" d="M32 124 l-5.5 10 h11 z"/><path class="topo-head" d="M32 372 l-5.5 -10 h11 z"/><circle class="topo-packet" r="6"/>
+      </g>
+      <g class="topo-track" data-track="codex" data-c="accent" data-on="1" data-done="1">
+        <path class="topo-rail" d="M64 232 V362"/><path class="topo-flow" d="M64 362 V232"/>
+        <path class="topo-head" d="M64 222 l-5.5 10 h11 z"/><path class="topo-head" d="M64 372 l-5.5 -10 h11 z"/><circle class="topo-packet" r="6"/>
+      </g>
+      <g class="topo-track" data-track="agy" data-c="accent" data-on="1" data-done="1">
+        <path class="topo-rail" d="M96 330 V362"/><path class="topo-flow" d="M96 362 V330"/>
+        <path class="topo-head" d="M96 320 l-5.5 10 h11 z"/><path class="topo-head" d="M96 372 l-5.5 -10 h11 z"/><circle class="topo-packet" r="6"/>
+      </g>
+      <g class="topo-track" data-track="gatecheck" data-c="accent" data-on="1" data-done="1">
+        <path class="topo-rail" d="M404 372 V318"/><path class="topo-flow" d="M404 372 V318"/>
+        <path class="topo-head" d="M404 308 l-5.5 10 h11 z"/><circle class="topo-packet" r="6"/>
+      </g>
+      <g class="topo-track" data-track="fluxpull" data-c="accent" data-on="1" data-done="1">
+        <path class="topo-rail" d="M618 372 V330"/><path class="topo-flow" d="M618 372 V330"/>
+        <path class="topo-head" d="M618 320 l-5.5 10 h11 z"/><circle class="topo-packet" r="6"/>
+      </g>
+      <g class="topo-track" data-track="stagingpull" data-c="accent" data-on="1" data-done="1">
+        <path class="topo-rail" d="M936 372 V232"/><path class="topo-flow" d="M936 372 V232"/>
+        <path class="topo-head" d="M936 222 l-5.5 10 h11 z"/><circle class="topo-packet" r="6"/>
+      </g>
+      <g class="topo-track" data-track="devpull" data-c="accent" data-on="1" data-done="1">
+        <path class="topo-rail" d="M968 372 V134"/><path class="topo-flow" d="M968 372 V134"/>
+        <path class="topo-head" d="M968 124 l-5.5 10 h11 z"/><circle class="topo-packet" r="6"/>
+      </g>
+
+      <g class="topo-track" data-track="devpush" data-c="ok" data-on="1" data-done="1">
+        <path class="topo-rail" d="M206 81 H802"/><path class="topo-flow" d="M206 81 H802"/>
+        <path class="topo-head" d="M812 81 l-10 -5.5 v11 z"/><circle class="topo-packet" r="6"/>
+      </g>
+      <g class="topo-track" data-track="codexflux" data-c="ok" data-on="1" data-done="1">
+        <path class="topo-rail" d="M238 179 H528"/><path class="topo-flow" d="M238 179 H528"/>
+        <path class="topo-head" d="M538 179 l-10 -5.5 v11 z"/><circle class="topo-packet" r="6"/>
+      </g>
+      <g class="topo-track" data-track="fluxstaging" data-c="ok" data-on="1" data-done="1">
+        <path class="topo-rail" d="M698 179 H770"/><path class="topo-flow" d="M698 179 H770"/>
+        <path class="topo-head" d="M780 179 l-10 -5.5 v11 z"/><circle class="topo-packet" r="6"/>
+      </g>
+      <g class="topo-track" data-track="agygate" data-c="ok" data-on="1" data-done="1">
+        <path class="topo-rail" d="M270 277 H308"/><path class="topo-flow" d="M270 277 H308"/>
+        <path class="topo-head" d="M318 277 l-10 -5.5 v11 z"/><circle class="topo-packet" r="6"/>
+      </g>
+      <g class="topo-track" data-track="gateflux" data-c="ok" data-on="1" data-done="1">
+        <path class="topo-rail" d="M490 277 H528"/><path class="topo-flow" d="M490 277 H528"/>
+        <path class="topo-head" d="M538 277 l-10 -5.5 v11 z"/><circle class="topo-packet" r="6"/>
+      </g>
+      <g class="topo-track" data-track="fluxprod" data-c="ok" data-on="1" data-done="1">
+        <path class="topo-rail" d="M698 277 H738"/><path class="topo-flow" d="M698 277 H738"/>
+        <path class="topo-head" d="M748 277 l-10 -5.5 v11 z"/><circle class="topo-packet" r="6"/>
+      </g>
+
+      <text class="topo-way" x="509" y="70" text-anchor="middle">direct push</text>
+      <text class="topo-way" x="388" y="168" text-anchor="middle">deliver</text>
+      <text class="topo-way" x="112" y="343">↓ write intent</text>
+      <text class="topo-way" x="112" y="359">↑ read synced truth</text>
+      <text class="topo-way" x="414" y="349">Web GUI / CLI</text>
+      <text class="topo-way" x="628" y="355">pull</text>
+      <text class="topo-way" x="926" y="351" text-anchor="end">pull</text>
+
+      <g class="topo-node" data-node="claude" data-s="ok" transform="translate(16 38)">
+        <rect class="topo-card" width="190" height="86" rx="6"/>
+        <text class="topo-name" x="14" y="27">Claude Code</text>
+        <text class="topo-sub" x="14" y="46">Laptop · Worktree 1</text>
+        <rect class="topo-pill" x="14" y="54" width="162" height="22" rx="4"/>
+        <text class="topo-pill-text" data-pill x="25" y="69.5">in sync · rev #14</text>
+      </g>
+      <g class="topo-node" data-node="codex" data-s="ok" transform="translate(48 136)">
+        <rect class="topo-card" width="190" height="86" rx="6"/>
+        <text class="topo-name" x="14" y="27">Codex CLI</text>
+        <text class="topo-sub" x="14" y="46">Laptop · Worktree 2</text>
+        <rect class="topo-pill" x="14" y="54" width="162" height="22" rx="4"/>
+        <text class="topo-pill-text" data-pill x="25" y="69.5">in sync · rev #14</text>
+      </g>
+      <g class="topo-node" data-node="agy" data-s="ok" transform="translate(80 234)">
+        <rect class="topo-card" width="190" height="86" rx="6"/>
+        <text class="topo-name" x="14" y="27">Google Antigravity</text>
+        <text class="topo-sub" x="14" y="46">Remote Sandbox / CI</text>
+        <rect class="topo-pill" x="14" y="54" width="162" height="22" rx="4"/>
+        <text class="topo-pill-text" data-pill x="25" y="69.5">in sync · rev #14</text>
+      </g>
+
+      <g class="topo-node topo-gate" data-node="gate" data-s="ok" transform="translate(318 246)">
+        <rect class="topo-card" width="172" height="62" rx="6"/>
+        <text class="topo-name" x="86" y="23" text-anchor="middle">Human Gate</text>
+        <rect class="topo-pill" x="16" y="31" width="140" height="22" rx="4"/>
+        <text class="topo-pill-text" data-pill x="86" y="46.5" text-anchor="middle">Approved · rev #14</text>
+      </g>
+      <g class="topo-node" data-node="flux" data-s="ok" transform="translate(538 136)">
+        <rect class="topo-card" width="160" height="184" rx="6"/>
+        <text class="topo-name" x="14" y="23">Delivery</text>
+        <text class="topo-how" x="146" y="22" text-anchor="end">CLI / OCI</text>
+        <line class="topo-hair" x1="14" y1="88" x2="146" y2="88"/>
+        <text class="topo-how" x="80" y="120" text-anchor="middle">after approval</text>
+      </g>
+      <g class="topo-node" data-node="fluxstaging" data-s="ok" transform="translate(538 136)">
+        <rect class="topo-pill" x="12" y="32" width="136" height="22" rx="4"/>
+        <text class="topo-pill-text" data-pill x="80" y="47.5" text-anchor="middle">staging · #14</text>
+      </g>
+      <g class="topo-node" data-node="fluxprod" data-s="ok" transform="translate(538 136)">
+        <rect class="topo-pill" x="12" y="130" width="136" height="22" rx="4"/>
+        <text class="topo-pill-text" data-pill x="80" y="145.5" text-anchor="middle">prod · #14</text>
+      </g>
+
+      <g class="topo-node" data-node="dev" data-s="ok" transform="translate(812 38)">
+        <rect class="topo-card" width="172" height="86" rx="6"/>
+        <text class="topo-name" x="14" y="27">Dev / Preview</text>
+        <text class="topo-sub" x="14" y="46">auto-sync</text>
+        <rect class="topo-pill" x="14" y="54" width="126" height="22" rx="4"/>
+        <text class="topo-pill-text" data-pill x="25" y="69.5">live · rev #14</text>
+      </g>
+      <g class="topo-node" data-node="staging" data-s="ok" transform="translate(780 136)">
+        <rect class="topo-card" width="172" height="86" rx="6"/>
+        <text class="topo-name" x="14" y="27">Staging</text>
+        <text class="topo-sub" x="14" y="46">validated</text>
+        <rect class="topo-pill" x="14" y="54" width="126" height="22" rx="4"/>
+        <text class="topo-pill-text" data-pill x="25" y="69.5">live · rev #14</text>
+      </g>
+      <g class="topo-node" data-node="prod" data-s="ok" transform="translate(748 234)">
+        <rect class="topo-card" width="172" height="86" rx="6"/>
+        <text class="topo-name" x="14" y="27">Production</text>
+        <text class="topo-sub" x="14" y="46">approved only</text>
+        <rect class="topo-pill" x="14" y="54" width="126" height="22" rx="4"/>
+        <text class="topo-pill-text" data-pill x="25" y="69.5">live · rev #14</text>
+      </g>
+
+      <g class="topo-hub" data-node="hub" data-rev="14" transform="translate(16 372)">
+        <rect class="topo-hub-card" width="968" height="122" rx="6"/>
+        <path class="topo-hub-head" d="M0 6 A6 6 0 0 1 6 0 H962 A6 6 0 0 1 968 6 V44 H0 Z"/>
+        <text class="topo-hub-name" x="20" y="29">ConfigHub</text>
+        <text class="topo-hub-sub" x="140" y="28.5">Single Source of Truth</text>
+        <rect class="topo-rev" x="866" y="9" width="86" height="26" rx="4"/>
+        <text class="topo-rev-text" data-rev-text x="909" y="27" text-anchor="middle">rev #14</text>
+
+        <text class="topo-label" x="20" y="68">Component</text>
+        <text class="topo-comp" x="20" y="97">app / checkout</text>
+        <line class="topo-hair" x1="176" y1="58" x2="176" y2="108"/>
+
+        <text class="topo-key" x="196" y="69">timeout</text>
+        <text class="topo-val" x="196" y="97"><tspan class="topo-val-old" data-timeout-old>15s →</tspan> <tspan class="topo-val-new" data-timeout-new>30s</tspan></text>
+        <line class="topo-hair" x1="306" y1="58" x2="306" y2="108"/>
+
+        <text class="topo-key" x="326" y="69">cache</text>
+        <text class="topo-val" x="326" y="97">on</text>
+        <line class="topo-hair" x1="396" y1="58" x2="396" y2="108"/>
+
+        <text class="topo-key" x="416" y="69">reason</text>
+        <text class="topo-val topo-val-reason" data-reason x="416" y="97">"checkout peak load"</text>
+        <line class="topo-hair" x1="626" y1="58" x2="626" y2="108"/>
+
+        <text class="topo-label" x="646" y="68">Safeguards</text>
+        <g class="topo-guard" data-guard="schema" data-on="1">
+          <rect x="646" y="78" width="104" height="30" rx="4"/><text x="698" y="97.5" text-anchor="middle">Schema check</text>
+        </g>
+        <g class="topo-guard" data-guard="audit" data-on="1">
+          <rect x="756" y="78" width="86" height="30" rx="4"/><text x="799" y="97.5" text-anchor="middle">Audit log</text>
+        </g>
+        <g class="topo-guard" data-guard="keys" data-on="1">
+          <rect x="848" y="78" width="100" height="30" rx="4"/><text x="898" y="97.5" text-anchor="middle">Scoped keys</text>
+        </g>
+      </g>
+    </svg>
+
+    <div class="topo-bar">
+      <div class="topo-phases" role="group" aria-label="Animation steps">
+        <button type="button" class="topo-phase" data-topo-phase="1" aria-pressed="false">1. Write with intent</button>
+        <button type="button" class="topo-phase" data-topo-phase="2" aria-pressed="false">2. Sync every agent</button>
+        <button type="button" class="topo-phase" data-topo-phase="3" aria-pressed="false">3. Push to staging</button>
+        <button type="button" class="topo-phase" data-topo-phase="4" aria-pressed="true">4. Approve prod</button>
+      </div>
+      <button type="button" class="topo-toggle" data-topo-toggle aria-label="Pause animation">Pause</button>
+    </div>
+    <figcaption class="topo-caption" data-topo-caption></figcaption>
+  </figure>
+
+  <p class="source-note">Plugin (Zero Hub mode) v0.99.58 · ~20 ms offline hooks · MIT · auto <code>CONFIGHUB_AGENT</code> + OSC 7501 (<a href="../docs/intent-record-spec.html">open spec</a> · <a href="trust.html">proof &amp; limits</a>).</p>
+
+  <h2 class="section-hd">What teams try first — and where each hits a wall</h2>
+  <p class="section-sub">Parallel agents across worktrees, sandboxes, and CI run into the same four limits before they add a structured source of truth underneath.</p>
+
+  <table class="tbl-clean">
+    <thead>
+      <tr><th>Approach</th><th>What it does well</th><th>Where multi-agent config breaks</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Git worktrees &amp; boards<br><small style="font-weight:400;color:var(--ink-muted)">Conductor, Claude Squad, <code>c3agent</code></small></td>
+        <td>Isolates code branches cleanly per agent.</td>
+        <td>Leaves uncommitted settings, git-ignored <code>.env</code> files, and live staging/prod state outside Git — causing silent reverts across worktrees.</td>
+      </tr>
+      <tr>
+        <td>Shared markdown notes<br><small style="font-weight:400;color:var(--ink-muted)"><code>HANDOFF.md</code>, Obsidian, <code>MEMORY.md</code></small></td>
+        <td>Zero setup to share ad-hoc notes.</td>
+        <td>Bloats every context window, drifts across teams, and cannot enforce diffs, schemas, or deployment gates.</td>
+      </tr>
+      <tr>
+        <td>Copying <code>.env</code> across hosts</td>
+        <td>Fast for one developer on one laptop.</td>
+        <td>Breaks across disposable sandboxes and remote hosts, loses why values changed, and risks live keys on ephemeral disks.</td>
+      </tr>
+      <tr>
+        <td>Secrets managers<br><small style="font-weight:400;color:var(--ink-muted)">1Password, Infisical, Doppler, Vault</small></td>
+        <td>Best-in-class credential storage and brokering. Keep using yours.</td>
+        <td>Built for secret delivery, not operational config intent, cross-agent diffs, or human deployment approvals.</td>
+      </tr>
+      <tr class="is-us">
+        <td>ConfigHub</td>
+        <td>Single structured, relational source of truth across agents and machines.</td>
+        <td>Works beside worktrees and your vault: agents write config with reasons and return addresses, staging syncs fast, and production waits for approval in Web GUI or <code>cub inbox list</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="slide-box">
+    <video autoplay loop muted playsinline controls preload="metadata" poster="../assets/git-vs-confighub-poster.png?v=1">
+      <source src="../assets/git-vs-confighub-side-by-side.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+  <div class="slide-meta">
+    <span><strong>Side-by-side (16s):</strong> 3 parallel worktrees (<code>wt/flash-sale</code>, <code>wt/billing-pr</code>, <code>wt/perf</code>) on plain Git vs. ConfigHub.</span>
+    <span><a href="with/multi-agent.html">Multi-agent Vo guide →</a> · <a href="../docs/rex.html#demo-4-david-3-agent">3-harness Cloud Hub demo ↗</a></span>
+  </div>
+
+  <h2 class="section-hd">Five architecture slides</h2>
+  <p class="section-sub">Click any diagram to open full-size SVG, or follow the matching story walkthrough underneath.</p>
+
+  <h3>1. How the three-layer stack fits together</h3>
+  <div class="slide-box"><a href="../assets/slides/swarms-01-three-layers.svg" target="_blank" rel="noopener"><img src="../assets/slides/swarms-01-three-layers.svg" width="1200" height="675" alt="Three-layer agent fleet stack"></a></div>
+  <div class="slide-meta">
+    <span><a href="../docs/swarms-and-durable-config.html">Architecture guide →</a></span>
+    <span><a href="../assets/slides/swarms-01-three-layers.svg" target="_blank" rel="noopener">Open SVG ↗</a></span>
+  </div>
+
+  <h3>2. One plugin across Claude Code, Codex &amp; Google Antigravity</h3>
+  <div class="slide-box"><a href="../assets/slides/swarms-02-three-consoles-one-plugin.svg" target="_blank" rel="noopener"><img src="../assets/slides/swarms-02-three-consoles-one-plugin.svg" width="1200" height="675" loading="lazy" alt="One plugin across three coding agent consoles"></a></div>
+  <div class="slide-meta">
+    <span><a href="../docs/examples/walkthroughs/story-35-cross-console-swarms.html">Story 35 (cross-console) →</a> · <a href="with/rex.html">Rex + OSC 7501 →</a></span>
+    <span><a href="../assets/slides/swarms-02-three-consoles-one-plugin.svg" target="_blank" rel="noopener">Open SVG ↗</a></span>
+  </div>
+
+  <h3>3. Scales with you: 1 laptop → sandboxes → cloud fleets</h3>
+  <div class="slide-box"><a href="../assets/slides/swarms-03-one-machine-to-n-to-sandbox.svg" target="_blank" rel="noopener"><img src="../assets/slides/swarms-03-one-machine-to-n-to-sandbox.svg" width="1200" height="675" loading="lazy" alt="Scaling from one laptop to sandboxes and cloud fleets"></a></div>
+  <div class="slide-meta">
+    <span><a href="../docs/install-mini.html">Optional Local Hub →</a> · <a href="../docs/ci-and-sandboxes.html">CI &amp; sandboxes →</a></span>
+    <span><a href="../assets/slides/swarms-03-one-machine-to-n-to-sandbox.svg" target="_blank" rel="noopener">Open SVG ↗</a></span>
+  </div>
+
+  <h3>4. Ready-to-run blueprints: <code>c3agent</code> + <code>google/ax</code></h3>
+  <div class="slide-box"><a href="../assets/slides/swarms-04-c3agent-and-google-ax.svg" target="_blank" rel="noopener"><img src="../assets/slides/swarms-04-c3agent-and-google-ax.svg" width="1200" height="675" loading="lazy" alt="Blueprints for c3agent and google/ax"></a></div>
+  <div class="slide-meta">
+    <span><a href="../docs/examples/walkthroughs/story-33-c3agent-durable-config.html">Story 33 (c3agent) →</a> · <a href="../docs/examples/walkthroughs/story-34-google-ax-durable-config.html">Story 34 (google/ax) →</a> · <a href="with/nono.html">nono + Daytona →</a></span>
+    <span><a href="../assets/slides/swarms-04-c3agent-and-google-ax.svg" target="_blank" rel="noopener">Open SVG ↗</a></span>
+  </div>
+
+  <h3>5. Why teams standardize on ConfigHub underneath agent fleets</h3>
+  <div class="slide-box"><a href="../assets/slides/swarms-05-why-compelling.svg" target="_blank" rel="noopener"><img src="../assets/slides/swarms-05-why-compelling.svg" width="1200" height="675" loading="lazy" alt="Four reasons teams standardize on ConfigHub"></a></div>
+  <div class="slide-meta">
+    <span><a href="trust.html">Proof &amp; security limits →</a> · <a href="factory-deck.html">AI Operations Factory deck →</a></span>
+    <span><a href="../assets/slides/swarms-05-why-compelling.svg" target="_blank" rel="noopener">Open SVG ↗</a></span>
+  </div>
+
+  <h2 class="section-hd" id="install">Install once across every console</h2>
+  <p class="section-sub">Zero servers, zero accounts, zero telemetry in Plugin (Zero Hub mode, <code>v0.99.58</code>). Add Cloud Hub or optional offline Local Hub whenever agents cross machines.</p>
+
+  <div class="cmd-panel-wrap" data-topo-cmd>
+    <div class="cmd-tabs" role="tablist" aria-label="Choose your console">
+      <button type="button" role="tab" id="cmd-tab-claude" aria-controls="cmd-panel" aria-selected="true" data-cmd="claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub attach">Claude Code</button>
+      <button type="button" role="tab" id="cmd-tab-codex" aria-controls="cmd-panel" aria-selected="false" tabindex="-1" data-cmd="[ -d &quot;$HOME/confighub-mini-plugin&quot; ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin &quot;$HOME/confighub-mini-plugin&quot; &amp;&amp; &quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup">Codex CLI</button>
+      <button type="button" role="tab" id="cmd-tab-agy" aria-controls="cmd-panel" aria-selected="false" tabindex="-1" data-cmd="[ -d &quot;$HOME/confighub-mini-plugin&quot; ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin &quot;$HOME/confighub-mini-plugin&quot; &amp;&amp; mkdir -p &quot;$HOME/.gemini/config/plugins&quot; &amp;&amp; ln -sfn &quot;$HOME/confighub-mini-plugin/plugins/confighub&quot; &quot;$HOME/.gemini/config/plugins/confighub&quot;">Google Antigravity</button>
+    </div>
+    <div class="cmd-row" role="tabpanel" id="cmd-panel" aria-labelledby="cmd-tab-claude">
+      <code data-cmd-out>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub attach</code>
+      <button type="button" class="topo-copy" data-topo-copy aria-label="Copy install command">Copy</button>
+    </div>
+  </div>
+  <p class="source-note">Codex CLI: after <code>agent setup</code>, open <code>codex</code> and run <code>/hooks</code> once. Binaries verified against <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/plugins/confighub/bin/SHA256SUMS">SHA256SUMS</a> (<a href="../docs/security.html">security review</a>).</p>
+
+  <footer class="foot">
+    <span>CONFIGHUB · AGENT ORCHESTRATION</span>
+    <span class="foot-nav">
+      <a href="trust.html">Trust &amp; Limits →</a>
+      <a href="reference.html">Reference →</a>
+    </span>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
+<script src="../assets/swarms-topology.js"></script>
+</body>
+</html>
