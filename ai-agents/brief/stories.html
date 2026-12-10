@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="35 reproducible field stories from Plugin (Zero Hub mode) to Local Hub to Cloud Hub — everyday saves, env sharing, multi-agent swarms, OCI bundles, and 50-cluster fleets.">
+<title>Field Stories · ConfigHub Brief</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css">
+<style>
+  .search-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.9rem;
+    margin: 0 0 1.25rem;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    max-width: 360px;
+    padding: 0.44rem 0.72rem;
+    border: 1px solid #d6d3cd;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.88rem;
+  }
+  .search-input:focus { outline: none; border-color: var(--ink); }
+  .search-count {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .stage-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.14rem 0.42rem;
+    border: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  .stage-zero { color: var(--accent); border-color: #e6c6b8; background: #fcf7f4; }
+  .stage-local { color: #171614; border-color: #d6d3cd; background: var(--paper-warm); }
+  .stage-cloud { color: #faf8f5; border-color: var(--obsidian); background: var(--obsidian); }
+  .story-tbl td:first-child { width: auto; font-weight: 500; white-space: nowrap; }
+  .story-tbl td:nth-child(2) { width: 29%; font-weight: 600; }
+  .story-tbl td:nth-child(3) { color: #3d3935; font-size: 0.89rem; line-height: 1.48; }
+  .story-tbl td:nth-child(4) { font-family: var(--mono); font-size: 0.74rem; color: var(--ink-muted); white-space: nowrap; }
+  .story-tbl tr[hidden] { display: none; }
+  .section-hd {
+    font-family: var(--display);
+    font-size: 1.32rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 2.4rem 0 0.55rem;
+  }
+  .section-sub {
+    margin: 0 0 1.25rem;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    max-width: 60ch;
+  }
+  @media (max-width: 700px) {
+    .story-tbl th:nth-child(4), .story-tbl td:nth-child(4) { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">FIELD STORIES · 35 WALKTHROUGHS</span>
+  </header>
+
+  <nav class="pager-top" aria-label="Brief pages">
+    <a href="index.html">01 Brief</a>
+    <a href="problem.html">02 Problem</a>
+    <a href="ownership.html">03 Ownership</a>
+    <a href="layers.html">04 Layers</a>
+    <a href="demos.html">05 Demos</a>
+    <a href="with/index.html">06 Guides</a>
+    <a href="starters.html">07 Starters</a>
+    <a href="stories.html" aria-current="page">08 Stories</a>
+    <a class="pager-back" href="../index.html">Ref ↗</a>
+  </nav>
+
+  <p class="kicker">08 · Field Stories</p>
+  <h1>35 stories, from day-one undo to 50-cluster fleets.</h1>
+  <p class="lead">Every row below is a reproducible walkthrough — starting offline in Plugin (Zero Hub mode), growing into a laptop Local Hub, and scaling to multi-machine swarms and Cloud Hub fleets.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Looking for a specific scenario?</strong> Hand the full 35-story index to your coding agent.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/stories.md and find the closest ConfigHub field story to what we are building in this repository.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="stories.md">stories.md ↗</a>
+    </div>
+  </div>
+
+  <section class="band" aria-label="Three stages at a glance">
+    <p class="band-kicker">One progression · Zero rewrites between stages</p>
+    <div class="stat-grid">
+      <div>
+        <p class="stat-num">01</p>
+        <p class="stat-label"><strong>Plugin (Zero Hub mode)</strong> — 10-second MIT install, offline reasons, prod hold, env share, OCI bundles.</p>
+      </div>
+      <div>
+        <p class="stat-num">02</p>
+        <p class="stat-label"><strong>Local Hub</strong> — Isolated previews, Friday replay, 3-way merges, and approval gates on your laptop.</p>
+      </div>
+      <div>
+        <p class="stat-num">03</p>
+        <p class="stat-label"><strong>Cloud / VPC Hub</strong> — Cross-machine swarms (<code>c3agent</code>, <code>google/ax</code>), SSO approvals, and shared fleet bases.</p>
+      </div>
+    </div>
+  </section>
+  <p class="source-note">Source walkthroughs live under /ai-agents/docs/examples/walkthroughs/ and confighub/confighub.</p>
+
+  <div class="filter-bar" role="tablist" aria-label="Filter stories">
+    <button class="filter-pill is-active" type="button" data-filter="all">All (26)</button>
+    <button class="filter-pill" type="button" data-filter="zero">Plugin (8)</button>
+    <button class="filter-pill" type="button" data-filter="local">Local (11)</button>
+    <button class="filter-pill" type="button" data-filter="cloud">Cloud (7)</button>
+    <button class="filter-pill" type="button" data-filter="swarms">Swarms</button>
+    <button class="filter-pill" type="button" data-filter="fleet">Fleet &amp; OCI</button>
+  </div>
+
+  <div class="search-row">
+    <input class="search-input" id="storySearch" type="search" placeholder="Filter by tool or job (c3agent, Slack, Grafana)…" aria-label="Filter field stories">
+    <span class="search-count" id="storyCount">Showing 26 of 26 rows (35 stories)</span>
+  </div>
+
+  <table class="tbl-clean story-tbl">
+    <thead>
+      <tr>
+        <th>Stage</th>
+        <th>Story</th>
+        <th>Problem solved</th>
+        <th>Primitive</th>
+      </tr>
+    </thead>
+    <tbody id="storyBody">
+      <!-- Stage 1: Plugin (Zero Hub mode) -->
+      <tr data-stage="zero" data-tags="zero">
+        <td><span class="stage-tag stage-zero">1 · Plugin</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-23-theo-first-app.html">23. Theo's first app</a></td>
+        <td>Every config edit carries its prompt and plain-English reason from file #1 — no mystery settings tomorrow.</td>
+        <td><code>cub agent why</code></td>
+      </tr>
+      <tr data-stage="zero" data-tags="zero">
+        <td><span class="stage-tag stage-zero">1 · Plugin</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-27-production-waits.html">27. Production waits</a></td>
+        <td>Agent reaches for prod with your shell creds (<code>fly</code>/<code>vercel</code>/<code>heroku</code>) — held once before running.</td>
+        <td><code>PreToolUse</code> hold</td>
+      </tr>
+      <tr data-stage="zero" data-tags="zero fleet">
+        <td><span class="stage-tag stage-zero">1 · Plugin</span></td>
+        <td><a href="../docs/examples/walkthroughs/tool-inventory.html">Tool: GitOps Inventory</a></td>
+        <td>Map what deploys what across Helm, Kustomize, Argo, and Flux read-only with no cluster or hub.</td>
+        <td><code>/confighub:inventory</code></td>
+      </tr>
+      <tr data-stage="zero" data-tags="zero">
+        <td><span class="stage-tag stage-zero">1 · Plugin</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-29-share-working-env.html">29. Share working env</a></td>
+        <td>Pass staging settings + capped proxy or X25519 test keys straight into a teammate's memory — zero Slack <code>.env</code>.</td>
+        <td><code>cub env share</code></td>
+      </tr>
+      <tr data-stage="zero" data-tags="zero swarms">
+        <td><span class="stage-tag stage-zero">1 · Plugin</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-35-cross-console-swarms.html">35. Cross-console swarms</a></td>
+        <td>Antigravity, Claude Code, and Codex workers share worktree reasons, block silent undos, and halt together.</td>
+        <td><code>--git-common-dir</code></td>
+      </tr>
+      <tr data-stage="zero" data-tags="zero swarms">
+        <td><span class="stage-tag stage-zero">1 · Plugin</span></td>
+        <td><a href="../docs/examples/walkthroughs/tool-nono-daytona.html">Tool: nono, Daytona &amp; AX</a></td>
+        <td>Refuse live keys before sandbox boot and capture tuned config diffs + reasons on <code>SIGTERM</code> before exit.</td>
+        <td><code>cub env exec --capture</code></td>
+      </tr>
+      <tr data-stage="zero" data-tags="zero fleet">
+        <td><span class="stage-tag stage-zero">1 · Plugin</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-31-oci-config-bundles.html">31. New 12-Factor + OCI Bundles</a></td>
+        <td>Validate structured YAML on every edit and pack immutable OCI bundles for K8s 1.36+ <code>volumes[].image</code>.</td>
+        <td><code>cub bundle build</code></td>
+      </tr>
+      <tr data-stage="zero" data-tags="zero fleet">
+        <td><span class="stage-tag stage-zero">1 · Plugin</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">32. 20 Grafana Dashboards OCI</a></td>
+        <td>Beat etcd's 1 MiB <code>ConfigMap</code> cap by packing ~1.6 MiB of dashboards into one OCI Image Volume.</td>
+        <td><code>cub bundle validate</code></td>
+      </tr>
+
+      <!-- Stage 2: Local Hub -->
+      <tr data-stage="local" data-tags="local">
+        <td><span class="stage-tag stage-local">2 · Local</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-13-first-hour.html">13. Sam's first hour</a></td>
+        <td>Start a laptop hub with staging vs. prod and prove an agent cannot self-approve a production change.</td>
+        <td><code>cub variant approve</code></td>
+      </tr>
+      <tr data-stage="local" data-tags="local">
+        <td><span class="stage-tag stage-local">2 · Local</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-26-staging-in-your-own-app.html">26. Staging in your own app</a></td>
+        <td>Adopt an existing repo as-is; run staging and approved prod live without rewriting app files.</td>
+        <td><code>cub repo adopt</code></td>
+      </tr>
+      <tr data-stage="local" data-tags="local">
+        <td><span class="stage-tag stage-local">2 · Local</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-20-noors-staging.html">20. Noor's staging</a></td>
+        <td>Let an agent tune staging memory freely while production stays untouched until an owner approves.</td>
+        <td><code>staging</code> / <code>live</code></td>
+      </tr>
+      <tr data-stage="local" data-tags="local fleet">
+        <td><span class="stage-tag stage-local">2 · Local</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-30-yaml-configmap.html">30. Structured YAML → ConfigMap</a></td>
+        <td>Graduate past flat <code>.env</code> to typed <code>AppConfig/YAML</code> mounted at <code>/etc/&lt;app&gt;/</code> with rolling updates.</td>
+        <td><code>AppConfig/YAML</code></td>
+      </tr>
+      <tr data-stage="local" data-tags="local">
+        <td><span class="stage-tag stage-local">2 · Local</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-03-a-hub-per-agent-run.html">3. Hub per run</a> · <a href="../docs/examples/walkthroughs/story-04-preview-a-change.html">4. Preview</a></td>
+        <td>Fork a disposable preview of prod for a branch or risky agent run, see it live in Argo CD, then delete cleanly.</td>
+        <td><code>cub env preview</code></td>
+      </tr>
+      <tr data-stage="local" data-tags="local fleet">
+        <td><span class="stage-tag stage-local">2 · Local</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-02-keep-your-changes.html">2. Keep changes</a> · <a href="../docs/examples/walkthroughs/story-07-next-version.html">7. Upgrade</a></td>
+        <td>Take ~100 upstream updates months later while keeping every intentional local override and its reason.</td>
+        <td>3-way base merge</td>
+      </tr>
+      <tr data-stage="local" data-tags="local fleet">
+        <td><span class="stage-tag stage-local">2 · Local</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-18-dev-intent.html">18. Fits pattern</a> · <a href="../docs/examples/walkthroughs/story-21-ana-sized.html">21. Load sized</a></td>
+        <td>Measure CPU/memory under load, propose new limits with proof, and block policy violations automatically.</td>
+        <td>Policy Triggers</td>
+      </tr>
+      <tr data-stage="local" data-tags="local">
+        <td><span class="stage-tag stage-local">2 · Local</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-25-alice-bob-hardened.html">25. Alice ships, Bob hardens</a> · <a href="../docs/examples/walkthroughs/story-08-agent-config.html">8. Agent cfg</a></td>
+        <td>Turn reviewer fixes (or shared AI assistant prompts/models) into a versioned starter every app inherits.</td>
+        <td>Linked Starters</td>
+      </tr>
+      <tr data-stage="local" data-tags="local">
+        <td><span class="stage-tag stage-local">2 · Local</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-01-find-the-fault.html">1. Fault</a> · <a href="../docs/examples/walkthroughs/story-09-git-hub-and-running.html">9. Drift</a> · <a href="../docs/examples/walkthroughs/story-15-the-telling.html">15. Export</a></td>
+        <td>Compare Git vs. hub vs. live cluster, surface waiting approvals, and export plain Git files cleanly.</td>
+        <td><code>cub repo drift</code></td>
+      </tr>
+      <tr data-stage="local" data-tags="local">
+        <td><span class="stage-tag stage-local">2 · Local</span></td>
+        <td><a href="../docs/examples/walkthroughs/starter-temporal-worker.html#testing">5. Temporal</a> · <a href="../docs/examples/walkthroughs/story-14-sam-vm.html">14. VM</a> · <a href="../docs/examples/walkthroughs/story-16-app-platform.html">16. PaaS</a></td>
+        <td>Deliver approved config to VMs, Temporal, Vercel, Fly, Heroku, or Unikraft with 1-command rollback.</td>
+        <td><code>cub repo deliver</code></td>
+      </tr>
+      <tr data-stage="local" data-tags="local swarms">
+        <td><span class="stage-tag stage-local">2 · Local</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-19-recovery.html">19. Sam's bad afternoon</a></td>
+        <td>Halt every agent session, revoke its key, inspect every change it made, and roll back cleanly.</td>
+        <td><code>cub agent halt</code></td>
+      </tr>
+
+      <!-- Stage 3: Cloud / VPC Hub -->
+      <tr data-stage="cloud" data-tags="cloud">
+        <td><span class="stage-tag stage-cloud">3 · Cloud</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-12-laptop-connects-out.html">12. Laptop connects out</a></td>
+        <td>Keep your laptop hub private (0 inbound ports) and push finished config + reasons to Cloud Hub.</td>
+        <td><code>cub local connect</code></td>
+      </tr>
+      <tr data-stage="cloud" data-tags="cloud swarms">
+        <td><span class="stage-tag stage-cloud">3 · Cloud</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-28-multi-agent-handoff.html">28. Three agents, 0 shared chat</a></td>
+        <td>Claude Code, Codex, and Antigravity use scoped service accounts to ship, harden, and recover <code>fx-api</code>.</td>
+        <td>Service accounts</td>
+      </tr>
+      <tr data-stage="cloud" data-tags="cloud fleet">
+        <td><span class="stage-tag stage-cloud">3 · Cloud</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-10-a-key-each.html">10. A key each</a> · <a href="../docs/examples/walkthroughs/story-11-propose-not-approve.html">11. Propose only</a></td>
+        <td>Give each person, agent, and vendor a scoped key; server refuses out-of-scope writes and self-approval.</td>
+        <td><code>ChangeOrder</code></td>
+      </tr>
+      <tr data-stage="cloud" data-tags="cloud fleet">
+        <td><span class="stage-tag stage-cloud">3 · Cloud</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-22-priya-slack.html">22. Priya approves in Slack</a> · <a href="../docs/examples/walkthroughs/tool-record-pr-hub.html">PRs + SSO</a></td>
+        <td>Alert owners in Slack without letting chat text approve prod; record GitHub PR diffs + approvers under SSO.</td>
+        <td>Signed attestation</td>
+      </tr>
+      <tr data-stage="cloud" data-tags="zero cloud swarms">
+        <td><span class="stage-tag stage-cloud">1→3 · Swarm</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-33-c3agent-durable-config.html">33. c3agent workstreams</a></td>
+        <td>Stop Thursday's swarm pod from silently reverting Monday's config fix; optionally gate prod via ChangeOrder.</td>
+        <td><code>c3agent</code> + hooks</td>
+      </tr>
+      <tr data-stage="cloud" data-tags="cloud swarms">
+        <td><span class="stage-tag stage-cloud">3 · Cloud</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-34-google-ax-durable-config.html">34. Google AX + Gateway</a></td>
+        <td>Pre-warm hooks across <code>suspend</code>/<code>resume</code>, inject Hub tokens via <code>Gateway</code>, and govern AX YAML as a Component.</td>
+        <td>AX <code>Gateway</code></td>
+      </tr>
+      <tr data-stage="cloud" data-tags="cloud fleet">
+        <td><span class="stage-tag stage-cloud">3 · Cloud</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-06-what-runs-and-why.html">6. Fleet</a> · <a href="../docs/examples/walkthroughs/story-17-the-portal.html">17. Portal</a> · <a href="../docs/examples/walkthroughs/story-24-company-base.html">24. 10 apps</a></td>
+        <td>Query every customer/cluster in one command, replace Backstage portals, and roll 1 base bump across fleets.</td>
+        <td>Fleet query + base</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-hd">Tested live on hosted platforms</h2>
+  <p class="section-sub">Four real-host transcripts you can replay verbatim — no mocks.</p>
+  <ul class="num-list">
+    <li>
+      <span class="num-id">01</span>
+      <div class="num-body">
+        <h2>Vercel · 30s preview cache while live stays at 60s</h2>
+        <p>Preview returned <code>max-age=30</code>, production kept <code>max-age=60</code>, and ConfigHub refused pending production delivery until approved. <a href="../docs/examples/walkthroughs/starter-vercel.html">Read transcript →</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">02</span>
+      <div class="num-body">
+        <h2>Daytona · Keep what worked after deleting the sandbox</h2>
+        <p>Benchmarked 360 jobs at 120 vs. 240 per batch, deleted the Daytona sandbox, and kept the reason + winning value in staging while prod waited at 120. <a href="../docs/examples/walkthroughs/starter-daytona.html">Read transcript →</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">03</span>
+      <div class="num-body">
+        <h2>Unikraft · Rehearse an incident banner on the exact same image</h2>
+        <p>Staging served "Checkout is delayed" while production served normal copy on the identical image digest until owner approval. <a href="../docs/examples/walkthroughs/starter-unikraft.html">Read transcript →</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">04</span>
+      <div class="num-body">
+        <h2>Fly.io · Two Rails apps inherit one fix, keep their own themes</h2>
+        <p>Shared support hours updated to Daily across both apps while shop stayed coral and cart stayed indigo — with clean rollback. <a href="../docs/rails-on-fly.html#testing">Read transcript →</a></p>
+      </div>
+    </li>
+  </ul>
+
+  <div class="warm-box">
+    <p class="box-kicker">Deep references</p>
+    <h3>Need the multi-agent architecture deck or threat model?</h3>
+    <p>Explore the <a href="../swarms.html">Swarms Architecture Deck (c3agent &amp; google/ax) →</a>, <a href="../trust.html">Security &amp; Threat Model →</a>, or <a href="../reference.html">CLI &amp; OSC 7501 Reference →</a>.</p>
+  </div>
+
+  <footer class="foot">
+    <span>CONFIGHUB · 08 FIELD STORIES (35 REPRODUCIBLE WALKTHROUGHS)</span>
+    <span class="foot-nav">
+      <a href="starters.html">← 07 Starters</a>
+      <a href="index.html">01 Brief →</a>
+    </span>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+
+let activeFilter = 'all';
+const searchEl = document.getElementById('storySearch');
+const countEl = document.getElementById('storyCount');
+const rows = Array.from(document.querySelectorAll('#storyBody tr'));
+
+function applyFilters() {
+  const q = (searchEl.value || '').trim().toLowerCase();
+  let shown = 0;
+  rows.forEach((tr) => {
+    const tags = (tr.getAttribute('data-tags') || '').split(/\s+/);
+    const matchFilter = activeFilter === 'all' || tags.includes(activeFilter);
+    const matchText = !q || tr.textContent.toLowerCase().includes(q);
+    tr.hidden = !(matchFilter && matchText);
+    if (!tr.hidden) shown += 1;
+  });
+  countEl.textContent = `Showing ${shown} of ${rows.length} rows (35 stories)`;
+}
+
+document.querySelectorAll('.filter-pill').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('is-active'));
+    pill.classList.add('is-active');
+    activeFilter = pill.getAttribute('data-filter');
+    applyFilters();
+  });
+});
+searchEl.addEventListener('input', applyFilters);
+</script>
+</body>
+</html>

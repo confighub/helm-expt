@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="17 versioned YAML starters plus GitOps AI packs for Claude Code, Codex CLI, and Google Antigravity — safe defaults, guardrails, and plain-English reasons with zero boilerplate.">
+<title>Starters · ConfigHub Brief</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css">
+<style>
+  .starter-row {
+    display: grid;
+    grid-template-columns: 11.5rem 1fr auto;
+    gap: 0.5rem 1.25rem;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .starter-row[hidden] { display: none; }
+  .starter-id {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .starter-cat {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.18rem;
+  }
+  .starter-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #3d3935;
+    line-height: 1.48;
+  }
+  .starter-desc code { font-size: 0.82em; }
+  .starter-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  .starter-links .yaml-link { color: var(--ink-muted); }
+  .starter-links .yaml-link:hover { color: var(--ink); }
+  .section-hd {
+    font-family: var(--display);
+    font-size: 1.32rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 2.4rem 0 0.55rem;
+  }
+  .section-sub {
+    margin: 0 0 1.25rem;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    max-width: 60ch;
+  }
+  @media (max-width: 700px) {
+    .starter-row { grid-template-columns: 1fr; gap: 0.35rem; }
+    .starter-links { flex-direction: row; align-items: center; gap: 0.9rem; margin-top: 0.25rem; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">STARTERS · 17 YAML + 3 GITOPS AI</span>
+  </header>
+
+  <nav class="pager-top" aria-label="Brief pages">
+    <a href="index.html">01 Brief</a>
+    <a href="problem.html">02 Problem</a>
+    <a href="ownership.html">03 Ownership</a>
+    <a href="layers.html">04 Layers</a>
+    <a href="demos.html">05 Demos</a>
+    <a href="with/index.html">06 Guides</a>
+    <a href="starters.html" aria-current="page">07 Starters</a>
+    <a href="stories.html">08 Stories</a>
+    <a class="pager-back" href="../index.html">Ref ↗</a>
+  </nav>
+
+  <p class="kicker">07 · Starters</p>
+  <h1>Safe defaults, linked live across apps.</h1>
+  <p class="lead">A starter is one small YAML file of safe defaults, guardrails, and plain-English reasons — zero application code or templates. Unlike a copy-once boilerplate, every app stays linked to its starter so shared fixes propagate while per-app overrides stay untouched.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Want your coding agent to pick the right starter?</strong> Hand it the machine-readable catalog.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/starters.md, detect which stack this repository uses, and attach or export the matching ConfigHub starter.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="starters.md">starters.md ↗</a>
+    </div>
+  </div>
+
+  <div class="filter-bar" role="tablist" aria-label="Filter starters">
+    <button class="filter-pill is-active" type="button" data-filter="all">All (17)</button>
+    <button class="filter-pill" type="button" data-filter="web">Web &amp; Hosting (4)</button>
+    <button class="filter-pill" type="button" data-filter="addons">APIs &amp; Cloud (6)</button>
+    <button class="filter-pill" type="button" data-filter="sandbox">Sandboxes &amp; VMs (4)</button>
+    <button class="filter-pill" type="button" data-filter="gitops">K8s &amp; GitOps (3)</button>
+  </div>
+
+  <ul class="guide-list" id="starterList">
+    <!-- Web & Hosting (4) -->
+    <li class="starter-row" data-cat="web">
+      <div><span class="starter-cat">Web &amp; Hosting</span><span class="starter-id">web</span></div>
+      <p class="starter-desc">Any Node, Python, or Go app reading <code>.env</code> or JSON config — separates preview, staging, and production without touching app code.</p>
+      <div class="starter-links">
+        <a href="../docs/examples/walkthroughs/starter-web.html">Walkthrough →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/web.yaml">web.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="web">
+      <div><span class="starter-cat">Web &amp; Hosting</span><span class="starter-id">nextjs-vercel</span></div>
+      <p class="starter-desc">Next.js on Vercel: test a 30s sale cache in preview while live stays at 60s, and hold production pushes for human approval.</p>
+      <div class="starter-links">
+        <a href="with/vercel-stripe.html">Vo guide →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/nextjs-vercel.yaml">nextjs-vercel.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="web">
+      <div><span class="starter-cat">Web &amp; Hosting</span><span class="starter-id">vercel</span></div>
+      <p class="starter-desc">Framework-agnostic Vercel project starter with preview/staging/prod environment guards and recorded delivery receipts.</p>
+      <div class="starter-links">
+        <a href="../docs/examples/walkthroughs/starter-vercel.html">Transcript →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/vercel.yaml">vercel.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="web">
+      <div><span class="starter-cat">Web &amp; Hosting</span><span class="starter-id">rails-fly</span></div>
+      <p class="starter-desc">Share one hardened Rails setup across multiple Fly Machines apps — shared fixes propagate while each app keeps its own overrides.</p>
+      <div class="starter-links">
+        <a href="../docs/rails-on-fly.html">Two-app run →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/rails-fly.yaml">rails-fly.yaml ↗</a>
+      </div>
+    </li>
+
+    <!-- APIs & Cloud (6) -->
+    <li class="starter-row" data-cat="addons">
+      <div><span class="starter-cat">APIs &amp; Cloud</span><span class="starter-id">stripe</span></div>
+      <p class="starter-desc">Keeps <code>STRIPE_MODE=test</code>, webhook tolerance, and currency explicit in staging; blocks <code>sk_live_*</code> in test runs and gates prod.</p>
+      <div class="starter-links">
+        <a href="with/vercel-stripe.html">Vo guide →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/stripe.yaml">stripe.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="addons">
+      <div><span class="starter-cat">APIs &amp; Cloud</span><span class="starter-id">supabase</span></div>
+      <p class="starter-desc">Locks <code>SUPABASE_POOL_MAX</code>, <code>SUPABASE_SSL_MODE=require</code>, and statement timeouts across preview, staging, and production.</p>
+      <div class="starter-links">
+        <a href="../docs/examples/walkthroughs/starter-addons-stripe-supabase-resend.html">Walkthrough →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/supabase.yaml">supabase.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="addons">
+      <div><span class="starter-cat">APIs &amp; Cloud</span><span class="starter-id">openai</span></div>
+      <p class="starter-desc">Pins <code>OPENAI_MODEL=gpt-4o-mini</code>, retry caps, and timeouts in staging while refusing live keys inside test sandboxes.</p>
+      <div class="starter-links">
+        <a href="with/env-share.html">Proxy guide →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/openai.yaml">openai.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="addons">
+      <div><span class="starter-cat">APIs &amp; Cloud</span><span class="starter-id">resend-mail</span></div>
+      <p class="starter-desc">Keeps <code>MAIL_DELIVERY_MODE=sandbox</code> and send-rate caps in staging so agent tests never email real customers.</p>
+      <div class="starter-links">
+        <a href="../docs/examples/walkthroughs/starter-addons-stripe-supabase-resend.html">Walkthrough →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/resend-mail.yaml">resend-mail.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="addons">
+      <div><span class="starter-cat">APIs &amp; Cloud</span><span class="starter-id">parameter-store</span></div>
+      <p class="starter-desc">Deliver owner-approved production settings straight to AWS SSM Parameter Store (includes a no-account local stand-in).</p>
+      <div class="starter-links">
+        <a href="../docs/examples/walkthroughs/starter-parameter-store.html">Walkthrough →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/parameter-store.yaml">parameter-store.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="addons">
+      <div><span class="starter-cat">APIs &amp; Cloud</span><span class="starter-id">temporal-worker</span></div>
+      <p class="starter-desc">Gate Temporal activity retry limits, concurrency, and timeouts before rolling out to production workers and verify after restart.</p>
+      <div class="starter-links">
+        <a href="../docs/examples/walkthroughs/starter-temporal-worker.html">Walkthrough →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/temporal-worker.yaml">temporal-worker.yaml ↗</a>
+      </div>
+    </li>
+
+    <!-- Sandboxes & VMs (4) -->
+    <li class="starter-row" data-cat="sandbox">
+      <div><span class="starter-cat">Sandboxes &amp; VMs</span><span class="starter-id">nono</span></div>
+      <p class="starter-desc">Pairs <code>nono</code> kernel confinement with boot-time live-key refusal and automatic <code>NONO_CAPTURE_HANDOFF=true</code> teardown capture.</p>
+      <div class="starter-links">
+        <a href="with/nono.html">Vo guide →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/nono.yaml">nono.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="sandbox">
+      <div><span class="starter-cat">Sandboxes &amp; VMs</span><span class="starter-id">daytona</span></div>
+      <p class="starter-desc">Benchmark batch sizes in a disposable Daytona cloud sandbox, delete the sandbox, and keep the winning setting + reason for review.</p>
+      <div class="starter-links">
+        <a href="../docs/examples/walkthroughs/starter-daytona.html">Transcript →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/daytona.yaml">daytona.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="sandbox">
+      <div><span class="starter-cat">Sandboxes &amp; VMs</span><span class="starter-id">google-ax</span></div>
+      <p class="starter-desc">Bounds autonomous cloud runs (<code>GOOGLE_AX_MAX_STEPS=50</code>, <code>TIMEOUT=300</code>) with boot-pull and <code>SIGTERM</code> teardown capture.</p>
+      <div class="starter-links">
+        <a href="../docs/examples/walkthroughs/story-34-google-ax-durable-config.html">Story 34 →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/google-ax.yaml">google-ax.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="sandbox">
+      <div><span class="starter-cat">Sandboxes &amp; VMs</span><span class="starter-id">unikraft</span></div>
+      <p class="starter-desc">Rehearse an incident banner on Unikraft Cloud staging using the exact same image digest as production, gated by owner approval.</p>
+      <div class="starter-links">
+        <a href="../docs/examples/walkthroughs/starter-unikraft.html">Transcript →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/unikraft.yaml">unikraft.yaml ↗</a>
+      </div>
+    </li>
+
+    <!-- Kubernetes & GitOps (3) -->
+    <li class="starter-row" data-cat="gitops">
+      <div><span class="starter-cat">K8s &amp; GitOps</span><span class="starter-id">yaml-configmap</span></div>
+      <p class="starter-desc">Structured YAML at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> with <code>--validate-config</code> — scales unchanged from laptop → <code>ConfigMap</code> → K8s 1.36+ OCI bundles.</p>
+      <div class="starter-links">
+        <a href="../docs/examples/walkthroughs/story-31-oci-config-bundles.html">OCI Bundles →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/yaml-configmap.yaml">yaml-configmap.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="gitops">
+      <div><span class="starter-cat">K8s &amp; GitOps</span><span class="starter-id">kustomize-argocd</span></div>
+      <p class="starter-desc">Gate Kustomize + Helm releases over OCI for Argo CD 3.1+ while keeping per-environment overrides and plain-English reasons intact.</p>
+      <div class="starter-links">
+        <a href="../docs/examples/walkthroughs/starter-kustomize-argocd.html">Walkthrough →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/kustomize-argocd.yaml">kustomize-argocd.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="gitops">
+      <div><span class="starter-cat">K8s &amp; GitOps</span><span class="starter-id">kustomize-flux</span></div>
+      <p class="starter-desc">Gate Kustomize + <code>HelmRelease</code> updates over OCI for Flux without replacing Flux reconciliation or losing local edits.</p>
+      <div class="starter-links">
+        <a href="../docs/examples/walkthroughs/starter-kustomize-flux.html">Walkthrough →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/kustomize-flux.yaml">kustomize-flux.yaml ↗</a>
+      </div>
+    </li>
+  </ul>
+
+  <h2 class="section-hd">GitOps &amp; Fleet AI starter packs</h2>
+  <p class="section-sub">Drop copy-ready <code>.claude/settings.json</code>, <code>AGENTS.md</code>, and skills straight into an existing Flux, Argo CD, or Sveltos repository — read-only on day one.</p>
+  <table class="tbl-clean">
+    <thead>
+      <tr><th>Starter pack</th><th>What it adds to your repo</th><th>Links</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>AI for Flux</td>
+        <td><code>flux-with-confighub</code> skill + optional <code>flux-operator-mcp</code> wiring for <code>HelmRelease</code> and Kustomize repos.</td>
+        <td><a href="../docs/examples/walkthroughs/starter-flux-ai.html">Walkthrough →</a> · <a href="../docs/examples/gitops-ai/flux/README.html">Files ↗</a></td>
+      </tr>
+      <tr>
+        <td>AI for Argo CD</td>
+        <td><code>argocd-with-confighub</code> skill + optional <code>argocd-mcp</code> wiring for Helm values and Argo CD 3.1+ OCI apps.</td>
+        <td><a href="../docs/examples/walkthroughs/starter-argocd-ai.html">Walkthrough →</a> · <a href="../docs/examples/gitops-ai/argocd/README.html">Files ↗</a></td>
+      </tr>
+      <tr>
+        <td>AI for Sveltos fleets</td>
+        <td>Opt-in <code>sveltos-ai-setup.sh</code> (with <code>--dry-run</code> and <code>--undo</code>) pairing <code>sveltosctl</code> with offline <code>cub sveltos plan</code> and staged approvals.</td>
+        <td><a href="../docs/examples/walkthroughs/starter-sveltos-ai.html">Walkthrough →</a> · <a href="../../site/bring-sveltos-into-confighub.html">Fleet lab ↗</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section class="term-band" aria-label="Export or attach a starter">
+    <p class="term-kicker">Turn your working repo into a starter in one command</p>
+    <div class="term-row"><span class="term-ok"><b>01</b> cub attach</span><span class="term-val">Auto-detects Vercel, Fly, Stripe, nono, or Helm and writes guards + AGENTS.md</span></div>
+    <div class="term-row"><span class="term-ok"><b>02</b> cub repo starter-export . --out confighub.starter.yaml</span><span class="term-val">Strips secrets, keeps safe defaults and reasons — ready to commit or fork</span></div>
+    <div class="term-row"><span class="term-ok"><b>03</b> Next app inherits live</span><span class="term-val">Shared fixes flow to every linked app; per-app overrides stay untouched</span></div>
+  </section>
+
+  <div class="warm-box">
+    <p class="box-kicker">Platform engineering, inverted</p>
+    <h3>Start with one working app — not a six-month portal.</h3>
+    <p>Traditional platform teams build a golden-path template up front, copy it once, and spend year two opening 40 pull requests every time a default changes. A ConfigHub Starter begins with one app on your laptop; every app you create from it stays linked live. Need 500+ pre-rendered Kubernetes configs? Visit the <a href="../../site/">K8s AI Workshop →</a>.</p>
+  </div>
+
+  <footer class="foot">
+    <span>CONFIGHUB · 07 STARTERS (17 SHIPPED YAML + 3 GITOPS AI)</span>
+    <span class="foot-nav">
+      <a href="with/index.html">← 06 Guides</a>
+      <a href="stories.html">08 Stories →</a>
+    </span>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+document.querySelectorAll('.filter-pill').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('is-active'));
+    pill.classList.add('is-active');
+    const f = pill.getAttribute('data-filter');
+    document.querySelectorAll('#starterList .starter-row').forEach((row) => {
+      row.hidden = (f !== 'all' && row.getAttribute('data-cat') !== f);
+    });
+  });
+});
+</script>
+</body>
+</html>
