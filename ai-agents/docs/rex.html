@@ -7,7 +7,7 @@
 <title>ConfigHub + Rex · 3-Demo Ladder (Steps 1–7) · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
 .rx-tl-stage {
@@ -108,8 +108,6 @@
     <a href="../brief/with/index.html">Guides</a>
     <a href="../brief/starters.html">Starters</a>
     <a href="../brief/stories.html">Stories</a>
-    <a href="../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../brief/demos.html">Demos</a>
     <a href="../brief/trust.html">Trust</a>
     <a href="../brief/reference.html" aria-current="page">Docs</a>
     <a href="../../site/">K8s Workshop ↗</a>
@@ -134,7 +132,7 @@
     <a href="#demo-1-separate-worktrees">Demo 1 · Separate Worktrees, Zero Git Conflict (Steps 1, 3, 4, 5)</a>
     <a href="#demo-2-quota-rollover">Demo 2 · Mid-Flight Quota Rollover (Steps 2, 4, 5)</a>
     <a href="#demo-3-team-cloud-hub">Demo 3 · Team + Remote Sandbox on Cloud Hub (Steps 6 &amp; 7)</a>
-    <a href="#demo-4-david-3-agent">Demo 4 · David's 3-Agent Cloud Hub Demo, Upgraded (v0.99.57)</a>
+    <a href="#demo-4-david-3-agent">Demo 4 · David's 3-Agent Cloud Hub Demo, Upgraded (v0.99.61)</a>
     <a href="#demo-5-side-by-side">Demo 5 · Side-by-Side: Plain Git vs. Plugin + ConfigHub</a>
   </div>
 
@@ -487,9 +485,9 @@
   <p class="rx-tl-summary">Zero unmerged branches deployed: Cloud Hub sequentializes concurrent agent changes with <code>ChangeSet</code>, enforces <code>ServiceAccount</code> RBAC server-side, and bridges laptops, teammates, and remote sandboxes.</p>
 
   <!-- ================================================================== -->
-  <!-- DEMO 4: DAVID'S 3-AGENT CLOUD HUB DEMO, UPGRADED (v0.99.57)        -->
+  <!-- DEMO 4: DAVID'S 3-AGENT CLOUD HUB DEMO, UPGRADED (v0.99.61)        -->
   <!-- ================================================================== -->
-  <h2 id="demo-4-david-3-agent">Demo 4: David's 3-Agent Site Demo, Upgraded <em>(Plugin v0.99.57 + Cloud Hub)</em></h2>
+  <h2 id="demo-4-david-3-agent">Demo 4: David's 3-Agent Site Demo, Upgraded <em>(Plugin v0.99.61 + Cloud Hub)</em></h2>
   <p>Three harnesses — <strong>Claude Code</strong>, <strong>Codex CLI</strong>, and <strong>Google Antigravity</strong> — coordinate on one live site backed by <code>hub.confighub.com</code> with <strong>zero prompt pasting</strong>. Each harness stamps its own automatic return address (<code>claude-mac-a7f3</code>, <code>codex-mac-9b1c</code>, <code>agy-mac-f42e</code>) with clickable <code>session_id</code> back-links, and <code>cub agent status</code> makes every default 100% inspectable.</p>
 
   <div class="slide-frame">
@@ -508,7 +506,7 @@
   <!-- DEMO 5: SIDE-BY-SIDE PLAIN GIT VS PLUGIN + CONFIGHUB               -->
   <!-- ================================================================== -->
   <h2 id="demo-5-side-by-side">Demo 5: Side-by-Side — Plain Git vs. Plugin + ConfigHub</h2>
-  <p>The exact same 3-agent task across <strong>three separate worktrees</strong> (<code>wt/flash-sale</code>, <code>wt/billing-pr</code>, <code>wt/perf</code>). Left: plain Git raises <strong>0 merge conflicts</strong> while checkout OOM-kills and hits Stripe 429s with zero session attribution. Right: <code>Plugin (v0.99.57) + ConfigHub</code> catches the <code>.env.example</code> clobber in 19 ms, sequences <code>512Mi</code> behind <code>ChangeSet cs-24</code> + <code>HTTP 403</code> RBAC, stamps all 3 harnesses, and ships cleanly in 1 tap.</p>
+  <p>The exact same 3-agent task across <strong>three separate worktrees</strong> (<code>wt/flash-sale</code>, <code>wt/billing-pr</code>, <code>wt/perf</code>). Left: plain Git raises <strong>0 merge conflicts</strong> while checkout OOM-kills and hits Stripe 429s with zero session attribution. Right: <code>Plugin (v0.99.61) + ConfigHub</code> catches the <code>.env.example</code> clobber in 19 ms, sequences <code>512Mi</code> behind <code>ChangeSet cs-24</code> + <code>HTTP 403</code> RBAC, stamps all 3 harnesses, and ships cleanly in 1 tap.</p>
 
   <div class="slide-frame">
     <video autoplay loop muted playsinline controls preload="metadata"
@@ -527,7 +525,7 @@
   <!-- ================================================================== -->
   <h2 id="setup">Install Plugin (Zero Hub mode) — one command</h2>
   <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre></div>
-  <p class="small muted">Works automatically in Rex, Ghostty, Kitty, and Zellij (<code>v0.99.57</code>) — zero extra setup, zero servers required locally. Inspect active agent identity anytime with <code>cub agent status</code>; upgrade to Cloud Hub with <code>confighub repo adopt &amp;&amp; cub local push</code>.</p>
+  <p class="small muted">Works automatically in Rex, Ghostty, Kitty, and Zellij (<code>v0.99.61</code>) — zero extra setup, zero servers required locally. Inspect active agent identity anytime with <code>cub agent status</code>; upgrade to Cloud Hub with <code>confighub repo adopt &amp;&amp; cub local push</code>.</p>
 
   <hr>
 

@@ -26,11 +26,22 @@ Machine-readable catalog: https://confighub.github.io/helm-expt/ai-agents/catalo
 Canonical `cub <noun> <verb>` command groups (`cub mini ...` remains a silent compatibility alias for plugin commands):
 - `cub env` (`share`, `join`, `exec`, `preview`, `shell`, `try`) — Zero Hub (+ Hub preview)
 - `cub bundle` (`init`, `validate`, `build`, `inspect`, `podspec`) — Zero Hub
-- `cub agent` (`why`, `changes`, `lock`, `undo`, `halt`, `card`, `permissions`, `checks`, `require-approval`, `reach`, `revoke`, `auth`, `setup`) — Zero Hub (+ Hub keys)
-- `cub repo` (`inventory`, `review`, `adopt`, `deliver`, `rollback`, `upload`, `set`, `status`, `drift`, `upgrade`, `starter`, `starter-export`, `deploy-from-hub`, `back-to-git`) — Zero → Local/Cloud
+- `cub agent` (`why`, `status`, `changes`, `lock`, `undo`, `halt`, `card`, `permissions`, `checks`, `require-approval`, `run`, `reach`, `revoke`, `auth`, `setup`) — Zero Hub (+ Hub keys)
+- `cub repo` (`attach`, `inventory`, `review`, `adopt`, `deliver`, `rollback`, `upload`, `set`, `status`, `drift`, `upgrade`, `starter`, `starter-export`, `deploy-from-hub`, `back-to-git`) — Zero → Local/Cloud
 - `cub secret` — official `confighub/cub-secret` plugin (`v0.1.0` early preview, MIT: `cub plugin install confighub/cub-secret && cub secret list`) lists ESO `ExternalSecret` and CSI `SecretProviderClass` (AWS/Vault) secret references across ConfigHub Units with zero plaintext values stored or cluster/cloud creds (`secretsbot` status/vet/set planned); legacy local-dev owner-only Space helpers (`set`, `files`, `pull`, `pull-key`) remain strictly for local dev.
-- `cub changeorder` / `cub variant approve` (`cub changeorder list`, `cub changeorder get`, `cub variant approve --change-order BASE/ORDER [--reject --note WHY]`) — Local/Cloud Hub (core `cub`)
-- `cub local` (`start`, `stop`, `status`, `uninstall`, `connect`, `offer`, `copy`, `to-hub`) — Local ↔ Cloud
+- `cub changeorder` / `cub variant approve` (`cub changeorder list`, `cub changeorder get`, `cub variant approve --change-order BASE/ORDER [--reject --note WHY]`, plus interactive `--tui` / `--gui` / `--web`) — Local/Cloud Hub
+- `cub local` (`start`, `stop`, `status`, `open`, `staging`, `push`, `uninstall`, `connect`, `offer`, `copy`, `to-hub`) — Local ↔ Cloud
+- Fleet & K8s governance (`cub unit list --where`, `cub unit blame`, `cub unit set-guard`, `cub draft create|diff|propose`, `cub changeset create`, `cub variant changeset open|close`, `cub function set`, `cub variant promote`) — Cloud Hub
+
+## Agent Markdown Companions (fetch these dense .md files first)
+
+- `brief/with/index.md` — Master index of all 6 stack runbooks (`rex.md`, `multi-agent.md`, `nono.md`, `vercel-stripe.md`, `env-share.md`, `helm-fleet.md`)
+- `brief/reference.md` — Complete canonical `cub <noun> <verb>` CLI reference & glossary
+- `brief/trust.md` — Empirical benchmark numbers, threat boundaries, and 60-second self-test
+- `brief/agent-orchestration.md` — Multi-agent coordination (`c3agent`, `google/ax`, `agent-layers`)
+- `brief/starters.md` — 17 YAML starters + 3 GitOps AI starter packs
+- `brief/spec.md` — Vendor-neutral Agent Config Intent Record & OTel Open Spec (v1, MIT)
+- `brief/stories.md` — All 34 field stories + `docs/examples/walkthroughs/README.html` (54 interactive walkthroughs)
 
 The 6 Claude Code slash commands: `/confighub:help`, `/confighub:why`, `/confighub:changes`, `/confighub:inventory`, `/confighub:staging`, `/confighub:to-hub`.
 
@@ -40,13 +51,13 @@ The 6 Claude Code slash commands: `/confighub:help`, `/confighub:why`, `/configh
      - Codex CLI: pinned `git clone --depth 1 --branch v0` + `confighub agent setup` (no `curl | bash`), then **2. Open `codex`, run `/hooks`, and approve ConfigHub once** (`macOS tested · post-edit recall`; inspect with `~/.codex/confighub/bin/confighub agent changes`; see `docs/codex.html#set-it-up`).
      - Google Antigravity: clone `--branch v0` and symlink `plugins/confighub` into `~/.gemini/config/plugins/confighub` (`confighub mini hook --agy`) — hooks activate immediately with zero `cub` install; inspect with `"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes`.
      - **Slash commands vs. `cub` CLI:** Hooks activate immediately with zero `cub` install. In Claude Code, start with `/confighub:why` and `/confighub:changes`. For `cub ...` terminal commands and Cloud/Local Hub, use the bundled binary (`$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub` or `~/.codex/confighub/bin/confighub`) or install the `cub` CLI v0.11+ from `https://docs.confighub.com`.
-   - **Footprint & license:** Free MIT plugin (**`v0.99.57`**, client-only ~7 MB gzipped per platform, zero servers, no account, offline, ~20 ms median pre-tool hook locally, ~100–175 ms with Local Hub attached, fail-closed `SHA256SUMS` binary check with fail-open hook wrappers so a bad binary never locks out the editor). Run `/confighub:help` (`cub agent card --guide`) for a 1-screen repo-aware menu.
-   - **Verified holds (`v0.99.51+` / `v0.99.57`) & hard-gate boundary:**
+   - **Footprint & license:** Free MIT plugin (**`v0.99.61`**, client-only ~7 MB gzipped per platform, zero servers, no account, offline, ~20 ms median pre-tool hook locally, ~100–175 ms with Local Hub attached, fail-closed `SHA256SUMS` binary check with fail-open hook wrappers so a bad binary never locks out the editor). Run `/confighub:help` (`cub agent card --guide`) for a 1-screen repo-aware menu.
+   - **Verified holds (`v0.99.51+` / `v0.99.61`) & hard-gate boundary:**
      - **Pre-write undo hold** (`CUB_MINI_STOP_BEFORE_UNDO`, on by default): pauses silent file reverts in `PreToolUse` and holds same-turn retries (**6/6 kept on Sonnet**).
      - **Pre-command production hold:** pauses direct production host commands (`fly secrets set`/`import`, `fly deploy -e`, `vercel env add ... production`, `vercel deploy --prod -e`, `npx`/`pnpm dlx`/`bunx` wrappers, `heroku config:set`) across same-turn retries until you explicitly confirm in a new prompt (every attempt under `CUB_MINI_MODE=team` or `CUB_MINI_HOLD_PRODUCTION=strict`; plain `fly deploy` / `vercel --prod` are not blocked).
      - *Hard-gate boundary:* server-side Cloud or Local Hub approval enforces a hard gate when raw host production credentials stay out of the agent's shell (`guides.html#new-app-to-host`).
    - **Local storage & privacy-first defaults:** Records why supported settings changed locally in `~/.confighub/agent-changes` (30-day retention). Earlier local chat transcripts are **not** scanned by default — opt in with `CUB_MINI_EARLIER_SESSIONS=lazy` (on-demand) or `CUB_MINI_EARLIER_SESSIONS=1` (once at `SessionStart`). Set `CUB_MINI_MODE=team` for strict prod holds on every attempt and zero flow counting.
-   - **Zero Hub commands & relay status:** `cub agent` (`changes`, `why`, `card`, `lock`, `undo`, `halt`, `permissions`, `checks`), `cub repo` (`inventory`, `review`, `starter-export`), `cub env` (`share`, `join`, `exec`, `shell`), `cub bundle` (`init`, `validate`, `build`, `inspect`, `podspec` + automatic `PostToolUse` `--validate-config` for K8s 1.36+ `volumes[].image`). Live `cub agent auth` and `cub env share`/`join` (including Tier 3 `ch_proxy_...` tokens) work today against a self-hosted `agentauth-server` relay (`auth.md`); hosted `confighub.com` relay endpoints and `--upload-diff` are *Provisional* (do not auto-run against `confighub.com`).
+   - **Zero Hub commands & relay status:** `cub agent` (`changes`, `why`, `status`, `card`, `lock`, `undo`, `halt`, `permissions`, `checks`, `run`), `cub repo` (`attach`, `inventory`, `review`, `starter-export`), `cub env` (`share`, `join`, `exec`, `shell`), `cub bundle` (`init`, `validate`, `build`, `inspect`, `podspec` + automatic `PostToolUse` `--validate-config` for K8s 1.36+ `volumes[].image`). Normal hooks make zero outbound calls; when you explicitly run `cub env share` / `join` (including Tier 3 `ch_proxy_...` tokens), it defaults to the live stateless relay `https://confighub-env-relay.fly.dev` or your own self-hosted `agentauth-server` via `--server` (`auth.md`).
 
 2. **Stage 2: Cloud Hub (Universal shared/staging/prod Hub)** (`hub.html`)
    - **Universal platform reach:** Hosted on `hub.confighub.com` or self-hosted via Helm + OIDC/SSO — works identically on **macOS (Apple Silicon & Intel), Linux, disposable sandboxes, and `c3agent` pods**.
@@ -71,7 +82,7 @@ Exact `.claude/settings.json` to commit in the PR (omit `"env"` for solo default
 ```
 
 Approval Card (paste into PR description):
-- **Installs:** `confighub@confighub` (~7 MB gzipped per platform MIT-licensed AI plugin `v0.99.57`, fail-closed `SHA256SUMS` binary check / fail-open hook wrappers, ~16–25 ms/hook).
+- **Installs:** `confighub@confighub` (~7 MB gzipped per platform MIT-licensed AI plugin `v0.99.61`, fail-closed `SHA256SUMS` binary check / fail-open hook wrappers, ~16–25 ms/hook).
 - **Reads/writes & privacy defaults:** writes `~/.confighub/agent-changes` (30d local retention; zero outbound network calls). Earlier local chat transcripts are **not** scanned by default (opt in with `CUB_MINI_EARLIER_SESSIONS=lazy` or `=1`; recalled history is sent to the model provider as context), and Bash confirmation prompts stay enabled by default.
 - **Repo changes:** `.claude/settings.json` only — zero app code or deployment layout changes.
 - **Team policy option:** set `"env": {"CUB_MINI_MODE": "team"}` (enforces strict prod holds every time, disables local flow counts, and locks `EARLIER_SESSIONS=0` and `AUTO_ALLOW_BASH=0`).
@@ -102,7 +113,7 @@ Approval Card (paste into PR description):
 - `agentic-ops.html`: 6-slide visual architecture story (AI Coding vs. ConfigHub Agentic Ops, 3 decade-old config traps eliminated, One Binary laptop → ConfigMap → K8s 1.36+ OCI Volume, PR-label isolated envs, Prior Art scorecard, and Post-Quantum Cryptography fleet blitz via OCI) with downloadable SVGs.
 - `reference.html`: CLI commands, storage paths, and upstream repositories.
 - `docs/install-mini.html`: Install and run Local Hub via the official `confighub/cub-server` plugin (`cub server local up` / `cub local start`), licensing boundary, and uninstall.
-- `swarms.html`: 5-slide pitch deck for Durable Config under Agent Swarms & Sandboxes — 3-layer stack, one ~7 MB MIT plugin across Claude Code, Codex & Google Antigravity (`v0.99.57`), scaling from 1 machine → disposable sandboxes → N-machine fleets (`c3agent`, `google/ax`, Daytona), and 4 compelling value points.
+- `swarms.html`: 5-slide pitch deck for Durable Config under Agent Swarms & Sandboxes — 3-layer stack, one ~7 MB MIT plugin across Claude Code, Codex & Google Antigravity (`v0.99.61`), scaling from 1 machine → disposable sandboxes → N-machine fleets (`c3agent`, `google/ax`, Daytona), and 4 compelling value points.
 - `docs/swarms-and-durable-config.html`: Durable config & agent swarms — clean boundary vs. swarm boards/orchestrators (`c3agent`, `google/ax`, Daytona), 1-machine vs. multi-machine topologies, native Claude Code + Codex + Google Antigravity drop-in hooks, and Zero Hub cross-worktree memory. See also Stories 33 (`docs/examples/walkthroughs/story-33-c3agent-durable-config.html`), 34 (`docs/examples/walkthroughs/story-34-google-ax-durable-config.html`), and 35 (`docs/examples/walkthroughs/story-35-cross-console-swarms.html`).
 - `docs/AGENTS.html`: Agent rules (what an AI agent may and may not run; agent vs. person setup steps; Provisional warnings).
 - `docs/cub-mini-and-cub.html`: Complete mapping from every `cub mini` command to plain `cub`, plus CLI map (`cub mini`, `cub`, `cub helm`, `cub argo`, `cub config`).
@@ -112,7 +123,7 @@ Approval Card (paste into PR description):
 - `docs/limits.html`: Honest limits and what ConfigHub does not claim.
 - `docs/words.html`: Glossary (`hub`, `base`, `variant`, `unit`, `Space`, `change order`).
 - `docs/codex.html`: Codex CLI setup, hooks approval, manual clone, and removal.
-- `docs/rex.html`: ConfigHub + Rex (OSC 7501) integration — native `/dev/tty` `state=blocked` / `state=clear` hold signals (`v0.99.57+`), reference `~/.config/rex/init.lua`, and 20-second 4-pane split-screen demo.
+- `docs/rex.html`: ConfigHub + Rex (OSC 7501) integration — native `/dev/tty` `state=blocked` / `state=clear` hold signals (`v0.99.61+`), reference `~/.config/rex/init.lua`, and 20-second 4-pane split-screen demo.
 - `docs/intent-record-spec.html`: Open MIT Agent Config Intent Record & Interop Spec (v1) — `entries.jsonl` `Entry`/`Value` schema, in-toto/DSSE `cosign` attestation, `--json` `ChangesEnvelope`, and OSC 7501 wire format.
 - `docs/inventory.html`: Read-only GitOps inventory (standalone binary or `/confighub:inventory`, works for Helm & Kustomize Argo apps).
 - `docs/your-own-chart.html`: Tracking custom Helm values across upstream chart upgrades (`cub helm`).

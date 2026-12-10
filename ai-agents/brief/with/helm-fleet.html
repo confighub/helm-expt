@@ -29,21 +29,21 @@
     <a href="../../brief/with/index.html" aria-current="page">Guides</a>
     <a href="../../brief/starters.html">Starters</a>
     <a href="../../brief/stories.html">Stories</a>
-    <a href="../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../brief/demos.html">Demos</a>
     <a href="../../brief/trust.html">Trust</a>
     <a href="../../brief/reference.html">Docs</a>
     <a class="pager-back" href="../../../site/">K8s Workshop ↗</a>
   </nav>
   <nav class="subnav" aria-label="Walkthrough guides">
     <span class="subnav-label">Guides</span>
-    <a href="index.html">All (6)</a>
-    <a href="rex.html">01 Rex</a>
-    <a href="multi-agent.html">02 Multi</a>
-    <a href="nono.html">03 nono</a>
-    <a href="vercel-stripe.html">04 Vercel</a>
+    <a href="index.html">All (7)</a>
+    <a href="vercel-stripe.html">01 Vercel</a>
+    <a href="rex.html">02 Rex</a>
+    <a href="multi-agent.html">03 Multi</a>
+    <a href="nono.html">04 nono</a>
     <a href="env-share.html">05 Env Share</a>
-    <a href="helm-fleet.html" aria-current="page">06 Helm & Fleet</a>
+    <a href="helm-fleet.html" aria-current="page">06 Helm</a>
+    <a href="managed-agents.html">07 Managed</a>
+    <a href="../agent-orchestration.html">Orchestration</a>
     <a class="subnav-right" href="helm-fleet.md">helm-fleet.md ↗</a>
   </nav>
 
@@ -70,7 +70,8 @@
     </video>
   </article>
 
-  <table class="tbl-clean">
+  <div class="table-scroll">
+<table class="tbl-clean">
     <thead>
       <tr>
         <th>Everyday ops job</th>
@@ -96,8 +97,16 @@
       </tr>
     </tbody>
   </table>
+  </div>
 
   <blockquote class="quote-band">Think of installing Word on a Mac versus editing documents with it: <em>Helm and Git install the app; ConfigHub manages the live settings afterward.</em></blockquote>
+
+  <section class="term-band" aria-label="Field ownership contract">
+    <p class="term-kicker">How Helm, ConfigHub &amp; Argo CD / Flux avoid fighting over fields</p>
+    <div class="term-row"><span class="term-ok"><b>Helm &amp; Git</b> (packaging)</span><span class="term-val">Own chart templates and base defaults; upstream chart upgrades import as a new base revision without overwriting guarded live values.</span></div>
+    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> (live values &amp; guards)</span><span class="term-val">Holds rendered per-cluster Units, <code>cub unit set-guard</code> overrides (e.g. rightsized CPU/memory), atomic ChangeSets, and human approvals.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Argo CD / Flux</b> (reconciler)</span><span class="term-val">Pulls signed, immutable OCI artifacts published by ConfigHub — zero Git PR loop and zero reconciliation tug-of-war.</span></div>
+  </section>
 
   <section class="term-band" aria-label="The 4-step AI Operations Factory loop">
     <p class="term-kicker">How the AI Operations Factory runs in production</p>
@@ -112,17 +121,19 @@
       <span>Stage a fleet-wide rightsizing or CVE fix (agent proposes, human approves once)</span>
       <button type="button" data-copy-target="cmd-hf-run">Copy</button>
     </div>
-    <pre><code id="cmd-hf-run"># 1. Find every affected workload across the fleet
-cub unit list --where "Data.image LIKE '%nginx:1.25%'"
+    <pre><code id="cmd-hf-run"># 1. Find every matching workload across the fleet (1 structured query vs. scraping 50 repos)
+cub unit list --where "Labels.app = 'web' AND Labels.tier = 'prod'"
 
-# 2. Open a provisional ChangeSet (nothing releases until closed &amp; approved)
+# 2. Open a provisional ChangeSet across variants (nothing releases until closed &amp; approved)
 cub changeset create --space acme-base raise-web-memory \
   --description "Raise web memory to 1Gi: OOMKilled 14x in 24h in prod-use1"
+cub variant changeset open --where-space "ComponentID = '&lt;acme&gt;'" --changeset acme-base/raise-web-memory
 
-# 3. Apply structured update across matching units &amp; preview every variant
+# 3. Apply typed update &amp; preview exact mutations across every cluster before closing
 cub function set --space acme-base --changeset acme-base/raise-web-memory \
   --unit deployment set-container-resources web all "" 1Gi 1
 cub variant promote --where-space "ComponentID = '&lt;acme&gt;'" --dry-run -o mutations
+cub variant changeset close --where-space "ComponentID = '&lt;acme&gt;'" --changeset acme-base/raise-web-memory
 
 # 4. Human reviews one clean diff and approves once (CLI or Web GUI on phone/desktop)
 cub variant approve --change-order acme-base/raise-web-memory</code></pre>
@@ -130,8 +141,8 @@ cub variant approve --change-order acme-base/raise-web-memory</code></pre>
 
   <section class="term-band" aria-label="Token impact">
     <p class="term-kicker">Token &amp; context impact · Structured fleet queries vs. repo scraping</p>
-    <div class="term-row"><span class="term-ok"><b>~200 tokens</b> (38 ms)</span><span class="term-val"><code>cub unit list --where</code> returns the exact matching workloads across 50 clusters instead of reading 50 Git repos and hundreds of YAML manifests into context.</span></div>
-    <div class="term-row"><span class="term-ok"><b>One typed mutation</b></span><span class="term-val">Apply one verified ChangeSet across the fleet and preview every variant with <code>--dry-run -o mutations</code> before human approval.</span></div>
+    <div class="term-row"><span class="term-ok"><b>1 structured query</b></span><span class="term-val"><code>cub unit list --where</code> returns only the exact matching workloads across 50 clusters instead of reading 50 Git repos and hundreds of YAML manifests into context.</span></div>
+    <div class="term-row"><span class="term-ok"><b>One typed ChangeSet</b></span><span class="term-val">Preview every variant with <code>--dry-run -o mutations</code> before human approval; Helm/Argo/Flux consume rendered OCI revisions without fighting over field ownership.</span></div>
   </section>
 
   <div class="warm-box" style="margin-top:1.75rem">

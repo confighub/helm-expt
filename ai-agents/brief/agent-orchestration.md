@@ -1,7 +1,7 @@
 # ConfigHub — Agent Orchestration (Multi-Agent Topology & Blueprints)
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/agent-orchestration.html
-> Plugin version: `v0.99.60` (MIT, offline ~20 ms hooks, works across Claude Code, Codex CLI, and Google Antigravity)
+> Plugin version: `v0.99.61` (MIT, offline ~20 ms hooks, works across Claude Code, Codex CLI, and Google Antigravity)
 
 ## Architecture: Three Layers
 1. **Layer 3 — Agent Boards & Orchestrators (`c3agent`, Claude Squad, Conductor, Rex):** coordinate work in flight and isolate code branches.
@@ -17,10 +17,10 @@
 ## Blueprints
 - **`c3agent` Slack workstreams** (`../docs/examples/walkthroughs/story-33-c3agent-durable-config.html`): drop `.claude/settings.json` + MIT Linux plugin into existing Docker image so Thursday's workstream never silently reverts Monday's config fix; optionally gate prod via `cub variant approve --change-order`.
 - **`google/ax` cloud sandboxes** (`../docs/examples/walkthroughs/story-34-google-ax-durable-config.html`): pre-warm hooks across `suspend`/`resume`, inject Hub tokens via `Gateway` (never on sandbox disk), capture tuned config on `SIGTERM`, and govern AX YAML as a ConfigHub Component.
-- **`agent-layers` sandbox role**: vendored at `confighubai/agent-layers` (`roles/sandbox-space/`, `v0.99.60`).
+- **`agent-layers` sandbox role**: vendored at `confighubai/agent-layers` (`roles/sandbox-space/`, `v0.99.61`).
 - **Cross-console swarms** (`../docs/examples/walkthroughs/story-35-cross-console-swarms.html`): shared `--git-common-dir` journal across worktrees, OSC 7501 pane alerts (`with/rex.md`), and global `cub agent halt`.
 
 ## 30-Second Install
-- **Claude Code:** `claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub && cub repo attach`
+- **Claude Code:** `claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub `
 - **Codex CLI:** clone `--branch v0 https://github.com/confighubai/confighub-mini-plugin` and run `plugins/confighub/bin/confighub agent setup` (then `/hooks` inside `codex`).
 - **Google Antigravity:** symlink `plugins/confighub` into `~/.gemini/config/plugins/confighub`.

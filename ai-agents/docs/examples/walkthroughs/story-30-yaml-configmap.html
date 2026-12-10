@@ -7,7 +7,7 @@
 <title>Beyond .env: structured YAML (AppConfig/YAML) linked into a Kubernetes ConfigMap · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html">Starters</a>
     <a href="../../../brief/stories.html" aria-current="page">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,8 +39,8 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 30</span>
-  <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="beyond-env-structured-yaml-appconfigyaml-linked-into-a-kubernetes-configmap">Beyond <code>.env</code>: structured YAML (<code>AppConfig/YAML</code>) linked into a Kubernetes <code>ConfigMap</code></h1>
@@ -58,7 +56,7 @@
   </div>
   <div class="wt-card wt-card-good">
     <span class="wt-card-k">With ConfigHub</span>
-    <span class="wt-card-v">Flat KEY=VALUE environment variables break down as soon as a service has nested rules—like an on-call alert router mapping severities, business hours, escalation timeouts, and Slack channels.</span>
+    <span class="wt-card-v">Structured YAML at /etc/&lt;app&gt;/&lt;app&gt;.yaml validates cleanly on every edit and scales unchanged from laptop to ConfigMap to K8s 1.36+ OCI bundles.</span>
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
@@ -113,6 +111,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: the ConfigHub plugin (<strong>Zero Hub</strong>) plus a <strong>Local Hub</strong> (<code>cub local start</code>) or <strong>Cloud Hub</strong> for <code>AppConfig/YAML</code> → <code>ConfigMap</code> links. Uses <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/yaml-configmap.yaml"><code>starters/yaml-configmap.yaml</code></a>. <em>(<code>cub repo upload</code> remains a silent compatibility alias for <code>cub repo upload</code>.)</em></p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -122,6 +121,7 @@
 <tr><td>Update image SHA</td><td>CI pushes the image; ConfigHub updates the Deployment image SHA for review (step 5)</td><td>&quot;Have CI build and push the image only; let ConfigHub resolve the new SHA into the Deployment for review.&quot;</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>Without ConfigHub: nested settings get stuffed into fragile env vars, or a <code>ConfigMap</code> is edited in place across every replica with no rollout control or revision history.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <details>
@@ -179,11 +179,11 @@ EOF</code></pre></div></li>
 <li><strong>Opt-in hot reload (<code>replicas = 1</code>):</strong> Use default <code>cub repo upload</code> only when the app validates YAML before swapping in memory and reports its loaded revision on <code>/healthz</code>.</li>
 <li><strong>Next step — Immutable OCI Config Bundles (Kubernetes 1.36+ <code>volumes[].image</code>):</strong> Because mutating a <code>ConfigMap</code> in place in etcd still skews autoscaled pods and hits etcd's 1 MiB cap, the same binary can scale unchanged from local YAML → <code>ConfigMap</code> → a digest-pinned OCI Config Bundle in <a href="story-31-oci-config-bundles.html">Story 31</a>.</li>
 </ul>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>test -f ~/oncall-router-demo/oncall-router.yaml &amp;&amp; test -f ~/oncall-router-demo/k8s/deployment.yaml</code></pre></div></li>
+<div class="snip snip-output"><pre><code>test -f ~/oncall-router-demo/oncall-router.yaml &amp;&amp; test -f ~/oncall-router-demo/k8s/deployment.yaml</code></pre></div></li>
 <li>Store <code>oncall-router.yaml</code> as an <code>AppConfig/YAML</code> Unit linked to the <code>ConfigMap</code> Unit, fix security warnings, and document deliberate overrides like <code>replicas: 1</code>:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>grep -q &quot;confighub.com/policy-intent-replicas&quot; ~/oncall-router-demo/k8s/deployment.yaml</code></pre></div></li>
+<div class="snip snip-output"><pre><code>grep -q &quot;confighub.com/policy-intent-replicas&quot; ~/oncall-router-demo/k8s/deployment.yaml</code></pre></div></li>
 <li>Keep CI simple: GitHub Actions builds and pushes the container image only, and ConfigHub updates the image SHA on the <code>Deployment</code> Unit for review.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>grep -q &quot;readOnlyRootFilesystem: true&quot; ~/oncall-router-demo/k8s/deployment.yaml</code></pre></div></li>
+<div class="snip snip-output"><pre><code>grep -q &quot;readOnlyRootFilesystem: true&quot; ~/oncall-router-demo/k8s/deployment.yaml</code></pre></div></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
 <p>Delete <code>~/oncall-router-demo</code>. No cluster or external service is changed.</p>
@@ -200,15 +200,6 @@ EOF</code></pre></div></li>
 </blockquote>
 <p>This proves: structured <code>AppConfig/YAML</code> linked into a Kubernetes <code>ConfigMap</code> mounted at <code>/etc/&lt;app&gt;/&lt;app&gt;.yaml</code> scales cleanly beyond flat <code>.env</code> files while keeping rolling updates, security defaults, and policy reasons explicit.</p>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">Continuous path · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
-  <h3>Start with offline inventory & OCI bundles, scale to 100 clusters</h3>
-  <p>Run <code>cub repo inventory</code>, <code>cub repo drift</code>, and <code>cub bundle build</code> locally with zero server, then connect to Cloud Hub for fleet ChangeSets, RBAC/SSO, and one-tap approvals via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -270,7 +261,7 @@ EOF</code></pre></div></li>
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

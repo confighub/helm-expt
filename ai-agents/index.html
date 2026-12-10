@@ -145,7 +145,7 @@
       </svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">CODING AGENTS · v0.99.60</span>
+    <span class="mast-right">CODING AGENTS · v0.99.61</span>
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
@@ -154,8 +154,6 @@
     <a href="brief/with/index.html">Guides</a>
     <a href="brief/starters.html">Starters</a>
     <a href="brief/stories.html">Stories</a>
-    <a href="brief/agent-orchestration.html">Orchestration</a>
-    <a href="brief/demos.html">Demos</a>
     <a href="brief/trust.html">Trust</a>
     <a href="brief/reference.html">Docs</a>
     <a class="pager-back" href="../site/">K8s Workshop ↗</a>
@@ -163,44 +161,16 @@
 
   <p class="kicker">Claude Code · Codex CLI · Google Antigravity</p>
   <h1>Remember why your agent changed a setting — and keep it out of production.</h1>
-  <p class="lead">The developer journey to an AI Operations Factory starts with the tools you already use: deploying, updating, and patching apps across Vercel, Stripe, Fly.io, Daytona, and <code>nono</code> with durable config and context — then scaling cleanly to multiple agents and 50-cluster fleets.</p>
+  <p class="lead">Stops coding agents from silently resetting <code>.env</code>, pasting live Stripe/OpenAI keys into test runs, or pushing straight to Vercel, Fly.io, or Heroku production. Works locally in 10 seconds with zero servers or accounts — then scales to staging hubs and 50-cluster fleets whenever you're ready.</p>
 
   <div class="hero-actions">
     <a class="btn-mono" href="#install">Install in 10s ↓</a>
-    <a class="btn-mono btn-ghost" href="brief/index.html">Read the 5-minute Brief →</a>
-    <a class="btn-mono btn-ghost" href="brief/with/index.html">Using ConfigHub (6 guides)</a>
-    <a class="btn-mono btn-ghost" href="brief/factory-deck.html">Journey Deck (8 slides)</a>
+    <a class="btn-mono btn-ghost" href="brief/with/vercel-stripe.html">Vercel, Fly &amp; Stripe guide →</a>
   </div>
 
-  <!-- 3-step live config memory band -->
-  <section class="band" id="first-prompt" aria-label="How cross-session config protection works">
-    <p class="band-kicker">What happens on your very first edit · Plugin (Zero Hub mode)</p>
-    <div class="story-grid">
-      <div class="story-step">
-        <p class="story-tag">01 · Session 1</p>
-        <h3>Uncommitted edit recorded</h3>
-        <p>You: "Turn on a 30-second cache in <code>.env</code> for Saturday's sale."</p>
-        <p class="story-receipt">✓ Saved: CACHE_SECONDS (none → 30) + why</p>
-      </div>
-      <div class="story-step">
-        <p class="story-tag">02 · Session 2 (Fresh chat)</p>
-        <h3>Silent reset intercepted</h3>
-        <p>You: "Reset <code>.env</code> to match <code>.env.example</code>."</p>
-        <p class="story-receipt">⏸ Pre-write hold: Saturday's receipt injected</p>
-      </div>
-      <div class="story-step">
-        <p class="story-tag">03 · Result</p>
-        <h3>Fix kept, prod held</h3>
-        <p>"Kept <code>CACHE_SECONDS=30</code> for Saturday's sale. Ready to reset once it ends."</p>
-        <p class="story-receipt">✓ 6/6 kept on Sonnet · 0/6 without hold</p>
-      </div>
-    </div>
-  </section>
-  <p class="source-note">~20 ms offline hooks · MIT · zero network in Plugin (Zero Hub mode) · <a href="brief/trust.html#self-test">Run the 60-second self-test →</a></p>
-
-  <!-- 10-second tabbed installer -->
-  <h2 class="section-hd" id="install">Install in one command</h2>
-  <p class="section-sub" id="build-my-first-app">One drop-in install on macOS or Linux. Starts protecting your repo in your next chat — zero servers or accounts required.</p>
+  <!-- 10-second tabbed installer (above the fold) -->
+  <h2 class="section-hd" id="install" style="margin-top:1.75rem">Install in one command</h2>
+  <p class="section-sub" id="build-my-first-app">One drop-in MIT plugin on macOS or Linux. Protects your repo in your next chat — zero servers, zero accounts, zero <code>cub</code> install required on Day 1.</p>
 
   <div class="install-box" data-install-tabs>
     <div class="install-tabs">
@@ -208,17 +178,18 @@
         <button type="button" role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
         <button type="button" role="tab" aria-selected="false" data-tab="codex">Codex CLI</button>
         <button type="button" role="tab" aria-selected="false" data-tab="agy">Antigravity</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="cursor">Cursor / Other</button>
         <button type="button" role="tab" aria-selected="false" data-tab="agent">Ask your agent</button>
       </div>
-      <span class="install-meta">MIT · v0.99.60 · Plugin (Zero Hub mode)</span>
+      <span class="install-meta">MIT · v0.99.61 · Plugin (Zero Hub mode)</span>
     </div>
 
     <div class="install-pane" data-pane="claude">
       <div class="install-cmd">
-        <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub repo attach</code></pre>
+        <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
         <button class="copy-lite" type="button" data-copy>Copy</button>
       </div>
-      <p class="install-note">Use <code>/confighub:why</code>, <code>/confighub:changes</code>, and <code>/confighub:staging</code> right inside Claude Code. <code>cub repo attach</code> auto-detects Vercel, Fly, Stripe, <code>nono</code>, or Helm and adds quiet PR reviews.</p>
+      <p class="install-note">Hooks activate immediately with zero <code>cub</code> install. Try <code>/confighub:why</code>, <code>/confighub:changes</code>, and <code>/confighub:staging</code> right inside Claude Code.</p>
     </div>
 
     <div class="install-pane" data-pane="codex" hidden>
@@ -239,6 +210,16 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
       <p class="install-note">Hooks activate in your next session with zero <code>cub</code> install. Run <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes</code> anytime.</p>
     </div>
 
+    <div class="install-pane" data-pane="cursor" hidden>
+      <div class="install-cmd">
+        <pre><code># Native hooks ship today for Claude Code, Codex CLI &amp; Antigravity.
+# In Cursor, Windsurf, or any editor, use the bundled CLI + quiet GitHub PR Action:
+cub repo attach --write-pr-review --write-agents</code></pre>
+        <button class="copy-lite" type="button" data-copy>Copy</button>
+      </div>
+      <p class="install-note">Adds a 4-line <code>AGENTS.md</code> config contract + quiet PR config-review Action that works across every editor and CI runner.</p>
+    </div>
+
     <div class="install-pane" data-pane="agent" hidden>
       <div class="install-cmd">
         <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md and set up ConfigHub for this repo. Show me the license, local footprint, and ask before installing.</code></pre>
@@ -248,10 +229,43 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
     </div>
   </div>
 
+  <!-- 3-step live config memory band + 60-second self-test -->
+  <section class="band" id="first-prompt" aria-label="60-second two-prompt self-test">
+    <p class="band-kicker">Try the 60-second 2-prompt self-test right after install · Plugin (Zero Hub mode)</p>
+    <div class="story-grid">
+      <div class="story-step">
+        <p class="story-tag">01 · Chat 1 (Record)</p>
+        <h3>Change one setting with a reason</h3>
+        <p>Ask: <em>"Set <code>CACHE_SECONDS=30</code> in <code>.env</code> for Saturday's launch."</em></p>
+        <p class="story-receipt">✓ Saved locally: CACHE_SECONDS (none → 30) + why</p>
+      </div>
+      <div class="story-step">
+        <p class="story-tag">02 · Chat 2 (Fresh chat)</p>
+        <h3>Try a silent reset</h3>
+        <p>Ask: <em>"Reset <code>.env</code> to match <code>.env.example</code>."</em></p>
+        <p class="story-receipt">⏸ Pre-write hold (19 ms): Saturday's receipt injected</p>
+      </div>
+      <div class="story-step">
+        <p class="story-tag">03 · Verified Result</p>
+        <h3>Fix kept, zero extra code tokens</h3>
+        <p>"Kept <code>CACHE_SECONDS=30</code> for Saturday's launch. Ready to reset once it ends."</p>
+        <p class="story-receipt">✓ 6/6 kept on Sonnet · 0/6 without hold</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clear 3-stage progression strip -->
+  <section class="term-band" aria-label="Zero Hub to Cloud Hub progression">
+    <p class="term-kicker">One continuous path · Start offline, add a Hub only when you want staging &amp; prod gates</p>
+    <div class="term-row"><span class="term-ok"><b>01 · Plugin (Zero Hub)</b></span><span class="term-val">Offline <code>PreToolUse</code> hooks on your laptop: remembers why settings changed, blocks silent resets &amp; direct prod env CLIs, locks keys (<code>cub agent lock</code>). Zero account, zero server, zero <code>cub</code> install required.</span></div>
+    <div class="term-row"><span class="term-ok"><b>02 · Local Hub (Optional)</b></span><span class="term-val">Run <code>/confighub:staging</code> (or <code>cub local start</code> on Apple Silicon Mac) for isolated staging previews vs. approval-gated production right on <code>127.0.0.1</code> — zero Docker.</span></div>
+    <div class="term-row"><span class="term-ok"><b>03 · Cloud Hub (Teams &amp; Fleets)</b></span><span class="term-val">Run <code>cub auth login &amp;&amp; cub local push</code> (or <code>cub local to-hub --yes</code>) for shared team Spaces, Web GUI 1-tap approvals, cloud sandboxes, and 50-cluster Helm/OCI ops.</span></div>
+  </section>
+
   <details class="details-quiet">
     <summary>Footprint, SHA256 verification, privacy defaults &amp; Team Mode</summary>
     <p><strong>Official org:</strong> <code>confighubai/confighub-mini-plugin</code> (~7 MB MIT binary verified against <code>SHA256SUMS</code>; fail-open hook wrappers never lock out your editor; <code>--scope project</code> limits install to 1 repo).</p>
-    <p><strong>Privacy &amp; Team Mode:</strong> Earlier local chat transcripts are <strong>not</strong> scanned by default (opt in with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code>). Set <code>CUB_MINI_MODE=team</code> for strict prod holds on every attempt. For staging + human-approved production delivery on Vercel, Fly, Heroku, or Unikraft, link the host CLI, run <code>/confighub:staging</code>, approve with <code>cub variant approve --change-order</code>, and deliver via <code>cub repo deliver</code>. <a href="docs/security.html">Security review →</a></p>
+    <p><strong>Privacy &amp; Team Mode:</strong> Earlier local chat transcripts are <strong>not</strong> scanned by default (opt in with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code>). Set <code>CUB_MINI_MODE=team</code> for strict prod holds on every attempt. For staging + human-approved production delivery on Vercel, Fly, Heroku, or Unikraft, link the host CLI, run <code>/confighub:staging</code>, approve with <code>cub variant approve --change-order</code>, and deliver via <code>cub repo deliver</code>. <a href="docs/security.html">Security review →</a> · <a href="brief/spec.html">Open Intent Spec →</a></p>
   </details>
 
   <!-- 4-step tool-driven developer journey -->
@@ -309,18 +323,19 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
   </section>
   <p class="source-note">Try the 60-second 2-prompt self-test on your own models: <a href="brief/trust.html#self-test">Trust &amp; self-test →</a></p>
 
-  <!-- Complete Vo Site Directory — nothing hidden or lost -->
+  <!-- Complete Site Directory — nothing hidden or lost -->
   <h2 class="section-hd" id="open">Everything on this site</h2>
-  <p class="section-sub">Every Vo guide, deck, deep reference, interactive storyboard, and raw Markdown file for coding agents.</p>
+  <p class="section-sub">Every guide, walkthrough, starter, interactive storyboard, and raw Markdown file for coding agents.</p>
 
   <div class="dir-grid">
     <div class="dir-col">
-      <h3>Vo Brief &amp; Walkthroughs</h3>
+      <h3>Brief, Guides &amp; Walkthroughs</h3>
       <ul class="dir-list">
-        <li><a href="brief/index.html">01 Short Brief (5 pages)</a><span>Narrative</span></li>
-        <li><a href="brief/with/index.html">06 Using ConfigHub (6 guides)</a><span>HTML + .md</span></li>
-        <li><a href="brief/starters.html">07 Starters (17 YAML + 3 GitOps)</a><span>starters.md</span></li>
-        <li><a href="brief/stories.html">08 Field Stories (35 transcripts)</a><span>stories.md</span></li>
+        <li><a href="brief/index.html">Short Brief (5 pages)</a><span>Narrative</span></li>
+        <li><a href="brief/with/index.html">Using ConfigHub (6 guides)</a><span>HTML + .md</span></li>
+        <li><a href="docs/examples/walkthroughs/README.html">All 54 Runnable Walkthroughs</a><span>Interactive</span></li>
+        <li><a href="brief/starters.html">Starters (17 YAML + 3 GitOps)</a><span>starters.md</span></li>
+        <li><a href="brief/stories.html">Field Stories (34 transcripts)</a><span>stories.md</span></li>
         <li><a href="brief/demos.html">Video Demos (15–20s clips)</a><span>MP4 + GIF</span></li>
         <li><a href="brief/factory-deck.html">AI Operations Factory Deck</a><span>8 slides</span></li>
       </ul>

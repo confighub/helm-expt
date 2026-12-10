@@ -1,7 +1,6 @@
-/* ConfigHub Coding Agents — Vo Swiss Editorial skin for generated docs & specialty pages.
+/* ConfigHub Coding Agents — Swiss Editorial skin for generated docs & specialty pages.
    Matches /ai-agents/brief/editorial.css (white paper, warm paper #f5f4ef, obsidian #171614,
    burnt orange #b83b04, Space Grotesk + DM Sans + IBM Plex Mono, crisp hairlines). */
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap");
 
 :root {
   color-scheme: light;
@@ -27,14 +26,6 @@
   --display: "Space Grotesk", "DM Sans", -apple-system, sans-serif;
   --gutter: clamp(1.25rem, 4.5vw, 3rem);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --paper: #141311; --surface: #1c1a17; --ink: #faf8f5; --muted: #a8a29e;
-    --line: #2e2b27; --soft: #22201d; --link: #ff9c6e; --primary: #e6a817; --on-primary: #171614;
-    --positive: #8ef2bd; --positive-bg: rgba(110, 231, 168, 0.12); --caution: #f8d791; --caution-bg: rgba(248, 215, 145, 0.14);
-  }
-}
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #141311; --surface: #1c1a17; --ink: #faf8f5; --muted: #a8a29e;
@@ -46,7 +37,7 @@ body {
   margin: 0; background: var(--paper); color: var(--ink);
   font: 1rem/1.58 var(--sans); -webkit-font-smoothing: antialiased;
 }
-.wrap { width: min(100% - 2 * var(--gutter), 60rem); margin-inline: auto; }
+.wrap { width: min(100% - 2 * var(--gutter), 56.25rem); margin-inline: auto; }
 h1, h2, h3, h4, p, pre { margin: 0; }
 h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; line-height: 1.14; }
 h2 { max-width: 34ch; font-size: clamp(1.45rem, 2.8vw, 2rem); letter-spacing: -.025em; font-weight: 600; }
@@ -81,12 +72,12 @@ section { scroll-margin-block-start: 1rem; }
 }
 .eyebrow::before {
   content: ""; width: 1.15rem; height: 1.15rem; border-radius: 2px;
-  background: linear-gradient(180deg, #171614 0 22%, transparent 22% 38%, #57534e 38% 60%, transparent 60% 76%, #b83b04 76% 100%);
+  background: linear-gradient(180deg, var(--ink) 0 22%, transparent 22% 38%, var(--muted) 38% 60%, transparent 60% 76%, var(--link) 76% 100%);
 }
 .topnav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .9rem; font-family: var(--mono); }
 .topnav a {
-  display: inline-flex; align-items: center; text-decoration: none;
-  color: var(--muted); font-size: .74rem; letter-spacing: .04em; padding: .2rem 0;
+  display: inline-flex; align-items: center; min-height: 36px; text-decoration: none;
+  color: var(--muted); font-size: .74rem; letter-spacing: .04em; padding: .25rem 0;
   border-bottom: 2px solid transparent;
 }
 .topnav a:hover { color: var(--ink); text-decoration: none; }

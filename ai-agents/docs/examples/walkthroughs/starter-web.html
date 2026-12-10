@@ -7,7 +7,7 @@
 <title>A small web service: deploy it, update it, undo it, move it, delete it · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html" aria-current="page">Starters</a>
     <a href="../../../brief/stories.html">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,8 +39,8 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Starter · web</span>
-  <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="a-small-web-service-deploy-it-update-it-undo-it-move-it-delete-it">A small web service: deploy it, update it, undo it, move it, delete it</h1>
@@ -112,6 +110,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: the <a href="../../install-mini.html">local hub</a>, unpacked, with starters switched on.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -121,12 +120,15 @@
 <tr><td>Undo</td><td><code>cub repo rollback menu --reason &quot;Info logs show customer emails&quot;</code></td><td>&quot;Undo that log level change in production; info logs show customer emails.&quot;</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>Staging keeps its own log level, production changes only when you approve, and <code>cub secret pull</code> writes production's approved settings to the file your service reads.</p>
 <p>Without ConfigHub: your agent changes the <code>.env</code> file directly, production included, and the next session has no record of why.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page is the full version: every command, the move to your team's shared hub, what an agent leaves to you, and how this was tested.</p>
 <details>
 <summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.61 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <p>For a person following along in a terminal.</p>
 <h3 id="what-you-need">What you need</h3>
@@ -145,7 +147,7 @@ printf 'PORT=5000\nLOG_LEVEL=warn\nMENU_SOURCE=kitchen.json\n' &gt; menu/.env
 printf 'LOG_LEVEL=debug\n' &gt; menu/.env.staging</code></pre></div></li>
 <li>Deploy it, part one: connect it. ConfigHub makes three copies of its settings: the base, staging, and live, which is production. The web starter adds three settings and leaves yours alone. Your files are not changed.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt menu</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Starter: web (version 1, web.yaml): A small web service whose settings are in a .env, app.env or compose file, made from adopt's starter pattern.
+<div class="snip snip-output"><pre><code>Starter: web (version 1, web.yaml): A small web service whose settings are in a .env, app.env or compose file, made from adopt's starter pattern.
 …
   Sets REPLICAS=2, as a setting: Two instances, so that one can restart without the service going down.
 …
@@ -155,7 +157,7 @@ printf 'LOG_LEVEL=debug\n' &gt; menu/.env.staging</code></pre></div></li>
 <li>Deploy it, part two: approve production's first settings, and write them where the service reads them. <code>cub secret pull</code> writes live's settings as <code>menu-running/app.env</code>; start the service from that file as you do now.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order menu-base/adopt --note &quot;First settings for production&quot; --yes
 cub secret pull menu --variant live --dir menu-running</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+<div class="snip snip-output"><pre><code>…
 Approved menu-base/adopt.
 …
 app.env written: revision 3: menu's settings, from .env, with .env.staging for staging</code></pre></div></li>
@@ -170,7 +172,7 @@ cub changeorder list</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order &quot;${UPDATE_ORDER:?Review the update first}&quot; --yes --note &quot;Info logs are fine in production&quot;
 cub secret pull menu --variant live --dir menu-running</code></pre></div></li>
 <li>Undo the update in production. <code>cub repo rollback</code> sets back only what the update changed and creates a <strong>new</strong> order. Read that order before you proceed.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ROLLBACK=$(cub repo rollback menu-live --change-order &quot;${UPDATE_ORDER:?Run the update first}&quot; --reason &quot;Info logs show customer emails&quot;)
+<div class="snip snip-output"><pre><code>ROLLBACK=$(cub repo rollback menu-live --change-order &quot;${UPDATE_ORDER:?Run the update first}&quot; --reason &quot;Info logs show customer emails&quot;)
 printf '%s\n' &quot;$ROLLBACK&quot;
 ROLLBACK_ORDER=$(printf '%s\n' &quot;$ROLLBACK&quot; | sed -nE 's/^.*mini approve (menu-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
 test -n &quot;$ROLLBACK_ORDER&quot;
@@ -186,12 +188,12 @@ export TEAM_APP=&quot;${PREFIX}menu&quot;</code></pre></div></li>
 <li>Copy the app there. The copy keeps every value and its reason, and keeps production behind your approval: it makes the change workflow, which says a change to live waits for you (<a href="../../approvals.html#on-hosted-confighub-or-your-own-server-with-cub-alone">approvals</a> explains it).
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context shared mini copy --from-context &quot;$LAPTOP&quot; menu --name &quot;$TEAM_APP&quot;
 cub --context shared unit data app --space &quot;$TEAM_APP-live&quot;</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+<div class="snip snip-output"><pre><code>…
 LOG_LEVEL=warn</code></pre></div></li>
 <li>Check that production in the shared hub waits for you, without changing anything there: the app takes a change only through its change workflow (the first <code>true</code>), and that workflow's production stage needs an approval (the second).
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context shared component get &quot;$TEAM_APP&quot; -o jq=.Component.RequireChangeWorkflow
 cub --context shared changeworkflow get --space workflows &quot;$TEAM_APP-live-approval&quot; -o jq='.ChangeWorkflow.Stages[] | select(.Name == &quot;live&quot;) | .Prerequisites | length &gt; 0'</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>true
+<div class="snip snip-output"><pre><code>true
 true</code></pre></div></li>
 <li>Delete the app from your own hub, now that the shared hub holds it. There is no single command for this yet: delete its Spaces, its Component, then its approval rules. Your files stay.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub space delete --space menu-live,menu-staging,menu-base,menu-file-proposals --recursive
@@ -316,15 +318,6 @@ cub --context shared unit data app --space &quot;$TEAM_APP-live&quot;</code></pr
 </table></div>
 </details>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">When you're ready for a hub · Staging vs. approval-gated production</p>
-  <h3>Separate fast agent staging from live production deploys</h3>
-  <p>Start offline in Plugin (Zero Hub mode) with <code>cub repo attach</code>. When you want staging/prod separation and one-tap approvals, run <code>cub local staging</code> or <code>cub local push</code> to Cloud Hub, then approve production via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -386,7 +379,7 @@ cub --context shared unit data app --space &quot;$TEAM_APP-live&quot;</code></pr
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

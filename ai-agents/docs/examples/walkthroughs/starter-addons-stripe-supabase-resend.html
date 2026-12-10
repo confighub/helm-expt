@@ -7,7 +7,7 @@
 <title>Stripe, Supabase, and Resend Mail add-on starters: deploy, update, undo, move, delete · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html" aria-current="page">Starters</a>
     <a href="../../../brief/stories.html">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,8 +39,8 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Starter · addons stripe supabase resend</span>
-  <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="stripe-supabase-and-resend-mail-add-on-starters-deploy-update-undo-move-delete">Stripe, Supabase, and Resend Mail add-on starters: deploy, update, undo, move, delete</h1>
@@ -113,6 +111,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: the <a href="../../install-mini.html">local hub</a>, unpacked, with starters switched on (<code>starters/stripe.yaml</code>, <code>starters/supabase.yaml</code>, <code>starters/resend-mail.yaml</code>, plus <code>starters/openai.yaml</code> and <code>starters/nono.yaml</code> shipped in <code>0.11.1-mini.48</code>).</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -123,12 +122,15 @@
 <tr><td>Undo</td><td><code>cub repo rollback shop-addons-live --change-order BASE/ORDER --reason &quot;Return to 30/min after launch&quot;</code></td><td>&quot;Undo the mail rate limit increase in production; return to 30 per minute.&quot;</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>Staging stays on test billing and sandbox email, production changes only when you approve, and <code>cub secret pull</code> writes production's approved settings where the app reads them.</p>
 <p>Without ConfigHub: an agent editing <code>.env</code> directly can flip <code>STRIPE_MODE</code> or <code>MAIL_DELIVERY_MODE</code> across environments with no approval gate and no record of why.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page is the full version: every command for staging and live add-on settings, moving the setup to a shared hub, what an agent leaves to you, and what has been tested.</p>
 <details>
 <summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.61 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <p>For a person following along in a terminal.</p>
 <h3 id="what-you-need">What you need</h3>
@@ -157,14 +159,14 @@ printf 'STRIPE_MODE=test\nMAIL_DELIVERY_MODE=sandbox\n' &gt; shop-addons/.env.st
 cub variant approve --change-order shop-addons-base/adopt --note &quot;Initial add-on settings for production&quot; --yes
 cub secret pull shop-addons --variant live --dir shop-addons-running</code></pre></div></li>
 <li>Update it: raise <code>MAIL_RATE_LIMIT_PER_MIN</code> to <code>120</code> for launch, upload with a reason, inspect <code>cub changeorder list</code>, and approve the exact order:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/MAIL_RATE_LIMIT_PER_MIN=30/MAIL_RATE_LIMIT_PER_MIN=120/' shop-addons/.env &amp;&amp; rm -f shop-addons/.env.bak
+<div class="snip snip-output"><pre><code>sed -i.bak 's/MAIL_RATE_LIMIT_PER_MIN=30/MAIL_RATE_LIMIT_PER_MIN=120/' shop-addons/.env &amp;&amp; rm -f shop-addons/.env.bak
 UPDATE=$(cub repo upload shop-addons --change-desc &quot;Raise mail rate limit for launch&quot;)
 UPDATE_ORDER=$(printf '%s\n' &quot;$UPDATE&quot; | sed -nE 's/^.*mini approve (shop-addons-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
 cub changeorder list
 cub variant approve --change-order &quot;${UPDATE_ORDER:?Review the update first}&quot; --yes --note &quot;Approved launch mail limit&quot;
 cub secret pull shop-addons --variant live --dir shop-addons-running</code></pre></div></li>
 <li>Undo the update in production via <code>cub repo rollback</code> and approve the rollback order:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ROLLBACK=$(cub repo rollback shop-addons-live --change-order &quot;${UPDATE_ORDER:?Run the update first}&quot; --reason &quot;Return to 30/min after launch&quot;)
+<div class="snip snip-output"><pre><code>ROLLBACK=$(cub repo rollback shop-addons-live --change-order &quot;${UPDATE_ORDER:?Run the update first}&quot; --reason &quot;Return to 30/min after launch&quot;)
 ROLLBACK_ORDER=$(printf '%s\n' &quot;$ROLLBACK&quot; | sed -nE 's/^.*mini approve (shop-addons-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
 cub changeorder list
 cub variant approve --change-order &quot;${ROLLBACK_ORDER:?Review the rollback first}&quot; --yes --note &quot;Back to 30/min&quot;
@@ -213,15 +215,6 @@ cub changeworkflow delete --space workflows shop-addons-file-review</code></pre>
 </blockquote>
 <p>This proves: the add-on starter settings were stored in the local hub and copied to a shared hub with production waiting for owner approval, while staging kept test billing and sandbox email defaults. External Stripe, Supabase, and Resend API delivery is not run here.</p>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">When you're ready for a hub · Staging vs. approval-gated production</p>
-  <h3>Separate fast agent staging from live production deploys</h3>
-  <p>Start offline in Plugin (Zero Hub mode) with <code>cub repo attach</code>. When you want staging/prod separation and one-tap approvals, run <code>cub local staging</code> or <code>cub local push</code> to Cloud Hub, then approve production via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -283,7 +276,7 @@ cub changeworkflow delete --space workflows shop-addons-file-review</code></pre>
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

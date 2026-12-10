@@ -48,10 +48,12 @@ a:hover { text-decoration: underline; }
 
 /* Page shell: generous margins, editorial proportion */
 .sheet {
-  max-width: 820px;
+  max-width: 900px;
   margin: 0 auto;
   padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 3rem) 4rem;
 }
+.table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tbl-clean { min-width: 540px; }
 
 /* Top masthead */
 .mast {

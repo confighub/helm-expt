@@ -376,7 +376,7 @@ body.present .slide.active { display: flex; }
         </div>
         <div class="beat beat-hit">
           <p class="beat-h">Holds direct production commands</p>
-          <p>Pauses <code>vercel --prod</code>, <code>fly secrets set</code>, and prod deploys before they run — lighting up Rex pane badges and mobile alerts via OSC 7501.</p>
+          <p>Pauses <code>vercel env add ... production</code>, <code>vercel --prod -e</code>, and <code>fly secrets set</code> before they run — lighting up Rex pane badges and mobile alerts via OSC 7501.</p>
         </div>
         <div class="beat">
           <p class="beat-h">Zero lock-in, ready to grow</p>
@@ -556,24 +556,23 @@ body.present .slide.active { display: flex; }
       </div>
     </div>
     <div class="ft">
-      <span>NEXT 3 SLIDES: WHAT WE NEED TO BUILD TO MAKE THIS JOURNEY REAL</span>
+      <span>NEXT 3 SLIDES: ARCHITECTURE, FIELD OWNERSHIP &amp; WHAT SHIPS TODAY</span>
       <span>05 / 08</span>
     </div>
   </section>
 
-  <!-- SLIDE 06: MAKE IT REAL #1 — API FIRST, GIT AS EXIT DOOR -->
+  <!-- SLIDE 06: ARCHITECTURE — API FIRST, GIT AS EXIT DOOR -->
   <section class="slide" data-slide="6">
     <div class="hd">
       <span class="wordmark">CONFIGHUB</span>
-      <span>WHAT WE NEED TO BUILD · 1 OF 3</span>
+      <span>ARCHITECTURE · 1 OF 3</span>
     </div>
     <div>
-      <p class="tag">Decision #1 · Don't make Git the editing loop</p>
-      <h2>Write through ConfigHub. Keep Git only as a safe exit door.</h2>
+      <p class="tag">Write plane · Why agents don't edit live config via Git PRs</p>
+      <h2>Write through ConfigHub. Keep Git for code &amp; clean export.</h2>
     </div>
     <div class="split-58-42" style="margin-top:12px;align-items:center">
       <svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="How users and agents connect to ConfigHub">
-        <!-- Left 3 paths -->
         <rect x="4" y="18" width="218" height="78" rx="6" fill="#fff7ed" stroke="#b83b04" stroke-width="2"/>
         <text x="18" y="42" fill="#b83b04" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">PRIMARY · AGENTS &amp; CLI</text>
         <text x="18" y="64" fill="#171614" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Plugin + ConfigHub API</text>
@@ -589,13 +588,11 @@ body.present .slide.active { display: flex; }
         <text x="18" y="280" fill="#171614" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Git Import &amp; Export</text>
         <text x="18" y="299" fill="#625d57" font-family="DM Sans, sans-serif" font-size="11.5">Bring config in, mirror it out</text>
 
-        <!-- Converging lines -->
         <path d="M 222 57 C 268 57, 268 165, 306 165" fill="none" stroke="#b83b04" stroke-width="2.2"/>
         <path d="M 222 165 L 306 165" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
         <path d="M 222 273 C 268 273, 268 165, 306 165" fill="none" stroke="#a8a29e" stroke-width="1.5" stroke-dasharray="5 4"/>
         <polygon points="306,159 318,165 306,171" fill="#b83b04"/>
 
-        <!-- Right unified hub -->
         <rect x="320" y="42" width="234" height="246" rx="8" fill="#151412"/>
         <text x="340" y="76" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">ONE CONFIGHUB</text>
         <text x="340" y="106" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600">Live Config Store</text>
@@ -607,112 +604,112 @@ body.present .slide.active { display: flex; }
         <text x="340" y="258" fill="#679b93" font-family="DM Sans, sans-serif" font-size="12.5">• Instant OCI delivery</text>
       </svg>
       <div>
-        <p class="sub" style="margin-bottom:14px">Asking teams to edit live config with <code>git pull</code> and <code>git push</code> brings back merge conflicts, stale state, and <code>kpt</code> toil.</p>
+        <p class="sub" style="margin-bottom:14px">Asking coding agents to edit live config with <code>git pull</code> and <code>git push</code> produces merge conflicts, stale state, and 50 noisy YAML PRs.</p>
         <div class="spec-list">
-          <div class="spec-row"><span class="spec-k">Live edits</span><span>Always through the ConfigHub API, agents, and automated links — never local Git clones.</span></div>
-          <div class="spec-row"><span class="spec-k">Git's role</span><span>Simple import and export so cautious teams know they can always leave (not the daily editing UI).</span></div>
-          <div class="spec-row"><span class="spec-k">Big upside</span><span>Half of cloud teams don't use IaC today — they go straight from the local plugin to ConfigHub.</span></div>
+          <div class="spec-row"><span class="spec-k">Helm &amp; Git</span><span>Package templates and base defaults; upstream chart upgrades import as a new base revision without wiping guarded overrides.</span></div>
+          <div class="spec-row"><span class="spec-k">ConfigHub</span><span>Holds rendered per-cluster Units, <code>cub unit set-guard</code> locks, atomic ChangeSets, and one-tap human approvals.</span></div>
+          <div class="spec-row"><span class="spec-k">Argo / Flux</span><span>Reconciles signed, immutable OCI artifacts published by ConfigHub — zero field-ownership tug-of-war.</span></div>
         </div>
       </div>
     </div>
     <div class="ft">
-      <span>CLEAR POSITIONING: GIT IS TOO SLOW FOR AUTONOMOUS AGENTS — CONFIGHUB IS BUILT FOR THEM</span>
+      <span>CLEAR BOUNDARY: GIT TRACKS CODE · CONFIGHUB TRACKS LIVE CONFIGURATION &amp; APPROVALS</span>
       <span>06 / 08</span>
     </div>
   </section>
 
-  <!-- SLIDE 07: MAKE IT REAL #2 — CLEAN EDITORIAL LEDGER -->
+  <!-- SLIDE 07: GA TODAY VS. PREVIEW -->
   <section class="slide" data-slide="7">
     <div class="hd">
       <span class="wordmark">CONFIGHUB</span>
-      <span>WHAT WE NEED TO BUILD · 2 OF 3</span>
+      <span>CAPABILITY MATRIX · 2 OF 3</span>
     </div>
     <div>
-      <p class="tag">Decision #2 · Keep the core, add what's missing</p>
-      <h2>Take the best ideas from <code>hubx5</code> without rewriting storage.</h2>
-      <p class="sub">Replacing ConfigHub's core storage with mini Git repos would cost months and drop auth, APIs, links, and OCI. We can land the three highest-value ideas directly on existing ConfigHub:</p>
+      <p class="tag">Honest maturity boundary · v0.99.61</p>
+      <h2>What ships today (GA) vs. what is in preview.</h2>
+      <p class="sub">Start offline in 10 seconds with zero server dependencies, then adopt Cloud Hub and fleet governance as your team grows:</p>
     </div>
     <table class="ledger">
       <thead>
         <tr>
-          <th>Move</th>
-          <th>What we do</th>
-          <th>Why it pays off immediately</th>
+          <th>Stage</th>
+          <th>Available today (GA)</th>
+          <th>In preview / active work</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>01 · STORY</td>
-          <td>Tell one product story everywhere</td>
-          <td>Stop sounding like two separate tools. Website, docs, and demos all show one path: local plugin on Day 1, fleet operations on Day 2.</td>
+          <td>01 · ZERO HUB</td>
+          <td>Offline 19 ms hooks, pre-write undo hold, field locks, OSC 7501 Rex alerts, <code>cub env share --proxy</code>, OCI bundles (<code>cub bundle</code>), quiet PR Action.</td>
+          <td>Native hooks for Cursor/Windsurf (CLI + PR Action + <code>AGENTS.md</code> work today).</td>
         </tr>
         <tr>
-          <td>02 · CLI UX</td>
-          <td>Bring <code>hubx5</code>'s clarity into <code>cub</code></td>
-          <td>Add grouped dry-run summaries at 100+ environments, clean field-by-field diffs, and timed policy exemptions (such as 24-hour overrides).</td>
+          <td>02 · LOCAL / CLOUD</td>
+          <td>Staging vs. approval-gated prod, <code>cub variant approve --change-order</code> (<code>--tui</code>/<code>--gui</code>/<code>--web</code>), <code>cub agent run --test</code>, zero-loss <code>cub local to-hub</code>, 1:1 Vercel/Fly/SSM delivery.</td>
+          <td>Native Linux/Intel Mac zero-Docker <code>cub-server</code>; unified single-binary <code>cub</code> delegation.</td>
         </tr>
         <tr>
-          <td>03 · CONTEXT</td>
-          <td>Extend our existing text classifier</td>
-          <td>ConfigHub already supports <code>.md</code> and <code>.txt</code> with YAML frontmatter and text merging — extend suffixes so <code>AGENTS.md</code>, skills, and runbooks live beside config.</td>
+          <td>03 · FLEET OPS</td>
+          <td>Atomic fleet ChangeSets, <code>cub unit list --where</code>, <code>cub unit set-guard</code>, scoped ServiceAccounts (HTTP 403 self-approval refusal), Argo CD / Flux OCI publish.</td>
+          <td>Native Anthropic WAG / OIDC workload-identity exchange; 1-tap Slack ChangeWorkflow buttons.</td>
         </tr>
       </tbody>
     </table>
     <div class="ft">
-      <span>WEEKS INSTEAD OF MONTHS · KEEPS EXISTING AUTH, API, LINKS, AND OCI INTACT</span>
+      <span>MIT LOCAL PLUGIN · OPEN INTENT RECORD SPEC (brief/spec.html) · ZERO LOCK-IN</span>
       <span>07 / 08</span>
     </div>
   </section>
 
-  <!-- SLIDE 08: MAKE IT REAL #3 — CRISP OWNER EXECUTION SHEET -->
+  <!-- SLIDE 08: START IN 10 SECONDS -->
   <section class="slide dark" data-slide="8">
     <div class="hd">
       <span class="wordmark">CONFIGHUB</span>
-      <span>WHAT WE NEED TO BUILD · 3 OF 3</span>
+      <span>GET STARTED · 3 OF 3</span>
     </div>
     <div>
-      <p class="tag">Execution · Next 3 weeks</p>
-      <h2>Four concrete deliverables to prove this with real teams.</h2>
-      <p class="sub">Stop debating architecture in Slack. Ship these four pieces and put the end-to-end journey in front of 10 external engineering teams:</p>
+      <p class="tag">Continuous path · Zero Hub → Local Hub → Cloud Hub</p>
+      <h2>Start locally in 10 seconds. Graduate without rewriting anything.</h2>
+      <p class="sub">No account, no server, and no <code>cub</code> CLI required on Day 1. Add a Hub only when you want staging/prod boundaries or team governance:</p>
     </div>
     <table class="own-tbl">
       <thead>
         <tr>
-          <th>Area</th>
-          <th>What we ship</th>
-          <th>What it proves</th>
-          <th style="text-align:right">Status</th>
+          <th>Step</th>
+          <th>Command</th>
+          <th>What unlocks</th>
+          <th style="text-align:right">Requirement</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Core &amp; Demos</td>
-          <td>CVE &amp; rightsizing Helm write demos, Codex/AGY identity in core <code>cub</code>, and classifier suffix support for AI context</td>
-          <td>ConfigHub solves real post-install ops pain faster than Helm/Git PRs and holds AI context beside config</td>
-          <td>IN FLIGHT</td>
+          <td>1 · Install</td>
+          <td><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></td>
+          <td>Cross-session <code>.env</code> memory, pre-write undo hold, live-key refusal, direct prod CLI holds</td>
+          <td>OFFLINE · MIT</td>
         </tr>
         <tr>
-          <td>Agent Fleet</td>
-          <td>Scoped agent identities for cloud harnesses plus a clean multi-agent live showcase</td>
-          <td>Multiple AI tools can propose safely in parallel while humans keep one production approval gate</td>
-          <td>NEXT UP</td>
+          <td>2 · Stage</td>
+          <td><code>/confighub:staging</code> (or <code>cub repo attach</code>)</td>
+          <td>Isolated staging previews, quiet PR config review Action, <code>cub agent lock</code></td>
+          <td>LOCAL / ZERO HUB</td>
         </tr>
         <tr>
-          <td>Plugin &amp; Kits</td>
-          <td>Quiet PR Action, 6 Vo walkthroughs + agent <code>.md</code> guides (Rex, <code>nono</code>, Vercel/Stripe, <code>env share</code>, Helm) &amp; examples</td>
-          <td>Drives bottom-up developer pull and real external testing from laptop to Cloud Hub</td>
-          <td>SHIPPED ✓</td>
+          <td>3 · Share</td>
+          <td><code>cub env share app --mode test --proxy openai=OPENAI_API_KEY</code></td>
+          <td>In-memory teammate &amp; sandbox onboarding with zero raw API keys on disk or in Slack</td>
+          <td>ZERO SIGNUP</td>
         </tr>
         <tr>
-          <td>Positioning</td>
-          <td>Align deck, website, and docs around one clear message: <em>AI Operations Factory</em></td>
-          <td>Ends confusion between "additive plugin" and "replace GitOps" across customers and investors</td>
-          <td>ALIGNED</td>
+          <td>4 · Scale</td>
+          <td><code>cub auth login &amp;&amp; cub local push</code> (or <code>cub local to-hub --yes --apply-guards</code>)</td>
+          <td>Team Cloud Hub, Web GUI 1-tap approvals, scoped ServiceAccounts, 50-cluster Helm/OCI ops</td>
+          <td>CLOUD HUB</td>
         </tr>
       </tbody>
     </table>
     <div class="ft">
-      <span>ONE PRODUCT · ZERO STORAGE REWRITE · REAL EXTERNAL FEEDBACK IN 3 WEEKS</span>
+      <span>START AT confighub.github.io/helm-expt/ai-agents/ · OPEN SPEC AT brief/spec.html</span>
       <span>08 / 08</span>
     </div>
   </section>

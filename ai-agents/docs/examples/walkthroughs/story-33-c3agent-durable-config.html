@@ -7,7 +7,7 @@
 <title>Keep c3agent Workstreams From Undoing Each Other’s Config · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html">Starters</a>
     <a href="../../../brief/stories.html" aria-current="page">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,13 +39,13 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 33</span>
-  <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="keep-c3agent-workstreams-from-undoing-each-others-config">Keep <code>c3agent</code> Workstreams From Undoing Each Other’s Config</h1>
 <p>On <strong>Monday</strong>, a <code>c3agent</code> workstream in Slack bumps <code>TIMEOUT=30</code> (or <code>CACHE=on</code>) to survive a traffic spike. On <strong>Thursday</strong>, a fresh workstream spins up in a new pod to clean up the service—it has zero memory of Monday’s Slack thread, sees the setting looks odd, and quietly reverts it or runs a direct production CLI command.</p>
-<p>Drop ConfigHub’s ~7 MB MIT Claude Code plugin (<strong>Zero Hub <code>v0.99.57</code></strong>, zero server, zero Postgres, zero network calls) into a <code>c3agent</code> workstream—<strong>starting on the existing Docker image with zero <code>Dockerfile</code> changes</strong>—so every config edit records <em>what changed + why</em>, Claude’s <code>PreToolUse</code> hook stops silent reverts and direct prod commands before they run, and teams can optionally add out-of-band <code>cub variant approve --change-order</code> later.</p>
+<p>Drop ConfigHub’s ~7 MB MIT Claude Code plugin (<strong>Zero Hub <code>v0.99.61</code></strong>, zero server, zero Postgres, zero network calls) into a <code>c3agent</code> workstream—<strong>starting on the existing Docker image with zero <code>Dockerfile</code> changes</strong>—so every config edit records <em>what changed + why</em>, Claude’s <code>PreToolUse</code> hook stops silent reverts and direct prod commands before they run, and teams can optionally add out-of-band <code>cub variant approve --change-order</code> later.</p>
 
 
 
@@ -59,7 +57,7 @@
   </div>
   <div class="wt-card wt-card-good">
     <span class="wt-card-k">With ConfigHub</span>
-    <span class="wt-card-v">Drop ConfigHub’s ~7 MB MIT Claude Code plugin (Zero Hub v0.99.57, zero server, zero Postgres, zero network calls) into a c3agent workstream—starting on the existing Docker image with zero Dockerfile changes—so…</span>
+    <span class="wt-card-v">Autonomous c3agent sandboxes pull approved staging config with scoped ServiceAccounts, stamp session_id on every edit, and never hold production approval rights.</span>
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
@@ -113,7 +111,8 @@
 </div>
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
-<p>You need: an existing <code>c3agent</code> workstream (or test repo) and the MIT ConfigHub plugin (<strong><code>v0.99.57</code></strong>, zero server).</p>
+<p>You need: an existing <code>c3agent</code> workstream (or test repo) and the MIT ConfigHub plugin (<strong><code>v0.99.61</code></strong>, zero server).</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -123,6 +122,7 @@
 <tr><td>Optional: add hard prod approvals</td><td>Give the pod a scoped non-prod <code>cub</code> key; human runs <code>cub variant approve --change-order</code> (step 4)</td><td>&quot;Propose the production change to ConfigHub and show the <code>cub variant approve --change-order</code> command.&quot;</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>Without ConfigHub: <code>c3agent</code> pods are disposable and Slack threads don’t give the next Claude session a structured config memory or a pre-write stop before it reverts an earlier fix or runs a production command.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <details>
@@ -131,7 +131,7 @@
 <h3 id="what-you-need">What you need</h3>
 <ul class="tight">
 <li>Any existing <code>c3agent</code> setup or Linux container running Claude Code (no image rebuild required to test)</li>
-<li>ConfigHub Zero-Hub MIT plugin (<code>v0.99.57</code>, ~7 MB gzipped per platform, zero server, zero Postgres)</li>
+<li>ConfigHub Zero-Hub MIT plugin (<code>v0.99.61</code>, ~7 MB gzipped per platform, zero server, zero Postgres)</li>
 <li>Optional (only when you want server-side production gates): a Cloud or VPC Hub (<code>hub.confighub.com</code> or self-hosted Helm)</li>
 </ul>
 <h3 id="clean-boundary-c3agent-vs-confighub">Clean boundary: <code>c3agent</code> vs. ConfigHub</h3>
@@ -172,11 +172,11 @@ cat .env</code></pre></div></li>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list
 # After reviewing the exact diff and reason:
 # cub variant approve --change-order BASE/ORDER</code></pre></div></li>
-<li><strong>Optional — only after testing on the existing image, bake the plugin into <code>Dockerfile</code>:</strong> If you want every non-bare <code>c3agent</code> workstream to get the plugin offline with zero marketplace fetch, download <code>confighubai/confighub-mini-plugin@v0.99.57</code> in <code>Dockerfile</code>, verify <code>confighub-linux-{arm64,amd64}.gz</code> against <code>SHA256SUMS</code>, unpack into <code>/usr/local/lib/confighub-plugin</code>, and pass <code>--plugin-dir /usr/local/lib/confighub-plugin</code> (with <code>C3_DISABLE_CONFIGHUB_PLUGIN=1</code> as an instant kill switch):
+<li><strong>Optional — only after testing on the existing image, bake the plugin into <code>Dockerfile</code>:</strong> If you want every non-bare <code>c3agent</code> workstream to get the plugin offline with zero marketplace fetch, download <code>confighubai/confighub-mini-plugin@v0.99.61</code> in <code>Dockerfile</code>, verify <code>confighub-linux-{arm64,amd64}.gz</code> against <code>SHA256SUMS</code>, unpack into <code>/usr/local/lib/confighub-plugin</code>, and pass <code>--plugin-dir /usr/local/lib/confighub-plugin</code> (with <code>C3_DISABLE_CONFIGHUB_PLUGIN=1</code> as an instant kill switch):
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/c3agent-demo
 cat &gt; Dockerfile.snippet &lt;&lt;'EOF'
-ARG CONFIGHUB_PLUGIN_VERSION=v0.99.57
-# Pin the exact arm64/amd64 digests from the v0.99.57 release SHA256SUMS
+ARG CONFIGHUB_PLUGIN_VERSION=v0.99.61
+# Pin the exact arm64/amd64 digests from the v0.99.61 release SHA256SUMS
 ARG CONFIGHUB_PLUGIN_SHA256_ARM64=591d7fa813b31b12d06890eec680309b5c4fbe9e3c49189543b291dc5dcac54c
 ARG CONFIGHUB_PLUGIN_SHA256_AMD64=fd3dc2c5d9951cb2358ed0b757c59bb6e5414316848e90ddf6bee2db01212f41
 RUN set -eux; \
@@ -205,19 +205,10 @@ test -f .claude/settings.json &amp;&amp; test -f .env &amp;&amp; echo &quot;c3ag
 </ul>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">
-<p>Set up a zero-Dockerfile-change test workspace in ~/c3agent-demo/workstream with .claude/settings.json (CUB_MINI_MODE=team), a sample .env, and an optional SHA-256-verified v0.99.57 Dockerfile.snippet.</p>
+<p>Set up a zero-Dockerfile-change test workspace in ~/c3agent-demo/workstream with .claude/settings.json (CUB_MINI_MODE=team), a sample .env, and an optional SHA-256-verified v0.99.61 Dockerfile.snippet.</p>
 </blockquote>
 <p>This proves: a <code>c3agent</code> workstream can test Zero-Hub config memory, silent-undo holds, and strict production command blocks on the existing Docker image in 2 minutes (~7 MB MIT client binary, zero Postgres, zero <code>c3agent</code> code changes) before deciding whether to bake it in or add Cloud Hub <code>cub variant approve --change-order</code> gates.</p>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">When you're ready for a hub · Cross-machine & cloud sandbox fleets</p>
-  <h3>Coordinating agents across laptops, CI, c3agent, or google/ax?</h3>
-  <p>Push local history to Cloud Hub with <code>cub local push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -279,7 +270,7 @@ test -f .claude/settings.json &amp;&amp; test -f .env &amp;&amp; echo &quot;c3ag
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

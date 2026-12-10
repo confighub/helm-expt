@@ -1,6 +1,5 @@
-/* Vo Swiss Editorial skin overlay for inline-styled /ai-agents/ pages
+/* Swiss Editorial skin overlay for inline-styled /ai-agents/ pages
    (storyboards.html, first-look.html, learn.html) — preserves all interactive JS. */
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap");
 
 :root {
   --paper: #ffffff !important;
@@ -19,20 +18,6 @@
   --term-bg: #171614 !important;
   --display: "Space Grotesk", "DM Sans", -apple-system, sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #141311 !important;
-    --stone: #22201d !important;
-    --soft: #22201d !important;
-    --surface: #1c1a17 !important;
-    --ink: #faf8f5 !important;
-    --muted: #a8a29e !important;
-    --line: #2e2b27 !important;
-    --link: #ff9c6e !important;
-    --primary: #e6a817 !important;
-    --on-primary: #171614 !important;
-  }
-}
 :root[data-theme="dark"] {
   --paper: #141311 !important;
   --stone: #22201d !important;
@@ -46,6 +31,11 @@
   --on-primary: #171614 !important;
 }
 
+.wrap { max-width: 56.25rem !important; }
+.eyebrow::before {
+  background: linear-gradient(180deg, var(--ink) 0 22%, transparent 22% 38%, var(--muted) 38% 60%, transparent 60% 76%, var(--link) 76% 100%) !important;
+  border-radius: 2px !important;
+}
 h1, h2, h3, .brand, .eyebrow {
   font-family: var(--display) !important;
   letter-spacing: -0.025em;

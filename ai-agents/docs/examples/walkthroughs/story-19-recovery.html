@@ -7,7 +7,7 @@
 <title>An agent did something wrong: stop it, find it, undo it · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html">Starters</a>
     <a href="../../../brief/stories.html" aria-current="page">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,8 +39,8 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 19</span>
-  <span class="wt-badge wt-stage">Plugin (Zero Hub)</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="an-agent-did-something-wrong-stop-it-find-it-undo-it">An agent did something wrong: stop it, find it, undo it</h1>
@@ -111,6 +109,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. The Claude plugin for Claude Code is optional.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -119,12 +118,15 @@
 <tr><td>Undo it</td><td><code>cub repo rollback pay --upload pay-base/ORDER --reason &quot;5 s fails real payments&quot;</code> (step 10)</td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>The agent's key is gone, its change is undone in the base and staging, and production never took it.</p>
 <p>Without ConfigHub: your agent changes the timeout directly in the service's <code>.env</code> file, production included, and the next session has no record of what it changed or why.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page is the full version: every command with what it prints, what a stop does not undo, and how this was tested.</p>
 <details>
 <summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.61 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <p>For a person following along in a terminal.</p>
 <h3 id="what-you-need">What you need</h3>
@@ -151,13 +153,13 @@ cub agent require-approval pay --variant live --agent bot &gt;/dev/null</code></
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'TIMEOUT_SECONDS=5\nREFUND_LIMIT=50\n' &gt; pay/.env</code></pre></div></li>
 <li>It sends the change on its key. Staging has it at once; production waits for Sam:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context bot mini upload pay --component pay --change-desc &quot;Fail fast to save cost&quot;</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Changed the shared settings (pay-base), with the reason: Fail fast to save cost
+<div class="snip snip-output"><pre><code>Changed the shared settings (pay-base), with the reason: Fail fast to save cost
   TIMEOUT_SECONDS: 30 → 5
 Staging has TIMEOUT_SECONDS=5 now, from .env.
 …</code></pre></div></li>
 <li>Stop. One command makes the stop file and takes the agent's rights away, including from sessions already signed in:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent halt --agent bot</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Each Claude Code session with the plugin and its hooks intact stops at its next tool call, and new ones at their first.
+<div class="snip snip-output"><pre><code>Each Claude Code session with the plugin and its hooks intact stops at its next tool call, and new ones at their first.
 Not stopped: a process an agent already started, sessions without the plugin, Codex. Credentials on this machine stay valid.
 Taking away bot's rights in ConfigHub:
 …
@@ -166,12 +168,12 @@ Checked with its key: ConfigHub gives it nothing now.
 To let them run again, from a terminal: rm ~/.confighub-walkthrough-halt</code></pre></div></li>
 <li>The agent's next request to the hub is refused; it can no longer even see the app:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context bot unit list --space pay-base || true</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Failed: space &quot;pay-base&quot; not found</code></pre></div></li>
+<div class="snip snip-output"><pre><code>Failed: space &quot;pay-base&quot; not found</code></pre></div></li>
 <li>Let agents work again by removing the stop file. The agent's key stays revoked; a new key is a new <code>cub agent require-approval</code>:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>rm &quot;$CUB_MINI_HALT_FILE&quot;</code></pre></div></li>
+<div class="snip snip-output"><pre><code>rm &quot;$CUB_MINI_HALT_FILE&quot;</code></pre></div></li>
 <li>Find what it did. Its change to production is still waiting, with its reason and what it would change:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>A change to production waits for your approval: Fail fast to save cost. It was made just now; its name is pay-base/upload-20261113-074923-yhn1.
+<div class="snip snip-output"><pre><code>A change to production waits for your approval: Fail fast to save cost. It was made just now; its name is pay-base/upload-20261113-074923-yhn1.
   It proposes for production, from the app's files:
     TIMEOUT_SECONDS: 30 → 5
 …</code></pre></div></li>
@@ -181,7 +183,7 @@ ORDER=$(cub changeorder list --space pay-base -o jq='.[] | select(.ChangeOrder.D
 cub repo rollback pay --upload pay-base/$ORDER --reason &quot;5 s fails real payments&quot;
 for copy in base staging live; do cub unit data --space pay-$copy app | grep TIMEOUT; done
 cub changeorder list</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Set back, each with the reason:
+<div class="snip snip-output"><pre><code>Set back, each with the reason:
  app: TIMEOUT_SECONDS 5 → 30 in pay-base
  app: TIMEOUT_SECONDS 5 → 30 in pay-staging
 Change order pay-base/upload-20261113-151158-f3gr given up: 5 s fails real payments
@@ -266,15 +268,6 @@ g(){ grep -rlsE &quot;^[ -]*\&quot;?$1\&quot;?[=:] *\&quot;?$2&quot; --exclude-d
 </table></div>
 </details>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">When you're ready for a hub · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
-  <h3>Start offline in 10 seconds, connect a hub whenever you want staging & prod gates</h3>
-  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -336,7 +329,7 @@ g(){ grep -rlsE &quot;^[ -]*\&quot;?$1\&quot;?[=:] *\&quot;?$2&quot; --exclude-d
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

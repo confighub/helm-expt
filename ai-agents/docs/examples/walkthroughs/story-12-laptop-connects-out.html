@@ -7,7 +7,7 @@
 <title>A hub on your laptop that nothing connects to, and your work copied up to the team's hub · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html">Starters</a>
     <a href="../../../brief/stories.html" aria-current="page">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,8 +39,8 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 12</span>
-  <span class="wt-badge wt-stage">Local → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="a-hub-on-your-laptop-that-nothing-connects-to-and-your-work-copied-up-to-the-teams-hub">A hub on your laptop that nothing connects to, and your work copied up to the team's hub</h1>
@@ -112,6 +110,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: an unpacked confighub mini package (<a href="../../install-mini.html#install-by-hand-without-the-plugin">installing the local hub</a>), and an account in your team's organization on a shared hub on confighub.com.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -121,12 +120,15 @@
 <tr><td>Read it on the team's hub</td><td><code>cub --context team unit data settings --space &quot;$APP-live&quot;</code></td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>The laptop's hub listens on the laptop only, and the team's shared hub holds your work with its reason.</p>
 <p>Without ConfigHub: you send your settings to the team as a file or a commit, and the reason behind production's value goes along only if you write it down somewhere.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page is the full version: every command, how to see that nothing on the laptop listens to the network, the sign-in to the team's hub, and how this was tested.</p>
 <details>
 <summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.61 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <h3 id="what-you-need">What you need</h3>
 <p>An unpacked confighub mini package, 0.11.1-mini.2 or later (<a href="../../install-mini.html#install-by-hand-without-the-plugin">installing the local hub</a>), and an account in your team's organization on a shared hub on confighub.com, which you sign in to in a browser. A <em>hub</em> is ConfigHub running somewhere: here one on your laptop, and the team's. <code>cub</code> is ConfigHub's command-line tool; a <em>context</em> is one hub it can talk to. This walkthrough uses your own <code>cub</code> configuration, since that is where your sign-in to the team's shared hub lives, and changes none of your existing contexts.</p>
@@ -141,9 +143,9 @@ confighub-mini-app mini install-plugin &quot;$HOME/.confighub&quot;</code></pre>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local start --name laptop
 export LAPTOP=$(cat ~/.confighub/servers/laptop/owner-context) CUB_CONTEXT=$(cat ~/.confighub/servers/laptop/owner-context)</code></pre></div></li>
 <li>See that it listens on the laptop only. Every address it accepts connections on is <code>127.0.0.1</code>, which no other computer can reach:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>port=$(cub context get -o json | python3 -c 'import json,sys; print(json.load(sys.stdin)[&quot;coordinate&quot;][&quot;serverURL&quot;].rsplit(&quot;:&quot;,1)[1])')
+<div class="snip snip-output"><pre><code>port=$(cub context get -o json | python3 -c 'import json,sys; print(json.load(sys.stdin)[&quot;coordinate&quot;][&quot;serverURL&quot;].rsplit(&quot;:&quot;,1)[1])')
 lsof -nP -iTCP:&quot;$port&quot; -sTCP:LISTEN | awk 'NR&gt;1 {print $9}'</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>127.0.0.1:PORT</code></pre></div></li>
+<div class="snip snip-output"><pre><code>127.0.0.1:PORT</code></pre></div></li>
 <li>Sam's work: a small app's settings, with production's own timeout and the reason. The app's name starts with your user name, so it meets nobody else's in the team's shared hub:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export PREFIX=&quot;${WALKTHROUGH_PREFIX:-$USER-}&quot;; export APP=&quot;${PREFIX}devlab&quot;
 mkdir -p ~/walkthrough/$APP &amp;&amp; cd ~/walkthrough
@@ -160,7 +162,7 @@ cub --context team auth login</code></pre></div></li>
 Not copied: history (each Unit keeps only its last reason), delivery targets, views and filters.</code></pre></div></li>
 <li>Read it on the team's shared hub. A colleague sees the same, with the laptop closed:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context team unit data settings --space &quot;$APP-live&quot;</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>MODEL=large-2026-09
+<div class="snip snip-output"><pre><code>MODEL=large-2026-09
 TIMEOUT_SECONDS=120
 LOG_LEVEL=info
 …</code></pre></div>
@@ -240,15 +242,6 @@ lsof -nP -iTCP -sTCP:LISTEN | awk '/confighub|postgres/ {print $9}' | sort -u</c
 </table></div>
 </details>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">When you're ready for a hub · Team governance & human gates</p>
-  <h3>Agents propose; a named human approves production once</h3>
-  <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub local push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -310,7 +303,7 @@ lsof -nP -iTCP -sTCP:LISTEN | awk '/confighub|postgres/ {print $9}' | sort -u</c
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

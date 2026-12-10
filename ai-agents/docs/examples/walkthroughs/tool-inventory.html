@@ -7,7 +7,7 @@
 <title>What your GitOps repository deploys, before you change it: /confighub:inventory · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html">Starters</a>
     <a href="../../../brief/stories.html">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html" aria-current="page">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,8 +39,8 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Tool · inventory</span>
-  <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="what-your-gitops-repository-deploys-before-you-change-it-confighubinventory">What your GitOps repository deploys, before you change it: <code>/confighub:inventory</code></h1>
@@ -112,6 +110,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: Claude Code, signed in, with the Claude plugin, and a GitOps repository on your computer.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -120,6 +119,7 @@
 <tr><td>Check that nothing changed</td><td><code>git status --short</code> prints nothing</td><td>&quot;Did reading the inventory change any file here?&quot;</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>Each chart's line names the ApplicationSet or Application that deploys it, and each cluster's value file is listed with the ApplicationSet that reads it.</p>
 <p>Without ConfigHub: you open each ApplicationSet, read its generators and sources, and match every templated path and value file against the folders by hand.</p>
 <p>Next, for each pull request: <a href="../../review-readme.html#a-person-approves-and-argo-cd-keeps-reading-git">the review</a> comments with what each cluster gets, and why, and GitHub's code owners make it wait for your team's approval. It is one workflow file, Argo CD keeps reading Git, and nothing is installed on anyone's computer.</p>
@@ -171,7 +171,7 @@ EOF
 git add . &amp;&amp; git commit -qm start</code></pre></div></li>
 <li>Ask what the repository deploys. In Claude Code, type <code>/confighub:inventory</code> in the repository. From a terminal:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:inventory&quot;</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+<div class="snip snip-output"><pre><code>…
 Helm charts kept in this repository
   catalog/gpu-operator/: chart gpu-operator 0.2.0
       deployed by: nothing in this repository (perhaps kubectl, CI, or something in another repository)
@@ -199,7 +199,7 @@ Values that differ between environments
 <li>Check that it changed nothing. Git shows no changed or new file:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>git status --short</code></pre></div></li>
 <li>Check that it needs no network, cluster or account. This runs the Claude plugin's program as the slash command does, with the network turned off (on macOS, with <code>sandbox-exec</code>), no Kubernetes configuration and an empty home folder. It prints the same lists: it never contacts a cluster or a hub, and opens no Kubernetes configuration.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>p=$(ls -d ~/.claude/plugins/cache/confighub/confighub/*/bin/confighub | sort -V | tail -1)
+<div class="snip snip-output"><pre><code>p=$(ls -d ~/.claude/plugins/cache/confighub/confighub/*/bin/confighub | sort -V | tail -1)
 sandbox-exec -p '(version 1)(allow default)(deny network*)' \
   env -i HOME=&quot;$(mktemp -d)&quot; PATH=/usr/bin:/bin KUBECONFIG=/nonexistent &quot;$p&quot; mini inventory .</code></pre></div>
 <p>On Linux, run the last line with <code>unshare -rn</code> in place of <code>sandbox-exec -p '…'</code>.</p></li>
@@ -209,7 +209,7 @@ sandbox-exec -p '(version 1)(allow default)(deny network*)' \
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'replicas: 6\nlogLevel: info\n' &gt; clusters/us-east/ingress/values.yaml
 git commit -qam &quot;us-east launch: 6 ingress replicas&quot;
 CUB_MINI_COUNT=0 &quot;$p&quot; mini review --base HEAD~1 --head HEAD</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>clusters/us-east/ingress/values.yaml (Helm values)
+<div class="snip snip-output"><pre><code>clusters/us-east/ingress/values.yaml (Helm values)
   replicas                                     4 → 6
       why: commit …: us-east launch: 6 ingress replicas
 …
@@ -245,15 +245,6 @@ cd .. &amp;&amp; rm -rf platform-gitops</code></pre></div>
 test -z &quot;$(git status --short)&quot;</code></pre></div>
 <p>Ran on a development build of the Claude plugin, 23 November 2026, on macOS: the slash command in a real Claude Code session printed step 3's lists, the offline run in step 6 printed the same, and <code>git status</code> stayed empty. One agent session given the request above wrote an ANSWER.md that passed the check, naming the label, the library chart, the GPU operator chart and us-east's file, and said the cluster list is kept in Argo CD. The arms have not been run. Step 8 ran on a development build on 24 November 2026, on macOS: the review rendered us-east's Application with 6 replicas, with the commit's message as the reason, and the repository was left unchanged.</p>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">Continuous path · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
-  <h3>Start with offline inventory & OCI bundles, scale to 100 clusters</h3>
-  <p>Run <code>cub repo inventory</code>, <code>cub repo drift</code>, and <code>cub bundle build</code> locally with zero server, then connect to Cloud Hub for fleet ChangeSets, RBAC/SSO, and one-tap approvals via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -315,7 +306,7 @@ test -z &quot;$(git status --short)&quot;</code></pre></div>
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

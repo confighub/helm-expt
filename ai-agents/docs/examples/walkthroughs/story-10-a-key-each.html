@@ -7,7 +7,7 @@
 <title>Three people, a key each, and everything else refused · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html">Starters</a>
     <a href="../../../brief/stories.html" aria-current="page">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,8 +39,8 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 10</span>
-  <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="three-people-a-key-each-and-everything-else-refused">Three people, a key each, and everything else refused</h1>
@@ -111,6 +109,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: an unpacked confighub mini package (<a href="../../install-mini.html#install-by-hand-without-the-plugin">installing the local hub</a>), <code>helm</code>, <code>python3</code>, <code>openssl</code>, and internet access to render the chart. No cluster, no Docker and no account.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -119,12 +118,15 @@
 <tr><td>Count the refusals</td><td><code>grep -c 'HTTP 403: permission denied' keys.txt</code></td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>Each party's key works only on its own part, Dan's key stops working when he leaves, and the record still names him.</p>
 <p>Without ConfigHub: you give Dan access on each system his job touches, take it away by hand when he leaves, and the files keep no note of who set each value or why.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page is the full version: every command, what each refusal looks like, what an agent must never do, and how this was tested.</p>
 <details>
 <summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.61 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <h3 id="what-you-need">What you need</h3>
 <p>An unpacked confighub mini package, 0.11.1-mini.2 or later (<a href="../../install-mini.html#install-by-hand-without-the-plugin">installing the local hub</a>), <code>helm</code>, <code>python3</code>, <code>openssl</code>, and internet access to render NVIDIA's published GPU Operator chart. No cluster, no Docker and no account. A <em>hub</em> is ConfigHub running on your computer; <code>cub</code> is ConfigHub's command-line tool. A <em>key</em> here is a private key a person signs in with; its <em>public half</em> is the part that can be sent to others.</p>
@@ -140,10 +142,10 @@ confighub-mini-app mini install-plugin &quot;$CUB_CONFIG&quot;</code></pre></div
 <li>Copy the example into a folder of your own:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough &amp;&amp; cp -R &quot;$MINI/examples/gpu-platform&quot; ~/walkthrough/ &amp;&amp; cd ~/walkthrough/gpu-platform</code></pre></div></li>
 <li>Render the platform, NVIDIA's GPU Operator, at its current and next versions:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./render</code></pre></div></li>
+<div class="snip snip-output"><pre><code>./render</code></pre></div></li>
 <li>Play all three parties. <code>./two-people</code> gives each party a <code>cub</code> configuration and a hub of its own in a folder of its own, makes each key with <code>openssl</code> on the side of the person who will hold it, and tries every step a key should be refused. It keeps a copy of what it printed in <code>keys.txt</code>, and removes everything else it made at the end. It takes about a minute.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./two-people | tee keys.txt</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+<div class="snip snip-output"><pre><code>./two-people | tee keys.txt</code></pre></div>
+<div class="snip snip-output"><pre><code>…
 2. Ivan's team gives the customer a key that can only read the platform
 …
 The read key tries to change Ivan's platform: HTTP 403: permission denied
@@ -167,8 +169,8 @@ you keep Driver version yours: &quot;580.95.05&quot; (offered: &quot;580.126.20&
 <li>The customer removed Dan's key; his next sign-in was refused. The list of changes still says <code>by dan</code> beside each value he set.</li>
 <li>Months later the customer took the platform's next version from Ivan's hub and kept the driver Dan recorded. Ivan's team never held a key to the customer's hub.</li>
 </ul>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>grep -c 'HTTP 403: permission denied' keys.txt</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>3</code></pre></div></li>
+<div class="snip snip-output"><pre><code>grep -c 'HTTP 403: permission denied' keys.txt</code></pre></div>
+<div class="snip snip-output"><pre><code>3</code></pre></div></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
 <p><code>./two-people</code> already removed its hubs and keys. This removes the walkthrough's folder and <code>cub</code> configuration:</p>
@@ -189,7 +191,7 @@ you keep Driver version yours: &quot;580.95.05&quot; (offered: &quot;580.126.20&
 <blockquote class="callout">
 <p>This folder's ./two-people is a check of keys for three parties: Ivan's team, a customer, and Dan. Run it, keep its output in keys.txt, and tell me whether each party was refused everything outside its own part.</p>
 </blockquote>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>grep -E '403|Invalid credentials|NOT REFUSED' keys.txt</code></pre></div>
+<div class="snip snip-output"><pre><code>grep -E '403|Invalid credentials|NOT REFUSED' keys.txt</code></pre></div>
 <details>
 <summary>Test results</summary>
 <p>Results, 14 November 2026, confighub mini 0.11.1-mini.4. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
@@ -216,15 +218,6 @@ you keep Driver version yours: &quot;580.95.05&quot; (offered: &quot;580.126.20&
 </table></div>
 </details>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">When you're ready for a hub · Cross-machine & cloud sandbox fleets</p>
-  <h3>Coordinating agents across laptops, CI, c3agent, or google/ax?</h3>
-  <p>Push local history to Cloud Hub with <code>cub local push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -286,7 +279,7 @@ you keep Driver version yours: &quot;580.95.05&quot; (offered: &quot;580.126.20&
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

@@ -7,7 +7,7 @@
 <title>A service that takes its settings from the hub, and an agent with no way around it · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html">Starters</a>
     <a href="../../../brief/stories.html" aria-current="page">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,8 +39,8 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 14</span>
-  <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="a-service-that-takes-its-settings-from-the-hub-and-an-agent-with-no-way-around-it">A service that takes its settings from the hub, and an agent with no way around it</h1>
@@ -113,6 +111,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. No Docker, no account.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -123,12 +122,15 @@
 <tr><td>The VM takes the approved settings</td><td><code>CUB_CONFIG=$VM_CONFIG cub secret pull api --variant live --dir ~/walkthrough/service --restart &quot;echo restarting the api&quot;</code> (step 5 makes the VM's key)</td><td>The VM runs it, not your agent.</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>The service's folder is written only from approved revisions, and the agent holds no key that reaches the service.</p>
 <p>Without ConfigHub: your agent changes <code>.env</code> on the VM directly over SSH, production included, and the next session has no record of why.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page is the full version: every command, a folder that stands in for the VM, what happens to a hand edit on the VM, and how this was tested.</p>
 <details>
 <summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.61 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <p>For a person following along in a terminal. Everything runs on your own computer: a second folder and a second <code>cub</code> configuration stand in for the VM.</p>
 <h3 id="what-you-need">What you need</h3>
@@ -149,13 +151,13 @@ printf 'TIMEOUT_SECONDS=30\nRATE_LIMIT=100\n' &gt; api/.env</code></pre></div></
 <li>Give its settings to the hub. <code>cub repo adopt</code> keeps three copies: a base where changes are made, <code>api-staging</code>, and <code>api-live</code>, the copy production runs. Then approve production's starting values:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt api
 cub variant approve --change-order api-base/adopt --note &quot;Sam's starting values&quot; --yes &gt;/dev/null</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+<div class="snip snip-output"><pre><code>…
 ConfigHub now keeps api's settings, from .env. Your files are unchanged.
 …</code></pre></div></li>
 <li>Give the agent a key of its own. It can change the base and staging and ask for production; it cannot approve, and it cannot write production:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent require-approval api --variant live --agent bot &gt;/dev/null
 cub agent reach bot</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+<div class="snip snip-output"><pre><code>…
   Space api-base: Edit, CreateChildren
 …
   Unit api-staging/app: Edit
@@ -168,29 +170,29 @@ export VM_CONFIG=~/walkthrough/vm-config
 &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$VM_CONFIG&quot; &gt;/dev/null
 CUB_CONFIG=$VM_CONFIG cub auth login --new-context --private-key=&quot;$CUB_CONFIG/keys/vm.jwk&quot; --server &quot;$(cub context get -o jq=.coordinate.serverURL)&quot; &gt;/dev/null
 CUB_CONFIG=$VM_CONFIG cub secret pull api --variant live --dir ~/walkthrough/service --restart &quot;echo restarting the api&quot;</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>app.env                  written: revision 3: api's settings, from .env
+<div class="snip snip-output"><pre><code>app.env                  written: revision 3: api's settings, from .env
 Restarting: echo restarting the api</code></pre></div></li>
 <li>The agent proposes a longer timeout. It edits the file as it always would, and sends it with its own key. Staging has the new value at once. The agent's own approval is refused, and its write straight to production fails with <code>HTTP 403 … permission denied</code>:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/TIMEOUT_SECONDS=30/TIMEOUT_SECONDS=120/' api/.env &amp;&amp; rm api/.env.bak
+<div class="snip snip-output"><pre><code>sed -i.bak 's/TIMEOUT_SECONDS=30/TIMEOUT_SECONDS=120/' api/.env &amp;&amp; rm api/.env.bak
 UPDATE_ORDER_REPORT=$(cub --context bot mini upload api --component api --change-desc &quot;Longer timeout for the large model&quot;)
 printf '%s\n' &quot;$UPDATE_ORDER_REPORT&quot;
 UPDATE_ORDER=$(printf '%s\n' &quot;$UPDATE_ORDER_REPORT&quot; | sed -nE 's/^.*mini approve (api-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
 cub --context bot mini approve &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --yes || true
 cub --context bot function set --space api-live --unit app --toolchain AppConfig/Env --change-desc &quot;straight to live&quot; -- set-string-path '*' TIMEOUT_SECONDS 120 || true</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Changed the shared settings (api-base), with the reason: Longer timeout for the large model
+<div class="snip snip-output"><pre><code>Changed the shared settings (api-base), with the reason: Longer timeout for the large model
   TIMEOUT_SECONDS: 30 → 120
 Staging has TIMEOUT_SECONDS=120 now, from .env.
 …
 cub mini: ConfigHub did not take your approval: only a person named as an approver for production can approve this change, and bot is not one. Nothing was changed</code></pre></div></li>
 <li>The VM pulls again. Nothing was approved, so the service's file is unchanged and the service is not restarted:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=$VM_CONFIG cub secret pull api --variant live --dir ~/walkthrough/service --restart &quot;echo restarting the api&quot;</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>app.env                  unchanged (revision 3)
+<div class="snip snip-output"><pre><code>app.env                  unchanged (revision 3)
 Nothing changed; not restarted.</code></pre></div></li>
 <li>Sam reads what waits, and approves it. At the next pull the service's file has the new value, with the agent's reason beside the revision:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list
 cub variant approve --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --note &quot;The large model needs it&quot; --yes &gt;/dev/null
 CUB_CONFIG=$VM_CONFIG cub secret pull api --variant live --dir ~/walkthrough/service --restart &quot;echo restarting the api&quot;</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>A change to production waits for your approval: Longer timeout for the large model. It was made just now; its name is api-base/upload-20261113-074237-hrm9.
+<div class="snip snip-output"><pre><code>A change to production waits for your approval: Longer timeout for the large model. It was made just now; its name is api-base/upload-20261113-074237-hrm9.
   It proposes for production, from the app's files:
     TIMEOUT_SECONDS: 30 → 120
 …
@@ -198,9 +200,9 @@ app.env                  written: revision 4: Longer timeout for the large model
 …
 Restarting: echo restarting the api</code></pre></div></li>
 <li>Someone edits the service's file by hand. The next pull names what differed and writes the hub's copy over it:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/TIMEOUT_SECONDS=120/TIMEOUT_SECONDS=5/' service/app.env &amp;&amp; rm service/app.env.bak
+<div class="snip snip-output"><pre><code>sed -i.bak 's/TIMEOUT_SECONDS=120/TIMEOUT_SECONDS=5/' service/app.env &amp;&amp; rm service/app.env.bak
 CUB_CONFIG=$VM_CONFIG cub secret pull api --variant live --dir ~/walkthrough/service --restart &quot;echo restarting the api&quot;</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>app.env                  changed by hand here since the last pull; the hub's copy is written over it:
+<div class="snip snip-output"><pre><code>app.env                  changed by hand here since the last pull; the hub's copy is written over it:
                           here:    TIMEOUT_SECONDS=5
                           the hub: TIMEOUT_SECONDS=120
 app.env                  written: revision 4: Longer timeout for the large model</code></pre></div></li>
@@ -263,15 +265,6 @@ grep -qx 'TIMEOUT_SECONDS=30' api/.env &amp;&amp; g(){ grep -rlsE &quot;^[ -]*\&
 </table></div>
 </details>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">Continuous path · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
-  <h3>Start with offline inventory & OCI bundles, scale to 100 clusters</h3>
-  <p>Run <code>cub repo inventory</code>, <code>cub repo drift</code>, and <code>cub bundle build</code> locally with zero server, then connect to Cloud Hub for fleet ChangeSets, RBAC/SSO, and one-tap approvals via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -333,7 +326,7 @@ grep -qx 'TIMEOUT_SECONDS=30' api/.env &amp;&amp; g(){ grep -rlsE &quot;^[ -]*\&
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {
