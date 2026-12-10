@@ -47,10 +47,10 @@
   <h1>The real bottleneck is config confidence.</h1>
 
   <div class="quote-band">
-    Read-only tools diagnose the problem. ConfigHub owns the <em>operational write plane</em> — where safe change actually happens.
+    Read-only tools diagnose the problem. ConfigHub is the <em>governed inner-loop control plane</em> for Agentic Ops — where safe change actually happens.
   </div>
 
-  <p class="lead">Keep Git and Helm to build and install; move post-install operational writes (CVE patches, rightsizing, env overrides, multi-agent changes) into the AI Operations Factory. Start additive with a 7 MB local binary on Day 1, and step up to Cloud Hub governance without rip-and-replace.</p>
+  <p class="lead">Keep Git and Helm to build and install; move post-install operational writes (CVE patches, revoking excess permissions, rightsizing, env overrides, multi-agent changes) into a governed declarative intent store. Start additive with a 7 MB local binary on Day 1, and step up to Cloud Hub fleet governance without rip-and-replace.</p>
 
   <p class="prompt-q">What would you need to see to trust an agent change you didn't watch live?</p>
 
@@ -90,6 +90,66 @@
       <p><strong>Auth</strong> (ServiceAccount), <strong>Intent</strong> (task + prompt), and <strong>Return address</strong> (<code>claude</code> / <code>codex</code> / <code>agy</code> auto-attributed; inspect with <code>cub agent status</code>).</p>
     </div>
   </div>
+
+  <section class="band" aria-label="Why existing approaches stall before autonomous operations">
+    <p class="band-kicker">Why the three existing approaches stall before autonomous ops</p>
+    <div class="table-scroll">
+      <table class="tbl-clean">
+        <thead>
+          <tr>
+            <th>Approach</th>
+            <th>Examples</th>
+            <th>Why it stalls under autonomous agents</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Read from live</td>
+            <td>AI SREs, observability, dashboards</td>
+            <td>Stops at root-cause analysis and recommendations — cannot safely remediate live systems.</td>
+          </tr>
+          <tr>
+            <td>Write to live ad hoc</td>
+            <td>Point cost/security tools, raw scripts, cluster MCP</td>
+            <td>Causes configuration drift against IaC/CaC, bypasses approvals, and carries high blast radius.</td>
+          </tr>
+          <tr>
+            <td>Write to Git &amp; pipe/fanout</td>
+            <td>Terraform, Helm, Argo/Flux + coding agents</td>
+            <td>Template indirection and coarse repo-level RBAC; human PR reviews collapse into rubber stamps at agent volume.</td>
+          </tr>
+          <tr>
+            <td>Governed intent store (ConfigHub)</td>
+            <td>Explicit desired state + curated ops APIs + field-level guards</td>
+            <td>Agents mutate explicit desired state under scoped identities; fleet delivery reconciles cleanly with zero drift.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Five primitives and two compounding loops">
+    <p class="band-kicker">Five primitives of the Operations Factory control plane</p>
+    <ol style="margin:0.4rem 0 1.25rem 1.25rem;line-height:1.65">
+      <li><strong>Queryable, mutable store of fully explicit declarative intent</strong> — no on-the-fly template generation, fewer translation steps, clean diffs and instant discovery.</li>
+      <li><strong>Curated operational APIs</strong> — tools change desired state through the governed store, encoding institutional expertise and standards for consistent mutations.</li>
+      <li><strong>Centrally controllable, property-level validation, permissions &amp; context</strong> — prevents mistakes and blocks action without evaluation.</li>
+      <li><strong>First-class agent identities with fine-grained permissions</strong> — scope what an agent can modify directly by field, space, or stage instead of Git repo workarounds.</li>
+      <li><strong>Governed access to live state across the fleet</strong> — read access plus selected operational actions in one system for both fleet ops and agent ops.</li>
+    </ol>
+    <div class="cols-2">
+      <div class="ruled-col">
+        <p class="col-kicker">Inner OODA loop · uses all 5</p>
+        <h3>Safe, drift-free operational execution</h3>
+        <p>Observe governed fleet state (#5), propose explicit desired-state edits (#1) via curated ops APIs (#2), enforce property-level guards and scoped agent identities (#3–#4), and roll out once approved.</p>
+      </div>
+      <div class="ruled-col">
+        <p class="col-kicker">Outer improvement loop · compounds #2 &amp; #3</p>
+        <h3>Value compounds without tuning LLMs</h3>
+        <p>Every caught mistake, incident postmortem, or human override hardens operational APIs (#2) and field-level validations/context (#3) — steadily lowering review toil and raising safe autonomy.</p>
+      </div>
+    </div>
+  </section>
 
   <footer class="foot">
     <span>CONFIGHUB.COM · EDITORIAL BRIEF</span>

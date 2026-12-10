@@ -346,13 +346,13 @@ body.present .slide.active { display: flex; }
         </div>
         <div>
           <p class="step-v-t">04 · Quarter 1 · Organization</p>
-          <p class="step-v-h">The AI Operations Factory</p>
-          <p class="step-v-p">Agents propose and test changes continuously; humans approve production once.</p>
+          <p class="step-v-h">The Agent Operations Factory</p>
+          <p class="step-v-p">The inner OODA loop runs on explicit intent and field-level guards; the outer loop turns every review into durable policy.</p>
         </div>
       </div>
     </div>
     <div class="ft">
-      <span>SLIDES 02–05: HOW A CUSTOMER GROWS · SLIDES 06–08: WHAT WE NEED TO BUILD</span>
+      <span>SLIDES 02–05: FROM DAY-1 INNER LOOP TO OPERATIONS FACTORY · SLIDES 06–08: 5 PRIMITIVES &amp; GETTING STARTED</span>
       <span>01 / 08</span>
     </div>
   </section>
@@ -458,32 +458,42 @@ body.present .slide.active { display: flex; }
       <span>STAGE 3 · PLATFORM &amp; SRE TEAM</span>
     </div>
     <div>
-      <p class="tag">Month 1 · Fleet-wide changes</p>
-      <h2>Scanners find the problem. ConfigHub safely applies the fix.</h2>
-      <p class="sub">Security scanners, FinOps tools, and AI SREs all stop at diagnosis. Here is what changes when day-to-day operational edits stop going through Helm and GitHub PRs:</p>
+      <p class="tag">Month 1 · Why existing approaches stall before autonomous remediation</p>
+      <h2>Read-only tools diagnose. ConfigHub safely applies the fix.</h2>
+      <p class="sub">Patching CVEs, revoking excess permissions, and rightsizing 50 clusters require mutating live state — where the three incumbent approaches break down:</p>
     </div>
     <table class="cmp-tbl">
       <thead>
         <tr>
-          <th>Everyday ops job</th>
-          <th>With Helm &amp; Git PRs today</th>
-          <th>With ConfigHub</th>
+          <th style="width:24%">Approach</th>
+          <th style="width:36%">Examples today</th>
+          <th style="width:40%">What happens under autonomous agents</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Patch a CVE across third-party Helm charts</td>
-          <td>Hunt across repos to see which chart exposes the knob, open dozens of PRs, wait on CI, and merge one by one.</td>
-          <td>Query every affected service in seconds, apply one verified change across all 50 clusters, and publish immediately.</td>
+          <td>Read from live</td>
+          <td>AI SREs, observability, dashboards</td>
+          <td>Identifies root cause, then stops at recommendations — cannot safely remediate.</td>
         </tr>
         <tr>
-          <td>Rightsize CPU and memory across 50 clusters</td>
-          <td>FinOps tools hand you a spreadsheet — or live edits get wiped out the next time someone runs a Helm upgrade.</td>
-          <td>Update limits across the fleet in one step and lock those fields with a reason so future Helm upgrades preserve them.</td>
+          <td>Write to live ad hoc</td>
+          <td>Point cost/security tools, raw scripts, cluster MCP</td>
+          <td>Causes configuration drift against IaC/CaC, bypasses approvals, high blast radius.</td>
+        </tr>
+        <tr>
+          <td>Write to Git &amp; pipe/fanout</td>
+          <td>Terraform, Helm, Argo/Flux + coding agents</td>
+          <td>Template indirection and repo-level RBAC; high-volume PR reviews collapse into rubber stamps.</td>
+        </tr>
+        <tr>
+          <td style="color:var(--accent)">Governed intent store (ConfigHub)</td>
+          <td>Explicit desired state + curated ops APIs + field-level guards</td>
+          <td>Agents mutate explicit desired state under scoped identities; fleet reconciles cleanly with zero drift.</td>
         </tr>
       </tbody>
     </table>
-    <p class="analogy">Think of installing Word on a Mac versus editing documents with it: Helm and Git install the app; ConfigHub manages the live settings afterward.</p>
+    <p class="analogy">Think of installing Word on a Mac versus editing documents with it: Helm and Git install the app; ConfigHub is the governed inner loop for live operations afterward.</p>
     <div class="ft">
       <span>ADDITIVE ON DAY 1 · THE SAFE PLACE FOR POST-INSTALL OPERATIONS ON DAY 2</span>
       <span>04 / 08</span>
@@ -497,66 +507,72 @@ body.present .slide.active { display: flex; }
       <span>STAGE 4 · ORGANIZATION</span>
     </div>
     <div>
-      <p class="tag">Quarter 1 · The AI Operations Factory</p>
-      <h2>Agents run operations continuously. Humans approve production once.</h2>
+      <p class="tag">Quarter 1 · The Agent Operations Factory · Two Compounding Loops</p>
+      <h2>An inner OODA loop for live ops. An outer loop that compounds safety.</h2>
     </div>
-    <svg viewBox="0 0 1012 184" width="100%" height="184" role="img" aria-label="AI Operations Factory flow" style="margin:6px 0">
+    <svg viewBox="0 0 1012 216" width="100%" height="216" role="img" aria-label="Agent Operations Factory inner OODA loop and outer improvement loop" style="margin:2px 0">
       <!-- Box 1: Agents -->
-      <rect x="2" y="18" width="218" height="146" rx="6" fill="#1f1d1a" stroke="#3c3832" stroke-width="1.5"/>
-      <text x="18" y="44" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">01 · AI AGENTS</text>
-      <text x="18" y="72" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Local &amp; Cloud Agents</text>
-      <text x="18" y="98" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Claude, Codex, AGY, CI</text>
-      <text x="18" y="118" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Each gets its own identity</text>
-      <text x="18" y="144" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="11">can propose, never push prod</text>
+      <rect x="2" y="10" width="218" height="142" rx="6" fill="#1f1d1a" stroke="#3c3832" stroke-width="1.5"/>
+      <text x="18" y="34" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">01 · SCOPED AGENTS (#4)</text>
+      <text x="18" y="60" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Local &amp; Cloud Agents</text>
+      <text x="18" y="84" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Claude, Codex, AGY, SRE bots</text>
+      <text x="18" y="104" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">First-class agent identities</text>
+      <text x="18" y="132" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="11">scoped to fields, not repos</text>
 
       <!-- Arrow 1 -->
-      <line x1="220" y1="91" x2="264" y2="91" stroke="#625d57" stroke-width="1.5"/>
-      <polygon points="264,86 274,91 264,96" fill="#e6a817"/>
+      <line x1="220" y1="81" x2="264" y2="81" stroke="#625d57" stroke-width="1.5"/>
+      <polygon points="264,76 274,81 264,86" fill="#e6a817"/>
 
       <!-- Box 2: ConfigHub Control Plane -->
-      <rect x="276" y="18" width="248" height="146" rx="6" fill="#1f1d1a" stroke="#e6a817" stroke-width="1.75"/>
-      <text x="292" y="44" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">02 · CONFIGHUB</text>
-      <text x="292" y="72" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Verified Change Sets</text>
-      <text x="292" y="98" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">Multi-service atomic updates</text>
-      <text x="292" y="118" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">Field locks &amp; policy checks</text>
-      <text x="292" y="144" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="11">exact diff + actor + reason</text>
+      <rect x="276" y="10" width="248" height="142" rx="6" fill="#1f1d1a" stroke="#e6a817" stroke-width="1.75"/>
+      <text x="292" y="34" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">02 · CONTROL PLANE (#1–#3)</text>
+      <text x="292" y="60" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Explicit Intent &amp; Guards</text>
+      <text x="292" y="84" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">Queryable intent store (no CaC)</text>
+      <text x="292" y="104" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">Curated ops APIs &amp; field guards</text>
+      <text x="292" y="132" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="11">exact diff + actor + reason</text>
 
       <!-- Arrow 2 -->
-      <line x1="524" y1="91" x2="568" y2="91" stroke="#625d57" stroke-width="1.5"/>
-      <polygon points="568,86 578,91 568,96" fill="#e6a817"/>
+      <line x1="524" y1="81" x2="568" y2="81" stroke="#625d57" stroke-width="1.5"/>
+      <polygon points="568,76 578,81 568,86" fill="#e6a817"/>
 
       <!-- Box 3: Human Gate -->
-      <rect x="580" y="18" width="204" height="146" rx="6" fill="#1f1d1a" stroke="#679b93" stroke-width="1.5"/>
-      <text x="596" y="44" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">03 · HUMAN GATE</text>
-      <text x="596" y="72" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">One-Tap Approval</text>
-      <text x="596" y="98" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Review on desktop or phone</text>
-      <text x="596" y="118" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Full context, no noisy logs</text>
-      <text x="596" y="144" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="11">approve or reject once</text>
+      <rect x="580" y="10" width="204" height="142" rx="6" fill="#1f1d1a" stroke="#679b93" stroke-width="1.5"/>
+      <text x="596" y="34" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">03 · HUMAN GATE</text>
+      <text x="596" y="60" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">One-Tap Approval</text>
+      <text x="596" y="84" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Review on desktop or phone</text>
+      <text x="596" y="104" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Full context, no noisy PRs</text>
+      <text x="596" y="132" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="11">approve or reject once</text>
 
       <!-- Arrow 3 -->
-      <line x1="784" y1="91" x2="828" y2="91" stroke="#625d57" stroke-width="1.5"/>
-      <polygon points="828,86 838,91 828,96" fill="#679b93"/>
+      <line x1="784" y1="81" x2="828" y2="81" stroke="#625d57" stroke-width="1.5"/>
+      <polygon points="828,76 838,81 828,86" fill="#679b93"/>
 
       <!-- Box 4: Delivery -->
-      <rect x="840" y="18" width="170" height="146" rx="6" fill="#1f1d1a" stroke="#3c3832" stroke-width="1.5"/>
-      <text x="856" y="44" fill="#a8a29e" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">04 · DELIVERY</text>
-      <text x="856" y="72" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Live Production</text>
-      <text x="856" y="98" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Argo CD, Flux, or CLI</text>
-      <text x="856" y="118" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">100 clusters, zero CI wait</text>
-      <text x="856" y="144" fill="#f7f5f0" font-family="IBM Plex Mono, monospace" font-size="11">instant OCI rollout</text>
+      <rect x="840" y="10" width="170" height="142" rx="6" fill="#1f1d1a" stroke="#3c3832" stroke-width="1.5"/>
+      <text x="856" y="34" fill="#a8a29e" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">04 · FLEET (#5)</text>
+      <text x="856" y="60" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Governed Live State</text>
+      <text x="856" y="84" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Argo CD, Flux, or CLI</text>
+      <text x="856" y="104" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Fleet read + curated actions</text>
+      <text x="856" y="132" fill="#f7f5f0" font-family="IBM Plex Mono, monospace" font-size="11">instant OCI rollout</text>
+
+      <!-- Outer Improvement Loop return path -->
+      <path d="M 925 152 L 925 186 L 400 186 L 400 158" fill="none" stroke="#e6a817" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <polygon points="395,160 400,151 405,160" fill="#e6a817"/>
+      <rect x="444" y="174" width="444" height="24" rx="4" fill="#151412" stroke="#3c3832" stroke-width="1"/>
+      <text x="666" y="190" text-anchor="middle" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="0.4">OUTER IMPROVEMENT LOOP · hardens ops APIs (#2) &amp; field guards (#3)</text>
     </svg>
     <div class="two-quiet">
       <div>
-        <h3>What agents do continuously</h3>
-        <p>Spot drift, test changes in isolated previews, prepare multi-service updates, and wait cleanly for review — without ever holding production credentials.</p>
+        <h3>Inner OODA loop (all 5 primitives)</h3>
+        <p>Agents observe live fleet state (#5), mutate explicit desired state (#1) through curated operational APIs (#2), stay bounded by field-level validations and agent identities (#3–#4), and wait cleanly for human approval when gates require it.</p>
       </div>
       <div>
-        <h3>What humans keep control of</h3>
-        <p>Production releases and policy exceptions. You review one clear diff showing who changed what and why, then approve it once from your laptop or phone.</p>
+        <h3>Outer improvement loop (compounds #2 &amp; #3)</h3>
+        <p>Every incident, caught revert, or human override hardens operational APIs (#2) and property-level validations/context (#3). Safe autonomy compounds over time — without fine-tuning LLMs.</p>
       </div>
     </div>
     <div class="ft">
-      <span>NEXT 3 SLIDES: ARCHITECTURE, FIELD OWNERSHIP &amp; WHAT SHIPS TODAY</span>
+      <span>NEXT 3 SLIDES: THE 5 CONTROL-PLANE PRIMITIVES, GA VS. PREVIEW &amp; 10-SECOND START</span>
       <span>05 / 08</span>
     </div>
   </section>
@@ -593,15 +609,16 @@ body.present .slide.active { display: flex; }
         <path d="M 222 273 C 268 273, 268 165, 306 165" fill="none" stroke="#a8a29e" stroke-width="1.5" stroke-dasharray="5 4"/>
         <polygon points="306,159 318,165 306,171" fill="#b83b04"/>
 
-        <rect x="320" y="42" width="234" height="246" rx="8" fill="#151412"/>
-        <text x="340" y="76" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">ONE CONFIGHUB</text>
-        <text x="340" y="106" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600">Live Config Store</text>
-        <line x1="340" y1="126" x2="534" y2="126" stroke="#2c2925" stroke-width="1"/>
-        <text x="340" y="154" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">• Always fresh (no stale clones)</text>
-        <text x="340" y="180" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">• Atomic multi-service updates</text>
-        <text x="340" y="206" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">• Protected fields &amp; policy gates</text>
-        <text x="340" y="232" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">• Scoped agent permissions</text>
-        <text x="340" y="258" fill="#679b93" font-family="DM Sans, sans-serif" font-size="12.5">• Instant OCI delivery</text>
+        <rect x="320" y="34" width="236" height="262" rx="8" fill="#151412"/>
+        <text x="338" y="64" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1">5 CONTROL-PLANE PRIMITIVES</text>
+        <text x="338" y="92" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600">Governed Intent Store</text>
+        <line x1="338" y1="110" x2="538" y2="110" stroke="#2c2925" stroke-width="1"/>
+        <text x="338" y="136" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12">1. Explicit intent store (no CaC)</text>
+        <text x="338" y="164" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12">2. Curated ops mutation APIs</text>
+        <text x="338" y="192" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12">3. Property-level guards &amp; context</text>
+        <text x="338" y="220" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12">4. Fine-grained agent identities</text>
+        <text x="338" y="248" fill="#679b93" font-family="DM Sans, sans-serif" font-size="12">5. Governed live fleet state &amp; actions</text>
+        <text x="338" y="276" fill="#a8a29e" font-family="IBM Plex Mono, monospace" font-size="10">inner OODA: 1–5 · outer loop: 2 &amp; 3</text>
       </svg>
       <div>
         <p class="sub" style="margin-bottom:14px">Asking coding agents to edit live config with <code>git pull</code> and <code>git push</code> produces merge conflicts, stale state, and 50 noisy YAML PRs.</p>
@@ -625,7 +642,7 @@ body.present .slide.active { display: flex; }
       <span>CAPABILITY MATRIX · 2 OF 3</span>
     </div>
     <div>
-      <p class="tag">Honest maturity boundary · v0.99.62</p>
+      <p class="tag">Honest maturity boundary · v0.99.63</p>
       <h2>What ships today (GA) vs. what is in preview.</h2>
       <p class="sub">Start offline in 10 seconds with zero server dependencies, then adopt Cloud Hub and fleet governance as your team grows:</p>
     </div>
@@ -684,7 +701,7 @@ body.present .slide.active { display: flex; }
       <tbody>
         <tr>
           <td>1 · Install</td>
-          <td><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></td>
+          <td><code>claude plugin install confighub@confighub</code> (or <code>brew install confighub/tap/confighub-plugin</code>)</td>
           <td>Cross-session <code>.env</code> memory, pre-write undo hold, live-key refusal, direct prod CLI holds</td>
           <td>OFFLINE · MIT</td>
         </tr>
