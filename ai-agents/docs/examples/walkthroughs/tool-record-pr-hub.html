@@ -42,7 +42,7 @@
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Tool · record pr hub</span>
   <span class="wt-badge wt-stage">Local → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge">v0.99.60 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="record-your-existing-pull-request-flow-in-a-self-hosted-hub-with-sso">Record your existing pull-request flow in a self-hosted hub with SSO</h1>
@@ -185,15 +185,6 @@
 <p>26 November 2026: passed end-to-end in <code>kind</code> (<code>charts/confighub-hub/</code> v0.1.0 + Dex <code>v2.41.1</code>), including <code>--from-github</code>, <code>--backfill 3</code>, idempotent re-run, credential redaction, and in-place <code>helm upgrade</code> persistence.</p>
 </details>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">When you're ready for a hub · Team governance & human gates</p>
-  <h3>Agents propose; a named human approves production once</h3>
-  <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub local push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -255,7 +246,7 @@
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

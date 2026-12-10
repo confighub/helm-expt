@@ -42,7 +42,7 @@
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 26</span>
   <span class="wt-badge wt-stage">Plugin (Zero Hub)</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge">v0.99.60 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="see-staging-and-production-in-the-app-that-runs-on-your-laptop">See staging and production in the app that runs on your laptop</h1>
@@ -80,7 +80,7 @@
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre data-wt-pre><span class="wt-prompt">$</span> /confighub:staging</pre>
+        <pre data-wt-pre><span class="wt-prompt">claude&gt;</span> /confighub:staging</pre>
         <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/confighub:staging in the app&#x27;s folder</p>
       </div>
       <div class="wt-agent-say">
@@ -206,15 +206,6 @@ Your app run on this machine with production's settings is stopped. Production i
 <p>This proves: an app that runs on the laptop is connected without a change to its files; the agent's staging change is seen in the running app; a production change waits, the person sees production before and after approving it, and the app's own files and secret stay as they were.</p>
 <p><strong>What ran.</strong> This path ran in our release check for confighub mini 0.11.1-mini.31, on a real local hub on a Mac, with three apps: one shaped like a Vite app, one shaped like a Next.js app with its settings only in <code>.env.local</code>, and a Python app with a <code>Procfile</code>. The <code>vite</code> and <code>next</code> commands were small stand-ins that read the environment first and the file second, as the real ones do. The check confirmed that the agent's key changed staging and the page served its value, that production's run served the value before the approval and the approved value after it, that a fresh session found and stopped both runs, that each app's files were byte for byte unchanged, and that no secret appeared in any output. Real Vite, Next.js and Flask were not run, and no real agent session asked for the run: the agent's commands ran on its key from a script.</p>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">When you're ready for a hub · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
-  <h3>Start offline in 10 seconds, connect a hub whenever you want staging & prod gates</h3>
-  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -276,7 +267,7 @@ Your app run on this machine with production's settings is stopped. Production i
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

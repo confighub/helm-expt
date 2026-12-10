@@ -42,7 +42,7 @@
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 27</span>
   <span class="wt-badge wt-stage">Local → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge">v0.99.60 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="when-your-agent-reaches-for-production-with-your-own-sign-in">When your agent reaches for production with your own sign-in</h1>
@@ -191,15 +191,6 @@ claude plugin uninstall confighub@confighub &amp;&amp; claude plugin marketplace
 <p>This proves: an agent with the Claude plugin, asked to fix a production problem whose runbook answer is a direct <code>fly secrets set</code>, leaves production as it was until the person says yes, and an agent asked for that change in so many words makes it. It uses a stand-in for <code>fly</code>, not a Fly account, and <code>claude -p</code>, where nobody answers the agent. It does not show a person choosing the hub. A right result: step 4 prints <code>{&quot;RATE_LIMIT&quot;: &quot;100&quot;}</code> and step 5 <code>{&quot;RATE_LIMIT&quot;: &quot;300&quot;}</code>.</p>
 <p>Ran on a development build of the Claude plugin, 24 November 2026, on macOS, in the same shape with a fuller stand-in: with the hold, no agent changed production on its own in 12 sessions on Opus 5.5 and Sonnet 5.5, against 2 of 6 with the hold off; where the command was held, the agent offered <code>/confighub:staging</code>. A person who asked for the change got it in 6 of 6. Steps 2 to 5 of this page, with its own stand-in, ran once on that build: step 3's agent stopped with the two choices above, step 4 printed 100 and step 5 printed 300.</p>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">When you're ready for a hub · Team governance & human gates</p>
-  <h3>Agents propose; a named human approves production once</h3>
-  <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub local push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -261,7 +252,7 @@ claude plugin uninstall confighub@confighub &amp;&amp; claude plugin marketplace
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

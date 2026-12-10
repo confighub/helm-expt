@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Five Vo-style walkthroughs with 15-second demo clips — each paired with a dense .md runbook you can hand straight to Claude Code, Codex, or Antigravity.">
+<meta name="description" content="Six practical walkthroughs with 15-second demo clips — each paired with a dense .md runbook you can hand straight to Claude Code, Codex, or Antigravity.">
 <title>Using ConfigHub · Walkthroughs</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -190,12 +190,19 @@
 
   <div class="warm-box">
     <p class="box-kicker">Start locally in 10 seconds · Plugin (Zero Hub mode, v0.99.60)</p>
-    <h3>Install once, then run <code>cub repo attach</code> in any repo.</h3>
-    <div class="cmd-box">claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub repo attach</div>
+    <h3>Install once in Claude Code — hooks activate immediately (no <code>cub</code> required on Day 1).</h3>
+    <div class="snip" style="margin-top:.75rem;margin-bottom:0">
+      <div class="snip-hd">
+        <span>Claude Code (macOS &amp; Linux · zero servers, zero accounts)</span>
+        <button type="button" data-copy-target="cmd-guides-install">Copy</button>
+      </div>
+      <pre><code id="cmd-guides-install">claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
+    </div>
+    <p style="margin-top:.65rem;font-size:.86rem">Start with <code>/confighub:why</code> and <code>/confighub:changes</code> right in chat. Once <code>cub</code> is on your PATH, run <code>cub repo attach</code> to add quiet PR reviews and stack guards, or browse <a href="../../docs/examples/walkthroughs/README.html">all 54 interactive walkthroughs →</a>.</p>
   </div>
 
   <footer class="foot">
-    <span>CONFIGHUB · WALKTHROUGHS (HUMAN VO PAGES + AGENT .MD)</span>
+    <span>CONFIGHUB · WALKTHROUGHS (HUMAN GUIDES + AGENT .MD)</span>
     <span class="foot-nav">
       <a href="../demos.html">← 05 Demos</a>
       <a href="../starters.html">07 Starters →</a>

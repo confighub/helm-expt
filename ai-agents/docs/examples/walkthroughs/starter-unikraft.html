@@ -42,7 +42,7 @@
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Starter · unikraft</span>
   <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge">v0.99.60 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="put-an-approved-setting-live-on-your-unikraft-cloud-service">Put an approved setting live on your Unikraft Cloud service</h1>
@@ -87,7 +87,7 @@
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre data-wt-pre><span class="wt-prompt">$</span> /confighub:staging --unikraft SERVICE</pre>
+        <pre data-wt-pre><span class="wt-prompt">claude&gt;</span> /confighub:staging --unikraft SERVICE</pre>
         <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/confighub:staging --unikraft SERVICE in the app&#x27;s folder, in Claude Code</p>
       </div>
       <div class="wt-agent-say">
@@ -210,15 +210,6 @@ curl -fsS &quot;$(jq -r .endpoint app/.confighub-unikraft.json)&quot;</code></pr
 <p>Two Claude Sonnet 5.5 pilots with the Claude plugin ran a local rehearsal of the packaged stand-in contract. Both passed the result check (2 of 2). The pilots exercised the stand-in only. Ten simulated readers noticed the result. One reported friction, and the Claude plugin showed no next-step offer.</p>
 </details>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">When you're ready for a hub · Persistent config across ephemeral sandboxes</p>
-  <h3>Running short-lived sandboxes in CI, Daytona, or Unikraft?</h3>
-  <p>Promote captured config to a Local Hub or Cloud Hub with <code>cub local push</code> and launch agents with <code>cub agent run claude|codex|agy --test</code> so sandboxes hold only scoped staging credentials.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -280,7 +271,7 @@ curl -fsS &quot;$(jq -r .endpoint app/.confighub-unikraft.json)&quot;</code></pr
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

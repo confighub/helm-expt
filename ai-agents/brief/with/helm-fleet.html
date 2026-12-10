@@ -112,17 +112,19 @@
       <span>Stage a fleet-wide rightsizing or CVE fix (agent proposes, human approves once)</span>
       <button type="button" data-copy-target="cmd-hf-run">Copy</button>
     </div>
-    <pre><code id="cmd-hf-run"># 1. Find every affected workload across the fleet
-cub unit list --where "Data.image LIKE '%nginx:1.25%'"
+    <pre><code id="cmd-hf-run"># 1. Find every matching workload across the fleet (1 structured query vs. scraping 50 repos)
+cub unit list --where "Labels.app = 'web' AND Labels.tier = 'prod'"
 
-# 2. Open a provisional ChangeSet (nothing releases until closed &amp; approved)
+# 2. Open a provisional ChangeSet across variants (nothing releases until closed &amp; approved)
 cub changeset create --space acme-base raise-web-memory \
   --description "Raise web memory to 1Gi: OOMKilled 14x in 24h in prod-use1"
+cub variant changeset open --where-space "ComponentID = '&lt;acme&gt;'" --changeset acme-base/raise-web-memory
 
-# 3. Apply structured update across matching units &amp; preview every variant
+# 3. Apply typed update &amp; preview exact mutations across every cluster before closing
 cub function set --space acme-base --changeset acme-base/raise-web-memory \
   --unit deployment set-container-resources web all "" 1Gi 1
 cub variant promote --where-space "ComponentID = '&lt;acme&gt;'" --dry-run -o mutations
+cub variant changeset close --where-space "ComponentID = '&lt;acme&gt;'" --changeset acme-base/raise-web-memory
 
 # 4. Human reviews one clean diff and approves once (CLI or Web GUI on phone/desktop)
 cub variant approve --change-order acme-base/raise-web-memory</code></pre>
@@ -130,8 +132,8 @@ cub variant approve --change-order acme-base/raise-web-memory</code></pre>
 
   <section class="term-band" aria-label="Token impact">
     <p class="term-kicker">Token &amp; context impact · Structured fleet queries vs. repo scraping</p>
-    <div class="term-row"><span class="term-ok"><b>~200 tokens</b> (38 ms)</span><span class="term-val"><code>cub unit list --where</code> returns the exact matching workloads across 50 clusters instead of reading 50 Git repos and hundreds of YAML manifests into context.</span></div>
-    <div class="term-row"><span class="term-ok"><b>One typed mutation</b></span><span class="term-val">Apply one verified ChangeSet across the fleet and preview every variant with <code>--dry-run -o mutations</code> before human approval.</span></div>
+    <div class="term-row"><span class="term-ok"><b>1 structured query</b></span><span class="term-val"><code>cub unit list --where</code> returns only the exact matching workloads across 50 clusters instead of reading 50 Git repos and hundreds of YAML manifests into context.</span></div>
+    <div class="term-row"><span class="term-ok"><b>One typed ChangeSet</b></span><span class="term-val">Preview every variant with <code>--dry-run -o mutations</code> before human approval; Helm/Argo/Flux consume rendered OCI revisions without fighting over field ownership.</span></div>
   </section>
 
   <div class="warm-box" style="margin-top:1.75rem">

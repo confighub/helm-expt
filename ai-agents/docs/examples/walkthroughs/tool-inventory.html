@@ -42,7 +42,7 @@
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Tool · inventory</span>
   <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge">v0.99.60 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="what-your-gitops-repository-deploys-before-you-change-it-confighubinventory">What your GitOps repository deploys, before you change it: <code>/confighub:inventory</code></h1>
@@ -245,15 +245,6 @@ cd .. &amp;&amp; rm -rf platform-gitops</code></pre></div>
 test -z &quot;$(git status --short)&quot;</code></pre></div>
 <p>Ran on a development build of the Claude plugin, 23 November 2026, on macOS: the slash command in a real Claude Code session printed step 3's lists, the offline run in step 6 printed the same, and <code>git status</code> stayed empty. One agent session given the request above wrote an ANSWER.md that passed the check, naming the label, the library chart, the GPU operator chart and us-east's file, and said the cluster list is kept in Argo CD. The arms have not been run. Step 8 ran on a development build on 24 November 2026, on macOS: the review rendered us-east's Application with 6 replicas, with the commit's message as the reason, and the repository was left unchanged.</p>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">Continuous path · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
-  <h3>Start with offline inventory & OCI bundles, scale to 100 clusters</h3>
-  <p>Run <code>cub repo inventory</code>, <code>cub repo drift</code>, and <code>cub bundle build</code> locally with zero server, then connect to Cloud Hub for fleet ChangeSets, RBAC/SSO, and one-tap approvals via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -315,7 +306,7 @@ test -z &quot;$(git status --short)&quot;</code></pre></div>
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

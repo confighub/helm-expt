@@ -42,7 +42,7 @@
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 28</span>
   <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge">v0.99.60 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="28-three-agents-zero-shared-chat-history-one-operational-memory">28. Three agents, zero shared chat history, one operational memory</h1>
@@ -181,15 +181,6 @@ CUB_CONFIG=&quot;$HOME/.confighub-agent-agy-oncall&quot; CUB_CONTEXT=agy-oncall 
 <p>26 November 2026, on published <code>confighub-mini-0.11.1-mini.41</code> (macOS arm64). Three scoped service accounts (<code>claude-dev</code>, <code>codex-ops</code>, <code>agy-oncall</code>) ran Acts 1–3 with zero shared chat history. <code>codex-ops</code> self-approval was refused by ConfigHub; human owner approved hardened release and <code>agy-oncall</code>'s surgical <code>FX_CACHE_TTL_SEC=15</code> fix; final <code>fx-api-live</code> held <code>FX_POLL_INTERVAL_MS=1000</code>, <code>FX_RATE_LIMIT_RPM=10</code>, <code>FX_CACHE_TTL_SEC=15</code>, and <code>FX_SPREAD_BPS=25</code>.</p>
 </details>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">When you're ready for a hub · Cross-machine & cloud sandbox fleets</p>
-  <h3>Coordinating agents across laptops, CI, c3agent, or google/ax?</h3>
-  <p>Push local history to Cloud Hub with <code>cub local push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -251,7 +242,7 @@ CUB_CONFIG=&quot;$HOME/.confighub-agent-agy-oncall&quot; CUB_CONTEXT=agy-oncall 
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

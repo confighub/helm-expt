@@ -447,12 +447,12 @@
 
   <div class="cmd-panel-wrap" data-topo-cmd>
     <div class="cmd-tabs" role="tablist" aria-label="Choose your console">
-      <button type="button" role="tab" id="cmd-tab-claude" aria-controls="cmd-panel" aria-selected="true" data-cmd="claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub repo attach">Claude Code</button>
+      <button type="button" role="tab" id="cmd-tab-claude" aria-controls="cmd-panel" aria-selected="true" data-cmd="claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub">Claude Code</button>
       <button type="button" role="tab" id="cmd-tab-codex" aria-controls="cmd-panel" aria-selected="false" tabindex="-1" data-cmd="[ -d &quot;$HOME/confighub-mini-plugin&quot; ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin &quot;$HOME/confighub-mini-plugin&quot; &amp;&amp; &quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup">Codex CLI</button>
       <button type="button" role="tab" id="cmd-tab-agy" aria-controls="cmd-panel" aria-selected="false" tabindex="-1" data-cmd="[ -d &quot;$HOME/confighub-mini-plugin&quot; ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin &quot;$HOME/confighub-mini-plugin&quot; &amp;&amp; mkdir -p &quot;$HOME/.gemini/config/plugins&quot; &amp;&amp; ln -sfn &quot;$HOME/confighub-mini-plugin/plugins/confighub&quot; &quot;$HOME/.gemini/config/plugins/confighub&quot;">Google Antigravity</button>
     </div>
     <div class="cmd-row" role="tabpanel" id="cmd-panel" aria-labelledby="cmd-tab-claude">
-      <code data-cmd-out>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub repo attach</code>
+      <code data-cmd-out>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code>
       <button type="button" class="topo-copy" data-topo-copy aria-label="Copy install command">Copy</button>
     </div>
   </div>

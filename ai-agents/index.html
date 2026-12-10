@@ -215,10 +215,10 @@
 
     <div class="install-pane" data-pane="claude">
       <div class="install-cmd">
-        <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub repo attach</code></pre>
+        <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
         <button class="copy-lite" type="button" data-copy>Copy</button>
       </div>
-      <p class="install-note">Use <code>/confighub:why</code>, <code>/confighub:changes</code>, and <code>/confighub:staging</code> right inside Claude Code. <code>cub repo attach</code> auto-detects Vercel, Fly, Stripe, <code>nono</code>, or Helm and adds quiet PR reviews.</p>
+      <p class="install-note">Hooks activate immediately with zero <code>cub</code> install. Start inside Claude Code with <code>/confighub:why</code>, <code>/confighub:changes</code>, and <code>/confighub:staging</code> (or run <code>cub repo attach</code> once <code>cub</code> is installed to add quiet PR reviews and stack guards).</p>
     </div>
 
     <div class="install-pane" data-pane="codex" hidden>
@@ -309,18 +309,19 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
   </section>
   <p class="source-note">Try the 60-second 2-prompt self-test on your own models: <a href="brief/trust.html#self-test">Trust &amp; self-test →</a></p>
 
-  <!-- Complete Vo Site Directory — nothing hidden or lost -->
+  <!-- Complete Site Directory — nothing hidden or lost -->
   <h2 class="section-hd" id="open">Everything on this site</h2>
-  <p class="section-sub">Every Vo guide, deck, deep reference, interactive storyboard, and raw Markdown file for coding agents.</p>
+  <p class="section-sub">Every guide, walkthrough, starter, interactive storyboard, and raw Markdown file for coding agents.</p>
 
   <div class="dir-grid">
     <div class="dir-col">
-      <h3>Vo Brief &amp; Walkthroughs</h3>
+      <h3>Brief, Guides &amp; Walkthroughs</h3>
       <ul class="dir-list">
-        <li><a href="brief/index.html">01 Short Brief (5 pages)</a><span>Narrative</span></li>
-        <li><a href="brief/with/index.html">06 Using ConfigHub (6 guides)</a><span>HTML + .md</span></li>
-        <li><a href="brief/starters.html">07 Starters (17 YAML + 3 GitOps)</a><span>starters.md</span></li>
-        <li><a href="brief/stories.html">08 Field Stories (35 transcripts)</a><span>stories.md</span></li>
+        <li><a href="brief/index.html">Short Brief (5 pages)</a><span>Narrative</span></li>
+        <li><a href="brief/with/index.html">Using ConfigHub (6 guides)</a><span>HTML + .md</span></li>
+        <li><a href="docs/examples/walkthroughs/README.html">All 54 Runnable Walkthroughs</a><span>Interactive</span></li>
+        <li><a href="brief/starters.html">Starters (17 YAML + 3 GitOps)</a><span>starters.md</span></li>
+        <li><a href="brief/stories.html">Field Stories (34 transcripts)</a><span>stories.md</span></li>
         <li><a href="brief/demos.html">Video Demos (15–20s clips)</a><span>MP4 + GIF</span></li>
         <li><a href="brief/factory-deck.html">AI Operations Factory Deck</a><span>8 slides</span></li>
       </ul>

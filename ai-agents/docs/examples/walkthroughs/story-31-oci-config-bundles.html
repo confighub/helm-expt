@@ -42,7 +42,7 @@
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 31</span>
   <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge">v0.99.60 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="new-12-factor--immutable-oci-config-bundles-kubernetes-136-image-volumes">New 12-Factor &amp; Immutable OCI Config Bundles (Kubernetes 1.36+ Image Volumes)</h1>
@@ -111,7 +111,7 @@
 </div>
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
-<p>You need: the ConfigHub plugin (<strong>Zero Hub</strong>) and a service implementing <code>--config</code>, <code>--print-default-config</code>, and <code>--validate-config</code> (20-line Go example below). <em>(<code>cub bundle ...</code> remains a silent compatibility alias.)</em></p>
+<p>You need: the ConfigHub plugin (<strong>Zero Hub</strong>) and a service implementing <code>--config</code>, <code>--print-default-config</code>, and <code>--validate-config</code> (20-line Go example below). <em>(<code>cub mini bundle ...</code> remains a silent compatibility alias.)</em></p>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -203,15 +203,6 @@ cat k8s-podspec.yaml</code></pre></div></li>
 </blockquote>
 <p>This proves: a New 12-Factor service wired with <code>.confighub-bundle.yaml</code> and <code>cub bundle</code> builds a deterministic OCI bundle and hardened Kubernetes 1.36+ <code>volumes[].image</code> PodSpec with zero in-place <code>ConfigMap</code> drift.</p>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">Continuous path · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
-  <h3>Start with offline inventory & OCI bundles, scale to 100 clusters</h3>
-  <p>Run <code>cub repo inventory</code>, <code>cub repo drift</code>, and <code>cub bundle build</code> locally with zero server, then connect to Cloud Hub for fleet ChangeSets, RBAC/SSO, and one-tap approvals via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -273,7 +264,7 @@ cat k8s-podspec.yaml</code></pre></div></li>
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

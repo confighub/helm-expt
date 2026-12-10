@@ -42,7 +42,7 @@
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Starter · parameter store</span>
   <span class="wt-badge wt-stage">Plugin (Zero Hub)</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge">v0.99.60 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="an-app-that-reads-aws-parameter-store-with-production-behind-your-approval">An app that reads AWS Parameter Store, with production behind your approval</h1>
@@ -300,15 +300,6 @@ cub space delete --recursive billing-file-proposals</code></pre></div>
 </ul>
 </details>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">When you're ready for a hub · Persistent team staging</p>
-  <h3>Outgrowing 2-hour invites?</h3>
-  <p>Move from expiring <code>cub env share --proxy</code> invites to persistent team staging, RBAC, and audited production approvals in one command: <code>cub local push</code>.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -370,7 +361,7 @@ cub space delete --recursive billing-file-proposals</code></pre></div>
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

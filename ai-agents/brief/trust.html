@@ -207,7 +207,7 @@
       <span class="num-id">03</span>
       <div class="num-body">
         <h2>Three-layer boundary: Core is not Vault, an LLM gateway, or a kernel sandbox</h2>
-        <p>ConfigHub Core stores non-secret config, wiring, and approvals only — pair it with <code>vault://</code> / <code>1password://</code> / Secret Manager, LiteLLM, or <code>nono</code>. Self-hosted <code>agentauth-server</code> works today (<a href="../auth.md"><code>auth.md</code></a>); hosted <code>confighub.com</code> relay endpoints are Provisional. <a href="../docs/limits.html">Full limits doc →</a></p>
+        <p>ConfigHub Core stores non-secret config, wiring, and approvals only — pair it with <code>vault://</code> / <code>1password://</code> / Secret Manager, LiteLLM, or <code>nono</code>. Normal Plugin (Zero Hub mode) hooks make zero outbound network calls; only when you explicitly run <code>cub env share</code> does the CLI contact the opt-in stateless relay (<code>https://confighub-env-relay.fly.dev</code> by default, or your own self-hosted <code>agentauth-server</code> via <code>--server</code> — see <a href="../auth.md"><code>auth.md</code></a>). <a href="../docs/limits.html">Full limits doc →</a></p>
       </div>
     </li>
   </ul>

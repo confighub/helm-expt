@@ -21,6 +21,6 @@
 - **Cross-console swarms** (`../docs/examples/walkthroughs/story-35-cross-console-swarms.html`): shared `--git-common-dir` journal across worktrees, OSC 7501 pane alerts (`with/rex.md`), and global `cub agent halt`.
 
 ## 30-Second Install
-- **Claude Code:** `claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub && cub repo attach`
+- **Claude Code:** `claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub `
 - **Codex CLI:** clone `--branch v0 https://github.com/confighubai/confighub-mini-plugin` and run `plugins/confighub/bin/confighub agent setup` (then `/hooks` inside `codex`).
 - **Google Antigravity:** symlink `plugins/confighub` into `~/.gemini/config/plugins/confighub`.

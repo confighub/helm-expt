@@ -42,7 +42,7 @@
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Tool · nono daytona</span>
   <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+  <span class="wt-badge">v0.99.60 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="run-autonomous-sandboxes-safely-with-nono-daytona-and-mini-exec">Run autonomous sandboxes safely with <code>nono</code>, Daytona, and <code>mini exec</code></h1>
@@ -194,15 +194,6 @@ confighub mini lock --unlock STRIPE_MODE</code></pre></div>
 <p>30 November 2026: Go unit and hook tests (<code>TestSandboxExec*</code>, <code>TestDeclarativeConnections*</code>, <code>TestFieldLocks*</code>, <code>TestUndo*</code>, <code>TestRenderWaitingCard*</code>, <code>TestPullSandboxConfig</code>) pass on <code>0.11.24-mini.51</code> and plugin <code>0.99.34</code> (plus <code>#1044</code> for boot-pull, <code>SIGTERM</code> capture, <code>confighub env shell --capture-on-exit</code>, and <code>google-ax</code>). A live EU Daytona sandbox run (<code>daytona create</code> + <code>confighub mini exec --app shop --env sandbox --mode test --file app.env --capture -- daytona exec ...</code>) verified pre-boot <code>sk_live_</code> blocking, auto-proposed <code>BATCH_SIZE: 120 → 240</code> into <code>shop-base</code> (<code>shop-staging updated</code>, <code>shop-live waiting</code>), displayed it in <code>cub changeorder list</code>, and deleted the sandbox cleanly.</p>
 </details>
 </details>
-
-</section>
-<div class="warm-box">
-  <p class="box-kicker">When you're ready for a hub · Persistent config across ephemeral sandboxes</p>
-  <h3>Running short-lived sandboxes in CI, Daytona, or Unikraft?</h3>
-  <p>Promote captured config to a Local Hub or Cloud Hub with <code>cub local push</code> and launch agents with <code>cub agent run claude|codex|agy --test</code> so sandboxes hold only scoped staging credentials.</p>
-</div>
-
-
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -264,7 +255,7 @@ confighub mini lock --unlock STRIPE_MODE</code></pre></div>
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          return '<span class="wt-prompt">$</span> ' + esc;
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

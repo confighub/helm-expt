@@ -111,16 +111,20 @@ cub repo attach --write-pr-review --write-agents --write-starter</code></pre>
 
   <div class="snip">
     <div class="snip-hd">
-      <span>2 · Stop pasting .env in Slack (share working staging + capped test proxy)</span>
+      <span>2a · Owner · Share staging + capped OpenAI &amp; Stripe test proxy</span>
       <button type="button" data-copy-target="cmd-vs-share">Copy</button>
     </div>
-    <pre><code id="cmd-vs-share"># Share non-secret staging env + a 50-request, 2-hour proxy for OpenAI &amp; Stripe test mode
-cub env share myapp --mode test --ttl 7200 --max-requests 50 \
+    <pre><code id="cmd-vs-share">cub env share myapp --mode test --ttl 7200 --max-requests 50 \
   --proxy openai=OPENAI_API_KEY \
-  --proxy stripe=STRIPE_TEST_KEY
+  --proxy stripe=STRIPE_TEST_KEY</code></pre>
+  </div>
 
-# Teammate runs the app in memory — nothing written to disk, raw keys never leave your laptop
-cub env join &lt;invite-url&gt; -- npm run dev</code></pre>
+  <div class="snip">
+    <div class="snip-hd">
+      <span>2b · Teammate · Run in memory (replace INVITE_URL; nothing written to disk)</span>
+      <button type="button" data-copy-target="cmd-vs-join">Copy</button>
+    </div>
+    <pre><code id="cmd-vs-join">cub env join "$INVITE_URL" -- npm run dev</code></pre>
   </div>
 
   <div class="snip">

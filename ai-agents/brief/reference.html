@@ -96,11 +96,11 @@
       </tr>
       <tr>
         <td><code>cub env</code></td>
-        <td><code>share</code>, <code>join</code>, <code>exec</code> (<code>--mode test --capture</code>), <code>preview</code>, <code>shell</code>, <code>try</code> — in-memory staging env sharing (<a href="with/env-share.html">Vo guide</a>), sandbox boot checks, and isolated local previews.</td>
+        <td><code>share</code>, <code>join</code>, <code>exec</code> (<code>--mode test --capture</code>), <code>preview</code>, <code>shell</code>, <code>try</code> — in-memory staging env sharing (<a href="with/env-share.html">Env Share guide</a>), sandbox boot checks, and isolated local previews.</td>
       </tr>
       <tr>
         <td><code>cub agent</code></td>
-        <td><code>why</code>, <code>changes</code> (<code>--verify</code>, <code>--export-html</code>, <code>--export-md</code>), <code>lock</code>, <code>undo</code>, <code>halt</code>, <code>card</code>, <code>permissions</code>, <code>checks</code>, <code>require-approval</code>, <code>reach</code>, <code>revoke</code>, <code>auth</code>, <code>setup</code>.</td>
+        <td><code>why</code>, <code>status</code>, <code>changes</code> (<code>--verify</code>, <code>--export-html</code>, <code>--export-md</code>), <code>lock</code>, <code>undo</code>, <code>halt</code>, <code>card</code>, <code>permissions</code>, <code>checks</code>, <code>require-approval</code>, <code>run</code>, <code>reach</code>, <code>revoke</code>, <code>auth</code>, <code>setup</code>.</td>
       </tr>
       <tr>
         <td><code>cub bundle</code></td>
@@ -120,11 +120,11 @@
       </tr>
       <tr>
         <td><code>cub local</code></td>
-        <td><code>start</code>, <code>stop</code>, <code>status</code>, <code>uninstall</code>, <code>connect</code>, <code>offer</code>, <code>copy</code>, <code>to-hub</code>.</td>
+        <td><code>start</code>, <code>stop</code>, <code>status</code>, <code>open</code>, <code>staging</code>, <code>push</code>, <code>uninstall</code>, <code>connect</code>, <code>offer</code>, <code>copy</code>, <code>to-hub</code> (carries local file history, MCP calls, and field locks idempotently).</td>
       </tr>
       <tr>
         <td>Fleet &amp; K8s governance</td>
-        <td><code>cub resource list --where ...</code> · <code>cub unit blame UNIT --space SPACE</code> · <code>cub unit set-guard UNIT --space SPACE --guard "..."</code> (lock rightsized CPU/memory or images against overwrite).</td>
+        <td><code>cub unit list --where ...</code> · <code>cub unit blame</code> · <code>cub unit set-guard</code> · <code>cub draft create|diff|propose</code> · <code>cub changeset create</code> · <code>cub variant changeset open|close</code> · <code>cub function set</code> · <code>cub variant promote --dry-run -o mutations</code>.</td>
       </tr>
     </tbody>
   </table>
