@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ConfigHub + nono: pair OS kernel sandboxing with zero-live-key config guards, brokered test proxies, and teardown handoff.">
+<title>ConfigHub + nono Sandbox · Walkthrough</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../editorial.css">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">WALKTHROUGH 03 · NONO SANDBOX</span>
+  </header>
+
+  <nav class="pager-top" aria-label="Walkthrough pages">
+    <a href="index.html">All guides</a>
+    <a href="rex.html">01 Rex</a>
+    <a href="multi-agent.html">02 Multi-Agent</a>
+    <a href="nono.html" aria-current="page">03 nono</a>
+    <a href="vercel-stripe.html">04 Vercel &amp; Stripe</a>
+    <a class="pager-back" href="nono.md">nono.md ↗</a>
+  </nav>
+
+  <p class="kicker">ConfigHub + nono</p>
+  <h1><code>nono</code> locks down the OS. ConfigHub locks down the config inside it.</h1>
+  <p class="lead">An OS sandbox stops an agent from escaping the folder or hitting unauthorized hosts — but it can't stop you from accidentally booting the sandbox with a live Stripe key, and it loses every tuned setting when the sandbox tears down. Pairing <code>nono</code> with ConfigHub closes both gaps.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Running agents inside <code>nono</code>?</strong> Hand the dense runbook to your agent to wire boot checks and teardown capture.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/nono.md and configure nono sandbox boot checks, test-mode key refusal, and teardown config capture for this repo.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="nono.md">For agents (nono.md) ↗</a>
+    </div>
+  </div>
+
+  <section class="term-band" aria-label="Two boundaries working together">
+    <p class="term-kicker">Two clean boundaries · Zero overlap</p>
+    <div class="term-row"><span class="term-ok"><b>nono</b> · OS kernel boundary</span><span class="term-val">Confines filesystem paths, processes, and network egress</span></div>
+    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> · boot gate</span><span class="term-val">Refuses <code>sk_live_*</code>, <code>whsec_live_*</code>, or prod DB URLs before the sandbox starts</span></div>
+    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> · key proxy</span><span class="term-val">Brokers capped, expiring OpenAI/Stripe-test calls so raw keys never enter the sandbox</span></div>
+    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> · teardown</span><span class="term-val">Captures scrubbed config changes &amp; reasons before <code>nono</code> deletes the container</span></div>
+  </section>
+
+  <ol class="num-list">
+    <li>
+      <span class="num-id">01</span>
+      <div class="num-body">
+        <h2>Refuse live keys before the sandbox ever boots</h2>
+        <p>Wrap your <code>nono</code> launch with <code>cub env exec --mode test --capture</code>. If a live production credential accidentally sits in <code>.env</code> or your shell, boot fails immediately before the agent can read a single byte.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">02</span>
+      <div class="num-body">
+        <h2>Give the sandbox API access without giving it your API key</h2>
+        <p>Need the sandboxed agent to test OpenAI, Anthropic, Stripe test mode, or Resend? Use <code>--proxy</code> to hand it a request-capped, expiring local proxy — the real API key never enters <code>nono</code>'s environment.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">03</span>
+      <div class="num-body">
+        <h2>Keep tuned settings when the sandbox disappears</h2>
+        <p>When the agent finishes (or hits its 300-second timeout), <code>--capture</code> saves a clean, secret-free diff of every config change and why the agent made it — ready for you to review and keep or discard.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Run a coding agent inside nono with safe test-mode config &amp; teardown capture</span>
+      <button type="button" data-copy-target="cmd-nono-run">Copy</button>
+    </div>
+    <pre><code id="cmd-nono-run"># Boot nono strictly in test mode (refuses sk_live_ / prod keys) and capture config diffs on exit
+cub env exec --mode test --capture -- \
+  nono run --allow-cwd -- claude -p "Fix checkout timeout and verify tests"</code></pre>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Built-in nono starter defaults (starters/nono.yaml)</span>
+      <button type="button" data-copy-target="cmd-nono-env">Copy</button>
+    </div>
+    <pre><code id="cmd-nono-env">NONO_SANDBOX_MODE=test        # refuses live keys at boot; live requires approval
+NONO_NETWORK_POLICY=restricted # limits egress to approved services
+NONO_TIMEOUT_SECONDS=300       # bounds stalled runs cleanly
+NONO_CAPTURE_HANDOFF=true      # saves scrubbed config diffs before teardown</code></pre>
+  </div>
+
+  <footer class="foot">
+    <span>PAIRS WITH NONO, DAYTONA, UNIKRAFT &amp; DEVCONTAINERS</span>
+    <span class="foot-nav">
+      <a href="multi-agent.html">← 02 Multi-Agent</a>
+      <a href="vercel-stripe.html">04 Vercel &amp; Stripe →</a>
+    </span>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

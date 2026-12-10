@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ConfigHub + Rex: run parallel coding agents without config collisions, with native OSC 7501 pane badges and phone alerts.">
+<title>ConfigHub + Rex · Walkthrough</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../editorial.css">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">WALKTHROUGH 01 · REX</span>
+  </header>
+
+  <nav class="pager-top" aria-label="Walkthrough pages">
+    <a href="index.html">All guides</a>
+    <a href="rex.html" aria-current="page">01 Rex</a>
+    <a href="multi-agent.html">02 Multi-Agent</a>
+    <a href="nono.html">03 nono</a>
+    <a href="vercel-stripe.html">04 Vercel &amp; Stripe</a>
+    <a class="pager-back" href="rex.md">rex.md ↗</a>
+  </nav>
+
+  <p class="kicker">ConfigHub + Rex</p>
+  <h1>Run 4 parallel agents in Rex without one undoing another.</h1>
+  <p class="lead">Rex makes it easy to run Claude, Codex, and Antigravity side-by-side in panes and check in from your phone. ConfigHub stops a second pane from quietly resetting your first pane's config — and lights up Rex's pane badge and mobile alert the instant an agent touches production.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Want your agent to set this up?</strong> Hand it the dense spec with exact <code>init.lua</code> and OSC 7501 checks.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/rex.md and wire ConfigHub + Rex OSC 7501 alerts on this machine, then run the verification check.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="rex.md">For agents (rex.md) ↗</a>
+    </div>
+  </div>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>Watch it happen (20 seconds)</h2>
+      <span class="demo-tag">Plugin (Zero Hub mode) + OSC 7501</span>
+    </div>
+    <p class="demo-caption">Pane 1 raises <code>RATE_LIMIT</code> to 600 for checkout. Later, Pane 4 works on a billing PR in another worktree, tries to reset <code>.env</code> back to 100, and tries to run <code>fly secrets set</code> on prod. ConfigHub stops both before disk, flashes Rex's badge, and pings your phone.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/rex-live-catch-poster.png?v=4">
+      <source src="../../assets/rex-confighub-20s-demo.mp4?v=4" type="video/mp4">
+    </video>
+  </article>
+
+  <ol class="num-list">
+    <li>
+      <span class="num-id">01</span>
+      <div class="num-body">
+        <h2>Install the local plugin (no account, no server)</h2>
+        <p>Works underneath Claude Code, Codex CLI, and Antigravity in <strong>Plugin (Zero Hub mode)</strong>. Normal code edits pass straight through with zero overhead.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">02</span>
+      <div class="num-body">
+        <h2>Native Rex badges &amp; phone alerts work automatically</h2>
+        <p>Whenever ConfigHub pauses a conflicting config write or production command, it emits a native <strong>OSC 7501</strong> status signal directly to <code>/dev/tty</code> — so Rex highlights the waiting pane and alerts your phone, then clears the badge as soon as the agent recovers.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">03</span>
+      <div class="num-body">
+        <h2>Hit quota in Pane 1? Switch tools in Pane 2 without losing context</h2>
+        <p>If Claude hits a usage limit mid-task, open Codex or Antigravity on the same folder. ConfigHub replays your prior config decision and reason automatically so the new tool doesn't start from scratch.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Step 1 · Install plugin</span>
+      <button type="button" data-copy-target="cmd-rex-install">Copy</button>
+    </div>
+    <pre><code id="cmd-rex-install">claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; \
+claude plugin install confighub@confighub</code></pre>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Step 2 · Optional ~/.config/rex/init.lua badge listener</span>
+      <button type="button" data-copy-target="cmd-rex-lua">Copy</button>
+    </div>
+    <pre><code id="cmd-rex-lua">-- Rex listens for OSC 7501 state=blocked / state=clear automatically.
+-- Optional: forward ConfigHub holds to mobile push notifications.
+rex.on("osc7501", function(pane, ev)
+  if ev.app == "confighub" and ev.state == "blocked" then
+    rex.notify({ title = "ConfigHub hold · " .. pane.title, body = ev.msg })
+  end
+end)</code></pre>
+  </div>
+
+  <article class="demo-block" style="border-bottom:none;padding-bottom:0;margin-top:2rem">
+    <div class="demo-meta">
+      <h2>Bonus: Mid-flight quota rollover (Claude → Codex → Antigravity)</h2>
+      <span class="demo-tag">Zero handoff notes required</span>
+    </div>
+    <p class="demo-caption">Claude hits quota without writing a handoff file. Codex opens cold in the next Rex pane, receives Claude's exact prior reason, and keeps the working setting intact.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/rex-quota-rollover-poster.png?v=4">
+      <source src="../../assets/rex-quota-rollover-demo.mp4?v=4" type="video/mp4">
+    </video>
+  </article>
+
+  <footer class="foot">
+    <span>CONFIGHUB + REX · ALSO WORKS IN GHOSTTY, KITTY &amp; ZELLIJ</span>
+    <span class="foot-nav">
+      <a href="index.html">← All guides</a>
+      <a href="multi-agent.html">02 Multi-Agent →</a>
+    </span>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

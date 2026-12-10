@@ -1,0 +1,77 @@
+# Vercel, Fly.io, Supabase & Stripe Apps — Agent Setup Runbook
+
+Human guide: `https://confighub.github.io/helm-expt/ai-agents/brief/with/vercel-stripe.html`
+Built-in starters: `nextjs-vercel`, `vercel`, `rails-fly`, `stripe`, `supabase`, `openai`, `resend-mail`, `unikraft`
+Target: Attach ConfigHub local guards, safe staging-to-production delivery, PR config review, and zero-key teammate env sharing to a web app repository.
+
+## 1. Detect Existing Stack Signals
+
+Inspect the repository root before proposing changes:
+- Vercel: `.vercel/project.json`, `vercel.json`, `next.config.*`
+- Fly.io: `fly.toml`
+- Cloudflare / Netlify: `wrangler.toml`, `wrangler.json`, `netlify.toml`
+- Managed services in `.env` / `.env.example`: `STRIPE_*`, `SUPABASE_*`, `OPENAI_*`, `RESEND_*`, `DATABASE_URL`
+
+## 2. Production Command Holds (Enforced by Plugin `PreToolUse` Hook)
+
+The following direct production mutations are held so a human approves once instead of letting an agent mutate prod directly:
+- `vercel --prod`, `vercel deploy --prod`, `vercel env add ... production`, `vercel env rm ... production`
+- `fly secrets set`, `fly deploy` (prod apps)
+- `heroku config:set`
+- Any write placing `sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, or prod secret keys into test-mode commands
+
+Approved staging → production path:
+1. Link host once (`vercel link` or `fly launch`).
+2. Stage changes via `/confighub:staging` (or `cub`).
+3. Human approves once: `cub variant approve --change-order`.
+4. Deliver approved settings: `cub repo deliver`.
+
+## 3. Drop-In Repo Artifacts (Optional, Ask User Before Writing)
+
+### A. Quiet PR Config Review Action (`.github/workflows/config-review.yml`)
+```yaml
+name: Configuration review
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: confighubai/confighub-mini-plugin/review@v0
+```
+
+### B. 1-File Non-Secret Starter (`confighub.starter.yaml`)
+```bash
+cub repo starter-export --out confighub.starter.yaml
+```
+Automatically strips every detected credential while preserving non-secret settings and recorded reasons.
+
+### C. Concise `AGENTS.md` Note
+```markdown
+## Config safety
+- Non-secret defaults and reasons are exported in `confighub.starter.yaml` (never commit secrets or `.env`).
+- Never reset working `.env` / `.env.local` values from `.env.example` or run direct production secret/deploy commands (`vercel --prod`, `fly secrets set`, `heroku config:set`) without human approval.
+```
+
+## 4. Safe Teammate Env Handoff (Zero Raw Key Sharing)
+
+```bash
+# Owner creates a test-mode invite (live keys structurally refused):
+cub env share <app> --mode test --ttl 7200 --max-requests 50 \
+  --proxy openai=OPENAI_API_KEY \
+  --proxy stripe=STRIPE_TEST_KEY
+
+# Teammate runs in memory (never writes secrets to disk):
+cub env join <invite-url> -- npm run dev
+```
+
+## 5. Verification Checklist
+
+1. `cub agent status --json` exits `0`.
+2. `cub agent changes --export-md` outputs redacted diff summary with zero secret values.
+3. Confirm no live keys (`sk_live_`, `whsec_live_`) exist in `.env.example` or `confighub.starter.yaml`.
