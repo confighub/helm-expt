@@ -3,15 +3,16 @@
 Machine-readable setup runbooks for AI coding agents (Claude Code, Codex CLI, Google Antigravity).
 Every runbook is paired with a clean Vo human walkthrough page (`.html`) and 15-second demo clip at the same path.
 
-## Available Runbooks (5)
+## Available Runbooks (6)
 
-| # | Stack / Environment | Detect Signals in Repo / Shell | Agent Runbook URL | Runnable Example |
-|---|---|---|---|---|
-| 01 | **Rex terminal (OSC 7501)** | `$TERM_PROGRAM=rex`, `~/.config/rex/init.lua`, multi-pane agent runs | `https://confighub.github.io/helm-expt/ai-agents/brief/with/rex.md` | `confighub-mini-plugin/examples/attach/rex` |
-| 02 | **Multi-Agent (Claude + Codex + Antigravity)** | Multiple harnesses, separate git worktrees, CI sandboxes, Cloud Hub | `https://confighub.github.io/helm-expt/ai-agents/brief/with/multi-agent.md` | — |
-| 03 | **nono OS sandbox** | `nono` binary on PATH, `NONO_SANDBOX_MODE` in `.env` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/nono.md` | `confighub-mini-plugin/examples/attach/nono` |
-| 04 | **Vercel / Fly.io / Supabase / Stripe apps** | `.vercel/project.json`, `vercel.json`, `fly.toml`, `STRIPE_*`, `SUPABASE_*`, `.env` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/vercel-stripe.md` | `confighub-mini-plugin/examples/attach/vercel-stripe` |
-| 05 | **Teammate & sandbox env handoff (`--proxy`)** | Onboarding teammates/contractors/sandboxes without pasting `.env` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md` | `confighub-mini/cmd/agentauth-server` |
+| # | Journey Stage | Stack / Environment | Detect Signals in Repo / Shell | Agent Runbook URL | Runnable Example |
+|---|---|---|---|---|---|
+| 01 | Day 1 (Solo Dev) | **Rex terminal (OSC 7501)** | `$TERM_PROGRAM=rex`, `~/.config/rex/init.lua`, multi-pane agent runs | `https://confighub.github.io/helm-expt/ai-agents/brief/with/rex.md` | `confighub-mini-plugin/examples/attach/rex` |
+| 02 | Week 1 (Team) | **Multi-Agent (Claude + Codex + Antigravity)** | Multiple harnesses, separate git worktrees, CI sandboxes, Cloud Hub | `https://confighub.github.io/helm-expt/ai-agents/brief/with/multi-agent.md` | — |
+| 03 | Day 1 (Sandbox) | **nono OS sandbox** | `nono` binary on PATH, `NONO_SANDBOX_MODE` in `.env` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/nono.md` | `confighub-mini-plugin/examples/attach/nono` |
+| 04 | Day 1 (Web App) | **Vercel / Fly.io / Supabase / Stripe apps** | `.vercel/project.json`, `vercel.json`, `fly.toml`, `STRIPE_*`, `SUPABASE_*`, `.env` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/vercel-stripe.md` | `confighub-mini-plugin/examples/attach/vercel-stripe` |
+| 05 | Week 1 (Handoff) | **Teammate & sandbox env handoff (`--proxy`)** | Onboarding teammates/contractors/sandboxes without pasting `.env` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md` | `confighub-mini/cmd/agentauth-server` |
+| 06 | Month 1 → Q1 (Fleet) | **Helm CVEs, 50-Cluster Rightsizing & AI Ops Factory** | Kubernetes manifests, Helm charts, Argo CD / Flux, multi-cluster Spaces | `https://confighub.github.io/helm-expt/ai-agents/brief/with/helm-fleet.md` | `factory-deck.html` |
 
 ## Base Install (Plugin — Zero Hub mode, v0.99.57+, MIT)
 
