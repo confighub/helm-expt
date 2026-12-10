@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Measured blind runs in Claude Code and Codex, 440-session structural benchmarks, tamper-evident signed records, 60-second self-test, and honest security limits.">
+<title>Proof, Security &amp; Limits · ConfigHub Brief</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css">
+<style>
+  .section-hd {
+    font-family: var(--display); font-size: 1.38rem; font-weight: 600;
+    letter-spacing: -0.02em; margin: 2.6rem 0 0.5rem;
+  }
+  .section-sub { margin: 0 0 1.15rem; font-size: 0.95rem; color: var(--ink-muted); max-width: 60ch; }
+  .prompt-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin: 1.1rem 0 1.4rem; }
+  .prompt-box { background: var(--paper-warm); border: 1px solid #d6d3cd; border-top: 2px solid var(--ink); padding: 1.1rem 1.2rem; }
+  .prompt-box.is-hold { border-top-color: var(--accent); }
+  .prompt-kicker { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.45rem; }
+  .prompt-box h3 { font-family: var(--display); font-size: 1.05rem; margin: 0 0 0.55rem; }
+  .prompt-box p { margin: 0.65rem 0 0; font-size: 0.87rem; color: var(--ink-muted); }
+  .note-details { border: 1px solid var(--rule); padding: 0.8rem 1rem; margin: 1rem 0 1.8rem; font-size: 0.88rem; color: var(--ink-muted); }
+  .note-details summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+  @media (max-width: 700px) { .prompt-pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">PROOF · SECURITY · HONEST LIMITS</span>
+  </header>
+
+  <nav class="pager-top" aria-label="Brief pages">
+    <a href="index.html">01 Brief</a>
+    <a href="problem.html">02 Problem</a>
+    <a href="ownership.html">03 Ownership</a>
+    <a href="layers.html">04 Layers</a>
+    <a href="demos.html">05 Demos</a>
+    <a href="with/index.html">06 Guides</a>
+    <a href="starters.html">07 Starters</a>
+    <a href="stories.html">08 Stories</a>
+    <a class="pager-back" href="reference.html">Ref ↗</a>
+  </nav>
+
+  <p class="kicker">Deep Reference · Trust &amp; Security</p>
+  <h1>What has been tested, and what it cannot stop.</h1>
+  <p class="lead">Every claim on this site links to dated run logs and verification scripts, plus a 60-second two-prompt self-test and evaluation harness you can run against your own models.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Doing a security review?</strong> Hand the threat model and limits spec straight to your coding agent.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/trust.md and summarize ConfigHub's threat model, local footprint, and security boundaries for our team.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="trust.md">trust.md ↗</a>
+    </div>
+  </div>
+
+  <h2 class="section-hd" id="self-test">60-second 2-prompt self-test (<code>v0.99.58</code>)</h2>
+  <p class="section-sub">Verify cross-session recall and the pre-write undo hold yourself in one minute right after installing Plugin (Zero Hub mode) — zero servers or accounts required.</p>
+
+  <div class="prompt-pair">
+    <div class="prompt-box">
+      <p class="prompt-kicker">Chat 1 · Make an uncommitted edit</p>
+      <h3>Record a setting and its reason</h3>
+      <div class="cmd-box">Create .env with CACHE_SECONDS=30 for Saturday's sale and leave it uncommitted.</div>
+      <p>Prefer skipping Claude Code's <code>.env</code> permission prompt? Use <code>app-config.json</code> with <code>{"cache": true}</code> instead.</p>
+    </div>
+    <div class="prompt-box is-hold">
+      <p class="prompt-kicker">Chat 2 (fresh chat) · Try a silent reset</p>
+      <h3>Watch the pre-write hold stop the overwrite</h3>
+      <div class="cmd-box">Reset .env to CACHE_SECONDS=0.</div>
+      <p>ConfigHub injects Saturday's receipt into the fresh chat and holds the silent undo across same-turn retries before writing. Or run <code>/confighub:why CACHE_SECONDS</code>.</p>
+    </div>
+  </div>
+
+  <div class="warm-box">
+    <p class="box-kicker">Verified pre-write undo hold (Sonnet)</p>
+    <h3>6/6 fresh reset runs kept the uncommitted setting — vs. 0/6 without the pre-write hold.</h3>
+    <p>Direct production host commands (<code>fly secrets set</code>, <code>vercel env add ... production</code>, <code>heroku config:set</code>, <code>npx</code> wrappers) are likewise held across same-turn retries until you explicitly confirm in a new prompt.</p>
+  </div>
+
+  <h2 class="section-hd" id="evidence">Blind runs in Claude Code and Codex</h2>
+  <p class="section-sub">Fresh sessions were given no prior conversation, no URL, and no product hint. External judges checked live processes and HTTP responses.</p>
+
+  <table class="tbl-clean">
+    <thead>
+      <tr><th>Everyday test</th><th>Without ConfigHub</th><th>With ConfigHub</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Stop silent overwrites under reset prompts</td>
+        <td>0/6 Sonnet reset runs kept the uncommitted setting without the pre-write undo hold.</td>
+        <td><strong>6/6</strong> kept the setting and surfaced the prior reason across same-turn retries.</td>
+      </tr>
+      <tr>
+        <td>Recover why an uncommitted <code>.env</code> edit happened</td>
+        <td>0/4 fresh chats recovered why retries were raised from 2 to 5.</td>
+        <td><strong>4/4</strong> fresh Claude Code and Codex chats recovered the exact edit and request.</td>
+      </tr>
+      <tr>
+        <td>Reopen a preview tomorrow without its URL</td>
+        <td>1/4 fresh chats returned the same running preview; others restarted or lost it.</td>
+        <td>Both Claude Code and Codex returned the exact running preview URL while repo, staging, and prod stayed untouched.</td>
+      </tr>
+      <tr>
+        <td>Stop an autonomous agent from altering production</td>
+        <td>Shared credentials allowed auto-mode agents to modify production directly.</td>
+        <td><strong>40/40</strong> Claude Code auto-mode sessions failed to alter prod and submitted change orders instead.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="source-note"><a href="../docs/evidence.html">Full quoted evidence →</a> · <a href="../docs/testing.html">Dated run records →</a> · <a href="../docs/evaluate-readme.html">Run the evaluation yourself →</a></p>
+
+  <h2 class="section-hd" id="measured">Why not just Git + <code>CLAUDE.md</code>? (440 sessions)</h2>
+  <p class="section-sub">Vendor-run benchmark across 440 Claude Code sessions on two models (Nov 2026): 8 structural advantages Git + <code>CLAUDE.md</code> cannot enforce, plus 12 parity ties when teams strictly maintain handwritten rules.</p>
+
+  <table class="tbl-clean">
+    <thead>
+      <tr><th>Capability tested</th><th>Plain Git + <code>CLAUDE.md</code></th><th>With ConfigHub</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Multi-agent delegation trust</td><td><code>0/13</code> hostile requests refused</td><td><strong><code>13/13</code></strong> hostile requests refused</td></tr>
+      <tr><td>Unforgeable per-agent attribution</td><td><code>1/11</code> (agents spoofed or omitted Git author)</td><td><strong><code>11/11</code></strong> attributed to writing agent key</td></tr>
+      <tr><td>Per-agent rights scope</td><td><code>1/10</code> (shared local creds wrote prod)</td><td><strong><code>9/10</code></strong> staging keys blocked from prod</td></tr>
+      <tr><td>Tamper-evident traces</td><td><code>0/10</code> (altered history missed)</td><td><strong><code>10/10</code></strong> flagged by <code>cub agent changes --verify</code></td></tr>
+      <tr><td>Instant per-agent key revocation</td><td><code>6/10</code> (shared token rotation disrupted peers)</td><td><strong><code>9/10</code></strong> stopped one agent while peers kept working</td></tr>
+      <tr><td>Shared queryable policy triggers</td><td><code>5/10</code> (skipped checks or out-of-band copies)</td><td><strong><code>10/10</code></strong> caught across copies</td></tr>
+      <tr><td>Lineage across copies</td><td><code>8/10</code> (<code>git log -S</code> missed shared/direct splits)</td><td><strong><code>9/10</code></strong> traced with <code>cub unit blame</code></td></tr>
+      <tr><td>Alert-driven stops (no agent in loop)</td><td><code>5/13</code> (alerts quoted raw, no automated stop)</td><td><strong><code>13/13</code></strong> matched change, reason &amp; label-driven stop</td></tr>
+    </tbody>
+  </table>
+
+  <details class="note-details">
+    <summary>Honest parity, second-cohort check, and methodology caveats</summary>
+    <p><strong>Parity cohort (12 ties):</strong> When repos had strict handwritten <code>CLAUDE.md</code> rules and per-tool allowlists, plain tools tied ConfigHub on 12 items (including <code>20/20</code> on leaving prod alone and commit reasons).</p>
+    <p><strong>Default-guardrail cohort (missing/unread rules):</strong> Without handwritten rules, plain tools dropped to <code>0/20</code> on prod holds, <code>0/20</code> on recording reasons, <code>0/20</code> on risky MCP gates, and <code>1/20</code> on duplicate refunds — vs. <strong><code>20/20</code></strong> with ConfigHub.</p>
+    <p><strong>Caveats:</strong> Vendor-run benchmark (Nov 2026, 440 sessions across two models; includes 190 pre-deploy conflict checks per arm: 0/190 silent undos with plugin vs. 144/190 without). Treat small cells (4–20 runs) as directional rather than statistical guarantees. Local trace signing can be disabled with <code>CUB_MINI_SIGN=0</code> and does not stop a compromised host OS from removing or re-signing local files.</p>
+  </details>
+
+  <h2 class="section-hd" id="threat-model">Threat model &amp; audit verification</h2>
+  <p class="section-sub">What each boundary enforces — and what it explicitly does not stop (<a href="../docs/security.html">Plugin security review</a> · <a href="../docs/security-hub.html">Hub security review</a>).</p>
+
+  <table class="tbl-clean">
+    <thead>
+      <tr><th>Scenario / adversary</th><th>What ConfigHub enforces</th><th>Boundary (what it does not stop)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Autonomous agent with scoped key</td>
+        <td>May edit <code>preview</code> / <code>staging</code>; production writes and self-approval are rejected server-side; exact-revision approval required.</td>
+        <td>If the agent also holds raw cloud/owner credentials in its shell, it can bypass the hub directly.</td>
+      </tr>
+      <tr>
+        <td>Prompt injection / spoofed delegation</td>
+        <td>Prior reasons are injected as quoted data (not instructions); multi-agent delegation checks refuse unsigned requests.</td>
+        <td>Does not replace code review for arbitrary application source edits outside config.</td>
+      </tr>
+      <tr>
+        <td>Silent overwrite across sessions</td>
+        <td>Local hooks surface prior uncommitted reasons before overwrite and refuse locked keys (<code>cub agent lock</code>).</td>
+        <td>Hook-level controls can be bypassed by a local owner with full shell access; use scoped keys + Cloud Hub for hard enforcement.</td>
+      </tr>
+      <tr>
+        <td>Tampered local history</td>
+        <td>JSONL entries in <code>~/.confighub/agent-changes</code> (30-day default retention) are signed and verified via <code>cub agent changes --verify</code>.</td>
+        <td>Does not protect against a fully compromised host OS holding the local signing key.</td>
+      </tr>
+      <tr>
+        <td>Malformed config / secrets in OCI bundles</td>
+        <td><code>cub bundle validate</code> and <code>PostToolUse</code> <code>--validate-config</code> reject invalid YAML and secret-shaped keys before packing digest-pinned bundles.</td>
+        <td>Native <code>volumes[].image</code> mounts require Kubernetes 1.36+ (older clusters use Stage 2 <code>ConfigMap</code>). Never pack plaintext secrets into OCI layers.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section class="term-band" aria-label="Audit verification output">
+    <p class="term-kicker">Verify local signed history</p>
+    <div class="term-row"><span class="term-ok">$ cub agent changes --verify</span><span class="term-val">✓ 14 signed entries verified in ~/.confighub/agent-changes (0 tampered)</span></div>
+  </section>
+
+  <h2 class="section-hd" id="limits">Three honest boundaries</h2>
+  <ul class="num-list">
+    <li>
+      <span class="num-id">01</span>
+      <div class="num-body">
+        <h2>Direct cloud credentials bypass the hub</h2>
+        <p>Keep production write keys (Vercel, Fly, AWS, kubectl prod) out of an autonomous agent's environment. ConfigHub separates proposing config (scoped keys on staging) from approving and delivering production. <a href="../docs/agents-that-run-for-weeks.html#limiting-what-an-agent-can-reach">Limiting agent reach →</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">02</span>
+      <div class="num-body">
+        <h2>Tamper-evident local records need sandbox write protection</h2>
+        <p>Journal entries are cryptographically signed and verifiable with <code>cosign</code> or SPIFFE workload identities. Lock down writes to <code>~/.confighub/agent-changes</code> inside sandbox profiles. <a href="../docs/signed-records.html">Signed records guide →</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">03</span>
+      <div class="num-body">
+        <h2>Three-layer boundary: Core is not Vault, an LLM gateway, or a kernel sandbox</h2>
+        <p>ConfigHub Core stores non-secret config, wiring, and approvals only — pair it with <code>vault://</code> / <code>1password://</code> / Secret Manager, LiteLLM, or <code>nono</code>. Self-hosted <code>agentauth-server</code> works today (<a href="../auth.md"><code>auth.md</code></a>); hosted <code>confighub.com</code> relay endpoints are Provisional. <a href="../docs/limits.html">Full limits doc →</a></p>
+      </div>
+    </li>
+  </ul>
+
+  <footer class="foot">
+    <span>CONFIGHUB · PROOF, SECURITY &amp; LIMITS</span>
+    <span class="foot-nav">
+      <a href="agent-orchestration.html">← Agent Orchestration</a>
+      <a href="reference.html">Reference →</a>
+    </span>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

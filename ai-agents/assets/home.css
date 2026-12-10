@@ -1,45 +1,47 @@
-/* ConfigHub Mini - Landing Page Stylesheet (Sans-serif, High Contrast) */
+/* ConfigHub Mini - Landing Page Stylesheet (Vo Swiss Editorial Skin) */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap");
 
 :root {
   color-scheme: light;
-  --bg: #f8f6f2;
-  --bg-stone: #efeae1;
+  --bg: #ffffff;
+  --bg-stone: #f5f4ef;
   --surface: #ffffff;
-  --surface-recessed: #f4f1ea;
-  --surface-elevated: #faf8f4;
-  --ink: #141311;
-  --ink-2: #35322d;
-  --muted: #555048;
-  --rule: #dcd6cb;
-  --rule-strong: #bbb3a5;
+  --surface-recessed: #f5f4ef;
+  --surface-elevated: #faf8f5;
+  --ink: #171614;
+  --ink-2: #292524;
+  --muted: #57534e;
+  --rule: #e5e2dc;
+  --rule-strong: #171614;
   --accent: #b83b04;
   --accent-ink: #9c3002;
   --accent-hover: #962f02;
-  --accent-soft: #fdf0ea;
-  --accent-border: #e5b39c;
-  --btn-primary-bg: #b83b04;
-  --btn-primary-hover: #962f02;
-  --btn-primary-ink: #ffffff;
+  --accent-soft: #fcf7f4;
+  --accent-border: #e6c6b8;
+  --btn-primary-bg: #171614;
+  --btn-primary-hover: #2e2b27;
+  --btn-primary-ink: #faf8f5;
   --mint: #15803d;
   --mint-ink: #146c35;
   --mint-soft: #eefaf2;
   --mint-border: #9fdcb6;
   --term-bg: #171614;
-  --term-chrome: #23211e;
-  --term-border: #3b3731;
+  --term-chrome: #22201d;
+  --term-border: #2e2b27;
   --term-ink: #faf8f5;
-  --term-muted: #c6bfb4;
+  --term-muted: #a8a29e;
   --closing-bg: #171614;
-  --closing-surface: #23211e;
-  --closing-rule: #34302a;
+  --closing-surface: #22201d;
+  --closing-rule: #2e2b27;
   --closing-ink: #faf8f5;
-  --closing-muted: #c2bbb0;
-  --sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --closing-muted: #a8a29e;
+  --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --display: "Space Grotesk", "DM Sans", -apple-system, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --max-w: 1140px;
-  --gutter: clamp(1.25rem, 4vw, 2.75rem);
-  --r-sm: 5px;
-  --r-md: 9px;
+  --max-w: 1020px;
+  --gutter: clamp(1.25rem, 4.5vw, 3rem);
+  --r-sm: 2px;
+  --r-md: 2px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -2074,4 +2076,49 @@ html:not([data-js="1"]) [data-client-pane="agent"]::before {
   .mh-flow-strip {
     grid-template-columns: 1fr;
   }
+}
+
+/* === Vo Swiss Editorial typography & hairline refinements === */
+h1, h2, h3, .mh-h2, .mh-stat-num {
+  font-family: var(--display);
+  letter-spacing: -0.025em;
+}
+.mh-eyebrow, .mh-lane-kicker, .mh-story-pill, .topnav a, .mh-btn-primary, .mh-btn-secondary, .mh-tabs button {
+  font-family: var(--mono);
+}
+.mh-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.mh-eyebrow-dot {
+  border-radius: 0 !important;
+  width: 9px !important;
+  height: 9px !important;
+  background: var(--accent) !important;
+}
+.eyebrow {
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.topnav a {
+  font-size: 0.73rem;
+  letter-spacing: 0.04em;
+}
+.mh-btn-primary, .mh-btn-secondary {
+  border-radius: 0 !important;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+}
+.mh-story-card, .mh-lane-card, .mh-install-card, .mh-recipe, .mh-why-hooks-card, .mh-selftest-box {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.mh-lane-card {
+  border-top: 2px solid var(--ink) !important;
+}
+.mh-stat-num {
+  font-family: var(--mono);
+  color: var(--accent);
 }
