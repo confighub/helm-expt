@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Five Vo-style walkthroughs with 15-second demo clips — each paired with a dense .md runbook you can hand straight to Claude Code, Codex, or Antigravity.">
+<title>Using ConfigHub · Walkthroughs</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../editorial.css">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">USING CONFIGHUB</span>
+  </header>
+
+  <nav class="pager-top" aria-label="Brief pages">
+    <a href="../index.html">01 Brief</a>
+    <a href="../problem.html">02 Problem</a>
+    <a href="../ownership.html">03 Ownership</a>
+    <a href="../layers.html">04 Layers</a>
+    <a href="../demos.html">05 Demos</a>
+    <a href="index.html" aria-current="page">06 Guides</a>
+    <a href="../starters.html">07 Starters</a>
+    <a href="../stories.html">08 Stories</a>
+    <a class="pager-back" href="../reference.html">Ref ↗</a>
+  </nav>
+
+  <p class="kicker">Walkthroughs</p>
+  <h1>Using ConfigHub</h1>
+  <p class="lead">Pick the tool you already use. Each guide shows what breaks, how ConfigHub stops it in 15 seconds, and includes a plain Markdown file you can hand straight to Claude Code, Codex, or Antigravity to set it up.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Don't want to read setup steps?</strong> Hand the master index straight to your coding agent.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/index.md, detect which stack this repository uses, and follow the matching ConfigHub walkthrough.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="index.md">Master index (.md) ↗</a>
+    </div>
+  </div>
+
+  <div class="filter-bar" role="tablist" aria-label="Filter walkthroughs">
+    <button class="filter-pill is-active" type="button" data-filter="all">All (6)</button>
+    <button class="filter-pill" type="button" data-filter="terminals">Day 1–Week 1 · Terminals</button>
+    <button class="filter-pill" type="button" data-filter="sandboxes">Day 1 · Sandboxes</button>
+    <button class="filter-pill" type="button" data-filter="apps">Day 1 · Web Apps</button>
+    <button class="filter-pill" type="button" data-filter="handoff">Week 1 · Handoff</button>
+    <button class="filter-pill" type="button" data-filter="fleet">Month 1+ · Fleet &amp; Helm</button>
+  </div>
+
+  <ul class="guide-list" id="guideList">
+    <li class="guide-row-rich" data-cat="terminals">
+      <a href="rex.html" aria-label="Watch ConfigHub + Rex demo">
+        <img class="guide-thumb" src="../../assets/rex-live-catch-poster.png?v=4" alt="ConfigHub + Rex 20-second catch">
+      </a>
+      <div>
+        <div class="guide-meta-top">
+          <span class="guide-kicker">01 · Terminals &amp; Swarms · 20s video</span>
+        </div>
+        <h2><a href="rex.html">ConfigHub + Rex</a></h2>
+        <p>Run 4 parallel coding agents in Rex panes without one silently overwriting another's config — with native OSC 7501 pane badges and mobile alerts when an agent touches prod.</p>
+        <div class="guide-inline-actions">
+          <a href="rex.html">Human guide →</a>
+          <a href="rex.md">rex.md (agent) ↗</a>
+          <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/rex">Example ↗</a>
+          <button type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/rex.md and wire ConfigHub + Rex OSC 7501 alerts on this machine.">Copy prompt</button>
+        </div>
+      </div>
+    </li>
+
+    <li class="guide-row-rich" data-cat="terminals">
+      <a href="multi-agent.html" aria-label="Watch Multi-Agent Coordination demo">
+        <img class="guide-thumb" src="../../assets/git-vs-confighub-poster.png?v=1" alt="Plain Git vs ConfigHub side-by-side">
+      </a>
+      <div>
+        <div class="guide-meta-top">
+          <span class="guide-kicker">02 · Multi-Harness · 16s side-by-side + 3-agent Cloud Hub</span>
+        </div>
+        <h2><a href="multi-agent.html">Multi-Agent Coordination (Claude + Codex + Antigravity)</a></h2>
+        <p>Run three AI coding tools across separate worktrees and cloud sandboxes with zero prompt pasting — every edit stamps who, which harness, and why.</p>
+        <div class="guide-inline-actions">
+          <a href="multi-agent.html">Human guide →</a>
+          <a href="multi-agent.md">multi-agent.md (agent) ↗</a>
+          <button type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/multi-agent.md and configure multi-harness ConfigHub session tracking for this repository.">Copy prompt</button>
+        </div>
+      </div>
+    </li>
+
+    <li class="guide-row-rich" data-cat="sandboxes">
+      <a href="nono.html" aria-label="Watch ConfigHub + nono demo">
+        <img class="guide-thumb" src="../../assets/nono-safe-agent-poster.png?v=1" alt="ConfigHub + nono live-key boot refusal">
+      </a>
+      <div>
+        <div class="guide-meta-top">
+          <span class="guide-kicker">03 · Sandboxes · 15s video</span>
+        </div>
+        <h2><a href="nono.html">ConfigHub + nono OS Sandbox</a></h2>
+        <p><code>nono</code> confines the OS kernel; ConfigHub guards the config inside it — refusing live keys before boot, brokering capped test proxies, and capturing tuned settings before teardown.</p>
+        <div class="guide-inline-actions">
+          <a href="nono.html">Human guide →</a>
+          <a href="nono.md">nono.md (agent) ↗</a>
+          <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/nono">Example ↗</a>
+          <button type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/nono.md and set up nono boot checks, test-mode key refusal, and teardown capture.">Copy prompt</button>
+        </div>
+      </div>
+    </li>
+
+    <li class="guide-row-rich" data-cat="apps">
+      <a href="vercel-stripe.html" aria-label="Watch Vercel, Fly.io, Supabase & Stripe demo">
+        <img class="guide-thumb" src="../../assets/vercel-stripe-guard-poster.png?v=1" alt="Vercel & Stripe guard demo">
+      </a>
+      <div>
+        <div class="guide-meta-top">
+          <span class="guide-kicker">04 · Apps &amp; Services · 15s video</span>
+        </div>
+        <h2><a href="vercel-stripe.html">Vercel, Fly.io, Supabase &amp; Stripe</a></h2>
+        <p>For the half of cloud apps that don't use Terraform or Helm: stop agents from leaking <code>sk_live_*</code>, overwriting <code>.env.local</code>, or running direct production CLI commands.</p>
+        <div class="guide-inline-actions">
+          <a href="vercel-stripe.html">Human guide →</a>
+          <a href="vercel-stripe.md">vercel-stripe.md (agent) ↗</a>
+          <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/vercel-stripe">Example ↗</a>
+          <button type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/vercel-stripe.md and attach ConfigHub guards, AGENTS.md contract, and quiet PR review to this repo.">Copy prompt</button>
+        </div>
+      </div>
+    </li>
+
+    <li class="guide-row-rich" data-cat="handoff">
+      <a href="env-share.html" aria-label="Watch cub env share proxy demo">
+        <img class="guide-thumb" src="../../assets/env-share-proxy-poster.png?v=1" alt="ConfigHub env share Slack card preview">
+      </a>
+      <div>
+        <div class="guide-meta-top">
+          <span class="guide-kicker">05 · Week 1 · Team &amp; Sandbox Handoff · 15s video</span>
+        </div>
+        <h2><a href="env-share.html">Stop Pasting .env in Slack (<code>cub env share --proxy</code>)</a></h2>
+        <p>Share non-secret staging settings plus a 50-request, expiring OpenAI or Stripe-test proxy directly into process memory — zero <code>.env</code> files on disk, zero raw keys shared.</p>
+        <div class="guide-inline-actions">
+          <a href="env-share.html">Human guide →</a>
+          <a href="env-share.md">env-share.md (agent) ↗</a>
+          <button type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md and wire safe cub env share --proxy handoffs for this repository.">Copy prompt</button>
+        </div>
+      </div>
+    </li>
+
+    <li class="guide-row-rich" data-cat="fleet">
+      <a href="helm-fleet.html" aria-label="Watch Helm CVEs and Fleet Rightsizing demo">
+        <img class="guide-thumb" src="../../assets/helm-fleet-ops-poster.png?v=1" alt="AI Operations Factory 4-step governed loop">
+      </a>
+      <div>
+        <div class="guide-meta-top">
+          <span class="guide-kicker">06 · Month 1 → Quarter 1 · Platform &amp; AI Ops Factory · 15s video</span>
+        </div>
+        <h2><a href="helm-fleet.html">Helm CVEs, 50-Cluster Rightsizing &amp; AI Operations Factory</a></h2>
+        <p>Patch CVEs across third-party Helm charts in one atomic ChangeSet, lock rightsized CPU/memory so future Helm upgrades preserve them, and govern autonomous agents with one human tap.</p>
+        <div class="guide-inline-actions">
+          <a href="helm-fleet.html">Human guide →</a>
+          <a href="helm-fleet.md">helm-fleet.md (agent) ↗</a>
+          <button type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/helm-fleet.md and follow the ConfigHub workflow for fleet CVE patches, rightsizing locks, and 1-tap production approval.">Copy prompt</button>
+        </div>
+      </div>
+    </li>
+  </ul>
+
+  <section class="term-band" aria-label="Three drop-in repo artifacts">
+    <p class="term-kicker">Three drop-in files that protect the whole team</p>
+    <div class="term-row"><span class="term-ok"><b>01</b> .github/workflows/config-review.yml</span><span class="term-val">Silent on code-only PRs; posts redacted config diff + why when settings change</span></div>
+    <div class="term-row"><span class="term-ok"><b>02</b> AGENTS.md (4 lines)</span><span class="term-val">Tells every coding agent never to reset .env or push straight to prod</span></div>
+    <div class="term-row"><span class="term-ok"><b>03</b> confighub.starter.yaml</span><span class="term-val">Exported via <code>cub repo starter-export</code> — strips secrets, keeps reasons for forks</span></div>
+  </section>
+
+  <div class="warm-box">
+    <p class="box-kicker">Start locally in 10 seconds · Plugin (Zero Hub mode, v0.99.58)</p>
+    <h3>Install once, then run <code>cub attach</code> in any repo.</h3>
+    <div class="cmd-box">claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub attach</div>
+  </div>
+
+  <footer class="foot">
+    <span>CONFIGHUB · WALKTHROUGHS (HUMAN VO PAGES + AGENT .MD)</span>
+    <span class="foot-nav">
+      <a href="../demos.html">← 05 Demos</a>
+      <a href="../starters.html">07 Starters →</a>
+    </span>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+document.querySelectorAll('.filter-pill').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('is-active'));
+    pill.classList.add('is-active');
+    const f = pill.getAttribute('data-filter');
+    document.querySelectorAll('#guideList .guide-row-rich').forEach((row) => {
+      row.hidden = (f !== 'all' && row.getAttribute('data-cat') !== f);
+    });
+  });
+});
+</script>
+</body>
+</html>
