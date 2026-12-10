@@ -264,6 +264,69 @@ details > :not(summary):first-of-type { margin-top: .75rem; }
 .warm-box h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
 .warm-box p { margin: 0; font-size: .94rem; color: var(--muted); max-width: 66ch; }
 
+/* Rich walkthrough upgrade: Kicker badges, At-a-Glance 3-card strip, Interactive Step-Through + Tabbed Video, Prev/Next Pager */
+.wt-badges { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-bottom: .75rem; font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+.wt-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .24rem .55rem; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font-weight: 500; }
+.wt-badge.wt-accent { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.wt-badge.wt-stage { border-color: var(--link); color: var(--link); background: var(--surface); }
+
+.wt-glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-block: 1.25rem 1.5rem; }
+.wt-card { padding: .95rem 1.05rem; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: .38rem; }
+.wt-card.wt-card-bad { border-top: 2px solid var(--caution); }
+.wt-card.wt-card-good { border-top: 2px solid var(--positive); }
+.wt-card.wt-card-cmd { border-top: 2px solid var(--link); background: var(--soft); }
+.wt-card-k { font-family: var(--mono); font-size: .68rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.wt-card-v { font-size: .88rem; line-height: 1.45; color: var(--ink); }
+.wt-card-cmd code { display: block; font-size: .78rem; padding: .42rem .55rem; background: var(--terminal); color: var(--terminal-ink); border-radius: 2px; overflow-x: auto; margin-top: .15rem; }
+
+.wt-stage-box { margin-block: 1.4rem 2rem; border: 1px solid var(--line); background: var(--surface); }
+.wt-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); background: var(--soft); }
+.wt-tab {
+  border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--muted);
+  font-family: var(--mono); font-size: .74rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
+  padding: .68rem 1.05rem; cursor: pointer;
+}
+.wt-tab[aria-selected="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--link); }
+.wt-panel { padding: 1.15rem 1.25rem; }
+.wt-panel[hidden] { display: none; }
+
+.wt-step-bar { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.wt-step-btn {
+  border: 1px solid var(--line); background: var(--soft); color: var(--muted);
+  font-family: var(--mono); font-size: .72rem; padding: .38rem .7rem; cursor: pointer;
+}
+.wt-step-btn[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 600; }
+.wt-step-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.wt-term { background: var(--terminal); color: var(--terminal-ink); padding: .95rem 1.05rem; font-family: var(--mono); font-size: .8rem; line-height: 1.55; border: 1px solid #2b2926; position: relative; }
+.wt-term-hd { display: flex; justify-content: space-between; align-items: center; font-size: .68rem; color: var(--terminal-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .5rem; padding-bottom: .45rem; border-bottom: 1px solid #2b2926; }
+.wt-term-copy { border: 1px solid #44403c; background: transparent; color: var(--terminal-ink); font-family: var(--mono); font-size: .68rem; padding: .16rem .48rem; cursor: pointer; }
+.wt-term-copy:hover { border-color: var(--mint); color: var(--mint); }
+.wt-term pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.wt-term .wt-prompt { color: var(--mint); }
+.wt-agent-say { padding: .95rem 1.05rem; background: var(--soft); border: 1px solid var(--line); border-left: 3px solid var(--link); font-size: .89rem; line-height: 1.5; }
+.wt-agent-say strong { display: block; font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--link); margin-bottom: .35rem; }
+
+.wt-pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-family: var(--mono); font-size: .76rem; }
+.wt-pager a { color: var(--ink); padding: .36rem .65rem; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
+.wt-pager a:hover { border-color: var(--link); color: var(--link); text-decoration: none; }
+.wt-pager .wt-pager-mid { border-color: transparent; background: transparent; color: var(--muted); }
+
+/* Walkthrough directory filter bar (walkthroughs/README.html) */
+.wt-dir-filters { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: 1.15rem 1.5rem; }
+.wt-dir-btn { border: 1px solid var(--line); background: var(--soft); color: var(--ink); font-family: var(--mono); font-size: .74rem; padding: .4rem .8rem; cursor: pointer; }
+.wt-dir-btn[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.wt-dir-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-top: 1rem; }
+.wt-dir-card { display: flex; flex-direction: column; gap: .38rem; padding: .95rem 1.05rem; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: inherit; }
+.wt-dir-card:hover { border-color: var(--link); text-decoration: none; }
+.wt-dir-card[hidden] { display: none; }
+.wt-dir-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--link); }
+.wt-dir-title { font-family: var(--display); font-size: 1rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
+.wt-dir-desc { font-size: .85rem; color: var(--muted); line-height: 1.45; }
+
+@media (max-width: 52rem) {
+  .wt-glance, .wt-step-grid, .wt-dir-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 40rem) {
   .term-row { grid-template-columns: 1fr; }
 }

@@ -38,10 +38,67 @@
     <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-02-keep-your-changes.md</code></span>
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-02-keep-your-changes.md">Source on GitHub →</a>
   </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Story 02</span>
+  <span class="wt-badge wt-stage">Plugin (Zero Hub)</span>
+  <span class="wt-badge">v0.99.60 · Strict cub &lt;noun&gt; &lt;verb&gt;</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
 <h1 id="run-a-colleagues-app-change-it-and-keep-your-changes-when-he-updates-it">Run a colleague's app, change it, and keep your changes when he updates it</h1>
 <p>For anyone who runs an app someone else made. George made a start page for his team. You run your own copy, change it with a reason each time, and then take George's next version: you get his improvements, and your changes stay. You never see Helm, Git or the hub that came with the app.</p>
 
-<!-- vo-walkthrough-upgraded -->
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">you edit your copy of George&#x27;s files by hand, and when his next version arrives you work out from memory which differences were yours, and why.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">Your page has George&#x27;s improvements and still your changes, each with its reason.</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>export MINI=/absolute/path/to/unpacked-confighub-mini</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (16s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>export MINI=/absolute/path/to/unpacked-confighub-mini</span></pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>export MINI=/absolute/path/to/unpacked-confighub-mini</p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "export MINI=/absolute/path/to/unpacked-confighub-mini", "raw_hand": "export MINI=/absolute/path/to/unpacked-confighub-mini", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "export PATH=\"$MINI/bin:$PATH\" export CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT confighub-mini-app mini install-plugin \"$CUB_CONFIG\"", "raw_hand": "export PATH=\"$MINI/bin:$PATH\" export CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT confighub-mini-app mini install-plugin \"$CUB_CONFIG\"", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "mkdir -p ~/walkthrough && cp -R \"$MINI/examples/startpage\" ~/walkthrough/ && cd ~/walkthrough/startpage", "raw_hand": "mkdir -p ~/walkthrough && cp -R \"$MINI/examples/startpage\" ~/walkthrough/ && cd ~/walkthrough/startpage", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (16s)</h2>
+      <span class="demo-tag">Companion recording · Plain Git vs. ConfigHub</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording (side by side): plain Git lets Session 2 silently revert Session 1's fix with zero merge conflict; ConfigHub quotes the prior reason and holds the overwrite before disk.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/git-vs-confighub-poster.png?v=1">
+      <source src="../../../assets/git-vs-confighub-side-by-side.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
 <div class="agent-strip">
   <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
   <div class="agent-actions">
@@ -50,16 +107,7 @@
     <a class="btn-mono btn-ghost" href="../../../brief/with/multi-agent.html">02 Multi-Agent guide →</a>
   </div>
 </div>
-<article class="demo-block">
-  <div class="demo-meta">
-    <h2>Watch it happen (16s)</h2>
-    <span class="demo-tag">Companion recording · Plain Git vs. ConfigHub</span>
-  </div>
-  <p class="demo-caption">Live ConfigHub recording (side by side): plain Git lets Session 2 silently revert Session 1's fix with zero merge conflict; ConfigHub quotes the prior reason and holds the overwrite before disk.</p>
-  <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/git-vs-confighub-poster.png?v=1">
-    <source src="../../../assets/git-vs-confighub-side-by-side.mp4?v=1" type="video/mp4">
-  </video>
-</article>
+<!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: an unpacked confighub mini package (<a href="../../install-mini.html#install-by-hand-without-the-plugin">installing the local hub</a>) and <code>python3</code>. No Docker, no cluster and no account.</p>
 <div class="tablewrap"><table>
@@ -195,6 +243,14 @@ grep -E '^(theme|footer|columns):' &quot;$d&quot;
 </details>
 </details>
 
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
+  <h3>Start offline in 10 seconds, connect a hub whenever you want staging & prod gates</h3>
+  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
+</div>
+
+<!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
   <div class="term-row"><span class="term-ok"><b>0 extra tokens on source code</b></span><span class="term-val">~19 ms local Go hook runs outside the LLM on every normal code edit; prompt caching stays intact.</span></div>
@@ -202,9 +258,15 @@ grep -E '^(theme|footer|columns):' &quot;$d&quot;
 </section>
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
-  <h3>Start offline in 10 seconds, connect a hub whenever you want staging & prod gates</h3>
+  <h3>Start offline in 10 seconds, connect a hub whenever you want staging &amp; prod gates</h3>
   <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
 </div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="story-01-find-the-fault.html">← Story 01</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="story-03-a-hub-per-agent-run.html">Story 03 →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
 </section>
 
 <footer>
@@ -212,16 +274,57 @@ grep -E '^(theme|footer|columns):' &quot;$d&quot;
 </footer>
 </div>
 <script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
 <script>
-document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
-      const orig = btn.textContent;
-      btn.textContent = 'Copied ✓';
-      setTimeout(() => { btn.textContent = orig; }, 1600);
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
     });
   });
-});
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdOut = box.querySelector('[data-wt-cmd]');
+    const handOut = box.querySelector('[data-wt-hand]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdOut) cmdOut.textContent = s.cmd;
+      if (handOut) handOut.textContent = s.raw_hand;
+      if (agentOut) agentOut.textContent = s.agent;
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
 </script>
 </body>
 </html>
