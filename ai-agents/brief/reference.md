@@ -1,7 +1,7 @@
 # ConfigHub CLI, Specs & Machine Index — Agent Reference
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/reference.html
-> Plugin version: `v0.99.58` (MIT) · Bundled CLI: `confighub` / `cub`
+> Plugin version: `v0.99.59` (MIT) · Bundled CLI: `confighub` / `cub`
 
 ## 6 Claude Code Slash Commands
 - `/confighub:help` — repo-aware 1-screen menu (`cub agent card --guide`)
@@ -12,13 +12,13 @@
 - `/confighub:to-hub` — promote local records/apps to Cloud Hub (`cub local to-hub`)
 
 ## Canonical `cub <noun> <verb>` Command Groups
-- **`cub attach` / `cub repo`:** `attach` (auto-detect stack + guards + AGENTS.md + quiet PR review), `inventory`, `review`, `adopt`, `deliver` (`--compare --card`), `rollback`, `upload` (`--roll-on-configmap`), `set`, `status`, `drift`, `upgrade`, `starter`, `starter-export`, `deploy-from-hub`, `back-to-git`.
+- **`cub repo`:** `attach` (auto-detect stack + guards + AGENTS.md + quiet PR review), `inventory`, `review`, `adopt`, `deliver` (`--compare --card`), `rollback`, `upload` (`--roll-on-configmap`), `set`, `status`, `drift`, `upgrade`, `starter`, `starter-export`, `deploy-from-hub`, `back-to-git`.
 - **`cub env`:** `share` (`--proxy`, `--include-test-key`, `--server`, default relay `https://confighub-env-relay.fly.dev`), `join`, `exec` (`--mode test --capture`), `preview`, `shell`, `try`.
 - **`cub agent`:** `why`, `changes` (`--verify`, `--export-html`, `--export-md`), `lock`, `undo`, `halt`, `card`, `permissions`, `checks`, `require-approval`, `reach`, `revoke`, `auth`, `setup`.
 - **`cub bundle`:** `init`, `validate`, `build`, `inspect`, `podspec` (deterministic, non-secret OCI Config Bundles for K8s 1.36+ `volumes[].image`).
 - **`cub secret`:** `cub plugin install confighub/cub-secret` (`v0.1.0` preview) -> `cub secret list` (projects ESO `ExternalSecret` / CSI `SecretProviderClass` keys with zero plaintext stored).
-- **`cub approve` / `cub variant approve`:** `cub approve --tui` (interactive `[a]/[r]/[g]/[s]/[q]`), `cub approve --gui` (open in ConfigHub Web GUI), `cub approve --web [--bind 127.0.0.1:8787]` (mobile/Tailscale 1-tap Approval Inbox), plus `cub changeorder list`, `get ORDER`, and `cub variant approve --change-order BASE/ORDER [--note "..."] [--reject]`.
-- **`cub run`:** `cub run claude|codex|agy [--test] [--dry-run]` (strips owner & live cloud tokens, stamps `CONFIGHUB_AGENT` + `CONFIGHUB_SESSION_ID`, refuses `sk_live_*` under `--test`).
+- **`cub variant approve` & `cub changeorder`:** `cub changeorder list`, `cub variant approve --change-order BASE/ORDER [--note "..."] [--reject]`, plus interactive flags on the same command: `--tui` (`[a]/[r]/[g]/[s]/[q]`), `--gui` (ConfigHub Web GUI), and `--web [--bind 127.0.0.1:8787]` (mobile/Tailscale 1-tap Approval Inbox).
+- **`cub agent run`:** `cub agent run claude|codex|agy [--test] [--dry-run]` (strips owner & live cloud tokens, stamps `CONFIGHUB_AGENT` + `CONFIGHUB_SESSION_ID`, refuses `sk_live_*` under `--test`).
 - **`cub local`:** `start`, `stop`, `status`, `uninstall`, `connect`, `offer`, `copy`, `to-hub`.
 - **Fleet & governance:** `cub resource list --where ...`, `cub unit blame UNIT --space SPACE`, `cub unit set-guard UNIT --space SPACE --guard "..."`.
 

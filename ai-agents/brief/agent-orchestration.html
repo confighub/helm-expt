@@ -356,7 +356,7 @@
     <figcaption class="topo-caption" data-topo-caption></figcaption>
   </figure>
 
-  <p class="source-note">Plugin (Zero Hub mode) v0.99.58 · ~20 ms offline hooks · MIT · auto <code>CONFIGHUB_AGENT</code> + OSC 7501 (<a href="../docs/intent-record-spec.html">open spec</a> · <a href="trust.html">proof &amp; limits</a>).</p>
+  <p class="source-note">Plugin (Zero Hub mode) v0.99.59 · ~20 ms offline hooks · MIT · auto <code>CONFIGHUB_AGENT</code> + OSC 7501 (<a href="../docs/intent-record-spec.html">open spec</a> · <a href="trust.html">proof &amp; limits</a>).</p>
 
   <h2 class="section-hd">What teams try first — and where each hits a wall</h2>
   <p class="section-sub">Parallel agents across worktrees, sandboxes, and CI run into the same four limits before they add a structured source of truth underneath.</p>
@@ -389,7 +389,7 @@
       <tr class="is-us">
         <td>ConfigHub</td>
         <td>Single structured, relational source of truth across agents and machines.</td>
-        <td>Works beside worktrees and your vault: agents write config with reasons and return addresses, staging syncs fast, and production waits for approval in Web GUI or <code>cub inbox list</code>.</td>
+        <td>Works beside worktrees and your vault: agents write config with reasons and return addresses, staging syncs fast, and production waits for approval in Web GUI or <code>cub changeorder list</code> / <code>cub variant approve</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -443,16 +443,16 @@
   </div>
 
   <h2 class="section-hd" id="install">Install once across every console</h2>
-  <p class="section-sub">Zero servers, zero accounts, zero telemetry in Plugin (Zero Hub mode, <code>v0.99.58</code>). Add Cloud Hub or optional offline Local Hub whenever agents cross machines.</p>
+  <p class="section-sub">Zero servers, zero accounts, zero telemetry in Plugin (Zero Hub mode, <code>v0.99.59</code>). Add Cloud Hub or optional offline Local Hub whenever agents cross machines.</p>
 
   <div class="cmd-panel-wrap" data-topo-cmd>
     <div class="cmd-tabs" role="tablist" aria-label="Choose your console">
-      <button type="button" role="tab" id="cmd-tab-claude" aria-controls="cmd-panel" aria-selected="true" data-cmd="claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub attach">Claude Code</button>
+      <button type="button" role="tab" id="cmd-tab-claude" aria-controls="cmd-panel" aria-selected="true" data-cmd="claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub repo attach">Claude Code</button>
       <button type="button" role="tab" id="cmd-tab-codex" aria-controls="cmd-panel" aria-selected="false" tabindex="-1" data-cmd="[ -d &quot;$HOME/confighub-mini-plugin&quot; ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin &quot;$HOME/confighub-mini-plugin&quot; &amp;&amp; &quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup">Codex CLI</button>
       <button type="button" role="tab" id="cmd-tab-agy" aria-controls="cmd-panel" aria-selected="false" tabindex="-1" data-cmd="[ -d &quot;$HOME/confighub-mini-plugin&quot; ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin &quot;$HOME/confighub-mini-plugin&quot; &amp;&amp; mkdir -p &quot;$HOME/.gemini/config/plugins&quot; &amp;&amp; ln -sfn &quot;$HOME/confighub-mini-plugin/plugins/confighub&quot; &quot;$HOME/.gemini/config/plugins/confighub&quot;">Google Antigravity</button>
     </div>
     <div class="cmd-row" role="tabpanel" id="cmd-panel" aria-labelledby="cmd-tab-claude">
-      <code data-cmd-out>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub attach</code>
+      <code data-cmd-out>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub &amp;&amp; cub repo attach</code>
       <button type="button" class="topo-copy" data-topo-copy aria-label="Copy install command">Copy</button>
     </div>
   </div>

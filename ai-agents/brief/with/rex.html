@@ -128,6 +128,18 @@ end)</code></pre>
     </video>
   </article>
 
+  <section class="term-band" aria-label="Token impact">
+    <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+    <div class="term-row"><span class="term-ok"><b>0 extra tokens</b> on source code</span><span class="term-val">~19 ms Go <code>PreToolUse</code> hook runs outside the LLM; prompt caches stay untouched.</span></div>
+    <div class="term-row"><span class="term-ok"><b>~40 tokens</b> on a conflict</span><span class="term-val">Quota rollover injects only the prior config receipt instead of re-reading files or writing <code>handoff.md</code>.</span></div>
+  </section>
+
+  <div class="warm-box" style="margin-top:1.75rem">
+    <p class="box-kicker">When you're ready for a hub · Local Hub or Cloud Hub</p>
+    <h3>Need approvals across two laptops, teammates, or your phone?</h3>
+    <p>Promote your local config history into a shared hub in one command: <code>cub local push</code>. Pending production updates show up in the ConfigHub Web GUI or <code>cub variant approve --tui</code> / <code>--gui</code> / <code>--web</code> (one-tap approval over localhost or Tailscale) while Rex alerts your phone over OSC 7501.</p>
+  </div>
+
   <footer class="foot">
     <span>CONFIGHUB + REX · <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/rex">RUNNABLE EXAMPLE ↗</a></span>
     <span class="foot-nav">

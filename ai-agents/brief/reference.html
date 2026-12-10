@@ -83,7 +83,7 @@
   </table>
 
   <h2 class="section-hd" id="cli">Canonical <code>cub &lt;noun&gt; &lt;verb&gt;</code> groups</h2>
-  <p class="section-sub">Legacy <code>cub mini ...</code> commands remain supported as silent aliases. Top-level shorthand <code>cub attach</code> maps directly to <code>cub repo attach</code>.</p>
+  <p class="section-sub">Every command follows strict <code>cub &lt;noun&gt; &lt;verb&gt;</code> grammar matching upstream <code>cub</code> (zero new top-level verbs). Legacy <code>cub mini ...</code> commands remain supported as silent aliases.</p>
 
   <table class="tbl-clean">
     <thead>
@@ -91,7 +91,7 @@
     </thead>
     <tbody>
       <tr>
-        <td><code>cub attach</code> / <code>cub repo</code></td>
+        <td><code>cub repo</code></td>
         <td><code>attach</code> (1-command auto-detect + guards + quiet PR workflow), <code>inventory</code>, <code>review</code>, <code>adopt</code>, <code>deliver</code> (<code>--compare --card</code>), <code>rollback</code>, <code>upload</code> (<code>--roll-on-configmap</code>), <code>set</code>, <code>status</code>, <code>drift</code>, <code>upgrade</code>, <code>starter</code>, <code>starter-export</code>, <code>deploy-from-hub</code>, <code>back-to-git</code>.</td>
       </tr>
       <tr>
@@ -111,12 +111,12 @@
         <td>Install <a href="https://github.com/confighub/cub-secret"><code>confighub/cub-secret</code></a> (<code>v0.1.0</code> preview, MIT) and run <code>cub secret list</code> to inspect ESO <code>ExternalSecret</code> and CSI <code>SecretProviderClass</code> keys across Units with zero plaintext values or cluster creds.</td>
       </tr>
       <tr>
-        <td><code>cub approve</code> &amp; <code>cub variant approve</code></td>
-        <td><code>cub approve --tui</code> (interactive <code>[a]pprove/[r]eject/[g]ui/[s]kip/[q]uit</code>), <code>cub approve --gui</code> (open waiting orders in ConfigHub Web GUI), <code>cub approve --web</code> (mobile/Tailscale 1-tap Vo Approval Inbox), plus <code>cub changeorder list</code> and <code>cub variant approve --change-order BASE/ORDER</code>.</td>
+        <td><code>cub variant approve</code> &amp; <code>cub changeorder</code></td>
+        <td><code>cub changeorder list</code>, <code>cub variant approve --change-order BASE/ORDER [--note "..."] [--reject]</code>, plus interactive plugin flags on the same command: <code>cub variant approve --tui</code> (<code>[a]pprove/[r]eject/[g]ui/[s]kip/[q]uit</code>), <code>--gui</code> (ConfigHub Web GUI), and <code>--web</code> (mobile/Tailscale 1-tap Approval Inbox).</td>
       </tr>
       <tr>
-        <td><code>cub run</code></td>
-        <td><code>cub run claude|codex|agy [--test] [--dry-run]</code> — launches coding agents with owner/cloud prod tokens stripped, <code>CONFIGHUB_AGENT</code> + <code>CONFIGHUB_SESSION_ID</code> stamped, and live-key (<code>sk_live_*</code>) boot refusal under <code>--test</code>.</td>
+        <td><code>cub agent run</code></td>
+        <td><code>cub agent run claude|codex|agy [--test] [--dry-run]</code> — launches coding agents with owner/cloud prod tokens stripped, <code>CONFIGHUB_AGENT</code> + <code>CONFIGHUB_SESSION_ID</code> stamped, and live-key (<code>sk_live_*</code>) boot refusal under <code>--test</code>.</td>
       </tr>
       <tr>
         <td><code>cub local</code></td>

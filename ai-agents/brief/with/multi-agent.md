@@ -3,7 +3,7 @@
 Human guide: `https://confighub.github.io/helm-expt/ai-agents/brief/with/multi-agent.html`
 Target: Coordinate multiple coding-agent harnesses across separate worktrees, laptops, and cloud sandboxes with automatic per-session attribution, ChangeSet ordering, and server-enforced production approval.
 
-## 1. Automatic 3-Harness Identity (`v0.99.58+`)
+## 1. Automatic 3-Harness Identity (`v0.99.59+`)
 
 No ConfigHub prompt boilerplate is required. On `SessionStart`, `UserPromptSubmit`, and `PreToolUse`, the plugin writes a `0600` marker per project:
 
@@ -68,7 +68,7 @@ cub unit list
 
 ## 6. Cloud Sandbox & Swarm Integrations
 
-- `confighubai/agent-layers` (`roles/sandbox-space` vendored at `v0.99.58` with 30s `SessionStart` timeout)
+- `confighubai/agent-layers` (`roles/sandbox-space` vendored at `v0.99.59` with 30s `SessionStart` timeout)
 - `c3agent`: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-33-c3agent-durable-config.html`
 - `google/ax`: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-34-google-ax-durable-config.html`
 - Swarm topology overview: `https://confighub.github.io/helm-expt/ai-agents/swarms.html`
