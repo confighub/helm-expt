@@ -13,13 +13,18 @@
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="../../../index.html">ConfigHub · Durable config for coding agents</a>
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
   <nav class="topnav" aria-label="Primary navigation">
-    <a href="../../../learn.html">Learn</a>
-    <a href="../../../stories.html">Stories</a>
-    <a href="../../../starters.html">Starters</a>
-    <a href="../../../reference.html" aria-current="page">Docs</a>
-    <a href="../../../../site/">K8s Workshop</a>
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html">Stories</a>
+    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
+    <a href="../../../brief/demos.html">Demos</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
     <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
       <button type="button" data-th="light" aria-pressed="false">Light</button>
       <button type="button" data-th="system" aria-pressed="true">Auto</button>
@@ -30,12 +35,32 @@
 
 <section class="doc-body">
   <div class="doc-meta">
-    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/tool-record-pr-hub.md</code></span>
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/tool-record-pr-hub.md</code></span>
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-record-pr-hub.md">Source on GitHub →</a>
   </div>
 <h1 id="record-your-existing-pull-request-flow-in-a-self-hosted-hub-with-sso">Record your existing pull-request flow in a self-hosted hub with SSO</h1>
 <p>For a platform team that runs Kubernetes with GitOps (Argo CD or Flux) and reviews every configuration change in pull requests. You keep Git, branch protection, CODEOWNERS, and your GitOps controllers exactly as they are. Adding <code>cub repo record-pr</code> (or three optional inputs on the <a href="../../review-readme.html">PR review GitHub Action</a>) records each pull request's rendered configuration diff, reasons, and GitHub approvers as an immutable <code>PullRequestReview</code> attestation in a ConfigHub hub — self-hosted in your own cluster behind your company's OIDC or SAML single sign-on (SSO), or tried first on a local hub on your laptop.</p>
 <p>A <strong>hub</strong> is a ConfigHub server and database that stores configuration, the reason for each value, and an immutable record of who approved each change.</p>
+
+<!-- vo-walkthrough-upgraded -->
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/tool-record-pr-hub.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-record-pr-hub.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/rex.html">01 Rex &amp; live holds guide →</a>
+  </div>
+</div>
+<article class="demo-block">
+  <div class="demo-meta">
+    <h2>Watch it happen (18s)</h2>
+    <span class="demo-tag">Companion recording · Team Cloud Hub & human gate</span>
+  </div>
+  <p class="demo-caption">Live ConfigHub recording: scoped agent keys propose production changes (HTTP 403 on self-approval); owners review the exact diff and reason and approve once.</p>
+  <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/rex-team-cloud-hub-poster.png?v=1">
+    <source src="../../../assets/rex-team-cloud-hub-demo.mp4?v=1" type="video/mp4">
+  </video>
+</article>
 <h2 id="quick-start">Quick start</h2>
 <p>You need: a GitOps repository on GitHub, and a ConfigHub hub (self-hosted in your cluster behind corporate SSO, or a local hub to try first).</p>
 <div class="tablewrap"><table>
@@ -109,12 +134,34 @@
 <p>26 November 2026: passed end-to-end in <code>kind</code> (<code>charts/confighub-hub/</code> v0.1.0 + Dex <code>v2.41.1</code>), including <code>--from-github</code>, <code>--backfill 3</code>, idempotent re-run, credential redaction, and in-place <code>helm upgrade</code> persistence.</p>
 </details>
 </details>
+
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>0 extra tokens on normal code</b></span><span class="term-val">Deterministic hooks and server-side RBAC enforce rules outside the LLM — zero system-prompt bloat.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Quoted reasons on every diff</b></span><span class="term-val">Every setting carries who changed it and why, eliminating multi-turn archaeology before human approval.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Team governance & human gates</p>
+  <h3>Agents propose; a named human approves production once</h3>
+  <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub local push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
+</div>
 </section>
 
 <footer>
-  <p>ConfigHub for coding agents · <a href="../../../index.html">Overview</a> · <a href="../../../learn.html">Learn</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../agentic-ops.html">Agentic Ops</a> · <a href="../../../swarms.html">Swarms deck</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../reference.html">Docs</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../../site/">K8s Workshop</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-record-pr-hub.md">Source on GitHub</a></p>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-record-pr-hub.md">Source on GitHub</a></p>
 </footer>
 </div>
 <script src="../../../assets/site.js"></script>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
 </body>
 </html>

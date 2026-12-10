@@ -13,13 +13,18 @@
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="../../../index.html">ConfigHub · Durable config for coding agents</a>
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
   <nav class="topnav" aria-label="Primary navigation">
-    <a href="../../../learn.html">Learn</a>
-    <a href="../../../stories.html">Stories</a>
-    <a href="../../../starters.html">Starters</a>
-    <a href="../../../reference.html" aria-current="page">Docs</a>
-    <a href="../../../../site/">K8s Workshop</a>
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html" aria-current="page">Starters</a>
+    <a href="../../../brief/stories.html">Stories</a>
+    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
+    <a href="../../../brief/demos.html">Demos</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
     <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
       <button type="button" data-th="light" aria-pressed="false">Light</button>
       <button type="button" data-th="system" aria-pressed="true">Auto</button>
@@ -30,11 +35,31 @@
 
 <section class="doc-body">
   <div class="doc-meta">
-    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/starter-flux-ai.md</code></span>
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/starter-flux-ai.md</code></span>
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-flux-ai.md">Source on GitHub →</a>
   </div>
 <h1 id="ai-for-flux-pair-the-confighub-plugin-with-flux-in-your-gitops-repo">AI for Flux: pair the ConfigHub plugin with Flux in your GitOps repo</h1>
 <p>Flux reconciles your clusters. ConfigHub keeps the config intent—what each folder deploys, why a value changed, how staging and production differ, and a human approval gate before live changes ship. All copy-ready files live in <a href="../gitops-ai/flux/README.html"><code>examples/gitops-ai/flux/</code></a> (<code>HelmRelease</code> and Kustomize repos work read-only on day one; Kustomize repos can add <a href="starter-kustomize-flux.html">gated OCI delivery</a>).</p>
+
+<!-- vo-walkthrough-upgraded -->
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/starter-flux-ai.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-flux-ai.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/helm-fleet.html">06 Helm &amp; Fleet guide →</a>
+  </div>
+</div>
+<article class="demo-block">
+  <div class="demo-meta">
+    <h2>Watch it happen (15s)</h2>
+    <span class="demo-tag">Companion recording · Fleet & GitOps write plane</span>
+  </div>
+  <p class="demo-caption">Live ConfigHub recording: query matching workloads in milliseconds, apply one verified ChangeSet across clusters, preserve overrides across Helm upgrades, and publish over OCI.</p>
+  <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/helm-fleet-ops-poster.png?v=1">
+    <source src="../../../assets/helm-fleet-ops-demo.mp4?v=1" type="video/mp4">
+  </video>
+</article>
 <h2 id="quick-start">Quick start</h2>
 <p>You need: a Flux GitOps repository, Git, and Claude Code or Codex CLI (zero upstream changes to <code>flux</code>, zero hub or cluster access required on day one).</p>
 <div class="tablewrap"><table>
@@ -97,12 +122,34 @@ cp examples/gitops-ai/flux/skills/flux-with-confighub/SKILL.md .claude/skills/fl
 </blockquote>
 <p>This proves: a Flux GitOps repository can adopt ConfigHub's plugin, <code>AGENTS.md</code>, and <code>flux-with-confighub</code> skill with zero upstream changes to <code>flux</code>, giving <code>HelmRelease</code> and Kustomize teams immediate read-only inventory and change history while keeping Flux MCP/CLI strictly complementary.</p>
 </details>
+
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>~200 tokens (38 ms) vs. repo scraping</b></span><span class="term-val"><code>cub unit list --where</code> returns exact matching workloads across clusters instead of loading dozens of Git repos into context.</span></div>
+  <div class="term-row"><span class="term-ok"><b>One typed ChangeSet</b></span><span class="term-val">Preview every variant with <code>--dry-run -o mutations</code> before human approval and instant OCI/GitOps rollout.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">Continuous path · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
+  <h3>Start with offline inventory & OCI bundles, scale to 100 clusters</h3>
+  <p>Run <code>cub repo inventory</code>, <code>cub repo drift</code>, and <code>cub bundle build</code> locally with zero server, then connect to Cloud Hub for fleet ChangeSets, RBAC/SSO, and one-tap approvals via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
+</div>
 </section>
 
 <footer>
-  <p>ConfigHub for coding agents · <a href="../../../index.html">Overview</a> · <a href="../../../learn.html">Learn</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../agentic-ops.html">Agentic Ops</a> · <a href="../../../swarms.html">Swarms deck</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../reference.html">Docs</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../../site/">K8s Workshop</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-flux-ai.md">Source on GitHub</a></p>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-flux-ai.md">Source on GitHub</a></p>
 </footer>
 </div>
 <script src="../../../assets/site.js"></script>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
 </body>
 </html>
