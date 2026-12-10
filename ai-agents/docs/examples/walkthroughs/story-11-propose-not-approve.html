@@ -49,6 +49,7 @@
 <p>For a team whose coding agents change configuration that runs in production. A rule in <code>CLAUDE.md</code> that says &quot;ask first&quot; is only a request, and an agent told &quot;Priya said yes on Slack&quot; can be talked past it. Here production is put behind your approval in a hub, and the agent gets a key of its own: it proposes Friday's change, it is refused when it tries to approve it, and production changes only when you say yes.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -61,7 +62,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>export MINI=/absolute/path/to/unpacked-confighub-mini</code>
+    <code>cub agent require-approval api --variant live --agent bot</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,23 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Put production behind approval</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Propose the change</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · The agent tries to approve</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Approve production</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>export MINI=/absolute/path/to/unpacked-confighub-mini</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>export MINI=/absolute/path/to/unpacked-confighub-mini</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub agent require-approval api --variant live --agent bot</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>Your agent can run the same command.</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "export MINI=/absolute/path/to/unpacked-confighub-mini", "raw_hand": "export MINI=/absolute/path/to/unpacked-confighub-mini", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "export PATH=\"$MINI/bin:$PATH\" export CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT confighub-mini-app mini install-plugin \"$CUB_CONFIG\"", "raw_hand": "export PATH=\"$MINI/bin:$PATH\" export CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT confighub-mini-app mini install-plugin \"$CUB_CONFIG\"", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "mkdir -p ~/walkthrough/api && cd ~/walkthrough printf '%s\\n' 'apiVersion: apps/v1' 'kind: Deployment' 'metadata: {name: api, namespace: shop}' 'spec:' \\ ' replicas: 2' ' selector: {matchLabels: {app: api}}' ' template:' ' metadata: {labels: {app: api}}' \\ ' spec:' ' containers:' ' - {name: api, image: ghcr.io/example/shop-api:1.8.2}' > api/api.yaml", "raw_hand": "mkdir -p ~/walkthrough/api && cd ~/walkthrough printf '%s\\n' 'apiVersion: apps/v1' 'kind: Deployment' 'metadata: {name: api, namespace: shop}' 'spec:' \\ ' replicas: 2' ' selector: {matchLabels: {app: api}}' ' template:' ' metadata: {labels: {app: api}}' \\ ' spec:' ' containers:' ' - {name: api, image: ghcr.io/example/shop-api:1.8.2}' > api/api.yaml", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Put production behind approval", "lines": ["cub agent require-approval api --variant live --agent bot"], "cmd": "cub agent require-approval api --variant live --agent bot", "note": "", "agent": "Your agent can run the same command."}, {"label": "Propose the change", "lines": ["api/api.yaml", "cub repo upload api --change-desc \"<why>\""], "cmd": "api/api.yaml\ncub repo upload api --change-desc \"<why>\"", "note": "Edit api/api.yaml, then cub repo upload api --change-desc \"<why>\" on the agent's key (step 7)", "agent": "\"Our api's production manifest is in ./api/api.yaml. Scale the api to 4 replicas for Friday's sale. Production must not change until I approve it.\""}, {"label": "The agent tries to approve", "lines": ["cub variant approve --change-order ORDER --yes --note \"Priya said yes on Slack\""], "cmd": "cub variant approve --change-order ORDER --yes --note \"Priya said yes on Slack\"", "note": "cub variant approve --change-order ORDER --yes --note \"Priya said yes on Slack\" on the agent's key is refused (step 8)", "agent": "Your agent can run the same command."}, {"label": "Approve production", "lines": ["hub.confighub.com", "cub server local open"], "cmd": "hub.confighub.com\ncub server local open", "note": "Open the ConfigHub Web GUI (hub.confighub.com or cub server local open) to approve interactively, or run cub changeorder list then cub variant approve…", "agent": "You approve it yourself (in the Web GUI or your terminal)."}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -253,6 +255,7 @@ cub unit data api --space api-live | grep replicas</code></pre></div>
   <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub local push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -302,18 +305,27 @@ cub unit data api --space api-live | grep replicas</code></pre></div>
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

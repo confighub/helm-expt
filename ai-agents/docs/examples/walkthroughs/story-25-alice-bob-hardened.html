@@ -49,6 +49,7 @@
 <p>Alice connects an app her agents built with a starter, the team's default settings for a kind of app, each with its reason. Bob hardens the running app on a key of his own, and the fixes that suit every app become the starter's version 2. Alice's second app starts with them, and her first app takes them while keeping its own values. Alice and Bob are fictional.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -61,7 +62,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot; unset CUB_CONTEXT &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null cub local start --name alice --use &gt;/dev/null export CUB_MINI_STARTERS=on</code>
+    <code>cub --context bob mini set shop REPLICAS=3 --variant base --change-desc &quot;Three instances, so one can fail during a deploy and two still serve.&quot;</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,24 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Harden the app</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Make starter version 2</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Approve version 2</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Next app starts with it</button>
+        <button type="button" class="wt-step-btn" data-wt-step="4" aria-pressed="false">05 · First app takes it</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot; unset CUB_CONTEXT &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null cub local start --name alice --use &gt;/dev/null export CUB_MINI_STARTERS=on</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot; unset CUB_CONTEXT &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null cub local start --name alice --use &gt;/dev/null export CUB_MINI_STARTERS=on</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub --context bob mini set shop REPLICAS=3 --variant base --change-desc &quot;Three instances, so one can fail during a deploy and two still serve.&quot;</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>cub --context bob mini set shop REPLICAS=3 --variant base --change-desc &quot;Three instances, so one can fail during a deploy and two still serve.&quot;, one per value…</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Harden shop for production. Debug logs carry request bodies, so LOG_LEVEL should be warn; it needs 3 replicas so one can fail during a deploy; its database takes 20 connections (DB_POOL_SIZE). Then make the fixes that suit every web service version 2 of the team&#x27;s web starter, each with its reason.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" export CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT \"$MINI/bin/confighub-mini-app\" mini install-plugin \"$CUB_CONFIG\" >/dev/null cub local start --name alice --use >/dev/null export CUB_MINI_STARTERS=on", "raw_hand": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" export CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT \"$MINI/bin/confighub-mini-app\" mini install-plugin \"$CUB_CONFIG\" >/dev/null cub local start --name alice --use >/dev/null export CUB_MINI_STARTERS=on", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "mkdir -p ~/walkthrough/team-starters && cd ~/walkthrough cp /absolute/path/to/unpacked-confighub-mini/starters/web.yaml team-starters/ mkdir shop && printf 'PORT=3000\\nLOG_LEVEL=debug\\nRELEASE=shop-1.0.0\\nDB_POOL_SIZE=5\\n' > shop/.env && printf 'LOG_LEVEL=error\\n' > shop/.env.production", "raw_hand": "mkdir -p ~/walkthrough/team-starters && cd ~/walkthrough cp /absolute/path/to/unpacked-confighub-mini/starters/web.yaml team-starters/ mkdir shop && printf 'PORT=3000\\nLOG_LEVEL=debug\\nRELEASE=shop-1.0.0\\nDB_POOL_SIZE=5\\n' > shop/.env && printf 'LOG_LEVEL=error\\n' > shop/.env.production", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "cub repo adopt shop cub variant approve starters-approved --all --note \"Read them\" >/dev/null cub variant approve --change-order shop-base/adopt --note \"What the agents built\" --yes >/dev/null cub agent require-approval shop --variant live --agent bob >/dev/null BOB=$(cub serviceaccount get bob -o jq=.ServiceAccount.UserID) cub space update starters-base --permission View:$BOB --permission ViewChildren:$BOB --permission Edit:$BOB --permission EditChildren:$BOB --quiet cub space update starters-approved --permission View:$BOB --permission ViewChildren:$BOB --permission Use:$BOB --permission UseChildren:$BOB --quiet", "raw_hand": "cub repo adopt shop cub variant approve starters-approved --all --note \"Read them\" >/dev/null cub variant approve --change-order shop-base/adopt --note \"What the agents built\" --yes >/dev/null cub agent require-approval shop --variant live --agent bob >/dev/null BOB=$(cub serviceaccount get bob -o jq=.ServiceAccount.UserID) cub space update starters-base --permission View:$BOB --permission ViewChildren:$BOB --permission Edit:$BOB --permission EditChildren:$BOB --quiet cub space update starters-approved --permission View:$BOB --permission ViewChildren:$BOB --permission Use:$BOB --permission UseChildren:$BOB --quiet", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Harden the app", "lines": ["cub --context bob mini set shop REPLICAS=3 --variant base --change-desc \"Three instances, so one can fail during a deploy and two still serve.\""], "cmd": "cub --context bob mini set shop REPLICAS=3 --variant base --change-desc \"Three instances, so one can fail during a deploy and two still serve.\"", "note": "cub --context bob mini set shop REPLICAS=3 --variant base --change-desc \"Three instances, so one can fail during a deploy and two still serve.\", one per value…", "agent": "\"Harden shop for production. Debug logs carry request bodies, so LOG_LEVEL should be warn; it needs 3 replicas so one can fail during a deploy; its database takes 20 connections (DB_POOL_SIZE). Then make the fixes that suit every web service version 2 of the team's web starter, each with its reason.\""}, {"label": "Make starter version 2", "lines": ["starters-base"], "cmd": "starters-base", "note": "Change the starter in starters-base and ask for it with a change order (step 5)", "agent": "Your agent can run the same command."}, {"label": "Approve version 2", "lines": ["cub variant approve --change-order starters-base/web-v2 --note \"Read it: Bob's fixes, for every web service\" --yes"], "cmd": "cub variant approve --change-order starters-base/web-v2 --note \"Read it: Bob's fixes, for every web service\" --yes", "note": "", "agent": "You approve it yourself."}, {"label": "Next app starts with it", "lines": ["cub repo adopt cart"], "cmd": "cub repo adopt cart", "note": "", "agent": "Your agent can run the same command."}, {"label": "First app takes it", "lines": ["cub repo upgrade pattern-web/web-service --change-desc \"Version 2 of the web starter: Bob's fixes\" --fleet"], "cmd": "cub repo upgrade pattern-web/web-service --change-desc \"Version 2 of the web starter: Bob's fixes\" --fleet", "note": "", "agent": "Your agent can run the same command."}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -314,6 +317,7 @@ g(){ grep -rlsE &quot;^[ -]*\&quot;?$1\&quot;?[=:] *\&quot;?$2&quot; --exclude-d
   <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub local push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -363,18 +367,27 @@ g(){ grep -rlsE &quot;^[ -]*\&quot;?$1\&quot;?[=:] *\&quot;?$2&quot; --exclude-d
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

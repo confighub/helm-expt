@@ -49,6 +49,7 @@
 <p>Alice has <code>shop</code> running locally (<strong>Zero Hub</strong> — no hub or account required) with staging settings and test services (Stripe test mode, Supabase staging, OpenAI). Bob clones the repo to test a branch—and hits <code>Missing STRIPE_TEST_KEY, OPENAI_API_KEY</code>. Instead of pasting a raw <code>.env</code> into Slack where it lives forever, Alice runs one <code>cub env share</code> command to share a 24-hour, test-only invite backed by a <strong>key-to-key handoff</strong>: Bob (or Bob's coding agent) boots the app straight into process memory with <strong>zero <code>.env</code> written to disk</strong>, <strong>zero Bob signup</strong>, and <strong>zero real upstream API keys ever exposed</strong> when using a Tier 3 brokered proxy token (<code>ch_proxy_...</code>).</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -57,11 +58,11 @@
   </div>
   <div class="wt-card wt-card-good">
     <span class="wt-card-k">With ConfigHub</span>
-    <span class="wt-card-v">Alice has shop running locally (Zero Hub — no hub or account required) with staging settings and test services (Stripe test mode, Supabase staging, OpenAI). Bob clones the repo to test a branch—and hits Missing STRIPE_TE</span>
+    <span class="wt-card-v">Alice has shop running locally (Zero Hub — no hub or account required) with staging settings and test services (Stripe test mode, Supabase staging, OpenAI).</span>
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>export RELAY=&quot;http://127.0.0.1:8787&quot; mkdir -p ~/share-env-demo/alice ~/share-env-demo/bob printf &#x27;EDGE_CACHE_SECONDS=30\nSTRIPE_MODE=test\nOPENAI_API_KEY=sk-test-alice-key\n&#x27; &gt; ~/share-env-demo/alice/.env.staging</code>
+    <code>cub env share shop --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --server &quot;$RELAY&quot; --approve-wait</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,23 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Share env + test services</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Join in memory (Bob)</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Capture Bob&#x27;s fix</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Revoke anytime</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>export RELAY=&quot;http://127.0.0.1:8787&quot; mkdir -p ~/share-env-demo/alice ~/share-env-demo/bob printf &#x27;EDGE_CACHE_SECONDS=30\nSTRIPE_MODE=test\nOPENAI_API_KEY=sk-test-alice-key\n&#x27; &gt; ~/share-env-demo/alice/.env.staging</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>export RELAY=&quot;http://127.0.0.1:8787&quot; mkdir -p ~/share-env-demo/alice ~/share-env-demo/bob printf &#x27;EDGE_CACHE_SECONDS=30\nSTRIPE_MODE=test\nOPENAI_API_KEY=sk-test-alice-key\n&#x27; &gt; ~/share-env-demo/alice/.env.staging</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub env share shop --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --server &quot;$RELAY&quot; --approve-wait</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Share my staging env and a 50-request test-mode proxy token for OpenAI so Bob can run this branch without seeing my real key.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "export RELAY=\"http://127.0.0.1:8787\" mkdir -p ~/share-env-demo/alice ~/share-env-demo/bob printf 'EDGE_CACHE_SECONDS=30\\nSTRIPE_MODE=test\\nOPENAI_API_KEY=sk-test-alice-key\\n' > ~/share-env-demo/alice/.env.staging", "raw_hand": "export RELAY=\"http://127.0.0.1:8787\" mkdir -p ~/share-env-demo/alice ~/share-env-demo/bob printf 'EDGE_CACHE_SECONDS=30\\nSTRIPE_MODE=test\\nOPENAI_API_KEY=sk-test-alice-key\\n' > ~/share-env-demo/alice/.env.staging", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "cub env share shop --dir ~/share-env-demo/alice \\ --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 \\ --server \"$RELAY\" --approve-wait", "raw_hand": "cub env share shop --dir ~/share-env-demo/alice \\ --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 \\ --server \"$RELAY\" --approve-wait", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "╭─ ConfigHub · Env Invite · shop (staging · test) ───────────────╮ │ ├── invite http://127.0.0.1:8787/env/CH-7M3P-4R9K │ │ ├── unlocks 2 staging setting(s) + 1 brokered proxy token(s) │ │ ├── guard live keys blocked (--mode test) · revocable anytime│ │ └── run cub env join http://.../env/CH-7M3P-4R9K -- npm run dev │ ╰────────────────────────────────────────────────────────────────╯", "raw_hand": "╭─ ConfigHub · Env Invite · shop (staging · test) ───────────────╮ │ ├── invite http://127.0.0.1:8787/env/CH-7M3P-4R9K │ │ ├── unlocks 2 staging setting(s) + 1 brokered proxy token(s) │ │ ├── guard live keys blocked (--mode test) · revocable anytime│ │ └── run cub env join http://.../env/CH-7M3P-4R9K -- npm run dev │ ╰────────────────────────────────────────────────────────────────╯", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Share env + test services", "lines": ["cub env share shop --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --server \"$RELAY\" --approve-wait"], "cmd": "cub env share shop --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --server \"$RELAY\" --approve-wait", "note": "", "agent": "\"Share my staging env and a 50-request test-mode proxy token for OpenAI so Bob can run this branch without seeing my real key.\""}, {"label": "Join in memory (Bob)", "lines": ["cub env join \"$INVITE_URL\" --as bob -- npm run dev"], "cmd": "cub env join \"$INVITE_URL\" --as bob -- npm run dev", "note": "", "agent": "\"Boot this app using Alice's staging env invite in process memory—do not write a .env file to disk.\""}, {"label": "Capture Bob's fix", "lines": ["cub env join \"$INVITE_URL\" --as bob --capture -- npm test"], "cmd": "cub env join \"$INVITE_URL\" --as bob --capture -- npm test", "note": "", "agent": "\"Run the test suite with Alice's invite and capture any non-secret config tuning back for Alice to review.\""}, {"label": "Revoke anytime", "lines": ["curl -X POST -H \"X-Owner-Token: $OWNER_TOKEN\" \"$RELAY/v1/proxy/grants/$GRANT_ID/revoke\""], "cmd": "curl -X POST -H \"X-Owner-Token: $OWNER_TOKEN\" \"$RELAY/v1/proxy/grants/$GRANT_ID/revoke\"", "note": "", "agent": "\"Revoke Bob's proxy grant now so his ch_proxy_ token stops working without rotating my OpenAI key.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -183,6 +185,7 @@ printf 'EDGE_CACHE_SECONDS=30\nSTRIPE_MODE=test\nOPENAI_API_KEY=sk-test-alice-ke
   <p>Move from expiring <code>cub env share --proxy</code> invites to persistent team staging, RBAC, and audited production approvals in one command: <code>cub local push</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -232,18 +235,27 @@ printf 'EDGE_CACHE_SECONDS=30\nSTRIPE_MODE=test\nOPENAI_API_KEY=sk-test-alice-ke
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

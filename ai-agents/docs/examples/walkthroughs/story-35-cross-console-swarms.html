@@ -49,19 +49,20 @@
 <p>Modern engineering teams rarely run a single AI console: one developer runs a <strong>Google Antigravity (<code>agy</code>)</strong> swarm across sibling git worktrees, a teammate runs <strong>Claude Code</strong> subagents, and CI runs <strong>Codex CLI</strong>. Starting in <strong><code>v0.99.57</code></strong>, one ~7 MB (gzipped per platform) MIT plugin (<code>confighubai/confighub-mini-plugin</code>) drops into <strong>all three consoles</strong> (<code>hooks/hooks.json</code> for Claude Code, <code>agent setup</code> + <code>/hooks</code> approval for Codex CLI, and root <code>hooks.json</code> via <code>confighub mini hook --agy</code> for Google Antigravity). Every worker shares one durable config journal across sibling git worktrees via <code>--git-common-dir</code>, blocks silent cross-console reverts before writing, and obeys one global kill-switch (<code>cub agent halt</code>).</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
     <span class="wt-card-k">Without ConfigHub</span>
-    <span class="wt-card-v">parallel swarm workers in sibling git worktrees — especially across different AI consoles — have zero visibility into why another worker set an uncommitted config value, silently resetting each other&#x27;s fixes before merge</span>
+    <span class="wt-card-v">parallel swarm workers in sibling git worktrees — especially across different AI consoles — have zero visibility into why another worker set an uncommitted config value, silently resetting each other&#x27;s fixes…</span>
   </div>
   <div class="wt-card wt-card-good">
     <span class="wt-card-k">With ConfigHub</span>
-    <span class="wt-card-v">Modern engineering teams rarely run a single AI console: one developer runs a Google Antigravity (agy) swarm across sibling git worktrees, a teammate runs Claude Code subagents, and CI runs Codex CLI. Starting in v0.99.5</span>
+    <span class="wt-card-v">Modern engineering teams rarely run a single AI console: one developer runs a Google Antigravity (agy) swarm across sibling git worktrees, a teammate runs Claude Code subagents, and CI runs Codex CLI.</span>
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>claude plugin marketplace add confighubai/confighub-mini-plugin claude plugin install confighub@confighub</code>
+    <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,23 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Install once for Claude Code</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Install once for Google…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Share memory across sibling…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Halt every worker across all…</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>claude plugin marketplace add confighubai/confighub-mini-plugin claude plugin install confighub@confighub</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>claude plugin marketplace add confighubai/confighub-mini-plugin claude plugin install confighub@confighub</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Install the ConfigHub plugin in Claude Code.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "claude plugin marketplace add confighubai/confighub-mini-plugin claude plugin install confighub@confighub", "raw_hand": "claude plugin marketplace add confighubai/confighub-mini-plugin claude plugin install confighub@confighub", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "mkdir -p ~/.gemini/config/plugins ln -sfn /path/to/confighub-mini-plugin/plugins/confighub ~/.gemini/config/plugins/confighub", "raw_hand": "mkdir -p ~/.gemini/config/plugins ln -sfn /path/to/confighub-mini-plugin/plugins/confighub ~/.gemini/config/plugins/confighub", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "[ -d \"$HOME/confighub-mini-plugin\" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin.git \"$HOME/confighub-mini-plugin\" \"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub\" agent setup", "raw_hand": "[ -d \"$HOME/confighub-mini-plugin\" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin.git \"$HOME/confighub-mini-plugin\" \"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub\" agent setup", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Install once for Claude Code", "lines": ["claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub"], "cmd": "claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub", "note": "", "agent": "\"Install the ConfigHub plugin in Claude Code.\""}, {"label": "Install once for Google Antigravity", "lines": ["plugins/confighub", "~/.gemini/config/plugins/confighub"], "cmd": "plugins/confighub\n~/.gemini/config/plugins/confighub", "note": "Drop or symlink plugins/confighub into ~/.gemini/config/plugins/confighub (step 1)", "agent": "\"Install the ConfigHub native plugin into ~/.gemini/config/plugins/confighub so Antigravity loads hooks.json automatically.\""}, {"label": "Share memory across sibling worktrees", "lines": [".env"], "cmd": ".env", "note": "Worker A (Antigravity) edits .env in worktree 1; Worker B (Claude Code or Antigravity) tries to revert it in worktree 2 and is held with Worker A's exact…", "agent": "\"Run a two-worktree swarm smoke test showing Worker B is blocked from silently undoing Worker A's .env edit.\""}, {"label": "Halt every worker across all consoles", "lines": ["cub agent halt", "touch ~/.confighub/halt"], "cmd": "cub agent halt\ntouch ~/.confighub/halt", "note": "cub agent halt (or touch ~/.confighub/halt) denies the very next tool call in Claude Code, Codex, and Antigravity (step 4)", "agent": "\"Verify cub agent halt immediately blocks the next tool call across all hooked consoles.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -200,6 +202,7 @@ rm -f &quot;$CUB_MINI_HALT_FILE&quot;</code></pre></div>
   <p>Push local history to Cloud Hub with <code>cub local push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -249,18 +252,27 @@ rm -f &quot;$CUB_MINI_HALT_FILE&quot;</code></pre></div>
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

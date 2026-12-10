@@ -49,6 +49,7 @@
 <p>Argo CD keeps your clusters synced to desired state. ConfigHub keeps the config intent—which <code>Application</code> or <code>ApplicationSet</code> deploys each Helm chart or Kustomize overlay, why a value changed, how staging and production differ, and a human approval gate before production ships. All copy-ready files live in <a href="../gitops-ai/argocd/README.html"><code>examples/gitops-ai/argocd/</code></a> (Helm <code>values-*.yaml</code> and Kustomize repos work read-only on day one; Kustomize apps on Argo CD 3.1+ can add <a href="starter-kustomize-argocd.html">gated OCI delivery</a>).</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -57,11 +58,11 @@
   </div>
   <div class="wt-card wt-card-good">
     <span class="wt-card-k">With ConfigHub</span>
-    <span class="wt-card-v">Argo CD keeps your clusters synced to desired state. ConfigHub keeps the config intent—which Application or ApplicationSet deploys each Helm chart or Kustomize overlay, why a value changed, how staging and production dif</span>
+    <span class="wt-card-v">Argo CD keeps your clusters synced to desired state. ConfigHub keeps the config intent—which Application or ApplicationSet deploys each Helm chart or Kustomize overlay, why a value changed, how staging and…</span>
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>mkdir -p .claude/skills/argocd-with-confighub cp examples/gitops-ai/argocd/.claude/settings.json .claude/settings.json cp examples/gitops-ai/argocd/AGENTS.md AGENTS.md cp examples/gitops-ai/argocd/skills/argocd-with-confighub/SKILL.md .claude/skills/argocd-with-confighub/SKILL.md</code>
+    <code>.claude/settings.json</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,24 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Wire the repo</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Map &amp; diff envs</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Explain a change</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Undo repo setup</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>mkdir -p .claude/skills/argocd-with-confighub cp examples/gitops-ai/argocd/.claude/settings.json .claude/settings.json cp examples/gitops-ai/argocd/AGENTS.md AGENTS.md cp examples/gitops-ai/argocd/skills/argocd-with-confighub/SKILL.md .claude/skills/argocd-with-confighub/SKILL.md</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>mkdir -p .claude/skills/argocd-with-confighub cp examples/gitops-ai/argocd/.claude/settings.json .claude/settings.json cp examples/gitops-ai/argocd/AGENTS.md AGENTS.md cp examples/gitops-ai/argocd/skills/argocd-with-confighub/SKILL.md .claude/skills/argocd-with-confighub/SKILL.md</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> .claude/settings.json
+<span class="wt-prompt">$</span> AGENTS.md</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>Copy .claude/settings.json, AGENTS.md, and argocd-with-confighub from examples/gitops-ai/argocd/ (step 1)</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Add the Argo CD + ConfigHub repo setup files from examples/gitops-ai/argocd without touching cluster manifests.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "mkdir -p .claude/skills/argocd-with-confighub cp examples/gitops-ai/argocd/.claude/settings.json .claude/settings.json cp examples/gitops-ai/argocd/AGENTS.md AGENTS.md cp examples/gitops-ai/argocd/skills/argocd-with-confighub/SKILL.md .claude/skills/argocd-with-confighub/SKILL.md", "raw_hand": "mkdir -p .claude/skills/argocd-with-confighub cp examples/gitops-ai/argocd/.claude/settings.json .claude/settings.json cp examples/gitops-ai/argocd/AGENTS.md AGENTS.md cp examples/gitops-ai/argocd/skills/argocd-with-confighub/SKILL.md .claude/skills/argocd-with-confighub/SKILL.md", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "cp examples/gitops-ai/argocd/.mcp.json .mcp.json", "raw_hand": "cp examples/gitops-ai/argocd/.mcp.json .mcp.json", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "./plugins/confighub/bin/confighub mini inventory --dir .", "raw_hand": "./plugins/confighub/bin/confighub mini inventory --dir .", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Wire the repo", "lines": [".claude/settings.json", "AGENTS.md"], "cmd": ".claude/settings.json\nAGENTS.md", "note": "Copy .claude/settings.json, AGENTS.md, and argocd-with-confighub from examples/gitops-ai/argocd/ (step 1)", "agent": "\"Add the Argo CD + ConfigHub repo setup files from examples/gitops-ai/argocd without touching cluster manifests.\""}, {"label": "Map & diff envs", "lines": ["/confighub:inventory", "argocd app list"], "cmd": "/confighub:inventory\nargocd app list", "note": "", "agent": "\"Map every Argo CD Application and Helm values file in this repo, compare staging vs. prod, and check live health.\""}, {"label": "Explain a change", "lines": ["/confighub:why resources.limits.memory"], "cmd": "/confighub:why resources.limits.memory", "note": "", "agent": "\"Why did we raise resources.limits.memory in values-prod.yaml?\""}, {"label": "Undo repo setup", "lines": [".claude/settings.json", ".claude/skills/argocd-with-confighub/"], "cmd": ".claude/settings.json\n.claude/skills/argocd-with-confighub/", "note": "Delete .claude/settings.json, .claude/skills/argocd-with-confighub/, AGENTS.md, and .mcp.json (step 5)", "agent": "\"Remove the ConfigHub AI setup files from this repo and leave all Argo CD manifests untouched.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -178,6 +181,7 @@ cp examples/gitops-ai/argocd/skills/argocd-with-confighub/SKILL.md .claude/skill
   <p>Run <code>cub repo inventory</code>, <code>cub repo drift</code>, and <code>cub bundle build</code> locally with zero server, then connect to Cloud Hub for fleet ChangeSets, RBAC/SSO, and one-tap approvals via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -227,18 +231,27 @@ cp examples/gitops-ai/argocd/skills/argocd-with-confighub/SKILL.md .claude/skill
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

@@ -49,6 +49,7 @@
 <p>You run a web app wired to Stripe, Supabase, and Resend Mail. Keep <code>STRIPE_MODE=test</code>, <code>SUPABASE_SSL_MODE=require</code>, and <code>MAIL_DELIVERY_MODE=sandbox</code> explicit in staging while gating live billing, database pool limits, and production email delivery behind your approval.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -61,7 +62,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; CUB_MINI_STARTERS=&quot;$MINI/starters&quot; cub plugin install &quot;$MINI&quot; &gt;/dev/null cub local start --use export LAPTOP=$(cub context get -o jq=.name)</code>
+    <code>cub repo adopt shop-addons</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,24 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Connect the app</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Guard a sandbox run</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Change a setting</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Approve production</button>
+        <button type="button" class="wt-step-btn" data-wt-step="4" aria-pressed="false">05 · Undo</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; CUB_MINI_STARTERS=&quot;$MINI/starters&quot; cub plugin install &quot;$MINI&quot; &gt;/dev/null cub local start --use export LAPTOP=$(cub context get -o jq=.name)</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; CUB_MINI_STARTERS=&quot;$MINI/starters&quot; cub plugin install &quot;$MINI&quot; &gt;/dev/null cub local start --use export LAPTOP=$(cub context get -o jq=.name)</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub repo adopt shop-addons</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Connect shop-addons with Stripe, Supabase, Resend, or OpenAI starters; keep staging in test/sandbox mode and hold production for my approval.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" CUB_MINI_STARTERS=\"$MINI/starters\" cub plugin install \"$MINI\" >/dev/null cub local start --use export LAPTOP=$(cub context get -o jq=.name)", "raw_hand": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" CUB_MINI_STARTERS=\"$MINI/starters\" cub plugin install \"$MINI\" >/dev/null cub local start --use export LAPTOP=$(cub context get -o jq=.name)", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "mkdir shop-addons cat > shop-addons/.env <<'EOF' STRIPE_MODE=test STRIPE_CURRENCY=usd SUPABASE_POOL_MAX=10 SUPABASE_SSL_MODE=require MAIL_DELIVERY_MODE=sandbox MAIL_RATE_LIMIT_PER_MIN=30 EOF printf 'STRIPE_MODE=test\\nMAIL_DELIVERY_MODE=sandbox\\n' > shop-addons/.env.staging", "raw_hand": "mkdir shop-addons cat > shop-addons/.env <<'EOF' STRIPE_MODE=test STRIPE_CURRENCY=usd SUPABASE_POOL_MAX=10 SUPABASE_SSL_MODE=require MAIL_DELIVERY_MODE=sandbox MAIL_RATE_LIMIT_PER_MIN=30 EOF printf 'STRIPE_MODE=test\\nMAIL_DELIVERY_MODE=sandbox\\n' > shop-addons/.env.staging", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "cub repo adopt shop-addons cub variant approve --change-order shop-addons-base/adopt --note \"Initial add-on settings for production\" --yes cub secret pull shop-addons --variant live --dir shop-addons-running", "raw_hand": "cub repo adopt shop-addons cub variant approve --change-order shop-addons-base/adopt --note \"Initial add-on settings for production\" --yes cub secret pull shop-addons --variant live --dir shop-addons-running", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Connect the app", "lines": ["cub repo adopt shop-addons"], "cmd": "cub repo adopt shop-addons", "note": "", "agent": "\"Connect shop-addons with Stripe, Supabase, Resend, or OpenAI starters; keep staging in test/sandbox mode and hold production for my approval.\""}, {"label": "Guard a sandbox run", "lines": ["confighub mini exec --app shop-addons --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- CMD"], "cmd": "confighub mini exec --app shop-addons --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- CMD", "note": "", "agent": "\"Boot my test command in --mode test, refuse any live keys, and capture tuned settings.\""}, {"label": "Change a setting", "lines": ["shop-addons/.env", "cub repo upload shop-addons --change-desc \"Raise mail rate limit for launch\""], "cmd": "shop-addons/.env\ncub repo upload shop-addons --change-desc \"Raise mail rate limit for launch\"", "note": "", "agent": "\"Raise MAIL_RATE_LIMIT_PER_MIN from 30 to 120 for launch and hold production for my approval.\""}, {"label": "Approve production", "lines": ["cub variant approve --change-order BASE/ORDER"], "cmd": "cub variant approve --change-order BASE/ORDER", "note": "", "agent": "You approve it yourself."}, {"label": "Undo", "lines": ["cub repo rollback shop-addons-live --change-order BASE/ORDER --reason \"Return to 30/min after launch\""], "cmd": "cub repo rollback shop-addons-live --change-order BASE/ORDER --reason \"Return to 30/min after launch\"", "note": "", "agent": "\"Undo the mail rate limit increase in production; return to 30 per minute.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -218,6 +221,7 @@ cub changeworkflow delete --space workflows shop-addons-file-review</code></pre>
   <p>Start offline in Plugin (Zero Hub mode) with <code>cub repo attach</code>. When you want staging/prod separation and one-tap approvals, run <code>cub local staging</code> or <code>cub local push</code> to Cloud Hub, then approve production via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -267,18 +271,27 @@ cub changeworkflow delete --space workflows shop-addons-file-review</code></pre>
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

@@ -49,6 +49,7 @@
 <p>Maya builds a small app on her laptop: a Vite or Next.js app, or a Python app with a <code>Procfile</code>. Its settings are in <code>.env</code>. She wants her coding agent to try changes in staging and see them in the running app, while production changes wait for her. Here the app is a few lines of Python that shows one setting, <code>BANNER</code>, on a page, so you need nothing but Python. The <a href="../../journeys/existing-app.html">guide to an app you already have</a> covers the same commands for a Node app.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -61,7 +62,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot; unset CUB_CONTEXT &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null</code>
+    <code>/confighub:staging</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,23 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Connect the app</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Change staging and see it</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · See production before you…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Approve, and see it again</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot; unset CUB_CONTEXT &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=&quot;$MINI/bin:$PATH&quot; CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot; unset CUB_CONTEXT &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> /confighub:staging</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/confighub:staging in the app&#x27;s folder</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>You type it yourself.</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT \"$MINI/bin/confighub-mini-app\" mini install-plugin \"$CUB_CONFIG\" >/dev/null", "raw_hand": "export MINI=/absolute/path/to/unpacked-confighub-mini export PATH=\"$MINI/bin:$PATH\" CUB_CONFIG=\"$HOME/.confighub-walkthrough\" unset CUB_CONTEXT \"$MINI/bin/confighub-mini-app\" mini install-plugin \"$CUB_CONFIG\" >/dev/null", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "mkdir -p ~/walkthrough/shop && cd ~/walkthrough/shop printf 'BANNER=summer\\nSECRET_KEY=change-me-locally\\n' > .env printf 'web: python3 app.py\\n' > Procfile cat > app.py <<'EOF' import os, http.server env = dict(l.strip().split(\"=\", 1) for l in open(\".env\") if \"=\" in l) banner = os.environ.get(\"BANNER\") or env.get(\"BANNER\") class Page(http.server.BaseHTTPRequestHandler): def do_GET(self): self.send_response(200); self.end_headers(); self.wfile.write(f\"banner={banner}\\n\".encode()) http.server.HTTPServer((\"127.0.0.1\", int(os.environ.get(\"PORT\", \"8000\"))), Page).serve_forever() EOF", "raw_hand": "mkdir -p ~/walkthrough/shop && cd ~/walkthrough/shop printf 'BANNER=summer\\nSECRET_KEY=change-me-locally\\n' > .env printf 'web: python3 app.py\\n' > Procfile cat > app.py <<'EOF' import os, http.server env = dict(l.strip().split(\"=\", 1) for l in open(\".env\") if \"=\" in l) banner = os.environ.get(\"BANNER\") or env.get(\"BANNER\") class Page(http.server.BaseHTTPRequestHandler): def do_GET(self): self.send_response(200); self.end_headers(); self.wfile.write(f\"banner={banner}\\n\".encode()) http.server.HTTPServer((\"127.0.0.1\", int(os.environ.get(\"PORT\", \"8000\"))), Page).serve_forever() EOF", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "claude -p \"/confighub:staging\"", "raw_hand": "claude -p \"/confighub:staging\"", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Connect the app", "lines": ["/confighub:staging"], "cmd": "/confighub:staging", "note": "/confighub:staging in the app's folder", "agent": "You type it yourself."}, {"label": "Change staging and see it", "lines": ["cub repo set shop BANNER=autumn --variant staging --change-desc \"WHY\"", "cub env preview --staging"], "cmd": "cub repo set shop BANNER=autumn --variant staging --change-desc \"WHY\"\ncub env preview --staging", "note": "", "agent": "\"Try the autumn banner in staging, and show me the app running with it.\""}, {"label": "See production before you approve", "lines": ["cub env preview --production"], "cmd": "cub env preview --production", "note": "", "agent": "\"Make the banner say winter in production. I'll approve it.\""}, {"label": "Approve, and see it again", "lines": ["cub variant approve --change-order shop", "cub env preview --production"], "cmd": "cub variant approve --change-order shop\ncub env preview --production", "note": "", "agent": "You approve it yourself."}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -212,6 +214,7 @@ Your app run on this machine with production's settings is stopped. Production i
   <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -261,18 +264,27 @@ Your app run on this machine with production's settings is stopped. Production i
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

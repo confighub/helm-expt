@@ -49,6 +49,7 @@
 <p>Theo starts apps by asking Claude Code for them, sometimes from a copy of someone else's repository. Weeks later he wants to know why each setting is what it is and where the app came from. With the Claude plugin, every value the agent writes is kept with the request behind it, from the first file, along with the repository the app started from. No hub and no account are needed.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
@@ -61,7 +62,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>mkdir -p ~/walkthrough/yoga &amp;&amp; cd ~/walkthrough/yoga git init -q &amp;&amp; git remote add origin https://github.com/example/yoga-bookings.git printf &#x27;# Yoga bookings\n&#x27; &gt; README.md &amp;&amp; git add README.md &amp;&amp; git -c user.email=theo@example.com -c user.name=Theo commit -qm start</code>
+    <code>Type the request in Claude Code (step 2)</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,22 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Ask for the app</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Ask why a value is set</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · See what agents changed</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>mkdir -p ~/walkthrough/yoga &amp;&amp; cd ~/walkthrough/yoga git init -q &amp;&amp; git remote add origin https://github.com/example/yoga-bookings.git printf &#x27;# Yoga bookings\n&#x27; &gt; README.md &amp;&amp; git add README.md &amp;&amp; git -c user.email=theo@example.com -c user.name=Theo commit -qm start</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>mkdir -p ~/walkthrough/yoga &amp;&amp; cd ~/walkthrough/yoga git init -q &amp;&amp; git remote add origin https://github.com/example/yoga-bookings.git printf &#x27;# Yoga bookings\n&#x27; &gt; README.md &amp;&amp; git add README.md &amp;&amp; git -c user.email=theo@example.com -c user.name=Theo commit -qm start</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> Type the request in Claude Code (step 2)</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "mkdir -p ~/walkthrough/yoga && cd ~/walkthrough/yoga git init -q && git remote add origin https://github.com/example/yoga-bookings.git printf '# Yoga bookings\\n' > README.md && git add README.md && git -c user.email=theo@example.com -c user.name=Theo commit -qm start", "raw_hand": "mkdir -p ~/walkthrough/yoga && cd ~/walkthrough/yoga git init -q && git remote add origin https://github.com/example/yoga-bookings.git printf '# Yoga bookings\\n' > README.md && git add README.md && git -c user.email=theo@example.com -c user.name=Theo commit -qm start", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "claude plugin marketplace add confighubai/confighub-mini-plugin claude plugin install confighub@confighub", "raw_hand": "claude plugin marketplace add confighubai/confighub-mini-plugin claude plugin install confighub@confighub", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "Starting point: github.com/example/yoga-bookings at 0dff5f1f… (first observed …) Asked: Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats. .env (Settings file) MAX_BOOKINGS_PER_DAY (none) → 20", "raw_hand": "Starting point: github.com/example/yoga-bookings at 0dff5f1f… (first observed …) Asked: Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats. .env (Settings file) MAX_BOOKINGS_PER_DAY (none) → 20", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Ask for the app", "lines": ["Type the request in Claude Code (step 2)"], "cmd": "Type the request in Claude Code (step 2)", "note": "", "agent": "\"Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats.\""}, {"label": "Ask why a value is set", "lines": ["/confighub:why"], "cmd": "/confighub:why", "note": "/confighub:why followed by the setting's name", "agent": "Your agent can run the same command."}, {"label": "See what agents changed", "lines": ["cub agent changes --dir ."], "cmd": "cub agent changes --dir .", "note": "", "agent": "Your agent can run the same command."}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -232,6 +233,7 @@ grep -rhsE --include='.env*' --include='*.env' --include='*.json' --include='*.y
   <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -281,18 +283,27 @@ grep -rhsE --include='.env*' --include='*.env' --include='*.json' --include='*.y
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

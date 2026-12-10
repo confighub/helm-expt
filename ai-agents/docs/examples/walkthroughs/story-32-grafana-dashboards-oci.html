@@ -49,19 +49,20 @@
 <p>Stuffing 20+ Grafana dashboard JSONs as escaped strings inside Helm <code>ConfigMap</code>s is a classic platform-engineering headache: you hit etcd's 1 MiB object ceiling, bloat Helm release secrets, and end up running fragile <code>grafana_dashboard: &quot;1&quot;</code> sidecar watchers with zero atomic rollback. With <strong><code>cub bundle</code></strong> (<strong>Zero Hub</strong> — no hub or cluster required), you validate every dashboard JSON (and block accidental credentials), pack the entire <code>dashboards/</code> directory past 1 MiB into one immutable, digest-pinned OCI Config Bundle, and mount it read-only at <code>/var/lib/grafana/dashboards</code> via Kubernetes 1.36+ <strong><code>volumes[].image</code></strong>.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
     <span class="wt-card-k">Without ConfigHub</span>
-    <span class="wt-card-v">teams split dashboards across dozens of numbered ConfigMaps to stay under etcd&#x27;s 1 MiB cap, fight YAML-escaped JSON diffs in Helm PRs, and rely on ConfigMap-polling sidecars that cannot roll back atomically by digest.</span>
+    <span class="wt-card-v">teams split dashboards across dozens of numbered ConfigMaps to stay under etcd&#x27;s 1 MiB cap, fight YAML-escaped JSON diffs in Helm PRs, and rely on ConfigMap-polling sidecars that cannot roll back atomically by…</span>
   </div>
   <div class="wt-card wt-card-good">
     <span class="wt-card-k">With ConfigHub</span>
-    <span class="wt-card-v">Stuffing 20+ Grafana dashboard JSONs as escaped strings inside Helm ConfigMaps is a classic platform-engineering headache: you hit etcd&#x27;s 1 MiB object ceiling, bloat Helm release secrets, and end up running fragile grafa</span>
+    <span class="wt-card-v">Stuffing 20+ Grafana dashboard JSONs as escaped strings inside Helm ConfigMaps is a classic platform-engineering headache: you hit etcd&#x27;s 1 MiB object ceiling, bloat Helm release secrets, and end up running…</span>
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>mkdir -p ~/grafana-oci-demo/dashboards &amp;&amp; cd ~/grafana-oci-demo python3 - &lt;&lt;&#x27;PY&#x27; import json, pathlib out = pathlib.Path(&quot;dashboards&quot;) for i in range(1, 21): panels = [ {&quot;id&quot;: p, &quot;type&quot;: &quot;timeseries&quot;, &quot;title&quot;: f&quot;Service {i:02d} Panel {p:02d}&quot;, &quot;description&quot;: &quot;latency p50/p95/p99, error budget, and saturation tracking &quot; * 22, &quot;targets&quot;: [{&quot;expr&quot;: f&#x27;rate(http_requests_total{{service=&quot;svc-{i:02d}&quot;,panel=&quot;{p:02d}&quot;}}[5m])&#x27;}]} for p in range(1, 55) ] doc = {&quot;uid&quot;: f&quot;svc-{i:02d}&quot;, &quot;title&quot;: f&quot;Service {i:02d} SLOs&quot;, &quot;schemaVersion&quot;: 39, &quot;panels&quot;: panels} (out / f&quot;service-{i:02d}.json&quot;).write_text(json.dumps(doc, indent=2) + &quot;\n&quot;) total = sum(p.stat().st_size for p in out.glob(&quot;*.json&quot;)) print(f&quot;wrote 20 dashboards, total {total:,} bytes (&gt; 1 MiB ConfigMap cap)&quot;) PY</code>
+    <code>dashboards/</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,24 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Generate or collect…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Validate all JSON + block…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Build immutable OCI Config…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Mount read-only via K8s 1.36+…</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>mkdir -p ~/grafana-oci-demo/dashboards &amp;&amp; cd ~/grafana-oci-demo python3 - &lt;&lt;&#x27;PY&#x27; import json, pathlib out = pathlib.Path(&quot;dashboards&quot;) for i in range(1, 21): panels = [ {&quot;id&quot;: p, &quot;type&quot;: &quot;timeseries&quot;, &quot;title&quot;: f&quot;Service {i:02d} Panel {p:02d}&quot;, &quot;description&quot;: &quot;latency p50/p95/p99, error budget, and saturation tracking &quot; * 22, &quot;targets&quot;: [{&quot;expr&quot;: f&#x27;rate(http_requests_total{{service=&quot;svc-{i:02d}&quot;,panel=&quot;{p:02d}&quot;}}[5m])&#x27;}]} for p in range(1, 55) ] doc = {&quot;uid&quot;: f&quot;svc-{i:02d}&quot;, &quot;title&quot;: f&quot;Service {i:02d} SLOs&quot;, &quot;schemaVersion&quot;: 39, &quot;panels&quot;: panels} (out / f&quot;service-{i:02d}.json&quot;).write_text(json.dumps(doc, indent=2) + &quot;\n&quot;) total = sum(p.stat().st_size for p in out.glob(&quot;*.json&quot;)) print(f&quot;wrote 20 dashboards, total {total:,} bytes (&gt; 1 MiB ConfigMap cap)&quot;) PY</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>mkdir -p ~/grafana-oci-demo/dashboards &amp;&amp; cd ~/grafana-oci-demo python3 - &lt;&lt;&#x27;PY&#x27; import json, pathlib out = pathlib.Path(&quot;dashboards&quot;) for i in range(1, 21): panels = [ {&quot;id&quot;: p, &quot;type&quot;: &quot;timeseries&quot;, &quot;title&quot;: f&quot;Service {i:02d} Panel {p:02d}&quot;, &quot;description&quot;: &quot;latency p50/p95/p99, error budget, and saturation tracking &quot; * 22, &quot;targets&quot;: [{&quot;expr&quot;: f&#x27;rate(http_requests_total{{service=&quot;svc-{i:02d}&quot;,panel=&quot;{p:02d}&quot;}}[5m])&#x27;}]} for p in range(1, 55) ] doc = {&quot;uid&quot;: f&quot;svc-{i:02d}&quot;, &quot;title&quot;: f&quot;Service {i:02d} SLOs&quot;, &quot;schemaVersion&quot;: 39, &quot;panels&quot;: panels} (out / f&quot;service-{i:02d}.json&quot;).write_text(json.dumps(doc, indent=2) + &quot;\n&quot;) total = sum(p.stat().st_size for p in out.glob(&quot;*.json&quot;)) print(f&quot;wrote 20 dashboards, total {total:,} bytes (&gt; 1 MiB ConfigMap cap)&quot;) PY</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> dashboards/
+<span class="wt-prompt">$</span> .confighub-bundle.yaml</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>Generate 20 Grafana dashboards (&gt; 1 MiB total) in dashboards/ and scaffold .confighub-bundle.yaml (steps 1–2)</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Collect our 20 Grafana dashboard JSONs into dashboards/ and scaffold .confighub-bundle.yaml for /var/lib/grafana/dashboards.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "mkdir -p ~/grafana-oci-demo/dashboards && cd ~/grafana-oci-demo python3 - <<'PY' import json, pathlib out = pathlib.Path(\"dashboards\") for i in range(1, 21): panels = [ {\"id\": p, \"type\": \"timeseries\", \"title\": f\"Service {i:02d} Panel {p:02d}\", \"description\": \"latency p50/p95/p99, error budget, and saturation tracking \" * 22, \"targets\": [{\"expr\": f'rate(http_requests_total{{service=\"svc-{i:02d}\",panel=\"{p:02d}\"}}[5m])'}]} for p in range(1, 55) ] doc = {\"uid\": f\"svc-{i:02d}\", \"title\": f\"Service {i:02d} SLOs\", \"schemaVersion\": 39, \"panels\": panels} (out / f\"service-{i:02d}.json\").write_text(json.dumps(doc, indent=2) + \"\\n\") total = sum(p.stat().st_size for p in out.glob(\"*.json\")) print(f\"wrote 20 dashboards, total {total:,} bytes (> 1 MiB ConfigMap cap)\") PY", "raw_hand": "mkdir -p ~/grafana-oci-demo/dashboards && cd ~/grafana-oci-demo python3 - <<'PY' import json, pathlib out = pathlib.Path(\"dashboards\") for i in range(1, 21): panels = [ {\"id\": p, \"type\": \"timeseries\", \"title\": f\"Service {i:02d} Panel {p:02d}\", \"description\": \"latency p50/p95/p99, error budget, and saturation tracking \" * 22, \"targets\": [{\"expr\": f'rate(http_requests_total{{service=\"svc-{i:02d}\",panel=\"{p:02d}\"}}[5m])'}]} for p in range(1, 55) ] doc = {\"uid\": f\"svc-{i:02d}\", \"title\": f\"Service {i:02d} SLOs\", \"schemaVersion\": 39, \"panels\": panels} (out / f\"service-{i:02d}.json\").write_text(json.dumps(doc, indent=2) + \"\\n\") total = sum(p.stat().st_size for p in out.glob(\"*.json\")) print(f\"wrote 20 dashboards, total {total:,} bytes (> 1 MiB ConfigMap cap)\") PY", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "cd ~/grafana-oci-demo cub bundle init \\ --dir dashboards \\ --mount /var/lib/grafana/dashboards \\ --validate-cmd \"python3 -c 'import glob,json; [json.load(open(f)) for f in sorted(glob.glob(\\\"dashboards/*.json\\\"))]'\" cat .confighub-bundle.yaml", "raw_hand": "cd ~/grafana-oci-demo cub bundle init \\ --dir dashboards \\ --mount /var/lib/grafana/dashboards \\ --validate-cmd \"python3 -c 'import glob,json; [json.load(open(f)) for f in sorted(glob.glob(\\\"dashboards/*.json\\\"))]'\" cat .confighub-bundle.yaml", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "cd ~/grafana-oci-demo cub bundle validate", "raw_hand": "cd ~/grafana-oci-demo cub bundle validate", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Generate or collect dashboards/*.json", "lines": ["dashboards/", ".confighub-bundle.yaml"], "cmd": "dashboards/\n.confighub-bundle.yaml", "note": "Generate 20 Grafana dashboards (> 1 MiB total) in dashboards/ and scaffold .confighub-bundle.yaml (steps 1–2)", "agent": "\"Collect our 20 Grafana dashboard JSONs into dashboards/ and scaffold .confighub-bundle.yaml for /var/lib/grafana/dashboards.\""}, {"label": "Validate all JSON + block secrets", "lines": ["cub bundle validate"], "cmd": "cub bundle validate", "note": "", "agent": "\"Validate every JSON file in dashboards/ and verify no API tokens or credentials leaked into any dashboard.\""}, {"label": "Build immutable OCI Config Bundle (> 1 MiB)", "lines": ["cub bundle build --out dist/grafana-dashboards.oci", "cub bundle inspect dist/grafana-dashboards.oci"], "cmd": "cub bundle build --out dist/grafana-dashboards.oci\ncub bundle inspect dist/grafana-dashboards.oci", "note": "", "agent": "\"Pack all 20 Grafana dashboards into a single deterministic OCI Config Bundle past etcd's 1 MiB ConfigMap cap.\""}, {"label": "Mount read-only via K8s 1.36+ volumes[].image", "lines": ["cub bundle podspec --app grafana --ref ghcr.io/acme/grafana-dashboards@sha256:... --mount /var/lib/grafana/dashboards"], "cmd": "cub bundle podspec --app grafana --ref ghcr.io/acme/grafana-dashboards@sha256:... --mount /var/lib/grafana/dashboards", "note": "", "agent": "\"Emit a PSS-hardened Kubernetes 1.36+ volumes[].image PodSpec mounting the digest-pinned bundle read-only at /var/lib/grafana/dashboards.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -193,6 +196,7 @@ cat k8s-grafana-podspec.yaml</code></pre></div></li>
   <p>Run <code>cub repo inventory</code>, <code>cub repo drift</code>, and <code>cub bundle build</code> locally with zero server, then connect to Cloud Hub for fleet ChangeSets, RBAC/SSO, and one-tap approvals via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -242,18 +246,27 @@ cat k8s-grafana-podspec.yaml</code></pre></div></li>
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {

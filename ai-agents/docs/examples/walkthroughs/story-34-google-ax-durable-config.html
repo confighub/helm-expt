@@ -49,19 +49,20 @@
 <p><a href="https://github.com/google/ax">Google AX (<code>google/ax</code>)</a> runs autonomous coding agents inside sandboxed <code>Workspace</code> pods with snapshot/suspend/resume/fork and an egress-fencing <code>Gateway</code>. ConfigHub plugs underneath AX with zero forks to <code>google/ax</code> across four progressive layers: pre-warm the ~7 MB (gzipped per platform) MIT Zero-Hub Linux plugin during <code>Workspace.spec.setup</code> so snapshots keep hooks across <code>ax suspend</code> → <code>ax resume</code>, keep live secrets off <code>/workspace</code> via <code>Gateway</code> header injection to a Cloud/VPC Hub, capture diffs on teardown via <code>cub env exec --mode test --capture</code>, and govern <code>ax.io/v1alpha1</code> manifests themselves as a ConfigHub Component.</p>
 
 
+
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
     <span class="wt-card-k">Without ConfigHub</span>
-    <span class="wt-card-v">AX owns ephemeral task and trajectory memory inside a workspace, while operational config across base/staging/live, host drift, and cryptographic human production approvals need a durable control plane that outlives task</span>
+    <span class="wt-card-v">AX owns ephemeral task and trajectory memory inside a workspace, while operational config across base/staging/live, host drift, and cryptographic human production approvals need a durable control plane that…</span>
   </div>
   <div class="wt-card wt-card-good">
     <span class="wt-card-k">With ConfigHub</span>
-    <span class="wt-card-v">Google AX (google/ax) runs autonomous coding agents inside sandboxed Workspace pods with snapshot/suspend/resume/fork and an egress-fencing Gateway. ConfigHub plugs underneath AX with zero forks to google/ax across four </span>
+    <span class="wt-card-v">Google AX (google/ax) runs autonomous coding agents inside sandboxed Workspace pods with snapshot/suspend/resume/fork and an egress-fencing Gateway.</span>
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>mkdir -p ~/ax-confighub-demo &amp;&amp; cd ~/ax-confighub-demo cat &gt; workspace-zero-hub.yaml &lt;&lt;&#x27;EOF&#x27; apiVersion: ax.io/v1alpha1 kind: Workspace metadata: name: checkout-zero-hub spec: image: ghcr.io/google/ax-workspace-base:latest setup: gatewayRef: setup-github-only files: - path: .claude/settings.json content: | { &quot;env&quot;: { &quot;CUB_MINI_MODE&quot;: &quot;team&quot;, &quot;CUB_MINI_RECORD_IN_REPO&quot;: &quot;1&quot;, &quot;CUB_MINI_CHANGES_DIR&quot;: &quot;/workspace/.confighub/agent-changes&quot; } } commands: - | set -euo pipefail ARCH=$(uname -m | sed &#x27;s/x86_64/amd64/;s/aarch64/arm64/&#x27;) BASE=&quot;https://github.com/confighubai/confighub-mini-plugin/releases/download/v0.99.48&quot; mkdir -p /workspace/.confighub/bin curl -fsSL &quot;$BASE/SHA256SUMS&quot; -o /tmp/SHA256SUMS curl -fsSL &quot;$BASE/confighub-linux-${ARCH}.gz&quot; -o &quot;/workspace/.confighub/bin/confighub-linux-${ARCH}.gz&quot; (cd /workspace/.confighub/bin &amp;&amp; grep &quot;confighub-linux-${ARCH}.gz&quot; /tmp/SHA256SUMS | sha256sum -c -) rm -f /tmp/SHA256SUMS EOF cat workspace-zero-hub.yaml</code>
+    <code>Workspace.spec.setup.files</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -71,22 +72,24 @@
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
-        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Step 1</button>
-        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Step 2</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Step 3</button>
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Layer A: Pre-warm Zero Hub in…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Layer B: Host sandbox capture</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Layer C: Cloud Hub Gateway…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Layer D: Govern AX manifests…</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre><span class="wt-prompt">$</span> <span data-wt-cmd>mkdir -p ~/ax-confighub-demo &amp;&amp; cd ~/ax-confighub-demo cat &gt; workspace-zero-hub.yaml &lt;&lt;&#x27;EOF&#x27; apiVersion: ax.io/v1alpha1 kind: Workspace metadata: name: checkout-zero-hub spec: image: ghcr.io/google/ax-workspace-base:latest setup: gatewayRef: setup-github-only files: - path: .claude/settings.json content: | { &quot;env&quot;: { &quot;CUB_MINI_MODE&quot;: &quot;team&quot;, &quot;CUB_MINI_RECORD_IN_REPO&quot;: &quot;1&quot;, &quot;CUB_MINI_CHANGES_DIR&quot;: &quot;/workspace/.confighub/agent-changes&quot; } } commands: - | set -euo pipefail ARCH=$(uname -m | sed &#x27;s/x86_64/amd64/;s/aarch64/arm64/&#x27;) BASE=&quot;https://github.com/confighubai/confighub-mini-plugin/releases/download/v0.99.48&quot; mkdir -p /workspace/.confighub/bin curl -fsSL &quot;$BASE/SHA256SUMS&quot; -o /tmp/SHA256SUMS curl -fsSL &quot;$BASE/confighub-linux-${ARCH}.gz&quot; -o &quot;/workspace/.confighub/bin/confighub-linux-${ARCH}.gz&quot; (cd /workspace/.confighub/bin &amp;&amp; grep &quot;confighub-linux-${ARCH}.gz&quot; /tmp/SHA256SUMS | sha256sum -c -) rm -f /tmp/SHA256SUMS EOF cat workspace-zero-hub.yaml</span></pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-hand>mkdir -p ~/ax-confighub-demo &amp;&amp; cd ~/ax-confighub-demo cat &gt; workspace-zero-hub.yaml &lt;&lt;&#x27;EOF&#x27; apiVersion: ax.io/v1alpha1 kind: Workspace metadata: name: checkout-zero-hub spec: image: ghcr.io/google/ax-workspace-base:latest setup: gatewayRef: setup-github-only files: - path: .claude/settings.json content: | { &quot;env&quot;: { &quot;CUB_MINI_MODE&quot;: &quot;team&quot;, &quot;CUB_MINI_RECORD_IN_REPO&quot;: &quot;1&quot;, &quot;CUB_MINI_CHANGES_DIR&quot;: &quot;/workspace/.confighub/agent-changes&quot; } } commands: - | set -euo pipefail ARCH=$(uname -m | sed &#x27;s/x86_64/amd64/;s/aarch64/arm64/&#x27;) BASE=&quot;https://github.com/confighubai/confighub-mini-plugin/releases/download/v0.99.48&quot; mkdir -p /workspace/.confighub/bin curl -fsSL &quot;$BASE/SHA256SUMS&quot; -o /tmp/SHA256SUMS curl -fsSL &quot;$BASE/confighub-linux-${ARCH}.gz&quot; -o &quot;/workspace/.confighub/bin/confighub-linux-${ARCH}.gz&quot; (cd /workspace/.confighub/bin &amp;&amp; grep &quot;confighub-linux-${ARCH}.gz&quot; /tmp/SHA256SUMS | sha256sum -c -) rm -f /tmp/SHA256SUMS EOF cat workspace-zero-hub.yaml</p>
+        <pre data-wt-pre><span class="wt-prompt">$</span> Workspace.spec.setup.files
+<span class="wt-prompt">$</span> .claude/settings.json</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>Add Workspace.spec.setup.files (.claude/settings.json) + setup.commands downloading SHA-256-verified confighub-linux-&lt;arch&gt;.gz (step 1)</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>Run this step with ConfigHub guards enabled and verify the recorded reason.</span>
+        <span data-wt-agent>&quot;Write an ax.io/v1alpha1 Workspace manifest that pre-warms ConfigHub Zero Hub (v0.99.48) in /workspace with zero Postgres per pod.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Step 1", "cmd": "mkdir -p ~/ax-confighub-demo && cd ~/ax-confighub-demo cat > workspace-zero-hub.yaml <<'EOF' apiVersion: ax.io/v1alpha1 kind: Workspace metadata: name: checkout-zero-hub spec: image: ghcr.io/google/ax-workspace-base:latest setup: gatewayRef: setup-github-only files: - path: .claude/settings.json content: | { \"env\": { \"CUB_MINI_MODE\": \"team\", \"CUB_MINI_RECORD_IN_REPO\": \"1\", \"CUB_MINI_CHANGES_DIR\": \"/workspace/.confighub/agent-changes\" } } commands: - | set -euo pipefail ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/') BASE=\"https://github.com/confighubai/confighub-mini-plugin/releases/download/v0.99.48\" mkdir -p /workspace/.confighub/bin curl -fsSL \"$BASE/SHA256SUMS\" -o /tmp/SHA256SUMS curl -fsSL \"$BASE/confighub-linux-${ARCH}.gz\" -o \"/workspace/.confighub/bin/confighub-linux-${ARCH}.gz\" (cd /workspace/.confighub/bin && grep \"confighub-linux-${ARCH}.gz\" /tmp/SHA256SUMS | sha256sum -c -) rm -f /tmp/SHA256SUMS EOF cat workspace-zero-hub.yaml", "raw_hand": "mkdir -p ~/ax-confighub-demo && cd ~/ax-confighub-demo cat > workspace-zero-hub.yaml <<'EOF' apiVersion: ax.io/v1alpha1 kind: Workspace metadata: name: checkout-zero-hub spec: image: ghcr.io/google/ax-workspace-base:latest setup: gatewayRef: setup-github-only files: - path: .claude/settings.json content: | { \"env\": { \"CUB_MINI_MODE\": \"team\", \"CUB_MINI_RECORD_IN_REPO\": \"1\", \"CUB_MINI_CHANGES_DIR\": \"/workspace/.confighub/agent-changes\" } } commands: - | set -euo pipefail ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/') BASE=\"https://github.com/confighubai/confighub-mini-plugin/releases/download/v0.99.48\" mkdir -p /workspace/.confighub/bin curl -fsSL \"$BASE/SHA256SUMS\" -o /tmp/SHA256SUMS curl -fsSL \"$BASE/confighub-linux-${ARCH}.gz\" -o \"/workspace/.confighub/bin/confighub-linux-${ARCH}.gz\" (cd /workspace/.confighub/bin && grep \"confighub-linux-${ARCH}.gz\" /tmp/SHA256SUMS | sha256sum -c -) rm -f /tmp/SHA256SUMS EOF cat workspace-zero-hub.yaml", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 2", "cmd": "cd ~/ax-confighub-demo printf 'GOOGLE_AX_SANDBOX_MODE=test\\nGOOGLE_AX_MAX_STEPS=50\\nGOOGLE_AX_TIMEOUT_SECONDS=300\\nGOOGLE_AX_HANDOFF_CAPTURE=true\\n' > .env.ax cub env exec --mode test --no-pull --file .env.ax -- sh -c 'cat .env.ax'", "raw_hand": "cd ~/ax-confighub-demo printf 'GOOGLE_AX_SANDBOX_MODE=test\\nGOOGLE_AX_MAX_STEPS=50\\nGOOGLE_AX_TIMEOUT_SECONDS=300\\nGOOGLE_AX_HANDOFF_CAPTURE=true\\n' > .env.ax cub env exec --mode test --no-pull --file .env.ax -- sh -c 'cat .env.ax'", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}, {"label": "Step 3", "cmd": "cd ~/ax-confighub-demo cat > gateway-cloud-hub.yaml <<'EOF' apiVersion: ax.io/v1alpha1 kind: Gateway metadata: name: confighub-cloud-hub spec: defaultAction: deny rules: - name: allow-confighub-api match: hosts: [\"hub.confighub.com\"] ports: [443] action: allow effects: replaceHeaders: Authorization: credentialUri: \"secret://confighub/ax-worker-nonprod-token\" EOF cat gateway-cloud-hub.yaml", "raw_hand": "cd ~/ax-confighub-demo cat > gateway-cloud-hub.yaml <<'EOF' apiVersion: ax.io/v1alpha1 kind: Gateway metadata: name: confighub-cloud-hub spec: defaultAction: deny rules: - name: allow-confighub-api match: hosts: [\"hub.confighub.com\"] ports: [443] action: allow effects: replaceHeaders: Authorization: credentialUri: \"secret://confighub/ax-worker-nonprod-token\" EOF cat gateway-cloud-hub.yaml", "agent": "Run this step with ConfigHub guards enabled and verify the recorded reason."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Layer A: Pre-warm Zero Hub in Workspace", "lines": ["Workspace.spec.setup.files", ".claude/settings.json"], "cmd": "Workspace.spec.setup.files\n.claude/settings.json", "note": "Add Workspace.spec.setup.files (.claude/settings.json) + setup.commands downloading SHA-256-verified confighub-linux-<arch>.gz (step 1)", "agent": "\"Write an ax.io/v1alpha1 Workspace manifest that pre-warms ConfigHub Zero Hub (v0.99.48) in /workspace with zero Postgres per pod.\""}, {"label": "Layer B: Host sandbox capture", "lines": ["cub env exec --mode test --capture", "GOOGLE_AX_HANDOFF_CAPTURE=true"], "cmd": "cub env exec --mode test --capture\nGOOGLE_AX_HANDOFF_CAPTURE=true", "note": "Run cub env exec --mode test --capture with GOOGLE_AX_HANDOFF_CAPTURE=true (step 2)", "agent": "\"Wrap the AX sandbox launch in cub env exec --mode test --capture so live keys stay out and winning config diffs flush on SIGTERM.\""}, {"label": "Layer C: Cloud Hub Gateway fencing", "lines": ["hub.confighub.com", "effects.replaceHeaders"], "cmd": "hub.confighub.com\neffects.replaceHeaders", "note": "Allow egress only to hub.confighub.com and inject the scoped token via effects.replaceHeaders (step 3)", "agent": "\"Create an AX Gateway manifest that injects the scoped ConfigHub token outside /workspace and blocks all other egress.\""}, {"label": "Layer D: Govern AX manifests as a Component", "lines": ["Workspace", "Gateway"], "cmd": "Workspace\nGateway", "note": "Package Workspace, Gateway, and Model under base → staging → live (step 4)", "agent": "\"Put our ax.io/v1alpha1 Workspace, Gateway, and Model manifests under ConfigHub so widening egress or changing a model requires cub variant approve --change-order.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -217,6 +220,7 @@ grep -q &quot;sha256sum -c&quot; workspace-zero-hub.yaml &amp;&amp; grep -q &quo
   <p>Push local history to Cloud Hub with <code>cub local push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 
+
 <!-- vo-walkthrough-v2-bot -->
 <section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
@@ -266,18 +270,27 @@ grep -q &quot;sha256sum -c&quot; workspace-zero-hub.yaml &amp;&amp; grep -q &quo
     let steps = [];
     try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
     const btns = box.querySelectorAll('[data-wt-step]');
-    const cmdOut = box.querySelector('[data-wt-cmd]');
-    const handOut = box.querySelector('[data-wt-hand]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
     const agentOut = box.querySelector('[data-wt-agent]');
     const copyBtn = box.querySelector('[data-wt-copy]');
     function render(idx) {
       const s = steps[idx];
       if (!s) return;
       btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-      if (cmdOut) cmdOut.textContent = s.cmd;
-      if (handOut) handOut.textContent = s.raw_hand;
-      if (agentOut) agentOut.textContent = s.agent;
-      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd);
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<span class="wt-prompt">$</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
     }
     btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
     if (copyBtn) {
