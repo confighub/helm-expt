@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Coordinate Claude Code, Codex CLI, and Antigravity across worktrees and cloud sandboxes with zero prompt pasting.">
+<title>Multi-Agent Coordination · Walkthrough</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../editorial.css">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">WALKTHROUGH 02 · MULTI-AGENT</span>
+  </header>
+
+  <nav class="pager-top" aria-label="Walkthrough pages">
+    <a href="index.html">All guides</a>
+    <a href="rex.html">01 Rex</a>
+    <a href="multi-agent.html" aria-current="page">02 Multi-Agent</a>
+    <a href="nono.html">03 nono</a>
+    <a href="vercel-stripe.html">04 Vercel &amp; Stripe</a>
+    <a class="pager-back" href="multi-agent.md">multi-agent.md ↗</a>
+  </nav>
+
+  <p class="kicker">Multi-agent coordination</p>
+  <h1>Three AI tools. Three branches. Zero silent config regressions.</h1>
+  <p class="lead">When Claude Code, Codex CLI, and Antigravity work on the same app in parallel — across laptops or cloud sandboxes — plain Git shows zero merge conflicts while silently shipping broken config. ConfigHub gives every agent its own identity, keeps edits in order, and requires one human tap for production.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Setting up a multi-agent repo?</strong> Hand the dense runbook to Claude, Codex, or Antigravity.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/multi-agent.md and configure multi-harness ConfigHub session tracking and Cloud Hub coordination for this repo.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="multi-agent.md">For agents (multi-agent.md) ↗</a>
+    </div>
+  </div>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>01 · Plain Git vs. ConfigHub (side by side, 16s)</h2>
+      <span class="demo-tag">Same 3 worktrees · Same prompts</span>
+    </div>
+    <p class="demo-caption">Three agents work simultaneously: one scales checkout for a sale, one adds a Stripe billing key, and one tries to shrink memory. On plain Git, all three merge cleanly — and ship a silent OOM + 429 outage. With ConfigHub, conflicting writes stop before prod and the clean release ships in one tap.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/git-vs-confighub-poster.png?v=1">
+      <source src="../../assets/git-vs-confighub-side-by-side.mp4?v=1" type="video/mp4">
+    </video>
+  </article>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>02 · 3-harness Cloud Hub coordination (zero prompt pasting)</h2>
+      <span class="demo-tag">Claude + Codex + Antigravity · v0.99.57</span>
+    </div>
+    <p class="demo-caption">No boilerplate ConfigHub instructions pasted into any chat. Each tool automatically stamps its own machine, harness, and session ID onto every change — so when you look at the hub, you know exactly which session to inspect.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/david-3-agent-poster.png?v=1">
+      <source src="../../assets/david-3-agent-cloud-hub.mp4?v=1" type="video/mp4">
+    </video>
+  </article>
+
+  <table class="tbl-clean">
+    <thead>
+      <tr>
+        <th>What happens in parallel</th>
+        <th>How ConfigHub handles it</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Two agents touch related settings</td>
+        <td>Open ChangeSets keep edits ordered instead of letting the last write win silently.</td>
+      </tr>
+      <tr>
+        <td>Three tools edit under one Git user</td>
+        <td>Each harness automatically records its own <code>agent_id</code> and <code>session_id</code> — never three anonymous commits under one name.</td>
+      </tr>
+      <tr>
+        <td>A cloud agent tries to push straight to prod</td>
+        <td>Scoped ServiceAccount credentials return HTTP <code>403</code> on prod approval. Agents propose; a human approves once on desktop or phone.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Promote local plugin history to shared Cloud Hub</span>
+      <button type="button" data-copy-target="cmd-multi-push">Copy</button>
+    </div>
+    <pre><code id="cmd-multi-push"># 1. Check that your active coding harness is auto-detected (read-only)
+cub agent status --json
+
+# 2. Move local history into ConfigHub Cloud Hub in one command
+cub local push
+
+# 3. Approve a staged production change once (or tap Approve in the Web GUI)
+cub variant approve --change-order</code></pre>
+  </div>
+
+  <footer class="foot">
+    <span>WORKS ACROSS LAPTOPS, WORKTREES &amp; CLOUD SANDBOXES</span>
+    <span class="foot-nav">
+      <a href="rex.html">← 01 Rex</a>
+      <a href="nono.html">03 nono →</a>
+    </span>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>
