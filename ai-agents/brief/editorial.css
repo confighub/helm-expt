@@ -87,13 +87,13 @@ a:hover { text-decoration: underline; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 1.15rem;
+  gap: 0.35rem 0.85rem;
   padding-bottom: 1.1rem;
   margin-bottom: 2.25rem;
   border-bottom: 1px solid var(--rule);
   font-family: var(--mono);
   font-size: 0.72rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 .pager-top a {
   color: var(--ink-muted);
@@ -687,6 +687,99 @@ h1 code {
 }
 .tbl-clean td:first-child { font-weight: 600; width: 36%; }
 
+/* Filter pills & visual preview strip on Walkthroughs index */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.5rem;
+}
+.filter-pill {
+  appearance: none;
+  background: var(--paper);
+  color: var(--ink-muted);
+  border: 1px solid var(--rule);
+  padding: 0.32rem 0.72rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.filter-pill:hover { border-color: var(--ink); color: var(--ink); }
+.filter-pill.is-active {
+  background: var(--obsidian);
+  color: var(--ink-on-dark);
+  border-color: var(--obsidian);
+}
+.guide-thumb {
+  display: block;
+  width: 176px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #d6d3cd;
+  background: #111110;
+}
+.guide-row-rich {
+  display: grid;
+  grid-template-columns: 176px 1fr;
+  gap: 1.35rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+.guide-row-rich[hidden] { display: none; }
+.guide-meta-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+.guide-kicker {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+.guide-row-rich h2 {
+  font-family: var(--display);
+  font-size: 1.24rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+  letter-spacing: -0.02em;
+}
+.guide-row-rich h2 a { color: var(--ink); }
+.guide-row-rich h2 a:hover { color: var(--accent); text-decoration: none; }
+.guide-row-rich p {
+  margin: 0 0 0.75rem;
+  font-size: 0.93rem;
+  color: #3d3935;
+  line-height: 1.5;
+}
+.guide-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.1rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+.guide-inline-actions button {
+  appearance: none;
+  background: var(--paper-warm);
+  color: var(--ink);
+  border: 1px solid #d6d3cd;
+  padding: 0.24rem 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  cursor: pointer;
+}
+.guide-inline-actions button:hover { border-color: var(--ink); }
+
 /* Editorial footer with page number */
 .foot {
   margin-top: 3rem;
@@ -712,7 +805,8 @@ h1 code {
   .layer-3, .layer-2, .layer-1 { width: 100%; }
   .layer-box { grid-template-columns: 1fr; gap: 0.25rem; }
   .term-row { grid-template-columns: 1fr; gap: 0.1rem; margin-bottom: 0.5rem; }
-  .guide-row { grid-template-columns: 1fr; gap: 0.45rem; }
+  .guide-row, .guide-row-rich { grid-template-columns: 1fr; gap: 0.65rem; }
+  .guide-thumb { width: 100%; max-width: 320px; }
   .guide-links { flex-direction: row; align-items: center; gap: 1rem; }
   .pager-top .pager-back { margin-left: 0; }
 }

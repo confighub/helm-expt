@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Stop pasting .env and API keys in Slack. Share working staging settings plus capped, revocable test proxies in memory.">
+<title>Share Staging Env &amp; Test Proxies · Walkthrough</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../editorial.css">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">WALKTHROUGH 05 · ENV SHARE</span>
+  </header>
+
+  <nav class="pager-top" aria-label="Walkthrough pages">
+    <a href="index.html">All guides</a>
+    <a href="rex.html">01 Rex</a>
+    <a href="multi-agent.html">02 Multi-Agent</a>
+    <a href="nono.html">03 nono</a>
+    <a href="vercel-stripe.html">04 Vercel &amp; Stripe</a>
+    <a href="env-share.html" aria-current="page">05 Env Share</a>
+    <a class="pager-back" href="env-share.md">env-share.md ↗</a>
+  </nav>
+
+  <p class="kicker">Teammate &amp; sandbox handoff</p>
+  <h1>Stop pasting .env and API keys into Slack.</h1>
+  <p class="lead">Every time a teammate clones your repo, a contractor joins for a week, or you spin up a cloud sandbox, someone asks for your <code>.env</code>. ConfigHub shares non-secret staging settings plus capped, expiring API proxies straight into process memory — zero raw keys ever leave your relay, and nothing is written to disk.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Want your agent to wire safe env sharing or deploy your own relay?</strong> Hand it the dense spec.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md and set up cub env share --mode test --proxy for safe teammate and sandbox handoffs in this repository.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="env-share.md">For agents (env-share.md) ↗</a>
+    </div>
+  </div>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>Watch it happen (15 seconds)</h2>
+      <span class="demo-tag">cub env share --proxy · Memory only</span>
+    </div>
+    <p class="demo-caption">Alice runs one command to share staging settings plus a 50-request, 2-hour proxy for OpenAI and Stripe test mode. Pasting the URL in Slack unfurls a clean Vo card; Bob pastes one line and runs <code>npm run dev</code> with zero <code>.env</code> file written to disk.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/env-share-proxy-poster.png?v=1">
+      <source src="../../assets/env-share-proxy-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </article>
+
+  <ol class="num-list">
+    <li>
+      <span class="num-id">01</span>
+      <div class="num-body">
+        <h2>Live production keys are structurally refused</h2>
+        <p><code>cub env share</code> only allows <code>--mode test</code>. Any key matching <code>sk_live_*</code>, <code>rk_live_*</code>, <code>whsec_live_*</code>, or production names is rejected before anything leaves your laptop.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">02</span>
+      <div class="num-body">
+        <h2>Brokered proxies keep your API keys private</h2>
+        <p>Pass <code>--proxy openai=OPENAI_API_KEY</code> (built-in presets for OpenAI, Anthropic, Stripe, and Resend). The recipient gets a short-lived, request-capped proxy token you can revoke in one call.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">03</span>
+      <div class="num-body">
+        <h2>Self-host the stateless relay in one command</h2>
+        <p>The open-source relay (<code>cmd/agentauth-server</code>) ships with a ready-to-deploy <code>Dockerfile</code> and <code>fly.toml</code> so teams can run their own zero-knowledge invite server in 60 seconds.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Owner · Share staging + capped OpenAI &amp; Stripe test proxy</span>
+      <button type="button" data-copy-target="cmd-es-owner">Copy</button>
+    </div>
+    <pre><code id="cmd-es-owner">cub env share storefront --mode test --ttl 7200 --max-requests 50 \
+  --proxy openai=OPENAI_API_KEY \
+  --proxy stripe=STRIPE_TEST_KEY</code></pre>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Teammate · Run in memory (zero .env file written to disk)</span>
+      <button type="button" data-copy-target="cmd-es-join">Copy</button>
+    </div>
+    <pre><code id="cmd-es-join">cub env join https://&lt;your-relay&gt;/env/CH-7K4M -- npm run dev</code></pre>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Optional · Self-host your own stateless relay on Fly.io</span>
+      <button type="button" data-copy-target="cmd-es-fly">Copy</button>
+    </div>
+    <pre><code id="cmd-es-fly">fly deploy --config cmd/agentauth-server/fly.toml --dockerfile cmd/agentauth-server/Dockerfile</code></pre>
+  </div>
+
+  <footer class="foot">
+    <span>ZERO SECRETS ON DISK · EXPIRES AUTOMATICALLY · UPGRADES TO CLOUD HUB IN 1 COMMAND</span>
+    <span class="foot-nav">
+      <a href="vercel-stripe.html">← 04 Vercel &amp; Stripe</a>
+      <a href="index.html">All guides ↺</a>
+    </span>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -29,6 +29,7 @@
     <a href="multi-agent.html">02 Multi-Agent</a>
     <a href="nono.html">03 nono</a>
     <a href="vercel-stripe.html" aria-current="page">04 Vercel &amp; Stripe</a>
+    <a href="env-share.html">05 Env Share</a>
     <a class="pager-back" href="vercel-stripe.md">vercel-stripe.md ↗</a>
   </nav>
 
@@ -43,6 +44,17 @@
       <a class="btn-mono btn-ghost" href="vercel-stripe.md">For agents (vercel-stripe.md) ↗</a>
     </div>
   </div>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>Watch it happen (15 seconds)</h2>
+      <span class="demo-tag">Local guard + prod hold + quiet PR Action</span>
+    </div>
+    <p class="demo-caption">Claude tries to overwrite <code>.env.local</code>, paste <code>sk_live_*</code>, and run <code>vercel env add ... production</code>. ConfigHub stops both before disk and before prod, then posts a single redacted Config Change card on the PR.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/vercel-stripe-guard-poster.png?v=1">
+      <source src="../../assets/vercel-stripe-guard-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </article>
 
   <table class="tbl-clean">
     <thead>
@@ -115,10 +127,10 @@ cub repo starter-export --out confighub.starter.yaml</code></pre>
   </div>
 
   <footer class="foot">
-    <span>NO TERRAFORM OR HELM REQUIRED · WORKS ON ANY WEB APP TODAY</span>
+    <span>NO TERRAFORM OR HELM REQUIRED · <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/vercel-stripe">RUNNABLE EXAMPLE ↗</a></span>
     <span class="foot-nav">
       <a href="nono.html">← 03 nono</a>
-      <a href="index.html">All guides ↺</a>
+      <a href="env-share.html">05 Env Share →</a>
     </span>
   </footer>
 </main>
