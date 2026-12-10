@@ -261,8 +261,8 @@ code {
   padding: 0 14px 10px 0; border-bottom: 1px solid #44403c;
 }
 .own-tbl td {
-  padding: 15px 14px 15px 0; border-bottom: 1px solid var(--rule-dark);
-  vertical-align: top; font-size: 0.89rem; line-height: 1.45; color: #e7e5e4;
+  padding: 11px 14px 11px 0; border-bottom: 1px solid var(--rule-dark);
+  vertical-align: top; font-size: 0.88rem; line-height: 1.42; color: #e7e5e4;
 }
 .own-tbl td:first-child { font-weight: 700; color: var(--on-dark); width: 18%; white-space: nowrap; }
 .own-tbl td:nth-child(2) { width: 35%; }
@@ -356,36 +356,36 @@ body.present .slide.active { display: flex; }
     </div>
   </section>
 
-  <!-- SLIDE 02: STAGE 1 — CLEAR DAY 1 VALUE + SIMPLE EXAMPLE -->
+  <!-- SLIDE 02: STAGE 1 — CLEAR DAY 1 VALUE + REAL ATTACHMENTS -->
   <section class="slide" data-slide="2">
     <div class="hd">
       <span class="wordmark">CONFIGHUB</span>
       <span>STAGE 1 · SOLO DEVELOPER</span>
     </div>
     <div>
-      <p class="tag">Day 1 · The local plugin</p>
+      <p class="tag">Day 1 · Attach to the tools you already use</p>
       <h2>Stop coding agents from breaking your config — in 10 seconds.</h2>
-      <p class="sub">Nobody wants a new platform on Day 1. Developers add one free plugin to Claude Code, Codex, or Antigravity — no account, no server, no changes to Git.</p>
+      <p class="sub">Nobody wants a new platform on Day 1. Add one free plugin to Claude Code, Codex, or Antigravity — works inside Rex, <code>nono</code> sandboxes, and Vercel, Fly.io, Supabase &amp; Stripe apps with zero signup.</p>
     </div>
     <div class="split-45-55">
       <div class="beats">
         <div class="beat">
-          <p class="beat-h">Remembers every config decision</p>
-          <p>Tracks changes to <code>.env</code>, YAML, and deploy files — plus <em>why</em> you made them — across every terminal and branch.</p>
+          <p class="beat-h">Stops silent overwrites &amp; live-key leaks</p>
+          <p>Tracks <code>.env</code>, YAML, and deploy settings — blocks <code>sk_live_*</code> before boot in <code>nono</code> and stops agents from undoing yesterday's fix.</p>
         </div>
         <div class="beat beat-hit">
-          <p class="beat-h">Stops silent overwrites before they land</p>
-          <p>When a new session tries to reset a working setting or touch prod, the plugin pauses the write and shows the prior reason.</p>
+          <p class="beat-h">Holds direct production commands</p>
+          <p>Pauses <code>vercel --prod</code>, <code>fly secrets set</code>, and prod deploys before they run — lighting up Rex pane badges and mobile alerts via OSC 7501.</p>
         </div>
         <div class="beat">
           <p class="beat-h">Zero lock-in, ready to grow</p>
-          <p>Works locally alongside Git with instant undo. Uninstall tomorrow — or push that history to your team when ready.</p>
+          <p>No account, no server, and Git stays untouched. Uninstall tomorrow — or move that history to your team when ready.</p>
         </div>
       </div>
       <div class="term">
         <div class="term-hd">
-          <span>WHAT IT LOOKS LIKE IN YOUR TERMINAL</span>
-          <span>Claude · Codex · AGY</span>
+          <span>IN YOUR TERMINAL</span>
+          <span>Claude · Codex · AGY · Rex · nono</span>
         </div>
         <div><span class="t-sky">&gt;</span> "Add the new Stripe webhook key to .env"</div>
         <div style="margin-top:12px" class="t-warn">⚠ Agent also tried to reset RATE_LIMIT from 600 → 100</div>
@@ -397,7 +397,7 @@ body.present .slide.active { display: flex; }
       </div>
     </div>
     <div class="ft">
-      <span>THE ENTRY DOOR: SOLVE TODAY'S AGENT CONFIG PAIN BEFORE EVER TOUCHING A SERVER</span>
+      <span>THE ENTRY DOOR: ATTACH TO REX, NONO, VERCEL, FLY, SUPABASE &amp; STRIPE ON DAY 1</span>
       <span>02 / 08</span>
     </div>
   </section>
@@ -439,9 +439,9 @@ body.present .slide.active { display: flex; }
       </div>
       <div class="prose-col">
         <h3>Every change has a clear owner and reason</h3>
-        <p>Instead of guessing who changed a setting or digging through Slack, you see the exact person, AI tool, and explanation behind every edit.</p>
-        <h3>Works for teams with or without GitOps</h3>
-        <p>Teams that don't use Terraform or Helm go straight to ConfigHub. Teams that do keep Git for source code while ConfigHub handles live environments.</p>
+        <p>Instead of guessing who changed a setting or digging through Slack, you see the exact person, AI tool, and explanation — plus quiet PR config diffs that stay silent on code-only PRs.</p>
+        <h3>Stop pasting <code>.env</code> in Slack</h3>
+        <p>Share staging settings plus capped, expiring OpenAI or Stripe-test proxies in memory (<code>cub env share --proxy</code>), or upgrade to Cloud Hub so teams and cloud sandboxes stay synced permanently.</p>
       </div>
     </div>
     <div class="ft">
@@ -697,10 +697,10 @@ body.present .slide.active { display: flex; }
           <td>NEXT UP</td>
         </tr>
         <tr>
-          <td>Local Plugin</td>
-          <td>Pause new plugin features and run guided tests with external developers</td>
-          <td>Validates Day 1 local pull and real conversion from laptop plugin to shared Cloud Hub</td>
-          <td>READY ✓</td>
+          <td>Plugin &amp; Kits</td>
+          <td>Quiet PR Action, 6 Vo walkthroughs + agent <code>.md</code> guides (Rex, <code>nono</code>, Vercel/Stripe, <code>env share</code>, Helm) &amp; examples</td>
+          <td>Drives bottom-up developer pull and real external testing from laptop to Cloud Hub</td>
+          <td>SHIPPED ✓</td>
         </tr>
         <tr>
           <td>Positioning</td>
