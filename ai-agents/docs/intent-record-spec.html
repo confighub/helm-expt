@@ -37,7 +37,7 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/intent-record-spec.md">Source on GitHub →</a>
   </div>
 <h1 id="agent-config-intent-record-interop-spec-v1">Agent Config Intent Record &amp; Interop Spec (v1)</h1>
-<p>This page defines the open, MIT-licensed file, JSON, attestation, and terminal-signal formats shipped by <code>confighub-plugin</code> (<code>v0.99.61+</code>). Any coding-agent harness, sandbox, terminal multiplexer, or CI check can read, verify, or emit these formats with zero ConfigHub server and zero proprietary SDK.</p>
+<p>This page defines the open, MIT-licensed file, JSON, attestation, and terminal-signal formats shipped by <code>confighub-plugin</code> (<code>v0.99.62+</code>). Any coding-agent harness, sandbox, terminal multiplexer, or CI check can read, verify, or emit these formats with zero ConfigHub server and zero proprietary SDK.</p>
 <h2 id="1-on-disk-session-journal-entries-jsonl-cub-mini-changes-session-record">1. On-disk session journal (<code>entries.jsonl</code> / <code>.cub-mini/changes/&lt;session&gt;.record</code>)</h2>
 <p>Each coding-agent session writes one UTF-8 JSON Lines (<code>.jsonl</code>) file per session under <code>$CUB_MINI_CHANGES_DIR/&lt;project-key&gt;/&lt;session&gt;/entries.jsonl</code> (default <code>$HOME/.confighub/agent-changes/&lt;project-key&gt;/&lt;session&gt;/entries.jsonl</code>), or inside the repository at <code>.cub-mini/changes/&lt;session&gt;.record</code> when <code>CUB_MINI_RECORD_IN_REPO=1</code>.</p>
 <p>One line is one <code>Entry</code>:</p>
@@ -152,7 +152,7 @@
 <li><strong>Opt-out &amp; safety:</strong> Set <code>CUB_MINI_OSC7501=0</code> to disable. Emission is automatically suppressed when <code>CI=true|1|yes</code> or when no controlling <code>/dev/tty</code> exists.</li>
 </ul>
 <p>Any terminal or multiplexer implementing OSC 7501 (Superlogical Rex, Ghostty / <code>libghostty</code>, Kitty, Zellij) consumes these signals out of the box — see <a href="rex.html">Rex + OSC 7501</a>.</p>
-<h2 id="5-three-layer-attribution-automatic-return-address-v0-99-54">5. Three-layer attribution &amp; automatic return address (<code>v0.99.61+</code>)</h2>
+<h2 id="5-three-layer-attribution-automatic-return-address-v0-99-54">5. Three-layer attribution &amp; automatic return address (<code>v0.99.62+</code>)</h2>
 <p>When an operator sees a change in the ConfigHub Web GUI (<code>hub.confighub.com</code> or <code>cub server local open</code>) or <code>cub audit get</code>, answering <em>who</em>, <em>why</em>, and <em>where to resume</em> requires three distinct layers:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Layer</th><th>Question answered</th><th>Mechanism</th></tr></thead><tbody>
@@ -160,7 +160,7 @@
 <tr><td><strong>2. Task &amp; Intent</strong></td><td>What human request or task caused the change?</td><td><code>--change-desc</code>, <code>ChangeOrder</code>/<code>ChangeSet</code>, and local <code>asked</code> / <code>reason</code> / <code>chose</code> / <code>weighed</code> fields.</td></tr>
 <tr><td><strong>3. Return Address</strong></td><td>Which harness, machine, and session ran it?</td><td><code>CONFIGHUB_AGENT</code> (<code>&lt;harness&gt;-&lt;host&gt;-&lt;short-session-id&gt;</code>), <code>CONFIGHUB_SESSION_ID</code>, and cross-harness active-session marker.</td></tr>
 </tbody></table></div>
-<p>Starting in <code>v0.99.61</code>, <strong>all three coding-agent harnesses</strong> (<code>claude</code>, <code>codex</code>, and <code>agy</code>) participate identically:</p>
+<p>Starting in <code>v0.99.62</code>, <strong>all three coding-agent harnesses</strong> (<code>claude</code>, <code>codex</code>, and <code>agy</code>) participate identically:</p>
 <ul class="tight">
 <li><strong>Claude Code:</strong> <code>SessionStart</code> writes <code>CONFIGHUB_AGENT=claude-&lt;host&gt;-&lt;short-id&gt;</code> and <code>CONFIGHUB_SESSION_ID</code> into <code>$CLAUDE_ENV_FILE</code> automatically (when not already set by the user), using Go&#x27;s <code>os.Hostname()</code> so macOS sessions work even when shell <code>$HOSTNAME</code> is unset.</li>
 <li><strong>Claude Code, Codex CLI &amp; Antigravity (<code>agy</code>):</strong> <code>SessionStart</code>, <code>UserPromptSubmit</code>, and <code>PreToolUse</code> atomically write a fresh <code>0600</code> active-session marker at <code>$CUB_CONFIG/active-session/&lt;project-key&gt;.json</code> (15 s TTL) with <code>{agent, harness, host, session_id, cwd, explicit, updated_at}</code>. Explicit <code>CONFIGHUB_AGENT</code> always wins.</li>
