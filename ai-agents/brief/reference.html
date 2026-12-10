@@ -111,8 +111,12 @@
         <td>Install <a href="https://github.com/confighub/cub-secret"><code>confighub/cub-secret</code></a> (<code>v0.1.0</code> preview, MIT) and run <code>cub secret list</code> to inspect ESO <code>ExternalSecret</code> and CSI <code>SecretProviderClass</code> keys across Units with zero plaintext values or cluster creds.</td>
       </tr>
       <tr>
-        <td><code>cub changeorder</code> &amp; <code>cub variant approve</code></td>
-        <td><code>cub changeorder list</code>, <code>get ORDER</code>, <code>cub variant approve --change-order BASE/ORDER [--note "Why"]</code> (or <code>--reject</code>).</td>
+        <td><code>cub approve</code> &amp; <code>cub variant approve</code></td>
+        <td><code>cub approve --tui</code> (interactive <code>[a]pprove/[r]eject/[g]ui/[s]kip/[q]uit</code>), <code>cub approve --gui</code> (open waiting orders in ConfigHub Web GUI), <code>cub approve --web</code> (mobile/Tailscale 1-tap Vo Approval Inbox), plus <code>cub changeorder list</code> and <code>cub variant approve --change-order BASE/ORDER</code>.</td>
+      </tr>
+      <tr>
+        <td><code>cub run</code></td>
+        <td><code>cub run claude|codex|agy [--test] [--dry-run]</code> — launches coding agents with owner/cloud prod tokens stripped, <code>CONFIGHUB_AGENT</code> + <code>CONFIGHUB_SESSION_ID</code> stamped, and live-key (<code>sk_live_*</code>) boot refusal under <code>--test</code>.</td>
       </tr>
       <tr>
         <td><code>cub local</code></td>
