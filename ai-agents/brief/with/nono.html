@@ -29,6 +29,7 @@
     <a href="multi-agent.html">02 Multi-Agent</a>
     <a href="nono.html" aria-current="page">03 nono</a>
     <a href="vercel-stripe.html">04 Vercel &amp; Stripe</a>
+    <a href="env-share.html">05 Env Share</a>
     <a class="pager-back" href="nono.md">nono.md ↗</a>
   </nav>
 
@@ -43,6 +44,17 @@
       <a class="btn-mono btn-ghost" href="nono.md">For agents (nono.md) ↗</a>
     </div>
   </div>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>Watch it happen (15 seconds)</h2>
+      <span class="demo-tag">Boot gate + proxy + teardown capture</span>
+    </div>
+    <p class="demo-caption">ConfigHub catches an accidental <code>sk_live_*</code> key before <code>nono</code> even starts, boots cleanly with a capped test proxy, and captures tuned <code>CHECKOUT_TIMEOUT_SECONDS</code> before <code>nono</code> deletes the sandbox.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/nono-safe-agent-poster.png?v=1">
+      <source src="../../assets/nono-safe-agent-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </article>
 
   <section class="term-band" aria-label="Two boundaries working together">
     <p class="term-kicker">Two clean boundaries · Zero overlap</p>
@@ -98,7 +110,7 @@ NONO_CAPTURE_HANDOFF=true      # saves scrubbed config diffs before teardown</co
   </div>
 
   <footer class="foot">
-    <span>PAIRS WITH NONO, DAYTONA, UNIKRAFT &amp; DEVCONTAINERS</span>
+    <span>PAIRS WITH NONO, DAYTONA, UNIKRAFT &amp; DEVCONTAINERS · <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/nono">RUNNABLE EXAMPLE ↗</a></span>
     <span class="foot-nav">
       <a href="multi-agent.html">← 02 Multi-Agent</a>
       <a href="vercel-stripe.html">04 Vercel &amp; Stripe →</a>
