@@ -13,13 +13,18 @@
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="../../../index.html">ConfigHub · Durable config for coding agents</a>
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
   <nav class="topnav" aria-label="Primary navigation">
-    <a href="../../../learn.html">Learn</a>
-    <a href="../../../stories.html">Stories</a>
-    <a href="../../../starters.html">Starters</a>
-    <a href="../../../reference.html" aria-current="page">Docs</a>
-    <a href="../../../../site/">K8s Workshop</a>
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html" aria-current="page">Stories</a>
+    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
+    <a href="../../../brief/demos.html">Demos</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
     <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
       <button type="button" data-th="light" aria-pressed="false">Light</button>
       <button type="button" data-th="system" aria-pressed="true">Auto</button>
@@ -30,11 +35,31 @@
 
 <section class="doc-body">
   <div class="doc-meta">
-    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-34-google-ax-durable-config.md</code></span>
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-34-google-ax-durable-config.md</code></span>
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-34-google-ax-durable-config.md">Source on GitHub →</a>
   </div>
 <h1 id="durable-config--cloud-hub-gateway-fencing-for-google-ax-sandboxes">Durable Config &amp; Cloud Hub Gateway Fencing for Google AX Sandboxes</h1>
 <p><a href="https://github.com/google/ax">Google AX (<code>google/ax</code>)</a> runs autonomous coding agents inside sandboxed <code>Workspace</code> pods with snapshot/suspend/resume/fork and an egress-fencing <code>Gateway</code>. ConfigHub plugs underneath AX with zero forks to <code>google/ax</code> across four progressive layers: pre-warm the ~7 MB (gzipped per platform) MIT Zero-Hub Linux plugin during <code>Workspace.spec.setup</code> so snapshots keep hooks across <code>ax suspend</code> → <code>ax resume</code>, keep live secrets off <code>/workspace</code> via <code>Gateway</code> header injection to a Cloud/VPC Hub, capture diffs on teardown via <code>cub env exec --mode test --capture</code>, and govern <code>ax.io/v1alpha1</code> manifests themselves as a ConfigHub Component.</p>
+
+<!-- vo-walkthrough-upgraded -->
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/story-34-google-ax-durable-config.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-34-google-ax-durable-config.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/multi-agent.html">02 Multi-Agent guide →</a>
+  </div>
+</div>
+<article class="demo-block">
+  <div class="demo-meta">
+    <h2>Watch it happen (18s)</h2>
+    <span class="demo-tag">Companion recording · 3-harness coordination</span>
+  </div>
+  <p class="demo-caption">Live ConfigHub recording: Claude Code, Codex CLI, and Antigravity coordinate across worktrees and sandboxes with automatic agent_id/session_id attribution and zero prompt pasting.</p>
+  <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/david-3-agent-poster.png?v=1">
+    <source src="../../../assets/david-3-agent-cloud-hub.mp4?v=1" type="video/mp4">
+  </video>
+</article>
 <h2 id="quick-start">Quick start</h2>
 <p>You need: the MIT ConfigHub plugin (<strong>Zero Hub <code>v0.99.48+</code></strong>) and the four <code>ax.io/v1alpha1</code> reference manifests (no <code>google/ax</code> fork required).</p>
 <div class="tablewrap"><table>
@@ -136,12 +161,34 @@ grep -q &quot;sha256sum -c&quot; workspace-zero-hub.yaml &amp;&amp; grep -q &quo
 </blockquote>
 <p>This proves: Google AX workspaces pre-warm Zero Hub once in <code>spec.setup</code>, preserve config hooks across suspend/resume/fork with zero Postgres per pod, and reach Cloud/VPC Hub through <code>Gateway</code> header injection with no live token on <code>/workspace</code>.</p>
 </details>
+
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>0 permanent prompt tax</b></span><span class="term-val">No boilerplate rules pasted into chats; hooks stay silent on normal code and inject ~40 tokens only on a config collision.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Cross-harness continuity</b></span><span class="term-val">Automatic <code>CONFIGHUB_AGENT</code> + <code>CONFIGHUB_SESSION_ID</code> attribution prevents 30-turn broken-staging debug spirals.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Cross-machine & cloud sandbox fleets</p>
+  <h3>Coordinating agents across laptops, CI, c3agent, or google/ax?</h3>
+  <p>Push local history to Cloud Hub with <code>cub local push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
+</div>
 </section>
 
 <footer>
-  <p>ConfigHub for coding agents · <a href="../../../index.html">Overview</a> · <a href="../../../learn.html">Learn</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../agentic-ops.html">Agentic Ops</a> · <a href="../../../swarms.html">Swarms deck</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../reference.html">Docs</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../../site/">K8s Workshop</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-34-google-ax-durable-config.md">Source on GitHub</a></p>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-34-google-ax-durable-config.md">Source on GitHub</a></p>
 </footer>
 </div>
 <script src="../../../assets/site.js"></script>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
 </body>
 </html>

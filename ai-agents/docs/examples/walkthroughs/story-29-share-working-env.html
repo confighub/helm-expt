@@ -13,13 +13,18 @@
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="../../../index.html">ConfigHub · Durable config for coding agents</a>
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
   <nav class="topnav" aria-label="Primary navigation">
-    <a href="../../../learn.html">Learn</a>
-    <a href="../../../stories.html">Stories</a>
-    <a href="../../../starters.html">Starters</a>
-    <a href="../../../reference.html" aria-current="page">Docs</a>
-    <a href="../../../../site/">K8s Workshop</a>
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html" aria-current="page">Stories</a>
+    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
+    <a href="../../../brief/demos.html">Demos</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
     <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
       <button type="button" data-th="light" aria-pressed="false">Light</button>
       <button type="button" data-th="system" aria-pressed="true">Auto</button>
@@ -30,11 +35,31 @@
 
 <section class="doc-body">
   <div class="doc-meta">
-    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-29-share-working-env.md</code></span>
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-29-share-working-env.md</code></span>
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-29-share-working-env.md">Source on GitHub →</a>
   </div>
 <h1 id="share-a-working-app--services-with-a-teammate--without-pasting-env-in-slack">Share a working app + services with a teammate — without pasting <code>.env</code> in Slack</h1>
 <p>Alice has <code>shop</code> running locally (<strong>Zero Hub</strong> — no hub or account required) with staging settings and test services (Stripe test mode, Supabase staging, OpenAI). Bob clones the repo to test a branch—and hits <code>Missing STRIPE_TEST_KEY, OPENAI_API_KEY</code>. Instead of pasting a raw <code>.env</code> into Slack where it lives forever, Alice runs one <code>cub env share</code> command to share a 24-hour, test-only invite backed by a <strong>key-to-key handoff</strong>: Bob (or Bob's coding agent) boots the app straight into process memory with <strong>zero <code>.env</code> written to disk</strong>, <strong>zero Bob signup</strong>, and <strong>zero real upstream API keys ever exposed</strong> when using a Tier 3 brokered proxy token (<code>ch_proxy_...</code>).</p>
+
+<!-- vo-walkthrough-upgraded -->
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/story-29-share-working-env.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-29-share-working-env.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/env-share.html">05 Env Share guide →</a>
+  </div>
+</div>
+<article class="demo-block">
+  <div class="demo-meta">
+    <h2>Watch it happen (15s)</h2>
+    <span class="demo-tag">Companion recording · Zero-secret env share</span>
+  </div>
+  <p class="demo-caption">Live ConfigHub recording: share non-secret staging vars plus a capped, expiring test proxy — teammates boot in memory with zero raw API keys on disk or in Slack.</p>
+  <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/env-share-proxy-poster.png?v=1">
+    <source src="../../../assets/env-share-proxy-demo.mp4?v=1" type="video/mp4">
+  </video>
+</article>
 <h2 id="quick-start">Quick start</h2>
 <p>You need: the ConfigHub plugin (<strong>Zero Hub</strong>) and a relay (<code>agentauth-server</code> on your laptop/self-hosted hub, or optionally <code>confighub.com</code> once hosted relays go live — <em>Provisional</em>). Bob needs no ConfigHub account. <em>(<code>cub env share</code> / <code>env-join</code> remain silent compatibility aliases.)</em></p>
 <div class="tablewrap"><table>
@@ -102,12 +127,34 @@ printf 'EDGE_CACHE_SECONDS=30\nSTRIPE_MODE=test\nOPENAI_API_KEY=sk-test-alice-ke
 </blockquote>
 <p>This proves: Alice can pass a working app environment plus scoped downstream services to Bob (or Bob's coding agent) in memory with zero <code>.env</code> pasted in Slack, zero recipient signup, zero real upstream API key exposure (<code>ch_proxy_...</code>), and instant revocation with zero upstream key rotation (covered by <code>TestShareEnvAndEnvJoinEndToEndMemoryOnly</code>, <code>TestShareEnvTier3BrokeredProxyTokenEndToEnd</code>, and <code>TestTier3ProxyGrantEndToEndAndRevocation</code>).</p>
 </details>
+
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>Zero missing-env debug turns</b></span><span class="term-val">Fresh clones and sandboxes boot with working staging config on turn 1 instead of chasing missing env vars.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Zero raw keys in transcripts</b></span><span class="term-val">Short-lived brokered proxies keep real API keys out of Slack threads, agent chat logs, and disk.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Persistent team staging</p>
+  <h3>Outgrowing 2-hour invites?</h3>
+  <p>Move from expiring <code>cub env share --proxy</code> invites to persistent team staging, RBAC, and audited production approvals in one command: <code>cub local push</code>.</p>
+</div>
 </section>
 
 <footer>
-  <p>ConfigHub for coding agents · <a href="../../../index.html">Overview</a> · <a href="../../../learn.html">Learn</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../agentic-ops.html">Agentic Ops</a> · <a href="../../../swarms.html">Swarms deck</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../reference.html">Docs</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../../site/">K8s Workshop</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-29-share-working-env.md">Source on GitHub</a></p>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-29-share-working-env.md">Source on GitHub</a></p>
 </footer>
 </div>
 <script src="../../../assets/site.js"></script>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
 </body>
 </html>

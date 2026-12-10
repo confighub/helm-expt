@@ -13,13 +13,18 @@
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="../index.html">ConfigHub · Durable config for coding agents</a>
+  <a class="eyebrow" href="../index.html">CONFIGHUB</a>
   <nav class="topnav" aria-label="Primary navigation">
-    <a href="../learn.html">Learn</a>
-    <a href="../stories.html">Stories</a>
-    <a href="../starters.html">Starters</a>
-    <a href="../reference.html" aria-current="page">Docs</a>
-    <a href="../../site/">K8s Workshop</a>
+    <a href="../index.html">Home</a>
+    <a href="../brief/index.html">Brief</a>
+    <a href="../brief/with/index.html">Guides</a>
+    <a href="../brief/starters.html">Starters</a>
+    <a href="../brief/stories.html">Stories</a>
+    <a href="../brief/agent-orchestration.html">Orchestration</a>
+    <a href="../brief/demos.html">Demos</a>
+    <a href="../brief/trust.html">Trust</a>
+    <a href="../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop ↗</a>
     <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
       <button type="button" data-th="light" aria-pressed="false">Light</button>
       <button type="button" data-th="system" aria-pressed="true">Auto</button>
@@ -30,7 +35,7 @@
 
 <section class="doc-body">
   <div class="doc-meta">
-    <span class="small muted"><a href="../reference.html">Docs</a> / <code>docs/intent-record-spec.md</code></span>
+    <span class="small muted"><a href="../brief/reference.html">Docs</a> / <code>docs/intent-record-spec.md</code></span>
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/intent-record-spec.md">Source on GitHub →</a>
   </div>
 <h1 id="agent-config-intent-record-interop-spec-v1">Agent Config Intent Record &amp; Interop Spec (v1)</h1>
@@ -170,12 +175,12 @@
 <ul class="tight">
 <li><strong>Git, PRs, and issues</strong> stay the owner of application source code and code design docs.</li>
 <li><strong>ConfigHub</strong> stores <strong>operational &amp; configuration memory</strong> — rationales (<code>reason</code>), weighed alternatives (<code>chose</code> / <code>weighed</code>), refused <code>ChangeOrder</code> notes, and guardrail intents — **linked directly to the live <code>Space</code>, <code>Component</code>, <code>Unit</code>, and <code>Field</code> paths they govern**.</li>
-<li>Because every record is keyed to a real object in the relational graph, hooks and CLI/MCP lookups surface only the memories attached to the exact <code>Unit</code> or file an agent is about to edit (graph-scoped progressive disclosure), and human-gated workflows (<code>cub draft propose</code>, <code>cub inbox list</code>, ConfigHub Web GUI) promote validated session findings into shared team state.</li>
+<li>Because every record is keyed to a real object in the relational graph, hooks and CLI/MCP lookups surface only the memories attached to the exact <code>Unit</code> or file an agent is about to edit (graph-scoped progressive disclosure), and human-gated workflows (<code>cub draft propose</code>, <code>cub changeorder list</code>, <code>cub variant approve</code>, ConfigHub Web GUI) promote validated session findings into shared team state.</li>
 </ul>
 </section>
 
 <footer>
-  <p>ConfigHub for coding agents · <a href="../index.html">Overview</a> · <a href="../learn.html">Learn</a> · <a href="../stories.html">Stories</a> · <a href="../agentic-ops.html">Agentic Ops</a> · <a href="../swarms.html">Swarms deck</a> · <a href="../starters.html">Starters</a> · <a href="../reference.html">Docs</a> · <a href="../trust.html">Proof &amp; limits</a> · <a href="../../site/">K8s Workshop</a> · <a href="../mini.md">mini.md</a> · <a href="../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/intent-record-spec.md">Source on GitHub</a></p>
+  <p>ConfigHub for coding agents · <a href="../index.html">Home</a> · <a href="../brief/index.html">Brief</a> · <a href="../brief/with/index.html">Guides</a> · <a href="../brief/starters.html">Starters</a> · <a href="../brief/stories.html">Stories</a> · <a href="../brief/agent-orchestration.html">Orchestration</a> · <a href="../brief/demos.html">Demos</a> · <a href="../brief/trust.html">Trust</a> · <a href="../brief/reference.html">Docs</a> · <a href="../../site/">K8s Workshop ↗</a> · <a href="../mini.md">mini.md</a> · <a href="../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/intent-record-spec.md">Source on GitHub</a></p>
 </footer>
 </div>
 <script src="../assets/site.js"></script>

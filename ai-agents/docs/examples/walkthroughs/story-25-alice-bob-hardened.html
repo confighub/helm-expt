@@ -13,13 +13,18 @@
 <body>
 <div class="wrap">
 <header class="topbar">
-  <a class="eyebrow" href="../../../index.html">ConfigHub · Durable config for coding agents</a>
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
   <nav class="topnav" aria-label="Primary navigation">
-    <a href="../../../learn.html">Learn</a>
-    <a href="../../../stories.html">Stories</a>
-    <a href="../../../starters.html">Starters</a>
-    <a href="../../../reference.html" aria-current="page">Docs</a>
-    <a href="../../../../site/">K8s Workshop</a>
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html" aria-current="page">Stories</a>
+    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
+    <a href="../../../brief/demos.html">Demos</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
     <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
       <button type="button" data-th="light" aria-pressed="false">Light</button>
       <button type="button" data-th="system" aria-pressed="true">Auto</button>
@@ -30,11 +35,31 @@
 
 <section class="doc-body">
   <div class="doc-meta">
-    <span class="small muted"><a href="../../../reference.html">Docs</a> / <code>examples/walkthroughs/story-25-alice-bob-hardened.md</code></span>
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-25-alice-bob-hardened.md</code></span>
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-25-alice-bob-hardened.md">Source on GitHub →</a>
   </div>
 <h1 id="each-fix-bob-makes-becomes-where-alices-next-app-starts">Each fix Bob makes becomes where Alice's next app starts</h1>
 <p>Alice connects an app her agents built with a starter, the team's default settings for a kind of app, each with its reason. Bob hardens the running app on a key of his own, and the fixes that suit every app become the starter's version 2. Alice's second app starts with them, and her first app takes them while keeping its own values. Alice and Bob are fictional.</p>
+
+<!-- vo-walkthrough-upgraded -->
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/story-25-alice-bob-hardened.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-25-alice-bob-hardened.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/rex.html">01 Rex &amp; live holds guide →</a>
+  </div>
+</div>
+<article class="demo-block">
+  <div class="demo-meta">
+    <h2>Watch it happen (18s)</h2>
+    <span class="demo-tag">Companion recording · Team Cloud Hub & human gate</span>
+  </div>
+  <p class="demo-caption">Live ConfigHub recording: scoped agent keys propose production changes (HTTP 403 on self-approval); owners review the exact diff and reason and approve once.</p>
+  <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/rex-team-cloud-hub-poster.png?v=1">
+    <source src="../../../assets/rex-team-cloud-hub-demo.mp4?v=1" type="video/mp4">
+  </video>
+</article>
 <h2 id="quick-start">Quick start</h2>
 <p><strong>You</strong> expand <strong>Show the full walkthrough</strong> below to run setup steps 1–3, then give your agent the hardening request below and review the shop change and shared starter separately (for a simpler single-owner second app without two roles, see <a href="../../journeys/new-app.html#a-second-app-from-the-first">a second app from the first</a>). <strong>Your agent</strong> proposes each change, starts the cart from the approved starter and checks that the shop keeps its own settings.</p>
 <p>You need: an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. No Docker, no account.</p>
@@ -233,12 +258,34 @@ g(){ grep -rlsE &quot;^[ -]*\&quot;?$1\&quot;?[=:] *\&quot;?$2&quot; --exclude-d
 <p>The readers judged the handoff and did not operate the terminal. The local owner fixture exercised approve, refuse and later on the separate orders.</p>
 </details>
 </details>
+
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>0 extra tokens on normal code</b></span><span class="term-val">Deterministic hooks and server-side RBAC enforce rules outside the LLM — zero system-prompt bloat.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Quoted reasons on every diff</b></span><span class="term-val">Every setting carries who changed it and why, eliminating multi-turn archaeology before human approval.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Team governance & human gates</p>
+  <h3>Agents propose; a named human approves production once</h3>
+  <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub local push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
+</div>
 </section>
 
 <footer>
-  <p>ConfigHub for coding agents · <a href="../../../index.html">Overview</a> · <a href="../../../learn.html">Learn</a> · <a href="../../../stories.html">Stories</a> · <a href="../../../agentic-ops.html">Agentic Ops</a> · <a href="../../../swarms.html">Swarms deck</a> · <a href="../../../starters.html">Starters</a> · <a href="../../../reference.html">Docs</a> · <a href="../../../trust.html">Proof &amp; limits</a> · <a href="../../../../site/">K8s Workshop</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-25-alice-bob-hardened.md">Source on GitHub</a></p>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-25-alice-bob-hardened.md">Source on GitHub</a></p>
 </footer>
 </div>
 <script src="../../../assets/site.js"></script>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
 </body>
 </html>
