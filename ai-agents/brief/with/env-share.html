@@ -120,6 +120,18 @@
     <pre><code id="cmd-es-fly">fly deploy --config cmd/agentauth-server/fly.toml --dockerfile cmd/agentauth-server/Dockerfile</code></pre>
   </div>
 
+  <section class="term-band" aria-label="Token impact">
+    <p class="term-kicker">Token &amp; context impact · Clean first-boot onboarding</p>
+    <div class="term-row"><span class="term-ok"><b>Zero missing-env debug turns</b></span><span class="term-val">Teammates and sandboxes boot with working non-secret vars + capped test proxies on the first try instead of burning 10–20 turns chasing missing keys.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Zero raw keys in chat logs</b></span><span class="term-val">Raw API keys never enter Slack threads, agent transcripts, or <code>.env</code> files on disk.</span></div>
+  </section>
+
+  <div class="warm-box" style="margin-top:1.75rem">
+    <p class="box-kicker">When you're ready for a hub · Persistent team staging</p>
+    <h3>Outgrowing 2-hour invites?</h3>
+    <p>When your team wants persistent staging environments, role-based access, and an audit trail of every approved production change, move the app to Cloud Hub in one command with <code>cub local push</code>.</p>
+  </div>
+
   <footer class="foot">
     <span>ZERO SECRETS ON DISK · EXPIRES AUTOMATICALLY · UPGRADES TO CLOUD HUB IN 1 COMMAND</span>
     <span class="foot-nav">

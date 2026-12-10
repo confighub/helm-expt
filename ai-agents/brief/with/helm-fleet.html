@@ -128,6 +128,18 @@ cub variant promote --where-space "ComponentID = '&lt;acme&gt;'" --dry-run -o mu
 cub variant approve --change-order acme-base/raise-web-memory</code></pre>
   </div>
 
+  <section class="term-band" aria-label="Token impact">
+    <p class="term-kicker">Token &amp; context impact · Structured fleet queries vs. repo scraping</p>
+    <div class="term-row"><span class="term-ok"><b>~200 tokens</b> (38 ms)</span><span class="term-val"><code>cub unit list --where</code> returns the exact matching workloads across 50 clusters instead of reading 50 Git repos and hundreds of YAML manifests into context.</span></div>
+    <div class="term-row"><span class="term-ok"><b>One typed mutation</b></span><span class="term-val">Apply one verified ChangeSet across the fleet and preview every variant with <code>--dry-run -o mutations</code> before human approval.</span></div>
+  </section>
+
+  <div class="warm-box" style="margin-top:1.75rem">
+    <p class="box-kicker">Continuous path · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
+    <h3>Start with one repo on your laptop, scale to 100 clusters without rewriting workflows</h3>
+    <p>Begin locally with <code>cub repo inventory</code> and <code>cub repo drift</code> (no server required), then connect to Cloud Hub for fleet-wide ChangeSets, upgrade-proof Helm overrides, RBAC/SSO, and instant OCI delivery.</p>
+  </div>
+
   <footer class="foot">
     <span>HELM &amp; GIT INSTALL · CONFIGHUB MANAGES LIVE OPERATIONS</span>
     <span class="foot-nav">
