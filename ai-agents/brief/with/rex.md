@@ -1,7 +1,7 @@
 # ConfigHub + Rex (OSC 7501) — Agent Setup Runbook
 
 Human guide: `https://confighub.github.io/helm-expt/ai-agents/brief/with/rex.html`
-Target: Wire ConfigHub Plugin (`v0.99.61+`, Plugin (Zero Hub mode)) with Rex terminal multi-pane coding agents and native OSC 7501 hold badges.
+Target: Wire ConfigHub Plugin (`v0.99.62+`, Plugin (Zero Hub mode)) with Rex terminal multi-pane coding agents and native OSC 7501 hold badges.
 
 ## 1. Install & Verify Plugin
 

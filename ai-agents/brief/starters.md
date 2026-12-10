@@ -2,7 +2,7 @@
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/starters.html
 > Shipped YAML directory: https://github.com/confighubai/confighub-mini-plugin/tree/main/starters
-> Plugin version: `v0.99.61` (MIT, works offline in Plugin Zero Hub mode)
+> Plugin version: `v0.99.62` (MIT, works offline in Plugin Zero Hub mode)
 
 ## What a Starter Is
 A starter is a single versioned YAML file of safe default settings, guardrails, and plain-English reasons — zero application code or copy-once templates. Apps created from a starter stay linked to it so shared fixes propagate while per-app overrides remain untouched.

@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "ai-agents"
 WT_DIR = ROOT / "docs" / "examples" / "walkthroughs"
-VERSION = "v0.99.61"
+VERSION = "v0.99.62"
 UNIFIED_FONTS = (
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
     'family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700'
@@ -319,7 +319,7 @@ def main():
             if "0.11.1-mini." in text and "vo-modern-install-note" not in text:
                 text = text.replace(
                     "<summary>Show the full walkthrough</summary>",
-                    '<summary>Show the full walkthrough</summary>\n<!-- vo-modern-install-note -->\n<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.61 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>',
+                    '<summary>Show the full walkthrough</summary>\n<!-- vo-modern-install-note -->\n<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.62 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>',
                     1,
                 )
 
@@ -327,7 +327,7 @@ def main():
             text = strip_copy_on_outputs(text)
             wt_polished += 1
 
-        # 7. Sweep stale current-release versions v0.99.55-v0.99.60 -> v0.99.61 (#20)
+        # 7. Sweep stale current-release versions v0.99.55-v0.99.60 -> v0.99.62 (#20)
         new_t = re.sub(r'v0\.99\.(5[5-9]|60)\b', VERSION, text)
         if new_t != text:
             versions_swept += 1

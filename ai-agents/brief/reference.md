@@ -1,7 +1,7 @@
 # ConfigHub CLI, Specs & Machine Index — Agent Reference
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/reference.html
-> Plugin version: `v0.99.61` (MIT) · Bundled CLI: `confighub` / `cub`
+> Plugin version: `v0.99.62` (MIT) · Bundled CLI: `confighub` / `cub`
 
 ## 6 Claude Code Slash Commands
 - `/confighub:help` — repo-aware 1-screen menu (`cub agent card --guide`)
