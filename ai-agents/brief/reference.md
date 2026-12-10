@@ -17,7 +17,8 @@
 - **`cub agent`:** `why`, `changes` (`--verify`, `--export-html`, `--export-md`), `lock`, `undo`, `halt`, `card`, `permissions`, `checks`, `require-approval`, `reach`, `revoke`, `auth`, `setup`.
 - **`cub bundle`:** `init`, `validate`, `build`, `inspect`, `podspec` (deterministic, non-secret OCI Config Bundles for K8s 1.36+ `volumes[].image`).
 - **`cub secret`:** `cub plugin install confighub/cub-secret` (`v0.1.0` preview) -> `cub secret list` (projects ESO `ExternalSecret` / CSI `SecretProviderClass` keys with zero plaintext stored).
-- **`cub changeorder` / `cub variant approve`:** `cub changeorder list`, `get ORDER`, `cub variant approve --change-order BASE/ORDER [--note "..."] [--reject]`.
+- **`cub approve` / `cub variant approve`:** `cub approve --tui` (interactive `[a]/[r]/[g]/[s]/[q]`), `cub approve --gui` (open in ConfigHub Web GUI), `cub approve --web [--bind 127.0.0.1:8787]` (mobile/Tailscale 1-tap Approval Inbox), plus `cub changeorder list`, `get ORDER`, and `cub variant approve --change-order BASE/ORDER [--note "..."] [--reject]`.
+- **`cub run`:** `cub run claude|codex|agy [--test] [--dry-run]` (strips owner & live cloud tokens, stamps `CONFIGHUB_AGENT` + `CONFIGHUB_SESSION_ID`, refuses `sk_live_*` under `--test`).
 - **`cub local`:** `start`, `stop`, `status`, `uninstall`, `connect`, `offer`, `copy`, `to-hub`.
 - **Fleet & governance:** `cub resource list --where ...`, `cub unit blame UNIT --space SPACE`, `cub unit set-guard UNIT --space SPACE --guard "..."`.
 
