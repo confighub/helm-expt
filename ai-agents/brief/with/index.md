@@ -14,7 +14,7 @@ Every runbook is paired with a clean Vo human walkthrough page (`.html`) and 15-
 | 05 | Week 1 (Handoff) | **Teammate & sandbox env handoff (`--proxy`)** | Onboarding teammates/contractors/sandboxes without pasting `.env` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md` | `confighub-mini/cmd/agentauth-server` |
 | 06 | Month 1 → Q1 (Fleet) | **Helm CVEs, 50-Cluster Rightsizing & AI Ops Factory** | Kubernetes manifests, Helm charts, Argo CD / Flux, multi-cluster Spaces | `https://confighub.github.io/helm-expt/ai-agents/brief/with/helm-fleet.md` | `factory-deck.html` |
 
-## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.59+, MIT)
+## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.60+, MIT)
 
 ```bash
 claude plugin marketplace add confighubai/confighub-mini-plugin
