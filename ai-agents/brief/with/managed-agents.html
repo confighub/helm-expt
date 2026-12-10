@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guide 07 (Preview Blueprint): Zero-static-secret workload identity connecting Anthropic Managed Agents / OIDC / SPIFFE to ConfigHub ServiceAccounts.">
+<title>Cloud Managed Agents (WAG / OIDC) · Walkthrough</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../editorial.css?v=vo3">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../../index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">GUIDE 07 · PREVIEW ARCHITECTURE BLUEPRINT</span>
+  </header>
+
+  <nav class="pager-top has-sub" aria-label="Primary navigation">
+    <a href="../../index.html">Home</a>
+    <a href="../../brief/index.html">Brief</a>
+    <a href="../../brief/with/index.html" aria-current="page">Guides</a>
+    <a href="../../brief/starters.html">Starters</a>
+    <a href="../../brief/stories.html">Stories</a>
+    <a href="../../brief/trust.html">Trust</a>
+    <a href="../../brief/reference.html">Docs</a>
+    <a class="pager-back" href="../../../site/">K8s Workshop ↗</a>
+  </nav>
+  <nav class="subnav" aria-label="Walkthrough guides">
+    <span class="subnav-label">Guides</span>
+    <a href="index.html">All (7)</a>
+    <a href="vercel-stripe.html">01 Vercel</a>
+    <a href="rex.html">02 Rex</a>
+    <a href="multi-agent.html">03 Multi</a>
+    <a href="nono.html">04 nono</a>
+    <a href="env-share.html">05 Env Share</a>
+    <a href="helm-fleet.html">06 Helm</a>
+    <a href="managed-agents.html" aria-current="page">07 Managed</a>
+    <a href="../agent-orchestration.html">Orchestration</a>
+    <a class="subnav-right" href="managed-agents.md">managed-agents.md ↗</a>
+  </nav>
+
+  <p class="kicker">Preview architecture blueprint · Cloud managed agents</p>
+  <h1>Zero static keys for cloud coding agents (WAG / OIDC → ServiceAccount).</h1>
+  <p class="lead">Autonomous cloud agents (Anthropic Managed Agents, Codex Cloud, CI runners, and <code>c3agent</code> pods) cannot safely hold static production credentials or self-approve live changes. Exchange short-lived workload identity tokens directly for scoped ConfigHub ServiceAccounts that write staging freely and return HTTP <code>403</code> on production approval.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Integrating a cloud agent runner?</strong> Hand the workload-identity contract to your platform agent.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/managed-agents.md and draft the OIDC/WAG ServiceAccount trust boundary for our cloud agent runner.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="managed-agents.md">For agents (managed-agents.md) ↗</a>
+    </div>
+  </div>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>Watch multi-harness Cloud Hub coordination (18 seconds)</h2>
+      <span class="demo-tag">Companion recording · Scoped ServiceAccount + HTTP 403 gate</span>
+    </div>
+    <p class="demo-caption">Three harnesses coordinate across Cloud Hub spaces with automatic session attribution and server-enforced HTTP 403 refusal on production self-approval.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/david-3-agent-poster.png?v=1">
+      <source src="../../assets/david-3-agent-cloud-hub.mp4?v=1" type="video/mp4">
+    </video>
+  </article>
+
+  <section class="term-band" aria-label="Workload identity boundary">
+    <p class="term-kicker">Preview contract · What is live today vs. OIDC/WAG federation spike</p>
+    <div class="term-row"><span class="term-ok"><b>Live today (GA)</b></span><span class="term-val">Scoped ConfigHub ServiceAccounts, HTTP <code>403</code> on prod approval, <code>CONFIGHUB_AGENT</code> + <code>CONFIGHUB_SESSION_ID</code> attribution, <code>cub agent revoke</code>, and ephemeral Ed25519 <code>cub agent auth</code>.</span></div>
+    <div class="term-row"><span class="term-ok"><b>In preview (Spike)</b></span><span class="term-val">Native OIDC / SPIFFE / Anthropic WAG JWT-to-ServiceAccount exchange with zero static token files on cloud runner pods.</span></div>
+  </section>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>1 · Today: scope a cloud agent to staging-write + prod-propose only</span>
+      <button type="button" data-copy-target="cmd-ma-scope">Copy</button>
+    </div>
+    <pre><code id="cmd-ma-scope"># Gate production on named human approval and mint a scoped agent ServiceAccount
+cub agent require-approval billing --variant live --agent cloud-runner-1
+
+# Verify exact permissions held by the agent identity
+cub agent reach cloud-runner-1</code></pre>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>2 · Launch a sandboxed cloud session with owner/prod tokens stripped</span>
+      <button type="button" data-copy-target="cmd-ma-run">Copy</button>
+    </div>
+    <pre><code id="cmd-ma-run">cub agent run claude --agent cloud-runner-1 --test -- -p "Fix checkout retry backoff in staging"</code></pre>
+  </div>
+
+  <section class="term-band" aria-label="Token impact">
+    <p class="term-kicker">Token &amp; context impact · Zero credential-retry loops</p>
+    <div class="term-row"><span class="term-ok"><b>Zero secret setup turns</b></span><span class="term-val">Workload identity provisions scoped staging access before turn 1, eliminating multi-turn auth debugging.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Compact scoped diffs</b></span><span class="term-val">Agents inspect only their target Space and propose clean ChangeOrders for 1-tap human review.</span></div>
+  </section>
+
+  <div class="warm-box" style="margin-top:1.75rem">
+    <p class="box-kicker">Next step · Cloud Hub enterprise governance</p>
+    <h3>Approve autonomous cloud proposals from desktop or phone</h3>
+    <p>List waiting ChangeOrders with <code>cub changeorder list</code> and approve once via ConfigHub Web GUI or <code>cub variant approve --change-order</code> (or <code>--tui</code> / <code>--gui</code> / <code>--web</code>). Revoke any compromised runner immediately with <code>cub agent revoke</code>.</p>
+  </div>
+
+  <footer class="foot">
+    <span>GUIDE 07 · CLOUD MANAGED AGENTS (PREVIEW BLUEPRINT)</span>
+    <span class="foot-nav">
+      <a href="helm-fleet.html">← 06 Helm &amp; Fleet</a>
+      <a href="index.html">All 7 guides ↺</a>
+    </span>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent; btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      const orig = btn.textContent; btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

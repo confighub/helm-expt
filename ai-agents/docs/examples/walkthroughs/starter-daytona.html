@@ -7,7 +7,7 @@
 <title>Run your own app in your Daytona sandbox with staging's settings · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html" aria-current="page">Starters</a>
     <a href="../../../brief/stories.html">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,14 +39,14 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Starter · daytona</span>
-  <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Verified</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="run-your-own-app-in-your-daytona-sandbox-with-stagings-settings">Run your own app in your Daytona sandbox with staging's settings</h1>
 <p>Your agent works in a Daytona sandbox that holds a clone of your app. Connect the app once from its folder, and your agent runs it in that sandbox with staging's settings. Production stays behind your approval, in the local hub on your machine or in a shared hub (on <code>confighub.com</code> or self-hosted) that cloud Daytona sandboxes can reach even when your laptop is asleep, so deleting the sandbox loses nothing.</p>
 <p><strong>1-Screen Claude Code Card</strong> — paste in Claude Code: <em>&quot;Try a batch limit of 240 in my Daytona sandbox because the queue spiked, verify it, and propose it for production.&quot;</em></p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub · Daytona sandbox handoff ──────────────────────────╮
+<div class="snip snip-output"><pre><code>╭─ ConfigHub · Daytona sandbox handoff ──────────────────────────╮
 │ ├── 1. sandbox  ● daytona/dev-box  BATCH_SIZE: 120 → 240 ✓     │
 │ ├── 2. teardown ✗ sandbox deleted  container &amp; local disk wiped│
 │ └── 3. durable  ⏳ prod waiting    staging=240 · prod=120 (1:1)│
@@ -120,6 +118,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: Claude Code with the <a href="../../plugin-readme.html#install">ConfigHub plugin</a>, the <code>daytona</code> command signed in (<code>daytona login</code>), and a started sandbox that holds a copy of your app, as it does for your agent's work.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -130,6 +129,7 @@
 <tr><td>Reach from cloud sandboxes (shared hub)</td><td><code>cub context create shared --server https://hub.confighub.com &amp;&amp; cub --context shared auth login</code> (or your self-hosted hub URL), then copy the app up with <code>cub local copy</code></td><td>&quot;Copy this app to my <code>shared</code> hub context so cloud Daytona sandboxes can reach staging without my laptop.&quot;</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>The first step downloads the local hub if it is not there. The sandbox gets staging's settings as environment variables, never a credential and no ConfigHub key.</p>
 <p>Without ConfigHub: your agent edits the <code>.env</code> in the sandbox or passes <code>-e</code> to <code>daytona create</code>, production's values included, and the reasons go when the sandbox goes.</p>
 <p><code>cub</code> is ConfigHub's command-line tool. <code>/confighub:staging</code> downloads it with the hub, and the commands it prints give the full path to <code>cub</code>, so you can paste them as they are.</p>
@@ -137,6 +137,8 @@
 <p>The rest of this page is the full version: what the run in the sandbox does and leaves alone, the batch-job rehearsal of an agent that proposes from inside a sandbox, the move to a shared hub for review, what an agent leaves to the owner, and how this was tested.</p>
 <details>
 <summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.61 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <h3 id="your-own-app">Your own app</h3>
 <ul class="tight">
@@ -166,13 +168,13 @@ cub local copy batch --to-file &quot;$PWD/returned/baseline.tar.gz&quot;</code><
 <li>In a real Daytona run, the first two steps run inside the sandbox under the owner account, using a Linux package of the sandbox's architecture. Put only the app folder and the restricted ConfigHub configuration in the separate proposer user's home. Sign that user in with its own key and the loopback URL. Do not give the proposer access to the Daytona CLI on your machine or the sandbox owner's OS account. This rehearsal checks the hub key, not OS isolation.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=&quot;$HOME/.confighub-agent-batch-proposer&quot; CUB_CONTEXT=batch-proposer \
   &quot;$MINI/examples/daytona-starter/propose&quot; &quot;$PWD/batch&quot; &quot;$PWD/returned&quot;</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Proposal returned; sandbox production remains at 120.</code></pre></div></li>
+<div class="snip snip-output"><pre><code>Proposal returned; sandbox production remains at 120.</code></pre></div></li>
 <li>Back out of the experiment for this app: discard the local file edit and leave production alone. Export current settings and separately keep the reason. For a real sandbox, download the baseline, returned settings and proposal to the owner's machine before deleting that sandbox. The archive contains the current copies, not the pending order or its history.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cp batch/daytona.env batch/app.env
 cub local copy batch --to-file &quot;$PWD/returned/batch.tar.gz&quot;
 test -s returned/proposal.txt
 cub unit data app --space batch-live | grep -Fx DAYTONA_BATCH_LIMIT=120</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>DAYTONA_BATCH_LIMIT=120</code></pre></div></li>
+<div class="snip snip-output"><pre><code>DAYTONA_BATCH_LIMIT=120</code></pre></div></li>
 <li>Move the stored app to a shared hub. From your own terminal sign in there. In the real sandbox path, import the baseline archive, verify the returned setting and reason, then reapply the change to the destination base. Importing a changed base first can leave no new diff to review.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub context create shared --server https://hub.confighub.com
 cub --context shared auth login

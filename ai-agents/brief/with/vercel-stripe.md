@@ -15,8 +15,8 @@ Inspect the repository root before proposing changes:
 ## 2. Production Command Holds (Enforced by Plugin `PreToolUse` Hook)
 
 The following direct production mutations are held so a human approves once instead of letting an agent mutate prod directly:
-- `vercel --prod`, `vercel deploy --prod`, `vercel env add ... production`, `vercel env rm ... production`
-- `fly secrets set`, `fly deploy` (prod apps)
+- `vercel env add ... production`, `vercel env rm ... production`, `vercel --prod -e` / `vercel deploy --prod -e` (env/secret mutations; plain `vercel --prod` without env flags is not held)
+- `fly secrets set`, `fly secrets import`, `fly deploy -e` (plain `fly deploy` without env flags is not held)
 - `heroku config:set`
 - Any write placing `sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, or prod secret keys into test-mode commands
 

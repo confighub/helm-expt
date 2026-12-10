@@ -29,21 +29,21 @@
     <a href="../../brief/with/index.html" aria-current="page">Guides</a>
     <a href="../../brief/starters.html">Starters</a>
     <a href="../../brief/stories.html">Stories</a>
-    <a href="../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../brief/demos.html">Demos</a>
     <a href="../../brief/trust.html">Trust</a>
     <a href="../../brief/reference.html">Docs</a>
     <a class="pager-back" href="../../../site/">K8s Workshop ↗</a>
   </nav>
   <nav class="subnav" aria-label="Walkthrough guides">
     <span class="subnav-label">Guides</span>
-    <a href="index.html">All (6)</a>
-    <a href="rex.html" aria-current="page">01 Rex</a>
-    <a href="multi-agent.html">02 Multi</a>
-    <a href="nono.html">03 nono</a>
-    <a href="vercel-stripe.html">04 Vercel</a>
+    <a href="index.html">All (7)</a>
+    <a href="vercel-stripe.html">01 Vercel</a>
+    <a href="rex.html" aria-current="page">02 Rex</a>
+    <a href="multi-agent.html">03 Multi</a>
+    <a href="nono.html">04 nono</a>
     <a href="env-share.html">05 Env Share</a>
-    <a href="helm-fleet.html">06 Helm & Fleet</a>
+    <a href="helm-fleet.html">06 Helm</a>
+    <a href="managed-agents.html">07 Managed</a>
+    <a href="../agent-orchestration.html">Orchestration</a>
     <a class="subnav-right" href="rex.md">rex.md ↗</a>
   </nav>
 
@@ -125,6 +125,17 @@ end)</code></pre>
     <p class="demo-caption">Claude hits quota without writing a handoff file. Codex opens cold in the next Rex pane, receives Claude's exact prior reason, and keeps the working setting intact.</p>
     <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/rex-quota-rollover-poster.png?v=4">
       <source src="../../assets/rex-quota-rollover-demo.mp4?v=4" type="video/mp4">
+    </video>
+  </article>
+
+  <article class="demo-block" style="border-bottom:none;padding-bottom:0;margin-top:2rem">
+    <div class="demo-meta">
+      <h2>Bonus 2: Mac Rex panes + iPhone OSC 7501 → 1-tap approval</h2>
+      <span class="demo-tag">Simulated Mac + iPhone workflow walkthrough (16s)</span>
+    </div>
+    <p class="demo-caption">Simulated workflow showing how 4 parallel Rex panes emit an OSC 7501 alert to iPhone when Pane 1 hits a production hold, and how the owner approves once via <code>cub variant approve --web</code> over Tailscale.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/rex-iphone-split-poster.png?v=1">
+      <source src="../../assets/rex-iphone-split-demo.mp4?v=1" type="video/mp4">
     </video>
   </article>
 

@@ -1,7 +1,6 @@
-/* ConfigHub Coding Agents — Vo Swiss Editorial skin for generated docs & specialty pages.
+/* ConfigHub Coding Agents — Swiss Editorial skin for generated docs & specialty pages.
    Matches /ai-agents/brief/editorial.css (white paper, warm paper #f5f4ef, obsidian #171614,
    burnt orange #b83b04, Space Grotesk + DM Sans + IBM Plex Mono, crisp hairlines). */
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap");
 
 :root {
   color-scheme: light;
@@ -38,7 +37,7 @@ body {
   margin: 0; background: var(--paper); color: var(--ink);
   font: 1rem/1.58 var(--sans); -webkit-font-smoothing: antialiased;
 }
-.wrap { width: min(100% - 2 * var(--gutter), 60rem); margin-inline: auto; }
+.wrap { width: min(100% - 2 * var(--gutter), 56.25rem); margin-inline: auto; }
 h1, h2, h3, h4, p, pre { margin: 0; }
 h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; line-height: 1.14; }
 h2 { max-width: 34ch; font-size: clamp(1.45rem, 2.8vw, 2rem); letter-spacing: -.025em; font-weight: 600; }
@@ -77,8 +76,8 @@ section { scroll-margin-block-start: 1rem; }
 }
 .topnav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .9rem; font-family: var(--mono); }
 .topnav a {
-  display: inline-flex; align-items: center; text-decoration: none;
-  color: var(--muted); font-size: .74rem; letter-spacing: .04em; padding: .2rem 0;
+  display: inline-flex; align-items: center; min-height: 36px; text-decoration: none;
+  color: var(--muted); font-size: .74rem; letter-spacing: .04em; padding: .25rem 0;
   border-bottom: 2px solid transparent;
 }
 .topnav a:hover { color: var(--ink); text-decoration: none; }

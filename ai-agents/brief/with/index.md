@@ -3,7 +3,7 @@
 Machine-readable setup runbooks for AI coding agents (Claude Code, Codex CLI, Google Antigravity).
 Every runbook is paired with a clean human walkthrough page (`.html`) and 15-second demo clip at the same path.
 
-## Available Runbooks (6)
+## Available Runbooks (7)
 
 | # | Journey Stage | Stack / Environment | Detect Signals in Repo / Shell | Agent Runbook URL | Runnable Example |
 |---|---|---|---|---|---|
@@ -13,8 +13,9 @@ Every runbook is paired with a clean human walkthrough page (`.html`) and 15-sec
 | 04 | Day 1 (Web App) | **Vercel / Fly.io / Supabase / Stripe apps** | `.vercel/project.json`, `vercel.json`, `fly.toml`, `STRIPE_*`, `SUPABASE_*`, `.env` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/vercel-stripe.md` | `confighub-mini-plugin/examples/attach/vercel-stripe` |
 | 05 | Week 1 (Handoff) | **Teammate & sandbox env handoff (`--proxy`)** | Onboarding teammates/contractors/sandboxes without pasting `.env` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md` | `confighub-mini/cmd/agentauth-server` |
 | 06 | Month 1 → Q1 (Fleet) | **Helm CVEs, 50-Cluster Rightsizing & AI Ops Factory** | Kubernetes manifests, Helm charts, Argo CD / Flux, multi-cluster Spaces | `https://confighub.github.io/helm-expt/ai-agents/brief/with/helm-fleet.md` | `../docs/examples/walkthroughs/starter-argocd-ai.html` |
+| 07 | Preview Blueprint | **Cloud Managed Agents (Anthropic WAG / OIDC → ServiceAccount)** | Cloud coding-agent runners, OIDC/SPIFFE, zero static prod creds | `https://confighub.github.io/helm-expt/ai-agents/brief/with/managed-agents.md` | `brief/with/managed-agents.html` |
 
-## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.60+, MIT)
+## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.61+, MIT)
 
 ```bash
 claude plugin marketplace add confighubai/confighub-mini-plugin

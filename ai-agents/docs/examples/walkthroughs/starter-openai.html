@@ -7,7 +7,7 @@
 <title>OpenAI API app with capped test proxies and model approval · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html" aria-current="page">Starters</a>
     <a href="../../../brief/stories.html">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,8 +39,8 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Starter · openai</span>
-  <span class="wt-badge wt-stage">Plugin (Zero Hub)</span>
-  <span class="wt-badge">v0.99.60 · Verified</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="openai-api-app-with-capped-test-proxies-and-model-approval">OpenAI API app with capped test proxies and model approval</h1>
@@ -68,7 +66,7 @@
 <div class="wt-stage-box" data-wt-stage>
   <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
     <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
-    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (15s)</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Walkthrough Video (16s)</button>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
@@ -88,16 +86,16 @@
         <span data-wt-agent>&quot;Attach ConfigHub guards and check whether any live API key sits in .env.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Attach & check keys", "lines": ["cub repo attach"], "cmd": "cub repo attach", "note": "", "agent": "\"Attach ConfigHub guards and check whether any live API key sits in .env.\""}, {"label": "Lock staging model", "lines": ["cub agent lock OPENAI_MODEL --reason \"Keep staging on gpt-4o-mini to cap test spend\""], "cmd": "cub agent lock OPENAI_MODEL --reason \"Keep staging on gpt-4o-mini to cap test spend\"", "note": "", "agent": "\"Lock OPENAI_MODEL in staging so later sessions don't silently upgrade it.\""}, {"label": "Share capped proxy", "lines": ["cub env share app --mode test --max-requests 50 --proxy openai=OPENAI_API_KEY"], "cmd": "cub env share app --mode test --max-requests 50 --proxy openai=OPENAI_API_KEY", "note": "", "agent": "\"Share a 50-request, 2-hour OpenAI test proxy with my teammate without sending my key.\""}, {"label": "Approve live upgrade", "lines": ["cub changeorder list", "cub variant approve --change-order ORDER"], "cmd": "cub changeorder list\ncub variant approve --change-order ORDER", "note": "", "agent": "You approve the production model upgrade yourself (CLI or Web GUI)."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Attach & check keys", "lines": ["cub repo attach"], "cmd": "cub repo attach", "note": "", "agent": "\"Attach ConfigHub guards and check whether any live API key sits in .env.\""}, {"label": "Lock staging model", "lines": ["cub agent lock OPENAI_MODEL --reason \"Keep staging on gpt-4o-mini to cap test spend\""], "cmd": "cub agent lock OPENAI_MODEL --reason \"Keep staging on gpt-4o-mini to cap test spend\"", "note": "", "agent": "\"Lock OPENAI_MODEL in staging so later sessions don't silently upgrade it.\""}, {"label": "Share capped proxy", "lines": ["cub env share app --mode test --max-requests 50 --proxy openai=OPENAI_API_KEY"], "cmd": "cub env share app --mode test --max-requests 50 --proxy openai=OPENAI_API_KEY", "note": "", "agent": "\"Share a 50-request, 2-hour OpenAI test proxy with my teammate without sending my key.\""}, {"label": "Approve live upgrade", "lines": ["cub changeorder list", "cub variant approve --change-order ORDER"], "cmd": "cub changeorder list", "note": "Run line 1 first to inspect waiting ORDER IDs, then approve the exact ID.", "agent": "You approve the production model upgrade yourself (CLI or Web GUI)."}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
-      <h2>Companion live recording (15s)</h2>
-      <span class="demo-tag">Companion recording · Zero-secret env share</span>
+      <h2>Walkthrough recording (16s)</h2>
+      <span class="demo-tag">Dedicated starter clip · Model lock + capped OpenAI proxy</span>
     </div>
-    <p class="demo-caption">Live ConfigHub recording: share non-secret staging vars plus a capped, expiring test proxy — teammates boot in memory with zero raw API keys on disk or in Slack.</p>
-    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/env-share-proxy-poster.png?v=1">
-      <source src="../../../assets/env-share-proxy-demo.mp4?v=1" type="video/mp4">
+    <p class="demo-caption">Walkthrough recording: lock OPENAI_MODEL=gpt-4o-mini, catch an agent model-swap pre-write, and share a 50-request expiring OpenAI test proxy with zero raw keys.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/starter-openai-poster.png?v=1">
+      <source src="../../../assets/starter-openai-demo.mp4?v=1" type="video/mp4">
     </video>
   </div>
 </div>
@@ -112,6 +110,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: the ConfigHub plugin in Plugin (Zero Hub mode) — no server or account required to attach, guard keys, or share capped proxies.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -121,6 +120,7 @@
 <tr><td>Approve live upgrade</td><td><code>cub changeorder list</code>, then <code>cub variant approve --change-order ORDER</code></td><td>You approve the production model upgrade yourself (CLI or Web GUI).</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>Staging stays fast and cheap on <code>gpt-4o-mini</code> with <code>OPENAI_TIMEOUT_SECONDS=30</code> and <code>OPENAI_MAX_RETRIES=2</code>. Production upgrades wait for your explicit approval.</p>
 <p>Without ConfigHub: a coding agent silently swaps <code>OPENAI_MODEL</code> to a flagship model while debugging, or teammates paste raw <code>OPENAI_API_KEY</code> values into Slack DMs that leak forever.</p>
 

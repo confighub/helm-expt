@@ -7,7 +7,7 @@
 <title>The three things you are told, and nothing else · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html">Starters</a>
     <a href="../../../brief/stories.html" aria-current="page">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,8 +39,8 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 15</span>
-  <span class="wt-badge wt-stage">Local → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Verified</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="the-three-things-you-are-told-and-nothing-else">The three things you are told, and nothing else</h1>
@@ -114,6 +112,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. No Docker, no account.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -124,12 +123,15 @@
 <tr><td>Read everything else</td><td><code>cub repo receipts api-live</code></td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>You are told three things, and when nothing waits you are told that in one line.</p>
 <p>Without ConfigHub: your agent changes <code>.env</code> directly, production included, and an agent in the next session can make the change you refused without ever hearing your reason.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page is the full version: every command, the exact words of each message, what the Claude plugin shows at the end of an agent's turn, and how this was tested.</p>
 <details>
 <summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.61 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <p>For a person following along in a terminal.</p>
 <h3 id="what-you-need">What you need</h3>
@@ -156,7 +158,7 @@ cub agent require-approval api --variant live --agent bot &gt;/dev/null</code></
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'TIMEOUT_SECONDS=120\nRATE_LIMIT=100\n' &gt; api/.env
 cub --context bot mini upload api --component api --change-desc &quot;Raise the timeout to 120 s so the large model's requests do not time out&quot; &gt;/dev/null
 cub changeorder list</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>A change to production waits for your approval: Raise the timeout to 120 s so the large model's requests do not time out. It was made just now; its name is api-base/upload-20261113-081043-yeny.
+<div class="snip snip-output"><pre><code>A change to production waits for your approval: Raise the timeout to 120 s so the large model's requests do not time out. It was made just now; its name is api-base/upload-20261113-081043-yeny.
   It proposes for production, from the app's files:
     TIMEOUT_SECONDS: 30 → 120
   To approve it, which puts it in production: ~/.confighub-walkthrough/mini/cub variant approve --change-order api-base/upload-20261113-081043-yeny
@@ -164,7 +166,7 @@ cub changeorder list</code></pre></div>
 <li>Sam refuses it, with a reason. Then nothing is waiting, and he is told so in one line:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order api-live --reject --note &quot;120 s hides the slow model; fix the model first&quot;
 cub changeorder list</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Refused api-base/upload-20261113-081043-yeny, with your reason: 120 s hides the slow model; fix the model first
+<div class="snip snip-output"><pre><code>Refused api-base/upload-20261113-081043-yeny, with your reason: 120 s hides the slow model; fix the model first
 …
 With the ConfigHub plugin, the next agent on this machine that finds or sets TIMEOUT_SECONDS=120 where production would take it is told your reason.
 Nothing is waiting for you.</code></pre></div></li>
@@ -172,10 +174,10 @@ Nothing is waiting for you.</code></pre></div></li>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'TIMEOUT_SECONDS=180\nRATE_LIMIT=100\n' &gt; api/.env
 cub --context bot mini upload api --component api --change-desc &quot;Raise the timeout to 180 s for the large model&quot; &gt;/dev/null
 cub changeorder list | sed -n 1p</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>A change to production waits for your approval: Raise the timeout to 180 s for the large model. It was made just now; its name is api-base/upload-20261113-081112-cs1b.</code></pre></div></li>
+<div class="snip snip-output"><pre><code>A change to production waits for your approval: Raise the timeout to 180 s for the large model. It was made just now; its name is api-base/upload-20261113-081112-cs1b.</code></pre></div></li>
 <li>The third thing: something elsewhere needs a hub it can reach. Sam asks for a key for a VM to take production's settings. This hub listens on his laptop only, so a VM could not reach it, and he is told in one sentence, with the commands that fix it:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub secret pull-key vm api --variant live 2&gt;&amp;1 | grep 'needs a hub'</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>This needs a hub it can reach: the context sam points at http://127.0.0.1:26093, a hub that listens on its own machine only. Connect to your team's hub, or run one on a server, then: cub --context TEAM mini copy --from-context sam api, and make the key there: cub --context TEAM mini pull-key vm api --variant live</code></pre></div></li>
+<div class="snip snip-output"><pre><code>This needs a hub it can reach: the context sam points at http://127.0.0.1:26093, a hub that listens on its own machine only. Connect to your team's hub, or run one on a server, then: cub --context TEAM mini copy --from-context sam api, and make the key there: cub --context TEAM mini pull-key vm api --variant live</code></pre></div></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
 <p><code>cub local uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>

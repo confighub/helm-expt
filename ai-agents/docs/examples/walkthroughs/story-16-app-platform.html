@@ -7,7 +7,7 @@
 <title>Releases you approve and roll back, with one hub as the platform · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html">Starters</a>
     <a href="../../../brief/stories.html" aria-current="page">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,8 +39,8 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 16</span>
-  <span class="wt-badge wt-stage">Local → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Verified</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="releases-you-approve-and-roll-back-with-one-hub-as-the-platform">Releases you approve and roll back, with one hub as the platform</h1>
@@ -113,6 +111,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. No Docker, no account.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -123,12 +122,15 @@
 <tr><td>See who shipped it</td><td><code>cub repo receipts shop-live --revision 4</code></td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>Each release is a revision of production you approved, with the agent's reason, and production's runtime only ever pulls approved revisions.</p>
 <p>Without ConfigHub: your agent ships a new release straight to production with whatever deploys it, and the next session has no record of who approved it or why.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page is the full version: every command, a folder that stands in for the machine that runs the service, what an agent must never do, and how this was tested.</p>
 <details>
 <summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.61 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <p>For a person following along in a terminal.</p>
 <h3 id="what-you-need">What you need</h3>
@@ -151,22 +153,22 @@ printf 'RELEASE=shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4
 cub variant approve --change-order shop-base/adopt --note &quot;Release 1.0.0 is what runs today&quot; --yes &gt;/dev/null
 cub agent require-approval shop --variant live --agent bot &gt;/dev/null
 cub unit data --space shop-live app | grep RELEASE</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>RELEASE=shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5</code></pre></div></li>
+<div class="snip snip-output"><pre><code>RELEASE=shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5</code></pre></div></li>
 <li>The runtime: a key that reads <code>shop-live</code> and nothing else, signed in from a configuration of its own, writes production's settings into the service's folder. On a real machine it runs on a timer and restarts the service when a file changed:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub secret pull-key runtime shop --variant live &gt;/dev/null 2&gt;&amp;1
 export RUNTIME_CONFIG=~/walkthrough/runtime-config
 &quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$RUNTIME_CONFIG&quot; &gt;/dev/null
 CUB_CONFIG=$RUNTIME_CONFIG cub auth login --new-context --private-key=&quot;$CUB_CONFIG/keys/runtime.jwk&quot; --server &quot;$(cub context get -o jq=.coordinate.serverURL)&quot; &gt;/dev/null
 CUB_CONFIG=$RUNTIME_CONFIG cub secret pull shop --variant live --dir ~/walkthrough/service --restart &quot;echo deploying the release the settings name&quot;</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>app.env                  written: revision 3: shop's settings, from .env
+<div class="snip snip-output"><pre><code>app.env                  written: revision 3: shop's settings, from .env
 Restarting: echo deploying the release the settings name</code></pre></div></li>
 <li>The agent proposes release 1.1.0. It builds the image with whatever builds it, writes the new digest into <code>.env</code>, and sends it. Staging takes it at once; the agent's own approval is refused:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>sed -i.bak 's/shop-1.0.0@sha256:83df[0-9a-f]*/shop-1.1.0@sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1/' shop/.env &amp;&amp; rm shop/.env.bak
+<div class="snip snip-output"><pre><code>sed -i.bak 's/shop-1.0.0@sha256:83df[0-9a-f]*/shop-1.1.0@sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1/' shop/.env &amp;&amp; rm shop/.env.bak
 UPDATE_ORDER_REPORT=$(cub --context bot mini upload shop --component shop --change-desc &quot;Release 1.1.0: /health for the load balancer&quot;)
 printf '%s\n' &quot;$UPDATE_ORDER_REPORT&quot;
 UPDATE_ORDER=$(printf '%s\n' &quot;$UPDATE_ORDER_REPORT&quot; | sed -nE 's/^.*mini approve (shop-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
 cub --context bot mini approve &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --yes || true</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Changed the shared settings (shop-base), with the reason: Release 1.1.0: /health for the load balancer
+<div class="snip snip-output"><pre><code>Changed the shared settings (shop-base), with the reason: Release 1.1.0: /health for the load balancer
   RELEASE: shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5 → shop-1.1.0@sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1
 Staging has RELEASE=shop-1.1.0@sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1 now, from .env.
 …
@@ -174,24 +176,24 @@ cub mini: ConfigHub did not take your approval: only a person named as an approv
 <li>Sam reads what production would take and approves it. The runtime's next pull deploys release 1.1.0:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --note &quot;Staging answered /health; ship it&quot; --yes &gt;/dev/null
 CUB_CONFIG=$RUNTIME_CONFIG cub secret pull shop --variant live --dir ~/walkthrough/service --restart &quot;echo deploying the release the settings name&quot;</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>app.env                  written: revision 4: Release 1.1.0: /health for the load balancer
+<div class="snip snip-output"><pre><code>app.env                  written: revision 4: Release 1.1.0: /health for the load balancer
 …
 Restarting: echo deploying the release the settings name</code></pre></div></li>
 <li>Release 1.1.0 turns out slow under load. Roll production back, with the reason: the rollback sets the release back in the shared settings, and production takes it once you approve, as any release. The rollback creates a new order; read its diff before approving:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ROLLBACK_ORDER_REPORT=$(cub repo rollback shop-live --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --reason &quot;1.1.0 answers /health slowly under load; back to 1.0.0&quot;)
+<div class="snip snip-output"><pre><code>ROLLBACK_ORDER_REPORT=$(cub repo rollback shop-live --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --reason &quot;1.1.0 answers /health slowly under load; back to 1.0.0&quot;)
 printf '%s\n' &quot;$ROLLBACK_ORDER_REPORT&quot;
 ROLLBACK_ORDER=$(printf '%s\n' &quot;$ROLLBACK_ORDER_REPORT&quot; | sed -nE 's/^.*mini approve (shop-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
 cub changeorder list
 cub variant approve --change-order &quot;${ROLLBACK_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Back to 1.0.0&quot; &gt;/dev/null
 CUB_CONFIG=$RUNTIME_CONFIG cub secret pull shop --variant live --dir ~/walkthrough/service --restart &quot;echo deploying the release the settings name&quot;
 grep RELEASE service/app.env</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Set back in the shared settings (shop-base), with the reason: 1.1.0 answers /health slowly under load; back to 1.0.0
+<div class="snip snip-output"><pre><code>Set back in the shared settings (shop-base), with the reason: 1.1.0 answers /health slowly under load; back to 1.0.0
   RELEASE: shop-1.1.0@sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1 → shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5
 …
 RELEASE=shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5</code></pre></div></li>
 <li>Ask the hub about the release that reached production, revision 4: who proposed it, what Sam read, and who approved it:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo receipts shop-live --revision 4</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>…
+<div class="snip snip-output"><pre><code>…
   Why:            Release 1.1.0: /health for the load balancer
 …
   Proposed by:    bot, whose key made the change order shop-base/upload-20261113-074506-r7iu

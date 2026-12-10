@@ -1,6 +1,5 @@
-/* Vo Swiss Editorial skin overlay for inline-styled /ai-agents/ pages
+/* Swiss Editorial skin overlay for inline-styled /ai-agents/ pages
    (storyboards.html, first-look.html, learn.html) — preserves all interactive JS. */
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap");
 
 :root {
   --paper: #ffffff !important;
@@ -32,6 +31,11 @@
   --on-primary: #171614 !important;
 }
 
+.wrap { max-width: 56.25rem !important; }
+.eyebrow::before {
+  background: linear-gradient(180deg, var(--ink) 0 22%, transparent 22% 38%, var(--muted) 38% 60%, transparent 60% 76%, var(--link) 76% 100%) !important;
+  border-radius: 2px !important;
+}
 h1, h2, h3, .brand, .eyebrow {
   font-family: var(--display) !important;
   letter-spacing: -0.025em;

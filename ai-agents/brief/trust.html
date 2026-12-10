@@ -45,8 +45,6 @@
     <a href="../brief/with/index.html">Guides</a>
     <a href="../brief/starters.html">Starters</a>
     <a href="../brief/stories.html">Stories</a>
-    <a href="../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../brief/demos.html">Demos</a>
     <a href="../brief/trust.html" aria-current="page">Trust</a>
     <a href="../brief/reference.html">Docs</a>
     <a class="pager-back" href="../../site/">K8s Workshop ↗</a>
@@ -64,7 +62,7 @@
     </div>
   </div>
 
-  <h2 class="section-hd" id="self-test">60-second 2-prompt self-test (<code>v0.99.60</code>)</h2>
+  <h2 class="section-hd" id="self-test">60-second 2-prompt self-test (<code>v0.99.61</code>)</h2>
   <p class="section-sub">Verify cross-session recall and the pre-write undo hold yourself in one minute right after installing Plugin (Zero Hub mode) — zero servers or accounts required.</p>
 
   <div class="prompt-pair">
@@ -91,7 +89,8 @@
   <h2 class="section-hd" id="evidence">Blind runs in Claude Code and Codex</h2>
   <p class="section-sub">Fresh sessions were given no prior conversation, no URL, and no product hint. External judges checked live processes and HTTP responses.</p>
 
-  <table class="tbl-clean">
+  <div class="table-scroll">
+<table class="tbl-clean">
     <thead>
       <tr><th>Everyday test</th><th>Without ConfigHub</th><th>With ConfigHub</th></tr>
     </thead>
@@ -109,7 +108,7 @@
       <tr>
         <td>Reopen a preview tomorrow without its URL</td>
         <td>1/4 fresh chats returned the same running preview; others restarted or lost it.</td>
-        <td>Both Claude Code and Codex returned the exact running preview URL while repo, staging, and prod stayed untouched.</td>
+        <td><strong>2/2</strong> (both Claude Code and Codex) returned the exact running preview URL while repo, staging, and prod stayed untouched (<a href="../docs/runs/2026-11-09/staging-memory/README.html">Nov 9 log</a>).</td>
       </tr>
       <tr>
         <td>Stop an autonomous agent from altering production</td>
@@ -118,12 +117,14 @@
       </tr>
     </tbody>
   </table>
+  </div>
   <p class="source-note"><a href="../docs/evidence.html">Full quoted evidence →</a> · <a href="../docs/testing.html">Dated run records →</a> · <a href="../docs/evaluate-readme.html">Run the evaluation yourself →</a></p>
 
   <h2 class="section-hd" id="measured">Why not just Git + <code>CLAUDE.md</code>? (440 sessions)</h2>
   <p class="section-sub">Vendor-run benchmark across 440 Claude Code sessions on two models (Nov 2026): 8 structural advantages Git + <code>CLAUDE.md</code> cannot enforce, plus 12 parity ties when teams strictly maintain handwritten rules.</p>
 
-  <table class="tbl-clean">
+  <div class="table-scroll">
+<table class="tbl-clean">
     <thead>
       <tr><th>Capability tested</th><th>Plain Git + <code>CLAUDE.md</code></th><th>With ConfigHub</th></tr>
     </thead>
@@ -138,6 +139,7 @@
       <tr><td>Alert-driven stops (no agent in loop)</td><td><code>5/13</code> (alerts quoted raw, no automated stop)</td><td><strong><code>13/13</code></strong> matched change, reason &amp; label-driven stop</td></tr>
     </tbody>
   </table>
+  </div>
 
   <details class="note-details">
     <summary>Honest parity, second-cohort check, and methodology caveats</summary>
@@ -149,7 +151,8 @@
   <h2 class="section-hd" id="threat-model">Threat model &amp; audit verification</h2>
   <p class="section-sub">What each boundary enforces — and what it explicitly does not stop (<a href="../docs/security.html">Plugin security review</a> · <a href="../docs/security-hub.html">Hub security review</a>).</p>
 
-  <table class="tbl-clean">
+  <div class="table-scroll">
+<table class="tbl-clean">
     <thead>
       <tr><th>Scenario / adversary</th><th>What ConfigHub enforces</th><th>Boundary (what it does not stop)</th></tr>
     </thead>
@@ -181,6 +184,7 @@
       </tr>
     </tbody>
   </table>
+  </div>
 
   <section class="term-band" aria-label="Audit verification output">
     <p class="term-kicker">Verify local signed history</p>

@@ -7,7 +7,7 @@
 <title>An app on Vercel, with production behind your approval · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html" aria-current="page">Starters</a>
     <a href="../../../brief/stories.html">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,13 +39,13 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Starter · vercel</span>
-  <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Verified</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="an-app-on-vercel-with-production-behind-your-approval">An app on Vercel, with production behind your approval</h1>
 <p>Connect a Vercel app and keep a reason for every approved production setting. Try a personal Hobby project or use the local stand-in without a Vercel account.</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub · Vercel 1:1 live mapping ──────────────────────────╮
+<div class="snip snip-output"><pre><code>╭─ ConfigHub · Vercel 1:1 live mapping ──────────────────────────╮
 │ ├── preview/staging ✓ EDGE_CACHE_SECONDS=30 (agent edits)      │
 │ └── production      ⏳ EDGE_CACHE_SECONDS=60 (cub variant approve --change-order)│
 ╰────────────────────────────────────────────────────────────────╯</code></pre></div>
@@ -92,7 +90,7 @@
         <span data-wt-agent>&quot;Set up my Vercel shop so production settings wait for my approval, and keep production&#x27;s region.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Connect the app", "lines": ["cub repo adopt shop --live"], "cmd": "cub repo adopt shop --live", "note": "", "agent": "\"Set up my Vercel shop so production settings wait for my approval, and keep production's region.\""}, {"label": "Change a setting", "lines": ["Edit the settings file and propose the change with its reason (step 5)"], "cmd": "Edit the settings file and propose the change with its reason (step 5)", "note": "", "agent": "\"Make prices show within thirty seconds; I'll approve production myself.\""}, {"label": "Approve production", "lines": ["cub changeorder list", "cub variant approve --change-order ORDER"], "cmd": "cub changeorder list\ncub variant approve --change-order ORDER", "note": "", "agent": "You approve it yourself."}, {"label": "Undo", "lines": ["cub repo rollback shop-live --change-order ORDER --reason \"The sale is over\""], "cmd": "cub repo rollback shop-live --change-order ORDER --reason \"The sale is over\"", "note": "", "agent": "\"Propose restoring the previous cache setting. I’ll approve delivery.\""}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Connect the app", "lines": ["cub repo adopt shop --live"], "cmd": "cub repo adopt shop --live", "note": "", "agent": "\"Set up my Vercel shop so production settings wait for my approval, and keep production's region.\""}, {"label": "Change a setting", "lines": ["Edit the settings file and propose the change with its reason (step 5)"], "cmd": "Edit the settings file and propose the change with its reason (step 5)", "note": "", "agent": "\"Make prices show within thirty seconds; I'll approve production myself.\""}, {"label": "Approve production", "lines": ["cub changeorder list", "cub variant approve --change-order ORDER"], "cmd": "cub changeorder list", "note": "Run line 1 first to inspect waiting ORDER IDs, then approve the exact ID.", "agent": "You approve it yourself."}, {"label": "Undo", "lines": ["cub repo rollback shop-live --change-order ORDER --reason \"The sale is over\""], "cmd": "cub repo rollback shop-live --change-order ORDER --reason \"The sale is over\"", "note": "", "agent": "\"Propose restoring the previous cache setting. I’ll approve delivery.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -116,6 +114,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: a <a href="../../install-mini.html">local hub</a> with starters switched on, and the app's folder linked to its Vercel project.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -125,12 +124,15 @@
 <tr><td>Undo</td><td><code>cub repo rollback shop-live --change-order ORDER --reason &quot;The sale is over&quot;</code></td><td>&quot;Propose restoring the previous cache setting. I’ll approve delivery.&quot;</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>Staging takes each change at once. Production keeps its value until you approve, and each value keeps its reason.</p>
 <p>Without ConfigHub: your agent sets the value with <code>vercel env</code> or in the dashboard, production included, and the next session has no record of why.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page is the full version: every command, a path that needs no Vercel account, the move to a shared hub, what an agent leaves to you, and how this was tested.</p>
 <details>
 <summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.61 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <h3 id="what-you-need">What you need</h3>
 <p>An unpacked <a href="../../install-mini.html">confighub mini package</a> and Python 3. Step 8 needs a sign-in to your organization's shared hub.</p>
@@ -172,15 +174,15 @@ CUB_CONFIG=&quot;$PWD/reader&quot; VERCEL_STANDIN_AUTH=owner python3 &quot;$MINI
 python3 -c 'import json; print(&quot;Production runs with&quot;, json.load(open(&quot;shop-project/state.json&quot;))[&quot;deployments&quot;][&quot;production&quot;])'
 EOF
 VERCEL_STANDIN_AUTH=owner python3 &quot;$MINI/examples/extensions/delivery/vercel.py&quot; import --provider-root shop-project --dir shop --project prj_shop --scope team_shop --deployment shop.vercel.invalid</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Imported environment files; owner can now run cub repo adopt.</code></pre></div></li>
+<div class="snip snip-output"><pre><code>Imported environment files; owner can now run cub repo adopt.</code></pre></div></li>
 <li>Deploy it. <code>cub repo adopt</code> connects the app with the Vercel starter. The hub keeps three copies of the settings: <code>shop-base</code>, shared by the other two; <code>shop-staging</code>; and <code>shop-live</code>, for production. The starter adds three settings, each with its reason, and leaves your Frankfurt region alone.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt shop --provider-root shop-project</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>  Leaves EDGE_REGION alone in live: it is set already, EDGE_REGION=fra1, by you, in .env.production.</code></pre></div></li>
+<div class="snip snip-output"><pre><code>  Leaves EDGE_REGION alone in live: it is set already, EDGE_REGION=fra1, by you, in .env.production.</code></pre></div></li>
 <li>Approve production and deliver it. Then sign a separate <code>cub</code> configuration in with the reader key the starter made, which can read production and nothing else, and deliver with it.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order shop-live/connect --yes --note &quot;The starter's settings suit the shop&quot;
 CUB_CONFIG=&quot;$PWD/reader&quot; cub auth login --new-context --private-key=&quot;$HOME/.confighub/keys/shop-delivery.jwk&quot; --server &quot;$(cub context get -o jq=.coordinate.serverURL)&quot; &gt; /dev/null
 sh deliver</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Approved shop-live/connect. Production can now be delivered as it was when you read it.
+<div class="snip snip-output"><pre><code>Approved shop-live/connect. Production can now be delivered as it was when you read it.
 Production runs with {'SHOP_CURRENCY': 'EUR', 'EDGE_REGION': 'fra1', 'EDGE_CACHE_SECONDS': '60', 'EDGE_MAX_DURATION': '10', 'LOG_LEVEL': 'warn'}</code></pre></div></li>
 <li>Update it. Edit the settings file as usual, and propose the change with its reason. Staging takes it at once. Production waits under a change order, the hub's request to change production, until you approve it.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>echo 'EDGE_CACHE_SECONDS=30' &gt;&gt; shop/.env
@@ -190,16 +192,16 @@ UPDATE_ORDER=$(printf '%s\n' &quot;$UPDATE_ORDER_REPORT&quot; | sed -nE 's/^.*mi
 <li>Approve the update and deliver it. Read the exact update and its diff in <code>cub changeorder list</code> before you approve.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list
 cub variant approve --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Sale week&quot; &amp;&amp; sh deliver</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Production runs with {'SHOP_CURRENCY': 'EUR', 'EDGE_REGION': 'fra1', 'EDGE_CACHE_SECONDS': '30', 'EDGE_MAX_DURATION': '10', 'LOG_LEVEL': 'warn'}</code></pre></div></li>
+<div class="snip snip-output"><pre><code>Production runs with {'SHOP_CURRENCY': 'EUR', 'EDGE_REGION': 'fra1', 'EDGE_CACHE_SECONDS': '30', 'EDGE_MAX_DURATION': '10', 'LOG_LEVEL': 'warn'}</code></pre></div></li>
 <li>Propose a rollback with <code>cub repo rollback</code>. The shared base takes the restored value and production keeps its current value. As owner, approve that rollback before delivering it.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ROLLBACK_ORDER_REPORT=$(cub repo rollback shop-live --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --reason &quot;The sale is over&quot;)
+<div class="snip snip-output"><pre><code>ROLLBACK_ORDER_REPORT=$(cub repo rollback shop-live --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --reason &quot;The sale is over&quot;)
 printf '%s\n' &quot;$ROLLBACK_ORDER_REPORT&quot;
 ROLLBACK_ORDER=$(printf '%s\n' &quot;$ROLLBACK_ORDER_REPORT&quot; | sed -nE 's/^.*mini approve (shop-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
 cub unit data app --space shop-base | grep -qx EDGE_CACHE_SECONDS=60 &amp;&amp; cub unit data app --space shop-live | grep -qx EDGE_CACHE_SECONDS=30 || exit 1
 python3 -c 'import json; assert json.load(open(&quot;shop-project/state.json&quot;))[&quot;deployments&quot;][&quot;production&quot;][&quot;EDGE_CACHE_SECONDS&quot;] == &quot;30&quot;'
 cub changeorder list
 cub variant approve --change-order &quot;${ROLLBACK_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Back to a minute&quot; &amp;&amp; sh deliver</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Set back in the shared settings (shop-base), with the reason: The sale is over
+<div class="snip snip-output"><pre><code>Set back in the shared settings (shop-base), with the reason: The sale is over
   EDGE_CACHE_SECONDS: 30 → 60
 Production runs with {'SHOP_CURRENCY': 'EUR', 'EDGE_REGION': 'fra1', 'EDGE_CACHE_SECONDS': '60', 'EDGE_MAX_DURATION': '10', 'LOG_LEVEL': 'warn'}</code></pre></div></li>
 <li>Move it to your team's shared hub. Sign in once (<code>auth login</code> opens a browser). The app's name there, <code>TEAM_APP</code>, starts with your user name, so it does not clash with a teammate's.
@@ -216,12 +218,12 @@ echo &quot;{\&quot;RequireChangeWorkflow\&quot;: true, \&quot;AllowedChangeWorkf
 <li>Check that production in the shared hub waits for you, without changing anything there: the app takes a change only through its change workflow (the first <code>true</code>), and that workflow's production stage needs an approval (the second).
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub --context shared component get &quot;$TEAM_APP&quot; -o jq=.Component.RequireChangeWorkflow
 cub --context shared changeworkflow get --space workflows &quot;$TEAM_APP-live-approval&quot; -o jq='.ChangeWorkflow.Stages[] | select(.Name == &quot;live&quot;) | .Prerequisites | length &gt; 0'</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>true
+<div class="snip snip-output"><pre><code>true
 true</code></pre></div></li>
 <li>Delete the app from your own hub, now that the shared hub holds it. The Vercel project keeps the settings it was last given.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub component delete --recursive --detach shop
 cub space delete --recursive shop-file-proposals</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Successfully deleted component shop (ID)</code></pre></div></li>
+<div class="snip snip-output"><pre><code>Successfully deleted component shop (ID)</code></pre></div></li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
 <p>In the shared hub: <code>cub --context shared component delete --recursive --detach &quot;$TEAM_APP&quot;</code> and <code>cub --context shared changeworkflow delete --space workflows &quot;$TEAM_APP-live-approval&quot;</code>. Here: <code>cub local uninstall --name shop --delete-data</code> and <code>rm -rf ~/starter-example</code>.</p>

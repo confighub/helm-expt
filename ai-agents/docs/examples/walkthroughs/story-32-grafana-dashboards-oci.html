@@ -7,7 +7,7 @@
 <title>Mount 20 Grafana Dashboards via Kubernetes 1.36+ OCI Image Volumes (Zero 1 MiB ConfigMap Limit) · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html">Starters</a>
     <a href="../../../brief/stories.html" aria-current="page">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,8 +39,8 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 32</span>
-  <span class="wt-badge wt-stage">Zero → Cloud Hub</span>
-  <span class="wt-badge">v0.99.60 · Verified</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="mount-20-grafana-dashboards-via-kubernetes-136-oci-image-volumes-zero-1-mib-configmap-limit">Mount 20 Grafana Dashboards via Kubernetes 1.36+ OCI Image Volumes (Zero 1 MiB ConfigMap Limit)</h1>
@@ -58,7 +56,7 @@
   </div>
   <div class="wt-card wt-card-good">
     <span class="wt-card-k">With ConfigHub</span>
-    <span class="wt-card-v">Stuffing 20+ Grafana dashboard JSONs as escaped strings inside Helm ConfigMaps is a classic platform-engineering headache: you hit etcd&#x27;s 1 MiB object ceiling, bloat Helm release secrets, and end up running…</span>
+    <span class="wt-card-v">Grafana dashboards pack into immutable, secret-free OCI bundles mounted read-only via K8s 1.36+ volumes[].image without brittle sidecars.</span>
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
@@ -113,6 +111,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: the ConfigHub plugin (<strong>Zero Hub</strong>) and <code>python3</code> (to generate 20 realistic dashboard JSON files locally if you do not bring your own). <em>(<code>cub mini bundle ...</code> remains a silent compatibility alias.)</em></p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -122,6 +121,7 @@
 <tr><td>Mount read-only via K8s 1.36+ <code>volumes[].image</code></td><td><code>cub bundle podspec --app grafana --ref ghcr.io/acme/grafana-dashboards@sha256:... --mount /var/lib/grafana/dashboards</code> (step 5)</td><td>&quot;Emit a PSS-hardened Kubernetes 1.36+ <code>volumes[].image</code> PodSpec mounting the digest-pinned bundle read-only at <code>/var/lib/grafana/dashboards</code>.&quot;</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>Without ConfigHub: teams split dashboards across dozens of numbered <code>ConfigMap</code>s to stay under etcd's 1 MiB cap, fight YAML-escaped JSON diffs in Helm PRs, and rely on ConfigMap-polling sidecars that cannot roll back atomically by digest.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page generates 20 Grafana dashboard JSONs totaling over 1 MiB, validates every file while blocking leaked secrets, builds one immutable OCI Config Bundle, and emits a PSS-hardened Kubernetes 1.36+ <code>volumes[].image</code> PodSpec mounting them read-only at <code>/var/lib/grafana/dashboards</code>.</p>

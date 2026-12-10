@@ -7,7 +7,7 @@
 <title>Change what a Temporal worker retries · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -20,8 +20,6 @@
     <a href="../../../brief/with/index.html">Guides</a>
     <a href="../../../brief/starters.html" aria-current="page">Starters</a>
     <a href="../../../brief/stories.html">Stories</a>
-    <a href="../../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../../brief/demos.html">Demos</a>
     <a href="../../../brief/trust.html">Trust</a>
     <a href="../../../brief/reference.html">Docs</a>
     <a href="../../../../site/">K8s Workshop ↗</a>
@@ -41,8 +39,8 @@
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Starter · temporal worker</span>
-  <span class="wt-badge wt-stage">Plugin (Zero Hub)</span>
-  <span class="wt-badge">v0.99.60 · Verified</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.61 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="change-what-a-temporal-worker-retries">Change what a Temporal worker retries</h1>
@@ -113,6 +111,7 @@
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
 <p>You need: an unpacked mini package containing the Temporal worker starter, plus Go, Python 3 and the <a href="https://docs.temporal.io/cli">Temporal CLI</a>.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
@@ -122,6 +121,7 @@
 <tr><td>Roll back</td><td>Propose restoring the retry limit, then approve and apply it (step 5)</td><td>&quot;Restore the policy and show the Temporal worker uses the new rollback revision.&quot;</td></tr>
 </tbody>
 </table></div>
+</details>
 <p>To rehearse all of it in disposable hubs, run <code>&quot;$MINI/examples/temporal/starter/check-worker&quot; --package &quot;$MINI&quot; --out &quot;$PWD/temporal-results&quot;</code>.</p>
 <p>Without ConfigHub: your agent changes the retry policy directly in the worker's <code>app.env</code>, production included, and the next session has no record of why.</p>
 <h3 id="restart-the-temporal-worker-during-a-rollout">Restart the Temporal worker during a rollout</h3>
@@ -133,6 +133,8 @@
 <p>The rest of this page is the full version: the packaged rehearsal, connecting your own worker, the probes that show how many attempts a workflow run makes, the move to a shared hub, and how this was tested.</p>
 <details>
 <summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.61 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <p>Use an unpacked mini package containing the Temporal worker starter, plus Go, Python 3 and the <a href="https://docs.temporal.io/cli">Temporal CLI</a>. The comparison uses disposable hubs on loopback and a real Temporal development service.</p>
 <h3 id="steps">Steps</h3>
@@ -141,7 +143,7 @@
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
 test -x &quot;$MINI/examples/temporal/starter/check-worker&quot;</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>&quot;$MINI/examples/temporal/starter/check-worker&quot; --package &quot;$MINI&quot; --out &quot;$PWD/temporal-results&quot;</code></pre></div>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>PASS the approved rollback reaches a new revision and restores worker behavior</code></pre></div></li>
+<div class="snip snip-output"><pre><code>PASS the approved rollback reaches a new revision and restores worker behavior</code></pre></div></li>
 <li>Switch starters on with <code>CUB_MINI_STARTERS=on</code>. Adopt the checkout containing the worker executable and <code>app.env</code>. Review the structured catalog in the hub. Verify <code>cub repo receipts worker --setup</code> identifies the approved catalog revision. A newer pending starter should be ignored.</li>
 <li>Use the scoped reader to write the approved policy. Start the Temporal worker from the example. Run the probe. The sample Activity fails twice and succeeds on its third attempt.</li>
 <li>Propose one attempt with <code>cub repo set worker ACTIVITY_MAX_ATTEMPTS=1 --variant base --change-desc &quot;Reduce retries during the incident&quot;</code> and create a live change order. The old revision should still succeed on its third attempt. Then approve the order. Use the cub plugin with <code>--live</code>, the exact order and live revision, and run a new probe. It should now fail after one attempt.</li>

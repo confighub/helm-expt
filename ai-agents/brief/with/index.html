@@ -29,27 +29,27 @@
     <a href="../../brief/with/index.html" aria-current="page">Guides</a>
     <a href="../../brief/starters.html">Starters</a>
     <a href="../../brief/stories.html">Stories</a>
-    <a href="../../brief/agent-orchestration.html">Orchestration</a>
-    <a href="../../brief/demos.html">Demos</a>
     <a href="../../brief/trust.html">Trust</a>
     <a href="../../brief/reference.html">Docs</a>
     <a class="pager-back" href="../../../site/">K8s Workshop ↗</a>
   </nav>
   <nav class="subnav" aria-label="Walkthrough guides">
     <span class="subnav-label">Guides</span>
-    <a href="index.html" aria-current="page">All (6)</a>
-    <a href="rex.html">01 Rex</a>
-    <a href="multi-agent.html">02 Multi</a>
-    <a href="nono.html">03 nono</a>
-    <a href="vercel-stripe.html">04 Vercel</a>
+    <a href="index.html" aria-current="page">All (7)</a>
+    <a href="vercel-stripe.html">01 Vercel</a>
+    <a href="rex.html">02 Rex</a>
+    <a href="multi-agent.html">03 Multi</a>
+    <a href="nono.html">04 nono</a>
     <a href="env-share.html">05 Env Share</a>
-    <a href="helm-fleet.html">06 Helm & Fleet</a>
+    <a href="helm-fleet.html">06 Helm</a>
+    <a href="managed-agents.html">07 Managed</a>
+    <a href="../agent-orchestration.html">Orchestration</a>
     <a class="subnav-right" href="index.md">index.md ↗</a>
   </nav>
 
-  <p class="kicker">Walkthroughs</p>
+  <p class="kicker">Walkthroughs · 7 Stack Guides + 54 Interactive Walkthroughs</p>
   <h1>Using ConfigHub</h1>
-  <p class="lead">The developer journey to an AI Operations Factory is built from the tools you already use — deploying, updating, and patching apps with Vercel, Stripe, and Daytona, running multiple agents on durable config and context, and scaling to Helm fleets. Each guide shows what breaks, how ConfigHub fixes it in 15 seconds, and includes a plain Markdown file you can hand straight to Claude Code, Codex, or Antigravity.</p>
+  <p class="lead">Practical guides for the tools you already use — stopping <code>.env</code> overwrites and live-key leaks on Vercel, Fly.io, and Stripe, coordinating parallel agents, sharing staging envs without pasting keys in Slack, and scaling to Helm fleets. Each guide includes a 15-second demo clip and a plain Markdown file you can hand straight to Claude Code, Codex, or Antigravity.</p>
 
   <div class="agent-strip">
     <p class="agent-strip-text"><strong>Don't want to read setup steps?</strong> Hand the master index straight to your coding agent.</p>
@@ -60,25 +60,44 @@
   </div>
 
   <div class="filter-bar" role="tablist" aria-label="Filter walkthroughs">
-    <button class="filter-pill is-active" type="button" data-filter="all">All (6)</button>
+    <button class="filter-pill is-active" type="button" data-filter="all">All (7)</button>
+    <button class="filter-pill" type="button" data-filter="apps">Day 1 · Web Apps</button>
     <button class="filter-pill" type="button" data-filter="terminals">Day 1–Week 1 · Terminals</button>
     <button class="filter-pill" type="button" data-filter="sandboxes">Day 1 · Sandboxes</button>
-    <button class="filter-pill" type="button" data-filter="apps">Day 1 · Web Apps</button>
     <button class="filter-pill" type="button" data-filter="handoff">Week 1 · Handoff</button>
-    <button class="filter-pill" type="button" data-filter="fleet">Month 1+ · Fleet &amp; Helm</button>
+    <button class="filter-pill" type="button" data-filter="fleet">Month 1+ · Fleet &amp; Managed</button>
   </div>
 
   <ul class="guide-list" id="guideList">
+    <li class="guide-row-rich" data-cat="apps">
+      <a href="vercel-stripe.html" aria-label="Watch Vercel, Fly.io, Supabase & Stripe demo">
+        <img class="guide-thumb" src="../../assets/vercel-stripe-guard-poster.png?v=1" alt="Vercel & Stripe guard demo">
+      </a>
+      <div>
+        <div class="guide-meta-top">
+          <span class="guide-kicker">01 · Start Here · Apps &amp; Services · 15s video</span>
+        </div>
+        <h2><a href="vercel-stripe.html">Vercel, Fly.io, Supabase &amp; Stripe</a></h2>
+        <p>For the half of cloud apps that don't use Terraform or Helm: stop agents from leaking <code>sk_live_*</code>, overwriting <code>.env.local</code>, or running direct production env commands.</p>
+        <div class="guide-inline-actions">
+          <a href="vercel-stripe.html">Human guide →</a>
+          <a href="vercel-stripe.md">vercel-stripe.md (agent) ↗</a>
+          <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/vercel-stripe">Example ↗</a>
+          <button type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/vercel-stripe.md and attach ConfigHub guards, AGENTS.md contract, and quiet PR review to this repo.">Copy prompt</button>
+        </div>
+      </div>
+    </li>
+
     <li class="guide-row-rich" data-cat="terminals">
       <a href="rex.html" aria-label="Watch ConfigHub + Rex demo">
         <img class="guide-thumb" src="../../assets/rex-live-catch-poster.png?v=4" alt="ConfigHub + Rex 20-second catch">
       </a>
       <div>
         <div class="guide-meta-top">
-          <span class="guide-kicker">01 · Terminals &amp; Swarms · 20s video</span>
+          <span class="guide-kicker">02 · Terminal Multiplexer · 20s video + iPhone workflow</span>
         </div>
-        <h2><a href="rex.html">ConfigHub + Rex</a></h2>
-        <p>Run 4 parallel coding agents in Rex panes without one silently overwriting another's config — with native OSC 7501 pane badges and mobile alerts when an agent touches prod.</p>
+        <h2><a href="rex.html">ConfigHub + Rex (terminal multiplexer)</a></h2>
+        <p>Run 4 parallel coding agents in Rex panes without one silently overwriting another's config — with native OSC 7501 pane badges and mobile alerts when an agent hits a prod hold.</p>
         <div class="guide-inline-actions">
           <a href="rex.html">Human guide →</a>
           <a href="rex.md">rex.md (agent) ↗</a>
@@ -94,7 +113,7 @@
       </a>
       <div>
         <div class="guide-meta-top">
-          <span class="guide-kicker">02 · Multi-Harness · 16s side-by-side + 3-agent Cloud Hub</span>
+          <span class="guide-kicker">03 · Multi-Harness · 16s side-by-side + 3-agent Cloud Hub</span>
         </div>
         <h2><a href="multi-agent.html">Multi-Agent Coordination (Claude + Codex + Antigravity)</a></h2>
         <p>Run three AI coding tools across separate worktrees and cloud sandboxes with zero prompt pasting — every edit stamps who, which harness, and why.</p>
@@ -112,34 +131,15 @@
       </a>
       <div>
         <div class="guide-meta-top">
-          <span class="guide-kicker">03 · Sandboxes · 15s video</span>
+          <span class="guide-kicker">04 · OS Sandbox · 15s video</span>
         </div>
-        <h2><a href="nono.html">ConfigHub + nono OS Sandbox</a></h2>
+        <h2><a href="nono.html">ConfigHub + nono (OS sandbox)</a></h2>
         <p><code>nono</code> confines the OS kernel; ConfigHub guards the config inside it — refusing live keys before boot, brokering capped test proxies, and capturing tuned settings before teardown.</p>
         <div class="guide-inline-actions">
           <a href="nono.html">Human guide →</a>
           <a href="nono.md">nono.md (agent) ↗</a>
           <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/nono">Example ↗</a>
           <button type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/nono.md and set up nono boot checks, test-mode key refusal, and teardown capture.">Copy prompt</button>
-        </div>
-      </div>
-    </li>
-
-    <li class="guide-row-rich" data-cat="apps">
-      <a href="vercel-stripe.html" aria-label="Watch Vercel, Fly.io, Supabase & Stripe demo">
-        <img class="guide-thumb" src="../../assets/vercel-stripe-guard-poster.png?v=1" alt="Vercel & Stripe guard demo">
-      </a>
-      <div>
-        <div class="guide-meta-top">
-          <span class="guide-kicker">04 · Apps &amp; Services · 15s video</span>
-        </div>
-        <h2><a href="vercel-stripe.html">Vercel, Fly.io, Supabase &amp; Stripe</a></h2>
-        <p>For the half of cloud apps that don't use Terraform or Helm: stop agents from leaking <code>sk_live_*</code>, overwriting <code>.env.local</code>, or running direct production CLI commands.</p>
-        <div class="guide-inline-actions">
-          <a href="vercel-stripe.html">Human guide →</a>
-          <a href="vercel-stripe.md">vercel-stripe.md (agent) ↗</a>
-          <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/vercel-stripe">Example ↗</a>
-          <button type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/vercel-stripe.md and attach ConfigHub guards, AGENTS.md contract, and quiet PR review to this repo.">Copy prompt</button>
         </div>
       </div>
     </li>
@@ -168,7 +168,7 @@
       </a>
       <div>
         <div class="guide-meta-top">
-          <span class="guide-kicker">06 · Month 1 → Quarter 1 · Platform &amp; AI Ops Factory · 15s video</span>
+          <span class="guide-kicker">06 · Month 1+ · Platform &amp; Helm Fleets · 15s video</span>
         </div>
         <h2><a href="helm-fleet.html">Helm CVEs, 50-Cluster Rightsizing &amp; AI Operations Factory</a></h2>
         <p>Patch CVEs across third-party Helm charts in one atomic ChangeSet, lock rightsized CPU/memory so future Helm upgrades preserve them, and govern autonomous agents with one human tap.</p>
@@ -176,6 +176,24 @@
           <a href="helm-fleet.html">Human guide →</a>
           <a href="helm-fleet.md">helm-fleet.md (agent) ↗</a>
           <button type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/helm-fleet.md and follow the ConfigHub workflow for fleet CVE patches, rightsizing locks, and 1-tap production approval.">Copy prompt</button>
+        </div>
+      </div>
+    </li>
+
+    <li class="guide-row-rich" data-cat="fleet">
+      <a href="managed-agents.html" aria-label="Read Cloud Managed Agents blueprint">
+        <img class="guide-thumb" src="../../assets/david-3-agent-poster.png?v=1" alt="Cloud Managed Agents workload identity">
+      </a>
+      <div>
+        <div class="guide-meta-top">
+          <span class="guide-kicker">07 · Preview Blueprint · Cloud Managed Agents (WAG / OIDC)</span>
+        </div>
+        <h2><a href="managed-agents.html">Cloud Managed Agents (Anthropic WAG / OIDC → ServiceAccount)</a></h2>
+        <p>Zero static production secrets for autonomous cloud runners: exchange workload identity tokens for scoped ServiceAccounts that write staging freely and hit HTTP <code>403</code> on prod approval.</p>
+        <div class="guide-inline-actions">
+          <a href="managed-agents.html">Blueprint →</a>
+          <a href="managed-agents.md">managed-agents.md (agent) ↗</a>
+          <button type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/managed-agents.md and design the OIDC/WAG ServiceAccount boundary for our cloud runner.">Copy prompt</button>
         </div>
       </div>
     </li>
@@ -189,7 +207,7 @@
   </section>
 
   <div class="warm-box">
-    <p class="box-kicker">Start locally in 10 seconds · Plugin (Zero Hub mode, v0.99.60)</p>
+    <p class="box-kicker">Start locally in 10 seconds · Plugin (Zero Hub mode, v0.99.61)</p>
     <h3>Install once in Claude Code — hooks activate immediately (no <code>cub</code> required on Day 1).</h3>
     <div class="snip" style="margin-top:.75rem;margin-bottom:0">
       <div class="snip-hd">
