@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Patch CVEs across third-party Helm charts, rightsize CPU & memory across 50 clusters so upgrades keep your tuning, and govern autonomous agents with one human tap.">
+<title>Helm CVEs, Fleet Rightsizing &amp; AI Ops Factory · Walkthrough</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../editorial.css">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
+        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
+      </svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">WALKTHROUGH 06 · PLATFORM &amp; FLEET OPS</span>
+  </header>
+
+  <nav class="pager-top" aria-label="Walkthrough pages">
+    <a href="index.html">All guides</a>
+    <a href="rex.html">01 Rex</a>
+    <a href="multi-agent.html">02 Multi-Agent</a>
+    <a href="nono.html">03 nono</a>
+    <a href="vercel-stripe.html">04 Vercel/Stripe</a>
+    <a href="env-share.html">05 Env Share</a>
+    <a href="helm-fleet.html" aria-current="page">06 Helm &amp; Fleet</a>
+    <a class="pager-back" href="helm-fleet.md">helm-fleet.md ↗</a>
+  </nav>
+
+  <p class="kicker">Month 1 → Quarter 1 · The AI Operations Factory</p>
+  <h1>Scanners find the problem. ConfigHub safely applies the fix across 50 clusters.</h1>
+  <p class="lead">Security scanners, FinOps recommenders, and AI SREs all stop at diagnosis — leaving teams with dozens of Helm PRs and edits that get wiped on the next upgrade. ConfigHub gives your agents and platform team one verified write plane with one-tap production approval and instant OCI rollout.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Running SRE, security, or FinOps agents on Kubernetes?</strong> Hand the dense runbook to your agent.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/helm-fleet.md and follow the ConfigHub workflow for querying workloads, staging atomic ChangeSets, locking tuned fields across Helm upgrades, and requesting human production approval.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="helm-fleet.md">For agents (helm-fleet.md) ↗</a>
+    </div>
+  </div>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>Watch it happen (15 seconds)</h2>
+      <span class="demo-tag">CVE Patch · 50-Cluster Rightsizing · 1-Tap OCI</span>
+    </div>
+    <p class="demo-caption">Query 50 clusters in milliseconds, stage one atomic CVE patch, lock rightsized CPU/memory so future Helm chart upgrades preserve it, and roll out over OCI once a human taps Approve.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/helm-fleet-ops-poster.png?v=1">
+      <source src="../../assets/helm-fleet-ops-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </article>
+
+  <table class="tbl-clean">
+    <thead>
+      <tr>
+        <th>Everyday ops job</th>
+        <th>With Helm &amp; Git PRs today</th>
+        <th>With ConfigHub</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Patch a CVE across third-party Helm charts</td>
+        <td>Hunt across repos to see which chart exposes the knob, open dozens of PRs, wait on CI, and merge one by one.</td>
+        <td>Query every affected service in seconds, apply one verified ChangeSet across all 50 clusters, and publish over OCI immediately.</td>
+      </tr>
+      <tr>
+        <td>Rightsize CPU and memory across 50 clusters</td>
+        <td>FinOps tools hand you a spreadsheet — or live edits get wiped out the next time someone runs a Helm upgrade.</td>
+        <td>Update limits across the fleet in one step and lock those fields with a reason so future Helm upgrades preserve them.</td>
+      </tr>
+      <tr>
+        <td>Govern autonomous SRE &amp; coding agents</td>
+        <td>Either give agents full prod cluster credentials (dangerous) or drown humans in 50 noisy YAML pull requests.</td>
+        <td>Scoped agent IDs propose continuously (HTTP <code>403</code> on prod approval); humans review one clean diff and tap Approve once.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <blockquote class="quote-band">Think of installing Word on a Mac versus editing documents with it: <em>Helm and Git install the app; ConfigHub manages the live settings afterward.</em></blockquote>
+
+  <section class="term-band" aria-label="The 4-step AI Operations Factory loop">
+    <p class="term-kicker">How the AI Operations Factory runs in production</p>
+    <div class="term-row"><span class="term-ok"><b>01 · AI Agents</b> (local &amp; cloud)</span><span class="term-val">Spot drift, test fixes in previews, propose multi-service updates (never hold prod approval)</span></div>
+    <div class="term-row"><span class="term-ok"><b>02 · ConfigHub</b> (write plane)</span><span class="term-val">Atomic ChangeSets, field locks, policy gates, exact diff + actor + session reason</span></div>
+    <div class="term-row"><span class="term-ok"><b>03 · Human Gate</b> (1 tap)</span><span class="term-val">Approve or reject once on desktop or phone — zero redundant terminal nags</span></div>
+    <div class="term-row"><span class="term-ok"><b>04 · Delivery</b> (instant OCI)</span><span class="term-val">Argo CD, Flux, or CLI rolls out across 100 clusters with zero CI queue</span></div>
+  </section>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Stage a fleet-wide rightsizing or CVE fix (agent proposes, human approves once)</span>
+      <button type="button" data-copy-target="cmd-hf-run">Copy</button>
+    </div>
+    <pre><code id="cmd-hf-run"># 1. Find every affected workload across the fleet
+cub unit list --where "Data.image LIKE '%nginx:1.25%'"
+
+# 2. Open a provisional ChangeSet (nothing releases until closed &amp; approved)
+cub changeset create --space acme-base raise-web-memory \
+  --description "Raise web memory to 1Gi: OOMKilled 14x in 24h in prod-use1"
+
+# 3. Apply structured update across matching units &amp; preview every variant
+cub function set --space acme-base --changeset acme-base/raise-web-memory \
+  --unit deployment set-container-resources web all "" 1Gi 1
+cub variant promote --where-space "ComponentID = '&lt;acme&gt;'" --dry-run -o mutations
+
+# 4. Human reviews one clean diff and approves once (CLI or Web GUI on phone/desktop)
+cub variant approve --change-order acme-base/raise-web-memory</code></pre>
+  </div>
+
+  <footer class="foot">
+    <span>FROM THE 8-SLIDE JOURNEY · <a href="../factory-deck.html">VIEW FULL DECK ↗</a></span>
+    <span class="foot-nav">
+      <a href="env-share.html">← 05 Env Share</a>
+      <a href="index.html">All 6 guides ↺</a>
+    </span>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>
