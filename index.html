@@ -10,355 +10,227 @@
   <link rel="describedby" href="https://confighub.github.io/helm-expt/ai-agents/llms.txt">
   <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/ai-agents/llms.txt" title="ConfigHub for Coding Agents LLM index">
   <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub AI Workshop for Kubernetes LLM index">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
   <meta property="og:title" content="ConfigHub for apps and Kubernetes">
-  <meta property="og:description" content="Apps-first configuration for Claude Code, Codex, and Antigravity, or the ConfigHub AI Workshop for Kubernetes.">
+  <meta property="og:description" content="Apps-first configuration for Claude Code and Codex, or the ConfigHub AI Workshop for Kubernetes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://confighub.github.io/helm-expt/">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <style>
     :root {
       color-scheme: light;
-      --paper: #ffffff;
-      --paper-warm: #f5f4ef;
-      --obsidian: #171614;
-      --ink: #171614;
-      --muted: #57534e;
-      --ink-on-dark: #faf8f5;
-      --ink-on-dark-muted: #a8a29e;
-      --accent: #b83b04;
-      --amber: #e6a817;
-      --rule: #e5e2dc;
-      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --display: "Space Grotesk", "DM Sans", -apple-system, sans-serif;
-      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --paper: #f8f9fb;
+      --surface: #ffffff;
+      --panel: #eaf0f6;
+      --ink: #18243a;
+      --muted: #4e5f75;
+      --line: #d0d9e4;
+      --accent: #244896;
+      --on-accent: #ffffff;
+      --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --paper: #101a2a;
+        --surface: #172337;
+        --panel: #223247;
+        --ink: #f0f4fb;
+        --muted: #becde0;
+        --line: #384961;
+        --accent: #9ec7ff;
+        --on-accent: #152944;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #101a2a;
+      --surface: #172337;
+      --panel: #223247;
+      --ink: #f0f4fb;
+      --muted: #becde0;
+      --line: #384961;
+      --accent: #9ec7ff;
+      --on-accent: #152944;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font: 1rem/1.56 var(--sans);
+      font: 1rem/1.58 var(--sans);
       -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    code {
-      font-family: var(--mono);
-      font-size: 0.85em;
-      background: var(--paper-warm);
-      padding: 0.08rem 0.32rem;
-      border-radius: 3px;
+    .wrap { width: min(100% - 2rem, 72rem); margin: 0 auto; padding: 1.5rem 0 3rem; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; margin-bottom: 1.25rem; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 600; font-size: .95rem; color: var(--ink); text-decoration: none; }
+    .brand::before { content: ""; width: 1.55rem; height: 1.55rem; border-radius: .38rem; background: linear-gradient(150deg, transparent 32%, #99e9ca 32% 42%, transparent 42% 52%, #9ae7cf 52% 62%, transparent 62%), #18354d; }
+    .topnav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; font-size: .9rem; }
+    .topnav a { color: var(--muted); text-decoration: none; font-weight: 550; }
+    .topnav a:hover { color: var(--accent); text-decoration: underline; }
+    .themesw { display: inline-flex; gap: .12rem; padding: .16rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--panel); }
+    .themesw button { border: 0; background: transparent; color: var(--muted); font: 600 .74rem/1 var(--sans); padding: .3rem .48rem; border-radius: .3rem; cursor: pointer; }
+    .themesw button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.16); }
+    .cover {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(1.7rem, 4vw, 3.2rem);
+      border-radius: .85rem;
+      color: #ffffff;
+      background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
     }
-    .sheet {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: clamp(1.75rem, 4.5vw, 3.25rem) clamp(1.25rem, 4.5vw, 2.75rem) 4rem;
-    }
-    .mast {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.25rem;
-      padding-bottom: 1.15rem;
-      margin-bottom: 2.25rem;
-      border-bottom: 1px solid var(--rule);
-    }
-    .mast-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-family: var(--display);
-      font-size: 0.96rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-    .mast-brand:hover { text-decoration: none; opacity: 0.8; }
-    .topnav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem 1.05rem;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
-    }
-    .topnav a { color: var(--muted); }
-    .topnav a:hover { color: var(--ink); text-decoration: none; }
-
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin: 0 0 1rem;
-    }
-    .kicker::before {
+    .cover::before {
       content: "";
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      background: var(--accent);
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 42%;
+      background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(90deg, transparent, #000 52%);
     }
-    h1 {
-      font-family: var(--display);
-      font-size: clamp(2.15rem, 5vw, 3.2rem);
-      font-weight: 600;
-      line-height: 1.06;
-      letter-spacing: -0.03em;
-      margin: 0 0 1.15rem;
-      max-width: 22ch;
-    }
-    .lead {
-      font-size: 1.08rem;
-      line-height: 1.58;
-      color: #292524;
-      margin: 0 0 1.6rem;
-      max-width: 64ch;
-    }
-    .pkg-band {
-      background: var(--obsidian);
-      color: var(--ink-on-dark);
-      padding: 1rem 1.25rem;
-      margin: 0 0 2.4rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem 1.25rem;
-      font-size: 0.9rem;
-    }
-    .pkg-band code {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--amber);
-      padding: 0.14rem 0.42rem;
-    }
-    .pkg-band a {
-      color: var(--amber);
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .doors {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2rem;
-      border-top: 2px solid var(--ink);
-      padding-top: 1.75rem;
-    }
+    .cover h1 { margin: 0; max-width: 24ch; font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.06; letter-spacing: -.045em; }
+    .cover p { margin: .9rem 0 0; max-width: 62ch; color: #d5e2ef; font-size: 1.05rem; }
+    .cover .packages-line code { overflow-wrap: anywhere; }
+    .cover .packages-line a { color: #fff; font-weight: 600; }
+    .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; margin-top: 1.4rem; }
     .door {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: .75rem;
+      padding: 1.45rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      border-radius: .7rem;
     }
-    .door-kicker {
-      margin: 0;
-      font-family: var(--mono);
-      font-size: 0.69rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .door h2 {
-      margin: 0;
-      font-family: var(--display);
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-    }
-    .door > p {
-      margin: 0;
-      color: #3d3935;
-      font-size: 0.95rem;
-    }
-    .door ul {
-      margin: 0.15rem 0 0;
-      padding-left: 1.15rem;
-      font-size: 0.92rem;
-      color: var(--ink);
-    }
-    .door li + li { margin-top: 0.38rem; }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-top: auto;
-      padding-top: 0.6rem;
-    }
-    .btn-mono {
+    .door .kicker { margin: 0; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+    .door h2 { margin: 0; font-size: 1.45rem; letter-spacing: -.03em; line-height: 1.18; }
+    .door p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .door ul { margin: 0; padding-left: 1.15rem; color: var(--ink); font-size: .93rem; }
+    .door li + li { margin-top: .32rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto; padding-top: .4rem; }
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.55rem 0.95rem;
-      background: var(--obsidian);
-      color: var(--ink-on-dark);
-      border: 1px solid var(--obsidian);
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
-    }
-    .btn-mono:hover { opacity: 0.88; text-decoration: none; }
-    .btn-mono.btn-ghost {
-      background: var(--paper);
+      padding: .62rem .95rem;
+      border-radius: .42rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
       color: var(--ink);
-      border-color: #a8a29e;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .92rem;
     }
-    .btn-mono.btn-ghost:hover { border-color: var(--ink); }
-    .quicklinks {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      line-height: 1.75;
-      color: var(--muted);
-      padding-top: 0.6rem;
-      border-top: 1px solid var(--rule);
-    }
-    .quicklinks a { color: var(--ink); }
-    .quicklinks a:hover { color: var(--accent); }
-
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .btn:hover { box-shadow: 0 2px 6px #14223822; }
+    .quicklinks { font-size: .88rem; color: var(--muted); }
+    .quicklinks a { color: var(--accent); text-underline-offset: .18em; }
     .agents {
-      margin-top: 2.4rem;
-      padding: 1.1rem 1.25rem;
-      background: var(--paper-warm);
-      border: 1px solid #e4e1d8;
-      border-left: 3px solid var(--accent);
-      font-size: 0.9rem;
-      color: #3d3935;
-      line-height: 1.65;
+      margin-top: 1.4rem;
+      padding: 1.1rem 1.35rem;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: var(--panel);
+      font-size: .92rem;
+      color: var(--muted);
     }
     .agents strong { color: var(--ink); }
-    .agents code { background: var(--paper); }
-
-    .foot {
-      margin-top: 2.75rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.25rem;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-    .foot a { color: var(--ink); }
-    .foot a:hover { color: var(--accent); }
-    @media (max-width: 720px) { .doors { grid-template-columns: 1fr; gap: 2.25rem; } }
+    .agents a { color: var(--accent); }
+    .agents code { font-family: var(--mono); font-size: .88em; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: .05em .3em; color: var(--ink); }
+    footer { margin-top: 2rem; padding-top: 1.1rem; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 48rem) { .doors { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <main class="sheet">
-    <header class="mast">
-      <a class="mast-brand" href="./">
-        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
-          <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
-          <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
-        </svg>
-        CONFIGHUB
-      </a>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./">ConfigHub</a>
       <nav class="topnav" aria-label="Primary">
-        <a href="ai-agents/brief/index.html">Brief</a>
-        <a href="ai-agents/">Coding Agents</a>
-        <a href="ai-agents/brief/with/index.html">Walkthroughs</a>
-        <a href="ai-agents/brief/starters.html">Starters</a>
-        <a href="ai-agents/brief/agent-orchestration.html">Orchestration</a>
         <a href="site/packages.html">Packages</a>
-        <a href="site/">K8s Workshop</a>
+        <a href="ai-agents/">Coding Agents</a>
+        <a href="site/">Kubernetes Workshop</a>
         <a href="site/charts/index.html">Catalog</a>
+        <a href="ai-agents/brief/starters.html">Starters</a>
+        <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+          <button type="button" data-th="light" aria-pressed="false">Light</button>
+          <button type="button" data-th="system" aria-pressed="true">Auto</button>
+          <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+        </span>
       </nav>
     </header>
 
-    <p class="kicker">Two places to start</p>
-    <h1>ConfigHub for your apps and your Kubernetes clusters.</h1>
-    <p class="lead">Start with your app in Claude Code, Codex, or Antigravity without touching Kubernetes — or open the ConfigHub AI Workshop for Kubernetes to manage GPU fleets, sandboxes, operations, platforms, and a Catalog of more than 500 configs.</p>
+    <section class="cover">
+      <h1>ConfigHub for your apps and your Kubernetes clusters</h1>
+      <p>Start with your app in Claude Code or Codex without touching Kubernetes, or open the ConfigHub AI Workshop for Kubernetes to manage GPU fleets, sandboxes, operations, platforms, and a Catalog of more than 500 configs.</p>
+      <p class="packages-line">Need a Kubernetes app such as cert-manager, Argo CD or ingress-nginx? Each one is a ConfigHub package that installs with one command, <code>cub package install cert-manager --space cert-manager --namespace cert-manager</code>. <a href="site/packages.html">Install a package</a>.</p>
+    </section>
 
-    <div class="pkg-band">
-      <span>Need a Kubernetes app such as cert-manager, Argo CD, or ingress-nginx? Install with one command: <code>cub package install cert-manager --space cert-manager --namespace cert-manager</code></span>
-      <a href="site/packages.html">Install a package →</a>
-    </div>
-
-    <section class="doors" aria-label="Choose where to start">
+    <main class="doors">
       <article class="door">
-        <p class="door-kicker">01 · For app builders · No Kubernetes needed</p>
+        <p class="kicker">For app builders · No Kubernetes needed</p>
         <h2>ConfigHub for Coding Agents</h2>
-        <p>Build with Claude Code, Codex, or Antigravity without losing why settings changed — and keep agents out of production until you approve.</p>
+        <p>Build your app with Claude or Codex and keep it easy to change. ConfigHub remembers which settings worked, why you chose them, and which ones each app keeps for itself.</p>
         <ul>
-          <li>Start offline in 10 seconds in Plugin (Zero Hub mode, <code>v0.99.58</code>)</li>
-          <li>Try changes in isolated previews while live stays untouched</li>
-          <li>Share working staging envs in memory (<code>cub env share --proxy</code>) — zero Slack <code>.env</code></li>
-          <li>Reuse working setups across apps with 17 linked YAML starters (Vercel, Fly, Stripe, nono, Daytona, Unikraft)</li>
+          <li>Try your next idea in a preview while your working app stays untouched</li>
+          <li>Decide what goes live across <code>base</code>, <code>staging</code>, and <code>live</code></li>
+          <li>Reuse a working setup across new apps with linked starters (Vercel, Daytona, Unikraft, Fly)</li>
+          <li>Start on your laptop with zero background processes and no Kubernetes</li>
         </ul>
         <div class="actions">
-          <a class="btn-mono" href="ai-agents/brief/index.html">Read the Brief →</a>
-          <a class="btn-mono btn-ghost" href="ai-agents/">Full Coding Agents home</a>
+          <a class="btn primary" href="ai-agents/">Start with your app</a>
+          <a class="btn" href="ai-agents/brief/index.html">5-min Brief</a>
         </div>
-        <p class="quicklinks">
-          <a href="ai-agents/brief/with/index.html">6 Guides</a> ·
-          <a href="ai-agents/brief/starters.html">17 Starters</a> ·
-          <a href="ai-agents/brief/stories.html">35 Stories</a> ·
-          <a href="ai-agents/brief/agent-orchestration.html">Agent Orchestration</a> ·
-          <a href="ai-agents/brief/factory-deck.html">Factory Deck</a> ·
-          <a href="ai-agents/brief/trust.html">Trust</a> ·
-          <a href="ai-agents/brief/reference.html">Reference</a> ·
-          <a href="ai-agents/storyboards.html">Storyboards</a> ·
-          <a href="ai-agents/agentic-ops.html">OCI Slides</a>
-        </p>
+        <p class="quicklinks"><a href="ai-agents/brief/with/index.html">Guides</a> · <a href="ai-agents/brief/starters.html">Starters</a> · <a href="ai-agents/brief/stories.html">Stories</a> · <a href="ai-agents/brief/agent-orchestration.html">Agent Orchestration</a> · <a href="ai-agents/brief/factory-deck.html">Factory Deck</a> · <a href="ai-agents/brief/trust.html">Trust</a> · <a href="ai-agents/brief/reference.html">Docs</a> · <a href="ai-agents/mini.md">mini.md</a> · <a href="ai-agents/llms.txt">llms.txt</a></p>
       </article>
 
       <article class="door">
-        <p class="door-kicker">02 · For Kubernetes &amp; infrastructure teams</p>
+        <p class="kicker">For Kubernetes and infrastructure teams</p>
         <h2>ConfigHub AI Workshop for Kubernetes</h2>
         <p>Public Kubernetes configuration catalog, stacks, and worked examples for Helm, NVIDIA AICR, Timoni, OCI, Argo CD, Flux, Sveltos, and Kubara.</p>
         <ul>
-          <li><a href="site/packages.html"><strong>Install a package</strong></a>: every Helm chart in the Catalog, plus Argo CD, Flux, and Sveltos — one command each</li>
+          <li><a href="site/packages.html"><strong>Install a package</strong></a>: every Helm chart in the Catalog, plus Argo CD, Flux and Sveltos, one command each</li>
           <li><strong>GPU Fleets</strong> and NVIDIA AICR / NVKE cluster configurations</li>
           <li><strong>AI Sandbox on K8s</strong> and <strong>AI Operations for K8s</strong></li>
           <li><strong>Agentic Platform</strong> stacks composed and checked offline</li>
-          <li><strong>Catalog of more than 500 configs</strong> with full verification records</li>
+          <li><strong>Browse &amp; Use the Catalog</strong> of more than 500 configs, with the records of how each was checked</li>
         </ul>
         <div class="actions">
-          <a class="btn-mono" href="site/">Open K8s Workshop →</a>
-          <a class="btn-mono btn-ghost" href="site/charts/index.html">Browse Catalog</a>
+          <a class="btn primary" href="site/">Open the Kubernetes Workshop</a>
+          <a class="btn" href="site/charts/index.html">Browse Catalog</a>
         </div>
-        <p class="quicklinks">
-          <a href="site/packages.html">Packages</a> ·
-          <a href="site/stack.html">Stacks</a> ·
-          <a href="site/ai.html">AI on K8s</a> ·
-          <a href="site/guides.html">Guides</a> ·
-          <a href="site/proof.html">Proof</a> ·
-          <a href="site/llms.txt">llms.txt</a>
-        </p>
+        <p class="quicklinks"><a href="site/packages.html">Packages</a> · <a href="site/stack.html">Stacks</a> · <a href="site/ai.html">AI on K8s</a> · <a href="site/guides.html">Guides</a> · <a href="site/proof.html">Proof</a> · <a href="site/llms.txt">llms.txt</a></p>
       </article>
-    </section>
+    </main>
 
     <aside class="agents" aria-label="For coding agents">
-      <strong>For coding agents:</strong> Use <a href="ai-agents/llms.txt"><code>ai-agents/llms.txt</code></a>, <a href="ai-agents/brief/with/index.md"><code>ai-agents/brief/with/index.md</code></a>, <a href="ai-agents/mini.md"><code>ai-agents/mini.md</code></a>, <a href="ai-agents/auth.md"><code>ai-agents/auth.md</code></a>, <a href="ai-agents/AGENTS.md"><code>ai-agents/AGENTS.md</code></a>, and <a href="ai-agents/catalog.json"><code>ai-agents/catalog.json</code></a> for building apps — or <a href="site/llms.txt"><code>site/llms.txt</code></a>, <a href="site/AGENTS.md"><code>site/AGENTS.md</code></a>, and <a href="site/catalog.json"><code>site/catalog.json</code></a> for Kubernetes configurations and stacks. Skill index: <a href=".well-known/agent-skills/index.json"><code>.well-known/agent-skills/index.json</code></a>.
+      <strong>For coding agents:</strong> Use <a href="ai-agents/llms.txt"><code>ai-agents/llms.txt</code></a>, <a href="ai-agents/mini.md"><code>ai-agents/mini.md</code></a>, <a href="ai-agents/auth.md"><code>ai-agents/auth.md</code></a>, <a href="ai-agents/AGENTS.md"><code>ai-agents/AGENTS.md</code></a>, and <a href="ai-agents/catalog.json"><code>ai-agents/catalog.json</code></a> for building apps, or <a href="site/llms.txt"><code>site/llms.txt</code></a>, <a href="site/AGENTS.md"><code>site/AGENTS.md</code></a>, and <a href="site/catalog.json"><code>site/catalog.json</code></a> for Kubernetes configurations and stacks. Skill index: <a href=".well-known/agent-skills/index.json"><code>.well-known/agent-skills/index.json</code></a>.
     </aside>
 
-    <footer class="foot">
-      <span>CONFIGHUB · APPS &amp; KUBERNETES</span>
-      <span>
-        <a href="ai-agents/">Coding Agents</a> ·
-        <a href="site/">K8s Workshop</a> ·
-        <a href="llms.txt">llms.txt</a> ·
-        <a href="https://github.com/confighub/helm-expt">GitHub ↗</a>
-      </span>
+    <footer>
+      <p><a href="ai-agents/">ConfigHub for Coding Agents</a> · <a href="site/">ConfigHub AI Workshop for Kubernetes</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/confighub/helm-expt">GitHub</a></p>
     </footer>
-  </main>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var sw = document.querySelector("[data-theme-switch]");
+      function read() { try { var v = localStorage.getItem("confighub-theme"); return v === "light" || v === "dark" ? v : "system"; } catch (e) { return "system"; } }
+      function apply(mode) {
+        if (mode === "system") root.removeAttribute("data-theme");
+        else root.setAttribute("data-theme", mode);
+        if (sw) sw.querySelectorAll("button[data-th]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-th") === mode)); });
+      }
+      if (sw) sw.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-th]");
+        if (!btn) return;
+        var mode = btn.getAttribute("data-th");
+        try { if (mode === "system") localStorage.removeItem("confighub-theme"); else localStorage.setItem("confighub-theme", mode); } catch (err) {}
+        apply(mode);
+      });
+      apply(read());
+    })();
+  </script>
 </body>
 </html>

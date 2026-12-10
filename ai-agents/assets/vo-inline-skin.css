@@ -1,0 +1,97 @@
+/* Vo Swiss Editorial skin overlay for inline-styled /ai-agents/ pages
+   (storyboards.html, first-look.html, learn.html) — preserves all interactive JS. */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap");
+
+:root {
+  --paper: #ffffff !important;
+  --stone: #f5f4ef !important;
+  --soft: #f5f4ef !important;
+  --surface: #ffffff !important;
+  --ink: #171614 !important;
+  --muted: #57534e !important;
+  --line: #e5e2dc !important;
+  --line-strong: #171614 !important;
+  --link: #b83b04 !important;
+  --accent: #b83b04 !important;
+  --primary: #171614 !important;
+  --on-primary: #faf8f5 !important;
+  --terminal: #171614 !important;
+  --term-bg: #171614 !important;
+  --display: "Space Grotesk", "DM Sans", -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141311 !important;
+    --stone: #22201d !important;
+    --soft: #22201d !important;
+    --surface: #1c1a17 !important;
+    --ink: #faf8f5 !important;
+    --muted: #a8a29e !important;
+    --line: #2e2b27 !important;
+    --link: #ff9c6e !important;
+    --primary: #e6a817 !important;
+    --on-primary: #171614 !important;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #141311 !important;
+  --stone: #22201d !important;
+  --soft: #22201d !important;
+  --surface: #1c1a17 !important;
+  --ink: #faf8f5 !important;
+  --muted: #a8a29e !important;
+  --line: #2e2b27 !important;
+  --link: #ff9c6e !important;
+  --primary: #e6a817 !important;
+  --on-primary: #171614 !important;
+}
+
+h1, h2, h3, .brand, .eyebrow {
+  font-family: var(--display) !important;
+  letter-spacing: -0.025em;
+}
+.eyebrow, .brand {
+  text-transform: uppercase;
+  letter-spacing: 0.04em !important;
+}
+.topnav, .top-links, .btn, .chip, .badge, .kicker {
+  font-family: var(--mono) !important;
+}
+.topbar {
+  border-bottom: 1px solid var(--line) !important;
+}
+.topnav a, .top-links a {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.cover {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 0 !important;
+  border-bottom: 2px solid var(--ink) !important;
+  border-radius: 0 !important;
+  padding: 0 0 2rem !important;
+  grid-template-columns: 1fr !important;
+}
+.cover::before, .cover .layers { display: none !important; }
+.cover .kicker { color: var(--ink) !important; font-size: 0.72rem !important; letter-spacing: 0.1em !important; }
+.cover .kicker::before {
+  content: ""; display: inline-block; width: 9px; height: 9px;
+  background: #b83b04; margin-right: 0.5rem; vertical-align: middle;
+}
+.cover .lead { color: var(--muted) !important; }
+.cover a { color: var(--link) !important; }
+.card, .btn, .snip, .say, .tablewrap, details, .stage-card, .node, .control-bar {
+  border-radius: 2px !important;
+}
+.tablewrap {
+  border: 0 !important;
+  border-top: 2px solid var(--ink) !important;
+}
+.tablewrap th {
+  background: transparent !important;
+  font-family: var(--mono) !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.08em !important;
+}

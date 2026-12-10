@@ -112,6 +112,48 @@ a:hover { text-decoration: underline; }
   color: var(--ink-muted);
 }
 
+/* Tier 2 contextual sub-navigation (Brief 01-05 & Walkthroughs 01-06) */
+.pager-top.has-sub {
+  margin-bottom: 0;
+  padding-bottom: 0.75rem;
+}
+.subnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.85rem;
+  padding: 0.62rem 0.9rem;
+  margin: 0 0 2.1rem;
+  background: var(--paper-warm);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.04em;
+}
+.subnav-label {
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-right: 0.2rem;
+}
+.subnav a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 0.1rem 0;
+  border-bottom: 1.5px solid transparent;
+}
+.subnav a:hover { color: var(--ink); }
+.subnav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+.subnav .subnav-right {
+  margin-left: auto;
+  color: var(--ink);
+}
+
 /* Section kicker with tiny burnt-orange square */
 .kicker {
   display: inline-flex;
