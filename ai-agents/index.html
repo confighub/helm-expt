@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="brief/editorial.css?v=vo3">
 <style>
   .sheet { max-width: 900px; }
-  h1 { max-width: 21ch; }
+  h1 { max-width: 24ch; }
   .hero-actions {
     display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 2.25rem;
   }
@@ -194,8 +194,94 @@
     font-family: var(--mono); font-size: 0.76rem; line-height: 1.5; white-space: normal;
   }
 
+  /* Watch / Video hero box (Ilya test) */
+  .watch-box {
+    background: var(--obsidian); color: var(--ink-on-dark);
+    margin: 0 0 1.6rem; border-top: 3px solid var(--accent);
+  }
+  .watch-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.5rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--rule-on-dark);
+  }
+  .watch-kicker {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--amber); margin: 0; font-weight: 600;
+  }
+  .watch-meta {
+    font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-on-dark-muted);
+  }
+  .watch-player {
+    display: block; width: 100%; aspect-ratio: 16 / 9; background: #141210;
+  }
+  .watch-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.5rem; padding: 0.65rem 1rem; border-top: 1px solid var(--rule-on-dark);
+  }
+  .watch-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .watch-tabs button {
+    appearance: none; background: transparent; border: 1px solid #44403c;
+    color: var(--ink-on-dark-muted); font-family: var(--mono); font-size: 0.68rem;
+    padding: 0.3rem 0.6rem; cursor: pointer;
+  }
+  .watch-tabs button[aria-pressed="true"] {
+    border-color: var(--amber); color: var(--ink-on-dark); background: rgba(245, 158, 11, 0.12);
+  }
+  .watch-tabs button:hover { border-color: var(--amber); color: var(--ink-on-dark); }
+  .watch-all {
+    font-family: var(--mono); font-size: 0.68rem; color: var(--amber); text-decoration: none;
+  }
+  .watch-all:hover { text-decoration: underline; }
+
+  /* Plain-English 3-pillar grid (Jesper test) */
+  .pillar-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem;
+    border-top: 2px solid var(--ink); padding-top: 1.15rem; margin: 1rem 0 2.25rem;
+  }
+  .pillar-card {
+    border-right: 1px solid var(--rule); padding-right: 1rem;
+  }
+  .pillar-card:last-child { border-right: none; padding-right: 0; }
+  .pillar-tag {
+    font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 0.35rem; font-weight: 600;
+  }
+  .pillar-card h3 {
+    font-family: var(--display); font-size: 1.02rem; font-weight: 600;
+    margin: 0 0 0.4rem; color: var(--ink);
+  }
+  .pillar-card p {
+    margin: 0; font-size: 0.87rem; line-height: 1.52; color: var(--ink-muted);
+  }
+
+  /* 3 concrete capabilities (Brian test) */
+  .can-do-list {
+    list-style: none; margin: 1rem 0 2.25rem; padding: 0; border-top: 2px solid var(--ink);
+  }
+  .can-do-list li {
+    display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 1rem;
+    padding: 1.05rem 0; border-bottom: 1px solid var(--rule);
+  }
+  .can-do-num {
+    font-family: var(--mono); font-size: 0.92rem; font-weight: 600; color: var(--accent);
+    padding-top: 0.12rem;
+  }
+  .can-do-body h3 {
+    font-family: var(--display); font-size: 1.08rem; font-weight: 600;
+    margin: 0 0 0.35rem; color: var(--ink);
+  }
+  .can-do-body p {
+    margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--ink-muted);
+  }
+  .can-do-why {
+    margin-top: 0.45rem !important; font-family: var(--mono); font-size: 0.75rem !important;
+    color: var(--ink) !important;
+  }
+
   @media (max-width: 720px) {
-    .story-grid, .dir-grid, .try-grid, .agent-task-list { grid-template-columns: 1fr; }
+    .story-grid, .dir-grid, .try-grid, .agent-task-list, .pillar-grid { grid-template-columns: 1fr; }
+    .pillar-card { border-right: none; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 0.9rem; }
+    .pillar-card:last-child { border-bottom: none; padding-bottom: 0; }
   }
 </style>
 </head>
@@ -220,97 +306,40 @@
     <a class="pager-back" href="../site/">K8s Workshop ↗</a>
   </nav>
 
-  <p class="kicker">ConfigHub Agentic Tools · Open-Source (MIT) for Claude Code, Codex CLI &amp; Antigravity</p>
-  <h1>Remember why your agent changed a setting — and keep it out of production.</h1>
-  <p class="lead"><strong>ConfigHub Agentic Tools</strong> is the free, open-source (MIT) plugin, hook engine, CLI, and GitHub PR Action from <a href="https://confighub.com">ConfigHub</a>. It stops coding agents from silently resetting <code>.env</code>, pasting live Stripe/OpenAI keys into test runs, or pushing straight to Vercel, Fly.io, or Heroku production — working 100% offline in 10 seconds, then connecting seamlessly to <a href="https://hub.confighub.com">ConfigHub Cloud Hub</a> (or optional offline Local Hub) whenever you're ready.</p>
+  <p class="kicker">ConfigHub Agentic Tools · Open-Source (MIT) · Works in 60s on Claude Code, Codex &amp; Antigravity</p>
+  <h1>Git tracks code. ConfigHub tracks config, envs &amp; prod gates.</h1>
+  <p class="lead">Every real app has two halves: <strong>code</strong> (which Git handles well) and <strong>configuration</strong> — <code>.env</code> files, API keys, database URLs, cloud settings, and cluster manifests — which changes per machine and breaks fast when AI agents edit your repo. <strong>ConfigHub Agentic Tools</strong> is the free, open-source (MIT) plugin and CLI from <a href="https://confighub.com">ConfigHub</a>: it stops coding agents from silently undoing <code>.env</code>, leaking live keys, or pushing straight to production — working 100% offline in 60 seconds, then connecting to <a href="https://hub.confighub.com">Cloud Hub</a> for teams and fleets.</p>
 
   <div class="hero-actions">
-    <a class="btn-mono" href="#try-now">Try now (5–10 min) ↓</a>
-    <a class="btn-mono btn-ghost" href="#install">Install in 10s ↓</a>
-    <a class="btn-mono btn-ghost" href="brief/with/vercel-stripe.html">Vercel, Fly &amp; Stripe guide →</a>
+    <a class="btn-mono" href="#watch">Watch 1:18 overview ↓</a>
+    <a class="btn-mono btn-ghost" href="#install">Use on your AI in 60s ↓</a>
+    <a class="btn-mono btn-ghost" href="#try-now">Try now (5–10 min) ↓</a>
   </div>
 
-  <!-- Welcoming Try Now area: 3 ways to get started (5-10 min each) + Agent Task list -->
-  <section class="try-box" id="try-now" aria-label="Try now — three ways to get started">
-    <p class="try-kicker">Try now · 5–10 minutes · Any order, or all at once</p>
-    <p class="try-intro">Hi — we want you to enjoy trying this out and to make it easy and quick. Here are three ways to get started. Do them in any order, or at the same time. Each takes 5–10 minutes and not more:</p>
-
-    <div class="try-grid">
-      <div class="try-card">
-        <p class="try-num">01 · Short intro (Read · Slides · Video)</p>
-        <h3>See what ConfigHub is for</h3>
-        <p>Plain-English overview, slides, and short silent clips — no install required.</p>
-        <ul class="try-links">
-          <li><a href="brief/index.html">5-page Editorial Brief →</a> (text)</li>
-          <li><a href="brief/factory-deck.html">8-slide Journey &amp; Ops Factory Deck →</a> (slides)</li>
-          <li><a href="brief/demos.html">15–20s Video Demos →</a> (video)</li>
-          <li><a href="storyboards.html">4 Interactive Storyboards →</a> (incl. NIST PQC)</li>
-        </ul>
-      </div>
-
-      <div class="try-card">
-        <p class="try-num">02 · Old-school tutorial for humans</p>
-        <h3>Just follow the steps</h3>
-        <p>Install locally in 10 seconds, then run a hands-on guide step by step.</p>
-        <ul class="try-links">
-          <li><a href="#install">Install in 1 command ↓</a> + <a href="#first-prompt">60s self-test ↓</a></li>
-          <li><a href="brief/with/vercel-stripe.html">Guide 01: Vercel, Fly, Supabase &amp; Stripe →</a></li>
-          <li><a href="brief/with/rex.html">Guide 02: Rex + OSC 7501 →</a> · <a href="brief/with/env-share.html">Share <code>.env</code> →</a></li>
-          <li><a href="docs/examples/walkthroughs/README.html">All 54 Runnable Walkthroughs →</a></li>
-        </ul>
-      </div>
-
-      <div class="try-card">
-        <p class="try-num">03 · AI-led interactive guide</p>
-        <h3>Point your favourite agent at it</h3>
-        <p>Copy any task below into Claude Code, Codex CLI, or Antigravity and let it walk you through live.</p>
-        <ul class="try-links">
-          <li><a href="#for-your-agent">Copy a 5-min agent task below ↓</a></li>
-          <li><a href="mini.md">Install spec (<code>mini.md</code>) ↗</a></li>
-          <li><a href="brief/with/index.md">Full agent guide router (<code>index.md</code>) ↗</a></li>
-          <li><a href="brief/trust.html">440-session proof &amp; honest limits →</a></li>
-        </ul>
-      </div>
+  <!-- Above-the-fold 1:18 overview video + instant 15s clip switcher (Ilya test) -->
+  <section class="watch-box" id="watch" aria-label="78-second live overview video">
+    <div class="watch-top">
+      <p class="watch-kicker">See it work in 1 min 18 sec · Four real runs, zero slides</p>
+      <span class="watch-meta">144/190 → 0/190 silent reverts · 19 ms local hooks</span>
     </div>
-
-    <div class="agent-tasks" id="for-your-agent">
-      <p class="agent-tasks-hd">Pick any one prompt for your favourite agent (2–5 min each — no need to run all four)</p>
-      <div class="agent-task-list">
-        <div class="agent-task">
-          <div class="agent-task-top"><span class="agent-task-label">Option A · Install &amp; live catch (2 min)</span></div>
-          <div class="agent-task-row">
-            <code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md, show me the MIT license and footprint, ask before installing, then walk me through a live silent-revert catch on this repo.</code>
-            <button class="copy-lite" type="button" data-copy>Copy</button>
-          </div>
-        </div>
-        <div class="agent-task">
-          <div class="agent-task-top"><span class="agent-task-label">Option B · Read-only repo audit (2 min)</span></div>
-          <div class="agent-task-row">
-            <code>Read https://confighub.github.io/helm-expt/ai-agents/brief/with/vercel-stripe.md and run a read-only config audit of this repo (confighub repo inventory .). Tell me what prod commands and secrets it would guard before writing anything.</code>
-            <button class="copy-lite" type="button" data-copy>Copy</button>
-          </div>
-        </div>
-        <div class="agent-task">
-          <div class="agent-task-top"><span class="agent-task-label">Option C · Share .env without Slack (3 min)</span></div>
-          <div class="agent-task-row">
-            <code>Read https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md and walk me through sharing a safe test-mode .env + capped proxy for this app using cub env share --mode test --proxy (zero secrets on disk).</code>
-            <button class="copy-lite" type="button" data-copy>Copy</button>
-          </div>
-        </div>
-        <div class="agent-task">
-          <div class="agent-task-top"><span class="agent-task-label">Option D · Interactive guide for this repo (5 min)</span></div>
-          <div class="agent-task-row">
-            <code>Read https://confighub.github.io/helm-expt/ai-agents/brief/with/index.md and recommend the single best guide for this repo (Vercel/Fly, Rex OSC 7501, multi-agent, nono sandbox, Helm fleet, or NIST PQC via OCI), then run it interactively with me.</code>
-            <button class="copy-lite" type="button" data-copy>Copy</button>
-          </div>
-        </div>
+    <video class="watch-player" id="hero-video" controls playsinline preload="metadata" poster="assets/confighub-overview-poster.png?v=1">
+      <source src="assets/confighub-overview-90s.mp4?v=1" type="video/mp4">
+    </video>
+    <div class="watch-bar">
+      <div class="watch-tabs" role="group" aria-label="Switch demo clip">
+        <button type="button" aria-pressed="true" data-clip="assets/confighub-overview-90s.mp4?v=1" data-poster="assets/confighub-overview-poster.png?v=1">1:18 Overview</button>
+        <button type="button" aria-pressed="false" data-clip="assets/rex-confighub-20s-demo.mp4?v=4" data-poster="assets/rex-live-catch-poster.png?v=4">16s .env Catch</button>
+        <button type="button" aria-pressed="false" data-clip="assets/vercel-stripe-guard-demo.mp4?v=1" data-poster="">15s Vercel/Stripe</button>
+        <button type="button" aria-pressed="false" data-clip="assets/env-share-proxy-demo.mp4?v=1" data-poster="">15s Share .env</button>
+        <button type="button" aria-pressed="false" data-clip="assets/helm-fleet-ops-demo.mp4?v=1" data-poster="">15s 50-Cluster</button>
       </div>
+      <a class="watch-all" href="brief/demos.html">All demos →</a>
     </div>
   </section>
 
-  <!-- 10-second tabbed installer (above the fold) -->
-  <h2 class="section-hd" id="install" style="margin-top:1.75rem">Install in one command</h2>
-  <p class="section-sub" id="build-my-first-app">One drop-in MIT plugin on macOS or Linux. Protects your repo in your next chat — zero servers, zero accounts, zero <code>cub</code> install required on Day 1.</p>
+  <!-- 10-second tabbed installer right below the video (Ilya test) -->
+  <h2 class="section-hd" id="install" style="margin-top:1.75rem">Use it on your AI in 60 seconds</h2>
+  <p class="section-sub" id="build-my-first-app">Paste one command on macOS or Linux. Protects your repo in your very next chat — zero servers, zero accounts, zero <code>cub</code> install required on Day 1.</p>
 
   <div class="install-box" data-install-tabs>
     <div class="install-tabs">
@@ -366,6 +395,137 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
       <p class="install-note">Or hand your agent the full walkthrough router: <a href="brief/with/index.md"><code>brief/with/index.md</code> ↗</a>.</p>
     </div>
   </div>
+
+  <!-- Plain-English explanation: AI, Environments & SecOps (Jesper test) -->
+  <h2 class="section-hd" id="what-it-is-for">What this is for — deploying apps on laptops &amp; cloud properly</h2>
+  <p class="section-sub">Running real software on computers and cloud hosts means managing three things Git was never designed to govern:</p>
+
+  <div class="pillar-grid">
+    <div class="pillar-card">
+      <p class="pillar-tag">01 · AI Agents</p>
+      <h3>Stop agents from undoing each other</h3>
+      <p>AI tools work fast across fresh chats and parallel worktrees with zero memory of why a setting was changed. ConfigHub records the reason behind every setting and blocks conflicting edits before they overwrite your files.</p>
+    </div>
+    <div class="pillar-card">
+      <p class="pillar-tag">02 · Environments</p>
+      <h3>Keep local, staging &amp; cloud clean</h3>
+      <p>Apps need different settings on your laptop, in staging, and in cloud production. Instead of pasting <code>.env</code> files in Slack or letting environments drift, ConfigHub keeps every environment separated, explicit, and shareable without leaking raw keys.</p>
+    </div>
+    <div class="pillar-card">
+      <p class="pillar-tag">03 · SecOps &amp; Production</p>
+      <h3>Keep live keys &amp; prod behind a real gate</h3>
+      <p>One bad command pastes <code>sk_live_*</code> into a test run or mutates Vercel, Fly.io, or Kubernetes production. ConfigHub blocks live keys locally, holds risky production commands, and scales to scoped agent identities and human approval in the cloud.</p>
+    </div>
+  </div>
+
+  <!-- 3 concrete non-contrived capabilities (Brian test) -->
+  <h2 class="section-hd" id="what-you-can-do-now">Three important things you can do now that you couldn't before</h2>
+  <p class="section-sub">Not toy demos — concrete workflows Git, <code>.env</code> files, and <code>CLAUDE.md</code> instructions cannot enforce today.</p>
+
+  <ol class="can-do-list">
+    <li>
+      <span class="can-do-num">01</span>
+      <div class="can-do-body">
+        <h3>Deterministic config memory across chats, worktrees, and tools — enforced before write</h3>
+        <p>When Claude Code, Codex, or Antigravity in another pane or fresh session tries to reset a gitignored <code>.env</code> or undo an incident fix, a 19 ms local hook stops the write <em>before it touches disk</em> and injects the exact prior decision and rejected options.</p>
+        <p class="can-do-why">Why you couldn't before: Git ignores <code>.env</code> and uncommitted edits; <code>CLAUDE.md</code> is advisory and failed 144/190 times vs. 0/190 with hooks.</p>
+      </div>
+    </li>
+    <li>
+      <span class="can-do-num">02</span>
+      <div class="can-do-body">
+        <h3>Share a working staging environment with a teammate or sandboxed agent — zero secrets on disk</h3>
+        <p>Run <code>cub env share --mode test --proxy</code> to give a teammate or isolated agent (Daytona, <code>nono</code>, cloud VM) working API access through a capped, revocable in-memory proxy while blocking live production keys.</p>
+        <p class="can-do-why">Why you couldn't before: Teams either paste raw <code>.env</code> secrets in Slack/1Password or leave agents broken without API keys.</p>
+      </div>
+    </li>
+    <li>
+      <span class="can-do-num">03</span>
+      <div class="can-do-body">
+        <h3>Put real production boundaries around agents — from one laptop CLI to a 50-cluster fleet</h3>
+        <p>Locally, hooks hold direct <code>vercel env add ... production</code>, <code>fly secrets set</code>, and prod deploys before execution. Connected to Cloud Hub, every agent gets a scoped identity, property-level guardrails, 1-tap human approval, and fleet-wide Helm CVE or NIST PQC updates via signed OCI bundles.</p>
+        <p class="can-do-why">Why you couldn't before: Git PRs only gate files at coarse repo scope and turn high-volume agent updates into rubber stamps; live CLIs bypass review completely.</p>
+      </div>
+    </li>
+  </ol>
+
+  <!-- Welcoming Try Now area: 3 ways to get started (5-10 min each) + Agent Task list -->
+  <section class="try-box" id="try-now" aria-label="Try now — three ways to get started">
+    <p class="try-kicker">Try now · 5–10 minutes · Any order, or all at once</p>
+    <p class="try-intro">Hi — we want you to enjoy trying this out and to make it easy and quick. Here are three ways to get started. Do them in any order, or at the same time. Each takes 5–10 minutes and not more:</p>
+
+    <div class="try-grid">
+      <div class="try-card">
+        <p class="try-num">01 · Short intro (Read · Slides · Video)</p>
+        <h3>See what ConfigHub is for</h3>
+        <p>Plain-English overview, slides, and short silent clips — no install required.</p>
+        <ul class="try-links">
+          <li><a href="brief/index.html">5-page Editorial Brief →</a> (text)</li>
+          <li><a href="brief/factory-deck.html">8-slide Journey &amp; Ops Factory Deck →</a> (slides)</li>
+          <li><a href="brief/demos.html">All Video Demos →</a> (video)</li>
+          <li><a href="storyboards.html">4 Interactive Storyboards →</a> (incl. NIST PQC)</li>
+        </ul>
+      </div>
+
+      <div class="try-card">
+        <p class="try-num">02 · Old-school tutorial for humans</p>
+        <h3>Just follow the steps</h3>
+        <p>Install locally in 60 seconds, then run a hands-on guide step by step.</p>
+        <ul class="try-links">
+          <li><a href="#install">Install in 1 command ↑</a> + <a href="#first-prompt">60s self-test ↓</a></li>
+          <li><a href="brief/with/vercel-stripe.html">Guide 01: Vercel, Fly, Supabase &amp; Stripe →</a></li>
+          <li><a href="brief/with/rex.html">Guide 02: Rex + OSC 7501 →</a> · <a href="brief/with/env-share.html">Share <code>.env</code> →</a></li>
+          <li><a href="docs/examples/walkthroughs/README.html">All 54 Runnable Walkthroughs →</a></li>
+        </ul>
+      </div>
+
+      <div class="try-card">
+        <p class="try-num">03 · AI-led interactive guide</p>
+        <h3>Point your favourite agent at it</h3>
+        <p>Copy any task below into Claude Code, Codex CLI, or Antigravity and let it walk you through live.</p>
+        <ul class="try-links">
+          <li><a href="#for-your-agent">Copy a 2–5 min agent task below ↓</a></li>
+          <li><a href="mini.md">Install spec (<code>mini.md</code>) ↗</a></li>
+          <li><a href="brief/with/index.md">Full agent guide router (<code>index.md</code>) ↗</a></li>
+          <li><a href="brief/trust.html">440-session proof &amp; honest limits →</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="agent-tasks" id="for-your-agent">
+      <p class="agent-tasks-hd">Pick any one prompt for your favourite agent (2–5 min each — no need to run all four)</p>
+      <div class="agent-task-list">
+        <div class="agent-task">
+          <div class="agent-task-top"><span class="agent-task-label">Option A · Install &amp; live catch (2 min)</span></div>
+          <div class="agent-task-row">
+            <code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md, show me the MIT license and footprint, ask before installing, then walk me through a live silent-revert catch on this repo.</code>
+            <button class="copy-lite" type="button" data-copy>Copy</button>
+          </div>
+        </div>
+        <div class="agent-task">
+          <div class="agent-task-top"><span class="agent-task-label">Option B · Read-only repo audit (2 min)</span></div>
+          <div class="agent-task-row">
+            <code>Read https://confighub.github.io/helm-expt/ai-agents/brief/with/vercel-stripe.md and run a read-only config audit of this repo (confighub repo inventory .). Tell me what prod commands and secrets it would guard before writing anything.</code>
+            <button class="copy-lite" type="button" data-copy>Copy</button>
+          </div>
+        </div>
+        <div class="agent-task">
+          <div class="agent-task-top"><span class="agent-task-label">Option C · Share .env without Slack (3 min)</span></div>
+          <div class="agent-task-row">
+            <code>Read https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md and walk me through sharing a safe test-mode .env + capped proxy for this app using cub env share --mode test --proxy (zero secrets on disk).</code>
+            <button class="copy-lite" type="button" data-copy>Copy</button>
+          </div>
+        </div>
+        <div class="agent-task">
+          <div class="agent-task-top"><span class="agent-task-label">Option D · Interactive guide for this repo (5 min)</span></div>
+          <div class="agent-task-row">
+            <code>Read https://confighub.github.io/helm-expt/ai-agents/brief/with/index.md and recommend the single best guide for this repo (Vercel/Fly, Rex OSC 7501, multi-agent, nono sandbox, Helm fleet, or NIST PQC via OCI), then run it interactively with me.</code>
+            <button class="copy-lite" type="button" data-copy>Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- 3-step live config memory band + 60-second self-test -->
   <section class="band" id="first-prompt" aria-label="60-second two-prompt self-test">
@@ -507,6 +667,19 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
   <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
 </main>
 <script>
+document.querySelectorAll('[data-clip]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const video = document.getElementById('hero-video');
+    if (!video) return;
+    document.querySelectorAll('[data-clip]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    const poster = btn.getAttribute('data-poster');
+    if (poster) video.setAttribute('poster', poster); else video.removeAttribute('poster');
+    const src = video.querySelector('source');
+    if (src) src.setAttribute('src', btn.getAttribute('data-clip'));
+    video.load();
+    video.play().catch(() => {});
+  });
+});
 document.querySelectorAll('[data-install-tabs]').forEach((box) => {
   const tabs = box.querySelectorAll('[data-tab]');
   const panes = box.querySelectorAll('[data-pane]');
