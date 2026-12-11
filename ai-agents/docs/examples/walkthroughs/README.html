@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="All 55 runnable ConfigHub walkthroughs — 35 Stories, 15 Starters, and 5 Tools with interactive step-throughs and companion videos.">
-<title>All 55 Walkthroughs · ConfigHub for coding agents</title>
+<meta name="description" content="Hands-on ConfigHub walkthroughs — interactive step-by-step guides, copyable agent prompts, and short videos organized by what you want to solve.">
+<title>Hands-On Walkthroughs · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
@@ -34,293 +34,301 @@
 <section class="doc-body">
   <div class="doc-meta">
     <span class="small muted"><a href="../../../brief/with/index.html">Guides</a> / <code>examples/walkthroughs/</code></span>
-    <span class="small muted">v0.99.63 · 55 interactive walkthroughs</span>
+    <span class="small muted">v0.99.63 · Interactive · Video · Agent-ready</span>
   </div>
-  <h1>All 55 Runnable Walkthroughs</h1>
-  <p>Every Story, Starter, and Tool includes an interactive step-through, a companion live video recording, a copyable agent prompt, token-impact breakdown, and a clean Plugin (Zero Hub) → Local Hub → Cloud Hub path.</p>
+  <h1>Hands-on walkthroughs</h1>
+  <p>Pick whatever matches what you are trying to do right now — no need to read in order. Every walkthrough has interactive terminal commands, a copyable prompt for your coding agent, and a short video. (Stable IDs stay in URLs and metadata for AI agents.)</p>
 
-  <div class="wt-dir-filters" role="group" aria-label="Filter walkthroughs">
-    <button type="button" class="wt-dir-btn" data-dir-filter="all" aria-pressed="true">All (55)</button>
-    <button type="button" class="wt-dir-btn" data-dir-filter="story" aria-pressed="false">Stories (35)</button>
-    <button type="button" class="wt-dir-btn" data-dir-filter="starter" aria-pressed="false">Starters (15)</button>
-    <button type="button" class="wt-dir-btn" data-dir-filter="tool" aria-pressed="false">Tools (5)</button>
+  <div class="wt-dir-filters" role="group" aria-label="Filter walkthroughs by goal">
+    <button type="button" class="wt-dir-btn" data-dir-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="wt-dir-btn" data-dir-filter="safety" aria-pressed="false">Local Safety</button>
+    <button type="button" class="wt-dir-btn" data-dir-filter="staging" aria-pressed="false">Staging &amp; Approvals</button>
+    <button type="button" class="wt-dir-btn" data-dir-filter="swarms" aria-pressed="false">Multi-Agent &amp; Swarms</button>
+    <button type="button" class="wt-dir-btn" data-dir-filter="k8s" aria-pressed="false">Kubernetes, GitOps &amp; OCI</button>
+    <button type="button" class="wt-dir-btn" data-dir-filter="starters" aria-pressed="false">App &amp; Cloud Starters</button>
+    <button type="button" class="wt-dir-btn" data-dir-filter="tools" aria-pressed="false">Tools</button>
+  </div>
+
+  <div style="margin:0 0 1.15rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap">
+    <input id="wtSearch" type="search" placeholder="Search by tool or problem (Vercel, Flux, cosign, .env, Slack, Grafana)…" aria-label="Search walkthroughs" style="flex:1;min-width:240px;max-width:420px;font-family:var(--mono);font-size:.82rem;padding:.45rem .75rem;border:1px solid var(--border);background:var(--surface);color:var(--ink)">
+    <span id="wtCount" class="small muted">Showing all walkthroughs</span>
   </div>
 
   <div id="start-here-starters"></div><div class="wt-dir-grid">
-  <a class="wt-dir-card" href="story-01-find-the-fault.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 01</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">Find the fault in a customer&#x27;s platform, and keep the changes they meant</span>
-    <span class="wt-dir-desc">For someone called in to fix a platform a customer has changed over the months, where nobody remembers every change.</span>
-  </a>
-  <a class="wt-dir-card" href="story-02-keep-your-changes.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 02</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">Run a colleague&#x27;s app, change it, and keep your changes when he updates it</span>
-    <span class="wt-dir-desc">For anyone who runs an app someone else made. George made a start page for his team.</span>
-  </a>
-  <a class="wt-dir-card" href="story-03-a-hub-per-agent-run.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 03</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">A hub of its own for each agent run, thrown away afterwards</span>
-    <span class="wt-dir-desc">For a team that lets coding agents work on its platform but does not want an agent anywhere near the team&#x27;s own hub.</span>
-  </a>
-  <a class="wt-dir-card" href="story-04-preview-a-change.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 04</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">See what a change would do to production, and see it running, with nothing left behind</span>
-    <span class="wt-dir-desc">For a team whose platform is about to take a new version. Before anyone agrees, you want to see what production would take and what it would…</span>
-  </a>
-  <a class="wt-dir-card" href="story-06-what-runs-and-why.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 06</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">Which customer changed what, whether anyone said why, and who breaks the rules</span>
-    <span class="wt-dir-desc">For a platform engineer whose customers each run a changed copy of the platform he gave them.</span>
-  </a>
-  <a class="wt-dir-card" href="story-07-next-version.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 07</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">Take a platform&#x27;s next version, and keep the one value you set on purpose</span>
-    <span class="wt-dir-desc">For a team that runs a platform someone else gives them and changed one value in it. Here the platform is NVIDIA&#x27;s GPU Operator.</span>
-  </a>
-  <a class="wt-dir-card" href="story-08-agent-config.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 08</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">One AI assistant for every team, each team keeping its own choices</span>
-    <span class="wt-dir-desc">For a platform team that gives several teams the same AI assistant. The assistant&#x27;s definition is a small settings file: its model, its prompt…</span>
-  </a>
-  <a class="wt-dir-card" href="story-09-git-hub-and-running.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 09</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">What Git says, what the hub holds, and what is running, side by side</span>
-    <span class="wt-dir-desc">For someone who looks after an app that Argo CD deploys from Git, where support staff change things on the cluster and nobody writes it down.</span>
-  </a>
-  <a class="wt-dir-card" href="story-10-a-key-each.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 10</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">Three people, a key each, and everything else refused</span>
-    <span class="wt-dir-desc">For anyone who has to let someone else into their configuration for one job, and out again.</span>
-  </a>
-  <a class="wt-dir-card" href="story-11-propose-not-approve.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 11</span><span>Local → Cloud Hub</span></span>
-    <span class="wt-dir-title">An agent that can propose a change to production, and cannot approve it</span>
-    <span class="wt-dir-desc">For a team whose coding agents change configuration that runs in production. A rule in CLAUDE.md that says &quot;ask first&quot; is only a request, and an…</span>
-  </a>
-  <a class="wt-dir-card" href="story-12-laptop-connects-out.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 12</span><span>Local → Cloud Hub</span></span>
-    <span class="wt-dir-title">A hub on your laptop that nothing connects to, and your work copied up to the team&#x27;s hub</span>
-    <span class="wt-dir-desc">For a developer whose agents change his services&#x27; configuration on a laptop, and whose team keeps its hub on a server.</span>
-  </a>
-  <a class="wt-dir-card" href="story-13-first-hour.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 13</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">Your first hour: the record and the gate, on your own project</span>
-    <span class="wt-dir-desc">Sam has never heard of ConfigHub, and nobody is there to help. In his first hour he wants to see two things on his own project: a record of what…</span>
-  </a>
-  <a class="wt-dir-card" href="story-14-sam-vm.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 14</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">A service that takes its settings from the hub, and an agent with no way around it</span>
-    <span class="wt-dir-desc">Sam runs a small API on a VM, configured by an .env file, and lets agents tune it.</span>
-  </a>
-  <a class="wt-dir-card" href="story-15-the-telling.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 15</span><span>Local → Cloud Hub</span></span>
-    <span class="wt-dir-title">The three things you are told, and nothing else</span>
-    <span class="wt-dir-desc">Sam&#x27;s protections work without asking him anything, so he needs to hear from them only when there is something only he can do.</span>
-  </a>
-  <a class="wt-dir-card" href="story-16-app-platform.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 16</span><span>Local → Cloud Hub</span></span>
-    <span class="wt-dir-title">Releases you approve and roll back, with one hub as the platform</span>
-    <span class="wt-dir-desc">Sam has a service and agents that build it. He wants what a platform gives him: a release he can name, approve and undo, a staging and a…</span>
-  </a>
-  <a class="wt-dir-card" href="story-17-the-portal.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 17</span><span>Local → Cloud Hub</span></span>
-    <span class="wt-dir-title">Your agent is your portal: what runs, what breaks a rule, what to start from</span>
-    <span class="wt-dir-desc">A team would put a developer portal in front of its services: a catalog, rules, self-service, roles. Sam is one person with agents.</span>
-  </a>
-  <a class="wt-dir-card" href="story-18-dev-intent.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 18</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">A new app that fits the team&#x27;s pattern, with rules an agent cannot break by accident</span>
-    <span class="wt-dir-desc">Ana asks her agent for a small notes API and does not want to think about environments or limits.</span>
-  </a>
-  <a class="wt-dir-card" href="story-19-recovery.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 19</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">An agent did something wrong: stop it, find it, undo it</span>
-    <span class="wt-dir-desc">An agent has cut the payment service&#x27;s timeout to 5 seconds, and real payments now fail in staging.</span>
-  </a>
-  <a class="wt-dir-card" href="story-20-noors-staging.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 20</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">More memory for staging, and production left alone</span>
-    <span class="wt-dir-desc">Noor&#x27;s image-processor keeps running out of memory in staging, and staging and production share a default.</span>
-  </a>
-  <a class="wt-dir-card" href="story-21-ana-sized.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 21</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">A new service sized by what it used, with the measurement as the reason</span>
-    <span class="wt-dir-desc">Ana&#x27;s agent built a small notes service on her team&#x27;s pattern, which gives every service 2 CPU and 4Gi of memory.</span>
-  </a>
-  <a class="wt-dir-card" href="story-22-priya-slack.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 22</span><span>Local → Cloud Hub</span></span>
-    <span class="wt-dir-title">Priya approves from Slack, and it counts</span>
-    <span class="wt-dir-desc">For a team that asks for work in Slack and has agents do it. &quot;Priya said yes on Slack&quot; is how agents get past a rule today.</span>
-  </a>
-  <a class="wt-dir-card" href="story-23-theo-first-app.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 23</span><span>Plugin (Zero Hub)</span></span>
+  <a class="wt-dir-card" href="story-23-theo-first-app.html" data-wt-kind="safety" data-story-id="story-23-theo-first-app">
+    <span class="wt-dir-top"><span>Local Safety</span><span>Plugin (Zero Hub)</span></span>
     <span class="wt-dir-title">The reasons for your app&#x27;s settings, kept from the first prompt</span>
     <span class="wt-dir-desc">Theo starts apps by asking Claude Code for them, sometimes from a copy of someone else&#x27;s repository.</span>
   </a>
-  <a class="wt-dir-card" href="story-24-company-base.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 24</span><span>Local → Cloud Hub</span></span>
-    <span class="wt-dir-title">One base for every service, and one change that reaches them all</span>
-    <span class="wt-dir-desc">Priya&#x27;s platform team keeps the settings every service shares in one base. Each service keeps the few values it sets itself.</span>
-  </a>
-  <a class="wt-dir-card" href="story-25-alice-bob-hardened.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 25</span><span>Local → Cloud Hub</span></span>
-    <span class="wt-dir-title">Each fix Bob makes becomes where Alice&#x27;s next app starts</span>
-    <span class="wt-dir-desc">Alice connects an app her agents built with a starter, the team&#x27;s default settings for a kind of app, each with its reason.</span>
-  </a>
-  <a class="wt-dir-card" href="story-26-staging-in-your-own-app.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 26</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">See staging and production in the app that runs on your laptop</span>
-    <span class="wt-dir-desc">Maya builds a small app on her laptop: a Vite or Next.js app, or a Python app with a Procfile. Its settings are in .env.</span>
-  </a>
-  <a class="wt-dir-card" href="story-27-production-waits.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 27</span><span>Local → Cloud Hub</span></span>
+  <a class="wt-dir-card" href="story-27-production-waits.html" data-wt-kind="safety" data-story-id="story-27-production-waits">
+    <span class="wt-dir-top"><span>Local Safety</span><span>Local → Cloud Hub</span></span>
     <span class="wt-dir-title">When your agent reaches for production with your own sign-in</span>
     <span class="wt-dir-desc">Sam&#x27;s shop runs on Fly as the app shop, which is production, and fly on his computer is signed in as Sam.</span>
   </a>
-  <a class="wt-dir-card" href="story-28-multi-agent-handoff.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 28</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">28. Three agents, zero shared chat history, one operational memory</span>
-    <span class="wt-dir-desc">Three engineers work on the same service (fx-api) using three different AI coding agents — Claude Code (claude-dev), Codex (codex-ops), and…</span>
-  </a>
-  <a class="wt-dir-card" href="story-29-share-working-env.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 29</span><span>Plugin (Zero Hub)</span></span>
+  <a class="wt-dir-card" href="story-29-share-working-env.html" data-wt-kind="safety" data-story-id="story-29-share-working-env">
+    <span class="wt-dir-top"><span>Local Safety</span><span>Plugin (Zero Hub)</span></span>
     <span class="wt-dir-title">Share a working app + services with a teammate — without pasting .env in Slack</span>
     <span class="wt-dir-desc">Alice has shop running locally (Zero Hub — no hub or account required) with staging settings and test services (Stripe test mode, Supabase…</span>
   </a>
-  <a class="wt-dir-card" href="story-30-yaml-configmap.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 30</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">Beyond .env: structured YAML (AppConfig/YAML) linked into a Kubernetes ConfigMap</span>
-    <span class="wt-dir-desc">Flat KEY=VALUE environment variables break down as soon as a service has nested rules—like an on-call alert router mapping severities, business…</span>
+  <a class="wt-dir-card" href="story-19-recovery.html" data-wt-kind="safety" data-story-id="story-19-recovery">
+    <span class="wt-dir-top"><span>Emergency Recovery</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">An agent did something wrong: stop it, find it, undo it</span>
+    <span class="wt-dir-desc">An agent has cut the payment service&#x27;s timeout to 5 seconds, and real payments now fail in staging.</span>
   </a>
-  <a class="wt-dir-card" href="story-31-oci-config-bundles.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 31</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">New 12-Factor &amp; Immutable OCI Config Bundles (Kubernetes 1.36+ Image Volumes)</span>
-    <span class="wt-dir-desc">Editing a Kubernetes ConfigMap in place in etcd creates silent fleet drift: any newly autoscaled or restarted pod boots immediately with the new…</span>
+  <a class="wt-dir-card" href="story-01-find-the-fault.html" data-wt-kind="safety" data-story-id="story-01-find-the-fault">
+    <span class="wt-dir-top"><span>Debugging &amp; Drift</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">Find the fault in a customer&#x27;s platform, and keep the changes they meant</span>
+    <span class="wt-dir-desc">For someone called in to fix a platform a customer has changed over the months, where nobody remembers every change.</span>
   </a>
-  <a class="wt-dir-card" href="story-32-grafana-dashboards-oci.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 32</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">Mount 20 Grafana Dashboards via Kubernetes 1.36+ OCI Image Volumes (Zero 1 MiB ConfigMap Limit)</span>
-    <span class="wt-dir-desc">Stuffing 20+ Grafana dashboard JSONs as escaped strings inside Helm ConfigMaps is a classic platform-engineering headache: you hit etcd&#x27;s 1 MiB…</span>
+  <a class="wt-dir-card" href="story-15-the-telling.html" data-wt-kind="safety" data-story-id="story-15-the-telling">
+    <span class="wt-dir-top"><span>Quiet Alerts</span><span>Local → Cloud Hub</span></span>
+    <span class="wt-dir-title">The three things you are told, and nothing else</span>
+    <span class="wt-dir-desc">Sam&#x27;s protections work without asking him anything, so he needs to hear from them only when there is something only he can do.</span>
   </a>
-  <a class="wt-dir-card" href="story-33-c3agent-durable-config.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 33</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">Keep c3agent Workstreams From Undoing Each Other’s Config</span>
-    <span class="wt-dir-desc">On Monday, a c3agent workstream in Slack bumps TIMEOUT=30 (or CACHE=on) to survive a traffic spike.</span>
+  <a class="wt-dir-card" href="story-09-git-hub-and-running.html" data-wt-kind="safety" data-story-id="story-09-git-hub-and-running">
+    <span class="wt-dir-top"><span>Debugging &amp; Drift</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">What Git says, what the hub holds, and what is running, side by side</span>
+    <span class="wt-dir-desc">For someone who looks after an app that Argo CD deploys from Git, where support staff change things on the cluster and nobody writes it down.</span>
   </a>
-  <a class="wt-dir-card" href="story-34-google-ax-durable-config.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 34</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">Durable Config &amp; Cloud Hub Gateway Fencing for Google AX Sandboxes</span>
-    <span class="wt-dir-desc">Google AX (google/ax) runs autonomous coding agents inside sandboxed Workspace pods with snapshot/suspend/resume/fork and an egress-fencing…</span>
+  <a class="wt-dir-card" href="story-26-staging-in-your-own-app.html" data-wt-kind="staging" data-story-id="story-26-staging-in-your-own-app">
+    <span class="wt-dir-top"><span>Staging &amp; Approvals</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">See staging and production in the app that runs on your laptop</span>
+    <span class="wt-dir-desc">Maya builds a small app on her laptop: a Vite or Next.js app, or a Python app with a Procfile. Its settings are in .env.</span>
   </a>
-  <a class="wt-dir-card" href="story-35-cross-console-swarms.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 35</span><span>Zero → Cloud Hub</span></span>
+  <a class="wt-dir-card" href="story-13-first-hour.html" data-wt-kind="staging" data-story-id="story-13-first-hour">
+    <span class="wt-dir-top"><span>Staging &amp; Approvals</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">Your first hour: the record and the gate, on your own project</span>
+    <span class="wt-dir-desc">Sam has never heard of ConfigHub, and nobody is there to help. In his first hour he wants to see two things on his own project: a record of what…</span>
+  </a>
+  <a class="wt-dir-card" href="story-03-a-hub-per-agent-run.html" data-wt-kind="staging" data-story-id="story-03-a-hub-per-agent-run">
+    <span class="wt-dir-top"><span>Isolated Previews</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">A hub of its own for each agent run, thrown away afterwards</span>
+    <span class="wt-dir-desc">For a team that lets coding agents work on its platform but does not want an agent anywhere near the team&#x27;s own hub.</span>
+  </a>
+  <a class="wt-dir-card" href="story-12-laptop-connects-out.html" data-wt-kind="staging" data-story-id="story-12-laptop-connects-out">
+    <span class="wt-dir-top"><span>Laptop to Cloud</span><span>Local → Cloud Hub</span></span>
+    <span class="wt-dir-title">A hub on your laptop that nothing connects to, and your work copied up to the team&#x27;s hub</span>
+    <span class="wt-dir-desc">For a developer whose agents change his services&#x27; configuration on a laptop, and whose team keeps its hub on a server.</span>
+  </a>
+  <a class="wt-dir-card" href="story-18-dev-intent.html" data-wt-kind="staging" data-story-id="story-18-dev-intent">
+    <span class="wt-dir-top"><span>Guardrails</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">A new app that fits the team&#x27;s pattern, with rules an agent cannot break by accident</span>
+    <span class="wt-dir-desc">Ana asks her agent for a small notes API and does not want to think about environments or limits.</span>
+  </a>
+  <a class="wt-dir-card" href="story-21-ana-sized.html" data-wt-kind="staging" data-story-id="story-21-ana-sized">
+    <span class="wt-dir-top"><span>Rightsizing</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">A new service sized by what it used, with the measurement as the reason</span>
+    <span class="wt-dir-desc">Ana&#x27;s agent built a small notes service on her team&#x27;s pattern, which gives every service 2 CPU and 4Gi of memory.</span>
+  </a>
+  <a class="wt-dir-card" href="story-14-sam-vm.html" data-wt-kind="staging" data-story-id="story-14-sam-vm">
+    <span class="wt-dir-top"><span>VMs &amp; Servers</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">A service that takes its settings from the hub, and an agent with no way around it</span>
+    <span class="wt-dir-desc">Sam runs a small API on a VM, configured by an .env file, and lets agents tune it.</span>
+  </a>
+  <a class="wt-dir-card" href="story-11-propose-not-approve.html" data-wt-kind="staging" data-story-id="story-11-propose-not-approve">
+    <span class="wt-dir-top"><span>Access &amp; Approvals</span><span>Local → Cloud Hub</span></span>
+    <span class="wt-dir-title">An agent that can propose a change to production, and cannot approve it</span>
+    <span class="wt-dir-desc">For a team whose coding agents change configuration that runs in production. A rule in CLAUDE.md that says &quot;ask first&quot; is only a request, and an…</span>
+  </a>
+  <a class="wt-dir-card" href="story-25-alice-bob-hardened.html" data-wt-kind="staging" data-story-id="story-25-alice-bob-hardened">
+    <span class="wt-dir-top"><span>Shared Starters</span><span>Local → Cloud Hub</span></span>
+    <span class="wt-dir-title">Each fix Bob makes becomes where Alice&#x27;s next app starts</span>
+    <span class="wt-dir-desc">Alice connects an app her agents built with a starter, the team&#x27;s default settings for a kind of app, each with its reason.</span>
+  </a>
+  <a class="wt-dir-card" href="story-20-noors-staging.html" data-wt-kind="staging" data-story-id="story-20-noors-staging">
+    <span class="wt-dir-top"><span>Staging &amp; Approvals</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">More memory for staging, and production left alone</span>
+    <span class="wt-dir-desc">Noor&#x27;s image-processor keeps running out of memory in staging, and staging and production share a default.</span>
+  </a>
+  <a class="wt-dir-card" href="story-08-agent-config.html" data-wt-kind="staging" data-story-id="story-08-agent-config">
+    <span class="wt-dir-top"><span>Shared Agent Config</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">One AI assistant for every team, each team keeping its own choices</span>
+    <span class="wt-dir-desc">For a platform team that gives several teams the same AI assistant. The assistant&#x27;s definition is a small settings file: its model, its prompt…</span>
+  </a>
+  <a class="wt-dir-card" href="story-22-priya-slack.html" data-wt-kind="staging" data-story-id="story-22-priya-slack">
+    <span class="wt-dir-top"><span>Slack Approvals</span><span>Local → Cloud Hub</span></span>
+    <span class="wt-dir-title">Priya approves from Slack, and it counts</span>
+    <span class="wt-dir-desc">For a team that asks for work in Slack and has agents do it. &quot;Priya said yes on Slack&quot; is how agents get past a rule today.</span>
+  </a>
+  <a class="wt-dir-card" href="story-16-app-platform.html" data-wt-kind="staging" data-story-id="story-16-app-platform">
+    <span class="wt-dir-top"><span>Releases &amp; Rollback</span><span>Local → Cloud Hub</span></span>
+    <span class="wt-dir-title">Releases you approve and roll back, with one hub as the platform</span>
+    <span class="wt-dir-desc">Sam has a service and agents that build it. He wants what a platform gives him: a release he can name, approve and undo, a staging and a…</span>
+  </a>
+  <a class="wt-dir-card" href="story-02-keep-your-changes.html" data-wt-kind="staging" data-story-id="story-02-keep-your-changes">
+    <span class="wt-dir-top"><span>Upgrades &amp; Overrides</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">Run a colleague&#x27;s app, change it, and keep your changes when he updates it</span>
+    <span class="wt-dir-desc">For anyone who runs an app someone else made. George made a start page for his team.</span>
+  </a>
+  <a class="wt-dir-card" href="story-04-preview-a-change.html" data-wt-kind="staging" data-story-id="story-04-preview-a-change">
+    <span class="wt-dir-top"><span>Isolated Previews</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">See what a change would do to production, and see it running, with nothing left behind</span>
+    <span class="wt-dir-desc">For a team whose platform is about to take a new version. Before anyone agrees, you want to see what production would take and what it would…</span>
+  </a>
+  <a class="wt-dir-card" href="story-07-next-version.html" data-wt-kind="staging" data-story-id="story-07-next-version">
+    <span class="wt-dir-top"><span>Upgrades &amp; Overrides</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">Take a platform&#x27;s next version, and keep the one value you set on purpose</span>
+    <span class="wt-dir-desc">For a team that runs a platform someone else gives them and changed one value in it. Here the platform is NVIDIA&#x27;s GPU Operator.</span>
+  </a>
+  <a class="wt-dir-card" href="story-10-a-key-each.html" data-wt-kind="staging" data-story-id="story-10-a-key-each">
+    <span class="wt-dir-top"><span>Access &amp; Approvals</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">Three people, a key each, and everything else refused</span>
+    <span class="wt-dir-desc">For anyone who has to let someone else into their configuration for one job, and out again.</span>
+  </a>
+  <a class="wt-dir-card" href="story-35-cross-console-swarms.html" data-wt-kind="swarms" data-story-id="story-35-cross-console-swarms">
+    <span class="wt-dir-top"><span>Multi-Agent Swarms</span><span>Zero → Cloud Hub</span></span>
     <span class="wt-dir-title">One MIT Plugin Across Claude Code, Codex &amp; Google Antigravity Swarms</span>
     <span class="wt-dir-desc">Modern engineering teams rarely run a single AI console: one developer runs a Google Antigravity (agy) swarm across sibling git worktrees, a…</span>
   </a>
-  <a class="wt-dir-card" href="story-36-beyond-pipelines-signed-evidence.html" data-wt-kind="story">
-    <span class="wt-dir-top"><span>Story 36</span><span>Zero → Cloud Hub</span></span>
+  <a class="wt-dir-card" href="story-28-multi-agent-handoff.html" data-wt-kind="swarms" data-story-id="story-28-multi-agent-handoff">
+    <span class="wt-dir-top"><span>Multi-Agent</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">Three agents, zero shared chat history, one operational memory</span>
+    <span class="wt-dir-desc">Three engineers work on the same service (fx-api) using three different AI coding agents — Claude Code (claude-dev), Codex (codex-ops), and…</span>
+  </a>
+  <a class="wt-dir-card" href="story-34-google-ax-durable-config.html" data-wt-kind="swarms" data-story-id="story-34-google-ax-durable-config">
+    <span class="wt-dir-top"><span>Multi-Agent · Google AX</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">Durable Config &amp; Cloud Hub Gateway Fencing for Google AX Sandboxes</span>
+    <span class="wt-dir-desc">Google AX (google/ax) runs autonomous coding agents inside sandboxed Workspace pods with snapshot/suspend/resume/fork and an egress-fencing…</span>
+  </a>
+  <a class="wt-dir-card" href="story-33-c3agent-durable-config.html" data-wt-kind="swarms" data-story-id="story-33-c3agent-durable-config">
+    <span class="wt-dir-top"><span>Multi-Agent · c3agent</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">Keep c3agent Workstreams From Undoing Each Other’s Config</span>
+    <span class="wt-dir-desc">On Monday, a c3agent workstream in Slack bumps TIMEOUT=30 (or CACHE=on) to survive a traffic spike.</span>
+  </a>
+  <a class="wt-dir-card" href="story-36-beyond-pipelines-signed-evidence.html" data-wt-kind="k8s" data-story-id="story-36-beyond-pipelines-signed-evidence">
+    <span class="wt-dir-top"><span>GitOps &amp; Signed OCI</span><span>Zero → Cloud Hub</span></span>
     <span class="wt-dir-title">Beyond Pipelines: Signed Agent Evidence (cosign / SPIFFE), Policy Gates &amp; Pull-Only Flux OCI</span>
     <span class="wt-dir-desc">Verify hash-chained in-toto/DSSE agent records offline with cosign or SPIFFE SVIDs, replace CI promotion scripts with ChangeWorkflow gates and pull-only Flux OCI, plus the 4 honest trust-at-the-edge gaps next.</span>
   </a>
-  <a class="wt-dir-card" href="starter-addons-stripe-supabase-resend.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · addons stripe supabase resend</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">Stripe, Supabase, and Resend Mail add-on starters: deploy, update, undo, move, delete</span>
-    <span class="wt-dir-desc">You run a web app wired to Stripe, Supabase, and Resend Mail. Keep STRIPE_MODE=test, SUPABASE_SSL_MODE=require, and MAIL_DELIVERY_MODE=sandbox…</span>
+  <a class="wt-dir-card" href="story-31-oci-config-bundles.html" data-wt-kind="k8s" data-story-id="story-31-oci-config-bundles">
+    <span class="wt-dir-top"><span>Kubernetes &amp; OCI</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">New 12-Factor &amp; Immutable OCI Config Bundles (Kubernetes 1.36+ Image Volumes)</span>
+    <span class="wt-dir-desc">Editing a Kubernetes ConfigMap in place in etcd creates silent fleet drift: any newly autoscaled or restarted pod boots immediately with the new…</span>
   </a>
-  <a class="wt-dir-card" href="starter-argocd-ai.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · argocd ai</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">AI for Argo CD: pair the ConfigHub plugin with Argo CD in your GitOps repo</span>
-    <span class="wt-dir-desc">Argo CD keeps your clusters synced to desired state. ConfigHub keeps the config intent—which Application or ApplicationSet deploys each Helm…</span>
-  </a>
-  <a class="wt-dir-card" href="starter-daytona.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · daytona</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">Run your own app in your Daytona sandbox with staging&#x27;s settings</span>
-    <span class="wt-dir-desc">Your agent works in a Daytona sandbox that holds a clone of your app. Connect the app once from its folder, and your agent runs it in that…</span>
-  </a>
-  <a class="wt-dir-card" href="starter-flux-ai.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · flux ai</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">AI for Flux: pair the ConfigHub plugin with Flux in your GitOps repo</span>
-    <span class="wt-dir-desc">Flux reconciles your clusters. ConfigHub keeps the config intent—what each folder deploys, why a value changed, how staging and production…</span>
-  </a>
-  <a class="wt-dir-card" href="starter-heroku.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · heroku</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">An app on Heroku, with production behind your approval</span>
-    <span class="wt-dir-desc">Connect an app that runs on Heroku as a staging app and a production app in a pipeline.</span>
-  </a>
-  <a class="wt-dir-card" href="starter-kustomize-argocd.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · kustomize argocd</span><span>Zero → Cloud Hub</span></span>
+  <a class="wt-dir-card" href="starter-kustomize-argocd.html" data-wt-kind="k8s" data-story-id="starter-kustomize-argocd">
+    <span class="wt-dir-top"><span>Argo CD + Kustomize OCI</span><span>Zero → Cloud Hub</span></span>
     <span class="wt-dir-title">A Kustomize app that Argo CD deploys, with production behind your approval</span>
     <span class="wt-dir-desc">Argo CD already deploys your Kustomize app from Git. Move delivery to ConfigHub’s OCI gateway without replacing the running pods, then verify…</span>
   </a>
-  <a class="wt-dir-card" href="starter-kustomize-flux.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · kustomize flux</span><span>Zero → Cloud Hub</span></span>
+  <a class="wt-dir-card" href="starter-kustomize-flux.html" data-wt-kind="k8s" data-story-id="starter-kustomize-flux">
+    <span class="wt-dir-top"><span>Flux + Kustomize OCI</span><span>Zero → Cloud Hub</span></span>
     <span class="wt-dir-title">A Kustomize app that Flux deploys, with production behind your approval</span>
     <span class="wt-dir-desc">Flux already deploys your Kustomize app from Git. Move delivery to ConfigHub’s OCI gateway without replacing the running pods, then verify which…</span>
   </a>
-  <a class="wt-dir-card" href="starter-openai.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · openai</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">OpenAI API app with capped test proxies and model approval</span>
-    <span class="wt-dir-desc">Pin OPENAI_MODEL=gpt-4o-mini, timeout, temperature, and retry defaults across preview and staging — share a 50-request expiring proxy with…</span>
+  <a class="wt-dir-card" href="starter-argocd-ai.html" data-wt-kind="k8s" data-story-id="starter-argocd-ai">
+    <span class="wt-dir-top"><span>Argo CD GitOps</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">AI for Argo CD: pair the ConfigHub plugin with Argo CD in your GitOps repo</span>
+    <span class="wt-dir-desc">Argo CD keeps your clusters synced to desired state. ConfigHub keeps the config intent—which Application or ApplicationSet deploys each Helm…</span>
   </a>
-  <a class="wt-dir-card" href="starter-parameter-store.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · parameter store</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">An app that reads AWS Parameter Store, with production behind your approval</span>
-    <span class="wt-dir-desc">Your billing job retries a failed request five times. For invoice week, you want to try two retries in staging without changing production.</span>
+  <a class="wt-dir-card" href="starter-flux-ai.html" data-wt-kind="k8s" data-story-id="starter-flux-ai">
+    <span class="wt-dir-top"><span>Flux GitOps</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">AI for Flux: pair the ConfigHub plugin with Flux in your GitOps repo</span>
+    <span class="wt-dir-desc">Flux reconciles your clusters. ConfigHub keeps the config intent—what each folder deploys, why a value changed, how staging and production…</span>
   </a>
-  <a class="wt-dir-card" href="starter-rails-fly.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · rails fly</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">Rails on Fly.io with approval-gated production secrets</span>
-    <span class="wt-dir-desc">Share one hardened Rails setup across multiple Fly Machines apps — coding agents iterate freely in staging while direct fly secrets set and…</span>
-  </a>
-  <a class="wt-dir-card" href="starter-sveltos-ai.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · sveltos ai</span><span>Zero → Cloud Hub</span></span>
+  <a class="wt-dir-card" href="starter-sveltos-ai.html" data-wt-kind="k8s" data-story-id="starter-sveltos-ai">
+    <span class="wt-dir-top"><span>Sveltos Fleets</span><span>Zero → Cloud Hub</span></span>
     <span class="wt-dir-title">AI for Sveltos fleets: opt-in AI setup pairing Sveltos with ConfigHub</span>
     <span class="wt-dir-desc">Sveltos delivers and repairs add-ons across Kubernetes cluster fleets (ClusterProfile, Profile, SveltosCluster).</span>
   </a>
-  <a class="wt-dir-card" href="starter-temporal-worker.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · temporal worker</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">Change what a Temporal worker retries</span>
-    <span class="wt-dir-desc">A dependency is overloaded. Try one Activity attempt in staging while production continues retrying.</span>
+  <a class="wt-dir-card" href="story-30-yaml-configmap.html" data-wt-kind="k8s" data-story-id="story-30-yaml-configmap">
+    <span class="wt-dir-top"><span>Kubernetes YAML</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">Beyond .env: structured YAML (AppConfig/YAML) linked into a Kubernetes ConfigMap</span>
+    <span class="wt-dir-desc">Flat KEY=VALUE environment variables break down as soon as a service has nested rules—like an on-call alert router mapping severities, business…</span>
   </a>
-  <a class="wt-dir-card" href="starter-unikraft.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · unikraft</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">Put an approved setting live on your Unikraft Cloud service</span>
-    <span class="wt-dir-desc">Your app is built from its Kraftfile and already runs on Unikraft Cloud, with one or several instances.</span>
+  <a class="wt-dir-card" href="story-32-grafana-dashboards-oci.html" data-wt-kind="k8s" data-story-id="story-32-grafana-dashboards-oci">
+    <span class="wt-dir-top"><span>Kubernetes &amp; OCI</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">Mount 20 Grafana Dashboards via Kubernetes 1.36+ OCI Image Volumes (Zero 1 MiB ConfigMap Limit)</span>
+    <span class="wt-dir-desc">Stuffing 20+ Grafana dashboard JSONs as escaped strings inside Helm ConfigMaps is a classic platform-engineering headache: you hit etcd&#x27;s 1 MiB…</span>
   </a>
-  <a class="wt-dir-card" href="starter-vercel.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · vercel</span><span>Zero → Cloud Hub</span></span>
+  <a class="wt-dir-card" href="story-24-company-base.html" data-wt-kind="k8s" data-story-id="story-24-company-base">
+    <span class="wt-dir-top"><span>Fleet Base</span><span>Local → Cloud Hub</span></span>
+    <span class="wt-dir-title">One base for every service, and one change that reaches them all</span>
+    <span class="wt-dir-desc">Priya&#x27;s platform team keeps the settings every service shares in one base. Each service keeps the few values it sets itself.</span>
+  </a>
+  <a class="wt-dir-card" href="story-06-what-runs-and-why.html" data-wt-kind="k8s" data-story-id="story-06-what-runs-and-why">
+    <span class="wt-dir-top"><span>Fleet Queries</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">Which customer changed what, whether anyone said why, and who breaks the rules</span>
+    <span class="wt-dir-desc">For a platform engineer whose customers each run a changed copy of the platform he gave them.</span>
+  </a>
+  <a class="wt-dir-card" href="story-17-the-portal.html" data-wt-kind="k8s" data-story-id="story-17-the-portal">
+    <span class="wt-dir-top"><span>Developer Portal</span><span>Local → Cloud Hub</span></span>
+    <span class="wt-dir-title">Your agent is your portal: what runs, what breaks a rule, what to start from</span>
+    <span class="wt-dir-desc">A team would put a developer portal in front of its services: a catalog, rules, self-service, roles. Sam is one person with agents.</span>
+  </a>
+  <a class="wt-dir-card" href="starter-vercel.html" data-wt-kind="starters" data-story-id="starter-vercel">
+    <span class="wt-dir-top"><span>Vercel Starter</span><span>Zero → Cloud Hub</span></span>
     <span class="wt-dir-title">An app on Vercel, with production behind your approval</span>
     <span class="wt-dir-desc">Connect a Vercel app and keep a reason for every approved production setting. Try a personal Hobby project or use the local stand-in without a…</span>
   </a>
-  <a class="wt-dir-card" href="starter-web.html" data-wt-kind="starter">
-    <span class="wt-dir-top"><span>Starter · web</span><span>Zero → Cloud Hub</span></span>
+  <a class="wt-dir-card" href="starter-rails-fly.html" data-wt-kind="starters" data-story-id="starter-rails-fly">
+    <span class="wt-dir-top"><span>Fly.io Starter</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">Rails on Fly.io with approval-gated production secrets</span>
+    <span class="wt-dir-desc">Share one hardened Rails setup across multiple Fly Machines apps — coding agents iterate freely in staging while direct fly secrets set and…</span>
+  </a>
+  <a class="wt-dir-card" href="starter-addons-stripe-supabase-resend.html" data-wt-kind="starters" data-story-id="starter-addons-stripe-supabase-resend">
+    <span class="wt-dir-top"><span>Stripe · Supabase · Resend</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">Stripe, Supabase, and Resend Mail add-on starters: deploy, update, undo, move, delete</span>
+    <span class="wt-dir-desc">You run a web app wired to Stripe, Supabase, and Resend Mail. Keep STRIPE_MODE=test, SUPABASE_SSL_MODE=require, and MAIL_DELIVERY_MODE=sandbox…</span>
+  </a>
+  <a class="wt-dir-card" href="starter-web.html" data-wt-kind="starters" data-story-id="starter-web">
+    <span class="wt-dir-top"><span>Web App Starter</span><span>Zero → Cloud Hub</span></span>
     <span class="wt-dir-title">A small web service: deploy it, update it, undo it, move it, delete it</span>
     <span class="wt-dir-desc">You run a small service from a .env file. Try a settings change in staging, check what production still holds, then approve it and undo it.</span>
   </a>
-  <a class="wt-dir-card" href="tool-cub-mini.html" data-wt-kind="tool">
-    <span class="wt-dir-top"><span>Tool · cub mini</span><span>Plugin (Zero Hub)</span></span>
-    <span class="wt-dir-title">The cub mini commands, on one small app</span>
-    <span class="wt-dir-desc">A tour of the dozen cub mini commands a newcomer needs, used in order on one small app.</span>
+  <a class="wt-dir-card" href="starter-heroku.html" data-wt-kind="starters" data-story-id="starter-heroku">
+    <span class="wt-dir-top"><span>Heroku Starter</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">An app on Heroku, with production behind your approval</span>
+    <span class="wt-dir-desc">Connect an app that runs on Heroku as a staging app and a production app in a pipeline.</span>
   </a>
-  <a class="wt-dir-card" href="tool-inventory.html" data-wt-kind="tool">
-    <span class="wt-dir-top"><span>Tool · inventory</span><span>Zero → Cloud Hub</span></span>
-    <span class="wt-dir-title">What your GitOps repository deploys, before you change it: /confighub:inventory</span>
-    <span class="wt-dir-desc">For a platform engineer who opens their team&#x27;s GitOps repository in Claude Code and wants a read-only first step before anyone changes it.</span>
+  <a class="wt-dir-card" href="starter-parameter-store.html" data-wt-kind="starters" data-story-id="starter-parameter-store">
+    <span class="wt-dir-top"><span>AWS Parameter Store</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">An app that reads AWS Parameter Store, with production behind your approval</span>
+    <span class="wt-dir-desc">Your billing job retries a failed request five times. For invoice week, you want to try two retries in staging without changing production.</span>
   </a>
-  <a class="wt-dir-card" href="tool-nono-daytona.html" data-wt-kind="tool">
-    <span class="wt-dir-top"><span>Tool · nono daytona</span><span>Zero → Cloud Hub</span></span>
+  <a class="wt-dir-card" href="starter-temporal-worker.html" data-wt-kind="starters" data-story-id="starter-temporal-worker">
+    <span class="wt-dir-top"><span>Temporal Worker</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">Change what a Temporal worker retries</span>
+    <span class="wt-dir-desc">A dependency is overloaded. Try one Activity attempt in staging while production continues retrying.</span>
+  </a>
+  <a class="wt-dir-card" href="starter-openai.html" data-wt-kind="starters" data-story-id="starter-openai">
+    <span class="wt-dir-top"><span>OpenAI API Starter</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">OpenAI API app with capped test proxies and model approval</span>
+    <span class="wt-dir-desc">Pin OPENAI_MODEL=gpt-4o-mini, timeout, temperature, and retry defaults across preview and staging — share a 50-request expiring proxy with…</span>
+  </a>
+  <a class="wt-dir-card" href="starter-unikraft.html" data-wt-kind="starters" data-story-id="starter-unikraft">
+    <span class="wt-dir-top"><span>Unikraft Cloud</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">Put an approved setting live on your Unikraft Cloud service</span>
+    <span class="wt-dir-desc">Your app is built from its Kraftfile and already runs on Unikraft Cloud, with one or several instances.</span>
+  </a>
+  <a class="wt-dir-card" href="starter-daytona.html" data-wt-kind="starters" data-story-id="starter-daytona">
+    <span class="wt-dir-top"><span>Daytona Sandbox</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">Run your own app in your Daytona sandbox with staging&#x27;s settings</span>
+    <span class="wt-dir-desc">Your agent works in a Daytona sandbox that holds a clone of your app. Connect the app once from its folder, and your agent runs it in that…</span>
+  </a>
+  <a class="wt-dir-card" href="tool-record-pr-hub.html" data-wt-kind="tools" data-story-id="tool-record-pr-hub">
+    <span class="wt-dir-top"><span>PR &amp; SSO Audit</span><span>Local → Cloud Hub</span></span>
+    <span class="wt-dir-title">Record your existing pull-request flow in a self-hosted hub with SSO</span>
+    <span class="wt-dir-desc">For a platform team that runs Kubernetes with GitOps (Argo CD or Flux) and reviews every configuration change in pull requests.</span>
+  </a>
+  <a class="wt-dir-card" href="tool-nono-daytona.html" data-wt-kind="tools" data-story-id="tool-nono-daytona">
+    <span class="wt-dir-top"><span>Sandbox Fencing</span><span>Zero → Cloud Hub</span></span>
     <span class="wt-dir-title">Run autonomous sandboxes safely with nono, Daytona, and mini exec</span>
     <span class="wt-dir-desc">Run agents autonomously inside nono or Daytona without exposing live production secrets, and keep every winning setting change after the sandbox…</span>
   </a>
-  <a class="wt-dir-card" href="tool-plugin.html" data-wt-kind="tool">
-    <span class="wt-dir-top"><span>Tool · plugin</span><span>Plugin (Zero Hub)</span></span>
+  <a class="wt-dir-card" href="tool-plugin.html" data-wt-kind="tools" data-story-id="tool-plugin">
+    <span class="wt-dir-top"><span>Standalone Tool</span><span>Plugin (Zero Hub)</span></span>
     <span class="wt-dir-title">The ConfigHub plugin on its own: what your agents changed, and why</span>
     <span class="wt-dir-desc">For anyone who lets Claude Code change configuration. With the Claude plugin installed, every change an agent makes to a settings file is…</span>
   </a>
-  <a class="wt-dir-card" href="tool-record-pr-hub.html" data-wt-kind="tool">
-    <span class="wt-dir-top"><span>Tool · record pr hub</span><span>Local → Cloud Hub</span></span>
-    <span class="wt-dir-title">Record your existing pull-request flow in a self-hosted hub with SSO</span>
-    <span class="wt-dir-desc">For a platform team that runs Kubernetes with GitOps (Argo CD or Flux) and reviews every configuration change in pull requests.</span>
+  <a class="wt-dir-card" href="tool-cub-mini.html" data-wt-kind="tools" data-story-id="tool-cub-mini">
+    <span class="wt-dir-top"><span>CLI Tour</span><span>Plugin (Zero Hub)</span></span>
+    <span class="wt-dir-title">The cub mini commands, on one small app</span>
+    <span class="wt-dir-desc">A tour of the dozen cub mini commands a newcomer needs, used in order on one small app.</span>
+  </a>
+  <a class="wt-dir-card" href="tool-inventory.html" data-wt-kind="tools" data-story-id="tool-inventory">
+    <span class="wt-dir-top"><span>Read-Only Audit</span><span>Zero → Cloud Hub</span></span>
+    <span class="wt-dir-title">What your GitOps repository deploys, before you change it: /confighub:inventory</span>
+    <span class="wt-dir-desc">For a platform engineer who opens their team&#x27;s GitOps repository in Claude Code and wants a read-only first step before anyone changes it.</span>
   </a>
   </div>
 </section>
@@ -332,15 +340,30 @@
 </div>
 <script src="../../../assets/site.js"></script>
 <script>
+let activeKind = 'all';
+const searchEl = document.getElementById('wtSearch');
+const countEl = document.getElementById('wtCount');
+const cards = Array.from(document.querySelectorAll('[data-wt-kind]'));
+function applyWtFilter() {
+  const q = (searchEl.value || '').trim().toLowerCase();
+  let shown = 0;
+  cards.forEach((c) => {
+    const okKind = activeKind === 'all' || c.getAttribute('data-wt-kind') === activeKind;
+    const okText = !q || c.textContent.toLowerCase().includes(q) || (c.getAttribute('data-story-id') || '').includes(q);
+    c.hidden = !(okKind && okText);
+    if (!c.hidden) shown += 1;
+  });
+  countEl.textContent = shown === cards.length ? `Showing all ${cards.length} walkthroughs` : `Showing ${shown} of ${cards.length} walkthroughs`;
+}
 document.querySelectorAll('[data-dir-filter]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const k = btn.getAttribute('data-dir-filter');
+    activeKind = btn.getAttribute('data-dir-filter');
     document.querySelectorAll('[data-dir-filter]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-    document.querySelectorAll('[data-wt-kind]').forEach((c) => {
-      c.hidden = (k !== 'all' && c.getAttribute('data-wt-kind') !== k);
-    });
+    applyWtFilter();
   });
 });
+searchEl.addEventListener('input', applyWtFilter);
+applyWtFilter();
 </script>
 </body>
 </html>
