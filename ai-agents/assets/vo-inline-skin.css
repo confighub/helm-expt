@@ -33,8 +33,10 @@
 
 .wrap { max-width: 56.25rem !important; }
 .eyebrow::before {
-  background: linear-gradient(180deg, var(--ink) 0 22%, transparent 22% 38%, var(--muted) 38% 60%, transparent 60% 76%, var(--link) 76% 100%) !important;
-  border-radius: 2px !important;
+  width: 1.35rem !important;
+  height: 1.35rem !important;
+  background: url("confighub-logo.svg") center/contain no-repeat !important;
+  border-radius: 0 !important;
 }
 h1, h2, h3, .brand, .eyebrow {
   font-family: var(--display) !important;
@@ -85,3 +87,12 @@ h1, h2, h3, .brand, .eyebrow {
   font-size: 0.68rem !important;
   letter-spacing: 0.08em !important;
 }
+.legal-note {
+  margin: 0.55rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  opacity: 0.85;
+}
+.legal-note a { color: var(--muted); }

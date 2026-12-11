@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Remember why your coding agent changed a setting — and keep it out of production. Deploy, update, and patch apps with Claude Code, Codex, Antigravity, Vercel, Stripe, and Daytona on durable config and context.">
 <link rel="canonical" href="https://confighub.github.io/helm-expt/ai-agents/">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect x='2' y='3' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.45'/%3E%3Crect x='2' y='8.5' width='16' height='3' rx='1' fill='%23b83b04' opacity='0.72'/%3E%3Crect x='2' y='14' width='16' height='3' rx='1' fill='%23b83b04'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfigHub">
 <meta property="og:title" content="ConfigHub — Durable config & context for coding agents">
@@ -203,14 +203,10 @@
 <main class="sheet" id="main">
   <header class="mast">
     <a class="mast-brand" href="./">
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="2" y="3" width="16" height="3" rx="1" fill="#171614" opacity="0.4"/>
-        <rect x="2" y="8.5" width="16" height="3" rx="1" fill="#171614" opacity="0.7"/>
-        <rect x="2" y="14" width="16" height="3" rx="1" fill="#b83b04"/>
-      </svg>
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">CODING AGENTS · v0.99.63</span>
+    <span class="mast-right">CODING AGENTS · v0.99.63 · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
@@ -224,9 +220,9 @@
     <a class="pager-back" href="../site/">K8s Workshop ↗</a>
   </nav>
 
-  <p class="kicker">Claude Code · Codex CLI · Google Antigravity</p>
+  <p class="kicker">ConfigHub Agentic Tools · Open-Source (MIT) for Claude Code, Codex CLI &amp; Antigravity</p>
   <h1>Remember why your agent changed a setting — and keep it out of production.</h1>
-  <p class="lead">Stops coding agents from silently resetting <code>.env</code>, pasting live Stripe/OpenAI keys into test runs, or pushing straight to Vercel, Fly.io, or Heroku production. Works locally in 10 seconds with zero servers or accounts — then scales to staging hubs and 50-cluster fleets whenever you're ready.</p>
+  <p class="lead"><strong>ConfigHub Agentic Tools</strong> is the free, open-source (MIT) plugin, hook engine, CLI, and GitHub PR Action from <a href="https://confighub.com">ConfigHub</a>. It stops coding agents from silently resetting <code>.env</code>, pasting live Stripe/OpenAI keys into test runs, or pushing straight to Vercel, Fly.io, or Heroku production — working 100% offline in 10 seconds, then connecting seamlessly to <a href="https://hub.confighub.com">ConfigHub Cloud Hub</a> (or optional offline Local Hub) whenever you're ready.</p>
 
   <div class="hero-actions">
     <a class="btn-mono" href="#try-now">Try now (5–10 min) ↓</a>
@@ -396,17 +392,17 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
     </div>
   </section>
 
-  <!-- Clear 3-stage progression strip -->
-  <section class="term-band" aria-label="Zero Hub to Cloud Hub progression">
-    <p class="term-kicker">One continuous path · Start offline, add a Hub only when you want staging &amp; prod gates</p>
-    <div class="term-row"><span class="term-ok"><b>01 · Plugin (Zero Hub)</b></span><span class="term-val">Offline <code>PreToolUse</code> hooks on your laptop: remembers why settings changed, blocks silent resets &amp; direct prod env CLIs, locks keys (<code>cub agent lock</code>). Zero account, zero server, zero <code>cub</code> install required.</span></div>
-    <div class="term-row"><span class="term-ok"><b>02 · Local Hub (Optional)</b></span><span class="term-val">Run <code>/confighub:staging</code> (or <code>cub local start</code> on Apple Silicon Mac) for isolated staging previews vs. approval-gated production right on <code>127.0.0.1</code> — zero Docker.</span></div>
-    <div class="term-row"><span class="term-ok"><b>03 · Cloud Hub (Teams &amp; Fleets)</b></span><span class="term-val">Run <code>cub auth login &amp;&amp; cub local push</code> (or <code>cub local to-hub --yes</code>) for shared team Spaces, Web GUI 1-tap approvals, cloud sandboxes, and 50-cluster Helm/OCI ops.</span></div>
+  <!-- Clear Zero -> Cloud (via optional Local Hub) continuous flow -->
+  <section class="term-band" id="zero-to-cloud" aria-label="Zero Hub to Cloud Hub continuous flow">
+    <p class="term-kicker">One continuous path · Zero Hub → Cloud Hub (optional offline Local Hub on Mac)</p>
+    <div class="term-row"><span class="term-ok"><b>01 · Zero Hub (MIT · macOS &amp; Linux)</b></span><span class="term-val"><strong>ConfigHub Agentic Tools</strong> runs 100% offline on your laptop: 19 ms <code>PreToolUse</code> hooks remember why settings changed, hold silent resets &amp; direct prod CLIs, lock fields (<code>cub agent lock</code>), share proxies (<code>cub env share --proxy</code>), and pack OCI bundles. Zero servers, zero accounts.</span></div>
+    <div class="term-row"><span class="term-ok"><b>02 · Cloud Hub (Universal next step)</b></span><span class="term-val">Connect to <a href="https://hub.confighub.com" style="color:var(--amber)"><code>hub.confighub.com</code> ↗</a> or self-hosted <a href="https://confighub.com" style="color:var(--amber)">ConfigHub ↗</a> via <code>cub auth login</code> (or <code>cub local to-hub --yes --apply-guards</code>) on macOS, Linux, CI, or cloud sandboxes — unlocking staging vs. approval-gated prod, team Spaces, Web GUI 1-tap approvals, scoped ServiceAccounts, and 50-cluster Helm/OCI ops.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Optional · Offline Local Hub (Apple Silicon Mac)</b></span><span class="term-val">Want offline staging/prod previews on your own laptop before touching the cloud? Run <code>/confighub:staging</code> (or <code>cub local start</code> via official <code>confighub/cub-server</code> on <code>127.0.0.1</code>, zero Docker), then promote cleanly to Cloud Hub anytime via <code>cub local push</code> with zero rewrites.</span></div>
   </section>
 
   <details class="details-quiet">
-    <summary>Footprint, SHA256 verification, privacy defaults &amp; Team Mode</summary>
-    <p><strong>Official org:</strong> <code>confighubai/confighub-mini-plugin</code> (~7 MB MIT binary verified against <code>SHA256SUMS</code>; fail-open hook wrappers never lock out your editor; <code>--scope project</code> limits install to 1 repo).</p>
+    <summary>What this open-source code is, SHA256 verification, privacy defaults &amp; Team Mode</summary>
+    <p><strong>What the code is:</strong> <strong>ConfigHub Agentic Tools</strong> (<a href="https://github.com/confighubai/confighub-mini-plugin"><code>confighubai/confighub-mini-plugin</code> ↗</a>) is the ~7 MB MIT-licensed open-source binary, hook suite, CLI (<code>confighub</code> / <code>cub</code> plugin nouns <code>agent</code>, <code>env</code>, <code>bundle</code>, <code>repo</code>, <code>local</code>), and quiet GitHub PR Action (<code>ConfigHub Configuration Review</code>). Every binary is verified against <code>SHA256SUMS</code> with fail-open hook wrappers so a bad binary never locks out your editor. The commercial <a href="https://confighub.com">ConfigHub</a> control plane (Cloud Hub &amp; self-hosted enterprise server) is optional and additive.</p>
     <p><strong>Privacy &amp; Team Mode:</strong> Earlier local chat transcripts are <strong>not</strong> scanned by default (opt in with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code>). Set <code>CUB_MINI_MODE=team</code> for strict prod holds on every attempt. For staging + human-approved production delivery on Vercel, Fly, Heroku, or Unikraft, link the host CLI, run <code>/confighub:staging</code>, approve with <code>cub variant approve --change-order</code>, and deliver via <code>cub repo deliver</code>. <a href="docs/security.html">Security review →</a> · <a href="brief/spec.html">Open Intent Spec →</a></p>
   </details>
 
@@ -500,13 +496,15 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
   </div>
 
   <footer class="foot">
-    <span>CONFIGHUB · CODING AGENTS (macOS &amp; LINUX)</span>
+    <span>CONFIGHUB AGENTIC TOOLS · OPEN-SOURCE MIT (macOS &amp; LINUX)</span>
     <span class="foot-nav">
-      <a href="../index.html">← Root Home</a>
-      <a href="brief/index.html">01 Brief →</a>
+      <a href="https://confighub.com">confighub.com ↗</a>
+      <a href="https://hub.confighub.com">Cloud Hub ↗</a>
       <a href="https://github.com/confighubai/confighub-mini-plugin">GitHub ↗</a>
+      <a href="../index.html">Root Home</a>
     </span>
   </footer>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
 </main>
 <script>
 document.querySelectorAll('[data-install-tabs]').forEach((box) => {
