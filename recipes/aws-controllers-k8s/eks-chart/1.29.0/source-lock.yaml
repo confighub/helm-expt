@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "aws-controllers-k8s-eks-chart-1.29.0"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "aws-controllers-k8s"
+  repositoryURL: "oci://public.ecr.aws/aws-controllers-k8s"
+  chart: "eks-chart"
+  version: "1.29.0"
+  appVersion: "1.29.0"
+  packageSHA256: "3c63e06ce524349e4e444630a095ab325f50fd7009dbc36fc76b87b924ff2552"
+  packageBytes: 29097
+  exactArtifact:
+    url: "oci://public.ecr.aws/aws-controllers-k8s/eks-chart:1.29.0"
+    sha256: "3c63e06ce524349e4e444630a095ab325f50fd7009dbc36fc76b87b924ff2552"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/default/r001/receipts/render-receipt.yaml"
