@@ -31,3 +31,12 @@ cub agent revoke cloud-runner-1
 - Cloud runner obtains a short-lived workload JWT (Anthropic WAG, GitHub Actions OIDC, or K8s SPIFFE SVID).
 - Exchanges JWT against Cloud Hub token-exchange endpoint bound to one target `Space` + role (`ProposeOnly` on `live`, `Write` on `staging`).
 - Short TTL (15m) eliminates long-lived key files on ephemeral runners.
+
+## Related Reading — Scope Map vs. Multi-Agent Systems Problems
+
+Ref: Katelyn Lesse, *"The new set of problems for engineers to solve"* (`https://www.katelynlesse.com/blog/new-problems-for-engineers-to-solve`, Oct 2026):
+
+1. **Agent runtimes (Complementary):** ConfigHub does not build compute runtimes; it provides the durable config plane underneath Daytona, Unikraft, `nono`, and K8s 1.36+ OCI volumes so intent survives teardown.
+2. **Identity, consent & agent-to-agent trust (Direct fit for config & ops):** Scoped ServiceAccounts + auto `agent_id`/`session_id`, server-enforced human consent (`HTTP 403` on self-approval), and 0/13 bypassed on spoofed agent-to-agent handoffs (vs. 13/13 without gates). Native OIDC/WAG JWT exchange is the preview spike above.
+3. **Security & isolation (Pairs with OS sandboxes):** OS sandboxes (`nono`, Daytona) confine the kernel; ConfigHub caps config blast radius so prompt-injected memory cannot unlock guarded fields, inject `sk_live_*`, or push prod, while atomic OCI rollouts patch CVEs / NIST PQC at fleet scale.
+4. **Tamper-proof monitoring & halting (Direct fit for config & creds):** Server-side `cub audit` + Open Intent/OTel Spec (`brief/spec.md`) sit outside the agent's writable workspace; `cub agent halt` + `cub agent revoke` stop writes; OSC 7501 flags blocked loops. (Does not replace general LLM anomaly detection; immediate hosted-session revocation vs. token TTL is on the roadmap.)
