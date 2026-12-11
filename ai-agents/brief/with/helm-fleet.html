@@ -91,6 +91,11 @@
         <td>Update limits across the fleet in one step and lock those fields with a reason so future Helm upgrades preserve them.</td>
       </tr>
       <tr>
+        <td>Roll out NIST Post-Quantum TLS (<code>ML-KEM</code> / <code>ML-DSA</code>)</td>
+        <td>TLS &amp; cipher settings are scattered across 400 repos, Helm values, Envoy configs, and sandboxes — taking quarters of manual PRs.</td>
+        <td>Patch the shared base once, block legacy <code>TLSv1.2</code>/<code>RSA-2048</code> fail-closed, rehearse in sandboxes, and publish one signed OCI digest across every cluster.</td>
+      </tr>
+      <tr>
         <td>Govern autonomous SRE &amp; coding agents</td>
         <td>Either give agents full prod cluster credentials (dangerous) or drown humans in 50 noisy YAML pull requests.</td>
         <td>Scoped agent IDs propose continuously (HTTP <code>403</code> on prod approval); humans review one clean diff and tap Approve once.</td>
@@ -146,6 +151,13 @@ cub variant approve --change-order acme-base/raise-web-memory</code></pre>
   </section>
 
   <div class="warm-box" style="margin-top:1.75rem">
+    <p class="box-kicker">Flagship Fleet Blitz · NIST Post-Quantum Cryptography (FIPS 203 ML-KEM &amp; FIPS 204 ML-DSA) via OCI</p>
+    <h3>Patch 500 app configs, sandboxes &amp; Kubernetes fleets for PQC without 500 PRs</h3>
+    <p>Inventory every legacy cipher in seconds (<code>cub unit list --where</code>), patch the shared base once with a fail-closed Policy Trigger, rehearse in isolated sandboxes mounting the exact OCI Config Bundle (zero Docker rebuilds), and roll signed OCI digests across Argo CD, Flux, Sveltos, and Kubernetes 1.36+ <code>volumes[].image</code> with full <code>cub audit</code> compliance proof.</p>
+    <p style="margin-top:.55rem"><a href="../../storyboards.html#pqc-fleet"><strong>Walk the interactive PQC storyboard →</strong></a> · <a href="../../agentic-ops.html#slide-6">Slide 6 architecture diagram →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/05-slide6-pqc-fleet-blitz-oci.mp4">Watch 64s silent PQC demo ↗</a></p>
+  </div>
+
+  <div class="warm-box" style="margin-top:1.25rem">
     <p class="box-kicker">Continuous path · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
     <h3>Start with one repo on your laptop, scale to 100 clusters without rewriting workflows</h3>
     <p>Begin locally with <code>cub repo inventory</code> and <code>cub repo drift</code> (no server required), then connect to Cloud Hub for fleet-wide ChangeSets, upgrade-proof Helm overrides, RBAC/SSO, and instant OCI delivery.</p>
@@ -155,7 +167,8 @@ cub variant approve --change-order acme-base/raise-web-memory</code></pre>
     <span>HELM &amp; GIT INSTALL · CONFIGHUB MANAGES LIVE OPERATIONS</span>
     <span class="foot-nav">
       <a href="env-share.html">← 05 Env Share</a>
-      <a href="index.html">All 6 guides ↺</a>
+      <a href="managed-agents.html">07 Managed Agents →</a>
+      <a href="index.html">All 7 guides ↺</a>
     </span>
   </footer>
 </main>
