@@ -26,7 +26,7 @@ user-shaped-variant: 61
 | --- | --- |
 | `promotion-review` | `external-dns/external-dns@1.21.1`<br>`kedacore/keda@2.19.0`<br>`prometheus-community/kube-state-metrics@7.4.0`<br>`elastic/eck-operator@3.4.0`<br>`nats/nats@2.14.0`<br>`prometheus-community/alertmanager@1.37.0`<br>`prometheus-community/prometheus-node-exporter@4.55.0`<br>`elastic/logstash@8.5.1` |
 | `limitation-review` | `bitnami/elasticsearch@22.1.6`<br>`bitnami/spark@10.0.3`<br>`bitnami/zookeeper@13.8.7`<br>`bitnami/phpmyadmin@20.0.0`<br>`bitnami/contour@21.1.4`<br>`bitnami/apache@11.4.29`<br>`grafana/pyroscope@2.0.2` |
-| `user-shaped-variant` | `traefik/traefik@41.4.0`<br>`gitlab/gitlab-runner@0.89.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.0`<br>`fluent/fluent-bit@0.57.6`<br>`runix/pgadmin4@1.62.0`<br>`nfs-subdir-external-provisioner/nfs-subdir-external-provisioner@4.0.18`<br>`elastic/kibana@8.5.1` |
+| `user-shaped-variant` | `traefik/traefik@41.4.0`<br>`gitlab/gitlab-runner@0.89.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.2`<br>`fluent/fluent-bit@0.57.6`<br>`runix/pgadmin4@1.62.0`<br>`nfs-subdir-external-provisioner/nfs-subdir-external-provisioner@4.0.18`<br>`elastic/kibana@8.5.1` |
 
 ## First Action Rows
 
@@ -78,7 +78,7 @@ They should not disappear into a generic promotion-review queue.
 | `traefik/traefik@41.4.0` | `default` | `render-parity` | - | - | add at least one user-shaped variant before catalog promotion |
 | `gitlab/gitlab-runner@0.89.0` | `default` | `in-confighub-proof` | - | - | add at least one user-shaped variant before catalog promotion |
 | `kyverno/kyverno@3.9.0` | `default` | `render-parity` | - | - | add at least one user-shaped variant before catalog promotion |
-| `cloudnative-pg/cloudnative-pg@0.29.0` | `default` | `render-parity` | - | - | add at least one user-shaped variant before catalog promotion |
+| `cloudnative-pg/cloudnative-pg@0.29.2` | `default` | `render-parity` | - | - | add at least one user-shaped variant before catalog promotion |
 | `fluent/fluent-bit@0.57.6` | `default` | `live-helm-vs-confighub-parity` | - | - | add at least one user-shaped variant before catalog promotion |
 | `runix/pgadmin4@1.62.0` | `default` | `live-helm-vs-confighub-parity` | - | - | add at least one user-shaped variant before catalog promotion |
 | `nfs-subdir-external-provisioner/nfs-subdir-external-provisioner@4.0.18` | `default` | `in-confighub-proof` | - | - | add at least one user-shaped variant before catalog promotion |

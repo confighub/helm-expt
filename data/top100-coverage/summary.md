@@ -23,7 +23,7 @@ average coverage: 85%
 | d | pain report and quirk axes | 122 | 0 | 0 |
 | e | facts declared | 122 | 0 | 0 |
 | f | scan and production disposition | 20 | 102 | 0 |
-| g | live witness or routed reason | 79 | 43 | 0 |
+| g | live witness or routed reason | 78 | 44 | 0 |
 | h | catalog and site entry | 122 | 0 | 0 |
 
 ## Coverage By Bucket
@@ -43,18 +43,18 @@ average coverage: 85%
 | `aws-controllers-k8s/ec2-chart@1.18.4` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
 | `aws-controllers-k8s/eks-chart@1.16.3` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
 | `aws-controllers-k8s/iam-chart@1.7.3` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
-| `aws-ebs-csi-driver/aws-ebs-csi-driver@2.60.1` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
-| `cloudnative-pg/cloudnative-pg@0.29.0` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
+| `aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
+| `cloudnative-pg/cloudnative-pg@0.29.2` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
 | `cloudpirates/nginx@0.16.1` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
 | `cloudpirates/rabbitmq@0.21.13` | 75% | `promote-after-review` | run catalog promotion review |
 | `cloudpirates/redis@0.34.11` | 75% | `promote-after-review` | run catalog promotion review |
+| `coredns/coredns@1.50.8` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
 | `dex/dex@0.24.0` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
 | `dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
 | `eks/aws-efa-k8s-device-plugin@v0.5.29` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
 | `elastic/filebeat@8.5.1` | 75% | `promote-after-review` | run catalog promotion review |
 | `elastic/kibana@8.5.1` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
 | `elastic/metricbeat@8.5.1` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
-| `gitlab/gitlab-runner@0.89.0` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
 
 ## Files
 

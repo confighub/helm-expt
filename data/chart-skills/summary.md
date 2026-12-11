@@ -16,7 +16,7 @@ Two forms: [skills.csv](./skills.csv) (spreadsheet) and
 
 ## Coverage
 
-125 of 192 charts have at least one applicable skill. A chart
+127 of 200 charts have at least one applicable skill. A chart
 with none is a plain chart that needs no special playbook.
 
 | Skill | Charts |
@@ -43,6 +43,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | argo-cd/argo-cd@10.1.3 | 0 | none | — |
 | argo-cd/argo-cd@10.2.1 | 0 | none | — |
 | argo-cd/argo-cd@10.20.0 | 0 | none | — |
+| argo-cd/argo-cd@10.20.9 | 0 | none | — |
 | argo-cd/argo-cd@10.7.0 | 0 | none | — |
 | argo-cd/argo-cd@9.5.15 | 1 | live-parity | live |
 | argo-cd/argo-cd@9.5.17 | 1 | live-parity | live |
@@ -51,31 +52,38 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | argo-cd/argo-workflows@1.0.14 | 2 | hook-and-secret-lifecycle | hooks:1; live |
 | argo-cd/argocd-image-updater@1.2.2 | 1 | live-parity | live |
 | argo-cd/argocd-image-updater@1.5.0 | 0 | none | — |
+| argo-cd/argocd-image-updater@1.5.1 | 0 | none | — |
 | autoscaler/cluster-autoscaler@9.57.0 | 1 | live-parity | live |
 | autoscaler/vertical-pod-autoscaler@0.9.0 | 1 | live-parity | live |
 | aws-controllers-k8s/ec2-chart@1.18.4 | 0 | none | — |
 | aws-controllers-k8s/eks-chart@1.16.3 | 0 | none | — |
+| aws-controllers-k8s/eks-chart@1.29.0 | 0 | none | — |
 | aws-controllers-k8s/iam-chart@1.7.3 | 0 | none | — |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | 0 | none | — |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.60.1 | 0 | none | — |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1 | 0 | none | — |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0 | 0 | none | — |
 | bitnami/apache@11.4.29 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; live |
 | bitnami/contour@21.1.4 | 4 | hook-and-secret-lifecycle | hooks:1; generated-facts; crds; lookup; live |
 | bitnami/elasticsearch@22.1.6 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
-| bitnami/memcached@8.5.5 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
-| bitnami/memcached@8.8.8 | 0 | none | — |
+| bitnami/memcached@8.5.5 | 1 | live-parity | live |
+| bitnami/memcached@8.8.10 | 0 | none | — |
+| bitnami/memcached@8.8.8 | 2 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage |
 | bitnami/mongodb@19.0.7 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/mongodb@19.0.9 | 1 | live-parity | live |
 | bitnami/mongodb@19.1.0 | 1 | live-parity | live |
 | bitnami/mongodb@20.0.23 | 0 | none | — |
+| bitnami/mongodb@20.0.26 | 0 | none | — |
 | bitnami/mysql@14.0.3 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/nginx@24.0.2 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; live |
 | bitnami/nginx@24.0.4 | 1 | live-parity | live |
 | bitnami/nginx@25.0.0 | 1 | live-parity | live |
 | bitnami/nginx@25.2.19 | 0 | none | — |
+| bitnami/nginx@25.2.22 | 0 | none | — |
 | bitnami/opensearch@2.0.10 | 1 | live-parity | live |
 | bitnami/phpmyadmin@20.0.0 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/postgresql@18.12.28 | 0 | none | — |
+| bitnami/postgresql@18.12.33 | 0 | none | — |
 | bitnami/postgresql@18.6.10 | 1 | live-parity | live |
 | bitnami/postgresql@18.6.7 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/postgresql@18.7.0 | 1 | live-parity | live |
@@ -85,13 +93,13 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | bitnami/spark@10.0.3 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/zookeeper@13.8.7 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | cloudnative-pg/cloudnative-pg@0.28.2 | 1 | live-parity | live |
-| cloudnative-pg/cloudnative-pg@0.29.0 | 4 | serious-chart-playbooks | crds+webhooks; generated-facts; webhooks; crds |
-| cloudnative-pg/cloudnative-pg@0.29.2 | 0 | none | — |
+| cloudnative-pg/cloudnative-pg@0.29.0 | 0 | none | — |
+| cloudnative-pg/cloudnative-pg@0.29.2 | 4 | serious-chart-playbooks | crds+webhooks; generated-facts; webhooks; crds |
 | cloudpirates/nginx@0.16.1 | 0 | none | — |
 | cloudpirates/rabbitmq@0.21.13 | 0 | none | — |
 | cloudpirates/redis@0.34.11 | 0 | none | — |
-| coredns/coredns@1.45.2 | 3 | hook-and-secret-lifecycle | generated-facts; live |
-| coredns/coredns@1.50.8 | 0 | none | — |
+| coredns/coredns@1.45.2 | 1 | live-parity | live |
+| coredns/coredns@1.50.8 | 2 | hook-and-secret-lifecycle | generated-facts |
 | crossplane-stable/crossplane@2.3.1 | 1 | live-parity | live |
 | descheduler/descheduler@0.36.0 | 1 | live-parity | live |
 | dex/dex@0.24.0 | 0 | none | — |

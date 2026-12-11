@@ -736,7 +736,7 @@
     <p><a class="button primary" href="../promote.html?chart=aws-ebs-csi-driver%2Faws-ebs-csi-driver&current=2.59.0&base=default">Plan an upgrade or promotion</a></p>
     <p class="entry-steps-link"><a href="#use-in-confighub">Use this entry in ConfigHub</a> in five steps, from fetching its exact objects to promoting a change.</p>
     <p class="chart-page-link"><a href="./aws-ebs-csi-driver-aws-ebs-csi-driver.html">See every version of aws-ebs-csi-driver/aws-ebs-csi-driver and what changes between them</a>.</p><p class="chart-guide-links"><strong>Guides.</strong> <a href="../d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack from Catalog entries</a> shows how to combine this chart with others and check them together.</p>
-    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-60-1.html">2.60.1</a> · <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-59-0.html"><strong>2.59.0</strong></a></p>
+    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1.html">2.68.1</a> · <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-60-1.html">2.60.1</a> · <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-59-0.html"><strong>2.59.0</strong></a></p>
   </header>
   <main>
     <section class="at-a-glance" aria-label="At a glance">
@@ -837,7 +837,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has 2 other bases in the Catalog, aicr-eks-training-v0-20-0 and aicr-eks-training-v1-0-0. The Catalog holds one other version, 2.60.1.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has 2 other bases in the Catalog, aicr-eks-training-v0-20-0 and aicr-eks-training-v1-0-0. The Catalog holds 2 other versions, 2.60.1 and 2.68.1.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the aicr-eks-training-v0-20-0 base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o aws-ebs-csi-driver-aws-ebs-csi-driver-2-59-0-aicr-eks-training-v0-20-0.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0/revisions/aicr-eks-training-v0-20-0/r001/rendered/release-objects.yaml
 
@@ -915,7 +915,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has 2 other bases in the Catalog, aicr-eks-training-v1-0-0 and default. The Catalog holds one other version, 2.60.1.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has 2 other bases in the Catalog, aicr-eks-training-v1-0-0 and default. The Catalog holds 2 other versions, 2.60.1 and 2.68.1.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the default base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o aws-ebs-csi-driver-aws-ebs-csi-driver-2-59-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0/revisions/default/r001/rendered/release-objects.yaml
 
@@ -993,7 +993,7 @@ d2e617adfa3bf225ed25b1ffff83ce69708b4c37129385ebaaddfa8154b52314  aws-ebs-csi-dr
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has 2 other bases in the Catalog, aicr-eks-training-v0-20-0 and default. The Catalog holds one other version, 2.60.1.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has 2 other bases in the Catalog, aicr-eks-training-v0-20-0 and default. The Catalog holds 2 other versions, 2.60.1 and 2.68.1.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the default base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o aws-ebs-csi-driver-aws-ebs-csi-driver-2-59-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0/revisions/default/r001/rendered/release-objects.yaml
 
@@ -1185,7 +1185,7 @@ d2e617adfa3bf225ed25b1ffff83ce69708b4c37129385ebaaddfa8154b52314  aws-ebs-csi-dr
       </style>
       <p>A committed receipt records the package on GitHub's registry at manifest <code>sha256:bd14d5f4650e45fe83ee3d35139cefa308424ebba21bec401a94b861da4cd00e</code>, pulled with no credentials and signed by the publish workflow. The earlier location's publication receipt binds this package path and OCI ref to layer <code>sha256:ee8fa30fb080e2214afd4ffb3e6c997c4d34aa9c3a3bb0f0d2e15efd13ec9a92</code> and manifest <code>sha256:f409faa3e5e43425f2d2cb9a544b7b0dc304b4b95ff3e6520b596dbbd23c3edd</code>, and records an inspect-result digest.</p>
       <p>You can check a pull yourself: the inspect command under Try This Chart prints the package's manifest and layer digests, and they must equal the receipted values above. If they differ, do not use the pulled package.</p>
-      <p><strong>No version-specific runtime result is claimed here.</strong> The component row's readiness, caveats, and live evidence describe only its bold version. For that separate evidence, open the <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-60-1.html">2.60.1 evidence page</a>.</p>
+      <p><strong>No version-specific runtime result is claimed here.</strong> The component row's readiness, caveats, and live evidence describe only its bold version. For that separate evidence, open the <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1.html">2.68.1 evidence page</a>.</p>
     </section>
 
     <section aria-labelledby="retained-requirements">

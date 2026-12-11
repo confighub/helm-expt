@@ -1,0 +1,644 @@
+{
+  "apiVersion": "catalog.confighub.com/v1alpha1",
+  "kind": "CatalogListing",
+  "listingVersion": "1",
+  "generatedFrom": {
+    "catalog": {
+      "path": "data/base-variant-records/records.json",
+      "sha256": "sha256:5200b5ada49c945b300e6b0d400177ceb37c34be1736b2e255b4b471b252e5e8",
+      "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
+    },
+    "record": {
+      "path": "data/base-variant-records/records/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+      "sha256": "sha256:c3141c0b47f6874ad37ab93ceee5c0c5786bf848dac12a93ba753c3187619b5f",
+      "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml"
+    },
+    "recordKind": "BaseVariantRecord",
+    "recordSchema": "schemas/base-variant-record.schema.json"
+  },
+  "identity": {
+    "id": "ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled",
+    "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.json",
+    "name": "ingress-nginx/ingress-nginx",
+    "format": "helm",
+    "formatLabel": "Helm chart",
+    "version": "4.15.1-r1",
+    "base": "admission-disabled",
+    "page": "https://confighub.github.io/helm-expt/site/charts/ingress-nginx-ingress-nginx-4-15-1-r1.html"
+  },
+  "discovery": {
+    "status": "not-classified",
+    "roles": [],
+    "boundary": "Discovery only: a role does not establish readiness, compatibility or support. An operator needs custom resources; an agent needs its destination. Read the listing prerequisites and coverage before composing."
+  },
+  "source": {
+    "format": "helm",
+    "name": "ingress-nginx/ingress-nginx",
+    "version": "4.15.1-r1",
+    "reference": "ingress-nginx/ingress-nginx@4.15.1-r1",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1@sha256:da731361667595245b7be12cf1a27d620bcee15643db2d5d35ed19a8aa347a41",
+    "record": "data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+    "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+    "selection": {
+      "name": "admission-disabled",
+      "kind": "catalog-preset",
+      "provider": "Config Workshop",
+      "record": "data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml"
+    },
+    "pin": {
+      "digest": "sha256:c024995ab756782d4e5c7f8883e63144cd31ae4bbaabcb140380ba1a354803b2",
+      "role": "helm-variant-revision",
+      "revision": "r001",
+      "record": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/variant-revision.yaml",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/variant-revision.yaml"
+    },
+    "fixedAtBuildTime": [
+      "chart=ingress-nginx/ingress-nginx",
+      "version=4.15.1-r1",
+      "base=admission-disabled",
+      "valuesProfile=recipes/ingress-nginx/ingress-nginx/4.15.1-r1/effective-values-admission-disabled.yaml",
+      "namespace=ingress-nginx",
+      "releaseName=ingress-nginx",
+      "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+    ]
+  },
+  "flattened": {
+    "method": "helm-render",
+    "materializationStatus": "captured",
+    "format": "kubernetes-yaml",
+    "objectCount": 9,
+    "digest": "sha256:ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e",
+    "digestRole": "canonical-object-set",
+    "verdict": "not-assessed",
+    "verdictStatus": "not-assessed",
+    "action": "assessment-required",
+    "scope": "ingress-nginx/ingress-nginx@4.15.1-r1/admission-disabled; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+    "boundaries": [
+      "Helm rendered the pinned chart and values into the exact objects retained by this base."
+    ],
+    "objects": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml",
+    "objectsUrl": "https://github.com/confighub/helm-expt/blob/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml",
+    "inventory": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/object-inventory.yaml",
+    "inventoryUrl": "https://github.com/confighub/helm-expt/blob/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/object-inventory.yaml",
+    "digestRecord": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/variant-revision.yaml",
+    "digestRecordUrl": "https://github.com/confighub/helm-expt/blob/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/variant-revision.yaml",
+    "retainedObjects": {
+      "path": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml",
+      "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml",
+      "sha256": "sha256:ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e"
+    }
+  },
+  "oci": {
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1@sha256:da731361667595245b7be12cf1a27d620bcee15643db2d5d35ed19a8aa347a41",
+    "bundles": [
+      {
+        "role": "source-package",
+        "state": "not-recorded",
+        "status": "not-recorded",
+        "reference": "",
+        "referenceState": "none",
+        "digests": []
+      },
+      {
+        "role": "literal-config",
+        "state": "not-published",
+        "status": "not-published-in-this-record",
+        "reference": "",
+        "referenceState": "none",
+        "digests": [],
+        "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+      },
+      {
+        "role": "confighub-upload",
+        "state": "not-recorded",
+        "status": "not-recorded",
+        "reference": "",
+        "referenceState": "none",
+        "digests": []
+      },
+      {
+        "role": "confighub-release",
+        "state": "not-published",
+        "status": "not-recorded-for-this-base",
+        "reference": "",
+        "referenceState": "none",
+        "digests": [],
+        "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+      }
+    ],
+    "runtimes": [
+      {
+        "runtime": "argo-cd",
+        "state": "not-run",
+        "status": "not-recorded-for-this-base"
+      },
+      {
+        "runtime": "flux",
+        "state": "not-run",
+        "status": "not-recorded-for-this-base"
+      },
+      {
+        "runtime": "direct",
+        "state": "not-run",
+        "status": "not-recorded-for-this-base"
+      }
+    ]
+  },
+  "images": {
+    "count": 1,
+    "pinnedByDigest": 1,
+    "namedByTag": 0,
+    "references": [
+      {
+        "reference": "registry.k8s.io/ingress-nginx/controller:v1.15.1@sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1",
+        "pinned": true
+      }
+    ],
+    "readFrom": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml",
+    "record": "data/catalog-images/images.json",
+    "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/catalog-images/images.json",
+    "boundary": "what the objects name, not what the registry holds now; cub config check --images resolves a tag to the bytes behind it"
+  },
+  "variants": {
+    "base": "admission-disabled",
+    "known": [
+      {
+        "id": "ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled",
+        "base": "admission-disabled",
+        "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.json",
+        "self": true,
+        "digest": "sha256:ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e"
+      },
+      {
+        "id": "ingress-nginx-ingress-nginx-4-15-1-r1-default",
+        "base": "default",
+        "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-default.json",
+        "self": false,
+        "digest": "sha256:bd8eaecf1947090d776de86bef2ab4fbff9d29db799ac462cfbca53591da62cf"
+      },
+      {
+        "id": "ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip",
+        "base": "internal-clusterip",
+        "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip.json",
+        "self": false,
+        "digest": "sha256:a94ba2b56636baf7e732766c12c98d808b57c276156fa7a3a752b4137bf5f46a"
+      }
+    ],
+    "howToMakeOne": {
+      "model": "The catalog builds a base by pinning one source version, fixing one set of inputs, and retaining the exact objects that come out. A new variant starts from a retained base and changes only the fields it owns, so the base stays comparable and the change stays reviewable.",
+      "steps": [
+        "Materialize this base and confirm the object set hashes to sha256:ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e. The exact objects are recorded at recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml.",
+        "Put those objects in a local directory called rendered, then preview the retention before writing anything.",
+        "Retain the base in ConfigHub, carrying the object-set hash as an annotation so the accepted identity travels with it.",
+        "Create the new variant from that base and change only the fields the variant owns.",
+        "Preview the promotion and read the mutations before any write command runs."
+      ],
+      "commands": [
+        {
+          "step": "Preview the retention",
+          "command": "cub variant upload --dry-run --component ingress-nginx-ingress-nginx --variant admission-disabled --space ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled --unit-annotation workshop.confighub.com/object-set-sha256=sha256:ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e ./rendered",
+          "writes": false
+        },
+        {
+          "step": "Retain this base",
+          "command": "cub variant upload --component ingress-nginx-ingress-nginx --variant admission-disabled --space ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled --unit-annotation workshop.confighub.com/object-set-sha256=sha256:ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e ./rendered",
+          "writes": true
+        },
+        {
+          "step": "Create a staging variant",
+          "command": "cub variant create staging ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled --space-pattern template:ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled-staging --environment Staging --unit-annotation workshop.confighub.com/object-set-sha256=sha256:ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e",
+          "writes": true
+        },
+        {
+          "step": "Preview the promotion",
+          "command": "cub variant promote ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled-staging --dry-run -o mutations",
+          "writes": false
+        }
+      ],
+      "reference": "https://github.com/confighub/helm-expt/blob/main/data/config-workshop-command-contract/summary.md"
+    }
+  },
+  "routing": {
+    "routeStatus": "gap",
+    "requirementsStatus": "gap",
+    "targetFactsStatus": "gap",
+    "resolutionStatus": "gap",
+    "resolutionRule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+    "requirements": [],
+    "routes": [],
+    "records": [
+      {
+        "name": "ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+        "path": "data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml"
+      }
+    ]
+  },
+  "lifecycle": {
+    "installTimeStatus": "not-yet-declared",
+    "installTimeInputs": [],
+    "promotion": {
+      "state": "not-recorded",
+      "status": "missing-confighub-proof"
+    },
+    "coverage": {
+      "render_parity": {
+        "status": "checked",
+        "declared": "yes"
+      },
+      "confighub_scan_ops": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "local_kubernetes": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "lifecycle_observation": {
+        "status": "not_applicable",
+        "declared": "n/a"
+      },
+      "gitops_oci_live": {
+        "status": "partial",
+        "declared": "watch"
+      },
+      "live_dual_parity": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "two_cluster_kind": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "variant_promotion": {
+        "status": "not_checked",
+        "declared": "missing-confighub-proof"
+      }
+    },
+    "policy": {
+      "profile": "catalog-standard",
+      "productionAdds": [
+        "workflow-approval"
+      ]
+    },
+    "operations": {
+      "resourceClass": "not-yet-classified",
+      "ownerClass": "not-yet-classified",
+      "changeCadence": "not-yet-classified"
+    },
+    "ownership": {
+      "status": "partly-declared",
+      "sourceControlled": [
+        "Fields produced from the recorded chart values and render context"
+      ],
+      "variantControlled": [
+        "Post-render object fields recorded in ConfigHub after upload"
+      ],
+      "targetSupplied": [],
+      "deliveryProtected": [],
+      "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+    },
+    "notes": []
+  },
+  "assessment": {
+    "stages": [
+      {
+        "id": "inspection",
+        "question": "What do I have?",
+        "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+        "evidenceState": "completed",
+        "resultState": "available",
+        "nextAction": "Inspect or compare the source and exact files before choosing a destination.",
+        "destinationAccessRequired": false,
+        "deploymentRequired": false,
+        "requiredInputs": [
+          "The chart and values, a rendered object set, or a package that contains them"
+        ],
+        "records": [
+          {
+            "name": "ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+            "path": "data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml"
+          },
+          {
+            "name": "release-objects.yaml",
+            "path": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml"
+          },
+          {
+            "name": "object-inventory.yaml",
+            "path": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/object-inventory.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/object-inventory.yaml"
+          }
+        ]
+      },
+      {
+        "id": "materialization",
+        "question": "What will it produce?",
+        "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+        "evidenceState": "completed",
+        "resultState": "pass",
+        "nextAction": "Review the exact object set and its digest.",
+        "destinationAccessRequired": false,
+        "deploymentRequired": false,
+        "requiredInputs": [
+          "The pinned chart, version, values, namespace, release name, and render capabilities"
+        ],
+        "records": [
+          {
+            "name": "ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+            "path": "data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml"
+          },
+          {
+            "name": "variant-revision.yaml",
+            "path": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/variant-revision.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/variant-revision.yaml"
+          }
+        ]
+      },
+      {
+        "id": "destination",
+        "question": "Can this destination accept it?",
+        "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+        "evidenceState": "pending",
+        "resultState": "pending",
+        "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply.",
+        "destinationAccessRequired": true,
+        "deploymentRequired": false,
+        "requiredInputs": [
+          "The exact candidate configuration",
+          "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+        ],
+        "records": [
+          {
+            "name": "ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+            "path": "data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml"
+          }
+        ]
+      },
+      {
+        "id": "post-deployment",
+        "question": "Did it work?",
+        "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+        "evidenceState": "not-run",
+        "resultState": "not-run",
+        "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately.",
+        "destinationAccessRequired": true,
+        "deploymentRequired": true,
+        "requiredInputs": [
+          "The exact delivered revision and destination",
+          "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+        ],
+        "records": []
+      }
+    ]
+  },
+  "evidence": {
+    "links": [
+      {
+        "name": "ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+        "path": "data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml"
+      },
+      {
+        "name": "object-inventory.yaml",
+        "path": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/object-inventory.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/object-inventory.yaml"
+      },
+      {
+        "name": "release-objects.yaml",
+        "path": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml"
+      },
+      {
+        "name": "variant-revision.yaml",
+        "path": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/variant-revision.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/variant-revision.yaml"
+      }
+    ],
+    "attributes": []
+  },
+  "nextSteps": [
+    {
+      "id": "get-objects",
+      "label": "Get the exact objects",
+      "state": "run-for-this-entry",
+      "summary": "The Catalog rendered this entry and retains its 9 objects in one file.",
+      "basis": [
+        "flattened.materializationStatus",
+        "flattened.retainedObjects",
+        "flattened.inventory",
+        "flattened.digest"
+      ],
+      "commands": [
+        {
+          "comment": "fetch the retained objects for this entry",
+          "command": "curl -fsSL -o ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "check the bytes against the listing",
+          "command": "shasum -a 256 ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml",
+          "expect": "ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e  ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml"
+        },
+        {
+          "comment": "render this base from the signed package; step 3 can upload this directory",
+          "command": "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1@sha256:da731361667595245b7be12cf1a27d620bcee15643db2d5d35ed19a8aa347a41 --base admission-disabled --work-dir ./ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled --non-interactive --namespace ingress-nginx"
+        }
+      ],
+      "notes": [
+        "An upload can create more Units than the objects counted here. The installer renders a Namespace, and the upload adds a Unit that holds the installer record."
+      ]
+    },
+    {
+      "id": "compare",
+      "label": "Compare with another version or base",
+      "state": "not-run-for-this-entry",
+      "summary": "The listing records no comparison for this entry. The commands run on the retained files, with no account.",
+      "basis": [
+        "variants.known",
+        "source.name",
+        "flattened.format"
+      ],
+      "commands": [
+        {
+          "comment": "fetch the default base of the same version",
+          "command": "curl -fsSL -o ingress-nginx-ingress-nginx-4-15-1-r1-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what differs between the two bases",
+          "command": "cub config diff ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml ingress-nginx-ingress-nginx-4-15-1-r1-default.yaml --summary"
+        },
+        {
+          "comment": "fetch the admission-disabled base at version 4.15.1",
+          "command": "curl -fsSL -o ingress-nginx-ingress-nginx-4-15-1-admission-disabled.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/ingress-nginx/ingress-nginx/4.15.1/revisions/admission-disabled/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what changed from 4.15.1 to 4.15.1-r1",
+          "command": "cub config diff ingress-nginx-ingress-nginx-4-15-1-admission-disabled.yaml ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.yaml --summary"
+        }
+      ],
+      "siblings": [
+        {
+          "id": "ingress-nginx-ingress-nginx-4-15-1-admission-disabled",
+          "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-admission-disabled.json",
+          "version": "4.15.1",
+          "base": "admission-disabled",
+          "relation": "other-version"
+        },
+        {
+          "id": "ingress-nginx-ingress-nginx-4-15-1-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-default.json",
+          "version": "4.15.1",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "ingress-nginx-ingress-nginx-4-15-1-internal-clusterip",
+          "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-internal-clusterip.json",
+          "version": "4.15.1",
+          "base": "internal-clusterip",
+          "relation": "other-version"
+        },
+        {
+          "id": "ingress-nginx-ingress-nginx-4-15-1-r1-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-default.json",
+          "version": "4.15.1-r1",
+          "base": "default",
+          "relation": "other-base"
+        },
+        {
+          "id": "ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip",
+          "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip.json",
+          "version": "4.15.1-r1",
+          "base": "internal-clusterip",
+          "relation": "other-base"
+        }
+      ]
+    },
+    {
+      "id": "upload",
+      "label": "Upload it as a variant",
+      "state": "not-run-for-this-entry",
+      "summary": "The Catalog has not uploaded this entry. The commands use its signed installer package.",
+      "basis": [
+        "source.ociRef",
+        "oci.bundles[literal-config]",
+        "oci.bundles[confighub-upload]",
+        "oci.bundles[confighub-release]",
+        "lifecycle.coverage.confighub_scan_ops"
+      ],
+      "commands": [
+        {
+          "comment": "sign in; steps 3 to 5 write to your ConfigHub organization",
+          "command": "cub auth login",
+          "needsAccount": true
+        },
+        {
+          "comment": "put the signed package into a Space in one command: it pulls, renders and uploads",
+          "command": "cub package install oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1@sha256:da731361667595245b7be12cf1a27d620bcee15643db2d5d35ed19a8aa347a41 --base admission-disabled --space <your-space> --namespace ingress-nginx --non-interactive",
+          "needsAccount": true,
+          "writes": true
+        },
+        {
+          "comment": "or, to name the Component yourself, upload step 1's directory instead",
+          "command": "cub installer upload --work-dir ./ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled --space <your-space> --component <your-component>",
+          "needsAccount": true,
+          "writes": true
+        },
+        {
+          "comment": "list the Units the upload created",
+          "command": "cub unit list --space <your-space>",
+          "needsAccount": true
+        }
+      ],
+      "notes": [
+        "Replace each value in angle brackets with a name of your own. The entry id may already exist as a Space in your organization, and the package name as a Component.",
+        "`cub package install` names the Component after the package. To choose its name, run step 1's `cub installer setup` and then `cub installer upload` with `--component`. In the run of 2026-11-26 for the nginx entry, both forms created the same Units.",
+        "In the walk of 2026-10-08, a Space named for the nginx entry's id and a Component named bitnami-nginx already existed, so the walk chose its own names.",
+        "The cub installer plugin reads your organization from `CUB_CONTEXT` and ignores `--context`. If you use a context other than your default, export `CUB_CONTEXT` first, or the plugin works in your default organization."
+      ],
+      "liveWalk": {
+        "date": "2026-11-26",
+        "path": "docs/user/live-walk-cub-package-install-2026-11-26.md",
+        "url": "https://github.com/confighub/helm-expt/blob/main/docs/user/live-walk-cub-package-install-2026-11-26.md",
+        "versions": "cub v0.11.23, ConfigHub server v0.11.1 and installer plugin 0.6.1"
+      }
+    },
+    {
+      "id": "deploy",
+      "label": "Deploy it",
+      "state": "not-run-for-this-entry",
+      "summary": "No delivery run is recorded for this entry. Argo CD has not run, Flux has not run, and kubectl has not run.",
+      "basis": [
+        "oci.runtimes",
+        "lifecycle.installTimeInputs"
+      ],
+      "commands": [
+        {
+          "comment": "clone the base onto a Target as a dev variant",
+          "command": "cub variant create dev <your-space> --target workshop/target --space-pattern \"template:<your-space>-dev\"",
+          "needsAccount": true,
+          "writes": true
+        },
+        {
+          "comment": "publish the Release that the cluster's Argo CD pulls",
+          "command": "cub release publish <your-space>-dev",
+          "needsAccount": true,
+          "writes": true
+        }
+      ],
+      "notes": [
+        "Use the Space name you chose in step 3. The upload also keeps a record of the package as a hidden Unit named `installer`. The variant does not clone it, so one publish deploys the rendered objects.",
+        "ConfigHub shows nothing when Argo CD fails to read a Release. Run `kubectl -n argocd get applications.argoproj.io` and read the Sync column, because Healthy alone is not a pass. In the walk, the Application was Synced and Healthy about 4.5 minutes after the publish, on a cluster made without k8sbot.",
+        "Make the cluster with `cub cluster up --name workshop --no-k8sbot`. That command creates two Spaces, a Target, a service account and a Trigger, opens ten ports on the machine, and installs Argo CD from an unpinned upstream manifest. Argo CD in the cluster pulls each Release from the ConfigHub server, so the cluster has to reach it."
+      ],
+      "liveWalk": {
+        "date": "2026-11-27",
+        "path": "docs/user/live-walk-entry-deploy-promote-2026-11-27.md",
+        "url": "https://github.com/confighub/helm-expt/blob/main/docs/user/live-walk-entry-deploy-promote-2026-11-27.md",
+        "versions": "cub v0.11.23, ConfigHub server v0.11.1, installer plugin 0.6.1 and kind v0.31.0"
+      }
+    },
+    {
+      "id": "promote",
+      "label": "Promote a change",
+      "state": "not-run-for-this-entry",
+      "summary": "No promotion is recorded for this entry.",
+      "basis": [
+        "lifecycle.promotion"
+      ],
+      "commands": [
+        {
+          "comment": "preview what the dev variant would take from the base",
+          "command": "cub variant promote <your-space>-dev --dry-run -o mutations",
+          "needsAccount": true
+        },
+        {
+          "comment": "promote once you have read the preview",
+          "command": "cub variant promote <your-space>-dev --change-desc \"Pull the reviewed base forward\"",
+          "needsAccount": true,
+          "writes": true
+        },
+        {
+          "comment": "publish the Release that carries the change",
+          "command": "cub release publish <your-space>-dev",
+          "needsAccount": true,
+          "writes": true
+        }
+      ],
+      "notes": [
+        "The promotion changes the dev Space and publishes nothing. The change reaches the cluster only after the publish. The promotion also adds the hidden `installer` Unit to the dev Space, without a Target, and the Release leaves it out.",
+        "The preview lists the whole installer record as added. In the walk, the preview of a one-field change to nginx ran to 57 lines, and about 50 of them were that record."
+      ],
+      "liveWalk": {
+        "date": "2026-11-27",
+        "path": "docs/user/live-walk-entry-deploy-promote-2026-11-27.md",
+        "url": "https://github.com/confighub/helm-expt/blob/main/docs/user/live-walk-entry-deploy-promote-2026-11-27.md",
+        "versions": "cub v0.11.23, ConfigHub server v0.11.1, installer plugin 0.6.1 and kind v0.31.0"
+      }
+    }
+  ]
+}

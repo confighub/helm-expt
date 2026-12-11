@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
+      "sha256": "sha256:5200b5ada49c945b300e6b0d400177ceb37c34be1736b2e255b4b471b252e5e8",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -570,6 +570,14 @@
         {
           "comment": "list what differs between the two bases",
           "command": "cub config diff ingress-nginx-ingress-nginx-4-15-1-internal-clusterip.yaml ingress-nginx-ingress-nginx-4-15-1-default.yaml --summary"
+        },
+        {
+          "comment": "fetch the internal-clusterip base at version 4.15.1-r1",
+          "command": "curl -fsSL -o ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what changes from 4.15.1 to 4.15.1-r1",
+          "command": "cub config diff ingress-nginx-ingress-nginx-4-15-1-internal-clusterip.yaml ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip.yaml --summary"
         }
       ],
       "siblings": [
@@ -586,6 +594,27 @@
           "version": "4.15.1",
           "base": "default",
           "relation": "other-base"
+        },
+        {
+          "id": "ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled",
+          "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.json",
+          "version": "4.15.1-r1",
+          "base": "admission-disabled",
+          "relation": "other-version"
+        },
+        {
+          "id": "ingress-nginx-ingress-nginx-4-15-1-r1-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-default.json",
+          "version": "4.15.1-r1",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip",
+          "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip.json",
+          "version": "4.15.1-r1",
+          "base": "internal-clusterip",
+          "relation": "other-version"
         }
       ]
     },

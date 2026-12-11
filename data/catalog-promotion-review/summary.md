@@ -15,29 +15,29 @@ Catalog support must come from explicit catalog-status.yaml files.
 ## Summary
 
 ```text
-recipes reviewed: 192
-machine checks pass: 192
+recipes reviewed: 200
+machine checks pass: 200
 machine checks fail: 0
-proof-grade: 115
-catalog-candidate: 57
+proof-grade: 118
+catalog-candidate: 62
 catalog-supported: 20
 blocked: 0
-default-only recipes: 66
-multi-variant recipes: 126
-recipes with warning gates: 175
+default-only recipes: 69
+multi-variant recipes: 131
+recipes with warning gates: 183
 recipes with non-current executable fixture path: 0
 ```
 
 ## Proof Tiers
 
-- `bespoke-top20`: 100
-- `next80-full`: 84
+- `bespoke-top20`: 105
+- `next80-full`: 87
 - `successor-full`: 8
 
 ## Support Levels
 
-- `machine-proof-only`: 115
-- `promotion-review-needed`: 57
+- `machine-proof-only`: 118
+- `promotion-review-needed`: 62
 - `supported-for-declared-scopes`: 20
 
 ## Catalog Candidates
@@ -51,23 +51,23 @@ proof work.
 | `argo-cd/argo-cd@10.1.3` | 2 | warn | run human catalog promotion review |
 | `argo-cd/argo-cd@10.2.1` | 2 | warn | run human catalog promotion review |
 | `argo-cd/argo-cd@10.20.0` | 2 | warn | run human catalog promotion review |
+| `argo-cd/argo-cd@10.20.9` | 2 | warn | run human catalog promotion review |
 | `argo-cd/argo-cd@10.7.0` | 2 | warn | run human catalog promotion review |
 | `argo-cd/argo-cd@9.5.17` | 2 | warn | run human catalog promotion review |
 | `aws-controllers-k8s/ec2-chart@1.18.4` | 2 | warn | run human catalog promotion review |
 | `aws-controllers-k8s/eks-chart@1.16.3` | 2 | warn | run human catalog promotion review |
+| `aws-controllers-k8s/eks-chart@1.29.0` | 2 | warn | run human catalog promotion review |
 | `aws-controllers-k8s/iam-chart@1.7.3` | 2 | warn | run human catalog promotion review |
 | `aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0` | 3 | warn | run human catalog promotion review |
 | `bitnami/mongodb@19.0.9` | 2 | warn | run human catalog promotion review |
 | `bitnami/mongodb@19.1.0` | 2 | warn | run human catalog promotion review |
 | `bitnami/mongodb@20.0.23` | 2 | warn | run human catalog promotion review |
+| `bitnami/mongodb@20.0.26` | 2 | warn | run human catalog promotion review |
 | `bitnami/nginx@24.0.4` | 2 | warn | run human catalog promotion review |
 | `bitnami/nginx@25.0.0` | 2 | warn | run human catalog promotion review |
 | `bitnami/nginx@25.2.19` | 2 | warn | run human catalog promotion review |
+| `bitnami/nginx@25.2.22` | 2 | warn | run human catalog promotion review |
 | `bitnami/postgresql@18.12.28` | 2 | warn | run human catalog promotion review |
-| `bitnami/postgresql@18.6.10` | 2 | warn | run human catalog promotion review |
-| `bitnami/postgresql@18.7.0` | 2 | warn | run human catalog promotion review |
-| `bitnami/redis@27.0.0` | 2 | warn | run human catalog promotion review |
-| `dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1` | 3 | warn | run human catalog promotion review |
 
 ## Main Gaps
 

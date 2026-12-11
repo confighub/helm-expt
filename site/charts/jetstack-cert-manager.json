@@ -8,10 +8,77 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/jetstack-cert-manager.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/jetstack-cert-manager.html",
   "counts": {
-    "versions": 3,
-    "bases": 6
+    "versions": 4,
+    "bases": 9
   },
   "versions": [
+    {
+      "version": "v1.21.3",
+      "page": "https://confighub.github.io/helm-expt/site/charts/jetstack-cert-manager-v1-21-3.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.3@sha256:b727f3975b17197b6bdb8319c8d5737cffe1782c78830e8410048774fe46f1ce",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.3 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "jetstack-cert-manager-v1-21-3-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-21-3-default.json"
+          },
+          "objectCount": 46,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6",
+            "objectSetDigest": "sha256:22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6"
+          }
+        },
+        {
+          "base": "crds-enabled",
+          "default": false,
+          "listing": {
+            "id": "jetstack-cert-manager-v1-21-3-crds-enabled",
+            "url": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-21-3-crds-enabled.json"
+          },
+          "objectCount": 46,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6",
+            "objectSetDigest": "sha256:22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6"
+          }
+        },
+        {
+          "base": "no-crds",
+          "default": false,
+          "listing": {
+            "id": "jetstack-cert-manager-v1-21-3-no-crds",
+            "url": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-21-3-no-crds.json"
+          },
+          "objectCount": 40,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:3611a973de53880c9b1f814eed9ad48c5ad5bbc30badc75a856c18f26ac1a1f8",
+            "objectSetDigest": "sha256:3611a973de53880c9b1f814eed9ad48c5ad5bbc30badc75a856c18f26ac1a1f8"
+          }
+        }
+      ]
+    },
     {
       "version": "v1.21.1",
       "page": "https://confighub.github.io/helm-expt/site/charts/jetstack-cert-manager-v1-21-1.html",
@@ -161,6 +228,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "v1.21.1",
+        "base": "default",
+        "listing": "jetstack-cert-manager-v1-21-1-default"
+      },
+      "to": {
+        "version": "v1.21.3",
+        "base": "default",
+        "listing": "jetstack-cert-manager-v1-21-3-default"
+      },
+      "added": 6,
+      "removed": 0,
+      "changed": 40,
+      "unchanged": 0,
+      "line": "From v1.21.1 to v1.21.3 on the default base, 40 of 40 objects change and 6 are added."
+    },
     {
       "from": {
         "version": "v1.21.0",

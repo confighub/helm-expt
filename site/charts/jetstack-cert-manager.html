@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>jetstack/cert-manager Helm chart · ConfigHub Workshop</title>
-  <meta name="description" content="The ConfigHub Workshop Catalog holds three versions and 6 bases of the Helm chart jetstack/cert-manager. See what changes between them, then use one in ConfigHub.">
+  <meta name="description" content="The ConfigHub Workshop Catalog holds four versions and 9 bases of the Helm chart jetstack/cert-manager. See what changes between them, then use one in ConfigHub.">
   <link rel="canonical" href="https://confighub.github.io/helm-expt/site/charts/jetstack-cert-manager.html">
   <link rel="sitemap" type="application/xml" href="https://confighub.github.io/helm-expt/site/sitemap.xml">
   <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub Workshop LLM index">
   <meta property="og:title" content="jetstack/cert-manager Helm chart · ConfigHub Workshop">
-  <meta property="og:description" content="The ConfigHub Workshop Catalog holds three versions and 6 bases of the Helm chart jetstack/cert-manager. See what changes between them, then use one in ConfigHub.">
+  <meta property="og:description" content="The ConfigHub Workshop Catalog holds four versions and 9 bases of the Helm chart jetstack/cert-manager. See what changes between them, then use one in ConfigHub.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://confighub.github.io/helm-expt/site/charts/jetstack-cert-manager.html">
   <style>
@@ -728,7 +728,7 @@
     .cw-mobile-nav { display: block; }
   }</style>
 </head>
-<body data-chart-page="jetstack/cert-manager" data-chart-description="The ConfigHub Workshop Catalog holds three versions and 6 bases of the Helm chart jetstack/cert-manager. See what changes between them, then use one in ConfigHub.">
+<body data-chart-page="jetstack/cert-manager" data-chart-description="The ConfigHub Workshop Catalog holds four versions and 9 bases of the Helm chart jetstack/cert-manager. See what changes between them, then use one in ConfigHub.">
 <a class="cw-skip" href="#cw-content">Skip to content</a>
 <div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="../index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="../packages.html">Packages</a><a href="../../ai-agents/">Coding Agents</a><a href="../charts/index.html">Configs</a><a href="../stack.html">Stacks</a><a href="../apps.html">Apps</a><a href="../plugins.html">Plugins</a><a href="../guides.html">Guides</a><a href="../docs.html">Docs</a><a class="nav-cta" href="../confighub.html">ConfigHub Server</a></span></nav></div></div>
 <div class="cw-layout no-toc">
@@ -756,32 +756,45 @@
   <header>
     
     <h1>Find, compare and use jetstack/cert-manager</h1>
-    <p class="lead">The Catalog holds three versions of the Helm chart jetstack/cert-manager, with 6 bases across them. The newest is v1.21.1. Each packaged preset pre-renders explicit Kubernetes YAML, and loading its OCI bundle into ConfigHub creates a shared base for environment variants.</p>
+    <p class="lead">The Catalog holds four versions of the Helm chart jetstack/cert-manager, with 9 bases across them. The newest is v1.21.3. Each packaged preset pre-renders explicit Kubernetes YAML, and loading its OCI bundle into ConfigHub creates a shared base for environment variants.</p>
     <p data-chart-what>Filed under Security and secrets. Use these pre-rendered manifests alongside upstream Helm or GitOps to inspect exact RBAC rules, CRDs, hook Jobs, and version-to-version YAML diffs before upgrading.</p>
-    <p data-chart-run-state>The Catalog pre-rendered all 6 presets to plain Kubernetes YAML and recorded SHA-256 digests you can inspect or diff with no account. Static rendering and package checks ran offline; live cluster deployment has not been executed here, so verify CRDs, hooks, and Secrets before applying.</p>
+    <p data-chart-run-state>The Catalog pre-rendered all 9 presets to plain Kubernetes YAML and recorded SHA-256 digests you can inspect or diff with no account. Static rendering and package checks ran offline; live cluster deployment has not been executed here, so verify CRDs, hooks, and Secrets before applying.</p>
     <p class="entry-steps-link"><a href="#use-in-confighub">Use this entry in ConfigHub</a> in five steps, from fetching its exact objects to promoting a change.</p>
     <p><a href="#versions">Pick a version</a> · <a href="#see-what-changes">See what changes</a> · <a href="./index.html">Back to the Catalog</a></p>
     <p class="chart-guide-links"><strong>Guides.</strong> <a href="../example-cert-manager.html">Open the worked cert-manager YAML walkthrough</a> to inspect all 40 rendered objects, startupcheck hook Jobs, and 6 CRDs. <a href="../d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack from Catalog entries</a> shows how to combine this chart with others and check them together.</p>
   </header>
   <main>
     <section class="at-a-glance" aria-label="At a glance">
-      <p><strong>What it is.</strong> <code>jetstack/cert-manager</code> v1.21.1, pre-rendered as 40 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install cert-manager into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 --space cert-manager --namespace cert-manager</code></p>
+      <p><strong>What it is.</strong> <code>jetstack/cert-manager</code> v1.21.3, pre-rendered as 46 Kubernetes objects in its <code>default</code> preset.</p>
+      <p><strong>Install cert-manager into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.3 --space cert-manager --namespace cert-manager</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
-      <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.1/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install) · <a href="../example-cert-manager.html">Worked walkthrough</a>.</p>
-      <p><strong>Needs first.</strong> Apply the missing CRDs server-side and leave existing CRDs under their current owner. Wait for every CRD to become established before the workload.</p>
-      <p><strong>Check it locally (no account, nothing is installed).</strong> <code>curl -fsSLO https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.1/revisions/default/r001/rendered/release-objects.yaml &amp;&amp; kubectl apply --dry-run=client -f release-objects.yaml</code> (<a href="https://confighub.github.io/helm-expt/site/sh/jetstack-cert-manager-v1-21-1/default/try-objects.sh">cluster test script</a>)</p>
-      <p><strong>OCI bundle.</strong> <code>oci://ghcr.io/confighub/configs/catalog/catalog-jetstack-cert-manager-v1-21-1-default:bundle-9d819144de3a@sha256:9d819144de3afe9a941cba7ed3ffdaa4a51ce32f1f12554b9fbf8049cbfdf75d</code>, signed by the <a href="https://github.com/confighub/helm-expt/blob/main/.github/workflows/catalog-oci-publish.yml">catalog OCI workflow</a>: <code>cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/configs/catalog/catalog-jetstack-cert-manager-v1-21-1-default@sha256:9d819144de3afe9a941cba7ed3ffdaa4a51ce32f1f12554b9fbf8049cbfdf75d</code></p>
-      <p><strong>Earlier location.</strong> <code>oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-jetstack-cert-manager-v1-21-1-default@sha256:9d819144de3afe9a941cba7ed3ffdaa4a51ce32f1f12554b9fbf8049cbfdf75d</code></p>
-      <p><strong>Which to use.</strong> Package to install into ConfigHub; bundle for <code>cub variant upload</code>, Argo CD or Flux; YAML to read or apply by hand.</p>
+      <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install) · <a href="../example-cert-manager.html">Worked walkthrough</a>.</p>
+      <p><strong>Render it locally (no account).</strong> Pull locally with <code>cub installer</code>. <a href="#use-in-confighub">Five steps below</a>.</p>
+      
+      <p><strong>Which to use.</strong> Package to install into ConfigHub; YAML to read or apply by hand.</p>
       <p><strong>Docs.</strong> <a href="../d/docs/user/model-and-vocabulary.html">Model</a> · <a href="../config.html">Helm in the Catalog</a>.</p>
     </section>
     <section aria-labelledby="versions">
       <h2 id="versions">Pick a version and a preset</h2>
       <p>Versions are listed newest first. Click Read YAML in any row to inspect the exact Kubernetes objects on GitHub, or pass the JSON record to your AI agent.</p>
       <p>Flattening (rendering once to plain YAML) shows whether manifests deliver directly via OCI, Argo CD, Flux, or kubectl, or carry a plan for ordered CRD and Secret setup.</p>
+      <article class="chart-version" data-chart-version="v1.21.3">
+        <h3 id="version-v1-21-3">v1.21.3 <span class="status good">newest</span></h3>
+        <p>3 rendered presets. The installer package has a reserved reference and is not published yet. <a href="./jetstack-cert-manager-v1-21-3.html">Open version detail page for v1.21.3</a>.</p>
+        <div class="card"><table>
+        <thead><tr><th>Preset</th><th>K8s objects</th><th>Flattening &amp; GitOps status</th><th>OCI bundle</th><th>Review flag</th><th>Inspect</th></tr></thead>
+        <tbody><tr><td>default <span class="status">default</span></td><td>46</td><td>not-assessed</td><td>Not published</td><td>None</td><td><a href="https://github.com/confighub/helm-expt/blob/main/recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/rendered/release-objects.yaml">Read YAML</a> · <a href="https://github.com/confighub/helm-expt/blob/main/recipes/jetstack/cert-manager/v1.21.3/effective-values.yaml">Values</a> · <a href="../listings/jetstack-cert-manager-v1-21-3-default.json">JSON</a></td></tr><tr><td>crds-enabled</td><td>46</td><td>not-assessed</td><td>Not published</td><td>None</td><td><a href="https://github.com/confighub/helm-expt/blob/main/recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/rendered/release-objects.yaml">Read YAML</a> · <a href="https://github.com/confighub/helm-expt/blob/main/recipes/jetstack/cert-manager/v1.21.3/effective-values-crds-enabled.yaml">Values</a> · <a href="../listings/jetstack-cert-manager-v1-21-3-crds-enabled.json">JSON</a></td></tr><tr><td>no-crds</td><td>40</td><td>not-assessed</td><td>Not published</td><td>None</td><td><a href="https://github.com/confighub/helm-expt/blob/main/recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/rendered/release-objects.yaml">Read YAML</a> · <a href="https://github.com/confighub/helm-expt/blob/main/recipes/jetstack/cert-manager/v1.21.3/effective-values-no-crds.yaml">Values</a> · <a href="../listings/jetstack-cert-manager-v1-21-3-no-crds.json">JSON</a></td></tr></tbody>
+      </table></div>
+      <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 8px; vertical-align: top; }
+        td { overflow-wrap: break-word; }
+        td code, td a { overflow-wrap: anywhere; }
+        th { color: var(--muted); font-weight: 600; }
+      </style>
+      </article>
       <article class="chart-version" data-chart-version="v1.21.1">
-        <h3 id="version-v1-21-1">v1.21.1 <span class="status good">newest</span></h3>
+        <h3 id="version-v1-21-1">v1.21.1</h3>
         <p>2 rendered presets. The installer package is published and signed. <a href="./jetstack-cert-manager-v1-21-1.html">Open version detail page for v1.21.1</a>.</p>
         <div class="card"><table>
         <thead><tr><th>Preset</th><th>K8s objects</th><th>Flattening &amp; GitOps status</th><th>OCI bundle</th><th>Review flag</th><th>Inspect</th></tr></thead>
@@ -833,13 +846,13 @@
       <form class="chart-compare-control" data-compare-control hidden>
         <fieldset>
           <legend>Before</legend>
-          <label>Version <select name="from-version"><option value="v1.21.1">v1.21.1</option><option value="v1.21.0" selected>v1.21.0</option><option value="v1.20.2">v1.20.2</option></select></label>
+          <label>Version <select name="from-version"><option value="v1.21.3">v1.21.3</option><option value="v1.21.1" selected>v1.21.1</option><option value="v1.21.0">v1.21.0</option><option value="v1.20.2">v1.20.2</option></select></label>
           <label>Base <select name="from-base"><option value="default" selected>default (default)</option><option value="crds-enabled">crds-enabled</option></select></label>
         </fieldset>
         <fieldset>
           <legend>After</legend>
-          <label>Version <select name="to-version"><option value="v1.21.1" selected>v1.21.1</option><option value="v1.21.0">v1.21.0</option><option value="v1.20.2">v1.20.2</option></select></label>
-          <label>Base <select name="to-base"><option value="default" selected>default (default)</option><option value="crds-enabled">crds-enabled</option></select></label>
+          <label>Version <select name="to-version"><option value="v1.21.3" selected>v1.21.3</option><option value="v1.21.1">v1.21.1</option><option value="v1.21.0">v1.21.0</option><option value="v1.20.2">v1.20.2</option></select></label>
+          <label>Base <select name="to-base"><option value="default" selected>default (default)</option><option value="crds-enabled">crds-enabled</option><option value="no-crds">no-crds</option></select></label>
         </fieldset>
         <button class="button primary" type="submit">Compare</button>
       </form>
@@ -848,24 +861,25 @@
       <h3 id="compare-command">Run the same diff yourself</h3>
       <p>These commands fetch the same two files and compare them on your machine, with no account. They follow the pair you choose above. <code>cub plugin install confighub/cub-workshop@v0.6.61</code> adds <code>cub config diff</code>.</p>
       <div data-compare-command><pre class="terminal-body"><code><span class="term-comment"># fetch the first retained file</span>
-<span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.0/revisions/default/r001/rendered/release-objects.yaml
-
-<span class="term-comment"># fetch the second retained file</span>
 <span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-1-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.1/revisions/default/r001/rendered/release-objects.yaml
 
+<span class="term-comment"># fetch the second retained file</span>
+<span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-3-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/rendered/release-objects.yaml
+
 <span class="term-comment"># check the bytes against the two listings</span>
-<span class="term-prompt">$</span> shasum -a 256 jetstack-cert-manager-v1-21-0-default.yaml jetstack-cert-manager-v1-21-1-default.yaml
-9e9b6442f769b8a02974ae801946207452f7f4990e873e007e4d32ec88d9cc09  jetstack-cert-manager-v1-21-0-default.yaml
+<span class="term-prompt">$</span> shasum -a 256 jetstack-cert-manager-v1-21-1-default.yaml jetstack-cert-manager-v1-21-3-default.yaml
 e07b13b5b7f193be263181e405388fc362e7850dc1bac9561cad4bb8f4609ad3  jetstack-cert-manager-v1-21-1-default.yaml
+22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6  jetstack-cert-manager-v1-21-3-default.yaml
 
 <span class="term-comment"># count what changes</span>
-<span class="term-prompt">$</span> cub config diff jetstack-cert-manager-v1-21-0-default.yaml jetstack-cert-manager-v1-21-1-default.yaml --summary
+<span class="term-prompt">$</span> cub config diff jetstack-cert-manager-v1-21-1-default.yaml jetstack-cert-manager-v1-21-3-default.yaml --summary
 
 <span class="term-comment"># list every changed field</span>
-<span class="term-prompt">$</span> cub config diff jetstack-cert-manager-v1-21-0-default.yaml jetstack-cert-manager-v1-21-1-default.yaml</code></pre></div>
+<span class="term-prompt">$</span> cub config diff jetstack-cert-manager-v1-21-1-default.yaml jetstack-cert-manager-v1-21-3-default.yaml</code></pre></div>
       <h3 id="stored-summaries">Read one line for each version step</h3>
       <p>These lines are the only diff content this page stores. Each one was computed when the site was generated, by the same code, on the default base of both versions.</p>
       <ul class="chart-summaries">
+        <li data-chart-summary="v1.21.1/default v1.21.3/default">From v1.21.1 to v1.21.3 on the default base, 40 of 40 objects change and 6 are added. <a href="?from=v1.21.1%2Fdefault&amp;to=v1.21.3%2Fdefault#see-what-changes" data-compare-from="v1.21.1/default" data-compare-to="v1.21.3/default">Compute this diff</a>.</li>
         <li data-chart-summary="v1.21.0/default v1.21.1/default">From v1.21.0 to v1.21.1 on the default base, 40 of 40 objects change. <a href="?from=v1.21.0%2Fdefault&amp;to=v1.21.1%2Fdefault#see-what-changes" data-compare-from="v1.21.0/default" data-compare-to="v1.21.1/default">Compute this diff</a>.</li>
         <li data-chart-summary="v1.20.2/default v1.21.0/default">From v1.20.2 to v1.21.0 on the default base, 40 of 42 objects change and 2 are removed. <a href="?from=v1.20.2%2Fdefault&amp;to=v1.21.0%2Fdefault#see-what-changes" data-compare-from="v1.20.2/default" data-compare-to="v1.21.0/default">Compute this diff</a>.</li>
       </ul>
@@ -876,107 +890,106 @@ e07b13b5b7f193be263181e405388fc362e7850dc1bac9561cad4bb8f4609ad3  jetstack-cert-
     <section class="entry-steps" aria-labelledby="use-in-confighub">
       <h2 id="use-in-confighub">Use this entry in ConfigHub</h2>
       <p>Every Catalog entry follows the same five-step model across Helm, NVIDIA AICR, Timoni, and YAML, whether run by you or your agent. Steps 1 and 2 inspect and diff rendered objects locally with no account; steps 3 to 5 load a ConfigHub base, customize variants, and deliver via OCI.</p>
-      <p><a href="../try.html#install-cub">Install the cub CLI</a> before running <code>cub</code> commands. Only step 2 needs a plugin: <code>cub config diff</code> comes from <code>cub plugin install confighub/cub-workshop@v0.6.61</code>. Command syntax for steps 3 to 5 comes from a <a href="../d/docs/user/live-walk-entry-steps-2026-10-08.html">recorded CLI walkthrough (2026-10-08)</a>, and applies to this entry only where a step badge says Run. These are the steps for v1.21.1, the newest version, on its default base.</p>
-      <div data-entry-steps="jetstack-cert-manager-v1-21-1-default">
-        <details class="entry-inputs" data-entry-inputs="jetstack-cert-manager-v1-21-1-default" open>
+      <p><a href="../try.html#install-cub">Install the cub CLI</a> before running <code>cub</code> commands. Only step 2 needs a plugin: <code>cub config diff</code> comes from <code>cub plugin install confighub/cub-workshop@v0.6.61</code>. Command syntax for step 3 comes from a <a href="../d/docs/user/live-walk-cub-package-install-2026-11-26.html">recorded run (2026-11-26)</a>, and for steps 4 and 5 from a <a href="../d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">recorded run (2026-11-27)</a>. It applies to this entry only where a step badge says Run. These are the steps for v1.21.3, the newest version, on its default base.</p>
+      <div data-entry-steps="jetstack-cert-manager-v1-21-3-default">
+        <details class="entry-inputs" data-entry-inputs="jetstack-cert-manager-v1-21-3-default" open>
         <summary>What is fixed, and what you supply</summary>
         <p><strong>Fixed when this entry was built.</strong> These went into the build, so the objects already carry them. To change one, build the entry again from its source.</p>
-        <ul class="entry-inputs-list"><li><code>chart</code> is <code>jetstack/cert-manager</code></li><li><code>version</code> is <code>v1.21.1</code></li><li><code>base</code> is <code>default</code></li><li><code>valuesProfile</code> is <code>recipes/jetstack/cert-manager/v1.21.1/effective-values.yaml</code></li><li><code>namespace</code> is <code>cert-manager</code></li><li><code>releaseName</code> is <code>cert-manager</code></li><li><code>capabilityProfile</code> is <code>{&quot;apiVersions&quot;:[],&quot;kubeVersion&quot;:&quot;1.30.0&quot;}</code></li></ul>
-        <p><strong>Yours to supply or check.</strong> The destination must have these before the objects are applied. The words in italics say what the Catalog knows about each.</p>
-        <ul class="entry-inputs-list"><li><code>challenges.acme.cert-manager.io</code>: cert-manager CRD staged before the default chart and its startup API check <em>Declared. Not checked on any destination.</em></li><li><code>orders.acme.cert-manager.io</code>: cert-manager CRD staged before the default chart and its startup API check <em>Declared. Not checked on any destination.</em></li><li><code>certificaterequests.cert-manager.io</code>: cert-manager CRD staged before the default chart and its startup API check <em>Declared. Not checked on any destination.</em></li><li><code>certificates.cert-manager.io</code>: cert-manager CRD staged before the default chart and its startup API check <em>Declared. Not checked on any destination.</em></li><li><code>clusterissuers.cert-manager.io</code>: cert-manager CRD staged before the default chart and its startup API check <em>Declared. Not checked on any destination.</em></li><li><code>issuers.cert-manager.io</code>: cert-manager CRD staged before the default chart and its startup API check <em>Declared. Not checked on any destination.</em></li></ul>
-        
+        <ul class="entry-inputs-list"><li><code>chart</code> is <code>jetstack/cert-manager</code></li><li><code>version</code> is <code>v1.21.3</code></li><li><code>base</code> is <code>default</code></li><li><code>valuesProfile</code> is <code>recipes/jetstack/cert-manager/v1.21.3/effective-values.yaml</code></li><li><code>namespace</code> is <code>cert-manager</code></li><li><code>releaseName</code> is <code>cert-manager</code></li><li><code>capabilityProfile</code> is <code>{&quot;apiVersions&quot;:[],&quot;kubeVersion&quot;:&quot;1.30.0&quot;}</code></li></ul>
+        <p><strong>Yours to supply or check.</strong> The listing records no input for the destination. The Catalog has not ruled one out for your cluster.</p>
       </details>
-        <span id="plan"></span><details class="entry-inputs" id="plan-jetstack-cert-manager-v1-21-1-default" data-entry-plan="jetstack-cert-manager-v1-21-1-default" open>
+        <span id="plan"></span><details class="entry-inputs" id="plan-jetstack-cert-manager-v1-21-3-default" data-entry-plan="jetstack-cert-manager-v1-21-3-default" open>
         <summary>This entry's plan, and how to test it</summary>
-        <p>These are the steps that plain objects cannot carry. ConfigHub stores them and does not carry them out. The words in italics say what the Catalog knows about each.</p>
-        <ul class="entry-inputs-list"><li><strong>Before you deliver.</strong> Apply the missing CRDs server-side and leave existing CRDs under their current owner. Wait for every CRD to become established before the workload. Who: delivery workflow. <em>Written down. Not run by the Catalog.</em></li></ul>
+        <p>The record lists no plan step for this entry.</p>
         
-        
-        <p><strong>Test the plain objects yourself.</strong> <a href="../sh/jetstack-cert-manager-v1-21-1/default/try-objects.sh">This script</a> tests the retained objects themselves with <code>kubectl</code>, and it needs no <code>cub</code> and no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
       </details>
         <div class="entry-step" data-step="get-objects" data-state="run-for-this-entry">
           <h3>1. Get the exact objects <span class="status good">Run for this entry</span></h3>
-          <p>The Catalog rendered this entry and retains its 40 objects in one file.</p>
-          <pre class="terminal-body"><code><span class="term-comment"># fetch the retained objects for this entry</span>
-<span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-1-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.1/revisions/default/r001/rendered/release-objects.yaml
+          <p>The Catalog rendered this entry and retains its 46 objects in one file.</p>
+          <p>An upload can create more Units than the objects counted here. The installer renders a Namespace, and the upload adds a Unit that holds the installer record.</p>
+          <p class="install-cub-note installer-command-note"><strong>Here is what the command does.</strong> cub installer is an open-source plugin for the cub CLI. cub installer setup pulls a catalog package and writes its Kubernetes files locally, leaving delivery to kubectl, Argo CD or Flux. The generated scripts stop before doing any work when the plugin or <code>kustomize</code> is missing.</p>
+  <pre class="terminal-body"><code><span class="term-comment"># fetch the retained objects for this entry</span>
+<span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-3-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/rendered/release-objects.yaml
 
 <span class="term-comment"># check the bytes against the listing</span>
-<span class="term-prompt">$</span> shasum -a 256 jetstack-cert-manager-v1-21-1-default.yaml
-e07b13b5b7f193be263181e405388fc362e7850dc1bac9561cad4bb8f4609ad3  jetstack-cert-manager-v1-21-1-default.yaml</code></pre>
+<span class="term-prompt">$</span> shasum -a 256 jetstack-cert-manager-v1-21-3-default.yaml
+22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6  jetstack-cert-manager-v1-21-3-default.yaml
+
+<span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.3@sha256:b727f3975b17197b6bdb8319c8d5737cffe1782c78830e8410048774fe46f1ce --base default --work-dir ./jetstack-cert-manager-v1-21-3-default --non-interactive --namespace cert-manager</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, crds-enabled. The Catalog holds 2 other versions, v1.20.2 and v1.21.0.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has 2 other bases in the Catalog, crds-enabled and no-crds. The Catalog holds 3 other versions, v1.20.2, v1.21.0 and v1.21.1.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the crds-enabled base of the same version</span>
-<span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-1-crds-enabled.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.1/revisions/crds-enabled/r001/rendered/release-objects.yaml
+<span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-3-crds-enabled.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/rendered/release-objects.yaml
 
 <span class="term-comment"># list what differs between the two bases</span>
-<span class="term-prompt">$</span> cub config diff jetstack-cert-manager-v1-21-1-default.yaml jetstack-cert-manager-v1-21-1-crds-enabled.yaml --summary
+<span class="term-prompt">$</span> cub config diff jetstack-cert-manager-v1-21-3-default.yaml jetstack-cert-manager-v1-21-3-crds-enabled.yaml --summary
 
-<span class="term-comment"># fetch the default base at version v1.21.0</span>
-<span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.0/revisions/default/r001/rendered/release-objects.yaml
+<span class="term-comment"># fetch the default base at version v1.21.1</span>
+<span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-1-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.1/revisions/default/r001/rendered/release-objects.yaml
 
-<span class="term-comment"># list what changed from v1.21.0 to v1.21.1</span>
-<span class="term-prompt">$</span> cub config diff jetstack-cert-manager-v1-21-0-default.yaml jetstack-cert-manager-v1-21-1-default.yaml --summary</code></pre>
+<span class="term-comment"># list what changed from v1.21.1 to v1.21.3</span>
+<span class="term-prompt">$</span> cub config diff jetstack-cert-manager-v1-21-1-default.yaml jetstack-cert-manager-v1-21-3-default.yaml --summary</code></pre>
         </div>
         <div class="entry-step" data-step="upload" data-state="not-run-for-this-entry">
           <h3>3. Upload it as a variant <span class="status open">Not run for this entry</span></h3>
-          <p>The Catalog has not uploaded this entry. The commands use its published literal configuration bundle.</p>
+          <p>The Catalog has not uploaded this entry. The commands use its signed installer package. <a href="../d/docs/user/live-walk-cub-package-install-2026-11-26.html">Read the log of the live walk on 2026-11-26</a>.</p>
+          <p>Replace each value in angle brackets with a name of your own. The entry id may already exist as a Space in your organization, and the package name as a Component.</p>
+          <p><code>cub package install</code> names the Component after the package. To choose its name, run step 1's <code>cub installer setup</code> and then <code>cub installer upload</code> with <code>--component</code>. In the run of 2026-11-26 for the nginx entry, both forms created the same Units.</p>
+          <p>In the walk of 2026-10-08, a Space named for the nginx entry's id and a Component named bitnami-nginx already existed, so the walk chose its own names.</p>
+          <p>The cub installer plugin reads your organization from <code>CUB_CONTEXT</code> and ignores <code>--context</code>. If you use a context other than your default, export <code>CUB_CONTEXT</code> first, or the plugin works in your default organization.</p>
           <pre class="terminal-body"><code><span class="term-comment"># sign in; steps 3 to 5 write to your ConfigHub organization</span>
 <span class="term-prompt">$</span> cub auth login
 
-<span class="term-comment"># preview the upload of the published bundle; nothing is written</span>
-<span class="term-prompt">$</span> cub variant upload --dry-run --component jetstack-cert-manager --variant default --space jetstack-cert-manager-v1-21-1-default --namespace cert-manager --create-namespace oci://ghcr.io/confighub/configs/catalog/catalog-jetstack-cert-manager-v1-21-1-default:bundle-9d819144de3a@sha256:9d819144de3afe9a941cba7ed3ffdaa4a51ce32f1f12554b9fbf8049cbfdf75d
+<span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.3@sha256:b727f3975b17197b6bdb8319c8d5737cffe1782c78830e8410048774fe46f1ce --base default --space &lt;your-space&gt; --namespace cert-manager --non-interactive
 
-<span class="term-comment"># upload the bundle as a base Space of Units</span>
-<span class="term-prompt">$</span> cub variant upload --component jetstack-cert-manager --variant default --space jetstack-cert-manager-v1-21-1-default --namespace cert-manager --create-namespace oci://ghcr.io/confighub/configs/catalog/catalog-jetstack-cert-manager-v1-21-1-default:bundle-9d819144de3a@sha256:9d819144de3afe9a941cba7ed3ffdaa4a51ce32f1f12554b9fbf8049cbfdf75d</code></pre>
+<span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
+<span class="term-prompt">$</span> cub installer upload --work-dir ./jetstack-cert-manager-v1-21-3-default --space &lt;your-space&gt; --component &lt;your-component&gt;
+
+<span class="term-comment"># list the Units the upload created</span>
+<span class="term-prompt">$</span> cub unit list --space &lt;your-space&gt;</code></pre>
         </div>
         <div class="entry-step" data-step="deploy" data-state="not-run-for-this-entry">
           <h3>4. Deploy it <span class="status open">Not run for this entry</span></h3>
-          <p>No delivery run is recorded for this entry. Argo CD has not run, Flux has not run, and kubectl has not run. The commands name the Target <code>workshop/target</code>, which <code>cub cluster up --name workshop</code> creates on a local kind cluster with Argo CD. Use your own Target for a real destination. The listing records 6 inputs that the destination must supply, so read them before you deploy. <a href="../d/docs/user/live-walk-bundle-route-2026-11-02.html">Read the log of the live walk on 2026-11-02</a>.</p>
-          <p>The target <code>workshop/target</code> comes from <code>cub cluster up --name workshop --no-k8sbot</code>, which makes a local kind cluster with Argo CD. In a run with cub v0.9.0, the same command without <code>--no-k8sbot</code> failed while it installed argobot.</p>
+          <p>No delivery run is recorded for this entry. Argo CD has not run, Flux has not run, and kubectl has not run. The commands name the Target <code>workshop/target</code>, which <code>cub cluster up --name workshop</code> creates on a local kind cluster with Argo CD. Use your own Target for a real destination. <a href="../d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">Read the log of the live walk on 2026-11-27</a>.</p>
+          <p>Use the Space name you chose in step 3. The upload also keeps a record of the package as a hidden Unit named <code>installer</code>. The variant does not clone it, so one publish deploys the rendered objects.</p>
+          <p>ConfigHub shows nothing when Argo CD fails to read a Release. Run <code>kubectl -n argocd get applications.argoproj.io</code> and read the Sync column, because Healthy alone is not a pass. In the walk, the Application was Synced and Healthy about 4.5 minutes after the publish, on a cluster made without k8sbot.</p>
+          <p>Make the cluster with <code>cub cluster up --name workshop --no-k8sbot</code>. That command creates two Spaces, a Target, a service account and a Trigger, opens ten ports on the machine, and installs Argo CD from an unpinned upstream manifest. Argo CD in the cluster pulls each Release from the ConfigHub server, so the cluster has to reach it.</p>
           <pre class="terminal-body"><code><span class="term-comment"># clone the base onto a Target as a dev variant</span>
-<span class="term-prompt">$</span> cub variant create dev jetstack-cert-manager-v1-21-1-default --target workshop/target --space-pattern &quot;template:jetstack-cert-manager-v1-21-1-default-dev&quot;
+<span class="term-prompt">$</span> cub variant create dev &lt;your-space&gt; --target workshop/target --space-pattern &quot;template:&lt;your-space&gt;-dev&quot;
 
-<span class="term-comment"># keep the plan's documents out of the Release, because Argo CD cannot apply them</span>
-<span class="term-prompt">$</span> cub unit delete --space jetstack-cert-manager-v1-21-1-default-dev --where &quot;Slug LIKE '%-bundleroute'&quot;
-
-<span class="term-comment"># keep the plan's documents out of the Release, because Argo CD cannot apply them</span>
-<span class="term-prompt">$</span> cub unit delete --space jetstack-cert-manager-v1-21-1-default-dev --where &quot;Slug LIKE '%-bundletargetrequirements'&quot;
-
-<span class="term-comment"># publish the Release that Argo CD or Flux pulls</span>
-<span class="term-prompt">$</span> cub release publish jetstack-cert-manager-v1-21-1-default-dev</code></pre>
+<span class="term-comment"># publish the Release that the cluster's Argo CD pulls</span>
+<span class="term-prompt">$</span> cub release publish &lt;your-space&gt;-dev</code></pre>
         </div>
         <div class="entry-step" data-step="promote" data-state="not-run-for-this-entry">
           <h3>5. Promote a change <span class="status open">Not run for this entry</span></h3>
-          <p>No promotion is recorded for this entry. Promotion copies a reviewed change from the shared base configuration to the dev environment variant without re-running Helm. <a href="../d/docs/user/live-walk-bundle-route-2026-11-02.html">Read the log of the live walk on 2026-11-02</a>.</p>
-          <p>The promotion changes the dev Space and publishes nothing. The change reaches the cluster only after the publish. In a run on another entry, an edit made to the variant survived the promotion.</p>
+          <p>No promotion is recorded for this entry. Promotion copies a reviewed change from the shared base configuration to the dev environment variant without re-running Helm. <a href="../d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">Read the log of the live walk on 2026-11-27</a>.</p>
+          <p>The promotion changes the dev Space and publishes nothing. The change reaches the cluster only after the publish. The promotion also adds the hidden <code>installer</code> Unit to the dev Space, without a Target, and the Release leaves it out.</p>
+          <p>The preview lists the whole installer record as added. In the walk, the preview of a one-field change to nginx ran to 57 lines, and about 50 of them were that record.</p>
           <pre class="terminal-body"><code><span class="term-comment"># preview what the dev variant would take from the base</span>
-<span class="term-prompt">$</span> cub variant promote jetstack-cert-manager-v1-21-1-default-dev --dry-run -o mutations
+<span class="term-prompt">$</span> cub variant promote &lt;your-space&gt;-dev --dry-run -o mutations
 
 <span class="term-comment"># promote once you have read the preview</span>
-<span class="term-prompt">$</span> cub variant promote jetstack-cert-manager-v1-21-1-default-dev --change-desc &quot;Pull the reviewed base forward&quot;
-
-<span class="term-comment"># keep the plan's documents out of the Release, because Argo CD cannot apply them</span>
-<span class="term-prompt">$</span> cub unit delete --space jetstack-cert-manager-v1-21-1-default-dev --where &quot;Slug LIKE '%-bundleroute'&quot;
-
-<span class="term-comment"># keep the plan's documents out of the Release, because Argo CD cannot apply them</span>
-<span class="term-prompt">$</span> cub unit delete --space jetstack-cert-manager-v1-21-1-default-dev --where &quot;Slug LIKE '%-bundletargetrequirements'&quot;
+<span class="term-prompt">$</span> cub variant promote &lt;your-space&gt;-dev --change-desc &quot;Pull the reviewed base forward&quot;
 
 <span class="term-comment"># publish the Release that carries the change</span>
-<span class="term-prompt">$</span> cub release publish jetstack-cert-manager-v1-21-1-default-dev</code></pre>
+<span class="term-prompt">$</span> cub release publish &lt;your-space&gt;-dev</code></pre>
         </div>
       </div>
-      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span> These steps are the <code>nextSteps</code> array of <a href="../listings/jetstack-cert-manager-v1-21-1-default.json">jetstack-cert-manager-v1-21-1-default.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
+      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span> These steps are the <code>nextSteps</code> array of <a href="../listings/jetstack-cert-manager-v1-21-3-default.json">jetstack-cert-manager-v1-21-3-default.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
     </section>
     <section aria-labelledby="other-bases" class="chart-other-bases">
       <h2 id="other-bases">Use another version or base</h2>
       <p>Every other base carries the same five steps, with its own states and commands, on the page of its version.</p>
       <ul>
-        <li><a href="./jetstack-cert-manager-v1-21-1.html#use-in-confighub">The same five steps on the page for v1.21.1</a> cover the base crds-enabled.</li>
+        <li><a href="./jetstack-cert-manager-v1-21-3.html#use-in-confighub">The same five steps on the page for v1.21.3</a> cover the bases crds-enabled, no-crds.</li>
+        <li><a href="./jetstack-cert-manager-v1-21-1.html#use-in-confighub">The same five steps on the page for v1.21.1</a> cover the bases default, crds-enabled.</li>
         <li><a href="./jetstack-cert-manager-v1-21-0.html#use-in-confighub">The same five steps on the page for v1.21.0</a> cover the bases default, crds-enabled.</li>
         <li><a href="./jetstack-cert-manager-v1-20-2.html#use-in-confighub">The same five steps on the page for v1.20.2</a> cover the bases default, crds-enabled.</li>
       </ul>
@@ -992,7 +1005,7 @@ e07b13b5b7f193be263181e405388fc362e7850dc1bac9561cad4bb8f4609ad3  jetstack-cert-
   <section class="technical-notes" aria-labelledby="technical-notes">
       <h2 id="technical-notes">Technical notes and disclaimers</h2>
       <ul>
-        <li>The plain-objects script stops before it applies anything. One step of the plan is yours to do first, and it prints it. When you run it again it applies the objects and ends. It does not wait for the workloads to start. The script does not run the steps the plan names for an upgrade or a delete.</li>
+        <li>The Catalog has not decided how this entry is kept, so it has no plain-objects test.</li>
       </ul>
     </section>
   </main>

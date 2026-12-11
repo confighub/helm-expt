@@ -1,0 +1,160 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "cloudnative-pg-cloudnative-pg-0.29.2"
+  chart: "cloudnative-pg/cloudnative-pg"
+  version: "0.29.2"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "cloudnative-pg/cloudnative-pg"
+    version: "0.29.2"
+    appVersion: "1.30.2"
+    sourceLock: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/source-lock.yaml"
+    dependencyLock: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/dependency-lock.yaml"
+    repository: "https://cloudnative-pg.github.io/charts"
+    packageSHA256: "9df3f074ecaa8af10277ad155899470618ea9a565d7c7c48187bdc7887655960"
+    licenses:
+      chart:
+        evidence: "LICENSE bundled in cloudnative-pg-0.29.0.tgz, archive SHA-256 668e065ff53508d58238788fd35b355a925060843629a951df0e6a9362e6d32f"
+        sourceURL: "https://github.com/cloudnative-pg/charts/blob/cloudnative-pg-v0.29.0/LICENSE"
+        spdx: "Apache-2.0"
+      images:
+        -
+          component: "CloudNativePG operator"
+          note: "Operator source license at v1.30.0; this entry does not install a PostgreSQL database image or claim licenses for all container dependencies."
+          sourceURL: "https://github.com/cloudnative-pg/cloudnative-pg/blob/v1.30.0/LICENSE"
+          spdx: "Apache-2.0"
+  recipe:
+    path: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/helm-plan.yaml"
+    chartDossier: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/chart-dossier.yaml"
+    controlPoints: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/control-points.yaml"
+    valueModel: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "cluster-rbac"
+      - "crds"
+      - "dependency-lock"
+      - "generated-facts"
+      - "helm-equivalence"
+      - "rendered-manifest-scan"
+      - "source-lock"
+      - "target-facts"
+      - "tpl-extension-slots"
+      - "variant-revision"
+      - "webhooks"
+  catalogStatus:
+    path: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/catalog-status.yaml"
+    status: "proof-grade"
+    supportLevel: "machine-proof-only"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: "needs-useful-variant"
+    userStatus: "proof-grade-needs-user-shaped-variant"
+    strongestEvidence: "render-parity"
+    proofLanes:
+      renderParity: "1/1"
+      inConfigHub: "0/1"
+      localLive: "0/1"
+      gitopsLive: "0/1"
+      liveParity: "0/1"
+    featureSummary: "crds;webhooks;values-schema;extension-slots;remote-dependencies;dependency-range-frozen"
+    hardGap: "-"
+    nextAction: "add at least one user-shaped variant before catalog promotion"
+  installerPackage:
+    path: "packages/cloudnative-pg/cloudnative-pg/0.29.2"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.29.2@sha256:e541c382f0afe46fd75bf1cc8064c32a89bb4c76498a8b54cf2bb9e1ca60e35d"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.29.2"
+    manifestDigest: "sha256:e541c382f0afe46fd75bf1cc8064c32a89bb4c76498a8b54cf2bb9e1ca60e35d"
+    layerDigest: "sha256:9a2015fa07929a00d67364db3c98ba920ac47c4984f352c9e45716151f23319e"
+    publicationReceipt: "runs/ghcr-packages/cloudnative-pg/v0.29.2.yaml"
+    name: "cloudnative-pg"
+    tag: "v0.29.2"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.29.2 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/cloudnative-pg@sha256:e541c382f0afe46fd75bf1cc8064c32a89bb4c76498a8b54cf2bb9e1ca60e35d"
+    installer: "packages/cloudnative-pg/cloudnative-pg/0.29.2/installer.yaml"
+    receipt: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "6d347fe0a1dfe9446e6492ae4bb85f318eaa5dd4d551f8195a0e3ab35a607cb8"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/cloudnative-pg/cloudnative-pg/0.29.2/bases/default"
+        default: true
+        description: "cloudnative-pg/cloudnative-pg default variant rendered from cloudnative-pg/cloudnative-pg@0.29.2"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/variants/default/variant.yaml"
+      namespace: "cnpg-system"
+      releaseName: "cloudnative-pg"
+      valuesProfile: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "default"
+        path: "packages/cloudnative-pg/cloudnative-pg/0.29.2/bases/default"
+        default: true
+        description: "cloudnative-pg/cloudnative-pg default variant rendered from cloudnative-pg/cloudnative-pg@0.29.2"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.29.2@sha256:e541c382f0afe46fd75bf1cc8064c32a89bb4c76498a8b54cf2bb9e1ca60e35d --base default --work-dir <tmp> --non-interactive --namespace cnpg-system"
+        helmReleaseObjectCount: 22
+        cubInstallObjectCountIncludingSupport: 23
+        semanticObjectMatches: "22/22"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||cnpg-system"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/revisions/default/r001/variant-revision.yaml"
+          digest: "7a13c8487e852796df39b4790e726eee3f2b3296a6388f992bc373f6f87348c0"
+          renderedObjectSetSHA256: "b97596c9b148427c22e15c86348f8c32f3ace35b78b540f288fe8796b0c177ef"
+          renderedObjects: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 22
+          helmObjectCount: 22
+          cubInstallObjectCountIncludingSupport: 23
+          semanticObjectMatches: "22/22"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "b97596c9b148427c22e15c86348f8c32f3ace35b78b540f288fe8796b0c177ef"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "b97596c9b148427c22e15c86348f8c32f3ace35b78b540f288fe8796b0c177ef"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "b97596c9b148427c22e15c86348f8c32f3ace35b78b540f288fe8796b0c177ef"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/cloudnative-pg/cloudnative-pg/0.29.2/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "b97596c9b148427c22e15c86348f8c32f3ace35b78b540f288fe8796b0c177ef"
