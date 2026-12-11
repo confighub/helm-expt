@@ -18,10 +18,10 @@ for css_rel in ("assets/site.css", "assets/vo-inline-skin.css"):
     if "@import url(" in s:
         errors.append(f"{css_rel}: contains render-blocking @import")
 
-# 2. Check all 54 walkthroughs
+# 2. Check all 55 walkthroughs
 wts = sorted(p for p in WT_DIR.glob("*.html") if p.name != "README.html")
-if len(wts) != 54:
-    errors.append(f"Expected 54 walkthrough HTML files, found {len(wts)}")
+if len(wts) != 55:
+    errors.append(f"Expected 55 walkthrough HTML files, found {len(wts)}")
 
 for p in wts:
     s = p.read_text(encoding="utf-8")
