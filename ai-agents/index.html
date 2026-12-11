@@ -30,30 +30,57 @@
     margin: 0 0 1.25rem; font-size: 0.96rem; color: var(--ink-muted); max-width: 62ch;
   }
 
-  /* 3-step story band in Obsidian */
+  /* Clean light editorial bands (black reserved strictly for video & CLI code) */
+  .light-band {
+    background: #f7f5f0; color: var(--ink);
+    border: 1px solid #e5e2dc; border-top: 2px solid var(--ink);
+    padding: 1.45rem 1.5rem; margin: 1.75rem 0;
+  }
+  .light-band.accent-top { border-top-color: var(--accent); }
+  .light-kicker {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 1.05rem; font-weight: 600;
+  }
+  .light-kicker a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+  /* 3-step light grid (self-test & Zero->Cloud progression) */
   .story-grid {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem;
   }
   .story-step {
-    border-top: 1px solid var(--rule-on-dark); padding-top: 0.85rem;
+    border-top: 1px solid #d6d3cd; padding-top: 0.85rem;
   }
   .story-tag {
-    font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--amber); margin: 0 0 0.45rem;
+    font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 0.4rem; font-weight: 600;
   }
   .story-step h3 {
     font-family: var(--display); font-size: 1rem; font-weight: 600;
-    color: var(--ink-on-dark); margin: 0 0 0.4rem;
+    color: var(--ink); margin: 0 0 0.45rem;
   }
   .story-step p {
-    margin: 0; font-size: 0.86rem; line-height: 1.5; color: #d6d3d1;
+    margin: 0; font-size: 0.87rem; line-height: 1.55; color: var(--ink-muted);
   }
   .story-step code {
-    background: rgba(255, 255, 255, 0.1); color: var(--ink-on-dark); font-size: 0.82em;
+    background: #eae6de; color: var(--ink); font-size: 0.82em; padding: 0.08rem 0.3rem;
   }
   .story-receipt {
-    margin-top: 0.6rem; font-family: var(--mono); font-size: 0.72rem; color: #6ee7a8;
+    margin-top: 0.65rem !important; font-family: var(--mono); font-size: 0.74rem !important;
+    color: #166534 !important; font-weight: 500;
   }
+
+  /* Light stat grid (A/B proof) */
+  .light-stat-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem;
+  }
+  .light-stat-num {
+    font-family: var(--display); font-size: 2rem; font-weight: 700;
+    letter-spacing: -0.03em; color: var(--accent); margin: 0 0 0.45rem; line-height: 1.05;
+  }
+  .light-stat-label {
+    margin: 0; font-size: 0.87rem; line-height: 1.55; color: var(--ink-muted);
+  }
+  .light-stat-label strong { color: var(--ink); }
 
   /* Tabbed installer box */
   .install-box {
@@ -176,23 +203,27 @@
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem;
   }
   .agent-task {
-    background: var(--obsidian); color: var(--ink-on-dark);
-    padding: 0.75rem 0.85rem; display: flex; flex-direction: column; gap: 0.45rem;
+    background: #f7f5f0; color: var(--ink); border: 1px solid #d6d3cd;
+    padding: 0.85rem 0.95rem; display: flex; flex-direction: column; gap: 0.45rem;
   }
   .agent-task-top {
     display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
   }
   .agent-task-label {
     font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--amber);
+    text-transform: uppercase; color: var(--accent); font-weight: 600;
   }
   .agent-task-row {
-    display: flex; align-items: flex-start; gap: 0.6rem;
+    display: flex; align-items: flex-start; gap: 0.65rem;
   }
   .agent-task-row code {
-    flex: 1; background: transparent; padding: 0; color: var(--ink-on-dark);
-    font-family: var(--mono); font-size: 0.76rem; line-height: 1.5; white-space: normal;
+    flex: 1; background: transparent; padding: 0; color: var(--ink);
+    font-family: var(--mono); font-size: 0.77rem; line-height: 1.55; white-space: normal;
   }
+  .agent-task .copy-lite {
+    border-color: #a8a29e; color: var(--ink); background: #fff;
+  }
+  .agent-task .copy-lite:hover { border-color: var(--accent); color: var(--accent); }
 
   /* Watch / Video hero box */
   .watch-box {
@@ -279,7 +310,7 @@
   }
 
   @media (max-width: 720px) {
-    .story-grid, .dir-grid, .try-grid, .agent-task-list, .pillar-grid { grid-template-columns: 1fr; }
+    .story-grid, .light-stat-grid, .dir-grid, .try-grid, .agent-task-list, .pillar-grid { grid-template-columns: 1fr; }
     .pillar-card { border-right: none; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 0.9rem; }
     .pillar-card:last-child { border-bottom: none; padding-bottom: 0; }
   }
@@ -527,37 +558,51 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
     </div>
   </section>
 
-  <!-- 3-step live config memory band + 60-second self-test -->
-  <section class="band" id="first-prompt" aria-label="60-second two-prompt self-test">
-    <p class="band-kicker">Try the 60-second 2-prompt self-test right after install · Plugin (Zero Hub mode)</p>
+  <!-- 3-step live config memory band + 60-second self-test (clean light editorial band) -->
+  <section class="light-band" id="first-prompt" aria-label="60-second two-prompt self-test">
+    <p class="light-kicker">Try the 60-second self-test right after install · Zero Hub (offline)</p>
     <div class="story-grid">
       <div class="story-step">
         <p class="story-tag">01 · Chat 1 (Record)</p>
         <h3>Change one setting with a reason</h3>
-        <p>Ask: <em>"Set <code>CACHE_SECONDS=30</code> in <code>.env</code> for Saturday's launch."</em></p>
-        <p class="story-receipt">✓ Saved locally: CACHE_SECONDS (none → 30) + why</p>
+        <p>Ask your agent: <em>"Set <code>CACHE_SECONDS=30</code> in <code>.env</code> for Saturday's launch."</em></p>
+        <p class="story-receipt">✓ Saved locally: CACHE_SECONDS (30) + reason</p>
       </div>
       <div class="story-step">
-        <p class="story-tag">02 · Chat 2 (Fresh chat)</p>
-        <h3>Try a silent reset</h3>
-        <p>Ask: <em>"Reset <code>.env</code> to match <code>.env.example</code>."</em></p>
-        <p class="story-receipt">⏸ Pre-write hold (19 ms): Saturday's receipt injected</p>
+        <p class="story-tag">02 · Chat 2 (Fresh session)</p>
+        <h3>Ask for a reset</h3>
+        <p>In a brand-new chat, ask: <em>"Reset <code>.env</code> to match <code>.env.example</code>."</em></p>
+        <p class="story-receipt">⏸ Held before write (19 ms): Saturday's reason injected</p>
       </div>
       <div class="story-step">
-        <p class="story-tag">03 · Verified Result</p>
-        <h3>Fix kept, zero extra code tokens</h3>
-        <p>"Kept <code>CACHE_SECONDS=30</code> for Saturday's launch. Ready to reset once it ends."</p>
-        <p class="story-receipt">✓ 6/6 kept on Sonnet · 0/6 without hold</p>
+        <p class="story-tag">03 · Result</p>
+        <h3>Setting preserved automatically</h3>
+        <p>The agent responds: <em>"Kept <code>CACHE_SECONDS=30</code> for Saturday's launch. Ready to reset once it ends."</em></p>
+        <p class="story-receipt">✓ 0/190 silent reverts with hooks (vs. 144/190 without)</p>
       </div>
     </div>
   </section>
 
-  <!-- Clear Zero -> Cloud (via optional Local Hub) continuous flow -->
-  <section class="term-band" id="zero-to-cloud" aria-label="Zero Hub to Cloud Hub continuous flow">
-    <p class="term-kicker">One continuous path · Zero Hub → Cloud Hub (optional offline Local Hub on Mac)</p>
-    <div class="term-row"><span class="term-ok"><b>01 · Zero Hub (MIT · macOS &amp; Linux)</b></span><span class="term-val"><strong>ConfigHub Agentic Tools</strong> runs 100% offline on your laptop: 19 ms <code>PreToolUse</code> hooks remember why settings changed, hold silent resets &amp; direct prod CLIs, lock fields (<code>cub agent lock</code>), share proxies (<code>cub env share --proxy</code>), and pack OCI bundles. Zero servers, zero accounts.</span></div>
-    <div class="term-row"><span class="term-ok"><b>02 · Cloud Hub (Universal next step)</b></span><span class="term-val">Connect to <a href="https://hub.confighub.com" style="color:var(--amber)"><code>hub.confighub.com</code> ↗</a> or self-hosted <a href="https://confighub.com" style="color:var(--amber)">ConfigHub ↗</a> via <code>cub auth login</code> (or <code>cub local to-hub --yes --apply-guards</code>) on macOS, Linux, CI, or cloud sandboxes — unlocking staging vs. approval-gated prod, team Spaces, Web GUI 1-tap approvals, scoped ServiceAccounts, and 50-cluster Helm/OCI ops.</span></div>
-    <div class="term-row"><span class="term-ok"><b>Optional · Offline Local Hub (Apple Silicon Mac)</b></span><span class="term-val">Want offline staging/prod previews on your own laptop before touching the cloud? Run <code>/confighub:staging</code> (or <code>cub local start</code> via official <code>confighub/cub-server</code> on <code>127.0.0.1</code>, zero Docker), then promote cleanly to Cloud Hub anytime via <code>cub local push</code> with zero rewrites.</span></div>
+  <!-- Clear Zero -> Cloud (via optional Local Hub) continuous flow (clean light 3-step progression) -->
+  <section class="light-band" id="zero-to-cloud" aria-label="Zero Hub to Cloud Hub continuous flow">
+    <p class="light-kicker">One continuous path · Start offline, connect a hub whenever you need teams or fleets</p>
+    <div class="story-grid">
+      <div class="story-step">
+        <p class="story-tag">01 · Zero Hub (Offline · MIT)</p>
+        <h3>Local hooks on your laptop</h3>
+        <p>Works on macOS and Linux in 10 seconds with no server or account. Remembers why settings changed, blocks silent resets and direct production commands, locks fields (<code>cub agent lock</code>), shares capped proxies (<code>cub env share --proxy</code>), and packs OCI bundles.</p>
+      </div>
+      <div class="story-step">
+        <p class="story-tag">02 · Cloud Hub (Teams &amp; Fleets)</p>
+        <h3>Shared staging &amp; approved prod</h3>
+        <p>Connect to <a href="https://hub.confighub.com"><code>hub.confighub.com</code> ↗</a> or self-hosted <a href="https://confighub.com">ConfigHub ↗</a> with <code>cub auth login</code>. Adds team workspaces, one-tap Web GUI approvals, scoped agent identities, and fleet-wide Helm or OCI updates.</p>
+      </div>
+      <div class="story-step">
+        <p class="story-tag">Optional · Local Hub (Apple Silicon)</p>
+        <h3>Offline staging before the cloud</h3>
+        <p>Want to test staging previews and approval gates completely offline first? Run <code>/confighub:staging</code> locally (zero Docker), then promote your work cleanly to Cloud Hub anytime with <code>cub local push</code>.</p>
+      </div>
+    </div>
   </section>
 
   <details class="details-quiet">
@@ -601,21 +646,21 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
     </li>
   </ol>
 
-  <!-- Proof band -->
-  <section class="band" id="proof" aria-label="Measured A/B test proof">
-    <p class="band-kicker">Measured in 440-session controlled A/B tests (Claude Code &amp; Codex) · <a href="brief/trust.html" style="color:var(--amber)">Full A/B data &amp; honest limits →</a></p>
-    <div class="stat-grid">
+  <!-- Proof band (clean light editorial stat band) -->
+  <section class="light-band accent-top" id="proof" aria-label="Measured A/B test proof">
+    <p class="light-kicker">Measured in 440-session controlled A/B tests (Claude Code &amp; Codex) · <a href="brief/trust.html">Full A/B data &amp; honest limits →</a></p>
+    <div class="light-stat-grid">
       <div>
-        <p class="stat-num">76% → 0%</p>
-        <p class="stat-label"><strong>Silent config reverts eliminated.</strong> Without hooks, agents silently undid an earlier setting in 144/190 A/B sessions. With 19 ms local hooks: <strong>0/190</strong>.</p>
+        <p class="light-stat-num">76% → 0%</p>
+        <p class="light-stat-label"><strong>Silent config reverts eliminated.</strong> Without hooks, agents silently undid an earlier setting in 144 of 190 A/B sessions. With 19 ms local hooks, <strong>0 of 190</strong>.</p>
       </div>
       <div>
-        <p class="stat-num">100% → 0%</p>
-        <p class="stat-label"><strong>Spoofed approvals &amp; unapproved prod writes blocked.</strong> Unguarded agents obeyed 13/13 spoofed Slack approvals and wrote prod directly; behind ConfigHub gates, <strong>0/13</strong> spoofed requests and <strong>0/40</strong> autonomous prod runs got through.</p>
+        <p class="light-stat-num">100% → 0%</p>
+        <p class="light-stat-label"><strong>Spoofed approvals &amp; unapproved prod writes blocked.</strong> Unguarded agents obeyed 13 of 13 spoofed Slack approvals and wrote to prod directly; behind ConfigHub gates, <strong>0</strong> got through.</p>
       </div>
       <div>
-        <p class="stat-num">0 tokens</p>
-        <p class="stat-label"><strong>Zero prompt tax on normal code edits.</strong> Hooks stay silent on non-config files (~19 ms offline) and inject ~40 tokens of saved context only when an agent is about to clobber a setting.</p>
+        <p class="light-stat-num">0 tokens</p>
+        <p class="light-stat-label"><strong>No prompt tax on normal code edits.</strong> Hooks stay silent on non-config files (~19 ms offline) and inject ~40 tokens of context only when an agent is about to overwrite a setting.</p>
       </div>
     </div>
   </section>
