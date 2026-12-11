@@ -129,8 +129,73 @@
     font-family: var(--mono); font-size: 0.7rem; color: var(--ink-muted); text-align: right;
   }
 
+  /* Welcome / Try Now 3-way start area */
+  .try-box {
+    border: 1px solid var(--rule); border-top: 2px solid var(--ink);
+    background: #fff; padding: 1.3rem 1.4rem; margin: 0 0 2.1rem;
+  }
+  .try-kicker {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 0.45rem; font-weight: 600;
+  }
+  .try-intro {
+    margin: 0 0 1.15rem; font-size: 0.96rem; line-height: 1.55; color: var(--ink); max-width: 68ch;
+  }
+  .try-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem;
+  }
+  .try-card {
+    border-top: 1px solid var(--rule); padding-top: 0.8rem;
+  }
+  .try-num {
+    font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 0.3rem; font-weight: 600;
+  }
+  .try-card h3 {
+    font-family: var(--display); font-size: 1rem; font-weight: 600;
+    margin: 0 0 0.35rem; color: var(--ink);
+  }
+  .try-card p {
+    margin: 0 0 0.65rem; font-size: 0.84rem; line-height: 1.48; color: var(--ink-muted);
+  }
+  .try-links {
+    list-style: none; margin: 0; padding: 0; font-size: 0.84rem; line-height: 1.55;
+  }
+  .try-links li { padding: 0.18rem 0; }
+  .try-links a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .try-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .agent-tasks {
+    margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+  }
+  .agent-tasks-hd {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink); margin: 0 0 0.7rem; font-weight: 600;
+  }
+  .agent-task-list {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem;
+  }
+  .agent-task {
+    background: var(--obsidian); color: var(--ink-on-dark);
+    padding: 0.75rem 0.85rem; display: flex; flex-direction: column; gap: 0.45rem;
+  }
+  .agent-task-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  }
+  .agent-task-label {
+    font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--amber);
+  }
+  .agent-task-row {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+  }
+  .agent-task-row code {
+    flex: 1; background: transparent; padding: 0; color: var(--ink-on-dark);
+    font-family: var(--mono); font-size: 0.76rem; line-height: 1.5; white-space: normal;
+  }
+
   @media (max-width: 720px) {
-    .story-grid, .dir-grid { grid-template-columns: 1fr; }
+    .story-grid, .dir-grid, .try-grid, .agent-task-list { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -164,9 +229,88 @@
   <p class="lead">Stops coding agents from silently resetting <code>.env</code>, pasting live Stripe/OpenAI keys into test runs, or pushing straight to Vercel, Fly.io, or Heroku production. Works locally in 10 seconds with zero servers or accounts — then scales to staging hubs and 50-cluster fleets whenever you're ready.</p>
 
   <div class="hero-actions">
-    <a class="btn-mono" href="#install">Install in 10s ↓</a>
+    <a class="btn-mono" href="#try-now">Try now (5–10 min) ↓</a>
+    <a class="btn-mono btn-ghost" href="#install">Install in 10s ↓</a>
     <a class="btn-mono btn-ghost" href="brief/with/vercel-stripe.html">Vercel, Fly &amp; Stripe guide →</a>
   </div>
+
+  <!-- Welcoming Try Now area: 3 ways to get started (5-10 min each) + Agent Task list -->
+  <section class="try-box" id="try-now" aria-label="Try now — three ways to get started">
+    <p class="try-kicker">Try now · 5–10 minutes · Any order, or all at once</p>
+    <p class="try-intro">Hi — we want you to enjoy trying this out and to make it easy and quick. Here are three ways to get started. Do them in any order, or at the same time. Each takes 5–10 minutes and not more:</p>
+
+    <div class="try-grid">
+      <div class="try-card">
+        <p class="try-num">01 · Short intro (Read · Slides · Video)</p>
+        <h3>See what ConfigHub is for</h3>
+        <p>Plain-English overview, slides, and short silent clips — no install required.</p>
+        <ul class="try-links">
+          <li><a href="brief/index.html">5-page Editorial Brief →</a> (text)</li>
+          <li><a href="brief/factory-deck.html">8-slide Journey &amp; Ops Factory Deck →</a> (slides)</li>
+          <li><a href="brief/demos.html">15–20s Video Demos →</a> (video)</li>
+          <li><a href="storyboards.html">4 Interactive Storyboards →</a> (incl. NIST PQC)</li>
+        </ul>
+      </div>
+
+      <div class="try-card">
+        <p class="try-num">02 · Old-school tutorial for humans</p>
+        <h3>Just follow the steps</h3>
+        <p>Install locally in 10 seconds, then run a hands-on guide step by step.</p>
+        <ul class="try-links">
+          <li><a href="#install">Install in 1 command ↓</a> + <a href="#first-prompt">60s self-test ↓</a></li>
+          <li><a href="brief/with/vercel-stripe.html">Guide 01: Vercel, Fly, Supabase &amp; Stripe →</a></li>
+          <li><a href="brief/with/rex.html">Guide 02: Rex + OSC 7501 →</a> · <a href="brief/with/env-share.html">Share <code>.env</code> →</a></li>
+          <li><a href="docs/examples/walkthroughs/README.html">All 54 Runnable Walkthroughs →</a></li>
+        </ul>
+      </div>
+
+      <div class="try-card">
+        <p class="try-num">03 · AI-led interactive guide</p>
+        <h3>Point your favourite agent at it</h3>
+        <p>Copy any task below into Claude Code, Codex CLI, or Antigravity and let it walk you through live.</p>
+        <ul class="try-links">
+          <li><a href="#for-your-agent">Copy a 5-min agent task below ↓</a></li>
+          <li><a href="mini.md">Install spec (<code>mini.md</code>) ↗</a></li>
+          <li><a href="brief/with/index.md">Full agent guide router (<code>index.md</code>) ↗</a></li>
+          <li><a href="brief/trust.html">440-session proof &amp; honest limits →</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="agent-tasks" id="for-your-agent">
+      <p class="agent-tasks-hd">Things to give your favourite agent to do (click Copy and paste into Claude Code, Codex, or Antigravity)</p>
+      <div class="agent-task-list">
+        <div class="agent-task">
+          <div class="agent-task-top"><span class="agent-task-label">Task 1 · Install &amp; Live Catch (5 min)</span></div>
+          <div class="agent-task-row">
+            <code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md, show me the MIT license and footprint, ask before installing, then walk me through a live silent-revert catch on this repo.</code>
+            <button class="copy-lite" type="button" data-copy>Copy</button>
+          </div>
+        </div>
+        <div class="agent-task">
+          <div class="agent-task-top"><span class="agent-task-label">Task 2 · Read-Only Repo Audit (5 min)</span></div>
+          <div class="agent-task-row">
+            <code>Read https://confighub.github.io/helm-expt/ai-agents/brief/with/vercel-stripe.md and run a read-only config audit of this repo (confighub repo inventory .). Tell me what prod commands and secrets it would guard before writing anything.</code>
+            <button class="copy-lite" type="button" data-copy>Copy</button>
+          </div>
+        </div>
+        <div class="agent-task">
+          <div class="agent-task-top"><span class="agent-task-label">Task 3 · Share .env Without Slack (5 min)</span></div>
+          <div class="agent-task-row">
+            <code>Read https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md and walk me through sharing a safe test-mode .env + capped proxy for this app using cub env share --mode test --proxy (zero secrets on disk).</code>
+            <button class="copy-lite" type="button" data-copy>Copy</button>
+          </div>
+        </div>
+        <div class="agent-task">
+          <div class="agent-task-top"><span class="agent-task-label">Task 4 · Pick Best Guide for This Repo (10 min)</span></div>
+          <div class="agent-task-row">
+            <code>Read https://confighub.github.io/helm-expt/ai-agents/brief/with/index.md and recommend the single best guide for this repo (Vercel/Fly, Rex OSC 7501, multi-agent, nono sandbox, Helm fleet, or NIST PQC via OCI), then run it interactively with me.</code>
+            <button class="copy-lite" type="button" data-copy>Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- 10-second tabbed installer (above the fold) -->
   <h2 class="section-hd" id="install" style="margin-top:1.75rem">Install in one command</h2>
@@ -330,7 +474,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
       <h3>Brief, Guides &amp; Walkthroughs</h3>
       <ul class="dir-list">
         <li><a href="brief/index.html">Short Brief (5 pages)</a><span>Narrative</span></li>
-        <li><a href="brief/with/index.html">Using ConfigHub (6 guides)</a><span>HTML + .md</span></li>
+        <li><a href="brief/with/index.html">Using ConfigHub (7 guides)</a><span>HTML + .md</span></li>
         <li><a href="docs/examples/walkthroughs/README.html">All 54 Runnable Walkthroughs</a><span>Interactive</span></li>
         <li><a href="brief/starters.html">Starters (17 YAML + 3 GitOps)</a><span>starters.md</span></li>
         <li><a href="brief/stories.html">Field Stories (34 transcripts)</a><span>stories.md</span></li>
