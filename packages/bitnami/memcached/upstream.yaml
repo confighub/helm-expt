@@ -7,7 +7,7 @@ type: helm
 repository: https://charts.bitnami.com/bitnami
 chart: memcached
 # The newest chart version packaged here.
-version: 8.8.8
+version: 8.8.10
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/memcached:<tag> --space <space>
 name: memcached
@@ -15,3 +15,4 @@ name: memcached
 versions:
   - {directory: 8.5.5, tag: v8.5.5}
   - {directory: 8.8.8, tag: v8.8.8}
+  - {directory: 8.8.10, tag: v8.8.10}
