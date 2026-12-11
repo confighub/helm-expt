@@ -7,7 +7,7 @@ type: helm
 repository: https://argoproj.github.io/argo-helm
 chart: argo-cd
 # The newest chart version packaged here.
-version: 10.20.0
+version: 10.20.9
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:<tag> --space <space>
 name: argo-cd-helm
@@ -19,3 +19,4 @@ versions:
   - {directory: 10.2.1, tag: v10.2.1}
   - {directory: 10.7.0, tag: v10.7.0}
   - {directory: 10.20.0, tag: v10.20.0}
+  - {directory: 10.20.9, tag: v10.20.9}
