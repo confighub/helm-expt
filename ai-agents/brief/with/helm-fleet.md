@@ -53,3 +53,10 @@ cub draft propose <space>/<draft-name> --request-review <human-owner>
 2. Confirm `cub agent status --json` attributes the session (`agent_id` + `session_id`).
 3. Present the exact diff, affected cluster count, and ChangeOrder/Web GUI link to the human owner for 1-tap production approval (`cub variant approve --change-order <space>/<slug>`).
 4. Delivery happens automatically via OCI to Argo CD, Flux, or `cub` targets once approved.
+
+## 6. Fleet Blitz Example: Post-Quantum Cryptography (NIST `ML-KEM` / `ML-DSA`) via OCI
+
+- Interactive storyboard: `https://confighub.github.io/helm-expt/ai-agents/storyboards.html#pqc-fleet`
+- Slide 6 architecture diagram: `https://confighub.github.io/helm-expt/ai-agents/agentic-ops.html#slide-6`
+- 64s silent demo video: `https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/05-slide6-pqc-fleet-blitz-oci.mp4`
+- Workflow: query legacy `TLSv1.2`/`RSA-2048` workloads via `cub unit list --where`, patch the shared base once to `TLSv1.3` + `X25519MLKEM768` + `ML-DSA-65` with a fail-closed Policy Trigger, rehearse in isolated sandboxes via `cub bundle`, approve once (`cub variant approve --change-order`), and prove fleet compliance via `cub audit`.
