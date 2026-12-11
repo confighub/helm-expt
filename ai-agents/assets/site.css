@@ -71,8 +71,8 @@ section { scroll-margin-block-start: 1rem; }
   letter-spacing: .03em; text-transform: uppercase; text-decoration: none; color: var(--ink);
 }
 .eyebrow::before {
-  content: ""; width: 1.15rem; height: 1.15rem; border-radius: 2px;
-  background: linear-gradient(180deg, var(--ink) 0 22%, transparent 22% 38%, var(--muted) 38% 60%, transparent 60% 76%, var(--link) 76% 100%);
+  content: ""; width: 1.35rem; height: 1.35rem;
+  background: url("confighub-logo.svg") center/contain no-repeat;
 }
 .topnav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .9rem; font-family: var(--mono); }
 .topnav a {

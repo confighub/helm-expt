@@ -82,7 +82,18 @@ a:hover { text-decoration: underline; }
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
 }
+.mast-right a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+.mast-right a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 /* Page switcher strip (subtle, low-density) */
 .pager-top {
@@ -843,6 +854,16 @@ h1 code {
   gap: 1.25rem;
 }
 .foot-nav a { color: var(--ink); font-weight: 500; }
+.legal-note {
+  margin: 0.65rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  opacity: 0.85;
+}
+.legal-note a { color: var(--ink-muted); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.legal-note a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 @media (max-width: 700px) {
   .stat-grid, .cols-2, .cols-3 { grid-template-columns: 1fr; }
