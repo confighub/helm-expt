@@ -15,7 +15,7 @@ Every runbook is paired with a clean human walkthrough page (`.html`) and 15-sec
 | 06 | Month 1 → Q1 (Fleet) | **Helm CVEs, 50-Cluster Rightsizing & AI Ops Factory** | Kubernetes manifests, Helm charts, Argo CD / Flux, multi-cluster Spaces | `https://confighub.github.io/helm-expt/ai-agents/brief/with/helm-fleet.md` | `../docs/examples/walkthroughs/starter-argocd-ai.html` |
 | 07 | Preview Blueprint | **Cloud Managed Agents (Anthropic WAG / OIDC → ServiceAccount)** | Cloud coding-agent runners, OIDC/SPIFFE, zero static prod creds | `https://confighub.github.io/helm-expt/ai-agents/brief/with/managed-agents.md` | `brief/with/managed-agents.html` |
 
-## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.62+, MIT)
+## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.63+, MIT)
 
 ```bash
 claude plugin marketplace add confighubai/confighub-mini-plugin

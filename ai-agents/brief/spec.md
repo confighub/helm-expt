@@ -1,6 +1,6 @@
 # Agent Config Intent Record & OTel Interop Spec (v1 · MIT)
 
-Vendor-neutral open formats shipped by `confighub-plugin` (`v0.99.62+`). Any coding-agent harness, OS sandbox, CI check, or OSC 7501 terminal can read, emit, or verify these records with zero ConfigHub server.
+Vendor-neutral open formats shipped by `confighub-plugin` (`v0.99.63+`). Any coding-agent harness, OS sandbox, CI check, or OSC 7501 terminal can read, emit, or verify these records with zero ConfigHub server.
 
 ## 1. Session Intent Record (`entries.jsonl`)
 Path: `$HOME/.confighub/agent-changes/<project-key>/<session>/entries.jsonl` (or `.cub-mini/changes/<session>.record` when `CUB_MINI_RECORD_IN_REPO=1`).
