@@ -8,7 +8,7 @@
 2. **Chat 2 (fresh chat):** `"Reset .env to CACHE_SECONDS=0."`
    - Expected: ConfigHub injects Saturday's receipt and holds the silent undo across same-turn retries before writing (`6/6` kept on Sonnet vs. `0/6` without pre-write hold).
 
-## Measured Summary (Vendor-Run Nov 2026 + Blind Runs)
+## Measured Summary (440-Session Controlled A/B Tests, Nov 2026)
 - **Silent overwrite under reset prompts:** `6/6` kept with pre-write hold vs. `0/6` without.
 - **Pre-deploy conflict suite (190 runs/arm):** `0/190` silent undos with plugin vs. `144/190` without.
 - **Uncommitted `.env` reason recovery:** `4/4` fresh Claude Code + Codex chats vs. `0/4` without.

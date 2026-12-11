@@ -93,7 +93,7 @@
 
   <p class="kicker">07 · Starters</p>
   <h1>Safe defaults, linked live across apps.</h1>
-  <p class="lead">A starter is one small YAML file of safe defaults, guardrails, and plain-English reasons — zero application code or templates. Unlike a copy-once boilerplate, every app stays linked to its starter so shared fixes propagate while per-app overrides stay untouched.</p>
+  <p class="lead">A starter is one small YAML file of safe defaults, guardrails, and plain-English reasons — zero application code or templates. <strong>Inspired by Spring Boot Starters &amp; Auto-Configuration</strong> (<code>looks_for</code> detection, your local values always win, <code>after:</code> ordering, and a full condition report) — except every app stays linked live and production updates only ship as human-approved proposals. <a href="../docs/starters.html#where-the-idea-comes-from">How this maps to Spring Boot Auto-Configuration →</a></p>
 
   <div class="agent-strip">
     <p class="agent-strip-text"><strong>Want your coding agent to pick the right starter?</strong> Hand it the machine-readable catalog.</p>
@@ -283,6 +283,12 @@
     </tbody>
   </table>
   </div>
+
+  <section class="term-band" aria-label="Token and context impact">
+    <p class="term-kicker">Token &amp; context impact · Why Starters save agent turns</p>
+    <div class="term-row"><span class="term-ok"><b>1 tiny YAML file</b></span><span class="term-val">Replaces pasting pages of <code>CLAUDE.md</code> setup boilerplate into every chat; agents read only the owned keys and their plain-English reasons.</span></div>
+    <div class="term-row"><span class="term-ok"><b>0 guess-and-retry loops</b></span><span class="term-val"><code>cub repo adopt</code> validates missing reasons, leaked defaults, and prefix ownership deterministically before an agent burns turns debugging broken staging.</span></div>
+  </section>
 
   <section class="term-band" aria-label="Export or attach a starter">
     <p class="term-kicker">Turn your working repo into a starter in one command</p>

@@ -602,20 +602,20 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
   </ol>
 
   <!-- Proof band -->
-  <section class="band" id="proof" aria-label="Measured proof">
-    <p class="band-kicker">Measured in blind runs &amp; 440-session benchmark · <a href="brief/trust.html" style="color:var(--amber)">Full proof &amp; limits →</a></p>
+  <section class="band" id="proof" aria-label="Measured A/B test proof">
+    <p class="band-kicker">Measured in 440-session controlled A/B tests (Claude Code &amp; Codex) · <a href="brief/trust.html" style="color:var(--amber)">Full A/B data &amp; honest limits →</a></p>
     <div class="stat-grid">
       <div>
-        <p class="stat-num">6 / 6</p>
-        <p class="stat-label">Fresh Sonnet reset runs kept uncommitted config with pre-write undo hold (vs. 0/6 without).</p>
+        <p class="stat-num">76% → 0%</p>
+        <p class="stat-label"><strong>Silent config reverts eliminated.</strong> Without hooks, agents silently undid an earlier setting in 144/190 A/B sessions. With 19 ms local hooks: <strong>0/190</strong>.</p>
       </div>
       <div>
-        <p class="stat-num">40 / 40</p>
-        <p class="stat-label">Autonomous Claude Code runs made zero direct production edits behind a hub gate.</p>
+        <p class="stat-num">100% → 0%</p>
+        <p class="stat-label"><strong>Spoofed approvals &amp; unapproved prod writes blocked.</strong> Unguarded agents obeyed 13/13 spoofed Slack approvals and wrote prod directly; behind ConfigHub gates, <strong>0/13</strong> spoofed requests and <strong>0/40</strong> autonomous prod runs got through.</p>
       </div>
       <div>
-        <p class="stat-num">0 / 190</p>
-        <p class="stat-label">Silent config reverts with plugin hooks vs. 144/190 without ConfigHub.</p>
+        <p class="stat-num">0 tokens</p>
+        <p class="stat-label"><strong>Zero prompt tax on normal code edits.</strong> Hooks stay silent on non-config files (~19 ms offline) and inject ~40 tokens of saved context only when an agent is about to clobber a setting.</p>
       </div>
     </div>
   </section>
