@@ -108,6 +108,44 @@ cub agent reach cloud-runner-1</code></pre>
     <p>List waiting ChangeOrders with <code>cub changeorder list</code> and approve once via ConfigHub Web GUI or <code>cub variant approve --change-order</code> (or <code>--tui</code> / <code>--gui</code> / <code>--web</code>). Revoke any compromised runner immediately with <code>cub agent revoke</code>.</p>
   </div>
 
+  <section class="band" aria-label="Related reading — mapping to multi-agent engineering problems" style="margin-top:1.75rem">
+    <p class="band-kicker">Related reading · How ConfigHub maps to Katelyn Lesse's 4 multi-agent systems problems</p>
+    <p style="font-size:0.9rem;line-height:1.55;margin:0 0 1rem">In <a href="https://www.katelynlesse.com/blog/new-problems-for-engineers-to-solve" target="_blank" rel="noopener"><em>The new set of problems for engineers to solve</em> ↗</a> (Oct 2026), Katelyn Lesse lays out four infrastructure problems blocking persistent multi-agent systems. Here is the exact boundary of what ConfigHub solves versus what it pairs with:</p>
+    <div class="table-scroll">
+      <table class="tbl-clean">
+        <thead>
+          <tr>
+            <th>Problem area</th>
+            <th>ConfigHub's scope</th>
+            <th>What ships &amp; honest boundaries</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1 · Agent runtimes</td>
+            <td>Complementary</td>
+            <td>We don't build compute runtimes — ConfigHub provides the durable config plane underneath ephemeral sandboxes (Daytona, Unikraft, <code>nono</code>, K8s 1.36+ OCI) so intent survives teardown.</td>
+          </tr>
+          <tr>
+            <td>2 · Identity, consent &amp; agent-to-agent trust</td>
+            <td>Direct fit (config &amp; ops)</td>
+            <td>Scoped ServiceAccounts + auto <code>agent_id</code>/<code>session_id</code>, server-enforced human consent (<code>HTTP 403</code> on self-approval), and deterministic refusal of spoofed agent handoffs (<strong>0/13</strong> bypassed vs. <strong>13/13</strong> without gates). Native OIDC/WAG short-lived JWT exchange is the preview spike above.</td>
+          </tr>
+          <tr>
+            <td>3 · Security &amp; isolation</td>
+            <td>Pairs with OS sandboxes</td>
+            <td><code>nono</code> / Daytona harden the OS kernel; ConfigHub caps config blast radius so prompt-injected shared memory cannot unlock guarded fields, boot with <code>sk_live_*</code>, or push prod — and atomic OCI rollouts patch fleet CVEs / NIST PQC without 500 PRs.</td>
+          </tr>
+          <tr>
+            <td>4 · Tamper-proof monitoring &amp; halting</td>
+            <td>Direct fit (config &amp; creds)</td>
+            <td>Server-side <code>cub audit</code> + Open Intent/OTel Spec (<a href="../spec.html"><code>brief/spec.html</code></a>) live outside the agent's writable workspace; <code>cub agent halt</code> + <code>cub agent revoke</code> stop writes; OSC 7501 flags blocked loops. <em>(Does not replace general LLM behavioral anomaly detection; immediate hosted-session revocation vs. token TTL is on our roadmap.)</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <footer class="foot">
     <span>GUIDE 07 · CLOUD MANAGED AGENTS (PREVIEW BLUEPRINT)</span>
     <span class="foot-nav">
