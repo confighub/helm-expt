@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="brief/editorial.css?v=vo3">
 <style>
   .sheet { max-width: 900px; }
-  h1 { max-width: 24ch; }
+  h1 { max-width: 31ch; }
   .hero-actions {
     display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 2.25rem;
   }
@@ -306,44 +306,41 @@
     color: var(--ink) !important;
   }
 
-  /* Early Before vs. After comparison (Philip Laine clarity pass) */
-  .ba-grid {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
-    margin: 0 0 1.85rem;
+  /* Early paired Before vs. After rows (1-to-1 scannable in 4 seconds) */
+  .ba-wrap {
+    margin: 0 0 1.85rem; border-top: 2px solid var(--ink);
   }
-  .ba-card {
-    padding: 1.25rem 1.35rem; border: 1px solid #e5e2dc;
+  .ba-head {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem;
+    padding: 0.65rem 0 0.55rem; border-bottom: 1px solid var(--rule);
   }
-  .ba-before {
-    background: #f7f5f0; border-top: 2px solid #78716c;
-  }
-  .ba-after {
-    background: #ffffff; border-top: 2px solid var(--accent);
-  }
-  .ba-kicker {
+  .ba-col-label {
     font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
-    text-transform: uppercase; margin: 0 0 0.55rem; font-weight: 600;
+    text-transform: uppercase; font-weight: 600; margin: 0;
   }
-  .ba-before .ba-kicker { color: #57534e; }
-  .ba-after .ba-kicker { color: var(--accent); }
-  .ba-card h2 {
-    font-family: var(--display); font-size: 1.08rem; font-weight: 600;
-    margin: 0 0 0.7rem; color: var(--ink); letter-spacing: -0.015em;
+  .ba-col-before { color: #57534e; }
+  .ba-col-after { color: var(--accent); }
+  .ba-row {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem;
+    padding: 0.85rem 0; border-bottom: 1px solid var(--rule);
   }
-  .ba-list {
-    list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem;
+  .ba-cell {
+    padding: 0.75rem 0.95rem; font-size: 0.88rem; line-height: 1.5;
   }
-  .ba-list li {
-    font-size: 0.88rem; line-height: 1.5; color: var(--ink-muted);
-    padding-left: 1.15rem; position: relative;
+  .ba-cell-before {
+    background: #f7f5f0; border-left: 2px solid #a8a29e; color: var(--ink-muted);
   }
-  .ba-list li strong { color: var(--ink); }
-  .ba-before .ba-list li::before {
-    content: "×"; position: absolute; left: 0; top: 0; color: #78716c; font-weight: 700;
+  .ba-cell-after {
+    background: #ffffff; border: 1px solid #e5e2dc; border-left: 3px solid var(--accent); color: var(--ink);
   }
-  .ba-after .ba-list li::before {
-    content: "✓"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 700;
+  .ba-topic {
+    display: block; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.08em;
+    text-transform: uppercase; margin: 0 0 0.3rem; font-weight: 600;
   }
+  .ba-cell-before .ba-topic { color: #57534e; }
+  .ba-cell-after .ba-topic { color: var(--accent); }
+  .ba-cell strong { color: var(--ink); }
+  .ba-cell code { font-size: 0.84em; }
 
   /* How it works & why band */
   .how-why-note {
@@ -353,7 +350,8 @@
   .how-why-note strong { color: var(--accent); }
 
   @media (max-width: 720px) {
-    .ba-grid, .story-grid, .light-stat-grid, .dir-grid, .try-grid, .agent-task-list, .pillar-grid { grid-template-columns: 1fr; }
+    .ba-head { display: none; }
+    .ba-row, .story-grid, .light-stat-grid, .dir-grid, .try-grid, .agent-task-list, .pillar-grid { grid-template-columns: 1fr; }
     .pillar-card { border-right: none; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 0.9rem; }
     .pillar-card:last-child { border-bottom: none; padding-bottom: 0; }
   }
@@ -381,35 +379,50 @@
   </nav>
 
   <p class="kicker">ConfigHub Agentic Tools · Open-Source (MIT) · Works in 60s on Claude Code, Codex &amp; Antigravity</p>
-  <h1>Agentic apps with safe access. Durable config for easy envs.</h1>
-  <p class="lead">Give your coding agents and teammates working preview environments, read-only staging data, and one-step deploy to live — without <code>.env</code> chaos, wasted tokens, or leaked production keys. <strong>ConfigHub Agentic Tools</strong> is the free, open-source (MIT) plugin and CLI from <a href="https://confighub.com">ConfigHub</a>: starts offline in 60 seconds, then upgrades cleanly to <a href="https://hub.confighub.com">Cloud Hub</a> when your team grows.</p>
+  <h1>AI writes apps in minutes. ConfigHub makes their envs, data access &amp; deploys effortless.</h1>
+  <p class="lead">Your coding agents can build an app fast — until <code>.env</code> files drift, fresh chats silently undo earlier fixes, secrets get pasted in Slack, or an agent touches production. <strong>ConfigHub</strong> gives Claude Code, Codex, and Antigravity instant preview environments, safe staging data with zero secrets on disk, and human-approved live deploys — free, open-source (MIT), working offline in 60 seconds, and upgrading cleanly to <a href="https://hub.confighub.com">Cloud Hub</a> for teams.</p>
 
   <div class="hero-actions">
-    <a class="btn-mono" href="brief/with/app-access-deploy.html">5-min App · Access · Deploy guide →</a>
-    <a class="btn-mono btn-ghost" href="#install">Use on your AI in 60s ↓</a>
+    <a class="btn-mono" href="#install">Use on your AI in 60s ↓</a>
+    <a class="btn-mono btn-ghost" href="brief/with/app-access-deploy.html">5-min App · Access · Deploy guide →</a>
     <a class="btn-mono btn-ghost" href="#how-it-works">How it works ↓</a>
-    <a class="btn-mono btn-ghost" href="#watch">Watch 1:18 demo ↓</a>
   </div>
 
-  <!-- Early Before vs. After so visitors grasp the problem & payoff in 5 seconds -->
-  <section class="ba-grid" id="before-after" aria-label="Before and after ConfigHub">
-    <div class="ba-card ba-before">
-      <p class="ba-kicker">Before · Plain Git + .env + Coding Agents</p>
-      <h2>Env chaos, burned tokens, all-or-nothing access</h2>
-      <ul class="ba-list">
-        <li><strong>Fragile environments:</strong> Every laptop carries its own gitignored <code>.env</code>; teammates paste raw secrets in Slack just to boot a preview.</li>
-        <li><strong>Agents work blind &amp; clobber fixes:</strong> Fresh sessions burn tokens re-discovering settings and silently undo earlier edits (76% of the time in A/B tests).</li>
-        <li><strong>Risky data &amp; deploys:</strong> Either agents get zero access to real data, or they hold live keys and can run <code>vercel</code> / <code>fly</code> prod commands directly.</li>
-      </ul>
+  <!-- Early 1-to-1 paired Before vs. After (scannable in 4 seconds, zero jargon) -->
+  <section class="ba-wrap" id="before-after" aria-label="Before and after ConfigHub">
+    <div class="ba-head">
+      <p class="ba-col-label ba-col-before">Before · Plain Git + .env + Coding Agents</p>
+      <p class="ba-col-label ba-col-after">After · With ConfigHub</p>
     </div>
-    <div class="ba-card ba-after">
-      <p class="ba-kicker">After · ConfigHub (App · Access · Deploy)</p>
-      <h2>Easy preview envs, safe staging data, approved live deploys</h2>
-      <ul class="ba-list">
-        <li><strong>Easy preview &amp; staging envs:</strong> Spin up named previews (<code>cub env preview</code>, <code>cub env try</code>) and share working access with teammates via <code>cub env share --mode test --proxy</code> — zero secrets on disk.</li>
-        <li><strong>Durable config memory:</strong> Every setting stores who changed it and why — agents stop guessing, spend fewer tokens, and never silently undo earlier work (0%).</li>
-        <li><strong>Safe Access → Seamless Team Upgrade:</strong> Read-only staging data on Day 1; live data bindings &amp; deploys gated on human approval (<code>cub variant approve</code> → <code>cub repo deliver</code>), upgrading to Cloud Hub in one command.</li>
-      </ul>
+    <div class="ba-row">
+      <div class="ba-cell ba-cell-before">
+        <span class="ba-topic">01 · Preview &amp; team sharing — Before</span>
+        Sharing a working preview means pasting raw <code>.env</code> secrets in Slack and debugging why it broke on your teammate's laptop.
+      </div>
+      <div class="ba-cell ba-cell-after">
+        <span class="ba-topic">01 · Preview &amp; team sharing — After</span>
+        Spin up named previews (<code>cub env preview</code>) and share working access in one command — <strong>zero secrets written to disk or Slack</strong>.
+      </div>
+    </div>
+    <div class="ba-row">
+      <div class="ba-cell ba-cell-before">
+        <span class="ba-topic">02 · Agent memory &amp; token cost — Before</span>
+        Every new chat burns tokens re-discovering settings and silently undoes earlier fixes (<strong>76%</strong> of runs in controlled A/B tests).
+      </div>
+      <div class="ba-cell ba-cell-after">
+        <span class="ba-topic">02 · Agent memory &amp; token cost — After</span>
+        Every setting remembers who changed it and why — agents stop guessing, spend fewer tokens, and cause <strong>0% silent reverts</strong>.
+      </div>
+    </div>
+    <div class="ba-row">
+      <div class="ba-cell ba-cell-before">
+        <span class="ba-topic">03 · Data access &amp; live deploys — Before</span>
+        All-or-nothing access: either agents can't touch real data, or they hold live keys and can run <code>vercel</code> / <code>fly</code> prod commands directly.
+      </div>
+      <div class="ba-cell ba-cell-after">
+        <span class="ba-topic">03 · Data access &amp; live deploys — After</span>
+        Agents work freely on <strong>read-only staging data</strong>; live data bindings and production deploys wait for one human approval, then upgrade to Cloud Hub for teams.
+      </div>
     </div>
   </section>
 
