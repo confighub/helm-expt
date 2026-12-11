@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Beyond Pipelines — Signed agent evidence (in-toto, DSSE, cosign, SPIFFE), policy-gated promotions (ChangeWorkflow/ChangeOrder), pull-only Flux OCI delivery, and honest roadmap boundaries.">
-<title>Beyond Pipelines: Signed Evidence, Policy Gates &amp; Pull-Only Flux OCI · ConfigHub for coding agents</title>
+<meta name="description" content="Signed agent evidence (in-toto, DSSE, cosign, SPIFFE), policy-gated promotions (ChangeWorkflow/ChangeOrder), and pull-only Flux OCI delivery.">
+<title>Signed Agent Evidence (cosign / SPIFFE) &amp; Policy-Gated OCI Promotions · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
@@ -34,8 +34,8 @@
 
 <section class="doc-body">
   <div class="doc-meta">
-    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <a href="story-36-beyond-pipelines-signed-evidence.md" download><code>examples/walkthroughs/story-36-beyond-pipelines-signed-evidence.md</code> ↓</a></span>
-    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-36-beyond-pipelines-signed-evidence.md">Source on GitHub →</a>
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <a href="story-36-signed-evidence-and-oci-promotions.md" download><code>examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md</code> ↓</a></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md">Source on GitHub →</a>
   </div>
 <!-- vo-walkthrough-v2-badges -->
 <div class="wt-badges">
@@ -44,19 +44,18 @@
   <span class="wt-badge">v0.99.63 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
-<h1 id="beyond-pipelines-signed-evidence-policy-gates-and-pull-only-oci">Beyond Pipelines: Signed Agent Evidence (<code>cosign</code> / <code>SPIFFE</code>), Policy-Gated Promotions &amp; Pull-Only Flux OCI</h1>
-<p>When AI agents multiply the number of apps, environments, and config changes, imperative CI pipelines break down: coordination scripts balloon and CI jobs end up holding broad production deploy credentials. Instead, a declarative lifecycle policy should govern first deploy, updates, and removal — backed by durable, verifiable evidence and pull-only cluster reconciliation.</p>
-<p>This walkthrough shows <strong>what runs today</strong> across <strong>ConfigHub Agentic Tools</strong> (offline <code>in-toto</code> + <code>DSSE</code> signatures verifiable with Sigstore <code>cosign</code> and <code>SPIFFE/SPIRE</code> workload identities, plus deterministic <code>cub bundle</code> OCI layouts) and <strong>ConfigHub Hub</strong> (<code>ChangeWorkflow</code> policy gates, immutable <code>Attestation</code> records, registry-only Flux pull tokens, and tracked removal) — and clearly names the <strong>exact four gaps</strong> where trust-at-the-edge goes further next.</p>
+<h1 id="signed-agent-evidence-and-policy-gated-oci-promotions">Signed Agent Evidence (<code>cosign</code> / <code>SPIFFE</code>) &amp; Policy-Gated OCI Promotions</h1>
+<p>Keep a tamper-evident cryptographic trail of every configuration edit your coding agents make — verified offline with standard Sigstore <code>cosign</code> or <code>SPIFFE</code> workload identities — and graduate to declarative promotion policies (<code>ChangeWorkflow</code>) and pull-only Flux OCI delivery with zero production deploy credentials in CI.</p>
 
 <!-- vo-walkthrough-v2-top -->
 <div class="wt-glance" aria-label="Walkthrough at a glance">
   <div class="wt-card wt-card-bad">
     <span class="wt-card-k">Without ConfigHub</span>
-    <span class="wt-card-v">CI pipelines hold production credentials and brittle promotion scripts; agent config edits leave unsigned files anyone (or another agent) can silently rewrite; clusters push-apply without durable policy receipts.</span>
+    <span class="wt-card-v">CI pipelines hold broad production credentials and brittle promotion scripts; agent config edits leave unsigned files anyone (or another agent) can silently rewrite.</span>
   </div>
   <div class="wt-card wt-card-good">
     <span class="wt-card-k">With ConfigHub</span>
-    <span class="wt-card-v">Step 1 runs offline in 60s with <code>in-toto</code>/<code>DSSE</code> signatures verified by <code>cosign</code> or <code>SPIFFE</code>; Steps 2–3 replace pipeline promotion logic with <code>ChangeWorkflow</code> gates and pull-only Flux OCI releases using registry-only tokens.</span>
+    <span class="wt-card-v">Step 1 runs offline in 60s with <code>in-toto</code>/<code>DSSE</code> signatures verified by <code>cosign</code> or <code>SPIFFE</code>; Steps 2–4 replace CI promotion scripts with <code>ChangeWorkflow</code> policy gates and pull-only Flux OCI delivery.</span>
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command (60s offline)</span>
@@ -72,8 +71,8 @@
     <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
         <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Verify with cosign</button>
         <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · SPIFFE workload ID</button>
-        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Policy gate (no CI prod creds)</button>
-        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Pull-only Flux OCI + removal</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Policy gate (0 CI prod creds)</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Pull-only Flux OCI</button>
     </div>
     <div class="wt-step-grid">
       <div class="wt-term">
@@ -81,14 +80,14 @@
         <pre data-wt-pre><span class="wt-prompt">$</span> cub agent changes --verify
 <span class="wt-prompt">$</span> cub agent changes --signing-key &gt; key.pem
 <span class="wt-prompt">$</span> cosign verify-blob-attestation --key key.pem --type https://confighub.com/agent-changes/record/v1 --signature .cub-mini/changes/SESSION.record.intoto.json --insecure-ignore-tlog .cub-mini/changes/SESSION.record</pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>Works 100% offline (Zero Hub). Any post-write edit to the record fails closed with the exact tampered turn.</p>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>Works 100% offline (Zero Hub). Any post-write edit to the record fails closed naming the exact tampered turn.</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
         <span data-wt-agent>&quot;Record a config change with CUB_MINI_RECORD_IN_REPO=1, verify the hash-chained DSSE signature with cub agent changes --verify and cosign, then show what happens if a line is tampered with.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Verify with cosign", "lines": ["cub agent changes --verify", "cub agent changes --signing-key > key.pem", "cosign verify-blob-attestation --key key.pem --type https://confighub.com/agent-changes/record/v1 --signature .cub-mini/changes/SESSION.record.intoto.json --insecure-ignore-tlog .cub-mini/changes/SESSION.record"], "cmd": "cub agent changes --verify\ncub agent changes --signing-key > key.pem\ncosign verify-blob-attestation --key key.pem --type https://confighub.com/agent-changes/record/v1 --signature .cub-mini/changes/SESSION.record.intoto.json --insecure-ignore-tlog .cub-mini/changes/SESSION.record", "note": "Works 100% offline (Zero Hub). Any post-write edit to the record fails closed with the exact tampered turn.", "agent": "\"Record a config change with CUB_MINI_RECORD_IN_REPO=1, verify the hash-chained DSSE signature with cub agent changes --verify and cosign, then show what happens if a line is tampered with.\""}, {"label": "SPIFFE workload ID", "lines": ["export CUB_MINI_SIGNING_CERT=/run/spire/svid.pem", "export CUB_MINI_SIGNING_KEY=/run/spire/key.pem", "export CUB_MINI_TRUST_BUNDLE=/run/spire/bundle.pem", "cub agent changes --verify"], "cmd": "export CUB_MINI_SIGNING_CERT=/run/spire/svid.pem\nexport CUB_MINI_SIGNING_KEY=/run/spire/key.pem\nexport CUB_MINI_TRUST_BUNDLE=/run/spire/bundle.pem\ncub agent changes --verify", "note": "Signs with the agent's short-lived SPIRE X.509 SVID (spiffe://.../sa/nightly-tuner). Never falls back to machine key if withdrawn or expired.", "agent": "\"Configure spiffe-helper paths for this unattended agent and run cub agent changes --verify against the cluster trust bundle.\""}, {"label": "Policy gate (no CI prod creds)", "lines": ["cub changeworkflow get --space workflows shop-live-approval", "cub changeorder list --space shop-base", "cub variant approve --change-order shop-base/change-42"], "cmd": "cub changeworkflow get --space workflows shop-live-approval\ncub changeorder list --space shop-base\ncub variant approve --change-order shop-base/change-42", "note": "CI/agents only open a ChangeOrder. Promotion conditions are re-evaluated fresh on every attempt — refused promotions return exact reason codes (AttestationsMissing, Unhealthy, NotReleased).", "agent": "\"Inspect the ChangeWorkflow prerequisites for prod and show why ChangeOrder shop-base/change-42 is waiting and who can unblock it.\""}, {"label": "Pull-only Flux OCI + removal", "lines": ["cub bundle build config/ --out dist/shop.oci && cub bundle inspect dist/shop.oci", "flux get sources oci,kustomizations -A"], "cmd": "cub bundle build config/ --out dist/shop.oci && cub bundle inspect dist/shop.oci\nflux get sources oci,kustomizations -A", "note": "Flux pulls digest-pinned Releases with a registry-only token (cannot call the ConfigHub write API). Deployed Units require a removal Release before archiving.", "agent": "\"Build and inspect the SHA-256 OCI bundle, confirm Flux pulls with a registry-only token, and explain the tracked removal flow.\""}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Verify with cosign", "lines": ["cub agent changes --verify", "cub agent changes --signing-key > key.pem", "cosign verify-blob-attestation --key key.pem --type https://confighub.com/agent-changes/record/v1 --signature .cub-mini/changes/SESSION.record.intoto.json --insecure-ignore-tlog .cub-mini/changes/SESSION.record"], "cmd": "cub agent changes --verify\ncub agent changes --signing-key > key.pem\ncosign verify-blob-attestation --key key.pem --type https://confighub.com/agent-changes/record/v1 --signature .cub-mini/changes/SESSION.record.intoto.json --insecure-ignore-tlog .cub-mini/changes/SESSION.record", "note": "Works 100% offline (Zero Hub). Any post-write edit to the record fails closed naming the exact tampered turn.", "agent": "\"Record a config change with CUB_MINI_RECORD_IN_REPO=1, verify the hash-chained DSSE signature with cub agent changes --verify and cosign, then show what happens if a line is tampered with.\""}, {"label": "SPIFFE workload ID", "lines": ["export CUB_MINI_SIGNING_CERT=/run/spire/svid.pem", "export CUB_MINI_SIGNING_KEY=/run/spire/key.pem", "export CUB_MINI_TRUST_BUNDLE=/run/spire/bundle.pem", "cub agent changes --verify"], "cmd": "export CUB_MINI_SIGNING_CERT=/run/spire/svid.pem\nexport CUB_MINI_SIGNING_KEY=/run/spire/key.pem\nexport CUB_MINI_TRUST_BUNDLE=/run/spire/bundle.pem\ncub agent changes --verify", "note": "Signs with the agent's short-lived SPIRE X.509 SVID. Never falls back to machine key if withdrawn or expired.", "agent": "\"Configure spiffe-helper paths for this unattended agent and run cub agent changes --verify against the cluster trust bundle.\""}, {"label": "Policy gate (0 CI prod creds)", "lines": ["cub changeworkflow get --space workflows shop-live-approval", "cub changeorder list --space shop-base", "cub variant approve --change-order shop-base/change-42"], "cmd": "cub changeworkflow get --space workflows shop-live-approval\ncub changeorder list --space shop-base\ncub variant approve --change-order shop-base/change-42", "note": "CI/agents only open a ChangeOrder. Conditions are re-evaluated fresh on every attempt — refused promotions return exact reason codes (AttestationsMissing, Unhealthy, NotReleased).", "agent": "\"Inspect the ChangeWorkflow prerequisites for prod and show why ChangeOrder shop-base/change-42 is waiting and who can unblock it.\""}, {"label": "Pull-only Flux OCI", "lines": ["cub bundle build config/ --out dist/shop.oci && cub bundle inspect dist/shop.oci", "flux get sources oci,kustomizations -A"], "cmd": "cub bundle build config/ --out dist/shop.oci && cub bundle inspect dist/shop.oci\nflux get sources oci,kustomizations -A", "note": "Flux pulls digest-pinned Releases with a registry-only token (cannot call the ConfigHub write API). Deployed Units require a removal Release before archiving.", "agent": "\"Build and inspect the SHA-256 OCI bundle, confirm Flux pulls with a registry-only token, and explain the tracked removal flow.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -104,42 +103,36 @@
 <div class="agent-strip">
   <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
   <div class="agent-actions">
-    <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-36-beyond-pipelines-signed-evidence.md and walk me through Step 1 (offline in-toto/DSSE verification with cub agent changes --verify and cosign) first, then explain how ChangeWorkflow and pull-only Flux OCI fit this repo.">Copy agent prompt</button>
-    <a class="btn-mono btn-ghost" href="story-36-beyond-pipelines-signed-evidence.md" download>Download .md ↓</a>
-    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-36-beyond-pipelines-signed-evidence.md">Source .md ↗</a>
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md and walk me through Step 1 (offline in-toto/DSSE verification with cub agent changes --verify and cosign) first, then explain how ChangeWorkflow and pull-only Flux OCI fit this repo.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="story-36-signed-evidence-and-oci-promotions.md" download>Download .md ↓</a>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md">Source .md ↗</a>
     <a class="btn-mono btn-ghost" href="../../../brief/with/helm-fleet.html">06 Helm &amp; Fleet guide →</a>
   </div>
 </div>
 <!-- /vo-walkthrough-v2-top -->
 
 <h2 id="quick-start">Quick start</h2>
-<p>You need: <strong>ConfigHub Agentic Tools</strong> (MIT, <code>v0.99.63</code>) and <code>git</code> for Step 1 (zero hub, zero account, optional <code>cosign</code> for third-party verification). Steps 2–3 connect to <strong>Cloud Hub</strong> (or a laptop <strong>Local Hub</strong> for prototyping) with Flux.</p>
+<p>You need: <strong>ConfigHub Agentic Tools</strong> (MIT, <code>v0.99.63</code>) and <code>git</code> for Step 1 (zero hub, zero account, optional <code>cosign</code> for third-party verification). Steps 2–4 connect to <strong>Cloud Hub</strong> (or a laptop <strong>Local Hub</strong> for prototyping) with Flux.</p>
 <details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th>Goal</th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
 <tr><td>Verify signed agent record offline</td><td><code>CUB_MINI_RECORD_IN_REPO=1</code> then <code>cub agent changes --verify</code> + <code>cosign verify-blob-attestation</code></td><td>&quot;Record a config edit with in-repo signing, verify it with <code>cosign</code>, and prove tamper detection fails closed.&quot;</td></tr>
 <tr><td>Sign with SPIFFE workload identity</td><td>Set <code>CUB_MINI_SIGNING_CERT</code>, <code>CUB_MINI_SIGNING_KEY</code>, <code>CUB_MINI_TRUST_BUNDLE</code> from <code>spiffe-helper</code></td><td>&quot;Configure SPIFFE SVID paths for this unattended agent and run <code>--verify</code> against the trust bundle.&quot;</td></tr>
-<tr><td>Enforce lifecycle policy without CI prod creds</td><td><code>cub changeworkflow get</code>, <code>cub changeorder list</code>, <code>cub variant approve --change-order</code></td><td>&quot;Show why this ChangeOrder is waiting for production and who can unblock it.&quot;</td></tr>
-<tr><td>Deliver over pull-only OCI &amp; track removal</td><td><code>cub bundle build</code> + <code>cub bundle inspect</code> + Flux registry-only pull token</td><td>&quot;Pack and inspect a SHA-256 OCI bundle and confirm Flux reconciles without hub write credentials.&quot;</td></tr>
+<tr><td>Gate promotions with policy</td><td><code>cub changeworkflow get</code>, <code>cub changeorder list</code>, <code>cub variant approve --change-order</code></td><td>&quot;Show why this ChangeOrder is waiting for production and who can unblock it.&quot;</td></tr>
+<tr><td>Deliver over pull-only OCI</td><td><code>cub bundle build</code> + <code>cub bundle inspect</code> + Flux registry-only pull token</td><td>&quot;Pack and inspect a SHA-256 OCI bundle and confirm Flux reconciles without hub write credentials.&quot;</td></tr>
 </tbody>
 </table></div>
 </details>
 
-<h2 id="honest-boundary">Where <em>Beyond Pipelines</em> goes further (honest boundary)</h2>
-<p>In Ilya Dmitrichenko's <em>"Beyond Pipelines"</em> model, each environment verifies a full chain of signatures itself without trusting a central controller. Today, ConfigHub evaluates promotion gates on the hub and our plugin signs <em>local agent intent records</em> — not yet hub Releases or human Approval Attestations. Running a Local Hub uses the same upstream <code>cub-server</code> trust model, so it is a fast local testbed rather than a fix for these four gaps:</p>
-<div class="tablewrap"><table>
-  <thead><tr><th>Capability</th><th>What runs today</th><th>Open roadmap gap (next)</th></tr></thead>
-  <tbody>
-    <tr><td><strong>Environment checks signed evidence itself</strong></td><td>Plugin emits <code>in-toto</code> + <code>DSSE</code> + <code>SPIFFE</code> records checked by <code>cosign</code>; <code>cub bundle</code> builds SHA-256 OCI layouts.</td><td>Reuse that DSSE signing in <code>cub-server</code> to sign <code>Release</code> manifests &amp; <code>Attestation</code>s and attach them as <strong>OCI referrers</strong> that Flux / Kyverno verify before apply.</td></tr>
-    <tr><td><strong>Observation / soak-time gates</strong></td><td>Built-in health checks current sync/health at gate time; custom Attestations can be posted via API.</td><td>In-cluster observer bot posting automatic <code>Health</code> Attestations after soak criteria (e.g., 3 days without crash &amp; 1,000 requests).</td></tr>
-    <tr><td><strong>Separate signal vs. approval rights</strong></td><td>Workflow conditions can name allowed approvers.</td><td>Dedicated <code>Attest</code> permission separate from <code>Approve</code> so signal-reporting bots can never approve releases.</td></tr>
-    <tr><td><strong>Self-rollback, image digests &amp; fleet removal</strong></td><td>1-step human revert (<code>cub variant revert</code>); Unit delete blocked until Release removes it.</td><td>Cluster-side autonomous rollback, binding test Attestations to container image digests, and multi-env removal <code>ChangeOrder</code> confirmed by every cluster.</td></tr>
-  </tbody>
-</table></div>
+<h2 id="trust-boundaries">Current trust boundaries</h2>
+<ul class="tight">
+  <li><strong>Signed records vs. hub Releases:</strong> Local agent config records are signed today as <code>in-toto</code> + <code>DSSE</code> envelopes (checkable offline with <code>cosign</code> or SPIFFE). Hub <code>Release</code> manifests and human <code>Approval</code> Attestations are verified centrally on the hub; exporting them as signed <strong>OCI referrers</strong> for cluster-side verification is next.</li>
+  <li><strong>Observation gates &amp; permissions:</strong> Built-in health checks evaluate current sync/health at gate time; automated soak-time metrics gates and a dedicated <code>Attest</code> permission (separate from <code>Approve</code>) are planned additions.</li>
+</ul>
 
 <h2 id="deeper-dive">Deeper dive</h2>
-<details open>
+<details>
 <summary>Show the full walkthrough (Human · Agent · Testing · Undo)</summary>
 <h2 id="human">Human</h2>
 <h3 id="what-you-need">What you need</h3>
@@ -152,7 +145,6 @@
 <h3 id="steps">Steps</h3>
 <ol class="tight">
   <li><strong>Record a config change and verify its offline <code>in-toto</code> / <code>DSSE</code> signature with <code>cosign</code>:</strong>
-  <p>Every turn recorded by ConfigHub Agentic Tools is hash-chained and signed automatically. Set <code>CUB_MINI_RECORD_IN_REPO=1</code> to keep <code>SESSION.record.intoto.json</code> beside the record in Git:</p>
   <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code># Verify all hash-chained signatures locally (fails CI if tampered)
 cub agent changes --verify
 
@@ -169,57 +161,52 @@ Verified OK</code></pre></div>
   <p>Edit a single number in <code>.cub-mini/changes/SESSION.record</code> and re-run <code>cub agent changes --verify</code>: it fails closed with <code>NOT</code> naming the exact tampered session, file, and turn.</p></li>
 
   <li><strong>Sign unattended cluster agents with their own SPIFFE workload identity:</strong>
-  <p>Point the plugin at PEM files written by <code>spiffe-helper</code>:</p>
   <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export CUB_MINI_SIGNING_CERT=/run/spire/svid.pem
 export CUB_MINI_SIGNING_KEY=/run/spire/key.pem
 export CUB_MINI_TRUST_BUNDLE=/run/spire/bundle.pem
 cub agent changes --verify</code></pre></div>
   <div class="snip snip-output"><pre><code>ok   session night-1: 1 turn signed, unchanged since, by spiffe://example.org/ns/agents/sa/nightly-tuner</code></pre></div>
-  <p>When the platform team withdraws the SPIRE registration and the SVID expires, subsequent changes fail verification with <code>the workload identity expired</code> — never silently falling back to the machine key. Full details: <a href="../../signed-records.html">Signed records guide →</a>.</p></li>
+  <p>When SPIRE withdraws the registration and the SVID expires, subsequent changes fail verification rather than falling back to the machine key. Full details: <a href="../../signed-records.html">Signed records guide →</a>.</p></li>
 
   <li><strong>Move promotion logic out of CI pipelines into declarative <code>ChangeWorkflow</code> policy:</strong>
-  <p>Declare stages (<code>dev → staging → prod</code>) and prerequisites in ConfigHub so CI only opens a <code>ChangeOrder</code> (holding zero prod deploy credentials). Conditions are re-evaluated fresh on every promotion attempt:</p>
   <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeworkflow get --space workflows shop-live-approval
 cub changeorder list --space shop-base
 cub variant approve --change-order shop-base/change-42</code></pre></div>
-  <p>Any refused promotion prints an explicit reason code (<code>NotReleased</code>, <code>Unhealthy</code>, <code>AttestationsMissing</code>) naming why it is waiting and who can unblock it. Approved <code>Attestation</code>s are write-once and tied to exact configuration revision hashes.</p></li>
+  <p>CI only opens a <code>ChangeOrder</code> (zero prod deploy credentials). Conditions are re-evaluated fresh on every attempt, returning structured waiting reasons (<code>NotReleased</code>, <code>Unhealthy</code>, <code>AttestationsMissing</code>).</p></li>
 
-  <li><strong>Pack deterministic OCI bundles &amp; reconcile pull-only with Flux (plus tracked removal):</strong>
+  <li><strong>Pack deterministic OCI bundles &amp; reconcile pull-only with Flux:</strong>
   <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub bundle build config/ --out dist/shop.oci
 cub bundle inspect dist/shop.oci
 flux get sources oci,kustomizations -A</code></pre></div>
-  <p>Flux pulls digest-pinned Releases using a <strong>registry-only token</strong> that cannot touch the ConfigHub write API. When retiring an app, a deployed Unit cannot be deleted until a later Release empties and removes it from the cluster, preserving full history. See <a href="starter-kustomize-flux.html">Kustomize + Flux OCI</a> and <a href="story-31-oci-config-bundles.html">Immutable OCI Config Bundles</a>.</p></li>
+  <p>Flux pulls digest-pinned Releases using a registry-only token that cannot call the ConfigHub write API. Deployed Units cannot be deleted until a later Release empties and removes them. See <a href="starter-kustomize-flux.html">Kustomize + Flux OCI</a> and <a href="story-31-oci-config-bundles.html">Immutable OCI Config Bundles</a>.</p></li>
 </ol>
 
 <h3 id="undo-it">Undo it</h3>
-<p>Remove <code>key.pem</code>, <code>dist/shop.oci</code>, and (if testing in a scratch repo) <code>.cub-mini/changes/</code>. To disable local signing temporarily during local experiments, set <code>CUB_MINI_SIGN=0</code>. On a hub, roll back any Release in one step with <code>cub variant revert</code>.</p>
+<p>Remove <code>key.pem</code>, <code>dist/shop.oci</code>, and (in a scratch repo) <code>.cub-mini/changes/</code>. Set <code>CUB_MINI_SIGN=0</code> to disable local signing during experiments. On a hub, roll back any Release with <code>cub variant revert</code>.</p>
 
 <h2 id="agent">Agent</h2>
-<p>When operating inside a repo or cluster using signed records and policy-gated promotions:</p>
 <ul class="tight">
-  <li>Never edit or prune <code>.cub-mini/changes/</code> or <code>signatures.jsonl</code> during "cleanup" tasks — tampering immediately fails <code>cub agent changes --verify</code> and PR review checks.</li>
-  <li>Never ask for production deploy credentials in CI; propose a <code>ChangeOrder</code> and report the waiting reason and required approver back to the user.</li>
-  <li>When building config bundles with <code>cub bundle build</code>, treat any secret-scan or validation error as fail-closed and never bypass it.</li>
+  <li>Never edit or prune <code>.cub-mini/changes/</code> or <code>signatures.jsonl</code> during cleanup tasks — tampering fails <code>cub agent changes --verify</code>.</li>
+  <li>Never ask for production deploy credentials in CI; propose a <code>ChangeOrder</code> and report the waiting reason and approver.</li>
+  <li>Treat any <code>cub bundle build</code> syntax or secret-scan error as fail-closed.</li>
 </ul>
 
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">
-  <p>In a scratch git repo with <code>CUB_MINI_RECORD_IN_REPO=1</code>, make one config edit, verify <code>cub agent changes --verify</code> and <code>cosign verify-blob-attestation</code> both pass, mutate one character in <code>SESSION.record</code>, and confirm <code>--verify</code> exits non-zero naming the tampered turn.</p>
+  <p>In a scratch git repo with <code>CUB_MINI_RECORD_IN_REPO=1</code>, make one config edit, confirm <code>cub agent changes --verify</code> and <code>cosign verify-blob-attestation</code> pass, alter one byte in <code>SESSION.record</code>, and confirm <code>--verify</code> exits non-zero naming the tampered turn.</p>
 </blockquote>
-<p>This proves: local agent records are cryptographically tamper-evident in standard Sigstore <code>in-toto</code>/<code>DSSE</code> format without trusting a hub, providing the exact signing primitive needed next for signed hub <code>Release</code> and <code>Attestation</code> OCI referrers.</p>
 </details>
 
 <!-- vo-walkthrough-v2-bot -->
-<section class="term-band" aria-label="Token impact and architecture summary">
+<section class="term-band" aria-label="Token impact">
   <p class="term-kicker">Token &amp; context impact · Zero overhead on normal edits</p>
   <div class="term-row"><span class="term-ok"><b>0 extra agent tokens</b></span><span class="term-val">Hash-chained <code>in-toto</code>/<code>DSSE</code> signing happens transparently in the post-write hook; the agent never spends context formatting attestations.</span></div>
   <div class="term-row"><span class="term-ok"><b>Machine-readable gates</b></span><span class="term-val">Refused promotions return structured reason codes (<code>AttestationsMissing</code>, <code>Unhealthy</code>, <code>NotReleased</code>) instead of sprawling CI log scrapes.</span></div>
-  <div class="term-row"><span class="term-ok"><b>Next bridge</b></span><span class="term-val">Promote the plugin's DSSE/in-toto signing to signed hub <code>Release</code> &amp; <code>Attestation</code> OCI referrers + separate <code>Attest</code> permission.</span></div>
 </section>
 <div class="warm-box">
   <p class="box-kicker">Continuous path · Zero Hub → Cloud Hub (optional offline Local Hub on Mac)</p>
   <h3>Start with 60-second <code>cosign</code> verification, scale to pull-only Flux fleets</h3>
-  <p>Verify signed agent config records offline today with <strong>ConfigHub Agentic Tools</strong> (<code>brew install confighub/tap/confighub-plugin</code> or <code>claude plugin install confighub@confighub</code>), then connect to <a href="https://hub.confighub.com">Cloud Hub</a> for <code>ChangeWorkflow</code> policy gates, registry-only Flux pull tokens, and tracked removal.</p>
+  <p>Verify signed agent config records offline today with <strong>ConfigHub Agentic Tools</strong> (<code>brew install confighub/tap/confighub-plugin</code> or <code>claude plugin install confighub@confighub</code>), then connect to <a href="https://hub.confighub.com">Cloud Hub</a> for <code>ChangeWorkflow</code> policy gates and pull-only Flux OCI delivery.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="story-35-cross-console-swarms.html">← Cross-Console Swarms</a>
@@ -230,7 +217,7 @@ flux get sources oci,kustomizations -A</code></pre></div>
 </section>
 
 <footer>
-  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-36-beyond-pipelines-signed-evidence.md">Source on GitHub</a></p>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md">Source on GitHub</a></p>
   <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
 </footer>
 </div>

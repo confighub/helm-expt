@@ -60,4 +60,4 @@ cub draft propose <space>/<draft-name> --request-review <human-owner>
 - Slide 6 architecture diagram: `https://confighub.github.io/helm-expt/ai-agents/agentic-ops.html#slide-6`
 - 64s silent demo video: `https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/05-slide6-pqc-fleet-blitz-oci.mp4`
 - Workflow: query legacy `TLSv1.2`/`RSA-2048` workloads via `cub unit list --where`, patch the shared base once to `TLSv1.3` + `X25519MLKEM768` + `ML-DSA-65` with a fail-closed Policy Trigger, rehearse in isolated sandboxes via `cub bundle`, approve once (`cub variant approve --change-order`), and prove fleet compliance via `cub audit`.
-- Related runnable walkthrough (**Beyond Pipelines: Signed Agent Evidence (`cosign` / `SPIFFE`), Policy-Gated Promotions & Pull-Only Flux OCI**): `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-36-beyond-pipelines-signed-evidence.html`
+- Related runnable walkthrough (**Signed Agent Evidence (`cosign` / `SPIFFE`) & Policy-Gated OCI Promotions**): `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.html`
