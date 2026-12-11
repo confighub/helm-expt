@@ -389,7 +389,8 @@ spec:
       repositoryURL: "https://argoproj.github.io/argo-helm"
       chart: "argocd-image-updater"
       ref: "argo-cd/argocd-image-updater"
-      version: "1.5.0"
+      version: "1.5.1"
+      namespace: "argocd-image-updater"
       proofFocus: "GitOps companion controller, RBAC, Secret/config"
     - rank: 75
       repository: "hashicorp"
