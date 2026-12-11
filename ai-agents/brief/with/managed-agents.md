@@ -1,6 +1,6 @@
 # Guide 07 — Cloud Managed Agents (Anthropic WAG / OIDC → ServiceAccount) [Preview Blueprint]
 
-> Status: Scoped ServiceAccounts, HTTP 403 prod-approval refusal, `cub agent run --test`, and `cub agent revoke` are live today (`v0.99.62`). Native OIDC/SPIFFE/WAG JWT exchange is an active Cloud Hub preview blueprint.
+> Status: Scoped ServiceAccounts, HTTP 403 prod-approval refusal, `cub agent run --test`, and `cub agent revoke` are live today (`v0.99.63`). Native OIDC/SPIFFE/WAG JWT exchange is an active Cloud Hub preview blueprint.
 
 ## Trust Boundary
 
@@ -8,7 +8,7 @@
 2. **Scoped ServiceAccount per runner:** Agents write `preview`/`staging` freely and open provisional `ChangeSet`s / `ChangeOrder`s for `live`, receiving HTTP `403` if they attempt to self-approve.
 3. **Attribution on every mutation:** Stamp `CONFIGHUB_AGENT` and `CONFIGHUB_SESSION_ID` automatically (via `cub agent run claude|codex|agy --test`).
 
-## Commands Live Today (`v0.99.62`)
+## Commands Live Today (`v0.99.63`)
 
 ```bash
 # 1. Require human approval on live and mint a scoped agent identity
