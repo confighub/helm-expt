@@ -31,7 +31,8 @@
   </nav>
   <nav class="subnav" aria-label="Walkthrough guides">
     <span class="subnav-label">Guides</span>
-    <a href="index.html" aria-current="page">All (7)</a>
+    <a href="index.html" aria-current="page">All (8)</a>
+    <a href="app-access-deploy.html">00 App·Access</a>
     <a href="vercel-stripe.html">01 Vercel</a>
     <a href="rex.html">02 Rex</a>
     <a href="multi-agent.html">03 Multi</a>
@@ -43,9 +44,9 @@
     <a class="subnav-right" href="index.md">index.md ↗</a>
   </nav>
 
-  <p class="kicker">Walkthroughs · 7 Stack Guides + 54 Interactive Walkthroughs</p>
+  <p class="kicker">Walkthroughs · 8 Stack Guides + 55 Interactive Walkthroughs</p>
   <h1>Using ConfigHub</h1>
-  <p class="lead">Practical guides for the tools you already use — stopping <code>.env</code> overwrites and live-key leaks on Vercel, Fly.io, and Stripe, coordinating parallel agents, sharing staging envs without pasting keys in Slack, and scaling to Helm fleets. Each guide includes a 15-second demo clip and a plain Markdown file you can hand straight to Claude Code, Codex, or Antigravity.</p>
+  <p class="lead">Practical guides for the tools you already use — starting with <strong>App · Access · Deploy</strong> (easy preview envs, read-only staging data with zero secrets on disk, and approval-gated deploys on Vercel or Fly.io), plus parallel agents, sandboxes, and Helm fleets. Each guide includes a 15-second demo clip and a plain Markdown file for Claude Code, Codex, or Antigravity.</p>
 
   <div class="agent-strip">
     <p class="agent-strip-text"><strong>Don't want to read setup steps?</strong> Hand the master index straight to your coding agent.</p>
@@ -56,7 +57,7 @@
   </div>
 
   <div class="filter-bar" role="tablist" aria-label="Filter walkthroughs">
-    <button class="filter-pill is-active" type="button" data-filter="all">All (7)</button>
+    <button class="filter-pill is-active" type="button" data-filter="all">All (8)</button>
     <button class="filter-pill" type="button" data-filter="apps">Day 1 · Web Apps</button>
     <button class="filter-pill" type="button" data-filter="terminals">Day 1–Week 1 · Terminals</button>
     <button class="filter-pill" type="button" data-filter="sandboxes">Day 1 · Sandboxes</button>
@@ -65,6 +66,24 @@
   </div>
 
   <ul class="guide-list" id="guideList">
+    <li class="guide-row-rich" data-cat="apps">
+      <a href="app-access-deploy.html" aria-label="Watch App Access Deploy demo">
+        <img class="guide-thumb" src="../../assets/env-share-proxy-poster.png?v=1" alt="App Access Deploy staging proxy demo">
+      </a>
+      <div>
+        <div class="guide-meta-top">
+          <span class="guide-kicker">00 · Flagship · Creation-First · 5 min</span>
+        </div>
+        <h2><a href="app-access-deploy.html">App · Access · Deploy (Vercel &amp; Fly.io)</a></h2>
+        <p>Spin up named preview envs (<code>cub env preview</code>, <code>cub env try</code>), connect read-only staging data with zero secrets on disk (<code>cub env share --proxy</code>), gate live data bindings on human approval, and upgrade to Cloud Hub for teams in one command.</p>
+        <div class="guide-inline-actions">
+          <a href="app-access-deploy.html">Human guide →</a>
+          <a href="app-access-deploy.md">app-access-deploy.md (agent) ↗</a>
+          <button type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/app-access-deploy.md and walk me through setting up staging preview envs (cub env preview), safe read-only data access (--proxy), and approval-gated live deploy for this repo.">Copy prompt</button>
+        </div>
+      </div>
+    </li>
+
     <li class="guide-row-rich" data-cat="apps">
       <a href="vercel-stripe.html" aria-label="Watch Vercel, Fly.io, Supabase & Stripe demo">
         <img class="guide-thumb" src="../../assets/vercel-stripe-guard-poster.png?v=1" alt="Vercel & Stripe guard demo">

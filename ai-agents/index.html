@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Remember why your coding agent changed a setting — and keep it out of production. Deploy, update, and patch apps with Claude Code, Codex, Antigravity, Vercel, Stripe, and Daytona on durable config and context.">
+<meta name="description" content="Agentic apps with safe data access and durable config for easy envs. Build preview environments, share staging without pasting .env in Slack, and deploy to Vercel, Fly.io, or Kubernetes with one human approval.">
 <link rel="canonical" href="https://confighub.github.io/helm-expt/ai-agents/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfigHub">
-<meta property="og:title" content="ConfigHub — Durable config & context for coding agents">
-<meta property="og:description" content="Deploy, update, and patch apps with Claude Code, Codex, Antigravity, Vercel, Stripe, and Daytona on durable config and context — scaling cleanly to multiple agents and 50-cluster fleets.">
+<meta property="og:title" content="ConfigHub — Agentic apps with safe access &amp; durable config for easy envs">
+<meta property="og:description" content="Build preview environments, give agents safe read-only staging data, share working envs without Slack .env pasting, and promote to Vercel, Fly.io, or Kubernetes on one control plane.">
 <meta property="og:url" content="https://confighub.github.io/helm-expt/ai-agents/">
 <link rel="describedby" href="llms.txt">
 <link rel="alternate" type="application/json" href="catalog.json" title="ConfigHub for Coding Agents catalog">
-<title>ConfigHub — Durable config &amp; context for coding agents</title>
+<title>ConfigHub — Agentic apps with safe access &amp; durable config for easy envs</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="brief/editorial.css?v=vo3">
 <style>
@@ -306,8 +306,54 @@
     color: var(--ink) !important;
   }
 
+  /* Early Before vs. After comparison (Philip Laine clarity pass) */
+  .ba-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+    margin: 0 0 1.85rem;
+  }
+  .ba-card {
+    padding: 1.25rem 1.35rem; border: 1px solid #e5e2dc;
+  }
+  .ba-before {
+    background: #f7f5f0; border-top: 2px solid #78716c;
+  }
+  .ba-after {
+    background: #ffffff; border-top: 2px solid var(--accent);
+  }
+  .ba-kicker {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+    text-transform: uppercase; margin: 0 0 0.55rem; font-weight: 600;
+  }
+  .ba-before .ba-kicker { color: #57534e; }
+  .ba-after .ba-kicker { color: var(--accent); }
+  .ba-card h2 {
+    font-family: var(--display); font-size: 1.08rem; font-weight: 600;
+    margin: 0 0 0.7rem; color: var(--ink); letter-spacing: -0.015em;
+  }
+  .ba-list {
+    list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem;
+  }
+  .ba-list li {
+    font-size: 0.88rem; line-height: 1.5; color: var(--ink-muted);
+    padding-left: 1.15rem; position: relative;
+  }
+  .ba-list li strong { color: var(--ink); }
+  .ba-before .ba-list li::before {
+    content: "×"; position: absolute; left: 0; top: 0; color: #78716c; font-weight: 700;
+  }
+  .ba-after .ba-list li::before {
+    content: "✓"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 700;
+  }
+
+  /* How it works & why band */
+  .how-why-note {
+    margin: 1.1rem 0 0; padding-top: 0.9rem; border-top: 1px solid #d6d3cd;
+    font-size: 0.89rem; line-height: 1.55; color: var(--ink);
+  }
+  .how-why-note strong { color: var(--accent); }
+
   @media (max-width: 720px) {
-    .story-grid, .light-stat-grid, .dir-grid, .try-grid, .agent-task-list, .pillar-grid { grid-template-columns: 1fr; }
+    .ba-grid, .story-grid, .light-stat-grid, .dir-grid, .try-grid, .agent-task-list, .pillar-grid { grid-template-columns: 1fr; }
     .pillar-card { border-right: none; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 0.9rem; }
     .pillar-card:last-child { border-bottom: none; padding-bottom: 0; }
   }
@@ -335,14 +381,37 @@
   </nav>
 
   <p class="kicker">ConfigHub Agentic Tools · Open-Source (MIT) · Works in 60s on Claude Code, Codex &amp; Antigravity</p>
-  <h1>Git tracks code. ConfigHub tracks config, envs &amp; prod gates.</h1>
-  <p class="lead">Every real app has two halves: <strong>code</strong> (which Git handles well) and <strong>configuration</strong> — <code>.env</code> files, API keys, database URLs, cloud settings, and cluster manifests — which changes per machine and breaks fast when AI agents edit your repo. <strong>ConfigHub Agentic Tools</strong> is the free, open-source (MIT) plugin and CLI from <a href="https://confighub.com">ConfigHub</a>: it stops coding agents from silently undoing <code>.env</code>, leaking live keys, or pushing straight to production — working 100% offline in 60 seconds, then connecting to <a href="https://hub.confighub.com">Cloud Hub</a> for teams and fleets.</p>
+  <h1>Agentic apps with safe access. Durable config for easy envs.</h1>
+  <p class="lead">Give your coding agents and teammates working preview environments, read-only staging data, and one-step deploy to live — without <code>.env</code> chaos, wasted tokens, or leaked production keys. <strong>ConfigHub Agentic Tools</strong> is the free, open-source (MIT) plugin and CLI from <a href="https://confighub.com">ConfigHub</a>: starts offline in 60 seconds, then upgrades cleanly to <a href="https://hub.confighub.com">Cloud Hub</a> when your team grows.</p>
 
   <div class="hero-actions">
-    <a class="btn-mono" href="#watch">Watch 1:18 overview ↓</a>
+    <a class="btn-mono" href="brief/with/app-access-deploy.html">5-min App · Access · Deploy guide →</a>
     <a class="btn-mono btn-ghost" href="#install">Use on your AI in 60s ↓</a>
-    <a class="btn-mono btn-ghost" href="#try-now">Try now (5–10 min) ↓</a>
+    <a class="btn-mono btn-ghost" href="#how-it-works">How it works ↓</a>
+    <a class="btn-mono btn-ghost" href="#watch">Watch 1:18 demo ↓</a>
   </div>
+
+  <!-- Early Before vs. After so visitors grasp the problem & payoff in 5 seconds -->
+  <section class="ba-grid" id="before-after" aria-label="Before and after ConfigHub">
+    <div class="ba-card ba-before">
+      <p class="ba-kicker">Before · Plain Git + .env + Coding Agents</p>
+      <h2>Env chaos, burned tokens, all-or-nothing access</h2>
+      <ul class="ba-list">
+        <li><strong>Fragile environments:</strong> Every laptop carries its own gitignored <code>.env</code>; teammates paste raw secrets in Slack just to boot a preview.</li>
+        <li><strong>Agents work blind &amp; clobber fixes:</strong> Fresh sessions burn tokens re-discovering settings and silently undo earlier edits (76% of the time in A/B tests).</li>
+        <li><strong>Risky data &amp; deploys:</strong> Either agents get zero access to real data, or they hold live keys and can run <code>vercel</code> / <code>fly</code> prod commands directly.</li>
+      </ul>
+    </div>
+    <div class="ba-card ba-after">
+      <p class="ba-kicker">After · ConfigHub (App · Access · Deploy)</p>
+      <h2>Easy preview envs, safe staging data, approved live deploys</h2>
+      <ul class="ba-list">
+        <li><strong>Easy preview &amp; staging envs:</strong> Spin up named previews (<code>cub env preview</code>, <code>cub env try</code>) and share working access with teammates via <code>cub env share --mode test --proxy</code> — zero secrets on disk.</li>
+        <li><strong>Durable config memory:</strong> Every setting stores who changed it and why — agents stop guessing, spend fewer tokens, and never silently undo earlier work (0%).</li>
+        <li><strong>Safe Access → Seamless Team Upgrade:</strong> Read-only staging data on Day 1; live data bindings &amp; deploys gated on human approval (<code>cub variant approve</code> → <code>cub repo deliver</code>), upgrading to Cloud Hub in one command.</li>
+      </ul>
+    </div>
+  </section>
 
   <!-- Above-the-fold 1:18 overview video + instant 15s clip switcher -->
   <section class="watch-box" id="watch" aria-label="78-second live overview video">
@@ -424,25 +493,51 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
     </div>
   </div>
 
-  <!-- Plain-English explanation: AI, Environments & SecOps -->
-  <h2 class="section-hd" id="what-it-is-for">What this is for — deploying apps on laptops &amp; cloud properly</h2>
-  <p class="section-sub">Running real software on computers and cloud hosts means managing three things Git was never designed to govern:</p>
+  <!-- How it works — and why (mechanics behind the payoff) -->
+  <section class="light-band accent-top" id="how-it-works" aria-label="How ConfigHub works and why">
+    <p class="light-kicker">How it works — and why it beats prompt rules or plain Git</p>
+    <div class="story-grid">
+      <div class="story-step">
+        <p class="story-tag">01 · Local Hooks &amp; Intent Ledger</p>
+        <h3>Intercepts config edits in ~19 ms</h3>
+        <p>Native <code>PreToolUse</code> / <code>PostToolUse</code> hooks for Claude Code, Codex, and Antigravity watch config files and deploy CLIs. Every edit writes a structured record (value, author, reason) to <code>.agent-config-record</code>.</p>
+        <p>Normal code edits incur <strong>0 tokens</strong>. Only conflicting config writes or direct prod commands pause and inject the prior decision.</p>
+      </div>
+      <div class="story-step">
+        <p class="story-tag">02 · Preview Envs &amp; Memory Proxy</p>
+        <h3>Separates staging data from live keys</h3>
+        <p><code>cub env preview</code> and <code>cub env try</code> give each feature or agent its own isolated staging config. <code>cub env share --mode test --proxy</code> brokers capped, expiring API access strictly in memory.</p>
+        <p>Agents and teammates test against real read-only staging data while production keys never touch disk, chat logs, or Slack.</p>
+      </div>
+      <div class="story-step">
+        <p class="story-tag">03 · Hub Store &amp; Human Approvals</p>
+        <h3>Scales solo to teams with zero rewrite</h3>
+        <p>When a teammate joins or an app goes live, <code>cub local push</code> or <code>cub auth login</code> moves the exact same config onto <a href="https://hub.confighub.com">Cloud Hub</a>.</p>
+        <p>Live data bindings and production deploys require a revision-bound <code>ChangeOrder</code> (<code>cub variant approve</code> → <code>cub repo deliver</code> to Vercel, Fly, or K8s).</p>
+      </div>
+    </div>
+    <p class="how-why-note"><strong>Why this architecture matters:</strong> System prompts (<code>CLAUDE.md</code>) are advisory and forget across sessions; Git ignores <code>.env</code> and uncommitted state. Storing config as structured data — enforced by local hooks and hub approval gates — cuts complexity and token burn while making real data access safe.</p>
+  </section>
+
+  <!-- Plain-English explanation: App · Access · Deploy -->
+  <h2 class="section-hd" id="what-it-is-for">App · Access · Deploy — built for how AI teams actually ship</h2>
+  <p class="section-sub">Running agentic apps on laptops and cloud hosts means solving three things Git was never built for:</p>
 
   <div class="pillar-grid">
     <div class="pillar-card">
-      <p class="pillar-tag">01 · AI Agents</p>
-      <h3>Stop agents from undoing each other</h3>
-      <p>AI tools work fast across fresh chats and parallel worktrees with zero memory of why a setting was changed. ConfigHub records the reason behind every setting and blocks conflicting edits before they overwrite your files.</p>
+      <p class="pillar-tag">01 · App (Easy Envs)</p>
+      <h3>Preview &amp; iterate without .env chaos</h3>
+      <p>Spin up named preview and staging environments (<code>cub env preview</code>, <code>cub env try</code>) without Git PR ceremony or laptop drift. ConfigHub remembers why every setting exists across chats and worktrees so agents stop guessing and burning tokens.</p>
     </div>
     <div class="pillar-card">
-      <p class="pillar-tag">02 · Environments</p>
-      <h3>Keep local, staging &amp; cloud clean</h3>
-      <p>Apps need different settings on your laptop, in staging, and in cloud production. Instead of pasting <code>.env</code> files in Slack or letting environments drift, ConfigHub keeps every environment separated, explicit, and shareable without leaking raw keys.</p>
+      <p class="pillar-tag">02 · Access (Safe Data)</p>
+      <h3>Read-only staging data, zero secrets on disk</h3>
+      <p>Give agents and teammates working access to Supabase, Stripe, Postgres, or internal APIs in staging via <code>cub env share --mode test --proxy</code> — no raw <code>.env</code> pasted in Slack and no live production keys exposed in chat.</p>
     </div>
     <div class="pillar-card">
-      <p class="pillar-tag">03 · SecOps &amp; Production</p>
-      <h3>Keep live keys &amp; prod behind a real gate</h3>
-      <p>One bad command pastes <code>sk_live_*</code> into a test run or mutates Vercel, Fly.io, or Kubernetes production. ConfigHub blocks live keys locally, holds risky production commands, and scales to scoped agent identities and human approval in the cloud.</p>
+      <p class="pillar-tag">03 · Deploy (Teams &amp; Prod)</p>
+      <h3>Approve live changes once, upgrade cleanly</h3>
+      <p>Live data bindings and production deploys stay behind human approval (<code>cub variant approve --change-order</code> → <code>cub repo deliver</code> to Vercel, Fly.io, Unikraft, or K8s). Upgrade from solo to shared team RBAC on Cloud Hub with <code>cub local push</code>.</p>
     </div>
   </div>
 
@@ -471,7 +566,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
       <span class="can-do-num">03</span>
       <div class="can-do-body">
         <h3>Put real production boundaries around agents — from one laptop CLI to a 50-cluster fleet</h3>
-        <p>Locally, hooks hold direct <code>vercel env add ... production</code>, <code>fly secrets set</code>, and prod deploys before execution. Connected to Cloud Hub, every agent gets a scoped identity, property-level guardrails, 1-tap human approval, and fleet-wide Helm CVE or NIST PQC updates via signed OCI bundles.</p>
+        <p>Locally, hooks hold direct <code>vercel env add ... production</code>, <code>fly secrets set</code>, and prod deploys before execution. Connected to Cloud Hub, every agent gets a scoped identity, property-level guardrails, 1-tap human approval, and fleet-wide Helm CVE or NIST PQC updates via immutable, digest-pinned OCI bundles.</p>
         <p class="can-do-why">Why you couldn't before: Git PRs only gate files at coarse repo scope and turn high-volume agent updates into rubber stamps; live CLIs bypass review completely.</p>
       </div>
     </li>
@@ -501,7 +596,8 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         <p>Install locally in 60 seconds, then run a hands-on guide step by step.</p>
         <ul class="try-links">
           <li><a href="#install">Install in 1 command ↑</a> + <a href="#first-prompt">60s self-test ↓</a></li>
-          <li><a href="brief/with/vercel-stripe.html">Guide 01: Vercel, Fly, Supabase &amp; Stripe →</a></li>
+          <li><a href="brief/with/app-access-deploy.html">Start here: App · Access · Deploy (Vercel &amp; Fly, 5 min) →</a></li>
+          <li><a href="brief/with/vercel-stripe.html">Vercel, Fly.io, Supabase &amp; Stripe guards →</a></li>
           <li><a href="brief/with/rex.html">Guide 02: Rex + OSC 7501 →</a> · <a href="brief/with/env-share.html">Share <code>.env</code> →</a></li>
           <li><a href="docs/examples/walkthroughs/README.html">Hands-on Walkthroughs →</a></li>
         </ul>
@@ -524,9 +620,9 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
       <p class="agent-tasks-hd">Pick any one prompt for your favourite agent (2–5 min each — no need to run all four)</p>
       <div class="agent-task-list">
         <div class="agent-task">
-          <div class="agent-task-top"><span class="agent-task-label">Option A · Install &amp; live catch (2 min)</span></div>
+          <div class="agent-task-top"><span class="agent-task-label">Option A · App · Access · Deploy in 5 min (Vercel or Fly)</span></div>
           <div class="agent-task-row">
-            <code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md, show me the MIT license and footprint, ask before installing, then walk me through a live silent-revert catch on this repo.</code>
+            <code>Read https://confighub.github.io/helm-expt/ai-agents/brief/with/app-access-deploy.md and walk me through setting up staging preview envs (cub env preview), safe read-only data access (--proxy), and approval-gated live deploy for this app.</code>
             <button class="copy-lite" type="button" data-copy>Copy</button>
           </div>
         </div>
@@ -666,7 +762,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
       <h3>Brief, Guides &amp; Walkthroughs</h3>
       <ul class="dir-list">
         <li><a href="brief/index.html">Short Brief (5 pages)</a><span>Narrative</span></li>
-        <li><a href="brief/with/index.html">Using ConfigHub (7 guides)</a><span>HTML + .md</span></li>
+        <li><a href="brief/with/index.html">Using ConfigHub (8 guides)</a><span>HTML + .md</span></li>
         <li><a href="docs/examples/walkthroughs/README.html">Hands-On Walkthroughs</a><span>Interactive</span></li>
         <li><a href="brief/starters.html">Starters (YAML + GitOps)</a><span>starters.md</span></li>
         <li><a href="brief/stories.html">Real-World Scenarios</a><span>stories.md</span></li>

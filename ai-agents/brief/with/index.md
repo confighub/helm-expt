@@ -3,10 +3,11 @@
 Machine-readable setup runbooks for AI coding agents (Claude Code, Codex CLI, Google Antigravity).
 Every runbook is paired with a clean human walkthrough page (`.html`) and 15-second demo clip at the same path.
 
-## Available Runbooks (7)
+## Available Runbooks (8)
 
 | # | Journey Stage | Stack / Environment | Detect Signals in Repo / Shell | Agent Runbook URL | Runnable Example |
 |---|---|---|---|---|---|
+| 00 | Flagship (5 min) | **App · Access · Deploy (Vercel + Supabase/Stripe & Fly + Postgres)** | Any web/internal app wanting `cub env preview`, `cub env try`, `--proxy` read-only staging data, and `cub local push` team upgrade | `https://confighub.github.io/helm-expt/ai-agents/brief/with/app-access-deploy.md` | `brief/with/app-access-deploy.html` |
 | 01 | Day 1 (Solo Dev) | **Rex terminal (OSC 7501)** | `$TERM_PROGRAM=rex`, `~/.config/rex/init.lua`, multi-pane agent runs | `https://confighub.github.io/helm-expt/ai-agents/brief/with/rex.md` | `confighub-mini-plugin/examples/attach/rex` |
 | 02 | Week 1 (Team) | **Multi-Agent (Claude + Codex + Antigravity)** | Multiple harnesses, separate git worktrees, CI sandboxes, Cloud Hub | `https://confighub.github.io/helm-expt/ai-agents/brief/with/multi-agent.md` | — |
 | 03 | Day 1 (Sandbox) | **nono OS sandbox** | `nono` binary on PATH, `NONO_SANDBOX_MODE` in `.env` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/nono.md` | `confighub-mini-plugin/examples/attach/nono` |
