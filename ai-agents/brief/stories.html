@@ -93,11 +93,11 @@
   </nav>
 
   <p class="kicker">08 · Field Stories</p>
-  <div id="first-experiences"></div><div id="gallery"></div><div id="share-what-worked"></div><h1>35 stories, from day-one undo to 50-cluster fleets.</h1>
+  <div id="first-experiences"></div><div id="gallery"></div><div id="share-what-worked"></div><h1>36 stories, from day-one undo to signed evidence &amp; 50-cluster fleets.</h1>
   <p class="lead">Every row below is a reproducible walkthrough — starting offline in Plugin (Zero Hub mode), growing into a laptop Local Hub, and scaling to multi-machine swarms and Cloud Hub fleets.</p>
 
   <div class="agent-strip">
-    <p class="agent-strip-text"><strong>Looking for a specific scenario?</strong> Hand the full 35-story index to your coding agent.</p>
+    <p class="agent-strip-text"><strong>Looking for a specific scenario?</strong> Hand the full 36-story index to your coding agent.</p>
     <div class="agent-actions">
       <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/stories.md and find the closest ConfigHub field story to what we are building in this repository.">Copy agent prompt</button>
       <a class="btn-mono btn-ghost" href="stories.md">stories.md ↗</a>
@@ -124,17 +124,17 @@
   <p class="source-note">Source walkthroughs live under /ai-agents/docs/examples/walkthroughs/ and confighub/confighub.</p>
 
   <div class="filter-bar" role="tablist" aria-label="Filter stories">
-    <button class="filter-pill is-active" type="button" data-filter="all">All (26)</button>
+    <button class="filter-pill is-active" type="button" data-filter="all">All (27)</button>
     <button class="filter-pill" type="button" data-filter="zero">Plugin (8)</button>
     <button class="filter-pill" type="button" data-filter="local">Local (11)</button>
-    <button class="filter-pill" type="button" data-filter="cloud">Cloud (7)</button>
+    <button class="filter-pill" type="button" data-filter="cloud">Cloud (8)</button>
     <button class="filter-pill" type="button" data-filter="swarms">Orchestration</button>
     <button class="filter-pill" type="button" data-filter="fleet">Fleet &amp; OCI</button>
   </div>
 
   <div class="search-row">
     <input class="search-input" id="storySearch" type="search" placeholder="Filter by tool or job (c3agent, Slack, Grafana)…" aria-label="Filter field stories">
-    <span class="search-count" id="storyCount">Showing 26 of 26 rows (35 stories)</span>
+    <span class="search-count" id="storyCount">Showing 27 of 27 rows (36 stories)</span>
   </div>
 
   <table class="tbl-clean story-tbl">
@@ -307,6 +307,12 @@
         <td><a href="../docs/examples/walkthroughs/story-06-what-runs-and-why.html">6. Fleet</a> · <a href="../docs/examples/walkthroughs/story-17-the-portal.html">17. Portal</a> · <a href="../docs/examples/walkthroughs/story-24-company-base.html">24. 10 apps</a></td>
         <td>Query every customer/cluster in one command, replace Backstage portals, and roll 1 base bump across fleets.</td>
         <td>Fleet query + base</td>
+      </tr>
+      <tr data-stage="cloud" data-tags="zero cloud fleet">
+        <td><span class="stage-tag stage-cloud">1→3 · OCI</span></td>
+        <td><a href="../docs/examples/walkthroughs/story-36-beyond-pipelines-signed-evidence.html">36. Beyond Pipelines (cosign + SPIFFE + Flux)</a></td>
+        <td>Verify offline <code>in-toto</code>/<code>DSSE</code> records with <code>cosign</code> or SPIFFE, gate promotions via <code>ChangeWorkflow</code> (0 CI prod creds), and pull via Flux OCI.</td>
+        <td><code>cosign</code> + <code>ChangeWorkflow</code></td>
       </tr>
     </tbody>
   </table>

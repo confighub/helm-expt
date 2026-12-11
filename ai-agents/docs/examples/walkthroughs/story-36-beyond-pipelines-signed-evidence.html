@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Story 36: Beyond Pipelines — Signed agent evidence (in-toto, DSSE, cosign, SPIFFE), policy-gated promotions (ChangeWorkflow/ChangeOrder), pull-only Flux OCI delivery, and honest roadmap boundaries.">
+<title>36. Beyond Pipelines: Signed Evidence, Policy Gates &amp; Pull-Only OCI · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/vo-inline-skin.css?v=vo3">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-36-beyond-pipelines-signed-evidence.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Story 36</span>
+  <span class="wt-badge wt-stage">Zero Hub → Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="beyond-pipelines-signed-evidence-policy-gates-and-pull-only-oci">Beyond Pipelines: Signed Agent Evidence (<code>cosign</code> / <code>SPIFFE</code>), Policy-Gated Promotions &amp; Pull-Only Flux OCI</h1>
+<p>When AI agents multiply the number of apps, environments, and config changes, imperative CI pipelines break down: coordination scripts balloon and CI jobs end up holding broad production deploy credentials. Instead, a declarative lifecycle policy should govern first deploy, updates, and removal — backed by durable, verifiable evidence and pull-only cluster reconciliation.</p>
+<p>This walkthrough shows <strong>what runs today</strong> across <strong>ConfigHub Agentic Tools</strong> (offline <code>in-toto</code> + <code>DSSE</code> signatures verifiable with Sigstore <code>cosign</code> and <code>SPIFFE/SPIRE</code> workload identities, plus deterministic <code>cub bundle</code> OCI layouts) and <strong>ConfigHub Hub</strong> (<code>ChangeWorkflow</code> policy gates, immutable <code>Attestation</code> records, registry-only Flux pull tokens, and tracked removal) — and clearly names the <strong>exact four gaps</strong> where trust-at-the-edge goes further next.</p>
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">CI pipelines hold production credentials and brittle promotion scripts; agent config edits leave unsigned files anyone (or another agent) can silently rewrite; clusters push-apply without durable policy receipts.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">Step 1 runs offline in 60s with <code>in-toto</code>/<code>DSSE</code> signatures verified by <code>cosign</code> or <code>SPIFFE</code>; Steps 2–3 replace pipeline promotion logic with <code>ChangeWorkflow</code> gates and pull-only Flux OCI releases using registry-only tokens.</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command (60s offline)</span>
+    <code>CUB_MINI_RECORD_IN_REPO=1 cub agent changes --verify</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (16s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Verify with cosign</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · SPIFFE workload ID</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Policy gate (no CI prod creds)</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Pull-only Flux OCI + removal</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub agent changes --verify
+<span class="wt-prompt">$</span> cub agent changes --signing-key &gt; key.pem
+<span class="wt-prompt">$</span> cosign verify-blob-attestation --key key.pem --type https://confighub.com/agent-changes/record/v1 --signature .cub-mini/changes/SESSION.record.intoto.json --insecure-ignore-tlog .cub-mini/changes/SESSION.record</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>Works 100% offline (Zero Hub). Any post-write edit to the record fails closed with the exact tampered turn.</p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>&quot;Record a config change with CUB_MINI_RECORD_IN_REPO=1, verify the hash-chained DSSE signature with cub agent changes --verify and cosign, then show what happens if a line is tampered with.&quot;</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Verify with cosign", "lines": ["cub agent changes --verify", "cub agent changes --signing-key > key.pem", "cosign verify-blob-attestation --key key.pem --type https://confighub.com/agent-changes/record/v1 --signature .cub-mini/changes/SESSION.record.intoto.json --insecure-ignore-tlog .cub-mini/changes/SESSION.record"], "cmd": "cub agent changes --verify\ncub agent changes --signing-key > key.pem\ncosign verify-blob-attestation --key key.pem --type https://confighub.com/agent-changes/record/v1 --signature .cub-mini/changes/SESSION.record.intoto.json --insecure-ignore-tlog .cub-mini/changes/SESSION.record", "note": "Works 100% offline (Zero Hub). Any post-write edit to the record fails closed with the exact tampered turn.", "agent": "\"Record a config change with CUB_MINI_RECORD_IN_REPO=1, verify the hash-chained DSSE signature with cub agent changes --verify and cosign, then show what happens if a line is tampered with.\""}, {"label": "SPIFFE workload ID", "lines": ["export CUB_MINI_SIGNING_CERT=/run/spire/svid.pem", "export CUB_MINI_SIGNING_KEY=/run/spire/key.pem", "export CUB_MINI_TRUST_BUNDLE=/run/spire/bundle.pem", "cub agent changes --verify"], "cmd": "export CUB_MINI_SIGNING_CERT=/run/spire/svid.pem\nexport CUB_MINI_SIGNING_KEY=/run/spire/key.pem\nexport CUB_MINI_TRUST_BUNDLE=/run/spire/bundle.pem\ncub agent changes --verify", "note": "Signs with the agent's short-lived SPIRE X.509 SVID (spiffe://.../sa/nightly-tuner). Never falls back to machine key if withdrawn or expired.", "agent": "\"Configure spiffe-helper paths for this unattended agent and run cub agent changes --verify against the cluster trust bundle.\""}, {"label": "Policy gate (no CI prod creds)", "lines": ["cub changeworkflow get --space workflows shop-live-approval", "cub changeorder list --space shop-base", "cub variant approve --change-order shop-base/change-42"], "cmd": "cub changeworkflow get --space workflows shop-live-approval\ncub changeorder list --space shop-base\ncub variant approve --change-order shop-base/change-42", "note": "CI/agents only open a ChangeOrder. Promotion conditions are re-evaluated fresh on every attempt — refused promotions return exact reason codes (AttestationsMissing, Unhealthy, NotReleased).", "agent": "\"Inspect the ChangeWorkflow prerequisites for prod and show why ChangeOrder shop-base/change-42 is waiting and who can unblock it.\""}, {"label": "Pull-only Flux OCI + removal", "lines": ["cub bundle build config/ --out dist/shop.oci && cub bundle inspect dist/shop.oci", "flux get sources oci,kustomizations -A", "# Removal is tracked: a deployed Unit cannot be deleted until a Release empties & removes it"], "cmd": "cub bundle build config/ --out dist/shop.oci && cub bundle inspect dist/shop.oci\nflux get sources oci,kustomizations -A", "note": "Flux pulls digest-pinned Releases with a registry-only token (cannot call the ConfigHub write API). Deployed Units require a removal Release before archiving.", "agent": "\"Build and inspect the SHA-256 OCI bundle, confirm Flux pulls with a registry-only token, and explain the tracked removal flow.\""}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion recording (16s)</h2>
+      <span class="demo-tag">Companion clip · Immutable OCI Config Bundles &amp; Digest Verification</span>
+    </div>
+    <p class="demo-caption">Companion recording: fail-closed secret scan, deterministic SHA-256 OCI bundle build, integrity inspect, and Kubernetes 1.36+ digest-pinned delivery.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/starter-oci-bundles-poster.png?v=1">
+      <source src="../../../assets/starter-oci-bundles-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+
+<h2 id="step-1-signed-agent-evidence">1. Offline signed evidence in open formats (Zero Hub · 60 seconds)</h2>
+<p>Every turn recorded by <strong>ConfigHub Agentic Tools</strong> is hash-chained and signed as an <strong>in-toto statement</strong> wrapped in a <strong>DSSE envelope</strong> (the same format used by Sigstore). Nothing is asked of the user or agent (set <code>CUB_MINI_RECORD_IN_REPO=1</code> to commit <code>SESSION.record.intoto.json</code> beside the record in Git):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code># Check all signed turns locally (or fail CI on tamper)
+cub agent changes --verify
+
+# Verify with zero ConfigHub binary using standard Sigstore cosign
+cub agent changes --signing-key &gt; key.pem
+cosign verify-blob-attestation \
+  --key key.pem \
+  --type https://confighub.com/agent-changes/record/v1 \
+  --signature .cub-mini/changes/SESSION.record.intoto.json \
+  --insecure-ignore-tlog \
+  .cub-mini/changes/SESSION.record</code></pre></div>
+<p><strong>Expected output:</strong></p>
+<div class="snip snip-output"><pre><code>ok   session 255c6769: 1 turn signed, unchanged since (key e6ce0a1eb16e)
+Verified OK</code></pre></div>
+<p>If an agent or person edits a recorded value afterwards, or appends an unsigned entry, <code>--verify</code> fails closed naming the exact tampered session, file, and turn. For unattended cluster agents, point <code>CUB_MINI_SIGNING_CERT</code>, <code>CUB_MINI_SIGNING_KEY</code>, and <code>CUB_MINI_TRUST_BUNDLE</code> at <code>spiffe-helper</code> files from SPIRE: each turn is signed by <code>spiffe://.../sa/&lt;agent&gt;</code> and stops signing the moment the platform team withdraws the workload registration (never silently falling back to the machine key). Full reference: <a href="../../signed-records.html">Signed records guide →</a>.</p>
+
+<h2 id="step-2-policy-over-pipelines">2. Policy for the whole lifecycle — zero CI production credentials</h2>
+<p>Once connected to a hub (Local Hub for prototyping, or Cloud Hub for teams and fleets), lifecycle promotion logic moves out of CI pipelines into declarative ConfigHub objects:</p>
+<ul class="tight">
+  <li><strong>Declarative stages, not pipeline scripts:</strong> A <code>ChangeWorkflow</code> defines stages (<code>dev → staging → prod</code>) and entry conditions. A <code>ChangeOrder</code> carries one change across them.</li>
+  <li><strong>Fresh re-evaluation every time:</strong> Conditions are evaluated on every promotion or publish attempt — nothing caches a stale "passed" flag. Refused promotions return machine-readable reasons (<code>NotReleased</code>, <code>Unhealthy</code>, <code>AttestationsMissing</code>) naming who can unblock them.</li>
+  <li><strong>Immutable evidence:</strong> Each <code>Attestation</code> is write-once, references specific configuration Revisions by content hash, can expire, and can chain to prior evidence (<code>EvidenceAttestationIDs</code>).</li>
+  <li><strong>CI has zero prod deploy rights:</strong> CI only proposes a <code>ChangeOrder</code>. Flux and Argo CD pull digest-identified Releases from ConfigHub's registry using a <strong>registry-only token</strong> that cannot call the ConfigHub write API.</li>
+  <li><strong>Tracked removal:</strong> A Unit deployed by a Release cannot be deleted until a later Release empties and removes it from the cluster, preserving full audit history.</li>
+</ul>
+<p>See the full Kustomize + Flux gated OCI setup in <a href="starter-kustomize-flux.html">Starter: Kustomize + Flux OCI →</a> and deterministic offline OCI packing in <a href="story-31-oci-config-bundles.html">Story 31: Immutable OCI Config Bundles →</a>.</p>
+
+<h2 id="step-3-honest-boundary">3. Honest boundary: where <em>Beyond Pipelines</em> goes further</h2>
+<p>In Ilya Dmitrichenko's <em>"Beyond Pipelines"</em> architecture, each target environment verifies a full cryptographic chain of signatures itself with no central controller. Today, ConfigHub enforces policy centrally on the hub and our plugin signs <em>local agent intent records</em> — not yet hub Releases or human Approval Attestations. Running a Local Hub runs the same upstream <code>cub-server</code> trust model, so it is a local prototype harness rather than a fix for these gaps.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Capability</th><th>What runs today</th><th>Open roadmap gap (next)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Environment checks signed evidence itself</strong></td><td>Plugin emits <code>in-toto</code> + <code>DSSE</code> + <code>SPIFFE</code> records checked by <code>cosign</code>; <code>cub bundle</code> builds SHA-256 OCI layouts.</td><td>Reuse that DSSE signing in <code>cub-server</code> to sign <code>Release</code> manifests &amp; <code>Attestation</code>s and attach them as <strong>OCI referrers</strong> that Flux / Kyverno verify before apply.</td></tr>
+    <tr><td><strong>Observation / soak-time gates</strong></td><td>Built-in health checks current sync/health at gate time; custom Attestations can be posted via API.</td><td>In-cluster observer bot posting automatic <code>Health</code> Attestations after soak criteria (e.g., 3 days without crash &amp; 1,000 requests).</td></tr>
+    <tr><td><strong>Separate signal vs. approval rights</strong></td><td>Workflow conditions can name allowed approvers.</td><td>Dedicated <code>Attest</code> permission separate from <code>Approve</code> so signal-reporting bots can never approve releases.</td></tr>
+    <tr><td><strong>Self-rollback, image digests &amp; fleet removal</strong></td><td>1-step human revert (<code>cub variant revert</code>); Unit delete blocked until Release removes it.</td><td>Cluster-side autonomous rollback, binding test Attestations to container image digests, and multi-env removal <code>ChangeOrder</code> confirmed by every cluster.</td></tr>
+  </tbody>
+</table></div>
+
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Architecture summary">
+  <p class="term-kicker">Why this matters · Hub as policy &amp; evidence plane, zero CI prod creds</p>
+  <div class="term-row"><span class="term-ok"><b>Today (Zero Hub)</b></span><span class="term-val">Hash-chained <code>in-toto</code> + <code>DSSE</code> + <code>SPIFFE</code> agent records verifiable offline with <code>cosign</code>, plus deterministic SHA-256 <code>cub bundle</code> OCI layouts.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Today (Cloud Hub)</b></span><span class="term-val"><code>ChangeWorkflow</code> policy gates, immutable <code>Attestation</code>s, registry-only Flux/Argo pull tokens, and tracked removal.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Next bridge</b></span><span class="term-val">Promote the plugin's DSSE/in-toto signing to signed hub <code>Release</code> &amp; <code>Attestation</code> OCI referrers + separate <code>Attest</code> permission.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">Try Step 1 in 60 seconds · Open-Source MIT (Zero Hub)</p>
+  <h3>Verify a signed agent config record with <code>cosign</code> on your own repo</h3>
+  <p>Install <strong>ConfigHub Agentic Tools</strong> (<code>brew install confighub/tap/confighub-plugin</code> or <code>claude plugin install confighub@confighub</code>), make one config edit with <code>CUB_MINI_RECORD_IN_REPO=1</code>, and run <code>cub agent changes --verify</code> — then graduate to <a href="https://hub.confighub.com">Cloud Hub</a> for <code>ChangeWorkflow</code> gates and pull-only Flux OCI delivery.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="story-35-cross-console-swarms.html">← Story 35</a>
+  <a class="wt-pager-mid" href="README.html">All 55 Walkthroughs</a>
+  <span></span>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>
