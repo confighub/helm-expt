@@ -1,0 +1,23 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "default-r001"
+  labels:
+    confighub.io/chart-ref: "aws-ebs-csi-driver/aws-ebs-csi-driver"
+    confighub.io/chart-version: "2.69.0"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  variant: "../../../variants/default/variant.yaml"
+  revision: "r001"
+  digest: "e90a6eea32f359f4c982c138bd389d5592057e85d36a19f2eb2c2bb9ab98b108"
+  digestInputs:
+    recipeSHA256: "2d3e18f2ece7a2009da722caa49e2376ef4dd14ab35038e358ece3ce9ad46e45"
+    variantSHA256: "8df2e14e56564f9f90dd1e05c0a2a5ec36ac53be3341e4f91c29dc4073622536"
+    effectiveValuesSHA256: "8482ba96ff1d3847faf53f1bb9904ea1ded1483e633a946fe51ba163994295f3"
+    rendererSHA256: "5c7201e34962ec7b6216bef8811ca3569ea9e9632f53c90247d215523f0de22b"
+    renderedObjectSetSHA256: "0f7cc6b909040a3f42d51ec61f02cf14202a987860f6a4df7c2e9b215ed43488"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 21

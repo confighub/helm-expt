@@ -1,0 +1,50 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0"
+spec:
+  chart:
+    repository: "aws-ebs-csi-driver"
+    name: "aws-ebs-csi-driver"
+    version: "2.69.0"
+  package:
+    path: "packages/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0"
+    name: "aws-ebs-csi-driver-aws-ebs-csi-driver"
+    version: "v2.69.0"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "840b49e32d3e1c73de37c55865d617e117887ecab4c2ba70640b4be23286259e"
+        bytes: 218
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "0f7cc6b909040a3f42d51ec61f02cf14202a987860f6a4df7c2e9b215ed43488"
+        bytes: 39713
+      -
+        path: "installer.yaml"
+        sha256: "1ef03706638535eeded5d5707b680e32ff35a6011b42747c54ae41c472eb5980"
+        bytes: 648
+  deterministicBundle:
+    command: "cub installer package packages/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0 -o <tmp>/aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0.tgz"
+    sha256: "a1d100ad407ba40ffd187df656f9fb016ed3196985634ffdcc715688663c172d"
+    byteIdenticalAcrossTwoLocalBundles: true
+  setupChecks:
+    -
+      variant: "default"
+      base: "default"
+      command: "cub installer setup --pull packages/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0 --base default --work-dir <tmp> --non-interactive --namespace aws-ebs-csi-driver"
+      helmReleaseObjectCount: 21
+      cubInstallObjectCountIncludingSupport: 22
+      semanticObjectMatches: "21/21"
+      separatedSecretCount: 0
+      allowedCubOnlyObjects:
+        - "v1|Namespace||aws-ebs-csi-driver"
+      namespaceMove:
+        probeNamespace: "namespace-move-check"
+        objectsInProbeNamespace: 10
+        objectsLeftInRenderedNamespace: 0
+        namespaceFieldsStillNamingRenderedNamespace: 0
