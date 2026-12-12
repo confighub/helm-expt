@@ -91,7 +91,7 @@ bytes: the GitHub build writes the published name and tag into its
 
 ## Signed Index
 
-Status: **stale-signature**
+Status: **signed-receipt**
 
 `packages.json` lists the 180 packages in the earlier
 registry, with the columns it was signed with, and is signed as a blob by the
@@ -101,7 +101,7 @@ same Google service account:
 cosign verify-blob --bundle runs/installer-oci-index-signature/packages.sigstore.json --certificate-identity helm-expt-package-signer@nth-fort-499605-q5.iam.gserviceaccount.com --certificate-oidc-issuer https://accounts.google.com data/installer-oci-packages/packages.json
 ~~~
 
-The index must be regenerated and signed after the package evidence changes.
+Evidence: [signature receipt](../../runs/installer-oci-index-signature/signature-receipt.yaml) · [Sigstore bundle](../../runs/installer-oci-index-signature/packages.sigstore.json)
 
 A version published only on GitHub is not in it; its own signature, made by
 the publish workflow, is checked with the `cosign verify` command above.
