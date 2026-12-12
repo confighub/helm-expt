@@ -3,10 +3,10 @@ kind: "InstallerOciIndexSignatureReceipt"
 metadata:
   name: "installer-oci-packages-index"
 spec:
-  observedAt: "2026-10-09T08:37:13.782Z"
+  observedAt: "2026-12-12T18:04:24.544Z"
   subject:
     catalogPath: "data/installer-oci-packages/packages.json"
-    catalogSHA256: "86e3efe6103baf87f011a6f5c64813e369697f05e5b07eb32793b729e8b2f38f"
+    catalogSHA256: "715964e47a88be4083f8df632a21522390a61c17f4f6d8066716747b9e854e3d"
     catalogGeneratedAt: "2026-10-08T20:42:14.152Z"
     packageCount: 180
     signedPackageCount: 180
@@ -15,7 +15,7 @@ spec:
     signerIdentity: "helm-expt-package-signer@nth-fort-499605-q5.iam.gserviceaccount.com"
     oidcIssuer: "https://accounts.google.com"
     bundlePath: "runs/installer-oci-index-signature/packages.sigstore.json"
-    bundleSHA256: "f3fe2613e368ae05c6706880a735c2326687bf7f734677bad844671df7f1ef77"
+    bundleSHA256: "1bb4b5418f4b9b90f99c9695b7c313c46d23b2d92d83a283c6ce6ae456eeeb2a"
   verification:
     result: "pass"
     command: "cosign verify-blob --bundle runs/installer-oci-index-signature/packages.sigstore.json --certificate-identity helm-expt-package-signer@nth-fort-499605-q5.iam.gserviceaccount.com --certificate-oidc-issuer https://accounts.google.com data/installer-oci-packages/packages.json"

@@ -16,6 +16,7 @@ assert.deepEqual(newestFirst(["9.5.17", "10.1.3", "9.5.15", "10.7.0", "10.2.1"])
 assert.deepEqual(newestFirst(["v1.9.0", "v1.26.0", "v1.20.0", "v1.25.0"]), ["v1.26.0", "v1.25.0", "v1.20.0", "v1.9.0"]);
 assert.equal(compareChartVersions("1.2.0-rc.1", "1.2.0"), -1, "a pre-release sorts before its release");
 assert.equal(compareChartVersions("1.2.0-rc.2", "1.2.0-rc.10"), -1);
+assert.deepEqual(newestFirst(["4.15.1-r1", "4.15.0", "4.15.1"]), ["4.15.1", "4.15.1-r1", "4.15.0"]);
 assert.equal(compareChartVersions("v2.0.0", "2.0.0"), 0);
 assert.equal(compareChartVersions("1.2", "1.2.0"), 0);
 assert.equal(compareChartVersions("1.2.0+build.5", "1.2.0"), 0);

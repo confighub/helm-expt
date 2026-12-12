@@ -1,6 +1,6 @@
 # aws-controllers-k8s/eks-chart 1.29.0 Proof
 
-This is the promoted proof slice for the ACK service controller for Amazon EKS, pulled from oci://public.ecr.aws/aws-controllers-k8s/eks-chart at version tag 1.16.3 and pinned by packageSHA256. Both bases render 20 objects: ten CRDs (eight eks.services.k8s.aws kinds plus two shared services.k8s.aws kinds) and ten controller objects, of which six are namespaced in ack-system and four are cluster-scoped RBAC objects.
+This is the promoted proof slice for the ACK service controller for Amazon EKS, pulled from oci://public.ecr.aws/aws-controllers-k8s/eks-chart at version tag 1.29.0 and pinned by packageSHA256. Both bases render 20 objects: ten CRDs (eight eks.services.k8s.aws kinds plus two shared services.k8s.aws kinds) and ten controller objects, of which six are namespaced in ack-system and four are cluster-scoped RBAC objects.
 
 Variants:
 

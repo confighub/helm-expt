@@ -155,7 +155,7 @@ header .cover h1 { max-width: 16ch; }
 html[data-client="claude"] .only-codex, html[data-client="claude"] .only-agy,
 html[data-client="codex"] .only-claude, html[data-client="codex"] .only-agy,
 html[data-client="agy"] .only-claude, html[data-client="agy"] .only-codex { display: none; }
-html[data-start-mode="new"] .only-existing, html[data-start-mode="existing"] .only-new { display: none; }
+html[data-js][data-start-mode="new"] .only-existing, html[data-js][data-start-mode="existing"] .only-new { display: none; }
 .mode-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .8rem; margin-bottom: .5rem; }
 .friday-box { margin-top: 1.35rem; padding: 1rem 1.15rem; border: 1px solid var(--line); border-left: 3px solid var(--link); border-radius: .55rem; background: var(--soft); }
 .friday-box h3 { font-size: 1rem; margin-bottom: .35rem; }
@@ -242,7 +242,7 @@ footer > a:first-child { font-weight: 650; }
           <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
         </div>
         <p class="small" style="margin:.45rem 0 0"><strong>Privacy-first defaults:</strong> earlier local Claude Code transcripts are <strong>not</strong> scanned by default (opt in with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand lookup or <code>=1</code> for a one-time 30-day scan; set <code>CUB_MINI_MODE=team</code> for strict prod holds). Add <code>--scope project</code> for one repo only. Prefer letting your agent run an idempotent setup? Point it at <a href="mini.md"><code>mini.md</code> →</a> · <a href="docs/security.html">Security review →</a></p>
-        <p class="small" style="margin:.35rem 0 0">Open a fresh Claude Code chat in your project folder—everything below happens inside Claude. Type <code>/confighub:changes</code> anytime for the full record. Already installed? <a href="./#in-my-app">Check your own app</a> or <a href="./#build-my-first-app">build your first app</a>.</p>
+        <p class="small" style="margin:.35rem 0 0">Open a fresh Claude Code chat in your project folder—everything below happens inside Claude. Type <code>/confighub:changes</code> anytime for the full record. Already installed? <a href="./#first-prompt">Check your own app</a> or <a href="#build-my-first-app">build your first app</a>.</p>
       </div>
 
       <div class="only-codex">
@@ -291,7 +291,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
       <ol class="steps">
         <li>
           <p><strong>Open <code class="only-claude">claude</code> <span class="sr-sep">· </span><code class="only-codex">codex</code> <span class="sr-sep">· </span><code class="only-agy">antigravity</code> in any project or empty folder</strong> and ask for a small config change (uses <code>app-config.json</code> to avoid Claude Code’s default <code>.env</code> permission prompt):</p>
-          <div class="snip">
+          <div class="snip" id="first-setting">
             <span class="prompt-label">Ask in Session 1</span>
             <pre><code>Create app-config.json with {"cache": false}, then turn cache to true for Saturday’s sale and leave it uncommitted.</code></pre>
           </div>
@@ -363,14 +363,14 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
               <button type="button" data-set-start-mode="existing" aria-pressed="false">Existing Node app</button>
             </div>
           </div>
-          <div class="only-new">
+          <div class="only-new" id="build-my-first-app">
             <p class="small">Open <code class="only-claude">claude</code> <span class="sr-sep">· </span><code class="only-codex">codex</code> <span class="sr-sep">· </span><code class="only-agy">antigravity</code> in an empty folder and ask:</p>
             <div class="snip">
               <span class="prompt-label">Ask your agent</span>
               <pre><code>Build a small greeting app using ConfigHub. Give it a configurable greeting and run it locally.</code></pre>
             </div>
           </div>
-          <div class="only-existing">
+          <div class="only-existing" id="try-a-change-in-my-app">
             <p class="small">In a local Node HTTP app (<code>node server.js</code> on <code>127.0.0.1</code>), ask:</p>
             <div class="snip">
               <span class="prompt-label">Ask in your existing app</span>
@@ -611,6 +611,16 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         b.setAttribute("aria-pressed", b.getAttribute("data-set-start-mode") === mode ? "true" : "false");
       });
     }
+    function openLinkedPrompt() {
+      var modes = { "#build-my-first-app": "new", "#try-a-change-in-my-app": "existing" };
+      var mode = modes[location.hash];
+      if (mode) {
+        setStartMode(mode);
+        document.getElementById(location.hash.slice(1)).scrollIntoView();
+      }
+    }
+    openLinkedPrompt();
+    window.addEventListener("hashchange", openLinkedPrompt);
     modeButtons.forEach(function (b) {
       b.addEventListener("click", function () { setStartMode(b.getAttribute("data-set-start-mode")); });
     });

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "catalog-shared-check-index-v1",
-  "generatedAt": "2026-11-27T20:43:31Z",
+  "generatedAt": "2026-12-12T18:09:23Z",
   "scope": "Exact rendered Kubernetes objects for every maintained Helm base revision under recipes/.",
   "authority": "advisory-local-check",
   "scanner": {
@@ -13,14 +13,14 @@
     "catalogSHA256": "7ff79a126ad99bba2505fec8b2b7711c03f50eb362141128ec1c83e27a5036ba"
   },
   "summary": {
-    "configurations": 346,
-    "configurationsWithFindings": 333,
+    "configurations": 378,
+    "configurationsWithFindings": 365,
     "configurationsWithoutFindings": 13,
-    "findings": 3733,
+    "findings": 4009,
     "severityCounts": {
-      "critical": 994,
-      "warning": 2130,
-      "info": 609
+      "critical": 1061,
+      "warning": 2274,
+      "info": 674
     },
     "distinctControls": 48
   },
@@ -29,71 +29,78 @@
       "id": "CCVE-2025-3746",
       "name": "Deployment does not disable automountServiceAccountToken",
       "severity": "warning",
-      "configurationCount": 244,
-      "findingCount": 455
+      "configurationCount": 262,
+      "findingCount": 489
     },
     {
       "id": "CCVE-2025-3740",
       "name": "Deployment explicitly sets replicas to 1",
       "severity": "info",
-      "configurationCount": 243,
-      "findingCount": 434
+      "configurationCount": 267,
+      "findingCount": 478
     },
     {
       "id": "CCVE-2025-3728",
       "name": "Deployment containers omit resource limits",
       "severity": "warning",
-      "configurationCount": 163,
-      "findingCount": 303
+      "configurationCount": 176,
+      "findingCount": 336
     },
     {
       "id": "CCVE-2025-3732",
       "name": "Deployment containers omit resource requests",
       "severity": "warning",
-      "configurationCount": 148,
-      "findingCount": 283
+      "configurationCount": 158,
+      "findingCount": 313
     },
     {
       "id": "CCVE-2025-4078",
       "name": "ClusterRole grants secrets read permissions",
       "severity": "critical",
-      "configurationCount": 133,
-      "findingCount": 254
+      "configurationCount": 146,
+      "findingCount": 286
     },
     {
       "id": "CCVE-2025-4005",
       "name": "Volume argocd-repo-server-tls references Secret argocd/argocd-repo-server-tls which is not present in scanned documents",
       "severity": "warning",
-      "configurationCount": 61,
-      "findingCount": 163
+      "configurationCount": 67,
+      "findingCount": 177
     },
     {
       "id": "CCVE-2025-3745",
       "name": "emptyDir volume has no sizeLimit",
       "severity": "info",
-      "configurationCount": 112,
-      "findingCount": 155
+      "configurationCount": 127,
+      "findingCount": 176
     },
     {
       "id": "CCVE-2025-3735",
       "name": "Container does not enforce readOnlyRootFilesystem",
       "severity": "warning",
-      "configurationCount": 137,
-      "findingCount": 148
+      "configurationCount": 140,
+      "findingCount": 151
     },
     {
       "id": "CCVE-2025-3758",
       "name": "DaemonSet does not disable automountServiceAccountToken",
       "severity": "warning",
-      "configurationCount": 70,
-      "findingCount": 134
+      "configurationCount": 72,
+      "findingCount": 138
     },
     {
       "id": "CCVE-2025-3736",
       "name": "Container does not drop ALL capabilities",
       "severity": "warning",
-      "configurationCount": 101,
-      "findingCount": 113
+      "configurationCount": 103,
+      "findingCount": 115
+    },
+    {
+      "id": "CCVE-2025-3755",
+      "name": "DaemonSet container does not set runAsNonRoot",
+      "severity": "critical",
+      "configurationCount": 49,
+      "findingCount": 112
     },
     {
       "id": "CCVE-2025-3734",
@@ -101,13 +108,6 @@
       "severity": "critical",
       "configurationCount": 99,
       "findingCount": 110
-    },
-    {
-      "id": "CCVE-2025-3755",
-      "name": "DaemonSet container does not set runAsNonRoot",
-      "severity": "critical",
-      "configurationCount": 47,
-      "findingCount": 108
     },
     {
       "id": "CCVE-2025-3733",
@@ -120,8 +120,8 @@
       "id": "CCVE-2025-4075",
       "name": "ClusterRole grants nodes/proxy enabling Kubelet API RCE",
       "severity": "critical",
-      "configurationCount": 63,
-      "findingCount": 81
+      "configurationCount": 65,
+      "findingCount": 85
     },
     {
       "id": "CCVE-2025-3726",
@@ -134,8 +134,8 @@
       "id": "CCVE-2025-4076",
       "name": "ClusterRoleBinding binds nodes/proxy ClusterRole to subjects",
       "severity": "critical",
-      "configurationCount": 62,
-      "findingCount": 76
+      "configurationCount": 64,
+      "findingCount": 80
     },
     {
       "id": "CCVE-2025-4001",
@@ -148,8 +148,15 @@
       "id": "CCVE-2025-3752",
       "name": "StatefulSet does not disable automountServiceAccountToken",
       "severity": "warning",
-      "configurationCount": 42,
-      "findingCount": 55
+      "configurationCount": 44,
+      "findingCount": 57
+    },
+    {
+      "id": "CCVE-2025-5013",
+      "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+      "severity": "warning",
+      "configurationCount": 47,
+      "findingCount": 57
     },
     {
       "id": "CCVE-2025-3756",
@@ -159,11 +166,11 @@
       "findingCount": 52
     },
     {
-      "id": "CCVE-2025-5013",
-      "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
-      "severity": "warning",
-      "configurationCount": 41,
-      "findingCount": 51
+      "id": "CCVE-2025-4081",
+      "name": "ClusterRole uses wildcard resources with broad verbs",
+      "severity": "critical",
+      "configurationCount": 27,
+      "findingCount": 47
     },
     {
       "id": "CCVE-2025-3757",
@@ -173,46 +180,46 @@
       "findingCount": 46
     },
     {
-      "id": "CCVE-2025-4081",
-      "name": "ClusterRole uses wildcard resources with broad verbs",
-      "severity": "critical",
-      "configurationCount": 25,
-      "findingCount": 43
-    },
-    {
       "id": "CCVE-2025-3749",
       "name": "StatefulSet containers omit resource limits",
       "severity": "warning",
-      "configurationCount": 37,
-      "findingCount": 42
+      "configurationCount": 39,
+      "findingCount": 44
     },
     {
       "id": "CCVE-2025-4079",
       "name": "ClusterRole grants serviceaccounts/token create",
       "severity": "critical",
-      "configurationCount": 29,
-      "findingCount": 40
-    },
-    {
-      "id": "CCVE-2025-3750",
-      "name": "StatefulSet containers omit resource requests",
-      "severity": "warning",
-      "configurationCount": 37,
-      "findingCount": 38
+      "configurationCount": 33,
+      "findingCount": 44
     },
     {
       "id": "CCVE-2025-3743",
       "name": "Deployment uses Recreate strategy",
       "severity": "warning",
-      "configurationCount": 35,
-      "findingCount": 37
+      "configurationCount": 39,
+      "findingCount": 41
+    },
+    {
+      "id": "CCVE-2025-3750",
+      "name": "StatefulSet containers omit resource requests",
+      "severity": "warning",
+      "configurationCount": 39,
+      "findingCount": 40
     },
     {
       "id": "CCVE-2025-4080",
       "name": "ClusterRole grants CSR approval update permissions",
       "severity": "critical",
-      "configurationCount": 21,
-      "findingCount": 35
+      "configurationCount": 23,
+      "findingCount": 39
+    },
+    {
+      "id": "CCVE-2025-4077",
+      "name": "ClusterRole grants pods/exec create",
+      "severity": "critical",
+      "configurationCount": 32,
+      "findingCount": 34
     },
     {
       "id": "CCVE-2025-0043",
@@ -222,11 +229,11 @@
       "findingCount": 32
     },
     {
-      "id": "CCVE-2025-4077",
-      "name": "ClusterRole grants pods/exec create",
+      "id": "CCVE-2025-5019",
+      "name": "Workload stores a sensitive environment value directly",
       "severity": "critical",
-      "configurationCount": 29,
-      "findingCount": 31
+      "configurationCount": 18,
+      "findingCount": 27
     },
     {
       "id": "CCVE-2025-2704",
@@ -243,18 +250,11 @@
       "findingCount": 22
     },
     {
-      "id": "CCVE-2025-5019",
-      "name": "Workload stores a sensitive environment value directly",
-      "severity": "critical",
-      "configurationCount": 14,
-      "findingCount": 21
-    },
-    {
       "id": "CCVE-2025-1741",
       "name": "Webhook timeout value too high blocks cluster upgrades",
       "severity": "warning",
-      "configurationCount": 9,
-      "findingCount": 15
+      "configurationCount": 12,
+      "findingCount": 21
     },
     {
       "id": "CCVE-2025-3176",
@@ -269,6 +269,13 @@
       "severity": "info",
       "configurationCount": 9,
       "findingCount": 9
+    },
+    {
+      "id": "CCVE-2025-3201",
+      "name": "IngressClass not found when Ingress specifies ingressClassName",
+      "severity": "critical",
+      "configurationCount": 8,
+      "findingCount": 8
     },
     {
       "id": "CCVE-2025-3748",
@@ -306,11 +313,11 @@
       "findingCount": 6
     },
     {
-      "id": "CCVE-2025-3201",
-      "name": "IngressClass not found when Ingress specifies ingressClassName",
-      "severity": "critical",
-      "configurationCount": 6,
-      "findingCount": 6
+      "id": "CCVE-2025-3731",
+      "name": "Container image uses latest tag or has no tag",
+      "severity": "warning",
+      "configurationCount": 5,
+      "findingCount": 5
     },
     {
       "id": "CCVE-2025-3754",
@@ -338,13 +345,6 @@
       "name": "RoleBinding to non-existent ClusterRole creates security risk",
       "severity": "critical",
       "configurationCount": 2,
-      "findingCount": 3
-    },
-    {
-      "id": "CCVE-2025-3731",
-      "name": "Container image uses latest tag or has no tag",
-      "severity": "warning",
-      "configurationCount": 3,
       "findingCount": 3
     },
     {
@@ -1443,6 +1443,254 @@
       "renderPath": "recipes/argo-cd/argo-cd/10.20.0/revisions/no-crds/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/argo-cd/argo-cd/10.20.0/revisions/no-crds/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/argo-cd-argo-cd-10-20-0-no-crds.json"
+    },
+    {
+      "id": "argo-cd-argo-cd-10-20-9-default",
+      "chart": "argo-cd/argo-cd",
+      "version": "10.20.9",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 47,
+      "severityCounts": {
+        "critical": 12,
+        "warning": 25,
+        "info": 10
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4075",
+          "name": "ClusterRole grants nodes/proxy enabling Kubelet API RCE",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4076",
+          "name": "ClusterRoleBinding binds nodes/proxy ClusterRole to subjects",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4080",
+          "name": "ClusterRole grants CSR approval update permissions",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4081",
+          "name": "ClusterRole uses wildcard resources with broad verbs",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4077",
+          "name": "ClusterRole grants pods/exec create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4079",
+          "name": "ClusterRole grants serviceaccounts/token create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-4005",
+          "name": "Volume argocd-repo-server-tls references Secret argocd/argocd-repo-server-tls which is not present in scanned documents",
+          "severity": "warning",
+          "count": 5
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 4
+        },
+        {
+          "id": "CCVE-2025-3743",
+          "name": "Deployment uses Recreate strategy",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3749",
+          "name": "StatefulSet containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3750",
+          "name": "StatefulSet containers omit resource requests",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3752",
+          "name": "StatefulSet does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 4
+        }
+      ],
+      "objectCount": 54,
+      "objectSetSHA256": "sha256:8bd12fabaf6a62abacc03f406738635bc6ab8ed063b86438024e5357da658fd1",
+      "renderFileSHA256": "sha256:c3d77c50e1f94d4530cca9d7c23b97f5c60fe295b6b458617f48b9a37f8284eb",
+      "scanTime": "2026-12-12T18:07:00Z",
+      "renderPath": "recipes/argo-cd/argo-cd/10.20.9/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/argo-cd/argo-cd/10.20.9/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/argo-cd-argo-cd-10-20-9-default.json"
+    },
+    {
+      "id": "argo-cd-argo-cd-10-20-9-no-crds",
+      "chart": "argo-cd/argo-cd",
+      "version": "10.20.9",
+      "base": "no-crds",
+      "outcome": "findings",
+      "findingCount": 47,
+      "severityCounts": {
+        "critical": 12,
+        "warning": 25,
+        "info": 10
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4075",
+          "name": "ClusterRole grants nodes/proxy enabling Kubelet API RCE",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4076",
+          "name": "ClusterRoleBinding binds nodes/proxy ClusterRole to subjects",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4080",
+          "name": "ClusterRole grants CSR approval update permissions",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4081",
+          "name": "ClusterRole uses wildcard resources with broad verbs",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4077",
+          "name": "ClusterRole grants pods/exec create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4079",
+          "name": "ClusterRole grants serviceaccounts/token create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-4005",
+          "name": "Volume argocd-repo-server-tls references Secret argocd/argocd-repo-server-tls which is not present in scanned documents",
+          "severity": "warning",
+          "count": 5
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 4
+        },
+        {
+          "id": "CCVE-2025-3743",
+          "name": "Deployment uses Recreate strategy",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3749",
+          "name": "StatefulSet containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3750",
+          "name": "StatefulSet containers omit resource requests",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3752",
+          "name": "StatefulSet does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 4
+        }
+      ],
+      "objectCount": 51,
+      "objectSetSHA256": "sha256:c9565672ab00e4828f168bd4878a2f11a96ca583fca499c78347f3e0145838a1",
+      "renderFileSHA256": "sha256:8e891703463abd69c2000e0504107bed70906b02c236d7bce3dcb1dec2240fcd",
+      "scanTime": "2026-12-12T18:07:01Z",
+      "renderPath": "recipes/argo-cd/argo-cd/10.20.9/revisions/no-crds/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/argo-cd/argo-cd/10.20.9/revisions/no-crds/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/argo-cd-argo-cd-10-20-9-no-crds.json"
     },
     {
       "id": "argo-cd-argo-cd-10-7-0-default",
@@ -2773,6 +3021,134 @@
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/argo-cd-argocd-image-updater-1-2-2-default.json"
     },
     {
+      "id": "argo-cd-argocd-image-updater-1-5-0-default",
+      "chart": "argo-cd/argocd-image-updater",
+      "version": "1.5.0",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 7,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 5,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3743",
+          "name": "Deployment uses Recreate strategy",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4005",
+          "name": "Volume argocd-image-updater-tls references Secret default/argocd-image-updater-tls which is not present in scanned documents",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 11,
+      "objectSetSHA256": "sha256:c2be34afa4b3beaa47377d834d4915b6ae0f3c2223fe3a81681479ceae5a4e53",
+      "renderFileSHA256": "sha256:d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009",
+      "scanTime": "2026-12-12T18:07:07Z",
+      "renderPath": "recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/argo-cd-argocd-image-updater-1-5-0-default.json"
+    },
+    {
+      "id": "argo-cd-argocd-image-updater-1-5-1-default",
+      "chart": "argo-cd/argocd-image-updater",
+      "version": "1.5.1",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 7,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 5,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3743",
+          "name": "Deployment uses Recreate strategy",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4005",
+          "name": "Volume argocd-image-updater-tls references Secret argocd-image-updater/argocd-image-updater-tls which is not present in scanned documents",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 11,
+      "objectSetSHA256": "sha256:5f77048dbe57b4b62887080e43eac55bebfe45c9eb6a2dc9c86bc4227008de75",
+      "renderFileSHA256": "sha256:fe91bde9b4f77c42423b7df614186fd23c0622766f22846015bf1c9e37b29d1b",
+      "scanTime": "2026-12-12T18:07:08Z",
+      "renderPath": "recipes/argo-cd/argocd-image-updater/1.5.1/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/argo-cd/argocd-image-updater/1.5.1/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/argo-cd-argocd-image-updater-1-5-1-default.json"
+    },
+    {
       "id": "autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed",
       "chart": "autoscaler/cluster-autoscaler",
       "version": "9.57.0",
@@ -3146,6 +3522,86 @@
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-controllers-k8s-eks-chart-1-16-3-eks-inference.json"
     },
     {
+      "id": "aws-controllers-k8s-eks-chart-1-29-0-default",
+      "chart": "aws-controllers-k8s/eks-chart",
+      "version": "1.29.0",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 1,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 20,
+      "objectSetSHA256": "sha256:8399d6fe9c6649d471e045f8f630650d1306bc4e1d0643b18ffd716d71ea410f",
+      "renderFileSHA256": "sha256:ed0604d107727568b9b24d4e523fc93b3e421870a181ea216106d2c21dea8d26",
+      "scanTime": "2026-12-12T18:07:12Z",
+      "renderPath": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-controllers-k8s-eks-chart-1-29-0-default.json"
+    },
+    {
+      "id": "aws-controllers-k8s-eks-chart-1-29-0-eks-inference",
+      "chart": "aws-controllers-k8s/eks-chart",
+      "version": "1.29.0",
+      "base": "eks-inference",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 1,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 20,
+      "objectSetSHA256": "sha256:3595f4454fc1f6e8eff0f8fab01ba12c8b0c70f44ba154c00e37a4c0b47f60f1",
+      "renderFileSHA256": "sha256:567aedaf17cdc8b565049216752ef237da10fd33e7d9f5d6a888a6b60c509a7f",
+      "scanTime": "2026-12-12T18:07:13Z",
+      "renderPath": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-controllers-k8s-eks-chart-1-29-0-eks-inference.json"
+    },
+    {
       "id": "aws-controllers-k8s-iam-chart-1-7-3-default",
       "chart": "aws-controllers-k8s/iam-chart",
       "version": "1.7.3",
@@ -3272,7 +3728,7 @@
       "objectCount": 19,
       "objectSetSHA256": "sha256:cb7b4fe70803d4abc5973aa2728dce8922b044c02cf4cca16ecc2363af3de665",
       "renderFileSHA256": "sha256:3add2198bacb315b41fe707fe68c0aa4d71551850e31dc4757fca2b750c7c6a8",
-      "scanTime": "2026-10-08T21:07:02Z",
+      "scanTime": "2026-12-12T18:07:14Z",
       "renderPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0/revisions/aicr-eks-training-v0-20-0/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0/revisions/aicr-eks-training-v0-20-0/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-ebs-csi-driver-aws-ebs-csi-driver-2-59-0-aicr-eks-training-v0-20-0.json"
@@ -3324,7 +3780,7 @@
       "objectCount": 19,
       "objectSetSHA256": "sha256:5bfa47f20acfc838a13b096a44a255b43f08cd5e959488e5d2e9d8a28ac12b66",
       "renderFileSHA256": "sha256:d2e617adfa3bf225ed25b1ffff83ce69708b4c37129385ebaaddfa8154b52314",
-      "scanTime": "2026-10-08T21:07:03Z",
+      "scanTime": "2026-12-12T18:07:14Z",
       "renderPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0/revisions/aicr-eks-training-v1-0-0/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0/revisions/aicr-eks-training-v1-0-0/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-ebs-csi-driver-aws-ebs-csi-driver-2-59-0-aicr-eks-training-v1-0-0.json"
@@ -3376,7 +3832,7 @@
       "objectCount": 19,
       "objectSetSHA256": "sha256:bd7d0f16329dcc9e0b0cb8bfd8c2119eb5b38e3eb5bf82a95dc3f07985113e2e",
       "renderFileSHA256": "sha256:447a8575281561228f0967028733f1aece68c338afa487091e8baa3f1eeaaec1",
-      "scanTime": "2026-10-08T21:07:03Z",
+      "scanTime": "2026-12-12T18:07:15Z",
       "renderPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-ebs-csi-driver-aws-ebs-csi-driver-2-59-0-default.json"
@@ -3432,6 +3888,110 @@
       "renderPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.60.1/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.60.1/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-ebs-csi-driver-aws-ebs-csi-driver-2-60-1-default.json"
+    },
+    {
+      "id": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1-default",
+      "chart": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+      "version": "2.68.1",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 7,
+      "severityCounts": {
+        "critical": 2,
+        "warning": 4,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3755",
+          "name": "DaemonSet container does not set runAsNonRoot",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3758",
+          "name": "DaemonSet does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3736",
+          "name": "Container does not drop ALL capabilities",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 21,
+      "objectSetSHA256": "sha256:7e782788473b3b798285adf4319e27ecdcba93c1096acf69ebb876d0ab1bd68f",
+      "renderFileSHA256": "sha256:5bcd714e56c4544da0b2179c24df84a49ae3677295d54476457f58254dbe31b0",
+      "scanTime": "2026-12-12T18:07:16Z",
+      "renderPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1-default.json"
+    },
+    {
+      "id": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0-default",
+      "chart": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+      "version": "2.69.0",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 7,
+      "severityCounts": {
+        "critical": 2,
+        "warning": 4,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3755",
+          "name": "DaemonSet container does not set runAsNonRoot",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3758",
+          "name": "DaemonSet does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3736",
+          "name": "Container does not drop ALL capabilities",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 21,
+      "objectSetSHA256": "sha256:9a84a6a20fa5f8630c52dd32b216e454eb7fe8df5ec93368371955921cbc5e39",
+      "renderFileSHA256": "sha256:0f7cc6b909040a3f42d51ec61f02cf14202a987860f6a4df7c2e9b215ed43488",
+      "scanTime": "2026-12-12T18:07:16Z",
+      "renderPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0-default.json"
     },
     {
       "id": "bitnami-apache-11-4-29-default",
@@ -3782,6 +4342,86 @@
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-memcached-8-5-5-default.json"
     },
     {
+      "id": "bitnami-memcached-8-8-10-default",
+      "chart": "bitnami/memcached",
+      "version": "8.8.10",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3731",
+          "name": "Container image uses latest tag or has no tag",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 5,
+      "objectSetSHA256": "sha256:5e2bdf071ed36d4dd7b3a0c5b25b888de2089607fd5d03f97a3c634bab21839e",
+      "renderFileSHA256": "sha256:7e031a461ec8e93e549b9c956241b6f2a77f8a445cf06b9c33340641e9d88e41",
+      "scanTime": "2026-12-12T18:07:21Z",
+      "renderPath": "recipes/bitnami/memcached/8.8.10/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/memcached/8.8.10/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-memcached-8-8-10-default.json"
+    },
+    {
+      "id": "bitnami-memcached-8-8-8-default",
+      "chart": "bitnami/memcached",
+      "version": "8.8.8",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3731",
+          "name": "Container image uses latest tag or has no tag",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 5,
+      "objectSetSHA256": "sha256:a6e10b7b9672ca4d24173589c4f7ff716a7f80fa049442683deded270558c31f",
+      "renderFileSHA256": "sha256:c3b0ef45cbfe0e7f71ab944fbd49cb6f0fbc6b79120214a3265ffe9caa65783d",
+      "scanTime": "2026-12-12T18:07:21Z",
+      "renderPath": "recipes/bitnami/memcached/8.8.8/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/memcached/8.8.8/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-memcached-8-8-8-default.json"
+    },
+    {
       "id": "bitnami-mongodb-19-0-7-existing-secret-replicaset",
       "chart": "bitnami/mongodb",
       "version": "19.0.7",
@@ -4002,6 +4642,154 @@
       "renderPath": "recipes/bitnami/mongodb/19.1.0/revisions/static-passwords/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/bitnami/mongodb/19.1.0/revisions/static-passwords/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-mongodb-19-1-0-static-passwords.json"
+    },
+    {
+      "id": "bitnami-mongodb-20-0-23-existing-secret-replicaset",
+      "chart": "bitnami/mongodb",
+      "version": "20.0.23",
+      "base": "existing-secret-replicaset",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5019",
+          "name": "Workload stores a sensitive environment value directly",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-5013",
+          "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+          "severity": "warning",
+          "count": 1
+        }
+      ],
+      "objectCount": 10,
+      "objectSetSHA256": "sha256:94ccbb0f1a9fe212b92d9add9cc672587c81404adec14e30d0eaf57b124eb7fe",
+      "renderFileSHA256": "sha256:d0e85709f4d06edfcd6a001a5f87d6e1d311172931a5ae0131d0efa921f24e31",
+      "scanTime": "2026-12-12T18:07:24Z",
+      "renderPath": "recipes/bitnami/mongodb/20.0.23/revisions/existing-secret-replicaset/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/mongodb/20.0.23/revisions/existing-secret-replicaset/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-mongodb-20-0-23-existing-secret-replicaset.json"
+    },
+    {
+      "id": "bitnami-mongodb-20-0-23-static-passwords",
+      "chart": "bitnami/mongodb",
+      "version": "20.0.23",
+      "base": "static-passwords",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 0,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5019",
+          "name": "Workload stores a sensitive environment value directly",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 8,
+      "objectSetSHA256": "sha256:cd467d001a87718c1ff696d008f15a5f828e13a9d64271287cb0e3560e225e89",
+      "renderFileSHA256": "sha256:e2166c58b0354eff7cd78daa6c41aacf9ac47e61b9532091914e6f99fd516cf6",
+      "scanTime": "2026-12-12T18:07:25Z",
+      "renderPath": "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-mongodb-20-0-23-static-passwords.json"
+    },
+    {
+      "id": "bitnami-mongodb-20-0-26-existing-secret-replicaset",
+      "chart": "bitnami/mongodb",
+      "version": "20.0.26",
+      "base": "existing-secret-replicaset",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5019",
+          "name": "Workload stores a sensitive environment value directly",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-5013",
+          "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+          "severity": "warning",
+          "count": 1
+        }
+      ],
+      "objectCount": 10,
+      "objectSetSHA256": "sha256:fa3e0a7c3ca03d854311ac75e39e362b6744ff1d3ef80e3eadfac9b2bb71a88e",
+      "renderFileSHA256": "sha256:e635d26eb28d4b74267c978121aee51fe8085636930037772552b1a083b8b9d5",
+      "scanTime": "2026-12-12T18:07:25Z",
+      "renderPath": "recipes/bitnami/mongodb/20.0.26/revisions/existing-secret-replicaset/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/mongodb/20.0.26/revisions/existing-secret-replicaset/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-mongodb-20-0-26-existing-secret-replicaset.json"
+    },
+    {
+      "id": "bitnami-mongodb-20-0-26-static-passwords",
+      "chart": "bitnami/mongodb",
+      "version": "20.0.26",
+      "base": "static-passwords",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 0,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5019",
+          "name": "Workload stores a sensitive environment value directly",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 8,
+      "objectSetSHA256": "sha256:d738743a4037accb4bd80f5a78f5027aef93cc1b32f917bd151960fa621891e8",
+      "renderFileSHA256": "sha256:40c76463159cf4f51a3b12944d6eb09b937022fc80660c6d0025598acdac89f1",
+      "scanTime": "2026-12-12T18:07:26Z",
+      "renderPath": "recipes/bitnami/mongodb/20.0.26/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/mongodb/20.0.26/revisions/static-passwords/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-mongodb-20-0-26-static-passwords.json"
     },
     {
       "id": "bitnami-mysql-14-0-3-existing-secret",
@@ -4282,6 +5070,154 @@
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-nginx-25-0-0-http-clusterip.json"
     },
     {
+      "id": "bitnami-nginx-25-2-19-existing-tls-ingress",
+      "chart": "bitnami/nginx",
+      "version": "25.2.19",
+      "base": "existing-tls-ingress",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 0,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3201",
+          "name": "IngressClass not found when Ingress specifies ingressClassName",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 6,
+      "objectSetSHA256": "sha256:d77e4068b383f2060d1b15d4802a2480d12ef6f0bd32694b2db0a785e1854b2f",
+      "renderFileSHA256": "sha256:f7d9a82f89261b1cbef8eaf62d7817c6ea2b3d74cf96d250ecdb664bb988cb4f",
+      "scanTime": "2026-12-12T18:07:30Z",
+      "renderPath": "recipes/bitnami/nginx/25.2.19/revisions/existing-tls-ingress/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/nginx/25.2.19/revisions/existing-tls-ingress/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-nginx-25-2-19-existing-tls-ingress.json"
+    },
+    {
+      "id": "bitnami-nginx-25-2-19-http-clusterip",
+      "chart": "bitnami/nginx",
+      "version": "25.2.19",
+      "base": "http-clusterip",
+      "outcome": "findings",
+      "findingCount": 2,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 0,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 5,
+      "objectSetSHA256": "sha256:30237d88bc0e2dec0c54830e364ab6a89e243d89cf4c4eb212d6d9c7d0c0a01a",
+      "renderFileSHA256": "sha256:957aa0d636d1d3f5663067c471a1b8da9ebaea4374e62c1c1f28c4ea7876c75d",
+      "scanTime": "2026-12-12T18:07:30Z",
+      "renderPath": "recipes/bitnami/nginx/25.2.19/revisions/http-clusterip/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/nginx/25.2.19/revisions/http-clusterip/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-nginx-25-2-19-http-clusterip.json"
+    },
+    {
+      "id": "bitnami-nginx-25-2-22-existing-tls-ingress",
+      "chart": "bitnami/nginx",
+      "version": "25.2.22",
+      "base": "existing-tls-ingress",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 0,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3201",
+          "name": "IngressClass not found when Ingress specifies ingressClassName",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 6,
+      "objectSetSHA256": "sha256:1fc8e774f054a7ea3db29c06bcb022f4d4f3305ddb36d12221c96931e412444d",
+      "renderFileSHA256": "sha256:499d6b8014040d86ac9cd962f0b3ca1bbc172e3d6eab9159f7dae2ba91cb8902",
+      "scanTime": "2026-12-12T18:07:31Z",
+      "renderPath": "recipes/bitnami/nginx/25.2.22/revisions/existing-tls-ingress/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/nginx/25.2.22/revisions/existing-tls-ingress/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-nginx-25-2-22-existing-tls-ingress.json"
+    },
+    {
+      "id": "bitnami-nginx-25-2-22-http-clusterip",
+      "chart": "bitnami/nginx",
+      "version": "25.2.22",
+      "base": "http-clusterip",
+      "outcome": "findings",
+      "findingCount": 2,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 0,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 5,
+      "objectSetSHA256": "sha256:2b9e257beb017d3e861f7f91399d03a268da6e4b13ea8a36a420d83c73350328",
+      "renderFileSHA256": "sha256:add83f62342d111eaf0f5756be0ba4108c579d783808b0259d5abd3ef800ff9d",
+      "scanTime": "2026-12-12T18:07:31Z",
+      "renderPath": "recipes/bitnami/nginx/25.2.22/revisions/http-clusterip/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/nginx/25.2.22/revisions/http-clusterip/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-nginx-25-2-22-http-clusterip.json"
+    },
+    {
       "id": "bitnami-opensearch-2-0-10-default",
       "chart": "bitnami/opensearch",
       "version": "2.0.10",
@@ -4444,6 +5380,118 @@
       "renderPath": "recipes/bitnami/phpmyadmin/20.0.0/revisions/legacy/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/bitnami/phpmyadmin/20.0.0/revisions/legacy/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-phpmyadmin-20-0-0-legacy.json"
+    },
+    {
+      "id": "bitnami-postgresql-18-12-28-existing-secret",
+      "chart": "bitnami/postgresql",
+      "version": "18.12.28",
+      "base": "existing-secret",
+      "outcome": "findings",
+      "findingCount": 1,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5013",
+          "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+          "severity": "warning",
+          "count": 1
+        }
+      ],
+      "objectCount": 6,
+      "objectSetSHA256": "sha256:f495b7f323f85f36b4e5e02330669b4d6a982f5772af31a60cf0eba813d44fa6",
+      "renderFileSHA256": "sha256:b7942ee83ef89100204111d2d213f42715c865044ddc4957b2220c6ef94bab04",
+      "scanTime": "2026-12-12T18:07:34Z",
+      "renderPath": "recipes/bitnami/postgresql/18.12.28/revisions/existing-secret/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/postgresql/18.12.28/revisions/existing-secret/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-postgresql-18-12-28-existing-secret.json"
+    },
+    {
+      "id": "bitnami-postgresql-18-12-28-static-passwords",
+      "chart": "bitnami/postgresql",
+      "version": "18.12.28",
+      "base": "static-passwords",
+      "outcome": "findings",
+      "findingCount": 1,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5013",
+          "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+          "severity": "warning",
+          "count": 1
+        }
+      ],
+      "objectCount": 7,
+      "objectSetSHA256": "sha256:3e0aced582141102515793ca99cb195cc965d3efbd27457a3bf0cf14550ee04a",
+      "renderFileSHA256": "sha256:0b2376a77b07524f8f78e0c1e48f1c41ecd55887c7a67f1d569268d615bf976c",
+      "scanTime": "2026-12-12T18:07:34Z",
+      "renderPath": "recipes/bitnami/postgresql/18.12.28/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/postgresql/18.12.28/revisions/static-passwords/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-postgresql-18-12-28-static-passwords.json"
+    },
+    {
+      "id": "bitnami-postgresql-18-12-33-existing-secret",
+      "chart": "bitnami/postgresql",
+      "version": "18.12.33",
+      "base": "existing-secret",
+      "outcome": "findings",
+      "findingCount": 1,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5013",
+          "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+          "severity": "warning",
+          "count": 1
+        }
+      ],
+      "objectCount": 6,
+      "objectSetSHA256": "sha256:3289cf2ed08d1b430a0a716cffa8ad6cb2a69e828dab2c150593b99584202dbe",
+      "renderFileSHA256": "sha256:d6f56f4741584707643a6fa7d8c48bdb4fc4c6e9447b95d5862d13aa752e9dd9",
+      "scanTime": "2026-12-12T18:07:35Z",
+      "renderPath": "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-postgresql-18-12-33-existing-secret.json"
+    },
+    {
+      "id": "bitnami-postgresql-18-12-33-static-passwords",
+      "chart": "bitnami/postgresql",
+      "version": "18.12.33",
+      "base": "static-passwords",
+      "outcome": "findings",
+      "findingCount": 1,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5013",
+          "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+          "severity": "warning",
+          "count": 1
+        }
+      ],
+      "objectCount": 7,
+      "objectSetSHA256": "sha256:b7b298d1a6331e29bb313fc0e0bd11b44043b0a250634a489af9887cbcfab219",
+      "renderFileSHA256": "sha256:d2d01d54817a464d8c772cd41f7fcbd10d97b270bc105137704f6d6bc4e10d20",
+      "scanTime": "2026-12-12T18:07:35Z",
+      "renderPath": "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-postgresql-18-12-33-static-passwords.json"
     },
     {
       "id": "bitnami-postgresql-18-6-10-existing-secret",
@@ -5187,6 +6235,76 @@
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/cloudnative-pg-cloudnative-pg-0-29-0-default.json"
     },
     {
+      "id": "cloudnative-pg-cloudnative-pg-0-29-2-default",
+      "chart": "cloudnative-pg/cloudnative-pg",
+      "version": "0.29.2",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 8,
+      "severityCounts": {
+        "critical": 2,
+        "warning": 4,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4077",
+          "name": "ClusterRole grants pods/exec create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4005",
+          "name": "Volume webhook-certificates references Secret cnpg-system/cnpg-webhook-cert which is not present in scanned documents",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 22,
+      "objectSetSHA256": "sha256:f1522e2eb70c3b6e5016cbb28268073ac525671be72e47dd1bf23c6f3da76b31",
+      "renderFileSHA256": "sha256:b97596c9b148427c22e15c86348f8c32f3ace35b78b540f288fe8796b0c177ef",
+      "scanTime": "2026-12-12T18:07:45Z",
+      "renderPath": "recipes/cloudnative-pg/cloudnative-pg/0.29.2/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/cloudnative-pg/cloudnative-pg/0.29.2/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/cloudnative-pg-cloudnative-pg-0-29-2-default.json"
+    },
+    {
       "id": "cloudpirates-nginx-0-16-1-default",
       "chart": "cloudpirates/nginx",
       "version": "0.16.1",
@@ -5455,6 +6573,40 @@
       "renderPath": "recipes/coredns/coredns/1.45.2/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/coredns/coredns/1.45.2/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/coredns-coredns-1-45-2-default.json"
+    },
+    {
+      "id": "coredns-coredns-1-50-8-default",
+      "chart": "coredns/coredns",
+      "version": "1.50.8",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 2,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 6,
+      "objectSetSHA256": "sha256:2006bf47e3dbf27ce351885939ba4c4eec8e0e2e0d51a88fbe4df95acc8e5daf",
+      "renderFileSHA256": "sha256:bac037f1d4392f9620f016d1d45f9e9bd9427137caf1544b467711f53e7344b4",
+      "scanTime": "2026-12-12T18:07:48Z",
+      "renderPath": "recipes/coredns/coredns/1.50.8/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/coredns/coredns/1.50.8/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/coredns-coredns-1-50-8-default.json"
     },
     {
       "id": "crossplane-stable-crossplane-2-3-1-default",
@@ -5730,7 +6882,7 @@
       "objectCount": 21,
       "objectSetSHA256": "sha256:c5588455f64099a171e39f4c9c45f3eb17e86b51be77d36b5fac17e98b4ce05c",
       "renderFileSHA256": "sha256:c5e25860c069d686900435af631514b948bec7a6fde59aabeadd78ccf737b779",
-      "scanTime": "2026-10-08T21:07:12Z",
+      "scanTime": "2026-12-12T18:07:50Z",
       "renderPath": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/dra-driver-nvidia-dra-driver-nvidia-gpu-0-4-1-aicr-eks-training.json"
@@ -5830,7 +6982,7 @@
       "objectCount": 21,
       "objectSetSHA256": "sha256:83ee90a0b16b7e2451aef27a71639a75db756abcf9774f0ebc8e07cf69149fbf",
       "renderFileSHA256": "sha256:00102cc2a1a5a1e73778e326dc7774090347379c52fe73c68551602d1b26f3df",
-      "scanTime": "2026-10-08T21:07:12Z",
+      "scanTime": "2026-12-12T18:07:50Z",
       "renderPath": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/dra-driver-nvidia-dra-driver-nvidia-gpu-0-4-1-default.json"
@@ -5930,7 +7082,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:4916b7446ab3fd3264d39c93e239a7fe71c6d4a5f2413bce549cedf28f4cd1bb",
       "renderFileSHA256": "sha256:8a6d869284830a33e801c4b782c12f193a497b7563d84acaf2c370c8be8a0183",
-      "scanTime": "2026-10-08T21:07:13Z",
+      "scanTime": "2026-12-12T18:07:51Z",
       "renderPath": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1/revisions/gpu-resources/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1/revisions/gpu-resources/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/dra-driver-nvidia-dra-driver-nvidia-gpu-0-4-1-gpu-resources.json"
@@ -6030,7 +7182,7 @@
       "objectCount": 21,
       "objectSetSHA256": "sha256:bf8cdfb0232297caac62f7617a4f115768fc18c997d8cab59b5bdb110aaedb2e",
       "renderFileSHA256": "sha256:282e9c2dd1946fe677c2b7a9ee7d1a8d65f109f2a302ab628e2ffe1bddc3c932",
-      "scanTime": "2026-10-08T21:07:13Z",
+      "scanTime": "2026-12-12T18:07:51Z",
       "renderPath": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-aicr-eks-training.json"
@@ -6130,7 +7282,7 @@
       "objectCount": 21,
       "objectSetSHA256": "sha256:8652d001d4568f8df98218bfe78f4463326713b715198a70a722454b3b14947e",
       "renderFileSHA256": "sha256:982b6a16c8814b856c120b054856011e70d40f4c024a76cb9b087791b5ed0cf8",
-      "scanTime": "2026-10-08T21:07:13Z",
+      "scanTime": "2026-12-12T18:07:52Z",
       "renderPath": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-default.json"
@@ -6230,7 +7382,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:652f8dbf0af6f5dfe3bfa83d6c1c479315d51a9b4ec0d380392a26564714a1dd",
       "renderFileSHA256": "sha256:29aaf2e6ba3dce216ef70bcb1cd14afcd8dbcbe4e30cec982c48f36befe6e93d",
-      "scanTime": "2026-10-08T21:07:13Z",
+      "scanTime": "2026-12-12T18:07:52Z",
       "renderPath": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0/revisions/gpu-resources/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0/revisions/gpu-resources/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-gpu-resources.json"
@@ -6958,6 +8110,122 @@
       "renderPath": "recipes/external-secrets/external-secrets/2.10.0/revisions/no-crds/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/external-secrets/external-secrets/2.10.0/revisions/no-crds/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/external-secrets-external-secrets-2-10-0-no-crds.json"
+    },
+    {
+      "id": "external-secrets-external-secrets-2-15-0-default",
+      "chart": "external-secrets/external-secrets",
+      "version": "2.15.0",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 15,
+      "severityCounts": {
+        "critical": 3,
+        "warning": 9,
+        "info": 3
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4079",
+          "name": "ClusterRole grants serviceaccounts/token create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 3
+        }
+      ],
+      "objectCount": 49,
+      "objectSetSHA256": "sha256:c2603611a3f89ec2350878b87f1899372d9346e854f8130ff3a0c154cf68ac90",
+      "renderFileSHA256": "sha256:34a7a83602b0c3f83d584f5a5c8f0e7d6b26f4f3c4f6806797ce740981e9f271",
+      "scanTime": "2026-12-12T18:08:00Z",
+      "renderPath": "recipes/external-secrets/external-secrets/2.15.0/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/external-secrets/external-secrets/2.15.0/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/external-secrets-external-secrets-2-15-0-default.json"
+    },
+    {
+      "id": "external-secrets-external-secrets-2-15-0-no-crds",
+      "chart": "external-secrets/external-secrets",
+      "version": "2.15.0",
+      "base": "no-crds",
+      "outcome": "findings",
+      "findingCount": 15,
+      "severityCounts": {
+        "critical": 3,
+        "warning": 9,
+        "info": 3
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4079",
+          "name": "ClusterRole grants serviceaccounts/token create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 3
+        }
+      ],
+      "objectCount": 24,
+      "objectSetSHA256": "sha256:063039c3addb24231c5f370f8b3317bde2421ef5d10abedcb8a82e34712eb66e",
+      "renderFileSHA256": "sha256:281080bf2613190099636859de76cbaf8109499a4dc9c3d85bd47e7dcab4a886",
+      "scanTime": "2026-12-12T18:08:00Z",
+      "renderPath": "recipes/external-secrets/external-secrets/2.15.0/revisions/no-crds/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/external-secrets/external-secrets/2.15.0/revisions/no-crds/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/external-secrets-external-secrets-2-15-0-no-crds.json"
     },
     {
       "id": "external-secrets-external-secrets-2-5-0-default",
@@ -9882,6 +11150,168 @@
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/ingress-nginx-ingress-nginx-4-15-1-internal-clusterip.json"
     },
     {
+      "id": "ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled",
+      "chart": "ingress-nginx/ingress-nginx",
+      "version": "4.15.1-r1",
+      "base": "admission-disabled",
+      "outcome": "findings",
+      "findingCount": 5,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 3,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3735",
+          "name": "Container does not enforce readOnlyRootFilesystem",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 9,
+      "objectSetSHA256": "sha256:29663ff2be3a838cd5576e23efa031051cb9cf764dd80f895141225d5b3a2652",
+      "renderFileSHA256": "sha256:ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e",
+      "scanTime": "2026-12-12T18:08:21Z",
+      "renderPath": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.json"
+    },
+    {
+      "id": "ingress-nginx-ingress-nginx-4-15-1-r1-default",
+      "chart": "ingress-nginx/ingress-nginx",
+      "version": "4.15.1-r1",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 6,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 4,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3735",
+          "name": "Container does not enforce readOnlyRootFilesystem",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4005",
+          "name": "Volume webhook-cert references Secret ingress-nginx/ingress-nginx-admission which is not present in scanned documents",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 18,
+      "objectSetSHA256": "sha256:10bb0ccb5f8e85531d5610f87a3f50518f53868936929ac5e5062499ba3a2ebc",
+      "renderFileSHA256": "sha256:bd8eaecf1947090d776de86bef2ab4fbff9d29db799ac462cfbca53591da62cf",
+      "scanTime": "2026-12-12T18:08:22Z",
+      "renderPath": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/ingress-nginx-ingress-nginx-4-15-1-r1-default.json"
+    },
+    {
+      "id": "ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip",
+      "chart": "ingress-nginx/ingress-nginx",
+      "version": "4.15.1-r1",
+      "base": "internal-clusterip",
+      "outcome": "findings",
+      "findingCount": 5,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 3,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3735",
+          "name": "Container does not enforce readOnlyRootFilesystem",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 9,
+      "objectSetSHA256": "sha256:c16ec6399544a46fc5816c6501531367930360250428e1ff87e940d09981edb6",
+      "renderFileSHA256": "sha256:a94ba2b56636baf7e732766c12c98d808b57c276156fa7a3a752b4137bf5f46a",
+      "scanTime": "2026-12-12T18:08:22Z",
+      "renderPath": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip.json"
+    },
+    {
       "id": "istio-gateway-1-30-0-controller-default-reviewed",
       "chart": "istio/gateway",
       "version": "1.30.0",
@@ -10660,6 +12090,180 @@
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/jetstack-cert-manager-v1-21-1-default.json"
     },
     {
+      "id": "jetstack-cert-manager-v1-21-3-crds-enabled",
+      "chart": "jetstack/cert-manager",
+      "version": "v1.21.3",
+      "base": "crds-enabled",
+      "outcome": "findings",
+      "findingCount": 20,
+      "severityCounts": {
+        "critical": 6,
+        "warning": 11,
+        "info": 3
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-1741",
+          "name": "Webhook timeout value too high blocks cluster upgrades",
+          "severity": "warning",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 3
+        }
+      ],
+      "objectCount": 46,
+      "objectSetSHA256": "sha256:597264e38025addfa5fac3a1c3c1afaa819c085a0a69cc1d6188fcb5ee44fb83",
+      "renderFileSHA256": "sha256:22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6",
+      "scanTime": "2026-12-12T18:08:29Z",
+      "renderPath": "recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/jetstack-cert-manager-v1-21-3-crds-enabled.json"
+    },
+    {
+      "id": "jetstack-cert-manager-v1-21-3-default",
+      "chart": "jetstack/cert-manager",
+      "version": "v1.21.3",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 20,
+      "severityCounts": {
+        "critical": 6,
+        "warning": 11,
+        "info": 3
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-1741",
+          "name": "Webhook timeout value too high blocks cluster upgrades",
+          "severity": "warning",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 3
+        }
+      ],
+      "objectCount": 46,
+      "objectSetSHA256": "sha256:597264e38025addfa5fac3a1c3c1afaa819c085a0a69cc1d6188fcb5ee44fb83",
+      "renderFileSHA256": "sha256:22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6",
+      "scanTime": "2026-12-12T18:08:29Z",
+      "renderPath": "recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/jetstack-cert-manager-v1-21-3-default.json"
+    },
+    {
+      "id": "jetstack-cert-manager-v1-21-3-no-crds",
+      "chart": "jetstack/cert-manager",
+      "version": "v1.21.3",
+      "base": "no-crds",
+      "outcome": "findings",
+      "findingCount": 20,
+      "severityCounts": {
+        "critical": 6,
+        "warning": 11,
+        "info": 3
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-1741",
+          "name": "Webhook timeout value too high blocks cluster upgrades",
+          "severity": "warning",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 3
+        }
+      ],
+      "objectCount": 40,
+      "objectSetSHA256": "sha256:c8c7805fe28113dd8e6c2908dc49833db2b35d47979fc7548145ad20b51495c6",
+      "renderFileSHA256": "sha256:3611a973de53880c9b1f814eed9ad48c5ad5bbc30badc75a856c18f26ac1a1f8",
+      "scanTime": "2026-12-12T18:08:29Z",
+      "renderPath": "recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/jetstack-cert-manager-v1-21-3-no-crds.json"
+    },
+    {
       "id": "jetstack-trust-manager-v0-22-1-default",
       "chart": "jetstack/trust-manager",
       "version": "v0.22.1",
@@ -10810,7 +12414,7 @@
       "objectCount": 6,
       "objectSetSHA256": "sha256:1875828e4e57b9d12c6a0bcf02fdff696848ad84b46a9be40a60bb6d3996dd1c",
       "renderFileSHA256": "sha256:6ff74d2f9205569c76a953a1bc1b09ddcf9341e9a9c72c8a53e5805c59f403bd",
-      "scanTime": "2026-10-08T21:07:27Z",
+      "scanTime": "2026-12-12T18:08:31Z",
       "renderPath": "recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2/revisions/aicr-eks-training-v0-20-0/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2/revisions/aicr-eks-training-v0-20-0/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-19-2-aicr-eks-training-v0-20-0.json"
@@ -10874,7 +12478,7 @@
       "objectCount": 6,
       "objectSetSHA256": "sha256:bc1fef93e998b6a4ed2bc43f48c5b3d16c08f07edcec6ec4f1ab4a119320dd5a",
       "renderFileSHA256": "sha256:9f9f4bda22ad0886fe05c25a16a747c6020fc98151906bdcbe116c2177622a92",
-      "scanTime": "2026-10-08T21:07:27Z",
+      "scanTime": "2026-12-12T18:08:31Z",
       "renderPath": "recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2/revisions/aicr-eks-training-v1-0-0/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2/revisions/aicr-eks-training-v1-0-0/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-19-2-aicr-eks-training-v1-0-0.json"
@@ -10938,7 +12542,7 @@
       "objectCount": 6,
       "objectSetSHA256": "sha256:8f2e147f676f489b8e71a68d7373ab7fb2fff9a1e6997040b7684da4564e0040",
       "renderFileSHA256": "sha256:80ef333ecea7833761b828a1da0e0301efc0e1a399a8a03fd31fdbd4af638da8",
-      "scanTime": "2026-10-08T21:07:27Z",
+      "scanTime": "2026-12-12T18:08:32Z",
       "renderPath": "recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-19-2-default.json"
@@ -11032,7 +12636,7 @@
       "objectCount": 37,
       "objectSetSHA256": "sha256:0c958734fd09025ebc416f28c64425ab9448c643878233ced201881eaa521659",
       "renderFileSHA256": "sha256:f5b5383ffa1072925cd6d639d4aa69cbdefa1b34ba4eaf75b33a698fd210a9c5",
-      "scanTime": "2026-10-08T21:07:28Z",
+      "scanTime": "2026-12-12T18:08:32Z",
       "renderPath": "recipes/kai-scheduler/kai-scheduler/v0.14.1/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/kai-scheduler/kai-scheduler/v0.14.1/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/kai-scheduler-kai-scheduler-v0-14-1-aicr-eks-training.json"
@@ -11126,7 +12730,7 @@
       "objectCount": 37,
       "objectSetSHA256": "sha256:fb2317196c988a6dce0b443274766df096ba3929dd50175f2f74c320019e568a",
       "renderFileSHA256": "sha256:a0cf177775ec0bf2532012da868de07c070a4fb6d6f792a9518089c5b0bc7b46",
-      "scanTime": "2026-10-08T21:07:28Z",
+      "scanTime": "2026-12-12T18:08:33Z",
       "renderPath": "recipes/kai-scheduler/kai-scheduler/v0.14.1/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/kai-scheduler/kai-scheduler/v0.14.1/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/kai-scheduler-kai-scheduler-v0-14-1-default.json"
@@ -11220,7 +12824,7 @@
       "objectCount": 37,
       "objectSetSHA256": "sha256:ce67136ec9e98ee04f43e8a2d475f24c809def4ddf6100d64e257c0f02093631",
       "renderFileSHA256": "sha256:47d9baab7ac158b03e2a19620e2d40bfd4f7b2944cf8b54dd00053ecfc57fb25",
-      "scanTime": "2026-10-08T21:07:28Z",
+      "scanTime": "2026-12-12T18:08:33Z",
       "renderPath": "recipes/kai-scheduler/kai-scheduler/v0.16.9/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/kai-scheduler/kai-scheduler/v0.16.9/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/kai-scheduler-kai-scheduler-v0-16-9-aicr-eks-training.json"
@@ -11314,7 +12918,7 @@
       "objectCount": 37,
       "objectSetSHA256": "sha256:fbedbb82f9c425235852aa27e42539d8d49c34c494437e052fffca8ffe06c2ab",
       "renderFileSHA256": "sha256:7254c6c835430dbc6c8513ccb0d7d5a94b2d4fd0cdc7d4029fed5e13c541dd76",
-      "scanTime": "2026-10-08T21:07:28Z",
+      "scanTime": "2026-12-12T18:08:34Z",
       "renderPath": "recipes/kai-scheduler/kai-scheduler/v0.16.9/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/kai-scheduler/kai-scheduler/v0.16.9/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/kai-scheduler-kai-scheduler-v0-16-9-default.json"
@@ -11602,7 +13206,7 @@
       "objectCount": 28,
       "objectSetSHA256": "sha256:faea6d858feeb9ad0470f719207b43e0cc6907206fadebd02745c2f7e06ad533",
       "renderFileSHA256": "sha256:9dd7efd3ae87560f2a396d4ed3a13db830d8a5b0856da5992e377026a92f2fcc",
-      "scanTime": "2026-10-08T21:07:29Z",
+      "scanTime": "2026-12-12T18:08:36Z",
       "renderPath": "recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/aicr-eks-training-v0-20-0/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/aicr-eks-training-v0-20-0/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/kubeflow-kubeflow-trainer-2-2-0-aicr-eks-training-v0-20-0.json"
@@ -11642,7 +13246,7 @@
       "objectCount": 28,
       "objectSetSHA256": "sha256:d606939475bd280310198bba2da9dceed8ed163ce73111c850a0f70a538553de",
       "renderFileSHA256": "sha256:6d3b2103eec83a3ae10f1ced2dc4b30178068013ee0b688527581d2abe5619aa",
-      "scanTime": "2026-10-08T21:07:29Z",
+      "scanTime": "2026-12-12T18:08:37Z",
       "renderPath": "recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/aicr-eks-training-v1-0-0/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/aicr-eks-training-v1-0-0/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/kubeflow-kubeflow-trainer-2-2-0-aicr-eks-training-v1-0-0.json"
@@ -11700,7 +13304,7 @@
       "objectCount": 28,
       "objectSetSHA256": "sha256:3d5586ae8df2cd39ceb2e6ff5326e7400f317db23fb16e42f41bbb176898b58d",
       "renderFileSHA256": "sha256:517fb09d2f16a0a4c83b9859ec82b4fddc8ce4c74eb552608c1789df0252b616",
-      "scanTime": "2026-10-08T21:07:30Z",
+      "scanTime": "2026-12-12T18:08:37Z",
       "renderPath": "recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/kubeflow-kubeflow-trainer-2-2-0-default.json"
@@ -13729,7 +15333,7 @@
       "objectCount": 23,
       "objectSetSHA256": "sha256:c7a41b50ddb0688510483995e3d5c301dfa2ad336a391a8a67716f8ff1288816",
       "renderFileSHA256": "sha256:371a599fbb959c71f232f4cfbe5a37aedfb70a17fe9205793440c73b2d7c3b93",
-      "scanTime": "2026-10-08T21:07:35Z",
+      "scanTime": "2026-12-12T18:08:52Z",
       "renderPath": "recipes/node-feature-discovery/node-feature-discovery/0.19.0/revisions/aicr-eks-training-v0-20-0/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/node-feature-discovery/node-feature-discovery/0.19.0/revisions/aicr-eks-training-v0-20-0/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/node-feature-discovery-node-feature-discovery-0-19-0-aicr-eks-training-v0-20-0.json"
@@ -13775,7 +15379,7 @@
       "objectCount": 23,
       "objectSetSHA256": "sha256:b08f26a71d6d4e5b3ceb9fba8e968f328fb02cd2cd0a3671166ddf6300cc6181",
       "renderFileSHA256": "sha256:2329b2fca9e54b4e5b5ba90308c4769c1e919eebffcaa4b756266d63a64de0ff",
-      "scanTime": "2026-10-08T21:07:35Z",
+      "scanTime": "2026-12-12T18:08:52Z",
       "renderPath": "recipes/node-feature-discovery/node-feature-discovery/0.19.0/revisions/aicr-eks-training-v1-0-0/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/node-feature-discovery/node-feature-discovery/0.19.0/revisions/aicr-eks-training-v1-0-0/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/node-feature-discovery-node-feature-discovery-0-19-0-aicr-eks-training-v1-0-0.json"
@@ -13815,7 +15419,7 @@
       "objectCount": 17,
       "objectSetSHA256": "sha256:6091101d6848d807a20d29ad8dfcfc50ce710d4cf8ea2db503c98986544888b9",
       "renderFileSHA256": "sha256:cd6276f43fedbf192ec8a7e9e35906a2a07dedfed5eed00286e34fa5cbb8e995",
-      "scanTime": "2026-10-08T21:07:35Z",
+      "scanTime": "2026-12-12T18:08:52Z",
       "renderPath": "recipes/node-feature-discovery/node-feature-discovery/0.19.0/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/node-feature-discovery/node-feature-discovery/0.19.0/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/node-feature-discovery-node-feature-discovery-0-19-0-default.json"
@@ -13849,7 +15453,7 @@
       "objectCount": 43,
       "objectSetSHA256": "sha256:ae1517586e9d45009ebd77f16108e064ea16716c461f56fb5d02ba237258296a",
       "renderFileSHA256": "sha256:3d7c5f88d97f8f74f84b7ced2ae32d75fceb9888aa4d2701124eb6beea713170",
-      "scanTime": "2026-10-08T06:40:15Z",
+      "scanTime": "2026-12-12T18:08:53Z",
       "renderPath": "recipes/nvidia/cluster-readiness-engine/v0.6.0/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/cluster-readiness-engine/v0.6.0/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-cluster-readiness-engine-v0-6-0-default.json"
@@ -13943,7 +15547,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:ed8868c74e14ccd2e6c6794060264743d8497c64303b759bc188ff494f6218e3",
       "renderFileSHA256": "sha256:4a711392870e1063a56eaaf4ca40219d82f4acda7cae5c2ead234a9fa1384891",
-      "scanTime": "2026-10-08T06:40:16Z",
+      "scanTime": "2026-12-12T18:08:53Z",
       "renderPath": "recipes/nvidia/gpu-operator/v25.10.1/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v25.10.1/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v25-10-1-default.json"
@@ -14037,7 +15641,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:51d372732238b8755b7d22c6a2041463bd493a598aa73fd3e87b1014093890ba",
       "renderFileSHA256": "sha256:ac011644664f8eadcbceeb44327d0525429d2710bfc9aef90ebe6d721d6090ee",
-      "scanTime": "2026-10-08T06:40:16Z",
+      "scanTime": "2026-12-12T18:08:54Z",
       "renderPath": "recipes/nvidia/gpu-operator/v25.10.1/revisions/driver-580.126.20/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v25.10.1/revisions/driver-580.126.20/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v25-10-1-driver-580-126-20.json"
@@ -14131,7 +15735,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:cab45b38392cb32f4bd8166149d8e8c3417813a23e40c760d07511f632329ae0",
       "renderFileSHA256": "sha256:32714faffb818eaeda0f014bf562eab4942f8a1c8ce93d5a2c6613f087978cac",
-      "scanTime": "2026-10-08T06:40:16Z",
+      "scanTime": "2026-12-12T18:08:54Z",
       "renderPath": "recipes/nvidia/gpu-operator/v25.10.1/revisions/driver-595.91.07/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v25.10.1/revisions/driver-595.91.07/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v25-10-1-driver-595-91-07.json"
@@ -14207,7 +15811,7 @@
       "objectCount": 9,
       "objectSetSHA256": "sha256:40faf3df79d445b9c03368fdb47be134f0c9653045a46e5c4627ded3541024e1",
       "renderFileSHA256": "sha256:8667cb754f68c927b3d9dee8e7c4e1cb7d5141e6947f788f3e44853883df665a",
-      "scanTime": "2026-10-08T06:40:16Z",
+      "scanTime": "2026-12-12T18:08:55Z",
       "renderPath": "recipes/nvidia/gpu-operator/v25.10.1/revisions/external-nfd/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v25.10.1/revisions/external-nfd/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v25-10-1-external-nfd.json"
@@ -14301,7 +15905,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:7d39d65b952f71fb62cb7e531717e48e49b2abbdd7e52d366c081f3e79eeb85a",
       "renderFileSHA256": "sha256:4b03d8e2d14fb9cec1bc58aad65d50f18997e2f7cb6db661d279822ce7c8d9ea",
-      "scanTime": "2026-10-08T06:40:16Z",
+      "scanTime": "2026-12-12T18:08:55Z",
       "renderPath": "recipes/nvidia/gpu-operator/v25.10.1/revisions/preinstalled-driver/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v25.10.1/revisions/preinstalled-driver/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v25-10-1-preinstalled-driver.json"
@@ -14395,7 +15999,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:284109ee18bedeb0017e672b457a9d1aa87a3a9dfbeb64f1c8f07b31861b701e",
       "renderFileSHA256": "sha256:ec5537100284d75523d002dcd5d4754382bb372b4087d3564ad2c966103eaac8",
-      "scanTime": "2026-10-08T06:40:16Z",
+      "scanTime": "2026-12-12T18:08:56Z",
       "renderPath": "recipes/nvidia/gpu-operator/v25.10.1/revisions/preinstalled-driver-and-toolkit/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v25.10.1/revisions/preinstalled-driver-and-toolkit/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v25-10-1-preinstalled-driver-and-toolkit.json"
@@ -14483,7 +16087,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:2427b5ea53b7af70f458dc26416d24f7846f957226369f33aa306cd071371ba5",
       "renderFileSHA256": "sha256:51c7d8994a0ca9530254b46b3b6eae4fd38baeae4e0504c28f27933a4437950c",
-      "scanTime": "2026-10-08T06:40:17Z",
+      "scanTime": "2026-12-12T18:08:56Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.3.2/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.3.2/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-3-2-default.json"
@@ -14571,7 +16175,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:0ef8eec6afdbb1562f9193cda1db78da13bcc987e66a38ae7529d8742985d49d",
       "renderFileSHA256": "sha256:70caf6e456b039cee29792410a0526c67a0f1ca6954f8b054bdd7c57b62243a0",
-      "scanTime": "2026-10-08T06:40:17Z",
+      "scanTime": "2026-12-12T18:08:57Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.3.2/revisions/driver-580.105.08/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.3.2/revisions/driver-580.105.08/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-3-2-driver-580-105-08.json"
@@ -14659,7 +16263,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:d7f3bee4f618b6d2d0ff1c48abda99c74e92d44a5549a9b289c65301a2c04b7d",
       "renderFileSHA256": "sha256:523f9c0beb4eeab1b60bf8ce2438d03e85a7a4b564a80d546ad1d22932b06b9e",
-      "scanTime": "2026-10-08T06:40:17Z",
+      "scanTime": "2026-12-12T18:08:57Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.3.2/revisions/driver-595.91.07/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.3.2/revisions/driver-595.91.07/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-3-2-driver-595-91-07.json"
@@ -14729,7 +16333,7 @@
       "objectCount": 9,
       "objectSetSHA256": "sha256:3c5a2d001a1eff8d42516f2dc8f581bdc394be96c25f3c6e3052064808b1b018",
       "renderFileSHA256": "sha256:30a949cc36999ed032f4aa18838e11f4bacc29c2840e6a2b3bce8712e9305b37",
-      "scanTime": "2026-10-08T06:40:17Z",
+      "scanTime": "2026-12-12T18:08:58Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.3.2/revisions/external-nfd/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.3.2/revisions/external-nfd/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-3-2-external-nfd.json"
@@ -14817,7 +16421,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:afd158de3e44e5c701eab12dc7c11945b9f456681be0b75e6f63db159bf3df6e",
       "renderFileSHA256": "sha256:81722ed910b8ec297ef43e02fbbe13a124c3a78cc6ddc4ea7f07f7c1bec6e8ec",
-      "scanTime": "2026-10-08T06:40:17Z",
+      "scanTime": "2026-12-12T18:08:58Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.3.2/revisions/preinstalled-driver/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.3.2/revisions/preinstalled-driver/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-3-2-preinstalled-driver.json"
@@ -14905,7 +16509,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:339f3ae069610bc53ad9562f7673cfec985dbc422aca5e3ed361ff2e01bdb466",
       "renderFileSHA256": "sha256:2980e91c1280647c62edc7e95bd9e1145de261022fe8d6f3a6d2ed1425f57c22",
-      "scanTime": "2026-10-08T06:40:17Z",
+      "scanTime": "2026-12-12T18:08:59Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.3.2/revisions/preinstalled-driver-and-toolkit/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.3.2/revisions/preinstalled-driver-and-toolkit/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-3-2-preinstalled-driver-and-toolkit.json"
@@ -14975,7 +16579,7 @@
       "objectCount": 10,
       "objectSetSHA256": "sha256:bb8f4463d4d8f20baaf39d881b326c807d390f7c366710dfa8659554a58d4f57",
       "renderFileSHA256": "sha256:8f33a5021500891676062706330ec40b6f356e115a013df11d41943c65bf1be7",
-      "scanTime": "2026-10-08T06:40:17Z",
+      "scanTime": "2026-12-12T18:08:59Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-3-3-aicr-eks-training.json"
@@ -15063,7 +16667,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:28a84c191250d8559da960f223b0be28b26a410fec0d5fc7f3031f08b4aa34e2",
       "renderFileSHA256": "sha256:73ebb5f6de3d1f010330d266db11b99b508be84dfc92b9d5deb01a39b66fee7c",
-      "scanTime": "2026-10-08T06:40:18Z",
+      "scanTime": "2026-12-12T18:09:00Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-3-3-default.json"
@@ -15151,7 +16755,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:e1ee64ca607029d3b2c90f3f9a81668e647f3a5059de5f35b9d1d7bbf1192888",
       "renderFileSHA256": "sha256:3e9b98ac2f1753e1e53801e271b071ee590da1c7b5ab5278e1b5dadba9f87528",
-      "scanTime": "2026-10-08T06:40:18Z",
+      "scanTime": "2026-12-12T18:09:00Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/driver-580.105.08/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/driver-580.105.08/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-3-3-driver-580-105-08.json"
@@ -15239,7 +16843,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:f219f9fde0bb6cc04660965c141ad78c3a43f95b35cbdcf3c57e48aabf497abc",
       "renderFileSHA256": "sha256:d14f2965c55aab8f9b5503562949c16fa1f86c205af48afcc11f87bdf4606838",
-      "scanTime": "2026-10-08T06:40:18Z",
+      "scanTime": "2026-12-12T18:09:00Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/driver-595.91.07/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/driver-595.91.07/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-3-3-driver-595-91-07.json"
@@ -15309,7 +16913,7 @@
       "objectCount": 9,
       "objectSetSHA256": "sha256:cd536a3e5f9c82d0dfceb4f9bc8eae6d11ec4646c201c82d90abf401ef727a8c",
       "renderFileSHA256": "sha256:cb21107fdf6b6e1efee9c20074ed1969f7780e81e27ac73e67eb2b3d751b241d",
-      "scanTime": "2026-10-08T06:40:18Z",
+      "scanTime": "2026-12-12T18:09:01Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/external-nfd/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/external-nfd/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-3-3-external-nfd.json"
@@ -15397,7 +17001,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:a89dda993f8e1361084fadab449070a26573bd09da26b325c6a7c2eada7f7cda",
       "renderFileSHA256": "sha256:a683f3569297e0bec21311881018d80b25feacabc15939acef49b045b18fc627",
-      "scanTime": "2026-10-08T06:40:18Z",
+      "scanTime": "2026-12-12T18:09:01Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/preinstalled-driver/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/preinstalled-driver/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-3-3-preinstalled-driver.json"
@@ -15485,7 +17089,7 @@
       "objectCount": 24,
       "objectSetSHA256": "sha256:494705d414aeec4add9fd5d33fb3a75aa9900657adc4685efce1131b0cd94cb6",
       "renderFileSHA256": "sha256:f6db512d2f6196493b14208565922fb804bcb63c6570c960b85d4c97d7c39569",
-      "scanTime": "2026-10-08T06:40:18Z",
+      "scanTime": "2026-12-12T18:09:02Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/preinstalled-driver-and-toolkit/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.3.3/revisions/preinstalled-driver-and-toolkit/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-3-3-preinstalled-driver-and-toolkit.json"
@@ -15555,7 +17159,7 @@
       "objectCount": 13,
       "objectSetSHA256": "sha256:6acf2d2f633d3432ba15076dff6cdc838120ad1ca2d70d16af7f1a097c2498a7",
       "renderFileSHA256": "sha256:4bd9d60ec2d64a15f28d175934c33d26efd49990a5a28d36b463182b807f9a9b",
-      "scanTime": "2026-10-08T06:40:18Z",
+      "scanTime": "2026-12-12T18:09:02Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-7-1-aicr-eks-training.json"
@@ -15631,7 +17235,7 @@
       "objectCount": 27,
       "objectSetSHA256": "sha256:c2b7e5e4b97f4b3a1fd6bfe2dab1f8995422be6d52cb8faa587c48d431d166b6",
       "renderFileSHA256": "sha256:a3d4cab291e48e0d0e667ef49116c6d7ecff91600cd13c1e9c4c23290fcd78dd",
-      "scanTime": "2026-10-08T06:40:19Z",
+      "scanTime": "2026-12-12T18:09:03Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-7-1-default.json"
@@ -15707,7 +17311,7 @@
       "objectCount": 27,
       "objectSetSHA256": "sha256:91755f889ab242f8ae60faa2a12c351a467afc40198aead836de2abcfe631338",
       "renderFileSHA256": "sha256:a7c7497145609bb16a06dda26b387625f75b388360ba9589d19ad6e6459a63f6",
-      "scanTime": "2026-10-08T06:40:19Z",
+      "scanTime": "2026-12-12T18:09:03Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/driver-580.105.08/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/driver-580.105.08/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-7-1-driver-580-105-08.json"
@@ -15783,7 +17387,7 @@
       "objectCount": 27,
       "objectSetSHA256": "sha256:afa04a089d9f8c6f9fda83309afe0f0b734a6a11e1310d8d14ccc5770080262b",
       "renderFileSHA256": "sha256:07c886e36a064b51cc99954ae5f3e98f3ca07d3ba51e1721e7affbf6a01654aa",
-      "scanTime": "2026-10-08T06:40:19Z",
+      "scanTime": "2026-12-12T18:09:04Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/driver-580.126.20/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/driver-580.126.20/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-7-1-driver-580-126-20.json"
@@ -15853,7 +17457,7 @@
       "objectCount": 12,
       "objectSetSHA256": "sha256:6dd37419e39a6a45c91da6a838dc83cfa0b09b8b5c9dbbdd801f2bff3af4c03f",
       "renderFileSHA256": "sha256:a6331c4c2f27f1b5124c97a8e5074375ff58e0dbfcb48c0a12104dba2617b489",
-      "scanTime": "2026-10-08T06:40:19Z",
+      "scanTime": "2026-12-12T18:09:04Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/external-nfd/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/external-nfd/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-7-1-external-nfd.json"
@@ -15929,7 +17533,7 @@
       "objectCount": 27,
       "objectSetSHA256": "sha256:5a34659a268bbeb00b425778cd0ff676d2a1d9be2141aca40fcb913a38290142",
       "renderFileSHA256": "sha256:98a886b6a43765364c65a2b93d489f430347f3fd8a02a35d5bc03015d675fe36",
-      "scanTime": "2026-10-08T06:40:19Z",
+      "scanTime": "2026-12-12T18:09:05Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/preinstalled-driver/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/preinstalled-driver/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-7-1-preinstalled-driver.json"
@@ -16005,7 +17609,7 @@
       "objectCount": 27,
       "objectSetSHA256": "sha256:76ec94ab5639b41156287f14153cd1bca8df6d3cec54f4ee074b1a5b2b179736",
       "renderFileSHA256": "sha256:2b6cb805960b912ddebd8e5ead4b9bfe5a75ec8d6e28816ebcc9173bdf5da82b",
-      "scanTime": "2026-10-08T06:40:19Z",
+      "scanTime": "2026-12-12T18:09:05Z",
       "renderPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/preinstalled-driver-and-toolkit/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/gpu-operator/v26.7.1/revisions/preinstalled-driver-and-toolkit/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-gpu-operator-v26-7-1-preinstalled-driver-and-toolkit.json"
@@ -16057,7 +17661,7 @@
       "objectCount": 21,
       "objectSetSHA256": "sha256:a898f88d06b81ca0a222deb93e6ed5d828c88f98c80c4f5d68708690c0fe101d",
       "renderFileSHA256": "sha256:ef6956d9cec1d29fa5955d22d5e5df9db12fa1a122613c7da358e0edcd19dbf8",
-      "scanTime": "2026-10-08T06:40:19Z",
+      "scanTime": "2026-12-12T18:09:06Z",
       "renderPath": "recipes/nvidia/k8s-nim-operator/3.1.0/revisions/aicr-eks-inference/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/k8s-nim-operator/3.1.0/revisions/aicr-eks-inference/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-k8s-nim-operator-3-1-0-aicr-eks-inference.json"
@@ -16109,7 +17713,7 @@
       "objectCount": 17,
       "objectSetSHA256": "sha256:5b8cd79e857f6cf468f1e011babcec657785668437b957ddfc9297d27b405778",
       "renderFileSHA256": "sha256:226c148d867aff54fd40bdce6debeec6201ce90a726f09087bd438ea426e450f",
-      "scanTime": "2026-10-08T06:40:20Z",
+      "scanTime": "2026-12-12T18:09:06Z",
       "renderPath": "recipes/nvidia/k8s-nim-operator/3.1.0/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/k8s-nim-operator/3.1.0/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-k8s-nim-operator-3-1-0-default.json"
@@ -16161,7 +17765,7 @@
       "objectCount": 17,
       "objectSetSHA256": "sha256:4333f146757746676eb87e6fa3e1aae8ce7505eb61c295cea8fc1b74c31daf3d",
       "renderFileSHA256": "sha256:b152742ed9d6d23ffc731464407499cf534c2c155657052cb1f9425000f6830f",
-      "scanTime": "2026-10-08T06:40:20Z",
+      "scanTime": "2026-12-12T18:09:07Z",
       "renderPath": "recipes/nvidia/k8s-nim-operator/3.1.2/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/k8s-nim-operator/3.1.2/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-k8s-nim-operator-3-1-2-default.json"
@@ -16201,7 +17805,7 @@
       "objectCount": 18,
       "objectSetSHA256": "sha256:4a38681cb73e12c0241726a52530ab59c9b39d8dbe21c273d50e3ba15cc8ca08",
       "renderFileSHA256": "sha256:6b25ebafd5569b97caf3dab889873641f69ec5595fa7d2ff5262042d8927b3ed",
-      "scanTime": "2026-10-08T21:07:41Z",
+      "scanTime": "2026-12-12T18:09:07Z",
       "renderPath": "recipes/nvidia/nodewright/v0.17.1/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/nodewright/v0.17.1/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-nodewright-v0-17-1-aicr-eks-training.json"
@@ -16241,7 +17845,7 @@
       "objectCount": 18,
       "objectSetSHA256": "sha256:f031005ba57db7e649ac3a0005f4a9d992e197d2e7f2be5104d0c2937b618ad6",
       "renderFileSHA256": "sha256:95a732cc71f8c56371fe119f8727c2c4053891dbb59d6cbbc5fbcbc378412210",
-      "scanTime": "2026-10-08T21:07:41Z",
+      "scanTime": "2026-12-12T18:09:07Z",
       "renderPath": "recipes/nvidia/nodewright/v0.17.1/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/nodewright/v0.17.1/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-nodewright-v0-17-1-default.json"
@@ -16571,7 +18175,7 @@
       "objectCount": 21,
       "objectSetSHA256": "sha256:d6dab3a55d2fc24a145413ecbe7327f4c7514748553090c5405eb4fca246ce91",
       "renderFileSHA256": "sha256:28e45494250a43f3f44a0a9b7918984e5aaf12f5bd235137e06e40a264be8aee",
-      "scanTime": "2026-10-08T06:40:20Z",
+      "scanTime": "2026-12-12T18:09:10Z",
       "renderPath": "recipes/nvidia/nvsentinel/v1.20.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/nvsentinel/v1.20.0/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-nvsentinel-v1-20-0-aicr-eks-training.json"
@@ -16671,7 +18275,7 @@
       "objectCount": 22,
       "objectSetSHA256": "sha256:8fda0971b06aabc166e2c2ea16c496f2fa4152ecae0dcf69fafca7970dc42a67",
       "renderFileSHA256": "sha256:3344e2d68968a485305ba8280ebb1676457f5552cd665c8000faa38c42841377",
-      "scanTime": "2026-10-08T06:40:20Z",
+      "scanTime": "2026-12-12T18:09:11Z",
       "renderPath": "recipes/nvidia/nvsentinel/v1.20.0/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/nvsentinel/v1.20.0/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-nvsentinel-v1-20-0-default.json"
@@ -16765,7 +18369,7 @@
       "objectCount": 21,
       "objectSetSHA256": "sha256:ae7f839c6361fff02ea3a4389c5a03198a20a7e47159215ee4261bf2ffb2d0c1",
       "renderFileSHA256": "sha256:90aeac70ec22badcd205ec6a6ee66b7490a8353eb3242cde61bedce08bd4c3eb",
-      "scanTime": "2026-10-08T06:40:21Z",
+      "scanTime": "2026-12-12T18:09:11Z",
       "renderPath": "recipes/nvidia/nvsentinel/v1.20.0/revisions/no-pod-monitor/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/nvsentinel/v1.20.0/revisions/no-pod-monitor/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-nvsentinel-v1-20-0-no-pod-monitor.json"
@@ -16865,7 +18469,7 @@
       "objectCount": 21,
       "objectSetSHA256": "sha256:33af5d60c81166e4ba1e6400424ada8167f27a5865d33ed3e090ab510d7188af",
       "renderFileSHA256": "sha256:a0a98f57755f4be60aedae1219efb32059025921a6c5eb15f57e87d5a7776b15",
-      "scanTime": "2026-10-08T06:40:21Z",
+      "scanTime": "2026-12-12T18:09:12Z",
       "renderPath": "recipes/nvidia/nvsentinel/v1.25.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/nvsentinel/v1.25.0/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-nvsentinel-v1-25-0-aicr-eks-training.json"
@@ -16965,7 +18569,7 @@
       "objectCount": 22,
       "objectSetSHA256": "sha256:38b394e137bcc67d331cb721e40c276579a777b7132b162e1b1c0221a8fe6a72",
       "renderFileSHA256": "sha256:f12a375c7b63cdfe02ed6eda602a22c771d43216297ab2089f374ef913a86ec2",
-      "scanTime": "2026-10-08T06:40:21Z",
+      "scanTime": "2026-12-12T18:09:12Z",
       "renderPath": "recipes/nvidia/nvsentinel/v1.25.0/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/nvsentinel/v1.25.0/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-nvsentinel-v1-25-0-default.json"
@@ -17059,7 +18663,7 @@
       "objectCount": 21,
       "objectSetSHA256": "sha256:79292154659b9ee3b59dbc3df9d9c1fa7d3c2a28e028a130b98f06929f393775",
       "renderFileSHA256": "sha256:efeccf54131507abb5c6c4965ec661bcc48b5e89f609afdcdf9f299a8afbbd25",
-      "scanTime": "2026-10-08T06:40:21Z",
+      "scanTime": "2026-12-12T18:09:13Z",
       "renderPath": "recipes/nvidia/nvsentinel/v1.25.0/revisions/no-pod-monitor/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/nvsentinel/v1.25.0/revisions/no-pod-monitor/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-nvsentinel-v1-25-0-no-pod-monitor.json"
@@ -17159,7 +18763,7 @@
       "objectCount": 22,
       "objectSetSHA256": "sha256:d9ee7a586e0cade73ab887c90c151d5859eaf251dd16abd809942da2df8b1e75",
       "renderFileSHA256": "sha256:24814ac18cb0a16ce47a9d02a6a4c01d86ad3b99c1382f47b5daf734c4bc70ae",
-      "scanTime": "2026-10-08T06:40:21Z",
+      "scanTime": "2026-12-12T18:09:13Z",
       "renderPath": "recipes/nvidia/nvsentinel/v1.26.0/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/nvsentinel/v1.26.0/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-nvsentinel-v1-26-0-default.json"
@@ -17253,7 +18857,7 @@
       "objectCount": 21,
       "objectSetSHA256": "sha256:2c4dae008a2a7cae9690fecf87a22ddac64d7b8892261c2ed344e9978516ee2d",
       "renderFileSHA256": "sha256:46e1eea6fdb17a85b71a8e36978dc96364ed5d65ee7951b02b22cf7de8733c00",
-      "scanTime": "2026-10-08T06:40:21Z",
+      "scanTime": "2026-12-12T18:09:13Z",
       "renderPath": "recipes/nvidia/nvsentinel/v1.26.0/revisions/no-pod-monitor/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/nvsentinel/v1.26.0/revisions/no-pod-monitor/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-nvsentinel-v1-26-0-no-pod-monitor.json"
@@ -17353,7 +18957,7 @@
       "objectCount": 20,
       "objectSetSHA256": "sha256:fb13ebd5b6e183d3c7e871a70d32b820b50ecc6bbb067eb90bf2b0ea1f1b0195",
       "renderFileSHA256": "sha256:108838b8b474bf4a3e5bf541af136ef74fcacfdf74cb16ed18f7d999a44f365d",
-      "scanTime": "2026-10-08T06:40:22Z",
+      "scanTime": "2026-12-12T18:09:14Z",
       "renderPath": "recipes/nvidia/nvsentinel/v1.9.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/nvsentinel/v1.9.0/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-nvsentinel-v1-9-0-aicr-eks-training.json"
@@ -17453,7 +19057,7 @@
       "objectCount": 21,
       "objectSetSHA256": "sha256:8927d7d05510ebc8ffae69b2df77e20273ab04a5cc4f02dac5f990fa112b4941",
       "renderFileSHA256": "sha256:ff119d611ef65e379981eebab7975632ce560268a59300146e425c0468313fb2",
-      "scanTime": "2026-10-08T06:40:22Z",
+      "scanTime": "2026-12-12T18:09:14Z",
       "renderPath": "recipes/nvidia/nvsentinel/v1.9.0/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/nvsentinel/v1.9.0/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-nvsentinel-v1-9-0-default.json"
@@ -17547,7 +19151,7 @@
       "objectCount": 20,
       "objectSetSHA256": "sha256:efab5a43c558163108a946c5479f5acad966d9082e0f174dddfaaf4dc2b4a7bd",
       "renderFileSHA256": "sha256:5319d654999e0575a5c43ab992c31af9a22a92f5d55f025e4f3ad539cb963810",
-      "scanTime": "2026-10-08T06:40:22Z",
+      "scanTime": "2026-12-12T18:09:15Z",
       "renderPath": "recipes/nvidia/nvsentinel/v1.9.0/revisions/no-pod-monitor/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/nvidia/nvsentinel/v1.9.0/revisions/no-pod-monitor/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/nvidia-nvsentinel-v1-9-0-no-pod-monitor.json"
@@ -18605,7 +20209,7 @@
       "objectCount": 116,
       "objectSetSHA256": "sha256:d8fec67a455a33b3eb6af50823cdf61034168f21a8564cabc331f5941528df63",
       "renderFileSHA256": "sha256:6852e478443ab96b48fa472a206e98265592ce85f8997e82f9d58b94406a7dfc",
-      "scanTime": "2026-10-08T21:07:46Z",
+      "scanTime": "2026-12-12T18:09:22Z",
       "renderPath": "recipes/prometheus-community/kube-prometheus-stack/84.4.0/revisions/aicr-eks-training-v0-20-0/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/prometheus-community/kube-prometheus-stack/84.4.0/revisions/aicr-eks-training-v0-20-0/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/prometheus-community-kube-prometheus-stack-84-4-0-aicr-eks-training-v0-20-0.json"
@@ -18699,7 +20303,7 @@
       "objectCount": 116,
       "objectSetSHA256": "sha256:242693640e564d83d905060e03e416f5e9d308169746fe3470a3f164e79ae451",
       "renderFileSHA256": "sha256:55c31cf72066a59e0c7f1e67c453e9487160ab7683b7320ce4ea280b00cd194a",
-      "scanTime": "2026-10-08T21:07:47Z",
+      "scanTime": "2026-12-12T18:09:23Z",
       "renderPath": "recipes/prometheus-community/kube-prometheus-stack/84.4.0/revisions/aicr-eks-training-v1-0-0/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/prometheus-community/kube-prometheus-stack/84.4.0/revisions/aicr-eks-training-v1-0-0/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/prometheus-community-kube-prometheus-stack-84-4-0-aicr-eks-training-v1-0-0.json"
@@ -18793,7 +20397,7 @@
       "objectCount": 126,
       "objectSetSHA256": "sha256:21a35769979c6ae94694d6c021906502d2cd5a26c5bbfb0c00e258b8d9957dd5",
       "renderFileSHA256": "sha256:c5dc2d69b5f9d0163166cd07485ee067e96702856fbdb5e0af3de88df0a348db",
-      "scanTime": "2026-10-08T21:07:47Z",
+      "scanTime": "2026-12-12T18:09:23Z",
       "renderPath": "recipes/prometheus-community/kube-prometheus-stack/84.4.0/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/prometheus-community/kube-prometheus-stack/84.4.0/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/prometheus-community-kube-prometheus-stack-84-4-0-default.json"
