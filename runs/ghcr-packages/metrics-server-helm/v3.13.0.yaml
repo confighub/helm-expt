@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "metrics-server-helm"
+spec:
+  chart: "metrics-server/metrics-server"
+  version: "3.13.0"
+  packagePath: "packages/metrics-server/metrics-server/3.13.0"
+  tag: "v3.13.0"
+  reference: "ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/metrics-server-helm@sha256:3d2a407aad9d398b31c30146e9ea58e429cbfbddef0fbe21d768c73cb0500dfc"
+  manifestDigest: "sha256:3d2a407aad9d398b31c30146e9ea58e429cbfbddef0fbe21d768c73cb0500dfc"
+  layerDigest: "sha256:56ff1f6cb6b6c9cc26aa836da54e9990e0481a9d2f8e0c91558314a65af5651e"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.0 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:3d2a407aad9d398b31c30146e9ea58e429cbfbddef0fbe21d768c73cb0500dfc"
+  observedAt: "2026-12-09T15:50:03.649Z"
+status:
+  result: "pass"

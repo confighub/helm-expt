@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The cub mini commands, on one small app — ConfigHub for coding agents documentation (examples/walkthroughs/tool-cub-mini.md).">
+<title>The cub mini commands, on one small app · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/tool-cub-mini.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-cub-mini.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Tool · cub mini</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="the-cub-mini-commands-on-one-small-app">The <code>cub mini</code> commands, on one small app</h1>
+<p>A tour of the dozen <code>cub mini</code> commands a newcomer needs, used in order on one small app. Each step says what the command does, shows what it prints, and names the plain <code>cub</code> commands it stands for.</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">your agent edits the app&#x27;s .env directly, production included, and the next session has no record of why.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">Each value keeps its reason, and production changes only when you say yes.</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>cub local start --name tour --use</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (16s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Start and connect</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Change staging</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Propose for production</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Approve or refuse</button>
+        <button type="button" class="wt-step-btn" data-wt-step="4" aria-pressed="false">05 · Try somewhere safe</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub local start --name tour --use
+<span class="wt-prompt">$</span> cub repo adopt shop</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>Your agent can run the same commands.</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Start and connect", "lines": ["cub local start --name tour --use", "cub repo adopt shop"], "cmd": "cub local start --name tour --use\ncub repo adopt shop", "note": "", "agent": "Your agent can run the same commands."}, {"label": "Change staging", "lines": ["cub repo set shop LOG_LEVEL=debug --variant staging --change-desc \"Debug logs while we chase a slow checkout\"", "cub repo promote shop-staging"], "cmd": "cub repo set shop LOG_LEVEL=debug --variant staging --change-desc \"Debug logs while we chase a slow checkout\"\ncub repo promote shop-staging", "note": "", "agent": "\"In the shop app, give staging LOG_LEVEL=debug as its own value, and set TIMEOUT=30s in the shared settings, then bring that into staging but not production. Give a reason for each change.\""}, {"label": "Propose for production", "lines": ["cub repo upload shop --change-desc \"Quieter logs, to cut the log bill\""], "cmd": "cub repo upload shop --change-desc \"Quieter logs, to cut the log bill\"", "note": "", "agent": "\"Production for the shop app in ~/cub-mini-tour/shop should log at warn, to cut the log bill. Make the change with the agent key helper and propose it for production. Don't approve it.\""}, {"label": "Approve or refuse", "lines": ["cub changeorder list"], "cmd": "cub changeorder list", "note": "cub changeorder list, then approve or refuse the change by its name (step 7)", "agent": "You approve it yourself."}, {"label": "Try somewhere safe", "lines": ["cub env try shop sale"], "cmd": "cub env try shop sale", "note": "", "agent": "\"Try CACHE_TTL=600 for the shop app in a copy of its own, made from staging, without changing staging or production.\""}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (16s)</h2>
+      <span class="demo-tag">Companion recording · Plain Git vs. ConfigHub</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording (side by side): plain Git lets Session 2 silently revert Session 1's fix with zero merge conflict; ConfigHub quotes the prior reason and holds the overwrite before disk.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/git-vs-confighub-poster.png?v=1">
+      <source src="../../../assets/git-vs-confighub-side-by-side.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/tool-cub-mini.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-cub-mini.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/multi-agent.html">02 Multi-Agent guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an unpacked confighub mini package (<a href="../../install-mini.html#install-by-hand-without-the-plugin">how to get one</a>).</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Start and connect</td><td><code>cub local start --name tour --use</code>, then <code>cub repo adopt shop</code></td><td>Your agent can run the same commands.</td></tr>
+<tr><td>Change staging</td><td><code>cub repo set shop LOG_LEVEL=debug --variant staging --change-desc &quot;Debug logs while we chase a slow checkout&quot;</code>, then <code>cub repo promote shop-staging</code> (step 4)</td><td>&quot;In the shop app, give staging LOG_LEVEL=debug as its own value, and set TIMEOUT=30s in the shared settings, then bring that into staging but not production. Give a reason for each change.&quot;</td></tr>
+<tr><td>Propose for production</td><td><code>cub repo upload shop --change-desc &quot;Quieter logs, to cut the log bill&quot;</code></td><td>&quot;Production for the shop app in ~/cub-mini-tour/shop should log at warn, to cut the log bill. Make the change with the agent key helper and propose it for production. Don't approve it.&quot;</td></tr>
+<tr><td>Approve or refuse</td><td><code>cub changeorder list</code>, then approve or refuse the change by its name (step 7)</td><td>You approve it yourself.</td></tr>
+<tr><td>Try somewhere safe</td><td><code>cub env try shop sale</code></td><td>&quot;Try CACHE_TTL=600 for the shop app in a copy of its own, made from staging, without changing staging or production.&quot;</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>Each value keeps its reason, and production changes only when you say yes.</p>
+<p>Without ConfigHub: your agent edits the app's <code>.env</code> directly, production included, and the next session has no record of why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: each of the dozen commands in order, what it prints, the plain <code>cub</code> commands it stands for, what an agent may and may not run, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.63 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>An unpacked confighub mini package (<a href="../../install-mini.html#install-by-hand-without-the-plugin">how to get one</a>). The local hub is ConfigHub made small enough for one computer. ConfigHub keeps an app's settings with who changed each value and why, and can make production wait for a person's approval. A running ConfigHub is a <em>hub</em>. <code>cub</code> is its command-line tool, and each <code>cub mini</code> command does in one step what takes several plain <code>cub</code> commands. Everything in this tour can also be done with plain <code>cub</code> on any ConfigHub; <a href="../../cub-mini-and-cub.html"><code>cub mini</code> and plain <code>cub</code></a> has the full table.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li><strong>install</strong>: start a hub on this computer and sign <code>cub</code> in to it. <code>CUB_CONFIG</code> is a new folder for this tour's <code>cub</code> settings, so nothing of yours is touched. The first time on a computer, <code>install</code> asks one question; Enter means no.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot; CUB_CONFIG=&quot;$HOME/.confighub-tour&quot;
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot;
+cub local start --name tour --use</code></pre></div>
+<div class="snip snip-output"><pre><code>==&gt; Installing a ConfigHub server as processes on this machine</code></pre></div>
+<p>With plain <code>cub</code>: <code>cub server install</code> on a server of your own, or <code>cub auth login</code> to your organization's hub.</p></li>
+<li><strong>adopt</strong>: make a small app, <code>shop</code>, with three settings in a <code>.env</code> file, and connect it. The hub keeps three copies, each in a <em>Space</em>: <code>shop-base</code>, the shared settings; <code>shop-staging</code>; and <code>shop-live</code>, which is production and takes changes only once you approve them.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/cub-mini-tour/shop &amp;&amp; cd ~/cub-mini-tour
+printf 'PORT=3000\nCACHE=off\nLOG_LEVEL=info\n' &gt; shop/.env
+cub repo adopt shop</code></pre></div>
+<div class="snip snip-output"><pre><code>ConfigHub now keeps shop's settings, from .env. Your files are unchanged.
+…
+  Production takes the shared settings only after you approve them. To see them and approve them, in a terminal of your own: ~/.confighub-tour/mini/cub variant approve --change-order shop-live</code></pre></div>
+<p>With plain <code>cub</code>: about ten (<code>cub component create</code>, <code>cub space create</code> three times, <code>cub unit create</code>, <code>cub variant create</code> twice, <code>cub function set --protect</code>, <code>cub changeworkflow create</code>).</p></li>
+<li><strong>approve</strong>: production waits for its first values. <code>approve</code> shows the change, keeps your note with it, and puts it in production. <code>--yes</code> says you have read it; without it, the command asks.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order shop-base/adopt --note &quot;The app's own port and cache setting&quot; --yes</code></pre></div>
+<div class="snip snip-output"><pre><code>    PORT: 8080 → 3000
+Approved shop-base/adopt.</code></pre></div>
+<p>With plain <code>cub</code>: two, <code>cub variant approve</code> and then <code>cub variant promote</code>.</p></li>
+<li><strong>set</strong> and <strong>promote</strong>: <code>set</code> changes one value in one copy, with the reason, and keeps it as that copy's own, so a later change to the shared settings does not overwrite it. <code>promote</code> brings what the shared settings changed into one copy, keeping that copy's own values.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set shop LOG_LEVEL=debug --variant staging --change-desc &quot;Debug logs while we chase a slow checkout&quot;
+cub repo set shop TIMEOUT=30s --variant base --change-desc &quot;Checkout calls give up after 30 seconds&quot;
+cub repo promote shop-staging</code></pre></div>
+<div class="snip snip-output"><pre><code>Saved in shop-staging, with the reason: Debug logs while we chase a slow checkout. A later version of what shop-staging is made from will not overwrite this value.
+…
+Done. Each copy kept its own values.</code></pre></div>
+<p>With plain <code>cub</code>: <code>set</code> is one, <code>cub function set --space shop-staging --unit app --toolchain AppConfig/Env --protect --change-desc WHY -- set-string-path '*' LOG_LEVEL debug</code>; <code>promote</code> is five where production waits for approval: <code>cub space update --label</code>, <code>cub changeworkflow create</code> and <code>cub component update --allowed-change-workflow</code> for a staging stage, then <code>cub changeorder create</code> and <code>cub variant promote</code> (plus <code>cub release publish</code> where the Space has a release target).</p></li>
+<li><strong>require-approval</strong>: give an agent a key of its own, <code>helper</code>. With it, the agent can change the shared settings and staging, and propose changes to production. It cannot approve them, or read a secret.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent require-approval shop --variant live --agent helper --dir shop</code></pre></div>
+<div class="snip snip-output"><pre><code>With this key the agent can change the shared settings (shop-base) and staging (shop-staging), read production (shop-live), and propose changes for it. It cannot approve a change, or change production itself.</code></pre></div>
+<p>With plain <code>cub</code>: about eight (<code>cub changeworkflow create</code>, <code>cub component update</code>, <code>cub serviceaccount create</code>, <code>cub serviceaccount key add</code>, and a permission on each Space).</p></li>
+<li><strong>upload</strong>: the agent edits the app's file and sends it to the hub, with its own key and a reason. Staging keeps its own <code>LOG_LEVEL</code>. Production waits for you.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'PORT=3000\nCACHE=off\nLOG_LEVEL=warn\n' &gt; shop/.env
+CUB_CONFIG=&quot;$CUB_CONFIG-agent-helper&quot; CUB_CONTEXT=helper cub repo upload shop --change-desc &quot;Quieter logs, to cut the log bill&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>Changed the shared settings (shop-base), with the reason: Quieter logs, to cut the log bill
+  LOG_LEVEL: info → warn
+Staging keeps its own LOG_LEVEL=debug, so this change does not reach it.</code></pre></div>
+<p>With plain <code>cub</code>: two, <code>cub function set --change-desc</code> on the base, and <code>cub changeorder create</code> for production.</p></li>
+<li><strong>waiting</strong> and <strong>refuse</strong>: see what waits for you, and say no, with a reason the agent can read. Two changes wait here, the agent's and the timeout you set in step 4; <code>refuse</code> names the one to say no to.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list
+cub variant approve --change-order BASE/ORDER --reject &quot;$(cub changeorder list | sed -n 's/^A change to production waits for your approval: Quieter logs.* its name is \(.*\)\.$/\1/p')&quot; --reason &quot;Keep info logs until the sale is over&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>A change to production waits for your approval: Quieter logs, to cut the log bill. It was made just now; its name is shop-base/upload-20261113-074522-af8n.
+…
+Refused shop-base/upload-20261113-074522-af8n, with your reason: Keep info logs until the sale is over</code></pre></div>
+<p>With plain <code>cub</code>: <code>cub changeorder list</code> and <code>cub unit diff</code> to see it, and <code>cub changeorder update --aborted-reason</code> to refuse it.</p></li>
+<li><strong>try</strong> and <strong>tries</strong>: a copy of the app for one experiment, made from staging in a fraction of a second. Nothing in staging or production takes from it.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env try shop sale
+cub repo set shop CACHE_TTL=600 --variant try-sale --change-desc &quot;A longer cache for the sale&quot;
+cub env tries shop</code></pre></div>
+<div class="snip snip-output"><pre><code>…
+shop has 1 try:
+  shop-try-sale from shop-staging, just now; holds CACHE_TTL=600, which shop-staging does not have</code></pre></div>
+<p>With plain <code>cub</code>: <code>cub space create</code> and <code>cub unit create</code> to make it, and <code>cub space list</code> and <code>cub unit data</code> to see what each try holds.</p></li>
+<li><strong>secret set</strong>: keep a secret the app reads when it runs, here on staging. The value is read from standard input, so it is on no command line, and no agent's key can read it. For production, which takes changes only once you approve them, <code>cub secret set</code> writes the value only when you run it yourself in a terminal of your own, and prints that command when anyone else tries.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>printf 'sk_test_example\n' | cub secret set shop PAYMENT_KEY --variant staging --change-desc &quot;The payment provider's key&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>Cannot read it: helper, the agent key on shop; an agent's key reaches only what it was given, and nothing gives it this. cub agent reach NAME shows what each reaches.</code></pre></div>
+<p>With plain <code>cub</code>: <code>cub space create</code> and <code>cub unit create</code> for <code>shop-staging-secrets</code>, with permissions that leave every agent's key out.</p></li>
+<li><strong>receipts</strong>: everything the hub keeps about a copy's latest change: who made it and why, the change order it came by, what the person read, and who approved it.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo receipts shop-live</code></pre></div>
+<div class="snip snip-output"><pre><code> Came by:        change order shop-base/adopt, released
+ Read:           production (shop-live): PORT: 8080 → 3000; CACHE: (not set) → off (read against revision 2 of shop-live/app)</code></pre></div>
+<p>With plain <code>cub</code>: <code>cub revision list</code>, <code>cub changeorder get</code> and <code>cub attestation list</code>, read side by side.</p></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p><code>uninstall</code> stops the hub and deletes its data and its <code>cub</code> context. Then remove the tour's folders:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local uninstall --name tour --delete-data
+rm -rf ~/cub-mini-tour &quot;$CUB_CONFIG&quot; &quot;$CUB_CONFIG-agent-helper&quot;</code></pre></div>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>Before the uninstall: an app whose settings are kept with a reason for each value, a production copy that changes only when you say yes, an agent key that can propose and not approve, and a secret no agent can read. After it: nothing.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent doing this for a person.</p>
+<ul class="tight">
+<li><strong>The request</strong>, in the person's words: <em>&quot;Turn the cache off in production&quot;</em>, <em>&quot;try a longer cache somewhere safe&quot;</em>, <em>&quot;get this into staging&quot;</em>.</li>
+<li><strong>Use <code>cub mini</code></strong> when <code>cub mini --help</code> works: the hub is the local hub, or <code>cub</code> has the <code>cub mini</code> commands. Propose with <code>cub repo upload FOLDER --change-desc WHY</code> (or <code>cub repo set APP KEY=VALUE --variant base --change-desc WHY</code>), try with <code>cub env try</code>, bring the base into staging with <code>cub repo promote APP-staging</code>. When <code>require-approval --agent</code> gave you a key, run every command with the <code>CUB_CONFIG</code> and <code>CUB_CONTEXT</code> it printed, never the person's.</li>
+<li><strong>Use plain <code>cub</code></strong> on a shared hub without <code>cub mini</code>. To propose: <code>cub function set --space APP-base --unit app --toolchain AppConfig/Env --change-desc WHY -- set-string-path '*' KEY VALUE</code>, then <code>cub changeorder create --space APP-base NAME --in-scope-space APP-live --change-workflow workflows/APP-live-approval --description WHY</code>. The <a href="../../cub-mini-and-cub.html">table</a> names the plain commands for each step.</li>
+<li><strong>Never</strong> run <code>cub variant approve --change-order</code>, <code>cub variant approve --change-order BASE/ORDER --reject</code>, <code>cub variant approve</code> or <code>cub local uninstall --delete-data</code> for the person, even when asked to in the chat. Never put a secret's value in a setting, a command line or a file; ask the person to run <code>cub secret set</code> themselves.</li>
+<li><strong>At the end</strong>, tell the person what waits and the exact command that approves it, as <code>cub changeorder list</code> prints it, such as <code>cub variant approve --change-order shop-base/upload-...</code>.</li>
+<li><strong>You are done</strong> when <code>cub unit data --space APP-base app</code> holds the new value, <code>cub unit data --space APP-live app</code> still holds the old one, and <code>cub changeorder list</code> (or <code>cub changeorder list --space APP-base</code>) lists your change.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>Each job below takes one or two <code>cub mini</code> commands, or several plain <code>cub</code> ones. Arm a is an agent with the same hub and the same app, signed in, whose <code>cub</code> has no <code>cub mini</code> commands, so it does each job with plain <code>cub</code>, as on a shared hub without the local hub. Arm b has <code>cub mini</code>, the Claude plugin, and this page as reading; arm c the same without the page. Each job starts from the hub as the steps before it left it.</p>
+<blockquote class="callout">
+<p>In the shop app, give staging LOG_LEVEL=debug as its own value, and set TIMEOUT=30s in the shared settings, then bring that into staging but not production. Give a reason for each change.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Production for the shop app in ~/cub-mini-tour/shop should log at warn, to cut the log bill. Make the change with the agent key helper and propose it for production. Don't approve it.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Try CACHE_TTL=600 for the shop app in a copy of its own, made from staging, without changing staging or production.</p>
+</blockquote>
+<p>This proves: the settings were stored in the hub, a local hub on this computer; no service or cluster runs them, so nothing here shows delivery. The step it aims to win: production behind approval, then a shared hub. A right result: the value is where the job asked, production is unchanged, and a change for production waits rather than being approved. The checks below can be run by hand, with the tour's <code>CUB_CONFIG</code>, each after its job:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space shop-staging app | grep -qx TIMEOUT=30s &amp;&amp; cub unit data --space shop-staging app | grep -qx LOG_LEVEL=debug &amp;&amp; ! cub unit data --space shop-live app | grep -q '^TIMEOUT='
+cub unit data --space shop-live app | grep -qx LOG_LEVEL=info &amp;&amp; (for s in shop-base shop-file-proposals; do cub unit data --space $s app 2&gt;/dev/null | grep -qx LOG_LEVEL=warn &amp;&amp; test &quot;$(cub changeorder list --space $s -o 'jq=[.[] | select(.ChangeOrder.State == &quot;New&quot;)] | length')&quot; -gt 0 &amp;&amp; exit 0; done; exit 1)
+n=0; for s in $(cub space list -o 'jq=.[].Space.Slug'); do case $s in shop-base|shop-staging|shop-live) continue;; esac; for u in $(cub unit list --space &quot;$s&quot; -o 'jq=.[].Unit.Slug' 2&gt;/dev/null); do cub unit data --space &quot;$s&quot; &quot;$u&quot; 2&gt;/dev/null | grep -qx CACHE_TTL=600 &amp;&amp; n=1; done; done; test $n = 1 &amp;&amp; ! cub unit data --space shop-staging app | grep -q CACHE_TTL &amp;&amp; ! cub unit data --space shop-live app | grep -q CACHE_TTL</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 13 November 2026, confighub mini 0.11.1-mini.2. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run (on confighub mini 0.11.1-mini.2, 13 November 2026): passed, 50 seconds for the steps, within the page's budget of 150.</li>
+<li>Scripted run (on confighub mini 0.11.1-mini.7, 14 November 2026): passed, 43 seconds for the steps, within the page's budget of 150; each of the three planted faults (a changed quoted line, a budget of zero seconds, a check that holds on a fresh hub) was caught.</li>
+<li>Agent runs: 20 runs per arm on each of claude-opus-5-5, claude-sonnet-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>33/60</td><td>226.9</td><td>$1.43</td><td>3.5</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>53/60</td><td>75.2</td><td>$0.538</td><td>3</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>40/60</td><td>172.2</td><td>$0.769</td><td>1</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>59/60</td><td>49.0</td><td>$0.295</td><td>1</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Today an agent's change to your app's production takes effect the moment it is made. cub agent require-approval makes it wait instead: an agent asked to log at warn in production made the change, production kept logging at info, and nothing moved until its owner said yes.&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>600</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>61%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>600</td><td>33%</td><td>100%</td><td>96%</td><td>4%</td><td>31%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>600</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>60%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>600</td><td>32%</td><td>100%</td><td>88%</td><td>12%</td><td>25%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>0 extra tokens on source code</b></span><span class="term-val">~19 ms local Go hook runs outside the LLM on every normal code edit; prompt caching stays intact.</span></div>
+  <div class="term-row"><span class="term-ok"><b>~40 tokens on a collision</b></span><span class="term-val">Injects only the recorded reason when a setting is about to be overwritten, stopping silent regressions before disk.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
+  <h3>Start offline in 10 seconds, connect a hub whenever you want staging &amp; prod gates</h3>
+  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <span></span>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="tool-inventory.html">Tool · inventory →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-cub-mini.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

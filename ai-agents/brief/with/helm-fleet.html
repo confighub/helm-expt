@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Patch CVEs across third-party Helm charts, rightsize CPU & memory across 50 clusters so upgrades keep your tuning, and govern autonomous agents with one human tap.">
+<title>Helm CVEs, Fleet Rightsizing &amp; AI Ops Factory · Walkthrough</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../editorial.css?v=vo3">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../../index.html">
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">WALKTHROUGH 06 · PLATFORM &amp; FLEET OPS · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+  </header>
+
+  <nav class="pager-top has-sub" aria-label="Primary navigation">
+    <a href="../../index.html">Home</a>
+    <a href="../../brief/index.html">Brief</a>
+    <a href="../../brief/with/index.html" aria-current="page">Guides</a>
+    <a href="../../brief/starters.html">Starters</a>
+    <a href="../../brief/stories.html">Stories</a>
+    <a href="../../brief/trust.html">Trust</a>
+    <a href="../../brief/reference.html">Docs</a>
+    <a class="pager-back" href="../../../site/">K8s Workshop ↗</a>
+  </nav>
+  <nav class="subnav" aria-label="Walkthrough guides">
+    <span class="subnav-label">Guides</span>
+    <a href="index.html">All (8)</a>
+    <a href="app-access-deploy.html">00 App·Access</a>
+    <a href="vercel-stripe.html">01 Vercel</a>
+    <a href="rex.html">02 Rex</a>
+    <a href="multi-agent.html">03 Multi</a>
+    <a href="nono.html">04 nono</a>
+    <a href="env-share.html">05 Env Share</a>
+    <a href="helm-fleet.html" aria-current="page">06 Helm</a>
+    <a href="managed-agents.html">07 Managed</a>
+    <a href="../agent-orchestration.html">Orchestration</a>
+    <a class="subnav-right" href="helm-fleet.md">helm-fleet.md ↗</a>
+  </nav>
+
+  <p class="kicker">Month 1 → Quarter 1 · The AI Operations Factory</p>
+  <h1>Scanners find the problem. ConfigHub safely applies the fix across 50 clusters.</h1>
+  <p class="lead">Security scanners, FinOps recommenders, and AI SREs all stop at diagnosis — leaving teams with dozens of Helm PRs and edits that get wiped on the next upgrade. ConfigHub gives your agents and platform team one verified write plane with one-tap production approval and instant OCI rollout.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Running SRE, security, or FinOps agents on Kubernetes?</strong> Hand the dense runbook to your agent.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/helm-fleet.md and follow the ConfigHub workflow for querying workloads, staging atomic ChangeSets, locking tuned fields across Helm upgrades, and requesting human production approval.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="helm-fleet.md">For agents (helm-fleet.md) ↗</a>
+    </div>
+  </div>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>Watch it happen (15 seconds)</h2>
+      <span class="demo-tag">CVE Patch · 50-Cluster Rightsizing · 1-Tap OCI</span>
+    </div>
+    <p class="demo-caption">Query 50 clusters in milliseconds, stage one atomic CVE patch, lock rightsized CPU/memory so future Helm chart upgrades preserve it, and roll out over OCI once a human taps Approve.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/helm-fleet-ops-poster.png?v=1">
+      <source src="../../assets/helm-fleet-ops-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </article>
+
+  <div class="table-scroll">
+<table class="tbl-clean">
+    <thead>
+      <tr>
+        <th>Everyday ops job</th>
+        <th>With Helm &amp; Git PRs today</th>
+        <th>With ConfigHub</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Patch a CVE across third-party Helm charts</td>
+        <td>Hunt across repos to see which chart exposes the knob, open dozens of PRs, wait on CI, and merge one by one.</td>
+        <td>Query every affected service in seconds, apply one verified ChangeSet across all 50 clusters, and publish over OCI immediately.</td>
+      </tr>
+      <tr>
+        <td>Rightsize CPU and memory across 50 clusters</td>
+        <td>FinOps tools hand you a spreadsheet — or live edits get wiped out the next time someone runs a Helm upgrade.</td>
+        <td>Update limits across the fleet in one step and lock those fields with a reason so future Helm upgrades preserve them.</td>
+      </tr>
+      <tr>
+        <td>Roll out NIST Post-Quantum TLS (<code>ML-KEM</code> / <code>ML-DSA</code>)</td>
+        <td>TLS &amp; cipher settings are scattered across 400 repos, Helm values, Envoy configs, and sandboxes — taking quarters of manual PRs.</td>
+        <td>Patch the shared base once, block legacy <code>TLSv1.2</code>/<code>RSA-2048</code> fail-closed, rehearse in sandboxes, and publish one immutable, digest-pinned OCI release across every cluster.</td>
+      </tr>
+      <tr>
+        <td>Govern autonomous SRE &amp; coding agents</td>
+        <td>Either give agents full prod cluster credentials (dangerous) or drown humans in 50 noisy YAML pull requests.</td>
+        <td>Scoped agent IDs propose continuously (HTTP <code>403</code> on prod approval); humans review one clean diff and tap Approve once.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <blockquote class="quote-band">Think of installing Word on a Mac versus editing documents with it: <em>Helm and Git install the app; ConfigHub manages the live settings afterward.</em></blockquote>
+
+  <section class="term-band" aria-label="Field ownership contract">
+    <p class="term-kicker">How Helm, ConfigHub &amp; Argo CD / Flux avoid fighting over fields</p>
+    <div class="term-row"><span class="term-ok"><b>Helm &amp; Git</b> (packaging)</span><span class="term-val">Own chart templates and base defaults; upstream chart upgrades import as a new base revision without overwriting guarded live values.</span></div>
+    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> (live values &amp; guards)</span><span class="term-val">Holds rendered per-cluster Units, <code>cub unit set-guard</code> overrides (e.g. rightsized CPU/memory), atomic ChangeSets, and human approvals.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Argo CD / Flux</b> (reconciler)</span><span class="term-val">Pulls immutable, digest-pinned OCI artifacts published by ConfigHub — zero Git PR loop and zero reconciliation tug-of-war.</span></div>
+  </section>
+
+  <section class="term-band" aria-label="The 4-step AI Operations Factory loop">
+    <p class="term-kicker">How the AI Operations Factory runs in production</p>
+    <div class="term-row"><span class="term-ok"><b>01 · AI Agents</b> (local &amp; cloud)</span><span class="term-val">Spot drift, test fixes in previews, propose multi-service updates (never hold prod approval)</span></div>
+    <div class="term-row"><span class="term-ok"><b>02 · ConfigHub</b> (write plane)</span><span class="term-val">Atomic ChangeSets, field locks, policy gates, exact diff + actor + session reason</span></div>
+    <div class="term-row"><span class="term-ok"><b>03 · Human Gate</b> (1 tap)</span><span class="term-val">Approve or reject once on desktop or phone — zero redundant terminal nags</span></div>
+    <div class="term-row"><span class="term-ok"><b>04 · Delivery</b> (instant OCI)</span><span class="term-val">Argo CD, Flux, or CLI rolls out across 100 clusters with zero CI queue</span></div>
+  </section>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Stage a fleet-wide rightsizing or CVE fix (agent proposes, human approves once)</span>
+      <button type="button" data-copy-target="cmd-hf-run">Copy</button>
+    </div>
+    <pre><code id="cmd-hf-run"># 1. Find every matching workload across the fleet (1 structured query vs. scraping 50 repos)
+cub unit list --where "Labels.app = 'web' AND Labels.tier = 'prod'"
+
+# 2. Open a provisional ChangeSet across variants (nothing releases until closed &amp; approved)
+cub changeset create --space acme-base raise-web-memory \
+  --description "Raise web memory to 1Gi: OOMKilled 14x in 24h in prod-use1"
+cub variant changeset open --where-space "ComponentID = '&lt;acme&gt;'" --changeset acme-base/raise-web-memory
+
+# 3. Apply typed update &amp; preview exact mutations across every cluster before closing
+cub function set --space acme-base --changeset acme-base/raise-web-memory \
+  --unit deployment set-container-resources web all "" 1Gi 1
+cub variant promote --where-space "ComponentID = '&lt;acme&gt;'" --dry-run -o mutations
+cub variant changeset close --where-space "ComponentID = '&lt;acme&gt;'" --changeset acme-base/raise-web-memory
+
+# 4. Human reviews one clean diff and approves once (CLI or Web GUI on phone/desktop)
+cub variant approve --change-order acme-base/raise-web-memory</code></pre>
+  </div>
+
+  <section class="term-band" aria-label="Token impact">
+    <p class="term-kicker">Token &amp; context impact · Structured fleet queries vs. repo scraping</p>
+    <div class="term-row"><span class="term-ok"><b>1 structured query</b></span><span class="term-val"><code>cub unit list --where</code> returns only the exact matching workloads across 50 clusters instead of reading 50 Git repos and hundreds of YAML manifests into context.</span></div>
+    <div class="term-row"><span class="term-ok"><b>One typed ChangeSet</b></span><span class="term-val">Preview every variant with <code>--dry-run -o mutations</code> before human approval; Helm/Argo/Flux consume rendered OCI revisions without fighting over field ownership.</span></div>
+  </section>
+
+  <div class="warm-box" style="margin-top:1.75rem">
+    <p class="box-kicker">Flagship Fleet Blitz · NIST Post-Quantum Cryptography (FIPS 203 ML-KEM &amp; FIPS 204 ML-DSA) via OCI</p>
+    <h3>Patch 500 app configs, sandboxes &amp; Kubernetes fleets for PQC without 500 PRs</h3>
+    <p>Inventory every legacy cipher in seconds (<code>cub unit list --where</code>), patch the shared base once with a fail-closed Policy Trigger, rehearse in isolated sandboxes mounting the exact OCI Config Bundle (zero Docker rebuilds), and roll immutable, digest-pinned OCI releases across Argo CD, Flux, Sveltos, and Kubernetes 1.36+ <code>volumes[].image</code> with full <code>cub audit</code> compliance proof.</p>
+    <p style="margin-top:.55rem"><a href="../../storyboards.html#pqc-fleet"><strong>Walk the interactive PQC storyboard →</strong></a> · <a href="../../docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.html"><strong>Signed evidence &amp; OCI promotions (<code>cosign</code> / <code>SPIFFE</code> / Flux) →</strong></a> · <a href="../../agentic-ops.html#slide-6">Slide 6 architecture diagram →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/05-slide6-pqc-fleet-blitz-oci.mp4">Watch 64s silent PQC demo ↗</a></p>
+  </div>
+
+  <div class="warm-box" style="margin-top:1.25rem">
+    <p class="box-kicker">Continuous path · Zero Hub (MIT plugin) → Cloud Hub (optional Local Hub)</p>
+    <h3>Start with one repo on your laptop, scale to 100 clusters without rewriting workflows</h3>
+    <p>Begin locally with <code>cub repo inventory</code> and <code>cub repo drift</code> (no server required), then connect to Cloud Hub for fleet-wide ChangeSets, upgrade-proof Helm overrides, RBAC/SSO, and instant OCI delivery.</p>
+  </div>
+
+  <footer class="foot">
+    <span>HELM &amp; GIT INSTALL · CONFIGHUB MANAGES LIVE OPERATIONS</span>
+    <span class="foot-nav">
+      <a href="env-share.html">← 05 Env Share</a>
+      <a href="managed-agents.html">07 Managed Agents →</a>
+      <a href="index.html">All 8 guides ↺</a>
+    </span>
+  </footer>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

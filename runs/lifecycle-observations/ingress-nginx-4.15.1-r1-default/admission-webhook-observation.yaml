@@ -1,0 +1,49 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "LifecycleObservationReceipt"
+metadata:
+  name: "ingress-nginx-4.15.1-r1-default-admission-webhook-observation"
+spec:
+  chart: "ingress-nginx/ingress-nginx"
+  version: "4.15.1"
+  packageRevision: 1
+  base: "default"
+  route: "run-equivalent-webhook-cert-lifecycle"
+  result: "pass"
+  observedAt: "2026-11-28T21:32:43Z"
+  package:
+    reference: "oci://ghcr.io/confighub/packages/ingress-nginx:v4.15.1-r1"
+    digest: "sha256:da731361667595245b7be12cf1a27d620bcee15643db2d5d35ed19a8aa347a41"
+    path: "packages/ingress-nginx/ingress-nginx/4.15.1-r1"
+  recipe:
+    path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1"
+  run:
+    mode: "single-kind-cluster-confighub-argo-cd-sync"
+    cluster: "pkgfix (kind, Kubernetes v1.35.0)"
+    delivery: "ConfigHub base Space pkgfix-ingress-nginx (ExternalSourceRef ingress-nginx@v4.15.1-r1), variant pkgfix-ingress-nginx-dev, delivered by the Argo CD Application pkgfix-ingress-nginx-dev"
+    installedFrom: "A build of v4.15.1-r1 served from a local registry before it was published. The live Jobs, webhook rules, and controller image and arguments match the default base of the published package; the only difference is the scope field the API server adds to webhook rules."
+  checks:
+    -
+      name: "webhook-ca-bundle-populated"
+      result: "pass"
+      detail: "ValidatingWebhookConfiguration ingress-nginx-admission has a 756-byte caBundle equal to the Secret's ca"
+      evidence: "observed/webhook-ca-bundle.json"
+    -
+      name: "admission-service-endpoints-ready"
+      result: "pass"
+      detail: "Service ingress-nginx/ingress-nginx-controller-admission has one ready endpoint on port 8443"
+      evidence: "observed/admission-endpoints.json"
+    -
+      name: "controller-available"
+      result: "pass"
+      detail: "Deployment ingress-nginx-controller is Available with 1 ready replica"
+      evidence: "observed/controller-deployment.json"
+    -
+      name: "webhook-admits-valid-ingress"
+      result: "pass"
+      detail: "A server-side dry run of a plain Ingress was admitted; with failurePolicy Fail, a TLS or reachability failure would have rejected it"
+      evidence: "observed/webhook-admission-probe.txt"
+    -
+      name: "webhook-rejects-invalid-ingress"
+      result: "pass"
+      detail: "A server-side dry run of an Ingress with a configuration-snippet annotation was denied by validate.nginx.ingress.kubernetes.io"
+      evidence: "observed/webhook-admission-probe.txt"

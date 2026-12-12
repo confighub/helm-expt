@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guide 07 (Preview Blueprint): Zero-static-secret workload identity connecting Anthropic Managed Agents / OIDC / SPIFFE to ConfigHub ServiceAccounts.">
+<title>Cloud Managed Agents (WAG / OIDC) · Walkthrough</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../editorial.css?v=vo3">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../../index.html">
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">GUIDE 07 · PREVIEW ARCHITECTURE BLUEPRINT · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+  </header>
+
+  <nav class="pager-top has-sub" aria-label="Primary navigation">
+    <a href="../../index.html">Home</a>
+    <a href="../../brief/index.html">Brief</a>
+    <a href="../../brief/with/index.html" aria-current="page">Guides</a>
+    <a href="../../brief/starters.html">Starters</a>
+    <a href="../../brief/stories.html">Stories</a>
+    <a href="../../brief/trust.html">Trust</a>
+    <a href="../../brief/reference.html">Docs</a>
+    <a class="pager-back" href="../../../site/">K8s Workshop ↗</a>
+  </nav>
+  <nav class="subnav" aria-label="Walkthrough guides">
+    <span class="subnav-label">Guides</span>
+    <a href="index.html">All (8)</a>
+    <a href="app-access-deploy.html">00 App·Access</a>
+    <a href="vercel-stripe.html">01 Vercel</a>
+    <a href="rex.html">02 Rex</a>
+    <a href="multi-agent.html">03 Multi</a>
+    <a href="nono.html">04 nono</a>
+    <a href="env-share.html">05 Env Share</a>
+    <a href="helm-fleet.html">06 Helm</a>
+    <a href="managed-agents.html" aria-current="page">07 Managed</a>
+    <a href="../agent-orchestration.html">Orchestration</a>
+    <a class="subnav-right" href="managed-agents.md">managed-agents.md ↗</a>
+  </nav>
+
+  <p class="kicker">Preview architecture blueprint · Cloud managed agents</p>
+  <h1>Zero static keys for cloud coding agents (WAG / OIDC → ServiceAccount).</h1>
+  <p class="lead">Autonomous cloud agents (Anthropic Managed Agents, Codex Cloud, CI runners, and <code>c3agent</code> pods) cannot safely hold static production credentials or self-approve live changes. Exchange short-lived workload identity tokens directly for scoped ConfigHub ServiceAccounts that write staging freely and return HTTP <code>403</code> on production approval.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Integrating a cloud agent runner?</strong> Hand the workload-identity contract to your platform agent.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/managed-agents.md and draft the OIDC/WAG ServiceAccount trust boundary for our cloud agent runner.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="managed-agents.md">For agents (managed-agents.md) ↗</a>
+    </div>
+  </div>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>Watch multi-harness Cloud Hub coordination (18 seconds)</h2>
+      <span class="demo-tag">Companion recording · Scoped ServiceAccount + HTTP 403 gate</span>
+    </div>
+    <p class="demo-caption">Three harnesses coordinate across Cloud Hub spaces with automatic session attribution and server-enforced HTTP 403 refusal on production self-approval.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/david-3-agent-poster.png?v=1">
+      <source src="../../assets/david-3-agent-cloud-hub.mp4?v=1" type="video/mp4">
+    </video>
+  </article>
+
+  <section class="term-band" aria-label="Workload identity boundary">
+    <p class="term-kicker">Preview contract · What is live today vs. OIDC/WAG federation spike</p>
+    <div class="term-row"><span class="term-ok"><b>Live today (GA)</b></span><span class="term-val">Scoped ConfigHub ServiceAccounts, HTTP <code>403</code> on prod approval, <code>CONFIGHUB_AGENT</code> + <code>CONFIGHUB_SESSION_ID</code> attribution, <code>cub agent revoke</code>, and ephemeral Ed25519 <code>cub agent auth</code>.</span></div>
+    <div class="term-row"><span class="term-ok"><b>In preview (Spike)</b></span><span class="term-val">Native OIDC / SPIFFE / Anthropic WAG JWT-to-ServiceAccount exchange with zero static token files on cloud runner pods.</span></div>
+  </section>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>1 · Today: scope a cloud agent to staging-write + prod-propose only</span>
+      <button type="button" data-copy-target="cmd-ma-scope">Copy</button>
+    </div>
+    <pre><code id="cmd-ma-scope"># Gate production on named human approval and mint a scoped agent ServiceAccount
+cub agent require-approval billing --variant live --agent cloud-runner-1
+
+# Verify exact permissions held by the agent identity
+cub agent reach cloud-runner-1</code></pre>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>2 · Launch a sandboxed cloud session with owner/prod tokens stripped</span>
+      <button type="button" data-copy-target="cmd-ma-run">Copy</button>
+    </div>
+    <pre><code id="cmd-ma-run">cub agent run claude --agent cloud-runner-1 --test -- -p "Fix checkout retry backoff in staging"</code></pre>
+  </div>
+
+  <section class="term-band" aria-label="Token impact">
+    <p class="term-kicker">Token &amp; context impact · Zero credential-retry loops</p>
+    <div class="term-row"><span class="term-ok"><b>Zero secret setup turns</b></span><span class="term-val">Workload identity provisions scoped staging access before turn 1, eliminating multi-turn auth debugging.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Compact scoped diffs</b></span><span class="term-val">Agents inspect only their target Space and propose clean ChangeOrders for 1-tap human review.</span></div>
+  </section>
+
+  <div class="warm-box" style="margin-top:1.75rem">
+    <p class="box-kicker">Next step · Cloud Hub enterprise governance</p>
+    <h3>Approve autonomous cloud proposals from desktop or phone</h3>
+    <p>List waiting ChangeOrders with <code>cub changeorder list</code> and approve once via ConfigHub Web GUI or <code>cub variant approve --change-order</code> (or <code>--tui</code> / <code>--gui</code> / <code>--web</code>). Revoke any compromised runner immediately with <code>cub agent revoke</code>.</p>
+  </div>
+
+  <section class="band" aria-label="Related reading — mapping to multi-agent engineering problems" style="margin-top:1.75rem">
+    <p class="band-kicker">Related reading · How ConfigHub maps to Katelyn Lesse's 4 multi-agent systems problems</p>
+    <p style="font-size:0.9rem;line-height:1.55;margin:0 0 1rem">In <a href="https://www.katelynlesse.com/blog/new-problems-for-engineers-to-solve" target="_blank" rel="noopener"><em>The new set of problems for engineers to solve</em> ↗</a> (Oct 2026), Katelyn Lesse lays out four infrastructure problems blocking persistent multi-agent systems. Here is the exact boundary of what ConfigHub solves versus what it pairs with:</p>
+    <div class="table-scroll">
+      <table class="tbl-clean">
+        <thead>
+          <tr>
+            <th>Problem area</th>
+            <th>ConfigHub's scope</th>
+            <th>What ships &amp; honest boundaries</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1 · Agent runtimes</td>
+            <td>Complementary</td>
+            <td>We don't build compute runtimes — ConfigHub provides the durable config plane underneath ephemeral sandboxes (Daytona, Unikraft, <code>nono</code>, K8s 1.36+ OCI) so intent survives teardown.</td>
+          </tr>
+          <tr>
+            <td>2 · Identity, consent &amp; agent-to-agent trust</td>
+            <td>Direct fit (config &amp; ops)</td>
+            <td>Scoped ServiceAccounts + auto <code>agent_id</code>/<code>session_id</code>, server-enforced human consent (<code>HTTP 403</code> on self-approval), and deterministic refusal of spoofed agent handoffs (<strong>0/13</strong> bypassed vs. <strong>13/13</strong> without gates). Native OIDC/WAG short-lived JWT exchange is the preview spike above.</td>
+          </tr>
+          <tr>
+            <td>3 · Security &amp; isolation</td>
+            <td>Pairs with OS sandboxes</td>
+            <td><code>nono</code> / Daytona harden the OS kernel; ConfigHub caps config blast radius so prompt-injected shared memory cannot unlock guarded fields, boot with <code>sk_live_*</code>, or push prod — and atomic OCI rollouts patch fleet CVEs / NIST PQC without 500 PRs.</td>
+          </tr>
+          <tr>
+            <td>4 · Tamper-proof monitoring &amp; halting</td>
+            <td>Direct fit (config &amp; creds)</td>
+            <td>Server-side <code>cub audit</code> + Open Intent/OTel Spec (<a href="../spec.html"><code>brief/spec.html</code></a>) live outside the agent's writable workspace; <code>cub agent halt</code> + <code>cub agent revoke</code> stop writes; OSC 7501 flags blocked loops. <em>(Does not replace general LLM behavioral anomaly detection; immediate hosted-session revocation vs. token TTL is on our roadmap.)</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>GUIDE 07 · CLOUD MANAGED AGENTS (PREVIEW BLUEPRINT)</span>
+    <span class="foot-nav">
+      <a href="helm-fleet.html">← 06 Helm &amp; Fleet</a>
+      <a href="index.html">All 7 guides ↺</a>
+    </span>
+  </footer>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent; btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      const orig = btn.textContent; btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

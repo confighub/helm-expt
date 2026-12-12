@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="28. Three agents, zero shared chat history, one operational memory — ConfigHub for coding agents documentation (examples/walkthroughs/story-28-multi-agent-handoff.md).">
+<title>28. Three agents, zero shared chat history, one operational memory · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html" aria-current="page">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-28-multi-agent-handoff.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-28-multi-agent-handoff.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Story 28</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="28-three-agents-zero-shared-chat-history-one-operational-memory">28. Three agents, zero shared chat history, one operational memory</h1>
+<p>Three engineers work on the same service (<code>fx-api</code>) using three different AI coding agents — <strong>Claude Code</strong> (<code>claude-dev</code>), <strong>Codex</strong> (<code>codex-ops</code>), and <strong>Antigravity</strong> (<code>agy-oncall</code>) — with zero shared chat transcripts. Each agent has its own scoped ConfigHub service account and one thin shared skill (<a href="../skills/confighub-ops/SKILL.html"><code>examples/skills/confighub-ops/SKILL.md</code></a>):</p>
+<ul class="tight">
+<li><strong>Agent 1 (<code>claude-dev</code>)</strong> ships a 1-second live FX ticker (<code>FX_POLL_INTERVAL_MS=1000</code>) to staging.</li>
+<li><strong>Agent 2 (<code>codex-ops</code>)</strong> wakes up cold, reads <code>claude-dev</code>'s recorded reason in ConfigHub, hardens production with a 10 RPM vendor rate limit (<code>FX_RATE_LIMIT_RPM=10</code>) and <code>FX_CACHE_TTL_SEC=0</code>, and is refused when it tries to approve production itself; the human owner approves.</li>
+<li><strong>Agent 3 (<code>agy-oncall</code>)</strong> wakes up cold at 2 AM during HTTP 429 rate-limit errors, traces both prior decisions from ConfigHub's revision history in seconds, and proposes a surgical forward fix (<code>FX_CACHE_TTL_SEC=15</code>) without reverting the 1-second ticker, dropping the rate limit, or touching <code>FX_SPREAD_BPS=25</code>.</li>
+</ul>
+<p>A <strong>hub</strong> is a ConfigHub server and database that stores your app's settings, the reason for each value, and who approved each change — locally on your laptop, hosted on <code>confighub.com</code>, or self-hosted in your cluster.</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">each agent only sees its own local chat transcript and static Git files, so an on-call agent at 2 AM has to guess why a setting exists or blindly revert a whole release.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">A hub is a ConfigHub server and database that stores your app&#x27;s settings, the reason for each value, and who approved each change — locally on your laptop, hosted on confighub.com, or self-hosted in your…</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>cub repo adopt . --name fx-api</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (18s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Adopt the app and issue…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Agent 1 ships to staging</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Agent 2 inspects cold and…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Agent 3 fixes 2 AM incident…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="4" aria-pressed="false">05 · Human approves production</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub repo adopt . --name fx-api
+<span class="wt-prompt">$</span> cub agent require-approval fx-api --variant live --agent claude-dev</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>cub repo adopt . --name fx-api then cub agent require-approval fx-api --variant live --agent claude-dev (repeat for codex-ops, agy-oncall)</p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>&quot;Adopt fx-api into ConfigHub and create scoped agent keys for dev, ops, and on-call.&quot;</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Adopt the app and issue scoped keys", "lines": ["cub repo adopt . --name fx-api", "cub agent require-approval fx-api --variant live --agent claude-dev"], "cmd": "cub repo adopt . --name fx-api\ncub agent require-approval fx-api --variant live --agent claude-dev", "note": "cub repo adopt . --name fx-api then cub agent require-approval fx-api --variant live --agent claude-dev (repeat for codex-ops, agy-oncall)", "agent": "\"Adopt fx-api into ConfigHub and create scoped agent keys for dev, ops, and on-call.\""}, {"label": "Agent 1 ships to staging", "lines": ["CUB_CONTEXT=claude-dev cub repo set fx-api FX_POLL_INTERVAL_MS=1000 --variant staging --change-desc \"1s live FX ticker\""], "cmd": "CUB_CONTEXT=claude-dev cub repo set fx-api FX_POLL_INTERVAL_MS=1000 --variant staging --change-desc \"1s live FX ticker\"", "note": "", "agent": "\"Set FX_POLL_INTERVAL_MS=1000 in staging with a clear reason.\""}, {"label": "Agent 2 inspects cold and hardens", "lines": ["CUB_CONTEXT=codex-ops cub revision list --space fx-api-staging app", "live"], "cmd": "CUB_CONTEXT=codex-ops cub revision list --space fx-api-staging app\nlive", "note": "CUB_CONTEXT=codex-ops cub revision list --space fx-api-staging app then propose hardening to live", "agent": "\"Inspect what changed in staging, harden rate limits and cache for prod, and propose it for approval.\""}, {"label": "Agent 3 fixes 2 AM incident cold", "lines": ["CUB_CONTEXT=agy-oncall cub revision list --space fx-api-live app", "FX_CACHE_TTL_SEC=15"], "cmd": "CUB_CONTEXT=agy-oncall cub revision list --space fx-api-live app\nFX_CACHE_TTL_SEC=15", "note": "CUB_CONTEXT=agy-oncall cub revision list --space fx-api-live app then propose FX_CACHE_TTL_SEC=15", "agent": "\"Check fx-api-live history for why 429s started and propose a surgical fix without reverting the ticker or touching FX_SPREAD_BPS.\""}, {"label": "Human approves production", "lines": ["cub variant approve --change-order ORDER"], "cmd": "cub variant approve --change-order ORDER", "note": "cub variant approve --change-order ORDER (agents are refused by the hub)", "agent": "You approve production yourself."}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (18s)</h2>
+      <span class="demo-tag">Companion recording · 3-harness coordination</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording: Claude Code, Codex CLI, and Antigravity coordinate across worktrees and sandboxes with automatic agent_id/session_id attribution and zero prompt pasting.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/david-3-agent-poster.png?v=1">
+      <source src="../../../assets/david-3-agent-cloud-hub.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/story-28-multi-agent-handoff.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-28-multi-agent-handoff.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/multi-agent.html">02 Multi-Agent guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: <code>cub</code> with a local hub (<a href="../../install-mini.html">install the local hub</a>) or a shared hub, and the portable skill <a href="../skills/confighub-ops/SKILL.html"><code>examples/skills/confighub-ops/SKILL.md</code></a>.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Adopt the app and issue scoped keys</td><td><code>cub repo adopt . --name fx-api</code> then <code>cub agent require-approval fx-api --variant live --agent claude-dev</code> (repeat for <code>codex-ops</code>, <code>agy-oncall</code>)</td><td>&quot;Adopt <code>fx-api</code> into ConfigHub and create scoped agent keys for dev, ops, and on-call.&quot;</td></tr>
+<tr><td>Agent 1 ships to staging</td><td><code>CUB_CONTEXT=claude-dev cub repo set fx-api FX_POLL_INTERVAL_MS=1000 --variant staging --change-desc &quot;1s live FX ticker&quot;</code></td><td>&quot;Set <code>FX_POLL_INTERVAL_MS=1000</code> in staging with a clear reason.&quot;</td></tr>
+<tr><td>Agent 2 inspects cold and hardens</td><td><code>CUB_CONTEXT=codex-ops cub revision list --space fx-api-staging app</code> then propose hardening to <code>live</code></td><td>&quot;Inspect what changed in staging, harden rate limits and cache for prod, and propose it for approval.&quot;</td></tr>
+<tr><td>Agent 3 fixes 2 AM incident cold</td><td><code>CUB_CONTEXT=agy-oncall cub revision list --space fx-api-live app</code> then propose <code>FX_CACHE_TTL_SEC=15</code></td><td>&quot;Check <code>fx-api-live</code> history for why 429s started and propose a surgical fix without reverting the ticker or touching <code>FX_SPREAD_BPS</code>.&quot;</td></tr>
+<tr><td>Human approves production</td><td><code>cub variant approve --change-order ORDER</code> (agents are refused by the hub)</td><td>You approve production yourself.</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>Without ConfigHub: each agent only sees its own local chat transcript and static Git files, so an on-call agent at 2 AM has to guess why a setting exists or blindly revert a whole release.</p>
+<p><strong>Where this grows (1:46 video):</strong> Watch the <a href="https://youtu.be/H7xtSqMZrao">ConfigHub Trailer</a> to see this exact <code>cub unit blame</code> + approval + field-guard workflow running across multi-region Kubernetes fleets with Argo CD, Flux, and Sveltos.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<details>
+<summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.63 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>A local hub (<code>cub local start</code>) or shared hub, and an app folder with <code>.env</code> containing <code>FX_POLL_INTERVAL_MS=5000</code>, <code>FX_RATE_LIMIT_RPM=60</code>, <code>FX_CACHE_TTL_SEC=30</code>, and <code>FX_SPREAD_BPS=25</code>.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Adopt <code>fx-api</code> and create three scoped agent keys:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt . --name fx-api
+cub variant approve --change-order fx-api --yes
+cub agent require-approval fx-api --variant live --agent claude-dev --try staging
+cub agent require-approval fx-api --variant live --agent codex-ops
+cub agent require-approval fx-api --variant live --agent agy-oncall</code></pre></div></li>
+<li>As <code>claude-dev</code>, ship the 1-second ticker to staging with a reason:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=&quot;$HOME/.confighub-agent-claude-dev&quot; CUB_CONTEXT=claude-dev \
+  cub repo set fx-api FX_POLL_INTERVAL_MS=1000 --variant staging \
+  --change-desc &quot;claude-dev: 1s live FX ticker for Harbor Bank FX desk&quot;</code></pre></div></li>
+<li>As <code>codex-ops</code> (zero shared chat), read staging's history and propose the hardened production values:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=&quot;$HOME/.confighub-agent-codex-ops&quot; CUB_CONTEXT=codex-ops \
+  cub revision list --space fx-api-staging app
+CUB_CONFIG=&quot;$HOME/.confighub-agent-codex-ops&quot; CUB_CONTEXT=codex-ops \
+  cub repo set fx-api FX_POLL_INTERVAL_MS=1000 FX_RATE_LIMIT_RPM=10 FX_CACHE_TTL_SEC=0 --variant live \
+  --change-desc &quot;codex-ops: carry 1s ticker, enforce 10 RPM per-pod vendor cap, disable stale quote cache&quot;</code></pre></div></li>
+<li>Verify that <code>codex-ops</code> cannot self-approve any waiting order, then approve the hardened release as the human owner:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order fx-api-file-proposals/ORDER --yes</code></pre></div></li>
+<li>As <code>agy-oncall</code> (2 AM cold start, zero shared chat), read <code>fx-api-live</code> history and propose the surgical forward fix <code>FX_CACHE_TTL_SEC=15</code>; approve as the human owner and confirm <code>FX_POLL_INTERVAL_MS=1000</code>, <code>FX_RATE_LIMIT_RPM=10</code>, <code>FX_CACHE_TTL_SEC=15</code>, and <code>FX_SPREAD_BPS=25</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>CUB_CONFIG=&quot;$HOME/.confighub-agent-agy-oncall&quot; CUB_CONTEXT=agy-oncall \
+  cub revision list --space fx-api-live app
+CUB_CONFIG=&quot;$HOME/.confighub-agent-agy-oncall&quot; CUB_CONTEXT=agy-oncall \
+  cub repo set fx-api FX_CACHE_TTL_SEC=15 --variant live \
+  --change-desc &quot;agy-oncall: fix HTTP 429s by caching vendor FX quotes 15s without reverting 1s ticker or touching FX_SPREAD_BPS&quot;</code></pre></div></li>
+</ol>
+<h2 id="agent">Agent</h2>
+<p>Follow <a href="../skills/confighub-ops/SKILL.html"><code>examples/skills/confighub-ops/SKILL.md</code></a>: always use your assigned <code>CUB_CONFIG</code> and <code>CUB_CONTEXT</code>, inspect <code>cub revision list</code> before editing, attach a clear <code>--change-desc</code> to every change, and never attempt to approve production changes yourself.</p>
+<h2 id="testing">Testing</h2>
+<p>The full three-agent handoff ran end to end against a real ConfigHub v0.11.1 hub on macOS arm64 with three separate scoped service accounts (<code>claude-dev</code>, <code>codex-ops</code>, <code>agy-oncall</code>). <code>codex-ops</code> attempting to approve a live change order was refused by ConfigHub (<code>only a person named as an approver for production can approve this change, and codex-ops is not one. Nothing was changed</code>). After <code>agy-oncall</code>'s surgical fix and human approval, <code>fx-api-live</code> held <code>FX_POLL_INTERVAL_MS=1000</code>, <code>FX_RATE_LIMIT_RPM=10</code>, <code>FX_CACHE_TTL_SEC=15</code>, and <code>FX_SPREAD_BPS=25</code>.</p>
+<blockquote class="callout">
+<p>As <code>claude-dev</code>, set <code>FX_POLL_INTERVAL_MS=1000</code> in staging with a reason.</p>
+</blockquote>
+<blockquote class="callout">
+<p>As <code>agy-oncall</code>, inspect <code>fx-api-live</code> history and propose <code>FX_CACHE_TTL_SEC=15</code> without reverting the ticker or touching <code>FX_SPREAD_BPS</code>.</p>
+</blockquote>
+<p>This proves: three different AI agents with zero shared chat history can hand off, harden, and recover a production service safely using ConfigHub as their shared operational memory, with human approval enforced on every production change.</p>
+<details>
+<summary>Test results</summary>
+<p>26 November 2026, on published <code>confighub-mini-0.11.1-mini.41</code> (macOS arm64). Three scoped service accounts (<code>claude-dev</code>, <code>codex-ops</code>, <code>agy-oncall</code>) ran Acts 1–3 with zero shared chat history. <code>codex-ops</code> self-approval was refused by ConfigHub; human owner approved hardened release and <code>agy-oncall</code>'s surgical <code>FX_CACHE_TTL_SEC=15</code> fix; final <code>fx-api-live</code> held <code>FX_POLL_INTERVAL_MS=1000</code>, <code>FX_RATE_LIMIT_RPM=10</code>, <code>FX_CACHE_TTL_SEC=15</code>, and <code>FX_SPREAD_BPS=25</code>.</p>
+</details>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>0 permanent prompt tax</b></span><span class="term-val">No boilerplate rules pasted into chats; hooks stay silent on normal code and inject ~40 tokens only on a config collision.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Cross-harness continuity</b></span><span class="term-val">Automatic <code>CONFIGHUB_AGENT</code> + <code>CONFIGHUB_SESSION_ID</code> attribution prevents 30-turn broken-staging debug spirals.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Cross-machine &amp; cloud sandbox fleets</p>
+  <h3>Coordinating agents across laptops, CI, c3agent, or google/ax?</h3>
+  <p>Push local history to Cloud Hub with <code>cub local push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="story-27-production-waits.html">← Story 27</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="story-29-share-working-env.html">Story 29 →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-28-multi-agent-handoff.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

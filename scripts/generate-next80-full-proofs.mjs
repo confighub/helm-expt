@@ -3,6 +3,7 @@ import { isDeepStrictEqual } from "node:util";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, cpSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
+import { installerPackageVersion } from "./lib/installer-package-version.mjs";
 import {
   canonicalObjectMaps,
   check,
@@ -31,11 +32,22 @@ import {
 } from "./lib/proof-common.mjs";
 
 import { chartDossierOverlayPath, chartDossierPath } from "./lib/catalog-derived-views.mjs";
+import { adoptSetNamespace, checkNamespaceMove, namespaceTransformers } from "./lib/namespace-step.mjs";
 
 const outputRoot = join(repoRoot, "data", "next80-full-proofs");
 const corpusPath = join(outputRoot, "corpus.yaml");
 const args = process.argv.slice(2);
 const mode = args[0] ?? "--generate";
+// --only <chart-ref> limits --generate, --verify and --verify-packages to one
+// corpus chart. Generating one chart rewrites its recipe and package, its row
+// in the proof index and the corpus lock, and leaves every other chart's files
+// as they are, which is what a single upstream update needs.
+const onlyIndex = args.indexOf("--only");
+const only = onlyIndex === -1 ? null : args[onlyIndex + 1];
+if (onlyIndex !== -1 && (!only || only.startsWith("--"))) {
+  console.error("--only requires an exact corpus chart-ref, such as kedacore/keda");
+  process.exit(2);
+}
 const kubeVersion = "1.30.0";
 const proofTier = "next80-full";
 
@@ -51,21 +63,22 @@ if (mode === "--generate") {
   verifySelfTest();
 } else {
   console.log(`Usage:
-  node scripts/generate-next80-full-proofs.mjs --generate
+  node scripts/generate-next80-full-proofs.mjs --generate [--only <chart-ref>]
   node scripts/generate-next80-full-proofs.mjs --refresh-licenses <chart-ref>
-  node scripts/generate-next80-full-proofs.mjs --verify
-  node scripts/generate-next80-full-proofs.mjs --verify-packages
+  node scripts/generate-next80-full-proofs.mjs --verify [--only <chart-ref>]
+  node scripts/generate-next80-full-proofs.mjs --verify-packages [--only <chart-ref>]
   node scripts/generate-next80-full-proofs.mjs --self-test`);
 }
 
 function generate() {
   const corpus = loadCorpus();
   check(corpus.length === 80, `next80 corpus must contain 80 charts; found ${corpus.length}`);
+  const selected = selectCharts(corpus);
   mkdirSync(outputRoot, { recursive: true });
   const rows = [];
   const helmVersion = command("helm", ["version", "--short"]).trim();
 
-  for (const chart of corpus) {
+  for (const chart of selected) {
     console.log(`generating ${chart.rank}: ${chart.ref}@${chart.version}`);
     ensureRepo(chart);
     const paths = pathsFor(chart);
@@ -112,19 +125,78 @@ function generate() {
     }
   }
 
+  const allRows = only ? mergedRows(corpus, rows) : rows;
+  check(allRows.length === corpus.length, `proof index would hold ${allRows.length} rows for ${corpus.length} corpus charts`);
   writeCorpusLock(corpus);
-  writeIndex(rows);
-  writeSummary(rows);
+  writeIndex(allRows);
+  writeSummary(allRows);
   verifyAll({ checkPackageExecution: false });
-  console.log(`generated ${rows.length} full proof charts in recipes/ and packages/`);
+  console.log(`generated ${rows.length} full proof chart(s) in recipes/ and packages/`);
+}
+
+function selectCharts(corpus) {
+  if (!only) return corpus;
+  const selected = corpus.filter((chart) => chart.ref === only);
+  check(selected.length === 1, `--only ${only} matches no next80 corpus chart`);
+  return selected;
+}
+
+// The index rows of the charts this run did not regenerate, read back from the
+// committed index, with the rows it did regenerate in their place.
+function mergedRows(corpus, rows) {
+  const generated = new Set(rows.map((row) => row.chart));
+  const wanted = new Set(corpus.map((chart) => `${chart.ref}@${chart.version}`));
+  const kept = readIndexRows().filter((row) => wanted.has(row.chart) && !generated.has(row.chart));
+  return [...kept, ...rows].sort((left, right) => Number(left.rank) - Number(right.rank));
+}
+
+function readIndexRows() {
+  const indexPath = join(outputRoot, "proof-index.csv");
+  if (!existsSync(indexPath)) return [];
+  const numbers = ["rank", "helm_objects", "cub_objects", "scan_high", "scan_medium", "scan_low", "crds"];
+  const flags = ["uses_lookup", "uses_generated_facts", "uses_capabilities", "uses_tpl", "has_hooks", "cluster_rbac", "webhooks"];
+  return parseCsv(readFileSync(indexPath, "utf8")).map((row) => ({
+    ...row,
+    ...Object.fromEntries(numbers.map((key) => [key, Number(row[key])])),
+    ...Object.fromEntries(flags.map((key) => [key, row[key] === "true"])),
+  }));
+}
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let value = "";
+  let quoted = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (quoted) {
+      if (char === '"' && text[index + 1] === '"') {
+        value += '"';
+        index += 1;
+      } else if (char === '"') quoted = false;
+      else value += char;
+    } else if (char === '"') quoted = true;
+    else if (char === ",") {
+      row.push(value);
+      value = "";
+    } else if (char === "\n") {
+      row.push(value);
+      rows.push(row);
+      row = [];
+      value = "";
+    } else if (char !== "\r") value += char;
+  }
+  if (value || row.length) rows.push([...row, value]);
+  const [headers, ...body] = rows.filter((item) => item.some((cell) => cell !== ""));
+  return body.map((item) => Object.fromEntries(headers.map((header, index) => [header, item[index] ?? ""])));
 }
 
 function verifyAll({ checkPackageExecution }) {
   const corpus = loadCorpus();
   check(corpus.length === 80, `next80 corpus must contain 80 charts; found ${corpus.length}`);
-  for (const chart of corpus) verifyChart(chart, { checkPackageExecution });
+  for (const chart of selectCharts(corpus)) verifyChart(chart, { checkPackageExecution });
   verifyIndex(corpus);
-  console.log(`verified ${corpus.length} next80 full proof charts${checkPackageExecution ? " with cub package/setup execution" : ""}`);
+  console.log(`verified ${only ? `${only} of ` : ""}${corpus.length} next80 full proof charts${checkPackageExecution ? " with cub package/setup execution" : ""}`);
 }
 
 function verifySelfTest() {
@@ -409,7 +481,7 @@ function writePackageAndRunCub(chart, paths, releaseObjects, objects) {
   writeYaml(join(paths.packageRoot, "installer.yaml"), {
     apiVersion: "installer.confighub.com/v1alpha1",
     kind: "Package",
-    metadata: { name: `${chart.repository}-${chart.chart}`, version: chart.version },
+    metadata: { name: `${chart.repository}-${chart.chart}`, version: paths.packageVersion },
     spec: {
       bases: [
         {
@@ -419,6 +491,14 @@ function writePackageAndRunCub(chart, paths, releaseObjects, objects) {
           description: `${chart.ref} default variant rendered from ${chart.ref}@${chart.version}`,
         },
       ],
+      // A row the corpus gives its own namespace is rendered into it, and its
+      // package carries set-namespace, so the namespace asked for at install
+      // is the one the objects get. A row left on "default" keeps the package
+      // it was published with: a published version is never rebuilt.
+      ...(hasNamespaceStep(chart)
+        ? {
+            transformers: namespaceTransformers(chart.ref, chart.namespace, [releaseObjects]) }
+        : {}),
     },
   });
   write(
@@ -456,7 +536,7 @@ npm run next80:verify-packages
       package: {
         path: relativeRepo(paths.packageRoot),
         name: `${chart.repository}-${chart.chart}`,
-        version: chart.version,
+        version: paths.packageVersion,
         sourceFiles,
       },
       deterministicBundle: {
@@ -474,6 +554,7 @@ npm run next80:verify-packages
           semanticObjectMatches: packageCheck.semanticObjectMatches,
           separatedSecretCount: packageCheck.separatedSecretCount,
           allowedCubOnlyObjects: packageCheck.extraInCub,
+          ...(packageCheck.namespaceMove ? { namespaceMove: packageCheck.namespaceMove } : {}),
         },
       ],
     },
@@ -750,6 +831,7 @@ function runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObje
   const cubFiles = objectFilesFromDirs([join(workDir, "out", "manifests"), join(workDir, "out", "secrets")]);
   const cubYaml = cubFiles.map((file) => file.yaml).join("\n---\n");
   const semantic = canonicalObjectMaps(releaseObjects, cubYaml);
+  if (hasNamespaceStep(chart)) adoptSetNamespace(semantic, chart.namespace);
   const helmObjects = new Set(Object.keys(semantic.helm));
   const cubObjects = new Set(Object.keys(semantic.cub));
   check(helmObjects.size === expectedObjectCount, `${chart.ref} Helm object count mismatch`);
@@ -764,13 +846,22 @@ function runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObje
     if (semantic.helm[key] !== semantic.cub[key]) semanticDiffs.push(key);
   }
   check(semanticDiffs.length === 0, `${chart.ref} semantic diffs: ${semanticDiffs.join(", ")}`);
+  const namespaceMove = hasNamespaceStep(chart)
+    ? checkNamespaceMove({ ref: chart.ref, namespace: chart.namespace, packageRoot: paths.packageRoot, tempRoot })
+    : null;
   return {
+    ...(namespaceMove ? { namespaceMove } : {}),
     cubObjectCount: cubObjects.size,
     uploadedManifestFiles: cubFiles.length,
     separatedSecretCount: listYamlFiles(join(workDir, "out", "secrets")).length,
     semanticObjectMatches: `${helmObjects.size}/${helmObjects.size}`,
     extraInCub,
   };
+}
+
+// A corpus row with a namespace of its own gets the set-namespace step.
+function hasNamespaceStep(chart) {
+  return chart.namespace !== "default";
 }
 
 function verifyChart(chart, options) {
@@ -1240,9 +1331,13 @@ function dossierNotes(chart, features, objectFeatures) {
 }
 
 function pathsFor(chart, options = {}) {
+  const packageRoot = options.packageRootOverride ?? join(repoRoot, "packages", chart.repository, chart.chart, chart.version);
   return {
     proofRoot: options.proofRootOverride ?? join(repoRoot, "recipes", chart.repository, chart.chart, chart.version),
-    packageRoot: options.packageRootOverride ?? join(repoRoot, "packages", chart.repository, chart.chart, chart.version),
+    packageRoot,
+    // Chosen here, before generation removes the package directory, so a
+    // package that exists keeps its spelling.
+    packageVersion: installerPackageVersion(`${chart.repository}/${chart.chart}`, chart.version, { packageRoot }),
   };
 }
 

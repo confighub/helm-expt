@@ -1,9 +1,11 @@
 import { scanDocs, localScanPolicy } from "./lib/local-rendered-object-scan.mjs";
 import { leadingBlankLinePruneMatches } from "./lib/variant-semantic-normalization.mjs";
+import { adoptSetNamespace, checkNamespaceMove, namespaceTransformers, takesNamespaceStep } from "./lib/namespace-step.mjs";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, cpSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
+import { installerPackageVersion } from "./lib/installer-package-version.mjs";
 import {
   canonicalObjectMaps,
   check,
@@ -467,7 +469,7 @@ function writePackageAndRunCub(chart, paths, releaseObjects, objects) {
   writeYaml(join(paths.packageRoot, "installer.yaml"), {
     apiVersion: "installer.confighub.com/v1alpha1",
     kind: "Package",
-    metadata: { name: `${chart.publisher}-${chart.chart}`, version: chart.version },
+    metadata: { name: `${chart.publisher}-${chart.chart}`, version: paths.packageVersion },
     spec: {
       bases: [
         {
@@ -477,6 +479,10 @@ function writePackageAndRunCub(chart, paths, releaseObjects, objects) {
           description: `${chart.ref} default variant rendered from ${chart.ref}@${chart.version}`,
         },
       ],
+      // The package carries set-namespace, so the namespace asked for at
+      // install is the one the objects get. A version published before the
+      // step keeps the package it was published with.
+      ...(hasNamespaceStep(chart) ? { transformers: namespaceTransformers(chart.ref, chart.namespace, [releaseObjects]) } : {}),
     },
   });
   write(
@@ -514,7 +520,7 @@ node scripts/generate-successor-track.mjs --verify-packages
       package: {
         path: relativeRepo(paths.packageRoot),
         name: `${chart.publisher}-${chart.chart}`,
-        version: chart.version,
+        version: paths.packageVersion,
         sourceFiles,
       },
       deterministicBundle: {
@@ -532,6 +538,7 @@ node scripts/generate-successor-track.mjs --verify-packages
           semanticObjectMatches: packageCheck.semanticObjectMatches,
           separatedSecretCount: packageCheck.separatedSecretCount,
           allowedCubOnlyObjects: packageCheck.extraInCub,
+          ...(packageCheck.namespaceMove ? { namespaceMove: packageCheck.namespaceMove } : {}),
         },
       ],
     },
@@ -818,6 +825,7 @@ function runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObje
   const cubFiles = objectFilesFromDirs([join(workDir, "out", "manifests"), join(workDir, "out", "secrets")]);
   const cubYaml = cubFiles.map((file) => file.yaml).join("\n---\n");
   const semantic = canonicalObjectMaps(releaseObjects, cubYaml);
+  if (hasNamespaceStep(chart)) adoptSetNamespace(semantic, chart.namespace);
   const helmObjects = new Set(Object.keys(semantic.helm));
   const cubObjects = new Set(Object.keys(semantic.cub));
   check(helmObjects.size === expectedObjectCount, `${chart.ref} Helm object count mismatch`);
@@ -848,7 +856,11 @@ function runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObje
     semanticDiffs.push(key);
   }
   check(semanticDiffs.length === 0, `${chart.ref} semantic diffs: ${semanticDiffs.join(", ")}`);
+  const namespaceMove = hasNamespaceStep(chart)
+    ? checkNamespaceMove({ ref: chart.ref, namespace: chart.namespace, packageRoot: paths.packageRoot, tempRoot })
+    : null;
   return {
+    ...(namespaceMove ? { namespaceMove } : {}),
     cubObjectCount: cubObjects.size,
     uploadedManifestFiles: cubFiles.length,
     separatedSecretCount: listYamlFiles(join(workDir, "out", "secrets")).length,
@@ -856,6 +868,16 @@ function runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObje
     extraInCub,
     allowedDiffClassifications,
   };
+}
+
+// Every version gets the set-namespace step, except the versions published
+// before it (data/package-updates/published-without-namespace-step.yaml). A
+// version with the step is rendered into a namespace of its own, so its row
+// names one.
+function hasNamespaceStep(chart) {
+  if (!takesNamespaceStep(chart.publisher, chart.chart, chart.version)) return false;
+  check(chart.namespace !== "default", `${chart.ref}@${chart.version} gets the set-namespace step, so its corpus row must name a namespace other than "default"`);
+  return true;
 }
 
 function verifyChart(chart, options) {
@@ -1222,9 +1244,13 @@ function dossierNotes(chart, features, objectFeatures) {
 }
 
 function pathsFor(chart, options = {}) {
+  const packageRoot = options.packageRootOverride ?? join(repoRoot, "packages", chart.publisher, chart.chart, chart.version);
   return {
     proofRoot: options.proofRootOverride ?? join(repoRoot, "recipes", chart.publisher, chart.chart, chart.version),
-    packageRoot: options.packageRootOverride ?? join(repoRoot, "packages", chart.publisher, chart.chart, chart.version),
+    packageRoot,
+    // Chosen here, before generation removes the package directory, so a
+    // package that exists keeps its spelling.
+    packageVersion: installerPackageVersion(`${chart.publisher}/${chart.chart}`, chart.version, { packageRoot }),
   };
 }
 

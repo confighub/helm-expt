@@ -6,6 +6,8 @@
   <title>Deploy one thing, and look before you do · ConfigHub Workshop</title>
   <meta name="description" content="Pick one Catalog entry, read the exact objects it installs, then save it in ConfigHub and release it to a local cluster.">
   <link rel="canonical" href="https://confighub.github.io/helm-expt/site/deploy-one-thing.html">
+  <link rel="sitemap" type="application/xml" href="https://confighub.github.io/helm-expt/site/sitemap.xml">
+  <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub Workshop LLM index">
   <meta property="og:title" content="Deploy one thing, and look before you do · ConfigHub Workshop">
   <meta property="og:description" content="Pick one Catalog entry, read the exact objects it installs, then save it in ConfigHub and release it to a local cluster.">
   <meta property="og:type" content="website">
@@ -13,32 +15,99 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #221c15;
-      --muted: #6e6659;
-      --faint: #9c9285;
-      --line: #e7e1d6;
-      --line-strong: #d5cec2;
-      --panel: #f3f0e9;
-      --surface-2: #f3f0e9;
-      --accent: #ba3d03;
-      --accent-ink: #a33502;
-      --good: #1f8a4c;
-      --warn: #b5761a;
-      --bad: #c53a3a;
+      --paper: #f8f9fb;
+      --ink: #18243a;
+      --muted: #4e5f75;
+      --faint: #6c7d93;
+      --line: #d0d9e4;
+      --line-strong: #c0cad6;
+      --panel: #eaf0f6;
+      --surface-2: #eaf0f6;
+      --accent: #244896;
+      --accent-ink: #264d9b;
+      --on-accent: #ffffff;
+      --good: #13593f;
+      --good-bg: #e1f4eb;
+      --good-line: #9bd3b8;
+      --warn: #70460b;
+      --warn-bg: #fff1d2;
+      --warn-line: #efca92;
+      --bad: #b42318;
+      --bad-bg: #fee4e2;
+      --bad-line: #f0aaa4;
+      --todo-ink: #335c87;
+      --todo-bg: #f0f6fc;
+      --todo-line: #b5cbe1;
       --surface: #ffffff;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --heading: Inter, ui-sans-serif, system-ui, sans-serif;
-      --term: #0e1419;
+      --heading: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --term: #142238;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --paper: #101a2a;
+        --surface: #172337;
+        --panel: #223247;
+        --surface-2: #223247;
+        --ink: #f0f4fb;
+        --muted: #becde0;
+        --faint: #8fa3bd;
+        --line: #384961;
+        --line-strong: #4a5e78;
+        --accent: #9ec7ff;
+        --accent-ink: #b3d2ff;
+        --on-accent: #152944;
+        --good: #a1eccd;
+        --good-bg: #193e34;
+        --good-line: #2d6b57;
+        --warn: #f8d791;
+        --warn-bg: #3e3322;
+        --warn-line: #6d5530;
+        --bad: #ffb5ac;
+        --bad-bg: #442225;
+        --bad-line: #7a3c41;
+        --todo-ink: #9ec7ff;
+        --todo-bg: #1e3148;
+        --todo-line: #3b5878;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #101a2a;
+      --surface: #172337;
+      --panel: #223247;
+      --surface-2: #223247;
+      --ink: #f0f4fb;
+      --muted: #becde0;
+      --faint: #8fa3bd;
+      --line: #384961;
+      --line-strong: #4a5e78;
+      --accent: #9ec7ff;
+      --accent-ink: #b3d2ff;
+      --on-accent: #152944;
+      --good: #a1eccd;
+      --good-bg: #193e34;
+      --good-line: #2d6b57;
+      --warn: #f8d791;
+      --warn-bg: #3e3322;
+      --warn-line: #6d5530;
+      --bad: #ffb5ac;
+      --bad-bg: #442225;
+      --bad-line: #7a3c41;
+      --todo-ink: #9ec7ff;
+      --todo-bg: #1e3148;
+      --todo-line: #3b5878;
     }
     * { box-sizing: border-box; }
     input, select, textarea { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--sans);
       color: var(--ink);
-      background: var(--surface);
+      background: var(--paper);
       line-height: 1.5;
       font-size: 15px;
     }
@@ -83,6 +152,100 @@
     }
 
     header.hero { padding-top: 44px; padding-bottom: 8px; border-bottom: 0; }
+    .cw-content > header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin: 0 0 24px;
+      padding: clamp(22px, 3.4vw, 38px);
+      border: 0;
+      border-radius: 14px;
+      color: #ffffff;
+      background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
+    }
+    .cw-content > header::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 42%;
+      background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(90deg, transparent, #000 52%);
+    }
+    .cw-content > header h1 { color: #ffffff; letter-spacing: -.035em; }
+    .cw-content > header p { color: #d5e2ef; }
+    .cw-content > header .lead,
+    .cw-content > header .tagline { color: #eef5fb; }
+    .cw-content > header strong { color: #ffffff; }
+    .cw-content > header a { color: #b5eddb; }
+    .cw-content > header code { background: #1c344d; border-color: #3a5670; color: #eef5fb; }
+    .cw-content > header .eyebrow { color: #b5eddb; }
+    .cw-content > header .boundary-chip,
+    .cw-content > header .chips span {
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #486b82;
+      background: #142d42;
+      color: #b5eddb;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+    .cw-content > header .agent-note,
+    .cw-content > header .stat-strip {
+      background: #142d42;
+      border-color: #486b82;
+      color: #d5e2ef;
+    }
+    .cw-content > header .agent-note-label,
+    .cw-content > header .stat-strip strong { color: #b5eddb; }
+    .cw-content > header .button.primary {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #142238;
+    }
+    .cw-content > header .button.secondary {
+      background: rgba(255, 255, 255, .1);
+      border-color: #63808e;
+      color: #ffffff;
+    }
+    .cw-content > header .agent-start {
+      background: #142d42;
+      border-color: #486b82;
+      border-left-color: #99e9ca;
+      color: #eef5fb;
+    }
+    .cw-content > header .agent-start p { color: #e3eff4; }
+    .cw-content > header .agent-start strong { color: #ffffff; }
+    .cw-content > header .card {
+      background: #142d42;
+      border-color: #486b82;
+      border-top-color: #99e9ca;
+      color: #eef5fb;
+    }
+    .cw-content > header .card p,
+    .cw-content > header .card li { color: #d5e2ef; }
+    .cw-content > header .card strong { color: #ffffff; }
+    .cw-content > header ul,
+    .cw-content > header li,
+    .cw-content > header details,
+    .cw-content > header summary { color: #e3eff4; }
+    .cw-content > header summary { font-weight: 600; cursor: pointer; }
+    .cw-content > header .copy-prompt {
+      background: #253a53;
+      color: #f1f6ff;
+      border-color: #526780;
+    }
+    .at-a-glance,
+    .chart-version {
+      border: 1px solid var(--line);
+      border-top: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
     h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.08; letter-spacing: 0; max-width: 950px; }
     h2 { margin: 40px 0 10px; font-size: 1.32rem; letter-spacing: 0; }
     h3 { margin: 0 0 8px; font-size: 1rem; }
@@ -96,10 +259,10 @@
       display: inline-block;
       margin: 0 0 8px;
       padding: 8px 12px;
-      border: 1px solid #f0c36d;
+      border: 1px solid var(--warn-line);
       border-radius: 8px;
-      background: #fff8e5;
-      color: #6d4b00;
+      background: var(--warn-bg);
+      color: var(--warn);
       font-weight: 700;
       letter-spacing: 0;
     }
@@ -151,7 +314,7 @@
       letter-spacing: 0;
     }
     .button.primary {
-      color: #fff;
+      color: var(--on-accent);
       background: var(--accent);
       border-color: var(--accent);
     }
@@ -247,7 +410,7 @@
     .tier h3 { font-size: 1.06rem; }
     .tier p { font-size: .9rem; margin: 0; }
     .tier .badge { align-self: flex-start; border-radius: 999px; font-size: .72rem; padding: 2px 8px; border: 1px solid var(--line); }
-    .tier .badge.now { color: #fff; background: var(--good); border-color: var(--good); }
+    .tier .badge.now { color: var(--good); background: var(--good-bg); border-color: var(--good-line); }
     .tier .badge.planned { color: var(--muted); background: var(--panel); }
     .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
     .card, .metric, .lane {
@@ -274,7 +437,7 @@
       gap: 10px;
       min-height: 100%;
     }
-    .faq-card.later { border-color: #efca92; background: #fffdf8; }
+    .faq-card.later { border-color: var(--warn-line); background: var(--surface); }
     .faq-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
     .faq-head h3 { margin: 0; font-size: 1.06rem; }
     .faq-status {
@@ -286,14 +449,14 @@
       color: var(--muted);
       background: var(--panel);
     }
-    .faq-card.later .faq-status { color: var(--warn); border-color: #efca92; background: #fff8ed; }
+    .faq-card.later .faq-status { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
     .faq-card p { max-width: none; margin: 0; }
     .faq-links { margin-top: auto; font-size: .9rem; }
     .faq-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .faq-card table { font-size: .78rem; }
     .status { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: .78rem; border: 1px solid var(--line); }
-    .status.good { color: var(--good); border-color: #9bd3b8; background: #f0fbf5; }
-    .status.warn { color: var(--warn); border-color: #efca92; background: #fff8ed; }
+    .status.good { color: var(--good); border-color: var(--good-line); background: var(--good-bg); }
+    .status.warn { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
     .matrix-row-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
     .matrix-row-card {
       border: 1px solid var(--line);
@@ -339,15 +502,15 @@
     }
     .lane-pill b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72rem; line-height: 1; }
     .lane-pill em { font-style: normal; font-size: .72rem; line-height: 1.05; max-width: 100%; overflow-wrap: anywhere; }
-    .lane-pill.yes { color: var(--good); border-color: #9bd3b8; background: #f0fbf5; }
-    .lane-pill.watch { color: var(--warn); border-color: #efca92; background: #fff8ed; }
-    .lane-pill.no { color: var(--bad); border-color: #f0aaa4; background: #fff3f2; }
-    .lane-pill.todo { color: #335c87; border-color: #b5cbe1; background: #f0f6fc; }
-    .lane-pill.na, .lane-pill.blank { color: var(--muted); background: #f3f4f6; }
+    .lane-pill.yes { color: var(--good); border-color: var(--good-line); background: var(--good-bg); }
+    .lane-pill.watch { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
+    .lane-pill.no { color: var(--bad); border-color: var(--bad-line); background: var(--bad-bg); }
+    .lane-pill.todo { color: var(--todo-ink); border-color: var(--todo-line); background: var(--todo-bg); }
+    .lane-pill.na, .lane-pill.blank { color: var(--muted); background: var(--panel); }
     .row-links { margin: 0; font-size: .9rem; }
     .lanes, .stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .lane { background: var(--panel); }
-    .bar { height: 7px; border-radius: 999px; background: #e3e9ef; overflow: hidden; margin-top: 12px; }
+    .bar { height: 7px; border-radius: 999px; background: var(--panel); overflow: hidden; margin-top: 12px; }
     .bar span { display: block; height: 100%; background: var(--good); }
     table { border-collapse: collapse; width: 100%; font-size: .9rem; }
     th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
@@ -444,11 +607,10 @@
     .prompt-pre { margin: 0 0 14px; }
     .prompt-pre pre { margin-bottom: 0; }
 
-    .calm-page header.hero { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
     .calm-page main section { padding-top: 8px; }
     .calm-page .grid, .calm-page .catalog, .calm-page .lanes, .calm-page .stage-grid, .calm-page .faq-list {
-      gap: 22px;
-      align-items: start;
+      gap: 16px;
+      align-items: stretch;
     }
     .calm-page .card,
     .calm-page .metric,
@@ -457,7 +619,14 @@
     .calm-page .door,
     .calm-page .tier,
     .calm-page .matrix-row-card,
-    .calm-page .move-card,
+    .calm-page .move-card {
+      border: 1px solid var(--line);
+      border-top: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: none;
+      padding: 16px 18px;
+    }
     .calm-page .node,
     .calm-page .consumer,
     .calm-page .app-step,
@@ -573,11 +742,11 @@
   .cw-content :is(.button, .route-help > summary, details.deep > summary) { font-size: var(--cw-body); }
   .cw-content :is(p, li, td) > code { border: 0; }
   code, pre, kbd, samp { font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace); }
-  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--paper, var(--bg, var(--surface))) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
   .cw-header .site-chrome { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
   .cw-header .topbar { position: static; border-bottom: 0; background: transparent; backdrop-filter: none; max-width: none; padding: 10px 0; }
-  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 236px minmax(0, 1fr) 216px; gap: 0 40px; align-items: start; }
-  .cw-layout.no-toc { grid-template-columns: 236px minmax(0, 1fr); }
+  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 224px minmax(0, 1fr) 216px; gap: 0 36px; align-items: start; }
+  .cw-layout.no-toc { grid-template-columns: 224px minmax(0, 1fr); }
   .cw-content { min-width: 0; overflow-wrap: anywhere; }
   /* The rule above would split a word across lines in a narrow table column.
      A cell breaks between words. Code, links and mono text may break anywhere,
@@ -622,15 +791,17 @@
 </head>
 <body class="calm-page">
 <a class="cw-skip" href="#cw-content">Skip to content</a>
-<div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="./index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="./charts/index.html">Configs</a><a href="./stack.html">Stacks</a><a href="./apps.html">Apps</a><a href="./plugins.html">Plugins</a><a href="./guides.html">Guides</a><a href="./docs.html">Docs</a><a class="nav-cta" href="./confighub.html">ConfigHub Server</a></span></nav></div></div>
+<div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="./index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="./packages.html">Packages</a><a href="./../ai-agents/">Coding Agents</a><a href="./charts/index.html">Configs</a><a href="./stack.html">Stacks</a><a href="./apps.html">Apps</a><a href="./plugins.html">Plugins</a><a href="./guides.html">Guides</a><a href="./docs.html">Docs</a><a class="nav-cta" href="./confighub.html">ConfigHub Server</a></span></nav></div></div>
 <div class="cw-layout no-toc cw-guide">
-<nav class="cw-sidebar" aria-label="Sections"><p class="cw-nav-title"><strong>In this Guide</strong></p><ul><li><a href="./guides.html">All Guides</a></li><li><a href="./deploy-one-thing.html#choose">1. Choose what to deploy</a></li><li><a href="./deploy-one-thing.html#look-first">2. Look first at what it installs and what it needs</a></li><li><a href="./deploy-one-thing.html#save-and-release">3. Save it and release it</a></li><li><a href="./deploy-one-thing.html#success">4. See what success looked like</a></li><li><a href="./deploy-one-thing.html#not-covered">5. Know what this run did not cover</a></li><li><a href="./deploy-one-thing.html#go-back">6. Go back</a></li></ul>
+<nav class="cw-sidebar" aria-label="Sections"><p class="cw-nav-title"><strong><a href="./index.html#popular-examples">Five K8s use cases</a></strong></p><ul><li><a href="./try-aicr.html">1. GPU Fleets</a></li><li><a href="./try.html">2. AI Sandbox on K8s</a></li><li><a href="./why-did-helm-ignore-my-values.html">3. AI Operations for K8s</a></li><li><a href="./compose-a-stack.html">4. Agentic Platform</a></li><li><a href="./charts/index.html">5. Browse the Catalog</a></li></ul>
+      <p class="cw-nav-title"><strong>In this Guide</strong></p><ul><li><a href="./guides.html">All Guides</a></li><li><a href="./deploy-one-thing.html#choose">1. Choose what to deploy</a></li><li><a href="./deploy-one-thing.html#look-first">2. Look first at what it installs and what it needs</a></li><li><a href="./deploy-one-thing.html#save-and-release">3. Save it and release it</a></li><li><a href="./deploy-one-thing.html#success">4. See what success looked like</a></li><li><a href="./deploy-one-thing.html#not-covered">5. Know what this run did not cover</a></li><li><a href="./deploy-one-thing.html#go-back">6. Go back</a></li></ul>
       <p class="cw-nav-title"><strong><a href="./guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="./d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="./d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="./ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
       <p class="cw-nav-title"><strong><a href="./ai.html">AI: Claude and Codex patterns</a></strong></p><ul><li><a href="./ai.html#install-skill">Set up my AI agent</a></li><li><a href="./ask.html">Check my charts and values</a></li></ul>
       <p class="cw-nav-title"><strong><a href="./confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p><ul><li><a href="./deploy-one-thing.html" aria-current="page">Deploy one thing</a></li><li><a href="./how-it-works.html">Promotions and Pipelines</a></li></ul>
 </nav>
 <div class="cw-content" id="cw-content" tabindex="-1">
-<details class="cw-mobile-nav"><summary>In this Guide</summary><p class="cw-nav-title"><strong>In this Guide</strong></p><ul><li><a href="./guides.html">All Guides</a></li><li><a href="./deploy-one-thing.html#choose">1. Choose what to deploy</a></li><li><a href="./deploy-one-thing.html#look-first">2. Look first at what it installs and what it needs</a></li><li><a href="./deploy-one-thing.html#save-and-release">3. Save it and release it</a></li><li><a href="./deploy-one-thing.html#success">4. See what success looked like</a></li><li><a href="./deploy-one-thing.html#not-covered">5. Know what this run did not cover</a></li><li><a href="./deploy-one-thing.html#go-back">6. Go back</a></li></ul>
+<details class="cw-mobile-nav"><summary>In this Guide</summary><p class="cw-nav-title"><strong><a href="./index.html#popular-examples">Five K8s use cases</a></strong></p><ul><li><a href="./try-aicr.html">1. GPU Fleets</a></li><li><a href="./try.html">2. AI Sandbox on K8s</a></li><li><a href="./why-did-helm-ignore-my-values.html">3. AI Operations for K8s</a></li><li><a href="./compose-a-stack.html">4. Agentic Platform</a></li><li><a href="./charts/index.html">5. Browse the Catalog</a></li></ul>
+      <p class="cw-nav-title"><strong>In this Guide</strong></p><ul><li><a href="./guides.html">All Guides</a></li><li><a href="./deploy-one-thing.html#choose">1. Choose what to deploy</a></li><li><a href="./deploy-one-thing.html#look-first">2. Look first at what it installs and what it needs</a></li><li><a href="./deploy-one-thing.html#save-and-release">3. Save it and release it</a></li><li><a href="./deploy-one-thing.html#success">4. See what success looked like</a></li><li><a href="./deploy-one-thing.html#not-covered">5. Know what this run did not cover</a></li><li><a href="./deploy-one-thing.html#go-back">6. Go back</a></li></ul>
       <p class="cw-nav-title"><strong><a href="./guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="./d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="./d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="./ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
       <p class="cw-nav-title"><strong><a href="./ai.html">AI: Claude and Codex patterns</a></strong></p><ul><li><a href="./ai.html#install-skill">Set up my AI agent</a></li><li><a href="./ask.html">Check my charts and values</a></li></ul>
       <p class="cw-nav-title"><strong><a href="./confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p><ul><li><a href="./deploy-one-thing.html" aria-current="page">Deploy one thing</a></li><li><a href="./how-it-works.html">Promotions and Pipelines</a></li></ul>
@@ -641,7 +812,7 @@
     <h1>Deploy one thing, and look before you do</h1>
     <p class="lead">Pick one Catalog entry and read the exact Kubernetes objects it installs. Then save it in ConfigHub, release it to a cluster, and compare your result with one dated run.</p>
     <p><strong>Who this is for.</strong> You want to deploy one app or package, and you want to see what it installs before anything runs.</p>
-    <p><strong>What you get.</strong> You get the exact objects for one Catalog entry, the commands that saved and released it, and the end state that one dated run reached.</p>
+    <p><strong>What you get.</strong> You get the exact objects for one Catalog entry, the commands that saved and released it, and the end state that dated runs reached.</p>
     <p><strong>What each part needs.</strong> Looking needs <code>curl</code>, <code>shasum</code>, <code>kustomize</code> and <code>cub</code> with the installer plugin, and it needs no account and no cluster. Comparing two bases also needs the workshop plugin. Saving needs a ConfigHub account. Releasing and promoting need that account, Docker, kind and kubectl. One command then creates a local kind cluster and installs Argo CD on it.</p>
     <p><strong>Where you can stop.</strong> Stop after the look, and nothing is saved anywhere. Stop after the save, and the entry is in ConfigHub with nothing on a cluster.</p>
 
@@ -663,8 +834,8 @@
       </style>
       <p>The steps on this page come from the five steps that chart pages and AICR entry pages carry. Stacks and apps have their own checks, so this page does not describe one path for every kind.</p>
       <p>Each entry page says what the Catalog has run for that entry. A step with a missing precondition gives no command there.</p>
-      <p>This page follows one entry, <code>bitnami-nginx-24-0-2-http-clusterip</code>, because a dated walk delivered it. It is the <code>http-clusterip</code> base of bitnami/nginx 24.0.2, and <a href="./charts/bitnami-nginx-24-0-2.html#use-in-confighub">its entry page</a> holds the full steps.</p>
-      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span>Read the same steps as data at <a href="./listings/bitnami-nginx-24-0-2-http-clusterip.json">listings/bitnami-nginx-24-0-2-http-clusterip.json</a>, in the <code>nextSteps</code> array. A command marked <code>needsAccount</code> there contacts ConfigHub, and one marked <code>writes</code> changes it. The dated log is <code>docs/user/live-walk-entry-steps-2026-10-08.md</code>, and it is no receipt.</aside>
+      <p>This page follows one entry, <code>bitnami-nginx-24-0-2-http-clusterip</code>, because dated runs delivered it. It is the <code>http-clusterip</code> base of bitnami/nginx 24.0.2, and <a href="./charts/bitnami-nginx-24-0-2.html#use-in-confighub">its entry page</a> holds the full steps.</p>
+      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span>Read the same steps as data at <a href="./listings/bitnami-nginx-24-0-2-http-clusterip.json">listings/bitnami-nginx-24-0-2-http-clusterip.json</a>, in the <code>nextSteps</code> array. A command marked <code>needsAccount</code> there contacts ConfigHub, and one marked <code>writes</code> changes it. The dated logs are <code>docs/user/live-walk-entry-steps-2026-10-08.md</code> and <code>docs/user/live-walk-entry-deploy-promote-2026-11-27.md</code>, and neither is a receipt.</aside>
     </section>
     <section aria-labelledby="look-first">
       <h2 id="look-first">2. Look first at what it installs and what it needs</h2>
@@ -678,7 +849,7 @@
 7fb28597f2eea8113612fa9e67ac84760cba1e72c42a4c59e4c25d284e0a94ba  bitnami-nginx-24-0-2-http-clusterip.yaml
 
 <span class="term-comment"># render the same base from the signed package, into a directory you can upload later</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bitnami-nginx:24.0.2@sha256:7cf08c0348a32d577ffa0e16069ec6c2510ce773b372008d25b938f9546c5f67 --base http-clusterip --work-dir ./bitnami-nginx-24-0-2-http-clusterip --non-interactive --namespace nginx</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0 --base http-clusterip --work-dir ./bitnami-nginx-24-0-2-http-clusterip --non-interactive --namespace nginx</code></pre>
       <p>The line under <code>shasum</code> is the value the listing expects. In the walk of 2026-10-08 the digest matched.</p>
       <p>The file holds 5 objects. They are a Deployment, a NetworkPolicy, a PodDisruptionBudget, a Service and a ServiceAccount. In the walk the installer rendered 6 manifests, because it adds a Namespace.</p>
       <p>The <a href="./charts/bitnami-nginx-24-0-2.html">entry page</a> records nothing that must exist before you apply this base. It lists 0 target prerequisites and 0 hook or setup routes.</p>
@@ -701,20 +872,24 @@ Configuration diff: 1 added, 0 removed, 1 changed, 4 unchanged</code></pre>
       <pre class="terminal-body"><code><span class="term-comment"># sign in to your ConfigHub organization</span>
 <span class="term-prompt">$</span> cub auth login
 
-<span class="term-comment"># upload the rendered directory as a Space of Units, under names you choose</span>
+<span class="term-comment"># save the signed package as a Space of Units in one command</span>
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v24.0.2@sha256:87c91cee1f4bacd3fee5ff77f01a61956e98d3a357f4f5c2f73dd8a5e65553e0 --base http-clusterip --space &lt;your-space&gt; --namespace nginx --non-interactive
+
+<span class="term-comment"># or, to name the Component yourself, upload the directory rendered above</span>
 <span class="term-prompt">$</span> cub installer upload --work-dir ./bitnami-nginx-24-0-2-http-clusterip --space &lt;your-space&gt; --component &lt;your-component&gt;
 
-<span class="term-comment"># list the Units the upload created</span>
+<span class="term-comment"># list the Units in the Space</span>
 <span class="term-prompt">$</span> cub unit list --space &lt;your-space&gt;</code></pre>
-      <p>Replace each value in angle brackets with a name of your own. The entry id may already exist as a Space in your organization, and the package name as a Component.</p>
-      <p>In the walk the upload created one Space with 7 Units. Six are the rendered objects, and the seventh is <code>installer-record</code>, which the upload adds.</p>
+      <p>Run the second command or the third, not both. Replace each value in angle brackets with a name of your own. The entry id may already exist as a Space in your organization, and the package name as a Component.</p>
+      <p>A <a href="./d/docs/user/live-walk-cub-package-install-2026-11-26.html">run on 2026-11-26</a> ran both forms, and each made the same 7 Units. Six are the rendered objects. The seventh is a hidden Unit named <code>installer</code> that records the package, so <code>cub unit list</code> shows six. <code>cub package show</code> reads the record back.</p>
       <p>You can stop here. The entry is saved in ConfigHub and nothing is on a cluster.</p>
       <h3 id="cluster">Create a local cluster, with Docker and kind</h3>
       <p>A <strong>Target</strong> defines where ConfigHub delivers the Units in a Space. This command creates a kind cluster, installs Argo CD on it, and creates the Target <code>workshop/target</code>.</p>
       <pre class="terminal-body"><code><span class="term-comment"># create the cluster, its Argo CD and its Target</span>
 <span class="term-prompt">$</span> cub cluster up --name workshop --no-k8sbot</code></pre>
-      <p>The walk ran this command with a cluster name of its own and with <code>--no-argobot</code>, which cub v0.9.0 renamed <code>--no-k8sbot</code>. Without that flag the command also installs argobot. In a <a href="https://github.com/confighub/helm-expt/blob/main/docs/user/live-walk-bundle-route-2026-11-02.md">run on 2026-11-02</a> that install failed.</p>
-      <p>The command changes your machine and your organization. It creates two Spaces, a Worker, a Target and a Trigger, opens ports 30010 to 30019 on the machine, and installs Argo CD from an unpinned upstream manifest.</p>
+      <p>The <a href="./d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">run on 2026-11-27</a> ran this command as printed. Without <code>--no-k8sbot</code> the command also installs k8sbot. In a <a href="https://github.com/confighub/helm-expt/blob/main/docs/user/live-walk-bundle-route-2026-11-02.md">run on 2026-11-02</a> that install failed.</p>
+      <p>The command changes your machine and your organization. It creates two Spaces, a Target, a service account and a Trigger. It opens ten ports on the machine, 30000 to 30009 in that run, and installs Argo CD from an unpinned upstream manifest.</p>
+      <p>Argo CD in the cluster pulls each Release from ConfigHub, so the cluster has to reach it. A cluster that pulls from a hosted ConfigHub organization does. In that run the server listened on the machine only, and the first cluster could not reach it until it was made again.</p>
       <p>It also prints the Argo CD admin password to the terminal.</p>
       <h3 id="release">Release it to that cluster</h3>
       <p>A <strong>Release</strong> is the published set of a Space's Units, and the cluster's Argo CD pulls it. The first command copies the base into a <code>dev</code> variant, which is a Space for one environment.</p>
@@ -722,86 +897,79 @@ Configuration diff: 1 added, 0 removed, 1 changed, 4 unchanged</code></pre>
 <span class="term-prompt">$</span> cub variant create dev &lt;your-space&gt; --target workshop/target --space-pattern &quot;template:&lt;your-space&gt;-dev&quot;
 
 <span class="term-comment"># publish the Release that the cluster's Argo CD pulls</span>
-<span class="term-prompt">$</span> cub release publish &lt;your-space&gt;-dev
-
-<span class="term-comment"># delete the installer record, which Argo CD cannot read</span>
-<span class="term-prompt">$</span> cub unit delete --space &lt;your-space&gt;-dev installer-record
-
-<span class="term-comment"># publish again without it</span>
 <span class="term-prompt">$</span> cub release publish &lt;your-space&gt;-dev</code></pre>
-      <p>The delete and the second publish work around a known defect. The cloned <code>installer-record</code> Unit carries the Target, and Argo CD v3.5.4 cannot read it. The walk saw this on cub v0.8.7 and server v0.8.9.</p>
-      <p>Without the delete the walk deployed nothing, and every <code>cub</code> command still exited 0. The walk ran the four commands in this order and did not try them without the first publish.</p>
+      <p>The variant copies the six rendered objects. It does not copy the hidden <code>installer</code> Unit, so one publish deploys the entry. The walk of 2026-10-08 also had to delete the record and publish again, and the run of 2026-11-27 found that no longer needed.</p>
       <h3 id="promote">Promote a change to dev</h3>
-      <p>Promotion carries a change in the base to the <code>dev</code> variant. In the walk the change was one replica to two on the Deployment Unit in the base, and <a href="./d/docs/user/live-walk-entry-steps-2026-10-08.html#entry-a-bitnami-nginx-24-0-2-http-clusterip">its log</a> holds that command.</p>
+      <p>Promotion carries a change in the base to the <code>dev</code> variant. In the run of 2026-11-27 the change was one replica to two on the Deployment Unit in the base, and <a href="./d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">its log</a> holds that command.</p>
       <pre class="terminal-body"><code><span class="term-comment"># preview what the dev variant would take from the base</span>
 <span class="term-prompt">$</span> cub variant promote &lt;your-space&gt;-dev --dry-run -o mutations
 
 <span class="term-comment"># promote once you have read the preview</span>
 <span class="term-prompt">$</span> cub variant promote &lt;your-space&gt;-dev --change-desc &quot;Pull the reviewed base forward&quot;
 
-<span class="term-comment"># delete the installer record that the promotion adds back</span>
-<span class="term-prompt">$</span> cub unit delete --space &lt;your-space&gt;-dev installer-record
-
 <span class="term-comment"># publish the Release that carries the change</span>
 <span class="term-prompt">$</span> cub release publish &lt;your-space&gt;-dev</code></pre>
-      <p>The promotion changes the dev Space and publishes nothing. It also adds the <code>installer-record</code> Unit back with the Target. The change reaches the cluster only after the delete and the publish.</p>
+      <p>The promotion changes the dev Space and publishes nothing. The change reaches the cluster only after the publish. The preview lists the whole package record as added, and the promotion adds the hidden <code>installer</code> Unit to the dev Space with no Target. The Release leaves it out.</p>
     </section>
     <section aria-labelledby="success">
       <h2 id="success">4. See what success looked like</h2>
-      <p>This is what the walk of 2026-10-08 printed after the second publish. Its names start with <code>cwwalk-1008-</code>, the prefix that session put on everything it created.</p>
+      <p>This is what the run of 2026-11-27 printed after the publish in the release step. Its base Space was named <code>walk-nginx</code>.</p>
       <pre class="terminal-body"><code><span class="term-comment"># the Argo CD Application, with its sync and its health</span>
 <span class="term-prompt">$</span> kubectl -n argocd get applications.argoproj.io
-NAME                                                  SYNC STATUS   HEALTH STATUS
-cwwalk-1008-bitnami-nginx-24-0-2-http-clusterip-dev   Synced        Healthy
-cwwalk-1008-kind-argo-apps                            Synced        Healthy
+NAME                 SYNC STATUS   HEALTH STATUS
+walk-nginx-dev       Synced        Healthy
+workshop-argo-apps   Synced        Healthy
 
 <span class="term-comment"># the workload on the cluster</span>
 <span class="term-prompt">$</span> kubectl -n nginx get deployment,service,pods,networkpolicy,pdb
-deployment.apps/nginx   1/1     1            1           38s
-service/nginx   ClusterIP   10.96.194.125   &lt;none&gt;        80/TCP,443/TCP   38s
-pod/nginx-d9699d4ff-ps556   1/1     Running   0          37s
-networkpolicy.networking.k8s.io/nginx   app.kubernetes.io/instance=nginx,app.kubernetes.io/name=nginx   38s
-poddisruptionbudget.policy/nginx   N/A             1                 1                     38s</code></pre>
-      <p>Read the Sync column, because Healthy alone is not a pass. Before the delete, the same command showed <code>Unknown</code> and <code>Healthy</code>, and nothing from the entry was on the cluster.</p>
-      <p>ConfigHub shows nothing when Argo CD fails to read a Release, so this command is the check. Argo CD took between 18 seconds and about 5 minutes to read a Release on that cluster.</p>
-      <p>After the promotion, the delete and one more publish, the walk ended with the Application <code>Synced</code> and <code>Healthy</code> and two of two replicas running.</p>
-      <p>This is a dated record of one run, on one disposable local kind cluster with Argo CD. <a href="./d/docs/user/live-walk-entry-steps-2026-10-08.html#entry-a-bitnami-nginx-24-0-2-http-clusterip">The log</a> says it is not a receipt for the entry, so no Catalog state rests on it.</p>
+deployment.apps/nginx   1/1     1            1           19s
+service/nginx   ClusterIP   10.96.11.253   &lt;none&gt;        80/TCP,443/TCP   19s
+pod/nginx-d9699d4ff-pv4cx   1/1     Running   0          19s
+networkpolicy.networking.k8s.io/nginx   app.kubernetes.io/instance=nginx,app.kubernetes.io/name=nginx   19s
+poddisruptionbudget.policy/nginx   N/A             1                 1                     19s</code></pre>
+      <p>Read the Sync column, because Healthy alone is not a pass. While the first cluster could not reach the server, the same command showed the root Application <code>Unknown</code> and <code>Healthy</code>, and every <code>cub</code> command had exited 0.</p>
+      <p>ConfigHub shows nothing when Argo CD fails to read a Release, so this command is the check. On a cluster made without k8sbot, the Application was <code>Synced</code> and <code>Healthy</code> about 4.5 minutes after the publish.</p>
+      <p>After the promotion and one more publish, the run ended with the Application <code>Synced</code> and <code>Healthy</code> and two replicas running. Argo CD listed the six objects and no package record.</p>
+      <p>This is a dated record of one run, on one disposable local kind cluster with Argo CD. <a href="./d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">The log</a> says it is not a receipt for the entry, so no Catalog state rests on it.</p>
     </section>
     <section aria-labelledby="not-covered">
       <h2 id="not-covered">5. Know what this run did not cover</h2>
       <ul>
-        <li>The walk created the <code>dev</code> variant only. It created no staging variant and no production variant, so this page prints no command for either.</li>
-        <li>The walk did not run <code>cub auth login</code>, because the session used an existing login.</li>
-        <li>The walk did not try Flux or plain kubectl delivery.</li>
-        <li>The cluster ran without argobot, so the walk did not observe the result with argobot.</li>
-        <li>The Catalog's own delivery record for this entry ran other commands. The four release commands above have no recorded run, and they rest on the dated log alone.</li>
+        <li>The runs created the <code>dev</code> variant only. They created no staging variant and no production variant, so this page prints no command for either.</li>
+        <li>The run of 2026-11-27 used a local ConfigHub server and did not run <code>cub auth login</code>. The walk of 2026-10-08 used an existing login.</li>
+        <li>Neither tried Flux or plain kubectl delivery.</li>
+        <li>The cluster ran without k8sbot, so the runs did not observe the result with k8sbot.</li>
+        <li>The Catalog's own delivery record for this entry ran other commands. The release commands above have no recorded run for the entry, and they rest on the dated logs alone.</li>
       </ul>
       <p>To see whether your change survives a refresh from upstream, follow <a href="./journey-preserve-my-fixes.html">AI overwrites my fixes</a>. For every step and every caution, open <a href="./charts/bitnami-nginx-24-0-2.html#use-in-confighub">the entry page</a>.</p>
     </section>
     <section aria-labelledby="go-back">
       <h2 id="go-back">6. Go back</h2>
-      <p>The walk removed this entry from ConfigHub with the first four commands, and it removed the cluster with the fifth. They delete what the earlier commands created, so run them only on names you chose.</p>
-      <pre class="terminal-body"><code><span class="term-comment"># remove the Argo CD Application Unit from the cluster's apps Space</span>
-<span class="term-prompt">$</span> cub unit delete --space workshop-argo-apps &lt;your-space&gt;-dev
+      <p>To take back one change, revert it and publish again. In the run of 2026-12-08 this put the Deployment back from two replicas to one.</p>
+      <pre class="terminal-body"><code><span class="term-comment"># take back the latest change to the Unit, as a new revision</span>
+<span class="term-prompt">$</span> cub unit revert --space &lt;your-space&gt;-dev nginx HeadRevisionNum
 
-<span class="term-comment"># publish the apps Space without it</span>
-<span class="term-prompt">$</span> cub release publish workshop-argo-apps
+<span class="term-comment"># release the result</span>
+<span class="term-prompt">$</span> cub release publish &lt;your-space&gt;-dev</code></pre>
+      <p>To remove everything, run the commands below. They delete what the earlier commands created, so run them only on names you chose.</p>
+      <pre class="terminal-body"><code><span class="term-comment"># see what deleting the dev variant would remove</span>
+<span class="term-prompt">$</span> cub variant delete &lt;your-space&gt;-dev --force --dry-run
 
-<span class="term-comment"># delete the dev Space</span>
-<span class="term-prompt">$</span> cub space delete --recursive &lt;your-space&gt;-dev
+<span class="term-comment"># take the entry off the cluster and delete the dev variant</span>
+<span class="term-prompt">$</span> cub variant delete &lt;your-space&gt;-dev --force
 
-<span class="term-comment"># delete the base Space</span>
-<span class="term-prompt">$</span> cub space delete --recursive &lt;your-space&gt;
+<span class="term-comment"># delete the base</span>
+<span class="term-prompt">$</span> cub variant delete &lt;your-space&gt;
 
 <span class="term-comment"># delete the kind cluster and the two Spaces that came with it</span>
 <span class="term-prompt">$</span> cub cluster down --name workshop --delete-config</code></pre>
-      <p>The apps Space takes the cluster's name, so it is <code>workshop-argo-apps</code> here.</p>
-      <p>Deleting the ConfigHub side did not remove the workload. Fourteen minutes later the Application and its two pods were still on the cluster, because the root Application does not prune.</p>
-      <p>The walk recorded no command that removes the workload and keeps the cluster. It also recorded no clean-up for the files the look wrote on the machine.</p>
+      <p>A published Release protects each Unit it deployed, so a plain delete of the dev variant is refused. <code>--force</code> first takes the entry off the cluster: it empties the Argo CD Application Unit, publishes the apps Space and waits for Argo CD to delete the Application with everything it deployed. In <a href="./d/docs/user/live-walk-release-gate-cleanup-2026-12-08.html">the run of 2026-12-08</a> the command finished in eight seconds, and six seconds after that the Deployment, the Service and the <code>nginx</code> Namespace were all gone. The base was never published, so it needs no <code>--force</code>.</p>
+      <p>Older versions of this page deleted the Application Unit with <code>cub unit delete --space workshop-argo-apps &lt;your-space&gt;-dev</code>. Since ConfigHub v0.11.27 that command is refused with exit status 6, and the run of 2026-12-08 recorded the refusal.</p>
+      <p>The run recorded no clean-up for the files the look wrote on the machine.</p>
     </section>
   </main>
 </div>
 </div>
-<nav class="site-footer" aria-label="More of ConfigHub Workshop"><div class="site-footer-inner"><div class="sf-group"><span class="sf-h">Configs</span><a href="./d/docs/user/model-and-vocabulary.html">How the model works</a><a href="./charts/index.html">Find a configuration</a><a href="./did-this-chart-version-change.html">Did a version change?</a><a href="./did-your-bitnami-chart-stop-pulling.html">Did a chart stop pulling?</a></div><div class="sf-group"><span class="sf-h">Stacks</span><a href="./stack.html">Every stack</a><a href="./compose-a-stack.html">Compose and check a stack</a><a href="./eks-inference.html">Try an EKS GPU inference platform</a><a href="./try-aicr.html">Try NVIDIA AICR for GPUs</a><a href="./d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html">One AICR v1.0.0 recipe</a></div><div class="sf-group"><span class="sf-h">Apps</span><a href="./apps.html">Every app</a><a href="./put-an-app-on-a-platform.html">Put an app on a platform</a><a href="./testing.html">Find a starting configuration</a></div><div class="sf-group"><span class="sf-h">Plugins</span><a href="./plugins.html">Every cub plugin</a><a href="./bring-kubara-into-confighub.html">Kubara platforms</a></div><div class="sf-group"><span class="sf-h">Guides</span><a href="./guides.html">Every Guide</a><a href="./d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a><a href="./try.html">Try it: Redis in ten minutes</a><a href="./demo.html">The ten-minute demo</a><a href="./ai.html">Use with your AI</a><a href="./ask.html">Check my config</a><a href="./promote.html">Promote my config</a></div><div class="sf-group"><span class="sf-h">Docs</span><a href="./docs.html">Docs</a><a href="./config.html">How configuration works</a><a href="./proof.html">Why trust it</a><a href="./known-gaps.html">Known gaps</a><a href="./d/docs/user/what-config-workshop-is.html">What ConfigHub Workshop is</a><a href="./offering.html">Offering</a></div><div class="sf-group sf-cta"><span class="sf-h">ConfigHub</span><a href="https://hub.confighub.com/?utm_source=helm-expt&amp;utm_medium=site&amp;utm_campaign=footer">Upload a result into ConfigHub</a><a href="./confighub.html">ConfigHub Server</a></div></div></nav>
+<nav class="site-footer" aria-label="More of ConfigHub Workshop"><div class="site-footer-inner"><div class="sf-group"><span class="sf-h">Packages</span><a href="./packages.html">Install a package</a><a href="./packages.html#every-package">Every package</a><a href="./packages.html#look-before-you-install">Look first, no account</a></div><div class="sf-group"><span class="sf-h">Configs</span><a href="./d/docs/user/model-and-vocabulary.html">How the model works</a><a href="./charts/index.html">Find a configuration</a><a href="./did-this-chart-version-change.html">Did a version change?</a><a href="./did-your-bitnami-chart-stop-pulling.html">Did a chart stop pulling?</a></div><div class="sf-group"><span class="sf-h">Stacks</span><a href="./stack.html">Every stack</a><a href="./compose-a-stack.html">Compose and check a stack</a><a href="./eks-inference.html">Try an EKS GPU inference platform</a><a href="./try-aicr.html">Try NVIDIA AICR for GPUs</a><a href="./d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html">One AICR v1.0.0 recipe</a></div><div class="sf-group"><span class="sf-h">Apps</span><a href="./apps.html">Every app</a><a href="./put-an-app-on-a-platform.html">Put an app on a platform</a><a href="./testing.html">Find a starting configuration</a></div><div class="sf-group"><span class="sf-h">Plugins</span><a href="./plugins.html">Every cub plugin</a><a href="./bring-kubara-into-confighub.html">Kubara platforms</a></div><div class="sf-group"><span class="sf-h">Guides</span><a href="./guides.html">Every Guide</a><a href="./d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a><a href="./try.html">Try it: Redis in ten minutes</a><a href="./demo.html">The ten-minute demo</a><a href="./ai.html">Use with your AI</a><a href="./ask.html">Check my config</a><a href="./promote.html">Promote my config</a></div><div class="sf-group"><span class="sf-h">Docs</span><a href="./docs.html">Docs</a><a href="./config.html">How configuration works</a><a href="./proof.html">Why trust it</a><a href="./known-gaps.html">Known gaps</a><a href="./d/docs/user/what-config-workshop-is.html">What ConfigHub Workshop is</a><a href="./offering.html">Offering</a></div><div class="sf-group sf-cta"><span class="sf-h">ConfigHub</span><a href="https://hub.confighub.com/?utm_source=helm-expt&amp;utm_medium=site&amp;utm_campaign=footer">Upload a result into ConfigHub</a><a href="./confighub.html">ConfigHub Server</a></div></div></nav>
 </body>
 </html>

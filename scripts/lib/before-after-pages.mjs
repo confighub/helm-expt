@@ -8,7 +8,7 @@ import { installerPackageCommands, uploadPath } from "./entry-next-steps.mjs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { readYamlText, repoRoot } from "./proof-common.mjs";
-import { HELM_EXAMPLES } from "../generate-before-after.mjs";
+import { HELM_EXAMPLES, REALISTIC_APP_JOIN } from "../generate-before-after.mjs";
 
 const ROOT = "examples/before-after";
 const GITHUB = "https://github.com/confighub/helm-expt/tree/main";
@@ -121,6 +121,15 @@ export const BEFORE_AFTER_PAGES = [
     description: "An app's own YAML, then what ConfigHub reads in it: the platform services it needs, and a check of a platform that carries them.",
     card: null,
   },
+  {
+    id: "app-realistic-app",
+    key: "beforeAfterAppRealisticAppHtml",
+    file: "before-after-app-realistic-app.html",
+    kicker: "App",
+    title: "See what a three-tier chat app needs before it runs",
+    description: "The three files of a frontend, a backend and a Postgres database, and what ConfigHub reads in them before anything runs.",
+    card: null,
+  },
 ];
 
 const read = (id, path) => readFileSync(join(repoRoot, ROOT, id, path), "utf8");
@@ -174,13 +183,16 @@ function liveIntro() {
 // The screenshot the example's receipt records, copied into the site next to
 // the page. Its caption says where and when it was taken and what it shows.
 export function beforeAfterAssets() {
-  return BEFORE_AFTER_PAGES.flatMap((page) => {
-    const shot = receipt(page.id).confighub;
-    if (!shot) return [];
-    return [{ site: `before-after/${page.id}-confighub.png`, from: join(ROOT, page.id, shot.file) },
-      ...(shot.graph ? [{ site: `before-after/${page.id}-graph.png`, from: join(ROOT, page.id, shot.graph.file) }] : []),
-      ...(shot.crds ? [{ site: `before-after/${page.id}-crds.png`, from: join(ROOT, page.id, shot.crds.file) }] : [])];
-  });
+  return [
+    { site: "before-after/confighub-pipeline.svg", from: "docs/images/model/confighub-pipeline.svg" },
+    ...BEFORE_AFTER_PAGES.flatMap((page) => {
+      const shot = receipt(page.id).confighub;
+      if (!shot) return [];
+      return [{ site: `before-after/${page.id}-confighub.png`, from: join(ROOT, page.id, shot.file) },
+        ...(shot.graph ? [{ site: `before-after/${page.id}-graph.png`, from: join(ROOT, page.id, shot.graph.file) }] : []),
+        ...(shot.crds ? [{ site: `before-after/${page.id}-crds.png`, from: join(ROOT, page.id, shot.crds.file) }] : [])];
+    }),
+  ];
 }
 
 function liveScreenshot(id, escapeHtml) {
@@ -1031,7 +1043,9 @@ const GITOPS_SIMPLE = [
       "cub function set --space apptique-example-prod --unit frontend --change-desc \"Run three replicas in prod\" set-replicas 3",
       "cub function set --space apptique-example-prod --unit frontend --change-desc \"Give prod the requests and limits of the prod overlay\" set-container-resources server all 200m 128Mi 2"],
     laptop: ["kustomize build prod > prod.yaml", "cub config check prod.yaml"], needs: "kustomize", output: [["check-prod.txt", "cub config check prod.yaml"]], laptopNeeds: "kustomize and the Workshop plugin",
-    laptopNote: "No account needed. This writes out every object prod runs and checks what it installs.", safety: "It touches no cluster.",
+    laptopNote: "Runs locally without an account. This writes out every object prod runs and checks what it installs.", safety: "It touches no cluster.",
+    loadNote: "Run the first line to sign in, then paste the rest. In your organization, this creates the base folder <code>apptique-example-base</code> and two copies, <code>apptique-example-dev</code> and <code>apptique-example-prod</code>, with 4 objects in each.",
+    undoRows: ["cub space delete --recursive apptique-example-prod", "cub space delete --recursive apptique-example-dev", "cub space delete --recursive apptique-example-base", "cub component delete apptique-example"],
     units: "Each copy stores its 4 objects separately.",
     rows: [{ does: "Prod is the base plus an overlay of patches, labels and a namespace, so you work out prod's objects in your head.", instead: "Each environment's copy holds its finished objects, and prod's panel lists only what prod changes." }, { does: "Nothing else. There are no CRDs and no Helm hooks.", instead: "Nothing else to move." }],
   },
@@ -1052,7 +1066,9 @@ const GITOPS_SIMPLE = [
       "cub function set --space checkout-cache-example-prod --unit checkout-cache --change-desc \"Run three replicas in prod\" set-replicas 3",
       "cub function set --space checkout-cache-example-prod --unit checkout-cache --change-desc \"Give prod a 1Gi memory limit\" -- set-yq '.spec.template.spec.containers[0].resources.limits.memory = \"1Gi\"'"],
     laptop: ["kustomize build --enable-helm overlays/prod > prod.yaml", "cub config check prod.yaml"], needs: "kustomize and helm", output: [["check-prod.txt", "cub config check prod.yaml"]], laptopNeeds: "kustomize, helm and the Workshop plugin",
-    laptopNote: "No account needed. This writes out every object prod runs and checks what it installs.", safety: "It touches no cluster.",
+    laptopNote: "Runs locally without an account. This writes out every object prod runs and checks what it installs.", safety: "It touches no cluster.",
+    loadNote: "Run the first line to sign in, then paste the rest. In your organization, this creates the base folder <code>checkout-cache-example-base</code> and three copies for dev, staging and prod, with 2 objects in each.",
+    undoRows: ["for env in prod staging dev base; do cub space delete --recursive checkout-cache-example-$env; done", "cub component delete checkout-cache-example"],
     units: "Each copy stores its 2 objects separately.",
     rows: [{ does: "Kustomize runs Helm every time it builds, so you cannot see what the chart makes without building it.", instead: "Helm runs once, and what it makes becomes the base, with a copy for each environment." }, { does: "Nothing else. The chart has no CRDs and no Helm hooks.", instead: "Nothing else to move." }],
   },
@@ -1066,9 +1082,12 @@ const GITOPS_SIMPLE = [
     facts: [["before/manifests/apptique/prod/deployment.yaml", /replicas: 3/]],
     dir: "gitops/argo/beginner-app-of-apps",
     load: ["cub argo apply . --out onboard", "bash onboard/apply.sh"],
-    laptop: ["cub argo plan ."], output: [["argo-plan.txt", "cub argo plan ."]], needs: "the argo plugin and kustomize", safety: "It touches no cluster, and Argo CD keeps reading Git as it does today. Pointing Argo CD at ConfigHub instead is a separate step, handover.sh, and you choose whether to run it.", ownRepo: "In your own Argo CD repository, run the last line from its root.",
+    laptop: ["cub argo plan ."], output: [["argo-plan.txt", "cub argo plan ."]], needs: "the argo plugin and kustomize", safety: "This touches no live cluster, and Argo CD keeps syncing from Git unless you later choose to switch an Application's source to ConfigHub OCI.", ownRepo: "In your own Argo CD repository, run the last line from its root.",
+    loadNote: "If you want to explore the rendered Applications in hosted ConfigHub, sign in and run these commands to upload the dev and prod copies into your workspace.",
+    undoRows: ["bash onboard/cleanup.sh"],
+    undoNote: "To remove everything <code>onboard/apply.sh</code> created in your workspace, run the generated cleanup script.",
     units: "Each copy keeps everything its Application deploys together, in one place.",
-    rows: [{ does: "A root Application makes other Applications, and each one points at a folder in Git.", instead: "The root and its Applications stay with Argo CD as the control tree. What each Application deploys is a base in ConfigHub, with a copy for its cluster." }, { does: "Argo CD syncs whatever is in Git.", instead: "Argo CD keeps syncing Git. Only handover.sh, a separate step you choose to run, points each Application at ConfigHub instead." }],
+    rows: [{ does: "A root Application makes other Applications, and each one points at a folder in Git.", instead: "The root and its Applications stay with Argo CD as the control tree. What each Application deploys is a base in ConfigHub, with a copy for its cluster." }, { does: "Argo CD syncs whatever is in Git.", instead: "Argo CD keeps syncing Git unless you later run a separate handover script to point an Application at ConfigHub OCI." }],
   },
   {
     id: "argo-applicationset", file: "example-argo-cd-applicationset.html", name: "An Argo CD ApplicationSet", kicker: "Argo CD ApplicationSet",
@@ -1080,7 +1099,10 @@ const GITOPS_SIMPLE = [
     facts: [["before/apps/apptique/overlays/prod/kustomization.yaml", /value: 3/]],
     dir: "gitops/argo/beginner-applicationset",
     load: ["cub argo apply . --prefix appset --out onboard", "bash onboard/apply.sh"],
-    laptop: ["cub argo plan ."], output: [["argo-plan.txt", "cub argo plan ."]], needs: "the argo plugin and kustomize", safety: "It touches no cluster, and Argo CD keeps reading Git as it does today. Pointing Argo CD at ConfigHub instead is a separate step, handover.sh, and you choose whether to run it.", ownRepo: "In your own Argo CD repository, run the last line from its root.",
+    laptop: ["cub argo plan ."], output: [["argo-plan.txt", "cub argo plan ."]], needs: "the argo plugin and kustomize", safety: "This touches no live cluster, and Argo CD keeps syncing from Git unless you later choose to switch an Application's source to ConfigHub OCI.", ownRepo: "In your own Argo CD repository, run the last line from its root.",
+    loadNote: "If you want to explore the rendered Applications in hosted ConfigHub, sign in and run these commands to upload the dev and prod copies into your workspace.",
+    undoRows: ["bash onboard/cleanup.sh"],
+    undoNote: "To remove everything <code>onboard/apply.sh</code> created in your workspace, run the generated cleanup script.",
     units: "Each copy keeps everything its Application deploys together, in one place.",
     rows: [{ does: "An ApplicationSet makes Applications from a template on the cluster, so you never see them before they exist.", instead: "The template is filled in here, one Application per environment, each a copy of one base." }, { does: "The ApplicationSet was applied by hand.", instead: "It stays in the cluster. The report from cub argo plan says handover must patch it or repoint its Applications one by one." }],
   },
@@ -1094,7 +1116,10 @@ const GITOPS_SIMPLE = [
     facts: [["before/apps/prod/kustomization.yaml", /value: 3/]],
     dir: "gitops/flux/beginner",
     load: ["cub flux apply . --require Healthy --out onboard", "CONFIGHUB_OCI=oci.hub.confighub.com bash onboard/apply.sh"],
-    laptop: ["cub flux plan . --require Healthy"], output: [["flux-plan.txt", "cub flux plan . --require Healthy"]], needs: "the flux plugin and kustomize", safety: "It touches no cluster, and Flux keeps reading Git as it does today. Pointing Flux at ConfigHub instead is a separate step, handover.sh, and you choose whether to run it.", ownRepo: "In your own Flux repository, run the last line from its root.",
+    laptop: ["cub flux plan . --require Healthy"], output: [["flux-plan.txt", "cub flux plan . --require Healthy"]], needs: "the flux plugin and kustomize", safety: "This touches no live cluster, and Flux keeps syncing from Git unless you later choose to switch a cluster's Flux source to ConfigHub OCI.", ownRepo: "In your own Flux repository, run the last line from its root.",
+    loadNote: "If you want to explore the fleet UI in hosted ConfigHub, sign in and run these commands to upload the rendered dev and prod copies into your workspace.",
+    undoRows: ["bash onboard/cleanup.sh"],
+    undoNote: "To remove everything <code>onboard/apply.sh</code> created in your workspace, run the generated cleanup script.",
     units: "Each cluster gets its own copy, which holds everything Flux applies to that cluster from the folder.",
     rows: [{ does: "Each cluster's Kustomization points at an overlay in Git, and Flux applies it.", instead: "Each folder becomes a base in ConfigHub with a copy for each cluster. The Kustomization stays in Flux, and after handover it reads ConfigHub instead of Git." }, { does: "flux bootstrap owns flux-system.", instead: "It stays outside ConfigHub, and the report from cub flux plan lists it." }],
   },
@@ -1108,7 +1133,10 @@ const GITOPS_SIMPLE = [
     facts: [["before/apps/prod/kustomization.yaml", /newTag: 1\.26\.3-alpine/], ["before/apps/prod/kustomization.yaml", /value: 4/]],
     dir: "gitops/flux/expert-fleet",
     load: ["cub flux apply . --require Healthy --prefix fleet --out onboard", "CONFIGHUB_OCI=oci.hub.confighub.com bash onboard/apply.sh"],
-    laptop: ["cub flux plan . --require Healthy"], output: [["flux-plan.txt", "cub flux plan . --require Healthy"]], needs: "the flux plugin and kustomize", safety: "It touches no cluster, and Flux keeps reading Git as it does today. Pointing Flux at ConfigHub instead is a separate step, handover.sh, and you choose whether to run it.", ownRepo: "In your own Flux repository, run the last line from its root.",
+    laptop: ["cub flux plan . --require Healthy"], output: [["flux-plan.txt", "cub flux plan . --require Healthy", "<code>cub flux plan . --require Healthy</code> reads the Git repository locally without touching a cluster. In the summary below, <code>4 layers</code> are the Flux Kustomization folders and <code>10 variants</code> are the rendered cluster copies.", true]], needs: "the flux plugin and kustomize", safety: "This touches no live cluster, and Flux keeps syncing from Git unless you later choose to switch a cluster's Flux source to ConfigHub OCI.", ownRepo: "In your own Flux repository, run the last line from its root.",
+    loadNote: "If you want to explore the fleet UI in hosted ConfigHub, sign in and run these commands to upload the rendered <code>dev-1</code>, <code>staging-1</code> and <code>prod-1</code> copies into your workspace.",
+    undoRows: ["bash onboard/cleanup.sh"],
+    undoNote: "To remove everything <code>onboard/apply.sh</code> created in your workspace, run the generated cleanup script.",
     units: "Each cluster gets its own copy, which holds everything Flux applies to that cluster from the folder.",
     rows: [{ does: "Image automation writes new tags into the dev overlay.", instead: "It keeps doing so, and the report from cub flux plan names it, so you know dev's version can change without a review." }, { does: "A HelmRelease pins edge-router to 2.4.x, so its version can change at any reconcile.", instead: "The report from cub flux plan says to pin one exact version, so what runs changes only when a release says so." }],
   },
@@ -1135,9 +1163,10 @@ const APP_SIMPLE = [
       "cub function set --space shop-web-prod --unit shop-web --change-desc \"Run five replicas in prod\" set-replicas 5",
     ],
     laptop: ["cub app check shop-web", "cub stack sandbox shop-platform"], output: [["app-check.txt", "cub app check shop-web.yaml", "<code>cub app check</code> printed this for shop-web."], ["stack-sandbox.txt", "cub stack sandbox shop-platform"]], needs: "the Workshop plugin",
-    laptopNote: "No account needed. The first line lists what the app needs, and the second checks it on a platform that carries those.",
+    laptopNote: "Runs locally without an account. The first line lists what the app needs, and the second checks it on a platform that carries those.",
     safety: "It touches no cluster.",
-    loadNote: "Run the first line to sign in, then paste the rest. It saves the app as a base in your organization, and makes a dev and a prod copy of it. Each copy holds 6 objects, the app's 5 and its namespace.",
+    loadNote: "Run the first line to sign in, then paste the rest. In your organization, this creates the base folder <code>shop-web-base</code> and two copies, <code>shop-web-dev</code> and <code>shop-web-prod</code>, with 6 objects in each.",
+    undoRows: ["cub space delete --recursive shop-web-prod", "cub space delete --recursive shop-web-dev", "cub space delete --recursive shop-web-base", "cub component delete shop-web"],
     units: "Each copy holds 6 objects in ConfigHub, the app's 5 and its namespace.",
     rows: [
       { does: "The Ingress expects an nginx ingress controller, and nothing in the files says so. Without one, nobody can reach the shop.", instead: "You're told it needs an ingress controller before you deploy, and the platform check finds one in shop-platform." },
@@ -1183,7 +1212,7 @@ const HOOK_STORIES = {
   "helm-cert-manager": {
     jobs: ["cert-manager-startupapicheck"], covers: [],
     does: "Runs a Job after installing that waits until the cert-manager API answers.",
-    instead: "It is left out. It only waits and checks, so nothing you need goes with it.",
+    instead: "Left out of the rendered YAML because Argo CD, Flux, or kubectl rollout status can wait directly for the cert-manager webhook Deployment instead of running a separate probe Job.",
   },
   "helm-argo-cd": {
     jobs: ["argo-cd-argocd-redis-secret-init"], covers: ["argocd/argocd-redis"],
@@ -1329,7 +1358,7 @@ const prodThree = (what) => `Dev only adds a label. Prod also runs three replica
 const recorded = "Every change is written down with the reason you gave, so how prod differs never lives only in someone's head.";
 const HELM_HUMAN = {
   "helm-redis": {
-    plan: "Here it says to create the Secret redis/redis-existing-secret, which holds the password, before you deploy.",
+    plan: "Before deploying Redis as plain YAML, create the Secret redis/redis-existing-secret so Redis reads your password from it.",
     planFacts: (f) => [planHas(f, "redis/redis-existing-secret")],
     lead: "You run Redis as a fast cache or queue beside your app. Its Helm chart makes up a new password every time it runs, so two installs with the same settings never match.",
     sentences: [
@@ -1342,7 +1371,7 @@ const HELM_HUMAN = {
       variantDoes("helm-redis", /redis-replicas.*set-replicas 1/), variantDoes("helm-redis", /redis-master.*set-container-resources/), reasons("helm-redis")],
   },
   "helm-postgresql": {
-    plan: "Here it says to create the Secret postgresql/postgresql-auth, which holds the administrator password, before you deploy.",
+    plan: "Before deploying PostgreSQL as plain YAML, create the Secret postgresql/postgresql-auth so the database reads your administrator password from it.",
     planFacts: (f) => [planHas(f, "postgresql/postgresql-auth")],
     lead: "You run PostgreSQL to keep your app's data. Its Helm chart makes up a new administrator password every time it runs, so a reinstall can leave the password out of step with the database.",
     sentences: [
@@ -1354,7 +1383,7 @@ const HELM_HUMAN = {
     facts: (f) => [[f.rerendered.length > 0, "two renders no longer differ"], holds(f, 6), replicasOf(f, "postgresql", 1), variantDoes("helm-postgresql", /set-replicas 3/), reasons("helm-postgresql")],
   },
   "helm-ingress-nginx": {
-    plan: "Here it says the admission webhook's certificate, which Helm's two hidden Jobs would have made, must be on the cluster before you deploy.",
+    plan: "Before deploying ingress-nginx as plain YAML, make sure the webhook certificate Secret ingress-nginx/ingress-nginx-admission is on the cluster, since Helm's two hidden Jobs used to create it.",
     planFacts: (f) => [planHas(f, "ingress-nginx/ingress-nginx-admission"), [/hook/i.test(f.plan.find((step) => step.id === "ingress-nginx/ingress-nginx-admission")?.detail ?? ""), "the plan no longer says the hook Jobs made the certificate"]],
     lead: "You install ingress-nginx so traffic from outside the cluster reaches your services. While it installs, its chart runs two hidden Jobs to make a certificate, and you never see them.",
     sentences: [
@@ -1367,7 +1396,7 @@ const HELM_HUMAN = {
       replicasOf(f, "ingress-nginx-controller", 1), variantDoes("helm-ingress-nginx", /set-replicas 3/), reasons("helm-ingress-nginx")],
   },
   "helm-kube-prometheus-stack": {
-    plan: "Here it says to put the ten new kinds in first, then run the chart's two setup Jobs in order to make and wire in the webhook certificate, and then remove the Jobs.",
+    plan: "Deploying kube-prometheus-stack as plain YAML takes three steps around the objects. Apply the ten CRDs first, run the two webhook setup Jobs in order, and then remove those Jobs.",
     planFacts: (f) => [kinds(f, "CustomResourceDefinition", 10), [f.hooks.filter((doc) => doc.kind === "Job").length === 2, "the chart no longer runs two setup Jobs"], planHas(f, "preflight-or-presync-crd-apply", "preserve-ordering", "preserve-cleanup-policy")],
     lead: "You install kube-prometheus-stack to get Prometheus, Grafana and alerting in one go. It makes 125 objects, runs setup Jobs and adds ten new kinds of object, and you see none of it until Helm has run.",
     sentences: [
@@ -1380,7 +1409,7 @@ const HELM_HUMAN = {
       planHas(f, "preflight-or-presync-crd-apply", "preserve-ordering"), replicasOf(f, "kube-prometheus-stack-operator", 1), variantDoes("helm-kube-prometheus-stack", /set-replicas 3/), reasons("helm-kube-prometheus-stack")],
   },
   "helm-cert-manager": {
-    plan: "Here it says to put the six CRDs in first, and never to let Argo CD or Flux delete them when they prune, because deleting a CRD deletes every object of that kind.",
+    plan: "Deploying cert-manager as plain YAML takes two rules around the objects. Apply the six CRDs before any Certificate or Issuer, and mark those CRDs so Argo CD or Flux never prunes them.",
     planFacts: (f) => [kinds(f, "CustomResourceDefinition", 6), planHas(f, "crd-ordering", "prune-protection")],
     lead: "You install cert-manager so your services get TLS certificates without anyone renewing them by hand. Its Helm chart is a stack of templates, and you only see what it makes after Helm has run.",
     sentences: [
@@ -1393,7 +1422,7 @@ const HELM_HUMAN = {
       kinds(f, "CustomResourceDefinition", 6), planHas(f, "crd-ordering", "prune-protection")],
   },
   "helm-argo-cd": {
-    plan: "Here it says to create the Secret that holds the Redis password, to put the three CRDs in first, and never to let a prune delete them.",
+    plan: "Deploying Argo CD as plain YAML takes three steps around the objects. Create the Redis password Secret, apply the three CRDs first, and mark those CRDs so a prune never deletes them.",
     planFacts: (f) => [kinds(f, "CustomResourceDefinition", 3), planHas(f, "argocd/argocd-redis", "crd-ordering", "prune-protection")],
     lead: "You install Argo CD so your clusters follow what's in Git. Before it installs, its chart runs a hidden Job to make a password for Argo CD's own Redis.",
     sentences: [
@@ -1406,7 +1435,7 @@ const HELM_HUMAN = {
       replicasOf(f, "argo-cd-argocd-server", 1), variantDoes("helm-argo-cd", /set-replicas 3/), reasons("helm-argo-cd")],
   },
   "helm-external-secrets": {
-    plan: "Here it says to put the 25 CRDs in first, and that the webhook's empty Secret is filled in on the cluster after apply.",
+    plan: "Deploying External Secrets as plain YAML takes two notes around the objects. Apply the 25 CRDs first, and leave the empty webhook Secret for cert-controller to fill in after apply.",
     planFacts: (f) => [kinds(f, "CustomResourceDefinition", 25), planHas(f, "crd-ordering", "external-secrets/external-secrets-webhook")],
     lead: "You install External Secrets so your apps read passwords from a vault instead of from Git. Its chart adds 25 new kinds of object, and one of its Secrets ships empty for the cluster to fill in.",
     sentences: [
@@ -1432,7 +1461,7 @@ const HELM_HUMAN = {
       replicasOf(f, "metrics-server", 1), variantDoes("helm-metrics-server", /set-replicas 3/), reasons("helm-metrics-server")],
   },
   "helm-gatekeeper": {
-    plan: "Here it says to check the cluster is ready for the webhook before you apply, to put the 17 CRDs in first and wait until they are ready, and then to check that the controller, the audit and the webhook come up, which is the work Helm's hidden Jobs did.",
+    plan: "Deploying Gatekeeper as plain YAML needs three rollout steps around the objects. Check webhook prerequisites before apply, apply the 17 CRDs first until established, and wait for the controller, audit, and webhook Deployments to become ready.",
     planFacts: (f) => [kinds(f, "CustomResourceDefinition", 17), planHas(f, "preflight-or-presync", "crd-ordering", "lifecycle"), [/controller-manager-ready.*audit-ready.*webhook/.test(f.plan.find((step) => step.id === "lifecycle")?.detail ?? ""), "the plan no longer checks the controller, the audit and the webhook in that order"]],
     lead: "You install Gatekeeper to stop objects that break your rules from reaching the cluster. Its chart runs hidden Jobs before and after installing, and adds 17 new kinds of object.",
     sentences: [
@@ -1445,7 +1474,7 @@ const HELM_HUMAN = {
       replicasOf(f, "gatekeeper-audit", 1), variantDoes("helm-gatekeeper", /gatekeeper-audit.*set-replicas 3/), reasons("helm-gatekeeper")],
   },
   "helm-gpu-operator": {
-    plan: "Here it says to apply the new CRDs before an upgrade, and after you delete the operator, to run the Job that removes its labels from your nodes.",
+    plan: "Operating the NVIDIA GPU Operator as plain YAML takes two lifecycle steps around the objects. Apply the updated CRDs before an upgrade, and run the node-label cleanup Job after uninstall.",
     planFacts: (f) => [planHas(f, "lifecycle-action-pre-upgrade", "lifecycle-action-post-delete")],
     lead: "You install the NVIDIA GPU Operator so pods can use your GPUs without anyone setting up each node by hand. Its chart runs a hidden Job before each upgrade and another after you uninstall.",
     sentences: [
@@ -1463,19 +1492,12 @@ const HELM_HUMAN = {
 // The first-time pages say object, folder and copy. ConfigHub's own words
 // (Unit, Space, variant) stay on the details pages and in the commands, and
 // one sentence beside the commands says which cub word means which.
-// A first-time reader meets "the plan" on a Helm page, so the page says what
-// it is, what this chart's plan says, and who carries it out.
-const PLAN_IS = "The plan is what Helm did for you that plain YAML can't do on its own.";
-const PLAN_WHO = "Helm ran these steps out of sight. Now they are a checklist you can read, and whoever deploys carries it out, by hand or with their deploy tool's own settings. Nothing runs it for you.";
-const planParagraph = (name, plan) => `<p class="ex-plan"><strong>What the plan is.</strong> ${PLAN_IS} ${plan ? `${plan} ${PLAN_WHO}` : `${name} needs none, because plain YAML carries everything its chart does.`}</p>`;
+// A first-time reader meets "the plan" on a Helm page after seeing the
+// concrete steps around this chart's YAML.
+const PLAN_AFTER = "Plain YAML in GitOps never runs Helm hooks on its own. Alongside the rendered YAML, a short checklist file (the chart's plan) writes those steps down so you can map them to Argo CD sync waves or Flux dependsOn.";
+const planParagraph = (name, plan) => `<p class="ex-plan"><strong>Steps outside the YAML.</strong> ${plan ? `${plan} ${PLAN_AFTER}` : `${name} needs no extra ordering or setup steps, so no separate plan file is needed alongside the rendered YAML.`}</p>`;
 const PRODUCT_WORDS = /\b(Units?|Spaces?|[Vv]ariants?)\b/;
 const plainWords = (text) => text.replace(/\bvariants\b/g, "copies").replace(/\bvariant\b/g, "copy").replace(/\bUnits\b/g, "objects").replace(/\bUnit\b/g, "object").replace(/\bapps layer\b/g, "apps folder");
-function cubWordsNote(rows) {
-  const words = [[/--space |cub space /, "a <code>space</code> is a folder"], [/--unit /, "a <code>unit</code> is an object"], [/cub variant |--variant /, "a <code>variant</code> is a copy"]]
-    .filter(([pattern]) => rows.some((row) => pattern.test(row))).map(([, said]) => said);
-  if (!words.length) return "";
-  return ` The commands use cub's own words. Here ${words.length === 1 ? words[0] : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`}.`;
-}
 // What ConfigHub is, under every example page's opening, for a reader who has
 // never heard of it. Newcomer readers could not tell why they would care, so
 // it starts from the problem this kind of page solves. It leaves the plan to
@@ -1492,9 +1514,9 @@ const READ_FIRST = {
   App: ["An app's files don't say what a cluster must already have, so you find out only when a move fails.", () => "This page shows one example app checked against a cluster's needs before the move."],
 };
 // What the page offers ends the page's first paragraph, because readers
-// judged the page there. The next paragraph says what you review today,
-// what ConfigHub is and how a deploy tool reads from it.
-const WHAT_CONFIGHUB = "ConfigHub is a hosted service that stores that finished YAML, one object at a time, with every change and the reason for it. Argo CD or Flux pull it from ConfigHub the way they pull a chart from an OCI registry, in place of the Git folder they read today. The rest of your Git stays as it is. This site, the ConfigHub Workshop, is a public set of examples for that service. Its Catalog holds charts it has already rendered and tested, with the evidence on GitHub.";
+// judged the page there. The next paragraph leads with free local inspection,
+// then says when a team uses hosted ConfigHub and how OCI releases stay portable.
+const WHAT_CONFIGHUB = "You can read the rendered YAML on GitHub in your browser or check files locally with ConfigHub's open-source CLI (cub), for free and without an account. When a team wants shared change history, environment promotion, and release approvals, hosted ConfigHub stores your shared base YAML and one linked copy per environment. ConfigHub publishes each approved environment as a standard OCI bundle that Argo CD or Flux pulls, while your application code stays in Git. Every bundle exports plain Kubernetes YAML, so you can leave at any time without lock-in.";
 function whatConfigHub(kicker, name) {
   if (!READ_FIRST[kicker]) return { shows: "", opening: "" };
   const [problem, shows] = READ_FIRST[kicker];
@@ -1503,17 +1525,15 @@ function whatConfigHub(kicker, name) {
 
 // Every reader in the newcomer trials asked why they would not just keep the
 // rendered YAML in Git, and asked it as soon as the opening named Git. These
-// are the three answers, first on the page. A Helm page's objects come from the Catalog; the other pages start
-// from the reader's own repository.
-function whyNotGit(name) {
+// are the three answers, first on the page, including a zero-install link to
+// read the rendered YAML in the browser and a link to confighub.com for hosted tiers.
+function whyNotGit({ name, escapeHtml, previewUrl, previewText, plansUrl }) {
   return {
     heading: name ? "Why not just commit helm template output to Git?" : "Why not just keep the finished YAML in Git?",
     items: [
-      ["History and review.", "ConfigHub keeps each change with who made it and why, and moving a change to prod can require someone's approval."],
-      ["One base, many environments.", "Each environment is a copy of one base. Fix the base once, pass the fix on to each copy when you choose, and each copy keeps its own changes."],
-      ["A tested starting point.", name
-        ? `These ${name} objects come from the Workshop's Catalog, which rendered and checked them, so you start from objects someone has already looked at.`
-        : "The charts in the Workshop's Catalog have already been rendered and checked, so anything you add from it starts from objects someone has already looked at."],
+      ["Release gates beyond branch diffs.", escapeHtml("A Git pull request diffs templates or duplicate files in a branch, whereas ConfigHub gates the exact rendered objects and publishes a pinned OCI release only after approval.")],
+      ["Linked environment copies instead of folder sprawl.", escapeHtml("Committing rendered YAML per cluster duplicates thousands of lines in Git, whereas ConfigHub links dev, staging, and prod to one base while keeping each environment's overrides.")],
+      ["Free local inspection and plain YAML out.", `You can <a href="${escapeHtml(previewUrl)}">${escapeHtml(previewText)}</a> in your browser or run local checks without an account. Outputs stay standard Kubernetes YAML and OCI with no lock-in, and <a href="${escapeHtml(plansUrl)}">confighub.com</a> lists hosted team tiers.`],
     ],
   };
 }
@@ -1522,21 +1542,37 @@ function whyNotGit(name) {
 // reader sees the tool's own output before installing anything. Readers asked
 // for the output shown, not described. Each block names a command the receipt
 // records, and the build fails when the receipt no longer holds it.
+function fluxReportExcerpt(check, id, lines) {
+  const appsHeading = lines.find((line) => /^apps\s+\(/.test(line));
+  const inFlight = lines.find((line) => /^\s+in flight\s+/.test(line));
+  check(appsHeading && inFlight, `${ROOT}/${id}/transcripts/flux-plan.txt no longer has the apps heading and in-flight line`);
+  return [...lines.slice(0, 5), "", appsHeading, inFlight];
+}
+
+function checkReportExcerpt(lines) {
+  const sloganAt = lines.findIndex((line) => /Free look before you install\. Compose it into a cub stack/.test(line));
+  if (sloganAt < 0) return null;
+  let end = sloganAt;
+  while (end > 0 && lines[end - 1].trim() === "") end -= 1;
+  return lines.slice(0, end);
+}
+
 function recordedOutput({ check, escapeHtml }, id, rec, { intro, look = "", blocks, after = "" }) {
-  const shown = blocks.map(({ said, file, command }) => {
+  const shown = blocks.map(({ said, file, command, foldFull = false }) => {
     check(rec.files[`transcripts/${file}`], `${ROOT}/${id}/receipt.json does not pin transcripts/${file}, and the page shows it`);
     check(rec.commands.includes(command), `${ROOT}/${id}/receipt.json no longer records "${command}", and the page says it printed transcripts/${file}`);
     const lines = transcriptLines(read(id, `transcripts/${file}`));
-    return { said, lines };
+    const excerpt = foldFull ? fluxReportExcerpt(check, id, lines) : checkReportExcerpt(lines);
+    return { said, lines, excerpt };
   });
-  const text = shown.flatMap(({ lines }) => lines).join("\n");
-  const words = [[/\bvariants?\b/, "a <code>variant</code> is a copy"], [/\bTarget\b/, "a <code>Target</code> is a cluster"], [/\bSpaces?\b/, "a <code>Space</code> is a folder"], [/\bUnits?\b/, "a <code>Unit</code> is an object"]]
-    .filter(([pattern]) => pattern.test(text)).map(([, said]) => said);
-  const wordsNote = words.length ? ` The output uses cub's own words. Here ${words.length === 1 ? words[0] : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`}.` : "";
-  return `<p class="ex-out-h"><strong>${escapeHtml(intro)}</strong> This is the recorded output from ${escapeHtml(rec.recordedOn)}, made with cub ${escapeHtml(rec.tools.cub)}, so you can read it before you install anything.${look ? ` ${escapeHtml(look)}` : ""}${wordsNote}</p>
-${shown.map(({ said, lines }) => `          <p class="ex-note">${said}</p>
+  return `<p class="ex-out-h"><strong>${escapeHtml(intro)}</strong> This is the recorded output from ${escapeHtml(rec.recordedOn)}, made with cub ${escapeHtml(rec.tools.cub)}, so you can read it before you install anything.${look ? ` ${escapeHtml(look)}` : ""}</p>
+${shown.map(({ said, lines, excerpt }) => excerpt
+    ? `          <p class="ex-note">${said}</p>
+          <pre class="ex-code ex-out"><code>${excerpt.map((line) => escapeHtml(line)).join("\n")}</code></pre>
+          <details class="ex-show"><summary>Show the whole report</summary><pre class="ex-code ex-report"><code>${lines.map((line) => escapeHtml(line)).join("\n")}</code></pre></details>`
+    : `          <p class="ex-note">${said}</p>
           <pre class="ex-code ex-out"><code>${lines.map((line) => escapeHtml(line)).join("\n")}</code></pre>`).join("\n")}
-          <p class="ex-note"><a href="${GITHUB}/${ROOT}/${id}">The recorded files and their receipt</a> hold every input and output.${after}</p>`;
+          <p class="ex-note"><a href="${GITHUB}/${ROOT}/${id}">Every input and output file from that run</a> is on GitHub.${after}</p>`;
 }
 
 // Which lines of the two checks a Helm page's reader should compare, counted
@@ -1556,16 +1592,31 @@ function whereToLook({ check }, id) {
   }
   const before = [hooks ? `${hooks} Helm hooks` : "", crdsAfter > crdsBefore ? `${crdsBefore ? `${crdsBefore} of the ${crdsAfter}` : `none of the ${crdsAfter}`} CRDs` : ""].filter(Boolean).join(" and ");
   const after = [hooks ? "no hooks" : "", crdsAfter > crdsBefore ? `all ${crdsAfter} CRDs` : ""].filter(Boolean).join(" and ");
-  return `Compare the lines under Lifecycle work. What helm template writes has ${before}. What the Catalog keeps has ${after}.`;
+  return `Compare the lines under Lifecycle work. Plain helm template output has ${before}. The pre-rendered YAML on this page has ${after}${hooks ? ", and the table above shows how each hook is handled" : ""}.`;
 }
 
-function simpleLayout(h, { id, beforeLabel, beforeHtml, beforeNote, shot, afterLabel, afterNote, afterExtra = "", graphCaption = "Prod is a copy of the base that lists its own changes", graphNote = "", rows, rowsHeading, rowsColumns, sentences, planHtml = "", whyNot, loadRows, loadNote, laptopRows, laptopNote, output, needs, laptopNeeds = needs, credits, wide }) {
-  const { escapeHtml, commandBlock, signupUrl } = h;
+function simpleLayout(h, { id, beforeLabel, beforeHtml, beforeNote, shot, afterLabel, afterNote, afterExtra = "", graphCaption = "Prod is a copy of the base that lists its own changes", graphNote = "", rows, rowsHeading, rowsColumns, sentences, planHtml = "", notesHtml = "", whyNot, previewUrl, previewButtonLabel, loadRows, loadNote, undoRows, undoNote = "To remove everything loading created in your organization, delete the copies first, then the base folder and component.", laptopRows, laptopNote, output, needs, laptopNeeds = needs, credits, wide }) {
+  const { check, escapeHtml, commandBlock, signupUrl, plansUrl } = h;
+  check(undoRows?.length > 0, `${ROOT}/${id}: simpleLayout has no undo commands beside Load it into your ConfigHub`);
+  check(previewUrl && previewButtonLabel, `${ROOT}/${id}: simpleLayout has no zero-install browser YAML link`);
   const details = BEFORE_AFTER_PAGES.find((row) => row.id === id).file;
-  return `    <section aria-labelledby="why-not-git" class="ex">
+  const pluginInstallNote = /Workshop plugin/.test(laptopNeeds)
+    ? ` Add the Workshop plugin with <code>${escapeHtml(h.workshopInstall)}</code>.`
+    : /package plugin/.test(laptopNeeds)
+      ? ` Add the package plugin with <code>${escapeHtml(h.installerInstall ?? "cub plugin install confighub/installer")}</code>.`
+      : "";
+  const laptopRequirementHtml = laptopNeeds === "curl"
+    ? `<p class="ex-note">Uses standard <code>curl</code> and <code>grep</code> with no custom CLI install. To also run the static lifecycle check below on your own YAML, install ConfigHub's open-source CLI (<a href="./try.html#install-cub">cub</a>) and add its check plugin with <code>${escapeHtml(h.workshopInstall)}</code>.</p>`
+    : `<p class="ex-note">To run this command locally, install ConfigHub's open-source CLI (<a href="./try.html#install-cub">cub</a>) with ${escapeHtml(laptopNeeds)}.${pluginInstallNote}</p>`;
+  return `    <figure class="ex-card ex-graph">
+      <figcaption>How a change reaches your cluster</figcaption>
+      <img src="./before-after/confighub-pipeline.svg" alt="Two-row pipeline diagram from left to right. Today, Git holds chart templates, values or Kustomize overlays, and Helm, Argo CD or Flux renders them at deploy time on the cluster. With ConfigHub, your app code stays in Git and CI renders plain YAML once (or you start from a tested chart on this site), ConfigHub stores the shared base and one copy per environment with its change history and approvals, ConfigHub publishes a pinned OCI release, and Argo CD or Flux pulls that release into your cluster.">
+      <p class="ex-note">ConfigHub publishes OCI releases and holds no credentials to your cluster.</p>
+    </figure>
+    <section aria-labelledby="why-not-git" class="ex">
       <h2 id="why-not-git" class="ex-went-h">${escapeHtml(whyNot.heading)}</h2>
       <ul class="ex-why">
-        ${whyNot.items.map(([lead, rest]) => `<li><strong>${escapeHtml(lead)}</strong> ${escapeHtml(rest)}</li>`).join("\n        ")}
+        ${whyNot.items.map(([lead, restHtml]) => `<li><strong>${escapeHtml(lead)}</strong> ${restHtml}</li>`).join("\n        ")}
       </ul>
     </section>
     <section aria-labelledby="pictures" class="ex">
@@ -1602,22 +1653,25 @@ ${rows.map((row) => `          <tr><td>${escapeHtml(row.does)}</td><td>${escapeH
         </tbody>
       </table>
       <div class="ex-actions">
-        <details class="ex-button"><summary>Load it into your ConfigHub</summary>
-          <p class="installer-command-note">${loadNote}${cubWordsNote(loadRows)}</p>
-          ${commandBlock(loadRows.map((cmd) => ({ cmd })))}
-          <p class="ex-note">You need a <a href="${signupUrl}">ConfigHub account</a> and <a href="./try.html#install-cub">cub</a>, ConfigHub's command-line tool${needs === "no plugin" ? "" : `, with ${escapeHtml(needs)}`}.</p>
-        </details>
+        <a class="ex-link-button" href="${escapeHtml(previewUrl)}">${escapeHtml(previewButtonLabel)}</a>
         <details class="ex-button"><summary>Try it on your laptop</summary>
           <p class="installer-command-note">${laptopNote}</p>
           ${commandBlock(laptopRows.map((cmd) => ({ cmd })))}
-          <p class="ex-note">You need <a href="./try.html#install-cub">cub</a>, ConfigHub's command-line tool, with ${escapeHtml(laptopNeeds)}.${/Workshop plugin/.test(laptopNeeds) ? ` Install the Workshop plugin with <code>${escapeHtml(h.workshopInstall)}</code>.` : ""}</p>
+          ${laptopRequirementHtml}
           ${output}
+        </details>
+        <details class="ex-button"><summary>Load it into your ConfigHub</summary>
+          <p class="installer-command-note">${loadNote}</p>
+          ${commandBlock(loadRows.map((cmd) => ({ cmd })))}
+          <p class="ex-note">${undoNote}</p>
+          ${commandBlock(undoRows.map((cmd) => ({ cmd })))}
+          <p class="ex-note">Loading into hosted ConfigHub needs a <a href="${signupUrl}">ConfigHub account</a> and <a href="./try.html#install-cub">cub</a>${needs === "no plugin" ? "" : ` with ${escapeHtml(needs)}`}. Exported bundles stay plain Kubernetes YAML and OCI, and <a href="${plansUrl}">confighub.com</a> lists hosted team tiers.</p>
         </details>
       </div>
       <p class="ex-more"><a href="./${details}">Show me the details</a> (for experienced users)</p>
       <p class="ex-note ex-credits">${escapeHtml(credits)}</p>
     </section>
-`;
+${notesHtml}`;
 }
 
 // A Helm page in the reader's words. The pictures say what to look at, what
@@ -1628,9 +1682,20 @@ function humanHelmLayout(h, { id, page, f, shot, human, excerpt, bundleLoad, set
   const details = BEFORE_AFTER_PAGES.find((row) => row.id === id).file;
   const load = BUNDLE_LOADS[id];
   h.check(load || f.rec.installer?.manifests, `${ROOT}/${id}: the receipt has no installer manifest count; record it with --generate`);
+  const previewUrl = f.listing?.flattened?.objectsUrl;
+  h.check(previewUrl, `${ROOT}/${id}: listing has no flattened.objectsUrl for zero-install browser preview`);
+  const rawObjectsUrl = previewUrl.replace("https://github.com/confighub/helm-expt/blob/main/", "https://raw.githubusercontent.com/confighub/helm-expt/main/");
+  const localYaml = `${page.space.replace(/-example$/, "")}.yaml`;
+  const previewText = `read all ${f.after.length} rendered ${page.name} objects on GitHub`;
+  const previewButtonLabel = `Read all ${f.after.length} rendered ${page.name} objects on GitHub (no install)`;
+  const variants = PLAIN_VARIANTS[id]?.variants ?? ["dev", "prod"];
+  const variantFolders = variants.length === 2 ? `<code>${escapeHtml(page.space)}-dev</code> and <code>${escapeHtml(page.space)}-prod</code>` : `<code>${escapeHtml(page.space)}-prod</code>`;
   const makes = load
-    ? `Each object is stored on its own, with a README${load.planDocs ? `, and the plan comes with them as ${load.planDocs} short documents` : ""}.`
-    : "Each object is stored on its own, with a record of the install.";
+    ? `That base folder holds ${load.units} items, including all ${f.after.length} Kubernetes objects, a README${load.planDocs ? ` and ${load.planDocs} plan documents` : ""}.`
+    : `That base folder holds all ${f.after.length} Kubernetes objects and a record of the install.`;
+  const changeNote = id === "helm-redis"
+    ? "Dev runs one read replica, and prod gives the Redis master its own requests and limits."
+    : `Prod runs three replicas of ${PLAIN_VARIANTS[id].what}.`;
   const dates = shot.graph && shot.graph.takenOn !== shot.takenOn ? `, the image line on ${shot.takenOn} and prod on ${shot.graph.takenOn}` : ` on ${shot.takenOn}`;
   return {
     id, shot, beforeLabel: "Before: what you edit today",
@@ -1640,24 +1705,31 @@ function humanHelmLayout(h, { id, page, f, shot, human, excerpt, bundleLoad, set
     afterNote: "The image is written out as a plain value you can read and change, and so is every other field.",
     graphCaption: "Each environment is a copy of one shared base",
     graphNote: `The settings every environment shares are stored once, as the base. ${human.graphNote}`,
-    sentences: human.sentences, planHtml: planParagraph(escapeHtml(page.name), human.plan && escapeHtml(human.plan)), whyNot: whyNotGit(page.name),
+    sentences: human.sentences, planHtml: planParagraph(escapeHtml(page.name), human.plan && escapeHtml(human.plan)),
+    whyNot: whyNotGit({ name: page.name, escapeHtml, previewUrl, previewText, plansUrl: h.plansUrl }),
+    previewUrl, previewButtonLabel,
     rows: helmRows(id, f, h.check, shot),
     rowsHeading: "What Helm does without showing you", rowsColumns: ["What Helm does", "What you get instead"],
     loadRows: ["cub auth login", bundleLoad || `${setupHere} && cub installer upload --work-dir ./${page.space} --space ${page.space} && cub component create ${page.space} && cub space update --patch ${page.space} --component ${page.space}`, ...(HELM_VARIANTS[id]?.rows ?? [])],
-    loadNote: `Run the first line to sign in, then paste the rest. It saves the ${escapeHtml(page.name)} ${bundleLoad ? "OCI bundle" : "package"} in your organization, in a folder called <code>${escapeHtml(page.space)}</code>. ${makes}${HELM_VARIANTS[id] ? ` ${escapeHtml(HELM_VARIANTS[id].note)}` : ""} It touches no cluster.`,
-    laptopRows: [`${setupHere} && ls ./${page.space}/out/manifests`],
-    laptopNote: `No account needed. This fetches the ${escapeHtml(page.name)} package and writes every object into a folder you can open. To check your own chart and values instead, see <a href="./ask.html">Is my configuration right?</a>`,
-    needs: bundleLoad ? "no plugin" : "its installer plugin and kustomize",
-    laptopNeeds: "its installer plugin and kustomize",
+    loadNote: `If you want to try linked environment copies and approvals in hosted ConfigHub, sign in and paste the commands below. In your workspace, this creates the base folder <code>${escapeHtml(page.space)}</code> and ${variants.length === 2 ? "two copies," : "one copy,"} ${variantFolders}. ${makes} ${escapeHtml(changeNote)} It touches no cluster.`,
+    undoRows: [...variants.slice().reverse().map((variant) => `cub space delete --recursive ${page.space}-${variant}`), `cub space delete --recursive ${page.space}`, `cub component delete ${page.space}`],
+    laptopRows: [`curl -fsSL ${rawObjectsUrl} -o ${localYaml}`, `grep '^kind:' ${localYaml} | sort | uniq -c`],
+    laptopNote: `Download the rendered ${escapeHtml(page.name)} YAML onto your laptop and list every Kubernetes object kind it installs, with no account or custom CLI needed. You can also <a href="${escapeHtml(previewUrl)}">${escapeHtml(previewText)}</a> or <a href="./ask.html">check your own chart and values in the browser</a>.`,
+    needs: bundleLoad ? "no plugin" : "the package plugin and kustomize",
+    laptopNeeds: "curl",
     output: recordedOutput(h, id, f.rec, {
-      intro: "What the check finds.", look: whereToLook(h, id),
+      intro: "What the static check finds.", look: whereToLook(h, id),
       blocks: [
-        { said: "The Workshop ran <code>cub config check</code> on what <code>helm template</code> writes for this chart, and it printed this.", file: "check-before.txt", command: "cub config check before.yaml" },
-        { said: "It ran the same check on the objects the Catalog keeps, and it printed this.", file: "check-after.txt", command: "cub config check after.yaml" },
+        { said: "Running <code>cub config check</code> on plain <code>helm template</code> output for this chart printed this.", file: "check-before.txt", command: "cub config check before.yaml" },
+        { said: "Running the same check on the pre-rendered YAML on this page printed this.", file: "check-after.txt", command: "cub config check after.yaml" },
       ],
       after: ` <a href="./${details}">The details page</a> has the commands that made both.`,
     }),
-    credits: `About the pictures. They were taken in a ConfigHub organization the Workshop keeps for examples${dates}.${bundleLoad ? " They came from an earlier way of loading, so the object names in them differ slightly from what the commands above make." : ""}`,
+    credits: `About the pictures. Captured${dates} in an example ConfigHub workspace${bundleLoad ? " (object names there show an earlier kind prefix)" : ""}.`,
+    notesHtml: [
+      human.plan && h.technicalNoteHtml ? h.technicalNoteHtml(page.name, "The plan documents list the ordering, prerequisite and cleanup steps around the rendered YAML rather than executing them automatically; configure those steps in Argo CD, Flux or your deployment pipeline.") : "",
+      id === "helm-cert-manager" && h.technicalNoteHtml ? h.technicalNoteHtml(page.name, "The rendered cert-manager YAML omits Helm's post-install startupapicheck Job because GitOps controllers or kubectl rollout status check webhook readiness directly.") : "",
+    ].filter(Boolean).join("\n"),
   };
 }
 
@@ -1693,23 +1765,37 @@ function simplePage(id, h) {
     check(!/\b[Tt]he plan\b/.test(said), `${ROOT}/${id}: the page says "the plan"; on an Argo CD, Flux, Kustomize or app page say "the report from cub ... plan"`);
     for (const [path, pattern] of page.facts) check(pattern.test(read(id, path)), `${ROOT}/${id}/${path} no longer says what the simple page states (${pattern})`);
     const lines = read(id, page.before).replace(/\n+$/, "").split("\n");
+    const isApp = page.kicker === "App";
+    const previewUrl = isApp
+      ? `https://github.com/confighub/helm-expt/blob/main/${ROOT}/${id}/before/shop-web.yaml`
+      : `${GITHUB}/${ROOT}/${id}/after`;
+    const previewText = isApp
+      ? "read the 5 shop-web objects on GitHub"
+      : "browse the rendered environment YAML on GitHub";
+    const previewButtonLabel = isApp
+      ? "Read the 5 shop-web objects on GitHub (no install)"
+      : "Browse the rendered environment YAML on GitHub (no install)";
     body = simpleLayout(h, {
       id, shot, wide: true, beforeLabel: page.beforeLabel,
       beforeHtml: lines.slice(0, 26).map((line) => escapeHtml(line)).join("\n"),
       beforeNote: page.beforeNote,
       afterLabel: page.afterLabel, afterNote: page.afterNote,
-      credits: `About the picture. It was taken in a ConfigHub organization the Workshop keeps for examples, on ${shot.takenOn}.`,
-      sentences: page.sentences, whyNot: whyNotGit(), rows: page.rows,
+      credits: `About the picture. Captured in the Workshop's example ConfigHub organization on ${shot.takenOn}.`,
+      sentences: page.sentences,
+      whyNot: whyNotGit({ escapeHtml, previewUrl, previewText, plansUrl: h.plansUrl }),
+      previewUrl, previewButtonLabel,
+      rows: page.rows,
       rowsHeading: page.rowsHeading ?? "What you work out by hand today, and what you get instead", rowsColumns: ["Today", "With ConfigHub"],
       afterExtra: id === "flux-expert-fleet" ? fleetVersionsHtml(h) : "",
       loadRows: ["cub auth login", ...(page.noClone ? [] : [clone, `cd examples/${page.dir}`]), ...page.load],
       loadNote: `${page.loadNote ?? `Run the first line to sign in, then paste the rest. It fetches the example, works out what each environment runs, and saves it in your organization. ${escapeHtml(page.units)}`} ${escapeHtml(page.safety)}`,
+      undoRows: page.undoRows, undoNote: page.undoNote,
       laptopRows: [...(page.noClone ? [] : [clone, `cd examples/${page.dir}`]), ...page.laptop],
-      laptopNote: page.laptopNote ?? `No account needed. This fetches the example and shows what each environment runs.${page.ownRepo ? ` ${page.ownRepo}` : ""}`,
+      laptopNote: page.laptopNote ?? `Runs locally without an account. To inspect the rendered YAML with zero install, <a href="${escapeHtml(previewUrl)}">${escapeHtml(previewText)}</a>. To run the check locally instead, paste the commands below.${page.ownRepo ? ` ${page.ownRepo}` : ""}`,
       needs: page.needs, laptopNeeds: page.laptopNeeds,
       output: recordedOutput(h, id, rec, {
         intro: "What it prints.",
-        blocks: page.output.map(([file, command, said]) => ({ file, command, said: said ?? `<code>${escapeHtml(command)}</code> printed this.` })),
+        blocks: page.output.map(([file, command, said, foldFull]) => ({ file, command, said: said ?? `<code>${escapeHtml(command)}</code> printed this.`, foldFull })),
       }),
     });
   }
@@ -1719,7 +1805,12 @@ function simplePage(id, h) {
   const lead = `${page.lead ?? HELM_HUMAN[id].lead} ${shows}`;
   check(opening, `${ROOT}/${id}: READ_FIRST has no opening for a ${page.kicker} page`);
   const plainText = `${lead} ${opening} ${prose}`;
-  check(page.kicker !== "Helm chart" || plainText.search(/\bplan\b/i) === plainText.indexOf("What the plan is.") + "What the ".length, `${ROOT}/${id}: the page says "plan" before the paragraph that says what the plan is`);
+  check(
+    page.kicker !== "Helm chart" ||
+      (plainText.search(/\bplan\b/i) > plainText.indexOf("Steps outside the YAML.") &&
+        (!HELM_HUMAN[id].plan || plainText.indexOf(HELM_HUMAN[id].plan) < plainText.search(/\bplan\b/i))),
+    `${ROOT}/${id}: a Helm page must show the chart's concrete steps before the word "plan" first appears`,
+  );
   check(body.indexOf('id="why-not-git"') !== -1 && body.indexOf('id="why-not-git"') < body.indexOf('id="pictures"'), `${ROOT}/${id}: the page must answer "why not Git" before the pictures`);
   check(!PRODUCT_WORDS.test(plainText), `${ROOT}/${id}: the first-time page says "${plainText.match(PRODUCT_WORDS)?.[0]}"; say object, folder or copy, and keep ConfigHub's words for the details page`);
   return {
@@ -1745,14 +1836,14 @@ function simplePage(id, h) {
     .ex-checks li::before { content: "\\2713"; position: absolute; left: 0; color: #2f7a3a; font-weight: 700; }
     .ex-actions { display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 10px; }
     .ex-actions details.ex-button { border: 0; padding: 0; margin: 0; background: none; }
-    .ex-actions details.ex-button > summary { display: inline-block; list-style: none; cursor: pointer; padding: 10px 18px; border: 1px solid var(--accent); border-radius: 8px; font-weight: 600; color: var(--accent); background: var(--surface); }
+    .ex-actions .ex-link-button, .ex-actions details.ex-button > summary { display: inline-block; list-style: none; cursor: pointer; padding: 10px 18px; border: 1px solid var(--accent); border-radius: 8px; font-weight: 600; color: var(--accent); background: var(--surface); text-decoration: none; }
     .ex-actions details.ex-button > summary::-webkit-details-marker { display: none; }
     .ex-actions details.ex-button > summary::marker { content: ""; }
     .ex-actions details.ex-button[open] > summary { background: var(--accent); color: #fff; }
     .ex-actions details.ex-button[open] { flex-basis: 100%; min-width: 0; max-width: 100%; }
     .ex-actions .terminal-body, .ex-actions .terminal-body code { white-space: pre-wrap; overflow-wrap: anywhere; }
     .ex-out-h { margin: 14px 0 6px; }
-    .ex-code.ex-out { max-height: 24rem; max-width: 100%; box-sizing: border-box; overflow: auto; white-space: pre; overflow-wrap: normal; margin: 4px 0 10px; }
+    .ex-code.ex-out, .ex-code.ex-report { max-height: 24rem; max-width: 100%; box-sizing: border-box; overflow: auto; white-space: pre; overflow-wrap: normal; margin: 4px 0 10px; }
     .ex-more { margin-top: 20px; color: var(--muted); }
     .ex-graph { margin: 0 0 20px; }
     .ex-went-h { font-size: 1rem; margin: 0 0 6px; }
@@ -1834,6 +1925,60 @@ function appShopWebPage(h) {
   };
 }
 
+function appRealisticPage(h) {
+  const { check, escapeHtml } = h;
+  const id = "app-realistic-app";
+  const rec = receipt(id);
+  const files = ["backend.yaml", "frontend.yaml", "postgres.yaml"];
+  const docs = files.flatMap((name) => objects(read(id, `before/${name}`)));
+  const appCheck = transcriptLines(read(id, "transcripts/app-check.txt"));
+  const configCheck = transcriptLines(read(id, "transcripts/config-check.txt"));
+  const needs = appCheck.filter((line) => /\[NEEDS\]/.test(line));
+  check(docs.length === 8 && appCheck.some((line) => /^\s+8 objects:/.test(line)), `${ROOT}/${id}/transcripts/app-check.txt no longer counts the app's 8 objects`);
+  check(needs.length === 1 && /an ingress controller/.test(needs[0]), `${ROOT}/${id}/transcripts/app-check.txt no longer names one need, an ingress controller`);
+  check(configCheck.some((line) => /namespaces that must already exist: confighubplaceholder/.test(line)), `${ROOT}/${id}/transcripts/config-check.txt no longer names the placeholder namespace`);
+  check(!configCheck.some((line) => /\[(FAIL|WARN)\]/.test(line)), `${ROOT}/${id}/transcripts/config-check.txt now fails or warns, and the page says every line passes`);
+  check(/postgres:\/\/admin:password@/.test(read(id, "before/backend.yaml")) && /POSTGRES_PASSWORD\n\s+value: "password"/.test(read(id, "before/postgres.yaml")), `${ROOT}/${id}/before no longer holds the password in plain text, and the page says it does`);
+  check(![...appCheck, ...configCheck].some((line) => /password|secret/i.test(line)), `${ROOT}/${id}: a check now mentions the password, and the page says neither does`);
+  const source = rec.sources[0];
+  return {
+    eyebrow: "Before and after",
+    title: BEFORE_AFTER_PAGES.find((page) => page.id === id).title,
+    lead: `The app is ${docs.length} objects in three files. One check names the platform service it needs, the other finds nothing wrong, and neither notices the password written in plain text. This page shows both, and what you still have to fix yourself.`,
+    opening: `    <p><strong>What you need.</strong> <code>cub</code> with the Workshop plugin. No account and no cluster.</p>\n`,
+    body: `    <section aria-labelledby="before">
+      <h2 id="before">1. The app's files</h2>
+      <p>The files are <a href="${source.repository}/tree/${source.commit}/${source.path}">${escapeHtml(source.path)} in confighub/examples</a>, which the realistic-app example builds on. The images come from Cubbychat, a small chat app.</p>
+${files.map((name) => `      <h3>${escapeHtml(name)}</h3>
+      <pre><code>${escapeHtml(read(id, `before/${name}`))}</code></pre>`).join("\n")}
+    </section>
+    <section aria-labelledby="needs">
+      <h2 id="needs">2. What the app needs</h2>
+      <p>Each check reads one file, so the first line joins the three with a <code>---</code> line between them. The check names what a platform must provide. It runs nothing.</p>
+      ${terminal(escapeHtml, { title: "what the app needs", first: [`${REALISTIC_APP_JOIN} ${files.join(" ")} > realistic-app.yaml`], cmd: "cub app check realistic-app.yaml", output: appCheck, mark: [/\[NEEDS\]/, /must already exist/] })}
+      <p>Both Ingresses name the nginx class, so the cluster must run an ingress controller. The files also name the namespace confighubplaceholder. It is a word ConfigHub's examples use for a value you set, and loading the app sets a real namespace for each variant.</p>
+    </section>
+    <section aria-labelledby="installs">
+      <h2 id="installs">3. What it installs</h2>
+      <p>The second check looks for the work a chart usually hides, and checks every object against its schema. This app has none of that work, and all ${docs.length} objects are valid.</p>
+      ${terminal(escapeHtml, { title: "what the app installs", cmd: "cub config check realistic-app.yaml", output: configCheck, mark: [/\[PASS\] schema validation/] })}
+    </section>
+    <section aria-labelledby="password">
+      <h2 id="password">4. What the checks do not catch</h2>
+      <p>The backend's <code>DATABASE_URL</code> and the database's <code>POSTGRES_PASSWORD</code> both hold the password in plain text. Neither check mentions it. Move the password into a Secret that the cluster supplies before you deliver the app.</p>
+    </section>
+    <section aria-labelledby="notes">
+      <h2 id="notes">5. Technical notes and disclaimers</h2>
+      <ul>
+        <li>Both checks ran on ${escapeHtml(rec.recordedOn)} with cub ${escapeHtml(rec.tools.cub)} and Workshop plugin ${escapeHtml(rec.tools.workshopPlugin)}. <a href="${GITHUB}/${ROOT}/${id}">The recorded files and their receipt</a> hold every input and output.</li>
+        <li>Neither check contacts a cluster. A check that passes is not proof the app runs.</li>
+      </ul>
+    </section>
+`,
+    css: baCss(),
+  };
+}
+
 export function beforeAfterPage(id, helpers) {
   if (id === "helm-gpu-operator") return helmPage(helpers);
   if (id === "kustomize-apptique") return kustomizePage(helpers);
@@ -1843,6 +1988,7 @@ export function beforeAfterPage(id, helpers) {
   if (id === "argo-applicationset") return argoAppSetPage(helpers);
   if (id === "flux-expert-fleet") return fluxFleetPage(helpers);
   if (id === "app-shop-web") return appShopWebPage(helpers);
+  if (id === "app-realistic-app") return appRealisticPage(helpers);
   if (HELM_NAMES[id]) return helmListingPage(id, helpers);
   throw new Error(`no before-and-after page for ${id}`);
 }
@@ -1862,7 +2008,7 @@ export function beforeAfterGalleryHtml(escapeHtml) {
         </article>`).join("\n");
   return `<section aria-labelledby="before-and-after">
       <h2 id="before-and-after">See a config before and after</h2>
-      <p>Each example shows the files you may have today next to the same thing in ConfigHub. You can load any of them into your own ConfigHub with one paste.</p>
+      <p>Each card opens a worked before-and-after example with rendered Kubernetes YAML on GitHub, local <code>cub</code> checks you or your agent can run without an account, and one-paste ConfigHub import.</p>
       <p>Go to ${jumps.slice(0, -1).join(", ")} or ${jumps.at(-1)}.</p>
       <div class="doors ba-gallery">
 ${cards}

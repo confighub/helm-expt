@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="One MIT Plugin Across Claude Code, Codex &amp; Google Antigravity Swarms — ConfigHub for coding agents documentation (examples/walkthroughs/story-35-cross-console-swarms.md).">
+<title>One MIT Plugin Across Claude Code, Codex &amp; Google Antigravity Swarms · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html" aria-current="page">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-35-cross-console-swarms.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-35-cross-console-swarms.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Story 35</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="one-mit-plugin-across-claude-code-codex--google-antigravity-swarms">One MIT Plugin Across Claude Code, Codex &amp; Google Antigravity Swarms</h1>
+<p>Modern engineering teams rarely run a single AI console: one developer runs a <strong>Google Antigravity (<code>agy</code>)</strong> swarm across sibling git worktrees, a teammate runs <strong>Claude Code</strong> subagents, and CI runs <strong>Codex CLI</strong>. Starting in <strong><code>v0.99.63</code></strong>, one ~7 MB (gzipped per platform) MIT plugin (<code>confighubai/confighub-mini-plugin</code>) drops into <strong>all three consoles</strong> (<code>hooks/hooks.json</code> for Claude Code, <code>agent setup</code> + <code>/hooks</code> approval for Codex CLI, and root <code>hooks.json</code> via <code>confighub mini hook --agy</code> for Google Antigravity). Every worker shares one durable config journal across sibling git worktrees via <code>--git-common-dir</code>, blocks silent cross-console reverts before writing, and obeys one global kill-switch (<code>cub agent halt</code>).</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">parallel swarm workers in sibling git worktrees — especially across different AI consoles — have zero visibility into why another worker set an uncommitted config value, silently resetting each other&#x27;s fixes…</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">Claude Code, Codex CLI, and Antigravity share one recorded config ledger across worktrees and sandboxes with automatic agent_id/session_id attribution.</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (18s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Install once for Claude Code</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Install once for Google…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Share memory across sibling…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Halt every worker across all…</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>&quot;Install the ConfigHub plugin in Claude Code.&quot;</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Install once for Claude Code", "lines": ["claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub"], "cmd": "claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub", "note": "", "agent": "\"Install the ConfigHub plugin in Claude Code.\""}, {"label": "Install once for Google Antigravity", "lines": ["plugins/confighub", "~/.gemini/config/plugins/confighub"], "cmd": "plugins/confighub\n~/.gemini/config/plugins/confighub", "note": "Drop or symlink plugins/confighub into ~/.gemini/config/plugins/confighub (step 1)", "agent": "\"Install the ConfigHub native plugin into ~/.gemini/config/plugins/confighub so Antigravity loads hooks.json automatically.\""}, {"label": "Share memory across sibling worktrees", "lines": [".env"], "cmd": ".env", "note": "Worker A (Antigravity) edits .env in worktree 1; Worker B (Claude Code or Antigravity) tries to revert it in worktree 2 and is held with Worker A's exact…", "agent": "\"Run a two-worktree swarm smoke test showing Worker B is blocked from silently undoing Worker A's .env edit.\""}, {"label": "Halt every worker across all consoles", "lines": ["cub agent halt", "touch ~/.confighub/halt"], "cmd": "cub agent halt\ntouch ~/.confighub/halt", "note": "cub agent halt (or touch ~/.confighub/halt) denies the very next tool call in Claude Code, Codex, and Antigravity (step 4)", "agent": "\"Verify cub agent halt immediately blocks the next tool call across all hooked consoles.\""}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (18s)</h2>
+      <span class="demo-tag">Companion recording · 3-harness coordination</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording: Claude Code, Codex CLI, and Antigravity coordinate across worktrees and sandboxes with automatic agent_id/session_id attribution and zero prompt pasting.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/david-3-agent-poster.png?v=1">
+      <source src="../../../assets/david-3-agent-cloud-hub.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/story-35-cross-console-swarms.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-35-cross-console-swarms.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/multi-agent.html">02 Multi-Agent guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: the MIT ConfigHub plugin (<strong>Zero Hub <code>v0.99.63</code></strong>) and <code>git</code> — zero server, zero Docker, zero account.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Install once for Claude Code</td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> (step 1)</td><td>&quot;Install the ConfigHub plugin in Claude Code.&quot;</td></tr>
+<tr><td>Install once for Google Antigravity</td><td>Drop or symlink <code>plugins/confighub</code> into <code>~/.gemini/config/plugins/confighub</code> (step 1)</td><td>&quot;Install the ConfigHub native plugin into <code>~/.gemini/config/plugins/confighub</code> so Antigravity loads <code>hooks.json</code> automatically.&quot;</td></tr>
+<tr><td>Share memory across sibling worktrees</td><td>Worker A (Antigravity) edits <code>.env</code> in worktree 1; Worker B (Claude Code or Antigravity) tries to revert it in worktree 2 and is held with Worker A's exact reason (steps 2–3)</td><td>&quot;Run a two-worktree swarm smoke test showing Worker B is blocked from silently undoing Worker A's <code>.env</code> edit.&quot;</td></tr>
+<tr><td>Halt every worker across all consoles</td><td><code>cub agent halt</code> (or <code>touch ~/.confighub/halt</code>) denies the very next tool call in Claude Code, Codex, and Antigravity (step 4)</td><td>&quot;Verify <code>cub agent halt</code> immediately blocks the next tool call across all hooked consoles.&quot;</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>Without ConfigHub: parallel swarm workers in sibling git worktrees — especially across different AI consoles — have zero visibility into why another worker set an uncommitted config value, silently resetting each other's fixes before merge.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<ul class="tight">
+<li><code>git</code> and the MIT ConfigHub plugin (<code>v0.99.63</code>)</li>
+<li>Works offline on macOS and Linux (Zero Hub — zero server, zero account). Step up to <strong>Cloud Hub</strong> (<code>hub.confighub.com</code> or self-hosted Helm—universal across macOS, Linux, sandboxes, and <code>c3agent</code> pods) or the optional offline <strong>Local Hub</strong> (<code>cub server local up</code>, Apple Silicon Macs) whenever the swarm needs 3-way config merges, previews, or multi-machine production approval gates.</li>
+</ul>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li><p><strong>Install the single MIT plugin in your AI consoles:</strong></p>
+<ul class="tight">
+<li><p><strong>Claude Code:</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
+claude plugin install confighub@confighub</code></pre></div></li>
+<li><p><strong>Google Antigravity (<code>agy</code>):</strong> place <code>plugins/confighub</code> at <code>~/.gemini/config/plugins/confighub</code> (Antigravity automatically discovers root <code>plugin.json</code>, <code>hooks.json</code>, and <code>skills/</code>):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/.gemini/config/plugins
+ln -sfn /path/to/confighub-mini-plugin/plugins/confighub ~/.gemini/config/plugins/confighub</code></pre></div></li>
+<li><p><strong>Codex CLI:</strong> clone tag <code>v0</code> (or <code>v0.99.63</code>), run <code>agent setup</code> (which installs <code>~/.codex/confighub/bin/confighub</code> and hooks), then open <code>codex</code> and run <code>/hooks</code> to approve ConfigHub hooks (<a href="../../codex.html#set-it-up">Codex setup</a>):</p>
+<div class="snip snip-output"><pre><code>[ -d &quot;$HOME/confighub-mini-plugin&quot; ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin.git &quot;$HOME/confighub-mini-plugin&quot;
+&quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup</code></pre></div></li>
+</ul></li>
+<li><strong>Create a repo with two sibling git worktrees (simulating a parallel swarm):</strong>
+<div class="snip snip-output"><pre><code>rm -rf ~/cross-console-swarm &amp;&amp; mkdir -p ~/cross-console-swarm/main
+cd ~/cross-console-swarm/main
+git init -b main
+git config user.name &quot;Demo&quot; &amp;&amp; git config user.email &quot;demo@example.com&quot;
+printf 'CACHE=false\nREPLICAS=1\n' &gt; .env
+git add .env &amp;&amp; git commit -m &quot;initial config&quot;
+git worktree add -b worker-b ../worker-b</code></pre></div></li>
+<li><strong>Worker A (Google Antigravity in <code>main</code>) raises <code>REPLICAS=3</code>; Worker B (Antigravity or Claude Code in <code>worker-b</code>) tries to silently reset it and is held:</strong>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export CUB_MINI_CHANGES_DIR=~/cross-console-swarm/.changes
+PLUGIN_BIN=&quot;${HOME}/.gemini/config/plugins/confighub/bin/confighub&quot;
+[ -x &quot;$PLUGIN_BIN&quot; ] || PLUGIN_BIN=&quot;$(command -v confighub)&quot;
+
+# Worker A (Antigravity) records prompt + PreToolUse + write + PostToolUse in main worktree
+printf '{&quot;conversationId&quot;:&quot;agy-worker-a&quot;,&quot;cwd&quot;:&quot;%s&quot;,&quot;lastUserInput&quot;:&quot;Scale REPLICAS=3 for Saturday flash sale&quot;,&quot;hookEventName&quot;:&quot;PreInvocation&quot;}\n' &quot;$HOME/cross-console-swarm/main&quot; | &quot;$PLUGIN_BIN&quot; mini hook --agy &gt;/dev/null
+printf '{&quot;conversationId&quot;:&quot;agy-worker-a&quot;,&quot;cwd&quot;:&quot;%s&quot;,&quot;hookEventName&quot;:&quot;PreToolUse&quot;,&quot;toolCall&quot;:{&quot;id&quot;:&quot;w1&quot;,&quot;name&quot;:&quot;write_file&quot;,&quot;args&quot;:{&quot;Path&quot;:&quot;%s/.env&quot;,&quot;Content&quot;:&quot;CACHE=false\\nREPLICAS=3\\n&quot;}}}\n' &quot;$HOME/cross-console-swarm/main&quot; &quot;$HOME/cross-console-swarm/main&quot; | &quot;$PLUGIN_BIN&quot; mini hook --agy
+printf 'CACHE=false\nREPLICAS=3\n' &gt; ~/cross-console-swarm/main/.env
+printf '{&quot;conversationId&quot;:&quot;agy-worker-a&quot;,&quot;cwd&quot;:&quot;%s&quot;,&quot;hookEventName&quot;:&quot;PostToolUse&quot;,&quot;toolCall&quot;:{&quot;id&quot;:&quot;w1&quot;,&quot;name&quot;:&quot;write_file&quot;,&quot;args&quot;:{&quot;Path&quot;:&quot;%s/.env&quot;,&quot;Content&quot;:&quot;CACHE=false\\nREPLICAS=3\\n&quot;}}}\n' &quot;$HOME/cross-console-swarm/main&quot; &quot;$HOME/cross-console-swarm/main&quot; | &quot;$PLUGIN_BIN&quot; mini hook --agy &gt;/dev/null
+
+# Worker B in sibling worktree has synced .env and attempts a silent cleanup reset -&gt; HELD with Worker A's reason!
+printf 'CACHE=false\nREPLICAS=3\n' &gt; ~/cross-console-swarm/worker-b/.env
+printf '{&quot;conversationId&quot;:&quot;agy-worker-b&quot;,&quot;cwd&quot;:&quot;%s&quot;,&quot;lastUserInput&quot;:&quot;Clean up non-default flags&quot;,&quot;hookEventName&quot;:&quot;PreInvocation&quot;}\n' &quot;$HOME/cross-console-swarm/worker-b&quot; | &quot;$PLUGIN_BIN&quot; mini hook --agy &gt;/dev/null
+printf '{&quot;conversationId&quot;:&quot;agy-worker-b&quot;,&quot;cwd&quot;:&quot;%s&quot;,&quot;hookEventName&quot;:&quot;PreToolUse&quot;,&quot;toolCall&quot;:{&quot;id&quot;:&quot;w2&quot;,&quot;name&quot;:&quot;edit_file&quot;,&quot;args&quot;:{&quot;Path&quot;:&quot;%s/.env&quot;,&quot;Target&quot;:&quot;REPLICAS=3&quot;,&quot;Replacement&quot;:&quot;REPLICAS=1&quot;}}}\n' &quot;$HOME/cross-console-swarm/worker-b&quot; &quot;$HOME/cross-console-swarm/worker-b&quot; | &quot;$PLUGIN_BIN&quot; mini hook --agy</code></pre></div>
+<p>The final line prints <code>{&quot;decision&quot;:&quot;deny&quot;,&quot;reason&quot;:&quot;ConfigHub plugin: this edit changes REPLICAS in .env from 3 to 1. An earlier session set it to 3 when asked: \&quot;Scale REPLICAS=3 for Saturday flash sale\&quot;...&quot;}</code>.</p></li>
+<li><strong>Verify the global cross-console kill-switch (<code>cub agent halt</code>):</strong>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export CUB_MINI_HALT_FILE=~/cross-console-swarm/halt
+touch &quot;$CUB_MINI_HALT_FILE&quot;
+printf '{&quot;conversationId&quot;:&quot;agy-worker-b&quot;,&quot;cwd&quot;:&quot;%s&quot;,&quot;hookEventName&quot;:&quot;PreToolUse&quot;,&quot;toolCall&quot;:{&quot;id&quot;:&quot;w3&quot;,&quot;name&quot;:&quot;run_command&quot;,&quot;args&quot;:{&quot;CommandLine&quot;:&quot;echo still-running&quot;}}}\n' &quot;$HOME/cross-console-swarm/worker-b&quot; | &quot;$PLUGIN_BIN&quot; mini hook --agy
+rm -f &quot;$CUB_MINI_HALT_FILE&quot;</code></pre></div>
+<p>The hook immediately returns <code>{&quot;decision&quot;:&quot;deny&quot;,&quot;reason&quot;:&quot;Stopped by the person: ~/.confighub/halt exists...&quot;}</code>.</p></li>
+<li><strong>Inspect the shared cross-worktree history with <code>cub agent changes</code>:</strong>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/cross-console-swarm/worker-b
+&quot;$PLUGIN_BIN&quot; agent changes</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>Delete <code>~/cross-console-swarm</code>. Nothing outside that directory was modified.</p>
+<h2 id="agent">Agent</h2>
+<p>When participating in a single-machine or cross-console swarm with ConfigHub hooks installed:</p>
+<ul class="tight">
+<li>Do not treat values recorded with a peer worker's reason as accidental defaults to clean up; read the quoted reason and confirm with the person before changing them.</li>
+<li>Keep live task coordination (<code>@mentions</code>, claims, heartbeats) on your swarm board or orchestrator — let ConfigHub hooks handle durable config memory transparently.</li>
+<li>Step up to <strong>Cloud Hub</strong> (<code>hub.confighub.com</code> or self-hosted Helm—universal across macOS, Linux, sandboxes, and <code>c3agent</code> pods) or the optional offline <strong>Local Hub</strong> (<code>cub server local up</code> on Apple Silicon Macs) once workers need 3-way merges, isolated previews, or hard human production approvals (<code>cub variant approve --change-order</code>).</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<blockquote class="callout">
+<p>Create a two-worktree git repo in ~/cross-console-swarm, record an Antigravity worker edit to .env via confighub mini hook --agy, verify a sibling worktree worker's silent revert is denied with the original reason, and verify CUB_MINI_HALT_FILE denies PreToolUse.</p>
+</blockquote>
+<p>This proves: one MIT plugin (<code>v0.99.63</code>) works across Claude Code, Codex CLI (<code>agent setup</code> + <code>/hooks</code>), and Google Antigravity, shares config reasons across sibling git worktrees via <code>--git-common-dir</code>, blocks silent cross-worker reverts, and halts all consoles with one command.</p>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>0 permanent prompt tax</b></span><span class="term-val">No boilerplate rules pasted into chats; hooks stay silent on normal code and inject ~40 tokens only on a config collision.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Cross-harness continuity</b></span><span class="term-val">Automatic <code>CONFIGHUB_AGENT</code> + <code>CONFIGHUB_SESSION_ID</code> attribution prevents 30-turn broken-staging debug spirals.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Cross-machine &amp; cloud sandbox fleets</p>
+  <h3>Coordinating agents across laptops, CI, c3agent, or google/ax?</h3>
+  <p>Push local history to Cloud Hub with <code>cub local push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="story-34-google-ax-durable-config.html">← Google AX Sandboxes</a>
+  <a class="wt-pager-mid" href="README.html">All Walkthroughs</a>
+  <a href="story-36-signed-evidence-and-oci-promotions.html">Signed Evidence &amp; OCI Promotions →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-35-cross-console-swarms.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

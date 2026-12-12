@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Universal shared ConfigHub Hub on hub.confighub.com or self-hosted via Helm — works identically on macOS (Apple Silicon & Intel), Linux, sandboxes, and c3agent pods. Per-agent keys, PR-triggered isolated environments, Slack/GitHub approvals, and shared bases across apps.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Cloud Hub (Hosted or VPC) · ConfigHub for coding agents</title>
+<script src="assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="brief/index.html">Brief</a>
+    <a href="brief/with/index.html">Guides</a>
+    <a href="brief/starters.html">Starters</a>
+    <a href="brief/stories.html">Stories</a>
+    <a href="brief/trust.html">Trust</a>
+    <a href="brief/reference.html" aria-current="page">Docs</a>
+    <a href="../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section>
+  <div class="cover">
+    <div>
+      <p class="kicker">Universal Shared Hub · hub.confighub.com or self-hosted Helm · macOS · Linux · Sandboxes · c3agent</p>
+      <h1>Cloud Hub for teams, PR environments, and fleets</h1>
+      <p class="lead">The universal staging and production Hub after <strong>Stage 1: Zero Hub (MIT plugin)</strong> — works identically on <strong>macOS (Apple Silicon &amp; Intel), Linux, sandboxes, and <code>c3agent</code> pods</strong>. Start here directly on day 1, or graduate cleanly from the optional offline laptop <a href="mini.html">Local Hub</a> (Apple Silicon Mac) with <code>/confighub:to-hub</code> or <code>cub local to-hub</code> without starting over. The same <code>cub &lt;noun&gt; &lt;verb&gt;</code> command groups and starters stay consistent across Zero, Cloud, and Local Hub (see <a href="docs/cub-mini-and-cub.html"><code>cub</code> command reference</a>).</p>
+    </div>
+    <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section id="what-changes">
+  <h2>What a Cloud Hub adds (and when to start here directly)</h2>
+  <p><strong>Universal path after Zero Hub:</strong> Cloud Hub (hosted on <code>hub.confighub.com</code> or self-hosted via Helm + OIDC/SSO) works identically across macOS (Apple Silicon &amp; Intel), Linux, ephemeral sandboxes, and <code>c3agent</code> pods so your full revision history and team approvals live in one place from day 1. Solo Apple Silicon Mac developers who want an offline laptop server can also use the optional <a href="mini.html">Local Hub</a> (<code>confighub/cub-server</code>, OSS, <code>127.0.0.1</code>) and graduate up anytime.</p>
+  <p class="small"><strong>CLI naming:</strong> <code>cub</code> is ConfigHub’s single CLI across Zero Hub, Local Hub, and Cloud Hub (<code>cub env</code>, <code>cub bundle</code>, <code>cub agent</code>, <code>cub repo</code>, <code>cub secret</code>, <code>cub changeorder / cub variant approve</code>, <code>cub local</code>; legacy <code>cub mini ...</code> remains a compatibility alias).</p>
+  <div class="grid3">
+    <div class="card">
+      <h3>One key per agent, instant revocation</h3>
+      <p class="small">Issue a scoped key for each unattended agent or CI job. Agents propose in parallel without clobbering each other, and revoking a key cuts off access on its next request.</p>
+      <p class="small"><a href="docs/agents-that-run-for-weeks.html">Agents that run for weeks</a></p>
+    </div>
+    <div class="card">
+      <h3>SSO / OIDC, RBAC &amp; named approvers</h3>
+      <p class="small">Authenticate teammates with OIDC/SSO (Okta, Entra ID, Dex, GitHub) and require named owners to approve production changes from Terminal, GitHub PRs, or Slack. Approving revision 3 never pre-approves revision 4.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-22-priya-slack.html">Approve from Slack</a> · <a href="docs/examples/walkthroughs/tool-record-pr-hub.html">PR audit hub with SSO</a></p>
+    </div>
+    <div class="card">
+      <h3>Share defaults across ten apps</h3>
+      <p class="small">Hardening a timeout, image rule, or log policy in starter version 2 propagates cleanly to every linked service while preserving each app's own production overrides.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-24-company-base.html">One shared default, ten apps walkthrough</a></p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.15rem">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem;width:100%">
+      <h3>Work in the CLI or inspect in the Web UI</h3>
+      <div class="tabs" role="tablist" aria-label="Shared hub interface view">
+        <button type="button" role="tab" aria-selected="true" data-cliui-tab="cli">CLI</button>
+        <button type="button" role="tab" aria-selected="false" data-cliui-tab="ui">Web UI</button>
+      </div>
+    </div>
+    <div data-cliui-pane="cli" style="width:100%">
+      <p class="small">Engineers query fleets, trace lineage, attach guards, and approve or publish exact revisions directly from Terminal:</p>
+      <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub resource list --where "Labels.env = 'prod'"
+cub unit blame app --space shop-live
+cub unit set-guard app --space shop-live --guard ":app:spec.template.spec.containers.*.image=Compliance=Locked"
+cub variant approve --change-order shop-base/ORDER --note "Verified in staging"
+cub release publish shop-live --revision ChangeOrder:shop-base/ORDER</code></pre></div>
+    </div>
+    <div data-cliui-pane="ui" hidden style="width:100%">
+      <p class="small">Teammates and reviewers inspect the same shared hub state in the <a href="https://github.com/confighub/ui">ConfigHub Web UI</a> (hosted on <a href="https://confighub.com">confighub.com</a> or self-hosted via Helm):</p>
+      <ul class="tight small">
+        <li><strong>Spaces tree:</strong> Browse <code>company-base</code>, staging, and production Spaces together with inherited defaults and per-app overrides.</li>
+        <li><strong>Rendered diff &amp; approval ChangeOrder card:</strong> Review side-by-side field changes, the agent’s recorded prompt and reason, and exact revision hashes before clicking approve.</li>
+        <li><strong>Live target status:</strong> Inspect connected delivery targets (OCI digests for Argo CD/Flux, Vercel, Fly, or AWS Parameter Store) and roll back to an earlier revision.</li>
+      </ul>
+    </div>
+    <p class="small muted"><strong>Note:</strong> Local Hub already includes Web UI + PostgreSQL on <code>127.0.0.1</code>; Cloud Hub (hosted or self-hosted) adds team SSO, org RBAC, and multi-host fleets alongside the same <code>cub</code> CLI and Web UI.</p>
+  </div>
+</section>
+
+<section id="move">
+  <h2>Hosted, self-hosted Helm, or migrating from a laptop</h2>
+  <p>Moving from a laptop local hub carries your current settings, overrides, and reasons (earlier laptop-only revisions stay on the laptop; teams that need a continuous compliance audit trail from day 1 should start directly on a shared hub). Teammates #2–5 simply install the plugin and run <code>cub auth login</code> against the same hub.</p>
+  <div class="two">
+    <div class="card">
+      <h3>Hosted or self-hosted (Helm + SSO)</h3>
+      <ul class="tight">
+        <li><strong>Hosted:</strong> Sign in to <a href="https://confighub.com/sign-up">confighub.com</a> and connect with <code>cub</code>.</li>
+        <li><strong>Self-hosted Helm + OIDC/SSO:</strong> Deploy <a href="docs/self-hosted-helm.html"><code>charts/confighub-hub</code></a> in your own cluster with OIDC/SSO and zero outbound data (<a href="docs/security-hub.html">hub security review</a>).</li>
+        <li><strong>Licensing:</strong> <a href="https://github.com/confighub/confighub"><code>confighub/confighub</code></a> (main ConfigHub OSS repo), <a href="https://github.com/confighub/cub-server"><code>confighub/cub-server</code></a> Local Hub (OSS), <a href="https://github.com/confighubai/confighub-mini-plugin"><code>confighubai/confighub-mini-plugin</code></a> (MIT plugin, hooks, and starters), the <code>charts/confighub-hub</code> Helm chart, <a href="https://github.com/confighub/ui">Web UI</a>, and <a href="https://github.com/confighub/sdk">Go</a>/<a href="https://github.com/confighub/js-sdk">JS</a> SDKs are open source; Cloud Hub / self-hosted Enterprise plans cover commercial fleet governance and support.</li>
+      </ul>
+      <p class="small"><a href="docs/from-plugin-to-confighub.html">Full laptop-to-shared-hub guide</a></p>
+    </div>
+    <div class="card">
+      <h3>Live delivery &amp; secrets stay with your existing tools</h3>
+      <ul class="tight">
+        <li><strong>PaaS &amp; cloud:</strong> Deliver approved settings to Vercel, Fly.io, Heroku, AWS Parameter Store, or VMs via pull.</li>
+        <li><strong>GitOps over OCI:</strong> Publish immutable signed OCI digests that Argo CD, Flux, Sveltos, or K8s 1.36+ <code>volumes[].image</code> reconcile automatically—no cluster credentials in CI or agents.</li>
+        <li><strong>Pluggable secrets &amp; brokers:</strong> ConfigHub Core stores non-secret config only; point secret refs at Vault, 1Password, or AWS/GCP Secret Manager and LLM calls at your own gateway (or an optional self-hosted <code>agentauth-server</code> dev relay — <a href="auth.md"><code>auth.md</code></a>).</li>
+        <li><strong>Git beside the hub:</strong> Keep signed change records in commits and PR review comments alongside hub approvals.</li>
+      </ul>
+      <p class="small"><a href="docs/gitops-over-oci.html">GitOps over OCI</a> · <a href="docs/git-and-github.html">Git &amp; GitHub</a> · <a href="agentic-ops.html">6-slide Agentic Ops story →</a></p>
+    </div>
+  </div>
+
+  <div class="rung-next">
+    <div>
+      <h3>Growing into PR-triggered environments, OCI Config Bundles, or Kubernetes fleets?</h3>
+      <p class="small">See the <a href="agentic-ops.html">6-slide Agentic Ops visual story</a> (including <a href="agentic-ops.html#slide-4">PR-label isolated environments</a> and <a href="agentic-ops.html#slide-6">Post-Quantum Cryptography fleet rollouts via OCI</a>), explore the <a href="starters.html#k8s-and-gpu">K8s &amp; GPU starter bridges</a>, or open the <a href="../site/">Kubernetes Workshop</a> for the Catalog of more than 500 configs and 12 checked stacks.</p>
+    </div>
+    <a class="btn primary" href="../site/">Open ConfigHub AI Workshop for Kubernetes →</a>
+  </div>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="storyboards.html">Storyboards</a> · <a href="demos.html">Videos</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="swarms.html">Swarms deck</a> · <a href="plugins.html">Plugins</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

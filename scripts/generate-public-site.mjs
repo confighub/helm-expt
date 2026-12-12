@@ -4,6 +4,7 @@ import { join, posix } from "node:path";
 import { check, listFiles, readYaml, repoRoot, sha256, write } from "./lib/proof-common.mjs";
 import { lookupCatalogRecord } from "./lib/catalog-record-lookup.mjs";
 import { installerOciDigestRef, installerOciRef } from "./lib/installer-oci.mjs";
+import { CONFIGHUB_PACKAGES_REGISTRY, GHCR_PACKAGES_REGISTRY, builtElsewhere, ghcrPackageInstallRef } from "./lib/ghcr-packages.mjs";
 import { evaluateKubaraSiteLiveEvidence, kubaraEvidencePill, kubaraEvidenceState, kubaraLiveProofLogs, kubaraRecordedMonth, readKubaraProofStatus } from "./lib/kubara-site-live-evidence.mjs";
 import {
   AICR_CPU_STARTER_LOCAL_OCI_DIGEST,
@@ -23,11 +24,11 @@ import { appLearningPathsHtml } from "./lib/app-learning-paths.mjs";
 import { BEFORE_AFTER_PAGES, beforeAfterAssets, beforeAfterGalleryHtml, beforeAfterPage, GPU_ENTRY, SIMPLE_PAGES, simpleBeforeAfterPage } from "./lib/before-after-pages.mjs";
 import { gitopsOnboardingGuide, sveltosOnboardingGuide } from "./lib/gitops-onboarding-pages.mjs";
 import { upstreamObservation } from "./lib/upstream-availability.mjs";
-import { deployOneThingGuide, DEPLOY_ONE_ENTRY, DEPLOY_ONE_WALK_PATH } from "./lib/deploy-one-thing-page.mjs";
+import { deployOneThingGuide, DEPLOY_ONE_CLEANUP_WALK_PATH, DEPLOY_ONE_ENTRY, DEPLOY_ONE_RELEASE_WALK_PATH, DEPLOY_ONE_WALK_PATH } from "./lib/deploy-one-thing-page.mjs";
 import { eksInferencePage, EKS_INFERENCE_CHARTS, EKS_INFERENCE_CLOSURE, EKS_INFERENCE_MANIFEST, EKS_INFERENCE_PAGE_FILE, EKS_INFERENCE_PAGE_TITLE, EKS_INFERENCE_RUN_LOG } from "./lib/eks-inference-page.mjs";
 import { nvkePage, NVKE_PAGE_FILE, NVKE_PAGE_TITLE } from "./lib/nvke-page.mjs";
 import { AREAS, AREA_LABELS, areaForDoc, isContributorDoc } from "./lib/doc-area-map.mjs";
-import { ENTRY_STEPS_WALK, NEXT_STEPS, NEXT_STEPS_HEADING, NEXT_STEPS_TARGET, NEXT_STEP_STATES } from "./lib/entry-next-steps.mjs";
+import { DEPLOY_WALK, ENTRY_STEPS_WALK, NEXT_STEPS, NEXT_STEPS_HEADING, NEXT_STEPS_TARGET, NEXT_STEP_STATES, PACKAGE_INSTALL_WALK } from "./lib/entry-next-steps.mjs";
 import { chartCompareCommands, chartDiffSummaryLine, chartPageSlug, compareChartVersions } from "./lib/catalog-chart-pages.mjs";
 import { LIVE_EXAMPLES_PATH, liveExampleSectionHtml, validateLiveExamples } from "./lib/catalog-live-examples.mjs";
 import { VENDORED_DIFF_SOURCE, diffConfigFiles, vendoredDiffRecord } from "./lib/vendored-config-diff.mjs";
@@ -87,6 +88,7 @@ const aiPath = join(siteRoot, "ai.html");
 // The Workshop plugin release the journey pages were checked with. Pages pin an
 // exact release tag, so a reader installs the version the page was checked with.
 const WORKSHOP_PLUGIN_INSTALL = "cub plugin install confighub/cub-workshop@v0.6.61";
+const REMEMBER_SETTING_GUIDE_URL = "https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-the-plugin.md#try-it-in-five-minutes";
 const KUBARA_GUIDE_URL = "https://github.com/confighub/kubara-confighub/blob/main/docs/user/cub-kubara.md";
 const securityPath = join(siteRoot, "security.html");
 const testingPath = join(siteRoot, "testing.html");
@@ -96,6 +98,8 @@ const futurePath = join(siteRoot, "future.html");
 const operationsPath = join(siteRoot, "operations.html");
 const guidesPath = join(siteRoot, "guides.html");
 const pluginsPath = join(siteRoot, "plugins.html");
+const packagesPath = join(siteRoot, "packages.html");
+const ghcrPackagesCsvPath = join(repoRoot, "data", "ghcr-packages", "packages.csv");
 const composeStackPath = join(siteRoot, "compose-a-stack.html");
 const appGuidePath = join(siteRoot, "put-an-app-on-a-platform.html");
 const firstAppExamplePath = join(siteRoot, "examples", "acme-web.yaml");
@@ -331,7 +335,7 @@ function nimServicePublishedClause() {
 // counted as tested and rendered, whether or not it is published.
 function nimServiceCountSentence() {
   if (nimServiceVariantCount === 0) return "";
-  return ` ${nimServiceVariantCount} are NIMService model variants kept as exact objects with their plans, and ${nimServicePublishedClause()}.`;
+  return ` ${nimServiceVariantCount} are NVIDIA inference manifests (NIMService) kept as exact objects with their plans, and ${nimServicePublishedClause()}.`;
 }
 
 // Which page carries the five steps for which entries. A Helm entry, and the
@@ -625,7 +629,7 @@ const PROMETHEUS_INSTALLER_PINNED_OCI_REF = installerOciDigestRef(
   PROMETHEUS_INSTALLER_MANIFEST_DIGEST,
 );
 const INSTALLER_OCI_AUTH_NOTE =
-  "Public catalog package refs are published in Google Artifact Registry with anonymous read access. No ConfigHub account or Google registry login is needed for the local setup path.";
+  "Catalog packages are published on GitHub's registry, ghcr.io/confighub/workshop-packages, with anonymous read access. Installing one into a Space needs a ConfigHub sign-in; the local setup path needs no account and no registry login.";
 const CONFIGHUB_SIGNUP_URL = "https://hub.confighub.com";
 const CONFIGHUB_ENTERPRISE_URL = "https://confighub.com";
 const CONFIGHUB_BLOG_URL = "https://confighub.com/blog/";
@@ -664,7 +668,19 @@ const STACK_FROM_CATALOG_GUIDE_LINK = '<a href="./d/docs/user/workshop-stack-fro
 // Every chart page links the stack Guide, because any published entry can go
 // into a stack.
 const CHART_GUIDES = new Map([
-  ["nvidia/gpu-operator", [{ href: "../d/docs/user/workshop-gpu-operator-upgrade-guide.html", text: "See what a gpu-operator upgrade changes", after: ", from one version to the next and for a driver change alone. It says which changed fields can restart pods on GPU nodes, and how a version step moves through dev and QA" }]],
+  ["argo-cd/argo-cd", [{ href: "../example-argo-cd.html", text: "Open the worked Argo CD YAML walkthrough", after: " to inspect all 55 rendered objects, 3 CRDs, and the Redis password Secret generator before installing" }]],
+  ["bitnami/postgresql", [{ href: "../example-postgresql.html", text: "Open the worked PostgreSQL YAML walkthrough", after: " to inspect StatefulSet storage, Credentials Secrets, and static checks" }]],
+  ["bitnami/redis", [{ href: "../example-redis.html", text: "Open the worked Redis YAML walkthrough", after: " to see why default Secrets regenerate on reinstall and how reuse-existing-secret fixes it" }]],
+  ["external-secrets/external-secrets", [{ href: "../example-external-secrets.html", text: "Open the worked External Secrets YAML walkthrough", after: " to inspect its webhook certificates and CRD ordering requirements" }]],
+  ["gatekeeper/gatekeeper", [{ href: "../example-gatekeeper.html", text: "Open the worked Gatekeeper YAML walkthrough", after: " to inspect all 26 rendered objects, validating webhooks, and CRD pre-steps" }]],
+  ["ingress-nginx/ingress-nginx", [{ href: "../example-ingress-nginx.html", text: "Open the worked ingress-nginx YAML walkthrough", after: " to inspect admission webhook Jobs and ClusterIP vs LoadBalancer presets" }]],
+  ["jetstack/cert-manager", [{ href: "../example-cert-manager.html", text: "Open the worked cert-manager YAML walkthrough", after: " to inspect all 40 rendered objects, startupcheck hook Jobs, and 6 CRDs" }]],
+  ["metrics-server/metrics-server", [{ href: "../example-metrics-server.html", text: "Open the worked metrics-server YAML walkthrough", after: " to inspect APIService registration and kubelet TLS flags" }]],
+  ["nvidia/gpu-operator", [
+    { href: "../example-gpu-operator.html", text: "Open the worked GPU Operator YAML walkthrough", after: " to inspect rendered DaemonSets, node-feature-discovery CRDs, and hooks" },
+    { href: "../d/docs/user/workshop-gpu-operator-upgrade-guide.html", text: "See what a gpu-operator upgrade changes", after: ", from one version to the next and for a driver change alone" },
+  ]],
+  ["prometheus-community/kube-prometheus-stack", [{ href: "../example-kube-prometheus-stack.html", text: "Open the worked kube-prometheus-stack YAML walkthrough", after: " to inspect Prometheus Operator CRDs, admission hooks, and Grafana Secrets" }]],
 ]);
 
 // The website renders only user-facing documentation: the guides and reference
@@ -738,6 +754,8 @@ For existing Argo CD, Flux, Kubara or Sveltos setups, read the matching plugin r
 const sitemapPath = join(siteRoot, "sitemap.xml");
 const robotsPath = join(siteRoot, "robots.txt");
 const llmsPath = join(siteRoot, "llms.txt");
+const rootRobotsPath = join(repoRoot, "robots.txt");
+const rootLlmsPath = join(repoRoot, "llms.txt");
 const agentSkillSourceRoot = join(repoRoot, "skills", "config-workshop");
 const agentSkillPublishedRoot = join(siteRoot, ".well-known", "agent-skills", "config-workshop");
 const agentSkillIndexPath = join(siteRoot, ".well-known", "agent-skills", "index.json");
@@ -838,7 +856,7 @@ const SPLIT_PAGES = [
   { key: "eksInferenceHtml", file: EKS_INFERENCE_PAGE_FILE, title: EKS_INFERENCE_PAGE_TITLE, description: "See the eight parts of a GPU inference platform on Amazon EKS, and check the whole platform on your laptop in one command with no AWS account or GPU.", build: () => eksInferenceHtml() },
   { key: "nvkeHtml", file: NVKE_PAGE_FILE, title: NVKE_PAGE_TITLE, description: "See what ConfigHub does for the GPU add-ons on two NVKE clusters, from one lab run with no GPUs, and what that run did not show.", build: () => splitGuideHtml(nvkePage({ escapeHtml, markdownLikeTable, technicalNoteHtml })) },
   ...BEFORE_AFTER_PAGES.map((page) => ({ key: page.key, file: page.file, title: page.title, description: page.description, beforeAfter: true, build: () => beforeAfterHtml(page.id) })),
-  ...SIMPLE_PAGES.map((page) => ({ key: `example_${page.id.replace(/-/g, "_")}`, file: page.file, title: `${page.name}, before and after`, description: `${page.name} as you may have it today and as ConfigHub holds it, side by side.`, beforeAfter: true, build: () => splitGuideHtml(simpleBeforeAfterPage(page.id, { check, escapeHtml, markdownLikeTable, commandBlock, listing: readListingFile(GPU_ENTRY), signupUrl: confighubOutboundUrl(CONFIGHUB_SIGNUP_URL, "before-after"), workshopInstall: WORKSHOP_PLUGIN_INSTALL })) })),
+  ...SIMPLE_PAGES.map((page) => ({ key: `example_${page.id.replace(/-/g, "_")}`, file: page.file, title: `${page.name}, before and after`, description: `${page.name} as you may have it today and as ConfigHub holds it, side by side.`, beforeAfter: true, build: () => splitGuideHtml(simpleBeforeAfterPage(page.id, { check, escapeHtml, markdownLikeTable, commandBlock, technicalNoteHtml, listing: readListingFile(GPU_ENTRY), signupUrl: confighubOutboundUrl(CONFIGHUB_SIGNUP_URL, "before-after"), plansUrl: confighubOutboundUrl(CONFIGHUB_ENTERPRISE_URL, "before-after"), workshopInstall: WORKSHOP_PLUGIN_INSTALL, installerInstall: INSTALLER_PLUGIN_INSTALL_COMMAND })) })),
 ];
 const JOURNEY_PAGES = JOURNEY_SNAPSHOT.journeys.map((journey) => ({ ...journey, title: sectionRows("guides").find((row) => row.id === journey.id)?.title ?? journey.title, key: `journey_${journey.id.replace(/-/g, "_")}`, file: `${journey.id}.html` }));
 
@@ -872,6 +890,7 @@ const SITE_PAGE_RELPATHS = {
   operationsHtml: "operations.html",
   guidesHtml: "guides.html",
   pluginsHtml: "plugins.html",
+  packagesHtml: "packages.html",
   composeStackGuideHtml: "compose-a-stack.html",
   appGuideHtml: "put-an-app-on-a-platform.html",
   kubaraGuideHtml: "bring-kubara-into-confighub.html",
@@ -955,6 +974,7 @@ const PAGE_DESCRIPTIONS = {
   "put-an-app-on-a-platform.html": "Check what an app needs, check it on a platform, take it into ConfigHub, or bring an app that already runs.",
   "compose-a-stack.html": "Get a stack, check it for conflicts and missing needs before anything runs, then run and govern it in ConfigHub.",
   "plugins.html": "Every public cub plugin, marked by its state, with the one line that installs it.",
+  "packages.html": "Install a Kubernetes app from the Catalog, such as cert-manager, into ConfigHub with one command, look at it first with no account, and check that it is genuine.",
   "guides.html": "Every Guide, a known path an agent walks with a person beside it, grouped by where you start. The five journeys come first.",
   "apps.html": "Every worked example app, with its repository, how it is delivered, and the commit at which it was last checked.",
   "custom-apps.html": "Combine public charts and services your team owns, then review and release their Kubernetes configuration together.",
@@ -1053,6 +1073,7 @@ if (mode === "--generate") {
   write(operationsPath, site.operationsHtml);
   write(guidesPath, site.guidesHtml);
   write(pluginsPath, site.pluginsHtml);
+  write(packagesPath, site.packagesHtml);
   write(composeStackPath, site.composeStackGuideHtml);
   write(appGuidePath, site.appGuideHtml);
   write(firstAppExamplePath, firstAppExampleYaml);
@@ -1118,6 +1139,8 @@ if (mode === "--generate") {
   write(sitemapPath, site.sitemapXml);
   write(robotsPath, site.robotsTxt);
   write(llmsPath, site.llmsTxt);
+  write(rootRobotsPath, site.robotsTxt);
+  write(rootLlmsPath, site.llmsTxt);
   for (const relative of agentSkillFiles) {
     write(
       join(agentSkillPublishedRoot, relative),
@@ -1219,6 +1242,8 @@ if (mode === "--generate") {
   check(readFileSync(guidesPath, "utf8") === site.guidesHtml, "site/guides.html is stale");
   for (const name of AI_CHAOS_IMAGES) check(readFileSync(join(siteRoot, "assets/ai-chaos", name)).equals(readFileSync(join(repoRoot, "scripts/assets/ai-chaos", name))), `site/assets/ai-chaos/${name} is stale`);
   check(readFileSync(pluginsPath, "utf8") === site.pluginsHtml, "site/plugins.html is stale");
+  check(existsSync(packagesPath), "site/packages.html is missing; run npm run site:generate");
+  check(readFileSync(packagesPath, "utf8") === site.packagesHtml, "site/packages.html is stale");
   check(readFileSync(composeStackPath, "utf8") === site.composeStackGuideHtml, "site/compose-a-stack.html is stale");
   check(readFileSync(appGuidePath, "utf8") === site.appGuideHtml, "site/put-an-app-on-a-platform.html is stale");
   check(readFileSync(firstAppExamplePath, "utf8") === firstAppExampleYaml, "site/examples/acme-web.yaml is stale");
@@ -1311,6 +1336,10 @@ if (mode === "--generate") {
   check(readFileSync(robotsPath, "utf8") === site.robotsTxt, "site/robots.txt is stale");
   check(existsSync(llmsPath), "site/llms.txt is missing; run npm run site:generate");
   check(readFileSync(llmsPath, "utf8") === site.llmsTxt, "site/llms.txt is stale");
+  check(existsSync(rootRobotsPath), "robots.txt is missing; run npm run site:generate");
+  check(readFileSync(rootRobotsPath, "utf8") === site.robotsTxt, "robots.txt is stale");
+  check(existsSync(rootLlmsPath), "llms.txt is missing; run npm run site:generate");
+  check(readFileSync(rootLlmsPath, "utf8") === site.llmsTxt, "llms.txt is stale");
   for (const relative of agentSkillFiles) {
     const source = join(agentSkillSourceRoot, relative);
     const published = join(agentSkillPublishedRoot, relative);
@@ -1510,6 +1539,14 @@ function buildSite(generatedAt) {
         installer_oci_signature_verification_command: installerOci?.signature_verification_command ?? "",
         installer_oci_default_base: installerOci?.default_base ?? startVariant,
         installer_oci_bases: installerOci?.bases ?? "",
+        package_name: installerOci?.package_name ?? "",
+        package_tag: installerOci?.package_tag ?? "",
+        install_command: installerOci?.install_command ?? "",
+        ghcr_status: installerOci?.ghcr_status ?? "not-published",
+        ghcr_ref: installerOci?.ghcr_ref ?? "",
+        ghcr_digest_pinned_ref: installerOci?.ghcr_digest_pinned_ref ?? "",
+        ghcr_receipt: installerOci?.ghcr_receipt ?? "",
+        ghcr_verify_command: installerOci?.ghcr_verify_command ?? "",
         chart_page: `site/charts/${chartPageFileName(withStartFields)}`,
       };
     });
@@ -1562,7 +1599,7 @@ function buildSite(generatedAt) {
     .map((row) => row.publication_receipt)
     .filter(Boolean);
   check(
-    new Set(installerOciPackages.map((row) => row.installer_oci_ref)).size === installerOciPackages.length
+    new Set(installerOciPackages.map((row) => row.ghcr_ref || row.installer_oci_ref)).size === installerOciPackages.length
       && new Set(publicationReceipts).size === publicationReceipts.length,
     "every retained Catalog version must have a unique OCI ref, and every publication receipt must belong to one version",
   );
@@ -1889,6 +1926,7 @@ function buildSite(generatedAt) {
     operationsHtml: calmPage(operationsHtml(catalog)),
     guidesHtml: calmPage(guidesHtml()),
     pluginsHtml: calmPage(pluginsHtml()),
+    packagesHtml: calmPage(packagesHtml()),
     composeStackGuideHtml: calmPage(composeStackGuideHtml()),
     askHtml: calmPage(askHtml(catalog)),
     promoteHtml: calmPage(promoteHtml()),
@@ -1918,11 +1956,11 @@ function buildSite(generatedAt) {
     demoOrgHtml: demoOrgHtml(),
     chartPages,
     chartOverviewPages,
-    matrixHtml: rebaseRelativeLinks(
+    matrixHtml: styleMatrixHtml(rebaseRelativeLinks(
       readFileSync(join(repoRoot, "data", "master-catalog-matrix", "matrix.html"), "utf8"),
       "data/master-catalog-matrix",
       "site",
-    ),
+    )),
     readme: readme(),
   };
   site.robotsTxt = buildRobotsTxt();
@@ -1931,6 +1969,65 @@ function buildSite(generatedAt) {
   finalized.sitemapXml = buildSitemapXml([...finalized.chartPages, ...finalized.chartOverviewPages], finalized.docPages);
   finalized.presetScripts = buildPresetScripts(catalog);
   return finalized;
+}
+
+function styleMatrixHtml(html) {
+  const themeCss = `
+:root {
+  color-scheme: light;
+  --paper: #f8f9fb;
+  --ink: #18243a;
+  --muted: #4e5f75;
+  --line: #d0d9e4;
+  --surface: #ffffff;
+  --surface-2: #eaf0f6;
+  --accent: #244896;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #101a2a;
+    --surface: #172337;
+    --surface-2: #223247;
+    --ink: #f0f4fb;
+    --muted: #becde0;
+    --line: #384961;
+    --accent: #9ec7ff;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101a2a;
+  --surface: #172337;
+  --surface-2: #223247;
+  --ink: #f0f4fb;
+  --muted: #becde0;
+  --line: #384961;
+  --accent: #9ec7ff;
+}
+body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
+.matrix-cover {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin: 0 0 20px; padding: clamp(22px, 3vw, 34px); border-radius: 14px;
+  color: #ffffff; background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
+}
+.matrix-cover::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 0 42%;
+  background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
+  background-size: 24px 24px; mask-image: linear-gradient(90deg, transparent, #000 52%);
+}
+.matrix-cover h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -.035em; color: #ffffff; }
+.matrix-cover p.sub { margin: 0; color: #d5e2ef; }
+.matrix-cover a { color: #b5eddb; }
+a { color: var(--accent); }
+thead th { background: var(--surface-2); border-color: var(--line); }
+th, td { border-color: var(--line); }
+`;
+  let out = html.replace("</style>", `${themeCss}\n</style>`);
+  out = out.replace(/(<h1>[\s\S]*?<\/h1>\s*<p class="sub">[\s\S]*?<\/p>)/, '<header class="matrix-cover">$1</header>');
+  return out;
 }
 
 function generatedStamp(catalog, label) {
@@ -2140,11 +2237,13 @@ function coverageQuestionTable(coverageEntry) {
 }
 
 function buildRetentionSummary(catalog) {
+  // A version is published when a receipt records it on GHCR or in the
+  // earlier registry; its date is the first publication's.
   const publishedRows = (catalog.installerOciPackages ?? []).filter(
-    (row) => row.publication_status === "published-receipt" && row.publication_receipt,
+    (row) => (row.publication_status === "published-receipt" && row.publication_receipt) || row.ghcr_receipt,
   );
   const publicationDates = publishedRows.map((row) => {
-    const receiptPath = join(repoRoot, row.publication_receipt);
+    const receiptPath = join(repoRoot, row.publication_status === "published-receipt" && row.publication_receipt ? row.publication_receipt : row.ghcr_receipt);
     check(existsSync(receiptPath), `${row.chart}@${row.version}: publication receipt is missing`);
     const observedAt = readYaml(receiptPath)?.spec?.observedAt;
     check(observedAt && !Number.isNaN(Date.parse(observedAt)), `${row.chart}@${row.version}: publication receipt has no valid observedAt`);
@@ -2212,13 +2311,13 @@ function buildChangesEntries(catalog) {
         chart: row.chart,
         version: row.version,
         aliases: CHART_ALIASES[row.chart] ?? [],
-        digest: row.published_digest || (row.rendered_yaml_sha256s ?? "").split(";")[0] || "",
+        digest: row.published_digest || String(row.ghcr_layer_digest ?? "").replace(/^sha256:/, "") || (row.rendered_yaml_sha256s ?? "").split(";")[0] || "",
         canonical_url: canonical,
-        package_oci_ref: row.installer_oci_ref,
+        package_oci_ref: row.ghcr_ref || row.installer_oci_ref,
         coverage: {
           retained_package: coverageItem(
-            row.publication_status === "published-receipt" && row.publication_receipt ? "checked" : "not_checked",
-            [row.publication_receipt],
+            row.ghcr_receipt || (row.publication_status === "published-receipt" && row.publication_receipt) ? "checked" : "not_checked",
+            [row.ghcr_receipt || row.publication_receipt],
             canonical,
           ),
           chart_analysis: coverageItem(chartAnalysisStatus, [router?.coverage_evidence], proofSection),
@@ -2310,6 +2409,8 @@ function injectHeadMeta(html, relPath) {
   const meta = [
     `<meta name="description" content="${escapeHtml(description)}">`,
     `<link rel="canonical" href="${escapeHtml(canonical)}">`,
+    `<link rel="sitemap" type="application/xml" href="${escapeHtml(`${SITE_BASE_URL}sitemap.xml`)}">`,
+    `<link rel="alternate" type="text/plain" href="${escapeHtml(`${SITE_BASE_URL}llms.txt`)}" title="ConfigHub Workshop LLM index">`,
     `<meta property="og:title" content="${escapeHtml(title)}">`,
     `<meta property="og:description" content="${escapeHtml(description)}">`,
     `<meta property="og:type" content="website">`,
@@ -2352,15 +2453,21 @@ function agentSkillDiscoveryIndex() {
 function buildLlmsTxt() {
   return `# ConfigHub Workshop (helm-expt)
 
+> **Two places to start:** Building an app with Claude Code or Codex (no Kubernetes required)? Start at [ConfigHub for Coding Agents](https://confighub.github.io/helm-expt/ai-agents/llms.txt) ([mini.md](https://confighub.github.io/helm-expt/ai-agents/mini.md), [AGENTS.md](https://confighub.github.io/helm-expt/ai-agents/AGENTS.md), [6-slide Agentic Ops visual story](https://confighub.github.io/helm-expt/ai-agents/agentic-ops.html)). Working with Kubernetes, Helm, NVIDIA AICR, GPU fleets, Argo CD, Flux, Sveltos, or Kubara? Stay here, in the **Kubernetes Workshop** ([site/AGENTS.md](${SITE_BASE_URL}AGENTS.md)).
+
 > A public configuration catalog and test workshop. It retains exact source records, Kubernetes objects, lifecycle work, checks, and evidence for Helm, AICR, Timoni, OCI, YAML, and ConfigHub paths.
 
-ConfigHub is a hosted service that stores finished Kubernetes YAML, one object at a time, with every change and the reason for it. Argo CD or Flux pull it from ConfigHub the way they pull a chart from an OCI registry, in place of the Git folder they read today. This site, the ConfigHub Workshop, is a public set of examples for that service. [How ConfigHub works](${SITE_BASE_URL}how-confighub-works.html) says where release, promote, approve and roll back fit, and the [official ConfigHub tutorial](https://docs.confighub.com/get-started/tutorial/) takes one component from its first upload to production.
+ConfigHub is a hosted service that stores finished Kubernetes YAML, one object at a time, with every change and the reason for it. Argo CD or Flux pull it from ConfigHub the way they pull a chart from an OCI registry, in place of the Git folder they read today. This site, the ConfigHub Workshop, is a public set of examples for that service. Local cub checks and the Workshop Catalog are free with no account, exported bundles stay standard Kubernetes YAML and OCI with no lock-in, and ConfigHub Spaces, Targets, Triggers and Workers are created via cub CLI commands, onboarding scripts or the API rather than declarative YAML files today (see [Common questions](${SITE_BASE_URL}ask.html#faq)). [How ConfigHub works](${SITE_BASE_URL}how-confighub-works.html) says where release, promote, approve and roll back fit, and the [official ConfigHub tutorial](https://docs.confighub.com/get-started/tutorial/) takes one component from its first upload to production.
+
+An agent that runs \`cub\` should set \`CONFIGHUB_AGENT\` to its name on every command. With it set, \`cub\` never prompts and refuses a write that has no \`--change-desc\`, so give each write a reason. ConfigHub then shows which changes an agent made.
 
 - [Configs](${SITE_BASE_URL}configs.json): the Configs section, one row per Catalog entry with its format, version, base, object count, flattening verdict and listing URL. Schema: ${SITE_BASE_URL}configs.schema.json.
 - [Stacks](${SITE_BASE_URL}stacks.json): the Stacks section, one row per shipped stack with its parts, whether each part was checked, and the cub stack check command to try it. Schema: ${SITE_BASE_URL}stacks.schema.json.
 - [Apps](${SITE_BASE_URL}apps.json): the Apps section, one row per worked example app with its delivery, its default-branch address and the commit it was last checked at. Schema: ${SITE_BASE_URL}apps.schema.json.
 - [Plugins](${SITE_BASE_URL}plugins.json): the Plugins section, one row per public cub plugin with its state, latest release and install command. Schema: ${SITE_BASE_URL}plugins.schema.json.
 - [Guides](${SITE_BASE_URL}guides.json): the Guides section, one row per known path an agent walks with a person, grouped by where the reader starts, the five journeys first. Schema: ${SITE_BASE_URL}guides.schema.json.
+- [Install a package](${SITE_BASE_URL}packages.html): every chart in the Catalog is published as a signed ConfigHub package at ghcr.io/confighub/workshop-packages/<name>. \`${packageInstallCommand("cert-manager", "cert-manager", "v1.21.1")}\` installs one into a ConfigHub Space after \`cub auth login\`. The page also shows how to render a package locally with no account, how to verify its signature with cosign, and a table of every package with its install command; [data/ghcr-packages/packages.csv](${GITHUB_BLOB_BASE_URL}data/ghcr-packages/packages.csv) holds the same list as data.
+- [Remember one setting in five minutes](${REMEMBER_SETTING_GUIDE_URL}): install the confighubai/confighub-mini-plugin app plugin for Claude Code or Codex to remember the reason for an uncommitted .env edit, share staging envs in memory ([Story 29](https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-29-share-working-env.html)), or pack New 12-Factor immutable OCI Config Bundles via \`cub mini bundle\` for Kubernetes 1.36+ \`volumes[].image\` ([Story 30](https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-30-yaml-configmap.html), [Story 31](https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-31-oci-config-bundles.html), [Story 32](https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html)). For local app previews, staging and production approvals, the [6-slide Agentic Ops visual story](https://confighub.github.io/helm-expt/ai-agents/agentic-ops.html), and idempotent agent setup ([mini.md](https://confighub.github.io/helm-expt/ai-agents/mini.md)), read [ConfigHub for Coding Agents](https://confighub.github.io/helm-expt/ai-agents/), [its llms.txt](https://confighub.github.io/helm-expt/ai-agents/llms.txt), or [its catalog.json](https://confighub.github.io/helm-expt/ai-agents/catalog.json).
 - [ConfigHub Workshop agent skill](${SITE_BASE_URL}.well-known/agent-skills/config-workshop/SKILL.md): installable instructions for resolving exact Catalog entries, checking user configuration, reviewing promotions, and keeping checks and limits visible.
 - [AI fleet repair and prevention](${SITE_BASE_URL}ai-chaos-in-production.html): recorded kind-fleet demonstration, agent refusal and a separate deterministic parity check. Read the [pinned demo README](${AI_CHAOS_SOURCE}/README.md) and [agent contract](${AI_CHAOS_SOURCE}/agents/README.md) before execution; requires dedicated resources and approval.
 - [Use ConfigHub Workshop with an AI agent](${SITE_BASE_URL}ai.html): installation, realistic tasks, machine records, and the boundary between a proposed change and a reviewed result.
@@ -2388,6 +2495,7 @@ ConfigHub is a hosted service that stores finished Kubernetes YAML, one object a
 - [Did your Bitnami chart stop pulling?](${SITE_BASE_URL}did-your-bitnami-chart-stop-pulling.html): find a tested, verified successor for a Bitnami chart that no longer pulls anonymously.
 - [See what a gpu-operator upgrade changes](${SITE_BASE_URL}d/docs/user/workshop-gpu-operator-upgrade-guide.html): render two versions of NVIDIA's public gpu-operator chart with \`helm template\` and compare them with \`cub config diff\`, for a version upgrade, a patch upgrade and a driver version change. The Catalog holds this chart, and [its chart page](${SITE_BASE_URL}charts/nvidia-gpu-operator.html) compares the retained versions.
 - [Make a stack from Catalog entries](${SITE_BASE_URL}d/docs/user/workshop-stack-from-catalog-guide.html): compose NVIDIA's gpu-operator, nvsentinel and cluster-readiness-engine entries into one local stack with \`cub stack compose\`, check them together with \`cub stack check\`, and swap one entry. Nothing is applied or uploaded.
+- [Your first app to live](${SITE_BASE_URL}d/docs/user/app-to-live-walkthrough.html): put a new app's plain Kubernetes YAML into ConfigHub on day 1 as a base, derive a dev variant, publish an immutable release, and deliver it through Argo CD. For day-2 updates, approvals and promotions, read [Review one change before it ships](${SITE_BASE_URL}d/docs/user/workshop-review-a-change-guide.html) and [Change a config safely](${SITE_BASE_URL}change-a-config-safely.html).
 - [Review one change before it ships](${SITE_BASE_URL}d/docs/user/workshop-review-a-change-guide.html): take one image tag change to a small app with a dev and a prod environment. Part 1 lists the objects it affects in each environment with \`kustomize build\` and \`cub config diff\`, with no account. Parts 2 and 3 need an account. They propose the change in ConfigHub, show the gate refusing it, approve it, release it and read the record. One account wrote and approved the change in the recorded run.
 - [Harden Argo CD before production](${SITE_BASE_URL}d/docs/user/workshop-argocd-hardening-guide.html): turn security advice into a checked values variant of the Catalog's argo-cd base with \`cub config values\`, compare it with \`cub config diff\`, and keep it as a variant with a staging and production path.
 - [Examples, before and after](${SITE_BASE_URL}apps.html#before-and-after): 17 worked examples, each with the input a team has today, the same thing in ConfigHub, the commands, and the output those commands printed. They cover ten Helm charts, two Kustomize setups, two Argo CD setups, two Flux fleets and one app.
@@ -2930,6 +3038,7 @@ function siteFooterNav(relPath) {
   const a = (path, label) => `<a href="${base}/${path}">${label}</a>`;
   const group = (heading, links) => `<div class="sf-group"><span class="sf-h">${heading}</span>${links.join("")}</div>`;
   return `<nav class="site-footer" aria-label="More of ConfigHub Workshop"><div class="site-footer-inner">`
+    + group("Packages", [a("packages.html", "Install a package"), a("packages.html#every-package", "Every package"), a("packages.html#look-before-you-install", "Look first, no account")])
     + group("Configs", [a("d/docs/user/model-and-vocabulary.html", "How the model works"), a("charts/index.html", "Find a configuration"), a("did-this-chart-version-change.html", "Did a version change?"), a("did-your-bitnami-chart-stop-pulling.html", "Did a chart stop pulling?")])
     + group("Stacks", [a("stack.html", "Every stack"), a("compose-a-stack.html", "Compose and check a stack"), a("eks-inference.html", "Try an EKS GPU inference platform"), a("try-aicr.html", "Try NVIDIA AICR for GPUs"), a("d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html", "One AICR v1.0.0 recipe")])
     + group("Apps", [a("apps.html", "Every app"), a("put-an-app-on-a-platform.html", "Put an app on a platform"), a("testing.html", "Find a starting configuration")])
@@ -2957,6 +3066,9 @@ function injectSiteFooterNav(html, relPath) {
 // and a contents column on long pages. Every page inherits it here.
 function siteSections() {
   return [
+  { label: "Packages", hub: "packages.html", pages: [
+    ["packages.html", "Install a package"], ["packages.html#every-package", "Every package"],
+  ] },
   { label: "Configs", hub: "charts/index.html", pages: [
     ["d/docs/user/model-and-vocabulary.html", "How the model works"],
     ["charts/index.html", "Find a configuration"], ["did-this-chart-version-change.html", "Did a version change?"],
@@ -3017,11 +3129,11 @@ function siteChromeCss() {
   .cw-content :is(.button, .route-help > summary, details.deep > summary) { font-size: var(--cw-body); }
   .cw-content :is(p, li, td) > code { border: 0; }
   code, pre, kbd, samp { font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace); }
-  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--paper, var(--bg, var(--surface))) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
   .cw-header .site-chrome { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
   .cw-header .topbar { position: static; border-bottom: 0; background: transparent; backdrop-filter: none; max-width: none; padding: 10px 0; }
-  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 236px minmax(0, 1fr) 216px; gap: 0 40px; align-items: start; }
-  .cw-layout.no-toc { grid-template-columns: 236px minmax(0, 1fr); }
+  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 224px minmax(0, 1fr) 216px; gap: 0 36px; align-items: start; }
+  .cw-layout.no-toc { grid-template-columns: 224px minmax(0, 1fr); }
   .cw-content { min-width: 0; overflow-wrap: anywhere; }
   /* The rule above would split a word across lines in a narrow table column.
      A cell breaks between words. Code, links and mono text may break anywhere,
@@ -3078,6 +3190,15 @@ function siteSectionFor(relPath) {
 // Hub questions route readers to existing Guides; deeper pages retain the section tree.
 function sectionStartingQuestions(label) {
   return {
+    Packages: [
+      ["packages.html#install", "How do I install cert-manager?"],
+      ["packages.html#look-before-you-install", "Can I see what it installs without an account?"],
+      ["packages.html#upgrade", "How do I upgrade a package?"],
+      ["packages.html#check-genuine", "How do I know a package is genuine?"],
+      ["packages.html#every-package", "Which apps are published?"],
+      ["packages.html#two-argo-cd-packages", "Which Argo CD package do I want?"],
+      ["d/docs/user/model-and-vocabulary.html#installer-packages", "How are packages named and built?"],
+    ],
     Configs: [
       ["d/docs/user/model-and-vocabulary.html", "How our model for config works"],
       ["config.html", "How does Helm become configuration as data?"],
@@ -3163,6 +3284,13 @@ function siteSidebarHtml(relPath, section, html = "") {
       ? { ...item, pages: [...item.pages.filter(([path]) => path === relPath), ...item.pages.filter(([path]) => path !== relPath)] }
       : item))
     .sort((left, right) => Number(Boolean(section) && right.label === section.label) - Number(Boolean(section) && left.label === section.label));
+  const useCases = `<p class="cw-nav-title"><strong><a href="${base}/index.html#popular-examples">Five K8s use cases</a></strong></p>${list([
+    ["try-aicr.html", "1. GPU Fleets"],
+    ["try.html", "2. AI Sandbox on K8s"],
+    ["why-did-helm-ignore-my-values.html", "3. AI Operations for K8s"],
+    ["compose-a-stack.html", "4. Agentic Platform"],
+    ["charts/index.html", "5. Browse the Catalog"],
+  ])}`;
   // Two links under each of the other two headings, as the home page has.
   const aiLinks = list([["ai.html#install-skill", "Set up my AI agent"], ["ask.html", "Check my charts and values"]]);
   const configHubLinks = list([["deploy-one-thing.html", "Deploy one thing"], ["how-it-works.html", "Promotions and Pipelines"]]);
@@ -3174,19 +3302,22 @@ function siteSidebarHtml(relPath, section, html = "") {
       : [["guides.html", "All Guides"], ...guideHeadings(html).map(([id, title]) => [`${relPath}#${id}`, title])];
     const primary = local.slice(0, 7);
     const extra = local.slice(7);
-    return `<p class="cw-nav-title"><strong>${relPath === "guides.html" ? "Find your starting point" : "In this Guide"}</strong></p>${list(primary)}
+    return `${useCases}
+      <p class="cw-nav-title"><strong>${relPath === "guides.html" ? "Find your starting point" : "In this Guide"}</strong></p>${list(primary)}
       ${deepDives}
       <p class="cw-nav-title"><strong><a href="${base}/ai.html">AI: Claude and Codex patterns</a></strong></p>${aiLinks}
       <p class="cw-nav-title"><strong><a href="${base}/confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p>${configHubLinks}
 ${extra.length ? `<details><summary>More in this Guide</summary>${list(extra)}</details>` : ""}`;
   }
   if (section?.hub === relPath) {
-    return `<p class="cw-nav-title"><strong>Starting questions</strong></p>${list(sectionStartingQuestions(section.label))}
+    return `${useCases}
+      <p class="cw-nav-title"><strong>Starting questions</strong></p>${list(sectionStartingQuestions(section.label))}
       ${deepDives}
       <p class="cw-nav-title"><strong><a href="${base}/ai.html">AI: Claude and Codex patterns</a></strong></p>${aiLinks}
       <p class="cw-nav-title"><strong><a href="${base}/confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p>${configHubLinks}`;
   }
-  return `${deepDives}
+  return `${useCases}
+    ${deepDives}
     <p class="cw-nav-title"><strong><a href="${base}/ai.html">AI: Claude and Codex patterns</a></strong></p>${aiLinks}
     <p class="cw-nav-title"><strong><a href="${base}/confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p>${configHubLinks}` + sectionsCurrentFirst.map((item) => `<details${section && item.label === section.label ? " open" : ""}><summary>${escapeHtml(item.label)}</summary>${list(item.pages)}</details>`).join("\n");
 }
@@ -3237,10 +3368,8 @@ function injectSiteChrome(html, relPath) {
   const bodyStart = bodyOpen.index + bodyOpen[0].length;
   const inner = out.slice(bodyStart, bodyClose);
   const section = siteSectionFor(relPath);
-  const toc = siteTocHtml(inner);
-  const next = siteNextHtml(relPath, section);
   const guidePage = isGuidePage(relPath);
-  const tocRail = guidePage || ["guides.html", "apps.html", "docs.html", "catalog-docs.html"].includes(relPath) ? "" : toc + next;
+  const tocRail = "";
   const sidebar = siteSidebarHtml(relPath, section, inner);
   const layout = `\n<a class="cw-skip" href="#cw-content">Skip to content</a>\n<div class="cw-header" role="banner">${chrome}</div>\n<div class="cw-layout${tocRail ? "" : " no-toc"}${guidePage ? " cw-guide" : ""}">\n<nav class="cw-sidebar" aria-label="Sections">${sidebar}</nav>\n<div class="cw-content" id="cw-content" tabindex="-1">\n<details class="cw-mobile-nav"><summary>${guidePage ? "In this Guide" : `Browse ${escapeHtml(section ? section.label : "the site")}`}</summary>${sidebar}</details>${inner}</div>\n${tocRail ? `<nav class="cw-toc" aria-label="On this page and where next">${tocRail}</nav>\n` : ""}</div>\n`;
   return out.slice(0, bodyStart) + layout + out.slice(bodyClose);
@@ -3515,7 +3644,7 @@ function verifyInstallerCommandCopy() {
 
 function topNav(base = ".") {
   const link = (path) => `${base}/${path}`;
-  return `<div class="site-chrome"><nav class="topbar"><a class="brand" href="${link("index.html")}" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="${link("charts/index.html")}">Configs</a><a href="${link("stack.html")}">Stacks</a><a href="${link("apps.html")}">Apps</a><a href="${link("plugins.html")}">Plugins</a><a href="${link("guides.html")}">Guides</a><a href="${link("docs.html")}">Docs</a><a class="nav-cta" href="${link("confighub.html")}">ConfigHub Server</a></span></nav></div>`;
+  return `<div class="site-chrome"><nav class="topbar"><a class="brand" href="${link("index.html")}" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="${link("packages.html")}">Packages</a><a href="${base}/../ai-agents/">Coding Agents</a><a href="${link("charts/index.html")}">Configs</a><a href="${link("stack.html")}">Stacks</a><a href="${link("apps.html")}">Apps</a><a href="${link("plugins.html")}">Plugins</a><a href="${link("guides.html")}">Guides</a><a href="${link("docs.html")}">Docs</a><a class="nav-cta" href="${link("confighub.html")}">ConfigHub Server</a></span></nav></div>`;
 }
 
 function audienceLabel(text) {
@@ -3614,26 +3743,48 @@ ${bannerCss()}
 
   :root {
     color-scheme: light;
-    --bg: #ffffff; --surface: #ffffff; --surface-2: #f3f0e9;
-    --ink: #221c15; --muted: #6e6659; --faint: #9c9285;
-    --line: #e7e1d6; --line-strong: #d5cec2;
-    --accent: #ba3d03; --accent-ink: #a33502;
-    --pass: #1f8a4c; --pass-bg: #e4f3ea;
-    --watch: #b5761a; --watch-bg: #f7ecd8;
-    --blocked: #c53a3a; --blocked-bg: #f7e2e2;
-    --term-bg: #221c15; --term-ink: #ede7dd;
+    --bg: #f8f9fb; --surface: #ffffff; --surface-2: #eaf0f6;
+    --ink: #18243a; --muted: #4e5f75; --faint: #6c7d93;
+    --line: #d0d9e4; --line-strong: #c0cad6;
+    --accent: #244896; --on-accent: #ffffff; --accent-ink: #264d9b;
+    --pass: #13593f; --pass-bg: #e1f4eb;
+    --watch: #70460b; --watch-bg: #fff1d2;
+    --blocked: #b42318; --blocked-bg: #fee4e2;
+    --term-bg: #142238; --term-ink: #f0f5fc;
     --shadow: 0 1px 2px rgba(16,32,45,.06), 0 8px 24px rgba(16,32,45,.05);
-    --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, sans-serif;
-    --heading: Inter, ui-sans-serif, system-ui, sans-serif;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, sans-serif;
+    --heading: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #101a2a; --surface: #172337; --surface-2: #223247;
+      --ink: #f0f4fb; --muted: #becde0; --faint: #8fa3bd;
+      --line: #384961; --line-strong: #4a5e78;
+      --accent: #b3d2ff; --on-accent: #152944; --accent-ink: #9ec7ff;
+      --pass: #a1eccd; --pass-bg: #193e34;
+      --watch: #f8d791; --watch-bg: #3e3322;
+      --blocked: #ffb5ac; --blocked-bg: #442225;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #101a2a; --surface: #172337; --surface-2: #223247;
+    --ink: #f0f4fb; --muted: #becde0; --faint: #8fa3bd;
+    --line: #384961; --line-strong: #4a5e78;
+    --accent: #b3d2ff; --on-accent: #152944; --accent-ink: #9ec7ff;
+    --pass: #a1eccd; --pass-bg: #193e34;
+    --watch: #f8d791; --watch-bg: #3e3322;
+    --blocked: #ffb5ac; --blocked-bg: #442225;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); }
   .wrap { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
   .page { max-width: 1280px; margin: 0 auto; padding: 0 20px 8px; display: grid; grid-template-columns: 236px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 40px; align-items: start; }
   .page > header, .page > main, .page > footer { grid-column: 2; min-width: 0; }
-  .agent-prompt code { background: none; padding: 0; font-size: inherit; white-space: normal; }
-  .agent-prompt { font-family: var(--mono); font-size: .86rem; line-height: 1.55; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 14px; max-width: 860px; color: var(--ink); }
+  .agent-prompt code { background: none; padding: 0; font-size: inherit; white-space: pre-wrap; word-break: break-word; }
+  .agent-prompt { font-family: var(--mono); font-size: .86rem; line-height: 1.55; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 14px; max-width: 860px; color: var(--ink); white-space: pre-wrap; }
   .home-cmd { font-family: var(--mono); font-size: .86rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; max-width: 860px; overflow-x: auto; }
   .home-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
   .home-overview > section { min-width: 0; }
@@ -3647,6 +3798,14 @@ ${bannerCss()}
   .home-rail .rail-h a { font: inherit; letter-spacing: inherit; padding: 0; border: 0; color: inherit; }
   .home-rail a:hover { color: var(--ink); border-left-color: var(--accent); }
   .home-rail a.rail-primary { color: var(--ink); font-weight: 640; border-left-color: var(--accent); }
+  .home-rail details.rail-fold { margin: 4px 0 0; }
+  .home-rail details.rail-fold > summary { cursor: pointer; list-style: none; padding: 6px 0 6px 12px; color: var(--accent-ink); font-size: var(--cw-nav); font-weight: 550; border-left: 2px solid transparent; }
+  .home-rail details.rail-fold > summary::-webkit-details-marker { display: none; }
+  .home-rail details.rail-fold > summary::before { content: "›"; display: inline-block; width: 12px; transition: transform .15s; color: var(--faint); }
+  .home-rail details.rail-fold[open] > summary::before { transform: rotate(90deg); }
+  .prompt-drawer { margin-top: 16px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); padding: 12px 16px; }
+  .prompt-drawer > summary { cursor: pointer; font-weight: 600; font-size: .94rem; color: var(--accent-ink); }
+  .prompt-drawer[open] > summary { margin-bottom: 12px; }
   .eyebrow { font-family: var(--sans); font-size: var(--cw-meta); letter-spacing: 0; text-transform: none; color: var(--muted); }
   .hero-head .eyebrow a { color: var(--accent-ink, var(--ink)); text-decoration: underline; text-underline-offset: 2px; }
   h1,h2,h3 { text-wrap: balance; }
@@ -3654,36 +3813,54 @@ ${bannerCss()}
 
   .navlinks a:hover { color: var(--accent-ink); }
 
-  .hero-head { padding: 34px 0 0; border-top: 1px solid var(--line); container-type: inline-size; }
-  /* The headline holds one line. The left rail narrows the content column, so
-     the full-size display face wrapped "Compose a platform or stack / from the
-     public Catalog" in two; sized to the column it sits on a single line from a
-     laptop up, and wraps gracefully (never overflows) only when genuinely too
-     narrow, near the width where the rail folds away. */
-  .hero-head h1 { font-size: clamp(1.35rem, 3.8cqi, 2.4rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; margin: 12px 0 0; max-width: none; }
-  /* Top-aligned, not centred: the right column carries the terminal and two
-     notes now, so centring dropped the lead half a screen below the headline
-     and left a hole where the reader looks first. */
+  .hero-head {
+    position: relative; isolation: isolate; overflow: hidden;
+    padding: clamp(22px, 3vw, 34px); margin-top: 16px;
+    border-radius: 14px; color: #fff;
+    background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
+    container-type: inline-size;
+  }
+  .hero-head::before {
+    content: ""; position: absolute; z-index: -1; inset: 0 0 0 42%;
+    background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
+    background-size: 24px 24px; mask-image: linear-gradient(90deg, transparent, #000 52%);
+  }
+  .hero-head .eyebrow { color: #93e9c9; font-weight: 600; }
+  .hero-head .eyebrow a { color: #b5eddb; text-decoration: underline; text-underline-offset: 2px; }
+  .hero-head h1 { font-size: clamp(1.5rem, 3.8cqi, 2.55rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.06; margin: 10px 0 0; max-width: none; color: #fff; }
+  .hero-head .lead { font-size: 1rem; line-height: 1.58; margin: 14px 0 0; max-width: 72ch; color: #d5e2ef; }
+  .hero-head .hero-door-note { font-size: .9rem; color: #d5e2ef; margin: 12px 0 0; }
+  .hero-head .hero-door-note a { color: #b5eddb; }
   .boundary-chip { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; margin: 4px 0 0; }
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; padding: 32px 0 44px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; padding: 24px 0 32px; }
   .hero h1 { font-size: clamp(2rem, 4.3vw, 3.05rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; margin: 12px 0 16px; }
-  .hero-head .lead { font-size: 1rem; line-height: 1.65; margin: 22px 0 0; max-width: 78ch; }
-  /* The Catalog search sits in the hero head, so it shows without scrolling.
-     It takes the page's one typeface. */
-  .hero-search { display: flex; gap: 8px; max-width: 600px; margin: 18px 0 0; }
-  .hero-search input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: .95rem; }
-  .hero-search .btn { cursor: pointer; white-space: nowrap; font-family: var(--sans); }
+  .hero-search { display: flex; gap: 8px; max-width: 620px; margin: 16px 0 0; }
+  .hero-search input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 9px; background: rgba(255,255,255,.95); color: #18243a; font: inherit; font-size: .94rem; }
+  .hero-search .btn { cursor: pointer; white-space: nowrap; font-family: var(--sans); background: #93e9c9; color: #111e34; font-weight: 650; }
   @media (max-width: 560px) { .hero-search { flex-direction: column; } }
-  .hero > div:first-child > p { color: var(--muted); font-size: .95rem; line-height: 1.65; margin: 0 0 22px; }
-  .hero .lead { font-size: .95rem; color: var(--muted); margin: 0 0 22px; max-width: 48ch; }
-  /* The hero says one thing and offers three verbs. The four explainer
-     paragraphs that used to fill the column beside the terminal now live as
-     cards under "What is the Workshop?" below, one idea per card, so the top
-     of the page scans instead of reads. */
-  .what-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 4px 0 14px; }
-  .what-card { border: 1px solid var(--line); border-radius: 13px; padding: 16px 18px; background: var(--surface); box-shadow: none; }
-  .what-card h3 { margin: 0 0 6px; font-size: .98rem; font-weight: 700; }
-  .what-card p { margin: 0; font-size: .9rem; color: var(--muted); line-height: 1.5; }
+  .hero-picks { font-size: .88rem; color: #c7d8e8; margin: 12px 0 0; }
+  .hero-picks a { color: #b5eddb; text-decoration: underline; text-underline-offset: 2px; }
+  /* The first screen: one command, one line on what ConfigHub does, three links. */
+  .hero-start { padding: 20px 0 4px; max-width: 860px; }
+  .hero-start .home-cmd { margin: 0 0 12px; white-space: pre; }
+  .hero-start .home-cmd code { background: none; padding: 0; font-size: inherit; }
+  .hero-start-line { font-size: 1rem; line-height: 1.58; color: var(--ink); margin: 0 0 16px; max-width: 72ch; }
+  .hero-start .cta-row { margin-bottom: 0; }
+  #more-you-can-do > p { color: var(--muted); font-size: .94rem; max-width: 72ch; margin: 0 0 10px; }
+  #more-you-can-do > p a { color: var(--accent-ink); }
+  .hero > div:first-child > p { color: var(--muted); font-size: .94rem; line-height: 1.58; margin: 0 0 16px; }
+  .hero .lead { font-size: .95rem; color: var(--muted); margin: 0 0 16px; max-width: 52ch; }
+  .what-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 12px 0 18px; }
+  @media (max-width: 980px) { .what-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .what-cards { grid-template-columns: 1fr; } }
+  .what-card { border: 1px solid var(--line); border-top: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 11px; padding: 15px 17px; background: var(--surface); box-shadow: none; }
+  .what-card h3 { margin: 0 0 6px; font-size: .98rem; font-weight: 650; }
+  .what-card p { margin: 0 0 8px; font-size: .89rem; color: var(--muted); line-height: 1.5; }
+  .what-card p:last-child { margin-bottom: 0; }
+  .what-card a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+  #app-plugin-install { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 14px 16px; margin: 0 0 22px; }
+  #app-plugin-install p { margin: 0 0 8px; font-size: .92rem; }
+  #app-plugin-install details summary { cursor: pointer; font-weight: 600; font-size: .89rem; color: var(--accent-ink); }
   .what-links { font-size: .9rem; color: var(--muted); margin: 0; }
   /* One-glance strip of every format and pattern the catalog supports, linking
      into the Catalog's formats panel. So the home says "not Helm-only" up top. */
@@ -3704,7 +3881,7 @@ ${bannerCss()}
   .qtable th { color: var(--muted); font-weight: 600; font-size: .82rem; letter-spacing: .02em; text-transform: uppercase; }
   .qtable td:first-child { font-weight: 650; white-space: nowrap; }
   .btn { font-family: var(--sans); font-size: .92rem; font-weight: 560; padding: 11px 18px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent; }
-  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
   .btn.ghost { border-color: var(--line-strong); color: var(--ink); background: var(--surface); }
   .btn.ghost:hover { border-color: var(--accent); }
   /* The third action is a different kind of thing from the first two. They are
@@ -3820,6 +3997,18 @@ ${bannerCss()}
 // The home page lists three of the five journeys, and the Guides page lists
 // all five. The list is built inside the function, because the generator runs
 // at module load and a constant declared here would not exist yet.
+function appSettingGuideHtml() {
+  return `<section id="app-plugin-install" aria-label="Remember an app setting">
+    <p><strong>Why did my agent change this setting?</strong> <a href="${REMEMBER_SETTING_GUIDE_URL}">Remember one setting in five minutes</a> with the <code>confighubai/confighub-mini-plugin</code> app plugin. A fresh chat can explain an uncommitted edit to your app’s <code>.env</code>.</p>
+    <details><summary>Install the app plugin for Claude Code or Codex</summary>
+      <p>For Claude Code, run these in Terminal, then reopen the app folder.</p>
+      <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
+claude plugin install confighub@confighub</code></pre>
+      <p>For Codex CLI, use the <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/codex.md#set-it-up">Codex setup command</a>, approve the hooks and open a new session.</p>
+    </details>
+  </section>`;
+}
+
 function homeJourneyLinks() {
   const JOURNEYS_ON_THE_GUIDES_PAGE_ONLY = ["journey-what-my-app-needs.html", "journey-installs-never-starts.html"];
   return sectionRows("guides")
@@ -3945,7 +4134,7 @@ function journeyGuideHtml(journey) {
     <p class="eyebrow">Journey ${index + 1} of 5</p>
     <h1>${escapeHtml(journey.title)}</h1>
     <p class="lead">${inlineMarkdown(journey.point)}</p>
-    <p><strong>Time.</strong> ${inlineMarkdown(journey.needs)}</p>
+    <p><strong>Time.</strong> ${inlineMarkdown(journey.needs)}</p>${journey.id === "journey-preserve-my-fixes" ? `\n    ${appSettingGuideHtml()}\n    <p>The walkthrough below covers Kubernetes YAML.</p>` : ""}
   </header>
   <main>
     <section aria-labelledby="run-it-yourself">
@@ -4007,7 +4196,8 @@ function configTestCentreHome(catalog) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ConfigHub Workshop &middot; Understand and test your configuration</title>
+  <title>ConfigHub AI Workshop for Kubernetes</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <style>${homeDesignCss()}</style>
 </head>
 <body>
@@ -4017,119 +4207,202 @@ function configTestCentreHome(catalog) {
       <nav class="home-rail" aria-label="Getting Started Demos">
         <p class="rail-h"><strong>Getting Started Demos</strong></p>
 ${homeJourneyLinks()}
-        <a href="./apps.html#before-and-after">See a Helm, Kustomize, Argo CD or Flux config before and after</a>
-        <a href="./example-argo-cd-app-of-apps.html">See an Argo CD example</a>
-        <a href="./example-flux-fleet.html">See a Flux fleet example</a>
-        <a href="./ai-chaos-in-production.html">See agents run a Sveltos fleet</a>
-        <a href="https://github.com/confighub/sveltos-confighub/blob/a759771deda2a1031daaff530d5c031ab81fc2bc/examples/gpu-operator/README.md">See a GPU fleet with Sveltos</a>
-        <a href="./d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a>
         <a href="./try-aicr.html">Try NVIDIA AICR for GPUs</a>
         <a href="./eks-inference.html">Try an EKS GPU inference platform</a>
-        <a href="./nvke.html">See GPU add-ons on NVKE clusters</a>
-        <a href="./guides.html#guides-platforms-fleets">Platforms and fleets</a>
-        <p class="rail-h"><strong><a href="./guides.html#guides-deep-dives">Deep Dives</a></strong></p>
-        <a href="./d/docs/user/model-and-vocabulary.html">How the model works</a>
-        <a href="./d/docs/user/model-and-vocabulary.html#words">What our words mean</a>
-        <a href="./ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a>
         <p class="rail-h"><strong><a href="./ai.html">AI: Claude and Codex patterns</a></strong></p>
         <a href="./ai.html#install-skill">Set up my AI agent</a>
         <a href="./ask.html">Check my charts and values</a>
         <p class="rail-h"><strong><a href="./confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p>
         <a href="./deploy-one-thing.html">Deploy one thing</a>
         <a href="./how-it-works.html">Promotions and Pipelines</a>
+        <details class="rail-fold">
+          <summary>More demos &amp; examples</summary>
+          <a href="./apps.html#before-and-after">See a Helm, Kustomize, Argo CD or Flux config before and after</a>
+          <a href="./example-argo-cd-app-of-apps.html">See an Argo CD example</a>
+          <a href="./example-flux-fleet.html">See a Flux fleet example</a>
+          <a href="./ai-chaos-in-production.html">See agents run a Sveltos fleet</a>
+          <a href="https://github.com/confighub/sveltos-confighub/blob/a759771deda2a1031daaff530d5c031ab81fc2bc/examples/gpu-operator/README.md">See a GPU fleet with Sveltos</a>
+          <a href="./d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a>
+          <a href="./nvke.html">See GPU add-ons on NVKE clusters</a>
+          <a href="./guides.html#guides-platforms-fleets">Platforms and fleets</a>
+        </details>
+        <p class="rail-h"><strong><a href="./guides.html#guides-deep-dives">Deep Dives</a></strong></p>
+        <details class="rail-fold">
+          <summary>Model &amp; architecture</summary>
+          <a href="./d/docs/user/model-and-vocabulary.html">How the model works</a>
+          <a href="./d/docs/user/model-and-vocabulary.html#words">What our words mean</a>
+          <a href="./ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a>
+        </details>
         <p class="rail-h"><strong>Common Questions</strong></p>
-        <a href="./charts/index.html">What’s in the Config Catalog?</a>
-        <a href="./apps.html">What does an example app look like?</a>
-        <a href="./compose-a-stack.html">How do I build my own platform?</a>
-        <a href="./stack.html">How do I run a pre-tested stack?</a>
-        <a href="./bring-argo-into-confighub.html">How do I bring in my Argo CD apps?</a>
-        <a href="./bring-flux-into-confighub.html">How do I bring in my Flux fleet?</a>
-        <a href="./bring-sveltos-into-confighub.html">How do I bring in my Sveltos fleet?</a>
-        <a href="./deploy-one-thing.html">How do I deploy one thing?</a>
-        <a href="./confighub.html#start-managing">How do I deploy and promote my app?</a>
-        <a href="./d/docs/user/workshop-gpu-operator-upgrade-guide.html">What does a GPU Operator upgrade change?</a>
-        <a href="./d/docs/user/workshop-review-a-change-guide.html">How do I review a change before it ships?</a>
-        <a href="./guides.html">Which Guide solves my problem?</a>
-        <a href="./guides.html#guides-helm-questions">How do I solve Helm problems?</a>
+        <details class="rail-fold">
+          <summary>14 common questions</summary>
+          <a href="./charts/index.html">What’s in the Config Catalog?</a>
+          <a href="./apps.html">What does an example app look like?</a>
+          <a href="./compose-a-stack.html">How do I build my own platform?</a>
+          <a href="./stack.html">How do I run a pre-tested stack?</a>
+          <a href="./bring-argo-into-confighub.html">How do I bring in my Argo CD apps?</a>
+          <a href="./bring-flux-into-confighub.html">How do I bring in my Flux fleet?</a>
+          <a href="./bring-sveltos-into-confighub.html">How do I bring in my Sveltos fleet?</a>
+          <a href="./deploy-one-thing.html">How do I deploy one thing?</a>
+          <a href="./confighub.html#start-managing">How do I deploy and promote my app?</a>
+          <a href="./d/docs/user/workshop-gpu-operator-upgrade-guide.html">What does a GPU Operator upgrade change?</a>
+          <a href="./d/docs/user/app-to-live-walkthrough.html">How do I put my first app into ConfigHub?</a>
+          <a href="./d/docs/user/workshop-review-a-change-guide.html">How do I review a change before it ships?</a>
+          <a href="./guides.html">Which Guide solves my problem?</a>
+          <a href="./guides.html#guides-helm-questions">How do I solve Helm problems?</a>
+        </details>
       </nav>
       <header>
         <div class="hero-head">
-          <span class="eyebrow"><a href="./config.html">Helm</a>, <a href="./try-aicr.html">AICR</a>, <a href="./oci.html">OCI</a>, <a href="./formats.html">YAML</a>, <a href="./bring-argo-into-confighub.html">Argo</a>, <a href="./bring-flux-into-confighub.html">Flux</a>, <a href="./bring-sveltos-into-confighub.html">Sveltos</a> and <a href="./formats.html">more</a></span>
-          <h1>Configuration catalog for Agents and Kubernetes</h1>
-          <p class="lead">ConfigHub Workshop gives agents, and the people working with them, a catalog of tested configuration as data, tools to act on it, and a ConfigHub on-ramp.</p>
-          <form class="hero-search" id="catalog-search" role="search" action="./charts/index.html" method="get"><input type="search" name="q" aria-label="Search the Catalog" placeholder="Find a chart, such as gpu-operator"><button class="btn primary" type="submit">Search the Catalog</button></form>
+          <h1>ConfigHub AI Workshop for Kubernetes</h1>
+          <p class="lead">Ready-made Kubernetes apps, such as cert-manager, ingress-nginx, Argo CD and Redis, each tested and published as a ConfigHub package you install with one command.</p>
+          <form class="hero-search" id="catalog-search" role="search" action="./charts/index.html" method="get"><input type="search" name="q" aria-label="Search the Catalog" placeholder="Search the Catalog, e.g. cert-manager, ingress-nginx, redis"><button class="btn primary" type="submit">Search the Catalog</button></form>
         </div>
-        <div class="hero">
-          <div>
-            <p class="lead">Start with your own chart or app. Use <code>cub</code> directly or ask your agent to inspect the rendered configuration, compare changes and run checks. Local checks need no account.</p>
-            <div class="cta-row">
-              <a class="btn primary" href="./guides.html#guides-existing-apps">I have an existing app</a>
-              <a class="btn primary" href="./ask.html">Check my charts and values</a>
-            </div>
-            <p>When your team needs to keep and share the result, ConfigHub adds version history, approvals and releases. Argo CD or Flux still delivers it using your existing setup.</p>
-            <div class="cta-row">
-              <a class="btn primary" href="./guides.html#guides-platforms-fleets">Build a platform or fleet</a>
-              <a class="btn primary" href="./ai.html">Set up my AI agent</a>
-            </div>
-          </div>
-          <div class="hero-term">
-          <div class="term" aria-label="Check a config free, check a platform free, then release by digest with an account">
-            <div class="term-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">use cub open source, or upload to ConfigHub Server</span></div>
-            <pre class="term-body"><code><span class="cmt"># what will this chart install?</span>
-<span class="pr">$</span> cub config check redis
-14 objects: 3 ConfigMap, 1 NetworkPolicy, 2 PodDisruptionBudget,
-1 Secret, 3 Service, 2 ServiceAccount, 2 StatefulSet
-
-<span class="cmt"># give a whole stack: <a href="./eks-inference.html">an EKS GPU inference platform</a></span>
-<span class="pr">$</span> cub stack sandbox eks-inference
-=> <span class="verdict">CHECKED</span>  130 objects, no conflicts across 8 components
-
-<span class="cmt"># Use ConfigHub to store, place and publish default redis config</span>
-<span class="pr">$</span> cub variant upload <span class="k">--component</span> redis <span class="k">--variant</span> base redis.yaml
-<span class="pr">$</span> cub variant create prod redis-base <span class="k">--target</span> prod/target
-<span class="pr">$</span> cub release publish redis-prod
-<span class="cmt"># note: your Argo CD or Flux pulls that digest and deploys it</span></code></pre>
-          </div>
+        <div class="hero-start">
+          <pre class="home-cmd"><code>${escapeHtml(packageInstallCommand("cert-manager", "cert-manager", certManagerPackageTag()))}</code></pre>
+          <p class="hero-start-line">ConfigHub keeps your Kubernetes configuration with its history, lets you review, change and approve it, and hands it to Argo CD or Flux to deploy.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="./packages.html">Install a package</a>
+            <a class="btn ghost" href="./packages.html#every-package">Browse every package</a>
+            <a class="btn ghost" href="./packages.html#look-before-you-install">Look first, no account</a>
           </div>
         </div>
       </header>
 
       <main>
+        <section class="section" id="more-you-can-do">
+          <h2>More you can do</h2>
+          <p class="more-formats">Besides packages, the Workshop holds pre-rendered Kubernetes YAML, NVIDIA AI Cluster Runtime (AICR) GPU recipes, OCI bundles, and cub plugins for humans and AI agents. It covers <a href="./config.html">Helm</a>, <a href="./try-aicr.html">AICR</a>, <a href="./oci.html">OCI</a>, <a href="./formats.html">YAML</a>, <a href="./bring-argo-into-confighub.html">Argo</a>, <a href="./bring-flux-into-confighub.html">Flux</a>, <a href="./bring-sveltos-into-confighub.html">Sveltos</a> and <a href="./formats.html">more</a>.</p>
+          <p class="more-door-note">Working on a regular app without Kubernetes? <a href="../ai-agents/">Open ConfigHub for Coding Agents</a>, see the <a href="../ai-agents/agentic-ops.html">6-slide Agentic Ops visual story (OCI bundles &amp; PQC fleet blitz)</a>, or <a href="${REMEMBER_SETTING_GUIDE_URL}">remember one setting in five minutes</a> (<a href="#app-plugin-install">install the app plugin</a>).</p>
+          <p class="more-picks">Quick starts: <a href="./eks-inference.html">GPU fleets</a> · <a href="./why-did-helm-ignore-my-values.html">Ignored Helm values</a> · <a href="./try-aicr.html">NVIDIA AICR</a> · <a href="./compose-a-stack.html">Agentic platform</a> · <a href="./ai.html">Agent setup</a></p>
+          <div class="hero">
+          <div>
+            <p class="lead">Start with your chart, app, or GPU recipe. Local browser checks and open-source <code>cub</code> plugins need no account.</p>
+            <div class="cta-row">
+              <a class="btn primary" href="./ask.html">Check my charts and values</a>
+              <a class="btn ghost" href="./guides.html#guides-existing-apps">I have an existing app</a>
+            </div>
+            <p>Ready for shared history and approvals? There are two ways to put configuration into ConfigHub. For an app in the catalog, such as cert-manager, use <code>cub package install</code>: <a href="./packages.html">Install a package</a>. For Kubernetes YAML you already have, from <code>helm template</code>, <code>kustomize build</code> or your own files, use <code>cub variant upload</code>, as in step 3 here. Both store the same flattened Kubernetes objects (<a href="./packages.html#one-form">what that means</a>), and Argo CD or Flux delivers them with your existing setup.</p>
+            <div class="cta-row">
+              <a class="btn ghost" href="./ai.html">Set up my AI agent</a>
+              <a class="btn ghost" href="./guides.html#guides-platforms-fleets">Build a platform or fleet</a>
+            </div>
+          </div>
+          <div class="hero-term">
+          <div class="term" aria-label="Check a config free, check a platform free, then release by digest with an account">
+            <div class="term-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">use cub + plugins open source, or publish via ConfigHub + OCI</span></div>
+            <pre class="term-body"><code><span class="cmt"># 1. what will this chart actually install? (local, no account)</span>
+<span class="pr">$</span> cub config check redis
+14 objects: 3 ConfigMap, 1 NetworkPolicy, 2 PodDisruptionBudget,
+1 Secret, 3 Service, 2 ServiceAccount, 2 StatefulSet
+
+<span class="cmt"># 2. check a ready-to-run stack: <a href="./eks-inference.html">an EKS GPU inference platform</a></span>
+<span class="pr">$</span> cub stack sandbox eks-inference
+=&gt; <span class="verdict">CHECKED</span>  130 objects, no conflicts across 8 components
+
+<span class="cmt"># 3. keep YAML you already have in ConfigHub, copy it for prod, release it</span>
+<span class="pr">$</span> cub variant upload <span class="k">--component</span> redis <span class="k">--variant</span> base redis.yaml
+<span class="pr">$</span> cub variant create prod redis-base <span class="k">--target</span> prod/target
+<span class="pr">$</span> cub release publish redis/prod
+<span class="cmt"># note: your Argo CD or Flux pulls that release and deploys it</span></code></pre>
+          </div>
+          </div>
+        </div>
+        </section>
+        <section class="section" id="popular-examples">
+          <span class="eyebrow">Five ways to use the Workshop</span>
+          <h2>Choose your Kubernetes outcome</h2>
+          <div class="what-cards">
+            <div class="what-card">
+              <h3>1. GPU Fleets</h3>
+              <p>Inspect 138 NVIDIA AI Cluster Runtime (AICR) recipes, <code>gpu-operator</code> upgrades, NIMService variants, and GPU fleet rollouts.</p>
+              <p><a href="./try-aicr.html">NVIDIA AICR</a> · <a href="./eks-inference.html">EKS GPU stack</a> · <a href="./nvke.html">NVKE lab</a></p>
+            </div>
+            <div class="what-card">
+              <h3>2. AI Sandbox on K8s</h3>
+              <p>Test Helm, Timoni, and YAML OCI bundles locally with <code>cub stack sandbox</code> and <code>kind</code> before touching a live cluster.</p>
+              <p><a href="./try.html">10-minute sandbox</a> · <a href="./oci.html">OCI bundles</a> · <a href="./ask.html">Browser check</a></p>
+            </div>
+            <div class="what-card">
+              <h3>3. AI Operations for K8s</h3>
+              <p>Catch ignored Helm values, stop AI from overwriting fixes, and gate Argo CD, Flux, or Sveltos fleets behind approvals.</p>
+              <p><a href="./why-did-helm-ignore-my-values.html">Ignored values</a> · <a href="./ai-chaos-in-production.html">Sveltos fleet repair</a> · <a href="./deploy-with-flux-or-argo.html">GitOps</a></p>
+            </div>
+            <div class="what-card">
+              <h3>4. Agentic Platform</h3>
+              <p>Compose reusable platforms from 12 checked stacks, Kubara add-ons, and <code>base</code> to <code>variant</code> inheritance.</p>
+              <p><a href="./compose-a-stack.html">Build a platform</a> · <a href="./stack.html">12 stacks</a> · <a href="./bring-kubara-into-confighub.html">Kubara</a></p>
+            </div>
+            <div class="what-card">
+              <h3>5. Browse &amp; Use the Catalog</h3>
+              <p>Search ${sectionCount("configs")} configs, ${sectionCount("apps")} apps, ${sectionCount("plugins")} <code>cub</code> plugins, and ${sectionCount("guides")} guides, or query them live via JSON.</p>
+              <p><a href="./charts/index.html">Catalog</a> · <a href="./plugins.html">${sectionCount("plugins")} cub plugins</a> · <a href="./llms.txt">llms.txt</a></p>
+            </div>
+          </div>
+        </section>
+        ${appSettingGuideHtml()}
         <section class="section" id="give-it-to-your-agent">
-          <span class="eyebrow">For your agent</span>
-          <h2>Prompt Claude or Codex to get started</h2>
-          <p class="intro">Paste this into Claude Code, Codex, or any agent that can run a shell.</p>
+          <span class="eyebrow">For your AI agent</span>
+          <h2>Give Claude Code or Codex the Catalog and cub tools</h2>
           <p class="agent-prompt"><code class="prompt-text">${escapeHtml(AGENT_PROMPT_ONE_LINER)}</code>${copyPromptButton()}</p>
-          <p class="intro">Or install the skill in your project. <a href="./ai.html">Use with your AI</a> has the fuller prompt.</p>
-          ${agentNote(`Start at <a href="./llms.txt">llms.txt</a>. It names the five section files first, and they hold the same lists as data.`)}
-          <pre class="home-cmd"><code>npx skills add https://github.com/confighub/helm-expt/tree/main/skills/config-workshop</code></pre>
-          <p class="install-cub-note">New to <code>cub</code> and ConfigHub? <a href="./try.html#install-cub">Install the cub CLI</a> first. The public catalog uses OCI and standard config formats. You don’t need to sign up until you want to save changes in ConfigHub</p>
+          ${agentNote(` Start at <a href="./llms.txt">llms.txt</a>. It names the five section files first, and they hold the same lists as data.`)}
+          <pre class="agent-prompt prompt-pre"><code class="prompt-text">npx skills add https://github.com/confighub/helm-expt/tree/main/skills/config-workshop</code>${copyPromptButton()}</pre>
+          <p class="install-cub-note">New to <code>cub</code>? <a href="./try.html#install-cub">Install cub</a>. <a href="./ai.html">Full agent guide</a>.</p>
+          <details class="prompt-drawer">
+            <summary>Show 5 ready-to-paste agent prompts (GPU Fleets, Sandbox, Ops, Platform, Catalog)</summary>
+            <div class="what-cards" style="margin-top:8px">
+            <div class="what-card">
+              <h3>Prompt 1 · GPU Fleets</h3>
+              <p class="agent-prompt" style="margin:6px 0"><code class="prompt-text">Check the 8-part eks-inference GPU stack locally with cub stack sandbox eks-inference and list any conflicts.</code>${copyPromptButton()}</p>
+              <p><strong>Observed:</strong> <code>CHECKED</code>: 130 objects, 0 conflicts across 8 components with no AWS account or GPU. <a href="./eks-inference.html">EKS GPU stack</a></p>
+            </div>
+            <div class="what-card">
+              <h3>Prompt 2 · AI Sandbox on K8s</h3>
+              <p class="agent-prompt" style="margin:6px 0"><code class="prompt-text">Run cub config check redis and list the exact Kubernetes objects and Secrets it installs locally.</code>${copyPromptButton()}</p>
+              <p><strong>Observed:</strong> 14 exact objects (2 StatefulSet, 3 ConfigMap, 1 Secret, 2 PDB, 3 Service) verified offline. <a href="./try.html">10-minute sandbox</a></p>
+            </div>
+            <div class="what-card">
+              <h3>Prompt 3 · AI Operations for K8s</h3>
+              <p class="agent-prompt" style="margin:6px 0"><code class="prompt-text">Run cub config values on my chart and values.yaml to find every setting Helm silently ignored.</code>${copyPromptButton()}</p>
+              <p><strong>Observed:</strong> Diffs rendered YAML with and without each key, catching misspelled paths before apply. <a href="./why-did-helm-ignore-my-values.html">Ignored values</a></p>
+            </div>
+            <div class="what-card">
+              <h3>Prompt 4 · Agentic Platform</h3>
+              <p class="agent-prompt" style="margin:6px 0"><code class="prompt-text">Compose gpu-operator, nvsentinel, and cluster-readiness-engine into a local stack.yaml and run cub stack check.</code>${copyPromptButton()}</p>
+              <p><strong>Observed:</strong> Flags duplicate CRDs, namespaces, and RBAC offline without touching a cluster. <a href="./d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack</a></p>
+            </div>
+            <div class="what-card">
+              <h3>Prompt 5 · Browse the Catalog</h3>
+              <p class="agent-prompt" style="margin:6px 0"><code class="prompt-text">Use https://confighub.github.io/helm-expt/site/llms.txt to inspect argo-cd 10.7.0 and list its CRDs and required Secrets.</code>${copyPromptButton()}</p>
+              <p><strong>Observed:</strong> 55 rendered objects, 3 CRDs, and the required <code>argocd-redis</code> Secret read from one listing. <a href="./charts/argo-cd-argo-cd.html">Argo CD entry</a></p>
+            </div>
+            </div>
+          </details>
         </section>
         <div class="home-overview">
         <section class="section" id="the-catalog">
           <span class="eyebrow">The Catalog</span>
           <h2>What the Catalog holds</h2>
           <ul class="home-sections">
-            <li><a href="./charts/index.html">Configs</a>: ${sectionCount("configs")} configurations. ${sectionCount("configs") - aicrRenderedOnlyCount - nimServiceVariantCount} are tested and rendered to the exact objects they install. ${aicrRenderedOnlyCount} are AICR recipes rendered as Argo CD Applications, and they have not been published or run.${nimServiceCountSentence()}</li>
-            <li><a href="./stack.html">Stacks</a>: ${sectionCount("stacks")} stacks, sets of configs checked together before anything runs.</li>
-            <li><a href="./apps.html">Apps</a>: ${sectionCount("apps")} worked example apps, plain or delivered by Argo CD, Flux or a generator.</li>
-            <li><a href="./plugins.html">Plugins</a>: ${sectionCount("plugins")} cub plugins, each marked by its state.</li>
-            <li><a href="./guides.html">Guides</a>: ${sectionCount("guides")} known paths an agent walks with you, the five journeys first.</li>
-            <li><a href="./docs.html">Docs</a>: <a href="./d/docs/user/model-and-vocabulary.html">how the model works</a>, why you can trust it, and every reference.</li>
+            <li><a href="./charts/index.html">Configs</a>: ${sectionCount("configs")} configurations across Helm, NVIDIA AI Cluster Runtime (AICR), Timoni, OCI, and YAML. ${sectionCount("configs") - aicrRenderedOnlyCount - nimServiceVariantCount} are tested and rendered to the exact objects they install. ${aicrRenderedOnlyCount} are NVIDIA AI Cluster Runtime (AICR) recipes rendered as Argo CD Applications, and they have not been published or run.${nimServiceCountSentence()}</li>
+            <li><a href="./stack.html">Stacks</a>: ${sectionCount("stacks")} ready-to-run stacks checked for CRD, namespace, and RBAC conflicts.</li>
+            <li><a href="./apps.html">Apps</a>: ${sectionCount("apps")} worked example apps across Helm, Kustomize, Argo CD, and Flux.</li>
+            <li><a href="./plugins.html">Plugins</a>: ${sectionCount("plugins")} open-source <code>cub</code> plugins, each marked by its state.</li>
+            <li><a href="./guides.html">Guides</a>: ${sectionCount("guides")} Guides for Helm, NVIDIA AICR, OCI, promotions, and fleets.</li>
+            <li><a href="./docs.html">Docs</a>: <a href="./d/docs/user/model-and-vocabulary.html">How the model works</a> and the reference index.</li>
           </ul>
         </section>
         <section class="section" id="what-is-the-workshop">
           <span class="eyebrow">The short version</span>
           <h2>What is the Workshop?</h2>
-          <p class="intro">The Catalog supplies configurations and evidence. Workshop combines it with Guides and tools. <code>cub</code> is the command-line interface that you and your agent use. ConfigHub Server keeps shared configuration and manages its releases. You can run local checks without a ConfigHub account. <a href="./d/docs/user/what-config-workshop-is.html">See the full detail</a>.</p>
-          <p class="intro">Other catalogs give you charts. We give your agents the rendered objects, digests and recorded checks to assess them before use.</p>
-          <p class="intro">Configuration as data starts with flattened, explicit objects you can inspect and compare. OCI is a shared transport for this configuration. Each entry records its source-specific processing and checks, including whether flattening is supported. Install decides which objects exist, and customise changes a copy for one place. <a href="./d/docs/user/model-and-vocabulary.html">How the model works</a> explains it.</p>
+          <p class="intro">Other catalogs give you charts. ConfigHub Workshop gives you pre-rendered Kubernetes objects, digests, recorded checks, and <code>cub</code> plugins. <a href="./d/docs/user/what-config-workshop-is.html">See the full detail</a>.</p>
+          <p class="intro">OCI is a shared transport for this configuration, and each entry records its source-specific processing and checks. You can run local checks without a ConfigHub account, then load a bundle into <a href="./confighub.html">ConfigHub Server</a> for shared bases, variants, and approvals.</p>
         </section>
         </div>
       </main>
 
       <footer class="foot">
-        <p class="sub">Every result links to the command, receipt, or known gap behind it. <a href="${SITE_FEEDBACK_ISSUE_URL}">Send feedback</a>.</p>
+        <p class="sub">Every check result on this site links to the exact input files, CLI command, and recorded output behind it, and states its limits plainly. <a href="${SITE_FEEDBACK_ISSUE_URL}">Send feedback</a>.</p>
       </footer>
     </div>
   </div>
@@ -4804,7 +5077,7 @@ ${INSTALLER_PLUGIN_INSTALL_COMMAND}
 cub installer version
 kustomize version</code></pre>
     <p>The plugin release contains the program for your operating system. You do not need Go.</p>
-    <p>If cub is already installed, run <code>cub upgrade</code> first. Upgrade the plugin separately with <code>cub plugin upgrade installer</code>.</p>
+    <p>If cub is already installed, run <code>cub upgrade</code> first. Run the same <code>cub plugin install</code> line again to upgrade the plugin.</p>
     <p>If <code>kustomize version</code> fails, follow the <a href="${KUSTOMIZE_INSTALL_URL}">official Kustomize installation instructions</a>.</p>
     ${installerCommandNoteHtml()}
   </section>
@@ -4840,7 +5113,8 @@ grep -R "^kind:" ./redis/out/manifests</code></pre>
     <h2 id="finished">You have finished the first example</h2>
     <p>You now have readable Kubernetes files and a local OCI package. Nothing has been applied to a cluster.</p>
     <p>Local files work with kubectl alone. Keep them, test them, apply them with kubectl, or commit them to Git.</p>
-    <p><strong>Next:</strong> <a href="./deploy-with-flux-or-argo.html#now-deploy">choose how to deploy the reviewed result</a>.</p>
+    <p>Want to try a different replica count in staging? <a href="./redis-walkthrough.html#local-to-shared">Take this Redis selection into a local hub</a>. Keep the package you already picked and the reason for the change.</p>
+    <p>Ready to deploy the rendered files instead? You can <a href="./deploy-with-flux-or-argo.html#now-deploy">choose how to deploy the reviewed result</a>.</p>
     <p>For your own Helm values or an unexpected result, <a href="./ask.html">check your configuration with your AI assistant</a>.</p>
     <p>Other paths: <a href="./testing.html">choose a Helm, AICR, OCI, YAML, promotion, or fleet example</a>, or <a href="./redis-walkthrough.html">continue the detailed Redis walkthrough</a>. Before promoting an upgrade, <a href="./promote.html">check it against the next environment</a>, or <a href="./confighub.html">keep the result in ConfigHub</a>. <a href="./how-it-works.html">Learn how releases, promotion and rollback fit together</a>.</p>
   </section>
@@ -5398,9 +5672,10 @@ function howItWorksHtml() {
 
   <section aria-labelledby="rollback">
     <h2 id="rollback">4. Roll back</h2>
-    <p>Roll back moves a Unit's head to a revision that already ran, so publishing again releases exactly those bytes. It restores configuration only. It cannot undo a database migration or any other change outside those objects, so review data changes before you roll back.</p>
+    <p>Start with a revert. It takes back one change as a new revision and keeps everything done since. A restore moves a Unit's head to a revision that already ran, so publishing again releases exactly those bytes. Both change configuration only. It cannot undo a database migration or any other change outside those objects, so review data changes before you roll back.</p>
     ${markdownLikeTable([
       ["Level", "Do this", "Command", "What you get"],
+      ["Basic", "Take back one change", "<code>cub unit revert --space cart-demo-dev retail-deployment-cart HeadRevisionNum</code>", "A new revision takes back the latest change and keeps the rest; publish again to release it. <a href=\"./d/docs/user/live-walk-release-gate-cleanup-2026-12-08.html\">A run on 2026-12-08</a> did this to an nginx Deployment on a kind cluster."],
       ["Advanced", "Roll back", "<code>cub unit update --space cart-demo-dev retail-deployment-cart --restore 2</code>", "The Unit's head moves to the recorded revision; publish again to release it."],
     ], { rawThirdColumn: true, rawFourthColumn: true })}
     <p><a href="./operate-a-fleet.html#ops">Rehearse a rollback before you need it</a>, or follow <a href="./redis-walkthrough.html">the Redis rollback example</a>.</p>
@@ -5590,7 +5865,7 @@ export PATH="$HOME/.confighub/bin:$PATH"
 ${INSTALLER_PLUGIN_INSTALL_COMMAND}
 cub installer version
 kustomize version</code></pre>
-  <p>The cub installation script puts the CLI at <code>~/.confighub/bin/cub</code>. <code>cub plugin install</code> downloads the release for your operating system and architecture. If cub is already installed, run <code>cub upgrade</code> first. Upgrade the plugin separately with <code>cub plugin upgrade installer</code>. If <code>kustomize version</code> fails, use the <a href="${KUSTOMIZE_INSTALL_URL}">official kustomize installation instructions</a>; Go is not required to install cub installer. If you installed an early source build with no recorded source, run <code>cub plugin uninstall installer</code> once, then repeat the install command above. Full cub setup notes are in the <a href="${confighubOutboundUrl(CONFIGHUB_DOCS_SETUP_URL, "try")}">ConfigHub docs</a>.</p>
+  <p>The cub installation script puts the CLI at <code>~/.confighub/bin/cub</code>. <code>cub plugin install</code> downloads the release for your operating system and architecture. If cub is already installed, run <code>cub upgrade</code> first. Run the same <code>cub plugin install</code> line again to upgrade the plugin. If <code>kustomize version</code> fails, use the <a href="${KUSTOMIZE_INSTALL_URL}">official kustomize installation instructions</a>; Go is not required to install cub installer. If you installed an early source build with no recorded source, run <code>cub plugin uninstall installer</code> once, then repeat the install command above. Full cub setup notes are in the <a href="${confighubOutboundUrl(CONFIGHUB_DOCS_SETUP_URL, "try")}">ConfigHub docs</a>.</p>
   <p>The catalog paths on this page run on your laptop and need no sign-in anywhere.</p>
   ${installerCommandNoteHtml()}
 
@@ -5666,16 +5941,15 @@ cub installer upload --work-dir ./redis --space my-redis \\
 
 # Record one exact change in ConfigHub: two Redis replicas.
 cub k8s get sts --space my-redis
-cub run set-replicas --space my-redis \\
-    --unit &lt;replica-statefulset-unit&gt; --replicas 2 \\
-    --change-desc "Keep two Redis replicas through chart upgrades" --wait
+cub function set --space my-redis --unit &lt;replica-statefulset-unit&gt; \\
+    --change-desc "Keep two Redis replicas through chart upgrades" set-replicas 2
 
 # Pull 27.0.0. setup reads upload.yaml; plan shows the comparison.
 cub installer setup --pull ${REDIS_27_INSTALLER_PINNED_OCI_REF} \\
     --work-dir ./redis --reuse --non-interactive --namespace redis
 cub installer plan --work-dir ./redis
 cub installer upload --work-dir ./redis --yes</code></pre>
-      <p>The recorded run upgraded the chart from 25.5.3 to 27.0.0 and Redis from 8.6.3 to 8.8.0. The newer base did not change <code>spec.replicas</code>, so the recorded value remained two. A change to a field that the newer base also changes must be reviewed in the plan before upload. <code>setup</code> re-enters from <code>upload.yaml</code>, and <code>upload</code> compares the new package output with the recorded Units.</p>
+      <p>The recorded run set the replicas with the older <code>run</code> command, which cub v0.11.21 removed. The <code>cub function set</code> line above makes the same change on current cub. The recorded run upgraded the chart from 25.5.3 to 27.0.0 and Redis from 8.6.3 to 8.8.0. The newer base did not change <code>spec.replicas</code>, so the recorded value remained two. A change to a field that the newer base also changes must be reviewed in the plan before upload. <code>setup</code> re-enters from <code>upload.yaml</code>, and <code>upload</code> compares the new package output with the recorded Units.</p>
     </div>
   </div>
 
@@ -5702,6 +5976,16 @@ grep -R "kind: Secret" ./redis/out/manifests
     --non-interactive --namespace redis \\
     --output-oci oci://&lt;your-registry&gt;/redis:v1</code></pre>
   <p>The <a href="./d/data/serverless-oci-gitops-proof/summary.html">live no-account NGINX proof</a> runs this exact installer output path against a temporary registry. Flux reconciled the recorded output digest and the Deployment reached its desired replica count.</p>
+
+  <h2 id="local-to-shared">Take this Redis selection into a local hub</h2>
+  <p>Keep your render directory. Take its 14 Kubernetes objects into mini as a Kustomize base. Attach <code>out/spec/selection.yaml</code> and the installer package digest to the hub configuration so someone else can recover exactly which package and base you picked. Keep the password for <code>redis-existing-secret</code> in the target namespace.</p>
+  <p>On 18 November 2026 we changed one staging setting from three read replicas to two. The field kept our reason, “Keep two read replicas in staging to test failover without paying for a third.” Local production stayed at three.</p>
+  <p>We used the copy command in <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/install-mini.md">ConfigHub mini</a> (version 0.11.1-mini.17) to export the three copies and restore them on the shared hub. All 14 objects arrived in each copy. The pinned package, the original selection (including <code>reuse-existing-secret</code>) and the staging reason survived. Staging held two replicas at revision 4.</p>
+  <p>While the production order waited for approval, the shared hub still supplied three replicas at revision 2. Kubernetes showed one ready primary and three ready replicas. Redis answered <code>PONG</code> and reported three connected replicas.</p>
+  <p>The owner approved the change. We pulled production revision 3 from the shared hub and verified the file’s digest against that revision. The cluster diff showed just the replica count changing. We applied the file with <code>kubectl</code>. The same primary and two surviving replicas were ready. Redis answered <code>PONG</code> and counted two connected replicas. A second cluster diff was empty.</p>
+  <p>On your own cluster, the <code>READY</code> column shows how many pods are ready for each StatefulSet.</p>
+  <pre><code>kubectl --context YOUR_TEST_CLUSTER -n redis get statefulset redis-master redis-replicas</code></pre>
+  <p><a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/from-plugin-to-confighub.md#redis-from-the-workshop">Follow the handoff and see what was verified</a>.</p>
 
   <h2>What we checked</h2>
   <p>The Redis steps above are backed by separate receipts. A render check does not stand in for a Kubernetes run, an OCI delivery, or an upgrade test.</p>
@@ -5782,11 +6066,26 @@ function deepDetailsCss() {
 `;
 }
 
+function cleanStackSummary(id, summary) {
+  const overrides = {
+    "app-platform": "A web application platform combining PostgreSQL, Redis, ingress-nginx, cert-manager, and Prometheus monitoring.",
+    "eks-inference": "An eight-part Amazon EKS GPU inference stack spanning cloud networking, Karpenter autoscaling, GPU Operator, and inference workloads.",
+    "gpu-node": "Composes NVIDIA GPU Operator, NVSentinel, and cluster-readiness-engine from published OCI bundles; checks manifests offline without needing GPU hardware.",
+    "kubara-gitops-shop": "Combines Kubara (an open-source Kubernetes platform generator) add-ons with Argo CD and the shop-web sample app for offline conflict checks.",
+    "kubara-platform": "A lightweight ingress and TLS base (cert-manager, Traefik, metrics-server) compatible with the open-source Kubara platform generator.",
+    "kubara-shop-platform": "Extends kubara-platform with External Secrets and the shop-web sample app, matching Traefik IngressClass and Secret references offline.",
+    "redis-platform": "Combines Redis caching, External Secrets, and kube-prometheus-stack monitoring as one checked bundle.",
+    "shop-platform": "Combines cert-manager, ingress-nginx, Prometheus monitoring, RabbitMQ, and the shop-web sample app to verify app-to-cluster compatibility.",
+    "web-platform": "Core ingress, TLS, and monitoring services (cert-manager, ingress-nginx, kube-prometheus-stack) for standard web workloads.",
+  };
+  return overrides[id] ?? summary;
+}
+
 function stackHtml() {
   const rows = sectionRows("stacks").map((row) => [
-    `<a href="${escapeHtml(row.source)}">${escapeHtml(row.name)}</a><br><code style="white-space:nowrap">${escapeHtml(row.next.command)}</code>`,
-    escapeHtml(row.summary) + (row.id === "eks-inference" ? ` <a href="./eks-inference.html">See its eight parts and check it on your laptop</a>.` : ""),
-    `${row.parts.map((part) => escapeHtml(part)).join(", ")}. ${row.checked ? "Every part has a receipt." : "Not every part has a receipt."}`,
+    `<strong>${escapeHtml(row.name)}</strong> · <a href="${escapeHtml(row.source)}">Read stack.yaml</a> <br><code style="white-space:nowrap">${escapeHtml(row.next.command)}</code>`,
+    escapeHtml(cleanStackSummary(row.id, row.summary)) + (row.id === "eks-inference" ? ` <a href="./eks-inference.html">See its eight parts and check it on your laptop</a>.` : ""),
+    row.parts.map((part) => escapeHtml(part)).join(", "),
   ]);
   return `<!doctype html>
 <html lang="en">
@@ -5797,19 +6096,44 @@ function stackHtml() {
   <style>${siteCss()}</style>
 </head>
 <body>
-  <header class="hero human-hero">
+  <header class="hero human-hero hub-cover">
     ${topNav(".")}
     <h1>Stacks</h1>
-    <p class="lead">Your cluster needs several things at once, such as ingress, certificates and monitoring, and they have to fit together. A stack names them in one file and checks they don't conflict before anything renders. A platform is what a stack becomes once it runs under governance with your apps on it.</p>
-    <p>The largest stack is a whole platform for GPU inference on Amazon EKS. <a href="./eks-inference.html">Try an EKS GPU inference platform on your laptop</a> shows its eight parts and checks it in one command.</p>
-    <p><a href="./compose-a-stack.html">Compose and check a stack</a> shows how, step by step. To build your own from Catalog entries, follow ${STACK_FROM_CATALOG_GUIDE_LINK}, which composes three NVIDIA GPU entries.</p>
-    ${agentNote(`Read the same rows as data at <a href="./stacks.json">stacks.json</a>.`)}
+    <p class="boundary-chip">Ready-to-run out of the box · Check with cub or your AI agent · Deliver via OCI &amp; GitOps</p>
+    <p class="lead">Compose Helm, NVIDIA AI Cluster Runtime (AICR), Kubara, and YAML into one <code>stack.yaml</code> and check duplicate CRDs, namespaces, RBAC, and IngressClasses offline before anything runs.</p>
+    <p><a href="./compose-a-stack.html#own-app">Check your own Helm YAML against a stack</a> · <a href="./eks-inference.html">Inspect the 8-part EKS GPU inference stack</a> · <a href="./compose-a-stack.html">Compose and check a stack</a> · ${STACK_FROM_CATALOG_GUIDE_LINK}</p>
+    <details><summary>How local stack checks work with no account</summary><p>Inspect any shipped <code>stack.yaml</code> on GitHub with zero install, or run <code>cub stack sandbox</code> and <code>cub stack check</code> locally or from your AI agent with no account. Once deployed under governance with your apps on it, a stack becomes a platform.</p></details>
+    ${agentNote(` Read the same rows as data at <a href="./stacks.json">stacks.json</a>.`)}
   </header>
   <main>
+    <section aria-labelledby="stack-example">
+      <h2 id="stack-example">How a stack combines Catalog OCI bundles with your own YAML</h2>
+      <p>Mix your own rendered <code>helm template</code> output (<code>authored:</code>) with SHA-256 pinned Catalog bundles, check cross-component wiring locally, and deliver via OCI to Argo CD, Flux, or <code>kubectl</code>:</p>
+      <pre class="ex-out"><code># stack.yaml: mix local helm template output with shared cluster add-ons
+apiVersion: workshop.confighub.com/v1alpha1
+kind: Stack
+metadata:
+  name: my-web-platform
+spec:
+  components:
+    - name: cert-manager
+      bundle: oci://.../catalog-jetstack-cert-manager-v1-21-1-default@sha256:...
+    - name: ingress-nginx
+      bundle: oci://.../catalog-ingress-nginx-ingress-nginx-4-15-1-default@sha256:...
+    - name: my-service
+      authored: ./rendered/my-helm-service.yaml   # any local helm template / kustomize YAML
+
+# Offline check output (cub stack check ./stack.yaml):
+  [PASS] 0 duplicate resource identities across 3 components
+  [PASS] CRDs ordered before custom resources (Certificate)
+  [PASS] IngressClass "nginx" required by my-service is provided by ingress-nginx
+  =&gt; CHECKED (export plain YAML for Argo CD, Flux, or kubectl)</code></pre>
+    </section>
     <section aria-labelledby="what-a-stack-is">
       <h2 id="what-a-stack-is">Every shipped stack</h2>
-      ${markdownLikeTable([["Stack, and the command to try it", "What it builds", "Parts"], ...rows], { rawColumns: [0, 1, 2], firstColumnWidthCh: 30 })}
-      <p>The stacks made to be refused, to show the check, are in <a href="./compose-a-stack.html#stack-checks">the Guide</a>.</p>
+      <p>Click <strong>Read stack.yaml</strong> in any row to inspect its exact manifest on GitHub with zero install, or copy its local check command.</p>
+      ${markdownLikeTable([["Stack and local check command", "What it combines", "Components"], ...rows], { rawColumns: [0, 1, 2], firstColumnWidthCh: 32 })}
+      <p>Want to see what a failed check catches? Open the intentional conflict examples in <a href="./compose-a-stack.html#stack-checks">Compose and check a stack</a>.</p>
     </section>
   </main>
 </body>
@@ -7281,7 +7605,7 @@ cub config diff candidate.yaml candidate-next.yaml`;
         heading: "Check your own chart",
         html: `<p><a href="./try.html#install-cub">Install the cub CLI</a>, then add the Workshop plugin. The install script fetches cub from the <a href="https://github.com/confighub/sdk/releases">confighub/sdk releases</a>, and you can download it from there yourself instead.</p>
       <pre><code>${WORKSHOP_PLUGIN_INSTALL}</code></pre>
-      <p>The command installs the plugin release this page was checked with, version 0.6.58. Run the check in a new directory that holds a copy of your values file. Name your chart the way you install it. This example reads a chart from a Helm repository; for a chart in a registry, pass its <code>oci://</code> address and leave out <code>--repo</code>.</p>
+      <p>The command installs the plugin release this page was checked with, version 0.6.61. Run the check in a new directory that holds a copy of your values file. Name your chart the way you install it. This example reads a chart from a Helm repository; for a chart in a registry, pass its <code>oci://</code> address and leave out <code>--repo</code>.</p>
       <pre><code>${escapeHtml(check)}</code></pre>
       <p>The plugin renders the chart with your values, then once more for each value with that value taken out. A key the chart has no place for comes back IGNORED. A key the chart reads but another setting switches off comes back NO EFFECT. A key that changed the objects comes back APPLIED, with the objects it changed. Exit code 1 means at least one value did nothing, and exit code 2 means the check could not finish. No value is printed.</p>
       <p>APPLIED means the rendered objects changed. Some charts copy a block such as <code>resources</code> into the object as written, so a misspelled field inside it still changes the objects. The check names a misspelled container resource field as INVALID, such as <code>resources.limit</code> where Kubernetes expects <code>limits</code>, and exits 1. It checks only container resource fields, so read any other changed field in the candidate yourself. When a key is IGNORED, the check names chart-declared candidates, such as <code>controller.replicaCount</code> for a top-level <code>replicaCount</code>. Review them before you change your values. If none fits, search the chart's defaults for what you meant, for example <code>helm show values &lt;chart&gt; | grep -n -i replica</code>.</p>
@@ -7601,8 +7925,11 @@ function environmentDifferenceHtml() {
   return driftQuestionPageHtml({
     title: "Why do development and production differ?",
     lead: "Store development and production as related configurations. Then every intentional difference has a field diff and every promotion has a revision record.",
-    boundary: "Needs a ConfigHub account. A cluster is needed only when you deploy the result.",
-    example: `<p>In the checked NGINX example, development changed <code>spec.replicas</code> from three to four. Staging stayed at three until that exact change was promoted. The staging namespace remained unchanged.</p><p>The receipt records the base, development, and staging revisions instead of asking someone to reconstruct the change from copied values files.</p>`,
+    boundary: "Local diffing needs no account; storing and promoting environments across a team uses a ConfigHub hub (cluster needed only when deploying).",
+    example: `<p><strong>Local check (no account needed, using the <code>cub config</code> Workshop CLI plugin):</strong> compare layered Helm values files (for example <code>values.yaml</code> + <code>values-prod.yaml</code>) before anything touches a cluster:</p>
+      <pre><code>cub config values ./chart -f values.yaml -f values-prod.yaml
+cub config diff dev-rendered.yaml prod-rendered.yaml</code></pre>
+      <p><strong>Stored in ConfigHub (hub-backed):</strong> in the checked NGINX example, development changed <code>spec.replicas</code> from three to four. Staging stayed at three until that exact change was promoted. The staging namespace remained unchanged.</p><p>The receipt records the base, development, and staging revisions instead of asking someone to reconstruct the change from copied values files.</p>`,
     evidence: `<p><a href="${GITHUB_BLOB_BASE_URL}runs/byo-helm-values-promotion-proof/receipt.yaml">Open the development-to-staging promotion receipt</a>. Its limits say that this is one field promotion; rollback and fleet rollout are separate checks.</p>`,
     action: "Follow the ConfigHub tutorial to create a development configuration, make one change, and promote it to production.",
     actionHref: CONFIGHUB_TUTORIAL_URL,
@@ -7691,7 +8018,7 @@ function pluginsHtml() {
   </style>
 </head>
 <body>
-  <header class="hero human-hero">
+  <header class="hero human-hero hub-cover">
     ${topNav(".")}
     <h1>Plugins</h1>
     <p class="lead">Plugins add commands to cub for the tools you already run, such as Argo CD, Flux, Helm, Kubara and Sveltos. Every public cub plugin is here, marked by its state, with the line that installs it.</p>
@@ -7710,12 +8037,216 @@ function pluginsHtml() {
 `;
 }
 
+// The packages this site publishes to ghcr.io/confighub/workshop-packages, one row per
+// package name, read from the list the publish workflow publishes from.
+function ghcrPackageRows() {
+  const rows = parseCsv(readFileSync(ghcrPackagesCsvPath, "utf8"));
+  check(rows.length > 0, "data/ghcr-packages/packages.csv lists no packages");
+  for (const row of rows) check(row.name && row.chart && row.newest_tag, `data/ghcr-packages/packages.csv: a row lacks its name, chart or newest tag: ${JSON.stringify(row)}`);
+  return rows.sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0));
+}
+
+// A catalog package is installed by its full reference and tag: cub looks a
+// bare name up in ghcr.io/confighub/packages, where only the packages other
+// ConfigHub repositories build are published.
+function packageInstallCommand(name, namespace, version) {
+  check(version, `the install command for ${name} names no version, and a catalog package is installed by its full reference`);
+  return `cub package install ${ghcrPackageInstallRef(name, version)} --space ${name} --namespace ${namespace}`;
+}
+
+// A package another ConfigHub repository builds is installed by its name.
+function namedPackageInstallCommand(name, namespace = name) {
+  return `cub package install ${name} --space ${name} --namespace ${namespace}`;
+}
+
+// The cert-manager version the home page and the packages page install.
+function certManagerPackageTag() {
+  const row = ghcrPackageRows().find((entry) => entry.name === "cert-manager");
+  check(row, "data/ghcr-packages/packages.csv has no cert-manager row, and the site's install example uses it");
+  return row.newest_tag;
+}
+
+// A tag such as v4.15.1-r1 is a rebuild of the same chart version with a fix.
+// cub does not pick one when no version is named, so its command names it.
+function isPackageRevisionTag(tag) {
+  return /-r\d+$/.test(String(tag));
+}
+
+function packagesHtml() {
+  const rows = ghcrPackageRows();
+  const versionCount = rows.reduce((sum, row) => sum + String(row.tags ?? "").split(/\s+/).filter(Boolean).length, 0);
+  const chartPages = new Map(chartPageModels.map((model) => [model.chart, model.fileName]));
+  const certManager = rows.find((row) => row.name === "cert-manager");
+  check(certManager, "packages.html: its examples use cert-manager, and data/ghcr-packages/packages.csv has no cert-manager row");
+  check(String(certManager.tags).split(/\s+/).includes("v1.21.1"), "packages.html: its examples were checked with cert-manager v1.21.1, which data/ghcr-packages/packages.csv no longer lists");
+  const elsewhere = builtElsewhere();
+  const revisionRows = rows.filter((row) => isPackageRevisionTag(row.newest_tag));
+  const ourRows = rows.map((row) => ({
+    name: row.name,
+    cells: [
+      `<span id="package-${escapeHtml(row.name)}"></span><strong>${escapeHtml(row.name)}</strong>`,
+      `Helm chart ${escapeHtml(row.chart)}`,
+      escapeHtml(row.newest_tag),
+      `<code>${escapeHtml(packageInstallCommand(row.name, row.name, row.newest_tag))}</code>`,
+      chartPages.has(row.chart) ? `<a href="./charts/${escapeHtml(chartPages.get(row.chart))}" aria-label="${escapeHtml(row.chart)} chart page">Chart page</a>` : "",
+    ],
+  }));
+  const elsewhereRows = elsewhere.map((entry) => ({
+    name: entry.name,
+    cells: [
+      `<span id="package-${escapeHtml(entry.name)}"></span><strong>${escapeHtml(entry.name)}</strong>`,
+      `${escapeHtml(entry.what)} Built by <a href="https://github.com/${escapeHtml(entry.builtBy)}">${escapeHtml(entry.builtBy)}</a>.`,
+      `<a href="https://github.com/orgs/confighub/packages/container/package/packages%2F${escapeHtml(entry.name)}">Versions in the registry</a>`,
+      `<code>${escapeHtml(namedPackageInstallCommand(entry.name, entry.namespace))}</code>`,
+      "",
+    ],
+  }));
+  const tableRows = [...ourRows, ...elsewhereRows]
+    .sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0))
+    .map((row) => row.cells);
+  const cosignCommand = [
+    "cosign verify ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 \\",
+    "  --certificate-identity-regexp '^https://github.com/confighub/helm-expt/\\.github/workflows/packages-publish\\.yml@refs/heads/main$' \\",
+    "  --certificate-oidc-issuer https://token.actions.githubusercontent.com",
+  ].join("\n");
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install a package · ConfigHub Workshop</title>
+  <style>${siteCss()}
+    [aria-labelledby="every-package"] > .card { overflow-x: auto; }
+    [aria-labelledby="every-package"] table { display: table; min-width: 52rem; white-space: normal; }
+    [aria-labelledby="every-package"] td code, [aria-labelledby="every-package"] td a { overflow-wrap: normal; }
+    [aria-labelledby="every-package"] :is(th, td):nth-child(3), [aria-labelledby="every-package"] :is(th, td):nth-child(5) { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <header class="hero human-hero hub-cover">
+    ${topNav(".")}
+    <h1>Install a package</h1>
+    <p class="lead">A package is a Kubernetes app, such as cert-manager, made ready for ConfigHub: all the Kubernetes objects it needs, the variants it offers, called bases (for example one without CRDs), and the inputs it asks for when you install it (for example which namespace). Every ConfigHub package is listed here: one for every chart in this site's <a href="./charts/index.html">Catalog</a>, and the ones other ConfigHub repositories build, such as Argo CD, Flux and Sveltos from their own manifests.</p>
+    <p>The two kinds are published in two places. The packages other ConfigHub repositories build are in <code>${CONFIGHUB_PACKAGES_REGISTRY}</code>, and you install one by its name. The packages this site builds from Helm charts are in <code>${GHCR_PACKAGES_REGISTRY}</code>, and you install one by its full address, as below. They are tested here, and most have not yet been checked against ConfigHub's guardrails; each <a href="./charts/index.html">chart page</a> says what was tested.</p>
+    <p>ConfigHub keeps your Kubernetes configuration with its history, lets you review, change and approve it, and hands it to Argo CD or Flux to deploy. Five steps take cert-manager from here to a running cluster.</p>
+    <ul>
+      <li>To see what a package holds first, with no account and no cluster: <a href="#look-before-you-install">look before you install</a>.</li>
+      <li>To keep it in ConfigHub, where you can review and change it: steps 1 to 3.</li>
+      <li>To run it on a cluster: <a href="#run-it">step 4</a>.</li>
+    </ul>
+    ${agentNote(`The same list as data: <a href="${GITHUB_BLOB_BASE_URL}data/ghcr-packages/packages.csv">data/ghcr-packages/packages.csv</a> for the packages built here from Helm charts, one row per package with its chart, every published version and its registry address; <a href="${GITHUB_BLOB_BASE_URL}data/ghcr-packages/built-elsewhere.yaml">data/ghcr-packages/built-elsewhere.yaml</a> for the ones other ConfigHub repositories build.`)}
+  </header>
+  <main>
+    <section aria-labelledby="install-cub">
+      <h2 id="install-cub">1. Install cub, ConfigHub's command-line tool</h2>
+      <pre><code>${CUB_CLI_INSTALL_COMMAND}
+export PATH="$HOME/.confighub/bin:$PATH"</code></pre>
+      <p>If cub is already installed, run <code>cub upgrade</code> first.</p>
+    </section>
+    <section aria-labelledby="sign-in">
+      <h2 id="sign-in">2. Sign in</h2>
+      <pre><code>cub auth login</code></pre>
+      <p>This opens your browser to sign in to ConfigHub. No account yet? ${signupLink("packages", "Create one")}.</p>
+    </section>
+    <section aria-labelledby="install">
+      <h2 id="install">3. Install</h2>
+      <pre><code>${escapeHtml(packageInstallCommand("cert-manager", "cert-manager", certManagerPackageTag()))}</code></pre>
+      <p>This creates the Space cert-manager if it does not exist (a Space is a folder for configuration in ConfigHub), works out every object cert-manager needs, and stores each one there as a Unit (one Kubernetes object kept in ConfigHub) that you can read, change and approve. Nothing reaches a cluster until you release it to one, in step 4.</p>
+      <p>If the package needs an input the command does not give, cub asks for it. Kubernetes Secrets the package would create are never uploaded to ConfigHub: cub writes them to a folder on your computer, and you apply the ones the package needs to the cluster yourself.</p>
+    </section>
+    <section aria-labelledby="run-it">
+      <h2 id="run-it">4. Run it on a cluster</h2>
+      <p>ConfigHub does not run anything itself. Argo CD or Flux on your cluster pulls the released configuration from ConfigHub and applies it. To try it on your own computer:</p>
+      <pre><code>cub cluster up demo
+cub variant create dev cert-manager --target demo/target
+cub release publish cert-manager/dev</code></pre>
+      <p><code>cub cluster up demo</code> creates a local Kubernetes cluster with kind, installs Argo CD in it and connects it to ConfigHub; it needs Docker and takes about two minutes. <code>cub variant create</code> copies the cert-manager Space into a new Space, <code>cert-manager-dev</code>, aimed at that cluster, so you can change the copy without touching what you installed. <code>cub release publish</code> sends it, and Argo CD applies it. <code>cub cluster down demo --delete-config</code> deletes the cluster and the <code>cert-manager-dev</code> Space, and keeps the <code>cert-manager</code> Space you installed into. <a href="./d/docs/user/app-to-live-walkthrough.html">Your first app to live</a> does the same for a cluster you already have.</p>
+    </section>
+    <section aria-labelledby="upgrade">
+      <h2 id="upgrade">5. Upgrade later</h2>
+      <pre><code>cub package show --space cert-manager
+cub package install ${escapeHtml(ghcrPackageInstallRef("cert-manager", "<newer version>"))} --space cert-manager
+cub variant promote cert-manager-dev
+cub release publish cert-manager/dev</code></pre>
+      <p><code>cub package show</code> says which version is in the Space. When a newer one is published, installing it into the same Space upgrades the Space and keeps the inputs you gave the first time. The version is the last part of the address, after the colon; <a href="#every-package">Every package</a> shows the newest for each package. <code>cub variant promote</code> brings the <code>cert-manager-dev</code> copy up to the upgraded Space, keeping any change you made to the copy, and <code>cub release publish</code> sends it to the cluster.</p>
+    </section>
+    <section aria-labelledby="look-before-you-install">
+      <h2 id="look-before-you-install">Look before you install (no account needed)</h2>
+      <p>This writes every object the package would install as a file on your computer. It needs no account and no cluster, and it changes nothing in ConfigHub.</p>
+      <pre><code>cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 --namespace cert-manager --non-interactive --work-dir cert-manager
+ls cert-manager/out/manifests</code></pre>
+      <p>For cert-manager v1.21.1 that is 41 files, one per Kubernetes object.</p>
+      <p class="install-cub-note installer-command-note">${escapeHtml(INSTALLER_COMMAND_NOTE)} If cub says it does not know <code>installer</code>, run <code>${escapeHtml(INSTALLER_PLUGIN_INSTALL_COMMAND)}</code> first.</p>
+    </section>
+    <section aria-labelledby="check-genuine">
+      <h2 id="check-genuine">Check that a package is genuine</h2>
+      <p>Each package is signed when it is published. <a href="https://github.com/sigstore/cosign">cosign</a>, the Sigstore signing tool, checks the signature:</p>
+      <pre><code>${escapeHtml(cosignCommand)}</code></pre>
+      <p>This checks the package was built and signed by this repository's <a href="https://github.com/confighub/helm-expt/blob/main/.github/workflows/packages-publish.yml">publish workflow</a>, and by nothing else.</p>
+      <p>A package built in another ConfigHub repository is signed by that repository's own workflow. For <code>argocd</code>, <code>flux</code> and <code>sveltos</code>, use <code>--certificate-identity https://github.com/confighub/packages/.github/workflows/publish.yml@refs/heads/main</code> in place of the pattern above.</p>
+    </section>
+    <section aria-labelledby="one-form">
+      <h2 id="one-form">Packages, bundles, and the two ways to upload</h2>
+      <p>Everything ConfigHub stores and delivers is flattened configuration: the exact Kubernetes objects, with no template left to run. There is really one format, seen at two stages:</p>
+      <ul>
+        <li>A <strong>bundle</strong> is the finished objects for one cluster, with nothing left to decide. <code>cub release publish</code> makes one from a Space, and Argo CD or Flux pulls it.</li>
+        <li>A <strong>package</strong> is the same kind of objects with a few choices still open.</li>
+      </ul>
+      <h3>What is still open in a package</h3>
+      <p>A chart cannot be reduced to one fixed set of objects, because some things are not decided yet:</p>
+      <ul>
+        <li><strong>Which base.</strong> ingress-nginx comes with its admission webhook (<code>default</code>), without it (<code>admission-disabled</code>), or with an internal-only Service (<code>internal-clusterip</code>). Each is a different set of objects.</li>
+        <li><strong>Which namespace.</strong> It is written into almost every object, so it has to be chosen before the objects are final.</li>
+        <li><strong>Other inputs</strong>, such as the EKS cluster name Karpenter needs.</li>
+      </ul>
+      <p>So a package holds one flattened set of objects per base, plus the list of questions still open. Helm renders the chart once, when the package is built, and a base adds a few small patches (for example, the ingress-nginx certificate Jobs become Argo CD Sync hooks). Helm does not run when you install.</p>
+      <h3>What <code>cub package install</code> does</h3>
+      <p>It is two steps you could run yourself, plus a record:</p>
+      <ol>
+        <li><code>cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 --namespace cert-manager</code> picks a base, sets the namespace and writes plain YAML files on your computer.</li>
+        <li><code>cub variant upload</code> with those files stores them in a Space, one Unit per object.</li>
+        <li>It records in the Space which base and inputs you chose.</li>
+      </ol>
+      <p>The record is the reason it is a separate command. When a newer version comes out, <code>cub package install</code> reads your earlier answers and repeats steps 1 and 2 for it. If you upload the files by hand, you have to remember your choices and run everything again yourself.</p>
+      <h3>Which command to use</h3>
+      <ul>
+        <li><code>cub package install</code> when you start from a package. ConfigHub makes the choices with you and remembers them for upgrades.</li>
+        <li><code>cub variant upload</code> when you start from objects that are already final, so there is nothing to choose: your own YAML, the output of <code>helm template</code> or <code>kustomize build</code>, a bundle from <code>cub config check --out oci://…</code>, or a release another ConfigHub published. <code>cub variant upload oci://…</code> pulls the bundle by digest and records that digest on the Space.</li>
+      </ul>
+      <p>Because a release is a bundle, a release from one Space or one hub can be uploaded into another with <code>cub variant upload oci://…</code>.</p>
+    </section>
+    <section aria-labelledby="where-packages-come-from">
+      <h2 id="where-packages-come-from">Where packages come from</h2>
+      <p>Each package made from a Helm chart is built in this repository from the chart's own upstream release. Its objects are checked against what Helm renders from the same chart, and it is then published to <code>ghcr.io/confighub/workshop-packages/&lt;name&gt;</code>. A published version is never overwritten, and older versions stay published.</p>
+      <p>Every night a job checks each chart for a new upstream release. For each chart it can update on its own, it builds and checks the new package and adds it to one pull request; merging that pull request publishes the new version. A chart it cannot update is listed in an issue for a person. <a href="./d/docs/reference/package-updates.html">Nightly package updates</a> says what a night does.</p>
+      <p>The other ${elsewhere.length} packages are built and updated by the repository named in their row. <code>argocd</code>, <code>flux</code> and <code>sveltos</code> come from <a href="https://github.com/confighub/packages">github.com/confighub/packages</a>, which builds each one from its project's own install manifests.</p>
+    </section>
+    <section aria-labelledby="two-argo-cd-packages">
+      <h2 id="two-argo-cd-packages">Two packages for Argo CD</h2>
+      <ul>
+        <li><code>argocd</code> is Argo CD's own install manifests. It is published by ConfigHub's packages repository, <a href="https://github.com/confighub/packages">github.com/confighub/packages</a>, alongside <code>flux</code> and <code>sveltos</code>.</li>
+        <li><code>argo-cd-helm</code> is Argo CD's Helm chart, published from this site.</li>
+      </ul>
+      <p>Both install with <code>cub package install</code>: <code>argocd</code> by its name, and <code>argo-cd-helm</code> by its full address, as its row below shows. Use <code>argocd</code> unless you already run Argo CD from its Helm chart.</p>
+    </section>
+    <section aria-labelledby="every-package">
+      <h2 id="every-package">Every package</h2>
+      <p>All ${rows.length + elsewhere.length} packages: ${rows.length} built by this site from Helm charts (${versionCount} versions in all), published in <code>${GHCR_PACKAGES_REGISTRY}</code>, and ${elsewhere.length} built by other ConfigHub repositories, published in <code>${CONFIGHUB_PACKAGES_REGISTRY}</code> and each named in its row. Each command installs the newest version into a Space named after the package; change the Space or namespace to suit you.${revisionRows.length ? ` A version ending in <code>-r1</code> is a rebuild of the same chart version with a fix.` : ""} The last column links to the chart's page in the Catalog. <a href="./d/docs/user/model-and-vocabulary.html#installer-packages">Installer packages</a> explains how packages are named, versioned and checked.</p>
+      ${markdownLikeTable([["Package", "What it is", "Newest version", "Install command", "Chart page"], ...tableRows], { rawColumns: [0, 1, 2, 3, 4] })}
+    </section>
+  </main>
+</body>
+</html>
+`;
+}
+
 function familiarGuideStartsHtml() {
   return `<section aria-labelledby="guides-your-tools">
     <h2 id="guides-your-tools">Start with what you use</h2>
     <p>Keep your tools. First inspect the configuration; choose delivery changes only when you are ready.</p>
     <h3 id="guides-existing-apps">Bring an existing app</h3>
-    <p>Start from the chart or delivery system you already use.</p>
+    <p>Using Claude Code or Codex on an app? <a href="${REMEMBER_SETTING_GUIDE_URL}">Remember one setting in five minutes</a>. Change a setting, then ask a fresh chat why.</p>
+    <p>For an app that already uses Helm or GitOps, start with your current tools.</p>
     <ul class="guide-list">
       <li><a href="./bring-argo-into-confighub.html">I use Argo CD</a>. Preview your apps, import a parallel copy, then review handover and recovery.</li>
       <li><a href="./bring-flux-into-confighub.html">I use Flux</a>. Preview your repository and move delivery one cluster at a time.</li>
@@ -7775,8 +8306,8 @@ ${group.id === "deep-dives" ? deepDiveTopicsHtml() : ""}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guides · ConfigHub Workshop</title>
   <style>${siteCss()}
-    .demo-choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; padding:0; list-style:none; }
-    .demo-choices li { margin:0; padding:16px 0; border-top:1px solid var(--line); }
+    .demo-choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; padding:0; list-style:none; }
+    .demo-choices li { margin:0; padding:16px 18px; border:1px solid var(--line); border-top:3px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius:10px; background:var(--surface); }
     .demo-choices a { display:block; font-weight:600; margin-bottom:8px; font-size:1rem; }
     .guide-directory section { padding-top:24px; padding-bottom:24px; }
     .guide-directory .guide-list:not(.demo-choices) li { margin-bottom:12px; }
@@ -7785,11 +8316,15 @@ ${group.id === "deep-dives" ? deepDiveTopicsHtml() : ""}
   </style>
 </head>
 <body>
-  <header class="hero human-hero">
+  <header class="hero human-hero hub-cover">
     ${topNav(".")}
     <h1>Guides</h1>
-    <p class="lead">Pick a problem or a tool you already use. Follow the steps yourself or with your AI agent, and finish with a result you can inspect.</p>
-
+    <p class="boundary-chip">Run yourself or with your AI agent · Covers Helm, NVIDIA AICR, OCI, and GitOps</p>
+    <p class="lead">Follow step-by-step Guides yourself or with Claude Code and Codex to fix broken Helm charts, use configuration as data across formats, and promote releases.</p>
+    <details>
+      <summary>Which tools do the guides cover?</summary>
+      <p>Guides span established Helm and YAML workflows alongside NVIDIA AI Cluster Runtime (AICR), Timoni, and Kubara. For concepts and schemas, open <a href="./docs.html">Docs</a>.</p>
+    </details>
   </header>
   <main class="guide-directory">
 ${sections}
@@ -7994,10 +8529,11 @@ function docsHtml(catalog) {
 </style>
 </head>
 <body>
-  <header class="hero human-hero">
+  <header class="hero human-hero hub-cover">
     ${topNav(".")}
     <h1>Docs</h1>
-    <p class="lead">Read how the Catalog and ConfigHub work, in plain words. To get something done, a Guide is quicker, and each Catalog entry has its own page.</p>
+    <p class="boundary-chip">Configuration-as-data model, OCI delivery, check rules, and reference index</p>
+    <p class="lead">Read how configuration as data flattens Helm, NVIDIA AI Cluster Runtime (AICR), Timoni, and YAML into OCI bundles, ConfigHub bases and variants, and GitOps releases. For step-by-step tasks you or your agent can run, open <a href="./guides.html">Guides</a>, or browse <a href="./charts/index.html">Configs</a>.</p>
   </header>
   <main>
 
@@ -8058,7 +8594,7 @@ function catalogDocsHtml() {
 .docs-index-list{columns:2;column-gap:26px;padding-left:18px}.docs-index-list li{break-inside:avoid;margin:6px 0}.docs-count{font-size:.8rem;color:var(--muted)}
 @media(max-width:640px){.docs-index-list{columns:1}}
 </style></head><body>
-<header class="hero human-hero">${topNav(".")}<h1>Catalog docs</h1>
+<header class="hero human-hero hub-cover">${topNav(".")}<h1>Catalog docs</h1>
 <p class="lead">The complete index of retained entry demonstrations and corpus notes. Read a configuration's instructions, source and evidence limits before using it.</p>
 <p><a href="./docs.html">Back to Docs by topic</a> · <a href="./charts/index.html">Find a configuration by name or version</a> · <a href="./guides.html">Find a walkthrough</a></p></header>
 <main><section aria-labelledby="continue"><h2 id="continue">Every doc, by area</h2>
@@ -8241,11 +8777,13 @@ function gitopsOnboardingHtml(kind) {
 }
 
 // The Guide that follows one Catalog entry from its exact objects to a release.
-// Its commands come from the entry's listing and from the dated walk log.
+// Its commands come from the entry's listing and from three dated logs.
 function deployOneThingHtml() {
   return splitGuideHtml(deployOneThingGuide({
     listing: readListingFile(DEPLOY_ONE_ENTRY),
     walkLog: readFileSync(join(repoRoot, DEPLOY_ONE_WALK_PATH), "utf8"),
+    releaseLog: readFileSync(join(repoRoot, DEPLOY_ONE_RELEASE_WALK_PATH), "utf8"),
+    cleanupLog: readFileSync(join(repoRoot, DEPLOY_ONE_CLEANUP_WALK_PATH), "utf8"),
     check,
     commandBlock,
     markdownLikeTable,
@@ -8471,7 +9009,7 @@ Needs a cluster or external system -> target fact, plan step, or setup step.</co
       -> upload -> base Space
       -> derived variants (staging, production) -> promote</code></pre>
       <p>A base variant is a named way to render the chart's recipe, such as default, no-crds, or reuse-existing-secret. A derived variant is a ConfigHub Space cloned from your uploaded base for an environment; it never re-renders Helm.</p>
-      <p>The package is chosen and rendered before upload. <code>cub installer upload</code> stores the rendered Kubernetes objects and an untargeted <code>installer-record</code> Unit. The source package, chart, and templates stay in the package OCI; ConfigHub does not rerender them.</p>
+      <p>The package is chosen and rendered before upload. <code>cub installer upload</code> stores the rendered Kubernetes objects, and a record of the package as a hidden Unit named <code>installer</code>. The source package, chart, and templates stay in the package OCI; ConfigHub does not rerender them.</p>
     </section>
     <section aria-labelledby="flow">
       <h2 id="flow">4. Run the commands</h2>
@@ -8970,8 +9508,8 @@ function chooseToolGuideHtml() {
     ${markdownLikeTable([
       ["Tool", "Use it when", "What you get"],
       ["<code>cub config</code>, the workshop plugin", "You want the free path on a config, an app, or a stack: check, render, publish, verify, and upload.", "The objects and what a source hides, a CHECKED or REFUSED verdict on a stack, and a verified image with <code>--out oci://…</code>. No account."],
-      ["<code>cub installer</code>", "You want a maintained catalog package with named bases, receipts, and an upgrade path.", "Render a reviewed preset and deliver it as a controller-native OCI, verified as it is pushed. Free on any catalog package."],
-      ["<code>cub helm</code>", "You have an arbitrary chart and want a fast render or to store it in ConfigHub.", "<code>cub helm template</code> renders locally; <code>cub helm install</code> records the source and rendered base as Units. Preparation, not a catalog entry."],
+      ["<code>cub installer</code>", "You want a maintained catalog package with named bases, receipts, and an upgrade path.", "Render a reviewed preset and deliver it as a controller-native OCI, verified as it is pushed. Free on any catalog package. <code>cub package install</code> puts a catalog package into a ConfigHub Space in one command."],
+      ["<code>cub helm</code>", "You have an arbitrary chart and want a fast render or to store it in ConfigHub.", "Plain <code>helm template</code> renders locally. <code>cub helm template</code> previews what <code>cub helm install</code> would store and writes nothing. <code>cub helm install</code> records the source and rendered base as Units. Preparation, not a catalog entry."],
       ["The browser check", "You want to inspect rendered YAML without installing anything.", `An object review in your browser and a handoff prompt for your own AI. <a href="./ask.html">Is my configuration right?</a>`],
       ["Your own AI assistant", "You want an assistant to run the investigation and keep it tied to records.", `It renders, checks, proposes a candidate, or completes the ConfigHub handoff; you still check the files and diffs. <a href="./ai.html">Your assistant</a>`],
     ], { rawFirstColumn: true, rawThirdColumn: true })}
@@ -8992,7 +9530,8 @@ function chooseToolGuideHtml() {
     <p>You can move through these paths over time. You do not need the full catalog model on day one.</p>
     ${markdownLikeTable([
       ["Stage", "Command path", "Result"],
-      ["Inspect", "<code>cub helm template</code>", "Render an arbitrary chart locally and see the Kubernetes objects."],
+      ["Inspect", "<code>helm template</code>", "Render an arbitrary chart locally and see the Kubernetes objects."],
+      ["Preview an adoption", "<code>cub helm template</code>", "See which Units <code>cub helm install</code> would write, without writing them. It needs a ConfigHub connection."],
       ["Adopt a chart", "<code>cub helm install</code>", "Store a HelmSource Unit and the rendered base Units in two ConfigHub Spaces."],
       ["Adopt files or OCI", "<code>cub variant upload</code>", "Load rendered files or a literal configuration OCI into ConfigHub Units."],
       ["Use a maintained entry", "<code>cub installer setup --pull &lt;installer OCI ref&gt; --base &lt;base&gt;</code>", "Start from a reviewed package base with locks, values, receipts, and checks."],
@@ -9003,8 +9542,8 @@ function chooseToolGuideHtml() {
     <h3 id="not-in-catalog">When your chart is not in the catalog</h3>
     <p>When the exact chart and variant you want is not in the catalog, you render your own and bring it in. ConfigHub never needs one of our images to run a chart. Which path you take depends on what you mean to do.</p>
     <ul>
-      <li><strong>Just check it.</strong> Render it with <code>cub helm template</code> locally, or use the <a href="./ask.html">browser check</a>. No packaging, no account.</li>
-      <li><strong>Render and deliver it your way.</strong> Your own chart has no catalog package to pull, so render it with <code>cub helm template</code>, then deliver the reviewed objects as OCI. <code>cub installer</code> pulls a catalog package that already ships an image; it cannot pull a chart that has none.</li>
+      <li><strong>Just check it.</strong> Render it locally with plain <code>helm template</code>, or use the <a href="./ask.html">browser check</a>. No packaging, no account.</li>
+      <li><strong>Render and deliver it your way.</strong> Your own chart has no catalog package to pull, so render it with plain <code>helm template</code>, then deliver the reviewed objects as OCI. To store it in ConfigHub instead, preview the change with <code>cub helm template</code> and then run <code>cub helm install</code>. <code>cub installer</code> pulls a catalog package that already ships an image; it cannot pull a chart that has none.</li>
       <li><strong>Manage it in ConfigHub.</strong> <code>cub helm install</code> records the chart straight into Units, and from there you release, promote, and gate it.</li>
       <li><strong>Add it to the tested catalog for everyone.</strong> Send it through the <a href="https://github.com/confighub/helm-expt/issues/new?template=problem-chart.yml">problem chart template</a>, and a maintainer renders, checks, and publishes it as a base variant.</li>
     </ul>
@@ -9066,11 +9605,14 @@ function proofHtml(catalog) {
   <style>${siteCss()}</style>
 </head>
 <body>
-  <header class="hero human-hero">
+  <header class="hero human-hero hub-cover">
     ${topNav(".")}
     <h1>Check the evidence yourself</h1>
     <p class="lead">Behind every claim on this site is a command you can run and a receipt you can recheck. Rerun any check yourself, and see exactly what it proved and what it left untested.</p>
-    <p>You can verify any catalog image yourself. <code>cub config verify</code> confirms the image is exactly what its receipt says, and refuses one that has none. The receipt says what was checked, not that the configuration will run on your cluster. A signature records who published the image.</p>
+    <details>
+      <summary>What does an image receipt prove?</summary>
+      <p>You can verify any catalog image yourself. <code>cub config verify</code> confirms the image is exactly what its receipt says, and refuses one that has none. The receipt says what was checked, not that the configuration will run on your cluster. A signature records who published the image.</p>
+    </details>
     ${humanLinks([["Read the counts", "#counters"], ["Check one claim", "./check-a-claim-yourself.html"], ["Security before release", "#security"], ["Read known gaps", "./known-gaps.html"]])}
   </header>
   <main>
@@ -9269,6 +9811,13 @@ function faqSectionsHtml(catalog) {
 	          answer:
 	            "A Unit is one versioned desired-state record. A Space holds related Units. A Target defines where ConfigHub delivers them. An OCI Target publishes the Space as a bundle.",
           links: [["The data model", "../docs/user/confighub-data-model.md"], ["Detailed mechanism guide", "../docs/user/how-it-works.md"]],
+        },
+        {
+          status: "answered",
+          question: "Can Spaces, Targets, Triggers, and Workers be declared in files?",
+          answer:
+            "They are created via cub CLI commands, onboarding scripts, or the API rather than declarative YAML files today. Your Kubernetes workload and platform objects stay plain YAML, and exported bundles carry no proprietary wrapper.",
+          links: [["The data model", "../docs/user/confighub-data-model.md"], ["How ConfigHub works", "./how-confighub-works.html"]],
         },
 	        {
 	          status: "answered",
@@ -9874,7 +10423,7 @@ Variants:
       <h2 id="fields">5. Tell what set a field</h2>
       <p>Use these steps to trace which layer actually set a field you are looking at.</p>
       <ul>
-        <li>Open the base Space's <code>installer-record</code> Unit to see which package was uploaded. Catalog demo Spaces may also contain <code>readme</code> and render-intent Units that explain the chart, values profile, and required setup.</li>
+        <li>Run <code>cub package show --space &lt;base-space&gt;</code> to see which package was uploaded. It reads the hidden <code>installer</code> Unit. Catalog demo Spaces may also contain <code>readme</code> and render-intent Units that explain the chart, values profile, and required setup.</li>
         <li>Open the package's Helm render-intent record to see which Helm values and render settings produced the starting objects.</li>
         <li>Open the Kubernetes Unit's revision history for changes made in ConfigHub.</li>
         <li>Open the derived Space's upstream link to see which base it started from.</li>
@@ -10074,8 +10623,8 @@ function ociHtml(catalog) {
 
   <section aria-labelledby="signing">
     <h2 id="signing">3. See what a signature actually proves</h2>
-    <p>Every currently published installer package has a committed publication receipt, and the Google Artifact Registry repository grants <code>roles/artifactregistry.reader</code> to <code>allUsers</code>. <a href="./d/docs/user/installer-oci-packages.html#public-pull-access">Read the full access note</a>.</p>
-    <p>A user can run <code>cub installer inspect</code> or <code>cub installer setup --pull</code> against the public catalog refs with no Google Cloud credentials. Write access stays private, so maintainers still need registry credentials to publish or replace a package.</p>
+    <p>Every catalog package is published on GitHub's registry, <code>ghcr.io/confighub/workshop-packages</code>, by the package publish workflow after a merge, and signed keylessly as that workflow. A committed receipt records each one, read with no credentials and with its signature verified. <a href="./d/docs/reference/installer-package-signing.html">Read how signing works</a>.</p>
+    <p>A user can run <code>cub package install</code>, <code>cub installer inspect</code> or <code>cub installer setup --pull</code> against those packages with no registry login. Nobody pushes them by hand: only the workflow can publish. The copies first published to a Google Artifact Registry repository stay readable there as the earlier location, signed by a Google service account.</p>
     <p>A successful <code>cosign verify</code> proves four things. The named service account signed the exact OCI manifest digest. The signed payload records the expected package path and package SHA-256. The registry served the signature with no credentials when the receipt was written, and Sigstore recorded the signing event. <a href="./d/docs/reference/installer-package-signing.html#what-a-valid-signature-shows">Read the full list</a>.</p>
     <p>It does not show that a selected preset is suitable for a particular cluster. It also does not prove that a hook, CRD, Secret, or later rollout will succeed.</p>
     <h3 id="signing-coverage">What is signed today</h3>
@@ -10382,13 +10931,19 @@ function appsHtml() {
   <style>${siteCss()}</style>
 </head>
 <body>
-  <header class="hero human-hero">
+  <header class="hero human-hero hub-cover">
     ${topNav(".")}
     <h1>Apps</h1>
-    <p class="lead">Find out whether your app will run on the cluster you've been given, and see what prod does differently from dev. Start with an example like yours, then try your own.</p>
-    <p>An app is a workload you bring. Your code and container images stay in their existing workflows. ConfigHub manages the configuration that connects and runs them.</p>
-    <p><a href="#before-and-after">See a config before and after</a> · <a href="#apps-change-path">Learn through one change</a> · <a href="#what-an-app-is">Browse every example app</a> · <a href="./put-an-app-on-a-platform.html">Check an app against a platform</a></p>
-    ${agentNote(`Read the same rows as data at <a href="./apps.json">apps.json</a>.`)}
+    <p class="boundary-chip">Worked Config-as-Data examples · Browse YAML or run with your AI agent</p>
+    <p class="lead">See how real workloads move from raw Helm, Kustomize, Argo CD, and Flux repositories to explicit configuration as data, checked offline against a stack and promoted as ConfigHub variants.</p>
+    <details>
+      <summary>What happens to my existing build pipeline?</summary>
+      <p>An app is a workload you bring. Your code and container builds stay in existing CI pipelines while <code>cub</code> and ConfigHub manage the Kubernetes configuration.</p>
+    </details>
+    ${appSettingGuideHtml()}
+    <p>For local previews and production approvals on an ordinary app without Kubernetes, read <a href="https://confighub.github.io/helm-expt/ai-agents/first-look.html">Three things to try first</a> or the <a href="https://github.com/confighubai/confighub-mini-plugin#readme">public plugin README</a>.</p>
+    <p><a href="#before-and-after">See a config before and after</a> · <a href="#apps-change-path">Learn through one change</a> · <a href="#what-an-app-is">Browse every example app</a> · <a href="./put-an-app-on-a-platform.html">Put an app on a platform</a></p>
+    ${agentNote(` Read the same rows as data at <a href="./apps.json">apps.json</a>.`)}
   </header>
   <main>
     ${beforeAfterGalleryHtml(escapeHtml)}
@@ -10634,12 +11189,17 @@ function aiHtml(catalog) {
   </style>
 </head>
 <body>
-  <header class="hero human-hero">
+  <header class="hero human-hero hub-cover">
     ${topNav(".")}
     <h1>Use Claude or Codex for Kubernetes configuration</h1>
+    ${appSettingGuideHtml()}
     <p><em>Our aim is to lower the time and (token) cost of getting up and running with reliable solutions.</em></p>
     <p class="lead">Work with Claude Code or Codex, from one configuration question to a complete app or platform journey. Workshop gives your agent tested starting points, tools and Guides, so you get a useful result you can inspect and keep.</p>
-    <p>Your agent investigates and proposes. <code>cub</code> renders, compares and checks. You see the source, the Kubernetes objects and the diff. ConfigHub keeps accepted configuration, protected fixes and team decisions when you want to take the next step.</p>
+    <p><strong>Visual architecture:</strong> See the <a href="../ai-agents/agentic-ops.html">6-slide Agentic Ops visual story</a> (compiler + immutable OCI Config Bundles + human approval gate, Kubernetes 1.36+ Image Volumes, PR-label isolated environments, and Post-Quantum Cryptography fleet rollouts).</p>
+    <details>
+      <summary>What does my agent do, and what does ConfigHub keep?</summary>
+      <p>Your agent investigates and proposes. <code>cub</code> renders, compares and checks. You see the source, the Kubernetes objects and the diff. ConfigHub keeps accepted configuration, protected fixes and team decisions when you want to take the next step.</p>
+    </details>
     <p><a class="button primary" href="#ai-starting-points">Choose an AI journey</a> <a class="button secondary" href="#ai-token-budget">Plan token cost</a> <a class="button secondary" href="./ask.html#ask-token-budget">Use the zero-token checks</a></p>
     <div class="agent-start" id="paste-a-prompt">
       <p><strong>Start here.</strong> Paste this into Claude Code, Codex, or any agent that can run a shell. To keep it in a project, add it to <code>CLAUDE.md</code> or <code>AGENTS.md</code>.</p>
@@ -11352,7 +11912,7 @@ Rendered 0 secret(s)</code></pre>
       <p><a href="./d/docs/demo/c3agent/fleet-config.html"><strong>Read the c3agent walkthrough</strong></a> · <a href="https://github.com/confighub/helm-expt/tree/main/examples/c3agent/fleet-config">Open the source files</a> · <a href="./d/data/c3agent-configuration-proof/summary.html">Check the live proof</a></p>
 
       <h3 id="bring-your-own">Bring your own Helm chart and values</h3>
-      <p>Render your own chart with <code>cub helm template</code>, check the exact objects on <a href="./ask.html#ai-values">Check my config</a>, then keep the result as files, as OCI, or in ConfigHub with <code>cub helm install</code>. <a href="./choose-a-tool.html#not-in-catalog">See the four paths for a chart the catalog does not have</a>, and <a href="./config.html#formats">where each setting belongs</a>. The <a href="./d/data/byo-helm-values-review/summary.html">worked NGINX review</a> starts with AI-written values, keeps the requested replica count, and corrects six settings before deployment.</p>
+      <p>Render your own chart with plain <code>helm template</code>, check the exact objects on <a href="./ask.html#ai-values">Check my config</a>, then keep the result as files, as OCI, or in ConfigHub with <code>cub helm install</code>, which <code>cub helm template</code> previews first. <a href="./choose-a-tool.html#not-in-catalog">See the four paths for a chart the catalog does not have</a>, and <a href="./config.html#formats">where each setting belongs</a>. The <a href="./d/data/byo-helm-values-review/summary.html">worked NGINX review</a> starts with AI-written values, keeps the requested replica count, and corrects six settings before deployment.</p>
     </section>
 
     <section aria-labelledby="start-modes">
@@ -11629,6 +12189,27 @@ function verifyRetainedCatalogPackage(row) {
   check(row.package_path === `packages/${row.chart}/${row.version}`, `${row.chart}@${row.version}: package path is not canonical`);
   check(row.installer_yaml === `${row.package_path}/installer.yaml`, `${row.chart}@${row.version}: installer path is not canonical`);
   check(existsSync(join(repoRoot, row.installer_yaml)), `${row.chart}@${row.version}: retained installer package is missing`);
+  const onGhcr = verifyRetainedGhcrPackage(row);
+  // A version published only on GHCR has no earlier registry copy, and its
+  // earlier-location columns claim nothing.
+  if (row.publication_status === "not-in-earlier-registry") {
+    check(
+      onGhcr
+        && !row.installer_oci_ref
+        && !row.publication_receipt
+        && !row.published_digest
+        && !row.manifest_digest
+        && !row.layer_digest
+        && !row.digest_pinned_ref
+        && row.signature_status === "unsigned"
+        && !row.signature_receipt
+        && !row.signature_bundle
+        && !row.signature_verification_command,
+      `${row.chart}@${row.version}: a version not in the earlier registry must be on GHCR and claim no earlier publication`,
+    );
+    verifyRetainedCatalogConfigurations(row);
+    return;
+  }
   check(
     (row.publication_status === "published-receipt" || row.publication_status === "assigned-ref")
       && /^oci:\/\/[^\s/@]+(?:\/[^\s/@]+)+:[^\s/@:]+$/.test(row.installer_oci_ref)
@@ -11641,7 +12222,8 @@ function verifyRetainedCatalogPackage(row) {
   // words. Everything below applies to versions that do claim publication.
   if (row.publication_status === "assigned-ref") {
     check(
-      !row.publication_receipt
+      !onGhcr
+        && !row.publication_receipt
         && !row.published_digest
         && !row.manifest_digest
         && !row.layer_digest
@@ -11682,12 +12264,13 @@ function verifyRetainedCatalogPackage(row) {
     row.digest_pinned_ref === installerOciDigestRef(row.installer_oci_ref, manifestDigest),
     `${row.chart}@${row.version}: catalog exact OCI ref differs from its receipt`,
   );
+  const pullRef = onGhcr ? row.ghcr_digest_pinned_ref : row.digest_pinned_ref;
   check(
-    row.setup_command.includes(`--pull ${row.digest_pinned_ref} `),
+    row.setup_command.includes(`--pull ${pullRef} `),
     `${row.chart}@${row.version}: published setup command uses a mutable OCI ref`,
   );
   check(
-    row.inspect_command === `cub installer inspect ${row.digest_pinned_ref} --json`
+    row.inspect_command === `cub installer inspect ${pullRef} --json`
       && row.verify_command === row.inspect_command,
     `${row.chart}@${row.version}: published verification command is incomplete`,
   );
@@ -11714,6 +12297,31 @@ function verifyRetainedCatalogPackage(row) {
   verifyRetainedCatalogConfigurations(row);
 }
 
+// A row that names a GHCR package names the one its committed receipt records.
+function verifyRetainedGhcrPackage(row) {
+  if (row.ghcr_status !== "published-signed") {
+    check(
+      row.ghcr_status === "not-published" && !row.ghcr_digest_pinned_ref && !row.ghcr_receipt && !row.install_command,
+      `${row.chart}@${row.version}: a version not on GHCR must claim no GHCR publication`,
+    );
+    return false;
+  }
+  check(
+    row.ghcr_receipt === `runs/ghcr-packages/${row.package_name}/${row.package_tag}.yaml` && existsSync(join(repoRoot, row.ghcr_receipt)),
+    `${row.chart}@${row.version}: GHCR publication receipt path is unsafe or missing`,
+  );
+  const receipt = readYaml(join(repoRoot, row.ghcr_receipt));
+  check(receipt.kind === "GhcrPackagePublicationReceipt", `${row.chart}@${row.version}: GHCR receipt kind drifted`);
+  check(`oci://${receipt.spec?.reference}` === row.ghcr_ref && receipt.spec?.packagePath === row.package_path, `${row.chart}@${row.version}: GHCR receipt names another package`);
+  check(
+    receipt.spec?.manifestDigest === row.ghcr_manifest_digest && row.ghcr_digest_pinned_ref === `${row.ghcr_ref}@${row.ghcr_manifest_digest}`,
+    `${row.chart}@${row.version}: catalog GHCR ref differs from its receipt`,
+  );
+  check(receipt.spec?.signature?.result === "verified" && row.ghcr_verify_command.endsWith(` ${receipt.spec.immutableReference}`), `${row.chart}@${row.version}: GHCR signature is not verified, or its command checks another digest`);
+  check(row.install_command === `cub package install ${ghcrPackageInstallRef(row.package_name, row.package_tag)} --space <space>`, `${row.chart}@${row.version}: install command does not name the GHCR package`);
+  return true;
+}
+
 function verifyRetainedCatalogConfigurations(row) {
   const configurations = String(row.bases ?? "").split(";").filter(Boolean);
   const installer = readYaml(join(repoRoot, row.installer_yaml));
@@ -11735,14 +12343,30 @@ function verifyRetainedCatalogConfigurations(row) {
   );
 }
 
+function catalogIndexWorkedExample(chart) {
+  switch (chart) {
+    case "argo-cd/argo-cd": return "../example-argo-cd.html";
+    case "bitnami/postgresql": return "../example-postgresql.html";
+    case "bitnami/redis": return "../example-redis.html";
+    case "external-secrets/external-secrets": return "../example-external-secrets.html";
+    case "gatekeeper/gatekeeper": return "../example-gatekeeper.html";
+    case "ingress-nginx/ingress-nginx": return "../example-ingress-nginx.html";
+    case "jetstack/cert-manager": return "../example-cert-manager.html";
+    case "metrics-server/metrics-server": return "../example-metrics-server.html";
+    case "nvidia/gpu-operator": return "../example-gpu-operator.html";
+    case "prometheus-community/kube-prometheus-stack": return "../example-kube-prometheus-stack.html";
+    default: return "";
+  }
+}
+
 function retainedCatalogVersionCell(catalog, entry) {
   const rows = retainedInstallerRows(catalog, entry.chart);
   check(rows.length > 0, `${entry.chart}: retained installer package inventory is empty`);
   return rows.map((row) => {
     const href = `./${chartPageFileName(row)}`;
-    const receiptHref = `https://github.com/confighub/helm-expt/blob/main/${row.publication_receipt}`;
+    const receiptHref = `https://github.com/confighub/helm-expt/blob/main/${row.ghcr_receipt || row.publication_receipt}`;
     const identity = `${row.chart}@${row.version}`;
-    const title = `retained published package; ${row.installer_oci_ref}`;
+    const title = `retained published package; ${row.ghcr_ref || row.installer_oci_ref}`;
     const label = row.version === entry.version
       ? `<strong>${escapeHtml(row.version)}</strong>`
       : escapeHtml(row.version);
@@ -11755,11 +12379,16 @@ function retainedCatalogVersionCell(catalog, entry) {
       String(row.bases ?? "").split(";"),
       row.default_base,
     );
-    const listingLink = listingPath
-      ? ` <a data-catalog-listing="${escapeHtml(identity)}" href="../../${escapeHtml(listingPath)}" rel="noopener" style="font-size:.8rem">record</a>`
+    const listingId = listingPath ? listingPath.replace(/^site\/listings\/|\.json$/g, "") : "";
+    const objectsHref = listingId ? (listingFacts(listingId)?.objectsUrl ?? "") : "";
+    const yamlLink = objectsHref
+      ? ` · <a href="${escapeHtml(objectsHref)}" rel="noopener" style="font-size:.8rem">YAML</a>`
       : "";
-    return `<span data-retained-version-record="${escapeHtml(identity)}"><a data-retained-version="${escapeHtml(identity)}" href="${escapeHtml(href)}" title="${escapeHtml(title)}">${label}</a> <a data-publication-receipt="${escapeHtml(identity)}" href="${escapeHtml(receiptHref)}" rel="noopener" style="font-size:.8rem">receipt</a>${listingLink}</span>`;
-  }).join("<br>");
+    const listingLink = listingPath
+      ? ` · <a data-catalog-listing="${escapeHtml(identity)}" href="../../${escapeHtml(listingPath)}" rel="noopener" style="font-size:.8rem">JSON</a>`
+      : "";
+    return `<span data-retained-version-record="${escapeHtml(identity)}"><a data-retained-version="${escapeHtml(identity)}" href="${escapeHtml(href)}" title="${escapeHtml(title)}">${label}</a>${yamlLink} · <a data-publication-receipt="${escapeHtml(identity)}" href="${escapeHtml(receiptHref)}" rel="noopener" style="font-size:.8rem">OCI digest</a>${listingLink}</span>`;
+  }).join(" <br>");
 }
 
 // The configuration names are the most useful strings on the row and used to be
@@ -11781,13 +12410,13 @@ function retainedCatalogConfigurationsCell(catalog, entry) {
     // Each retained version opens its own page's options.
     const page = chartOptionsHref(catalog, row);
     const configurations = String(row.bases ?? "").split(";").filter(Boolean);
-    const label = configurations.length === 1 ? "configuration" : "configurations";
+    const label = configurations.length === 1 ? "preset" : "presets";
     const identity = `${row.chart}@${row.version}`;
     const links = configurations
       .map((name) => `<a href="${page}">${escapeHtml(name)}</a>`)
       .join(", ");
-    return `<span data-packaged-configurations="${escapeHtml(identity)}" data-configuration-count="${configurations.length}"><strong>${escapeHtml(row.version)}</strong>: ${links}<br><span style="color:var(--muted);font-size:.85rem">${configurations.length} packaged ${label}</span></span>`;
-  }).join("<br>");
+    return `<span data-packaged-configurations="${escapeHtml(identity)}" data-configuration-count="${configurations.length}"><strong>${escapeHtml(row.version)}</strong>: ${links} <br><span style="color:var(--muted);font-size:.85rem">${configurations.length} rendered ${label}</span></span>`;
+  }).join(" <br>");
 }
 
 // Whether a configuration survives being shipped as plain rendered YAML is the
@@ -11817,30 +12446,96 @@ function flatteningVerdictCell(catalog, entry) {
   );
   const decided = String(row?.decided_lanes || "").trim();
   if (!decided) return `<span data-flattening="undecided" style="color:var(--muted)">No verdict yet. Undecided is not the same as safe.</span>`;
+  const plainVerdictLabels = {
+    "born-flattened": "Plain Kubernetes YAML",
+    "safe-to-flatten": "Applies directly as YAML",
+    "flatten-with-routes": "YAML + ordered CRD/Secret setup",
+    "unsafe-to-flatten": "Requires Helm at install time",
+  };
   const parts = decided.split(";").map((part) => part.trim()).filter(Boolean);
   const lines = parts.map((part) => {
     const [base, verdict] = part.split(":").map((piece) => (piece || "").trim());
-    return `${escapeHtml(base)}: <strong>${verdictLinkHtml(verdict, "../")}</strong>`;
-  }).join("<br>");
+    const plain = plainVerdictLabels[verdict];
+    const gloss = VERDICT_GLOSS[verdict];
+    const link = plain && gloss
+      ? `<a href="../config.html#verdict-${escapeHtml(verdict)}" title="${escapeHtml(`${gloss} (${verdict})`)}">${escapeHtml(plain)}</a>`
+      : verdictLinkHtml(verdict, "../");
+    return `${escapeHtml(base)}: <strong>${link}</strong>`;
+  }).join(" <br>");
   return `<span data-flattening="decided">${lines}</span>`;
 }
 
+// A package published on GHCR is named there; the Google registry copy, when
+// there is one, is the earlier location.
 function installerOciRefForEntry(entry) {
+  if (entry.ghcr_status === "published-signed") return entry.ghcr_ref;
   return entry.installer_oci_ref || installerOciRef(entry.chart, entry.version);
 }
 
 function installerOciPullRefForEntry(entry) {
+  if (entry.ghcr_status === "published-signed") return entry.ghcr_digest_pinned_ref;
   return entry.installer_oci_digest_pinned_ref || installerOciRefForEntry(entry);
 }
 
 function installerOciStatusText(entry) {
+  if (entry.ghcr_status === "published-signed") return "published on GitHub's registry; publication receipt recorded";
   if (entry.installer_oci_publication_status === "published-receipt") return "publication receipt recorded";
   return "assigned public ref; publication receipt not committed yet";
 }
 
 function installerOciSignatureStatusText(entry) {
+  if (entry.ghcr_status === "published-signed") return "signed by the package publish workflow, verified";
   if (entry.installer_oci_signature_status === "signed-receipt") return "publisher signature recorded and verified";
   return "publisher signature not recorded";
+}
+
+// The GHCR package of a chart version, from the installer OCI package catalog,
+// or null when it is not published there.
+function ghcrPackageRow(chart, version) {
+  ghcrPackageRow.rows ??= new Map(
+    parseCsv(readFileSync(installerOciCatalogPath, "utf8"))
+      .filter((row) => row.ghcr_status === "published-signed")
+      .map((row) => [`${row.chart}|${row.version}`, row]),
+  );
+  return ghcrPackageRow.rows.get(`${chart}|${version}`) ?? null;
+}
+
+// The namespace an entry's own upload step uses, or "" when none does.
+function listingNamespace(listing) {
+  return (listing?.nextSteps ?? [])
+    .flatMap((step) => step.commands ?? [])
+    .map((item) => String(item.command ?? "").match(/--namespace (\S+)/)?.[1])
+    .find(Boolean) ?? "";
+}
+
+// The command that installs a package into a Space named after it.
+function versionInstallCommand(row, { base = "", namespace = "" } = {}) {
+  return `cub package install ${ghcrPackageInstallRef(row.package_name, row.package_tag)} --space ${row.package_name}${base && base !== row.default_base ? ` --base ${base}` : ""}${namespace ? ` --namespace ${namespace}` : ""}`;
+}
+
+// How a GHCR package is installed into ConfigHub, said once per page.
+function packageInstallNoteHtml(siteHref, { brief = false } = {}) {
+  const base = siteHref ? `${siteHref}/` : SITE_BASE_URL;
+  const release = `Nothing reaches a cluster until you <a href="${base}packages.html#run-it">release it</a>.`;
+  const link = `<a href="${base}packages.html">How packages work</a>.`;
+  if (brief) return `Needs a ConfigHub sign-in (<code>cub auth login</code>). ${release} ${link}`;
+  return `Needs a ConfigHub sign-in (<code>cub auth login</code>). ${release} <code>cub package install</code> is part of cub, with no plugin to add. ${link}`;
+}
+
+// The signature of a GHCR package, checked against the publish workflow, and
+// the Google registry copy as the earlier location.
+function ghcrPackageSignatureHtml(row, { siteHref = ".." } = {}) {
+  const earlier = row.publication_status === "published-receipt" && row.digest_pinned_ref
+    ? `<p><strong>Earlier location.</strong> <code>${escapeHtml(row.digest_pinned_ref)}</code>, the Google registry copy this package was first published to${row.signature_receipt ? `, signed by a Google service account (<a href="${siteHref}/../${escapeHtml(row.signature_receipt)}">signature receipt</a>)` : ""}. It stays readable; the package above is the one the Catalog names.</p>`
+    : "";
+  return `<details>
+        <summary><strong>Verify the package publisher</strong></summary>
+        <p>Run this command with <code>cosign</code>. It checks that the package publish workflow on <code>main</code> of this repository signed this exact manifest digest.</p>
+        <pre><code>${escapeHtml(row.ghcr_verify_command)}</code></pre>
+        <p>A valid signature identifies who signed these package bytes. It does not show that the configuration is suitable for your cluster; use this page's checks and setup instructions for that decision.</p>
+        <p><a href="${siteHref}/../${escapeHtml(row.ghcr_receipt)}">Publication receipt</a> · <a href="https://github.com/confighub/helm-expt/blob/main/.github/workflows/packages-publish.yml">Publish workflow</a></p>
+      </details>
+      ${earlier}`;
 }
 
 function installerPackageSignatureHtml({ status, command, receipt, bundle }) {
@@ -11859,15 +12554,17 @@ function installerPackageSignatureHtml({ status, command, receipt, bundle }) {
 function firstPathCell(catalog, entry, row) {
   const variant = row?.variant && row.variant !== "(source)" ? row.variant : entry.start_variant || "choose base";
   const page = chartOptionsHref(catalog, entry);
-  let note = "Open the chart page for the command and option cards.";
-  if (row?.row_kind === "candidate") note = "Candidate path; model the base before using it.";
-  else if (row?.row_kind === "derived") note = "Derived ConfigHub variant; upload the base first.";
+  let note = "Open chart page for rendered YAML and checks.";
+  if (row?.row_kind === "candidate") note = "Candidate preset; inspect base first.";
+  else if (row?.row_kind === "derived") note = "Derived environment preset; start from base.";
   else if (row?.row_kind === "base") {
     note = entry.proof_surface === "top20-catalog-supported"
-      ? "Recommended configuration to try first."
-      : "Available configuration. Read the chart page before use.";
+      ? "Recommended preset with local cluster proof."
+      : "Pre-rendered preset; open chart page for YAML.";
   }
-  return `<a href="${escapeHtml(page)}"><strong>${escapeHtml(variant)}</strong></a><br><span style="color:var(--muted);font-size:.9rem">${escapeHtml(note)}</span>`;
+  const workedHref = catalogIndexWorkedExample(entry.chart);
+  const workedLink = workedHref ? ` <br><a href="${escapeHtml(workedHref)}" style="font-size:.85rem">Worked YAML walkthrough</a>` : "";
+  return `<a href="${escapeHtml(page)}"><strong>${escapeHtml(variant)}</strong></a> <br><span style="color:var(--muted);font-size:.9rem">${escapeHtml(note)}</span>${workedLink}`;
 }
 
 function catalogReadiness(entry, row) {
@@ -11875,14 +12572,14 @@ function catalogReadiness(entry, row) {
     return {
       id: "package-published-review-before-use",
       label: "Package published; review before use",
-      detail: "This exact package is published. Its runtime checks are not complete.",
+      detail: "Published OCI bundle and rendered YAML; live cluster apply not run here.",
     };
   }
   if (row?.row_kind === "candidate") {
     return {
       id: "not-ready-yet",
       label: "Not ready yet",
-      detail: "This is a planned configuration, not a runnable package.",
+      detail: "Planned preset, not yet packaged.",
     };
   }
   // The Bitnami fetch receipt outranks the lanes here: a chart whose default
@@ -11893,68 +12590,66 @@ function catalogReadiness(entry, row) {
       id: "review-before-use",
       label: "Review before use",
       detail: movedImage.legacy
-        ? "Its default image no longer pulls, and the Catalog bases pin a bitnamilegacy copy instead."
-        : "Its default image no longer pulls. Read the chart page before use.",
+        ? "Upstream default image moved; Catalog presets pin a working bitnamilegacy digest."
+        : "Upstream default image no longer pulls; check image overrides on chart page.",
     };
   }
   if (entry.proof_surface === "top20-catalog-supported") {
     return {
       id: "ready-to-try",
       label: "Ready to try",
-      detail: "This is one of the strongest public starting points.",
+      detail: "Rendered YAML, static checks, and local cluster apply verified.",
     };
   }
   if (entry.proof_surface === "next80-proof-grade") {
     return {
       id: "review-before-use",
       label: "Review before use",
-      detail: "Checks exist, but this chart still needs chart-specific review.",
+      detail: "Rendered YAML and static checks verified; check CRDs, hooks, and Secrets for your cluster.",
     };
   }
   return {
     id: "not-ready-yet",
     label: "Not ready yet",
-    detail: "Open the chart page to see what remains.",
+    detail: "Open chart page to see remaining checks.",
   };
 }
 
 function catalogUseCell(entry, row) {
   const readiness = catalogReadiness(entry, row);
-  return `<strong>${escapeHtml(readiness.label)}</strong><br><span style="color:var(--muted);font-size:.9rem">${escapeHtml(readiness.detail)}</span>`;
+  return `<strong>${escapeHtml(readiness.label)}</strong> <br><span style="color:var(--muted);font-size:.9rem">${escapeHtml(readiness.detail)}</span>`;
 }
 
 function featurePlain(feature) {
   const labels = {
-    capabilities: "Kubernetes API capabilities",
-    "cluster-rbac": "cluster RBAC",
-    crds: "CRDs",
-    "generated-facts": "generated facts",
-    hook: "hooks",
-    hooks: "hooks",
-    lookup: "Helm lookup",
-    "stateful-storage": "stateful storage",
-    tpl: "tpl templates",
-    webhooks: "webhooks",
+    capabilities: "Checks cluster API versions",
+    "cluster-rbac": "ClusterRole / cluster RBAC",
+    crds: "Includes CRDs",
+    "generated-facts": "Generates Secrets/certs on render",
+    hook: "Helm lifecycle hooks",
+    hooks: "Helm lifecycle hooks",
+    lookup: "Helm lookup() live cluster query",
+    "stateful-storage": "PersistentVolumeClaims",
+    tpl: "Dynamic tpl values",
+    webhooks: "Admission webhooks",
   };
   return labels[feature] ?? humanizeReasonToken(feature);
 }
 
-function watchFirstCell(entry, rows, row) {
+function watchFirstCell(entry, rows, row, signals = {}) {
   if (entry.proof_surface === "retained-publication-only") {
-    return "Publication is verified; target prerequisites and runtime behavior still require review.";
+    return "Signed OCI bundle published; verify cluster prerequisites before applying.";
   }
   const notes = [];
   const features = splitSemicolonList(entry.source_features).map(featurePlain).slice(0, 4);
-  const hasHookSignal = rows.some((candidate) => Number(candidate.hook_count || 0) > 0 || String(candidate.lifecycle_route_contract || "n/a") !== "n/a");
-  const hasCrdSignal = rows.some((candidate) => /crd/i.test(candidate.quirk_features || "") || /crd/i.test(candidate.next_action || ""));
-  if (features.length) notes.push(features.join(", "));
-  if (hasHookSignal && !features.some((feature) => /hook/i.test(feature))) notes.push("hooks or lifecycle actions");
-  if (hasCrdSignal && !features.some((feature) => /CRD/.test(feature))) notes.push("CRDs");
-  const rawReason = cleanPageActionText(row?.hard_gap || row?.active_proof_reason || "");
-  const reason = humanizeReasonList(rawReason);
-  if (reason && !isCatalogOverviewNoise(reason)) notes.push(reason);
-  if (!notes.length) return "No special caveat shown in the catalog row.";
-  return escapeHtml(notes.slice(0, 3).join("; "));
+  const hasHookSignal = Boolean(signals.hasHooks) || rows.some((candidate) => Number(candidate.hook_count || 0) > 0 || String(candidate.lifecycle_route_contract || "n/a") !== "n/a");
+  const hasCrdSignal = Boolean(signals.hasCrds) || rows.some((candidate) => /crd/i.test(candidate.quirk_features || "") || /crd/i.test(candidate.next_action || ""));
+  if (features.length) notes.push(...features);
+  if (hasHookSignal && !notes.some((feature) => /hook/i.test(feature))) notes.push("Helm lifecycle hooks");
+  if (hasCrdSignal && !notes.some((feature) => /CRD/i.test(feature))) notes.push("Includes CRDs");
+  if (!notes.length && signals.hasOrderedSetup) return "Requires ordered Secret or prerequisite setup before applying YAML.";
+  if (!notes.length) return "Standard Kubernetes objects; no Helm hooks or CRDs flagged.";
+  return escapeHtml([...new Set(notes)].slice(0, 4).join(" · "));
 }
 
 function isCatalogOverviewNoise(value) {
@@ -11991,7 +12686,7 @@ function chartIndexHtml(catalog) {
   const aicrEntryCount = aicrCatalogEntries().length;
   const catalogFormats = [
     ["Helm chart", "helm-chart", catalog.catalogComponents.length],
-    ["AICR platform", "ai-platform", aicrEntryCount],
+    ["NVIDIA AICR (AI Cluster Runtime)", "ai-platform", aicrEntryCount],
     ["Timoni module", "timoni", 1],
     ["Configuration OCI", "configuration-oci", 1],
     ["Kubernetes YAML", "kubernetes-yaml", 1 + (nimServiceVariantCount > 0 ? 1 : 0)],
@@ -12018,7 +12713,7 @@ function chartIndexHtml(catalog) {
         entry.not_yet_enabled,
         catalog.licensesByChartVersion?.get(`${entry.chart}|${entry.version}`)?.chart?.spdx
           ?? catalog.chartLicenseByChart?.get(entry.chart)?.spdx,
-        ...retainedRows.flatMap((row) => [row.version, row.bases, row.installer_oci_ref]),
+        ...retainedRows.flatMap((row) => [row.version, row.bases, row.ghcr_ref || row.installer_oci_ref]),
         // So a reader can filter by the answer as well as read it: searching
         // "flatten-with-routes" or "safe-to-flatten" narrows the table.
         flatteningVerdictSearchText(catalog, entry),
@@ -12031,24 +12726,25 @@ function chartIndexHtml(catalog) {
         /hook/i.test(entry.not_yet_enabled || "") ||
         matrixRows.some((row) => Number(row.hook_count || 0) > 0 || String(row.lifecycle_route_contract || "n/a") !== "n/a");
       const hasCrds = /crd/i.test(entry.source_features || "") || /crd/i.test(variants) || matrixRows.some((row) => /crd/i.test(row.quirk_features || ""));
+      const hasOrderedSetup = /flatten-with-routes/.test(flatteningVerdictSearchText(catalog, entry));
       const evidenceSurface = entry.proof_surface === "retained-publication-only" ? "publication-only" : "readiness-evidence";
       const succession = catalog.chartSuccessions?.get(entry.chart);
       const successorRole = catalog.chartSuccessorOf?.get(entry.chart);
       let successionNote = "";
       if (succession?.successors?.length) {
         const links = succession.successors.map((successor) => `<a href="${componentPageHref(catalog, successor.chart)}">${escapeHtml(successor.chart)}</a>`).join(" · ");
-        successionNote = `<br><span style="color:var(--muted);font-size:.85rem">Successors recorded: ${links}</span>`;
+        successionNote = ` <br><span style="color:var(--muted);font-size:.85rem">Successors recorded: ${links}</span>`;
       } else if (succession?.planned?.length) {
-        successionNote = `<br><span style="color:var(--muted);font-size:.85rem">Successor picked, not yet a catalog entry</span>`;
+        successionNote = ` <br><span style="color:var(--muted);font-size:.85rem">Successor picked, not yet a catalog entry</span>`;
       } else if (successorRole) {
-        successionNote = `<br><span style="color:var(--muted);font-size:.85rem">Successor to <a href="${componentPageHref(catalog, successorRole.replaces)}">${escapeHtml(successorRole.replaces)}</a></span>`;
+        successionNote = ` <br><span style="color:var(--muted);font-size:.85rem">Successor to <a href="${componentPageHref(catalog, successorRole.replaces)}">${escapeHtml(successorRole.replaces)}</a></span>`;
       }
       return `<tr data-chart-row data-kind="helm-chart" data-evidence-surface="${evidenceSurface}" data-readiness="${escapeHtml(readiness.id)}" data-category="${escapeHtml(category.id)}" data-status="${escapeHtml(status)}" data-hooks="${hasHooks ? "yes" : "no"}" data-crds="${hasCrds ? "yes" : "no"}" data-search="${escapeHtml(featureText)}">
-        <td><a data-chart-page-link="${escapeHtml(entry.chart)}" href="./${chartOverviewFileName(entry.chart)}">${escapeHtml(entry.chart)}</a><br><span style="color:var(--muted);font-size:.85rem">${escapeHtml(category.label)}</span>${successionNote}</td>
+        <td><a data-chart-page-link="${escapeHtml(entry.chart)}" href="./${chartOverviewFileName(entry.chart)}">${escapeHtml(entry.chart)}</a> <br><span style="color:var(--muted);font-size:.85rem">${escapeHtml(category.label)}</span>${successionNote}</td>
         <td>${retainedCatalogVersionCell(catalog, entry)}</td>
         <td>${firstPathCell(catalog, entry, firstRow)}</td>
         <td>${catalogUseCell(entry, firstRow)}</td>
-        <td>${watchFirstCell(entry, matrixRows, firstRow)}</td>
+        <td>${watchFirstCell(entry, matrixRows, firstRow, { hasHooks, hasCrds, hasOrderedSetup })}</td>
         <td>${flatteningVerdictCell(catalog, entry)}</td>
         <td>${retainedCatalogConfigurationsCell(catalog, entry)}</td>
       </tr>`;
@@ -12217,29 +12913,35 @@ function aicrCatalogRows() {
       </tr>`,
   ].join("\n");
   const catalogSearchBlock = `<div class="card">
-        <label for="chart-filter"><strong>Search the catalog</strong></label>
-        <input id="chart-filter" type="search" placeholder="component, version, format, configuration, CRD..." style="width:100%; margin:8px 0 12px; padding:10px; border:1px solid var(--line); border-radius:8px;">
+        <label for="chart-filter"><strong>Search configurations across Helm, NVIDIA AICR, Timoni, OCI, and YAML</strong></label>
+        <input id="chart-filter" type="search" placeholder="Search component, format, preset, or trait, e.g. cert-manager, gpu-operator, eks-h100, timoni, crd..." style="width:100%; margin:8px 0 12px; padding:10px; border:1px solid var(--line); border-radius:8px;">
         <div class="grid">
-          <label>Format<br><select id="format-filter"><option value="">All formats</option>${catalogFormats.map(([label, kind, n]) => `<option value="${kind}">${escapeHtml(label)} (${n})</option>`).join("")}</select></label>
-          <label>Readiness<br><select id="level-filter"><option value="">All</option><option value="ready-to-try">Ready to try</option><option value="review-before-use">Review before use</option><option value="package-published-review-before-use">Package published; review before use</option><option value="not-ready-yet">Not ready yet</option></select></label>
-          <label>Workload category<br><select id="category-filter"><option value="">All</option>${CATALOG_COMPONENT_CATEGORIES.map((category) => `<option value="${escapeHtml(category.id)}">${escapeHtml(category.label)}</option>`).join("")}</select></label>
-          <label>First configuration<br><select id="status-filter"><option value="">All</option><option value="start-here">Recommended first path</option><option value="render-only">Rendering checked; read page</option><option value="see chart page">Read chart page</option></select></label>
-          <label>Hooks<br><select id="hook-filter"><option value="">All</option><option value="yes">Needs lifecycle review</option><option value="no">No hook signal recorded</option></select></label>
-          <label>CRDs<br><select id="crd-filter"><option value="">All</option><option value="yes">Includes or needs CRDs</option><option value="no">No CRD signal recorded</option></select></label>
+          <label>Format <br><select id="format-filter"><option value="">All formats</option>${catalogFormats.filter(([kindLabel]) => kindLabel === "Helm chart").concat(catalogFormats.filter(([kindLabel]) => kindLabel !== "Helm chart")).map(([label, kind, n]) => `<option value="${kind}"> · ${escapeHtml(label)} (${n})</option>`).join("")}</select></label>
+          <label>Readiness <br><select id="level-filter"><option value="">All</option><option value="ready-to-try"> · Ready to try</option><option value="review-before-use"> · Review before use</option><option value="package-published-review-before-use"> · Package published; review before use</option><option value="not-ready-yet"> · Not ready yet</option></select></label>
+          <label>Workload category <br><select id="category-filter"><option value="">All</option>${CATALOG_COMPONENT_CATEGORIES.map((category) => `<option value="${escapeHtml(category.id)}"> · ${escapeHtml(category.label)}</option>`).join("")}</select></label>
+          <label>First configuration (preset) <br><select id="status-filter"><option value="">All</option><option value="start-here"> · Verified local apply</option><option value="render-only"> · Pre-rendered YAML</option><option value="see chart page"> · See chart page</option></select></label>
+          <label>Hooks <br><select id="hook-filter"><option value="">All</option><option value="yes"> · Uses Helm hooks</option><option value="no"> · No Helm hooks</option></select></label>
+          <label>CRDs <br><select id="crd-filter"><option value="">All</option><option value="yes"> · Includes CRDs</option><option value="no"> · No CRDs</option></select></label>
         </div>
-        <p>Each row gives a flattening verdict, such as <code>flatten-with-routes</code>. <a href="../d/docs/user/model-and-vocabulary.html#what-the-flattening-verdict-means">What the flattening verdict means</a> explains each one and what you do with it.</p>
-        <p><strong>Ready to try</strong> entries have maintained starting configurations and stronger public examples. <strong>Review before use</strong> entries have checks but need more chart-specific review. <strong>Package published; review before use</strong> confirms the exact package is available but does not claim that its runtime checks are complete. <strong>Not ready yet</strong> marks a planned path that is not runnable.</p>
+        <details style="margin:12px 0 6px">
+          <summary style="cursor:pointer; font-weight:600; color:var(--ink)">How to read Flattening, Presets, and Readiness</summary>
+          <p style="margin:10px 0 6px"><strong>Flattening &amp; GitOps delivery (&ldquo;Flattens as plain YAML?&rdquo;):</strong></p>
+          <ul style="margin:0 0 10px; padding-left:20px">
+            <li><strong>Applies directly as YAML</strong> (<code>safe-to-flatten</code>): objects are complete; deliver via OCI bundle, Argo CD, Flux, or <code>kubectl apply</code>.</li>
+            <li><strong>YAML + ordered CRD/Secret setup</strong> (<code>flatten-with-routes</code>): objects are pre-rendered, and the entry's plan lists CRDs or Secrets to apply first (<a href="../d/docs/user/model-and-vocabulary.html#what-the-flattening-verdict-means">guide</a>).</li>
+            <li><strong>Requires Helm at install time</strong> (<code>unsafe-to-flatten</code>): templates call live cluster <code>lookup()</code> or dynamic state; keep Helm or <code>cub installer</code> in the loop instead of a static YAML bundle.</li>
+          </ul>
+          <p style="font-size:.92rem; color:var(--muted)"><strong>Model terms:</strong> A <strong>preset</strong> is one named set of values in a package; loading its OCI bundle into ConfigHub creates a shared <strong>base</strong> to customize environment variants. <strong>Ready to try</strong> = rendered YAML + static checks + local kind apply; <strong>Review before use</strong> = rendered YAML + static checks recorded.</p>
+        </details>
         <p class="mono" id="chart-filter-count" style="font-size:.9rem"></p>
-        <p>Chart not listed here? Any public chart still renders locally with no account: <code>helm template rel &lt;chart&gt; -f your-values.yaml --include-crds</code>. <a href="../ask.html">Check one question about the result</a>, then choose whether to report a public finding for Catalog review.</p>
-        <p id="entry-steps-everywhere">Every entry page carries the same five steps under <strong>${escapeHtml(NEXT_STEPS_HEADING)}</strong>, and each step says what the Catalog has run for that entry.</p>
       </div>
       <div id="format-intro">
         <p class="format-intro" data-format="helm-chart" hidden><strong>You are looking at the Helm charts.</strong> <a href="../config.html">Read more about Helm in the Catalog here</a>. Each chart was flattened once into plain Kubernetes objects, and <a href="../d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a> takes one chart through every step. <a href="index.html">Show every format</a>.</p>
-        <p class="format-intro" data-format="ai-platform" hidden><strong>You are looking at the NVIDIA AICR and NIM entries.</strong> <a href="../try-aicr.html">Read more about AICR here</a>. AICR turns five choices into one recipe for a GPU cluster, and each recipe is kept in the Catalog as Argo CD Applications. For a whole GPU inference platform on Amazon EKS, <a href="../eks-inference.html">try the EKS GPU inference platform on your laptop</a>. <a href="index.html">Show every format</a>.</p>
+        <p class="format-intro" data-format="ai-platform" hidden><strong>You are looking at the NVIDIA AI Cluster Runtime (AICR) and NIM entries.</strong> <a href="../try-aicr.html">Read more about AICR here</a>. AICR turns five GPU cluster choices (service, accelerator, OS, workload, and platform) into one recipe kept as Argo CD Applications. For a whole GPU inference platform on Amazon EKS, <a href="../eks-inference.html">try the EKS GPU inference stack on your laptop</a>. <a href="index.html">Show every format</a>.</p>
       </div>
       <p id="chart-results" class="chart-results" role="status" hidden></p>
       <div class="card"><table id="chart-table">
-        <thead><tr><th>Component</th><th>Retained published package versions</th><th>Start here</th><th>Status</th><th>Check first</th><th>Flattens as plain YAML?</th><th>Base variants by version</th></tr></thead>
+        <thead><tr><th>Component &amp; format</th><th>Versions, YAML &amp; OCI</th><th>Recommended preset</th><th>Verification depth</th><th>Detected K8s traits</th><th>Flattens as plain YAML?</th><th>Base variants by version</th></tr></thead>
         <tbody>
 ${chartRowsHtml}
 ${nonHelmCatalogRowsHtml}
@@ -12354,51 +13056,49 @@ ${nonHelmCatalogRowsHtml}
   <header>
     ${topNav("..")}
     <h1>Configs</h1>
-  <p class="boundary-chip">Runs on your laptop</p>
-    <p class="lead">This catalog is the store of tested Kubernetes configurations and the case for trusting them. Every published entry is an image of the exact objects, checked, with a receipt. An entry that is not published says so.</p>
-    <p class="format-doors"><strong>Find out more and learn how each format works:</strong> <a href="../config.html">Helm</a>, <a href="../try-aicr.html">NVIDIA AICR</a>, <a href="../try.html">cub installer</a>, <a href="../bring-kubara-into-confighub.html">Kubara</a>, <a href="../bring-sveltos-into-confighub.html">Sveltos</a>, <a href="../oci.html">OCI</a>, and <a href="../formats.html">every other format</a>. <a href="../d/docs/user/model-and-vocabulary.html">How the model works</a> is the same for all of them. <a href="../apps.html#before-and-after">See a Helm chart, Kustomize overlays, an Argo CD app and a Flux fleet before and after</a>.</p>
-     ${commandBlock([
-       { comment: "what it installs, and what it hides", cmd: "cub config check redis" },
-       { comment: "push it as a verified image", cmd: "cub config check redis --out oci://registry/team/redis:v1" },
-       { comment: "prove the bytes match the receipt", cmd: "cub config verify oci://registry/team/redis@sha256:…" },
-     ], { title: "run it", label: "Run it: check and verify a catalog image" })}
-     <p class="caption">The plugin lives at <a href="https://github.com/confighub/cub-workshop">github.com/confighub/cub-workshop</a>, and it takes one install with no account.</p>
-
-     <p><strong>You want a configuration, at a version.</strong> Every entry follows one model, and <a href="../d/docs/user/model-and-vocabulary.html">How the model works</a> explains it in three steps. First see <a href="../proof.html#trust">why you can trust an entry</a>, then search the catalog and open one to read its package, configurations, and evidence.</p>
-     <div class="support-panel" aria-label="Formats and patterns we support">
-       <p class="support-lead"><strong>Every format and pattern we support.</strong> Bring one of these formats as config-as-data, or compose and deliver it with these patterns.</p>
-       <p class="support-group">Bring any format</p>
-       <div class="support-chips">
-         <a href="index.html?format=helm-chart">Helm <b>${catalog.catalogComponents.length}</b></a>
-         <a href="index.html?format=ai-platform">AICR &amp; NIM <b>${aicrEntryCount}</b></a>
-         <a href="index.html?format=timoni">Timoni <b>1</b></a>
-         <a href="../bring-kubara-into-confighub.html">Kubara</a>
-         <a href="../config.html#formats">Sveltos fleets</a>
-         <a href="index.html?format=configuration-oci">OCI config <b>1</b></a>
-         <a href="index.html?format=kubernetes-yaml">Plain YAML <b>${1 + (nimServiceVariantCount > 0 ? 1 : 0)}</b></a>
-       </div>
-       <p class="support-group">Compose and deliver</p>
-       <div class="support-chips">
-         <a href="../deploy-with-flux-or-argo.html">Flux / Argo CD</a>
-         <a href="../stack.html">Stacks &amp; fleets</a>
-         <a href="../oci.html">OCI shapes</a>
-       </div>
-       <p><a href="../formats.html"><strong>Browse every non-Helm entry, grouped by format, with a link to each listing record</strong></a></p>
-     </div>
+    <p class="boundary-chip">Browse rendered objects · Use with AI agents or cub · Local checks need no account</p>
+    <p class="lead">Inspect pre-rendered Kubernetes objects, OCI digests, and recorded checks across ${catalog.catalogComponents.length} Helm charts, ${aicrEntryCount} NVIDIA AI Cluster Runtime (AICR) recipes, Timoni, and YAML. Use this Catalog directly or with Claude Code and Codex to fix broken Helm values, review hooks and CRDs, and deliver through one OCI model.</p>
+    <p><strong>Try a worked entry:</strong> <a href="./jetstack-cert-manager.html">cert-manager</a> · <a href="./argo-cd-argo-cd.html">argo-cd</a> · <a href="./ingress-nginx-ingress-nginx.html">ingress-nginx</a> · <a href="./prometheus-community-kube-prometheus-stack.html">kube-prometheus-stack</a> · <a href="./nvidia-gpu-operator.html">gpu-operator</a> · <a href="./bitnami-redis.html">redis</a> · <a href="index.html?format=ai-platform">NVIDIA AICR GPU recipes</a></p>
   </header>
   <main>
 
     <section aria-labelledby="search">
       <h2 id="search">Search the catalog</h2>
-      <p>The catalog holds ${catalog.catalogComponents.length} Helm charts and non-Helm entries in one filterable table: ${aicrEntryCount} AICR entries, a Timoni module, a literal configuration OCI, and a plain Kubernetes YAML entry.${nimServiceVariantCount > 0 ? ` The ${NIMSERVICE_ENTRY_NAME} entry is one row with ${nimServiceVariantCount} model variants, and ${nimServicePublishedClause()}.` : ""} Use the <strong>Format</strong> filter to narrow to any one, for example all ${aicrEntryCount} AICR entries; the other filters and the text search span every entry.</p>
-      ${agentNote(`An entry flagged for review reads <code>completed/watch</code> at <code>checks.materialization</code> in <a href="../configs.json">configs.json</a>. Its listing gives the open question as that stage's answer.`)}
-      <p>Already have GPU nodes? <code>aicr snapshot</code> and <code>aicr diff</code> report how their state differs without a recipe or a matching entry. A difference is not automatically a fault. Compare each node with the recipe the provider intends for its hardware and workload before deciding what should change. <a href="../try-aicr.html">Open the AICR starting paths</a>.</p>
       ${catalogSearchBlock}
     </section>
 
-
-
-
+    <section aria-labelledby="more-formats">
+      <h2 id="more-formats">Multi-format delivery, cub tools, and your own configs</h2>
+      <p>Component not listed here? Render any chart locally with no account using <code>helm template rel &lt;chart&gt; -f your-values.yaml --include-crds</code>, then <a href="../ask.html">check the rendered YAML in your browser</a> or with <code>cub config check</code>.</p>
+      <p id="entry-steps-everywhere">Every entry page carries the same five steps under <strong>${escapeHtml(NEXT_STEPS_HEADING)}</strong>, taking you from local YAML inspection and diffs to ConfigHub bases, variants, and OCI releases. See <a href="../proof.html#trust">how each check is verified</a> and <a href="../apps.html#before-and-after">before-and-after YAML examples</a>.</p>
+      <div class="support-panel" aria-label="Formats and patterns we support">
+        <p class="support-lead"><strong>One model across established and new formats.</strong> Alongside ${catalog.catalogComponents.length} Helm charts, this table holds ${aicrEntryCount} AICR entries (NVIDIA AI Cluster Runtime) for GPU clusters, a Timoni module, a literal configuration OCI, and plain Kubernetes YAML entries.${nimServiceVariantCount > 0 ? ` The ${NIMSERVICE_ENTRY_NAME} row covers ${nimServiceVariantCount} NVIDIA inference manifests (${nimServicePublishedClause()}).` : ""}</p>
+        <p class="support-group">Filter by format</p>
+        <div class="support-chips">
+          <a href="index.html?format=helm-chart">Helm <b>${catalog.catalogComponents.length}</b></a>
+          <a href="index.html?format=ai-platform">AICR &amp; NIM <b>${aicrEntryCount}</b></a>
+          <a href="index.html?format=timoni">Timoni <b>1</b></a>
+          <a href="../bring-kubara-into-confighub.html">Kubara</a>
+          <a href="../config.html#formats">Sveltos fleets</a>
+          <a href="index.html?format=configuration-oci">OCI config <b>1</b></a>
+          <a href="index.html?format=kubernetes-yaml">Plain YAML <b>${1 + (nimServiceVariantCount > 0 ? 1 : 0)}</b></a>
+        </div>
+        <p class="support-group">Compose and deliver</p>
+        <div class="support-chips">
+          <a href="../deploy-with-flux-or-argo.html">Flux / Argo CD</a>
+          <a href="../stack.html">Stacks &amp; fleets</a>
+          <a href="../oci.html">OCI shapes</a>
+          <a href="../formats.html">All non-Helm records</a>
+        </div>
+      </div>
+      ${commandBlock([
+        { comment: "inspect rendered objects and static warnings locally", cmd: "cub config check redis" },
+        { comment: "package reviewed YAML as an OCI bundle", cmd: "cub config check redis --out oci://registry/team/redis:v1" },
+        { comment: "verify bundle digest against its recorded check", cmd: "cub config verify oci://registry/team/redis@sha256:…" },
+      ], { title: "optional local CLI (github.com/confighub/cub-workshop)", label: "Run local CLI checks with cub-workshop" })}
+      <p>Operating NVIDIA GPU nodes? <code>aicr snapshot</code> and <code>aicr diff</code> compare live node state without needing a matching Catalog entry. A difference is not automatically a fault. Compare each node with the recipe the provider intends for its hardware and workload before changing settings. <a href="../try-aicr.html">Open the AICR GPU guide</a> · <a href="../d/docs/user/model-and-vocabulary.html">How the model works</a>.</p>
+      ${agentNote(` An entry flagged for review reads <code>completed/watch</code> at <code>checks.materialization</code> in <a href="../configs.json">configs.json</a>. Its listing gives the open question as that stage's answer.`)}
+    </section>
 
   </main>
   <footer>Generated from helm-expt catalog data. Do not edit by hand.</footer>
@@ -13565,7 +14265,7 @@ function assessmentStateText(stage) {
     blocked: "evidence blocked",
     "not-applicable": "no evidence required",
   }[stage.evidenceState] ?? sentenceCase(stage.evidenceState);
-  return `${result}<br><span class="small">${escapeHtml(evidence)}</span>`;
+  return `${result} <br><span class="small">${escapeHtml(evidence)}</span>`;
 }
 
 function assessmentQuestionsHtml(record) {
@@ -13581,7 +14281,7 @@ function assessmentQuestionsHtml(record) {
     [
       `Destination access: ${stage.destinationAccessRequired ? "yes" : "no"}`,
       `Selected configuration deployed: ${stage.deploymentRequired ? "yes" : "no"}`,
-    ].join("<br>"),
+    ].join(" <br>"),
     assessmentStateText(stage),
   ]);
   return `<section aria-labelledby="assessment-questions">
@@ -13614,21 +14314,27 @@ function retainedVersionPageHtml(catalog, row, coverageEntry) {
   const assessmentRecord = baseVariantRecordFor(row.chart, row.version, row.default_base);
   const kpsManagedPromotion = identity === "prometheus-community/kube-prometheus-stack@86.1.0";
   const configurations = String(row.bases ?? "").split(";").filter(Boolean);
-  const published = row.publication_status === "published-receipt";
-  const receipt = published ? readYaml(join(repoRoot, row.publication_receipt)) : null;
+  const onGhcr = row.ghcr_status === "published-signed";
+  const earlierPublished = row.publication_status === "published-receipt";
+  const published = earlierPublished || onGhcr;
+  const receipt = earlierPublished ? readYaml(join(repoRoot, row.publication_receipt)) : null;
   const pushOutput = String(receipt?.spec?.outputs?.push ?? "");
   const manifestDigest = receipt?.spec?.outputs?.manifestDigest
     ?? pushOutput.match(/manifest:\s+(sha256:[0-9a-f]{64})/)?.[1]
     ?? "";
-  const layerDigest = row.layer_digest || (published ? `sha256:${row.published_digest}` : "");
-  const digestPinnedRef = row.digest_pinned_ref
-    || (published && manifestDigest ? installerOciDigestRef(row.installer_oci_ref, manifestDigest) : "");
-  const packageSignatureHtml = installerPackageSignatureHtml({
-    status: row.signature_status,
-    command: row.signature_verification_command,
-    receipt: row.signature_receipt,
-    bundle: row.signature_bundle,
-  });
+  const layerDigest = row.layer_digest || (earlierPublished ? `sha256:${row.published_digest}` : "");
+  const earlierDigestPinnedRef = row.digest_pinned_ref
+    || (earlierPublished && manifestDigest ? installerOciDigestRef(row.installer_oci_ref, manifestDigest) : "");
+  const digestPinnedRef = onGhcr ? row.ghcr_digest_pinned_ref : earlierDigestPinnedRef;
+  const versionTagRef = onGhcr ? row.ghcr_ref : row.installer_oci_ref;
+  const packageSignatureHtml = onGhcr
+    ? ghcrPackageSignatureHtml(row)
+    : installerPackageSignatureHtml({
+      status: row.signature_status,
+      command: row.signature_verification_command,
+      receipt: row.signature_receipt,
+      bundle: row.signature_bundle,
+    });
   const componentVersions = retainedInstallerRows(catalog, row.chart);
   const evidenceEntry = catalog.catalogEntries.find((entry) => entry.chart === row.chart);
   const evidenceVersionNote = evidenceEntry
@@ -13712,7 +14418,11 @@ function retainedVersionPageHtml(catalog, row, coverageEntry) {
     ${assessmentQuestionsHtml(assessmentRecord)}
 
     <section aria-labelledby="try-retained-chart">
-      <h2 id="try-retained-chart">Try This Chart</h2>${chartGuideHtml(row.chart, "../")}
+      <h2 id="try-retained-chart">Try This Chart</h2>${chartGuideHtml(row.chart, "../")}${onGhcr ? `
+      <h3>Install it into ConfigHub</h3>
+      <pre><code>${escapeHtml(versionInstallCommand(row, { namespace: String(row.setup_command).match(/--namespace (\S+)/)?.[1] ?? listingNamespace(entryStepsForChartPage(chartPageFileName(row), row.default_base)[0]) }))}</code></pre>
+      <p>${packageInstallNoteHtml("..")}</p>
+      <h3>Or render it locally</h3>` : ""}
       <p>Inspect the exact package first, then choose one of the packaged configurations. The version remains readable in the reference, and the manifest digest prevents the registry from returning different package bytes. The setup command renders files locally; it does not apply them to Kubernetes.</p>
       <pre><code>${escapeHtml(row.verify_command || row.inspect_command)}
 ${escapeHtml(row.setup_command)}</code></pre>
@@ -13720,7 +14430,7 @@ ${escapeHtml(row.setup_command)}</code></pre>
       <pre><code>${CHECK_PLUGIN_INSTALL_COMMAND}
 cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</code></pre>
       <p>The check is advisory and does not apply anything.</p>
-      <p>Version tag: <code>${escapeHtml(row.installer_oci_ref)}</code></p>
+      <p>Version tag: <code>${escapeHtml(versionTagRef)}</code></p>
       ${digestPinnedRef ? `<p>Exact package: <code>${escapeHtml(digestPinnedRef)}</code></p>
       <p>The manifest digest comes from the committed publication receipt. <code>cub installer</code> refuses the pull if that exact manifest is not available.</p>` : ""}
       ${packageSignatureHtml}
@@ -13744,7 +14454,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
       <p>Choose the question you care about. <strong>Not checked</strong> means this catalog has no version-specific result; it is not a pass.</p>
       ${coverageQuestionTable(coverageEntry)}
       <p>${published
-        ? `The committed publication receipt binds this package path and OCI ref to layer <code>${escapeHtml(layerDigest)}</code> and manifest <code>${escapeHtml(manifestDigest)}</code>, and records an inspect-result digest.`
+        ? `${onGhcr ? `A committed receipt records the package on GitHub's registry at manifest <code>${escapeHtml(row.ghcr_manifest_digest)}</code>, pulled with no credentials and signed by the publish workflow.${earlierPublished ? " " : ""}` : ""}${earlierPublished ? `The ${onGhcr ? "earlier location's " : "committed "}publication receipt binds this package path and OCI ref to layer <code>${escapeHtml(layerDigest)}</code> and manifest <code>${escapeHtml(manifestDigest)}</code>, and records an inspect-result digest.` : ""}`
         : "Nothing has been published for this version, so no publication receipt exists and no digest is bound. The package itself is committed and can be inspected from this repository."}</p>
       ${published
         ? `<p>You can check a pull yourself: the inspect command under Try This Chart prints the package's manifest and layer digests, and they must equal the receipted values above. If they differ, do not use the pulled package.</p>`
@@ -13774,13 +14484,22 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
           ([label, path]) => [label, `<a href="../../${escapeHtml(path)}">${escapeHtml(path)}</a>`],
         ),
         ["Installer metadata", `<a href="../../${escapeHtml(row.installer_yaml)}">${escapeHtml(row.installer_yaml)}</a>`],
-        ["Publication receipt", `<a href="../../${escapeHtml(row.publication_receipt)}">${escapeHtml(row.publication_receipt)}</a>`],
-        ["Publisher signature", `<a href="../../${escapeHtml(row.signature_receipt)}">${escapeHtml(row.signature_receipt)}</a>`],
-        ["Sigstore bundle", `<a href="../../${escapeHtml(row.signature_bundle)}">${escapeHtml(row.signature_bundle)}</a>`],
-        ["Version tag", `<code>${escapeHtml(row.installer_oci_ref)}</code>`],
-        ["Exact OCI ref", `<code>${escapeHtml(digestPinnedRef)}</code>`],
-        ["Layer digest", `<code>${escapeHtml(layerDigest)}</code>`],
-        ["Manifest digest", `<code>${escapeHtml(manifestDigest)}</code>`],
+        ...(onGhcr ? [
+          ["Publication receipt", `<a href="../../${escapeHtml(row.ghcr_receipt)}">${escapeHtml(row.ghcr_receipt)}</a>`],
+          ["Version tag", `<code>${escapeHtml(row.ghcr_ref)}</code>`],
+          ["Exact OCI ref", `<code>${escapeHtml(row.ghcr_digest_pinned_ref)}</code>`],
+          ["Layer digest", `<code>${escapeHtml(row.ghcr_layer_digest)}</code>`],
+          ["Manifest digest", `<code>${escapeHtml(row.ghcr_manifest_digest)}</code>`],
+        ] : []),
+        ...(earlierPublished ? [
+          [onGhcr ? "Earlier location: publication receipt" : "Publication receipt", `<a href="../../${escapeHtml(row.publication_receipt)}">${escapeHtml(row.publication_receipt)}</a>`],
+          [onGhcr ? "Earlier location: publisher signature" : "Publisher signature", `<a href="../../${escapeHtml(row.signature_receipt)}">${escapeHtml(row.signature_receipt)}</a>`],
+          [onGhcr ? "Earlier location: Sigstore bundle" : "Sigstore bundle", `<a href="../../${escapeHtml(row.signature_bundle)}">${escapeHtml(row.signature_bundle)}</a>`],
+          [onGhcr ? "Earlier location: version tag" : "Version tag", `<code>${escapeHtml(row.installer_oci_ref)}</code>`],
+          [onGhcr ? "Earlier location: exact OCI ref" : "Exact OCI ref", `<code>${escapeHtml(earlierDigestPinnedRef)}</code>`],
+          [onGhcr ? "Earlier location: layer digest" : "Layer digest", `<code>${escapeHtml(layerDigest)}</code>`],
+          [onGhcr ? "Earlier location: manifest digest" : "Manifest digest", `<code>${escapeHtml(manifestDigest)}</code>`],
+        ] : []),
       ], { rawSecondColumn: true })}
     </section>
   </main>
@@ -13901,18 +14620,24 @@ function chartPageHtml(catalog, entry, coverageEntry) {
   const entryManifestDigest = entryPublicationReceipt?.spec?.outputs?.manifestDigest
     ?? String(entryPublicationReceipt?.spec?.outputs?.push ?? "").match(/manifest:\s+(sha256:[0-9a-f]{64})/)?.[1]
     ?? "";
-  const entryDigestPinnedRef = entry.installer_oci_digest_pinned_ref
-    || (entryManifestDigest ? installerOciDigestRef(installerPackageOciRef, entryManifestDigest) : "");
+  const entryDigestPinnedRef = entry.ghcr_status === "published-signed"
+    ? entry.ghcr_digest_pinned_ref
+    : entry.installer_oci_digest_pinned_ref
+      || (entryManifestDigest ? installerOciDigestRef(installerPackageOciRef, entryManifestDigest) : "");
   const installerPackagePullRef = entryDigestPinnedRef || installerPackageOciRef;
-  const installerPublicationReceiptLink = entry.installer_oci_publication_receipt
-    ? `<a href="../../${escapeHtml(entry.installer_oci_publication_receipt)}">open the exact publication receipt</a>`
+  const entryPublicationReceiptPath = entry.ghcr_status === "published-signed" ? entry.ghcr_receipt : entry.installer_oci_publication_receipt;
+  const installerPublicationReceiptLink = entryPublicationReceiptPath
+    ? `<a href="../../${escapeHtml(entryPublicationReceiptPath)}">open the exact publication receipt</a>`
     : "no publication receipt is committed";
-  const installerPackageSignature = installerPackageSignatureHtml({
-    status: entry.installer_oci_signature_status,
-    command: entry.installer_oci_signature_verification_command,
-    receipt: entry.installer_oci_signature_receipt,
-    bundle: entry.installer_oci_signature_bundle,
-  });
+  const entryGhcrPackage = ghcrPackageRow(entry.chart, entry.version);
+  const installerPackageSignature = entryGhcrPackage
+    ? ghcrPackageSignatureHtml(entryGhcrPackage)
+    : installerPackageSignatureHtml({
+      status: entry.installer_oci_signature_status,
+      command: entry.installer_oci_signature_verification_command,
+      receipt: entry.installer_oci_signature_receipt,
+      bundle: entry.installer_oci_signature_bundle,
+    });
   const firstRunnableReason = cleanPageActionText(
     firstRunnableRow?.active_proof_reason ||
     firstRunnableRow?.variant_promotion_reason ||
@@ -14252,6 +14977,10 @@ function chartPageHtml(catalog, entry, coverageEntry) {
       <h2 id="run-this">Try This Chart</h2>${chartGuideHtml(entry.chart, "../")}
       <p>${isReadyToTry ? `Start with <strong>${escapeHtml(entry.start_variant)}</strong>.` : `Review <strong>${escapeHtml(entry.start_variant)}</strong> before use.`} If a card says review or preparation is needed, treat that as a real limit rather than a ready install.</p>
       <div class="card">
+        ${entryGhcrPackage ? `<h3>Install it into ConfigHub</h3>
+        <pre><code>${escapeHtml(versionInstallCommand(entryGhcrPackage, { base: entry.start_variant, namespace: entry.namespace }))}</code></pre>
+        <p>${packageInstallNoteHtml("..")}</p>
+        <p>The rest of this card renders the same package on your machine, without a Space.</p>` : ""}
         <h3>Package image</h3>
         <p><strong>Exact package:</strong> <code>${escapeHtml(installerPackagePullRef)}</code><br><span style="color:var(--muted);font-size:.9rem">${escapeHtml(installerPackageStatus)} · ${installerPublicationReceiptLink}</span></p>
         ${entryDigestPinnedRef ? `<p>Readable version tag: <code>${escapeHtml(installerPackageOciRef)}</code>. The package is pinned so a republished tag cannot change what you get. The command below uses the exact manifest digest, so <code>cub installer</code> refuses different package bytes.</p>
@@ -15212,22 +15941,17 @@ function chartPageCss() {
 function chartRunStateSentences(model) {
   const listings = model.versions.flatMap((version) => version.bases).map((base) => base.listing).filter(Boolean);
   const total = listings.length;
-  const basesWord = (count) => `${count} ${count === 1 ? "base" : "bases"}`;
+  const basesWord = (count) => `${count} ${count === 1 ? "preset" : "presets"}`;
   const count = (stepId, state) => listings.filter((listing) => (listing.nextSteps ?? []).some((step) => step.id === stepId && step.state === state)).length;
-  const list = (items, joiner = "and") => (items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} ${joiner} ${items.at(-1)}`);
   const rendered = count("get-objects", "run-for-this-entry");
+  const deployed = count("deploy", "run-for-this-entry");
   const sentences = [rendered === total
-    ? `The Catalog rendered ${total === 1 ? "its one base" : `all ${total} bases`} and retains the exact objects of each.`
-    : `The Catalog rendered ${rendered} of ${basesWord(total)} and retains their exact objects.`];
-  const steps = [...CHART_STEP_NOUNS.keys()];
-  const ran = steps.filter((id) => count(id, "run-for-this-entry") > 0);
-  const untouched = steps.filter((id) => ["run-for-this-entry", "partly-run-for-this-entry", "blocked-for-this-entry"].every((state) => count(id, state) === 0));
-  const bare = (id) => CHART_STEP_NOUNS.get(id).replace(/^an? /, "");
-  if (ran.length) sentences.push(`The listings record ${list(ran.map((id) => `${CHART_STEP_NOUNS.get(id)} for ${basesWord(count(id, "run-for-this-entry"))}`))}.`);
-  if (untouched.length) sentences.push(`${ran.length ? "They record" : "The listings record"} no ${list(untouched.map(bare), "or")} for any base.`);
-  for (const [state, words] of [["partly-run-for-this-entry", "partly recorded"], ["blocked-for-this-entry", "blocked"]]) {
-    const hit = steps.filter((id) => count(id, state) > 0);
-    if (hit.length) sentences.push(`${list(hit.map((id) => `${CHART_STEP_NOUNS.get(id)} is ${words} for ${basesWord(count(id, state))}`))}.`.replace(/^a/, "A"));
+    ? `The Catalog pre-rendered ${total === 1 ? "its preset" : `all ${total} presets`} to plain Kubernetes YAML and recorded SHA-256 digests you can inspect or diff with no account.`
+    : `The Catalog pre-rendered ${rendered} of ${basesWord(total)} to plain Kubernetes YAML with recorded SHA-256 digests.`];
+  if (deployed > 0) {
+    sentences.push(`A live cluster apply passed for ${basesWord(deployed)}, while cluster-specific CRDs and Secrets still require verification on your target cluster.`);
+  } else {
+    sentences.push("Static rendering and package checks ran offline; live cluster deployment has not been executed here, so verify CRDs, hooks, and Secrets before applying.");
   }
   return sentences;
 }
@@ -15238,14 +15962,14 @@ function chartWhatItIsSentences(model) {
   const category = catalogComponentCategory(model.chart);
   const newest = model.versions[0];
   const listing = (newest.bases.find((base) => base.isDefault) ?? newest.bases[0])?.listing;
-  const sentences = [`The Catalog files this chart under ${escapeHtml(category.label)}.`];
+  const sentences = [`Filed under ${escapeHtml(category.label)}.`];
   const roles = listing?.discovery?.roles ?? [];
   if (listing?.discovery?.status === "classified" && roles.length && listing.discovery.rationale) {
     const role = roles.map((entry) => `${entry.role} ${entry.componentType}`).join(" and ");
     sentences.push(`Its newest listing records the role ${escapeHtml(role)}.`);
     sentences.push(`<span data-chart-rationale>${escapeHtml(listing.discovery.rationale)}</span>`);
   } else {
-    sentences.push("Its listings do not yet describe what it does, so read the objects before you rely on the name.");
+    sentences.push("Use these pre-rendered manifests alongside upstream Helm or GitOps to inspect exact RBAC rules, CRDs, hook Jobs, and version-to-version YAML diffs before upgrading.");
   }
   return sentences;
 }
@@ -15289,6 +16013,21 @@ function chartDefaultPair(model) {
   return null;
 }
 
+function chartPlainYamlStatusHtml(facts, siteHref) {
+  const verdict = String(facts.verdict || "");
+  const href = `${siteHref}config.html#verdict-${escapeHtml(verdict)}`;
+  if (verdict === "safe-to-flatten" || verdict === "born-flattened") {
+    return `<a href="${href}">Applies directly as plain YAML</a>`;
+  }
+  if (verdict === "flatten-with-routes") {
+    return `<a href="${href}">YAML + ordered CRD/Secret setup</a>${facts.planRecorded ? " (steps below)" : ""}`;
+  }
+  if (verdict === "unsafe-to-flatten") {
+    return `<a href="${href}">Requires Helm at install time</a>`;
+  }
+  return listingVerdictHtml(facts, siteHref);
+}
+
 function chartVersionsSectionHtml(model) {
   const articles = model.versions.map((version, index) => {
     const row = version.row;
@@ -15299,24 +16038,30 @@ function chartVersionsSectionHtml(model) {
     const rows = version.bases.map((base) => {
       if (!base.facts) return [escapeHtml(base.base), "", "No listing yet", "", "", ""];
       const facts = base.facts;
+      const valuesEntry = (base.listing?.source?.fixedAtBuildTime ?? []).find((item) => String(item).startsWith("valuesProfile="));
+      const valuesPath = valuesEntry ? String(valuesEntry).slice("valuesProfile=".length) : "";
+      const valuesLink = valuesPath && existsSync(join(repoRoot, valuesPath))
+        ? ` · <a href="${GITHUB_BLOB_BASE_URL}${escapeHtml(valuesPath)}">Values</a>`
+        : "";
       return [
         `${escapeHtml(base.base)}${base.isDefault ? ` <span class="status">default</span>` : ""}`,
         String(facts.objectCount),
-        listingVerdictHtml(facts, "../"),
+        chartPlainYamlStatusHtml(facts, "../"),
         escapeHtml(listingPublishedText(facts)),
         facts.flagged ? `<span class="status warn" title="${escapeHtml(facts.flagQuestion)}">watch</span>` : "None",
-        `<a href="${escapeHtml(facts.objectsUrl)}">exact objects</a> · <a href="../listings/${escapeHtml(facts.id)}.json">listing</a>`,
+        `<a href="${escapeHtml(facts.objectsUrl)}">Read YAML</a>${valuesLink} · <a href="../listings/${escapeHtml(facts.id)}.json">JSON</a>`,
       ];
     });
     return `<article class="chart-version" data-chart-version="${escapeHtml(version.version)}">
         <h3 id="version-${escapeHtml(chartPageSlug(version.version))}">${escapeHtml(version.version)}${index === 0 ? ` <span class="status good">newest</span>` : ""}</h3>
-        <p>${version.bases.length === 1 ? "One base" : `${version.bases.length} bases`}. ${packageSentence} <a href="./${escapeHtml(version.pageFile)}">Open the page for ${escapeHtml(version.version)}</a>.</p>
-        ${markdownLikeTable([["Base", "Objects", "Flattening verdict", "Published as OCI", "Flag", "Open"], ...rows], { rawColumns: [0, 1, 2, 3, 4, 5] })}
+        <p>${version.bases.length === 1 ? "One rendered preset" : `${version.bases.length} rendered presets`}. ${packageSentence} <a href="./${escapeHtml(version.pageFile)}">Open version detail page for ${escapeHtml(version.version)}</a>.</p>
+        ${markdownLikeTable([["Preset", "K8s objects", "Flattening & GitOps status", "OCI bundle", "Review flag", "Inspect"], ...rows], { rawColumns: [0, 1, 2, 3, 4, 5] })}
       </article>`;
   }).join("\n      ");
   return `<section aria-labelledby="versions">
-      <h2 id="versions">Pick a version and a base</h2>
-      <p>Versions are listed newest first. Each row is one base, and every cell is read from that base's listing. A base marked watch has a checked result with a limit to review.</p>
+      <h2 id="versions">Pick a version and a preset</h2>
+      <p>Versions are listed newest first. Click Read YAML in any row to inspect the exact Kubernetes objects on GitHub, or pass the JSON record to your AI agent.</p>
+      <p>Flattening (rendering once to plain YAML) shows whether manifests deliver directly via OCI, Argo CD, Flux, or kubectl, or carry a plan for ordered CRD and Secret setup.</p>
       ${articles}
     </section>`;
 }
@@ -15420,7 +16165,7 @@ function chartOverviewPageHtml(model, liveExample) {
   <header>
     ${topNav("..")}
     <h1>Find, compare and use ${escapeHtml(model.chart)}</h1>
-    <p class="lead">The Catalog holds ${versionWord} of the Helm chart ${escapeHtml(model.chart)}, with ${baseWord}${model.versions.length === 1 ? "" : " across them"}. ${model.versions.length === 1 ? `That version is ${escapeHtml(newest.version)}.` : `The newest is ${escapeHtml(newest.version)}.`}</p>
+    <p class="lead">The Catalog holds ${versionWord} of the Helm chart ${escapeHtml(model.chart)}, with ${baseWord}${model.versions.length === 1 ? "" : " across them"}. ${model.versions.length === 1 ? `That version is ${escapeHtml(newest.version)}.` : `The newest is ${escapeHtml(newest.version)}.`} Each packaged preset pre-renders explicit Kubernetes YAML, and loading its OCI bundle into ConfigHub creates a shared base for environment variants.</p>
     <p data-chart-what>${chartWhatItIsSentences(model).join(" ")}</p>
     <p data-chart-run-state>${chartRunStateSentences(model).map(escapeHtml).join(" ")}</p>
     ${entryStepsTopLinkHtml()}
@@ -15440,7 +16185,7 @@ function chartOverviewPageHtml(model, liveExample) {
     <section aria-labelledby="chart-as-data">
       <h2 id="chart-as-data">Read this page as data</h2>
       <p>One file holds everything on this page in a form a program can read.</p>
-      ${agentNote(`This page as data is <a href="./${escapeHtml(model.jsonName)}">${escapeHtml(model.jsonName)}</a>, and <a href="../chart.schema.json">chart.schema.json</a> defines its fields. It lists versions newest first, with each base's listing, object file and SHA-256. It also holds the stored summary lines and the commands that compute any other diff. Read a base's listing before you cite a fact about it.`)}
+      ${agentNote(` This page as data is <a href="./${escapeHtml(model.jsonName)}">${escapeHtml(model.jsonName)}</a>, and <a href="../chart.schema.json">chart.schema.json</a> defines its fields. It lists versions newest first, with each base's listing, object file and SHA-256. It also holds the stored summary lines and the commands that compute any other diff. Read a base's listing before you cite a fact about it.`)}
     </section>
   </main>
   <footer>Generated from the Catalog listings of ${escapeHtml(model.chart)}. Do not edit by hand.</footer>
@@ -15467,9 +16212,10 @@ function chartOverviewJson(model, liveExample) {
       page: `${SITE_BASE_URL}charts/${version.pageFile}`,
       defaultBase: version.defaultBase,
       package: {
-        published: version.row.publication_status === "published-receipt",
-        signed: version.row.signature_status === "signed-receipt",
-        ociRef: version.row.digest_pinned_ref || version.row.installer_oci_ref,
+        published: version.row.ghcr_status === "published-signed" || version.row.publication_status === "published-receipt",
+        signed: version.row.ghcr_status === "published-signed" || version.row.signature_status === "signed-receipt",
+        ociRef: version.row.ghcr_digest_pinned_ref || version.row.digest_pinned_ref || version.row.installer_oci_ref,
+        ...(version.row.install_command ? { installCommand: version.row.install_command } : {}),
       },
       bases: version.bases.map((base) => {
         const retained = base.listing?.flattened?.retainedObjects ?? null;
@@ -16246,9 +16992,9 @@ function entryNoteHtml(text) {
   return escapeHtml(text).replace(/`([^`]+)`/g, "<code>$1</code>");
 }
 
-// The rendered page of the live walk log, relative to the page that links it.
-function entryWalkHref(siteHref) {
-  return `${siteHref}/d/${ENTRY_STEPS_WALK.path.replace(/\.md$/, ".html")}`;
+// The rendered page of a live walk log, relative to the page that links it.
+function entryWalkHref(siteHref, walk = ENTRY_STEPS_WALK) {
+  return `${siteHref}/d/${walk.path.replace(/\.md$/, ".html")}`;
 }
 
 function entryStepHtml(step, index, listing, siteHref) {
@@ -16273,7 +17019,7 @@ function entryStepHtml(step, index, listing, siteHref) {
     if (step.alsoRecorded) sentences.push(escapeHtml(step.alsoRecorded));
   }
   if (step.id === "promote" && commands.length) {
-    sentences.push("Promotion carries a change in the base to the dev variant. The base changes when you edit a Unit or upload a newer version into the same Space.");
+    sentences.push("Promotion copies a reviewed change from the shared base configuration to the dev environment variant without re-running Helm.");
   }
   const links = [];
   if (step.link) links.push(`<a href="${escapeHtml(step.link)}">Open the retained files</a>`);
@@ -16374,7 +17120,13 @@ function entryInputsHtml(listing) {
     .join("");
   const shown = supplied.slice(0, INSTALL_INPUT_LIMIT);
   const suppliedRows = shown
-    .map((input) => `<li>${escapeHtml(shortInputDetail(input.detail || input.name || ""))} <em>${escapeHtml(INSTALL_INPUT_STATUS.get(input.status))}</em></li>`)
+    .map((input) => {
+      const detail = shortInputDetail(input.detail || input.name || "");
+      const prefix = input.name && input.detail && !String(input.detail).toLowerCase().includes(String(input.name).toLowerCase())
+        ? `<code>${escapeHtml(input.name)}</code>: `
+        : "";
+      return `<li>${prefix}${escapeHtml(detail)} <em>${escapeHtml(INSTALL_INPUT_STATUS.get(input.status))}</em></li>`;
+    })
     .join("");
   const more = supplied.length > shown.length
     ? `<p>The listing records ${supplied.length} of these. This list shows the first ${shown.length}.</p>`
@@ -16408,6 +17160,15 @@ function planStepBrief(step) {
   return `${brief}${rest}`;
 }
 
+function readerPlanStepBrief(step) {
+  const all = String(step.mechanism || step.id || "").split(/(?<=\.)\s+/);
+  const trimmed = all
+    .filter((sentence, index) => !(index === 0 && /^Without\b/.test(sentence)))
+    .filter((sentence) => !/^The installer package includes [^.]*prerequisites\/target-facts\//.test(sentence));
+  const chosen = (trimmed.length ? trimmed : all).slice(0, 2).join(" ");
+  return shortInputDetail(chosen).replace(/\s*The listing gives the rest\.$/, "");
+}
+
 // The first thing on an entry page: what the entry is, the one command that
 // installs it, and what it needs first. It reads the first listing of the
 // page, which is the default preset.
@@ -16416,22 +17177,30 @@ function entryAtAGlanceHtml(listings, siteHref = "") {
   if (!listing) return "";
   // An entry with a page that walks through it links that page from the box.
   const walkthroughs = new Map([
-    ["nvidia/gpu-operator", ["d/docs/user/deploy-gpu-operator-from-catalog.html", "Deploy the GPU Operator from the Catalog"]],
+    ["argo-cd/argo-cd", ["example-argo-cd.html", "Worked walkthrough"]],
+    ["bitnami/postgresql", ["example-postgresql.html", "Worked walkthrough"]],
+    ["bitnami/redis", ["example-redis.html", "Worked walkthrough"]],
+    ["external-secrets/external-secrets", ["example-external-secrets.html", "Worked walkthrough"]],
+    ["gatekeeper/gatekeeper", ["example-gatekeeper.html", "Worked walkthrough"]],
+    ["ingress-nginx/ingress-nginx", ["example-ingress-nginx.html", "Worked walkthrough"]],
+    ["jetstack/cert-manager", ["example-cert-manager.html", "Worked walkthrough"]],
+    ["metrics-server/metrics-server", ["example-metrics-server.html", "Worked walkthrough"]],
+    ["nvidia/gpu-operator", ["d/docs/user/deploy-gpu-operator-from-catalog.html", "Deploy GPU Operator guide"]],
+    ["prometheus-community/kube-prometheus-stack", ["example-kube-prometheus-stack.html", "Worked walkthrough"]],
   ]);
   const walkthrough = siteHref ? walkthroughs.get(listing.identity.name) : null;
-  const walkthroughHtml = walkthrough
-    ? `
-      <p><strong>Step by step.</strong> <a href="${siteHref}/${walkthrough[0]}">${escapeHtml(walkthrough[1])}</a>.</p>`
+  const walkthroughInline = walkthrough
+    ? ` · <a href="${siteHref}/${walkthrough[0]}">${escapeHtml(walkthrough[1])}</a>`
     : "";
   const { name, version, base, format, formatLabel } = listing.identity;
   // Where the model and this entry's format are explained.
   const formatDoor = new Map([
     ["helm", ["config.html", "Helm in the Catalog"]],
-    ["aicr", ["try-aicr.html", "NVIDIA AICR in the Catalog"]],
+    ["aicr", ["try-aicr.html", "NVIDIA AICR (AI Cluster Runtime)"]],
   ]).get(format);
   const doorsHtml = siteHref
     ? `
-      <p><strong>How it works.</strong> <a href="${siteHref}/d/docs/user/model-and-vocabulary.html">How the model works</a>${formatDoor ? `, and <a href="${siteHref}/${formatDoor[0]}">${formatDoor[1]}</a>` : ""}.</p>`
+      <p><strong>Docs.</strong> <a href="${siteHref}/d/docs/user/model-and-vocabulary.html">Model</a>${formatDoor ? ` · <a href="${siteHref}/${formatDoor[0]}">${formatDoor[1]}</a>` : ""}${walkthrough && !listing.flattened?.retainedObjects?.url ? ` · <a href="${siteHref}/${walkthrough[0]}">${escapeHtml(walkthrough[1])}</a>` : ""}.</p>`
     : "";
   const presets = listings.filter((item) => item.identity.format === format).length;
   const count = Number(listing.flattened?.objectCount ?? 0);
@@ -16441,22 +17210,61 @@ function entryAtAGlanceHtml(listings, siteHref = "") {
   // A long version, such as a digest, is left out of the sentence.
   const versionText = /^v?\d/.test(String(version ?? "")) && String(version).length <= 24 ? ` ${escapeHtml(version)}` : "";
   const what = format === "helm"
-    ? `<code>${escapeHtml(name)}</code>${versionText}, as ${objects} in its <code>${escapeHtml(base)}</code> preset.${presets > 1 ? ` The Catalog holds ${presets} presets of this version.` : ""}`
+    ? `<code>${escapeHtml(name)}</code>${versionText}, pre-rendered as ${objects} in its <code>${escapeHtml(base)}</code> preset.${presets > 1 ? ` (${presets} presets available.)` : ""}`
     : `${escapeHtml(formatLabel ?? format)} <code>${escapeHtml(name)}</code>${versionText}, as ${objects}.`;
-  const eligibility = retainedObjectsScriptEligibility(listing);
-  const steps = `<a href="#${ENTRY_STEPS_ANCHOR}">The five steps below</a> give the commands.`;
-  const install = eligibility.eligible
-    ? `<code>curl -fsSL -o try-objects.sh ${SITE_BASE_URL}${retainedObjectsScriptDir(listing)}/${OBJECTS_SCRIPT_NAME} &amp;&amp; bash try-objects.sh</code>`
-    : isAicr
-      ? `Apply its Applications on a cluster that runs Argo CD. ${steps}`
-      : ({
-        "needs-sveltos": `Apply it on a Sveltos management cluster. ${steps}`,
-        "verdict": format === "helm" ? `Use its installer package with <code>cub installer</code>. ${steps}` : steps,
-      })[eligibility.reason] ?? steps;
-  const published = (listing.oci?.bundles ?? []).find((bundle) => bundle.role === "literal-config" && bundle.state === "published" && bundle.reference);
-  const bundle = published
-    ? `<p><strong>OCI bundle.</strong> <code>${escapeHtml(published.reference)}</code></p>`
+  const objectsUrl = listing.flattened?.retainedObjects?.url ?? listing.flattened?.objectsUrl ?? "";
+  const readYamlHtml = objectsUrl
+    ? `
+      <p><strong>Inspect YAML.</strong> <a href="${escapeHtml(objectsUrl)}">Read rendered YAML on GitHub</a> (zero install)${walkthroughInline}.</p>`
     : "";
+  const eligibility = retainedObjectsScriptEligibility(listing);
+  // A Helm entry whose package is on GHCR is installed into ConfigHub by name.
+  // The namespace is the one the entry's own upload step uses.
+  const ghcrPackage = format === "helm" ? ghcrPackageRow(name, version) : null;
+  const entryNamespace = listingNamespace(listing);
+  const packageHtml = ghcrPackage
+    ? `
+      <p><strong>Install ${escapeHtml(ghcrPackage.package_name)} into ConfigHub.</strong> <code>${escapeHtml(versionInstallCommand(ghcrPackage, { base, namespace: entryNamespace }))}</code></p>
+      <p>${packageInstallNoteHtml(siteHref, { brief: true })}</p>`
+    : "";
+  const steps = `<a href="#${ENTRY_STEPS_ANCHOR}">Five steps below</a>.`;
+  const scriptUrl = eligibility.eligible ? `${SITE_BASE_URL}${retainedObjectsScriptDir(listing)}/${OBJECTS_SCRIPT_NAME}` : "";
+  const install = eligibility.eligible && objectsUrl
+    ? `<code>curl -fsSLO ${escapeHtml(objectsUrl)} &amp;&amp; kubectl apply --dry-run=client -f ${escapeHtml(objectsUrl.split("/").pop())}</code> (<a href="${escapeHtml(scriptUrl)}">cluster test script</a>)`
+    : eligibility.eligible
+      ? `<a href="${escapeHtml(scriptUrl)}">Inspect script</a>, then test in a throwaway cluster: <code>curl -fsSL -o try-objects.sh ${scriptUrl}</code>`
+      : isAicr
+        ? `Apply its Applications on an Argo CD cluster. ${steps}`
+        : ({
+          "needs-sveltos": `Apply on a Sveltos management cluster. ${steps}`,
+          "verdict": format === "helm" ? `Pull locally with <code>cub installer</code>. ${steps}` : steps,
+        })[eligibility.reason] ?? steps;
+  const published = (listing.oci?.bundles ?? []).find((bundle) => bundle.role === "literal-config" && bundle.state === "published" && bundle.reference);
+  // The GHCR copy is cited once a receipt records it, with the command that
+  // checks its signature; the earlier location stays on the page. Before that
+  // the page keeps the recorded reference and says the copy is still to come.
+  const ghcr = (listing.oci?.bundles ?? []).find((bundle) => bundle.role === "literal-config")?.ghcr;
+  const workflowLink = `<a href="${GITHUB_BLOB_BASE_URL}${escapeHtml(ghcr?.publisher ?? "")}">catalog OCI workflow</a>`;
+  const checkLabel = eligibility.eligible
+    ? "Check it locally (no account, nothing is installed)."
+    : ghcrPackage && eligibility.reason === "verdict" ? "Render it locally (no account)." : "Install it.";
+  // Up to three things on one page can look like an install. Say which is which.
+  const kinds = [
+    ghcrPackage ? "package to install into ConfigHub" : "",
+    published || ghcr?.state === "published-signed" ? "bundle for <code>cub variant upload</code>, Argo CD or Flux" : "",
+    objectsUrl ? "YAML to read or apply by hand" : "",
+  ].filter(Boolean);
+  const whichHtml = kinds.length > 1
+    ? `
+      <p><strong>Which to use.</strong> ${kinds.join("; ").replace(/^./, (first) => first.toUpperCase())}.</p>`
+    : "";
+  const bundle = ghcr?.state === "published-signed" && published
+    ? `<p><strong>OCI bundle.</strong> <code>${escapeHtml(ghcr.reference)}</code>, signed by the ${workflowLink}: <code>${escapeHtml(ghcr.verifyCommand)}</code></p>
+      <p><strong>Earlier location.</strong> <code>${escapeHtml(published.reference.replace(/:latest@sha256:/, "@sha256:"))}</code></p>`
+    : `${published ? `<p><strong>OCI bundle.</strong> <code>${escapeHtml(published.reference)}</code></p>` : ""}${ghcr
+      ? `
+      <p><strong>GitHub registry copy.</strong> The ${workflowLink} publishes this bundle as <code>${escapeHtml(ghcr.reference)}</code> and signs it after a merge. No receipt records that copy yet${published ? ", so use the reference above" : ""}.</p>`
+      : ""}`;
   // What an install needs first. With a test script these are the steps the
   // script stops for. Without one they are the first steps of the plan.
   const firstSteps = eligibility.eligible
@@ -16475,13 +17283,13 @@ function entryAtAGlanceHtml(listings, siteHref = "") {
   const needs = eligibility.reason === "needs-sveltos"
     ? "A Sveltos management cluster, and the clusters it selects."
     : firstSteps.length === 0
-      ? (eligibility.eligible ? "Nothing. The script applies any CRDs first." : "")
-      : `${firstSteps.slice(0, 2).map((step) => escapeHtml(asSentence(planStepBrief(step)))).join(" ")}${firstSteps.length > 2 ? ` The plan below lists ${firstSteps.length - 2} more.` : ""}`;
+      ? (eligibility.eligible ? "Nothing. Standard Kubernetes objects apply directly." : "")
+      : `${escapeHtml(asSentence(readerPlanStepBrief(firstSteps[0])))}${firstSteps.length > 1 ? ` Plan below lists ${firstSteps.length - 1} more.` : ""}`;
   return `<section class="at-a-glance" aria-label="At a glance">
-      <p><strong>What it is.</strong> ${what}</p>
-      <p><strong>Install it.</strong> ${install}</p>
-      ${bundle}${needs ? `
-      <p><strong>Needs first.</strong> ${needs}</p>` : ""}${walkthroughHtml}${doorsHtml}
+      <p><strong>What it is.</strong> ${what}</p>${packageHtml}${readYamlHtml}${needs ? `
+      <p><strong>Needs first.</strong> ${needs}</p>` : ""}
+      <p><strong>${checkLabel}</strong> ${install}</p>
+      ${bundle}${whichHtml}${doorsHtml}
     </section>`;
 }
 
@@ -16527,7 +17335,7 @@ function entryPlanHtml(listing, siteHref) {
     // The record's "selected applier" means whichever tool applies the objects.
     const who = String(step.actor ?? "").replace(/\.$/, "").replace(/^selected applier$/, "whatever applies the objects");
     const actor = who ? ` Who: ${escapeHtml(who)}.` : "";
-    return `<li><strong>${escapeHtml(planStepTiming(step))}.</strong> ${escapeHtml(recordTextInReaderWords(planStepBrief(step)))}${actor} <em>${escapeHtml(state)}</em></li>`;
+    return `<li><strong>${escapeHtml(planStepTiming(step))}.</strong> ${escapeHtml(recordTextInReaderWords(readerPlanStepBrief(step)))}${actor} <em>${escapeHtml(state)}</em></li>`;
   }).join("");
   const more = steps.length > shown.length
     ? `<p>The listing records ${steps.length} steps. This list shows the first ${shown.length}.</p>`
@@ -16675,22 +17483,23 @@ function entryStepsSectionHtml(listings, { siteHref, note = "" }) {
   // The walk of steps 3 to 5 is a log and no receipt. A page whose steps link
   // it says so, and the older sentence about other configuration then drops.
   const walked = listings.some((listing) => (listing.nextSteps ?? []).some((step) => step.liveWalk));
+  const installRun = listings.some((listing) => (listing.nextSteps ?? []).some((step) => step.liveWalk?.path === PACKAGE_INSTALL_WALK.path));
+  const installRunHref = `${siteHref}/d/${PACKAGE_INSTALL_WALK.path.replace(/\.md$/, ".html")}`;
   const listingLinks = listings
     .map((listing) => `<a href="${listingsHref}/${escapeHtml(listing.identity.id)}.json">${escapeHtml(listing.identity.id)}.json</a>`)
     .join(", ");
   return `<section class="entry-steps" aria-labelledby="${ENTRY_STEPS_ANCHOR}">
       <h2 id="${ENTRY_STEPS_ANCHOR}">${escapeHtml(NEXT_STEPS_HEADING)}</h2>
-      <p>Every Catalog entry page carries these five steps in this order. Each step says what the Catalog has run for this entry, and a step with a missing precondition gives no command.</p>
+      <p>Every Catalog entry follows the same five-step model across Helm, NVIDIA AICR, Timoni, and YAML, whether run by you or your agent. Steps 1 and 2 inspect and diff rendered objects locally with no account; steps 3 to 5 load a ConfigHub base, customize variants, and deliver via OCI.</p>
       <p>${[
-        "Steps 1 and 2 need no account.",
-        usesCub ? `<a href="${siteHref}/try.html#install-cub">Install the cub CLI</a> before any <code>cub</code> command.` : "",
-        compares ? `Step 2 uses <code>cub config diff</code>, which <code>${escapeHtml(WORKSHOP_PLUGIN_INSTALL)}</code> adds.` : "",
-        listings.length > 1 ? `This page covers ${listings.length} entries, so open the one you want.` : "",
-        walked ? `A <a href="${entryWalkHref(siteHref)}">live walk on ${escapeHtml(ENTRY_STEPS_WALK.date)}</a> ran steps 3 to 5 for ${ENTRY_STEPS_WALK.entries.map((entry) => `<code>${escapeHtml(entry)}</code>`).join(" and ")}. These commands carry the changes that walk needed. It is a dated log and no receipt, so no state on this page rests on it.` : usesVariant ? `A <a href="${siteHref}/d/docs/user/${ENTRY_STEPS_RUN_LOG}">live run on 2026-10-08</a> used these <code>cub variant</code> commands on other configuration, with no Target. It is not a run for this entry.` : "",
+        usesCub ? `<a href="${siteHref}/try.html#install-cub">Install the cub CLI</a> before running <code>cub</code> commands.` : "",
+        compares ? `Only step 2 needs a plugin: <code>cub config diff</code> comes from <code>${escapeHtml(WORKSHOP_PLUGIN_INSTALL)}</code>.` : "",
+        listings.length > 1 ? `Expand any of the ${listings.length} entries below.` : "",
+        walked && installRun ? `Command syntax for step 3 comes from a <a href="${installRunHref}">recorded run (${escapeHtml(PACKAGE_INSTALL_WALK.date)})</a>, and for steps 4 and 5 from a <a href="${entryWalkHref(siteHref, DEPLOY_WALK)}">recorded run (${escapeHtml(DEPLOY_WALK.date)})</a>. It applies to this entry only where a step badge says Run.` : walked ? `Command syntax for steps 3 to 5 comes from a <a href="${entryWalkHref(siteHref)}">recorded CLI walkthrough (${escapeHtml(ENTRY_STEPS_WALK.date)})</a>, and applies to this entry only where a step badge says Run.` : usesVariant ? `Command syntax for <code>cub variant</code> comes from a <a href="${siteHref}/d/docs/user/${ENTRY_STEPS_RUN_LOG}">recorded CLI log (2026-10-08)</a>, not a live run of this entry.` : "",
         note,
       ].filter(Boolean).join(" ")}</p>
       ${body}
-      ${agentNote(`These steps are the <code>nextSteps</code> array of ${listingLinks}. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.`)}
+      ${agentNote(` These steps are the <code>nextSteps</code> array of ${listingLinks}. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.`)}
     </section>`;
 }
 
@@ -16772,38 +17581,199 @@ function siteCss() {
   return `
     :root {
       color-scheme: light;
-      --ink: #221c15;
-      --muted: #6e6659;
-      --faint: #9c9285;
-      --line: #e7e1d6;
-      --line-strong: #d5cec2;
-      --panel: #f3f0e9;
-      --surface-2: #f3f0e9;
-      --accent: #ba3d03;
-      --accent-ink: #a33502;
-      --good: #1f8a4c;
-      --warn: #b5761a;
-      --bad: #c53a3a;
+      --paper: #f8f9fb;
+      --ink: #18243a;
+      --muted: #4e5f75;
+      --faint: #6c7d93;
+      --line: #d0d9e4;
+      --line-strong: #c0cad6;
+      --panel: #eaf0f6;
+      --surface-2: #eaf0f6;
+      --accent: #244896;
+      --accent-ink: #264d9b;
+      --on-accent: #ffffff;
+      --good: #13593f;
+      --good-bg: #e1f4eb;
+      --good-line: #9bd3b8;
+      --warn: #70460b;
+      --warn-bg: #fff1d2;
+      --warn-line: #efca92;
+      --bad: #b42318;
+      --bad-bg: #fee4e2;
+      --bad-line: #f0aaa4;
+      --todo-ink: #335c87;
+      --todo-bg: #f0f6fc;
+      --todo-line: #b5cbe1;
       --surface: #ffffff;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --heading: Inter, ui-sans-serif, system-ui, sans-serif;
-      --term: #0e1419;
+      --heading: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --term: #142238;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --paper: #101a2a;
+        --surface: #172337;
+        --panel: #223247;
+        --surface-2: #223247;
+        --ink: #f0f4fb;
+        --muted: #becde0;
+        --faint: #8fa3bd;
+        --line: #384961;
+        --line-strong: #4a5e78;
+        --accent: #9ec7ff;
+        --accent-ink: #b3d2ff;
+        --on-accent: #152944;
+        --good: #a1eccd;
+        --good-bg: #193e34;
+        --good-line: #2d6b57;
+        --warn: #f8d791;
+        --warn-bg: #3e3322;
+        --warn-line: #6d5530;
+        --bad: #ffb5ac;
+        --bad-bg: #442225;
+        --bad-line: #7a3c41;
+        --todo-ink: #9ec7ff;
+        --todo-bg: #1e3148;
+        --todo-line: #3b5878;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #101a2a;
+      --surface: #172337;
+      --panel: #223247;
+      --surface-2: #223247;
+      --ink: #f0f4fb;
+      --muted: #becde0;
+      --faint: #8fa3bd;
+      --line: #384961;
+      --line-strong: #4a5e78;
+      --accent: #9ec7ff;
+      --accent-ink: #b3d2ff;
+      --on-accent: #152944;
+      --good: #a1eccd;
+      --good-bg: #193e34;
+      --good-line: #2d6b57;
+      --warn: #f8d791;
+      --warn-bg: #3e3322;
+      --warn-line: #6d5530;
+      --bad: #ffb5ac;
+      --bad-bg: #442225;
+      --bad-line: #7a3c41;
+      --todo-ink: #9ec7ff;
+      --todo-bg: #1e3148;
+      --todo-line: #3b5878;
     }
     * { box-sizing: border-box; }
     input, select, textarea { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--sans);
       color: var(--ink);
-      background: var(--surface);
+      background: var(--paper);
       line-height: 1.5;
       font-size: 15px;
     }
     header, main, footer { max-width: 1180px; margin: 0 auto; padding: 24px 20px; }
 ${bannerCss()}
     header.hero { padding-top: 44px; padding-bottom: 8px; border-bottom: 0; }
+    .cw-content > header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin: 0 0 24px;
+      padding: clamp(22px, 3.4vw, 38px);
+      border: 0;
+      border-radius: 14px;
+      color: #ffffff;
+      background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
+    }
+    .cw-content > header::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 42%;
+      background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(90deg, transparent, #000 52%);
+    }
+    .cw-content > header h1 { color: #ffffff; letter-spacing: -.035em; }
+    .cw-content > header p { color: #d5e2ef; }
+    .cw-content > header .lead,
+    .cw-content > header .tagline { color: #eef5fb; }
+    .cw-content > header strong { color: #ffffff; }
+    .cw-content > header a { color: #b5eddb; }
+    .cw-content > header code { background: #1c344d; border-color: #3a5670; color: #eef5fb; }
+    .cw-content > header .eyebrow { color: #b5eddb; }
+    .cw-content > header .boundary-chip,
+    .cw-content > header .chips span {
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #486b82;
+      background: #142d42;
+      color: #b5eddb;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+    .cw-content > header .agent-note,
+    .cw-content > header .stat-strip {
+      background: #142d42;
+      border-color: #486b82;
+      color: #d5e2ef;
+    }
+    .cw-content > header .agent-note-label,
+    .cw-content > header .stat-strip strong { color: #b5eddb; }
+    .cw-content > header .button.primary {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #142238;
+    }
+    .cw-content > header .button.secondary {
+      background: rgba(255, 255, 255, .1);
+      border-color: #63808e;
+      color: #ffffff;
+    }
+    .cw-content > header .agent-start {
+      background: #142d42;
+      border-color: #486b82;
+      border-left-color: #99e9ca;
+      color: #eef5fb;
+    }
+    .cw-content > header .agent-start p { color: #e3eff4; }
+    .cw-content > header .agent-start strong { color: #ffffff; }
+    .cw-content > header .card {
+      background: #142d42;
+      border-color: #486b82;
+      border-top-color: #99e9ca;
+      color: #eef5fb;
+    }
+    .cw-content > header .card p,
+    .cw-content > header .card li { color: #d5e2ef; }
+    .cw-content > header .card strong { color: #ffffff; }
+    .cw-content > header ul,
+    .cw-content > header li,
+    .cw-content > header details,
+    .cw-content > header summary { color: #e3eff4; }
+    .cw-content > header summary { font-weight: 600; cursor: pointer; }
+    .cw-content > header .copy-prompt {
+      background: #253a53;
+      color: #f1f6ff;
+      border-color: #526780;
+    }
+    .at-a-glance,
+    .chart-version {
+      border: 1px solid var(--line);
+      border-top: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
     h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.08; letter-spacing: 0; max-width: 950px; }
     h2 { margin: 40px 0 10px; font-size: 1.32rem; letter-spacing: 0; }
     h3 { margin: 0 0 8px; font-size: 1rem; }
@@ -16817,10 +17787,10 @@ ${bannerCss()}
       display: inline-block;
       margin: 0 0 8px;
       padding: 8px 12px;
-      border: 1px solid #f0c36d;
+      border: 1px solid var(--warn-line);
       border-radius: 8px;
-      background: #fff8e5;
-      color: #6d4b00;
+      background: var(--warn-bg);
+      color: var(--warn);
       font-weight: 700;
       letter-spacing: 0;
     }
@@ -16872,7 +17842,7 @@ ${bannerCss()}
       letter-spacing: 0;
     }
     .button.primary {
-      color: #fff;
+      color: var(--on-accent);
       background: var(--accent);
       border-color: var(--accent);
     }
@@ -16968,7 +17938,7 @@ ${bannerCss()}
     .tier h3 { font-size: 1.06rem; }
     .tier p { font-size: .9rem; margin: 0; }
     .tier .badge { align-self: flex-start; border-radius: 999px; font-size: .72rem; padding: 2px 8px; border: 1px solid var(--line); }
-    .tier .badge.now { color: #fff; background: var(--good); border-color: var(--good); }
+    .tier .badge.now { color: var(--good); background: var(--good-bg); border-color: var(--good-line); }
     .tier .badge.planned { color: var(--muted); background: var(--panel); }
     .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
     .card, .metric, .lane {
@@ -16995,7 +17965,7 @@ ${bannerCss()}
       gap: 10px;
       min-height: 100%;
     }
-    .faq-card.later { border-color: #efca92; background: #fffdf8; }
+    .faq-card.later { border-color: var(--warn-line); background: var(--surface); }
     .faq-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
     .faq-head h3 { margin: 0; font-size: 1.06rem; }
     .faq-status {
@@ -17007,14 +17977,14 @@ ${bannerCss()}
       color: var(--muted);
       background: var(--panel);
     }
-    .faq-card.later .faq-status { color: var(--warn); border-color: #efca92; background: #fff8ed; }
+    .faq-card.later .faq-status { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
     .faq-card p { max-width: none; margin: 0; }
     .faq-links { margin-top: auto; font-size: .9rem; }
     .faq-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .faq-card table { font-size: .78rem; }
     .status { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: .78rem; border: 1px solid var(--line); }
-    .status.good { color: var(--good); border-color: #9bd3b8; background: #f0fbf5; }
-    .status.warn { color: var(--warn); border-color: #efca92; background: #fff8ed; }
+    .status.good { color: var(--good); border-color: var(--good-line); background: var(--good-bg); }
+    .status.warn { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
     .matrix-row-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
     .matrix-row-card {
       border: 1px solid var(--line);
@@ -17060,15 +18030,15 @@ ${bannerCss()}
     }
     .lane-pill b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72rem; line-height: 1; }
     .lane-pill em { font-style: normal; font-size: .72rem; line-height: 1.05; max-width: 100%; overflow-wrap: anywhere; }
-    .lane-pill.yes { color: var(--good); border-color: #9bd3b8; background: #f0fbf5; }
-    .lane-pill.watch { color: var(--warn); border-color: #efca92; background: #fff8ed; }
-    .lane-pill.no { color: var(--bad); border-color: #f0aaa4; background: #fff3f2; }
-    .lane-pill.todo { color: #335c87; border-color: #b5cbe1; background: #f0f6fc; }
-    .lane-pill.na, .lane-pill.blank { color: var(--muted); background: #f3f4f6; }
+    .lane-pill.yes { color: var(--good); border-color: var(--good-line); background: var(--good-bg); }
+    .lane-pill.watch { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
+    .lane-pill.no { color: var(--bad); border-color: var(--bad-line); background: var(--bad-bg); }
+    .lane-pill.todo { color: var(--todo-ink); border-color: var(--todo-line); background: var(--todo-bg); }
+    .lane-pill.na, .lane-pill.blank { color: var(--muted); background: var(--panel); }
     .row-links { margin: 0; font-size: .9rem; }
     .lanes, .stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .lane { background: var(--panel); }
-    .bar { height: 7px; border-radius: 999px; background: #e3e9ef; overflow: hidden; margin-top: 12px; }
+    .bar { height: 7px; border-radius: 999px; background: var(--panel); overflow: hidden; margin-top: 12px; }
     .bar span { display: block; height: 100%; background: var(--good); }
     table { border-collapse: collapse; width: 100%; font-size: .9rem; }
     th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
@@ -17169,11 +18139,10 @@ ${bannerCss()}
 
 function calmPageCss() {
   return `
-    .calm-page header.hero { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
     .calm-page main section { padding-top: 8px; }
     .calm-page .grid, .calm-page .catalog, .calm-page .lanes, .calm-page .stage-grid, .calm-page .faq-list {
-      gap: 22px;
-      align-items: start;
+      gap: 16px;
+      align-items: stretch;
     }
     .calm-page .card,
     .calm-page .metric,
@@ -17182,7 +18151,14 @@ function calmPageCss() {
     .calm-page .door,
     .calm-page .tier,
     .calm-page .matrix-row-card,
-    .calm-page .move-card,
+    .calm-page .move-card {
+      border: 1px solid var(--line);
+      border-top: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: none;
+      padding: 16px 18px;
+    }
     .calm-page .node,
     .calm-page .consumer,
     .calm-page .app-step,

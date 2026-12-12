@@ -1,0 +1,28 @@
+{
+  "name": "pkgfix-ingress-nginx-dev",
+  "sync": "Synced",
+  "health": "Healthy",
+  "operation": {
+    "phase": "Succeeded",
+    "message": "successfully synced (no more tasks)",
+    "finishedAt": "2026-11-28T13:09:09Z"
+  },
+  "hooks": [
+    {
+      "kind": "Job",
+      "name": "ingress-nginx-admission-create",
+      "hookType": "Sync",
+      "hookPhase": "Succeeded",
+      "status": "Synced",
+      "message": "Reached expected number of succeeded pods"
+    },
+    {
+      "kind": "Job",
+      "name": "ingress-nginx-admission-patch",
+      "hookType": "Sync",
+      "hookPhase": "Succeeded",
+      "status": "Synced",
+      "message": "Reached expected number of succeeded pods"
+    }
+  ]
+}

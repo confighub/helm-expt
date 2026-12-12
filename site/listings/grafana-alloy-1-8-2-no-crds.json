@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:33e9d603109b517560aaa5e244acc3a825977fd5e417b436da07b63930ac2a78",
+      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -132,7 +132,17 @@
         "receipt": "data/certified-bundles/receipts/catalog/alloy-1.8.2-no-crds/receipt.yaml",
         "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/data/certified-bundles/receipts/catalog/alloy-1.8.2-no-crds/receipt.yaml",
         "referenceField": "observedReference",
-        "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution."
+        "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution.",
+        "ghcr": {
+          "reference": "oci://ghcr.io/confighub/configs/catalog/catalog-grafana-alloy-1-8-2-no-crds:bundle-6ab72c519f0c@sha256:6ab72c519f0cd7fe1c2d493c117a17bff8285d12d0dba70f4bf44e53bd85756c",
+          "manifestDigest": "sha256:6ab72c519f0cd7fe1c2d493c117a17bff8285d12d0dba70f4bf44e53bd85756c",
+          "state": "published-signed",
+          "receipt": "runs/catalog-oci/catalog-grafana-alloy-1-8-2-no-crds/bundle-6ab72c519f0c.yaml",
+          "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/runs/catalog-oci/catalog-grafana-alloy-1-8-2-no-crds/bundle-6ab72c519f0c.yaml",
+          "publisher": ".github/workflows/catalog-oci-publish.yml",
+          "verifyCommand": "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/configs/catalog/catalog-grafana-alloy-1-8-2-no-crds@sha256:6ab72c519f0cd7fe1c2d493c117a17bff8285d12d0dba70f4bf44e53bd85756c",
+          "sameDigestAsEarlier": true
+        }
       },
       {
         "role": "confighub-upload",
@@ -544,12 +554,12 @@
         },
         {
           "comment": "preview the upload of the published bundle; nothing is written",
-          "command": "cub variant upload --dry-run --component grafana-alloy --variant no-crds --space grafana-alloy-1-8-2-no-crds --namespace default oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-grafana-alloy-1-8-2-no-crds:latest@sha256:6ab72c519f0cd7fe1c2d493c117a17bff8285d12d0dba70f4bf44e53bd85756c",
+          "command": "cub variant upload --dry-run --component grafana-alloy --variant no-crds --space grafana-alloy-1-8-2-no-crds --namespace default oci://ghcr.io/confighub/configs/catalog/catalog-grafana-alloy-1-8-2-no-crds:bundle-6ab72c519f0c@sha256:6ab72c519f0cd7fe1c2d493c117a17bff8285d12d0dba70f4bf44e53bd85756c",
           "needsAccount": true
         },
         {
           "comment": "upload the bundle as a base Space of Units",
-          "command": "cub variant upload --component grafana-alloy --variant no-crds --space grafana-alloy-1-8-2-no-crds --namespace default oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-grafana-alloy-1-8-2-no-crds:latest@sha256:6ab72c519f0cd7fe1c2d493c117a17bff8285d12d0dba70f4bf44e53bd85756c",
+          "command": "cub variant upload --component grafana-alloy --variant no-crds --space grafana-alloy-1-8-2-no-crds --namespace default oci://ghcr.io/confighub/configs/catalog/catalog-grafana-alloy-1-8-2-no-crds:bundle-6ab72c519f0c@sha256:6ab72c519f0cd7fe1c2d493c117a17bff8285d12d0dba70f4bf44e53bd85756c",
           "needsAccount": true,
           "writes": true
         }

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A service on a VM, fed from the hub — ConfigHub for coding agents documentation (docs/vm.md).">
+<title>A service on a VM, fed from the hub · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../index.html">Home</a>
+    <a href="../brief/index.html">Brief</a>
+    <a href="../brief/with/index.html">Guides</a>
+    <a href="../brief/starters.html">Starters</a>
+    <a href="../brief/stories.html">Stories</a>
+    <a href="../brief/trust.html">Trust</a>
+    <a href="../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../brief/reference.html">Docs</a> / <code>docs/vm.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/vm.md">Source on GitHub →</a>
+  </div>
+<h1 id="a-service-on-a-vm-fed-from-the-hub">A service on a VM, fed from the hub</h1>
+<p>This page is for someone whose service runs on a VM, bare or in a cloud, reads its settings from files such as an <code>.env</code> and a <code>config.toml</code>, and whose agents change those settings. The service's files are written from the hub, only the values a person approved reach them, and the agents hold a hub key and no SSH key to the VM.</p>
+<p>The steps, with every command and what it prints, are in the walkthrough <a href="examples/walkthroughs/story-14-sam-vm.html">a service that takes its settings from the hub</a>, with a folder on your computer standing in for the VM. With a <code>staging</code> and a <code>live</code> copy, each pulled by its own key, and a restart hook that takes the release the settings name, the same hub is an app platform: <a href="examples/walkthroughs/story-16-app-platform.html">releases you approve and roll back</a> shows it. This page adds what changes on a real VM.</p>
+<h2 id="on-a-real-vm">On a real VM</h2>
+<p>On the laptop, <code>cub secret pull-key vm-live api --variant live</code> makes a service account for the VM, with the right to read <code>api-live</code> and nothing else, and prints the commands for the VM. Copy its private key there. Then, on the VM, with the local hub unpacked:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub auth login --new-context --private-key=vm-live.jwk --server http://HUB
+CUB_CONTEXT=vm-live cub secret pull api --variant live --dir /etc/api --restart &quot;systemctl restart api&quot; --timer 30s</code></pre></div>
+<p><code>--timer 30s</code> makes the pull a systemd timer: every 30 seconds it writes the copy's files into the service's directory, and restarts the service only when a file changed. A file edited by hand on the VM is named, with what differed, and written over at the next pull.</p>
+<p>A hub on a laptop listens on that machine only. The VM reaches it through a tunnel you open, or through your organization's shared hub once the work is copied up (<a href="from-plugin-to-confighub.html">from your laptop to a shared hub</a>); <code>pull-key</code> says so when that is the case.</p>
+<p>The package's <a href="examples/vm-service/README.html">VM service example</a> runs the same on an existing Linux VM with user systemd, as a check: real HTTP requests to a staging and a production copy, a failed restart retried, and a rollback that waits for a fresh approval.</p>
+<h2 id="verify-the-service">Verify the service</h2>
+<p>Pull keeps each file's revision and content hash in <code>.cub-mini-pull.json</code> beside it. That is a record of the files on disk, not proof that the running process loaded them. After an approval and the next pull, check the restart result and the service's health endpoint, and compare what it reports, its revision, release digest or loaded settings, with what was approved (<a href="approvals.html#verify-the-result">verify the result</a>).</p>
+<p><a href="cub-mini-and-cub.html"><code>cub mini</code> and plain <code>cub</code></a> says what each command on this page stands for.</p>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../index.html">Home</a> · <a href="../brief/index.html">Brief</a> · <a href="../brief/with/index.html">Guides</a> · <a href="../brief/starters.html">Starters</a> · <a href="../brief/stories.html">Stories</a> · <a href="../brief/agent-orchestration.html">Orchestration</a> · <a href="../brief/demos.html">Demos</a> · <a href="../brief/trust.html">Trust</a> · <a href="../brief/reference.html">Docs</a> · <a href="../../site/">K8s Workshop ↗</a> · <a href="../mini.md">mini.md</a> · <a href="../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/vm.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

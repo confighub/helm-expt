@@ -64,11 +64,18 @@ spec:
     nextAction: ""
   installerPackage:
     path: "packages/metrics-server/metrics-server/3.13.1"
-    ociRef: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.13.1@sha256:ae2c7fad50add92edd4864cfe08ec92c46eb041d9e8f7014a4504a77297b409f"
-    taggedOciRef: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.13.1"
-    manifestDigest: "sha256:ae2c7fad50add92edd4864cfe08ec92c46eb041d9e8f7014a4504a77297b409f"
-    layerDigest: "sha256:0d1781605ee93fd259724491c761d6ae6e3cb885001e84d8ad7465f8f2375991"
-    publicationReceipt: "runs/installer-oci/metrics-server-metrics-server/3.13.1/installer-package-publication-receipt.yaml"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.1@sha256:8b3d126b1bf1b9e4c8dc16079c7353f690ce84eae300287a3d0b999a06cc3f1f"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.1"
+    manifestDigest: "sha256:8b3d126b1bf1b9e4c8dc16079c7353f690ce84eae300287a3d0b999a06cc3f1f"
+    layerDigest: "sha256:ca73cb19f9e109ca6b4128e3ba4886dcc16747b99cb7a2f09311a0588c72da6c"
+    publicationReceipt: "runs/ghcr-packages/metrics-server-helm/v3.13.1.yaml"
+    name: "metrics-server-helm"
+    tag: "v3.13.1"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.1 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/metrics-server-helm@sha256:8b3d126b1bf1b9e4c8dc16079c7353f690ce84eae300287a3d0b999a06cc3f1f"
+    earlierLocation:
+      ociRef: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.13.1@sha256:ae2c7fad50add92edd4864cfe08ec92c46eb041d9e8f7014a4504a77297b409f"
+      publicationReceipt: "runs/installer-oci/metrics-server-metrics-server/3.13.1/installer-package-publication-receipt.yaml"
     installer: "packages/metrics-server/metrics-server/3.13.1/installer.yaml"
     receipt: "recipes/metrics-server/metrics-server/3.13.1/publication/installer-package-receipt.yaml"
     deterministicBundleSHA256: "0d1781605ee93fd259724491c761d6ae6e3cb885001e84d8ad7465f8f2375991"
@@ -105,7 +112,7 @@ spec:
         default: true
         description: "metrics-server default variant rendered from metrics-server/metrics-server@3.13.1"
       setupCheck:
-        command: "cub installer setup --pull oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.13.1@sha256:ae2c7fad50add92edd4864cfe08ec92c46eb041d9e8f7014a4504a77297b409f --base default --work-dir <tmp> --non-interactive --namespace kube-system"
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.1@sha256:8b3d126b1bf1b9e4c8dc16079c7353f690ce84eae300287a3d0b999a06cc3f1f --base default --work-dir <tmp> --non-interactive --namespace kube-system"
         helmReleaseObjectCount: 9
         cubInstallObjectCountIncludingSupport: 10
         semanticObjectMatches: "9/9"
@@ -183,7 +190,7 @@ spec:
         default: false
         description: "metrics-server external TLS with explicit CA variant rendered from metrics-server/metrics-server@3.13.1"
       setupCheck:
-        command: "cub installer setup --pull oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.13.1@sha256:ae2c7fad50add92edd4864cfe08ec92c46eb041d9e8f7014a4504a77297b409f --base external-tls-ca --work-dir <tmp> --non-interactive --namespace kube-system"
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.1@sha256:8b3d126b1bf1b9e4c8dc16079c7353f690ce84eae300287a3d0b999a06cc3f1f --base external-tls-ca --work-dir <tmp> --non-interactive --namespace kube-system"
         helmReleaseObjectCount: 9
         cubInstallObjectCountIncludingSupport: 10
         semanticObjectMatches: "9/9"

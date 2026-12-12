@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Run autonomous sandboxes safely with nono, Daytona, and mini exec — ConfigHub for coding agents documentation (examples/walkthroughs/tool-nono-daytona.md).">
+<title>Run autonomous sandboxes safely with nono, Daytona, and mini exec · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/tool-nono-daytona.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Tool · nono daytona</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="run-autonomous-sandboxes-safely-with-nono-daytona-and-mini-exec">Run autonomous sandboxes safely with <code>nono</code>, Daytona, and <code>mini exec</code></h1>
+<p>Run agents autonomously inside <code>nono</code> or Daytona without exposing live production secrets, and keep every winning setting change after the sandbox exits or is deleted.</p>
+<p><code>nono</code> enforces the kernel and OS filesystem/network boundary (blocking access to <code>~/.aws</code>, <code>~/.ssh</code>, and local production files), ConfigHub enforces the test-mode credential boundary (<code>confighub mini exec --mode test</code> refuses any <code>sk_live_</code>, <code>rk_live_</code>, <code>pk_live_</code>, or <code>prod</code> reference before boot), and <code>--capture</code> saves scrubbed diffs into <code>~/.confighub</code> and <code>cub changeorder list</code> so nothing disappears when the sandbox is torn down.</p>
+<p><strong>1-Screen Claude Code Card</strong> — paste in Claude Code: <em>&quot;Lock <code>STRIPE_MODE=test</code>, boot my test suite inside a test-mode sandbox with <code>.confighub/connections.yaml</code>, block any live keys before execution, and propose any tuned batch settings into <code>waiting</code>.&quot;</em></p>
+<div class="snip snip-output"><pre><code>╭─ ConfigHub · Safe sandbox mode (nono + Daytona) ──────────────────────╮
+│ ├── 1. locks    ✓ mini lock STRIPE_MODE   (before-edit guard keeps it test) │
+│ ├── 2. boot     ✓ --mode test             sk_live_* &amp; prod blocked    │
+│ ├── 3. OS box   ✓ nono + Daytona          host prod files unreadable  │
+│ └── 4. capture  ⏳ waiting for you        tuned diffs saved on exit   │
+│                 └── review: cub changeorder list                   │
+╰───────────────────────────────────────────────────────────────────────╯</code></pre></div>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">a sandbox run can read real host secrets unless manually isolated, live keys only fail after booting against real APIs, and any tuned settings vanish when the container is deleted.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">1-Screen Claude Code Card — paste in Claude Code: &quot;Lock STRIPE_MODE=test, boot my test suite inside a test-mode sandbox with .confighub/connections.yaml, block any live keys before execution, and propose any…</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>confighub mini lock STRIPE_MODE --reason &quot;Keep test mode&quot;</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (15s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Lock a safety key</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Boot a guarded test sandbox</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Pair with nono &amp; Daytona</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Inspect surviving handoffs</button>
+        <button type="button" class="wt-step-btn" data-wt-step="4" aria-pressed="false">05 · Undo config or export diff</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> confighub mini lock STRIPE_MODE --reason &quot;Keep test mode&quot;</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>&quot;Lock STRIPE_MODE in this folder so no agent can change it.&quot;</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Lock a safety key", "lines": ["confighub mini lock STRIPE_MODE --reason \"Keep test mode\""], "cmd": "confighub mini lock STRIPE_MODE --reason \"Keep test mode\"", "note": "", "agent": "\"Lock STRIPE_MODE in this folder so no agent can change it.\""}, {"label": "Boot a guarded test sandbox", "lines": ["confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture --reason \"Queue spike load test\" -- npm test"], "cmd": "confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture --reason \"Queue spike load test\" -- npm test", "note": "", "agent": "\"Boot my tests in --mode test using .confighub/connections.yaml, refuse any live key, and capture tuned settings.\""}, {"label": "Pair with nono & Daytona", "lines": ["nono run -- confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm test"], "cmd": "nono run -- confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm test", "note": "", "agent": "\"Wrap my Daytona test run in nono with --mode test and save tuned diffs before exit.\""}, {"label": "Inspect surviving handoffs", "lines": ["cub changeorder list", "confighub mini exec --list"], "cmd": "cub changeorder list\nconfighub mini exec --list", "note": "", "agent": "\"Show any waiting sandbox handoffs or pending production changes.\""}, {"label": "Undo config or export diff", "lines": ["confighub mini undo --dry-run", "cub agent changes --export-html diff.html"], "cmd": "confighub mini undo --dry-run\ncub agent changes --export-html diff.html", "note": "", "agent": "\"Preview a config-only undo or export a secret-redacted HTML diff report.\""}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (15s)</h2>
+      <span class="demo-tag">Companion recording · Ephemeral sandbox guard</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording: live production keys are refused before the sandbox boots, API calls run through a capped proxy, and tuned config diffs are captured before teardown.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/nono-safe-agent-poster.png?v=1">
+      <source src="../../../assets/nono-safe-agent-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/tool-nono-daytona.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/nono.html">03 nono &amp; sandbox guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: the <a href="../../plugin-readme.html#install">ConfigHub plugin</a> installed, an app folder with <code>.env</code> or <code>app-config.json</code>, and optionally <code>nono</code> or the <code>daytona</code> CLI (<code>daytona login</code>).</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Lock a safety key</td><td><code>confighub mini lock STRIPE_MODE --reason &quot;Keep test mode&quot;</code></td><td>&quot;Lock <code>STRIPE_MODE</code> in this folder so no agent can change it.&quot;</td></tr>
+<tr><td>Boot a guarded test sandbox</td><td><code>confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture --reason &quot;Queue spike load test&quot; -- npm test</code></td><td>&quot;Boot my tests in <code>--mode test</code> using <code>.confighub/connections.yaml</code>, refuse any live key, and capture tuned settings.&quot;</td></tr>
+<tr><td>Pair with <code>nono</code> &amp; Daytona</td><td><code>nono run -- confighub mini exec --app shop --mode test --connections .confighub/connections.yaml --capture -- daytona exec -- npm test</code></td><td>&quot;Wrap my Daytona test run in <code>nono</code> with <code>--mode test</code> and save tuned diffs before exit.&quot;</td></tr>
+<tr><td>Inspect surviving handoffs</td><td><code>cub changeorder list</code> (or <code>confighub mini exec --list</code>)</td><td>&quot;Show any waiting sandbox handoffs or pending production changes.&quot;</td></tr>
+<tr><td>Undo config or export diff</td><td><code>confighub mini undo --dry-run</code> · <code>cub agent changes --export-html diff.html</code></td><td>&quot;Preview a config-only undo or export a secret-redacted HTML diff report.&quot;</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>Without ConfigHub: a sandbox run can read real host secrets unless manually isolated, live keys only fail after booting against real APIs, and any tuned settings vanish when the container is deleted.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page shows the exact five steps to declare typed test connections, lock keys, verify that live production keys are blocked before boot, capture non-secret diffs across sandbox exit, and revert or export safely.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a developer or platform engineer running high-autonomy agent work locally under <code>nono</code> or in cloud Daytona containers.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>The ConfigHub plugin binary (<code>confighub</code> on your plugin <code>bin</code> path), <code>jq</code> or <code>python3</code> for inspecting JSON, and a scratch folder containing <code>.env</code> or <code>app-config.json</code>.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Initialize a clean app folder and declare typed service connections in <code>.confighub/connections.yaml</code> with <code>env://</code>, <code>1password://</code>, or <code>vault://</code> references:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p sandbox-demo/.confighub &amp;&amp; cd sandbox-demo
+printf '{&quot;BATCH_SIZE&quot;:&quot;120&quot;,&quot;STRIPE_MODE&quot;:&quot;test&quot;}\n' &gt; app-config.json
+cat &gt; .confighub/connections.yaml &lt;&lt;'YAML'
+app: sandbox-demo
+connections:
+  stripe:
+    sandbox:
+      mode: test
+      secret_ref: env://STRIPE_TEST_KEY
+    prod:
+      mode: live
+      secret_ref: env://STRIPE_LIVE_KEY
+YAML</code></pre></div></li>
+<li>Lock critical safety settings locally so coding-agent before-edit hooks block any overwrite until you explicitly unlock them:
+<div class="snip snip-output"><pre><code>confighub mini lock STRIPE_MODE --reason &quot;Keep sandbox runs in Stripe test mode&quot;
+confighub mini card</code></pre></div></li>
+<li>Verify the test-mode guardrail refuses to boot when a test slot accidentally holds a live credential (<code>sk_live_*</code>):
+<div class="snip snip-output"><pre><code>STRIPE_TEST_KEY=sk_live_should_fail confighub mini exec --app sandbox-demo --mode test --capture -- sh -c 'echo should-not-run' || true</code></pre></div></li>
+<li>Boot with a real test key (<code>sk_test_*</code>) and capture tuned configuration changes when the sandbox command exits:
+<div class="snip snip-output"><pre><code>STRIPE_TEST_KEY=sk_test_safe_key confighub mini exec --app sandbox-demo --env sandbox --mode test --file app-config.json --capture --reason &quot;Queue spike load test&quot; -- sh -c 'printf &quot;{\&quot;BATCH_SIZE\&quot;:\&quot;240\&quot;,\&quot;STRIPE_MODE\&quot;:\&quot;test\&quot;}\n&quot; &gt; app-config.json'
+confighub mini exec --list</code></pre></div></li>
+<li>Review, export a redacted report, or undo only configuration changes (leaving code edits intact), and unlock when ready:
+<div class="snip snip-output"><pre><code>confighub mini changes --export-html sandbox-diff.html
+confighub mini undo --dry-run
+confighub mini lock --unlock STRIPE_MODE</code></pre></div>
+<p>To pair with OS isolation or cloud sandboxes, prefix step 4 with <code>nono run --</code> and run <code>daytona exec -- &lt;cmd&gt;</code> after <code>--</code> (or run <code>eval &quot;$(confighub env shell --app sandbox-demo --env sandbox --mode test --capture-on-exit)&quot;</code> inside a persistent sandbox shell). When the folder is attached to a hub via <code>.confighub-app</code>, boot automatically pulls non-secret staging settings and <code>--capture</code> (including on <code>SIGTERM</code>) proposes tuned non-secret keys straight into <code>cub changeorder list</code>.</p></li>
+</ol>
+<h2 id="agent">Agent</h2>
+<p>Never pass a <code>prod</code> secret reference or <code>sk_live_</code>, <code>rk_live_</code>, or <code>pk_live_</code> credential into a sandbox run. When asked to lock a key, capture sandbox changes, or export diffs, run the corresponding <code>confighub mini lock</code>, <code>confighub mini exec --mode test --capture</code>, or <code>confighub mini changes --export-html</code> command, and never unlock a personal field lock without the person asking.</p>
+<h2 id="testing">Testing</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Check</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr><td><code>TestSandboxExecTestModeBlocksLiveKey</code></td><td>Verifies <code>--mode test</code> and <code>--env sandbox|staging</code> refuse <code>sk_live_*</code> credentials and <code>prod</code> refs before spawning any child process.</td></tr>
+<tr><td><code>TestDeclarativeConnectionsManifestLoadAndGuardrail</code></td><td>Verifies <code>.confighub/connections.yaml</code>, <code>env://</code>, <code>1password://</code>, and <code>vault://</code> resolution into child env only.</td></tr>
+<tr><td><code>TestSandboxExecCaptureSyncCallbackAndPendingQueue</code></td><td>Verifies scrubbed diff capture, secret redaction, pending queue, and hub sync handoff into <code>waiting</code>.</td></tr>
+</tbody>
+</table></div>
+<blockquote class="callout">
+<p>Run <code>confighub mini exec --mode test</code> with a <code>sk_live_blocked</code> <code>STRIPE_TEST_KEY</code> and verify it refuses before booting.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Boot <code>sh -c 'printf &quot;{\&quot;BATCH_SIZE\&quot;:\&quot;240\&quot;}\n&quot; &gt; app-config.json'</code> under <code>confighub mini exec --mode test --capture</code> and verify <code>confighub mini exec --list</code> shows <code>BATCH_SIZE: 120 → 240</code>.</p>
+</blockquote>
+<p>This proves: a developer can lock safety keys before edits, resolve typed service connections from <code>.confighub/connections.yaml</code>, block live production credentials before sandbox boot, and retain scrubbed configuration diffs after an ephemeral sandbox exits without sending credentials to the hub.</p>
+<details>
+<summary>Test results</summary>
+<p>30 November 2026: Go unit and hook tests (<code>TestSandboxExec*</code>, <code>TestDeclarativeConnections*</code>, <code>TestFieldLocks*</code>, <code>TestUndo*</code>, <code>TestRenderWaitingCard*</code>, <code>TestPullSandboxConfig</code>) pass on <code>0.11.24-mini.51</code> and plugin <code>0.99.34</code> (plus <code>#1044</code> for boot-pull, <code>SIGTERM</code> capture, <code>confighub env shell --capture-on-exit</code>, and <code>google-ax</code>). A live EU Daytona sandbox run (<code>daytona create</code> + <code>confighub mini exec --app shop --env sandbox --mode test --file app.env --capture -- daytona exec ...</code>) verified pre-boot <code>sk_live_</code> blocking, auto-proposed <code>BATCH_SIZE: 120 → 240</code> into <code>shop-base</code> (<code>shop-staging updated</code>, <code>shop-live waiting</code>), displayed it in <code>cub changeorder list</code>, and deleted the sandbox cleanly.</p>
+</details>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>Fail fast before boot</b></span><span class="term-val">Blocking accidental live keys pre-launch prevents ephemeral sandbox runs from burning tokens on broken auth.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Keep teardown tuning</b></span><span class="term-val"><code>--capture</code> saves scrubbed config diffs + reasons before container teardown so the next run doesn't re-discover them.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Persistent config across ephemeral sandboxes</p>
+  <h3>Running short-lived sandboxes in CI, Daytona, or Unikraft?</h3>
+  <p>Promote captured config to a Local Hub or Cloud Hub with <code>cub local push</code> and launch agents with <code>cub agent run claude|codex|agy --test</code> so sandboxes hold only scoped staging credentials.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="tool-inventory.html">← Tool · inventory</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="tool-plugin.html">Tool · plugin →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-nono-daytona.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

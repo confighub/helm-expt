@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:33e9d603109b517560aaa5e244acc3a825977fd5e417b436da07b63930ac2a78",
+      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/stakater-reloader-2-2-12-default.yaml",
-      "sha256": "sha256:4a9e0fadbfe7570705d2be469d08c3175764e9afdada1458df00d35b76f95a41",
+      "sha256": "sha256:0845374054a1a94a9fb2b3eba089134e9bbb37950b10585b62ad446d008f1757",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/stakater-reloader-2-2-12-default.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -36,7 +36,7 @@
     "name": "stakater/reloader",
     "version": "2.2.12",
     "reference": "stakater/reloader@2.2.12",
-    "ociRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/stakater-reloader:2.2.12@sha256:323738c02d856ca2fdcb958802e14af4b13ed2cfd3b5e863549d4ad1bf257ffb",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/reloader:v2.2.12@sha256:be3625810598bce7de5028ca56e5d75b49c6eecf23f9441543d7324da12fb45e",
     "record": "data/helm-render-intents/intents/stakater-reloader-2-2-12-default.yaml",
     "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/stakater-reloader-2-2-12-default.yaml",
     "selection": {
@@ -92,7 +92,7 @@
     }
   },
   "oci": {
-    "sourcePackageRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/stakater-reloader:2.2.12@sha256:323738c02d856ca2fdcb958802e14af4b13ed2cfd3b5e863549d4ad1bf257ffb",
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/reloader:v2.2.12@sha256:be3625810598bce7de5028ca56e5d75b49c6eecf23f9441543d7324da12fb45e",
     "bundles": [
       {
         "role": "source-package",
@@ -133,7 +133,17 @@
         "receipt": "data/certified-bundles/receipts/catalog/reloader-2.2.12-default/receipt.yaml",
         "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/data/certified-bundles/receipts/catalog/reloader-2.2.12-default/receipt.yaml",
         "referenceField": "observedReference",
-        "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution."
+        "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution.",
+        "ghcr": {
+          "reference": "oci://ghcr.io/confighub/configs/catalog/catalog-stakater-reloader-2-2-12-default:bundle-aae7896c9fef@sha256:aae7896c9fef230c76ffdde42041efdf2f6aa7b0b59bb79d61877289de9f47bf",
+          "manifestDigest": "sha256:aae7896c9fef230c76ffdde42041efdf2f6aa7b0b59bb79d61877289de9f47bf",
+          "state": "published-signed",
+          "receipt": "runs/catalog-oci/catalog-stakater-reloader-2-2-12-default/bundle-aae7896c9fef.yaml",
+          "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/runs/catalog-oci/catalog-stakater-reloader-2-2-12-default/bundle-aae7896c9fef.yaml",
+          "publisher": ".github/workflows/catalog-oci-publish.yml",
+          "verifyCommand": "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/configs/catalog/catalog-stakater-reloader-2-2-12-default@sha256:aae7896c9fef230c76ffdde42041efdf2f6aa7b0b59bb79d61877289de9f47bf",
+          "sameDigestAsEarlier": true
+        }
       },
       {
         "role": "confighub-upload",
@@ -541,12 +551,12 @@
         },
         {
           "comment": "preview the upload of the published bundle; nothing is written",
-          "command": "cub variant upload --dry-run --component stakater-reloader --variant default --space stakater-reloader-2-2-12-default --namespace default oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-stakater-reloader-2-2-12-default:latest@sha256:aae7896c9fef230c76ffdde42041efdf2f6aa7b0b59bb79d61877289de9f47bf",
+          "command": "cub variant upload --dry-run --component stakater-reloader --variant default --space stakater-reloader-2-2-12-default --namespace default oci://ghcr.io/confighub/configs/catalog/catalog-stakater-reloader-2-2-12-default:bundle-aae7896c9fef@sha256:aae7896c9fef230c76ffdde42041efdf2f6aa7b0b59bb79d61877289de9f47bf",
           "needsAccount": true
         },
         {
           "comment": "upload the bundle as a base Space of Units",
-          "command": "cub variant upload --component stakater-reloader --variant default --space stakater-reloader-2-2-12-default --namespace default oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-stakater-reloader-2-2-12-default:latest@sha256:aae7896c9fef230c76ffdde42041efdf2f6aa7b0b59bb79d61877289de9f47bf",
+          "command": "cub variant upload --component stakater-reloader --variant default --space stakater-reloader-2-2-12-default --namespace default oci://ghcr.io/confighub/configs/catalog/catalog-stakater-reloader-2-2-12-default:bundle-aae7896c9fef@sha256:aae7896c9fef230c76ffdde42041efdf2f6aa7b0b59bb79d61877289de9f47bf",
           "needsAccount": true,
           "writes": true
         }

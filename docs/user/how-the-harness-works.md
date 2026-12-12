@@ -174,9 +174,10 @@ cub installer import helm
 cub installer preflight
 ```
 
-`cub helm template` is the quick local render path for an arbitrary chart. It
-is useful for inspection, debugging values, CRD/resource split checks, and
-Helm-equivalence baselines. `cub helm install` records the chart inputs in a
+Plain `helm template` is the quick local render path for an arbitrary chart. It
+is useful for inspection, debugging values and Helm-equivalence baselines.
+`cub helm template` previews what `cub helm install` would store, and writes
+nothing. `cub helm install` records the chart inputs in a
 Helm source Space and the rendered objects in a base Space.
 
 `cub variant upload` is the quick one-shot ConfigHub load path. It is useful

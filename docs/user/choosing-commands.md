@@ -10,7 +10,8 @@ other.
 
 | User goal | Use |
 | --- | --- |
-| See what an arbitrary Helm chart and values render, without ConfigHub state. | `cub helm template` |
+| See what an arbitrary Helm chart and values render, without ConfigHub state. | `helm template` (plain Helm) |
+| See which Units `cub helm install` would create, update or empty, without writing anything. | `cub helm template` |
 | Store an arbitrary Helm chart, its inputs, and its rendered base in ConfigHub. | `cub helm install` |
 | Load rendered files or a literal configuration OCI into ConfigHub Units. | `cub variant upload --component <name> --variant <name> <files-or-oci-ref>` |
 | Use a maintained catalog entry with supported bases, receipts, scans, and live evidence. | `cub installer setup --pull <installer OCI ref> --base <base>` |
@@ -22,7 +23,7 @@ other.
 | Prove a repo artifact or live lane has not drifted. | the relevant `npm run ...` verifier |
 
 `cub helm` and `cub installer` are preparation tools. `cub helm template`
-previews an arbitrary chart and values. `cub helm install` records its source
+previews what `cub helm install` would store, and writes nothing. `cub helm install` records its source
 and rendered base in ConfigHub. `cub installer` reads a maintained catalog
 package with named configurations and recorded requirements.
 
@@ -49,7 +50,8 @@ path below.
 
 | After this path | Check | What you can claim |
 | --- | --- | --- |
-| `cub helm template` | The rendered output and any local diff or schema check you ran. | You inspected a Helm render. No ConfigHub or live-cluster claim is implied. |
+| `helm template` | The rendered output and any local diff or schema check you ran. | You inspected a Helm render. No ConfigHub or live-cluster claim is implied. |
+| `cub helm template` | The Units it says the install would create, update or empty. | You previewed an install. Nothing was written to ConfigHub, and no live-cluster claim is implied. |
 | `cub helm install` | The `<component>-helm` source Space, `<component>-base` rendered Space, and their Units. | ConfigHub stores the chart inputs and rendered base. No maintained catalog or Kubernetes delivery claim is implied. |
 | `cub variant upload` | ConfigHub Space and Unit list, source reference or OCI digest, labels, and diffs. | Rendered configuration became ConfigHub Units once. No maintained recipe or catalog support claim is implied. |
 | `cub installer setup --pull ... --base ...` | Per-chart `CATALOG.md`, `helm-equivalence-receipt.yaml`, and `data/outcome-coverage/base-outcomes.csv`. | The selected base has a recorded recipe/package proof and render-parity status. |
@@ -67,7 +69,8 @@ full catalog model on day one.
 
 | Stage | Command path | Result |
 | --- | --- | --- |
-| Inspect | `cub helm template` | Render an arbitrary chart locally and see the Kubernetes objects. |
+| Inspect | `helm template` | Render an arbitrary chart locally and see the Kubernetes objects. |
+| Preview an adoption | `cub helm template` | See which Units `cub helm install` would write, without writing them. |
 | Adopt an arbitrary Helm chart | `cub helm install` | Store a HelmSource Unit and the rendered base Units in two ConfigHub Spaces. |
 | Adopt files or OCI | `cub variant upload --component <name> --variant <name> <files-or-oci-ref>` | Load rendered files or a literal configuration OCI into ConfigHub Units. |
 | Use a maintained catalog entry | `cub installer setup --pull <installer OCI ref> --base <base> [--output-oci <path-or-ref>]` | Start from a reviewed recipe/package base with locks, values, labels, receipts, and checks; optionally keep the selected result as OCI. |
@@ -93,28 +96,39 @@ cluster, or a temporary cluster created by `cub cluster up`.
 
 ## Command Roles
 
-### `cub helm template`
+### `helm template`
 
-Use this when you want a fast local Helm render through the `cub-helm` plugin.
-
-It renders a chart to stdout or files. It can use values files and `--set`
-flags. It does not require a ConfigHub server connection.
+Use plain Helm when you want a local render of an arbitrary chart. It renders
+to stdout, or to one file per object with `--output-dir`. It takes values files
+and `--set` flags, and it needs no ConfigHub server connection.
 
 Good for:
 
 - inspecting chart output;
 - debugging Helm values;
 - creating a plain Helm baseline;
-- checking CRD/resource split;
-- producing input for a future import or analysis flow.
+- producing input for `cub config check`, `cub variant upload` or another review.
 
-It does not create a maintained recipe, supported base variants, scan receipts,
-upload receipts, or a ConfigHub operating record.
+It leaves the chart's `crds/` directory out unless you pass `--include-crds`,
+and it renders hook manifests as ordinary documents. It creates no recipe, scan
+receipt, upload receipt or ConfigHub record.
+
+### `cub helm template`
+
+Use this to see what `cub helm install` would do before you run it. It renders
+the chart on your machine, asks the server which Units the upload would create,
+update or empty in the Component's base Space, and writes nothing. It is the
+same as `cub helm install --dry-run` and takes the same flags, so it needs a
+ConfigHub server connection.
 
 Hook manifests are dropped by default. `--include-hooks` keeps them as ordinary
 resources but does not run Helm's hook lifecycle. CRDs are included unless
 `--skip-crds` is set. Charts that depend on live `lookup` results or non-default
 capabilities are outside this direct path.
+
+Earlier releases of the `cub-helm` plugin used `cub helm template` for a local
+render with `--output-dir`. That flag is gone, and the plugin's own help now
+points to `helm template` for the rendered YAML.
 
 ### `cub helm install`
 
@@ -254,7 +268,8 @@ path, future chart refreshes, and catalog-grade proof.
 
 | Request | Route |
 | --- | --- |
-| "Show me what this arbitrary chart and values produce." | `cub helm template` |
+| "Show me what this arbitrary chart and values produce." | `helm template` |
+| "Show me what storing this chart in ConfigHub would change." | `cub helm template` |
 | "Store this arbitrary chart and values in ConfigHub." | `cub helm install` |
 | "Load these rendered files or this literal OCI bundle into ConfigHub." | `cub variant upload --component <name> --variant <name> <files-or-oci-ref>` |
 | "Use the supported Redis catalog entry." | `cub installer setup --pull oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bitnami-redis:25.5.3@sha256:a216ce212424e05b341ef5000f1798e6014b72b8bc3dce9f315285871037af2a --base default` |

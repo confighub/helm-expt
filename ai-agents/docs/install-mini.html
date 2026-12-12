@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Connect a Cloud Hub or Install the Optional Local Hub (cub-server) — ConfigHub for coding agents documentation (docs/install-mini.md).">
+<title>Connect a Cloud Hub or Install the Optional Local Hub (cub-server) · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../index.html">Home</a>
+    <a href="../brief/index.html">Brief</a>
+    <a href="../brief/with/index.html">Guides</a>
+    <a href="../brief/starters.html">Starters</a>
+    <a href="../brief/stories.html">Stories</a>
+    <a href="../brief/trust.html">Trust</a>
+    <a href="../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../brief/reference.html">Docs</a> / <code>docs/install-mini.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/install-mini.md">Source on GitHub →</a>
+  </div>
+<h1 id="connect-a-cloud-hub-or-install-the-optional-local-hub-cub-server">Connect a Cloud Hub or Install the Optional Local Hub (<code>cub-server</code>)</h1>
+<p>After starting offline with <strong>Zero Hub</strong> (the MIT plugin), <strong>Cloud Hub (<code>hub.confighub.com</code> or self-hosted Helm)</strong> is the universal next step—it works identically on <strong>macOS (Apple Silicon &amp; Intel), Linux, sandboxes, and <code>c3agent</code> pods</strong> via <code>cub auth login</code>.</p>
+<p>If you are on an <strong>Apple Silicon Mac</strong> and want an <strong>optional offline laptop mode</strong> (zero account, zero Docker, loopback <code>127.0.0.1</code>), the <strong>Local Hub</strong> runs a real ConfigHub server, Web UI, and PostgreSQL locally so you can test staging vs. approval-gated production without creating a cloud account.</p>
+<p>Local Hub server installation is provided by the official <strong><a href="https://github.com/confighub/cub-server"><code>confighub/cub-server</code></a></strong> plugin for <code>cub</code>. The Claude Code / Codex plugin in this repository (<code>confighub-mini-plugin</code>) is <strong>100% MIT-licensed Zero-Hub client code</strong> and never bundles or redistributes the ConfigHub server binary.</p>
+<h2 id="the-current-release">The current release</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Component</th><th>Source</th><th>License</th></tr></thead>
+<tbody>
+<tr><td><strong>Zero-Hub plugin (Claude Code · Codex · Antigravity)</strong> (<code>v0.99.63</code>)</td><td><a href="https://github.com/confighubai/confighub-mini-plugin/releases"><code>confighubai/confighub-mini-plugin/releases</code></a> (~7 MB gzipped, macOS &amp; Linux, zero server)</td><td>MIT</td></tr>
+<tr><td><strong>Cloud / Self-Hosted Hub</strong> <em>(universal next step)</em></td><td><a href="https://hub.confighub.com"><code>hub.confighub.com</code></a> or <a href="self-hosted-helm.html">self-hosted Helm</a> (macOS Apple Silicon &amp; Intel, Linux, sandboxes, <code>c3agent</code> pods)</td><td>OSS (<a href="https://github.com/confighub/confighub"><code>confighub/confighub</code></a>) / Hosted</td></tr>
+<tr><td><strong>Official Local Hub installer</strong> <em>(optional offline mode, Apple Silicon Macs)</em> (<code>cub-server v0.5.1+</code>)</td><td><code>cub plugin install server</code> (<a href="https://github.com/confighub/cub-server"><code>confighub/cub-server</code></a>; Apple Silicon Macs only, ~125 MB download / ~490 MB on disk after first start including download cache, loopback <code>127.0.0.1</code>, stored in <code>~/.confighub/local</code>)</td><td>OSS (<a href="https://github.com/confighub/confighub"><code>confighub/confighub</code></a>)</td></tr>
+<tr><td><strong>Full <code>cub</code> CLI</strong></td><td><code>v0.11</code> or later (<a href="https://docs.confighub.com"><code>docs.confighub.com</code></a>)</td><td>MIT</td></tr>
+</tbody>
+</table></div>
+<h2 id="using-zero-hub-without-installing-cub">Using Zero Hub without installing <code>cub</code></h2>
+<ul class="tight">
+<li><strong>In Zero Hub (plugin-only):</strong> Use the 6 Claude slash commands (<code>/confighub:why</code>, <code>/confighub:changes</code>, <code>/confighub:help</code>, <code>/confighub:inventory</code>, <code>/confighub:staging</code>, <code>/confighub:to-hub</code>) — no separate <code>cub</code> install needed. On Codex CLI or Google Antigravity, call <code>~/.codex/confighub/bin/confighub</code> or <code>$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub</code> directly.</li>
+<li><strong>Running CLI commands directly in your terminal:</strong> Install the real, up-to-date <code>cub</code> CLI (<code>v0.11+</code>, <code>curl -fsSL https://hub.confighub.com/cub/install.sh | sh</code> — see <a href="https://docs.confighub.com">docs.confighub.com</a>). When you first run a Local Hub or <code>cub secret</code> command interactively, the plugin prompts <code>Install ConfigHub open source tools? [y/N]</code> to install <code>cub</code> plus official plugins progressively.</li>
+</ul>
+<p><strong>Which commands need a hub vs. Zero Hub (plugin alone):</strong></p>
+<ul class="tight">
+<li><strong>Zero Hub (plugin alone — offline, zero server, zero account):</strong> <code>cub env share|join|exec</code>, <code>cub bundle init|validate|build|inspect|podspec</code>, <code>cub agent why|changes|lock|undo|halt|card</code>, <code>cub repo inventory|review|drift|starter-export</code>.</li>
+<li><strong>Cloud Hub (<code>hub.confighub.com</code> / self-hosted Helm) or optional Local Hub (<code>cub server local up</code> / <code>cub local start</code>):</strong> <code>cub repo adopt|set|upload|deliver|rollback</code>, <code>cub changeorder list</code>, <code>cub variant approve --change-order BASE/ORDER [--reject --note WHY]</code>, <code>cub secret set|list|files</code>, <code>cub env preview|try</code>, <code>cub local connect|offer</code>.</li>
+</ul>
+<h2 id="what-you-are-installing">What you are installing</h2>
+<ul class="tight">
+<li><strong>Universal next step — Cloud Hub (macOS Apple Silicon &amp; Intel, Linux, sandboxes, <code>c3agent</code> pods):</strong> sign up at <a href="https://hub.confighub.com">hub.confighub.com</a> (or deploy <a href="self-hosted-helm.html">self-hosted Helm</a>) and run <code>cub auth login</code>. Zero local database or architecture limits.</li>
+<li><strong>Optional offline laptop mode — Local Hub on Apple Silicon Macs (zero Docker, zero account):</strong> <code>cub server local up</code> (<code>v0.5.1+</code>, or <code>/confighub:staging</code> / <code>cub local start</code>) downloads the official OSS ConfigHub server, Web UI, and PostgreSQL (<strong>~125 MB download; ~490 MB on disk after first start including download cache</strong>) into <code>~/.confighub/local</code>, binds loopback-only (<code>127.0.0.1</code> via <code>CONFIGHUB_LISTEN_ADDRESS</code>), runs migrations, starts all three as ordinary local processes, and signs <code>cub</code> in automatically.</li>
+<li><strong>Self-hosted local Kubernetes option (Linux, Intel Macs, or <code>kind</code>):</strong> deploy into a local <code>kind</code> cluster or existing Kubernetes cluster with <code>cub server install -i</code> (from the same <code>confighub/cub-server</code> plugin). Want native zero-Docker <code>cub server local up</code> on Linux or Intel macOS? Upvote or comment on <a href="https://github.com/confighub/cub-server/issues/50"><code>confighub/cub-server#50</code></a>.</li>
+</ul>
+<h2 id="install-in-one-step-from-claude-code">Install in one step, from Claude Code</h2>
+<ol class="tight">
+<li><p>Install the MIT Zero-Hub Claude Code plugin:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
+claude plugin install confighub@confighub</code></pre></div></li>
+<li><p>Install the official <code>cub-server</code> plugin and start your Local Hub:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub plugin install server
+cub server local up</code></pre></div>
+<p><em>(Once <code>cub</code> is installed, <code>cub local start</code>, <code>cub local status</code>, <code>cub local open</code>, <code>cub local stop</code>, and <code>cub local uninstall --delete-data</code> delegate directly to <code>cub server local up|status|open|down|down --purge</code>.)</em></p></li>
+<li>Inside Claude Code, run <code>/confighub:staging</code> in your app folder to create <code>base</code>, <code>staging</code>, and approval-gated <code>live</code> copies on the hub, or <code>/confighub:to-hub</code> to push local change history to either your Local Hub or Cloud Hub.</li>
+</ol>
+<h2 id="install-by-hand-without-the-plugin">Install by hand, without the plugin</h2>
+<p>These commands work directly in any terminal without Claude Code:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code># 1. Install the official server plugin for cub
+cub plugin install server
+
+# 2. Start ConfigHub server + Web UI + PostgreSQL locally (Apple Silicon macOS, ~45s first run)
+cub server local up
+
+# 3. Verify it answers and open the Web UI signed in
+cub space list
+cub server local status
+cub server local open</code></pre></div>
+<p>For Linux or Intel macOS (uses Docker + <code>kubectl</code>):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub plugin install server
+cub server install -i</code></pre></div>
+<h2 id="upgrade-the-local-hub-or-plugin">Upgrade the Local Hub or plugin</h2>
+<p>To upgrade the <code>cub-server</code> plugin and move your Local Hub instance to the newest ConfigHub release:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub plugin install server
+cub server local up --upgrade</code></pre></div>
+<p>To upgrade the Claude Code Zero-Hub plugin:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace update confighub
+claude plugin update confighub@confighub</code></pre></div>
+<h2 id="remove-the-hub">Remove the hub</h2>
+<p>Stop the Local Hub processes (keeps your data in <code>~/.confighub/local</code>):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub server local down
+# or: cub local stop</code></pre></div>
+<p>To delete all local data, stop the instance and remove <code>~/.confighub/local</code>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local uninstall --delete-data
+# (delegates to: cub server local down --purge)</code></pre></div>
+<h2 id="in-a-container-or-a-ci-job">In a container or a CI job</h2>
+<ul class="tight">
+<li><strong>Zero-Hub CI &amp; PR review (no server needed):</strong> the MIT plugin binary runs offline (<code>cub bundle validate</code>, <code>cub bundle build</code>, <code>cub repo inventory</code>, <code>cub repo review</code>).</li>
+<li><strong>Hub-backed CI &amp; PR audit:</strong> sign in to a Cloud Hub (<code>hub.confighub.com</code> or self-hosted Helm) or deploy an ephemeral cluster with <code>cub plugin install server &amp;&amp; cub server install -i</code>. See <a href="ci-and-sandboxes.html">CI and sandboxes</a>.</li>
+</ul>
+<h2 id="what-the-package-contains">What the package contains</h2>
+<ul class="tight">
+<li><strong><code>confighub-mini-plugin</code> (this repo, MIT):</strong> Claude Code, Codex &amp; Antigravity hooks, 6 slash commands, skills, and the ~7 MB Zero-Hub client binary (<code>plugins/confighub/bin/confighub-*.gz</code>, verified against <code>SHA256SUMS</code>). Contains <strong>no</strong> ConfigHub server and <strong>no</strong> PostgreSQL.</li>
+<li><strong><code>confighub/cub-server</code> (official server plugin, OSS):</strong> downloads and runs the official OSS ConfigHub server, Web UI, and PostgreSQL directly on your machine (source in <a href="https://github.com/confighub/confighub"><code>confighub/confighub</code></a>).</li>
+</ul>
+<h2 id="report-a-problem">Report a problem</h2>
+<ul class="tight">
+<li>Plugin, CLI, or walkthrough issues: open an issue on <a href="https://github.com/confighubai/confighub-mini-plugin/issues"><code>confighubai/confighub-mini-plugin</code></a>.</li>
+<li>Local server (<code>cub server local up</code>) issues: open an issue on <a href="https://github.com/confighub/cub-server/issues"><code>confighub/cub-server</code></a>.</li>
+</ul>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../index.html">Home</a> · <a href="../brief/index.html">Brief</a> · <a href="../brief/with/index.html">Guides</a> · <a href="../brief/starters.html">Starters</a> · <a href="../brief/stories.html">Stories</a> · <a href="../brief/agent-orchestration.html">Orchestration</a> · <a href="../brief/demos.html">Demos</a> · <a href="../brief/trust.html">Trust</a> · <a href="../brief/reference.html">Docs</a> · <a href="../../site/">K8s Workshop ↗</a> · <a href="../mini.md">mini.md</a> · <a href="../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/install-mini.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

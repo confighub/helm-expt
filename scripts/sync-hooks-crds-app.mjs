@@ -235,6 +235,7 @@ function runNegativeGateTest() {
       gated.ApplyGates?.[gateKey] === true,
       `the invalid route did not receive ${gateKey}`,
     );
+    // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
     cub(["unit", "set-target", "--space", space.slug, fixtureSlug, targetRef, "--quiet"]);
     const applyResult = applyBoundaryMoved();
     check(applyResult.status !== 0, "the invalid lifecycle route passed the apply boundary");

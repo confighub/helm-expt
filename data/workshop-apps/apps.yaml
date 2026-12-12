@@ -19,7 +19,7 @@ spec:
     repository: monadic/workshop-demo
     path: ''
     branch: main
-    checkedCommit: e0a525af6b4556fdfc52d8566e65a5a7151e82cf
+    checkedCommit: 0e91722fb4171d561eed5e25d3aeddb27abe6bbf
   - id: shop-storefront
     name: storefront
     summary: 'A shop service for the storefront: a Deployment and a Service in namespace retail.'
@@ -128,12 +128,12 @@ spec:
     checkedCommit: 8f4c207a134c74e0d94c228c11b2c4b202ffed19
   - id: hello-standalone
     name: hello-standalone
-    summary: 'The smallest app: one Deployment and one Service, with nothing asked of the platform.'
+    summary: 'The smallest app: a Namespace, one Deployment and one Service, with nothing asked of the platform.'
     delivery: plain
     repository: confighub/cub-workshop
     path: apps/hello-standalone.yaml
     branch: main
-    checkedCommit: 8f4c207a134c74e0d94c228c11b2c4b202ffed19
+    checkedCommit: f1a692722b31725db50d4f165c5f0df15e4f1813
   - id: argo-beginner-app-of-apps
     name: 'Argo CD beginner: app of apps'
     summary: One app in a small, realistic Argo CD repository, delivered through an app of apps.
@@ -201,7 +201,7 @@ spec:
     repository: confighub/examples
     path: spring-platform
     branch: main
-    checkedCommit: 148890b4cc77b7a908b748a7beb5ecbf7418a256
+    checkedCommit: 8ff562eb8d74ba87577b43fd42320fe85ba82128
   - id: k8s-to-score
     name: Kubernetes to Score
     summary: Converts the Kubernetes resources in a ConfigHub Space into a Score workload.
@@ -209,12 +209,12 @@ spec:
     repository: confighub/examples
     path: k8s-to-score
     branch: main
-    checkedCommit: 148890b4cc77b7a908b748a7beb5ecbf7418a256
+    checkedCommit: 8ff562eb8d74ba87577b43fd42320fe85ba82128
   - id: realistic-app
     name: A realistic three-component app
-    summary: A frontend, a backend and PostgreSQL as one global-app recipe, with optional Ollama.
+    summary: A frontend, a backend and PostgreSQL as one global-app recipe.
     delivery: plain
     repository: confighub/examples
     path: global-app-layer/realistic-app
     branch: main
-    checkedCommit: 148890b4cc77b7a908b748a7beb5ecbf7418a256
+    checkedCommit: 8ff562eb8d74ba87577b43fd42320fe85ba82128

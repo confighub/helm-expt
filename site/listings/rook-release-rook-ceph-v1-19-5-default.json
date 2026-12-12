@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:33e9d603109b517560aaa5e244acc3a825977fd5e417b436da07b63930ac2a78",
+      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/rook-release-rook-ceph-v1-19-5-default.yaml",
-      "sha256": "sha256:95aa4005f02d70edf5431ba20e3f5c6fb7f909a2b18e35a9dd3be5550dcf96b4",
+      "sha256": "sha256:10d8f32704529bd849f71a9dcfefe7cfa629a481e0c7515d58574604f681af1d",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/rook-release-rook-ceph-v1-19-5-default.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -36,7 +36,7 @@
     "name": "rook-release/rook-ceph",
     "version": "v1.19.5",
     "reference": "rook-release/rook-ceph@v1.19.5",
-    "ociRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/rook-release-rook-ceph:v1.19.5@sha256:b996f273c1777c2ac07fae823ad3932d8295072cd03e5384c0f1eb6afcaf32d7",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/rook-ceph:v1.19.5@sha256:802502192cb41a54abb5945298bdab5f0e4ceeaa480a8862341a2cb2df157436",
     "record": "data/helm-render-intents/intents/rook-release-rook-ceph-v1-19-5-default.yaml",
     "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/rook-release-rook-ceph-v1-19-5-default.yaml",
     "selection": {
@@ -92,7 +92,7 @@
     }
   },
   "oci": {
-    "sourcePackageRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/rook-release-rook-ceph:v1.19.5@sha256:b996f273c1777c2ac07fae823ad3932d8295072cd03e5384c0f1eb6afcaf32d7",
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/rook-ceph:v1.19.5@sha256:802502192cb41a54abb5945298bdab5f0e4ceeaa480a8862341a2cb2df157436",
     "bundles": [
       {
         "role": "source-package",
@@ -133,7 +133,17 @@
         "receipt": "data/certified-bundles/receipts/catalog/rook-ceph-v1.19.5-default/receipt.yaml",
         "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/data/certified-bundles/receipts/catalog/rook-ceph-v1.19.5-default/receipt.yaml",
         "referenceField": "observedReference",
-        "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution."
+        "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution.",
+        "ghcr": {
+          "reference": "oci://ghcr.io/confighub/configs/catalog/catalog-rook-release-rook-ceph-v1-19-5-default:bundle-67856be2e32c@sha256:67856be2e32ce41fb8e0e4dd87f8e5f0552477d69ead0b78a02dd1ece4f096ef",
+          "manifestDigest": "sha256:67856be2e32ce41fb8e0e4dd87f8e5f0552477d69ead0b78a02dd1ece4f096ef",
+          "state": "published-signed",
+          "receipt": "runs/catalog-oci/catalog-rook-release-rook-ceph-v1-19-5-default/bundle-67856be2e32c.yaml",
+          "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/runs/catalog-oci/catalog-rook-release-rook-ceph-v1-19-5-default/bundle-67856be2e32c.yaml",
+          "publisher": ".github/workflows/catalog-oci-publish.yml",
+          "verifyCommand": "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/configs/catalog/catalog-rook-release-rook-ceph-v1-19-5-default@sha256:67856be2e32ce41fb8e0e4dd87f8e5f0552477d69ead0b78a02dd1ece4f096ef",
+          "sameDigestAsEarlier": true
+        }
       },
       {
         "role": "confighub-upload",
@@ -552,12 +562,12 @@
         },
         {
           "comment": "preview the upload of the published bundle; nothing is written",
-          "command": "cub variant upload --dry-run --component rook-release-rook-ceph --variant default --space rook-release-rook-ceph-v1-19-5-default --namespace default oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-rook-release-rook-ceph-v1-19-5-default:latest@sha256:67856be2e32ce41fb8e0e4dd87f8e5f0552477d69ead0b78a02dd1ece4f096ef",
+          "command": "cub variant upload --dry-run --component rook-release-rook-ceph --variant default --space rook-release-rook-ceph-v1-19-5-default --namespace default oci://ghcr.io/confighub/configs/catalog/catalog-rook-release-rook-ceph-v1-19-5-default:bundle-67856be2e32c@sha256:67856be2e32ce41fb8e0e4dd87f8e5f0552477d69ead0b78a02dd1ece4f096ef",
           "needsAccount": true
         },
         {
           "comment": "upload the bundle as a base Space of Units",
-          "command": "cub variant upload --component rook-release-rook-ceph --variant default --space rook-release-rook-ceph-v1-19-5-default --namespace default oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-rook-release-rook-ceph-v1-19-5-default:latest@sha256:67856be2e32ce41fb8e0e4dd87f8e5f0552477d69ead0b78a02dd1ece4f096ef",
+          "command": "cub variant upload --component rook-release-rook-ceph --variant default --space rook-release-rook-ceph-v1-19-5-default --namespace default oci://ghcr.io/confighub/configs/catalog/catalog-rook-release-rook-ceph-v1-19-5-default:bundle-67856be2e32c@sha256:67856be2e32ce41fb8e0e4dd87f8e5f0552477d69ead0b78a02dd1ece4f096ef",
           "needsAccount": true,
           "writes": true
         }

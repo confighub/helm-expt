@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="For a security review: the ConfigHub hub (local and self-hosted) — ConfigHub for coding agents documentation (docs/security-hub.md).">
+<title>For a security review: the ConfigHub hub (local and self-hosted) · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../index.html">Home</a>
+    <a href="../brief/index.html">Brief</a>
+    <a href="../brief/with/index.html">Guides</a>
+    <a href="../brief/starters.html">Starters</a>
+    <a href="../brief/stories.html">Stories</a>
+    <a href="../brief/trust.html">Trust</a>
+    <a href="../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../brief/reference.html">Docs</a> / <code>docs/security-hub.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/security-hub.md">Source on GitHub →</a>
+  </div>
+<h1 id="for-a-security-review-the-confighub-hub-local-and-self-hosted">For a security review: the ConfigHub hub (local and self-hosted)</h1>
+<p>This page is for a platform or security team reviewing the ConfigHub hub itself — either the Local Hub (<code>confighub/cub-server</code>) on a developer's laptop or a self-hosted ConfigHub hub in your own Kubernetes cluster. For what the Claude Code plugin does on a developer's computer with no hub, see <a href="security.html">For a security review: what the Claude plugin does</a>.</p>
+<p>A <strong>hub</strong> is a ConfigHub server and PostgreSQL database that stores your apps' settings, the reason for each value, and an immutable record of who approved each change.</p>
+<h2 id="network-surface">Network surface</h2>
+<ul class="tight">
+<li><strong>Local Hub (<code>confighub/cub-server</code>):</strong> Apple Silicon Macs only, OSS (<a href="https://github.com/confighub/confighub"><code>confighub/confighub</code></a>). The ConfigHub server, Web UI, and bundled PostgreSQL listen on loopback (<code>127.0.0.1</code>) only, stored in <code>~/.confighub/local</code> (<strong>~125 MB download; ~490 MB on disk after first start including download cache</strong>). Nothing listens on external network interfaces, no Docker daemon is required, and no account or outbound cloud connection is needed once downloaded. Linux and Intel Mac users use <strong>Cloud Hub</strong> (<code>cub auth login</code>) or a local <code>kind</code> cluster.</li>
+<li><p><strong>Self-hosted hub in Kubernetes:</strong></p>
+<ul class="tight">
+<li><strong>Install:</strong> Packaged <a href="charts/confighub-hub/README.html">Helm chart (<code>charts/confighub-hub/</code>)</a> (<a href="self-hosted-helm.html">install, upgrade, and backup guide</a>).</li>
+<li><strong>Runtime:</strong> Non-root container behind your Ingress/TLS with a <code>PersistentVolumeClaim</code> for PostgreSQL.</li>
+<li><strong>Human sign-in:</strong> Corporate OIDC/SAML SSO via <code>cub auth login --server https://...</code> (Dex, Okta, Entra ID; tested end to end with <code>helm install</code> + <code>helm upgrade</code> in <code>kind</code> + Dex).</li>
+<li><strong>CI auth:</strong> Scoped service account keys restricted to the target Space; <code>cub repo record-pr --from-github</code> pulls verified <code>APPROVED</code> reviewers directly from the GitHub API.</li>
+</ul></li>
+</ul>
+<h2 id="what-is-stored-in-postgresql">What is stored in PostgreSQL</h2>
+<ul class="tight">
+<li><strong>Configuration copies and revisions:</strong> Non-secret settings (<code>base</code>, <code>staging</code>, <code>live</code>), mutation ownership (which values belong to an app vs. a shared starter), and the reason recorded for each change.</li>
+<li><p><strong>Immutable attestations:</strong> Server-timestamped records tied to the authenticated user or service account, including:</p>
+<ul class="tight">
+<li><code>Approval</code> attestations recording who approved a change order and revision.</li>
+<li><code>PullRequestReview</code> attestations (<code>cub repo record-pr</code>) recording repository, PR number, base and head commits, author, GitHub approvers, changed file/value counts, redacted summary note, and the SHA-256 digest of the redacted review.</li>
+<li><code>AgentRecord</code> and <code>ModelUse</code> attestations (when turned on) recording signed agent session digests and token counts.</li>
+</ul></li>
+<li><strong>Data location (Local Hub):</strong> All state for the Local Hub lives under <code>~/.confighub/local</code> (PostgreSQL data directory, server logs, PID files, and download cache). Your repository files are not rewritten.</li>
+</ul>
+<h2 id="credential-redaction-and-boundaries">Credential redaction and boundaries</h2>
+<ul class="tight">
+<li><strong>Credentials stay out of the hub by default.</strong> Values whose names or shapes look like credentials (passwords, tokens, API keys, URLs with embedded passwords, Kubernetes <code>Secret</code> <code>data</code>/<code>stringData</code>) are skipped when adopting from files or hosts (<code>Vercel</code>, <code>Fly</code>, <code>Heroku</code>, <code>Unikraft</code>), and are redacted before <code>cub repo record-pr</code> writes claims or notes.</li>
+<li><strong>Scoped agent keys &amp; local sandbox boundary:</strong> An agent's service account key can propose changes to <code>live</code> and update <code>staging</code>, and is refused by the server if it tries to approve <code>live</code>, read owner-only secrets, or act outside its Spaces. On a laptop where the agent runs as the same Unix user, this isolation depends on the agent running inside <strong>Claude Code's sandbox</strong> (configured in <code>.claude/settings.local.json</code> with deny rules for <code>~/.confighub/keys</code> and <code>autoAllowBashIfSandboxed: false</code> by default so Bash confirmation prompts stay enabled; set <code>CUB_MINI_AUTO_ALLOW_BASH=1</code> to opt in) or as a separate OS user—outside the sandbox, a same-user process could read <code>~/.confighub/keys</code>. Revoking a key stops future requests (existing short-lived sessions expire within 24 hours).</li>
+<li><strong>Shared-hub author rule:</strong> On a shared hub with a <code>ChangeWorkflow</code>, production approval requires an eligible attester who did not write the change—so <strong>agents must run under their own service account</strong> rather than a human's personal sign-in.</li>
+<li><strong>Host delivery boundaries (person-only):</strong> When delivering approved changes to Vercel, Fly, Heroku, or Unikraft, <strong>both approval (<code>cub variant approve --change-order BASE/ORDER</code>) and delivery (<code>cub repo deliver</code>) are person steps run in your own terminal</strong>; an agent session cannot approve, deliver, or redirect the target host (and rolling back production is also approval-gated).</li>
+</ul>
+<h2 id="binaries-upgrades-and-backups">Binaries, upgrades, and backups</h2>
+<ul class="tight">
+<li><strong>Verification &amp; source:</strong> The Local Hub is installed exclusively from official <a href="https://github.com/confighub/cub-server"><code>confighub/cub-server</code></a> (<code>cub plugin install server &amp;&amp; cub server local up</code>; <a href="install-mini.html#the-current-release">current release</a>). The MIT Zero-Hub plugin (<code>confighubai/confighub-mini-plugin</code>) ships prebuilt client binaries verified against <code>SHA256SUMS</code> before unpacking and never redistributes the server binary.</li>
+<li><strong>macOS note:</strong> macOS binaries are currently not Apple-notarized (downloaded via <code>curl</code>, they run without Gatekeeper prompts).</li>
+<li><strong>Upgrades (Local Hub):</strong> Run <code>cub plugin install server &amp;&amp; cub server local up --upgrade</code> to migrate an existing Local Hub's PostgreSQL schema in place, preserving all Spaces, Units, revisions, waiting orders, and attestations.</li>
+<li><strong>Backups and exit:</strong> Export any app back to plain files with <code>cub local copy APP --variant live --to-dir DIR</code>, or hand a GitOps app back to Git with <code>cub repo back-to-git APP --variant live --repo DIR</code> without restarting pods.</li>
+</ul>
+<h2 id="stopping-and-removing-a-local-hub">Stopping and removing a local hub</h2>
+<ul class="tight">
+<li><strong>Stop processes (keep data):</strong> <code>cub local stop</code></li>
+<li><strong>Remove everything (processes, PostgreSQL data, and local hub state):</strong>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local uninstall --delete-data</code></pre></div></li>
+</ul>
+<p>For removing the plugin and its local record as well, see <a href="journeys/going-back.html">going back</a>.</p>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../index.html">Home</a> · <a href="../brief/index.html">Brief</a> · <a href="../brief/with/index.html">Guides</a> · <a href="../brief/starters.html">Starters</a> · <a href="../brief/stories.html">Stories</a> · <a href="../brief/agent-orchestration.html">Orchestration</a> · <a href="../brief/demos.html">Demos</a> · <a href="../brief/trust.html">Trust</a> · <a href="../brief/reference.html">Docs</a> · <a href="../../site/">K8s Workshop ↗</a> · <a href="../mini.md">mini.md</a> · <a href="../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/security-hub.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

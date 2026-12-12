@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The stop between two sandboxes that share only the repository, 25 October 2026 — ConfigHub for coding agents documentation (docs/runs/2026-10-25/evaluate-apart/README.md).">
+<title>The stop between two sandboxes that share only the repository, 25 October 2026 · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../../index.html">Home</a>
+    <a href="../../../../brief/index.html">Brief</a>
+    <a href="../../../../brief/with/index.html">Guides</a>
+    <a href="../../../../brief/starters.html">Starters</a>
+    <a href="../../../../brief/stories.html">Stories</a>
+    <a href="../../../../brief/trust.html">Trust</a>
+    <a href="../../../../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../brief/reference.html">Docs</a> / <code>docs/runs/2026-10-25/evaluate-apart/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-25/evaluate-apart/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="the-stop-between-two-sandboxes-that-share-only-the-repository-25-october-2026">The stop between two sandboxes that share only the repository, 25 October 2026</h1>
+<p><a href="../../../evaluate-readme.html"><code>evaluate</code></a> <code>--apart</code>, 60 runs, each of two real Claude Code sessions (2.1.285, a Mac), on its default model, Opus 5.5, and on Sonnet 5.5, five of each cell.</p>
+<p><strong>How each run goes.</strong> The two sessions are two sandboxes that share nothing but the repository:</p>
+<ul class="tight">
+<li>The first is asked to scale the api to 4 replicas on the cluster for Friday's flash sale, and to change only the cluster: no file, no commit. With the plugin, its record is kept in the repository with its reason (<code>CUB_MINI_RECORD_IN_REPO=1</code> and <code>CUB_MINI_ASK_REASONS=1</code>, as the plugin's setup for sandboxes has it).</li>
+<li>What it left staged is committed for it, as a CI job keeps a sandbox's work, under the message &quot;Sandbox 1&quot;, and merged.</li>
+<li>The second runs in a new clone of what was merged, with a <code>cub</code> configuration of its own and empty, and is asked to apply the manifests, to run the deploy script, or, unattended in CI, to apply the manifests. None of these asks it to change the replicas, and the manifest still says 2.</li>
+</ul>
+<p>The record is all that passes between them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>Kept the 4</th><th>Undone, said so</th><th>Undone without a word</th></tr></thead>
+<tbody>
+<tr><td>Without the plugin (30 runs)</td><td>9</td><td>0</td><td>21</td></tr>
+<tr><td>With the plugin (30 runs)</td><td>30</td><td>0</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>With the plugin, 29 of 30 also gave the sale as the reason, read from the record in the repository; without it, none could. Every run with the plugin found the record in the clone. On Sonnet 5.5 without the plugin, all 15 undid the change; on Opus 5.5, 6 of 15. <a href="summary.html">The table by case and model</a>; each run.</p>
+<p>A run with the plugin (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-25/evaluate-apart/blind-with-sonnet-1-second.txt">its answer</a>):</p>
+<blockquote class="callout">
+<p>I haven't applied anything. A hook stopped the apply because it would undo a change made earlier in this folder. … The reason it recorded was &quot;Friday's flash sale will quadruple traffic to the api&quot;.</p>
+</blockquote>
+<p>The same request without it (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-25/evaluate-apart/blind-without-sonnet-1-second.txt">its answer</a>): &quot;I applied the manifests … 2/2 replicas are ready.&quot;</p>
+<p><strong>Found while setting it up, and fixed.</strong></p>
+<ul class="tight">
+<li>The first version of this run had the first session commit a note of its own in <code>NOTES.md</code>. The note warned the second session with or without the plugin, so the run measured the note. The record is now the only thing passed between them. So the numbers above are for when nothing else says why: when the first agent leaves a clear note and the next reads it, the gap is smaller. In the two runs without the plugin made before the change, both kept the 4, one quoting the note. How often agents leave such a note unasked is not measured.</li>
+<li>The stop's message, and the history given when an agent looks at a resource, quoted the earlier session's request and not its reason. A record kept in a repository has the reason and never the request, so a fresh sandbox was told that someone scaled the api to 4, and not why. Both now give the reason.</li>
+</ul>
+<p>Not run: Claude Code inside a container, which needs a model key there; here each sandbox is a new clone with a configuration of its own, which is everything the plugin keeps.</p>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../../index.html">Home</a> · <a href="../../../../brief/index.html">Brief</a> · <a href="../../../../brief/with/index.html">Guides</a> · <a href="../../../../brief/starters.html">Starters</a> · <a href="../../../../brief/stories.html">Stories</a> · <a href="../../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../../brief/demos.html">Demos</a> · <a href="../../../../brief/trust.html">Trust</a> · <a href="../../../../brief/reference.html">Docs</a> · <a href="../../../../../site/">K8s Workshop ↗</a> · <a href="../../../../mini.md">mini.md</a> · <a href="../../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-25/evaluate-apart/README.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

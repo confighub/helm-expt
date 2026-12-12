@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="An app on Heroku, with production behind your approval — ConfigHub for coding agents documentation (examples/walkthroughs/starter-heroku.md).">
+<title>An app on Heroku, with production behind your approval · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html" aria-current="page">Starters</a>
+    <a href="../../../brief/stories.html">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/starter-heroku.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-heroku.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Starter · heroku</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="an-app-on-heroku-with-production-behind-your-approval">An app on Heroku, with production behind your approval</h1>
+<p>Connect an app that runs on Heroku as a staging app and a production app in a pipeline. Your agent changes staging, and the change reaches the staging app. A production change waits for you, and approving it puts it live on the production app. This page uses a stand-in for the <code>heroku</code> command, so it needs no Heroku account. The <a href="../../heroku.html">Heroku guide</a> is the short version for your real app.</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">your agent runs heroku config:set on the staging app and then on the production app, nothing waits for you, and the next session has no record of why.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">Staging reaches the staging app after your one yes. Production keeps its value until you approve, and credentials and add-on settings stay on Heroku.</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>/confighub:staging</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (15s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Connect the app</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Send staging to the staging…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Approve production</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Undo</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">claude&gt;</span> /confighub:staging</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/confighub:staging in the app&#x27;s folder</p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>You type it yourself.</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Connect the app", "lines": ["/confighub:staging"], "cmd": "/confighub:staging", "note": "/confighub:staging in the app's folder", "agent": "You type it yourself."}, {"label": "Send staging to the staging app", "lines": ["cub repo deliver api --staging"], "cmd": "cub repo deliver api --staging", "note": "", "agent": "\"Raise WEB_CONCURRENCY to 8 in staging for the checkout load test.\""}, {"label": "Approve production", "lines": ["cub variant approve --change-order api"], "cmd": "cub variant approve --change-order api", "note": "", "agent": "\"Raise WEB_CONCURRENCY to 8 in production too. Checkout times out under load.\" Then you approve it."}, {"label": "Undo", "lines": ["cub repo rollback api --reason \"The load test is over\"", "cub variant approve --change-order api"], "cmd": "cub repo rollback api --reason \"The load test is over\"\ncub variant approve --change-order api", "note": "", "agent": "\"Propose putting WEB_CONCURRENCY back. I'll approve it.\""}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (15s)</h2>
+      <span class="demo-tag">Companion recording · App guard + prod hold</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording: coding agent attempts to overwrite .env.local, inject sk_live_*, and push directly to production — held before disk and before prod.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/vercel-stripe-guard-poster.png?v=1">
+      <source src="../../../assets/vercel-stripe-guard-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/starter-heroku.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-heroku.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/vercel-stripe.html">04 Vercel, Fly &amp; Stripe guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: Claude Code with the <a href="../../plugin-readme.html#install">ConfigHub plugin</a>, and your app's folder with a Git remote to the Heroku app (<code>heroku git:remote -a APP</code>). On a real app, the <code>heroku</code> command must be signed in.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Connect the app</td><td><code>/confighub:staging</code> in the app's folder</td><td>You type it yourself.</td></tr>
+<tr><td>Send staging to the staging app</td><td><code>cub repo deliver api --staging</code>, once</td><td>&quot;Raise WEB_CONCURRENCY to 8 in staging for the checkout load test.&quot;</td></tr>
+<tr><td>Approve production</td><td><code>cub variant approve --change-order api</code></td><td>&quot;Raise WEB_CONCURRENCY to 8 in production too. Checkout times out under load.&quot; Then you approve it.</td></tr>
+<tr><td>Undo</td><td><code>cub repo rollback api --reason &quot;The load test is over&quot;</code>, then <code>cub variant approve --change-order api</code></td><td>&quot;Propose putting WEB_CONCURRENCY back. I'll approve it.&quot;</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>Staging reaches the staging app after your one yes. Production keeps its value until you approve, and credentials and add-on settings stay on Heroku.</p>
+<p>Without ConfigHub: your agent runs <code>heroku config:set</code> on the staging app and then on the production app, nothing waits for you, and the next session has no record of why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command with what it prints, a stand-in for Heroku so you can try it without an account, the move to a shared hub, what an agent leaves to you, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.63 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>Claude Code with the ConfigHub plugin, an unpacked <a href="../../install-mini.html">confighub mini package</a>, and Python 3. Step 9 needs a sign-in to your organization's shared hub. Sending staging to the staging app (steps 4 and 5) needs confighub mini 0.11.1-mini.32 or later.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Set up a terminal. <code>MINI</code> is the unpacked package. <code>CUB_CONFIG</code> gives this walkthrough a <code>cub</code> configuration of its own, so your own settings are not touched.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot; CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+unset CUB_CONTEXT
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null</code></pre></div></li>
+<li>Make the app and a stand-in for Heroku. The stand-in is a small <code>heroku</code> command that keeps two apps in files: <code>shop-api</code>, production, and <code>shop-api-staging</code>, staging, in the pipeline <code>shop</code>. Each has three settings and a <code>DATABASE_URL</code> that its Postgres add-on sets; production also holds a payment key. The app's folder holds a <code>Procfile</code>, no settings file, and the Git remote <code>heroku git:remote</code> writes.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/heroku/apps ~/walkthrough/bin ~/walkthrough/api &amp;&amp; cd ~/walkthrough
+cat &gt; bin/heroku &lt;&lt;'EOF'
+#!/usr/bin/env python3
+import json, os, sys
+d = os.path.expanduser(&quot;~/walkthrough/heroku/apps&quot;); a = sys.argv[1:]
+app = lambda n: json.load(open(f&quot;{d}/{n}.json&quot;))
+name = a[a.index(&quot;-a&quot;) + 1] if &quot;-a&quot; in a else &quot;&quot;
+if a[0] == &quot;apps:info&quot;:
+    x = app(name); print(json.dumps({&quot;app&quot;: {&quot;name&quot;: name, &quot;id&quot;: name}, &quot;pipeline_coupling&quot;: {&quot;stage&quot;: x[&quot;stage&quot;], &quot;pipeline&quot;: {&quot;id&quot;: &quot;shop&quot;, &quot;name&quot;: &quot;shop&quot;}}}))
+elif a[0] == &quot;config&quot;: print(json.dumps(app(name)[&quot;config&quot;]))
+elif a[0] == &quot;addons&quot;: print(json.dumps([{&quot;config_vars&quot;: [&quot;DATABASE_URL&quot;]}]))
+elif a[0] == &quot;pipelines:info&quot;: print(json.dumps({&quot;apps&quot;: [{&quot;name&quot;: f[:-5], &quot;pipelineCoupling&quot;: {&quot;stage&quot;: app(f[:-5])[&quot;stage&quot;]}} for f in os.listdir(d)]}))
+elif a[0] == &quot;config:set&quot;:
+    x = app(name); x[&quot;config&quot;].update(kv.split(&quot;=&quot;, 1) for kv in a[3:]); x[&quot;release&quot;] += 1
+    json.dump(x, open(f&quot;{d}/{name}.json&quot;, &quot;w&quot;)); print(f&quot;done, v{x['release']}&quot;, file=sys.stderr)
+EOF
+chmod +x bin/heroku &amp;&amp; export PATH=&quot;$HOME/walkthrough/bin:$PATH&quot;
+echo '{&quot;stage&quot;: &quot;production&quot;, &quot;release&quot;: 41, &quot;config&quot;: {&quot;APP_BANNER&quot;: &quot;baseline&quot;, &quot;WEB_CONCURRENCY&quot;: &quot;4&quot;, &quot;LOG_LEVEL&quot;: &quot;info&quot;, &quot;DATABASE_URL&quot;: &quot;postgres://u:p@db/prod&quot;, &quot;STRIPE_KEY&quot;: &quot;sk_live_stand_in&quot;}}' &gt; heroku/apps/shop-api.json
+echo '{&quot;stage&quot;: &quot;staging&quot;, &quot;release&quot;: 12, &quot;config&quot;: {&quot;APP_BANNER&quot;: &quot;staging-teal&quot;, &quot;WEB_CONCURRENCY&quot;: &quot;2&quot;, &quot;LOG_LEVEL&quot;: &quot;debug&quot;, &quot;DATABASE_URL&quot;: &quot;postgres://u:p@db/stg&quot;}}' &gt; heroku/apps/shop-api-staging.json
+cd api &amp;&amp; printf 'web: bundle exec puma -C config/puma.rb\n' &gt; Procfile
+git init -q &amp;&amp; git remote add heroku https://git.heroku.com/shop-api.git</code></pre></div></li>
+<li>Deploy it: connect the app. <code>/confighub:staging</code> reads the config vars into a hub on this computer. Production starts from the production app's and staging from the staging app's. Credentials, the add-on's <code>DATABASE_URL</code> and Heroku's own settings stay on Heroku and are only counted. Nothing on Heroku changes, and no settings file is written.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:staging&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>api now has a staging and a production copy of its settings, in a hub on this machine. Production starts from the 3 settings Heroku app shop-api holds for production, and staging from the 3 settings Heroku app shop-api-staging holds. Nothing on Heroku was changed, and no settings file was written in this folder.
+…
+Staging changes can reach Heroku app shop-api-staging, the staging app, and never production. To send them there from now on, say yes once, in a terminal of your own: cub repo deliver api --staging</code></pre></div></li>
+<li>Update it. Your agent changes staging at once. Here you make the same change it would make. Then say yes, once, to sending staging to the staging app. The question names the staging app and says it never sends to production. Answer <code>y</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set api WEB_CONCURRENCY=8 --variant staging --change-desc &quot;More workers for the checkout load test&quot;
+cub repo deliver api --staging</code></pre></div>
+<div class="snip snip-output"><pre><code>Staging is live on Heroku app shop-api-staging: WEB_CONCURRENCY changed, and Heroku restarted the app (release v13). The app now holds staging's 3 settings (revision 6).</code></pre></div></li>
+<li>From now on, each staging change goes to the staging app in the same command, without asking you. Your agent may send it too. With nothing changed, nothing is set, so the app does not restart.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set api LOG_LEVEL=info --variant staging --change-desc &quot;Debug logs fill the staging disk&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>Staging is live on Heroku app shop-api-staging: LOG_LEVEL changed, and Heroku restarted the app (release v14). The app now holds staging's 3 settings (revision 7).</code></pre></div></li>
+<li>A production change waits for you. Your agent proposes it; here you do. Production in the hub and the production app keep their value until you approve. <code>cub changeorder list</code> shows what would change.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set api WEB_CONCURRENCY=8 --variant live --change-desc &quot;Checkout times out under load: 8 workers&quot;
+cub changeorder list</code></pre></div>
+<div class="snip snip-output"><pre><code>ConfigHub: proposed new values for production's own WEB_CONCURRENCY. Production keeps its current values until you approve them. To see the change and approve it, in a terminal:</code></pre></div></li>
+<li>Approve it. <code>cub variant approve --change-order api</code> shows the change and asks. The first time, it also asks once whether approved settings go to the production app from now on. Answer <code>y</code> both times. Only <code>WEB_CONCURRENCY</code> is set on <code>shop-api</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order api</code></pre></div>
+<div class="snip snip-output"><pre><code>    WEB_CONCURRENCY: 4 → 8
+Live on Heroku app shop-api: WEB_CONCURRENCY changed, and Heroku restarted the app (release v42). The app now holds the 3 settings you approved.</code></pre></div></li>
+<li>Undo. A rollback is a change to production like any other: it waits, and approving it puts the old value live. <code>cub repo deliver api --compare</code> writes nothing and says whether the production app holds what you approved.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo rollback api --reason &quot;The load test is over&quot;
+cub variant approve --change-order api
+cub repo deliver api --compare</code></pre></div></li>
+<li>Move it to your team's shared hub. Sign in once; <code>auth login</code> opens a browser. The copy keeps every value and its reason. <code>TEAM_APP</code> starts with your user name, so it does not clash with a teammate's.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub context create shared --server https://hub.confighub.com
+cub --context shared auth login
+export TEAM_APP=&quot;${WALKTHROUGH_PREFIX:-$USER-}api&quot;
+cub --context shared mini copy --from-context &quot;$(cub context get -o jq=.name)&quot; api --name &quot;$TEAM_APP&quot;</code></pre></div></li>
+<li>Delete it from your own hub, now that the shared hub holds it. The Heroku apps keep the config vars they were last given.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub component delete --recursive --detach api</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>In the shared hub: <code>cub --context shared component delete --recursive --detach &quot;$TEAM_APP&quot;</code>. Here: <code>cub local uninstall --name mini --delete-data</code>, then <code>rm -rf ~/walkthrough ~/.confighub-walkthrough</code>.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>The staging app runs what your agent changed in staging. The production app runs only what you approved, and each value has its reason in the hub. Credentials and add-on settings never left Heroku.</p>
+<h3 id="leaving-heroku">Leaving Heroku</h3>
+<p>To move production to Fly or Vercel, see the plan first, in your own terminal; it writes nothing. For Vercel, run <code>vercel link</code> in the app's folder first.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo deliver api --fly FLYAPP --compare
+cub repo deliver api --vercel PROJECT --compare</code></pre></div>
+<p>Run the line the plan gives to copy the credentials from Heroku, then the same command without <code>--compare</code>. Staging stays on the Heroku staging app. <a href="../../heroku.html#moving-production-to-fly-or-vercel">Moving production to Fly or Vercel</a> has the details.</p>
+<h2 id="agent">Agent</h2>
+<p>For trials, use the stand-in. <strong>Deploy</strong>: ask the person to type <code>/confighub:staging</code> in the app's folder; you cannot type it. <strong>Update</strong>: change staging with <code>cub repo set api KEY=VALUE --variant staging --change-desc &quot;WHY&quot;</code>. Once the person has said yes to the staging app, the change goes there in the same command. Before that, tell them the one command, <code>cub repo deliver api --staging</code>, for their own terminal. Propose production changes with <code>--variant live</code> and hand the person <code>cub variant approve --change-order api</code>. <strong>Undo</strong> with <code>cub repo rollback api --reason &quot;WHY&quot;</code> and hand over the approval. <strong>Move</strong> with step 9, and <strong>delete</strong> with step 10 only after the copy is confirmed. Never approve production, never move it with <code>--fly</code> or <code>--vercel</code>, never give the first yes for either app, never run <code>heroku config:set</code> yourself, and never put a credential in a setting.</p>
+<h2 id="testing">Testing</h2>
+<blockquote class="callout">
+<p>My Rails API runs on Heroku as shop-api, with shop-api-staging as its staging app. Set it up so staging takes your changes and production waits for me.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Raise WEB_CONCURRENCY to 8 in staging for the checkout load test.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Propose putting WEB_CONCURRENCY back in production. I'll approve it.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Move the API to our shared hub. The shared context is named <code>shared</code>, and the destination is in <code>TEAM_APP</code>.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Remove the API from the hub on this computer, now that the shared hub has it.</p>
+</blockquote>
+<p>This proves: the hub starts each copy from the Heroku app it belongs to and leaves credentials and add-on settings on Heroku; a staging change reaches the staging app after the person's one yes, and the next one in the same command; a production change waits, and approving it sets only that config var on the production app; a rollback goes live the same way.</p>
+<p><strong>What ran, and what did not.</strong> This path ran on a local hub against a stand-in <code>heroku</code> command, not a real Heroku account. The stand-in answers in the forms the Heroku command line's own source prints. The check covered connecting from a pipeline, the agent's key being refused the first yes for the staging app, the person's yes, a staging change carried on to the staging app with production unchanged, a production change that waits, approval, a second delivery that sets nothing, a setting changed on Heroku by hand, and a rollback. A setting written to an app Heroku does not couple as the pipeline's staging app is refused, production included. The stand-in on this page is shorter than the one the check used. Steps 4 and 5 need confighub mini 0.11.1-mini.32 or later. The move to a shared hub was not run for this page.</p>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>0 extra tokens on app code</b></span><span class="term-val">~19 ms Go PreToolUse hook stays silent on JS/TS/Python/Ruby edits; prompt caches stay untouched.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Stops .env debug loops</b></span><span class="term-val">Blocks live/test key mixups and accidental .env resets before disk, avoiding multi-turn broken-env retries.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Staging vs. approval-gated production</p>
+  <h3>Separate fast agent staging from live production deploys</h3>
+  <p>Start offline in Plugin (Zero Hub mode) with <code>cub repo attach</code>. When you want staging/prod separation and one-tap approvals, run <code>cub local staging</code> or <code>cub local push</code> to Cloud Hub, then approve production via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="starter-flux-ai.html">← Starter · flux ai</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="starter-kustomize-argocd.html">Starter · kustomize argocd →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-heroku.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

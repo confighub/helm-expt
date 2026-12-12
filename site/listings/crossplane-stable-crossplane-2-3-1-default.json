@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:33e9d603109b517560aaa5e244acc3a825977fd5e417b436da07b63930ac2a78",
+      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -133,7 +133,17 @@
         "receipt": "data/certified-bundles/receipts/catalog/crossplane-2.3.1-default/receipt.yaml",
         "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/data/certified-bundles/receipts/catalog/crossplane-2.3.1-default/receipt.yaml",
         "referenceField": "observedReference",
-        "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution."
+        "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution.",
+        "ghcr": {
+          "reference": "oci://ghcr.io/confighub/configs/catalog/catalog-crossplane-stable-crossplane-2-3-1-default:bundle-1f5cf2c3ea49@sha256:1f5cf2c3ea492e8ded822b498d307ab2c20176c846841c3e45a7e04f00c9d3a4",
+          "manifestDigest": "sha256:1f5cf2c3ea492e8ded822b498d307ab2c20176c846841c3e45a7e04f00c9d3a4",
+          "state": "published-signed",
+          "receipt": "runs/catalog-oci/catalog-crossplane-stable-crossplane-2-3-1-default/bundle-1f5cf2c3ea49.yaml",
+          "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/runs/catalog-oci/catalog-crossplane-stable-crossplane-2-3-1-default/bundle-1f5cf2c3ea49.yaml",
+          "publisher": ".github/workflows/catalog-oci-publish.yml",
+          "verifyCommand": "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/configs/catalog/catalog-crossplane-stable-crossplane-2-3-1-default@sha256:1f5cf2c3ea492e8ded822b498d307ab2c20176c846841c3e45a7e04f00c9d3a4",
+          "sameDigestAsEarlier": true
+        }
       },
       {
         "role": "confighub-upload",
@@ -495,12 +505,12 @@
         },
         {
           "comment": "preview the upload of the published bundle; nothing is written",
-          "command": "cub variant upload --dry-run --component crossplane-stable-crossplane --variant default --space crossplane-stable-crossplane-2-3-1-default --namespace default oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-crossplane-stable-crossplane-2-3-1-default:latest@sha256:1f5cf2c3ea492e8ded822b498d307ab2c20176c846841c3e45a7e04f00c9d3a4",
+          "command": "cub variant upload --dry-run --component crossplane-stable-crossplane --variant default --space crossplane-stable-crossplane-2-3-1-default --namespace default oci://ghcr.io/confighub/configs/catalog/catalog-crossplane-stable-crossplane-2-3-1-default:bundle-1f5cf2c3ea49@sha256:1f5cf2c3ea492e8ded822b498d307ab2c20176c846841c3e45a7e04f00c9d3a4",
           "needsAccount": true
         },
         {
           "comment": "upload the bundle as a base Space of Units",
-          "command": "cub variant upload --component crossplane-stable-crossplane --variant default --space crossplane-stable-crossplane-2-3-1-default --namespace default oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-crossplane-stable-crossplane-2-3-1-default:latest@sha256:1f5cf2c3ea492e8ded822b498d307ab2c20176c846841c3e45a7e04f00c9d3a4",
+          "command": "cub variant upload --component crossplane-stable-crossplane --variant default --space crossplane-stable-crossplane-2-3-1-default --namespace default oci://ghcr.io/confighub/configs/catalog/catalog-crossplane-stable-crossplane-2-3-1-default:bundle-1f5cf2c3ea49@sha256:1f5cf2c3ea492e8ded822b498d307ab2c20176c846841c3e45a7e04f00c9d3a4",
           "needsAccount": true,
           "writes": true
         }

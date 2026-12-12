@@ -56,7 +56,7 @@
           },
           "materialize": {
             "status": "real-work",
-            "command": "cub helm template nginx nginx --repo https://charts.bitnami.com/bitnami --version 24.0.2 --namespace nginx --values examples/byo-helm-values/reviewed-values.yaml --output-dir ./rendered",
+            "command": "helm template nginx nginx --repo https://charts.bitnami.com/bitnami --version 24.0.2 --namespace nginx --values examples/byo-helm-values/reviewed-values.yaml --output-dir ./rendered",
             "note": "Helm turns the pinned chart and values into Kubernetes objects."
           },
           "check": {

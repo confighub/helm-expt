@@ -325,7 +325,7 @@ function exampleCommands(item) {
         ? stage("real-work", "cub installer inspect oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bitnami-nginx:24.0.2 --json", "Read the maintained package choices without downloading or installing the package.")
         : stage("recorded-no-op", "find examples/plain-yaml/acme-web -name '*.yaml' -maxdepth 1 -print", "The supplied directory is already the selected source."),
       materialize: helm
-        ? stage("real-work", "cub helm template nginx nginx --repo https://charts.bitnami.com/bitnami --version 24.0.2 --namespace nginx --values examples/byo-helm-values/reviewed-values.yaml --output-dir ./rendered", "Helm turns the pinned chart and values into Kubernetes objects.")
+        ? stage("real-work", "helm template nginx nginx --repo https://charts.bitnami.com/bitnami --version 24.0.2 --namespace nginx --values examples/byo-helm-values/reviewed-values.yaml --output-dir ./rendered", "Helm turns the pinned chart and values into Kubernetes objects.")
         : stage("recorded-no-op", "find examples/plain-yaml/acme-web -maxdepth 1 -name '*.yaml' -print", "The source already contains Kubernetes objects, so checking can start without rendering."),
       check: {
         status: "local-advisory",
@@ -444,8 +444,8 @@ function runLocalCommands() {
   try {
     const rendered = join(root, "rendered");
     const scanPath = join(root, "cub-check.json");
-    run("cub", [
-      "helm", "template", "nginx", "nginx",
+    run("helm", [
+      "template", "nginx", "nginx",
       "--repo", "https://charts.bitnami.com/bitnami",
       "--version", "24.0.2",
       "--namespace", "nginx",

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="DM Sans, system-ui, -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11100f"/>
+      <stop offset="100%" stop-color="#1c1916"/>
+    </linearGradient>
+    <marker id="arrWarm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f27138"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+
+  <text x="64" y="62" fill="#ff9c6e" font-size="15" font-weight="700" letter-spacing="2">SLIDE 3 · ZERO TO CLOUD PROGRESSION</text>
+  <text x="64" y="106" fill="#faf8f5" font-size="34" font-weight="700">1 laptop  →  disposable sandboxes  →  cloud fleets</text>
+
+  <!-- Col 1 -->
+  <g transform="translate(64,144)">
+    <rect x="0" y="0" width="328" height="432" rx="14" fill="#1c1a17" stroke="#6ee7a8" stroke-width="2"/>
+    <rect x="22" y="22" width="150" height="28" rx="6" fill="#163626"/>
+    <text x="34" y="41" fill="#8ef2bd" font-size="13" font-weight="700">1 · ONE MACHINE</text>
+    <text x="22" y="84" fill="#ffffff" font-size="24" font-weight="700">Laptop Swarms</text>
+    <text x="22" y="112" fill="#b5aea3" font-size="15">Zero Hub (optional Local Hub)</text>
+
+    <line x1="22" y1="136" x2="306" y2="136" stroke="#35312b"/>
+    <text x="22" y="176" fill="#e8e2d9" font-size="16">• Shared worktree memory</text>
+    <text x="22" y="216" fill="#e8e2d9" font-size="16">• Pauses silent reverts</text>
+    <text x="22" y="256" fill="#e8e2d9" font-size="16">• Global cub agent halt</text>
+    <text x="22" y="296" fill="#e8e2d9" font-size="16">• Add Local Hub for 3-way</text>
+    <text x="34" y="320" fill="#e8e2d9" font-size="16">merge &amp; previews</text>
+
+    <rect x="22" y="376" width="284" height="34" rx="8" fill="#11100f"/>
+    <text x="36" y="398" fill="#8ef2bd" font-size="13" font-family="monospace">0 servers · offline · ~20 ms</text>
+  </g>
+
+  <line x1="392" y1="360" x2="428" y2="360" stroke="#f27138" stroke-width="2.5" marker-end="url(#arrWarm)"/>
+
+  <!-- Col 2 -->
+  <g transform="translate(436,144)">
+    <rect x="0" y="0" width="328" height="432" rx="14" fill="#1c1a17" stroke="#f27138" stroke-width="2"/>
+    <rect x="22" y="22" width="176" height="28" rx="6" fill="#3a2216"/>
+    <text x="34" y="41" fill="#ff9c6e" font-size="13" font-weight="700">2 · SANDBOX RUNS</text>
+    <text x="22" y="84" fill="#ffffff" font-size="24" font-weight="700">Ephemeral Runs</text>
+    <text x="22" y="112" fill="#b5aea3" font-size="15">Daytona · google/ax · Unikraft</text>
+
+    <line x1="22" y1="136" x2="306" y2="136" stroke="#35312b"/>
+    <text x="22" y="176" fill="#e8e2d9" font-size="16">• Live keys blocked pre-boot</text>
+    <text x="22" y="216" fill="#e8e2d9" font-size="16">• Captures diff on SIGTERM</text>
+    <text x="22" y="256" fill="#e8e2d9" font-size="16">• Survives ax suspend/resume</text>
+    <text x="22" y="296" fill="#e8e2d9" font-size="16">• Lightweight ~7 MB binary</text>
+    <text x="34" y="320" fill="#e8e2d9" font-size="16">inside the sandbox</text>
+
+    <rect x="22" y="376" width="284" height="34" rx="8" fill="#11100f"/>
+    <text x="36" y="398" fill="#ff9c6e" font-size="13" font-family="monospace">cub env exec --mode test</text>
+  </g>
+
+  <line x1="764" y1="360" x2="800" y2="360" stroke="#f27138" stroke-width="2.5" marker-end="url(#arrWarm)"/>
+
+  <!-- Col 3 -->
+  <g transform="translate(808,144)">
+    <rect x="0" y="0" width="328" height="432" rx="14" fill="#261b15" stroke="#f27138" stroke-width="2.5"/>
+    <rect x="22" y="22" width="184" height="28" rx="6" fill="#163626"/>
+    <text x="34" y="41" fill="#8ef2bd" font-size="13" font-weight="700">3 · N-MACHINE FLEETS</text>
+    <text x="22" y="84" fill="#ffffff" font-size="24" font-weight="700">Cloud Hub</text>
+    <text x="22" y="112" fill="#ffd4be" font-size="15">c3agent · AX K8s · CI · Temporal</text>
+
+    <line x1="22" y1="136" x2="306" y2="136" stroke="#4a3225"/>
+    <text x="22" y="176" fill="#ffffff" font-size="16">• Per-agent scoped keys</text>
+    <text x="22" y="216" fill="#ffffff" font-size="16">• Off-disk Gateway tokens</text>
+    <text x="22" y="256" fill="#ffffff" font-size="16">• Human cub variant approve --change-order</text>
+    <text x="22" y="296" fill="#ffffff" font-size="16">• Immutable OCI Config</text>
+    <text x="34" y="320" fill="#ffffff" font-size="16">Bundles across clusters</text>
+
+    <rect x="22" y="376" width="284" height="34" rx="8" fill="#151311"/>
+    <text x="36" y="398" fill="#8ef2bd" font-size="13" font-family="monospace">cub variant approve --change-order &lt;id&gt;</text>
+  </g>
+
+  <text x="64" y="628" fill="#b5aea3" font-size="15">Same <tspan font-family="monospace" fill="#faf8f5">cub</tspan> CLI (<tspan font-family="monospace" fill="#faf8f5">env · bundle · agent · repo · secret · changeorder · local</tspan>) across every stage.</text>
+</svg>

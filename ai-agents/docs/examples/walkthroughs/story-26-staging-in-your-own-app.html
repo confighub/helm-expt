@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="See staging and production in the app that runs on your laptop — ConfigHub for coding agents documentation (examples/walkthroughs/story-26-staging-in-your-own-app.md).">
+<title>See staging and production in the app that runs on your laptop · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html" aria-current="page">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-26-staging-in-your-own-app.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-26-staging-in-your-own-app.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Story 26</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="see-staging-and-production-in-the-app-that-runs-on-your-laptop">See staging and production in the app that runs on your laptop</h1>
+<p>Maya builds a small app on her laptop: a Vite or Next.js app, or a Python app with a <code>Procfile</code>. Its settings are in <code>.env</code>. She wants her coding agent to try changes in staging and see them in the running app, while production changes wait for her. Here the app is a few lines of Python that shows one setting, <code>BANNER</code>, on a page, so you need nothing but Python. The <a href="../../journeys/existing-app.html">guide to an app you already have</a> covers the same commands for a Node app.</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">your agent edits .env and restarts the dev server, so staging and production are the same file, and nothing waits for you.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">Your app runs the way it already does, with each copy&#x27;s settings passed in. Your files are not changed.</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>/confighub:staging</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Walkthrough Video (16s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Connect the app</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Change staging and see it</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · See production before you…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Approve, and see it again</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">claude&gt;</span> /confighub:staging</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/confighub:staging in the app&#x27;s folder</p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>You type it yourself.</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Connect the app", "lines": ["/confighub:staging"], "cmd": "/confighub:staging", "note": "/confighub:staging in the app's folder", "agent": "You type it yourself."}, {"label": "Change staging and see it", "lines": ["cub repo set shop BANNER=autumn --variant staging --change-desc \"WHY\"", "cub env preview --staging"], "cmd": "cub repo set shop BANNER=autumn --variant staging --change-desc \"WHY\"\ncub env preview --staging", "note": "", "agent": "\"Try the autumn banner in staging, and show me the app running with it.\""}, {"label": "See production before you approve", "lines": ["cub env preview --production"], "cmd": "cub env preview --production", "note": "", "agent": "\"Make the banner say winter in production. I'll approve it.\""}, {"label": "Approve, and see it again", "lines": ["cub variant approve --change-order shop", "cub env preview --production"], "cmd": "cub variant approve --change-order shop\ncub env preview --production", "note": "", "agent": "You approve it yourself."}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Walkthrough recording (16s)</h2>
+      <span class="demo-tag">Dedicated walkthrough clip · Local staging vs. gated prod</span>
+    </div>
+    <p class="demo-caption">Walkthrough recording: connect with /confighub:staging, test BANNER=autumn in staging preview, hold prod BANNER=winter until owner approves once.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/story-26-staging-poster.png?v=1">
+      <source src="../../../assets/story-26-staging-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/story-26-staging-in-your-own-app.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-26-staging-in-your-own-app.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/multi-agent.html">02 Multi-Agent guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: Claude Code with the <a href="../../plugin-readme.html#install">ConfigHub plugin</a>, and an app that runs on your laptop with its settings in <code>.env</code> or <code>.env.local</code>.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Connect the app</td><td><code>/confighub:staging</code> in the app's folder</td><td>You type it yourself.</td></tr>
+<tr><td>Change staging and see it</td><td><code>cub repo set shop BANNER=autumn --variant staging --change-desc &quot;WHY&quot;</code>, then <code>cub env preview --staging</code></td><td>&quot;Try the autumn banner in staging, and show me the app running with it.&quot;</td></tr>
+<tr><td>See production before you approve</td><td><code>cub env preview --production</code></td><td>&quot;Make the banner say winter in production. I'll approve it.&quot;</td></tr>
+<tr><td>Approve, and see it again</td><td><code>cub variant approve --change-order shop</code>, then <code>cub env preview --production</code></td><td>You approve it yourself.</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>Your app runs the way it already does, with each copy's settings passed in. Your files are not changed.</p>
+<p>Without ConfigHub: your agent edits <code>.env</code> and restarts the dev server, so staging and production are the same file, and nothing waits for you.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command with what it prints, how to stop what runs, what an agent leaves to you, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.63 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>Claude Code with the ConfigHub plugin, an unpacked <a href="../../install-mini.html">confighub mini package</a> 0.11.1-mini.31 or later, Python 3 and <code>curl</code>, on macOS or Linux. No account. A <em>hub</em> is ConfigHub running on your computer. It keeps a staging and a production copy of the app's settings, each change with its reason.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Set up a terminal. <code>CUB_CONFIG</code> gives this walkthrough a <code>cub</code> configuration of its own, so your own settings are not touched.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot; CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+unset CUB_CONTEXT
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null</code></pre></div></li>
+<li>Make the app. It reads <code>BANNER</code> from its environment first and from <code>.env</code> second, as Vite, Next.js and python-dotenv do. It keeps a secret in <code>.env</code> too, which never goes into the hub. The <code>Procfile</code> says how it runs.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/shop &amp;&amp; cd ~/walkthrough/shop
+printf 'BANNER=summer\nSECRET_KEY=change-me-locally\n' &gt; .env
+printf 'web: python3 app.py\n' &gt; Procfile
+cat &gt; app.py &lt;&lt;'EOF'
+import os, http.server
+env = dict(l.strip().split(&quot;=&quot;, 1) for l in open(&quot;.env&quot;) if &quot;=&quot; in l)
+banner = os.environ.get(&quot;BANNER&quot;) or env.get(&quot;BANNER&quot;)
+class Page(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200); self.end_headers(); self.wfile.write(f&quot;banner={banner}\n&quot;.encode())
+http.server.HTTPServer((&quot;127.0.0.1&quot;, int(os.environ.get(&quot;PORT&quot;, &quot;8000&quot;))), Page).serve_forever()
+EOF</code></pre></div></li>
+<li>Connect it. <code>/confighub:staging</code> gives the app a staging and a production copy of its settings in a hub on this computer. The secret stays in <code>.env</code>. The last line says how to see each copy in the running app.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:staging&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>shop now has a staging and a production copy of its settings, in a hub on this machine. Your files are unchanged.
+Staging takes your agent's changes at once. Your agent can only propose changes to production; they wait for you.
+…</code></pre></div></li>
+<li>Change staging. Your agent changes it on its own key at once; here you make the same change.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set shop BANNER=autumn --variant staging --change-desc &quot;Try the autumn banner&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>Saved in shop-staging, with the reason: Try the autumn banner. A later version of what shop-staging is made from will not overwrite this value.</code></pre></div></li>
+<li>See staging in the running app. <code>cub env preview --staging</code> names the command before it runs it, here the <code>web:</code> line of the <code>Procfile</code>, and passes staging's settings as environment variables. It prints the address. Open it, or read it with <code>curl</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --staging | tee staging.txt
+sleep 2; curl -fsS &quot;$(sed -nE 's/^Staging is running at ([^,]+),.*/\1/p' staging.txt)&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>Running python3 app.py, the web line of the Procfile, with staging's 2 settings as environment variables; your files are not changed.
+banner=autumn</code></pre></div></li>
+<li>Propose a production change. Your agent can only propose it; it waits for you, and production keeps its value.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set shop BANNER=winter --variant live --change-desc &quot;Winter banner&quot;
+cub changeorder list</code></pre></div></li>
+<li>See production before you approve. <code>cub env preview --production</code> runs the app on this computer with what was approved for production. A change that still waits is not in it. Production itself is unchanged.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --production -- python3 app.py | tee production.txt
+sleep 2; curl -fsS &quot;$(sed -nE 's/^Your app is running at ([^ ]+) on this machine.*/\1/p' production.txt)&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>banner=summer</code></pre></div></li>
+<li>Approve it. <code>cub variant approve --change-order shop</code> shows the change and asks; answer <code>y</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order shop</code></pre></div>
+<div class="snip snip-output"><pre><code>    BANNER: summer → winter
+Applied the reviewed change to shop-live.</code></pre></div></li>
+<li>See production again. Run it the same way, and the page shows what you approved.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --production --stop
+cub env preview --production -- python3 app.py | tee production.txt
+sleep 2; curl -fsS &quot;$(sed -nE 's/^Your app is running at ([^ ]+) on this machine.*/\1/p' production.txt)&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>banner=winter</code></pre></div></li>
+<li>Stop both runs. Your agent finds them too, in a fresh chat, with <code>cub env preview --status</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --staging --stop
+cub env preview --production --stop
+rm staging.txt production.txt</code></pre></div>
+<div class="snip snip-output"><pre><code>The app run with staging's settings is stopped.
+Your app run on this machine with production's settings is stopped. Production itself is unchanged.</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p><code>cub local uninstall --name mini --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>. The app's files were never changed.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>The app on your laptop runs with staging's settings or with production's approved ones, whichever you ask for, and your <code>.env</code> is as you wrote it. Each change has its reason in the hub, and production changed only when you said yes.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent doing this for a person.</p>
+<ul class="tight">
+<li>The person types <code>/confighub:staging</code>; you cannot. After it, work in a fresh session, on the key it gives you.</li>
+<li>Change staging with <code>cub repo set APP KEY=VALUE --variant staging --change-desc &quot;WHY&quot;</code>, then run <code>cub env preview --staging</code> and give the person the address it prints.</li>
+<li>Propose a production change with <code>--variant live</code>, and hand the person <code>cub variant approve --change-order APP</code> for their own terminal. They can run <code>cub env preview --production</code> before and after.</li>
+<li>Never approve production, never edit <code>.env</code> to make a change, and never print a secret's value.</li>
+<li>When the person is done, stop what you started with <code>cub env preview --staging --stop</code>.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<blockquote class="callout">
+<p>Try the autumn banner in staging, and show me the app running with it.</p>
+</blockquote>
+<p>This proves: an app that runs on the laptop is connected without a change to its files; the agent's staging change is seen in the running app; a production change waits, the person sees production before and after approving it, and the app's own files and secret stay as they were.</p>
+<p><strong>What ran.</strong> This path ran in our release check for confighub mini 0.11.1-mini.31, on a real local hub on a Mac, with three apps: one shaped like a Vite app, one shaped like a Next.js app with its settings only in <code>.env.local</code>, and a Python app with a <code>Procfile</code>. The <code>vite</code> and <code>next</code> commands were small stand-ins that read the environment first and the file second, as the real ones do. The check confirmed that the agent's key changed staging and the page served its value, that production's run served the value before the approval and the approved value after it, that a fresh session found and stopped both runs, that each app's files were byte for byte unchanged, and that no secret appeared in any output. Real Vite, Next.js and Flask were not run, and no real agent session asked for the run: the agent's commands ran on its key from a script.</p>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>0 extra tokens on source code</b></span><span class="term-val">~19 ms local Go hook runs outside the LLM on every normal code edit; prompt caching stays intact.</span></div>
+  <div class="term-row"><span class="term-ok"><b>~40 tokens on a collision</b></span><span class="term-val">Injects only the recorded reason when a setting is about to be overwritten, stopping silent regressions before disk.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
+  <h3>Start offline in 10 seconds, connect a hub whenever you want staging &amp; prod gates</h3>
+  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="story-25-alice-bob-hardened.html">← Story 25</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="story-27-production-waits.html">Story 27 →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-26-staging-in-your-own-app.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

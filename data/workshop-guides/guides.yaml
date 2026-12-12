@@ -190,7 +190,7 @@ spec:
     summary: Render your own chart and values, an AI-written one included, then check, diff, adapt a field,
       and keep the reviewed objects for your own Argo CD or Flux.
     page: d/docs/user/workshop-byo-charts-guide.html
-    command: "cub helm template nginx oci://registry-1.docker.io/bitnamicharts/nginx --version 24.0.2 --namespace nginx --values examples/byo-helm-values/reviewed-values.yaml --output-dir ./rendered"
+    command: "helm template nginx oci://registry-1.docker.io/bitnamicharts/nginx --version 24.0.2 --namespace nginx --values examples/byo-helm-values/reviewed-values.yaml --output-dir ./rendered"
   - id: send-a-public-chart
     group: helm-questions
     title: Send a missing or broken public chart

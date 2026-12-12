@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One ConfigHub · AI Operations Factory Journey (8 Slides)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --paper: #fbfaf7;
+  --white: #ffffff;
+  --tint: #f2f0ea;
+  --obsidian: #151412;
+  --obsidian-2: #1f1d1a;
+  --ink: #171614;
+  --muted: #625d57;
+  --on-dark: #f7f5f0;
+  --on-dark-muted: #9e9890;
+  --accent: #b83b04;
+  --amber: #e6a817;
+  --sage: #679b93;
+  --rule: #e2dfd7;
+  --rule-dark: #2c2925;
+  --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --display: "Space Grotesk", "DM Sans", -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: #e6e3db;
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.deck-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 42px;
+  background: rgba(21, 20, 18, 0.96);
+  color: var(--on-dark);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.2rem;
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em;
+  z-index: 100;
+}
+.deck-bar a { color: var(--amber); text-decoration: none; }
+.deck-bar a:hover { text-decoration: underline; }
+.deck-controls { display: flex; align-items: center; gap: 0.55rem; }
+.deck-btn {
+  background: #26231f; color: var(--on-dark);
+  border: 1px solid #3c3832; border-radius: 3px;
+  padding: 0.22rem 0.58rem;
+  font-family: var(--mono); font-size: 0.68rem; cursor: pointer;
+}
+.deck-btn:hover { background: #36322d; }
+
+.stage {
+  min-height: 100vh;
+  padding: 62px 24px 36px;
+  display: flex; flex-direction: column; align-items: center; gap: 26px;
+}
+
+.slide {
+  width: 1120px; max-width: 100%; height: 630px;
+  background: var(--paper);
+  border: 1px solid #d7d3c8;
+  box-shadow: 0 10px 28px rgba(21, 20, 18, 0.08);
+  padding: 36px 54px 28px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+.slide.dark {
+  background: var(--obsidian);
+  color: var(--on-dark);
+  border-color: #2c2925;
+}
+
+.hd {
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--rule);
+}
+.slide.dark .hd { color: var(--on-dark-muted); border-bottom-color: var(--rule-dark); }
+.wordmark {
+  font-family: var(--display); font-weight: 700; font-size: 0.82rem;
+  letter-spacing: 0.06em; color: var(--ink);
+  display: inline-flex; align-items: center; gap: 0.45rem;
+}
+.slide.dark .wordmark { color: var(--on-dark); }
+
+.ft {
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em;
+  color: var(--muted); padding-top: 10px; border-top: 1px solid var(--rule);
+}
+.slide.dark .ft { color: var(--on-dark-muted); border-top-color: var(--rule-dark); }
+
+h1 {
+  font-family: var(--display); font-size: 3.35rem; font-weight: 600;
+  line-height: 1.03; letter-spacing: -0.035em; margin: 0 0 18px;
+}
+h2 {
+  font-family: var(--display); font-size: 2.15rem; font-weight: 600;
+  line-height: 1.09; letter-spacing: -0.03em; margin: 0 0 10px;
+}
+.sub {
+  font-size: 1.04rem; line-height: 1.52; color: #3d3935; margin: 0;
+  max-width: 62ch;
+}
+.slide.dark .sub { color: #c7c2ba; }
+
+.tag {
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 8px;
+  font-weight: 600;
+}
+.slide.dark .tag { color: var(--amber); }
+
+code {
+  font-family: var(--mono); font-size: 0.86em;
+  background: rgba(23, 22, 20, 0.06); padding: 0.06rem 0.3rem; border-radius: 2px;
+}
+.slide.dark code { background: rgba(255,255,255,0.09); color: var(--on-dark); }
+
+/* Slide 1: Cover asymmetric split */
+.cover-grid {
+  display: grid; grid-template-columns: 1.32fr 0.92fr; gap: 56px;
+  align-items: center; flex: 1; padding: 12px 0;
+}
+.steps-v {
+  border-left: 1px solid var(--rule-dark); padding-left: 24px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+.step-v-t {
+  font-family: var(--mono); font-size: 0.68rem; color: var(--amber);
+  letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 3px;
+}
+.step-v-h { font-weight: 600; font-size: 1rem; color: var(--on-dark); margin: 0 0 2px; }
+.step-v-p { font-size: 0.85rem; color: var(--on-dark-muted); margin: 0; line-height: 1.4; }
+
+/* Slide 2: Plain value points left + dead-simple terminal example right */
+.split-45-55 {
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 44px;
+  align-items: center; flex: 1; margin-top: 8px;
+}
+.beats { display: flex; flex-direction: column; gap: 18px; }
+.beat { border-left: 2px solid var(--rule); padding-left: 16px; }
+.beat.beat-hit { border-left-color: var(--accent); }
+.beat-h {
+  font-family: var(--display); font-size: 1.04rem; font-weight: 600;
+  color: var(--ink); margin: 0 0 4px; letter-spacing: -0.01em;
+}
+.beat.beat-hit .beat-h { color: var(--accent); }
+.beat p { font-size: 0.91rem; line-height: 1.5; color: #3d3935; margin: 0; }
+
+.term {
+  background: #12141a; color: #e2e8f0; border-radius: 8px;
+  border: 1px solid #262c3a; padding: 18px 20px;
+  font-family: var(--mono); font-size: 0.78rem; line-height: 1.65;
+}
+.term-hd {
+  display: flex; justify-content: space-between; color: #64748b;
+  font-size: 0.68rem; padding-bottom: 10px; margin-bottom: 12px;
+  border-bottom: 1px solid #232938;
+}
+.t-dim { color: #64748b; }
+.t-ok { color: #4ade80; }
+.t-warn { color: #fbbf24; }
+.t-bad { color: #f87171; }
+.t-sky { color: #38bdf8; }
+
+/* Slide 3: Real audit table left + clean editorial prose right */
+.split-58-42 {
+  display: grid; grid-template-columns: 1.28fr 0.85fr; gap: 44px;
+  align-items: start; margin-top: 18px; flex: 1;
+}
+.audit-wrap {
+  background: var(--white); border: 1px solid #dad6cc;
+  padding: 18px 20px;
+}
+.audit-hd {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+  padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--rule);
+}
+.audit-tbl { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+.audit-tbl td {
+  padding: 10px 6px 10px 0; border-bottom: 1px solid #efede7; vertical-align: top;
+}
+.audit-tbl tr:last-child td { border-bottom: none; }
+.a-agent { font-family: var(--mono); font-size: 0.76rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.a-sub { display: block; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.a-st { font-family: var(--mono); font-size: 0.7rem; white-space: nowrap; text-align: right; }
+.st-ok { color: #15803d; }
+.st-hold { color: var(--accent); font-weight: 600; }
+
+.prose-col h3 { font-size: 0.98rem; font-weight: 700; margin: 0 0 6px; }
+.prose-col p { font-size: 0.9rem; line-height: 1.55; color: #3d3935; margin: 0 0 18px; }
+
+/* Slide 4: Clean before/after comparison table */
+.cmp-tbl {
+  width: 100%; border-collapse: collapse; margin: 16px 0 14px; font-size: 0.89rem;
+}
+.cmp-tbl th {
+  text-align: left; font-family: var(--mono); font-size: 0.68rem;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted);
+  padding: 0 14px 10px 0; border-bottom: 2px solid var(--ink);
+}
+.cmp-tbl td {
+  padding: 15px 14px 15px 0; border-bottom: 1px solid var(--rule);
+  vertical-align: top; line-height: 1.48;
+}
+.cmp-tbl td:first-child { font-weight: 700; width: 22%; color: var(--ink); }
+.cmp-tbl td:nth-child(2) { width: 39%; color: #57534e; }
+.cmp-tbl td:nth-child(3) { width: 39%; color: var(--ink); font-weight: 500; }
+.analogy {
+  font-style: italic; font-size: 0.96rem; color: #44403c;
+  border-left: 3px solid var(--accent); padding-left: 14px; margin: 6px 0 0;
+}
+
+/* Slide 5: Obsidian architecture diagram + quiet 2-col split */
+.two-quiet {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  border-top: 1px solid var(--rule-dark); padding-top: 18px; margin-top: 12px;
+}
+.two-quiet h3 { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin: 0 0 8px; }
+.two-quiet p { font-size: 0.9rem; line-height: 1.55; color: #d6d3d1; margin: 0; }
+
+/* Slide 6: 3 doors SVG left + concrete spec sheet right */
+.spec-list { border-top: 2px solid var(--ink); margin-top: 8px; }
+.spec-row {
+  display: grid; grid-template-columns: 7.5rem 1fr; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--rule);
+  font-size: 0.89rem; line-height: 1.45;
+}
+.spec-k { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
+
+/* Slide 7: Hairline ledger */
+.ledger { width: 100%; border-collapse: collapse; margin-top: 18px; }
+.ledger th {
+  text-align: left; font-family: var(--mono); font-size: 0.68rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  padding: 0 16px 10px 0; border-bottom: 2px solid var(--ink);
+}
+.ledger td {
+  padding: 16px 16px 16px 0; border-bottom: 1px solid var(--rule);
+  vertical-align: top; font-size: 0.9rem; line-height: 1.5;
+}
+.ledger td:first-child { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); font-weight: 600; width: 14%; }
+.ledger td:nth-child(2) { width: 32%; font-weight: 600; }
+.ledger td:nth-child(3) { width: 54%; color: #3d3935; }
+
+/* Slide 8: Owner table */
+.own-tbl { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.own-tbl th {
+  text-align: left; font-family: var(--mono); font-size: 0.68rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-dark-muted);
+  padding: 0 14px 10px 0; border-bottom: 1px solid #44403c;
+}
+.own-tbl td {
+  padding: 11px 14px 11px 0; border-bottom: 1px solid var(--rule-dark);
+  vertical-align: top; font-size: 0.88rem; line-height: 1.42; color: #e7e5e4;
+}
+.own-tbl td:first-child { font-weight: 700; color: var(--on-dark); width: 18%; white-space: nowrap; }
+.own-tbl td:nth-child(2) { width: 35%; }
+.own-tbl td:nth-child(3) { width: 32%; color: var(--on-dark-muted); }
+.own-tbl td:nth-child(4) { width: 15%; font-family: var(--mono); font-size: 0.72rem; color: var(--amber); text-align: right; white-space: nowrap; }
+
+body.present .stage { padding: 56px 20px 20px; justify-content: center; }
+body.present .slide { display: none; }
+body.present .slide.active { display: flex; }
+
+@media print {
+  @page { size: 1120px 630px; margin: 0; }
+  .deck-bar { display: none !important; }
+  body, html { background: #fff; }
+  .stage { padding: 0; gap: 0; display: block; }
+  .slide {
+    display: flex !important; width: 1120px; height: 630px;
+    border: none; box-shadow: none; page-break-after: always; break-after: page;
+  }
+}
+@media (max-width: 900px) {
+  .slide { height: auto; padding: 26px 22px; }
+  .cover-grid, .split-45-55, .split-58-42, .two-quiet { grid-template-columns: 1fr; gap: 22px; }
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.55rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="deck-bar">
+  <span>CONFIGHUB · AI OPERATIONS FACTORY JOURNEY</span>
+  <div class="deck-controls">
+    <button class="deck-btn" id="btnPrev" type="button">← Prev</button>
+    <span id="slideCounter">ALL · 8 SLIDES</span>
+    <button class="deck-btn" id="btnNext" type="button">Next →</button>
+    <button class="deck-btn" id="btnMode" type="button">Present</button>
+    <button class="deck-btn" onclick="window.print()" type="button">PDF</button>
+    <a href="../index.html">Home ↗</a>
+    <a href="with/index.html">Guides ↗</a>
+    <a href="index.html">Brief ↗</a>
+  </div>
+</div>
+
+<main class="stage">
+
+  <!-- SLIDE 01: ASYMMETRIC EDITORIAL COVER -->
+  <section class="slide dark active" data-slide="1">
+    <div class="hd">
+      <span class="wordmark">
+        <svg width="18" height="18" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#e6a817"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#e6a817"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#e6a817"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#e6a817" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#e6a817" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#e6a817" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        CONFIGHUB
+      </span>
+      <span>CUSTOMER JOURNEY &amp; PLAN · DEC 2026</span>
+    </div>
+    <div class="cover-grid">
+      <div>
+        <p class="tag">The Developer Journey → AI Operations Factory</p>
+        <h1>One durable config layer — from your first app to production fleets.</h1>
+        <p class="sub">Nobody wakes up to build an "AI Operations Factory." You get there from the tools you already use: deploying, updating, and patching apps with Claude Code, Codex, Antigravity, Vercel, Stripe, and Daytona on durable config and context — then scaling to multiple agents and 50-cluster fleets.</p>
+      </div>
+      <div class="steps-v">
+        <div>
+          <p class="step-v-t">01 · Day 1 · Ship &amp; patch apps</p>
+          <p class="step-v-h">Deploy with durable config &amp; context</p>
+          <p class="step-v-p">Deploy, tune, and patch apps on Vercel, Stripe, Fly, and Daytona — every edit remembers why, and prod waits.</p>
+        </div>
+        <div>
+          <p class="step-v-t">02 · Week 1 · Multiple agents</p>
+          <p class="step-v-h">Run parallel agents in sync</p>
+          <p class="step-v-p">Claude Code, Codex, and Antigravity share live config across Rex, worktrees, and teammates — zero silent reverts.</p>
+        </div>
+        <div>
+          <p class="step-v-t">03 · Month 1 · Starters &amp; fleets</p>
+          <p class="step-v-h">Patch apps &amp; clusters safely</p>
+          <p class="step-v-p">Roll linked starter fixes, CVE patches, and rightsizing across 50 clusters without 50 pull requests.</p>
+        </div>
+        <div>
+          <p class="step-v-t">04 · Quarter 1 · Organization</p>
+          <p class="step-v-h">The Agent Operations Factory</p>
+          <p class="step-v-p">The inner OODA loop runs on explicit intent and field-level guards; the outer loop turns every review into durable policy.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ft">
+      <span>SLIDES 02–05: FROM DAY-1 INNER LOOP TO OPERATIONS FACTORY · SLIDES 06–08: 5 PRIMITIVES &amp; GETTING STARTED</span>
+      <span>01 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 02: STAGE 1 — CLEAR DAY 1 VALUE + REAL ATTACHMENTS -->
+  <section class="slide" data-slide="2">
+    <div class="hd">
+      <span class="wordmark">CONFIGHUB</span>
+      <span>STAGE 1 · SOLO DEVELOPER</span>
+    </div>
+    <div>
+      <p class="tag">Day 1 · Build, deploy, update &amp; patch with your tools</p>
+      <h2>Deploy and update apps safely — with durable config in 10 seconds.</h2>
+      <p class="sub">Start with the tools you already use: Claude Code, Codex, and Antigravity paired with Vercel, Stripe, Fly.io, Daytona, and <code>nono</code>. Test changes in previews or sandboxes, patch settings with context, and ship prod only when you approve.</p>
+    </div>
+    <div class="split-45-55">
+      <div class="beats">
+        <div class="beat">
+          <p class="beat-h">Stops silent overwrites &amp; live-key leaks</p>
+          <p>Tracks <code>.env</code>, YAML, and deploy settings — blocks <code>sk_live_*</code> before boot in <code>nono</code> and stops agents from undoing yesterday's fix.</p>
+        </div>
+        <div class="beat beat-hit">
+          <p class="beat-h">Holds direct production commands</p>
+          <p>Pauses <code>vercel env add ... production</code>, <code>vercel --prod -e</code>, and <code>fly secrets set</code> before they run — lighting up Rex pane badges and mobile alerts via OSC 7501.</p>
+        </div>
+        <div class="beat">
+          <p class="beat-h">Zero lock-in, ready to grow</p>
+          <p>No account, no server, and Git stays untouched. Uninstall tomorrow — or move that history to your team when ready.</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-hd">
+          <span>IN YOUR TERMINAL</span>
+          <span>Claude · Codex · AGY · Rex · nono</span>
+        </div>
+        <div><span class="t-sky">&gt;</span> "Add the new Stripe webhook key to .env"</div>
+        <div style="margin-top:12px" class="t-warn">⚠ Agent also tried to reset RATE_LIMIT from 600 → 100</div>
+        <div style="margin-top:10px;color:#f8fafc">ConfigHub paused the write:</div>
+        <div class="t-dim">  Yesterday you raised RATE_LIMIT to 600 to stop</div>
+        <div class="t-dim">  checkout 429 errors during the traffic spike.</div>
+        <div style="margin-top:12px" class="t-ok">✓ Kept RATE_LIMIT=600 · added only the Stripe key</div>
+        <div class="t-dim" style="margin-top:12px;padding-top:10px;border-top:1px solid #232938">Zero Hub (MIT plugin) · runs locally · repo untouched</div>
+      </div>
+    </div>
+    <div class="ft">
+      <span>THE ENTRY DOOR: ATTACH TO REX, NONO, VERCEL, FLY, SUPABASE &amp; STRIPE ON DAY 1</span>
+      <span>02 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 03: STAGE 2 — REAL AUDIT TABLE + PLAIN PROSE -->
+  <section class="slide" data-slide="3">
+    <div class="hd">
+      <span class="wordmark">CONFIGHUB</span>
+      <span>STAGE 2 · ENGINEERING TEAM</span>
+    </div>
+    <div>
+      <p class="tag">Week 1 · Shared live config</p>
+      <h2>Teammates and cloud agents can't read your laptop.</h2>
+      <p class="sub">When more than one person — or a cloud sandbox — works on the same app, one command moves your config into ConfigHub so everyone sees the same live state.</p>
+    </div>
+    <div class="split-58-42">
+      <div class="audit-wrap">
+        <div class="audit-hd">
+          <span>CONFIGHUB · STOREFRONT APP</span>
+          <span>LIVE ACTIVITY LOG</span>
+        </div>
+        <table class="audit-tbl">
+          <tr>
+            <td class="a-agent">Alice · Claude<span class="a-sub">10:02 · laptop</span></td>
+            <td>Raised <code>replicas</code> 2 → 4 and memory to <code>1Gi</code><span class="a-sub">Reason: prepare checkout for Friday sale</span></td>
+            <td class="a-st st-ok">staged</td>
+          </tr>
+          <tr>
+            <td class="a-agent">Bob · Codex<span class="a-sub">10:07 · laptop</span></td>
+            <td>Added <code>STRIPE_WEBHOOK_SECRET</code><span class="a-sub">Saw Alice's setting · kept RATE_LIMIT=600</span></td>
+            <td class="a-st st-ok">applied</td>
+          </tr>
+          <tr>
+            <td class="a-agent">CI · Antigravity<span class="a-sub">10:09 · cloud sandbox</span></td>
+            <td>Tried to cut memory to <code>512Mi</code> in prod<span class="a-sub">Blocked: conflicting change + no prod permission</span></td>
+            <td class="a-st st-hold">blocked</td>
+          </tr>
+        </table>
+      </div>
+      <div class="prose-col">
+        <h3>Every change has a clear owner and reason</h3>
+        <p>Instead of guessing who changed a setting or digging through Slack, you see the exact person, AI tool, and explanation — plus quiet PR config diffs that stay silent on code-only PRs.</p>
+        <h3>Stop pasting <code>.env</code> in Slack</h3>
+        <p>Share staging settings plus capped, expiring OpenAI or Stripe-test proxies in memory (<code>cub env share --proxy</code>), or upgrade to Cloud Hub so teams and cloud sandboxes stay synced permanently.</p>
+      </div>
+    </div>
+    <div class="ft">
+      <span>CONFIG FILES AND AI CONTEXT (AGENTS.MD, RUNBOOKS) STAY TOGETHER IN ONE PLACE</span>
+      <span>03 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 04: STAGE 3 — BEFORE/AFTER OPS TABLE -->
+  <section class="slide" data-slide="4">
+    <div class="hd">
+      <span class="wordmark">CONFIGHUB</span>
+      <span>STAGE 3 · PLATFORM &amp; SRE TEAM</span>
+    </div>
+    <div>
+      <p class="tag">Month 1 · Why existing approaches stall before autonomous remediation</p>
+      <h2>Read-only tools diagnose. ConfigHub safely applies the fix.</h2>
+      <p class="sub">Patching CVEs, revoking excess permissions, and rightsizing 50 clusters require mutating live state — where the three incumbent approaches break down:</p>
+    </div>
+    <table class="cmp-tbl">
+      <thead>
+        <tr>
+          <th style="width:24%">Approach</th>
+          <th style="width:36%">Examples today</th>
+          <th style="width:40%">What happens under autonomous agents</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Read from live</td>
+          <td>AI SREs, observability, dashboards</td>
+          <td>Identifies root cause, then stops at recommendations — cannot safely remediate.</td>
+        </tr>
+        <tr>
+          <td>Write to live ad hoc</td>
+          <td>Point cost/security tools, raw scripts, cluster MCP</td>
+          <td>Causes configuration drift against IaC/CaC, bypasses approvals, high blast radius.</td>
+        </tr>
+        <tr>
+          <td>Write to Git &amp; pipe/fanout</td>
+          <td>Terraform, Helm, Argo/Flux + coding agents</td>
+          <td>Template indirection and repo-level RBAC; high-volume PR reviews collapse into rubber stamps.</td>
+        </tr>
+        <tr>
+          <td style="color:var(--accent)">Governed intent store (ConfigHub)</td>
+          <td>Explicit desired state + curated ops APIs + field-level guards</td>
+          <td>Agents mutate explicit desired state under scoped identities; fleet reconciles cleanly with zero drift.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="analogy">Think of installing Word on a Mac versus editing documents with it: Helm and Git install the app; ConfigHub is the governed inner loop for live operations afterward.</p>
+    <div class="ft">
+      <span>ADDITIVE ON DAY 1 · THE SAFE PLACE FOR POST-INSTALL OPERATIONS ON DAY 2</span>
+      <span>04 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 05: STAGE 4 — OBSIDIAN ARCHITECTURE DIAGRAM -->
+  <section class="slide dark" data-slide="5">
+    <div class="hd">
+      <span class="wordmark">CONFIGHUB</span>
+      <span>STAGE 4 · ORGANIZATION</span>
+    </div>
+    <div>
+      <p class="tag">Quarter 1 · The Agent Operations Factory · Two Compounding Loops</p>
+      <h2>An inner OODA loop for live ops. An outer loop that compounds safety.</h2>
+    </div>
+    <svg viewBox="0 0 1012 216" width="100%" height="216" role="img" aria-label="Agent Operations Factory inner OODA loop and outer improvement loop" style="margin:2px 0">
+      <!-- Box 1: Agents -->
+      <rect x="2" y="10" width="218" height="142" rx="6" fill="#1f1d1a" stroke="#3c3832" stroke-width="1.5"/>
+      <text x="18" y="34" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">01 · SCOPED AGENTS (#4)</text>
+      <text x="18" y="60" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Local &amp; Cloud Agents</text>
+      <text x="18" y="84" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Claude, Codex, AGY, SRE bots</text>
+      <text x="18" y="104" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">First-class agent identities</text>
+      <text x="18" y="132" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="11">scoped to fields, not repos</text>
+
+      <!-- Arrow 1 -->
+      <line x1="220" y1="81" x2="264" y2="81" stroke="#625d57" stroke-width="1.5"/>
+      <polygon points="264,76 274,81 264,86" fill="#e6a817"/>
+
+      <!-- Box 2: ConfigHub Control Plane -->
+      <rect x="276" y="10" width="248" height="142" rx="6" fill="#1f1d1a" stroke="#e6a817" stroke-width="1.75"/>
+      <text x="292" y="34" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">02 · CONTROL PLANE (#1–#3)</text>
+      <text x="292" y="60" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Explicit Intent &amp; Guards</text>
+      <text x="292" y="84" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">Queryable intent store (no CaC)</text>
+      <text x="292" y="104" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12.5">Curated ops APIs &amp; field guards</text>
+      <text x="292" y="132" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="11">exact diff + actor + reason</text>
+
+      <!-- Arrow 2 -->
+      <line x1="524" y1="81" x2="568" y2="81" stroke="#625d57" stroke-width="1.5"/>
+      <polygon points="568,76 578,81 568,86" fill="#e6a817"/>
+
+      <!-- Box 3: Human Gate -->
+      <rect x="580" y="10" width="204" height="142" rx="6" fill="#1f1d1a" stroke="#679b93" stroke-width="1.5"/>
+      <text x="596" y="34" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">03 · HUMAN GATE</text>
+      <text x="596" y="60" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">One-Tap Approval</text>
+      <text x="596" y="84" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Review on desktop or phone</text>
+      <text x="596" y="104" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Full context, no noisy PRs</text>
+      <text x="596" y="132" fill="#679b93" font-family="IBM Plex Mono, monospace" font-size="11">approve or reject once</text>
+
+      <!-- Arrow 3 -->
+      <line x1="784" y1="81" x2="828" y2="81" stroke="#625d57" stroke-width="1.5"/>
+      <polygon points="828,76 838,81 828,86" fill="#679b93"/>
+
+      <!-- Box 4: Delivery -->
+      <rect x="840" y="10" width="170" height="142" rx="6" fill="#1f1d1a" stroke="#3c3832" stroke-width="1.5"/>
+      <text x="856" y="34" fill="#a8a29e" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1">04 · FLEET (#5)</text>
+      <text x="856" y="60" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Governed Live State</text>
+      <text x="856" y="84" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Argo CD, Flux, or CLI</text>
+      <text x="856" y="104" fill="#a8a29e" font-family="DM Sans, sans-serif" font-size="12.5">Fleet read + curated actions</text>
+      <text x="856" y="132" fill="#f7f5f0" font-family="IBM Plex Mono, monospace" font-size="11">instant OCI rollout</text>
+
+      <!-- Outer Improvement Loop return path -->
+      <path d="M 925 152 L 925 186 L 400 186 L 400 158" fill="none" stroke="#e6a817" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <polygon points="395,160 400,151 405,160" fill="#e6a817"/>
+      <rect x="444" y="174" width="444" height="24" rx="4" fill="#151412" stroke="#3c3832" stroke-width="1"/>
+      <text x="666" y="190" text-anchor="middle" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="0.4">OUTER IMPROVEMENT LOOP · hardens ops APIs (#2) &amp; field guards (#3)</text>
+    </svg>
+    <div class="two-quiet">
+      <div>
+        <h3>Inner OODA loop (all 5 primitives)</h3>
+        <p>Agents observe live fleet state (#5), mutate explicit desired state (#1) through curated operational APIs (#2), stay bounded by field-level validations and agent identities (#3–#4), and wait cleanly for human approval when gates require it.</p>
+      </div>
+      <div>
+        <h3>Outer improvement loop (compounds #2 &amp; #3)</h3>
+        <p>Every incident, caught revert, or human override hardens operational APIs (#2) and property-level validations/context (#3). Safe autonomy compounds over time — without fine-tuning LLMs.</p>
+      </div>
+    </div>
+    <div class="ft">
+      <span>NEXT 3 SLIDES: THE 5 CONTROL-PLANE PRIMITIVES, GA VS. PREVIEW &amp; 10-SECOND START</span>
+      <span>05 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 06: ARCHITECTURE — API FIRST, GIT AS EXIT DOOR -->
+  <section class="slide" data-slide="6">
+    <div class="hd">
+      <span class="wordmark">CONFIGHUB</span>
+      <span>ARCHITECTURE · 1 OF 3</span>
+    </div>
+    <div>
+      <p class="tag">Write plane · Why agents don't edit live config via Git PRs</p>
+      <h2>Write through ConfigHub. Keep Git for code &amp; clean export.</h2>
+    </div>
+    <div class="split-58-42" style="margin-top:12px;align-items:center">
+      <svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="How users and agents connect to ConfigHub">
+        <rect x="4" y="18" width="218" height="78" rx="6" fill="#fff7ed" stroke="#b83b04" stroke-width="2"/>
+        <text x="18" y="42" fill="#b83b04" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">PRIMARY · AGENTS &amp; CLI</text>
+        <text x="18" y="64" fill="#171614" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Plugin + ConfigHub API</text>
+        <text x="18" y="83" fill="#44403c" font-family="DM Sans, sans-serif" font-size="11.5">Direct writes, zero Git toil</text>
+
+        <rect x="4" y="124" width="218" height="82" rx="6" fill="#ffffff" stroke="#d7d3c8" stroke-width="1.5"/>
+        <text x="18" y="148" fill="#625d57" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">PRIMARY · OPERATORS</text>
+        <text x="18" y="170" fill="#171614" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Web UI &amp; Automation</text>
+        <text x="18" y="191" fill="#625d57" font-family="DM Sans, sans-serif" font-size="11.5">Bulk edits, links &amp; approvals</text>
+
+        <rect x="4" y="234" width="218" height="78" rx="6" fill="#f7f5f0" stroke="#a8a29e" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="18" y="258" fill="#625d57" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">OPTIONAL · NO LOCK-IN</text>
+        <text x="18" y="280" fill="#171614" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Git Import &amp; Export</text>
+        <text x="18" y="299" fill="#625d57" font-family="DM Sans, sans-serif" font-size="11.5">Bring config in, mirror it out</text>
+
+        <path d="M 222 57 C 268 57, 268 165, 306 165" fill="none" stroke="#b83b04" stroke-width="2.2"/>
+        <path d="M 222 165 L 306 165" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+        <path d="M 222 273 C 268 273, 268 165, 306 165" fill="none" stroke="#a8a29e" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <polygon points="306,159 318,165 306,171" fill="#b83b04"/>
+
+        <rect x="320" y="34" width="236" height="262" rx="8" fill="#151412"/>
+        <text x="338" y="64" fill="#e6a817" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1">5 CONTROL-PLANE PRIMITIVES</text>
+        <text x="338" y="92" fill="#f7f5f0" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600">Governed Intent Store</text>
+        <line x1="338" y1="110" x2="538" y2="110" stroke="#2c2925" stroke-width="1"/>
+        <text x="338" y="136" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12">1. Explicit intent store (no CaC)</text>
+        <text x="338" y="164" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12">2. Curated ops mutation APIs</text>
+        <text x="338" y="192" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12">3. Property-level guards &amp; context</text>
+        <text x="338" y="220" fill="#d6d3d1" font-family="DM Sans, sans-serif" font-size="12">4. Fine-grained agent identities</text>
+        <text x="338" y="248" fill="#679b93" font-family="DM Sans, sans-serif" font-size="12">5. Governed live fleet state &amp; actions</text>
+        <text x="338" y="276" fill="#a8a29e" font-family="IBM Plex Mono, monospace" font-size="10">inner OODA: 1–5 · outer loop: 2 &amp; 3</text>
+      </svg>
+      <div>
+        <p class="sub" style="margin-bottom:14px">Asking coding agents to edit live config with <code>git pull</code> and <code>git push</code> produces merge conflicts, stale state, and 50 noisy YAML PRs.</p>
+        <div class="spec-list">
+          <div class="spec-row"><span class="spec-k">Helm &amp; Git</span><span>Package templates and base defaults; upstream chart upgrades import as a new base revision without wiping guarded overrides.</span></div>
+          <div class="spec-row"><span class="spec-k">ConfigHub</span><span>Holds rendered per-cluster Units, <code>cub unit set-guard</code> locks, atomic ChangeSets, and one-tap human approvals.</span></div>
+          <div class="spec-row"><span class="spec-k">Argo / Flux</span><span>Reconciles immutable, digest-pinned OCI artifacts published by ConfigHub — zero field-ownership tug-of-war.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ft">
+      <span>CLEAR BOUNDARY: GIT TRACKS CODE · CONFIGHUB TRACKS LIVE CONFIGURATION &amp; APPROVALS</span>
+      <span>06 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 07: GA TODAY VS. PREVIEW -->
+  <section class="slide" data-slide="7">
+    <div class="hd">
+      <span class="wordmark">CONFIGHUB</span>
+      <span>CAPABILITY MATRIX · 2 OF 3</span>
+    </div>
+    <div>
+      <p class="tag">Honest maturity boundary · v0.99.63</p>
+      <h2>What ships today (GA) vs. what is in preview.</h2>
+      <p class="sub">Start offline in 10 seconds with zero server dependencies, then adopt Cloud Hub and fleet governance as your team grows:</p>
+    </div>
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>Available today (GA)</th>
+          <th>In preview / active work</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01 · ZERO HUB</td>
+          <td>Offline 19 ms hooks, pre-write undo hold, field locks, OSC 7501 Rex alerts, <code>cub env share --proxy</code>, OCI bundles (<code>cub bundle</code>), quiet PR Action.</td>
+          <td>Native hooks for Cursor/Windsurf (CLI + PR Action + <code>AGENTS.md</code> work today).</td>
+        </tr>
+        <tr>
+          <td>02 · LOCAL / CLOUD</td>
+          <td>Staging vs. approval-gated prod, <code>cub variant approve --change-order</code> (<code>--tui</code>/<code>--gui</code>/<code>--web</code>), <code>cub agent run --test</code>, zero-loss <code>cub local to-hub</code>, 1:1 Vercel/Fly/SSM delivery.</td>
+          <td>Native Linux/Intel Mac zero-Docker <code>cub-server</code>; unified single-binary <code>cub</code> delegation.</td>
+        </tr>
+        <tr>
+          <td>03 · FLEET OPS</td>
+          <td>Atomic fleet ChangeSets, <code>cub unit list --where</code>, <code>cub unit set-guard</code>, scoped ServiceAccounts (HTTP 403 self-approval refusal), Argo CD / Flux OCI publish.</td>
+          <td>Native Anthropic WAG / OIDC workload-identity exchange; 1-tap Slack ChangeWorkflow buttons.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="ft">
+      <span>MIT LOCAL PLUGIN · OPEN INTENT RECORD SPEC (brief/spec.html) · ZERO LOCK-IN</span>
+      <span>07 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 08: START IN 10 SECONDS -->
+  <section class="slide dark" data-slide="8">
+    <div class="hd">
+      <span class="wordmark">CONFIGHUB</span>
+      <span>GET STARTED · 3 OF 3</span>
+    </div>
+    <div>
+      <p class="tag">Continuous path · Zero Hub → Local Hub → Cloud Hub</p>
+      <h2>Start locally in 10 seconds. Graduate without rewriting anything.</h2>
+      <p class="sub">No account, no server, and no <code>cub</code> CLI required on Day 1. Add a Hub only when you want staging/prod boundaries or team governance:</p>
+    </div>
+    <table class="own-tbl">
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Command</th>
+          <th>What unlocks</th>
+          <th style="text-align:right">Requirement</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1 · Install</td>
+          <td><code>claude plugin install confighub@confighub</code> (or <code>brew install confighub/tap/confighub-plugin</code>)</td>
+          <td>Cross-session <code>.env</code> memory, pre-write undo hold, live-key refusal, direct prod CLI holds</td>
+          <td>OFFLINE · MIT</td>
+        </tr>
+        <tr>
+          <td>2 · Stage</td>
+          <td><code>/confighub:staging</code> (or <code>cub repo attach</code>)</td>
+          <td>Isolated staging previews, quiet PR config review Action, <code>cub agent lock</code></td>
+          <td>LOCAL / ZERO HUB</td>
+        </tr>
+        <tr>
+          <td>3 · Share</td>
+          <td><code>cub env share app --mode test --proxy openai=OPENAI_API_KEY</code></td>
+          <td>In-memory teammate &amp; sandbox onboarding with zero raw API keys on disk or in Slack</td>
+          <td>ZERO SIGNUP</td>
+        </tr>
+        <tr>
+          <td>4 · Scale</td>
+          <td><code>cub auth login &amp;&amp; cub local push</code> (or <code>cub local to-hub --yes --apply-guards</code>)</td>
+          <td>Team Cloud Hub, Web GUI 1-tap approvals, scoped ServiceAccounts, 50-cluster Helm/OCI ops</td>
+          <td>CLOUD HUB</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="ft">
+      <span>START AT confighub.github.io/helm-expt/ai-agents/ · OPEN SPEC AT brief/spec.html</span>
+      <span>08 / 08</span>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('slideCounter');
+  const btnMode = document.getElementById('btnMode');
+  let cur = 0;
+  let presenting = false;
+
+  function update() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    if (presenting) {
+      counter.textContent = `SLIDE ${cur + 1} / ${slides.length}`;
+      btnMode.textContent = 'Scroll';
+    } else {
+      counter.textContent = `ALL · ${slides.length} SLIDES`;
+      btnMode.textContent = 'Present';
+    }
+  }
+  function go(delta) {
+    cur = (cur + delta + slides.length) % slides.length;
+    if (!presenting) slides[cur].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    update();
+  }
+  document.getElementById('btnPrev').addEventListener('click', () => go(-1));
+  document.getElementById('btnNext').addEventListener('click', () => go(1));
+  btnMode.addEventListener('click', () => {
+    presenting = !presenting;
+    document.body.classList.toggle('present', presenting);
+    update();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (presenting && e.key === ' ')) { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    if (e.key === 'p' || e.key === 'P') { presenting = !presenting; document.body.classList.toggle('present', presenting); update(); }
+  });
+  update();
+})();
+</script>
+</body>
+</html>

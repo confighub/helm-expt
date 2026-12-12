@@ -6,6 +6,8 @@
   <title>How the catalog is built, and why the records are shaped this way · ConfigHub Workshop</title>
   <meta name="description" content="How the catalog is built, and why the records are shaped this way: a repository document from the helm-expt proof corpus, rendered for the site.">
   <link rel="canonical" href="https://confighub.github.io/helm-expt/site/d/docs/reference/how-the-catalog-is-built.html">
+  <link rel="sitemap" type="application/xml" href="https://confighub.github.io/helm-expt/site/sitemap.xml">
+  <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub Workshop LLM index">
   <meta property="og:title" content="How the catalog is built, and why the records are shaped this way · ConfigHub Workshop">
   <meta property="og:description" content="How the catalog is built, and why the records are shaped this way: a repository document from the helm-expt proof corpus, rendered for the site.">
   <meta property="og:type" content="website">
@@ -13,32 +15,99 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #221c15;
-      --muted: #6e6659;
-      --faint: #9c9285;
-      --line: #e7e1d6;
-      --line-strong: #d5cec2;
-      --panel: #f3f0e9;
-      --surface-2: #f3f0e9;
-      --accent: #ba3d03;
-      --accent-ink: #a33502;
-      --good: #1f8a4c;
-      --warn: #b5761a;
-      --bad: #c53a3a;
+      --paper: #f8f9fb;
+      --ink: #18243a;
+      --muted: #4e5f75;
+      --faint: #6c7d93;
+      --line: #d0d9e4;
+      --line-strong: #c0cad6;
+      --panel: #eaf0f6;
+      --surface-2: #eaf0f6;
+      --accent: #244896;
+      --accent-ink: #264d9b;
+      --on-accent: #ffffff;
+      --good: #13593f;
+      --good-bg: #e1f4eb;
+      --good-line: #9bd3b8;
+      --warn: #70460b;
+      --warn-bg: #fff1d2;
+      --warn-line: #efca92;
+      --bad: #b42318;
+      --bad-bg: #fee4e2;
+      --bad-line: #f0aaa4;
+      --todo-ink: #335c87;
+      --todo-bg: #f0f6fc;
+      --todo-line: #b5cbe1;
       --surface: #ffffff;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --heading: Inter, ui-sans-serif, system-ui, sans-serif;
-      --term: #0e1419;
+      --heading: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --term: #142238;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --paper: #101a2a;
+        --surface: #172337;
+        --panel: #223247;
+        --surface-2: #223247;
+        --ink: #f0f4fb;
+        --muted: #becde0;
+        --faint: #8fa3bd;
+        --line: #384961;
+        --line-strong: #4a5e78;
+        --accent: #9ec7ff;
+        --accent-ink: #b3d2ff;
+        --on-accent: #152944;
+        --good: #a1eccd;
+        --good-bg: #193e34;
+        --good-line: #2d6b57;
+        --warn: #f8d791;
+        --warn-bg: #3e3322;
+        --warn-line: #6d5530;
+        --bad: #ffb5ac;
+        --bad-bg: #442225;
+        --bad-line: #7a3c41;
+        --todo-ink: #9ec7ff;
+        --todo-bg: #1e3148;
+        --todo-line: #3b5878;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #101a2a;
+      --surface: #172337;
+      --panel: #223247;
+      --surface-2: #223247;
+      --ink: #f0f4fb;
+      --muted: #becde0;
+      --faint: #8fa3bd;
+      --line: #384961;
+      --line-strong: #4a5e78;
+      --accent: #9ec7ff;
+      --accent-ink: #b3d2ff;
+      --on-accent: #152944;
+      --good: #a1eccd;
+      --good-bg: #193e34;
+      --good-line: #2d6b57;
+      --warn: #f8d791;
+      --warn-bg: #3e3322;
+      --warn-line: #6d5530;
+      --bad: #ffb5ac;
+      --bad-bg: #442225;
+      --bad-line: #7a3c41;
+      --todo-ink: #9ec7ff;
+      --todo-bg: #1e3148;
+      --todo-line: #3b5878;
     }
     * { box-sizing: border-box; }
     input, select, textarea { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--sans);
       color: var(--ink);
-      background: var(--surface);
+      background: var(--paper);
       line-height: 1.5;
       font-size: 15px;
     }
@@ -83,6 +152,100 @@
     }
 
     header.hero { padding-top: 44px; padding-bottom: 8px; border-bottom: 0; }
+    .cw-content > header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin: 0 0 24px;
+      padding: clamp(22px, 3.4vw, 38px);
+      border: 0;
+      border-radius: 14px;
+      color: #ffffff;
+      background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
+    }
+    .cw-content > header::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 42%;
+      background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(90deg, transparent, #000 52%);
+    }
+    .cw-content > header h1 { color: #ffffff; letter-spacing: -.035em; }
+    .cw-content > header p { color: #d5e2ef; }
+    .cw-content > header .lead,
+    .cw-content > header .tagline { color: #eef5fb; }
+    .cw-content > header strong { color: #ffffff; }
+    .cw-content > header a { color: #b5eddb; }
+    .cw-content > header code { background: #1c344d; border-color: #3a5670; color: #eef5fb; }
+    .cw-content > header .eyebrow { color: #b5eddb; }
+    .cw-content > header .boundary-chip,
+    .cw-content > header .chips span {
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #486b82;
+      background: #142d42;
+      color: #b5eddb;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+    .cw-content > header .agent-note,
+    .cw-content > header .stat-strip {
+      background: #142d42;
+      border-color: #486b82;
+      color: #d5e2ef;
+    }
+    .cw-content > header .agent-note-label,
+    .cw-content > header .stat-strip strong { color: #b5eddb; }
+    .cw-content > header .button.primary {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #142238;
+    }
+    .cw-content > header .button.secondary {
+      background: rgba(255, 255, 255, .1);
+      border-color: #63808e;
+      color: #ffffff;
+    }
+    .cw-content > header .agent-start {
+      background: #142d42;
+      border-color: #486b82;
+      border-left-color: #99e9ca;
+      color: #eef5fb;
+    }
+    .cw-content > header .agent-start p { color: #e3eff4; }
+    .cw-content > header .agent-start strong { color: #ffffff; }
+    .cw-content > header .card {
+      background: #142d42;
+      border-color: #486b82;
+      border-top-color: #99e9ca;
+      color: #eef5fb;
+    }
+    .cw-content > header .card p,
+    .cw-content > header .card li { color: #d5e2ef; }
+    .cw-content > header .card strong { color: #ffffff; }
+    .cw-content > header ul,
+    .cw-content > header li,
+    .cw-content > header details,
+    .cw-content > header summary { color: #e3eff4; }
+    .cw-content > header summary { font-weight: 600; cursor: pointer; }
+    .cw-content > header .copy-prompt {
+      background: #253a53;
+      color: #f1f6ff;
+      border-color: #526780;
+    }
+    .at-a-glance,
+    .chart-version {
+      border: 1px solid var(--line);
+      border-top: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
     h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.08; letter-spacing: 0; max-width: 950px; }
     h2 { margin: 40px 0 10px; font-size: 1.32rem; letter-spacing: 0; }
     h3 { margin: 0 0 8px; font-size: 1rem; }
@@ -96,10 +259,10 @@
       display: inline-block;
       margin: 0 0 8px;
       padding: 8px 12px;
-      border: 1px solid #f0c36d;
+      border: 1px solid var(--warn-line);
       border-radius: 8px;
-      background: #fff8e5;
-      color: #6d4b00;
+      background: var(--warn-bg);
+      color: var(--warn);
       font-weight: 700;
       letter-spacing: 0;
     }
@@ -151,7 +314,7 @@
       letter-spacing: 0;
     }
     .button.primary {
-      color: #fff;
+      color: var(--on-accent);
       background: var(--accent);
       border-color: var(--accent);
     }
@@ -247,7 +410,7 @@
     .tier h3 { font-size: 1.06rem; }
     .tier p { font-size: .9rem; margin: 0; }
     .tier .badge { align-self: flex-start; border-radius: 999px; font-size: .72rem; padding: 2px 8px; border: 1px solid var(--line); }
-    .tier .badge.now { color: #fff; background: var(--good); border-color: var(--good); }
+    .tier .badge.now { color: var(--good); background: var(--good-bg); border-color: var(--good-line); }
     .tier .badge.planned { color: var(--muted); background: var(--panel); }
     .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
     .card, .metric, .lane {
@@ -274,7 +437,7 @@
       gap: 10px;
       min-height: 100%;
     }
-    .faq-card.later { border-color: #efca92; background: #fffdf8; }
+    .faq-card.later { border-color: var(--warn-line); background: var(--surface); }
     .faq-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
     .faq-head h3 { margin: 0; font-size: 1.06rem; }
     .faq-status {
@@ -286,14 +449,14 @@
       color: var(--muted);
       background: var(--panel);
     }
-    .faq-card.later .faq-status { color: var(--warn); border-color: #efca92; background: #fff8ed; }
+    .faq-card.later .faq-status { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
     .faq-card p { max-width: none; margin: 0; }
     .faq-links { margin-top: auto; font-size: .9rem; }
     .faq-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .faq-card table { font-size: .78rem; }
     .status { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: .78rem; border: 1px solid var(--line); }
-    .status.good { color: var(--good); border-color: #9bd3b8; background: #f0fbf5; }
-    .status.warn { color: var(--warn); border-color: #efca92; background: #fff8ed; }
+    .status.good { color: var(--good); border-color: var(--good-line); background: var(--good-bg); }
+    .status.warn { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
     .matrix-row-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
     .matrix-row-card {
       border: 1px solid var(--line);
@@ -339,15 +502,15 @@
     }
     .lane-pill b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72rem; line-height: 1; }
     .lane-pill em { font-style: normal; font-size: .72rem; line-height: 1.05; max-width: 100%; overflow-wrap: anywhere; }
-    .lane-pill.yes { color: var(--good); border-color: #9bd3b8; background: #f0fbf5; }
-    .lane-pill.watch { color: var(--warn); border-color: #efca92; background: #fff8ed; }
-    .lane-pill.no { color: var(--bad); border-color: #f0aaa4; background: #fff3f2; }
-    .lane-pill.todo { color: #335c87; border-color: #b5cbe1; background: #f0f6fc; }
-    .lane-pill.na, .lane-pill.blank { color: var(--muted); background: #f3f4f6; }
+    .lane-pill.yes { color: var(--good); border-color: var(--good-line); background: var(--good-bg); }
+    .lane-pill.watch { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
+    .lane-pill.no { color: var(--bad); border-color: var(--bad-line); background: var(--bad-bg); }
+    .lane-pill.todo { color: var(--todo-ink); border-color: var(--todo-line); background: var(--todo-bg); }
+    .lane-pill.na, .lane-pill.blank { color: var(--muted); background: var(--panel); }
     .row-links { margin: 0; font-size: .9rem; }
     .lanes, .stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .lane { background: var(--panel); }
-    .bar { height: 7px; border-radius: 999px; background: #e3e9ef; overflow: hidden; margin-top: 12px; }
+    .bar { height: 7px; border-radius: 999px; background: var(--panel); overflow: hidden; margin-top: 12px; }
     .bar span { display: block; height: 100%; background: var(--good); }
     table { border-collapse: collapse; width: 100%; font-size: .9rem; }
     th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
@@ -479,11 +642,11 @@
   .cw-content :is(.button, .route-help > summary, details.deep > summary) { font-size: var(--cw-body); }
   .cw-content :is(p, li, td) > code { border: 0; }
   code, pre, kbd, samp { font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace); }
-  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--paper, var(--bg, var(--surface))) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
   .cw-header .site-chrome { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
   .cw-header .topbar { position: static; border-bottom: 0; background: transparent; backdrop-filter: none; max-width: none; padding: 10px 0; }
-  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 236px minmax(0, 1fr) 216px; gap: 0 40px; align-items: start; }
-  .cw-layout.no-toc { grid-template-columns: 236px minmax(0, 1fr); }
+  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 224px minmax(0, 1fr) 216px; gap: 0 36px; align-items: start; }
+  .cw-layout.no-toc { grid-template-columns: 224px minmax(0, 1fr); }
   .cw-content { min-width: 0; overflow-wrap: anywhere; }
   /* The rule above would split a word across lines in a narrow table column.
      A cell breaks between words. Code, links and mono text may break anywhere,
@@ -528,20 +691,24 @@
 </head>
 <body>
 <a class="cw-skip" href="#cw-content">Skip to content</a>
-<div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="../../../index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="../../../charts/index.html">Configs</a><a href="../../../stack.html">Stacks</a><a href="../../../apps.html">Apps</a><a href="../../../plugins.html">Plugins</a><a href="../../../guides.html">Guides</a><a href="../../../docs.html">Docs</a><a class="nav-cta" href="../../../confighub.html">ConfigHub Server</a></span></nav></div></div>
-<div class="cw-layout">
-<nav class="cw-sidebar" aria-label="Sections"><p class="cw-nav-title"><strong><a href="../../../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../../../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
+<div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="../../../index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="../../../packages.html">Packages</a><a href="../../../../ai-agents/">Coding Agents</a><a href="../../../charts/index.html">Configs</a><a href="../../../stack.html">Stacks</a><a href="../../../apps.html">Apps</a><a href="../../../plugins.html">Plugins</a><a href="../../../guides.html">Guides</a><a href="../../../docs.html">Docs</a><a class="nav-cta" href="../../../confighub.html">ConfigHub Server</a></span></nav></div></div>
+<div class="cw-layout no-toc">
+<nav class="cw-sidebar" aria-label="Sections"><p class="cw-nav-title"><strong><a href="../../../index.html#popular-examples">Five K8s use cases</a></strong></p><ul><li><a href="../../../try-aicr.html">1. GPU Fleets</a></li><li><a href="../../../try.html">2. AI Sandbox on K8s</a></li><li><a href="../../../why-did-helm-ignore-my-values.html">3. AI Operations for K8s</a></li><li><a href="../../../compose-a-stack.html">4. Agentic Platform</a></li><li><a href="../../../charts/index.html">5. Browse the Catalog</a></li></ul>
+    <p class="cw-nav-title"><strong><a href="../../../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../../../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
     <p class="cw-nav-title"><strong><a href="../../../ai.html">AI: Claude and Codex patterns</a></strong></p><ul><li><a href="../../../ai.html#install-skill">Set up my AI agent</a></li><li><a href="../../../ask.html">Check my charts and values</a></li></ul>
     <p class="cw-nav-title"><strong><a href="../../../confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p><ul><li><a href="../../../deploy-one-thing.html">Deploy one thing</a></li><li><a href="../../../how-it-works.html">Promotions and Pipelines</a></li></ul><details open><summary>Docs</summary><ul><li><a href="../../../docs.html">Docs</a></li><li><a href="../../../catalog-docs.html">Catalog docs</a></li><li><a href="../../../config.html">How configuration works</a></li><li><a href="../../../variants.html">Variants</a></li><li><a href="../../../oci.html">OCI shapes</a></li><li><a href="../../../quirks.html">What charts hide</a></li><li><a href="../../../how-confighub-works.html">How ConfigHub works</a></li><li><a href="../../../confighub.html">ConfigHub Server</a></li><li><a href="../../../proof.html">Why trust it</a></li><li><a href="../../../known-gaps.html">Known gaps</a></li><li><a href="../../../matrix.html">Evidence index</a></li><li><a href="../../../kubara-and-confighub.html">Kubara and ConfigHub, explained</a></li><li><a href="../../../aicr-configurations.html">Where an AICR configuration comes from</a></li><li><a href="../../../agents-maintain-the-catalog.html">How agents help maintain the Catalog</a></li><li><a href="../../../public-questions.html">What happens to a public question</a></li><li><a href="../../../d/docs/user/what-config-workshop-is.html">What ConfigHub Workshop is</a></li><li><a href="../../../offering.html">Offering</a></li></ul></details>
+<details><summary>Packages</summary><ul><li><a href="../../../packages.html">Install a package</a></li><li><a href="../../../packages.html#every-package">Every package</a></li></ul></details>
 <details><summary>Configs</summary><ul><li><a href="../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../charts/index.html">Find a configuration</a></li><li><a href="../../../did-this-chart-version-change.html">Did a version change?</a></li><li><a href="../../../did-your-bitnami-chart-stop-pulling.html">Did a chart stop pulling?</a></li><li><a href="../../../why-did-helm-ignore-my-values.html">Why did Helm ignore my values?</a></li></ul></details>
 <details><summary>Stacks</summary><ul><li><a href="../../../stack.html">Every stack</a></li><li><a href="../../../compose-a-stack.html">Compose and check a stack</a></li><li><a href="../../../eks-inference.html">Try an EKS GPU inference platform</a></li><li><a href="../../../try-aicr.html">Try NVIDIA AICR for GPUs</a></li><li><a href="../../../d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html">One AICR v1.0.0 recipe</a></li></ul></details>
 <details><summary>Apps</summary><ul><li><a href="../../../apps.html">Every app</a></li><li><a href="../../../put-an-app-on-a-platform.html">Put an app on a platform</a></li><li><a href="../../../testing.html">Find a starting configuration</a></li></ul></details>
 <details><summary>Plugins</summary><ul><li><a href="../../../plugins.html">Every cub plugin</a></li><li><a href="../../../bring-kubara-into-confighub.html">Bring Kubara's managed add-ons into ConfigHub</a></li></ul></details>
 <details><summary>Guides</summary><ul><li><a href="../../../guides.html">Every Guide</a></li><li><a href="../../../d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a></li><li><a href="../../../apps.html#before-and-after">See a Helm, Kustomize, Argo CD or Flux config before and after</a></li><li><a href="../../../journey-values-did-nothing.html">Helm ignores my values</a></li><li><a href="../../../journey-preserve-my-fixes.html">AI overwrites my fixes</a></li><li><a href="../../../journey-what-my-app-needs.html">My app does not fit my platform</a></li><li><a href="../../../journey-before-gitops.html">My chart behaves differently in GitOps</a></li><li><a href="../../../journey-installs-never-starts.html">My app installs but will not start</a></li><li><a href="../../../try.html">Try it: Redis in ten minutes</a></li><li><a href="../../../redis-walkthrough.html">Detailed Redis walkthrough</a></li><li><a href="../../../demo.html">The ten-minute demo</a></li><li><a href="../../../ai.html">Use with your AI</a></li><li><a href="../../../ask.html">Is my configuration right?</a></li><li><a href="../../../deploy-with-flux-or-argo.html">Run it with Flux, Argo CD, or kubectl</a></li><li><a href="../../../promote.html">Promote my config</a></li><li><a href="../../../does-cluster-match-approved-config.html">Does the cluster match?</a></li><li><a href="../../../why-do-dev-and-prod-differ.html">Why do dev and prod differ?</a></li><li><a href="../../../how-it-works.html">Release, promote and roll back</a></li><li><a href="../../../ai-chaos-in-production.html">Can AI fix my fleet and prevent the next outage?</a></li><li><a href="../../../see-what-is-running.html">See what is running with cub scout</a></li><li><a href="../../../view-and-change-config-with-uis.html">View and change configuration with ConfigHub UIs</a></li><li><a href="../../../bring-sveltos-into-confighub.html">Bring your Sveltos fleet into ConfigHub</a></li><li><a href="../../../bring-argo-into-confighub.html">Bring your Argo CD apps into ConfigHub</a></li><li><a href="../../../bring-flux-into-confighub.html">Bring your Flux fleet into ConfigHub</a></li><li><a href="../../../check-a-claim-yourself.html">Check a claim yourself</a></li><li><a href="../../../take-a-config-further.html">Take a config further</a></li><li><a href="../../../change-a-config-safely.html">Change a config safely</a></li><li><a href="../../../handle-hooks-and-crds.html">Handle hooks and CRDs</a></li><li><a href="../../../operate-a-fleet.html">Operate a fleet</a></li><li><a href="../../../build-a-confighub-app.html">Build a ConfigHub App</a></li><li><a href="../../../send-a-public-chart.html">Send a missing or broken public chart</a></li><li><a href="../../../choose-a-tool.html">Choose a tool and start</a></li><li><a href="../../../deploy-one-thing.html">Deploy one thing, and look before you do</a></li><li><a href="../../../eks-inference.html">Try an EKS GPU inference platform on your laptop</a></li><li><a href="../../../nvke.html">See GPU add-ons on NVKE clusters</a></li></ul></details></nav>
 <div class="cw-content" id="cw-content" tabindex="-1">
-<details class="cw-mobile-nav"><summary>Browse Docs</summary><p class="cw-nav-title"><strong><a href="../../../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../../../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
+<details class="cw-mobile-nav"><summary>Browse Docs</summary><p class="cw-nav-title"><strong><a href="../../../index.html#popular-examples">Five K8s use cases</a></strong></p><ul><li><a href="../../../try-aicr.html">1. GPU Fleets</a></li><li><a href="../../../try.html">2. AI Sandbox on K8s</a></li><li><a href="../../../why-did-helm-ignore-my-values.html">3. AI Operations for K8s</a></li><li><a href="../../../compose-a-stack.html">4. Agentic Platform</a></li><li><a href="../../../charts/index.html">5. Browse the Catalog</a></li></ul>
+    <p class="cw-nav-title"><strong><a href="../../../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../../../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
     <p class="cw-nav-title"><strong><a href="../../../ai.html">AI: Claude and Codex patterns</a></strong></p><ul><li><a href="../../../ai.html#install-skill">Set up my AI agent</a></li><li><a href="../../../ask.html">Check my charts and values</a></li></ul>
     <p class="cw-nav-title"><strong><a href="../../../confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p><ul><li><a href="../../../deploy-one-thing.html">Deploy one thing</a></li><li><a href="../../../how-it-works.html">Promotions and Pipelines</a></li></ul><details open><summary>Docs</summary><ul><li><a href="../../../docs.html">Docs</a></li><li><a href="../../../catalog-docs.html">Catalog docs</a></li><li><a href="../../../config.html">How configuration works</a></li><li><a href="../../../variants.html">Variants</a></li><li><a href="../../../oci.html">OCI shapes</a></li><li><a href="../../../quirks.html">What charts hide</a></li><li><a href="../../../how-confighub-works.html">How ConfigHub works</a></li><li><a href="../../../confighub.html">ConfigHub Server</a></li><li><a href="../../../proof.html">Why trust it</a></li><li><a href="../../../known-gaps.html">Known gaps</a></li><li><a href="../../../matrix.html">Evidence index</a></li><li><a href="../../../kubara-and-confighub.html">Kubara and ConfigHub, explained</a></li><li><a href="../../../aicr-configurations.html">Where an AICR configuration comes from</a></li><li><a href="../../../agents-maintain-the-catalog.html">How agents help maintain the Catalog</a></li><li><a href="../../../public-questions.html">What happens to a public question</a></li><li><a href="../../../d/docs/user/what-config-workshop-is.html">What ConfigHub Workshop is</a></li><li><a href="../../../offering.html">Offering</a></li></ul></details>
+<details><summary>Packages</summary><ul><li><a href="../../../packages.html">Install a package</a></li><li><a href="../../../packages.html#every-package">Every package</a></li></ul></details>
 <details><summary>Configs</summary><ul><li><a href="../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../charts/index.html">Find a configuration</a></li><li><a href="../../../did-this-chart-version-change.html">Did a version change?</a></li><li><a href="../../../did-your-bitnami-chart-stop-pulling.html">Did a chart stop pulling?</a></li><li><a href="../../../why-did-helm-ignore-my-values.html">Why did Helm ignore my values?</a></li></ul></details>
 <details><summary>Stacks</summary><ul><li><a href="../../../stack.html">Every stack</a></li><li><a href="../../../compose-a-stack.html">Compose and check a stack</a></li><li><a href="../../../eks-inference.html">Try an EKS GPU inference platform</a></li><li><a href="../../../try-aicr.html">Try NVIDIA AICR for GPUs</a></li><li><a href="../../../d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html">One AICR v1.0.0 recipe</a></li></ul></details>
 <details><summary>Apps</summary><ul><li><a href="../../../apps.html">Every app</a></li><li><a href="../../../put-an-app-on-a-platform.html">Put an app on a platform</a></li><li><a href="../../../testing.html">Find a starting configuration</a></li></ul></details>
@@ -553,6 +720,7 @@
     <p class="lead">This page holds the reasoning that used to sit on the reference pages. The pages link here so a person mid-task gets the lookup, and a person asking why gets this. You can also <a href="../../../../docs/reference/how-the-catalog-is-built.md">view this as a markdown file</a>.</p>
   </header>
   <main>
+  <p class="install-cub-note">New to <code>cub</code>? <a href="../../../try.html#install-cub">Install the cub CLI</a> first. Public catalog packages pull and render anonymously, and you sign in only once a command saves or changes ConfigHub data.</p>
     <article class="doc-body">
 
 <h2 id="retained-versions">Retained versions</h2>
@@ -560,6 +728,18 @@
 <p>The retention is deliberate rather than a failure to update: a retained entry stays byte-for-byte reproducible while upstream moves, and refreshing the catalog creates a new entry beside the old one instead of overwriting it. The upstream drift record is what this discipline buys: when a publisher republishes different bytes under the same version string, this catalog can say so, with both digests.</p>
 <p>The public <code>changes.json</code> file computes the current retained-version count, the oldest registry receipt, and the number of version strings whose upstream bytes were replaced. Those numbers come from package receipts and drift records. They are not maintained by hand.</p>
 <p>A chart enters the catalog only after its chart license and the source of that license information are recorded. Normal refreshes add entries and do not rewrite old packages. If a legal or factual correction is required, the package must be marked and the reason recorded. A correction must never look like an ordinary refresh.</p>
+<h2 id="package-versions">Package versions</h2>
+<p>A package's version is its chart's version with a leading <code>v</code>, the rule ConfigHub uses for all of its installer packages. A chart that writes its versions without the <code>v</code> gets one added: a new package of <code>traefik/traefik</code> 42.0.0 is written as <code>metadata.version: v42.0.0</code> in <code>installer.yaml</code> and published with the tag <code>v42.0.0</code>. A chart that already writes the <code>v</code>, such as <code>jetstack/cert-manager</code> v1.21.1, keeps it, and never gets a second one.</p>
+<p>Packages made before this rule keep the version they were published under, with no <code>v</code> added. Their tags, digests, signatures and receipts are public, and renaming them would break every pinned reference. So <code>traefik/traefik</code> 41.4.0 stays <code>41.4.0</code>.</p>
+<p>The package directory is still named by the chart version, <code>packages/&lt;repo&gt;/&lt;chart&gt;/&lt;chart version&gt;/</code>, for old and new packages alike. Only <code>metadata.version</code> and the registry tag carry the <code>v</code>. The generators and the publisher choose the version with <code>installerPackageVersion</code> in <code>scripts/lib/installer-package-version.mjs</code>, which returns the published spelling for a package that exists and the <code>v</code> rule for anything new. <code>tests/installer-package-version.test.mjs</code> checks every package in the repository against the rule, and the publisher refuses a new package that does not follow it.</p>
+<h2 id="package-revisions">Package revisions</h2>
+<p>A published tag is never overwritten. When a package version turns out to be wrong, the usual fix is the next chart version, built by the corrected proof declaration. When there is no next chart version, because upstream has stopped publishing the chart, the fix is a package revision: the same chart version, packaged again with the correction, beside the version it corrects.</p>
+<p>Revision <code>n</code> of chart version <code>V</code> lives in <code>packages/&lt;repo&gt;/&lt;chart&gt;/V-rn/</code> and <code>recipes/&lt;repo&gt;/&lt;chart&gt;/V-rn/</code>, and is published with the tag <code>vV-rn</code>. The version it corrects stays where it is, published under its own tag, with its receipts unchanged. The revision's source lock names it <code>V-rn</code>, like everything else in the catalog, so it is an entry of its own, and records the chart version it was rendered from as <code>chartVersion: V</code> and the revision as <code>packageRevision: n</code>. The catalog orders <code>V-rn</code> after <code>V</code> and before the next chart version.</p>
+<p>A proof declaration builds a revision by passing <code>packageRevision</code> to <code>scripts/lib/proof-kit.mjs</code>, and keeps building the version it corrects without it. The first is <code>ingress-nginx/ingress-nginx</code> <code>4.15.1-r1</code>: the ingress-nginx repository is archived, so 4.15.1 is its last chart version, and the published 4.15.1 default base leaves out the Jobs that create the admission webhook certificate. <code>HELM_EXPT_PACKAGE_REVISION=1 node scripts/ingress-nginx-proof.mjs</code> builds and checks the revision.</p>
+<p>A revision is installed like any other version, by the tag at the end of the package's address, as in <code>cub package install oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1</code>.</p>
+<h2 id="base-patches">Base patches</h2>
+<p class="install-cub-note installer-command-note"><strong>Here is what the command does.</strong> cub installer is an open-source plugin for the cub CLI. cub installer setup pulls a catalog package and writes its Kubernetes files locally, leaving delivery to kubectl, Argo CD or Flux. The generated scripts stop before doing any work when the plugin or <code>kustomize</code> is missing.</p>
+<p>A base is the Helm render of one preset, and the package check compares what <code>cub installer setup</code> renders from it with Helm, object by object. A base may also carry kustomize patches in its <code>kustomization.yaml</code>, declared as the variant's <code>basePatches</code>, when the Helm render cannot be delivered as it is. The declaration then says exactly which differences the patches make (<code>allowedSemanticDiff</code>), the package check fails on any other difference, and the Helm equivalence receipt classifies each patched object as <code>package-base-patch</code>. The ingress-nginx <code>4.15.1-r1</code> default base uses them to turn the chart's admission certificate hooks into Argo CD Sync hooks.</p>
 <h2 id="the-matrix-taxonomy">The matrix taxonomy</h2>
 <p>The master matrix keeps one row per chart, version, and base. Layer marks the path from the source chart, through bases and target inputs, to derived variants. Rows carry lane dispositions rather than one status, because a lane that has not run is different from a lane that failed, and both are different from a lane that passed on another version.</p>
 <h2 id="what-a-passing-verifier-means">What a passing verifier means</h2>
@@ -569,7 +749,6 @@
   </main>
   <footer><p>Generated from the committed markdown file <code>docs/reference/how-the-catalog-is-built.md</code>. The source file is the authoritative version.</p></footer>
 </div>
-<nav class="cw-toc" aria-label="On this page and where next"><p class="cw-nav-title">On this page</p><ul><li><a href="#retained-versions">Retained versions</a></li><li><a href="#the-matrix-taxonomy">The matrix taxonomy</a></li><li><a href="#what-a-passing-verifier-means">What a passing verifier means</a></li></ul><p class="cw-nav-title cw-next-title">Where next</p><ul><li><a href="../../../d/docs/user/model-and-vocabulary.html">How the model works &rarr;</a></li></ul></nav>
 </div>
 </body>
 </html>

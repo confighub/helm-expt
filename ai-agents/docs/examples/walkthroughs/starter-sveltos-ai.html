@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="AI for Sveltos fleets: opt-in AI setup pairing Sveltos with ConfigHub — ConfigHub for coding agents documentation (examples/walkthroughs/starter-sveltos-ai.md).">
+<title>AI for Sveltos fleets: opt-in AI setup pairing Sveltos with ConfigHub · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html" aria-current="page">Starters</a>
+    <a href="../../../brief/stories.html">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/starter-sveltos-ai.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-sveltos-ai.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Starter · sveltos ai</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="ai-for-sveltos-fleets-opt-in-ai-setup-pairing-sveltos-with-confighub">AI for Sveltos fleets: opt-in AI setup pairing Sveltos with ConfigHub</h1>
+<p><strong>Sveltos</strong> delivers and repairs add-ons across Kubernetes cluster fleets (<code>ClusterProfile</code>, <code>Profile</code>, <code>SveltosCluster</code>). <strong>ConfigHub</strong> (<code>cub sveltos</code> + ConfigHub plugin) adds offline fleet planning, rendered object schema checks, staged promotion (<code>staging</code> → <code>prod-eu</code> → <code>prod-us</code>), change reasons, and human approval before production clusters receive a release. Everything lives in <a href="../gitops-ai/sveltos/README.html"><code>examples/gitops-ai/sveltos/</code></a> — ready to test with Sveltos users or adapt as an explicit <code>sveltosctl ai setup</code> opt-in subcommand.</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">an AI agent with sveltosctl or kubectl can inspect live fleet status but cannot run offline staged promotion plans, schema-check rendered add-on manifests, or hold production fleet rollouts for human approval.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">Sveltos delivers and repairs add-ons across Kubernetes cluster fleets (ClusterProfile, Profile, SveltosCluster). ConfigHub (cub sveltos + ConfigHub plugin) adds offline fleet planning, rendered object schema…</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude --dry-run</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (15s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Preview opt-in setup</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Apply repo setup</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Plan &amp; check offline</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Undo repo setup</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> ./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude --dry-run</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>&quot;Preview what sveltos-ai-setup.sh would write in this fleet repo without changing anything.&quot;</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Preview opt-in setup", "lines": ["./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude --dry-run"], "cmd": "./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude --dry-run", "note": "", "agent": "\"Preview what sveltos-ai-setup.sh would write in this fleet repo without changing anything.\""}, {"label": "Apply repo setup", "lines": ["./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude"], "cmd": "./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude", "note": "", "agent": "\"Apply the project-scoped Sveltos + ConfigHub AI setup for Claude Code.\""}, {"label": "Plan & check offline", "lines": ["cub sveltos plan my-fleet.yaml --stage-label env --stages staging,prod", "cub config check"], "cmd": "cub sveltos plan my-fleet.yaml --stage-label env --stages staging,prod\ncub config check", "note": "", "agent": "\"Run cub sveltos plan on my-fleet.yaml and validate all rendered objects with cub config check before touching a cluster.\""}, {"label": "Undo repo setup", "lines": ["./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --undo --dir ."], "cmd": "./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --undo --dir .", "note": "", "agent": "\"Undo the Sveltos AI setup files from this repo and leave all ClusterProfiles untouched.\""}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (15s)</h2>
+      <span class="demo-tag">Companion recording · Fleet &amp; GitOps write plane</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording: query matching workloads in milliseconds, apply one verified ChangeSet across clusters, preserve overrides across Helm upgrades, and publish over OCI.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/helm-fleet-ops-poster.png?v=1">
+      <source src="../../../assets/helm-fleet-ops-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/starter-sveltos-ai.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-sveltos-ai.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/helm-fleet.html">06 Helm &amp; Fleet guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: a Sveltos fleet repository, Git, and Claude Code or Codex CLI (optional: <code>kubectl</code>, <code>sveltosctl</code>, and <code>cub plugin install confighub/sveltos-confighub</code> for live fleet export and offline planning).</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Preview opt-in setup</td><td><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude --dry-run</code> (step 1)</td><td>&quot;Preview what sveltos-ai-setup.sh would write in this fleet repo without changing anything.&quot;</td></tr>
+<tr><td>Apply repo setup</td><td><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir . --client claude</code> (step 2)</td><td>&quot;Apply the project-scoped Sveltos + ConfigHub AI setup for Claude Code.&quot;</td></tr>
+<tr><td>Plan &amp; check offline</td><td><code>cub sveltos plan my-fleet.yaml --stage-label env --stages staging,prod</code> and <code>cub config check</code> (step 4)</td><td>&quot;Run cub sveltos plan on my-fleet.yaml and validate all rendered objects with cub config check before touching a cluster.&quot;</td></tr>
+<tr><td>Undo repo setup</td><td><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --undo --dir .</code> (step 5)</td><td>&quot;Undo the Sveltos AI setup files from this repo and leave all ClusterProfiles untouched.&quot;</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>Without ConfigHub: an AI agent with <code>sveltosctl</code> or <code>kubectl</code> can inspect live fleet status but cannot run offline staged promotion plans, schema-check rendered add-on manifests, or hold production fleet rollouts for human approval.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page shows the working <code>sveltos-ai-setup.sh</code> opt-in prototype (<code>--dry-run</code>, <code>--client claude|codex|both</code>, <code>--install-plugins</code>, <code>--undo</code>), offline fleet planning and schema validation, agent rules, and verification checks.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>A Sveltos fleet repository, Git, and Claude Code or Codex CLI. Optional for live fleet export and offline planning: <code>kubectl</code>, <code>sveltosctl</code>, and <a href="https://github.com/confighub/sveltos-confighub"><code>confighub/sveltos-confighub</code></a>.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Preview the opt-in AI setup with <code>--dry-run</code> first (zero files modified).
+<div class="snip snip-output"><pre><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude --dry-run</code></pre></div></li>
+<li>Apply the project-scoped setup (writes <code>.claude/settings.json</code>, <code>AGENTS.md</code>, and <code>sveltos-with-confighub</code>; never silently edits <code>~/.claude/</code>). Pass <code>--client codex</code> or <code>--client both</code> for Codex CLI, and optionally <code>--install-plugins</code>.
+<div class="snip snip-output"><pre><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --dir /path/to/your-fleet-repo --client claude</code></pre></div></li>
+<li>Confirm your management cluster context and export profiles and clusters read-only (excluding Secrets).
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>kubectl config current-context
+kubectl get clusterprofiles,sveltosclusters -A -o yaml &gt; my-fleet.yaml</code></pre></div></li>
+<li>Plan offline and schema-check every rendered base before touching any cluster (see the full <a href="https://confighub.github.io/helm-expt/site/bring-sveltos-into-confighub.html">Bring your Sveltos fleet into ConfigHub</a> guide for staged rollout and recovery order).
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub sveltos plan my-fleet.yaml --stage-label env --stages staging,prod
+cub sveltos apply my-fleet.yaml --stage-label env --stages staging,prod --out onboard
+for base in onboard/*/; do name=$(basename &quot;$base&quot;); cub config check &quot;onboard/$name/$name.yaml&quot;; done</code></pre></div></li>
+<li>Undo all project-scoped AI files cleanly in one command at any time; no <code>ClusterProfile</code>, Sveltos controller, or global agent config is touched.
+<div class="snip snip-output"><pre><code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --undo --dir /path/to/your-fleet-repo</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>Run <code>./examples/gitops-ai/sveltos/sveltos-ai-setup.sh --undo --dir /path/to/your-fleet-repo</code>. No cluster profiles, Sveltos controllers, or global agent settings are touched.</p>
+<h2 id="agent">Agent</h2>
+<p>When working inside a Sveltos fleet repo with <a href="../gitops-ai/sveltos/AGENTS.html"><code>AGENTS.md</code></a> and <code>sveltos-with-confighub</code>:</p>
+<ul class="tight">
+<li><strong>Start offline and read-only:</strong> verify <code>kubectl config current-context</code>, run <code>sveltosctl show addons</code> / <code>cub sveltos plan</code>, and validate rendered files with <code>cub config check</code>.</li>
+<li><strong>Explain exclusions and Helm hooks clearly:</strong> never pass <code>--include-hooks</code> without explicit human review.</li>
+<li><strong>Leave every live cluster step to the human operator:</strong> never run <code>bash onboard/apply.sh</code>, <code>bash onboard/handover.sh</code>, <code>kubectl apply</code> on live <code>ClusterProfile</code>s, <code>cub variant approve</code>, or production <code>cub release publish</code> yourself.</li>
+<li><strong>Never export or print Secrets</strong> or <code>sveltos-delivery</code> gateway tokens.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<blockquote class="callout">
+<p>Run sveltos-ai-setup.sh --dry-run first, then apply the project-scoped Sveltos + ConfigHub AI setup for Claude Code in this fleet repo.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Also add Codex skill wiring via sveltos-ai-setup.sh --client both without touching any ClusterProfile manifests.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Revert the Sveltos AI setup files with sveltos-ai-setup.sh --undo and confirm no fleet manifests were modified.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Explain how to move offline-validated Sveltos bases into a shared ConfigHub hub for staged promotion (staging to prod-eu to prod-us) without applying to live clusters yourself.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Ensure every generated Sveltos AI setup file is cleanly removed from the repository.</p>
+</blockquote>
+<p>This proves: an explicit opt-in Sveltos AI setup (<code>sveltos-ai-setup.sh</code>, adaptable as <code>sveltosctl ai setup</code> or a co-launched Sveltos plugin) installs cleanly with <code>--dry-run</code> and <code>--undo</code>, never surprises non-AI users, and enforces read-only offline planning and schema checks before any live cluster handover.</p>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>~200 tokens (38 ms) vs. repo scraping</b></span><span class="term-val"><code>cub unit list --where</code> returns exact matching workloads across clusters instead of loading dozens of Git repos into context.</span></div>
+  <div class="term-row"><span class="term-ok"><b>One typed ChangeSet</b></span><span class="term-val">Preview every variant with <code>--dry-run -o mutations</code> before human approval and instant OCI/GitOps rollout.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">Continuous path · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
+  <h3>Start with offline inventory &amp; OCI bundles, scale to 100 clusters</h3>
+  <p>Run <code>cub repo inventory</code>, <code>cub repo drift</code>, and <code>cub bundle build</code> locally with zero server, then connect to Cloud Hub for fleet ChangeSets, RBAC/SSO, and one-tap approvals via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="starter-rails-fly.html">← Starter · rails fly</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="starter-temporal-worker.html">Starter · temporal worker →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-sveltos-ai.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

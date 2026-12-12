@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Using ConfigHub in Codex CLI — ConfigHub for coding agents documentation (docs/codex.md).">
+<title>Using ConfigHub in Codex CLI · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../index.html">Home</a>
+    <a href="../brief/index.html">Brief</a>
+    <a href="../brief/with/index.html">Guides</a>
+    <a href="../brief/starters.html">Starters</a>
+    <a href="../brief/stories.html">Stories</a>
+    <a href="../brief/trust.html">Trust</a>
+    <a href="../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../brief/reference.html">Docs</a> / <code>docs/codex.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/codex.md">Source on GitHub →</a>
+  </div>
+<h1 id="using-confighub-in-codex-cli">Using ConfigHub in Codex CLI</h1>
+<p>Codex runs hooks configured in its own settings directory rather than plugin-bundled hooks. One setup command installs the ConfigHub binary (<code>~/.codex/confighub/bin/confighub</code>), hooks, and shared app workflow into Codex.</p>
+<h2 id="set-it-up">Set it up</h2>
+<ol class="tight">
+<li><strong>Install hooks and workflow</strong> (paste in Terminal from any folder; requires Git and Codex CLI — pinned to tag <code>v0</code>, fail-closed <code>SHA256SUMS</code> verification, no <code>curl | bash</code>):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>[ -d &quot;$HOME/confighub-mini-plugin&quot; ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin.git &quot;$HOME/confighub-mini-plugin&quot; &amp;&amp;
+  &quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup</code></pre></div></li>
+<li><strong>Approve hooks once in Codex CLI:</strong> open <code>codex</code>, run <code>/hooks</code>, review and approve the ConfigHub hooks, then start a <strong>fresh <code>codex</code> session</strong> in your project folder.</li>
+</ol>
+<blockquote class="callout">
+<p><strong>Using Zero-Hub CLI commands without installing <code>cub</code>:</strong> <code>agent setup</code> installs the Zero-Hub binary at <code>~/.codex/confighub/bin/confighub</code> (and your clone has it at <code>$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub</code>). If <code>cub</code> is not installed on your <code>PATH</code> yet, invoke Zero-Hub commands directly via <code>~/.codex/confighub/bin/confighub</code> (for example <code>~/.codex/confighub/bin/confighub agent why KEY</code>, <code>agent changes</code>, <code>agent lock</code>, <code>agent undo</code>, or <code>repo inventory</code>) so you never hit <code>command not found: cub</code>. When you are ready for a <strong>Cloud Hub</strong> (<code>hub.confighub.com</code> or self-hosted Helm—universal across macOS, Linux, sandboxes, and <code>c3agent</code> pods) or the optional offline <strong>Local Hub</strong> (<code>confighub/cub-server</code> on Apple Silicon Macs), install <code>cub</code> v0.11+ (<code>curl -fsSL https://hub.confighub.com/cub/install.sh | sh</code>).</p>
+</blockquote>
+<p><strong>What to try first:</strong></p>
+<ul class="tight">
+<li><strong>In your app:</strong> Ask “What does ConfigHub remember about a setting we changed here, and why?” If your record is empty, the five-minute example gives you your first edit.</li>
+<li><strong>In an empty folder:</strong> <a href="plugin-readme.html#try-one-setting-5-minutes-stay-inside-claude">Try one setting in five minutes</a> or <a href="#try-a-change-and-start-a-second-app">build your first app below</a>.</li>
+<li><strong>Plugin only (no server):</strong> <a href="try-the-plugin.html#try-it-in-five-minutes">Remember why a setting changed in five minutes</a>.</li>
+<li><strong>Local hub + live preview:</strong> <a href="journeys/existing-app.html#run-a-preview-of-my-app">Run a preview of an existing app</a> or follow <a href="#try-a-change-and-start-a-second-app">the preview and second-app steps below</a>.</li>
+</ul>
+<details>
+<summary><strong>Updating or removing the Codex integration</strong></summary>
+<ul class="tight">
+<li><p><strong>Update to the latest <code>v0</code> release:</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>git -C &quot;$HOME/confighub-mini-plugin&quot; fetch origin refs/tags/v0 &amp;&amp;
+  git -C &quot;$HOME/confighub-mini-plugin&quot; switch --detach FETCH_HEAD &amp;&amp;
+  &quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup</code></pre></div>
+<p>Then review any changed hooks in <code>/hooks</code> and start a fresh session.</p></li>
+<li><strong>Uninstall:</strong> Run <code>&quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup --remove</code> (or <code>mini codex-setup --remove</code>). This removes the hooks, <code>~/.codex/confighub</code> binary copy, and unmodified app workflow (any custom or edited personal skill is preserved).</li>
+</ul>
+</details>
+<hr>
+<h2 id="try-a-change-and-start-a-second-app">Try a change and start a second app</h2>
+<p><strong>You</strong> choose what to share and decide separately about production. <strong>Your agent</strong> checks the preview, makes the greeting a shared staging setting at your request, and verifies the second app’s response.</p>
+<p>If you just want a preview of an existing Node app, ask for a change you can keep. Say yes to the local setup offer. Codex checks the running page and gives you the address in this chat. A fresh chat in the same folder can find it again.</p>
+<p>When you create or attach an app on macOS, ConfigHub prepares a local hub, a preview slot, and a <strong>scoped <code>run-codex</code> launcher</strong> for that folder. Running <code>run-codex</code> starts Codex on the app's proposal key—so the agent can update <code>preview</code> and <code>staging</code> freely while the hub refuses any attempt by the agent to self-approve <code>live</code> (<a href="approvals.html#codex-sessions-on-the-proposal-key">scoped Codex key details</a>).</p>
+<ol class="tight">
+<li><p><strong>Attach or create your first app</strong> in an ordinary <code>codex</code> session:</p>
+<ul class="tight">
+<li>Empty Git folder: <code>Build me a small web app using ConfigHub.</code></li>
+<li>Existing Node app: <code>Attach ConfigHub to this app so I can try a preview.</code></li>
+</ul></li>
+<li><p><strong>Open the app’s scoped session</strong> in Terminal using the <code>run-codex</code> path printed at the end of Step 1, then ask:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Try a warmer greeting in preview.</code></pre></div>
+<p>The agent starts an isolated local preview process and prints its <code>http://127.0.0.1:...</code> URL while keeping your <code>.env</code> files, <code>staging</code>, and <code>live</code> unchanged.</p></li>
+<li><strong>Promote when ready:</strong> Ask <code>Make that the shared greeting and put it in staging. Show me what the first app serves there.</code> When you want production to take it, run the printed <code>cub variant approve --change-order</code> command in your own terminal.</li>
+<li><p><strong>Start a second app from the first:</strong> Open a normal <code>codex</code> session (not the first app's scoped <code>run-codex</code> launcher) in a <strong>new Git folder</strong> and ask:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Build a second app using the first app’s ConfigHub setup. Let it inherit the greeting. Run the second app with its staging settings and show me its response.</code></pre></div>
+<p>Check that both staging apps serve the same greeting and the second app has no greeting in its own settings file. Its production approval is separate.</p></li>
+</ol>
+<p>See <a href="agent-workflow.html">normal app workflow behavior</a> and the <a href="how-it-works.html#client-capabilities">client capability matrix</a> for details on what Codex hooks record vs. refuse.</p>
+<h2 id="read-the-record">Read the record</h2>
+<p>Inspect what Codex sessions changed and why from your Terminal inside any project folder—no separate <code>cub</code> install needed (<code>agent setup</code> places the binary at <code>~/.codex/confighub/bin/confighub</code>, or use <code>$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub</code> directly):</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>~/.codex/confighub/bin/confighub agent changes
+~/.codex/confighub/bin/confighub agent why SETTING_NAME</code></pre></div>
+<p>For <code>.env</code> files, this compares before/after values and shows the prompt behind each edit—even when the repo has no Git commits or Codex edited the file via Python.</p>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../index.html">Home</a> · <a href="../brief/index.html">Brief</a> · <a href="../brief/with/index.html">Guides</a> · <a href="../brief/starters.html">Starters</a> · <a href="../brief/stories.html">Stories</a> · <a href="../brief/agent-orchestration.html">Orchestration</a> · <a href="../brief/demos.html">Demos</a> · <a href="../brief/trust.html">Trust</a> · <a href="../brief/reference.html">Docs</a> · <a href="../../site/">K8s Workshop ↗</a> · <a href="../mini.md">mini.md</a> · <a href="../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/codex.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

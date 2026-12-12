@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Keep c3agent Workstreams From Undoing Each Other’s Config — ConfigHub for coding agents documentation (examples/walkthroughs/story-33-c3agent-durable-config.md).">
+<title>Keep c3agent Workstreams From Undoing Each Other’s Config · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html" aria-current="page">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-33-c3agent-durable-config.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-33-c3agent-durable-config.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Story 33</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="keep-c3agent-workstreams-from-undoing-each-others-config">Keep <code>c3agent</code> Workstreams From Undoing Each Other’s Config</h1>
+<p>On <strong>Monday</strong>, a <code>c3agent</code> workstream in Slack bumps <code>TIMEOUT=30</code> (or <code>CACHE=on</code>) to survive a traffic spike. On <strong>Thursday</strong>, a fresh workstream spins up in a new pod to clean up the service—it has zero memory of Monday’s Slack thread, sees the setting looks odd, and quietly reverts it or runs a direct production CLI command.</p>
+<p>Drop ConfigHub’s ~7 MB MIT Claude Code plugin (<strong>Zero Hub <code>v0.99.63</code></strong>, zero server, zero Postgres, zero network calls) into a <code>c3agent</code> workstream—<strong>starting on the existing Docker image with zero <code>Dockerfile</code> changes</strong>—so every config edit records <em>what changed + why</em>, Claude’s <code>PreToolUse</code> hook stops silent reverts and direct prod commands before they run, and teams can optionally add out-of-band <code>cub variant approve --change-order</code> later.</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">c3agent pods are disposable and Slack threads don’t give the next Claude session a structured config memory or a pre-write stop before it reverts an earlier fix or runs a production command.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">Autonomous c3agent sandboxes pull approved staging config with scoped ServiceAccounts, stamp session_id on every edit, and never hold production approval rights.</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>.claude/settings.json</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (18s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Try on existing c3agent image</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Test Monday → Thursday undo…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Inspect config history anytime</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Optional: add hard prod…</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> .claude/settings.json
+<span class="wt-prompt">$</span> confighub@confighub</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>Add .claude/settings.json enabling confighub@confighub with CUB_MINI_MODE=team (step 1)</p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>&quot;Enable the ConfigHub plugin in .claude/settings.json with CUB_MINI_MODE=team for this repo.&quot;</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Try on existing c3agent image", "lines": [".claude/settings.json", "confighub@confighub"], "cmd": ".claude/settings.json\nconfighub@confighub", "note": "Add .claude/settings.json enabling confighub@confighub with CUB_MINI_MODE=team (step 1)", "agent": "\"Enable the ConfigHub plugin in .claude/settings.json with CUB_MINI_MODE=team for this repo.\""}, {"label": "Test Monday → Thursday undo guard", "lines": [".env"], "cmd": ".env", "note": "Change .env in session 1, then try to revert it in a fresh session (step 2)", "agent": "\"Check why TIMEOUT changed before reverting .env.\""}, {"label": "Inspect config history anytime", "lines": ["cub agent changes", "/confighub:why TIMEOUT"], "cmd": "cub agent changes\n/confighub:why TIMEOUT", "note": "Run cub agent changes or /confighub:why TIMEOUT (step 3)", "agent": "\"Show every recorded config change and reason in this workstream.\""}, {"label": "Optional: add hard prod approvals", "lines": ["cub", "cub variant approve --change-order"], "cmd": "cub\ncub variant approve --change-order", "note": "Give the pod a scoped non-prod cub key; human runs cub variant approve --change-order (step 4)", "agent": "\"Propose the production change to ConfigHub and show the cub variant approve --change-order command.\""}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (18s)</h2>
+      <span class="demo-tag">Companion recording · 3-harness coordination</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording: Claude Code, Codex CLI, and Antigravity coordinate across worktrees and sandboxes with automatic agent_id/session_id attribution and zero prompt pasting.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/david-3-agent-poster.png?v=1">
+      <source src="../../../assets/david-3-agent-cloud-hub.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/story-33-c3agent-durable-config.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-33-c3agent-durable-config.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/multi-agent.html">02 Multi-Agent guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an existing <code>c3agent</code> workstream (or test repo) and the MIT ConfigHub plugin (<strong><code>v0.99.63</code></strong>, zero server).</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Try on existing <code>c3agent</code> image</td><td>Add <code>.claude/settings.json</code> enabling <code>confighub@confighub</code> with <code>CUB_MINI_MODE=team</code> (step 1)</td><td>&quot;Enable the ConfigHub plugin in <code>.claude/settings.json</code> with <code>CUB_MINI_MODE=team</code> for this repo.&quot;</td></tr>
+<tr><td>Test Monday → Thursday undo guard</td><td>Change <code>.env</code> in session 1, then try to revert it in a fresh session (step 2)</td><td>&quot;Check why <code>TIMEOUT</code> changed before reverting <code>.env</code>.&quot;</td></tr>
+<tr><td>Inspect config history anytime</td><td>Run <code>cub agent changes</code> or <code>/confighub:why TIMEOUT</code> (step 3)</td><td>&quot;Show every recorded config change and reason in this workstream.&quot;</td></tr>
+<tr><td>Optional: add hard prod approvals</td><td>Give the pod a scoped non-prod <code>cub</code> key; human runs <code>cub variant approve --change-order</code> (step 4)</td><td>&quot;Propose the production change to ConfigHub and show the <code>cub variant approve --change-order</code> command.&quot;</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>Without ConfigHub: <code>c3agent</code> pods are disposable and Slack threads don’t give the next Claude session a structured config memory or a pre-write stop before it reverts an earlier fix or runs a production command.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<details>
+<summary>Show the full walkthrough (test on existing image first, optional Dockerfile bake-in later)</summary>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<ul class="tight">
+<li>Any existing <code>c3agent</code> setup or Linux container running Claude Code (no image rebuild required to test)</li>
+<li>ConfigHub Zero-Hub MIT plugin (<code>v0.99.63</code>, ~7 MB gzipped per platform, zero server, zero Postgres)</li>
+<li>Optional (only when you want server-side production gates): a Cloud or VPC Hub (<code>hub.confighub.com</code> or self-hosted Helm)</li>
+</ul>
+<h3 id="clean-boundary-c3agent-vs-confighub">Clean boundary: <code>c3agent</code> vs. ConfigHub</h3>
+<ul class="tight">
+<li><strong><code>c3agent</code> owns:</strong> Slack threads, workstreams, pods, git worktrees, and live task coordination.</li>
+<li><strong>ConfigHub Zero Hub owns:</strong> Recording <em>what config value changed and why</em> (<code>&lt;workDir&gt;/.confighub/agent-changes</code>) and enforcing Claude Code’s <code>PreToolUse</code> undo and production-command holds (~20 ms locally, zero daemon, zero code changes inside <code>c3agent</code>).</li>
+<li><strong>ConfigHub Cloud Hub (optional later):</strong> Hard server-side approvals (<code>cub variant approve --change-order</code>) so a casual <code>&quot;yes&quot;</code> in Slack never replaces an out-of-band production gate.</li>
+</ul>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li><strong>Test on the existing <code>c3agent</code> Docker image first (zero <code>c3agent</code> code or <code>Dockerfile</code> changes):</strong> Commit a 1-file <code>.claude/settings.json</code> in a test repo (or mount the plugin directory into a workstream volume) with <code>CUB_MINI_MODE=team</code> (no transcript backfill, strict prod command holds, zero telemetry):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/c3agent-demo/workstream/.claude &amp;&amp; cd ~/c3agent-demo/workstream
+cat &gt; .claude/settings.json &lt;&lt;'EOF'
+{
+  &quot;extraKnownMarketplaces&quot;: {
+    &quot;confighub&quot;: {
+      &quot;source&quot;: { &quot;source&quot;: &quot;github&quot;, &quot;repo&quot;: &quot;confighubai/confighub-mini-plugin&quot; }
+    }
+  },
+  &quot;enabledPlugins&quot;: { &quot;confighub@confighub&quot;: true },
+  &quot;env&quot;: {
+    &quot;CUB_MINI_MODE&quot;: &quot;team&quot;,
+    &quot;CUB_MINI_RECORD_IN_REPO&quot;: &quot;1&quot;
+  }
+}
+EOF
+cat .claude/settings.json</code></pre></div></li>
+<li><p><strong>Reproduce the Monday → Thursday workstream scenario:</strong></p>
+<ul class="tight">
+<li><strong>Monday workstream:</strong> Ask in Slack to set <code>TIMEOUT=30</code> in <code>.env</code> for a traffic spike. The plugin records <code>TIMEOUT: 10 → 30</code> with the exact request inside <code>.confighub/agent-changes</code> on the workstream volume.</li>
+<li><strong>Thursday workstream (fresh pod / fresh thread):</strong> Ask to clean up defaults in <code>.env</code>. Before Claude overwrites <code>TIMEOUT</code>, the <code>PreToolUse</code> hook stops the edit and quotes Monday’s reason back to the agent so it asks instead of silently reverting it.</li>
+</ul>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/c3agent-demo/workstream
+printf 'TIMEOUT=30\nCACHE=on\n' &gt; .env
+cat .env</code></pre></div></li>
+<li><strong>Keep config memory attached to the workstream (or commits) across pod restarts:</strong> The plugin stores its local journal in <code>${CUB_CONFIG:-$HOME/.confighub}/agent-changes</code>. Inside ephemeral <code>c3agent</code> pods, either symlink <code>${CUB_CONFIG:-$HOME/.confighub}/agent-changes</code> to <code>&lt;workspace&gt;/work/.confighub/agent-changes</code> on the mounted workstream volume (the pattern used by a <code>c3agent</code> role wrapper), or set <code>CUB_MINI_RECORD_IN_REPO=1</code> so redacted <code>.cub-mini/changes/*.record</code> files travel with git commits across completely separate pods.</li>
+<li><strong>Optional — add hard production approvals when a team connects a Cloud Hub:</strong> Keep live production credentials out of the pod and give the workstream only a scoped non-production <code>cub</code> token. Staging updates apply immediately; production changes wait until a human approves out of band:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list
+# After reviewing the exact diff and reason:
+# cub variant approve --change-order BASE/ORDER</code></pre></div></li>
+<li><strong>Optional — only after testing on the existing image, bake the plugin into <code>Dockerfile</code>:</strong> If you want every non-bare <code>c3agent</code> workstream to get the plugin offline with zero marketplace fetch, download <code>confighubai/confighub-mini-plugin@v0.99.63</code> in <code>Dockerfile</code>, verify <code>confighub-linux-{arm64,amd64}.gz</code> against <code>SHA256SUMS</code>, unpack into <code>/usr/local/lib/confighub-plugin</code>, and pass <code>--plugin-dir /usr/local/lib/confighub-plugin</code> (with <code>C3_DISABLE_CONFIGHUB_PLUGIN=1</code> as an instant kill switch):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/c3agent-demo
+cat &gt; Dockerfile.snippet &lt;&lt;'EOF'
+ARG CONFIGHUB_PLUGIN_VERSION=v0.99.63
+# Pin the exact arm64/amd64 digests from the v0.99.63 release SHA256SUMS
+ARG CONFIGHUB_PLUGIN_SHA256_ARM64=591d7fa813b31b12d06890eec680309b5c4fbe9e3c49189543b291dc5dcac54c
+ARG CONFIGHUB_PLUGIN_SHA256_AMD64=fd3dc2c5d9951cb2358ed0b757c59bb6e5414316848e90ddf6bee2db01212f41
+RUN set -eux; \
+  arch=&quot;$(dpkg --print-architecture)&quot;; \
+  case &quot;$arch&quot; in arm64) sum=&quot;$CONFIGHUB_PLUGIN_SHA256_ARM64&quot; ;; amd64) sum=&quot;$CONFIGHUB_PLUGIN_SHA256_AMD64&quot; ;; *) exit 1 ;; esac; \
+  tmp=&quot;$(mktemp -d)&quot;; \
+  curl -fsSL &quot;https://github.com/confighubai/confighub-mini-plugin/archive/refs/tags/${CONFIGHUB_PLUGIN_VERSION}.tar.gz&quot; | tar -xz -C &quot;$tmp&quot; --strip-components=1; \
+  mkdir -p /usr/local/lib/confighub-plugin &amp;&amp; cp -a &quot;$tmp/plugins/confighub/.&quot; /usr/local/lib/confighub-plugin/; \
+  cd /usr/local/lib/confighub-plugin/bin &amp;&amp; echo &quot;${sum}  confighub-linux-${arch}.gz&quot; | sha256sum -c -; \
+  gzip -dc &quot;confighub-linux-${arch}.gz&quot; &gt; &quot;confighub-linux-${arch}&quot; &amp;&amp; chmod 0755 confighub &quot;confighub-linux-${arch}&quot;
+EOF
+grep -q &quot;sha256sum -c&quot; Dockerfile.snippet &amp;&amp; echo &quot;Optional c3agent Dockerfile snippet ready&quot;</code></pre></div></li>
+<li><strong>Verify the test workspace is ready:</strong>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/c3agent-demo/workstream
+test -f .claude/settings.json &amp;&amp; test -f .env &amp;&amp; echo &quot;c3agent Zero-Hub test repo ready&quot;</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>Delete <code>.claude/settings.json</code> (or <code>~/c3agent-demo</code>). No <code>c3agent</code> code, cluster state, or remote hub was modified.</p>
+<h2 id="agent">Agent</h2>
+<p>When operating inside a <code>c3agent</code> workstream with ConfigHub enabled:</p>
+<ul class="tight">
+<li>Test with <code>.claude/settings.json</code> (or a mounted plugin directory) on the existing image before proposing <code>Dockerfile</code> changes.</li>
+<li>Keep live Slack chatter, heartbeats, and workstream state in <code>c3agent</code>—never put them in ConfigHub.</li>
+<li>Never run a Local Hub Postgres instance inside a Linux <code>c3agent</code> pod; use the MIT Zero-Hub plugin locally and point <code>cub</code> at a Cloud or VPC Hub over HTTPS when server-side approvals are needed.</li>
+<li>Treat a Slack <code>&quot;yes&quot;</code> message as conversation context only—surface the exact <code>cub variant approve --change-order BASE/ORDER</code> command for the human owner.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<blockquote class="callout">
+<p>Set up a zero-Dockerfile-change test workspace in ~/c3agent-demo/workstream with .claude/settings.json (CUB_MINI_MODE=team), a sample .env, and an optional SHA-256-verified v0.99.63 Dockerfile.snippet.</p>
+</blockquote>
+<p>This proves: a <code>c3agent</code> workstream can test Zero-Hub config memory, silent-undo holds, and strict production command blocks on the existing Docker image in 2 minutes (~7 MB MIT client binary, zero Postgres, zero <code>c3agent</code> code changes) before deciding whether to bake it in or add Cloud Hub <code>cub variant approve --change-order</code> gates.</p>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>0 permanent prompt tax</b></span><span class="term-val">No boilerplate rules pasted into chats; hooks stay silent on normal code and inject ~40 tokens only on a config collision.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Cross-harness continuity</b></span><span class="term-val">Automatic <code>CONFIGHUB_AGENT</code> + <code>CONFIGHUB_SESSION_ID</code> attribution prevents 30-turn broken-staging debug spirals.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Cross-machine &amp; cloud sandbox fleets</p>
+  <h3>Coordinating agents across laptops, CI, c3agent, or google/ax?</h3>
+  <p>Push local history to Cloud Hub with <code>cub local push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="story-32-grafana-dashboards-oci.html">← Story 32</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="story-34-google-ax-durable-config.html">Story 34 →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-33-c3agent-durable-config.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

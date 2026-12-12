@@ -6,6 +6,8 @@
   <title>Docs · ConfigHub Workshop</title>
   <meta name="description" content="Find documentation on AI, GitOps, deployment, configuration, apps, GPUs and ConfigHub.">
   <link rel="canonical" href="https://confighub.github.io/helm-expt/site/docs.html">
+  <link rel="sitemap" type="application/xml" href="https://confighub.github.io/helm-expt/site/sitemap.xml">
+  <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub Workshop LLM index">
   <meta property="og:title" content="Docs · ConfigHub Workshop">
   <meta property="og:description" content="Find documentation on AI, GitOps, deployment, configuration, apps, GPUs and ConfigHub.">
   <meta property="og:type" content="website">
@@ -13,32 +15,99 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #221c15;
-      --muted: #6e6659;
-      --faint: #9c9285;
-      --line: #e7e1d6;
-      --line-strong: #d5cec2;
-      --panel: #f3f0e9;
-      --surface-2: #f3f0e9;
-      --accent: #ba3d03;
-      --accent-ink: #a33502;
-      --good: #1f8a4c;
-      --warn: #b5761a;
-      --bad: #c53a3a;
+      --paper: #f8f9fb;
+      --ink: #18243a;
+      --muted: #4e5f75;
+      --faint: #6c7d93;
+      --line: #d0d9e4;
+      --line-strong: #c0cad6;
+      --panel: #eaf0f6;
+      --surface-2: #eaf0f6;
+      --accent: #244896;
+      --accent-ink: #264d9b;
+      --on-accent: #ffffff;
+      --good: #13593f;
+      --good-bg: #e1f4eb;
+      --good-line: #9bd3b8;
+      --warn: #70460b;
+      --warn-bg: #fff1d2;
+      --warn-line: #efca92;
+      --bad: #b42318;
+      --bad-bg: #fee4e2;
+      --bad-line: #f0aaa4;
+      --todo-ink: #335c87;
+      --todo-bg: #f0f6fc;
+      --todo-line: #b5cbe1;
       --surface: #ffffff;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --heading: Inter, ui-sans-serif, system-ui, sans-serif;
-      --term: #0e1419;
+      --heading: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --term: #142238;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --paper: #101a2a;
+        --surface: #172337;
+        --panel: #223247;
+        --surface-2: #223247;
+        --ink: #f0f4fb;
+        --muted: #becde0;
+        --faint: #8fa3bd;
+        --line: #384961;
+        --line-strong: #4a5e78;
+        --accent: #9ec7ff;
+        --accent-ink: #b3d2ff;
+        --on-accent: #152944;
+        --good: #a1eccd;
+        --good-bg: #193e34;
+        --good-line: #2d6b57;
+        --warn: #f8d791;
+        --warn-bg: #3e3322;
+        --warn-line: #6d5530;
+        --bad: #ffb5ac;
+        --bad-bg: #442225;
+        --bad-line: #7a3c41;
+        --todo-ink: #9ec7ff;
+        --todo-bg: #1e3148;
+        --todo-line: #3b5878;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #101a2a;
+      --surface: #172337;
+      --panel: #223247;
+      --surface-2: #223247;
+      --ink: #f0f4fb;
+      --muted: #becde0;
+      --faint: #8fa3bd;
+      --line: #384961;
+      --line-strong: #4a5e78;
+      --accent: #9ec7ff;
+      --accent-ink: #b3d2ff;
+      --on-accent: #152944;
+      --good: #a1eccd;
+      --good-bg: #193e34;
+      --good-line: #2d6b57;
+      --warn: #f8d791;
+      --warn-bg: #3e3322;
+      --warn-line: #6d5530;
+      --bad: #ffb5ac;
+      --bad-bg: #442225;
+      --bad-line: #7a3c41;
+      --todo-ink: #9ec7ff;
+      --todo-bg: #1e3148;
+      --todo-line: #3b5878;
     }
     * { box-sizing: border-box; }
     input, select, textarea { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--sans);
       color: var(--ink);
-      background: var(--surface);
+      background: var(--paper);
       line-height: 1.5;
       font-size: 15px;
     }
@@ -83,6 +152,100 @@
     }
 
     header.hero { padding-top: 44px; padding-bottom: 8px; border-bottom: 0; }
+    .cw-content > header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin: 0 0 24px;
+      padding: clamp(22px, 3.4vw, 38px);
+      border: 0;
+      border-radius: 14px;
+      color: #ffffff;
+      background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
+    }
+    .cw-content > header::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 42%;
+      background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(90deg, transparent, #000 52%);
+    }
+    .cw-content > header h1 { color: #ffffff; letter-spacing: -.035em; }
+    .cw-content > header p { color: #d5e2ef; }
+    .cw-content > header .lead,
+    .cw-content > header .tagline { color: #eef5fb; }
+    .cw-content > header strong { color: #ffffff; }
+    .cw-content > header a { color: #b5eddb; }
+    .cw-content > header code { background: #1c344d; border-color: #3a5670; color: #eef5fb; }
+    .cw-content > header .eyebrow { color: #b5eddb; }
+    .cw-content > header .boundary-chip,
+    .cw-content > header .chips span {
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #486b82;
+      background: #142d42;
+      color: #b5eddb;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+    .cw-content > header .agent-note,
+    .cw-content > header .stat-strip {
+      background: #142d42;
+      border-color: #486b82;
+      color: #d5e2ef;
+    }
+    .cw-content > header .agent-note-label,
+    .cw-content > header .stat-strip strong { color: #b5eddb; }
+    .cw-content > header .button.primary {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #142238;
+    }
+    .cw-content > header .button.secondary {
+      background: rgba(255, 255, 255, .1);
+      border-color: #63808e;
+      color: #ffffff;
+    }
+    .cw-content > header .agent-start {
+      background: #142d42;
+      border-color: #486b82;
+      border-left-color: #99e9ca;
+      color: #eef5fb;
+    }
+    .cw-content > header .agent-start p { color: #e3eff4; }
+    .cw-content > header .agent-start strong { color: #ffffff; }
+    .cw-content > header .card {
+      background: #142d42;
+      border-color: #486b82;
+      border-top-color: #99e9ca;
+      color: #eef5fb;
+    }
+    .cw-content > header .card p,
+    .cw-content > header .card li { color: #d5e2ef; }
+    .cw-content > header .card strong { color: #ffffff; }
+    .cw-content > header ul,
+    .cw-content > header li,
+    .cw-content > header details,
+    .cw-content > header summary { color: #e3eff4; }
+    .cw-content > header summary { font-weight: 600; cursor: pointer; }
+    .cw-content > header .copy-prompt {
+      background: #253a53;
+      color: #f1f6ff;
+      border-color: #526780;
+    }
+    .at-a-glance,
+    .chart-version {
+      border: 1px solid var(--line);
+      border-top: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
     h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.08; letter-spacing: 0; max-width: 950px; }
     h2 { margin: 40px 0 10px; font-size: 1.32rem; letter-spacing: 0; }
     h3 { margin: 0 0 8px; font-size: 1rem; }
@@ -96,10 +259,10 @@
       display: inline-block;
       margin: 0 0 8px;
       padding: 8px 12px;
-      border: 1px solid #f0c36d;
+      border: 1px solid var(--warn-line);
       border-radius: 8px;
-      background: #fff8e5;
-      color: #6d4b00;
+      background: var(--warn-bg);
+      color: var(--warn);
       font-weight: 700;
       letter-spacing: 0;
     }
@@ -151,7 +314,7 @@
       letter-spacing: 0;
     }
     .button.primary {
-      color: #fff;
+      color: var(--on-accent);
       background: var(--accent);
       border-color: var(--accent);
     }
@@ -247,7 +410,7 @@
     .tier h3 { font-size: 1.06rem; }
     .tier p { font-size: .9rem; margin: 0; }
     .tier .badge { align-self: flex-start; border-radius: 999px; font-size: .72rem; padding: 2px 8px; border: 1px solid var(--line); }
-    .tier .badge.now { color: #fff; background: var(--good); border-color: var(--good); }
+    .tier .badge.now { color: var(--good); background: var(--good-bg); border-color: var(--good-line); }
     .tier .badge.planned { color: var(--muted); background: var(--panel); }
     .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
     .card, .metric, .lane {
@@ -274,7 +437,7 @@
       gap: 10px;
       min-height: 100%;
     }
-    .faq-card.later { border-color: #efca92; background: #fffdf8; }
+    .faq-card.later { border-color: var(--warn-line); background: var(--surface); }
     .faq-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
     .faq-head h3 { margin: 0; font-size: 1.06rem; }
     .faq-status {
@@ -286,14 +449,14 @@
       color: var(--muted);
       background: var(--panel);
     }
-    .faq-card.later .faq-status { color: var(--warn); border-color: #efca92; background: #fff8ed; }
+    .faq-card.later .faq-status { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
     .faq-card p { max-width: none; margin: 0; }
     .faq-links { margin-top: auto; font-size: .9rem; }
     .faq-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .faq-card table { font-size: .78rem; }
     .status { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: .78rem; border: 1px solid var(--line); }
-    .status.good { color: var(--good); border-color: #9bd3b8; background: #f0fbf5; }
-    .status.warn { color: var(--warn); border-color: #efca92; background: #fff8ed; }
+    .status.good { color: var(--good); border-color: var(--good-line); background: var(--good-bg); }
+    .status.warn { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
     .matrix-row-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
     .matrix-row-card {
       border: 1px solid var(--line);
@@ -339,15 +502,15 @@
     }
     .lane-pill b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72rem; line-height: 1; }
     .lane-pill em { font-style: normal; font-size: .72rem; line-height: 1.05; max-width: 100%; overflow-wrap: anywhere; }
-    .lane-pill.yes { color: var(--good); border-color: #9bd3b8; background: #f0fbf5; }
-    .lane-pill.watch { color: var(--warn); border-color: #efca92; background: #fff8ed; }
-    .lane-pill.no { color: var(--bad); border-color: #f0aaa4; background: #fff3f2; }
-    .lane-pill.todo { color: #335c87; border-color: #b5cbe1; background: #f0f6fc; }
-    .lane-pill.na, .lane-pill.blank { color: var(--muted); background: #f3f4f6; }
+    .lane-pill.yes { color: var(--good); border-color: var(--good-line); background: var(--good-bg); }
+    .lane-pill.watch { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
+    .lane-pill.no { color: var(--bad); border-color: var(--bad-line); background: var(--bad-bg); }
+    .lane-pill.todo { color: var(--todo-ink); border-color: var(--todo-line); background: var(--todo-bg); }
+    .lane-pill.na, .lane-pill.blank { color: var(--muted); background: var(--panel); }
     .row-links { margin: 0; font-size: .9rem; }
     .lanes, .stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .lane { background: var(--panel); }
-    .bar { height: 7px; border-radius: 999px; background: #e3e9ef; overflow: hidden; margin-top: 12px; }
+    .bar { height: 7px; border-radius: 999px; background: var(--panel); overflow: hidden; margin-top: 12px; }
     .bar span { display: block; height: 100%; background: var(--good); }
     table { border-collapse: collapse; width: 100%; font-size: .9rem; }
     th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
@@ -458,11 +621,10 @@
 .docs-count{font-family:ui-monospace,monospace;font-size:.72rem;color:var(--muted);font-weight:400;}
 @media (max-width:640px){.docs-index-list{columns:1;}}
 
-    .calm-page header.hero { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
     .calm-page main section { padding-top: 8px; }
     .calm-page .grid, .calm-page .catalog, .calm-page .lanes, .calm-page .stage-grid, .calm-page .faq-list {
-      gap: 22px;
-      align-items: start;
+      gap: 16px;
+      align-items: stretch;
     }
     .calm-page .card,
     .calm-page .metric,
@@ -471,7 +633,14 @@
     .calm-page .door,
     .calm-page .tier,
     .calm-page .matrix-row-card,
-    .calm-page .move-card,
+    .calm-page .move-card {
+      border: 1px solid var(--line);
+      border-top: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: none;
+      padding: 16px 18px;
+    }
     .calm-page .node,
     .calm-page .consumer,
     .calm-page .app-step,
@@ -587,11 +756,11 @@
   .cw-content :is(.button, .route-help > summary, details.deep > summary) { font-size: var(--cw-body); }
   .cw-content :is(p, li, td) > code { border: 0; }
   code, pre, kbd, samp { font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace); }
-  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--paper, var(--bg, var(--surface))) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
   .cw-header .site-chrome { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
   .cw-header .topbar { position: static; border-bottom: 0; background: transparent; backdrop-filter: none; max-width: none; padding: 10px 0; }
-  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 236px minmax(0, 1fr) 216px; gap: 0 40px; align-items: start; }
-  .cw-layout.no-toc { grid-template-columns: 236px minmax(0, 1fr); }
+  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 224px minmax(0, 1fr) 216px; gap: 0 36px; align-items: start; }
+  .cw-layout.no-toc { grid-template-columns: 224px minmax(0, 1fr); }
   .cw-content { min-width: 0; overflow-wrap: anywhere; }
   /* The rule above would split a word across lines in a narrow table column.
      A cell breaks between words. Code, links and mono text may break anywhere,
@@ -636,21 +805,24 @@
 </head>
 <body class="calm-page">
 <a class="cw-skip" href="#cw-content">Skip to content</a>
-<div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="./index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="./charts/index.html">Configs</a><a href="./stack.html">Stacks</a><a href="./apps.html">Apps</a><a href="./plugins.html">Plugins</a><a href="./guides.html">Guides</a><a href="./docs.html">Docs</a><a class="nav-cta" href="./confighub.html">ConfigHub Server</a></span></nav></div></div>
+<div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="./index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="./packages.html">Packages</a><a href="./../ai-agents/">Coding Agents</a><a href="./charts/index.html">Configs</a><a href="./stack.html">Stacks</a><a href="./apps.html">Apps</a><a href="./plugins.html">Plugins</a><a href="./guides.html">Guides</a><a href="./docs.html">Docs</a><a class="nav-cta" href="./confighub.html">ConfigHub Server</a></span></nav></div></div>
 <div class="cw-layout no-toc">
-<nav class="cw-sidebar" aria-label="Sections"><p class="cw-nav-title"><strong>Starting questions</strong></p><ul><li><a href="./docs.html#areas">Which topic do I need?</a></li><li><a href="./catalog-docs.html">Where are the docs for this Catalog entry?</a></li><li><a href="./config.html">What does configuration as data mean?</a></li><li><a href="./how-confighub-works.html">How does ConfigHub work?</a></li><li><a href="./variants.html">How do I keep changes for each environment?</a></li><li><a href="./quirks.html">What happens to Helm hooks and CRDs?</a></li><li><a href="./proof.html">Why should I trust a configuration?</a></li><li><a href="./known-gaps.html">What is not proven yet?</a></li><li><a href="./llms.txt">Where should my agent start reading?</a></li></ul>
+<nav class="cw-sidebar" aria-label="Sections"><p class="cw-nav-title"><strong><a href="./index.html#popular-examples">Five K8s use cases</a></strong></p><ul><li><a href="./try-aicr.html">1. GPU Fleets</a></li><li><a href="./try.html">2. AI Sandbox on K8s</a></li><li><a href="./why-did-helm-ignore-my-values.html">3. AI Operations for K8s</a></li><li><a href="./compose-a-stack.html">4. Agentic Platform</a></li><li><a href="./charts/index.html">5. Browse the Catalog</a></li></ul>
+      <p class="cw-nav-title"><strong>Starting questions</strong></p><ul><li><a href="./docs.html#areas">Which topic do I need?</a></li><li><a href="./catalog-docs.html">Where are the docs for this Catalog entry?</a></li><li><a href="./config.html">What does configuration as data mean?</a></li><li><a href="./how-confighub-works.html">How does ConfigHub work?</a></li><li><a href="./variants.html">How do I keep changes for each environment?</a></li><li><a href="./quirks.html">What happens to Helm hooks and CRDs?</a></li><li><a href="./proof.html">Why should I trust a configuration?</a></li><li><a href="./known-gaps.html">What is not proven yet?</a></li><li><a href="./llms.txt">Where should my agent start reading?</a></li></ul>
       <p class="cw-nav-title"><strong><a href="./guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="./d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="./d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="./ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
       <p class="cw-nav-title"><strong><a href="./ai.html">AI: Claude and Codex patterns</a></strong></p><ul><li><a href="./ai.html#install-skill">Set up my AI agent</a></li><li><a href="./ask.html">Check my charts and values</a></li></ul>
       <p class="cw-nav-title"><strong><a href="./confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p><ul><li><a href="./deploy-one-thing.html">Deploy one thing</a></li><li><a href="./how-it-works.html">Promotions and Pipelines</a></li></ul></nav>
 <div class="cw-content" id="cw-content" tabindex="-1">
-<details class="cw-mobile-nav"><summary>Browse Docs</summary><p class="cw-nav-title"><strong>Starting questions</strong></p><ul><li><a href="./docs.html#areas">Which topic do I need?</a></li><li><a href="./catalog-docs.html">Where are the docs for this Catalog entry?</a></li><li><a href="./config.html">What does configuration as data mean?</a></li><li><a href="./how-confighub-works.html">How does ConfigHub work?</a></li><li><a href="./variants.html">How do I keep changes for each environment?</a></li><li><a href="./quirks.html">What happens to Helm hooks and CRDs?</a></li><li><a href="./proof.html">Why should I trust a configuration?</a></li><li><a href="./known-gaps.html">What is not proven yet?</a></li><li><a href="./llms.txt">Where should my agent start reading?</a></li></ul>
+<details class="cw-mobile-nav"><summary>Browse Docs</summary><p class="cw-nav-title"><strong><a href="./index.html#popular-examples">Five K8s use cases</a></strong></p><ul><li><a href="./try-aicr.html">1. GPU Fleets</a></li><li><a href="./try.html">2. AI Sandbox on K8s</a></li><li><a href="./why-did-helm-ignore-my-values.html">3. AI Operations for K8s</a></li><li><a href="./compose-a-stack.html">4. Agentic Platform</a></li><li><a href="./charts/index.html">5. Browse the Catalog</a></li></ul>
+      <p class="cw-nav-title"><strong>Starting questions</strong></p><ul><li><a href="./docs.html#areas">Which topic do I need?</a></li><li><a href="./catalog-docs.html">Where are the docs for this Catalog entry?</a></li><li><a href="./config.html">What does configuration as data mean?</a></li><li><a href="./how-confighub-works.html">How does ConfigHub work?</a></li><li><a href="./variants.html">How do I keep changes for each environment?</a></li><li><a href="./quirks.html">What happens to Helm hooks and CRDs?</a></li><li><a href="./proof.html">Why should I trust a configuration?</a></li><li><a href="./known-gaps.html">What is not proven yet?</a></li><li><a href="./llms.txt">Where should my agent start reading?</a></li></ul>
       <p class="cw-nav-title"><strong><a href="./guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="./d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="./d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="./ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
       <p class="cw-nav-title"><strong><a href="./ai.html">AI: Claude and Codex patterns</a></strong></p><ul><li><a href="./ai.html#install-skill">Set up my AI agent</a></li><li><a href="./ask.html">Check my charts and values</a></li></ul>
       <p class="cw-nav-title"><strong><a href="./confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p><ul><li><a href="./deploy-one-thing.html">Deploy one thing</a></li><li><a href="./how-it-works.html">Promotions and Pipelines</a></li></ul></details>
-  <header class="hero human-hero">
+  <header class="hero human-hero hub-cover">
     
     <h1>Docs</h1>
-    <p class="lead">Read how the Catalog and ConfigHub work, in plain words. To get something done, a Guide is quicker, and each Catalog entry has its own page.</p>
+    <p class="boundary-chip">Configuration-as-data model, OCI delivery, check rules, and reference index</p>
+    <p class="lead">Read how configuration as data flattens Helm, NVIDIA AI Cluster Runtime (AICR), Timoni, and YAML into OCI bundles, ConfigHub bases and variants, and GitOps releases. For step-by-step tasks you or your agent can run, open <a href="./guides.html">Guides</a>, or browse <a href="./charts/index.html">Configs</a>.</p>
   </header>
   <main>
 
@@ -689,8 +861,8 @@
       <h2 id="continue">Every doc, by area</h2>
       <p><a href="./catalog-docs.html"><strong>Catalog docs: the complete entry documentation index</strong></a>. Find chart, app and platform demonstrations, source notes and recorded limits there.</p>
       <details><summary>Browse all general documentation and contributor notes</summary>
-      <div data-doc-area="catalog"><h3>Catalog <span class="docs-count">49</span></h3>
-      <ul class="docs-index-list"><li><a href="./d/docs/reference/aicr-evidence-and-our-receipts.html">AICR's evidence, our receipts, and what this project actually adds</a></li><li><a href="./d/docs/reference/aicr-signature-verification.html">How the catalog verifies AICR upstream signatures</a></li><li><a href="./d/docs/reference/artifact-verifier-spec.html">Artifact Verifier Spec</a></li><li><a href="./d/docs/reference/catalog-doctrine.html">Helm catalog doctrine - honest defaults, standard forks, layered fills</a></li><li><a href="./d/docs/reference/catalog-record-lookup.html">Resolve one exact Catalog record</a></li><li><a href="./d/docs/reference/certified-bundle-spec.html">The certified bundle spec</a></li><li><a href="./d/docs/reference/complete-corresponding-model.html">The complete corresponding model - what &quot;ConfigHub replaces Helm&quot; must mean</a></li><li><a href="./d/docs/reference/derived-variant-live-proof.html">Derived Variant Live Proof</a></li><li><a href="./d/docs/reference/enterprise-parity-contract.html">Enterprise Parity Contract</a></li><li><a href="./d/docs/reference/helm-user-pain-evidence.html">Helm questions drawn from user reports</a></li><li><a href="./d/docs/reference/how-the-catalog-is-built.html">How the catalog is built, and why the records are shaped this way</a></li><li><a href="./d/docs/reference/installer-package-signing.html">Verifying Catalog Package Signatures</a></li><li><a href="./d/docs/reference/kube-prometheus-stack-serious-chart-review.html">kube-prometheus-stack: Serious Chart Review</a></li><li><a href="./d/docs/reference/lane-test-doctrine.html">Lane Test Doctrine</a></li><li><a href="./d/docs/reference/master-catalog-matrix.html">Master Catalog Matrix Doctrine</a></li><li><a href="./d/docs/reference/matrix-completion-audit.html">Matrix Completion Audit</a></li><li><a href="./d/docs/reference/proof-kit-migration.html">Proof Kit - shared generator/verifier for chart proofs</a></li><li><a href="./d/docs/reference/question-intake-operation.html">How public configuration questions are handled</a></li><li><a href="./d/docs/reference/redis-worked-example.html">The redis worked example</a></li><li><a href="./d/docs/reference/residue-families.html">Residue Families - what a non-green row actually means</a></li><li><a href="./d/docs/reference/top100-user-readiness.html">Top-100 User Readiness: Methodology</a></li><li><a href="./d/docs/reference/two-cluster-parity-harness.html">Two-Cluster Helm Parity Harness</a></li><li><a href="./d/docs/reference/variant-creator-verification.html">Variant Creator Contract Verification</a></li><li><a href="./d/docs/reference/verification-properties.html">What a full test run verifies - and what you can expect to be true</a></li><li><a href="./d/docs/user/broken-chart-triage.html">Find Out Why A Chart Failed</a></li><li><a href="./d/docs/user/chain-of-proof.html">Chain Of Proof</a></li><li><a href="./d/docs/user/current-proof-status.html">Current Proof Status</a></li><li><a href="./d/docs/user/hard-questions.html">FAQ: Hard Questions Before You Trust The Catalog</a></li><li><a href="./d/docs/user/helm-pain-points.html">Helm Pain Points</a></li><li><a href="./d/docs/user/known-gaps-we-surface.html">Known Gaps We Surface</a></li><li><a href="./d/docs/user/live-parity.html">Live Parity</a></li><li><a href="./d/docs/user/maintenance-sla.html">Maintenance SLA</a></li><li><a href="./d/docs/user/nim-coverage.html">NIM on this catalog: what is covered, and what is not</a></li><li><a href="./d/docs/user/outcomes-and-tests.html">Outcomes And Tests</a></li><li><a href="./d/docs/user/product-support-tiers.html">Product Support Tiers For Helm Scenarios</a></li><li><a href="./d/docs/user/production-support-decisions.html">Production Support Decisions</a></li><li><a href="./d/docs/user/reading-the-matrix.html">Reading The Catalog Matrix</a></li><li><a href="./d/docs/user/real-human-trial-protocol.html">Run a real-human trial of the site</a></li><li><a href="./d/docs/user/remote-images-and-supported-bases.html">Remote Images And Supported Bases</a></li><li><a href="./d/docs/user/security-end-to-end.html">Security end to end (secrets, credentials, RBAC, scanning)</a></li><li><a href="./d/docs/user/serious-chart-proof.html">Serious Chart Proof</a></li><li><a href="./d/docs/user/serious-charts.html">Serious Charts</a></li><li><a href="./d/docs/user/top100-readiness.html">Top-100 Readiness</a></li><li><a href="./d/docs/user/top100-status.html">Top-100 Status, In Plain English</a></li><li><a href="./d/docs/user/verification-lanes.html">Verification Lanes</a></li><li><a href="./d/docs/user/verification.html">Verification</a></li><li><a href="./d/docs/user/verify-it-yourself.html">Verify It Yourself</a></li><li><a href="./d/docs/user/what-we-refuse-to-claim.html">What We Refuse To Claim</a></li><li><a href="./d/docs/user/why-this-does-not-collapse.html">Why This Does Not Collapse</a></li></ul></div>
+      <div data-doc-area="catalog"><h3>Catalog <span class="docs-count">51</span></h3>
+      <ul class="docs-index-list"><li><a href="./d/docs/reference/aicr-evidence-and-our-receipts.html">AICR's evidence, our receipts, and what this project actually adds</a></li><li><a href="./d/docs/reference/aicr-signature-verification.html">How the catalog verifies AICR upstream signatures</a></li><li><a href="./d/docs/reference/artifact-verifier-spec.html">Artifact Verifier Spec</a></li><li><a href="./d/docs/reference/catalog-doctrine.html">Helm catalog doctrine - honest defaults, standard forks, layered fills</a></li><li><a href="./d/docs/reference/catalog-oci-on-ghcr.html">Catalog Configuration OCI On GitHub's Registry</a></li><li><a href="./d/docs/reference/catalog-record-lookup.html">Resolve one exact Catalog record</a></li><li><a href="./d/docs/reference/certified-bundle-spec.html">The certified bundle spec</a></li><li><a href="./d/docs/reference/complete-corresponding-model.html">The complete corresponding model - what &quot;ConfigHub replaces Helm&quot; must mean</a></li><li><a href="./d/docs/reference/derived-variant-live-proof.html">Derived Variant Live Proof</a></li><li><a href="./d/docs/reference/enterprise-parity-contract.html">Enterprise Parity Contract</a></li><li><a href="./d/docs/reference/helm-user-pain-evidence.html">Helm questions drawn from user reports</a></li><li><a href="./d/docs/reference/how-the-catalog-is-built.html">How the catalog is built, and why the records are shaped this way</a></li><li><a href="./d/docs/reference/installer-package-signing.html">Verifying Catalog Package Signatures</a></li><li><a href="./d/docs/reference/kube-prometheus-stack-serious-chart-review.html">kube-prometheus-stack: Serious Chart Review</a></li><li><a href="./d/docs/reference/lane-test-doctrine.html">Lane Test Doctrine</a></li><li><a href="./d/docs/reference/master-catalog-matrix.html">Master Catalog Matrix Doctrine</a></li><li><a href="./d/docs/reference/matrix-completion-audit.html">Matrix Completion Audit</a></li><li><a href="./d/docs/reference/package-updates.html">Nightly Package Updates</a></li><li><a href="./d/docs/reference/proof-kit-migration.html">Proof Kit - shared generator/verifier for chart proofs</a></li><li><a href="./d/docs/reference/question-intake-operation.html">How public configuration questions are handled</a></li><li><a href="./d/docs/reference/redis-worked-example.html">The redis worked example</a></li><li><a href="./d/docs/reference/residue-families.html">Residue Families - what a non-green row actually means</a></li><li><a href="./d/docs/reference/top100-user-readiness.html">Top-100 User Readiness: Methodology</a></li><li><a href="./d/docs/reference/two-cluster-parity-harness.html">Two-Cluster Helm Parity Harness</a></li><li><a href="./d/docs/reference/variant-creator-verification.html">Variant Creator Contract Verification</a></li><li><a href="./d/docs/reference/verification-properties.html">What a full test run verifies - and what you can expect to be true</a></li><li><a href="./d/docs/user/broken-chart-triage.html">Find Out Why A Chart Failed</a></li><li><a href="./d/docs/user/chain-of-proof.html">Chain Of Proof</a></li><li><a href="./d/docs/user/current-proof-status.html">Current Proof Status</a></li><li><a href="./d/docs/user/hard-questions.html">FAQ: Hard Questions Before You Trust The Catalog</a></li><li><a href="./d/docs/user/helm-pain-points.html">Helm Pain Points</a></li><li><a href="./d/docs/user/known-gaps-we-surface.html">Known Gaps We Surface</a></li><li><a href="./d/docs/user/live-parity.html">Live Parity</a></li><li><a href="./d/docs/user/maintenance-sla.html">Maintenance SLA</a></li><li><a href="./d/docs/user/nim-coverage.html">NIM on this catalog: what is covered, and what is not</a></li><li><a href="./d/docs/user/outcomes-and-tests.html">Outcomes And Tests</a></li><li><a href="./d/docs/user/product-support-tiers.html">Product Support Tiers For Helm Scenarios</a></li><li><a href="./d/docs/user/production-support-decisions.html">Production Support Decisions</a></li><li><a href="./d/docs/user/reading-the-matrix.html">Reading The Catalog Matrix</a></li><li><a href="./d/docs/user/real-human-trial-protocol.html">Run a real-human trial of the site</a></li><li><a href="./d/docs/user/remote-images-and-supported-bases.html">Remote Images And Supported Bases</a></li><li><a href="./d/docs/user/security-end-to-end.html">Security end to end (secrets, credentials, RBAC, scanning)</a></li><li><a href="./d/docs/user/serious-chart-proof.html">Serious Chart Proof</a></li><li><a href="./d/docs/user/serious-charts.html">Serious Charts</a></li><li><a href="./d/docs/user/top100-readiness.html">Top-100 Readiness</a></li><li><a href="./d/docs/user/top100-status.html">Top-100 Status, In Plain English</a></li><li><a href="./d/docs/user/verification-lanes.html">Verification Lanes</a></li><li><a href="./d/docs/user/verification.html">Verification</a></li><li><a href="./d/docs/user/verify-it-yourself.html">Verify It Yourself</a></li><li><a href="./d/docs/user/what-we-refuse-to-claim.html">What We Refuse To Claim</a></li><li><a href="./d/docs/user/why-this-does-not-collapse.html">Why This Does Not Collapse</a></li></ul></div>
       <div data-doc-area="config"><h3>Config <span class="docs-count">65</span></h3>
       <ul class="docs-index-list"><li><a href="./d/docs/reference/capability-profile-catalog.html">Capability Profile Catalog</a></li><li><a href="./d/docs/reference/chart-recipe-manifest-flow.html">Chart to Recipe to Manifest Flow</a></li><li><a href="./d/docs/reference/config-catalog-doctrine.html">Config catalog doctrine</a></li><li><a href="./d/docs/reference/config-disruption-review.html">Review a configuration change for static disruption risks</a></li><li><a href="./d/docs/reference/configuration-decisions.html">Configuration decisions</a></li><li><a href="./d/docs/reference/customization-algorithm.html">Customization Algorithm</a></li><li><a href="./d/docs/reference/customization-decision-tree.html">Helm → ConfigHub customization decision tree</a></li><li><a href="./d/docs/reference/deciding-a-flattening-lane.html">Deciding a flattening lane</a></li><li><a href="./d/docs/reference/direct-cub-helm-model.html">Direct Cub Helm Model</a></li><li><a href="./d/docs/reference/flattening-across-plugins.html">One flattening model for every plugin</a></li><li><a href="./d/docs/reference/flattening-alignment.html">When to flatten configuration</a></li><li><a href="./d/docs/reference/fork-vocabulary.html">Shared fork vocabulary + current→canonical mapping</a></li><li><a href="./d/docs/reference/generated-fact-receipts.html">Generated Fact Receipts</a></li><li><a href="./d/docs/reference/helm-import-contract.html">Helm Import Contract</a></li><li><a href="./d/docs/reference/helm-quirk-support-matrix.html">Helm Quirk Support Matrix</a></li><li><a href="./d/docs/reference/per-chart-recipes.html">Per-chart recipes - recommended target surface for the TOP20</a></li><li><a href="./d/docs/reference/quirk-coverage.html">Quirk Coverage</a></li><li><a href="./d/docs/reference/secret-lifecycle.html">Secret Lifecycle</a></li><li><a href="./d/docs/reference/seven-stage-helm-lifecycle.html">Seven-Stage Helm Lifecycle</a></li><li><a href="./d/docs/reference/variant-creation-artifact.html">Creating Custom Variants</a></li><li><a href="./d/docs/reference/what-hook-support-means.html">What &quot;Hook Support&quot; Means Here</a></li><li><a href="./d/docs/user/ai-assisted-helm-changes.html">AI-Assisted Helm Changes</a></li><li><a href="./d/docs/user/anonymous-browser-workshop.html">Check configuration in the browser without signing in</a></li><li><a href="./d/docs/user/change-routing-before-oci.html">Choosing Presets, Derived Variants, And Delivery Changes</a></li><li><a href="./d/docs/user/chart-hooks-what-happens.html">If My Chart Has Hooks, What Happens?</a></li><li><a href="./d/docs/user/check-and-promote-with-ai.html">Check and promote configuration with your own AI assistant</a></li><li><a href="./d/docs/user/choosing-commands.html">Choosing Commands</a></li><li><a href="./d/docs/user/confighub-data-model.html">The ConfigHub data model</a></li><li><a href="./d/docs/user/configuration-question-workflow.html">Check a configuration, keep the answer</a></li><li><a href="./d/docs/user/creating-variants.html">Creating Variants</a></li><li><a href="./d/docs/user/cub-variant-command-surface.html">cub Variant Command Surface</a></li><li><a href="./d/docs/user/custom-overlays.html">Custom Overlay Example</a></li><li><a href="./d/docs/user/derived-variant-walkthrough.html">Derived-variant walkthrough - a real `cub variant create`, captured</a></li><li><a href="./d/docs/user/example-rendered-diff.html">One real rendered diff: redis 25.5.3 to 27.0.0</a></li><li><a href="./d/docs/user/extension-slots.html">Extension Slots</a></li><li><a href="./d/docs/user/first-run-walkthrough.html">First-run walkthrough - a real serverless try-out, captured</a></li><li><a href="./d/docs/user/helm-presets-and-values.html">Helm Chart Presets And Values</a></li><li><a href="./d/docs/user/helm-render-intents.html">Helm Render Intents</a></li><li><a href="./d/docs/user/helm-to-cub-migration.html">Coming from Helm? How your habits map to cub</a></li><li><a href="./d/docs/user/hook-lifecycle-strategy.html">Hook Lifecycle Strategy</a></li><li><a href="./d/docs/user/how-the-harness-works.html">How The Harness Works</a></li><li><a href="./d/docs/user/inspect-oci-package.html">Inspect an existing OCI package</a></li><li><a href="./d/docs/user/installer-oci-packages.html">Installer Package OCI Refs</a></li><li><a href="./d/docs/user/introduction-to-the-harness.html">Introduction To The Harness</a></li><li><a href="./d/docs/user/model-and-vocabulary.html">The configuration processing model</a></li><li><a href="./d/docs/user/model-reference.html">The model, in detail</a></li><li><a href="./d/docs/user/nginx-configuration-files.html">NGINX Configuration Files</a></li><li><a href="./d/docs/user/pathway-route-hooks-transparently.html">Pathway: Route a chart's hooks, transparently</a></li><li><a href="./d/docs/user/prometheus-high-fanout.html">Prometheus High-Fanout Example</a></li><li><a href="./d/docs/user/serverless-mode.html">Serverless mode</a></li><li><a href="./d/docs/user/target-prerequisites.html">Target Prerequisites</a></li><li><a href="./d/docs/user/transform-oci-package.html">Change an OCI package without ConfigHub</a></li><li><a href="./d/docs/user/try-now.html">Get Started With Redis</a></li><li><a href="./d/docs/user/variants-after-upload.html">After Upload: Create A Variant And Promote Changes</a></li><li><a href="./d/docs/user/workshop-adapt-guide.html">Adapt a configuration and inspect the exact edit</a></li><li><a href="./d/docs/user/workshop-aicr-guide.html">Answer the questions AICR users ask</a></li><li><a href="./d/docs/user/workshop-argocd-hardening-guide.html">Harden Argo CD before production, as a variant you can check and keep</a></li><li><a href="./d/docs/user/workshop-byo-charts-guide.html">Render your own chart to exact objects, adapt them as data, and keep them</a></li><li><a href="./d/docs/user/workshop-field-restore-guide.html">Add one field and keep the original configuration</a></li><li><a href="./d/docs/user/workshop-helm-questions-guide.html">Answer the ten questions Helm users ask</a></li><li><a href="./d/docs/user/workshop-kubara-guide.html">Answer the questions Kubara users ask</a></li><li><a href="./d/docs/user/workshop-redis-intro-guide.html">Walk the whole model once, with Redis</a></li><li><a href="./d/docs/user/workshop-timoni-guide.html">Answer the questions Timoni users ask</a></li><li><a href="./d/docs/user/workshop-values-guide.html">Find why a Helm value did not change the output</a></li><li><a href="./d/docs/user/workshop-yaml-guide.html">Answer the questions plain Kubernetes YAML users ask</a></li></ul></div>
       <div data-doc-area="stacks"><h3>Stacks <span class="docs-count">8</span></h3>
@@ -843,6 +1015,6 @@
   <footer>Start with a topic or Guide. Open Catalog docs for the entry-specific details.</footer>
 </div>
 </div>
-<nav class="site-footer" aria-label="More of ConfigHub Workshop"><div class="site-footer-inner"><div class="sf-group"><span class="sf-h">Configs</span><a href="./d/docs/user/model-and-vocabulary.html">How the model works</a><a href="./charts/index.html">Find a configuration</a><a href="./did-this-chart-version-change.html">Did a version change?</a><a href="./did-your-bitnami-chart-stop-pulling.html">Did a chart stop pulling?</a></div><div class="sf-group"><span class="sf-h">Stacks</span><a href="./stack.html">Every stack</a><a href="./compose-a-stack.html">Compose and check a stack</a><a href="./eks-inference.html">Try an EKS GPU inference platform</a><a href="./try-aicr.html">Try NVIDIA AICR for GPUs</a><a href="./d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html">One AICR v1.0.0 recipe</a></div><div class="sf-group"><span class="sf-h">Apps</span><a href="./apps.html">Every app</a><a href="./put-an-app-on-a-platform.html">Put an app on a platform</a><a href="./testing.html">Find a starting configuration</a></div><div class="sf-group"><span class="sf-h">Plugins</span><a href="./plugins.html">Every cub plugin</a><a href="./bring-kubara-into-confighub.html">Kubara platforms</a></div><div class="sf-group"><span class="sf-h">Guides</span><a href="./guides.html">Every Guide</a><a href="./d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a><a href="./try.html">Try it: Redis in ten minutes</a><a href="./demo.html">The ten-minute demo</a><a href="./ai.html">Use with your AI</a><a href="./ask.html">Check my config</a><a href="./promote.html">Promote my config</a></div><div class="sf-group"><span class="sf-h">Docs</span><a href="./docs.html">Docs</a><a href="./config.html">How configuration works</a><a href="./proof.html">Why trust it</a><a href="./known-gaps.html">Known gaps</a><a href="./d/docs/user/what-config-workshop-is.html">What ConfigHub Workshop is</a><a href="./offering.html">Offering</a></div><div class="sf-group sf-cta"><span class="sf-h">ConfigHub</span><a href="https://hub.confighub.com/?utm_source=helm-expt&amp;utm_medium=site&amp;utm_campaign=footer">Upload a result into ConfigHub</a><a href="./confighub.html">ConfigHub Server</a></div></div></nav>
+<nav class="site-footer" aria-label="More of ConfigHub Workshop"><div class="site-footer-inner"><div class="sf-group"><span class="sf-h">Packages</span><a href="./packages.html">Install a package</a><a href="./packages.html#every-package">Every package</a><a href="./packages.html#look-before-you-install">Look first, no account</a></div><div class="sf-group"><span class="sf-h">Configs</span><a href="./d/docs/user/model-and-vocabulary.html">How the model works</a><a href="./charts/index.html">Find a configuration</a><a href="./did-this-chart-version-change.html">Did a version change?</a><a href="./did-your-bitnami-chart-stop-pulling.html">Did a chart stop pulling?</a></div><div class="sf-group"><span class="sf-h">Stacks</span><a href="./stack.html">Every stack</a><a href="./compose-a-stack.html">Compose and check a stack</a><a href="./eks-inference.html">Try an EKS GPU inference platform</a><a href="./try-aicr.html">Try NVIDIA AICR for GPUs</a><a href="./d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html">One AICR v1.0.0 recipe</a></div><div class="sf-group"><span class="sf-h">Apps</span><a href="./apps.html">Every app</a><a href="./put-an-app-on-a-platform.html">Put an app on a platform</a><a href="./testing.html">Find a starting configuration</a></div><div class="sf-group"><span class="sf-h">Plugins</span><a href="./plugins.html">Every cub plugin</a><a href="./bring-kubara-into-confighub.html">Kubara platforms</a></div><div class="sf-group"><span class="sf-h">Guides</span><a href="./guides.html">Every Guide</a><a href="./d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a><a href="./try.html">Try it: Redis in ten minutes</a><a href="./demo.html">The ten-minute demo</a><a href="./ai.html">Use with your AI</a><a href="./ask.html">Check my config</a><a href="./promote.html">Promote my config</a></div><div class="sf-group"><span class="sf-h">Docs</span><a href="./docs.html">Docs</a><a href="./config.html">How configuration works</a><a href="./proof.html">Why trust it</a><a href="./known-gaps.html">Known gaps</a><a href="./d/docs/user/what-config-workshop-is.html">What ConfigHub Workshop is</a><a href="./offering.html">Offering</a></div><div class="sf-group sf-cta"><span class="sf-h">ConfigHub</span><a href="https://hub.confighub.com/?utm_source=helm-expt&amp;utm_medium=site&amp;utm_campaign=footer">Upload a result into ConfigHub</a><a href="./confighub.html">ConfigHub Server</a></div></div></nav>
 </body>
 </html>

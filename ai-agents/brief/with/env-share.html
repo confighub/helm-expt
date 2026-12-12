@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Stop pasting .env and API keys in Slack. Share working staging settings plus capped, revocable test proxies in memory.">
+<title>Share Staging Env &amp; Test Proxies · Walkthrough</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../editorial.css?v=vo3">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../../index.html">
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">WALKTHROUGH 05 · ENV SHARE · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+  </header>
+
+  <nav class="pager-top has-sub" aria-label="Primary navigation">
+    <a href="../../index.html">Home</a>
+    <a href="../../brief/index.html">Brief</a>
+    <a href="../../brief/with/index.html" aria-current="page">Guides</a>
+    <a href="../../brief/starters.html">Starters</a>
+    <a href="../../brief/stories.html">Stories</a>
+    <a href="../../brief/trust.html">Trust</a>
+    <a href="../../brief/reference.html">Docs</a>
+    <a class="pager-back" href="../../../site/">K8s Workshop ↗</a>
+  </nav>
+  <nav class="subnav" aria-label="Walkthrough guides">
+    <span class="subnav-label">Guides</span>
+    <a href="index.html">All (8)</a>
+    <a href="app-access-deploy.html">00 App·Access</a>
+    <a href="vercel-stripe.html">01 Vercel</a>
+    <a href="rex.html">02 Rex</a>
+    <a href="multi-agent.html">03 Multi</a>
+    <a href="nono.html">04 nono</a>
+    <a href="env-share.html" aria-current="page">05 Env Share</a>
+    <a href="helm-fleet.html">06 Helm</a>
+    <a href="managed-agents.html">07 Managed</a>
+    <a href="../agent-orchestration.html">Orchestration</a>
+    <a class="subnav-right" href="env-share.md">env-share.md ↗</a>
+  </nav>
+
+  <p class="kicker">Teammate &amp; sandbox handoff</p>
+  <h1>Stop pasting .env and API keys into Slack.</h1>
+  <p class="lead">Every time a teammate clones your repo, a contractor joins for a week, or you spin up a cloud sandbox, someone asks for your <code>.env</code>. ConfigHub shares non-secret staging settings plus capped, expiring API proxies straight into process memory — zero raw keys ever leave your relay, and nothing is written to disk.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Want your agent to wire safe env sharing or deploy your own relay?</strong> Hand it the dense spec.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md and set up cub env share --mode test --proxy for safe teammate and sandbox handoffs in this repository.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="env-share.md">For agents (env-share.md) ↗</a>
+    </div>
+  </div>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>Watch it happen (15 seconds)</h2>
+      <span class="demo-tag">cub env share --proxy · Memory only</span>
+    </div>
+    <p class="demo-caption">Alice runs one command to share staging settings plus a 50-request, 2-hour proxy for OpenAI and Stripe test mode. Pasting the URL in Slack unfurls a clean Vo card; Bob pastes one line and runs <code>npm run dev</code> with zero <code>.env</code> file written to disk.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/env-share-proxy-poster.png?v=1">
+      <source src="../../assets/env-share-proxy-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </article>
+
+  <ol class="num-list">
+    <li>
+      <span class="num-id">01</span>
+      <div class="num-body">
+        <h2>Live production keys are structurally refused</h2>
+        <p><code>cub env share</code> only allows <code>--mode test</code>. Any key matching <code>sk_live_*</code>, <code>rk_live_*</code>, <code>whsec_live_*</code>, or production names is rejected before anything leaves your laptop.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">02</span>
+      <div class="num-body">
+        <h2>Brokered proxies keep your API keys private</h2>
+        <p>Pass <code>--proxy openai=OPENAI_API_KEY</code> (built-in presets for OpenAI, Anthropic, Stripe, and Resend). The recipient gets a short-lived, request-capped proxy token you can revoke in one call.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">03</span>
+      <div class="num-body">
+        <h2>Self-host the stateless relay in one command</h2>
+        <p>The open-source relay (<code>cmd/agentauth-server</code>) ships with a ready-to-deploy <code>Dockerfile</code> and <code>fly.toml</code> so teams can run their own zero-knowledge invite server in 60 seconds.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Owner · Share staging + capped OpenAI &amp; Stripe test proxy</span>
+      <button type="button" data-copy-target="cmd-es-owner">Copy</button>
+    </div>
+    <pre><code id="cmd-es-owner">cub env share storefront --mode test --ttl 7200 --max-requests 50 \
+  --proxy openai=OPENAI_API_KEY \
+  --proxy stripe=STRIPE_TEST_KEY</code></pre>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Teammate · Run in memory (zero .env file written to disk)</span>
+      <button type="button" data-copy-target="cmd-es-join">Copy</button>
+    </div>
+    <pre><code id="cmd-es-join">cub env join https://confighub-env-relay.fly.dev/env/CH-7K4M -- npm run dev</code></pre>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Optional · Self-host your own stateless relay on Fly.io</span>
+      <button type="button" data-copy-target="cmd-es-fly">Copy</button>
+    </div>
+    <pre><code id="cmd-es-fly">fly deploy --config cmd/agentauth-server/fly.toml --dockerfile cmd/agentauth-server/Dockerfile</code></pre>
+  </div>
+
+  <section class="term-band" aria-label="Token impact">
+    <p class="term-kicker">Token &amp; context impact · Clean first-boot onboarding</p>
+    <div class="term-row"><span class="term-ok"><b>Zero missing-env debug turns</b></span><span class="term-val">Teammates and sandboxes boot with working non-secret vars + capped test proxies on the first try instead of burning 10–20 turns chasing missing keys.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Zero raw keys in chat logs</b></span><span class="term-val">Raw API keys never enter Slack threads, agent transcripts, or <code>.env</code> files on disk.</span></div>
+  </section>
+
+  <div class="warm-box" style="margin-top:1.75rem">
+    <p class="box-kicker">When you're ready for a hub · Persistent team staging</p>
+    <h3>Outgrowing 2-hour invites?</h3>
+    <p>When your team wants persistent staging environments, role-based access, and an audit trail of every approved production change, move the app to Cloud Hub in one command with <code>cub local push</code>.</p>
+  </div>
+
+  <footer class="foot">
+    <span>ZERO SECRETS ON DISK · EXPIRES AUTOMATICALLY · UPGRADES TO CLOUD HUB IN 1 COMMAND</span>
+    <span class="foot-nav">
+      <a href="vercel-stripe.html">← 04 Vercel/Stripe</a>
+      <a href="helm-fleet.html">06 Helm &amp; Fleet →</a>
+    </span>
+  </footer>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

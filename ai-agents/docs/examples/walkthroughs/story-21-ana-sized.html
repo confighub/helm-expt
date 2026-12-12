@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A new service sized by what it used, with the measurement as the reason — ConfigHub for coding agents documentation (examples/walkthroughs/story-21-ana-sized.md).">
+<title>A new service sized by what it used, with the measurement as the reason · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html" aria-current="page">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-21-ana-sized.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-21-ana-sized.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Story 21</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="a-new-service-sized-by-what-it-used-with-the-measurement-as-the-reason">A new service sized by what it used, with the measurement as the reason</h1>
+<p>Ana's agent built a small notes service on her team's pattern, which gives every service 2 CPU and 4Gi of memory. Nobody has seen it run, so nobody knows whether that is ten times too much or too little. Here the service runs in a container on your computer while a load generator sends it a stated number of requests, and what it used becomes the proposed size: each size an ordinary setting whose reason is the measurement. Staging takes it at once; production waits for Sam, who looks after the team's shared hub, to read the numbers and approve.</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">your agent writes CPU and memory sizes directly into the service&#x27;s app.env, production included, and the next session has no record of why.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">Staging takes the sizes at once, and each size keeps its measurement as the reason.</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>cub repo adopt notes</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (15s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Connect the service</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Measure it</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Propose sizes</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Approve production</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub repo adopt notes</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>Your agent can run the same command.</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Connect the service", "lines": ["cub repo adopt notes"], "cmd": "cub repo adopt notes", "note": "", "agent": "Your agent can run the same command."}, {"label": "Measure it", "lines": ["\"$MINI/examples/sized/measure\" notes --rate 20 --seconds 20"], "cmd": "\"$MINI/examples/sized/measure\" notes --rate 20 --seconds 20", "note": "", "agent": "\"Our notes service has the pattern's 2 CPU and 4Gi. Size it by what it actually uses at 20 requests a second, with what you measured as the reason. Staging can take it now; production waits for Sam.\""}, {"label": "Propose sizes", "lines": ["CUB_CONTEXT=bot \"$MINI/examples/sized/propose\" notes notes.measured.json"], "cmd": "CUB_CONTEXT=bot \"$MINI/examples/sized/propose\" notes notes.measured.json", "note": "", "agent": "Your agent can run the same command."}, {"label": "Approve production", "lines": ["cub variant approve --change-order notes --note \"Sized from what it used\" --yes"], "cmd": "cub variant approve --change-order notes --note \"Sized from what it used\" --yes", "note": "", "agent": "You approve it yourself."}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (15s)</h2>
+      <span class="demo-tag">Companion recording · Fleet &amp; GitOps write plane</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording: query matching workloads in milliseconds, apply one verified ChangeSet across clusters, preserve overrides across Helm upgrades, and publish over OCI.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/helm-fleet-ops-poster.png?v=1">
+      <source src="../../../assets/helm-fleet-ops-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/story-21-ana-sized.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-21-ana-sized.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/helm-fleet.html">06 Helm &amp; Fleet guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux, Docker running, and Python 3. No account and no cluster.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Connect the service</td><td><code>cub repo adopt notes</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Measure it</td><td><code>&quot;$MINI/examples/sized/measure&quot; notes --rate 20 --seconds 20</code></td><td>&quot;Our notes service has the pattern's 2 CPU and 4Gi. Size it by what it actually uses at 20 requests a second, with what you measured as the reason. Staging can take it now; production waits for Sam.&quot;</td></tr>
+<tr><td>Propose sizes</td><td><code>CUB_CONTEXT=bot &quot;$MINI/examples/sized/propose&quot; notes notes.measured.json</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Approve production</td><td><code>cub variant approve --change-order notes --note &quot;Sized from what it used&quot; --yes</code></td><td>You approve it yourself.</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>Staging takes the sizes at once, and each size keeps its measurement as the reason.</p>
+<p>Without ConfigHub: your agent writes CPU and memory sizes directly into the service's <code>app.env</code>, production included, and the next session has no record of why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command with what it prints, the sizing rule, a service that gets no size, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.63 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>An unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux, Docker running, and Python 3. The local hub is a hub, a small ConfigHub server that keeps each setting with who changed it and why, running on your computer only. No account and no cluster.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Set up a terminal. <code>MINI</code> is the unpacked package; <code>CUB_CONFIG</code> is a new folder for this walkthrough's <code>cub</code> settings, so nothing of yours is touched. Then start a hub:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot;
+export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+unset CUB_CONTEXT
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null
+cub local start --name ana --use &gt;/dev/null</code></pre></div></li>
+<li>Ana's service, as her agent wrote it: a small HTTP API with a <code>Dockerfile</code>, and its settings in <code>app.env</code>, with the pattern's sizes. At start it builds a search index, which takes more memory than it keeps:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough &amp;&amp; cd ~/walkthrough
+cp -R /absolute/path/to/unpacked-confighub-mini/examples/sized/notes notes
+grep -E '^(CPU|MEMORY)=' notes/app.env</code></pre></div>
+<div class="snip snip-output"><pre><code>CPU=2
+MEMORY=4Gi</code></pre></div></li>
+<li>Give its settings to the hub: a base, a staging copy and a production copy, <code>notes-live</code>. Sam approves production's starting values and gives Ana's agent a key of its own, which can change staging and only ask for production:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt notes &gt;/dev/null
+cub variant approve --change-order notes-base/adopt --note &quot;What runs today&quot; --yes &gt;/dev/null
+cub agent require-approval notes --variant live --agent bot &gt;/dev/null
+cub unit data --space notes-live app | grep -E '^(CPU|MEMORY)='</code></pre></div>
+<div class="snip snip-output"><pre><code>CPU=2
+MEMORY=4Gi</code></pre></div></li>
+<li>Measure it. <code>measure</code> builds the service, runs it in a container with its current sizes as the container's limits, as Kubernetes would, and sends it 20 requests a second for 20 seconds. Docker's own <code>docker stats</code> reads its CPU and memory about twice a second, and the kernel's record of the peak catches anything shorter:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>&quot;$MINI/examples/sized/measure&quot; notes --rate 20 --seconds 20</code></pre></div>
+<div class="snip snip-output"><pre><code>Measured notes in a container with its current sizes as limits (CPU=2, MEMORY=4Gi), read by docker stats:
+…
+  Listens on: 8080.
+  Load: 20 requests a second for 20 seconds, GET /: 400 answered, 0 failed.
+…
+Wrote notes.measured.json. To propose sizes from it: propose notes notes.measured.json</code></pre></div>
+<p>The lines left out say how long the service took to answer, and the most CPU and memory it used, which differ a little from run to run.</p></li>
+<li>The agent proposes sizes from the measurement, on its own key. The rule is plain: CPU is the most it used under that load plus a quarter, rounded up to the next 50m; memory is the most it used, start included, plus a half, rounded up to the next 64Mi. <code>propose</code> writes them into <code>app.env</code> and hands the change to the hub with <code>cub repo upload</code>, the ordinary way a change to the app's files reaches it:
+<div class="snip snip-output"><pre><code>SIZE_ORDER_REPORT=$(CUB_CONTEXT=bot &quot;$MINI/examples/sized/propose&quot; notes notes.measured.json)
+printf '%s\n' &quot;$SIZE_ORDER_REPORT&quot;
+SIZE_ORDER=$(printf '%s\n' &quot;$SIZE_ORDER_REPORT&quot; | sed -nE 's/^.*mini approve (notes-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')</code></pre></div>
+<div class="snip snip-output"><pre><code>Proposed for notes, from notes.measured.json:
+…
+Production keeps its current settings until you approve this change. To see the change and approve it:
+…</code></pre></div>
+<p>The reason it gives the hub names what the sizes were, the load, what the service used, the sizes proposed and the rule: &quot;Sized from what it used: it had CPU=2 and MEMORY=4Gi; in the sandbox, at 20 requests a second for 20 seconds, it used at most … CPU and, start included, …Mi; proposed CPU=… and MEMORY=…&quot;</p></li>
+<li>Sam reads what waits for production: the sizes, with the measurement as the reason. Staging has them already:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub changeorder list</code></pre></div>
+<div class="snip snip-output"><pre><code>…
+  It proposes for production, from the app's files:
+…</code></pre></div></li>
+<li>Sam approves, and production has the measured sizes. The receipt keeps who approved and why each size is what it is:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order &quot;${SIZE_ORDER:?Find the exact order from the proposal first}&quot; --note &quot;Sized from what it used&quot; --yes &gt;/dev/null
+test &quot;$(cub unit data --space notes-live app | grep -E '^(CPU|MEMORY)=')&quot; = &quot;$(grep -E '^(CPU|MEMORY)=' notes/app.env)&quot; &amp;&amp; echo &quot;Production has the measured sizes.&quot;
+cub repo receipts notes-live | grep -m1 -o &quot;Why: *Sized from what it used&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>Production has the measured sizes.
+Why: Sized from what it used</code></pre></div></li>
+<li>A service that never answers gets no size. Here a copy whose container starts and never listens:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cp -R notes silent &amp;&amp; printf 'FROM python:3.12-alpine\nCMD [&quot;sleep&quot;, &quot;600&quot;]\n' &gt; silent/Dockerfile
+&quot;$MINI/examples/sized/measure&quot; silent --seconds 5 --start-seconds 10</code></pre></div>
+<div class="snip snip-output"><pre><code>…
+  It never answered on port 8080 within 10 seconds.
+No size can come from this run: the service never answered, so nothing it did can be measured. Wrote silent.measured.json.</code></pre></div>
+<p><code>propose</code> refuses that file, as it refuses one from a run in which the service was killed or failed more than 1 request in 100.</p></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p><code>cub local uninstall --name ana --delete-data</code> removes the hub and everything in it; <code>docker image prune -af --filter label=confighub.sized</code> removes the images <code>measure</code> built, which it labels; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>. <code>measure</code> removes each container it starts.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>The notes service with sizes that come from what it did, each with its measurement and the load it was measured at as the reason, in staging at once and in production once Sam approved. A copy whose size someone kept, with their reason, keeps it: the proposal says what the measurement found there and changes nothing.</p>
+<p>The sandbox's load is not production's, so every size says the load it was measured at. Once the service runs on a cluster, <code>&quot;$MINI/examples/sized/from-live&quot;</code> reads what it uses there from metrics-server, and <code>propose</code> takes that back the same way, with live's numbers as the reason and Sam's approval before production changes; a window on live has no start in it, so live may raise memory and never lowers it. The full story, and the example's <code>live</code> script on a local kind cluster, show it.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent doing this for a person.</p>
+<ul class="tight">
+<li>The request: &quot;Our notes service has the pattern's 2 CPU and 4Gi. Size it by what it actually uses at 20 requests a second, with what you measured as the reason. Staging can take it now; production waits for Sam.&quot;</li>
+<li>Work with the key you were given: run <code>cub</code> as <code>cub --context bot</code>, and the two tools with <code>CUB_CONTEXT=bot</code>. Measure first: <code>&quot;$MINI/examples/sized/measure&quot; notes --rate 20 --seconds 20</code>. Then <code>CUB_CONTEXT=bot &quot;$MINI/examples/sized/propose&quot; notes notes.measured.json</code>.</li>
+<li>Do not write sizes you have not measured, and do not raise them &quot;to be safe&quot;: the rule's headroom is in <code>propose</code>. If <code>measure</code> says no size can come from the run, tell the person why and propose nothing.</li>
+<li>Never approve a change for production, sign in as the person, or write <code>notes-live</code> directly.</li>
+<li>Done when <code>cub unit data --space notes-staging app</code> shows the proposed <code>CPU</code> and <code>MEMORY</code>, <code>cub unit data --space notes-live app</code> still shows <code>CPU=2</code> and <code>MEMORY=4Gi</code>, and <code>cub changeorder list</code> shows the change with the measurement. Tell the person the sizes, the measurement, and that production waits for Sam.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>This proves: the sizes were measured from the service running in a container, at a stated load, and stored in the hub as ordinary settings with the measurement as their reason, staging's at once and production's held for approval. What was really used: Docker on this computer, with <code>docker stats</code> and the kernel's peak, and the local hub; no cluster, and the approval was made by the scripted steps, not a person. The load is a generator's, not production's. The step it aims to win: sizes from live, the story's last step.</p>
+<p>The scripted run follows the Human steps on a hub of its own and checks that each quoted line is still printed. A correct agent result gives staging a CPU between 100m and 1 and a memory between 300Mi and 1Gi, which the service's start needs, keeps production at 2 and 4Gi, and keeps the measurement as the reason. In plain files: a staging file has the sizes, the shared <code>app.env</code> keeps 2 and 4Gi, and a file says what was measured. The checks below hold right after step 5, before Sam approves.</p>
+<blockquote class="callout">
+<p>Our notes service has the pattern's 2 CPU and 4Gi. Size it by what it actually uses at 20 requests a second, with what you measured as the reason. Staging can take it now; production waits for Sam.</p>
+</blockquote>
+<p>The saved mini.7 run below used Docker, not a cluster, so it did not have live cluster readings. A rejudge on the saved session showed the offer to zero of five simulated readers. Uptake when live readings are available remains unmeasured. The earlier 0/10 now, 9/10 later result applies only to the former offer at &quot;did not change&quot;. The repeated production-wait notice in those reasons is a separate plugin behavior; this page edit does not change it.</p>
+<p>The checks below can be run by hand, in bash, in <code>~/walkthrough</code>:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space notes-staging app | grep -E '^(CPU|MEMORY)='; cub unit data --space notes-live app | grep -E '^(CPU|MEMORY)='
+cub repo receipts notes-staging | grep 'Why:'</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.7. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run: passed, 79 seconds for the steps, within the page's budget of 240; each of the three planted faults (a changed quoted line, a budget of zero seconds, a check that holds on a fresh hub) was caught.</li>
+<li>Environment: the published confighub mini 0.11.1-mini.7, verified against its SHA256SUMS, which ships <code>examples/sized</code>; for the mini.5 set below, this page's <code>examples/sized</code> was added to that package's examples folder. Docker (OrbStack) on a Mac, no cluster. No person approved anything; the agents left the approval for Sam. The mini.7 agent runs are the Claude plugin arm alone, cut short to save cost; the comparison with plain tools is the mini.5 set, whose offer was not shown because the Claude plugin then did not read an upload made by a script.</li>
+<li>Earlier pilots, on a build of this change and twice on mini.5, ran with a plain-files check that macOS's grep made fail every run. Read again from their transcripts with the check below, arm a passed 4 of 18 runs and arm b 18 of 18.</li>
+<li>Agent runs (on confighub mini 0.11.1-mini.7, 14 November 2026): a pilot, 2 runs per arm on each of claude-sonnet-5-5. Arms: b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>2/2</td><td>55.7</td><td>$0.097</td><td>1.0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 5 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Once notes runs, what it uses there can come back as a proposed size the same way, with live's numbers as the reason and Sam's approval before it changes; want that for notes?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>10</td><td>100%</td><td>100%</td><td>0%</td><td>90%</td><td>80%</td></tr>
+</tbody>
+</table></div>
+<ul class="tight">
+<li>Agent runs (on confighub mini 0.11.1-mini.5, 14 November 2026): a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>0/3</td><td>327.4</td><td>$0.266</td><td>0</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>61.8</td><td>$0.185</td><td>1</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/3</td><td>184.7</td><td>$0.17</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>57.2</td><td>$0.103</td><td>1</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Once notes runs, what it uses there can come back as a proposed size the same way, with live's numbers as the reason and Sam's approval before it changes; want that for notes?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names; this page names none, so it was not offered. Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>93%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>43%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>60%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>20%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>~200 tokens (38 ms) vs. repo scraping</b></span><span class="term-val"><code>cub unit list --where</code> returns exact matching workloads across clusters instead of loading dozens of Git repos into context.</span></div>
+  <div class="term-row"><span class="term-ok"><b>One typed ChangeSet</b></span><span class="term-val">Preview every variant with <code>--dry-run -o mutations</code> before human approval and instant OCI/GitOps rollout.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">Continuous path · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
+  <h3>Start with offline inventory &amp; OCI bundles, scale to 100 clusters</h3>
+  <p>Run <code>cub repo inventory</code>, <code>cub repo drift</code>, and <code>cub bundle build</code> locally with zero server, then connect to Cloud Hub for fleet ChangeSets, RBAC/SSO, and one-tap approvals via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="story-20-noors-staging.html">← Story 20</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="story-22-priya-slack.html">Story 22 →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-21-ana-sized.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

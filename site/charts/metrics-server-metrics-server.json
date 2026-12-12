@@ -19,7 +19,8 @@
       "package": {
         "published": true,
         "signed": true,
-        "ociRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.14.0@sha256:806f198aca52dc7db180a04354dd7895873cad5c1811a45532d7e27077e3a0a3"
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.14.0@sha256:1eaabcc8a7d87070773790ae58e741104143197d769dcd1614c74e2b4595ccc0",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.14.0 --space <space>"
       },
       "bases": [
         {
@@ -67,7 +68,8 @@
       "package": {
         "published": true,
         "signed": true,
-        "ociRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.13.1@sha256:ae2c7fad50add92edd4864cfe08ec92c46eb041d9e8f7014a4504a77297b409f"
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.1@sha256:8b3d126b1bf1b9e4c8dc16079c7353f690ce84eae300287a3d0b999a06cc3f1f",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.1 --space <space>"
       },
       "bases": [
         {
@@ -115,7 +117,8 @@
       "package": {
         "published": true,
         "signed": true,
-        "ociRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/metrics-server-metrics-server:3.13.0@sha256:682e4610d70e6ad31dfc87c1a04ec2172cd2e5446ae3ff1e2ecaa8c6c2356127"
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.0@sha256:3d2a407aad9d398b31c30146e9ea58e429cbfbddef0fbe21d768c73cb0500dfc",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.0 --space <space>"
       },
       "bases": [
         {

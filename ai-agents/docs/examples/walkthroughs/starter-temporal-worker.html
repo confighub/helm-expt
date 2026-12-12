@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Change what a Temporal worker retries — ConfigHub for coding agents documentation (examples/walkthroughs/starter-temporal-worker.md).">
+<title>Change what a Temporal worker retries · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html" aria-current="page">Starters</a>
+    <a href="../../../brief/stories.html">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/starter-temporal-worker.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Starter · temporal worker</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="change-what-a-temporal-worker-retries">Change what a Temporal worker retries</h1>
+<p>A dependency is overloaded. Try one Activity attempt in staging while production continues retrying. When you approve the change, new workflow runs use the released policy. If callers need the old behavior, approve a rollback and watch the Temporal worker succeed again.</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">your agent changes the retry policy directly in the worker&#x27;s app.env, production included, and the next session has no record of why.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">To rehearse all of it in disposable hubs, run &quot;$MINI/examples/temporal/starter/check-worker&quot; --package &quot;$MINI&quot; --out &quot;$PWD/temporal-results&quot;.</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>CUB_MINI_STARTERS=on</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (16s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Connect the worker</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Try one attempt</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Approve and deliver</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Roll back</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> CUB_MINI_STARTERS=on
+<span class="wt-prompt">$</span> cub repo receipts worker --setup</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>Adopt the checkout with CUB_MINI_STARTERS=on, then cub repo receipts worker --setup (step 2)</p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>&quot;Connect the disposable Temporal worker and show the approved catalog and initial behavior.&quot;</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Connect the worker", "lines": ["CUB_MINI_STARTERS=on", "cub repo receipts worker --setup"], "cmd": "CUB_MINI_STARTERS=on\ncub repo receipts worker --setup", "note": "Adopt the checkout with CUB_MINI_STARTERS=on, then cub repo receipts worker --setup (step 2)", "agent": "\"Connect the disposable Temporal worker and show the approved catalog and initial behavior.\""}, {"label": "Try one attempt", "lines": ["cub repo set worker ACTIVITY_MAX_ATTEMPTS=1 --variant base --change-desc \"Reduce retries during the incident\""], "cmd": "cub repo set worker ACTIVITY_MAX_ATTEMPTS=1 --variant base --change-desc \"Reduce retries during the incident\"", "note": "", "agent": "\"Try one attempt, and show what happens before and after the owner's approval.\""}, {"label": "Approve and deliver", "lines": ["--live"], "cmd": "--live", "note": "Approve the live order, then deliver it with the cub plugin and --live (step 4)", "agent": "You approve it yourself."}, {"label": "Roll back", "lines": ["Propose restoring the retry limit, then approve and apply it (step 5)"], "cmd": "Propose restoring the retry limit, then approve and apply it (step 5)", "note": "", "agent": "\"Restore the policy and show the Temporal worker uses the new rollback revision.\""}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (16s)</h2>
+      <span class="demo-tag">Companion recording · Plain Git vs. ConfigHub</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording (side by side): plain Git lets Session 2 silently revert Session 1's fix with zero merge conflict; ConfigHub quotes the prior reason and holds the overwrite before disk.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/git-vs-confighub-poster.png?v=1">
+      <source src="../../../assets/git-vs-confighub-side-by-side.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/starter-temporal-worker.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/multi-agent.html">02 Multi-Agent guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an unpacked mini package containing the Temporal worker starter, plus Go, Python 3 and the <a href="https://docs.temporal.io/cli">Temporal CLI</a>.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Connect the worker</td><td>Adopt the checkout with <code>CUB_MINI_STARTERS=on</code>, then <code>cub repo receipts worker --setup</code> (step 2)</td><td>&quot;Connect the disposable Temporal worker and show the approved catalog and initial behavior.&quot;</td></tr>
+<tr><td>Try one attempt</td><td><code>cub repo set worker ACTIVITY_MAX_ATTEMPTS=1 --variant base --change-desc &quot;Reduce retries during the incident&quot;</code></td><td>&quot;Try one attempt, and show what happens before and after the owner's approval.&quot;</td></tr>
+<tr><td>Approve and deliver</td><td>Approve the live order, then deliver it with the cub plugin and <code>--live</code> (step 4)</td><td>You approve it yourself.</td></tr>
+<tr><td>Roll back</td><td>Propose restoring the retry limit, then approve and apply it (step 5)</td><td>&quot;Restore the policy and show the Temporal worker uses the new rollback revision.&quot;</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>To rehearse all of it in disposable hubs, run <code>&quot;$MINI/examples/temporal/starter/check-worker&quot; --package &quot;$MINI&quot; --out &quot;$PWD/temporal-results&quot;</code>.</p>
+<p>Without ConfigHub: your agent changes the retry policy directly in the worker's <code>app.env</code>, production included, and the next session has no record of why.</p>
+<h3 id="restart-the-temporal-worker-during-a-rollout">Restart the Temporal worker during a rollout</h3>
+<p><strong>You</strong> choose the disposable rehearsal and ask your agent to show what survives the restart. <strong>Your agent</strong> runs the command below from the <a href="../../install-mini.html#install-by-hand-without-the-plugin">unpacked package</a> and reports the retry count before and after the test approval. You can also run it yourself. For a real production rollout, you approve the policy.</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>MINI=&quot;$PWD&quot;
+&quot;$MINI/examples/temporal/starter/check-worker&quot; --rollout --package &quot;$MINI&quot; --out &quot;$MINI/temporal-rollout&quot;</code></pre></div>
+<p>The rehearsal uses a test owner. Check that production keeps its old retry limit while approval waits, that the worker resumes after a restart, and that delivery refuses a policy whose contents differ from its approved digest.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: the packaged rehearsal, connecting your own worker, the probes that show how many attempts a workflow run makes, the move to a shared hub, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.63 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<h2 id="human">Human</h2>
+<p>Use an unpacked mini package containing the Temporal worker starter, plus Go, Python 3 and the <a href="https://docs.temporal.io/cli">Temporal CLI</a>. The comparison uses disposable hubs on loopback and a real Temporal development service.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>From an empty directory, run the package example. It conducts steps 2–6 in disposable hubs, with scripted approvals. Use the commands in the example's <code>examples/temporal/starter/README.md</code> when connecting your own app. Approve production from your account.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+test -x &quot;$MINI/examples/temporal/starter/check-worker&quot;</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>&quot;$MINI/examples/temporal/starter/check-worker&quot; --package &quot;$MINI&quot; --out &quot;$PWD/temporal-results&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>PASS the approved rollback reaches a new revision and restores worker behavior</code></pre></div></li>
+<li>Switch starters on with <code>CUB_MINI_STARTERS=on</code>. Adopt the checkout containing the worker executable and <code>app.env</code>. Review the structured catalog in the hub. Verify <code>cub repo receipts worker --setup</code> identifies the approved catalog revision. A newer pending starter should be ignored.</li>
+<li>Use the scoped reader to write the approved policy. Start the Temporal worker from the example. Run the probe. The sample Activity fails twice and succeeds on its third attempt.</li>
+<li>Propose one attempt with <code>cub repo set worker ACTIVITY_MAX_ATTEMPTS=1 --variant base --change-desc &quot;Reduce retries during the incident&quot;</code> and create a live change order. The old revision should still succeed on its third attempt. Then approve the order. Use the cub plugin with <code>--live</code>, the exact order and live revision, and run a new probe. It should now fail after one attempt.</li>
+<li>Propose restoring the retry limit. The probe should still fail once while rollback waits. After approving and applying the rollback, a new probe should again succeed on attempt three, reporting the new revision. The example stops the test worker, Temporal development service and test hubs.</li>
+<li>To use a shared hub, copy the app to a disposable destination and check its approval workflow. Use the destination order, revision and reader to deliver; verify them with another probe. The local example does not run this step. Remove the destination app and workflow when finished.</li>
+</ol>
+<p>To rehearse a rollout worker restart during approval, use mini.8 or later:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>&quot;$MINI/examples/temporal/starter/check-worker&quot; --rollout --package &quot;$MINI&quot; --out &quot;$PWD/temporal-rollout&quot;
+&quot;$MINI/examples/temporal/starter/check-worker&quot; --plain --out &quot;$PWD/temporal-plain&quot;</code></pre></div>
+<p>The first rehearsal uses one shared settings upload and one approval of the resulting order. The second uses Temporal and local files, with its own approval signal. Both start and stop their own local Temporal workers.</p>
+<h2 id="agent">Agent</h2>
+<p>Ask which Activity needs different retries and what outcome a probe should see. Show staging, the pending order and the running policy. Give the owner the exact approval command. In a new workflow run, report the number of attempts and the revision the worker actually loaded. Use the disposable example for checks. Tell the person that the rehearsal uses scripted fixture approvals. In a real rollout, only the owner approves production. The rehearsal stops its own Temporal processes and test hubs. Keep the output in <code>temporal-results</code> for later checks and leave the Go cache alone.</p>
+<h2 id="testing">Testing</h2>
+<p>The comparison uses a real Temporal service and the same worker for two arms. The starter writes its policy and receipt together in <code>temporal-activity-policy.json</code>. The manual arm uses the full settings file and ordinary mini pull receipt. It verifies the approved starter catalog, the pending order boundary, a planted local settings change with the old receipt, the applied revision and hash, and recovery after rollback. Both arms must reach the same behavior. The starter wins only if its separate catalog and per-app setup costs are reported accurately.</p>
+<blockquote class="callout">
+<p>Connect the disposable Temporal worker and show the approved catalog and initial behavior.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Try one attempt, and show what happens before and after the owner's approval.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Restore the policy and show the Temporal worker uses the new rollback revision.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Explain what I would need to move this to a shared hub. Give me the owner approval and reader setup steps without signing in or making changes there.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Make sure the rehearsal stopped its Temporal workers and test hubs. Check only the processes and folders this rehearsal created. Keep the result files so I can review them.</p>
+</blockquote>
+<p>This proves: the structured starter is stored and selected, and a real Temporal worker runs the exact approved policy and its rollback on a local service. The hosted run below verifies delivery from a shared hub to a local Temporal worker.</p>
+<p>In the local macOS arm64 mini.908 comparison, the starter passed 19/19 checks and manual mini passed 11/11 using scripted approvals. Both used revisions 3, 4 and 5 and showed the same retry behavior. The starter kept the original runtime environment and rejected a changed policy with the old digest. After catalog review it connected in one command (9.2 s). Manual mini took two (12.3 s) to create and connect a new pattern.</p>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.7. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run: passed, 158 seconds for the steps, within the page's budget of 360. The real local Temporal worker passed 19 of 19 checks with the starter and 11 of 11 with manual mini. Both arms used scripted approvals.</li>
+</ul>
+<p>Two Claude Sonnet 5.5 pilots with the Claude plugin passed all six deploy, update and rollback checks. The agents ran the disposable comparison, which supplies its own scripted approvals. Move and delete had no assertions. All ten simulated readers noticed the result and reported friction. Several flagged cleanup of local test files and the build cache as unexpected. The Claude plugin showed no next-step offer.</p>
+<p>Two follow-up Sonnet 5.5 pilots used the same mini.7 package and passed all six deploy, update and rollback checks. Move and cleanup were discussion and verification tasks with no scored assertions. Seven of ten simulated readers reported friction. Agents brought up unrelated database processes, and some readers still found the handoff hard to follow. The runner reported no processes left by these pilots. The cleanup prompt now scopes the check to resources created by the rehearsal. That final wording has not been piloted.</p>
+<p>On the checksum-verified macOS arm64 mini.8 archive, the separate Story 5 restart rehearsal passed all 17 checks. Plain Temporal passed all seven shared runtime checks using a custom approval signal and digest-checked file delivery. Restart to delivery took 2.827 seconds with the starter and 0.983 seconds with plain Temporal in this local run. The scripted owner approved the main rollout once in each arm. Only the starter arm checks the approved catalog and the hub's approval record. The plain arm does not authenticate a separate owner.</p>
+<ul class="tight">
+<li>Focused shared-hub check on <a href="https://github.com/confighubai/confighub-mini-plugin/releases/tag/mini-v0.11.1-mini.9">published mini.9</a>, 15 November 2026. The packaged Temporal starter established the initial policy, and the app was copied to a shared hub on confighub.com. The packaged delivery program refused the pending order. A real local Temporal worker still succeeded on attempt three from revision 2. The owner approved the destination order in the browser. The package delivered revision 3 using the destination's scoped reader, and a new workflow failed after one attempt as expected. The worker reported the same settings hash as the approved revision. The test app, workflows, reader and local processes were removed.</li>
+</ul>
+</details>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>0 extra tokens on source code</b></span><span class="term-val">~19 ms local Go hook runs outside the LLM on every normal code edit; prompt caching stays intact.</span></div>
+  <div class="term-row"><span class="term-ok"><b>~40 tokens on a collision</b></span><span class="term-val">Injects only the recorded reason when a setting is about to be overwritten, stopping silent regressions before disk.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
+  <h3>Start offline in 10 seconds, connect a hub whenever you want staging &amp; prod gates</h3>
+  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="starter-sveltos-ai.html">← Starter · sveltos ai</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="starter-unikraft.html">Starter · unikraft →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/starter-temporal-worker.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

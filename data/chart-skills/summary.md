@@ -16,7 +16,7 @@ Two forms: [skills.csv](./skills.csv) (spreadsheet) and
 
 ## Coverage
 
-123 of 180 charts have at least one applicable skill. A chart
+125 of 192 charts have at least one applicable skill. A chart
 with none is a plain chart that needs no special playbook.
 
 | Skill | Charts |
@@ -24,8 +24,8 @@ with none is a plain chart that needs no special playbook.
 | [Live Parity](../../docs/skills/live-parity.md) | 97 |
 | [Target Facts And Lifecycle](../../docs/skills/target-facts-and-lifecycle.md) | 58 |
 | [Hook And Secret Lifecycle](../../docs/skills/hook-and-secret-lifecycle.md) | 49 |
-| [Large App Evidence Funnel](../../docs/skills/large-app-evidence-funnel.md) | 35 |
-| [Serious Chart Playbooks](../../docs/skills/serious-chart-playbooks.md) | 25 |
+| [Large App Evidence Funnel](../../docs/skills/large-app-evidence-funnel.md) | 37 |
+| [Serious Chart Playbooks](../../docs/skills/serious-chart-playbooks.md) | 27 |
 
 ## How To Read One Row
 
@@ -42,6 +42,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | aqua/trivy-operator@0.32.1 | 1 | live-parity | live |
 | argo-cd/argo-cd@10.1.3 | 0 | none | — |
 | argo-cd/argo-cd@10.2.1 | 0 | none | — |
+| argo-cd/argo-cd@10.20.0 | 0 | none | — |
 | argo-cd/argo-cd@10.7.0 | 0 | none | — |
 | argo-cd/argo-cd@9.5.15 | 1 | live-parity | live |
 | argo-cd/argo-cd@9.5.17 | 1 | live-parity | live |
@@ -49,6 +50,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | argo-cd/argo-rollouts@2.40.9 | 1 | live-parity | live |
 | argo-cd/argo-workflows@1.0.14 | 2 | hook-and-secret-lifecycle | hooks:1; live |
 | argo-cd/argocd-image-updater@1.2.2 | 1 | live-parity | live |
+| argo-cd/argocd-image-updater@1.5.0 | 0 | none | — |
 | autoscaler/cluster-autoscaler@9.57.0 | 1 | live-parity | live |
 | autoscaler/vertical-pod-autoscaler@0.9.0 | 1 | live-parity | live |
 | aws-controllers-k8s/ec2-chart@1.18.4 | 0 | none | — |
@@ -56,19 +58,24 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | aws-controllers-k8s/iam-chart@1.7.3 | 0 | none | — |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | 0 | none | — |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.60.1 | 0 | none | — |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1 | 0 | none | — |
 | bitnami/apache@11.4.29 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; live |
 | bitnami/contour@21.1.4 | 4 | hook-and-secret-lifecycle | hooks:1; generated-facts; crds; lookup; live |
 | bitnami/elasticsearch@22.1.6 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/memcached@8.5.5 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
+| bitnami/memcached@8.8.8 | 0 | none | — |
 | bitnami/mongodb@19.0.7 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/mongodb@19.0.9 | 1 | live-parity | live |
 | bitnami/mongodb@19.1.0 | 1 | live-parity | live |
+| bitnami/mongodb@20.0.23 | 0 | none | — |
 | bitnami/mysql@14.0.3 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/nginx@24.0.2 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; live |
 | bitnami/nginx@24.0.4 | 1 | live-parity | live |
 | bitnami/nginx@25.0.0 | 1 | live-parity | live |
+| bitnami/nginx@25.2.19 | 0 | none | — |
 | bitnami/opensearch@2.0.10 | 1 | live-parity | live |
 | bitnami/phpmyadmin@20.0.0 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
+| bitnami/postgresql@18.12.28 | 0 | none | — |
 | bitnami/postgresql@18.6.10 | 1 | live-parity | live |
 | bitnami/postgresql@18.6.7 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/postgresql@18.7.0 | 1 | live-parity | live |
@@ -79,10 +86,12 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | bitnami/zookeeper@13.8.7 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | cloudnative-pg/cloudnative-pg@0.28.2 | 1 | live-parity | live |
 | cloudnative-pg/cloudnative-pg@0.29.0 | 4 | serious-chart-playbooks | crds+webhooks; generated-facts; webhooks; crds |
+| cloudnative-pg/cloudnative-pg@0.29.2 | 0 | none | — |
 | cloudpirates/nginx@0.16.1 | 0 | none | — |
 | cloudpirates/rabbitmq@0.21.13 | 0 | none | — |
 | cloudpirates/redis@0.34.11 | 0 | none | — |
 | coredns/coredns@1.45.2 | 3 | hook-and-secret-lifecycle | generated-facts; live |
+| coredns/coredns@1.50.8 | 0 | none | — |
 | crossplane-stable/crossplane@2.3.1 | 1 | live-parity | live |
 | descheduler/descheduler@0.36.0 | 1 | live-parity | live |
 | dex/dex@0.24.0 | 0 | none | — |
@@ -96,6 +105,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | elastic/metricbeat@8.5.1 | 1 | target-facts-and-lifecycle | stateful-storage |
 | external-dns/external-dns@1.21.1 | 3 | target-facts-and-lifecycle | crds; live |
 | external-secrets/external-secrets@2.10.0 | 2 | serious-chart-playbooks | named-serious |
+| external-secrets/external-secrets@2.15.0 | 2 | serious-chart-playbooks | named-serious |
 | external-secrets/external-secrets@2.5.0 | 3 | serious-chart-playbooks | named-serious; live |
 | external-secrets/external-secrets@2.7.0 | 2 | serious-chart-playbooks | named-serious |
 | external-secrets/external-secrets@2.8.0 | 2 | serious-chart-playbooks | named-serious |
@@ -123,6 +133,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | hashicorp/terraform@1.1.2 | 2 | target-facts-and-lifecycle | crds |
 | hashicorp/vault@0.32.0 | 3 | hook-and-secret-lifecycle | webhooks; stateful-storage; live |
 | ingress-nginx/ingress-nginx@4.15.1 | 3 | hook-and-secret-lifecycle | webhooks; live |
+| ingress-nginx/ingress-nginx@4.15.1-r1 | 0 | none | — |
 | istio/gateway@1.30.0 | 0 | none | — |
 | istio/istiod@1.30.0 | 0 | none | — |
 | jaegertracing/jaeger-operator@2.57.0 | 5 | serious-chart-playbooks | crds+webhooks; webhooks; crds; live |
@@ -131,6 +142,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | jetstack/cert-manager@v1.20.2 | 3 | serious-chart-playbooks | named-serious; live |
 | jetstack/cert-manager@v1.21.0 | 2 | serious-chart-playbooks | named-serious |
 | jetstack/cert-manager@v1.21.1 | 2 | serious-chart-playbooks | named-serious |
+| jetstack/cert-manager@v1.21.3 | 2 | serious-chart-playbooks | named-serious |
 | jetstack/trust-manager@v0.22.1 | 1 | live-parity | live |
 | k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | 0 | none | — |
 | kai-scheduler/kai-scheduler@v0.14.1 | 0 | none | — |

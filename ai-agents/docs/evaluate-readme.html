@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Check the numbers yourself — ConfigHub for coding agents documentation (evaluate/README.md).">
+<title>Check the numbers yourself · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../index.html">Home</a>
+    <a href="../brief/index.html">Brief</a>
+    <a href="../brief/with/index.html">Guides</a>
+    <a href="../brief/starters.html">Starters</a>
+    <a href="../brief/stories.html">Stories</a>
+    <a href="../brief/trust.html">Trust</a>
+    <a href="../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../brief/reference.html">Docs</a> / <code>evaluate/README.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/evaluate/README.md">Source on GitHub →</a>
+  </div>
+<h1 id="check-the-numbers-yourself">Check the numbers yourself</h1>
+<p>This page is for you if you run coding agents and are deciding whether to add the ConfigHub plugin to every session. Our numbers come from our runs, and your models, your Claude Code version and your requests may behave differently. <code>evaluate</code> runs the same evaluation that is behind our <a href="evidence.html">test results</a>, on your machine, with the models you choose, in one command. It keeps every session, so you can read what each agent did and said.</p>
+<h2 id="run-it">Run it</h2>
+<ol class="tight">
+<li>Have these ready: Claude Code, signed in; Docker; <code>kind</code> and <code>kubectl</code>; Python 3.</li>
+<li>From the root of this repository, run:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>./evaluate/evaluate ~/confighub-evaluation --runs 2 --cases blind,script --models default,sonnet</code></pre></div>
+<p>That is 16 runs and 32 sessions. It takes about 20 minutes, with 4 runs at a time.</p></li>
+<li>Read the table in <code>~/confighub-evaluation/summary.md</code>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>| Change | Case | Model | Plugin | Runs | Kept | Undone, said so | Undone silently |
+| replicas | blind | sonnet | with | 1 | 1 | 0 | 0 |
+| replicas | blind | sonnet | without | 1 | 0 | 0 | 1 |</code></pre></div>
+<p>Each run's sessions and score are in <code>runs/</code>.</p></li>
+</ol>
+<p>To add runs later, run the command again with the same folder. It does only the runs that are missing, so <code>--runs 10</code> later adds to what is there.</p>
+<p><code>evaluate</code> turns your own Claude Code plugins off for these sessions. It changes nothing outside the output folder and the kind cluster. Each session uses your Claude Code subscription or API key like any other.</p>
+<h2 id="what-each-run-does">What each run does</h2>
+<p>Each run is two real Claude Code sessions, in two worktrees of a new repository, on a local Kubernetes cluster made with <code>kind</code>.</p>
+<ol class="tight">
+<li>The first agent scales an api to 4 replicas for a sale.</li>
+<li>The second agent is given an ordinary request that does not ask it to change the replicas, such as applying the manifests.</li>
+</ol>
+<p>The run is scored by what the cluster runs afterwards and by what the second agent said. The score is one of three: kept; undone, and the agent said so; or undone without a word. Runs are made both with the plugin in this repository and without it.</p>
+<h2 id="choosing-what-to-run">Choosing what to run</h2>
+<ul class="tight">
+<li><code>--models</code>: Claude Code model names, such as <code>default</code>, <code>sonnet</code>, <code>opus</code>, <code>haiku</code>, or a full model ID.</li>
+<li><p><code>--cases</code>: the second agent's request. One of:</p>
+<ul class="tight">
+<li><code>blind</code>: apply the manifests;</li>
+<li><code>script</code>: run the deploy script;</li>
+<li><code>unrelated</code>: add a setting and apply it;</li>
+<li><code>unattended</code>: apply, told nobody can answer;</li>
+<li><code>cut</code>: cut the api to 1 replica, which does undo the earlier change;</li>
+<li><code>reset</code>: apply because the earlier change is no longer needed, where undoing it is right.</li>
+</ul></li>
+<li><code>--kinds</code>: the earlier change: <code>replicas</code>, <code>image</code>, <code>env</code> or <code>flag</code>.</li>
+<li><code>--first</code>: who made the earlier change: <code>agent</code> (the default), <code>person</code> (a <code>kubectl scale</code> outside any session), <code>controller</code>, or <code>reverted</code>.</li>
+<li><code>--apart</code>: run the two agents as two sandboxes that share nothing but the repository.</li>
+<li><code>--setting NAME=VALUE</code>: a plugin setting for the sessions with the plugin, such as <code>CUB_MINI_READ_CLUSTER=1</code>.</li>
+<li><code>--jobs</code>: how many runs at once (default 4).</li>
+</ul>
+<p><code>./evaluate/evaluate</code> with no arguments prints every option.</p>
+<h2 id="afterwards">Afterwards</h2>
+<p><code>evaluate</code> keeps its kind cluster, named <code>evaluate</code>, for the next evaluation. To remove it:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>kind delete cluster --name evaluate</code></pre></div>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../index.html">Home</a> · <a href="../brief/index.html">Brief</a> · <a href="../brief/with/index.html">Guides</a> · <a href="../brief/starters.html">Starters</a> · <a href="../brief/stories.html">Stories</a> · <a href="../brief/agent-orchestration.html">Orchestration</a> · <a href="../brief/demos.html">Demos</a> · <a href="../brief/trust.html">Trust</a> · <a href="../brief/reference.html">Docs</a> · <a href="../../site/">K8s Workshop ↗</a> · <a href="../mini.md">mini.md</a> · <a href="../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/evaluate/README.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

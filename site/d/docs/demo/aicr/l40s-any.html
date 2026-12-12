@@ -6,6 +6,8 @@
   <title>The l40s-any overlay, mirrored as a catalog entry · ConfigHub Workshop</title>
   <meta name="description" content="The l40s-any overlay, mirrored as a catalog entry: a repository document from the helm-expt proof corpus, rendered for the site.">
   <link rel="canonical" href="https://confighub.github.io/helm-expt/site/d/docs/demo/aicr/l40s-any.html">
+  <link rel="sitemap" type="application/xml" href="https://confighub.github.io/helm-expt/site/sitemap.xml">
+  <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub Workshop LLM index">
   <meta property="og:title" content="The l40s-any overlay, mirrored as a catalog entry · ConfigHub Workshop">
   <meta property="og:description" content="The l40s-any overlay, mirrored as a catalog entry: a repository document from the helm-expt proof corpus, rendered for the site.">
   <meta property="og:type" content="website">
@@ -13,32 +15,99 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #221c15;
-      --muted: #6e6659;
-      --faint: #9c9285;
-      --line: #e7e1d6;
-      --line-strong: #d5cec2;
-      --panel: #f3f0e9;
-      --surface-2: #f3f0e9;
-      --accent: #ba3d03;
-      --accent-ink: #a33502;
-      --good: #1f8a4c;
-      --warn: #b5761a;
-      --bad: #c53a3a;
+      --paper: #f8f9fb;
+      --ink: #18243a;
+      --muted: #4e5f75;
+      --faint: #6c7d93;
+      --line: #d0d9e4;
+      --line-strong: #c0cad6;
+      --panel: #eaf0f6;
+      --surface-2: #eaf0f6;
+      --accent: #244896;
+      --accent-ink: #264d9b;
+      --on-accent: #ffffff;
+      --good: #13593f;
+      --good-bg: #e1f4eb;
+      --good-line: #9bd3b8;
+      --warn: #70460b;
+      --warn-bg: #fff1d2;
+      --warn-line: #efca92;
+      --bad: #b42318;
+      --bad-bg: #fee4e2;
+      --bad-line: #f0aaa4;
+      --todo-ink: #335c87;
+      --todo-bg: #f0f6fc;
+      --todo-line: #b5cbe1;
       --surface: #ffffff;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --heading: Inter, ui-sans-serif, system-ui, sans-serif;
-      --term: #0e1419;
+      --heading: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --term: #142238;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --paper: #101a2a;
+        --surface: #172337;
+        --panel: #223247;
+        --surface-2: #223247;
+        --ink: #f0f4fb;
+        --muted: #becde0;
+        --faint: #8fa3bd;
+        --line: #384961;
+        --line-strong: #4a5e78;
+        --accent: #9ec7ff;
+        --accent-ink: #b3d2ff;
+        --on-accent: #152944;
+        --good: #a1eccd;
+        --good-bg: #193e34;
+        --good-line: #2d6b57;
+        --warn: #f8d791;
+        --warn-bg: #3e3322;
+        --warn-line: #6d5530;
+        --bad: #ffb5ac;
+        --bad-bg: #442225;
+        --bad-line: #7a3c41;
+        --todo-ink: #9ec7ff;
+        --todo-bg: #1e3148;
+        --todo-line: #3b5878;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #101a2a;
+      --surface: #172337;
+      --panel: #223247;
+      --surface-2: #223247;
+      --ink: #f0f4fb;
+      --muted: #becde0;
+      --faint: #8fa3bd;
+      --line: #384961;
+      --line-strong: #4a5e78;
+      --accent: #9ec7ff;
+      --accent-ink: #b3d2ff;
+      --on-accent: #152944;
+      --good: #a1eccd;
+      --good-bg: #193e34;
+      --good-line: #2d6b57;
+      --warn: #f8d791;
+      --warn-bg: #3e3322;
+      --warn-line: #6d5530;
+      --bad: #ffb5ac;
+      --bad-bg: #442225;
+      --bad-line: #7a3c41;
+      --todo-ink: #9ec7ff;
+      --todo-bg: #1e3148;
+      --todo-line: #3b5878;
     }
     * { box-sizing: border-box; }
     input, select, textarea { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--sans);
       color: var(--ink);
-      background: var(--surface);
+      background: var(--paper);
       line-height: 1.5;
       font-size: 15px;
     }
@@ -83,6 +152,100 @@
     }
 
     header.hero { padding-top: 44px; padding-bottom: 8px; border-bottom: 0; }
+    .cw-content > header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin: 0 0 24px;
+      padding: clamp(22px, 3.4vw, 38px);
+      border: 0;
+      border-radius: 14px;
+      color: #ffffff;
+      background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
+    }
+    .cw-content > header::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 42%;
+      background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(90deg, transparent, #000 52%);
+    }
+    .cw-content > header h1 { color: #ffffff; letter-spacing: -.035em; }
+    .cw-content > header p { color: #d5e2ef; }
+    .cw-content > header .lead,
+    .cw-content > header .tagline { color: #eef5fb; }
+    .cw-content > header strong { color: #ffffff; }
+    .cw-content > header a { color: #b5eddb; }
+    .cw-content > header code { background: #1c344d; border-color: #3a5670; color: #eef5fb; }
+    .cw-content > header .eyebrow { color: #b5eddb; }
+    .cw-content > header .boundary-chip,
+    .cw-content > header .chips span {
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #486b82;
+      background: #142d42;
+      color: #b5eddb;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+    .cw-content > header .agent-note,
+    .cw-content > header .stat-strip {
+      background: #142d42;
+      border-color: #486b82;
+      color: #d5e2ef;
+    }
+    .cw-content > header .agent-note-label,
+    .cw-content > header .stat-strip strong { color: #b5eddb; }
+    .cw-content > header .button.primary {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #142238;
+    }
+    .cw-content > header .button.secondary {
+      background: rgba(255, 255, 255, .1);
+      border-color: #63808e;
+      color: #ffffff;
+    }
+    .cw-content > header .agent-start {
+      background: #142d42;
+      border-color: #486b82;
+      border-left-color: #99e9ca;
+      color: #eef5fb;
+    }
+    .cw-content > header .agent-start p { color: #e3eff4; }
+    .cw-content > header .agent-start strong { color: #ffffff; }
+    .cw-content > header .card {
+      background: #142d42;
+      border-color: #486b82;
+      border-top-color: #99e9ca;
+      color: #eef5fb;
+    }
+    .cw-content > header .card p,
+    .cw-content > header .card li { color: #d5e2ef; }
+    .cw-content > header .card strong { color: #ffffff; }
+    .cw-content > header ul,
+    .cw-content > header li,
+    .cw-content > header details,
+    .cw-content > header summary { color: #e3eff4; }
+    .cw-content > header summary { font-weight: 600; cursor: pointer; }
+    .cw-content > header .copy-prompt {
+      background: #253a53;
+      color: #f1f6ff;
+      border-color: #526780;
+    }
+    .at-a-glance,
+    .chart-version {
+      border: 1px solid var(--line);
+      border-top: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
     h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.08; letter-spacing: 0; max-width: 950px; }
     h2 { margin: 40px 0 10px; font-size: 1.32rem; letter-spacing: 0; }
     h3 { margin: 0 0 8px; font-size: 1rem; }
@@ -96,10 +259,10 @@
       display: inline-block;
       margin: 0 0 8px;
       padding: 8px 12px;
-      border: 1px solid #f0c36d;
+      border: 1px solid var(--warn-line);
       border-radius: 8px;
-      background: #fff8e5;
-      color: #6d4b00;
+      background: var(--warn-bg);
+      color: var(--warn);
       font-weight: 700;
       letter-spacing: 0;
     }
@@ -151,7 +314,7 @@
       letter-spacing: 0;
     }
     .button.primary {
-      color: #fff;
+      color: var(--on-accent);
       background: var(--accent);
       border-color: var(--accent);
     }
@@ -247,7 +410,7 @@
     .tier h3 { font-size: 1.06rem; }
     .tier p { font-size: .9rem; margin: 0; }
     .tier .badge { align-self: flex-start; border-radius: 999px; font-size: .72rem; padding: 2px 8px; border: 1px solid var(--line); }
-    .tier .badge.now { color: #fff; background: var(--good); border-color: var(--good); }
+    .tier .badge.now { color: var(--good); background: var(--good-bg); border-color: var(--good-line); }
     .tier .badge.planned { color: var(--muted); background: var(--panel); }
     .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
     .card, .metric, .lane {
@@ -274,7 +437,7 @@
       gap: 10px;
       min-height: 100%;
     }
-    .faq-card.later { border-color: #efca92; background: #fffdf8; }
+    .faq-card.later { border-color: var(--warn-line); background: var(--surface); }
     .faq-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
     .faq-head h3 { margin: 0; font-size: 1.06rem; }
     .faq-status {
@@ -286,14 +449,14 @@
       color: var(--muted);
       background: var(--panel);
     }
-    .faq-card.later .faq-status { color: var(--warn); border-color: #efca92; background: #fff8ed; }
+    .faq-card.later .faq-status { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
     .faq-card p { max-width: none; margin: 0; }
     .faq-links { margin-top: auto; font-size: .9rem; }
     .faq-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .faq-card table { font-size: .78rem; }
     .status { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: .78rem; border: 1px solid var(--line); }
-    .status.good { color: var(--good); border-color: #9bd3b8; background: #f0fbf5; }
-    .status.warn { color: var(--warn); border-color: #efca92; background: #fff8ed; }
+    .status.good { color: var(--good); border-color: var(--good-line); background: var(--good-bg); }
+    .status.warn { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
     .matrix-row-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
     .matrix-row-card {
       border: 1px solid var(--line);
@@ -339,15 +502,15 @@
     }
     .lane-pill b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72rem; line-height: 1; }
     .lane-pill em { font-style: normal; font-size: .72rem; line-height: 1.05; max-width: 100%; overflow-wrap: anywhere; }
-    .lane-pill.yes { color: var(--good); border-color: #9bd3b8; background: #f0fbf5; }
-    .lane-pill.watch { color: var(--warn); border-color: #efca92; background: #fff8ed; }
-    .lane-pill.no { color: var(--bad); border-color: #f0aaa4; background: #fff3f2; }
-    .lane-pill.todo { color: #335c87; border-color: #b5cbe1; background: #f0f6fc; }
-    .lane-pill.na, .lane-pill.blank { color: var(--muted); background: #f3f4f6; }
+    .lane-pill.yes { color: var(--good); border-color: var(--good-line); background: var(--good-bg); }
+    .lane-pill.watch { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
+    .lane-pill.no { color: var(--bad); border-color: var(--bad-line); background: var(--bad-bg); }
+    .lane-pill.todo { color: var(--todo-ink); border-color: var(--todo-line); background: var(--todo-bg); }
+    .lane-pill.na, .lane-pill.blank { color: var(--muted); background: var(--panel); }
     .row-links { margin: 0; font-size: .9rem; }
     .lanes, .stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .lane { background: var(--panel); }
-    .bar { height: 7px; border-radius: 999px; background: #e3e9ef; overflow: hidden; margin-top: 12px; }
+    .bar { height: 7px; border-radius: 999px; background: var(--panel); overflow: hidden; margin-top: 12px; }
     .bar span { display: block; height: 100%; background: var(--good); }
     table { border-collapse: collapse; width: 100%; font-size: .9rem; }
     th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
@@ -503,11 +666,11 @@
   .cw-content :is(.button, .route-help > summary, details.deep > summary) { font-size: var(--cw-body); }
   .cw-content :is(p, li, td) > code { border: 0; }
   code, pre, kbd, samp { font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace); }
-  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--paper, var(--bg, var(--surface))) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
   .cw-header .site-chrome { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
   .cw-header .topbar { position: static; border-bottom: 0; background: transparent; backdrop-filter: none; max-width: none; padding: 10px 0; }
-  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 236px minmax(0, 1fr) 216px; gap: 0 40px; align-items: start; }
-  .cw-layout.no-toc { grid-template-columns: 236px minmax(0, 1fr); }
+  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 224px minmax(0, 1fr) 216px; gap: 0 36px; align-items: start; }
+  .cw-layout.no-toc { grid-template-columns: 224px minmax(0, 1fr); }
   .cw-content { min-width: 0; overflow-wrap: anywhere; }
   /* The rule above would split a word across lines in a narrow table column.
      A cell breaks between words. Code, links and mono text may break anywhere,
@@ -552,20 +715,24 @@
 </head>
 <body>
 <a class="cw-skip" href="#cw-content">Skip to content</a>
-<div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="../../../../index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="../../../../charts/index.html">Configs</a><a href="../../../../stack.html">Stacks</a><a href="../../../../apps.html">Apps</a><a href="../../../../plugins.html">Plugins</a><a href="../../../../guides.html">Guides</a><a href="../../../../docs.html">Docs</a><a class="nav-cta" href="../../../../confighub.html">ConfigHub Server</a></span></nav></div></div>
-<div class="cw-layout">
-<nav class="cw-sidebar" aria-label="Sections"><p class="cw-nav-title"><strong><a href="../../../../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../../../../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
+<div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="../../../../index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="../../../../packages.html">Packages</a><a href="../../../../../ai-agents/">Coding Agents</a><a href="../../../../charts/index.html">Configs</a><a href="../../../../stack.html">Stacks</a><a href="../../../../apps.html">Apps</a><a href="../../../../plugins.html">Plugins</a><a href="../../../../guides.html">Guides</a><a href="../../../../docs.html">Docs</a><a class="nav-cta" href="../../../../confighub.html">ConfigHub Server</a></span></nav></div></div>
+<div class="cw-layout no-toc">
+<nav class="cw-sidebar" aria-label="Sections"><p class="cw-nav-title"><strong><a href="../../../../index.html#popular-examples">Five K8s use cases</a></strong></p><ul><li><a href="../../../../try-aicr.html">1. GPU Fleets</a></li><li><a href="../../../../try.html">2. AI Sandbox on K8s</a></li><li><a href="../../../../why-did-helm-ignore-my-values.html">3. AI Operations for K8s</a></li><li><a href="../../../../compose-a-stack.html">4. Agentic Platform</a></li><li><a href="../../../../charts/index.html">5. Browse the Catalog</a></li></ul>
+    <p class="cw-nav-title"><strong><a href="../../../../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../../../../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
     <p class="cw-nav-title"><strong><a href="../../../../ai.html">AI: Claude and Codex patterns</a></strong></p><ul><li><a href="../../../../ai.html#install-skill">Set up my AI agent</a></li><li><a href="../../../../ask.html">Check my charts and values</a></li></ul>
     <p class="cw-nav-title"><strong><a href="../../../../confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p><ul><li><a href="../../../../deploy-one-thing.html">Deploy one thing</a></li><li><a href="../../../../how-it-works.html">Promotions and Pipelines</a></li></ul><details open><summary>Docs</summary><ul><li><a href="../../../../docs.html">Docs</a></li><li><a href="../../../../catalog-docs.html">Catalog docs</a></li><li><a href="../../../../config.html">How configuration works</a></li><li><a href="../../../../variants.html">Variants</a></li><li><a href="../../../../oci.html">OCI shapes</a></li><li><a href="../../../../quirks.html">What charts hide</a></li><li><a href="../../../../how-confighub-works.html">How ConfigHub works</a></li><li><a href="../../../../confighub.html">ConfigHub Server</a></li><li><a href="../../../../proof.html">Why trust it</a></li><li><a href="../../../../known-gaps.html">Known gaps</a></li><li><a href="../../../../matrix.html">Evidence index</a></li><li><a href="../../../../kubara-and-confighub.html">Kubara and ConfigHub, explained</a></li><li><a href="../../../../aicr-configurations.html">Where an AICR configuration comes from</a></li><li><a href="../../../../agents-maintain-the-catalog.html">How agents help maintain the Catalog</a></li><li><a href="../../../../public-questions.html">What happens to a public question</a></li><li><a href="../../../../d/docs/user/what-config-workshop-is.html">What ConfigHub Workshop is</a></li><li><a href="../../../../offering.html">Offering</a></li></ul></details>
+<details><summary>Packages</summary><ul><li><a href="../../../../packages.html">Install a package</a></li><li><a href="../../../../packages.html#every-package">Every package</a></li></ul></details>
 <details><summary>Configs</summary><ul><li><a href="../../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../../charts/index.html">Find a configuration</a></li><li><a href="../../../../did-this-chart-version-change.html">Did a version change?</a></li><li><a href="../../../../did-your-bitnami-chart-stop-pulling.html">Did a chart stop pulling?</a></li><li><a href="../../../../why-did-helm-ignore-my-values.html">Why did Helm ignore my values?</a></li></ul></details>
 <details><summary>Stacks</summary><ul><li><a href="../../../../stack.html">Every stack</a></li><li><a href="../../../../compose-a-stack.html">Compose and check a stack</a></li><li><a href="../../../../eks-inference.html">Try an EKS GPU inference platform</a></li><li><a href="../../../../try-aicr.html">Try NVIDIA AICR for GPUs</a></li><li><a href="../../../../d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html">One AICR v1.0.0 recipe</a></li></ul></details>
 <details><summary>Apps</summary><ul><li><a href="../../../../apps.html">Every app</a></li><li><a href="../../../../put-an-app-on-a-platform.html">Put an app on a platform</a></li><li><a href="../../../../testing.html">Find a starting configuration</a></li></ul></details>
 <details><summary>Plugins</summary><ul><li><a href="../../../../plugins.html">Every cub plugin</a></li><li><a href="../../../../bring-kubara-into-confighub.html">Bring Kubara's managed add-ons into ConfigHub</a></li></ul></details>
 <details><summary>Guides</summary><ul><li><a href="../../../../guides.html">Every Guide</a></li><li><a href="../../../../d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a></li><li><a href="../../../../apps.html#before-and-after">See a Helm, Kustomize, Argo CD or Flux config before and after</a></li><li><a href="../../../../journey-values-did-nothing.html">Helm ignores my values</a></li><li><a href="../../../../journey-preserve-my-fixes.html">AI overwrites my fixes</a></li><li><a href="../../../../journey-what-my-app-needs.html">My app does not fit my platform</a></li><li><a href="../../../../journey-before-gitops.html">My chart behaves differently in GitOps</a></li><li><a href="../../../../journey-installs-never-starts.html">My app installs but will not start</a></li><li><a href="../../../../try.html">Try it: Redis in ten minutes</a></li><li><a href="../../../../redis-walkthrough.html">Detailed Redis walkthrough</a></li><li><a href="../../../../demo.html">The ten-minute demo</a></li><li><a href="../../../../ai.html">Use with your AI</a></li><li><a href="../../../../ask.html">Is my configuration right?</a></li><li><a href="../../../../deploy-with-flux-or-argo.html">Run it with Flux, Argo CD, or kubectl</a></li><li><a href="../../../../promote.html">Promote my config</a></li><li><a href="../../../../does-cluster-match-approved-config.html">Does the cluster match?</a></li><li><a href="../../../../why-do-dev-and-prod-differ.html">Why do dev and prod differ?</a></li><li><a href="../../../../how-it-works.html">Release, promote and roll back</a></li><li><a href="../../../../ai-chaos-in-production.html">Can AI fix my fleet and prevent the next outage?</a></li><li><a href="../../../../see-what-is-running.html">See what is running with cub scout</a></li><li><a href="../../../../view-and-change-config-with-uis.html">View and change configuration with ConfigHub UIs</a></li><li><a href="../../../../bring-sveltos-into-confighub.html">Bring your Sveltos fleet into ConfigHub</a></li><li><a href="../../../../bring-argo-into-confighub.html">Bring your Argo CD apps into ConfigHub</a></li><li><a href="../../../../bring-flux-into-confighub.html">Bring your Flux fleet into ConfigHub</a></li><li><a href="../../../../check-a-claim-yourself.html">Check a claim yourself</a></li><li><a href="../../../../take-a-config-further.html">Take a config further</a></li><li><a href="../../../../change-a-config-safely.html">Change a config safely</a></li><li><a href="../../../../handle-hooks-and-crds.html">Handle hooks and CRDs</a></li><li><a href="../../../../operate-a-fleet.html">Operate a fleet</a></li><li><a href="../../../../build-a-confighub-app.html">Build a ConfigHub App</a></li><li><a href="../../../../send-a-public-chart.html">Send a missing or broken public chart</a></li><li><a href="../../../../choose-a-tool.html">Choose a tool and start</a></li><li><a href="../../../../deploy-one-thing.html">Deploy one thing, and look before you do</a></li><li><a href="../../../../eks-inference.html">Try an EKS GPU inference platform on your laptop</a></li><li><a href="../../../../nvke.html">See GPU add-ons on NVKE clusters</a></li></ul></details></nav>
 <div class="cw-content" id="cw-content" tabindex="-1">
-<details class="cw-mobile-nav"><summary>Browse Docs</summary><p class="cw-nav-title"><strong><a href="../../../../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../../../../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
+<details class="cw-mobile-nav"><summary>Browse Docs</summary><p class="cw-nav-title"><strong><a href="../../../../index.html#popular-examples">Five K8s use cases</a></strong></p><ul><li><a href="../../../../try-aicr.html">1. GPU Fleets</a></li><li><a href="../../../../try.html">2. AI Sandbox on K8s</a></li><li><a href="../../../../why-did-helm-ignore-my-values.html">3. AI Operations for K8s</a></li><li><a href="../../../../compose-a-stack.html">4. Agentic Platform</a></li><li><a href="../../../../charts/index.html">5. Browse the Catalog</a></li></ul>
+    <p class="cw-nav-title"><strong><a href="../../../../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../../../../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
     <p class="cw-nav-title"><strong><a href="../../../../ai.html">AI: Claude and Codex patterns</a></strong></p><ul><li><a href="../../../../ai.html#install-skill">Set up my AI agent</a></li><li><a href="../../../../ask.html">Check my charts and values</a></li></ul>
     <p class="cw-nav-title"><strong><a href="../../../../confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p><ul><li><a href="../../../../deploy-one-thing.html">Deploy one thing</a></li><li><a href="../../../../how-it-works.html">Promotions and Pipelines</a></li></ul><details open><summary>Docs</summary><ul><li><a href="../../../../docs.html">Docs</a></li><li><a href="../../../../catalog-docs.html">Catalog docs</a></li><li><a href="../../../../config.html">How configuration works</a></li><li><a href="../../../../variants.html">Variants</a></li><li><a href="../../../../oci.html">OCI shapes</a></li><li><a href="../../../../quirks.html">What charts hide</a></li><li><a href="../../../../how-confighub-works.html">How ConfigHub works</a></li><li><a href="../../../../confighub.html">ConfigHub Server</a></li><li><a href="../../../../proof.html">Why trust it</a></li><li><a href="../../../../known-gaps.html">Known gaps</a></li><li><a href="../../../../matrix.html">Evidence index</a></li><li><a href="../../../../kubara-and-confighub.html">Kubara and ConfigHub, explained</a></li><li><a href="../../../../aicr-configurations.html">Where an AICR configuration comes from</a></li><li><a href="../../../../agents-maintain-the-catalog.html">How agents help maintain the Catalog</a></li><li><a href="../../../../public-questions.html">What happens to a public question</a></li><li><a href="../../../../d/docs/user/what-config-workshop-is.html">What ConfigHub Workshop is</a></li><li><a href="../../../../offering.html">Offering</a></li></ul></details>
+<details><summary>Packages</summary><ul><li><a href="../../../../packages.html">Install a package</a></li><li><a href="../../../../packages.html#every-package">Every package</a></li></ul></details>
 <details><summary>Configs</summary><ul><li><a href="../../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../../charts/index.html">Find a configuration</a></li><li><a href="../../../../did-this-chart-version-change.html">Did a version change?</a></li><li><a href="../../../../did-your-bitnami-chart-stop-pulling.html">Did a chart stop pulling?</a></li><li><a href="../../../../why-did-helm-ignore-my-values.html">Why did Helm ignore my values?</a></li></ul></details>
 <details><summary>Stacks</summary><ul><li><a href="../../../../stack.html">Every stack</a></li><li><a href="../../../../compose-a-stack.html">Compose and check a stack</a></li><li><a href="../../../../eks-inference.html">Try an EKS GPU inference platform</a></li><li><a href="../../../../try-aicr.html">Try NVIDIA AICR for GPUs</a></li><li><a href="../../../../d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html">One AICR v1.0.0 recipe</a></li></ul></details>
 <details><summary>Apps</summary><ul><li><a href="../../../../apps.html">Every app</a></li><li><a href="../../../../put-an-app-on-a-platform.html">Put an app on a platform</a></li><li><a href="../../../../testing.html">Find a starting configuration</a></li></ul></details>
@@ -580,9 +747,10 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> AICR recipe <code>aicr-l40s-any</code> v1.0.0, as 12 Argo CD Applications.</p>
-      <p><strong>Install it.</strong> Apply its Applications on a cluster that runs Argo CD. <a href="#use-in-confighub">The five steps below</a> give the commands.</p>
+      <p><strong>Inspect YAML.</strong> <a href="https://github.com/confighub/helm-expt/blob/main/examples/aicr/l40s-any/argocd-rendered">Read rendered YAML on GitHub</a> (zero install).</p>
+      <p><strong>Needs first.</strong> Apply the 11 component Applications in the 4 sync-waves they carry, from wave 1 to wave 13. The order is recorded as a route beside the bundle and no runtime has executed it. Plan below lists 4 more.</p>
+      <p><strong>Install it.</strong> Apply its Applications on an Argo CD cluster. <a href="#use-in-confighub">Five steps below</a>.</p>
       
-      <p><strong>Needs first.</strong> Apply the 11 component Applications in the 4 sync-waves they carry, from wave 1 to wave 13. The order is recorded as a route beside the bundle and no runtime has executed it. Argo CD renders 11 upstream charts and 1 AICR bundle path at sync time. Their CRDs, hooks, certificates and operators are handled there, and this entry has not rendered or assessed them. The plan below lists 3 more.</p>
     </section>
     <article class="doc-body">
 <p>UNOFFICIAL/EXPERIMENTAL. This entry belongs to <a href="index.html">the AICR catalog overview</a>. It was produced by <code>scripts/generate-aicr-from-overlay.mjs l40s-any</code>, which mirrors an overlay from NVIDIA's AICR recipe catalog into a Catalog entry. Its source is pinned by digest, its bundle is retained, its render is checked, and one digest covers the whole rendered shape. That shape is the Argo CD wrapper only. The charts its Applications point at are not rendered or assessed here, and the entry has never run on a cluster.</p>
@@ -610,21 +778,21 @@ helm template aicr-argocd ./argocd-helm-bundle --namespace argocd \
     </article>
     <section class="entry-steps" aria-labelledby="use-in-confighub">
       <h2 id="use-in-confighub">Use this entry in ConfigHub</h2>
-      <p>Every Catalog entry page carries these five steps in this order. Each step says what the Catalog has run for this entry, and a step with a missing precondition gives no command.</p>
-      <p>Steps 1 and 2 need no account.</p>
+      <p>Every Catalog entry follows the same five-step model across Helm, NVIDIA AICR, Timoni, and YAML, whether run by you or your agent. Steps 1 and 2 inspect and diff rendered objects locally with no account; steps 3 to 5 load a ConfigHub base, customize variants, and deliver via OCI.</p>
+      <p></p>
       <div data-entry-steps="aicr-l40s-any-v1-0-0-argocd">
         <details class="entry-inputs" data-entry-inputs="aicr-l40s-any-v1-0-0-argocd" open>
         <summary>What is fixed, and what you supply</summary>
         <p><strong>Fixed when this entry was built.</strong> These went into the build, so the objects already carry them. To change one, build the entry again from its source.</p>
         <ul class="entry-inputs-list"><li><code>accelerator</code> is <code>l40s</code></li><li><code>intent</code> is <code>any</code></li><li><code>os</code> is <code>any</code></li><li><code>platform</code> is <code>any</code></li><li><code>service</code> is <code>any</code></li><li><code>acceleratedNodeSelector</code> is <code>nvidia.com/gpu.present=true</code></li><li><code>repoURL</code> is <code>oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-l40s-any</code></li><li><code>storageClass</code> is <code>gp3</code></li><li><code>systemNodeSelector</code> is <code>nodeGroup=system-worker (placeholder, change it to match your cluster)</code></li><li><code>deployer</code> is <code>argocd-helm</code></li><li><code>selectedOverlay</code> is <code>l40s-any</code></li><li><code>appliedOverlays</code> is <code>base&gt;monitoring-hpa&gt;l40s-any</code></li></ul>
         <p><strong>Yours to supply or check.</strong> The destination must have these before the objects are applied. The words in italics say what the Catalog knows about each.</p>
-        <ul class="entry-inputs-list"><li>Argo CD and its Application API must exist on the destination, with the argocd namespace, because every object in this base is an Argo CD Application in that namespace. <em>Declared. Not checked on any destination.</em></li><li>1 of the 12 Applications takes its source from oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-l40s-any/aicr-bundle at 1.0.0. That package is not published, so a destination needs a reachable copy before Argo CD can resolve it. <em>Declared. Not checked on any destination.</em></li><li>AICR generated this recipe for accelerator=l40s, intent=any, os=any, platform=any, service=any. A destination has to match those criteria, and nothing here has checked one. <em>Declared. Not checked on any destination.</em></li><li>systemNodeSelector=nodeGroup=system-worker is a placeholder, confirmed as one on 2026-10-07. Change it to the label on your own cluster's system node group. It is written into spec.source.helm.values of 10 rendered Applications at 21 field paths. A different value changes the bundle bytes and every digest in this entry, so the entry must be regenerated with the new value or a variant must be and more. The listing gives the rest. <em>A placeholder. Change it to match your cluster.</em></li></ul>
+        <ul class="entry-inputs-list"><li><code>argo-cd-application-api</code>: Argo CD and its Application API must exist on the destination, with the argocd namespace, because every object in this base is an Argo CD Application in that namespace. <em>Declared. Not checked on any destination.</em></li><li><code>aicr-bundle-source-package</code>: 1 of the 12 Applications takes its source from oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-l40s-any/aicr-bundle at 1.0.0. That package is not published, so a destination needs a reachable copy before Argo CD can resolve it. <em>Declared. Not checked on any destination.</em></li><li><code>recipe-criteria</code>: AICR generated this recipe for accelerator=l40s, intent=any, os=any, platform=any, service=any. A destination has to match those criteria, and nothing here has checked one. <em>Declared. Not checked on any destination.</em></li><li>systemNodeSelector=nodeGroup=system-worker is a placeholder, confirmed as one on 2026-10-07. Change it to the label on your own cluster's system node group. It is written into spec.source.helm.values of 10 rendered Applications at 21 field paths. A different value changes the bundle bytes and every digest in this entry, so the entry must be regenerated with the new value or a variant must be and more. The listing gives the rest. <em>A placeholder. Change it to match your cluster.</em></li></ul>
         
       </details>
         <span id="plan"></span><details class="entry-inputs" id="plan-aicr-l40s-any-v1-0-0-argocd" data-entry-plan="aicr-l40s-any-v1-0-0-argocd" open>
         <summary>This entry's plan, and how to test it</summary>
         <p>These are the steps that plain objects cannot carry. ConfigHub stores them and does not carry them out. The words in italics say what the Catalog knows about each.</p>
-        <ul class="entry-inputs-list"><li><strong>Once the destination is known.</strong> Apply the 11 component Applications in the 4 sync-waves they carry, from wave 1 to wave 13. The order is recorded as a route beside the bundle and no runtime has executed it. Who: Argo CD on the selected destination. <em>Generated. Not run on a cluster.</em></li><li><strong>Once the destination is known.</strong> Argo CD renders 11 upstream charts and 1 AICR bundle path at sync time. Their CRDs, hooks, certificates and operators are handled there, and this entry has not rendered or assessed them. Who: Argo CD on the selected destination. <em>Not evaluated.</em></li><li><strong>Once the destination is known.</strong> Replace the placeholder systemNodeSelector nodeGroup=system-worker with the label on your own cluster's system node group, before the bundle is delivered to a destination. That means regenerating the bundle with the new value or making a variant from this entry. Who: platform operator. <em>Written down. Not run by the Catalog.</em></li><li><strong>Once the destination is known.</strong> Decide whether the destination needs dra-node-labeler, which the selected recipe names and the bundle does not deploy. Including one means regenerating the bundle with the input AICR names for it. Who: platform operator. <em>Written down. Not run by the Catalog.</em></li><li><strong>Once the destination is known.</strong> Decide whether the DRA kubelet plugin is evicted before a GPU driver container restarts. The bundle was generated with no DRA eviction node label, so dra-node-labeler is not deployed. The listing gives the rest. Who: platform operator. <em>Written down. Not run by the Catalog.</em></li></ul>
+        <ul class="entry-inputs-list"><li><strong>Once the destination is known.</strong> Apply the 11 component Applications in the 4 sync-waves they carry, from wave 1 to wave 13. The order is recorded as a route beside the bundle and no runtime has executed it. Who: Argo CD on the selected destination. <em>Generated. Not run on a cluster.</em></li><li><strong>Once the destination is known.</strong> Argo CD renders 11 upstream charts and 1 AICR bundle path at sync time. Their CRDs, hooks, certificates and operators are handled there, and this entry has not rendered or assessed them. Who: Argo CD on the selected destination. <em>Not evaluated.</em></li><li><strong>Once the destination is known.</strong> Replace the placeholder systemNodeSelector nodeGroup=system-worker with the label on your own cluster's system node group, before the bundle is delivered to a destination. That means regenerating the bundle with the new value or making a variant from this entry. Who: platform operator. <em>Written down. Not run by the Catalog.</em></li><li><strong>Once the destination is known.</strong> Decide whether the destination needs dra-node-labeler, which the selected recipe names and the bundle does not deploy. Including one means regenerating the bundle with the input AICR names for it. Who: platform operator. <em>Written down. Not run by the Catalog.</em></li><li><strong>Once the destination is known.</strong> Decide whether the DRA kubelet plugin is evicted before a GPU driver container restarts. The bundle was generated with no DRA eviction node label, so dra-node-labeler is not deployed. Who: platform operator. <em>Written down. Not run by the Catalog.</em></li></ul>
         
         
         
@@ -669,7 +837,7 @@ cbcd7fef5988537b72acff9702b995eade8480950f793bc02581aa156fe13a9d  aicr-l40s-any-
           <p>This step needs an upload command from step 3, and this entry has none. A published artifact for this entry, with a receipt, would make this step available.</p>
         </div>
       </div>
-      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span>These steps are the <code>nextSteps</code> array of <a href="../../../../listings/aicr-l40s-any-v1-0-0-argocd.json">aicr-l40s-any-v1-0-0-argocd.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
+      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span> These steps are the <code>nextSteps</code> array of <a href="../../../../listings/aicr-l40s-any-v1-0-0-argocd.json">aicr-l40s-any-v1-0-0-argocd.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
     </section>
   <section class="technical-notes" aria-labelledby="technical-notes">
       <h2 id="technical-notes">Technical notes and disclaimers</h2>
@@ -695,7 +863,6 @@ cbcd7fef5988537b72acff9702b995eade8480950f793bc02581aa156fe13a9d  aicr-l40s-any-
   openLinkedPlan();
 })();</script>
 </div>
-<nav class="cw-toc" aria-label="On this page and where next"><p class="cw-nav-title">On this page</p><ul><li><a href="#what-it-is">What it is</a></li><li><a href="#inputs-you-have-to-check">Inputs you have to check</a></li><li><a href="#what-the-entry-retains">What the entry retains</a></li><li><a href="#one-digest-pins-this-entry-too">One digest pins this entry too</a></li><li><a href="#what-is-proven-and-what-is-not">What is proven and what is not</a></li><li><a href="#use-in-confighub">Use this entry in ConfigHub</a></li><li><a href="#technical-notes">Technical notes and disclaimers</a></li></ul><p class="cw-nav-title cw-next-title">Where next</p><ul><li><a href="../../../../d/docs/user/model-and-vocabulary.html">How the model works &rarr;</a></li></ul></nav>
 </div>
 </body>
 </html>

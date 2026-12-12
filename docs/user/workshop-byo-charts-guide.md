@@ -36,13 +36,15 @@ Install the pinned Workshop plugin as described in the
 [Adapt setup](./workshop-adapt-guide.md#prerequisites-and-setup). That gives
 you `cub config check` and `cub config diff`, used in every move below.
 
-You also need `cub helm template`, part of the separate `cub-helm` command
-surface described in
-[Direct Cub Helm Model](../reference/direct-cub-helm-model.md). It renders an
-arbitrary chart locally, needs no ConfigHub server connection, and includes
-CRDs unless you pass `--skip-crds`. The first render of a chart pulls it from
-its repository, so that step needs network access; rereading a file you
-already rendered does not.
+You also need Helm itself, for `helm template`. It renders an arbitrary chart
+locally and needs no ConfigHub server connection. The first render of a chart
+pulls it from its registry, so that step needs network access. Rereading a file
+you already rendered does not.
+
+This guide used `cub helm template` until the `cub-helm` plugin changed it. It
+now previews what `cub helm install` would upload, needs a server connection,
+and has no `--output-dir`. Its own help says to use `helm template` for the
+rendered YAML.
 
 No account, credentials, cluster, registry, or Docker is needed for the
 first three moves. The fourth move names exactly where that changes.
@@ -67,14 +69,14 @@ the result matches, the explanation stands. If it differs, the agent guessed;
 read the real output before trusting it.
 
 ```sh
-cub helm template nginx oci://registry-1.docker.io/bitnamicharts/nginx --version 24.0.2 --namespace nginx --values examples/byo-helm-values/reviewed-values.yaml --output-dir ./rendered
+helm template nginx oci://registry-1.docker.io/bitnamicharts/nginx --version 24.0.2 --namespace nginx --values examples/byo-helm-values/reviewed-values.yaml --output-dir ./rendered
 ```
 
 The command reads the chart from Bitnami's OCI registry. Bitnami's older HTTP
 chart repository refuses or times out for this version, so a `--repo
 https://charts.bitnami.com/bitnami` command no longer works.
 
-`cub helm template` writes one object per file. `cub config check` here, and
+`helm template --output-dir` writes one object per file. `cub config check` here, and
 `cub config diff` in moves 2 and 3, each read one local file, not a directory,
 so merge the render into a single multi-document file first, keeping each object
 as its own document separated by `---`:

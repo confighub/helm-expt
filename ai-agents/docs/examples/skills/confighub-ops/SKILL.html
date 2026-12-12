@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ConfigHub Ops Skill — ConfigHub for coding agents documentation (examples/skills/confighub-ops/SKILL.md).">
+<title>ConfigHub Ops Skill · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../../index.html">Home</a>
+    <a href="../../../../brief/index.html">Brief</a>
+    <a href="../../../../brief/with/index.html">Guides</a>
+    <a href="../../../../brief/starters.html">Starters</a>
+    <a href="../../../../brief/stories.html">Stories</a>
+    <a href="../../../../brief/trust.html">Trust</a>
+    <a href="../../../../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../../brief/reference.html">Docs</a> / <code>examples/skills/confighub-ops/SKILL.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/skills/confighub-ops/SKILL.md">Source on GitHub →</a>
+  </div>
+<h1 id="confighub-ops-skill">ConfigHub Ops Skill</h1>
+<p>Use this skill whenever you inspect, change, harden, or debug application configuration managed in a ConfigHub hub (local <code>confighub mini</code>, hosted <code>hub.confighub.com</code>, or self-hosted behind SSO).</p>
+<h2 id="rules">Rules</h2>
+<ol class="tight">
+<li><strong>Keep your assigned identity.</strong> Always run with your own scoped <code>CUB_CONFIG</code> and <code>CUB_CONTEXT</code> (for example <code>claude-dev</code>, <code>codex-ops</code>, or <code>agy-oncall</code>). Never reuse another person's or another agent's sign-in.</li>
+<li><p><strong>Inspect ConfigHub before changing anything.</strong> Do not guess from Git alone or rely on another agent's chat history. Read live values and reasons first:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space APP-staging app
+cub revision list --space APP-base app</code></pre></div></li>
+<li><strong>Never bypass the hub.</strong> Do not run <code>kubectl apply</code>, <code>kubectl edit</code>, <code>kubectl patch</code>, <code>fly secrets set</code>, or <code>vercel env add</code> directly against production. Propose changes through ConfigHub so every value keeps its reason and waits for human approval.</li>
+<li><p><strong>Always explain why.</strong> Every write must carry <code>--change-desc</code> naming what changed and why, so the next agent or on-call engineer waking up cold can trace the decision in seconds:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set APP KEY=VALUE --variant staging --change-desc &quot;Reason for change&quot;</code></pre></div></li>
+<li><strong>Respect production approvals and guards.</strong> You may update <code>staging</code> and propose changes to <code>live</code>, and you must never approve your own production change or bypass a guarded key. Leave the approve command for the human owner.</li>
+<li><strong>Make surgical forward fixes.</strong> During an incident, read prior agents' <code>--change-desc</code> history, fix the colliding setting cleanly with a new revision, and preserve earlier HA/rate-limit/pricing settings rather than blindly reverting.</li>
+</ol>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../../index.html">Home</a> · <a href="../../../../brief/index.html">Brief</a> · <a href="../../../../brief/with/index.html">Guides</a> · <a href="../../../../brief/starters.html">Starters</a> · <a href="../../../../brief/stories.html">Stories</a> · <a href="../../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../../brief/demos.html">Demos</a> · <a href="../../../../brief/trust.html">Trust</a> · <a href="../../../../brief/reference.html">Docs</a> · <a href="../../../../../site/">K8s Workshop ↗</a> · <a href="../../../../mini.md">mini.md</a> · <a href="../../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/skills/confighub-ops/SKILL.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../../assets/site.js"></script>
+</body>
+</html>

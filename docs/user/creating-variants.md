@@ -308,19 +308,21 @@ reviewed ConfigHub changes into derived variants so staging, production, and
 customer Spaces can move in controlled waves.
 
 When a downstream variant intentionally owns a field differently from the
-upstream, record that boundary explicitly. `cub unit set-protection` marks a
-path as protected, and its `--unprotect` flag reopens the path for future
-upstream merges:
+upstream, record that boundary explicitly. `cub unit set-guard` puts an
+`Override=Upstream` guard on the path, so an upstream merge does not overwrite
+it, and `--remove-guard` reopens the path:
 
 ```sh
-cub unit set-protection <unit> --space <downstream-space> \
-  --protect "apps/v1/Deployment:monitoring/prometheus-server:spec.replicas"
+cub unit set-guard <unit> --space <downstream-space> \
+  --guard "apps/v1/Deployment:monitoring/prometheus-server:spec.replicas=Override=Upstream"
 ```
 
-This command form was run on 2026-10-08 with cub v0.8.7. The protected path
-kept its value through a promotion, and an unprotected change to the same Unit
-arrived. The [run log](./live-run-log-2026-10-08.md) shows both. The command
-replaces `cub unit set-predicates`, which the CLI no longer has.
+The [run of 2026-10-08](./live-run-log-2026-10-08.md), with cub v0.8.7, used the
+older `set-protection` command with `--protect`. The protected path kept its
+value through a promotion, and an unprotected change to the same Unit arrived.
+cub v0.11 marks `set-protection` as deprecated and names the `set-guard` form
+above. That form comes from the CLI's own notice, and no run on this site has
+used it yet.
 
 That makes promotion safer because local ownership is represented as ConfigHub
 data, not as an undocumented patch.

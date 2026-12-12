@@ -11,12 +11,12 @@ offline against pinned trust material, bound to bytes this repository holds.
 The obvious next question is how far that can reach, and nobody had asked it.
 This asks once per retained chart.
 
-Surveyed **2026-10-08**. For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.
+Surveyed **2026-11-28**. For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.
 
 ## The answer
 
-**43 of 180 retained charts** publish a Helm provenance file, which is
-24% of the catalog. 92 publish none, and 45 could not be asked, mostly
+**48 of 192 retained charts** publish a Helm provenance file, which is
+25% of the catalog. 93 publish none, and 51 could not be asked, mostly
 because their charts are hosted in a way this convention does not cover.
 
 That number is the ceiling on any provenance claim the catalog could make by
@@ -31,20 +31,20 @@ never done it.
 | Repository | Retained charts | Signed | Verdict |
 | --- | --- | --- | --- |
 | https://aquasecurity.github.io/helm-charts | 1 | 0 | publishes none |
-| https://argoproj.github.io/argo-helm | 9 | 9 | signs every retained chart |
+| https://argoproj.github.io/argo-helm | 11 | 11 | signs every retained chart |
 | https://aws.github.io/eks-charts | 1 | 0 | publishes none |
 | https://bitnami-labs.github.io/sealed-secrets | 1 | 0 | could not be asked |
-| https://charts.bitnami.com/bitnami | 21 | 0 | OCI-hosted, no provenance convention |
+| https://charts.bitnami.com/bitnami | 25 | 0 | OCI-hosted, no provenance convention |
 | https://charts.crossplane.io/stable | 1 | 0 | publishes none |
 | https://charts.dexidp.io | 1 | 0 | publishes none |
-| https://charts.external-secrets.io | 4 | 4 | signs every retained chart |
+| https://charts.external-secrets.io | 5 | 5 | signs every retained chart |
 | https://charts.fairwinds.com/stable | 2 | 0 | could not be asked |
 | https://charts.gitlab.io | 1 | 1 | signs every retained chart |
-| https://charts.jetstack.io | 5 | 3 | signs some |
+| https://charts.jetstack.io | 6 | 4 | signs some |
 | https://charts.longhorn.io | 3 | 0 | publishes none |
 | https://charts.rook.io/release | 2 | 0 | publishes none |
-| https://cloudnative-pg.github.io/charts | 2 | 2 | signs every retained chart |
-| https://coredns.github.io/helm | 1 | 0 | publishes none |
+| https://cloudnative-pg.github.io/charts | 3 | 3 | signs every retained chart |
+| https://coredns.github.io/helm | 2 | 0 | publishes none |
 | https://docs.tigera.io/calico/charts | 1 | 0 | publishes none |
 | https://falcosecurity.github.io/charts | 2 | 0 | publishes none |
 | https://fluent.github.io/helm-charts | 2 | 0 | publishes none |
@@ -59,7 +59,7 @@ never done it.
 | https://jaegertracing.github.io/helm-charts | 2 | 0 | publishes none |
 | https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart | 1 | 0 | publishes none |
 | https://kedacore.github.io/charts | 1 | 0 | publishes none |
-| https://kubernetes-sigs.github.io/aws-ebs-csi-driver | 2 | 0 | publishes none |
+| https://kubernetes-sigs.github.io/aws-ebs-csi-driver | 3 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/descheduler | 1 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/external-dns | 1 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/metrics-server | 3 | 0 | publishes none |
@@ -67,11 +67,11 @@ never done it.
 | https://kubernetes-sigs.github.io/node-feature-discovery/charts | 1 | 1 | signs every retained chart |
 | https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts | 1 | 0 | publishes none |
 | https://kubernetes.github.io/autoscaler | 2 | 0 | publishes none |
-| https://kubernetes.github.io/ingress-nginx | 1 | 0 | publishes none |
+| https://kubernetes.github.io/ingress-nginx | 2 | 0 | publishes none |
 | https://kyverno.github.io/kyverno | 6 | 0 | publishes none |
 | https://kyverno.github.io/policy-reporter | 2 | 2 | signs every retained chart |
 | https://metallb.github.io/metallb | 1 | 0 | publishes none |
-| https://mysql.github.io/mysql-operator | 1 | 0 | publishes none |
+| https://mysql.github.io/mysql-operator | 1 | 0 | could not be asked |
 | https://nats-io.github.io/k8s/helm/charts | 3 | 0 | publishes none |
 | https://nvidia.github.io/k8s-device-plugin | 1 | 0 | publishes none |
 | https://oauth2-proxy.github.io/manifests | 1 | 0 | publishes none |
@@ -104,6 +104,7 @@ never done it.
 | `alertmanager` | 1.37.0 | https://prometheus-community.github.io/helm-charts |
 | `argo-cd` | 10.1.3 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 10.2.1 | https://argoproj.github.io/argo-helm |
+| `argo-cd` | 10.20.0 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 10.7.0 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 9.5.15 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 9.5.17 | https://argoproj.github.io/argo-helm |
@@ -111,13 +112,17 @@ never done it.
 | `argo-rollouts` | 2.40.9 | https://argoproj.github.io/argo-helm |
 | `argo-workflows` | 1.0.14 | https://argoproj.github.io/argo-helm |
 | `argocd-image-updater` | 1.2.2 | https://argoproj.github.io/argo-helm |
+| `argocd-image-updater` | 1.5.0 | https://argoproj.github.io/argo-helm |
 | `cert-manager` | v1.20.2 | https://charts.jetstack.io |
 | `cert-manager` | v1.21.0 | https://charts.jetstack.io |
 | `cert-manager` | v1.21.1 | https://charts.jetstack.io |
+| `cert-manager` | v1.21.3 | https://charts.jetstack.io |
 | `cloudnative-pg` | 0.28.2 | https://cloudnative-pg.github.io/charts |
 | `cloudnative-pg` | 0.29.0 | https://cloudnative-pg.github.io/charts |
+| `cloudnative-pg` | 0.29.2 | https://cloudnative-pg.github.io/charts |
 | `consul` | 2.0.0 | https://helm.releases.hashicorp.com |
 | `external-secrets` | 2.10.0 | https://charts.external-secrets.io |
+| `external-secrets` | 2.15.0 | https://charts.external-secrets.io |
 | `external-secrets` | 2.5.0 | https://charts.external-secrets.io |
 | `external-secrets` | 2.7.0 | https://charts.external-secrets.io |
 | `external-secrets` | 2.8.0 | https://charts.external-secrets.io |
@@ -159,9 +164,10 @@ check at the point they pull the chart.
 
 ## Why the rest could not be asked
 
-- **21** are listed in an HTTP index that points at an OCI reference rather than a tarball, which is the migration that followed one publisher's repricing.
+- **25** are listed in an HTTP index that points at an OCI reference rather than a tarball, which is the migration that followed one publisher's repricing.
 - **21** sit in an OCI repository, which has no index and no provenance convention.
 - **2** answered with a refusal rather than an answer.
+- **2** name a version the current index no longer lists.
 - **1** sit in a repository whose index could not be read.
 
 An unanswered question is not a negative answer, so none of these count as

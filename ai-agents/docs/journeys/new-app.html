@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Build &amp; deploy your first app (with staging, preview, and gated production) — ConfigHub for coding agents documentation (docs/journeys/new-app.md).">
+<title>Build &amp; deploy your first app (with staging, preview, and gated production) · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../index.html">Home</a>
+    <a href="../../brief/index.html">Brief</a>
+    <a href="../../brief/with/index.html">Guides</a>
+    <a href="../../brief/starters.html">Starters</a>
+    <a href="../../brief/stories.html">Stories</a>
+    <a href="../../brief/trust.html">Trust</a>
+    <a href="../../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../brief/reference.html">Docs</a> / <code>docs/journeys/new-app.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/new-app.md">Source on GitHub →</a>
+  </div>
+<h1 id="build--deploy-your-first-app-with-staging-preview-and-gated-production">Build &amp; deploy your first app (with staging, preview, and gated production)</h1>
+<p>Build a new app with your coding agent without juggling fiddly <code>.env</code> files, worrying about agents breaking live settings, or locking yourself into one host. Start with the app you want: ask <strong>“Build a small Node app for my neighborhood market listening on 127.0.0.1. Give it a heading I can change in .env, run it locally and give me the link.”</strong> Open the page. When you want to compare two headings, ask for a preview you can reopen tomorrow. ConfigHub keeps that preview, helps a fresh chat find it, lets your agent build and stage while <strong>you approve and deliver</strong> to any service in your terminal, and makes it easy to go back anytime (<a href="../learn.html">Learn step by step</a> · <a href="existing-app.html#run-a-preview-of-my-app">Try a running preview</a>).</p>
+<h2 id="if-you-want-staging-and-production-from-the-start">If you want staging and production from the start</h2>
+<ol class="tight">
+<li><p><strong>Install the plugin</strong> (<a href="../plugin-readme.html#install">README</a>) and open a fresh <code>claude</code> session in an empty Git folder:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir greeter &amp;&amp; cd greeter &amp;&amp; git init -q &amp;&amp; claude</code></pre></div></li>
+<li><p><strong>Ask for your app with “using ConfigHub”:</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Build me a small web service using ConfigHub, with a health endpoint, a configurable greeting, and a staging and a production setup.</code></pre></div></li>
+<li><strong>Review the starting settings</strong> when you want production to use them. Paste the exact approval command Claude gives you into your own terminal, check the values and decide. You can try the preview while the order waits.</li>
+<li><strong>Commit your app</strong> along with <code>.confighub-app</code>.</li>
+</ol>
+<p>From the next session onward, you don’t need to say “using ConfigHub”—sessions in this folder automatically run on the app’s scoped agent key (<a href="../agent-workflow.html">how ordinary requests work</a>).</p>
+<hr>
+<h2 id="try-a-preview--change-settings-later">Try a preview &amp; change settings later</h2>
+<h3 id="changing-the-app-later">Changing the app later</h3>
+<p>Ask Claude for changes in plain words:</p>
+<ol class="tight">
+<li><p><strong>Test in a running preview first:</strong></p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Try a warmer greeting in preview and show me what the running app serves.</code></pre></div>
+<p><code>staging</code> and <code>live</code> stay untouched while you inspect the local preview URL.</p></li>
+<li><p><strong>Promote to staging &amp; propose for production:</strong> Ask Claude to make the change the shared default (or edit files normally—Claude uploads via <code>cub repo upload</code>).</p>
+<ul class="tight">
+<li><strong><code>staging</code></strong> takes shared changes immediately (unless <code>.env.staging</code> overrides that key).</li>
+<li><strong><code>live</code> (production)</strong> waits until you run <code>cub variant approve --change-order</code> in your own terminal (<code>cub changeorder list</code> lists pending orders).</li>
+<li><strong>Overrides win:</strong> Any key set explicitly in <code>.env.production</code> stays production’s own unless <code>.env.production</code> itself is updated.</li>
+<li><strong>Refusals are remembered:</strong> <code>cub variant approve --change-order APP-base/ORDER --reject --note &quot;WHY&quot;</code> blocks the change and warns future agent sessions why that value was rejected.</li>
+</ul></li>
+</ol>
+<h2 id="a-second-app-from-the-first">A second app from the first</h2>
+<p><strong>You</strong> choose a greeting to share. <strong>Your agent</strong> makes it the shared default, then checks what both apps serve in staging. <strong>Your colleague can also fork your app</strong> the exact same way—customizing their own overrides with reasons while still taking your future updates without losing their changes (<a href="../examples/walkthroughs/story-02-keep-your-changes.html">Colleague fork walkthrough</a>). In the greeter session, ask <strong>“Make the preview greeting our shared default for welcoming visitors. Put it in staging and show me what the greeter serves there.”</strong></p>
+<p>From the folder that <strong>contains</strong> the greeter repo, create a sibling folder and start a fresh Claude Code session:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir catalog &amp;&amp; cd catalog &amp;&amp; git init -q &amp;&amp; claude</code></pre></div>
+<p>Ask <strong>“Build a small catalog service using greeter’s ConfigHub setup. Let it inherit the greeting. Run catalog with its staging settings and show me the response.”</strong> Look for the same greeting the greeter served.</p>
+<ul class="tight">
+<li>Claude runs <code>cub repo adopt catalog --pattern greeter</code>.</li>
+<li><code>catalog</code> inherits <code>greeter</code>’s shared settings and reasons immediately in staging, keeps its own app-specific settings separate, and requires its own production approval.</li>
+<li>Later improvements on <code>greeter</code> can flow to <code>catalog</code> via <code>cub repo upgrade greeter-base/app</code> (<a href="../examples/walkthroughs/story-18-dev-intent.html">walkthrough with every command</a>).</li>
+</ul>
+<p>If you already have the catalog app and a settings file such as <code>.env</code>, open that folder and run <code>cub repo adopt . --pattern greeter</code> to link it. In an empty folder, use the request above to build the app first.</p>
+<h2 id="deploy-to-any-service-easily-and-go-back-anytime">Deploy to any service easily (and go back anytime)</h2>
+<p>Once your app works locally, connect a real host target—no clicking through fiddly env-variable screens on every cloud dashboard, and you can migrate across services later keeping your config:</p>
+<ul class="tight">
+<li><strong>Vercel:</strong> <a href="../nextjs-on-vercel.html">Next.js on Vercel</a> · <a href="../examples/walkthroughs/starter-vercel.html">Vercel walkthrough</a></li>
+<li><strong>Fly.io:</strong> <a href="../rails-on-fly.html">Rails on Fly</a></li>
+<li><strong>Heroku (or moving off Heroku):</strong> <a href="../heroku.html">An app on Heroku</a> · <a href="../examples/walkthroughs/starter-heroku.html">Heroku walkthrough</a></li>
+<li><strong>Unikraft Cloud:</strong> <a href="../examples/walkthroughs/starter-unikraft.html">Unikraft walkthrough</a></li>
+<li><strong>Kubernetes / Argo CD / Flux:</strong> <a href="gitops-app.html">GitOps app guide</a></li>
+</ul>
+<p><strong>Need to go back?</strong> Run <code>cub agent undo</code> to revert only config edits while leaving your code untouched, refuse any pending production change with <code>cub variant approve --change-order BASE/ORDER --reject</code>, or export plain files and remove ConfigHub anytime (<a href="going-back.html">Going back</a>).</p>
+<h2 id="what-it-takes--what-you-have">What it takes &amp; what you have</h2>
+<ul class="tight">
+<li><strong>Zero Hub vs. terminal CLI:</strong> In Zero Hub (plugin-only), use the 6 Claude slash commands (<code>/confighub:why</code>, <code>/confighub:changes</code>, <code>/confighub:help</code>, <code>/confighub:inventory</code>, <code>/confighub:staging</code>, <code>/confighub:to-hub</code>) — no separate <code>cub</code> install needed. To run <code>cub ...</code> commands in your terminal, install the real, up-to-date <code>cub</code> CLI (<code>v0.11+</code>, <code>curl -fsSL https://hub.confighub.com/cub/install.sh | sh</code> — or answer <code>y</code> to <code>Install ConfigHub open source tools? [y/N]</code> when prompted).</li>
+<li><strong>Hub choice — Cloud Hub (universal) vs. optional offline Local Hub:</strong> <strong>Cloud Hub</strong> (<code>hub.confighub.com</code> or <a href="../self-hosted-helm.html">self-hosted Helm</a> via <code>cub auth login</code>) is the universal next step after Zero Hub and works identically across <strong>macOS (Apple Silicon &amp; Intel), Linux, sandboxes, and <code>c3agent</code> pods</strong>. On <strong>Apple Silicon Macs</strong>, you can also use the optional offline <strong>Local Hub</strong> via official <strong><code>confighub/cub-server</code></strong> (<code>cub plugin install server &amp;&amp; cub server local up</code> — or <code>/confighub:staging</code> / <code>cub local start</code>, OSS, zero account, zero Docker, loopback <code>127.0.0.1</code>, stored in <code>~/.confighub/local</code>, <strong>~125 MB download; ~490 MB on disk after first start including download cache</strong>; <a href="../install-mini.html#the-current-release">details</a>). Setup writes <code>.claude/settings.local.json</code> (auto-excluded from Git) to bind the staging-only key, enable Claude Code’s sandbox (<code>autoAllowBashIfSandboxed: false</code> by default so Bash confirmation prompts stay on), and deny agent reads of <code>~/.confighub/keys</code>.</li>
+<li><strong>Files vs. hub after approval:</strong> Your repo’s <code>.env</code> stays untouched when you approve production changes; use <code>cub secret pull</code> if you want to write the approved hub copy back to files. Both <strong>approval</strong> (<code>cub variant approve --change-order BASE/ORDER</code>) and <strong>delivery</strong> (<code>cub repo deliver</code>) to Vercel, Fly, Heroku, or Unikraft are person steps in your own terminal, and rolling back production is also approval-gated.</li>
+<li><strong>Connecting real deployment:</strong> Local setup prepares hub copies and local runs; connect delivery when deploying to a cloud host, VM, or cluster (<a href="../agent-workflow.html#where-the-app-runs">where the app runs</a> · <a href="../approvals.html#verify-the-result">verify live state</a>).</li>
+</ul>
+<p><strong>Inspect anytime:</strong></p>
+<ul class="tight">
+<li>In Claude Code: <code>/confighub:why GREETING</code> (every change, prompt, and agent rationale).</li>
+<li>In Terminal: <code>cub repo status APP</code> or <code>cub agent why GREETING</code> (who changed, why, and current status).</li>
+</ul>
+<p>Next steps: <a href="../examples/walkthroughs/story-13-first-hour.html">Your first hour</a> · <a href="../examples/walkthroughs/tool-cub-mini.html"><code>cub mini</code> tour</a> · <a href="../from-plugin-to-confighub.html#a-service-the-app-needs">Add Postgres/Redis/S3</a> · <a href="../from-plugin-to-confighub.html#a-secret-for-live-that-no-agent-can-read">Live secrets agents can't read</a> · <a href="../from-plugin-to-confighub.html#step-3-your-organizations-confighub">Move to a shared team hub</a> · <a href="going-back.html">Going back / recovery</a> · <a href="../README.html#words">Glossary</a>.</p>
+<hr>
+<details>
+<summary><strong>Under the hood: what the agent runs during Step 2</strong></summary>
+<ol class="tight">
+<li>Writes the app and <code>.env</code> (shared), <code>.env.staging</code>, and <code>.env.production</code>.</li>
+<li>Uses your signed-in <strong>Cloud Hub</strong> (<code>hub.confighub.com</code> or self-hosted Helm—universal across macOS, Linux, sandboxes, and <code>c3agent</code> pods) if already authenticated, or runs <code>cub local start</code> (which delegates to official <code>confighub/cub-server</code>'s <code>cub server local up</code>, optional offline mode on Apple Silicon Macs) if no hub is running.</li>
+<li>Runs <code>cub repo adopt</code>, creating <code>APP-base</code>, <code>APP-staging</code>, and <code>APP-live</code> plus baseline <code>pattern-web</code> rules (such as rejecting secret-shaped values in plain settings; separate from optional <a href="../starters.html">starters</a>).</li>
+<li>Runs <code>cub agent require-approval APP --variant live --agent APP-agent --try preview</code>, creating the preview slot and scoping the folder's agent key.</li>
+<li>Prints the exact <code>cub variant approve --change-order APP-base/adopt</code> command for your terminal. Until you approve, <code>cub secret pull</code>, <code>pull-key</code>, and <code>deploy-from-hub</code> refuse production delivery.</li>
+</ol>
+</details>
+<details>
+<summary><strong>Troubleshooting (<code>cub: command not found</code>, restarts, secrets, Linux)</strong></summary>
+<ul class="tight">
+<li><strong><code>cub: command not found</code>:</strong> In Zero Hub (plugin-only), use the 6 Claude slash commands (<code>/confighub:why</code>, <code>/confighub:changes</code>, <code>/confighub:help</code>, <code>/confighub:inventory</code>, <code>/confighub:staging</code>, <code>/confighub:to-hub</code>). To run <code>cub ...</code> commands in your terminal, install the real <code>cub</code> CLI (<code>curl -fsSL https://hub.confighub.com/cub/install.sh | sh</code> — see <a href="https://docs.confighub.com">docs.confighub.com</a>) or answer <code>y</code> when prompted <code>Install ConfigHub open source tools? [y/N]</code>.</li>
+<li><strong>Hub stopped after reboot:</strong> Type <code>/confighub:staging</code> in Claude Code in the app folder (or ask the agent to start the hub); all data and pending orders persist.</li>
+<li><strong>Agent wrote a bash setup script or asked for login:</strong> Confirm the plugin is active with <code>claude plugin list</code>, start a fresh session, and include <code>&quot;using ConfigHub&quot;</code> in your prompt.</li>
+<li><strong><code>reads no settings adopt can find</code>:</strong> Ask the agent to move configurable values into <code>.env</code> (or rename custom env files like <code>api.env</code> to <code>.env</code>).</li>
+<li><strong>Missing value in <code>live</code>:</strong> Shared <code>.env</code> values reach <code>live</code> only after <code>cub variant approve --change-order APP-base/adopt</code> (check <code>cub changeorder list</code>).</li>
+<li><strong>Passwords / tokens skipped:</strong> Use <code>cub secret set APP KEY --variant live --change-desc &quot;WHY&quot;</code> in your own terminal.</li>
+<li><strong>Alpine Linux:</strong> Requires glibc; Alpine (<code>musl</code>) is unsupported (<a href="../install-mini.html">install details</a>).</li>
+</ul>
+</details>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../index.html">Home</a> · <a href="../../brief/index.html">Brief</a> · <a href="../../brief/with/index.html">Guides</a> · <a href="../../brief/starters.html">Starters</a> · <a href="../../brief/stories.html">Stories</a> · <a href="../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../brief/demos.html">Demos</a> · <a href="../../brief/trust.html">Trust</a> · <a href="../../brief/reference.html">Docs</a> · <a href="../../../site/">K8s Workshop ↗</a> · <a href="../../mini.md">mini.md</a> · <a href="../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/journeys/new-app.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

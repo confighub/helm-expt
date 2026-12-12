@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Open MIT specification for Agent Config Intent Records (entries.jsonl, locks.json), universal JSON CLI output, OSC 7501 signals, and OTel semantic conventions.">
+<title>Agent Config Intent Record Open Spec (v1) · ConfigHub</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css?v=vo3">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../index.html">
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">OPEN SPEC · MIT · v1 (v0.99.63) · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+  </header>
+
+  <nav class="pager-top" aria-label="Primary navigation">
+    <a href="../index.html">Home</a>
+    <a href="../brief/index.html">Brief</a>
+    <a href="../brief/with/index.html">Guides</a>
+    <a href="../brief/starters.html">Starters</a>
+    <a href="../brief/stories.html">Stories</a>
+    <a href="../brief/trust.html">Trust</a>
+    <a href="../brief/reference.html" aria-current="page">Docs</a>
+    <a class="pager-back" href="../../site/">K8s Workshop ↗</a>
+  </nav>
+
+  <p class="kicker">Vendor-neutral open specification · MIT licensed</p>
+  <h1>Agent Config Intent Record &amp; OTel Interop Spec (v1).</h1>
+  <p class="lead">Any coding-agent harness, OS sandbox, CI workflow, or OSC 7501 terminal can read, emit, or verify these formats with zero ConfigHub server and zero proprietary SDK.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Implementing interop in a harness or terminal?</strong> Grab the raw Markdown spec directly.</p>
+    <div class="agent-actions">
+      <a class="btn-mono" href="spec.md">Raw spec.md ↗</a>
+      <a class="btn-mono btn-ghost" href="../docs/intent-record-spec.html">Full schema reference →</a>
+    </div>
+  </div>
+
+  <h2 class="section-hd">1. On-disk Intent Record (<code>entries.jsonl</code>)</h2>
+  <p class="section-sub">One UTF-8 JSON line per observed event under <code>~/.confighub/agent-changes/&lt;project&gt;/&lt;session&gt;/entries.jsonl</code> (or <code>.cub-mini/changes/&lt;session&gt;.record</code> when <code>CUB_MINI_RECORD_IN_REPO=1</code>). Credentials are redacted (<code>"hidden": true</code>) before write.</p>
+  <div class="snip">
+    <div class="snip-hd"><span>JSONL entry schema (v1)</span></div>
+    <pre><code>{
+  "at": "2026-12-10T16:10:04Z",
+  "what": "change",
+  "file": "app-config.json",
+  "kind": "json",
+  "agent": "claude-code",
+  "session": "sess-9a41",
+  "values": [
+    {
+      "path": "RATE_LIMIT",
+      "old": "100",
+      "new": "600",
+      "reason": "Raise RATE_LIMIT for Saturday's launch"
+    }
+  ]
+}</code></pre>
+  </div>
+
+  <h2 class="section-hd">2. Personal Field Locks (<code>locks.json</code>)</h2>
+  <p class="section-sub">Local key locks managed by <code>cub agent lock KEY --reason "..."</code> and promoted idempotently to a hub via <code>cub local to-hub</code> (and optionally <code>--apply-guards</code>).</p>
+  <div class="snip">
+    <div class="snip-hd"><span>locks.json schema</span></div>
+    <pre><code>{
+  "RATE_LIMIT": {
+    "key": "RATE_LIMIT",
+    "reason": "Launch surge — keep at 600",
+    "locked_at": "2026-12-10T16:12:00Z"
+  }
+}</code></pre>
+  </div>
+
+  <h2 class="section-hd">3. OSC 7501 Terminal Hold Signals</h2>
+  <p class="section-sub">Emitted directly to <code>/dev/tty</code> whenever a pre-write undo hold, field lock, or direct production CLI hold fires — lighting up Rex, Ghostty, Kitty, and Zellij badges automatically (opt-out: <code>CUB_MINI_OSC7501=0</code>).</p>
+  <div class="snip">
+    <div class="snip-hd"><span>OSC 7501 escape sequences</span></div>
+    <pre><code># Hold entered
+ESC ] 7501 ; app=confighub ; state=blocked ; msg=ConfigHub: held direct prod command (fly secrets on prod-api) BEL
+
+# Hold resolved / approved
+ESC ] 7501 ; app=confighub ; state=clear BEL</code></pre>
+  </div>
+
+  <h2 class="section-hd">4. OpenTelemetry Semantic Conventions (<code>confighub.config.*</code>)</h2>
+  <div class="table-scroll">
+    <table class="tbl-clean">
+      <thead>
+        <tr><th>OTel Attribute</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>confighub.config.file</code></td><td>string</td><td>Repository-relative config file path (<code>.env</code>, <code>values.yaml</code>, etc.).</td></tr>
+        <tr><td><code>confighub.config.key</code></td><td>string</td><td>Structured setting key or path (<code>RATE_LIMIT</code>, <code>spec.replicas</code>).</td></tr>
+        <tr><td><code>confighub.config.reason</code></td><td>string</td><td>Recorded human or agent reason (credentials scrubbed).</td></tr>
+        <tr><td><code>confighub.config.decision</code></td><td>string</td><td><code>allow</code>, <code>hold_undo</code>, <code>hold_lock</code>, <code>hold_prod</code>, or <code>approved</code>.</td></tr>
+        <tr><td><code>confighub.agent.id</code></td><td>string</td><td>Harness identity (<code>claude-code</code>, <code>codex-cli</code>, <code>antigravity</code>, or ServiceAccount).</td></tr>
+        <tr><td><code>confighub.agent.session_id</code></td><td>string</td><td>Session identifier linking multi-turn config edits and token cost.</td></tr>
+        <tr><td><code>confighub.hub.revision</code></td><td>int</td><td>Hub unit revision number once promoted to Local or Cloud Hub.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="section-hd">5. Attestation &amp; Universal <code>--json</code> CLI Surface</h2>
+  <p class="section-sub">Every read/inspect verb supports machine-readable <code>--json</code> (<code>cub agent status --json</code>, <code>cub agent why KEY --json</code>, <code>cub repo attach --json</code>, <code>cub changeorder list -o json</code>). Local journals support in-toto + DSSE signatures verifiable offline via <code>cub agent changes --verify</code> or <code>cosign</code>.</p>
+
+  <footer class="foot">
+    <span>AGENT CONFIG INTENT RECORD OPEN SPEC · MIT · ZERO LOCK-IN</span>
+    <span class="foot-nav">
+      <a href="reference.html">← Docs &amp; Reference</a>
+      <a href="trust.html">Trust &amp; Limits →</a>
+    </span>
+  </footer>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</main>
+</body>
+</html>

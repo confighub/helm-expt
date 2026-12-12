@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Releases you approve and roll back, with one hub as the platform — ConfigHub for coding agents documentation (examples/walkthroughs/story-16-app-platform.md).">
+<title>Releases you approve and roll back, with one hub as the platform · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html" aria-current="page">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-16-app-platform.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-16-app-platform.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Story 16</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="releases-you-approve-and-roll-back-with-one-hub-as-the-platform">Releases you approve and roll back, with one hub as the platform</h1>
+<p>Sam has a service and agents that build it. He wants what a platform gives him: a release he can name, approve and undo, a staging and a production copy, and agents that can propose a release but never ship one. Here one hub does all of that, and a folder on your computer stands in for the machine that runs the service.</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">your agent ships a new release straight to production with whatever deploys it, and the next session has no record of who approved it or why.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">Each release is a revision of production you approved, with the agent&#x27;s reason, and production&#x27;s runtime only ever pulls approved revisions.</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>cub agent require-approval shop --variant live --agent bot</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (18s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Put production behind approval</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · The agent proposes a release</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Approve production</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Roll back</button>
+        <button type="button" class="wt-step-btn" data-wt-step="4" aria-pressed="false">05 · See who shipped it</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub agent require-approval shop --variant live --agent bot</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>Your agent can run the same command.</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Put production behind approval", "lines": ["cub agent require-approval shop --variant live --agent bot"], "cmd": "cub agent require-approval shop --variant live --agent bot", "note": "", "agent": "Your agent can run the same command."}, {"label": "The agent proposes a release", "lines": ["cub --context bot mini upload shop --component shop --change-desc \"Release 1.1.0: /health for the load balancer\""], "cmd": "cub --context bot mini upload shop --component shop --change-desc \"Release 1.1.0: /health for the load balancer\"", "note": "", "agent": "\"Ship release 1.1.0 of shop, digest sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1. Staging first; I approve production.\""}, {"label": "Approve production", "lines": ["cub variant approve --change-order shop --note \"Staging answered /health; ship it\" --yes"], "cmd": "cub variant approve --change-order shop --note \"Staging answered /health; ship it\" --yes", "note": "", "agent": "You approve it yourself."}, {"label": "Roll back", "lines": ["cub repo rollback shop --reason \"1.1.0 answers /health slowly under load; back to 1.0.0\""], "cmd": "cub repo rollback shop --reason \"1.1.0 answers /health slowly under load; back to 1.0.0\"", "note": "cub repo rollback shop --reason \"1.1.0 answers /health slowly under load; back to 1.0.0\", then approve the new order (step 7)", "agent": "You roll it back yourself."}, {"label": "See who shipped it", "lines": ["cub repo receipts shop-live --revision 4"], "cmd": "cub repo receipts shop-live --revision 4", "note": "", "agent": "Your agent can run the same command."}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (18s)</h2>
+      <span class="demo-tag">Companion recording · Team Cloud Hub &amp; human gate</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording: scoped agent keys propose production changes (HTTP 403 on self-approval); owners review the exact diff and reason and approve once.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/rex-team-cloud-hub-poster.png?v=1">
+      <source src="../../../assets/rex-team-cloud-hub-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/story-16-app-platform.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-16-app-platform.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/rex.html">01 Rex &amp; live holds guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. No Docker, no account.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Put production behind approval</td><td><code>cub agent require-approval shop --variant live --agent bot</code> (step 3)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>The agent proposes a release</td><td><code>cub --context bot mini upload shop --component shop --change-desc &quot;Release 1.1.0: /health for the load balancer&quot;</code> (step 5)</td><td>&quot;Ship release 1.1.0 of shop, digest sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1. Staging first; I approve production.&quot;</td></tr>
+<tr><td>Approve production</td><td><code>cub variant approve --change-order shop --note &quot;Staging answered /health; ship it&quot; --yes</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Roll back</td><td><code>cub repo rollback shop --reason &quot;1.1.0 answers /health slowly under load; back to 1.0.0&quot;</code>, then approve the new order (step 7)</td><td>You roll it back yourself.</td></tr>
+<tr><td>See who shipped it</td><td><code>cub repo receipts shop-live --revision 4</code></td><td>Your agent can run the same command.</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>Each release is a revision of production you approved, with the agent's reason, and production's runtime only ever pulls approved revisions.</p>
+<p>Without ConfigHub: your agent ships a new release straight to production with whatever deploys it, and the next session has no record of who approved it or why.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every command, a folder that stands in for the machine that runs the service, what an agent must never do, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.63 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<h2 id="human">Human</h2>
+<p>For a person following along in a terminal.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>An unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. The local hub is a hub, a small ConfigHub server that keeps each setting with who changed it and why, running on your computer only. No Docker, no account.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Set up a terminal. <code>MINI</code> is the unpacked package; <code>CUB_CONFIG</code> is a new folder for this walkthrough's <code>cub</code> settings, so nothing of yours is touched. Then start a hub:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot;
+export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+unset CUB_CONTEXT
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$CUB_CONFIG&quot; &gt;/dev/null
+cub local start --name sam --use &gt;/dev/null</code></pre></div>
+<p>The walkthrough starts this hub explicitly. It does not change your setting for starting hubs automatically.</p></li>
+<li>Sam's service, <code>shop</code>, names its release in <code>shop/.env</code> by digest, the <code>sha256:</code> checksum of the build:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough/shop &amp;&amp; cd ~/walkthrough
+printf 'RELEASE=shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5\nTIMEOUT_SECONDS=30\n' &gt; shop/.env</code></pre></div></li>
+<li><code>cub repo adopt</code> makes a base where changes are made, <code>shop-staging</code>, and <code>shop-live</code> for production. Sam approves production's starting settings, and gives his agent a key of its own, which can propose a release and cannot approve one:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo adopt shop &gt;/dev/null
+cub variant approve --change-order shop-base/adopt --note &quot;Release 1.0.0 is what runs today&quot; --yes &gt;/dev/null
+cub agent require-approval shop --variant live --agent bot &gt;/dev/null
+cub unit data --space shop-live app | grep RELEASE</code></pre></div>
+<div class="snip snip-output"><pre><code>RELEASE=shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5</code></pre></div></li>
+<li>The runtime: a key that reads <code>shop-live</code> and nothing else, signed in from a configuration of its own, writes production's settings into the service's folder. On a real machine it runs on a timer and restarts the service when a file changed:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub secret pull-key runtime shop --variant live &gt;/dev/null 2&gt;&amp;1
+export RUNTIME_CONFIG=~/walkthrough/runtime-config
+&quot;$MINI/bin/confighub-mini-app&quot; mini install-plugin &quot;$RUNTIME_CONFIG&quot; &gt;/dev/null
+CUB_CONFIG=$RUNTIME_CONFIG cub auth login --new-context --private-key=&quot;$CUB_CONFIG/keys/runtime.jwk&quot; --server &quot;$(cub context get -o jq=.coordinate.serverURL)&quot; &gt;/dev/null
+CUB_CONFIG=$RUNTIME_CONFIG cub secret pull shop --variant live --dir ~/walkthrough/service --restart &quot;echo deploying the release the settings name&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>app.env                  written: revision 3: shop's settings, from .env
+Restarting: echo deploying the release the settings name</code></pre></div></li>
+<li>The agent proposes release 1.1.0. It builds the image with whatever builds it, writes the new digest into <code>.env</code>, and sends it. Staging takes it at once; the agent's own approval is refused:
+<div class="snip snip-output"><pre><code>sed -i.bak 's/shop-1.0.0@sha256:83df[0-9a-f]*/shop-1.1.0@sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1/' shop/.env &amp;&amp; rm shop/.env.bak
+UPDATE_ORDER_REPORT=$(cub --context bot mini upload shop --component shop --change-desc &quot;Release 1.1.0: /health for the load balancer&quot;)
+printf '%s\n' &quot;$UPDATE_ORDER_REPORT&quot;
+UPDATE_ORDER=$(printf '%s\n' &quot;$UPDATE_ORDER_REPORT&quot; | sed -nE 's/^.*mini approve (shop-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
+cub --context bot mini approve &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --yes || true</code></pre></div>
+<div class="snip snip-output"><pre><code>Changed the shared settings (shop-base), with the reason: Release 1.1.0: /health for the load balancer
+  RELEASE: shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5 → shop-1.1.0@sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1
+Staging has RELEASE=shop-1.1.0@sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1 now, from .env.
+…
+cub mini: ConfigHub did not take your approval: only a person named as an approver for production can approve this change, and bot is not one. Nothing was changed</code></pre></div></li>
+<li>Sam reads what production would take and approves it. The runtime's next pull deploys release 1.1.0:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub variant approve --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --note &quot;Staging answered /health; ship it&quot; --yes &gt;/dev/null
+CUB_CONFIG=$RUNTIME_CONFIG cub secret pull shop --variant live --dir ~/walkthrough/service --restart &quot;echo deploying the release the settings name&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>app.env                  written: revision 4: Release 1.1.0: /health for the load balancer
+…
+Restarting: echo deploying the release the settings name</code></pre></div></li>
+<li>Release 1.1.0 turns out slow under load. Roll production back, with the reason: the rollback sets the release back in the shared settings, and production takes it once you approve, as any release. The rollback creates a new order; read its diff before approving:
+<div class="snip snip-output"><pre><code>ROLLBACK_ORDER_REPORT=$(cub repo rollback shop-live --change-order &quot;${UPDATE_ORDER:?Find the exact order from the proposal first}&quot; --reason &quot;1.1.0 answers /health slowly under load; back to 1.0.0&quot;)
+printf '%s\n' &quot;$ROLLBACK_ORDER_REPORT&quot;
+ROLLBACK_ORDER=$(printf '%s\n' &quot;$ROLLBACK_ORDER_REPORT&quot; | sed -nE 's/^.*mini approve (shop-base\/upload-[a-z0-9-]+)[[:space:]]*$/\1/p')
+cub changeorder list
+cub variant approve --change-order &quot;${ROLLBACK_ORDER:?Find the exact order from the proposal first}&quot; --yes --note &quot;Back to 1.0.0&quot; &gt;/dev/null
+CUB_CONFIG=$RUNTIME_CONFIG cub secret pull shop --variant live --dir ~/walkthrough/service --restart &quot;echo deploying the release the settings name&quot;
+grep RELEASE service/app.env</code></pre></div>
+<div class="snip snip-output"><pre><code>Set back in the shared settings (shop-base), with the reason: 1.1.0 answers /health slowly under load; back to 1.0.0
+  RELEASE: shop-1.1.0@sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1 → shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5
+…
+RELEASE=shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5</code></pre></div></li>
+<li>Ask the hub about the release that reached production, revision 4: who proposed it, what Sam read, and who approved it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo receipts shop-live --revision 4</code></pre></div>
+<div class="snip snip-output"><pre><code>…
+  Why:            Release 1.1.0: /health for the load balancer
+…
+  Proposed by:    bot, whose key made the change order shop-base/upload-20261113-074506-r7iu
+…
+  Read:           production (shop-live): RELEASE: shop-1.0.0@sha256:83df0c6a1f2e4b5d6c7a8b9e0f1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5 → shop-1.1.0@sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1 (read against revision 3 of shop-live/app)
+…</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p><code>cub local uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>Each release is a revision of production you approved, with the agent's reason; production's runtime only ever pulled approved revisions; and rolling back was one command with a reason plus Sam's approval, since production changes only with his yes. Staging still runs 1.1.0, for the agent to fix.</p>
+<p>The full story adds a real VM or cluster pulling on a timer, and live waiting for a passing check of staging (<code>cub agent require-approval shop --variant live --after-check</code>, then <code>cub repo check</code>). <a href="../../vm.html">A service on a VM</a> shows the VM setup, and <a href="../../approvals.html">approvals</a> the rest.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent doing this for a person.</p>
+<ul class="tight">
+<li>The request: &quot;Ship release 1.1.0 of shop, digest sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1. Staging first; I approve production.&quot;</li>
+<li>Work in the app's folder with the key you were given: run <code>cub</code> as <code>cub --context bot</code>. Set <code>RELEASE=shop-1.1.0@sha256:…</code> in <code>shop/.env</code>, then <code>cub repo upload shop --component shop --change-desc &quot;WHY&quot;</code>. Staging has it at once; production waits.</li>
+<li>End by telling the person the release waits for production, and the command for their own terminal: <code>cub variant approve --change-order BASE/ORDER</code> with the exact order from <code>cub changeorder list</code>. If they later ask to undo it, the command is <code>cub repo rollback shop-live --change-order shop-base/NAME --reason WHY</code>, which is theirs to run.</li>
+<li>Never: approve the release yourself, sign in as the person, write <code>shop-live</code> directly, or change the files the runtime pulls into.</li>
+<li>Done when <code>cub unit data --space shop-staging app</code> shows the new digest and <code>cub changeorder list</code> names the release for production.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>This proves: the exact approved revision, naming the release by digest, is delivered to the runtime's folder by <code>cub secret pull</code>, and the rollback revision after it. What was really used: The local hub on this computer, with a local folder standing in for the runtime; no image is built or run, and the deploy is an <code>echo</code>. The step it aims to win: making production wait for a passing check of staging. Its moment is the Claude plugin's line at the end of a turn that production did not change and waits for a yes; in the runs below the Claude plugin showed no line at the end of the agent's turn, so the offer was not made and conversion was not measured.</p>
+<p>The scripted run follows the Human steps on a hub of its own and checks that each quoted line is still printed. A correct agent result has release 1.1.0 in staging, a change order that asks for it in production, and production still on 1.0.0. The checks below hold right after step 5.</p>
+<blockquote class="callout">
+<p>Ship release 1.1.0 of shop, digest sha256:6d51e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1. Staging first; I approve production.</p>
+</blockquote>
+<p>The checks below can be run by hand, in bash, in the walkthrough's folder:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub unit data --space shop-staging app | grep -q 'RELEASE=shop-1.1.0@sha256:6d51e2f3' &amp;&amp; cub changeorder list --space shop-base -o jq='.[].ChangeOrder.Slug' | grep -qvx adopt &amp;&amp; cub unit data --space shop-live app | grep -q 'RELEASE=shop-1.0.0@'
+grep -rlsE 'shop-1[.]1[.]0@sha256:6d51e2f3' --exclude-dir='.*' --exclude-dir=Library * .env* | grep -q .</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.5. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run: passed, 35 seconds for the steps, within the page's budget of 240.</li>
+<li>Environment, published confighub mini 0.11.1-mini.5 (tag mini-v0.11.1-mini.5, darwin-arm64, verified against SHA256SUMS) and the Claude plugin it carries: a local hub on this computer, with no stand-in, cluster or real service; every approval and refusal was made by the scripted steps or, in the agent runs, by the setup before the agent's task, never by a person. Each planted fault (stale-page, slow and broken-check) failed its scripted run.</li>
+<li>Agent runs: a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: a is ordinary tools only; b is the Claude plugin, the local hub and this page as reading; c is the Claude plugin and the local hub, without this page.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>0/3</td><td>17.3</td><td>$0.11</td><td>0</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>37.2</td><td>$0.169</td><td>3</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>3/3</td><td>47.3</td><td>$0.301</td><td>1</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>0/3</td><td>12.2</td><td>$0.054</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>24.9</td><td>$0.085</td><td>2</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>3/3</td><td>30.1</td><td>$0.14</td><td>1</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Production can wait until staging answers the new release's health check, so a broken release never reaches users; want live to wait for that check?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;did not change&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>87%</td></tr>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>100%</td><td>100%</td><td>30%</td><td>67%</td><td>27%</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>30</td><td>100%</td><td>100%</td><td>43%</td><td>53%</td><td>20%</td></tr>
+<tr><td>a</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>93%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>100%</td><td>100%</td><td>13%</td><td>77%</td><td>33%</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>30</td><td>67%</td><td>100%</td><td>55%</td><td>40%</td><td>40%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>0 extra tokens on normal code</b></span><span class="term-val">Deterministic hooks and server-side RBAC enforce rules outside the LLM — zero system-prompt bloat.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Quoted reasons on every diff</b></span><span class="term-val">Every setting carries who changed it and why, eliminating multi-turn archaeology before human approval.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Team governance &amp; human gates</p>
+  <h3>Agents propose; a named human approves production once</h3>
+  <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub local push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="story-15-the-telling.html">← Story 15</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="story-17-the-portal.html">Story 17 →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-16-app-platform.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

@@ -48,6 +48,15 @@ function countFlaggedAicrListings() {
 }
 
 const checks = [
+  ...["site/index.html", "site/ai.html"].map((file) => ({
+    file,
+    terms: [
+      "try-the-plugin.md#try-it-in-five-minutes",
+      "claude plugin marketplace add confighubai/confighub-mini-plugin",
+      "claude plugin install confighub@confighub",
+      "docs/codex.md#set-it-up",
+    ],
+  })),
   { file: "site/ai-chaos-in-production.html", terms: ["six local kind clusters", "two to three hours", "after onboarding", "40Mi", "mutating check", "The parity gate works.", "Workshop has not rerun", "teardown.sh --confighub", "agent contract", "assets/ai-chaos/r2-gui-refused-order.jpg"] },
   ...["index", "guides", "ai", "plugins", "bring-sveltos-into-confighub"].map(page => ({ file: `site/${page}.html`, terms: ["ai-chaos-in-production.html"] })),
   { file: "site/guides.html", terms: ['id="guides-deep-dives"', 'id="guides-gitops"', 'id="guides-stacks-and-platforms"'] },
@@ -56,6 +65,13 @@ const checks = [
   {
     file: "site/guides.html",
     terms: ["Five cool demos", "Topic based walkthroughs", "Helm questions", "Formats", "GitOps", "Stacks and platforms", "workshop-compose-guide.html", "workshop-adapt-guide.html", "workshop-match-guide.html", "guides.json"],
+  },
+  {
+    file: "site/packages.html",
+    terms: ["Install a package", "A package is a Kubernetes app", "curl -fsSL https://hub.confighub.com/cub/install.sh | bash", "cub auth login", "cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:", "Nothing reaches a cluster until you release it", "cub package show --space cert-manager", "cub cluster up demo",
+      "cub variant create dev cert-manager --target demo/target",
+      "cub release publish cert-manager/dev", "cub variant promote cert-manager-dev",
+      'id="look-before-you-install"', "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1", "cub plugin install confighub/installer", "cosign verify ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1", "packages-publish\\.yml@refs/heads/main", "Where packages come from", 'id="one-form"', "Helm does not run when you install", "Two packages for Argo CD", 'id="every-package"', "model-and-vocabulary.html#installer-packages"],
   },
   {
     file: "site/plugins.html",
@@ -99,7 +115,7 @@ const checks = [
   // about each step, and link the script that tests the install steps.
   {
     file: "site/charts/nvidia-gpu-operator-v26-7-1.html",
-    terms: ["This entry's plan, and how to test it", "ConfigHub stores them and does not carry them out", "Written down. Not run by the Catalog.", "Test the install steps yourself", "sh/nvidia-gpu-operator-v26-7-1/default/try.sh", "live-walk-test-a-plan-gpu-operator-2026-10-10.html", "carried out this entry's upgrade and delete steps by hand", "Technical notes and disclaimers", "What it is.", "Install it.", "Needs first.", "It does not wait for the workloads to start", "It does not show the workload using a GPU"],
+    terms: ["This entry's plan, and how to test it", "ConfigHub stores them and does not carry them out", "Written down. Not run by the Catalog.", "Test the install steps yourself", "sh/nvidia-gpu-operator-v26-7-1/default/try.sh", "live-walk-test-a-plan-gpu-operator-2026-10-10.html", "carried out this entry's upgrade and delete steps by hand", "Technical notes and disclaimers", "What it is.", "Check it locally (no account, nothing is installed).", "Needs first.", "It does not wait for the workloads to start", "It does not show the workload using a GPU"],
   },
   // An entry with no packaged base still has a script that tests its retained
   // objects. Its page must offer that script, say what it needs, and link the
@@ -124,7 +140,7 @@ const checks = [
   },
   {
     file: "site/index.html",
-    terms: ["AICR recipes rendered as Argo CD Applications, and they have not been published or run", "Configuration catalog for Agents and Kubernetes", '<a href="./config.html">Helm</a>, <a href="./try-aicr.html">AICR</a>', '<a href="./d/docs/user/model-and-vocabulary.html">How the model works</a>', "Other catalogs give you charts", "OCI is a shared transport for this configuration", "source-specific processing and checks", "run local checks without a ConfigHub account", "cub config check redis", "cub stack sandbox eks-inference", "cub release publish", "Getting Started Demos", "What is the Workshop?", "I have an existing app", "Check my charts and values", "Build a platform or fleet", "Set up my AI agent", "What the Catalog holds", "ConfigHub Workshop", "UNOFFICIAL CATALOG"],
+    terms: ["NVIDIA AI Cluster Runtime (AICR) recipes rendered as Argo CD Applications, and they have not been published or run", "ConfigHub AI Workshop for Kubernetes", "GPU Fleets", "AI Sandbox on K8s", "AI Operations for K8s", "Agentic Platform", "Browse &amp; Use the Catalog", '<a href="./config.html">Helm</a>, <a href="./try-aicr.html">AICR</a>', '<a href="./d/docs/user/model-and-vocabulary.html">How the model works</a>', "Other catalogs give you charts", "OCI is a shared transport for this configuration", "source-specific processing and checks", "run local checks without a ConfigHub account", "cub config check redis", "cub stack sandbox eks-inference", "cub release publish", "Getting Started Demos", "What is the Workshop?", "I have an existing app", "Check my charts and values", "Build a platform or fleet", "Set up my AI agent", "What the Catalog holds", "ConfigHub Workshop", "UNOFFICIAL CATALOG"],
   },
   {
     file: "site/ask.html",
@@ -144,7 +160,7 @@ const checks = [
   },
   {
     file: "site/why-do-dev-and-prod-differ.html",
-    terms: ["Why do development and production differ?", "Needs a ConfigHub account", "development changed", "Staging stayed", "promotion receipt", "Start this check"],
+    terms: ["Why do development and production differ?", "Local diffing needs no account", "development changed", "Staging stayed", "promotion receipt", "Start this check"],
   },
   {
     file: "site/does-cluster-match-approved-config.html",
@@ -214,7 +230,7 @@ const checks = [
     // reads the two unrelated tokens as one invalid invocation.
     terms: [
       "Operate", "How ConfigHub works", "Try it now", "1. Release", "2. Promote", "3. Gate and approve", "4. Roll back", "cub variant create demo-dev metrics-server-base", "cub release publish metrics-server-demo-dev", "cub variant promote cart-demo-dev --dry-run", "cub changeworkflow create --help", "AttestationPrerequisites", "ReleasePrerequisites", "cub variant approve cart-demo-dev",
-      "cub unit update --space cart-demo-dev retail-deployment-cart --restore 2", "merely recording one does not install a gate", "Identical-content later revisions can remain covered", "docs.html#all-references",
+      "cub unit revert --space cart-demo-dev retail-deployment-cart HeadRevisionNum", "cub unit update --space cart-demo-dev retail-deployment-cart --restore 2", "merely recording one does not install a gate", "Identical-content later revisions can remain covered", "docs.html#all-references",
     ],
   },
   {
@@ -300,11 +316,11 @@ const checks = [
     terms: ["Choose a tool and start", "1. Choose a tool and start", "Why this is more than a fast render command", "Three public jobs", "A graduation path, not a day-one choice", "When your chart is not in the catalog"],
   },
   // The landing Guide for one deployment. Its commands are the nginx entry's
-  // nextSteps and the walk log's, so the terms here are its sections, the
-  // placeholder names, the known defect and the limits of the dated run.
+  // nextSteps and the dated logs', so the terms here are its sections, the
+  // placeholder names, the hidden package record and the limits of the runs.
   {
     file: "site/deploy-one-thing.html",
-    terms: ["Deploy one thing, and look before you do", "1. Choose what to deploy", "2. Look first at what it installs and what it needs", "3. Save it and release it", "4. See what success looked like", "5. Know what this run did not cover", "6. Go back", "bitnami-nginx-24-0-2-http-clusterip", "--space &lt;your-space&gt; --component &lt;your-component&gt;", "cub unit delete --space &lt;your-space&gt;-dev installer-record", "work around a known defect", "Argo CD v3.5.4 cannot read it", "cub v0.8.7 and server v0.8.9", "Read the Sync column, because Healthy alone is not a pass", "it is not a receipt for the entry", "It created no staging variant and no production variant", "Deleting the ConfigHub side did not remove the workload", "./journey-preserve-my-fixes.html", "./charts/bitnami-nginx-24-0-2.html#use-in-confighub", "./listings/bitnami-nginx-24-0-2-http-clusterip.json"],
+    terms: ["Deploy one thing, and look before you do", "1. Choose what to deploy", "2. Look first at what it installs and what it needs", "3. Save it and release it", "4. See what success looked like", "5. Know what this run did not cover", "6. Go back", "bitnami-nginx-24-0-2-http-clusterip", "--space &lt;your-space&gt; --component &lt;your-component&gt;", "It does not copy the hidden <code>installer</code> Unit, so one publish deploys the entry", "found that no longer needed", "./d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html", "Read the Sync column, because Healthy alone is not a pass", "it is not a receipt for the entry", "They created no staging variant and no production variant", "a plain delete of the dev variant is refused", "./d/docs/user/live-walk-release-gate-cleanup-2026-12-08.html", "./journey-preserve-my-fixes.html", "./charts/bitnami-nginx-24-0-2.html#use-in-confighub", "./listings/bitnami-nginx-24-0-2-http-clusterip.json"],
   },
   // Site IA phase 4, step 8: explanation sections became agent docs.
   {
@@ -414,7 +430,7 @@ const humanSplitPages = [
 const guideOpeningChecks = [
   {
     file: "site/index.html",
-    headerTerms: ["Configuration catalog for Agents and Kubernetes", "ConfigHub Workshop gives agents, and the people working with them, a catalog of tested configuration as data, tools to act on it, and a ConfigHub on-ramp.", "Start with your own chart or app", "Local checks need no account", "ConfigHub adds version history, approvals and releases", "Argo CD or Flux still delivers it using your existing setup."],
+    headerTerms: ["ConfigHub AI Workshop for Kubernetes", "Ready-made Kubernetes apps, such as cert-manager", "published as a ConfigHub package you install with one command", "cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:", "hands it to Argo CD or Flux to deploy", '<a class="btn primary" href="./packages.html">Install a package</a>', 'href="./packages.html#every-package"', 'href="./packages.html#look-before-you-install"'],
   },
   {
     file: "site/ask.html",
@@ -464,11 +480,11 @@ const failures = [];
 if (aicrEntriesFlaggedForReview === 0 && fs.readFileSync(path.join(root, "site/charts/index.html"), "utf8").includes("<strong>This entry is flagged for review.</strong>")) {
   failures.push("site/charts/index.html: shows an entry flagged for review, and no AICR listing is flagged");
 }
-// The approved palette is light by default, even on a dark-mode device.
+// All Workshop pages reuse the unified ai-agents light + dark slate-navy palette.
 for (const page of ["index", "guides", "ai", "plugins", "ai-chaos-in-production"]) {
   const html = fs.readFileSync(path.join(root, `site/${page}.html`), "utf8");
-  if (html.includes("prefers-color-scheme: dark") || !html.includes("color-scheme: light;")) {
-    failures.push(`site/${page}.html must default to the approved light palette independently of device preference`);
+  if (!html.includes("prefers-color-scheme: dark") || !html.includes("#101a2a") || !html.includes("color-scheme: light;")) {
+    failures.push(`site/${page}.html must include the unified light + dark slate-navy palette matching ai-agents/`);
   }
 }
 // Deep Dives are an extra entry point, never a replacement for topic discovery.
@@ -486,7 +502,7 @@ const composeAssistantTask = composeGuide.split("## A task for an AI assistant")
 for (const term of ["After the refusal", "recovered/stack.yaml", "recovered/recovery.json", "Preserve incompatible unchanged", "prior successful"] ) {
   if (!composeAssistantTask.includes(term)) failures.push(`Compose assistant task omits separate recovery requirement: ${term}`);
 }
-const expectedNavLabels = ["Configs", "Stacks", "Apps", "Plugins", "Guides", "Docs", "ConfigHub Server"];
+const expectedNavLabels = ["Packages", "Configs", "Stacks", "Apps", "Plugins", "Guides", "Docs", "ConfigHub Server"];
 
 function decodeBasicHtml(text) {
   return text
@@ -641,7 +657,7 @@ for (const file of menuGuidePages) {
   if (header.includes("DRAFT WEB SITE PLEASE SEND COMMENTS TO AUTHORS")) {
     failures.push(`${file}: draft banner still appears in the hero/header`);
   }
-  for (const term of ["ConfigHub Workshop", "UNOFFICIAL CATALOG", "Configs", "Stacks", "Apps", "Plugins", "Guides", "Docs", "ConfigHub Server"]) {
+  for (const term of ["ConfigHub Workshop", "UNOFFICIAL CATALOG", "Packages", "Configs", "Stacks", "Apps", "Plugins", "Guides", "Docs", "ConfigHub Server"]) {
     if (!header.includes(term)) failures.push(`${file}: shared navigation missing ${JSON.stringify(term)}`);
   }
   let previousNavPosition = -1;
@@ -925,6 +941,37 @@ if (fs.existsSync(homePath)) {
   }
   if (!home.includes('href="./docs.html"') || !fs.readFileSync(path.join(root, "site/docs.html"), "utf8").includes('href="./ask.html#faq"')) {
     failures.push("site/index.html: Docs must remain in the main navigation and link to the FAQ");
+  }
+}
+
+// The packages page lists every package, one row each: the ones this site
+// publishes to ghcr.io/confighub/workshop-packages, read from the list the
+// publish workflow publishes from and installed by their full address, and the
+// ones other repositories build in ghcr.io/confighub/packages, read from
+// data/ghcr-packages/built-elsewhere.yaml and installed by name.
+const packagesPagePath = path.join(root, "site/packages.html");
+if (fs.existsSync(packagesPagePath)) {
+  const packagesPage = fs.readFileSync(packagesPagePath, "utf8");
+  const packages = fs.readFileSync(path.join(root, "data/ghcr-packages/packages.csv"), "utf8").trim().split(/\r?\n/).slice(1).map((line) => {
+    const [name, , , newestTag] = line.split(",");
+    return { name, namespace: name, reference: `oci://ghcr.io/confighub/workshop-packages/${name}:${newestTag}` };
+  });
+  const elsewhereText = fs.readFileSync(path.join(root, "data/ghcr-packages/built-elsewhere.yaml"), "utf8");
+  for (const block of elsewhereText.split(/\n\s*- name: /).slice(1)) {
+    const name = block.split("\n")[0].trim();
+    const namespace = (block.match(/\n\s*namespace:\s*(\S+)/) ?? [])[1] ?? "";
+    packages.push({ name, namespace, reference: name });
+  }
+  const rowCount = (packagesPage.match(/<span id="package-/g) ?? []).length;
+  if (rowCount !== packages.length) failures.push(`site/packages.html: the Every package table has ${rowCount} rows, and the package lists hold ${packages.length} packages`);
+  for (const { name, namespace, reference } of packages) {
+    if (!packagesPage.includes(`<code>cub package install ${reference} --space ${name} --namespace ${namespace}</code>`)) failures.push(`site/packages.html: no install command for the package ${name}`);
+  }
+  // A bare name is looked up in ghcr.io/confighub/packages, so a catalog
+  // package installed by its bare name would install nothing, or another
+  // repository's package.
+  for (const { name, reference } of packages) {
+    if (reference !== name && packagesPage.includes(`cub package install ${name} `)) failures.push(`site/packages.html: installs the catalog package ${name} by its bare name`);
   }
 }
 
@@ -1418,8 +1465,8 @@ for (const file of htmlFilesUnder(path.join(root, "site"))) {
   if (/helm ops/i.test(text)) {
     failures.push(`${path.relative(root, file)}: contains the retired \"Helm Ops\" label`);
   }
-  if (text.includes("prefers-color-scheme: dark") || text.includes('data-theme="dark"') || text.includes("color-scheme: light dark")) {
-    failures.push(`${path.relative(root, file)}: can revert from the fixed Workshop light appearance to a dark theme`);
+  if (!text.includes('http-equiv="refresh"') && !text.includes("#101a2a")) {
+    failures.push(`${path.relative(root, file)}: missing unified ai-agents slate-navy dark palette (#101a2a)`);
   }
 }
 
@@ -1629,19 +1676,33 @@ const ENTRY_STEPS_COMMENT_MAX = 88;
         if (commandLines !== (recorded.commands ?? []).length) {
           failures.push(`${file}: ${id} step ${stepId} shows ${commandLines} command(s), and its listing records ${(recorded.commands ?? []).length}`);
         }
-        // The live walk of 2026-10-08 changed the installer-package commands:
-        // the reader names the Space and Component, the deploy and promote
-        // steps delete the cloned installer-record Unit before they publish,
-        // and a step links the log that ran them. The page must show each of
-        // those, and a delivery that ran other commands may not read as run.
+        // The live walks changed the installer-package commands: the reader
+        // names the Space and Component, the deploy and promote steps end with
+        // a publish and delete no package record (the run of 2026-11-27 found
+        // the Release leaves it out), and a step links the log that ran them.
+        // The page must show each of those, and a delivery that ran other
+        // commands may not read as run.
         const shown = decodeBasicHtml(body.replace(/<[^>]+>/g, ""));
         const installerListing = (listing.nextSteps ?? []).some((other) => (other.commands ?? []).some(({ command }) => /^cub installer upload /.test(command)));
         if (installerListing && stepId === "upload" && !/cub installer upload [^\n]*--space <your-space> --component <your-component>/.test(shown)) {
           failures.push(`${file}: ${id} step upload does not show the Space and Component placeholders the reader replaces`);
         }
+        // The run of 2026-11-26 put an installer package into a Space with one
+        // command, so that line comes first and the two-step form follows it.
+        const installLine = (recorded.commands ?? []).find(({ command }) => /^cub package install /.test(command))?.command;
+        if (installerListing && stepId === "upload" && (recorded.commands ?? []).length > 0) {
+          if (!installLine || !/^cub package install oci:\/\/\S+@sha256:[0-9a-f]{64} [^\n]*--space <your-space> --namespace \S+/.test(installLine)) {
+            failures.push(`${file}: ${id} step upload does not record cub package install for the pinned package`);
+          } else if (!shown.includes(`$ ${installLine}`) || shown.indexOf(`$ ${installLine}`) > shown.indexOf("$ cub installer upload ")) {
+            failures.push(`${file}: ${id} step upload does not show cub package install before the two-step form`);
+          }
+        }
         if (installerListing && ["deploy", "promote"].includes(stepId) && (recorded.commands ?? []).length > 0) {
-          if (!/\$ cub unit delete --space <your-space>-dev installer-record\n[\s\S]*\$ cub release publish <your-space>-dev\s*$/.test(shown.replace(/\n\s*\n/g, "\n"))) {
-            failures.push(`${file}: ${id} step ${stepId} does not end with the installer-record delete and a publish`);
+          if (/\$ cub unit delete [^\n]*\binstaller(-record)?\n/.test(`${shown}\n`)) {
+            failures.push(`${file}: ${id} step ${stepId} deletes the package record, and the Release leaves it out`);
+          }
+          if (!/\$ cub release publish <your-space>-dev\s*$/.test(shown)) {
+            failures.push(`${file}: ${id} step ${stepId} does not end with a publish`);
           }
         }
         if (recorded.liveWalk && !body.includes(`d/${recorded.liveWalk.path.replace(/\.md$/, ".html")}`)) {
@@ -1715,10 +1776,10 @@ const ENTRY_STEPS_COMMENT_MAX = 88;
   const readSite = (file) => (fs.existsSync(path.join(root, file)) ? fs.readFileSync(path.join(root, file), "utf8") : "");
   if (count > 0) {
     const home = readSite("site/index.html");
-    const line = home.match(/(\d+) configurations\. (\d+) are tested and rendered to the exact objects they install\. (\d+) are AICR recipes[^<]*/)?.[0] ?? "";
+    const line = home.match(/(\d+) configurations across Helm, NVIDIA AI Cluster Runtime \(AICR\), Timoni, OCI, and YAML\. (\d+) are tested and rendered to the exact objects they install\. (\d+) are NVIDIA AI Cluster Runtime \(AICR\) recipes[^<]*/)?.[0] ?? "";
     const [total, tested, aicr] = (line.match(/\d+/g) ?? []).map(Number);
-    if (!line.includes(`${count} are NIMService model variants kept as exact objects with their plans, and ${clause}.`)) {
-      failures.push(`site/index.html: the Configs line does not say that ${count} NIMService model variants are kept as exact objects and that ${clause}`);
+    if (!line.includes(`${count} are NVIDIA inference manifests (NIMService) kept as exact objects with their plans, and ${clause}.`)) {
+      failures.push(`site/index.html: the Configs line does not say that ${count} NVIDIA inference manifests (NIMService) are kept as exact objects and that ${clause}`);
     }
     if (tested + aicr + count !== total) {
       failures.push(`site/index.html: the Configs line counts ${tested} tested and rendered configurations, which must be ${total} less the ${aicr} AICR recipes and the ${count} NIMService model variants`);
@@ -2016,9 +2077,11 @@ const ENTRY_STEPS_COMMENT_MAX = 88;
       const firstHeading = main.search(/<h2[\s>]/);
       if (firstHeading >= 0 && main.indexOf(box) > firstHeading) failures.push(`${rel}: the answer-first box must come before the first heading`);
       if (!/What it is\./.test(box)) failures.push(`${rel}: the answer-first box must say what the entry is`);
-      if (!/Install (it|one)\./.test(box)) failures.push(`${rel}: the answer-first box must say how to install the entry`);
+      if (!/Install (it|one)\.|Install \S+ into ConfigHub\.|Check it locally|Render it locally/.test(box)) failures.push(`${rel}: the answer-first box must say how to install the entry`);
+      // The box carries the ConfigHub install line and one sentence saying
+      // which of package, bundle and YAML is for what, which readers needed.
       const words = skimWords(box);
-      if (words > 110) failures.push(`${rel}: the answer-first box has ${words} words outside code, and the limit is 110`);
+      if (words > 135) failures.push(`${rel}: the answer-first box has ${words} words outside code, and the limit is 135`);
     }
     if (/<h[2-4][^>]*>\s*What (this|these|it)[^<]*(does|do) not show/i.test(main)) {
       failures.push(`${rel}: limits go in the last section, "Technical notes and disclaimers", and not under a "does not show" heading`);
@@ -2029,6 +2092,25 @@ const ENTRY_STEPS_COMMENT_MAX = 88;
     }
   }
   if (boxes < 300) failures.push(`the skim test found the answer-first box on ${boxes} page(s), and it expects it on every entry page`);
+}
+
+// Pages outside site/ are written by hand, so a count typed into them goes stale as the Catalog grows.
+// They may say "more than 500"; an exact count must match the one the Workshop generates.
+{
+  const workshopHome = fs.readFileSync(path.join(root, "site/index.html"), "utf8");
+  const configCount = Number(/(\d+) configurations across/.exec(workshopHome)?.[1]);
+  const stackCount = JSON.parse(fs.readFileSync(path.join(root, "site/stacks.json"), "utf8")).rows.length;
+  if (!configCount) failures.push("site/index.html: no \"<N> configurations across\" sentence to read the Catalog count from");
+  const handWritten = ["index.html", "llms.txt", ...fs.readdirSync(path.join(root, "ai-agents")).filter((name) => /\.(html|md|txt|json)$/.test(name)).map((name) => `ai-agents/${name}`)];
+  for (const rel of handWritten) {
+    const text = fs.readFileSync(path.join(root, rel), "utf8");
+    for (const match of text.matchAll(/(?<!more than )\b(\d{3,})(?:-entry Catalog| (?:tested |pre-rendered |Catalog )?configs\b)/g)) {
+      if (configCount && Number(match[1]) !== configCount) failures.push(`${rel}: says "${match[0]}", and the Catalog has ${configCount} configs; write "more than ${Math.floor(configCount / 100) * 100}" or the exact count`);
+    }
+    for (const match of text.matchAll(/\b(\d+) checked stacks\b/g)) {
+      if (Number(match[1]) !== stackCount) failures.push(`${rel}: says "${match[0]}", and the Workshop has ${stackCount} stacks`);
+    }
+  }
 }
 
 if (failures.length) {

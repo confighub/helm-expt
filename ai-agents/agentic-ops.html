@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="6-slide visual guide to Agentic Ops with ConfigHub: give operational config the same compiler, immutable OCI artifact, and human approval loop that made AI coding safe — from laptop to Kubernetes 1.36+.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Agentic Ops 6-Slide Guide · ConfigHub for coding agents</title>
+<script src="assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="brief/index.html">Brief</a>
+    <a href="brief/with/index.html">Guides</a>
+    <a href="brief/starters.html">Starters</a>
+    <a href="brief/stories.html">Stories</a>
+    <a href="brief/trust.html">Trust</a>
+    <a href="brief/reference.html" aria-current="page">Docs</a>
+    <a href="../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section>
+  <div class="cover">
+    <div>
+      <p class="kicker">6-Slide Guide + Silent Walkthrough Videos</p>
+      <h1>Ship agent-edited config as safely as code.</h1>
+      <p class="lead">AI coding works because every change passes a compiler, a human PR review, and an immutable container digest. ConfigHub brings that exact loop to operational config — <strong>GitHub for code, ConfigHub for operational state.</strong></p>
+      <p class="buttons">
+        <a class="btn primary" href="storyboards.html">Interactive storyboards →</a>
+        <a class="btn" href="#videos">▶ Silent walkthroughs</a>
+        <a class="btn" href="brief/factory-deck.html">Operations Factory deck</a>
+        <a class="btn" href="brief/agent-orchestration.html">Agent Orchestration</a>
+        <a class="btn" href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Bundles)</a>
+      </p>
+    </div>
+    <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="grid3" style="margin-top:1.5rem">
+    <div class="card">
+      <span class="badge wait">The problem</span>
+      <h3>Config lacks code’s safety loop</h3>
+      <p class="small">A single bad setting can break autoscaling pods, hit etcd’s 1 MiB ConfigMap limit, or reach production without a pre-flight check or a named human review.</p>
+    </div>
+    <div class="card">
+      <span class="badge ok">How ConfigHub helps</span>
+      <h3>Validate, approve, mount as OCI</h3>
+      <p class="small">Auto-validate structured YAML with <code>--validate-config</code>, review diffs and reasons in <code>cub changeorder / cub variant approve</code>, and ship immutable OCI Config Bundles via Kubernetes 1.36+ <code>volumes[].image</code>.</p>
+    </div>
+    <div class="card">
+      <span class="badge soft">Why pick ConfigHub</span>
+      <h3>One binary from laptop to fleet</h3>
+      <p class="small">Start free with the MIT-licensed AI plugin (<code>v0.99.63</code>) on local files, spin up isolated PR environments in seconds, and roll signed OCI updates across every cluster.</p>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <h2>Watch it live: silent, slow-paced walkthroughs</h2>
+  <p>Each short clip starts with a plain-English card, then shows the real command and output slowly enough to read comfortably. Browse all <a href="brief/demos.html"><strong>video demos →</strong></a> or jump to the <a href="#slide-4-live-proof"><strong>live <code>hub.confighub.com</code> PR-env proof</strong></a>.</p>
+  <div class="two" style="margin-top:1rem;align-items:start">
+    <div class="card">
+      <span class="badge ok">Short Cut · Silent · Story Cards</span>
+      <h3 style="margin-top:.45rem">PR-Label Isolated Envs + Validated YAML → OCI</h3>
+      <div class="slide-frame" style="margin-top:.65rem">
+        <video controls preload="metadata" playsinline poster="assets/slides/04-pr-label-isolated-envs.svg" style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#11100f">
+          <source src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-60s-Slide4-New12Factor.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="small" style="margin-top:.65rem">One PR label creates an isolated environment inheriting org rules, catches a bad config edit automatically, builds an immutable OCI bundle, and tears down cleanly.</p>
+      <p class="small"><a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-60s-Slide4-New12Factor.mp4">Download MP4 →</a> · <a href="#slide-4-live-proof">See live Hub proof ↓</a></p>
+    </div>
+    <div class="card">
+      <span class="badge ok">Overview · Silent · Story Cards</span>
+      <h3 style="margin-top:.45rem">Your, and your agent’s, source of truth</h3>
+      <div class="slide-frame" style="margin-top:.65rem">
+        <video controls preload="metadata" playsinline poster="assets/slides/01-code-vs-agentic-ops.svg" style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#11100f">
+          <source src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Full-Story.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="small" style="margin-top:.65rem">Step-by-step overview: Zero Hub memory &amp; prod guardrails, validated YAML packed into immutable OCI bundles (<code>cub bundle</code>), and isolated PR spaces on a Cloud Hub.</p>
+      <p class="small"><a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/ConfigHub-Agentic-Ops-Full-Story.mp4">Download MP4 →</a> · <a href="https://github.com/confighub/helm-expt/releases/tag/demo-videos-v1">All release MP4s ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="slide-1">
+  <h2>1. The same 5-step safety loop that made AI coding work</h2>
+  <p>ConfigHub gives operational state a config compiler (<code>--validate-config</code>), human approval in <code>cub changeorder / cub variant approve</code>, digest-pinned OCI Config Bundles, and full <code>cub audit</code> traceability.</p>
+  <div class="slide-frame">
+    <a href="assets/slides/01-code-vs-agentic-ops.svg" target="_blank" rel="noopener" title="Open full-size SVG">
+      <img src="assets/slides/01-code-vs-agentic-ops.svg" width="1200" height="675" alt="Side-by-side 5-step loop comparing AI Coding (GitHub, CI, PR Approval, Immutable OCI, Safe Rollout) with ConfigHub Agentic Ops (Structured YAML, --validate-config, cub changeorder / cub variant approve Approval, Immutable OCI Config Bundles, and K8s volumes[].image mount)">
+    </a>
+  </div>
+  <div class="slide-actions small">
+    <span>Related: <a href="brief/trust.html#threat-model">Threat model &amp; security boundaries →</a></span>
+    <span><a href="assets/slides/01-code-vs-agentic-ops.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/01-code-vs-agentic-ops.svg" download>Download SVG →</a></span>
+  </div>
+</section>
+
+<section id="slide-2">
+  <h2>2. Three classic Kubernetes config headaches — solved</h2>
+  <p>Digest-pinned OCI Config Bundles (<code>volumes[].image</code>, stable in Kubernetes 1.36) keep autoscaled pods consistent, remove etcd’s 1 MiB ceiling, and let you roll config without rebuilding app images.</p>
+  <div class="slide-frame">
+    <a href="assets/slides/02-three-traps-eliminated.svg" target="_blank" rel="noopener" title="Open full-size SVG">
+      <img src="assets/slides/02-three-traps-eliminated.svg" width="1200" height="675" loading="lazy" alt="Three classic Kubernetes config problems solved by ConfigHub OCI Config Bundles: consistent digests on autoscale, full read-only filesystem beyond etcd's 1 MiB ConfigMap cap, and decoupled config rollouts without app image rebuilds or vendor SDKs">
+    </a>
+  </div>
+  <div class="slide-actions small">
+    <span>Related: <a href="docs/examples/walkthroughs/story-32-grafana-dashboards-oci.html">Story 32: 20 Grafana dashboards (~1.6 MiB) via OCI →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/03-story32-grafana-20-dashboards-oci.mp4">Watch 64s silent video ↗</a></span>
+    <span><a href="assets/slides/02-three-traps-eliminated.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/02-three-traps-eliminated.svg" download>Download SVG →</a></span>
+  </div>
+</section>
+
+<section id="slide-3">
+  <h2>3. One unchanged app binary: laptop → ConfigMap → OCI Volume</h2>
+  <p>Add three standard CLI flags (<code>--config</code>, <code>--print-default-config</code>, <code>--validate-config</code>) and the exact same binary scales cleanly from Day 1 on your laptop to Kubernetes 1.36+ Image Volumes.</p>
+  <div class="slide-frame">
+    <a href="assets/slides/03-one-binary-three-stages.svg" target="_blank" rel="noopener" title="Open full-size SVG">
+      <img src="assets/slides/03-one-binary-three-stages.svg" width="1200" height="675" loading="lazy" alt="One unchanged app binary scaling across three stages: Day 1 local file with instant hook auto-validation, Day 2 linked Kubernetes ConfigMap, and Day 3 Kubernetes 1.36+ immutable OCI Image Volume">
+    </a>
+  </div>
+  <div class="slide-actions small">
+    <span>Related: <a href="docs/examples/walkthroughs/story-30-yaml-configmap.html">Story 30 (YAML → ConfigMap)</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Bundles + <code>cub bundle</code>) →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/02-story31-new12factor-oci-bundle.mp4">Watch 91s silent video ↗</a></span>
+    <span><a href="assets/slides/03-one-binary-three-stages.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/03-one-binary-three-stages.svg" download>Download SVG →</a></span>
+  </div>
+</section>
+
+<section id="slide-4">
+  <h2>4. Self-service PR environments with built-in SRE approval</h2>
+  <p>One PR label or agent prompt creates an isolated environment inheriting org rules, auto-validates every edit, queues production diffs in <code>cub changeorder / cub variant approve</code>, and tears down cleanly when the PR closes.</p>
+  <div class="slide-frame">
+    <a href="assets/slides/04-pr-label-isolated-envs.svg" target="_blank" rel="noopener" title="Open full-size SVG">
+      <img src="assets/slides/04-pr-label-isolated-envs.svg" width="1200" height="675" loading="lazy" alt="5-step workflow: PR label or agent prompt creates an isolated environment inheriting org rules, edits auto-validate and queue in cub changeorder / cub variant approve, SRE approves to mount an immutable OCI bundle with zero Docker rebuilds, and the environment tears down cleanly on close">
+    </a>
+  </div>
+  <div class="slide-actions small">
+    <span>Related: <a href="#slide-4-live-proof">Watch 99s silent Hub proof ↓</a> · <a href="docs/examples/walkthroughs/story-04-preview-a-change.html">Story 4 (Isolated preview)</a> · <a href="hub.html">Cloud Hub &amp; SSO</a></span>
+    <span><a href="assets/slides/04-pr-label-isolated-envs.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/04-pr-label-isolated-envs.svg" download>Download SVG →</a></span>
+  </div>
+  <div class="card" id="slide-4-live-proof" style="margin-top:1rem">
+    <span class="badge ok">Live Proof · hub.confighub.com · Silent + Story Cards</span>
+    <h3 style="margin-top:.45rem">Watch Slide 4 Run End-to-End Against Live <code>https://hub.confighub.com</code></h3>
+    <div class="slide-frame" style="margin-top:.65rem">
+      <video controls preload="metadata" playsinline poster="assets/slides/04-pr-label-isolated-envs.svg" style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#11100f">
+        <source src="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/07-slide4-live-hub-enterprise-loop.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="small" style="margin-top:.65rem">Silent, slow-paced live run against <code>hub.confighub.com</code>: fork a PR #42 space from base rules, catch an invalid setting before it reaches the hub, inspect the exact diff and audit log, and tear the space down cleanly.</p>
+    <p class="small"><a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/07-slide4-live-hub-enterprise-loop.mp4">Download MP4 →</a></p>
+  </div>
+</section>
+
+<section id="slide-5">
+  <h2>5. How teams manage app config — and why OCI bundles win</h2>
+  <p>Structured Unix files packed as immutable OCI volumes give you typed schemas, zero app SDKs, safe rollbacks, and full directory mounts in one standard Kubernetes primitive.</p>
+  <div class="slide-frame">
+    <a href="assets/slides/05-prior-art-scorecard.svg" target="_blank" rel="noopener" title="Open full-size SVG">
+      <img src="assets/slides/05-prior-art-scorecard.svg" width="1200" height="675" loading="lazy" alt="Comparison table of five common configuration patterns alongside New 12-Factor plus ConfigHub OCI Image Volumes across structured schemas, zero SDK, immutability, and no 1 MiB cap">
+    </a>
+  </div>
+  <div class="slide-actions small">
+    <span>Related: <a href="brief/starters.html#starter-yaml-configmap"><code>yaml-configmap</code> starter</a> · <a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31 (OCI Config Bundles) →</a></span>
+    <span><a href="assets/slides/05-prior-art-scorecard.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/05-prior-art-scorecard.svg" download>Download SVG →</a></span>
+  </div>
+</section>
+
+<section id="slide-6">
+  <h2>6. Real-world fleet rollout: Post-Quantum Cryptography (NIST PQC)</h2>
+  <p>Update the shared base once for NIST <code>ML-KEM</code> / <code>ML-DSA</code> hybrid TLS, rehearse in isolated sandboxes, and roll signed OCI bundles across every cluster with full <code>cub audit</code> compliance proof.</p>
+  <div class="slide-frame">
+    <a href="assets/slides/06-pqc-fleet-blitz-via-oci.svg" target="_blank" rel="noopener" title="Open full-size SVG">
+      <img src="assets/slides/06-pqc-fleet-blitz-via-oci.svg" width="1200" height="675" loading="lazy" alt="Post-Quantum Cryptography fleet rollout diagram: inventory legacy ciphers and patch the shared base once, validate and approve via cub changeorder / cub variant approve, rehearse in isolated sandboxes, and roll signed OCI bundles to every Kubernetes cluster with cub audit compliance proof">
+    </a>
+  </div>
+  <div class="slide-actions small">
+    <span>Related: <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/05-slide6-pqc-fleet-blitz-oci.mp4">Watch 64s silent PQC video ↗</a> · <a href="docs/examples/walkthroughs/story-24-company-base.html">Patch shared base once (Story 24)</a> · <a href="brief/starters.html#gitops-ai-starters">Flux, Argo CD &amp; Sveltos packs</a></span>
+    <span><a href="assets/slides/06-pqc-fleet-blitz-via-oci.svg" target="_blank" rel="noopener">Open full size ↗</a> · <a href="assets/slides/06-pqc-fleet-blitz-via-oci.svg" download>Download SVG →</a></span>
+  </div>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="brief/stories.html">Stories</a> · <a href="storyboards.html">Storyboards</a> · <a href="brief/demos.html">Videos</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="brief/agent-orchestration.html">Swarms deck</a> · <a href="plugins.html">Plugins</a> · <a href="brief/starters.html">Starters</a> · <a href="brief/reference.html">Docs</a> · <a href="brief/trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

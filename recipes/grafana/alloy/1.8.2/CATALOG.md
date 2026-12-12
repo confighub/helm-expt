@@ -50,6 +50,7 @@ for exact base-variant evidence.
 | Catalog status | [recipes/grafana/alloy/1.8.2/catalog-status.yaml](catalog-status.yaml) |
 | Helm pain report | [recipes/grafana/alloy/1.8.2/helm-pain-report.yaml](helm-pain-report.yaml) |
 | Installer package OCI | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/grafana-alloy:1.8.2@sha256:cc9dcba1e9400579cac0968b166baf86e98b80d3394993171616ea8374eeb314` |
+| Installer package publication | [runs/installer-oci/grafana-alloy/1.8.2/installer-package-publication-receipt.yaml](../../../../runs/installer-oci/grafana-alloy/1.8.2/installer-package-publication-receipt.yaml) |
 | Installer package source | [packages/grafana/alloy/1.8.2](../../../../packages/grafana/alloy/1.8.2) |
 | Installer package receipt | [recipes/grafana/alloy/1.8.2/publication/installer-package-receipt.yaml](publication/installer-package-receipt.yaml) |
 | Machine index | [recipes/grafana/alloy/1.8.2/artifact-index.yaml](artifact-index.yaml) |
@@ -88,7 +89,7 @@ cub installer setup --pull oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/
 ```
 
 Use the variant table above to choose the package base. The `oci://` ref is
-the public package users pull; the `packages/...` path is the repo source path
+the public package users pull. The `packages/...` path is the repo source path
 used by maintainers and proof scripts. The proof path compares regular Helm
 output with real `cub installer setup` output and explains every intentional
 difference, such as the Namespace support object or separated Secrets.

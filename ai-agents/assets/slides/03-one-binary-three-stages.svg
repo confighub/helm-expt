@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="DM Sans, system-ui, -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11100f"/>
+      <stop offset="100%" stop-color="#1c1916"/>
+    </linearGradient>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f27138"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+
+  <text x="64" y="62" fill="#ff9c6e" font-size="15" font-weight="700" letter-spacing="2">SLIDE 3 · NEW 12-FACTOR CONTRACT</text>
+  <text x="64" y="106" fill="#faf8f5" font-size="34" font-weight="700">One app binary: laptop file → ConfigMap → OCI Volume</text>
+
+  <!-- Clean 3-flag banner -->
+  <rect x="64" y="136" width="1072" height="72" rx="12" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+  <text x="90" y="164" fill="#8ef2bd" font-size="13" font-weight="700" letter-spacing="1.2">THREE STANDARD CLI FLAGS — SAME BINARY EVERYWHERE</text>
+  <text x="90" y="192" fill="#ff9c6e" font-size="15" font-family="monospace">1. --config /etc/&lt;app&gt;/app.yaml</text>
+  <text x="418" y="192" fill="#ff9c6e" font-size="15" font-family="monospace">2. --print-default-config</text>
+  <text x="720" y="192" fill="#ff9c6e" font-size="15" font-family="monospace">3. --validate-config</text>
+
+  <!-- Stage 1 -->
+  <g transform="translate(64,244)">
+    <rect x="0" y="0" width="328" height="304" rx="14" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="26" y="40" fill="#b5aea3" font-size="13" font-weight="700" letter-spacing="1.2">DAY 1 · LAPTOP &amp; SANDBOX</text>
+    <text x="26" y="78" fill="#ffffff" font-size="24" font-weight="700">Local YAML File</text>
+    <text x="26" y="118" fill="#d6cfc4" font-size="15">Develop and test locally against</text>
+    <text x="26" y="142" fill="#d6cfc4" font-size="15">a plain ./app.yaml file.</text>
+    <line x1="26" y1="176" x2="302" y2="176" stroke="#35312b"/>
+    <text x="26" y="210" fill="#8ef2bd" font-size="13" font-weight="700" letter-spacing="1">INSTANT AGENT GUARDRAIL</text>
+    <text x="26" y="240" fill="#faf8f5" font-size="15">Hook runs <tspan fill="#ff9c6e" font-family="monospace">--validate-config</tspan></text>
+    <text x="26" y="268" fill="#b5aea3" font-size="14">Agents self-correct typos in &lt;2s.</text>
+  </g>
+
+  <line x1="398" y1="396" x2="430" y2="396" stroke="#f27138" stroke-width="2.5" marker-end="url(#arrOrange)"/>
+
+  <!-- Stage 2 -->
+  <g transform="translate(436,244)">
+    <rect x="0" y="0" width="328" height="304" rx="14" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="26" y="40" fill="#b5aea3" font-size="13" font-weight="700" letter-spacing="1.2">DAY 2 · STANDARD KUBERNETES</text>
+    <text x="26" y="78" fill="#ffffff" font-size="24" font-weight="700">Linked ConfigMap</text>
+    <text x="26" y="118" fill="#d6cfc4" font-size="15">ConfigHub syncs validated YAML</text>
+    <text x="26" y="142" fill="#d6cfc4" font-size="15">into /etc/&lt;app&gt;/app.yaml.</text>
+    <line x1="26" y1="176" x2="302" y2="176" stroke="#35312b"/>
+    <text x="26" y="210" fill="#8ef2bd" font-size="13" font-weight="700" letter-spacing="1">SAFE ROLLING UPDATES</text>
+    <text x="26" y="240" fill="#faf8f5" font-size="15">CI checks pass before publish;</text>
+    <text x="26" y="268" fill="#b5aea3" font-size="14">clean rolling restart across pods.</text>
+  </g>
+
+  <line x1="770" y1="396" x2="802" y2="396" stroke="#f27138" stroke-width="2.5" marker-end="url(#arrOrange)"/>
+
+  <!-- Stage 3 -->
+  <g transform="translate(808,244)">
+    <rect x="0" y="0" width="328" height="304" rx="14" fill="#261b15" stroke="#f27138" stroke-width="2.5"/>
+    <text x="26" y="40" fill="#ff9c6e" font-size="13" font-weight="700" letter-spacing="1.2">DAY 3 · KUBERNETES 1.36+</text>
+    <text x="26" y="78" fill="#ffffff" font-size="24" font-weight="700">Immutable OCI Volume</text>
+    <text x="26" y="118" fill="#ffd4be" font-size="15">Mount <tspan fill="#8ef2bd" font-family="monospace">cfg@sha256:9f0e</tspan></text>
+    <text x="26" y="142" fill="#ffd4be" font-size="15">directly via volumes[].image.</text>
+    <line x1="26" y1="176" x2="302" y2="176" stroke="#8c5339"/>
+    <text x="26" y="210" fill="#8ef2bd" font-size="13" font-weight="700" letter-spacing="1">NATIVE K8S CONFIG LAYER</text>
+    <text x="26" y="240" fill="#ffffff" font-size="15">Digest-pinned, full folders,</text>
+    <text x="26" y="268" fill="#dcfce7" font-size="14">1-digest rollback &amp; OIDC pulls.</text>
+  </g>
+
+  <rect x="64" y="578" width="1072" height="52" rx="10" fill="#163626" stroke="#6ee7a8" stroke-width="1.5"/>
+  <text x="90" y="610" fill="#ffffff" font-size="15"><tspan fill="#8ef2bd" font-weight="700">ZERO REWRITES:  </tspan>Your app reads one file path on Day 1 and Day 3 — ConfigHub handles validation, approvals, and OCI delivery (v0.99.63).</text>
+</svg>

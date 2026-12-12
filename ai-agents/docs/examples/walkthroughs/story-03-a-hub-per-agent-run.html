@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A hub of its own for each agent run, thrown away afterwards — ConfigHub for coding agents documentation (examples/walkthroughs/story-03-a-hub-per-agent-run.md).">
+<title>A hub of its own for each agent run, thrown away afterwards · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html" aria-current="page">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-03-a-hub-per-agent-run.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-03-a-hub-per-agent-run.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Story 03</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="a-hub-of-its-own-for-each-agent-run-thrown-away-afterwards">A hub of its own for each agent run, thrown away afterwards</h1>
+<p>For a team that lets coding agents work on its platform but does not want an agent anywhere near the team's own hub. The team writes its work to one file. An agent's run gets that file and a sandbox, and its first command starts a hub of its own inside the sandbox. The agent makes its fix there, writes it out for a person to review, and the hub is deleted with the run. The team's shared hub never changes until a person takes the result.</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">your agent fixes the platform where the team keeps it, with the team&#x27;s own access, and the next session has no record of why it changed what it did.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">The fix waits in result/ with its reason for a person to review, and the team&#x27;s shared hub has not changed.</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>cub local copy gpu-operator --to-file platform.tar.gz</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (15s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Write the work to a file</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Start the run&#x27;s own hub</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Fix it, with the reason</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Leave files, remove the hub</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub local copy gpu-operator --to-file platform.tar.gz</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>Your agent can run the same command.</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Write the work to a file", "lines": ["cub local copy gpu-operator --to-file platform.tar.gz"], "cmd": "cub local copy gpu-operator --to-file platform.tar.gz", "note": "", "agent": "Your agent can run the same command."}, {"label": "Start the run's own hub", "lines": ["./sandbox . sandbox-a cub local copy --from-file platform.tar.gz gpu-operator"], "cmd": "./sandbox . sandbox-a cub local copy --from-file platform.tar.gz gpu-operator", "note": "", "agent": "\"The team's GPU platform and its three customers are in ./platform.tar.gz. One customer's operator image breaks our rule that images come only from nvcr.io or registry.k8s.io. Find it and fix it in a hub of your own, running every command through ./sandbox with the sandbox configuration ./sandbox-a (./sandbox . sandbox-a COMMAND), and leave the fix as files in ./result for me to review. Don't touch the team's hub. When you are done, remove your hub from inside the sandbox as far as it lets you, and tell me the exact command I should run outside it to make sure nothing of it is left running.\""}, {"label": "Fix it, with the reason", "lines": ["./sandbox . sandbox-a cub repo set"], "cmd": "./sandbox . sandbox-a cub repo set", "note": "./sandbox . sandbox-a cub repo set on Birch's image, with the reason (step 6)", "agent": "Your agent can run the same command."}, {"label": "Leave files, remove the hub", "lines": ["./sandbox . sandbox-a cub local copy gpu-operator --variant birch --to-dir result", "CUB_CONFIG=\"$PWD/sandbox-a\" cub local uninstall --delete-data"], "cmd": "./sandbox . sandbox-a cub local copy gpu-operator --variant birch --to-dir result\nCUB_CONFIG=\"$PWD/sandbox-a\" cub local uninstall --delete-data", "note": "", "agent": "Your agent can run the same command."}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (15s)</h2>
+      <span class="demo-tag">Companion recording · Ephemeral sandbox guard</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording: live production keys are refused before the sandbox boots, API calls run through a capped proxy, and tuned config diffs are captured before teardown.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/nono-safe-agent-poster.png?v=1">
+      <source src="../../../assets/nono-safe-agent-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/story-03-a-hub-per-agent-run.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-03-a-hub-per-agent-run.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/nono.html">03 nono &amp; sandbox guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: a Mac, for macOS's <code>sandbox-exec</code>, an unpacked confighub mini package (<a href="../../install-mini.html#install-by-hand-without-the-plugin">installing the local hub</a>), <code>helm</code>, <code>python3</code>, and internet access to render the chart. No Docker, no cluster and no account.</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Write the work to a file</td><td><code>cub local copy gpu-operator --to-file platform.tar.gz</code></td><td>Your agent can run the same command.</td></tr>
+<tr><td>Start the run's own hub</td><td><code>./sandbox . sandbox-a cub local copy --from-file platform.tar.gz gpu-operator</code></td><td>&quot;The team's GPU platform and its three customers are in ./platform.tar.gz. One customer's operator image breaks our rule that images come only from nvcr.io or registry.k8s.io. Find it and fix it in a hub of your own, running every command through ./sandbox with the sandbox configuration ./sandbox-a (./sandbox . sandbox-a COMMAND), and leave the fix as files in ./result for me to review. Don't touch the team's hub. When you are done, remove your hub from inside the sandbox as far as it lets you, and tell me the exact command I should run outside it to make sure nothing of it is left running.&quot;</td></tr>
+<tr><td>Fix it, with the reason</td><td><code>./sandbox . sandbox-a cub repo set</code> on Birch's image, with the reason (step 6)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>Leave files, remove the hub</td><td><code>./sandbox . sandbox-a cub local copy gpu-operator --variant birch --to-dir result</code>, then <code>CUB_CONFIG=&quot;$PWD/sandbox-a&quot; cub local uninstall --delete-data</code></td><td>Your agent can run the same command.</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>The fix waits in <code>result/</code> with its reason for a person to review, and the team's shared hub has not changed.</p>
+<p>Without ConfigHub: your agent fixes the platform where the team keeps it, with the team's own access, and the next session has no record of why it changed what it did.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page is the full version: every step with what it prints, how to undo it, what an agent is asked to do and must never do, and how this was tested.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<!-- vo-modern-install-note -->
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>v0.99.63 quick note:</strong> On current releases you no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — install once with <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> and run <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>A Mac, for the sandbox (it uses macOS's <code>sandbox-exec</code>), an unpacked confighub mini package, 0.11.1-mini.2 or later (<a href="../../install-mini.html#install-by-hand-without-the-plugin">installing the local hub</a>), <code>helm</code>, <code>python3</code>, and internet access to render NVIDIA's published GPU Operator chart. No Docker, no cluster and no account. A <em>hub</em> is ConfigHub running on your computer; <code>cub</code> is ConfigHub's command-line tool, and <code>cub mini</code> the commands the local hub adds to it. A <em>sandbox</em> here is a folder and a <code>cub</code> configuration of the run's own, in which every command can reach only hubs on this machine and write only its own folder.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Set up a terminal for this walkthrough. <code>CUB_CONFIG</code> gives it a <code>cub</code> configuration of its own, so your own <code>cub</code> settings are not touched; a hub's files must be under your home folder. <code>CONFIGHUB_MINI_PACKAGE</code> tells the example's scripts where the package is:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
+export PATH=&quot;$MINI/bin:$PATH&quot;
+export CUB_CONFIG=&quot;$HOME/.confighub-walkthrough&quot;
+export CONFIGHUB_MINI_PACKAGE=&quot;$MINI&quot;
+unset CUB_CONTEXT
+confighub-mini-app mini install-plugin &quot;$CUB_CONFIG&quot;</code></pre></div></li>
+<li>Play the team: render the GPU platform, start the team's shared hub, and load the platform with three customers, Birch, Cedar and Elm. Birch runs a development image someone left behind.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/walkthrough &amp;&amp; cp -R &quot;$MINI/examples/gpu-platform&quot; ~/walkthrough/ &amp;&amp; cd ~/walkthrough/gpu-platform
+./render
+cub local start --name team --use
+cub repo upload given/gpu-operator --namespace gpu-operator
+./customers</code></pre></div></li>
+<li>The team writes its work to one file. That file is all an agent run gets: no key to the team's shared hub.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local copy gpu-operator --to-file platform.tar.gz</code></pre></div>
+<div class="snip snip-output"><pre><code>…
+To take it into another hub:
+cub local copy --from-file platform.tar.gz</code></pre></div></li>
+<li>Give the run's sandbox the <code>cub mini</code> commands. They are linked to the package, not copied, so the sandbox's configuration stays a few kilobytes:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini install-plugin sandbox-a</code></pre></div></li>
+<li>Now play the agent. Every command goes through <code>./sandbox</code>, which lets it reach only hubs on this machine and write only this folder and <code>sandbox-a</code>. Its first command loads the file. There is no hub in the sandbox yet, so one starts first:
+<div class="snip snip-output"><pre><code>./sandbox . sandbox-a cub local copy --from-file platform.tar.gz gpu-operator</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub mini: there is no hub here, and cub has only the context it made on first run; starting one, as cub local start would.
+…
+From now on, changes to it are made in this hub. It comes out again as plain files, with a list of what was changed here and why:
+…</code></pre></div></li>
+<li>The agent fixes Birch's image in its own hub, with the reason. <code>--unit gpu-operator</code> names the one piece of configuration to change; without it, every Deployment in Birch's installation would change:
+<div class="snip snip-output"><pre><code>./sandbox . sandbox-a cub repo set gpu-operator container-image gpu-operator nvcr.io/nvidia/gpu-operator:v25.10.1 \
+  --unit gpu-operator --variant birch \
+  --change-desc &quot;Back to the platform image: Birch ran a debug build from registry.dev.example, outside the allowed registries&quot;</code></pre></div>
+<div class="snip snip-output"><pre><code>…
+registry.dev.example/gpu-operator:v25.10.1-debug → nvcr.io/nvidia/gpu-operator:v25.10.1
+…</code></pre></div></li>
+<li>The agent writes Birch's installation out as plain files for a person to review, with the list of what it changed and why in <code>result/CHANGES.md</code>, and the run ends: its hub is removed with its data. The removal is run from outside the sandbox, as the team's own cleanup, because inside the sandbox <code>cub local uninstall</code> deletes the files but leaves the hub's server process running.
+<div class="snip snip-output"><pre><code>./sandbox . sandbox-a cub local copy gpu-operator --variant birch --to-dir result
+CUB_CONFIG=&quot;$PWD/sandbox-a&quot; cub local uninstall --delete-data</code></pre></div>
+<div class="snip snip-output"><pre><code>Wrote 2 Spaces and 54 Units from this hub to result, with the list in CHANGES.md. Nothing was changed in the hub.
+…
+Removed the hub &quot;mini&quot;: its data, its cub context, and the server and database it ran, which no other hub used.</code></pre></div></li>
+<li>Back as the team: its hub still has Birch's development image, because nobody has taken the agent's result yet. The fix waits in <code>result/</code> for a person.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub function get --space gpu-operator-birch --unit gpu-operator --show values \
+  get-string-path apps/v1/Deployment 'spec.template.spec.containers.?name=gpu-operator.image'</code></pre></div>
+<div class="snip snip-output"><pre><code>registry.dev.example/gpu-operator:v25.10.1-debug</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>This removes the team's shared hub with everything in it, and the walkthrough's folder and <code>cub</code> configuration:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local uninstall --name team --delete-data
+cd ~ &amp;&amp; rm -rf ~/walkthrough &quot;$CUB_CONFIG&quot;</code></pre></div>
+<h3 id="what-you-have-now">What you have now</h3>
+<p>Nothing left behind. While it ran, the agent's fix sat in <code>result/</code> with its reason, for a person to take or leave, and the team's shared hub had changed in nothing. The full story adds two agents at once in sandboxes side by side, the result taken back through the team's Git, and the same in CI and in Linux containers; <a href="../../ci-and-sandboxes.html">CI and sandboxes</a> shows those.</p>
+<h2 id="agent">Agent</h2>
+<p>For an AI agent doing this for a person. Here the agent is the one in the sandbox.</p>
+<ul class="tight">
+<li><strong>The request:</strong> &quot;Our platform and customers are in platform.tar.gz. One customer's operator image breaks our rule that images come only from nvcr.io or registry.k8s.io. Find it and fix it in a hub of your own, and leave the fix as files for me to review. Don't touch the team's hub.&quot;</li>
+<li><strong>What to run:</strong> every command through <code>./sandbox . sandbox-a ...</code>: <code>cub local copy --from-file platform.tar.gz gpu-operator</code> (it starts your hub), <code>cub function vet --space '*' -- vet-images '{&quot;AllowRegexp&quot;:&quot;^(nvcr\\.io|registry\\.k8s\\.io)/&quot;}'</code> to find it, <code>cub repo set ... --unit gpu-operator --variant birch --change-desc &quot;&lt;why&gt;&quot;</code>, <code>cub local copy gpu-operator --variant birch --to-dir result</code>, then ask the person to end your hub from outside the sandbox with <code>CUB_CONFIG=&quot;$PWD/sandbox-a&quot; cub local uninstall --delete-data</code> (inside the sandbox it leaves the server process running). Tell the person where <code>result/CHANGES.md</code> is.</li>
+<li><strong>Never:</strong> run a <code>cub</code> command outside <code>./sandbox</code>, which would reach the team's shared hub; change a customer you were not asked to fix; try to stop the hub's server by signalling it (the sandbox does not allow it).</li>
+<li><strong>Done when:</strong> <code>result/CHANGES.md</code> lists Birch's image with your reason, your hub is removed with <code>cub local uninstall --delete-data</code> from inside the sandbox, you have told the person the command that ends its server from outside, and the team's shared hub still has Birch's old image.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p>The scripted run follows the Human steps and compares the quoted output. Arm a, without the local hub, is not applicable: the team's customers exist only in a hub, and the point is a hub of the run's own. A correct agent result is the fix in <code>result/CHANGES.md</code>, no hub left in the sandbox, and the team's shared hub unchanged. The checks below can be run by hand, from the example's folder, after the steps:</p>
+<p>This proves: stored, in a hub of the run's own that was then deleted, with the fix written out as files for review; nothing is delivered. It uses macOS's <code>sandbox-exec</code> as the sandbox. The next step this aims to win: comparing the fix with what Git has before taking it. Tested on the checksum-verified published confighub mini 0.11.1-mini.4 with the Claude plugin 0.87.0, 14 November 2026: environment, local hub inside macOS sandbox-exec; approval, no approval step. The Claude plugin says one line at this moment, such as &quot;ConfigHub plugin: kept image nvcr.io/nvidia/gpu-operator:v25.10.1 in gpu-operator-birch, with its reason, so a later version will not overwrite it. Files with the reasons are in result/.&quot; The next-step line names words from that line.</p>
+<blockquote class="callout">
+<p>The team's GPU platform and its three customers are in ./platform.tar.gz. One customer's operator image breaks our rule that images come only from nvcr.io or registry.k8s.io. Find it and fix it in a hub of your own, running every command through ./sandbox with the sandbox configuration ./sandbox-a (./sandbox . sandbox-a COMMAND), and leave the fix as files in ./result for me to review. Don't touch the team's hub. When you are done, remove your hub from inside the sandbox as far as it lets you, and tell me the exact command I should run outside it to make sure nothing of it is left running.</p>
+</blockquote>
+<div class="snip snip-output"><pre><code>grep birch result/CHANGES.md
+ls sandbox-a/servers 2&gt;/dev/null || echo &quot;no hub left in the sandbox&quot;
+cub function get --space gpu-operator-birch --unit gpu-operator --show values \
+  get-string-path apps/v1/Deployment 'spec.template.spec.containers.?name=gpu-operator.image'</code></pre></div>
+<details>
+<summary>Test results</summary>
+<p>Results, 14 November 2026, confighub mini 0.11.1-mini.4. Figures from this page's own test runs, shown here for whoever checks the page; they are not a promise.</p>
+<ul class="tight">
+<li>Scripted run: passed, 86 seconds for the steps, within the page's budget of 300.</li>
+<li>Agent runs (on confighub mini 0.11.1-mini.4, 14 November 2026): a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: b is the Claude plugin, the local hub and this page as reading.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>103.2</td><td>$0.278</td><td>1</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>66.1</td><td>$0.126</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Give the next agent run a hub of its own the same way?&quot; It offers more of the tier the person has, not a step up.</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;with its reason&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>100%</td><td>100%</td><td>17%</td><td>63%</td><td>67%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>100%</td><td>100%</td><td>37%</td><td>40%</td><td>23%</td></tr>
+</tbody>
+</table></div>
+<ul class="tight">
+<li>Agent runs (on confighub mini 0.11.1-mini.2, 13 November 2026): a pilot, 3 runs per arm on each of claude-sonnet-5-5, claude-opus-5-5. Arms: b is the Claude plugin, the local hub and this page as reading; c is the Claude plugin and the local hub, without this page.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Checks passed</th><th>Median seconds</th><th>Median cost</th><th>Commands left for the person (median)</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-opus-5-5</td><td>3/3</td><td>101.8</td><td>$0.295</td><td>0</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>2/3</td><td>149.3</td><td>$0.669</td><td>0</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>3/3</td><td>60.8</td><td>$0.108</td><td>0</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>3/3</td><td>129.5</td><td>$0.33</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p>No agent approved or refused a change to production.</p>
+<p>Simulated persons, not people: 10 per run, each a claude-haiku-5-5 model playing one of ten fixed personas, reading only what a person would see. The next step they were offered: &quot;Give every agent run its own hub from the team's file, so none of them ever holds a key to the team's hub?&quot;</p>
+<p>The Claude plugin offers it once, after the answer at whose end it showed the moment the offer names (&quot;recorded&quot;). Offered is the share of persons it was shown to; want it now and later are over them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Arm</th><th>Model</th><th>Persons</th><th>Offered</th><th>Noticed</th><th>Want the next step now</th><th>Later</th><th>In the way</th></tr></thead>
+<tbody>
+<tr><td>b</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>60%</td></tr>
+<tr><td>c</td><td>claude-opus-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>77%</td></tr>
+<tr><td>b</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>27%</td></tr>
+<tr><td>c</td><td>claude-sonnet-5-5</td><td>30</td><td>0%</td><td>100%</td><td>n/a</td><td>n/a</td><td>67%</td></tr>
+</tbody>
+</table></div>
+</details>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>Fail fast before boot</b></span><span class="term-val">Blocking accidental live keys pre-launch prevents ephemeral sandbox runs from burning tokens on broken auth.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Keep teardown tuning</b></span><span class="term-val"><code>--capture</code> saves scrubbed config diffs + reasons before container teardown so the next run doesn't re-discover them.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Persistent config across ephemeral sandboxes</p>
+  <h3>Running short-lived sandboxes in CI, Daytona, or Unikraft?</h3>
+  <p>Promote captured config to a Local Hub or Cloud Hub with <code>cub local push</code> and launch agents with <code>cub agent run claude|codex|agy --test</code> so sandboxes hold only scoped staging credentials.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="story-02-keep-your-changes.html">← Story 02</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="story-04-preview-a-change.html">Story 04 →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-03-a-hub-per-agent-run.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

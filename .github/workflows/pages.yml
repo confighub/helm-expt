@@ -1,0 +1,82 @@
+name: pages build and deployment
+
+# Replaces legacy full-branch Pages deployment (which packed 42k+ files / 1.27 GB
+# including runs/, packages/, data/, recipes/, and examples/ and timed out in
+# syncing_files at 10 minutes). Stages only the live website plus the ~4.7 MB of
+# files inside packages/data/recipes/examples actually linked from HTML pages.
+#
+# Keep the workflow name exact ("pages build and deployment") so
+# scripts/verify-published-site.mjs continues to verify every deploy.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Stage published site
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          for item in index.html robots.txt llms.txt AGENTS.md .nojekyll .well-known site ai-agents docs skills; do
+            if [ -e "$item" ]; then
+              cp -a "$item" "_site/$item"
+            fi
+          done
+          python3 - <<'PY'
+          import glob, os, re, shutil
+
+          linked = set()
+          for root in ["index.html", "site", "ai-agents"]:
+              paths = [root] if os.path.isfile(root) else glob.glob(root + "/**/*", recursive=True)
+              for p in paths:
+                  if os.path.isfile(p) and p.endswith(".html"):
+                      txt = open(p, errors="ignore").read()
+                      for m in re.findall(r'(?:href|src)="\.\./((?:packages|data|recipes|examples)/[^"#?]+)"', txt):
+                          linked.add(m)
+
+          copied = 0
+          for rel in sorted(linked):
+              if os.path.isfile(rel):
+                  dst = os.path.join("_site", rel)
+                  os.makedirs(os.path.dirname(dst), exist_ok=True)
+                  shutil.copy2(rel, dst)
+                  copied += 1
+          print(f"Copied {copied} HTML-linked files from packages/data/recipes/examples")
+          PY
+          du -sh _site
+          find _site -type f | wc -l
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

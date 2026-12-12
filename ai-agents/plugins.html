@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Composable plugins and integrations for ConfigHub: Claude Code, Codex, Google Antigravity, nono, Daytona, Vercel, Fly, AWS Parameter Store, Vault, OpenTelemetry, and cub plugins.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Integrations · ConfigHub for coding agents</title>
+<script src="assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="./">ConfigHub · Durable config for coding agents</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="brief/index.html">Brief</a>
+    <a href="brief/with/index.html">Guides</a>
+    <a href="brief/starters.html">Starters</a>
+    <a href="brief/stories.html">Stories</a>
+    <a href="brief/trust.html">Trust</a>
+    <a href="brief/reference.html" aria-current="page">Docs</a>
+    <a href="../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section>
+  <div class="cover">
+    <div>
+      <p class="kicker">Composable ecosystem · Honest status on every integration</p>
+      <h1>Integrations, sandboxes, and delivery tools</h1>
+      <p class="lead">ConfigHub hands each job to the tool built for it. Combine an agent or sandbox plugin with a <a href="starters.html">starter</a> and a delivery plugin, such as <strong>nono + Vercel starter</strong> for a sandboxed agent shipping approved settings to Vercel.</p>
+    </div>
+    <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section id="catalog">
+  <h2>Browse by role</h2>
+  <p>Filter plugins by where they sit in your workflow. Status badges come directly from tested runs in <a href="docs/integrations.html">integrations.md</a>.</p>
+  <div class="filter-bar" data-filter-group="plugins" role="group" aria-label="Filter plugins">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="chip" data-filter="agent" aria-pressed="false">Agents &amp; Sandboxes</button>
+    <button type="button" class="chip" data-filter="delivery" aria-pressed="false">Delivery &amp; Cloud</button>
+    <button type="button" class="chip" data-filter="security" aria-pressed="false">Security, Audit &amp; CI</button>
+    <button type="button" class="chip" data-filter="k8s" aria-pressed="false">Kubernetes &amp; GitOps</button>
+  </div>
+
+  <div class="grid3" data-filter-target="plugins">
+    <div class="card" data-tags="agent">
+      <span class="badge ok">Works</span>
+      <h3>Claude Code plugin</h3>
+      <p class="small">Session hooks, pre-edit undo warnings, <code>/confighub:why</code>, MCP guardrails, and opt-in local previews.</p>
+      <p class="small"><a href="plugin.html">Plugin guide</a></p>
+    </div>
+    <div class="card" data-tags="agent">
+      <span class="badge ok">Works</span>
+      <h3>Codex CLI setup</h3>
+      <p class="small">Post-edit recording for <code>apply_patch</code> and CLI commands, plus app-scoped launchers for safe previews.</p>
+      <p class="small"><a href="docs/codex.html#set-it-up">Codex setup</a></p>
+    </div>
+    <div class="card" data-tags="agent">
+      <span class="badge ok">Works</span>
+      <h3>Google Antigravity plugin</h3>
+      <p class="small">Drop into <code>~/.gemini/config/plugins/confighub</code> with native <code>hooks.json</code> (<code>confighub mini hook --agy</code>) for cross-worktree memory, undo guards, and global <code>cub agent halt</code>.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Story 35 (Cross-console swarms)</a> · <a href="mini.md"><code>mini.md</code></a></p>
+    </div>
+    <div class="card" data-tags="agent">
+      <span class="badge ok">Works</span>
+      <h3>nono sandbox</h3>
+      <p class="small">Run a coding agent inside an OS-level <code>nono</code> sandbox with <code>cub env exec --mode test --capture</code> so ConfigHub blocks live keys and captures diff handoffs cleanly.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/tool-nono-daytona.html">nono + Daytona walkthrough</a> · <a href="starters.html#starter-nono">nono starter</a></p>
+    </div>
+    <div class="card" data-tags="agent">
+      <span class="badge ok">Works</span>
+      <h3>Daytona sandboxes</h3>
+      <p class="small">Records <code>daytona</code> lifecycle commands and lets agents test settings inside a disposable cloud sandbox before proposing them back.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-daytona.html">Daytona walkthrough</a></p>
+    </div>
+    <div class="card" data-tags="agent security">
+      <span class="badge ok">Works</span>
+      <h3>Linux containers &amp; <code>sandbox-exec</code></h3>
+      <p class="small">Keep records in Git commits (<code>CUB_MINI_RECORD_IN_REPO=1</code>) so a second sandbox inherits the first sandbox's reasons.</p>
+      <p class="small"><a href="docs/ci-and-sandboxes.html">CI &amp; sandboxes</a></p>
+    </div>
+    <div class="card" data-tags="agent security">
+      <span class="badge ok">Works</span>
+      <h3>MCP servers &amp; Entire</h3>
+      <p class="small">Watch or gate MCP tool writes with <code>cub agent checks</code>, or link setting history directly to <a href="docs/entire.html">Entire checkpoints</a>.</p>
+      <p class="small"><a href="docs/how-it-works.html#how-closely-mcp-calls-are-watched">MCP checks</a></p>
+    </div>
+    <div class="card" data-tags="security">
+      <span class="badge wait">Early preview · v0.1.0 · MIT</span>
+      <h3><code>confighub/cub-secret</code> (ESO &amp; CSI)</h3>
+      <p class="small">Install with <code>cub plugin install confighub/cub-secret</code> and run <code>cub secret list</code> to see every secret key named by ESO <code>ExternalSecret</code> or CSI <code>SecretProviderClass</code> (AWS/Vault) across ConfigHub Units — zero plaintext values stored, zero cluster or cloud creds required. <em>(<code>secretsbot</code> status/vet/set planned next.)</em></p>
+      <p class="small"><a href="https://github.com/confighub/cub-secret">confighub/cub-secret ↗</a> · <a href="auth.md">3-layer boundary</a></p>
+    </div>
+    <div class="card" data-tags="delivery">
+      <span class="badge ok">Works live</span>
+      <h3>Vercel delivery</h3>
+      <p class="small">Verified on a live Hobby project: record env reasons, update staging, approve production delivery, and roll back.</p>
+      <p class="small"><a href="docs/nextjs-on-vercel.html">Next.js on Vercel</a></p>
+    </div>
+    <div class="card" data-tags="delivery">
+      <span class="badge ok">Works live</span>
+      <h3>Fly.io delivery</h3>
+      <p class="small">Share one hardened config base across Rails apps and deliver owner-approved settings to Fly Machines.</p>
+      <p class="small"><a href="docs/rails-on-fly.html">Rails on Fly</a></p>
+    </div>
+    <div class="card" data-tags="delivery">
+      <span class="badge ok">Works live</span>
+      <h3>Unikraft Cloud delivery</h3>
+      <p class="small">Rehearse an incident notice on staging using the exact same image digest as production while production waits for approval.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-unikraft.html">Unikraft walkthrough</a></p>
+    </div>
+    <div class="card" data-tags="delivery">
+      <span class="badge ok">Works live</span>
+      <h3>AWS Parameter Store (<code>cub</code> plugin)</h3>
+      <p class="small">Packaged <code>cub</code> delivery plugin verified against real AWS SSM parameters from a shared hub, plus a local stand-in.</p>
+      <p class="small"><a href="docs/examples/walkthroughs/starter-parameter-store.html">Parameter Store walkthrough</a></p>
+    </div>
+    <div class="card" data-tags="delivery">
+      <span class="badge soft">Extensible</span>
+      <h3>Custom <code>cub</code> delivery &amp; snapshot plugins</h3>
+      <p class="small">Write a small extension to read pinned config snapshots or deliver approved revisions to any host outside Kubernetes.</p>
+      <p class="small"><a href="docs/examples/extensions/delivery/README.html">Delivery plugin example</a> · <a href="docs/examples/extensions/config-snapshot/README.html">Snapshot contract</a></p>
+    </div>
+    <div class="card" data-tags="security">
+      <span class="badge ok">Works</span>
+      <h3>Vault, OpenTelemetry &amp; Sigstore/SPIFFE</h3>
+      <p class="small">Resolve <code>vault://</code> / <code>1password://</code> refs in <code>cub env exec</code> (or pipe stdin secrets) without exposing them to agent keys, emit OTel events, and verify signed records with <code>cosign</code> or SPIFFE.</p>
+      <p class="small"><a href="docs/signed-records.html">Signed records</a> · <a href="docs/integrations.html">All integrations</a></p>
+    </div>
+    <div class="card" data-tags="security">
+      <span class="badge ok">Works</span>
+      <h3>GitHub PR review &amp; CI Actions</h3>
+      <p class="small">Comment changed settings and their prompts on every pull request (no hub required), or run an ephemeral hub per CI job.</p>
+      <p class="small"><a href="docs/review-readme.html">PR review Action</a> · <a href="docs/ci-readme.html">Agents in CI</a></p>
+    </div>
+    <div class="card" data-tags="k8s delivery">
+      <span class="badge ok">Works</span>
+      <h3>Kubernetes <code>cub</code> plugins &amp; Pilot</h3>
+      <p class="small">Need Helm, NVIDIA AICR, Argo CD, Flux, Sveltos, Kubara, or <code>cub-scout</code>? All 12 released <code>cub</code> plugins live in the <a href="../site/plugins.html">Kubernetes Workshop</a>.</p>
+      <p class="small"><a href="starters.html#gitops-ai-starters">Flux, Argo CD &amp; Sveltos AI starter packs</a> · <a href="../site/plugins.html">12 Kubernetes cub plugins →</a></p>
+    </div>
+  </div>
+
+  <div class="callout" id="connector-guardrails" style="margin-top:1.25rem">
+    <strong>Five connector guardrails for external APIs and add-ons (Stripe, Supabase, Mail, MCP):</strong>
+    reachable from the agent you already use · fine-grained tool rights · a person’s say on risky calls (<code>cub agent checks ask</code>) · low-effort approval on exact diffs · repeat/duplicate call awareness so the agent sees what it already changed or ran.
+  </div>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="./">Overview</a> · <a href="learn.html">Learn</a> · <a href="stories.html">Stories</a> · <a href="storyboards.html">Storyboards</a> · <a href="demos.html">Videos</a> · <a href="agentic-ops.html">Agentic Ops</a> · <a href="swarms.html">Swarms deck</a> · <a href="plugins.html">Plugins</a> · <a href="starters.html">Starters</a> · <a href="reference.html">Docs</a> · <a href="trust.html">Proof &amp; limits</a> · <a href="../site/">K8s Workshop</a> · <a href="mini.md">mini.md</a> · <a href="auth.md">auth.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

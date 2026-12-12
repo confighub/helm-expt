@@ -1,0 +1,42 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "LifecycleObservationReceipt"
+metadata:
+  name: "ingress-nginx-4.15.1-r1-default-lifecycle-operation"
+spec:
+  chart: "ingress-nginx/ingress-nginx"
+  version: "4.15.1"
+  packageRevision: 1
+  base: "default"
+  route: "run-equivalent-webhook-cert-lifecycle"
+  result: "pass"
+  observedAt: "2026-11-28T21:32:43Z"
+  package:
+    reference: "oci://ghcr.io/confighub/packages/ingress-nginx:v4.15.1-r1"
+    digest: "sha256:da731361667595245b7be12cf1a27d620bcee15643db2d5d35ed19a8aa347a41"
+    path: "packages/ingress-nginx/ingress-nginx/4.15.1-r1"
+  recipe:
+    path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1"
+  run:
+    mode: "single-kind-cluster-confighub-argo-cd-sync"
+    cluster: "pkgfix (kind, Kubernetes v1.35.0)"
+    delivery: "ConfigHub base Space pkgfix-ingress-nginx (ExternalSourceRef ingress-nginx@v4.15.1-r1), variant pkgfix-ingress-nginx-dev, delivered by the Argo CD Application pkgfix-ingress-nginx-dev"
+    installedFrom: "A build of v4.15.1-r1 served from a local registry before it was published. The live Jobs, webhook rules, and controller image and arguments match the default base of the published package; the only difference is the scope field the API server adds to webhook rules."
+  checks:
+    -
+      name: "argo-cd-sync-succeeded"
+      result: "pass"
+      detail: "Application pkgfix-ingress-nginx-dev: Synced, Healthy, last operation Succeeded at 2026-11-28T13:09:09Z"
+      evidence: "observed/argo-sync-hooks.json"
+    -
+      name: "admission-create-job-ran-as-sync-hook"
+      result: "pass"
+      detail: "Job ingress-nginx-admission-create ran as an Argo CD Sync hook and succeeded (1/1)"
+      evidence: "observed/admission-jobs.json"
+    -
+      name: "admission-patch-job-ran-as-sync-hook"
+      result: "pass"
+      detail: "Job ingress-nginx-admission-patch ran as an Argo CD Sync hook and succeeded (1/1)"
+      evidence: "observed/admission-jobs.json"
+  limits:
+    - "Observed with Argo CD. A tool that applies the Jobs as ordinary Jobs runs them once and was not observed here."
+    - "Certificate rotation was not observed; the generated certificate is valid until 2126."

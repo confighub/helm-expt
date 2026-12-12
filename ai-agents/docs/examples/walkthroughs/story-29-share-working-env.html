@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Share a working app + services with a teammate — without pasting .env in Slack — ConfigHub for coding agents documentation (examples/walkthroughs/story-29-share-working-env.md).">
+<title>Share a working app + services with a teammate — without pasting .env in Slack · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html" aria-current="page">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-29-share-working-env.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-29-share-working-env.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Story 29</span>
+  <span class="wt-badge wt-stage">Plugin (Zero Hub)</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="share-a-working-app--services-with-a-teammate--without-pasting-env-in-slack">Share a working app + services with a teammate — without pasting <code>.env</code> in Slack</h1>
+<p>Alice has <code>shop</code> running locally (<strong>Zero Hub</strong> — no hub or account required) with staging settings and test services (Stripe test mode, Supabase staging, OpenAI). Bob clones the repo to test a branch—and hits <code>Missing STRIPE_TEST_KEY, OPENAI_API_KEY</code>. Instead of pasting a raw <code>.env</code> into Slack where it lives forever, Alice runs one <code>cub env share</code> command to share a 24-hour, test-only invite backed by a <strong>key-to-key handoff</strong>: Bob (or Bob's coding agent) boots the app straight into process memory with <strong>zero <code>.env</code> written to disk</strong>, <strong>zero Bob signup</strong>, and <strong>zero real upstream API keys ever exposed</strong> when using a Tier 3 brokered proxy token (<code>ch_proxy_...</code>).</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">Alice pastes a raw .env with long-lived API keys into Slack, Bob saves it to disk where it goes stale the next day, and revoking Bob means rotating every upstream key across the whole team.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">Alice has shop running locally (Zero Hub — no hub or account required) with staging settings and test services (Stripe test mode, Supabase staging, OpenAI).</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>cub env share shop --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --server &quot;$RELAY&quot; --approve-wait</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (15s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Share env + test services</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Join in memory (Bob)</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Capture Bob&#x27;s fix</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Revoke anytime</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub env share shop --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --server &quot;$RELAY&quot; --approve-wait</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>&quot;Share my staging env and a 50-request test-mode proxy token for OpenAI so Bob can run this branch without seeing my real key.&quot;</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Share env + test services", "lines": ["cub env share shop --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --server \"$RELAY\" --approve-wait"], "cmd": "cub env share shop --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --server \"$RELAY\" --approve-wait", "note": "", "agent": "\"Share my staging env and a 50-request test-mode proxy token for OpenAI so Bob can run this branch without seeing my real key.\""}, {"label": "Join in memory (Bob)", "lines": ["cub env join \"$INVITE_URL\" --as bob -- npm run dev"], "cmd": "cub env join \"$INVITE_URL\" --as bob -- npm run dev", "note": "", "agent": "\"Boot this app using Alice's staging env invite in process memory—do not write a .env file to disk.\""}, {"label": "Capture Bob's fix", "lines": ["cub env join \"$INVITE_URL\" --as bob --capture -- npm test"], "cmd": "cub env join \"$INVITE_URL\" --as bob --capture -- npm test", "note": "", "agent": "\"Run the test suite with Alice's invite and capture any non-secret config tuning back for Alice to review.\""}, {"label": "Revoke anytime", "lines": ["curl -X POST -H \"X-Owner-Token: $OWNER_TOKEN\" \"$RELAY/v1/proxy/grants/$GRANT_ID/revoke\""], "cmd": "curl -X POST -H \"X-Owner-Token: $OWNER_TOKEN\" \"$RELAY/v1/proxy/grants/$GRANT_ID/revoke\"", "note": "", "agent": "\"Revoke Bob's proxy grant now so his ch_proxy_ token stops working without rotating my OpenAI key.\""}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (15s)</h2>
+      <span class="demo-tag">Companion recording · Zero-secret env share</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording: share non-secret staging vars plus a capped, expiring test proxy — teammates boot in memory with zero raw API keys on disk or in Slack.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/env-share-proxy-poster.png?v=1">
+      <source src="../../../assets/env-share-proxy-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/story-29-share-working-env.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-29-share-working-env.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/env-share.html">05 Env Share guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: the ConfigHub plugin (<strong>Zero Hub</strong>) and a relay (<code>agentauth-server</code> on your laptop/self-hosted hub, or optionally <code>confighub.com</code> once hosted relays go live — <em>Provisional</em>). Bob needs no ConfigHub account. <em>(<code>cub env share</code> / <code>env-join</code> remain silent compatibility aliases.)</em></p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Share env + test services</td><td><code>cub env share shop --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --server &quot;$RELAY&quot; --approve-wait</code> (step 2)</td><td>&quot;Share my staging env and a 50-request test-mode proxy token for OpenAI so Bob can run this branch without seeing my real key.&quot;</td></tr>
+<tr><td>Join in memory (Bob)</td><td><code>cub env join &quot;$INVITE_URL&quot; --as bob -- npm run dev</code> (step 3)</td><td>&quot;Boot this app using Alice's staging env invite in process memory—do not write a .env file to disk.&quot;</td></tr>
+<tr><td>Capture Bob's fix</td><td><code>cub env join &quot;$INVITE_URL&quot; --as bob --capture -- npm test</code> (step 4)</td><td>&quot;Run the test suite with Alice's invite and capture any non-secret config tuning back for Alice to review.&quot;</td></tr>
+<tr><td>Revoke anytime</td><td><code>curl -X POST -H &quot;X-Owner-Token: $OWNER_TOKEN&quot; &quot;$RELAY/v1/proxy/grants/$GRANT_ID/revoke&quot;</code> (step 5)</td><td>&quot;Revoke Bob's proxy grant now so his ch_proxy_ token stops working without rotating my OpenAI key.&quot;</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>Without ConfigHub: Alice pastes a raw <code>.env</code> with long-lived API keys into Slack, Bob saves it to disk where it goes stale the next day, and revoking Bob means rotating every upstream key across the whole team.</p>
+<h3 id="what-owns-what-3-layer-boundary">What owns what (3-layer boundary)</h3>
+<p>ConfigHub Server is <strong>not</strong> a secret vault, SOPS replacement, or LLM gateway. Three separate layers each do one job:</p>
+<ul class="tight">
+<li><strong>1. ConfigHub Core (<code>Units</code>, <code>Variants</code>, <code>NeedsProvides</code>, <code>ChangeOrders</code>):</strong> Owns the non-secret structured config (<code>EDGE_CACHE_SECONDS</code>, <code>STRIPE_MODE</code>), service wiring, policy checks (refusing live/prod keys in test mode), scoped reader access, and capturing Bob's non-secret tuning back for review. <strong>Never stores plaintext secrets or proxies API traffic.</strong></li>
+<li><strong>2. Secrets &amp; API Brokering <em>(pluggable — separate from ConfigHub Server)</em>:</strong> In teams/production, ConfigHub stores only secret <em>references</em> (<code>vault://</code>, <code>1password://</code>, AWS/GCP Secret Manager, External Secrets / SOPS) and points <code>OPENAI_BASE_URL</code> at your existing LLM/API gateway (LiteLLM, Cloudflare AI Gateway, Portkey). For the zero-infra &quot;two devs, no Vault or gateway yet&quot; case, the separate standalone <code>agentauth-server</code> relay bridges Tier 2 X25519 sealed-box ciphertext handoff or Tier 3 dev-only <code>ch_proxy_...</code> tokens — and teams swap it out cleanly for Vault / ESO / their own gateway with zero app or Unit changes.</li>
+<li><strong>3. Runtime CLI Spoke (<code>cub</code> / plugin binary on Bob's laptop or sandbox):</strong> Pulls live staging config from ConfigHub, resolves the secret/broker reference strictly into child process memory (<code>zero .env on disk</code>), boots the app, and optionally captures Bob's non-secret tweaks back as a ChangeOrder.</li>
+</ul>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page shows the full key-to-key flow (Tier 2 X25519 sealed-box test keys in memory and Tier 3 <code>ch_proxy_...</code> brokered capability tokens with budget caps and zero-rotation revocation), agent rules, and verification checks.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<p>The ConfigHub plugin (<strong>Zero Hub</strong>) and a running <code>agentauth-server</code> relay (on localhost or your team's self-hosted hub; hosted <code>https://confighub.com</code> relays are <em>Provisional</em> and strictly opt-in). Bob needs no account.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Start a local relay (or point <code>RELAY</code> at your team's self-hosted hub) and prepare Alice's staging env file containing both non-secret settings and a test-mode key (live <code>sk_live_*</code> / <code>prod</code> keys are structurally refused in <code>--mode test</code>):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export RELAY=&quot;http://127.0.0.1:8787&quot;
+mkdir -p ~/share-env-demo/alice ~/share-env-demo/bob
+printf 'EDGE_CACHE_SECONDS=30\nSTRIPE_MODE=test\nOPENAI_API_KEY=sk-test-alice-key\n' &gt; ~/share-env-demo/alice/.env.staging</code></pre></div></li>
+<li>Alice shares her staging env using a <strong>Tier 3 brokered proxy token</strong> (<code>--proxy openai=OPENAI_API_KEY --max-requests 50</code>) so Bob never possesses Alice's real upstream key (or pass <code>--include-test-key STRIPE_TEST_KEY</code> for <strong>Tier 2</strong> end-to-end X25519 sealed-box handoff where the relay sees only ciphertext):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env share shop --dir ~/share-env-demo/alice \
+  --variant staging --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 \
+  --server &quot;$RELAY&quot; --approve-wait</code></pre></div>
+<p>ConfigHub prints an invite card with the one-line command for Bob and the instant-revoke command for Alice:</p>
+<div class="snip snip-output"><pre><code>╭─ ConfigHub · Env Invite · shop (staging · test) ───────────────╮
+│ ├── invite  http://127.0.0.1:8787/env/CH-7M3P-4R9K             │
+│ ├── unlocks 2 staging setting(s) + 1 brokered proxy token(s)   │
+│ ├── guard   live keys blocked (--mode test) · revocable anytime│
+│ └── run     cub env join http://.../env/CH-7M3P-4R9K -- npm run dev │
+╰────────────────────────────────────────────────────────────────╯</code></pre></div></li>
+<li>Bob clones the repo (no ConfigHub account required) and runs the one-line command. <code>cub env join</code> generates an ephemeral X25519 keypair locally, receives <code>EDGE_CACHE_SECONDS=30</code>, <code>OPENAI_BASE_URL=&lt;relay&gt;/v1/proxy/pg_...</code>, and <code>OPENAI_API_KEY=ch_proxy_...</code> <strong>strictly in child process memory</strong> (zero <code>.env</code> written to disk):
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env join &quot;$INVITE_URL&quot; --as bob -- \
+  sh -c 'printf &quot;CACHE=%s BASE=%s KEY=%s\n&quot; &quot;$EDGE_CACHE_SECONDS&quot; &quot;$OPENAI_BASE_URL&quot; &quot;$OPENAI_API_KEY&quot;'</code></pre></div></li>
+<li>Verify Bob's disk stays clean (<code>ls -la ~/share-env-demo/bob</code> has zero <code>.env</code> files) and Bob's app calls upstream through the brokered proxy using <code>ch_proxy_...</code> (capped at 50 requests, any echoed upstream secret stripped from responses).
+<div class="snip snip-output"><pre><code>ls -la ~/share-env-demo/bob</code></pre></div></li>
+<li>When Bob finishes testing, Alice revokes his proxy grant in one call — the next request using <code>ch_proxy_...</code> returns <code>403</code> immediately with <strong>zero upstream API key rotation</strong> across Alice's services:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>curl -fsS -X POST -H &quot;X-Owner-Token: $OWNER_TOKEN&quot; &quot;$RELAY/v1/proxy/grants/$GRANT_ID/revoke&quot;</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>Revoke the proxy grant or invite (<code>DELETE /v1/env-invites/$CODE</code>), stop the local relay if you started one, and delete <code>~/share-env-demo</code>. Zero credentials were written to Bob's disk and zero upstream keys need rotation.</p>
+<h2 id="agent">Agent</h2>
+<p>When helping Alice share a staging environment or helping Bob boot a cloned repo:</p>
+<ul class="tight">
+<li><strong>Never</strong> paste raw <code>.env</code> files or upstream API keys into chat, PRs, or Slack.</li>
+<li><strong>Always</strong> keep <code>--mode test</code> (refusing <code>sk_live_*</code>, <code>rk_live_*</code>, <code>pk_live_*</code>, and <code>prod</code> keys) and prefer Tier 3 <code>--proxy</code> for external friends or agents so the real upstream key never leaves the owner's relay.</li>
+<li><strong>Keep <code>/auth.md</code> pull-only:</strong> only fetch <code>/auth.md</code> when the user asks to connect to a Cloud Hub or relay; never nag for a <code>confighub.com</code> account during local use.</li>
+<li><strong>Leave approval and revocation to the owner:</strong> Alice approves the key fingerprint and owns <code>X-Owner-Token</code>.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<blockquote class="callout">
+<p>Share Alice's staging env and a test-mode OpenAI proxy token (max 50 requests) to Bob's process memory without writing a .env file to Bob's folder or exposing Alice's real upstream key, then revoke Bob's grant.</p>
+</blockquote>
+<p>This proves: Alice can pass a working app environment plus scoped downstream services to Bob (or Bob's coding agent) in memory with zero <code>.env</code> pasted in Slack, zero recipient signup, zero real upstream API key exposure (<code>ch_proxy_...</code>), and instant revocation with zero upstream key rotation (covered by <code>TestShareEnvAndEnvJoinEndToEndMemoryOnly</code>, <code>TestShareEnvTier3BrokeredProxyTokenEndToEnd</code>, and <code>TestTier3ProxyGrantEndToEndAndRevocation</code>).</p>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>Zero missing-env debug turns</b></span><span class="term-val">Fresh clones and sandboxes boot with working staging config on turn 1 instead of chasing missing env vars.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Zero raw keys in transcripts</b></span><span class="term-val">Short-lived brokered proxies keep real API keys out of Slack threads, agent chat logs, and disk.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Persistent team staging</p>
+  <h3>Outgrowing 2-hour invites?</h3>
+  <p>Move from expiring <code>cub env share --proxy</code> invites to persistent team staging, RBAC, and audited production approvals in one command: <code>cub local push</code>.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="story-28-multi-agent-handoff.html">← Story 28</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="story-30-yaml-configmap.html">Story 30 →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-29-share-working-env.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

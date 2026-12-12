@@ -1,0 +1,94 @@
+name: Publish packages
+
+# Publishes every catalog package version the registry does not have yet, as
+# oci://ghcr.io/confighub/workshop-packages/<name>:v<chart version>, signed
+# keylessly by this workflow. A published tag is never overwritten, so a push
+# that adds no package version publishes nothing, and a merged package update
+# publishes exactly the version it added.
+#
+# ghcr.io/confighub/packages, where `cub package install <name>` looks a bare
+# name up, holds the packages ConfigHub's packages repository builds and has
+# run against ConfigHub's guardrails. The catalog's packages have not been
+# through that (#2521), so they have their own path, and never take a name the
+# packages repository uses (scripts/lib/ghcr-packages.mjs keeps the list).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/**
+      - scripts/publish-ghcr-packages.mjs
+      - scripts/generate-package-upstreams.mjs
+      - scripts/lib/ghcr-packages.mjs
+      - .github/workflows/packages-publish.yml
+  workflow_dispatch: {}
+
+concurrency:
+  group: packages-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # The installer release the packages repository pins, so packages from both
+  # repositories are built and signed by the same tool.
+  INSTALLER_VERSION: "v0.6.1"
+  INSTALLER_LINUX_AMD64_SHA256: d3410876dc15eaf177bf0ba37d4676974d84697419e44d5e8ab0eacf6e46fe5d
+  COSIGN_VERSION: "3.1.3"
+  COSIGN_LINUX_AMD64_SHA256: 4629c757b7618056f8ddd7e2625ae9fdd94c0372a65049520bc7d9df9efc7f71
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      packages: write
+      # Keyless signing: the signature names this workflow.
+      id-token: write
+    steps:
+      - name: Check out helm-expt
+        uses: actions/checkout@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+
+      - name: Install the YAML reader
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-yaml
+
+      - name: Install the pinned installer and cosign
+        run: |
+          curl -fsSL "https://github.com/confighub/installer/releases/download/${INSTALLER_VERSION}/installer-linux-amd64" -o "$RUNNER_TEMP/installer"
+          echo "$INSTALLER_LINUX_AMD64_SHA256  $RUNNER_TEMP/installer" | sha256sum -c -
+          sudo install -m 0755 "$RUNNER_TEMP/installer" /usr/local/bin/installer
+          curl -fsSL "https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION}/cosign-linux-amd64" -o "$RUNNER_TEMP/cosign"
+          echo "$COSIGN_LINUX_AMD64_SHA256  $RUNNER_TEMP/cosign" | sha256sum -c -
+          sudo install -m 0755 "$RUNNER_TEMP/cosign" /usr/local/bin/cosign
+          installer version
+          cosign version
+
+      - name: Check names and upstream files
+        run: node scripts/generate-package-upstreams.mjs --verify
+
+      # Names any package another repository has started publishing that the
+      # catalog does not list yet. GitHub's token may not be allowed to list
+      # every organization package, so a failure here is reported and does not
+      # stop publishing: GHCR refuses a push under another repository's name in
+      # any case.
+      - name: Check the list of packages built elsewhere
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/refresh-registry-packages.mjs --check
+
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | installer login ghcr.io --username "${{ github.actor }}" --password-stdin
+
+      - name: Publish
+        run: node scripts/publish-ghcr-packages.mjs --publish

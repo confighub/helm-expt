@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 
 import { check, listFiles, relativeRepo, repoRoot } from "./lib/proof-common.mjs";
-import { coreGroups, formatViolations, scanReaderFacingSources } from "./lib/cub-command-surface.mjs";
+import { coreGroups, formatViolations, historicalRecordRules, scanReaderFacingSources } from "./lib/cub-command-surface.mjs";
 
 // Reader-facing sources are checked against the committed snapshot of the
 // CLI's own --help text. This never runs cub: CI installs an older CLI.
@@ -15,7 +15,11 @@ const files = roots.flatMap((root) => {
   return root.endsWith(".md") ? [path] : listFiles(path);
 });
 
-const scanned = files.filter((file) => /\.(md|mjs|yaml|yml|json)$/.test(file));
+// A dated record keeps the commands of the CLI it ran with, as in the other
+// command-surface gates.
+const scanned = files
+  .filter((file) => /\.(md|mjs|yaml|yml|json)$/.test(file))
+  .filter((file) => !historicalRecordRules.some((rule) => rule.pattern.test(relativeRepo(file))));
 const currentSubcommands = new Set(surface.snapshot.commands.variant.subcommands);
 const plannedContextPattern =
   /\b(ask|candidate|future|planned|missing product|not current|notcurrent|not local|not yet|not shipped|not available|does not|do not|product gap|product surfaces to add|roadmap|until implemented|until the CLI exposes|until it exists)\b/i;
@@ -46,7 +50,10 @@ for (const file of scanned) {
     const commandPattern = /(?:^|[`'"\s])cub\s+variant\s+([a-z][\w-]*)\b/g;
     for (const match of line.matchAll(commandPattern)) {
       const subcommand = match[1];
-      if (!currentSubcommands.has(subcommand) && !plannedContextPattern.test(context)) {
+      // A line may name a subcommand newer than the snapshot on purpose, with the
+      // same "cub-surface-ignore: <reason>" comment the script gate reads.
+      const waived = [0, 1, 2, 3].some((back) => /cub-surface-ignore:\s*\S/.test(lines[index - back] ?? ""));
+      if (!currentSubcommands.has(subcommand) && !waived && !plannedContextPattern.test(context)) {
         violations.push(
           `${relativeRepo(file)}:${index + 1}: ${subcommand} is not a current variant subcommand`,
         );

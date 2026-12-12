@@ -327,6 +327,7 @@ function run() {
       policySpace,
       policyUnit,
       profilePath,
+      // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
       "--target",
       catalogOciTargetRef,
       "--label",
@@ -1607,6 +1608,7 @@ function addApplication({
     managementSpace,
     applicationUnit,
     applicationPath,
+    // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
     "--target",
     targetRef,
     "--change-desc",

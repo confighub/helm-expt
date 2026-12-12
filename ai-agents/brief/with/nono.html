@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ConfigHub + nono: pair OS kernel sandboxing with zero-live-key config guards, brokered test proxies, and teardown handoff.">
+<title>ConfigHub + nono Sandbox · Walkthrough</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../editorial.css?v=vo3">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../../index.html">
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">WALKTHROUGH 03 · NONO SANDBOX · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+  </header>
+
+  <nav class="pager-top has-sub" aria-label="Primary navigation">
+    <a href="../../index.html">Home</a>
+    <a href="../../brief/index.html">Brief</a>
+    <a href="../../brief/with/index.html" aria-current="page">Guides</a>
+    <a href="../../brief/starters.html">Starters</a>
+    <a href="../../brief/stories.html">Stories</a>
+    <a href="../../brief/trust.html">Trust</a>
+    <a href="../../brief/reference.html">Docs</a>
+    <a class="pager-back" href="../../../site/">K8s Workshop ↗</a>
+  </nav>
+  <nav class="subnav" aria-label="Walkthrough guides">
+    <span class="subnav-label">Guides</span>
+    <a href="index.html">All (8)</a>
+    <a href="app-access-deploy.html">00 App·Access</a>
+    <a href="vercel-stripe.html">01 Vercel</a>
+    <a href="rex.html">02 Rex</a>
+    <a href="multi-agent.html">03 Multi</a>
+    <a href="nono.html" aria-current="page">04 nono</a>
+    <a href="env-share.html">05 Env Share</a>
+    <a href="helm-fleet.html">06 Helm</a>
+    <a href="managed-agents.html">07 Managed</a>
+    <a href="../agent-orchestration.html">Orchestration</a>
+    <a class="subnav-right" href="nono.md">nono.md ↗</a>
+  </nav>
+
+  <p class="kicker">ConfigHub + nono</p>
+  <h1><code>nono</code> locks down the OS. ConfigHub locks down the config inside it.</h1>
+  <p class="lead">An OS sandbox stops an agent from escaping the folder or hitting unauthorized hosts — but it can't stop you from accidentally booting the sandbox with a live Stripe key, and it loses every tuned setting when the sandbox tears down. Pairing <code>nono</code> with ConfigHub closes both gaps.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Running agents inside <code>nono</code>?</strong> Hand the dense runbook to your agent to wire boot checks and teardown capture.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/nono.md and configure nono sandbox boot checks, test-mode key refusal, and teardown config capture for this repo.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="nono.md">For agents (nono.md) ↗</a>
+    </div>
+  </div>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>Watch it happen (15 seconds)</h2>
+      <span class="demo-tag">Boot gate + proxy + teardown capture</span>
+    </div>
+    <p class="demo-caption">ConfigHub catches an accidental <code>sk_live_*</code> key before <code>nono</code> even starts, boots cleanly with a capped test proxy, and captures tuned <code>CHECKOUT_TIMEOUT_SECONDS</code> before <code>nono</code> deletes the sandbox.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/nono-safe-agent-poster.png?v=1">
+      <source src="../../assets/nono-safe-agent-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </article>
+
+  <section class="term-band" aria-label="Two boundaries working together">
+    <p class="term-kicker">Two clean boundaries · Zero overlap</p>
+    <div class="term-row"><span class="term-ok"><b>nono</b> · OS kernel boundary</span><span class="term-val">Confines filesystem paths, processes, and network egress</span></div>
+    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> · boot gate</span><span class="term-val">Refuses <code>sk_live_*</code>, <code>whsec_live_*</code>, or prod DB URLs before the sandbox starts</span></div>
+    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> · key proxy</span><span class="term-val">Brokers capped, expiring OpenAI/Stripe-test calls so raw keys never enter the sandbox</span></div>
+    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> · teardown</span><span class="term-val">Captures scrubbed config changes &amp; reasons before <code>nono</code> deletes the container</span></div>
+  </section>
+
+  <ol class="num-list">
+    <li>
+      <span class="num-id">01</span>
+      <div class="num-body">
+        <h2>Refuse live keys before the sandbox ever boots</h2>
+        <p>Wrap your <code>nono</code> launch with <code>cub env exec --mode test --capture</code>. If a live production credential accidentally sits in <code>.env</code> or your shell, boot fails immediately before the agent can read a single byte.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">02</span>
+      <div class="num-body">
+        <h2>Give the sandbox API access without giving it your API key</h2>
+        <p>Need the sandboxed agent to test OpenAI, Anthropic, Stripe test mode, or Resend? Use <code>--proxy</code> to hand it a request-capped, expiring local proxy — the real API key never enters <code>nono</code>'s environment.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">03</span>
+      <div class="num-body">
+        <h2>Keep tuned settings when the sandbox disappears</h2>
+        <p>When the agent finishes (or hits its 300-second timeout), <code>--capture</code> saves a clean, secret-free diff of every config change and why the agent made it — ready for you to review and keep or discard.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Run a coding agent inside nono with safe test-mode config &amp; teardown capture</span>
+      <button type="button" data-copy-target="cmd-nono-run">Copy</button>
+    </div>
+    <pre><code id="cmd-nono-run"># Boot nono strictly in test mode (refuses sk_live_ / prod keys) and capture config diffs on exit
+cub env exec --mode test --capture -- \
+  nono run --allow-cwd -- claude -p "Fix checkout timeout and verify tests"</code></pre>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Built-in nono starter defaults (starters/nono.yaml)</span>
+      <button type="button" data-copy-target="cmd-nono-env">Copy</button>
+    </div>
+    <pre><code id="cmd-nono-env">NONO_SANDBOX_MODE=test        # refuses live keys at boot; live requires approval
+NONO_NETWORK_POLICY=restricted # limits egress to approved services
+NONO_TIMEOUT_SECONDS=300       # bounds stalled runs cleanly
+NONO_CAPTURE_HANDOFF=true      # saves scrubbed config diffs before teardown</code></pre>
+  </div>
+
+  <section class="term-band" aria-label="Token impact">
+    <p class="term-kicker">Token &amp; context impact · No wasted ephemeral retries</p>
+    <div class="term-row"><span class="term-ok"><b>Fail fast before boot</b></span><span class="term-val">Refusing accidental live keys pre-launch prevents whole sandbox runs from burning tokens on broken auth.</span></div>
+    <div class="term-row"><span class="term-ok"><b>~500-token runbook</b></span><span class="term-val">Teardown capture preserves tuned config across ephemeral runs; hand agents <a href="nono.md"><code>nono.md</code></a> instead of crawling HTML docs.</span></div>
+  </section>
+
+  <div class="warm-box" style="margin-top:1.75rem">
+    <p class="box-kicker">When you're ready for a hub · Persistent config across ephemeral sandboxes</p>
+    <h3>Running short-lived sandboxes in CI, Daytona, or Unikraft?</h3>
+    <p>Connect to a Local Hub or Cloud Hub with <code>cub local push</code> so ephemeral sandboxes pull approved staging config with scoped ServiceAccount credentials, propose changes back, and never hold production approval rights.</p>
+  </div>
+
+  <footer class="foot">
+    <span>PAIRS WITH NONO, DAYTONA, UNIKRAFT &amp; DEVCONTAINERS · <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/nono">RUNNABLE EXAMPLE ↗</a></span>
+    <span class="foot-nav">
+      <a href="multi-agent.html">← 02 Multi-Agent</a>
+      <a href="vercel-stripe.html">04 Vercel &amp; Stripe →</a>
+    </span>
+  </footer>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

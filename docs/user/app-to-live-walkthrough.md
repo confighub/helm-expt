@@ -142,9 +142,16 @@ Only remove the resources created by this walkthrough:
 
 ```sh
 cub cluster down --name demo
-cub space delete acme-web-dev --recursive
+cub space delete acme-web-dev --recursive-force
 cub space delete acme-web-base --recursive
 ```
 
-If deletion is refused, read the named dependency or gate instead of forcing a
-broad cleanup.
+Step 5 published a Release from `acme-web-dev`. Since ConfigHub v0.11.27 a
+published Release puts a delete gate on each Unit it deploys, so
+`--recursive` refuses that Space. The cluster is already gone, so
+`--recursive-force` deletes the Space and its gated Units. Use it only on the
+Space this walkthrough made. Add `--dry-run` first to see what it would delete.
+The Base was never published, so `--recursive` still works for it.
+
+If any other deletion is refused, read the named dependency or gate instead of
+forcing a broad cleanup.

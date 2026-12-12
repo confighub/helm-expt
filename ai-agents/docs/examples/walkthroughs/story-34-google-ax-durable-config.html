@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Durable Config &amp; Cloud Hub Gateway Fencing for Google AX Sandboxes — ConfigHub for coding agents documentation (examples/walkthroughs/story-34-google-ax-durable-config.md).">
+<title>Durable Config &amp; Cloud Hub Gateway Fencing for Google AX Sandboxes · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html" aria-current="page">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/story-34-google-ax-durable-config.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-34-google-ax-durable-config.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Story 34</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="durable-config--cloud-hub-gateway-fencing-for-google-ax-sandboxes">Durable Config &amp; Cloud Hub Gateway Fencing for Google AX Sandboxes</h1>
+<p><a href="https://github.com/google/ax">Google AX (<code>google/ax</code>)</a> runs autonomous coding agents inside sandboxed <code>Workspace</code> pods with snapshot/suspend/resume/fork and an egress-fencing <code>Gateway</code>. ConfigHub plugs underneath AX with zero forks to <code>google/ax</code> across four progressive layers: pre-warm the ~7 MB (gzipped per platform) MIT Zero-Hub Linux plugin during <code>Workspace.spec.setup</code> so snapshots keep hooks across <code>ax suspend</code> → <code>ax resume</code>, keep live secrets off <code>/workspace</code> via <code>Gateway</code> header injection to a Cloud/VPC Hub, capture diffs on teardown via <code>cub env exec --mode test --capture</code>, and govern <code>ax.io/v1alpha1</code> manifests themselves as a ConfigHub Component.</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">AX owns ephemeral task and trajectory memory inside a workspace, while operational config across base/staging/live, host drift, and cryptographic human production approvals need a durable control plane that…</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">Ephemeral google/ax tasks pull staging config on boot, capture scrubbed tuning diffs before teardown, and propose production changes through a human gate.</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>Workspace.spec.setup.files</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (18s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Layer A: Pre-warm Zero Hub in…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Layer B: Host sandbox capture</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Layer C: Cloud Hub Gateway…</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Layer D: Govern AX manifests…</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> Workspace.spec.setup.files
+<span class="wt-prompt">$</span> .claude/settings.json</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>Add Workspace.spec.setup.files (.claude/settings.json) + setup.commands downloading SHA-256-verified confighub-linux-&lt;arch&gt;.gz (step 1)</p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>&quot;Write an ax.io/v1alpha1 Workspace manifest that pre-warms ConfigHub Zero Hub (v0.99.48) in /workspace with zero Postgres per pod.&quot;</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Layer A: Pre-warm Zero Hub in Workspace", "lines": ["Workspace.spec.setup.files", ".claude/settings.json"], "cmd": "Workspace.spec.setup.files\n.claude/settings.json", "note": "Add Workspace.spec.setup.files (.claude/settings.json) + setup.commands downloading SHA-256-verified confighub-linux-<arch>.gz (step 1)", "agent": "\"Write an ax.io/v1alpha1 Workspace manifest that pre-warms ConfigHub Zero Hub (v0.99.48) in /workspace with zero Postgres per pod.\""}, {"label": "Layer B: Host sandbox capture", "lines": ["cub env exec --mode test --capture", "GOOGLE_AX_HANDOFF_CAPTURE=true"], "cmd": "cub env exec --mode test --capture\nGOOGLE_AX_HANDOFF_CAPTURE=true", "note": "Run cub env exec --mode test --capture with GOOGLE_AX_HANDOFF_CAPTURE=true (step 2)", "agent": "\"Wrap the AX sandbox launch in cub env exec --mode test --capture so live keys stay out and winning config diffs flush on SIGTERM.\""}, {"label": "Layer C: Cloud Hub Gateway fencing", "lines": ["hub.confighub.com", "effects.replaceHeaders"], "cmd": "hub.confighub.com\neffects.replaceHeaders", "note": "Allow egress only to hub.confighub.com and inject the scoped token via effects.replaceHeaders (step 3)", "agent": "\"Create an AX Gateway manifest that injects the scoped ConfigHub token outside /workspace and blocks all other egress.\""}, {"label": "Layer D: Govern AX manifests as a Component", "lines": ["Workspace", "Gateway"], "cmd": "Workspace\nGateway", "note": "Package Workspace, Gateway, and Model under base → staging → live (step 4)", "agent": "\"Put our ax.io/v1alpha1 Workspace, Gateway, and Model manifests under ConfigHub so widening egress or changing a model requires cub variant approve --change-order.\""}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (18s)</h2>
+      <span class="demo-tag">Companion recording · 3-harness coordination</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording: Claude Code, Codex CLI, and Antigravity coordinate across worktrees and sandboxes with automatic agent_id/session_id attribution and zero prompt pasting.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/david-3-agent-poster.png?v=1">
+      <source src="../../../assets/david-3-agent-cloud-hub.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/story-34-google-ax-durable-config.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-34-google-ax-durable-config.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/multi-agent.html">02 Multi-Agent guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: the MIT ConfigHub plugin (<strong>Zero Hub <code>v0.99.48+</code></strong>) and the four <code>ax.io/v1alpha1</code> reference manifests (no <code>google/ax</code> fork required).</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Layer A: Pre-warm Zero Hub in <code>Workspace</code></td><td>Add <code>Workspace.spec.setup.files</code> (<code>.claude/settings.json</code>) + <code>setup.commands</code> downloading SHA-256-verified <code>confighub-linux-&lt;arch&gt;.gz</code> (step 1)</td><td>&quot;Write an <code>ax.io/v1alpha1</code> <code>Workspace</code> manifest that pre-warms ConfigHub Zero Hub (<code>v0.99.48</code>) in <code>/workspace</code> with zero Postgres per pod.&quot;</td></tr>
+<tr><td>Layer B: Host sandbox capture</td><td>Run <code>cub env exec --mode test --capture</code> with <code>GOOGLE_AX_HANDOFF_CAPTURE=true</code> (step 2)</td><td>&quot;Wrap the AX sandbox launch in <code>cub env exec --mode test --capture</code> so live keys stay out and winning config diffs flush on <code>SIGTERM</code>.&quot;</td></tr>
+<tr><td>Layer C: Cloud Hub <code>Gateway</code> fencing</td><td>Allow egress only to <code>hub.confighub.com</code> and inject the scoped token via <code>effects.replaceHeaders</code> (step 3)</td><td>&quot;Create an AX <code>Gateway</code> manifest that injects the scoped ConfigHub token outside <code>/workspace</code> and blocks all other egress.&quot;</td></tr>
+<tr><td>Layer D: Govern AX manifests as a Component</td><td>Package <code>Workspace</code>, <code>Gateway</code>, and <code>Model</code> under <code>base</code> → <code>staging</code> → <code>live</code> (step 4)</td><td>&quot;Put our <code>ax.io/v1alpha1</code> <code>Workspace</code>, <code>Gateway</code>, and <code>Model</code> manifests under ConfigHub so widening egress or changing a model requires <code>cub variant approve --change-order</code>.&quot;</td></tr>
+</tbody>
+</table></div>
+</details>
+<p>Without ConfigHub: AX owns ephemeral task and trajectory memory inside a workspace, while operational config across <code>base</code>/<code>staging</code>/<code>live</code>, host drift, and cryptographic human production approvals need a durable control plane that outlives tasks and clusters.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<h3 id="what-you-need">What you need</h3>
+<ul class="tight">
+<li>The MIT ConfigHub plugin (<strong>Zero Hub <code>v0.99.48+</code></strong>)</li>
+<li>Optional: <code>ax</code> CLI + a Kubernetes/<code>kind</code> cluster for live <code>Workspace</code>/<code>Gateway</code> execution, and a Cloud or VPC Hub (<code>hub.confighub.com</code> or self-hosted Helm)</li>
+</ul>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li><strong>Layer A — Pre-warm Zero Hub inside <code>Workspace.spec.setup</code> (persists across <code>ax suspend</code> → <code>ax resume</code> → <code>ax fork</code>):</strong> Because AX snapshots <code>/workspace</code> after <code>Workspace.spec.setup</code>, downloading and SHA-256-verifying the ~7 MB (gzipped per platform) MIT Linux binary once during setup means runtime Tasks need <strong>zero GitHub egress</strong> and <strong>zero Postgres per pod</strong>:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/ax-confighub-demo &amp;&amp; cd ~/ax-confighub-demo
+cat &gt; workspace-zero-hub.yaml &lt;&lt;'EOF'
+apiVersion: ax.io/v1alpha1
+kind: Workspace
+metadata:
+  name: checkout-zero-hub
+spec:
+  image: ghcr.io/google/ax-workspace-base:latest
+  setup:
+    gatewayRef: setup-github-only
+    files:
+      - path: .claude/settings.json
+        content: |
+          {
+            &quot;env&quot;: {
+              &quot;CUB_MINI_MODE&quot;: &quot;team&quot;,
+              &quot;CUB_MINI_RECORD_IN_REPO&quot;: &quot;1&quot;,
+              &quot;CUB_MINI_CHANGES_DIR&quot;: &quot;/workspace/.confighub/agent-changes&quot;
+            }
+          }
+    commands:
+      - |
+        set -euo pipefail
+        ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
+        BASE=&quot;https://github.com/confighubai/confighub-mini-plugin/releases/download/v0.99.48&quot;
+        mkdir -p /workspace/.confighub/bin
+        curl -fsSL &quot;$BASE/SHA256SUMS&quot; -o /tmp/SHA256SUMS
+        curl -fsSL &quot;$BASE/confighub-linux-${ARCH}.gz&quot; -o &quot;/workspace/.confighub/bin/confighub-linux-${ARCH}.gz&quot;
+        (cd /workspace/.confighub/bin &amp;&amp; grep &quot;confighub-linux-${ARCH}.gz&quot; /tmp/SHA256SUMS | sha256sum -c -)
+        rm -f /tmp/SHA256SUMS
+EOF
+cat workspace-zero-hub.yaml</code></pre></div></li>
+<li><strong>Layer B — Launch with <code>cub env exec --mode test --capture</code>:</strong> When driving disposable AX runs from a developer laptop or CI runner, wrap execution with <code>cub env exec</code> so live credentials never enter the sandbox and tuned config diffs capture cleanly before teardown:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/ax-confighub-demo
+printf 'GOOGLE_AX_SANDBOX_MODE=test\nGOOGLE_AX_MAX_STEPS=50\nGOOGLE_AX_TIMEOUT_SECONDS=300\nGOOGLE_AX_HANDOFF_CAPTURE=true\n' &gt; .env.ax
+cub env exec --mode test --no-pull --file .env.ax -- sh -c 'cat .env.ax'</code></pre></div></li>
+<li><strong>Layer C — Fence Cloud / VPC Hub access through an AX <code>Gateway</code> (zero tokens on <code>/workspace</code>):</strong> The agent sends a placeholder <code>Authorization</code> header; the AX <code>Gateway</code> replaces it outside the sandbox from <code>credentialUri</code>, allowing egress only to your ConfigHub hostname:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/ax-confighub-demo
+cat &gt; gateway-cloud-hub.yaml &lt;&lt;'EOF'
+apiVersion: ax.io/v1alpha1
+kind: Gateway
+metadata:
+  name: confighub-cloud-hub
+spec:
+  defaultAction: deny
+  rules:
+    - name: allow-confighub-api
+      match:
+        hosts: [&quot;hub.confighub.com&quot;]
+        ports: [443]
+      action: allow
+      effects:
+        replaceHeaders:
+          Authorization:
+            credentialUri: &quot;secret://confighub/ax-worker-nonprod-token&quot;
+EOF
+cat gateway-cloud-hub.yaml</code></pre></div></li>
+<li><strong>Layer D — Package <code>Workspace</code>, <code>Gateway</code>, and <code>Model</code> as a ConfigHub Component (<code>base</code> → <code>staging</code> → <code>live</code>):</strong> When platform engineers update the base workspace image digest, every team keeps its own resource limits automatically, while widening a <code>Gateway</code> egress host list or changing a <code>Model</code> in <code>live</code> triggers a ConfigHub <code>ChangeOrder</code> requiring <code>cub variant approve --change-order</code>.</li>
+<li><strong>Verify both <code>ax.io/v1alpha1</code> manifests are ready before applying to an AX cluster:</strong>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cd ~/ax-confighub-demo
+grep -q &quot;sha256sum -c&quot; workspace-zero-hub.yaml &amp;&amp; grep -q &quot;replaceHeaders&quot; gateway-cloud-hub.yaml &amp;&amp; echo &quot;Google AX Zero-Hub + Gateway manifests verified&quot;</code></pre></div></li>
+</ol>
+<h3 id="undo-it">Undo it</h3>
+<p>Delete <code>~/ax-confighub-demo</code>. Nothing was applied to a cluster or remote hub.</p>
+<h2 id="agent">Agent</h2>
+<p>When running inside or configuring Google AX with ConfigHub:</p>
+<ul class="tight">
+<li>Never embed Local Hub (<code>cub-server</code>, Apple Silicon macOS only) or PostgreSQL inside a Linux AX <code>Workspace</code> pod; use the MIT Zero-Hub binary in <code>/workspace</code> and connect to a Cloud or VPC Hub through an AX <code>Gateway</code>.</li>
+<li>Keep the memory boundary explicit: AX owns ephemeral task and trajectory memory; ConfigHub owns structured <code>base</code>/<code>staging</code>/<code>live</code> operational config, per-value reasons, OCI bundles, and human approvals.</li>
+<li>Never place live ConfigHub admin tokens inside <code>Workspace.spec.setup.files</code>; inject scoped worker tokens exclusively via <code>Gateway</code> <code>replaceHeaders</code>.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<blockquote class="callout">
+<p>Author the Google AX Workspace (pre-warmed Zero Hub v0.99.48) and Gateway (Cloud Hub replaceHeaders fencing) manifests in ~/ax-confighub-demo and verify cub env exec --mode test executes with test-mode AX env variables.</p>
+</blockquote>
+<p>This proves: Google AX workspaces pre-warm Zero Hub once in <code>spec.setup</code>, preserve config hooks across suspend/resume/fork with zero Postgres per pod, and reach Cloud/VPC Hub through <code>Gateway</code> header injection with no live token on <code>/workspace</code>.</p>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>0 permanent prompt tax</b></span><span class="term-val">No boilerplate rules pasted into chats; hooks stay silent on normal code and inject ~40 tokens only on a config collision.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Cross-harness continuity</b></span><span class="term-val">Automatic <code>CONFIGHUB_AGENT</code> + <code>CONFIGHUB_SESSION_ID</code> attribution prevents 30-turn broken-staging debug spirals.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Cross-machine &amp; cloud sandbox fleets</p>
+  <h3>Coordinating agents across laptops, CI, c3agent, or google/ax?</h3>
+  <p>Push local history to Cloud Hub with <code>cub local push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="story-33-c3agent-durable-config.html">← Story 33</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <a href="story-35-cross-console-swarms.html">Story 35 →</a>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-34-google-ax-durable-config.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

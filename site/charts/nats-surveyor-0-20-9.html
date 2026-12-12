@@ -6,6 +6,8 @@
   <title>nats/surveyor 0.20.9 · ConfigHub Workshop</title>
   <meta name="description" content="nats/surveyor 0.20.9: chart status, base variants, rendered objects, and evidence in the ConfigHub Workshop catalog.">
   <link rel="canonical" href="https://confighub.github.io/helm-expt/site/charts/nats-surveyor-0-20-9.html">
+  <link rel="sitemap" type="application/xml" href="https://confighub.github.io/helm-expt/site/sitemap.xml">
+  <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub Workshop LLM index">
   <meta property="og:title" content="nats/surveyor 0.20.9 · ConfigHub Workshop">
   <meta property="og:description" content="nats/surveyor 0.20.9: chart status, base variants, rendered objects, and evidence in the ConfigHub Workshop catalog.">
   <meta property="og:type" content="website">
@@ -13,32 +15,99 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #221c15;
-      --muted: #6e6659;
-      --faint: #9c9285;
-      --line: #e7e1d6;
-      --line-strong: #d5cec2;
-      --panel: #f3f0e9;
-      --surface-2: #f3f0e9;
-      --accent: #ba3d03;
-      --accent-ink: #a33502;
-      --good: #1f8a4c;
-      --warn: #b5761a;
-      --bad: #c53a3a;
+      --paper: #f8f9fb;
+      --ink: #18243a;
+      --muted: #4e5f75;
+      --faint: #6c7d93;
+      --line: #d0d9e4;
+      --line-strong: #c0cad6;
+      --panel: #eaf0f6;
+      --surface-2: #eaf0f6;
+      --accent: #244896;
+      --accent-ink: #264d9b;
+      --on-accent: #ffffff;
+      --good: #13593f;
+      --good-bg: #e1f4eb;
+      --good-line: #9bd3b8;
+      --warn: #70460b;
+      --warn-bg: #fff1d2;
+      --warn-line: #efca92;
+      --bad: #b42318;
+      --bad-bg: #fee4e2;
+      --bad-line: #f0aaa4;
+      --todo-ink: #335c87;
+      --todo-bg: #f0f6fc;
+      --todo-line: #b5cbe1;
       --surface: #ffffff;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --heading: Inter, ui-sans-serif, system-ui, sans-serif;
-      --term: #0e1419;
+      --heading: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --term: #142238;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --paper: #101a2a;
+        --surface: #172337;
+        --panel: #223247;
+        --surface-2: #223247;
+        --ink: #f0f4fb;
+        --muted: #becde0;
+        --faint: #8fa3bd;
+        --line: #384961;
+        --line-strong: #4a5e78;
+        --accent: #9ec7ff;
+        --accent-ink: #b3d2ff;
+        --on-accent: #152944;
+        --good: #a1eccd;
+        --good-bg: #193e34;
+        --good-line: #2d6b57;
+        --warn: #f8d791;
+        --warn-bg: #3e3322;
+        --warn-line: #6d5530;
+        --bad: #ffb5ac;
+        --bad-bg: #442225;
+        --bad-line: #7a3c41;
+        --todo-ink: #9ec7ff;
+        --todo-bg: #1e3148;
+        --todo-line: #3b5878;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #101a2a;
+      --surface: #172337;
+      --panel: #223247;
+      --surface-2: #223247;
+      --ink: #f0f4fb;
+      --muted: #becde0;
+      --faint: #8fa3bd;
+      --line: #384961;
+      --line-strong: #4a5e78;
+      --accent: #9ec7ff;
+      --accent-ink: #b3d2ff;
+      --on-accent: #152944;
+      --good: #a1eccd;
+      --good-bg: #193e34;
+      --good-line: #2d6b57;
+      --warn: #f8d791;
+      --warn-bg: #3e3322;
+      --warn-line: #6d5530;
+      --bad: #ffb5ac;
+      --bad-bg: #442225;
+      --bad-line: #7a3c41;
+      --todo-ink: #9ec7ff;
+      --todo-bg: #1e3148;
+      --todo-line: #3b5878;
     }
     * { box-sizing: border-box; }
     input, select, textarea { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--sans);
       color: var(--ink);
-      background: var(--surface);
+      background: var(--paper);
       line-height: 1.5;
       font-size: 15px;
     }
@@ -83,6 +152,100 @@
     }
 
     header.hero { padding-top: 44px; padding-bottom: 8px; border-bottom: 0; }
+    .cw-content > header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin: 0 0 24px;
+      padding: clamp(22px, 3.4vw, 38px);
+      border: 0;
+      border-radius: 14px;
+      color: #ffffff;
+      background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
+    }
+    .cw-content > header::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 42%;
+      background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(90deg, transparent, #000 52%);
+    }
+    .cw-content > header h1 { color: #ffffff; letter-spacing: -.035em; }
+    .cw-content > header p { color: #d5e2ef; }
+    .cw-content > header .lead,
+    .cw-content > header .tagline { color: #eef5fb; }
+    .cw-content > header strong { color: #ffffff; }
+    .cw-content > header a { color: #b5eddb; }
+    .cw-content > header code { background: #1c344d; border-color: #3a5670; color: #eef5fb; }
+    .cw-content > header .eyebrow { color: #b5eddb; }
+    .cw-content > header .boundary-chip,
+    .cw-content > header .chips span {
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #486b82;
+      background: #142d42;
+      color: #b5eddb;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+    .cw-content > header .agent-note,
+    .cw-content > header .stat-strip {
+      background: #142d42;
+      border-color: #486b82;
+      color: #d5e2ef;
+    }
+    .cw-content > header .agent-note-label,
+    .cw-content > header .stat-strip strong { color: #b5eddb; }
+    .cw-content > header .button.primary {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #142238;
+    }
+    .cw-content > header .button.secondary {
+      background: rgba(255, 255, 255, .1);
+      border-color: #63808e;
+      color: #ffffff;
+    }
+    .cw-content > header .agent-start {
+      background: #142d42;
+      border-color: #486b82;
+      border-left-color: #99e9ca;
+      color: #eef5fb;
+    }
+    .cw-content > header .agent-start p { color: #e3eff4; }
+    .cw-content > header .agent-start strong { color: #ffffff; }
+    .cw-content > header .card {
+      background: #142d42;
+      border-color: #486b82;
+      border-top-color: #99e9ca;
+      color: #eef5fb;
+    }
+    .cw-content > header .card p,
+    .cw-content > header .card li { color: #d5e2ef; }
+    .cw-content > header .card strong { color: #ffffff; }
+    .cw-content > header ul,
+    .cw-content > header li,
+    .cw-content > header details,
+    .cw-content > header summary { color: #e3eff4; }
+    .cw-content > header summary { font-weight: 600; cursor: pointer; }
+    .cw-content > header .copy-prompt {
+      background: #253a53;
+      color: #f1f6ff;
+      border-color: #526780;
+    }
+    .at-a-glance,
+    .chart-version {
+      border: 1px solid var(--line);
+      border-top: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
     h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.08; letter-spacing: 0; max-width: 950px; }
     h2 { margin: 40px 0 10px; font-size: 1.32rem; letter-spacing: 0; }
     h3 { margin: 0 0 8px; font-size: 1rem; }
@@ -96,10 +259,10 @@
       display: inline-block;
       margin: 0 0 8px;
       padding: 8px 12px;
-      border: 1px solid #f0c36d;
+      border: 1px solid var(--warn-line);
       border-radius: 8px;
-      background: #fff8e5;
-      color: #6d4b00;
+      background: var(--warn-bg);
+      color: var(--warn);
       font-weight: 700;
       letter-spacing: 0;
     }
@@ -151,7 +314,7 @@
       letter-spacing: 0;
     }
     .button.primary {
-      color: #fff;
+      color: var(--on-accent);
       background: var(--accent);
       border-color: var(--accent);
     }
@@ -247,7 +410,7 @@
     .tier h3 { font-size: 1.06rem; }
     .tier p { font-size: .9rem; margin: 0; }
     .tier .badge { align-self: flex-start; border-radius: 999px; font-size: .72rem; padding: 2px 8px; border: 1px solid var(--line); }
-    .tier .badge.now { color: #fff; background: var(--good); border-color: var(--good); }
+    .tier .badge.now { color: var(--good); background: var(--good-bg); border-color: var(--good-line); }
     .tier .badge.planned { color: var(--muted); background: var(--panel); }
     .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
     .card, .metric, .lane {
@@ -274,7 +437,7 @@
       gap: 10px;
       min-height: 100%;
     }
-    .faq-card.later { border-color: #efca92; background: #fffdf8; }
+    .faq-card.later { border-color: var(--warn-line); background: var(--surface); }
     .faq-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
     .faq-head h3 { margin: 0; font-size: 1.06rem; }
     .faq-status {
@@ -286,14 +449,14 @@
       color: var(--muted);
       background: var(--panel);
     }
-    .faq-card.later .faq-status { color: var(--warn); border-color: #efca92; background: #fff8ed; }
+    .faq-card.later .faq-status { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
     .faq-card p { max-width: none; margin: 0; }
     .faq-links { margin-top: auto; font-size: .9rem; }
     .faq-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .faq-card table { font-size: .78rem; }
     .status { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: .78rem; border: 1px solid var(--line); }
-    .status.good { color: var(--good); border-color: #9bd3b8; background: #f0fbf5; }
-    .status.warn { color: var(--warn); border-color: #efca92; background: #fff8ed; }
+    .status.good { color: var(--good); border-color: var(--good-line); background: var(--good-bg); }
+    .status.warn { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
     .matrix-row-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
     .matrix-row-card {
       border: 1px solid var(--line);
@@ -339,15 +502,15 @@
     }
     .lane-pill b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72rem; line-height: 1; }
     .lane-pill em { font-style: normal; font-size: .72rem; line-height: 1.05; max-width: 100%; overflow-wrap: anywhere; }
-    .lane-pill.yes { color: var(--good); border-color: #9bd3b8; background: #f0fbf5; }
-    .lane-pill.watch { color: var(--warn); border-color: #efca92; background: #fff8ed; }
-    .lane-pill.no { color: var(--bad); border-color: #f0aaa4; background: #fff3f2; }
-    .lane-pill.todo { color: #335c87; border-color: #b5cbe1; background: #f0f6fc; }
-    .lane-pill.na, .lane-pill.blank { color: var(--muted); background: #f3f4f6; }
+    .lane-pill.yes { color: var(--good); border-color: var(--good-line); background: var(--good-bg); }
+    .lane-pill.watch { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
+    .lane-pill.no { color: var(--bad); border-color: var(--bad-line); background: var(--bad-bg); }
+    .lane-pill.todo { color: var(--todo-ink); border-color: var(--todo-line); background: var(--todo-bg); }
+    .lane-pill.na, .lane-pill.blank { color: var(--muted); background: var(--panel); }
     .row-links { margin: 0; font-size: .9rem; }
     .lanes, .stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .lane { background: var(--panel); }
-    .bar { height: 7px; border-radius: 999px; background: #e3e9ef; overflow: hidden; margin-top: 12px; }
+    .bar { height: 7px; border-radius: 999px; background: var(--panel); overflow: hidden; margin-top: 12px; }
     .bar span { display: block; height: 100%; background: var(--good); }
     table { border-collapse: collapse; width: 100%; font-size: .9rem; }
     th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
@@ -498,11 +661,11 @@
   .cw-content :is(.button, .route-help > summary, details.deep > summary) { font-size: var(--cw-body); }
   .cw-content :is(p, li, td) > code { border: 0; }
   code, pre, kbd, samp { font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace); }
-  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--paper, var(--bg, var(--surface))) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
   .cw-header .site-chrome { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
   .cw-header .topbar { position: static; border-bottom: 0; background: transparent; backdrop-filter: none; max-width: none; padding: 10px 0; }
-  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 236px minmax(0, 1fr) 216px; gap: 0 40px; align-items: start; }
-  .cw-layout.no-toc { grid-template-columns: 236px minmax(0, 1fr); }
+  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 224px minmax(0, 1fr) 216px; gap: 0 36px; align-items: start; }
+  .cw-layout.no-toc { grid-template-columns: 224px minmax(0, 1fr); }
   .cw-content { min-width: 0; overflow-wrap: anywhere; }
   /* The rule above would split a word across lines in a narrow table column.
      A cell breaks between words. Code, links and mono text may break anywhere,
@@ -547,20 +710,24 @@
 </head>
 <body>
 <a class="cw-skip" href="#cw-content">Skip to content</a>
-<div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="../index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="../charts/index.html">Configs</a><a href="../stack.html">Stacks</a><a href="../apps.html">Apps</a><a href="../plugins.html">Plugins</a><a href="../guides.html">Guides</a><a href="../docs.html">Docs</a><a class="nav-cta" href="../confighub.html">ConfigHub Server</a></span></nav></div></div>
-<div class="cw-layout">
-<nav class="cw-sidebar" aria-label="Sections"><p class="cw-nav-title"><strong><a href="../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
+<div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="../index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="../packages.html">Packages</a><a href="../../ai-agents/">Coding Agents</a><a href="../charts/index.html">Configs</a><a href="../stack.html">Stacks</a><a href="../apps.html">Apps</a><a href="../plugins.html">Plugins</a><a href="../guides.html">Guides</a><a href="../docs.html">Docs</a><a class="nav-cta" href="../confighub.html">ConfigHub Server</a></span></nav></div></div>
+<div class="cw-layout no-toc">
+<nav class="cw-sidebar" aria-label="Sections"><p class="cw-nav-title"><strong><a href="../index.html#popular-examples">Five K8s use cases</a></strong></p><ul><li><a href="../try-aicr.html">1. GPU Fleets</a></li><li><a href="../try.html">2. AI Sandbox on K8s</a></li><li><a href="../why-did-helm-ignore-my-values.html">3. AI Operations for K8s</a></li><li><a href="../compose-a-stack.html">4. Agentic Platform</a></li><li><a href="../charts/index.html">5. Browse the Catalog</a></li></ul>
+    <p class="cw-nav-title"><strong><a href="../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
     <p class="cw-nav-title"><strong><a href="../ai.html">AI: Claude and Codex patterns</a></strong></p><ul><li><a href="../ai.html#install-skill">Set up my AI agent</a></li><li><a href="../ask.html">Check my charts and values</a></li></ul>
     <p class="cw-nav-title"><strong><a href="../confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p><ul><li><a href="../deploy-one-thing.html">Deploy one thing</a></li><li><a href="../how-it-works.html">Promotions and Pipelines</a></li></ul><details open><summary>Configs</summary><ul><li><a href="../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../charts/index.html">Find a configuration</a></li><li><a href="../did-this-chart-version-change.html">Did a version change?</a></li><li><a href="../did-your-bitnami-chart-stop-pulling.html">Did a chart stop pulling?</a></li><li><a href="../why-did-helm-ignore-my-values.html">Why did Helm ignore my values?</a></li></ul></details>
+<details><summary>Packages</summary><ul><li><a href="../packages.html">Install a package</a></li><li><a href="../packages.html#every-package">Every package</a></li></ul></details>
 <details><summary>Stacks</summary><ul><li><a href="../stack.html">Every stack</a></li><li><a href="../compose-a-stack.html">Compose and check a stack</a></li><li><a href="../eks-inference.html">Try an EKS GPU inference platform</a></li><li><a href="../try-aicr.html">Try NVIDIA AICR for GPUs</a></li><li><a href="../d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html">One AICR v1.0.0 recipe</a></li></ul></details>
 <details><summary>Apps</summary><ul><li><a href="../apps.html">Every app</a></li><li><a href="../put-an-app-on-a-platform.html">Put an app on a platform</a></li><li><a href="../testing.html">Find a starting configuration</a></li></ul></details>
 <details><summary>Plugins</summary><ul><li><a href="../plugins.html">Every cub plugin</a></li><li><a href="../bring-kubara-into-confighub.html">Bring Kubara's managed add-ons into ConfigHub</a></li></ul></details>
 <details><summary>Guides</summary><ul><li><a href="../guides.html">Every Guide</a></li><li><a href="../d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a></li><li><a href="../apps.html#before-and-after">See a Helm, Kustomize, Argo CD or Flux config before and after</a></li><li><a href="../journey-values-did-nothing.html">Helm ignores my values</a></li><li><a href="../journey-preserve-my-fixes.html">AI overwrites my fixes</a></li><li><a href="../journey-what-my-app-needs.html">My app does not fit my platform</a></li><li><a href="../journey-before-gitops.html">My chart behaves differently in GitOps</a></li><li><a href="../journey-installs-never-starts.html">My app installs but will not start</a></li><li><a href="../try.html">Try it: Redis in ten minutes</a></li><li><a href="../redis-walkthrough.html">Detailed Redis walkthrough</a></li><li><a href="../demo.html">The ten-minute demo</a></li><li><a href="../ai.html">Use with your AI</a></li><li><a href="../ask.html">Is my configuration right?</a></li><li><a href="../deploy-with-flux-or-argo.html">Run it with Flux, Argo CD, or kubectl</a></li><li><a href="../promote.html">Promote my config</a></li><li><a href="../does-cluster-match-approved-config.html">Does the cluster match?</a></li><li><a href="../why-do-dev-and-prod-differ.html">Why do dev and prod differ?</a></li><li><a href="../how-it-works.html">Release, promote and roll back</a></li><li><a href="../ai-chaos-in-production.html">Can AI fix my fleet and prevent the next outage?</a></li><li><a href="../see-what-is-running.html">See what is running with cub scout</a></li><li><a href="../view-and-change-config-with-uis.html">View and change configuration with ConfigHub UIs</a></li><li><a href="../bring-sveltos-into-confighub.html">Bring your Sveltos fleet into ConfigHub</a></li><li><a href="../bring-argo-into-confighub.html">Bring your Argo CD apps into ConfigHub</a></li><li><a href="../bring-flux-into-confighub.html">Bring your Flux fleet into ConfigHub</a></li><li><a href="../check-a-claim-yourself.html">Check a claim yourself</a></li><li><a href="../take-a-config-further.html">Take a config further</a></li><li><a href="../change-a-config-safely.html">Change a config safely</a></li><li><a href="../handle-hooks-and-crds.html">Handle hooks and CRDs</a></li><li><a href="../operate-a-fleet.html">Operate a fleet</a></li><li><a href="../build-a-confighub-app.html">Build a ConfigHub App</a></li><li><a href="../send-a-public-chart.html">Send a missing or broken public chart</a></li><li><a href="../choose-a-tool.html">Choose a tool and start</a></li><li><a href="../deploy-one-thing.html">Deploy one thing, and look before you do</a></li><li><a href="../eks-inference.html">Try an EKS GPU inference platform on your laptop</a></li><li><a href="../nvke.html">See GPU add-ons on NVKE clusters</a></li></ul></details>
 <details><summary>Docs</summary><ul><li><a href="../docs.html">Docs</a></li><li><a href="../catalog-docs.html">Catalog docs</a></li><li><a href="../config.html">How configuration works</a></li><li><a href="../variants.html">Variants</a></li><li><a href="../oci.html">OCI shapes</a></li><li><a href="../quirks.html">What charts hide</a></li><li><a href="../how-confighub-works.html">How ConfigHub works</a></li><li><a href="../confighub.html">ConfigHub Server</a></li><li><a href="../proof.html">Why trust it</a></li><li><a href="../known-gaps.html">Known gaps</a></li><li><a href="../matrix.html">Evidence index</a></li><li><a href="../kubara-and-confighub.html">Kubara and ConfigHub, explained</a></li><li><a href="../aicr-configurations.html">Where an AICR configuration comes from</a></li><li><a href="../agents-maintain-the-catalog.html">How agents help maintain the Catalog</a></li><li><a href="../public-questions.html">What happens to a public question</a></li><li><a href="../d/docs/user/what-config-workshop-is.html">What ConfigHub Workshop is</a></li><li><a href="../offering.html">Offering</a></li></ul></details></nav>
 <div class="cw-content" id="cw-content" tabindex="-1">
-<details class="cw-mobile-nav"><summary>Browse Configs</summary><p class="cw-nav-title"><strong><a href="../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
+<details class="cw-mobile-nav"><summary>Browse Configs</summary><p class="cw-nav-title"><strong><a href="../index.html#popular-examples">Five K8s use cases</a></strong></p><ul><li><a href="../try-aicr.html">1. GPU Fleets</a></li><li><a href="../try.html">2. AI Sandbox on K8s</a></li><li><a href="../why-did-helm-ignore-my-values.html">3. AI Operations for K8s</a></li><li><a href="../compose-a-stack.html">4. Agentic Platform</a></li><li><a href="../charts/index.html">5. Browse the Catalog</a></li></ul>
+    <p class="cw-nav-title"><strong><a href="../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
     <p class="cw-nav-title"><strong><a href="../ai.html">AI: Claude and Codex patterns</a></strong></p><ul><li><a href="../ai.html#install-skill">Set up my AI agent</a></li><li><a href="../ask.html">Check my charts and values</a></li></ul>
     <p class="cw-nav-title"><strong><a href="../confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p><ul><li><a href="../deploy-one-thing.html">Deploy one thing</a></li><li><a href="../how-it-works.html">Promotions and Pipelines</a></li></ul><details open><summary>Configs</summary><ul><li><a href="../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../charts/index.html">Find a configuration</a></li><li><a href="../did-this-chart-version-change.html">Did a version change?</a></li><li><a href="../did-your-bitnami-chart-stop-pulling.html">Did a chart stop pulling?</a></li><li><a href="../why-did-helm-ignore-my-values.html">Why did Helm ignore my values?</a></li></ul></details>
+<details><summary>Packages</summary><ul><li><a href="../packages.html">Install a package</a></li><li><a href="../packages.html#every-package">Every package</a></li></ul></details>
 <details><summary>Stacks</summary><ul><li><a href="../stack.html">Every stack</a></li><li><a href="../compose-a-stack.html">Compose and check a stack</a></li><li><a href="../eks-inference.html">Try an EKS GPU inference platform</a></li><li><a href="../try-aicr.html">Try NVIDIA AICR for GPUs</a></li><li><a href="../d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html">One AICR v1.0.0 recipe</a></li></ul></details>
 <details><summary>Apps</summary><ul><li><a href="../apps.html">Every app</a></li><li><a href="../put-an-app-on-a-platform.html">Put an app on a platform</a></li><li><a href="../testing.html">Find a starting configuration</a></li></ul></details>
 <details><summary>Plugins</summary><ul><li><a href="../plugins.html">Every cub plugin</a></li><li><a href="../bring-kubara-into-confighub.html">Bring Kubara's managed add-ons into ConfigHub</a></li></ul></details>
@@ -584,11 +751,16 @@
   </header>
   <main>
     <section class="at-a-glance" aria-label="At a glance">
-      <p><strong>What it is.</strong> <code>nats/surveyor</code> 0.20.9, as 3 Kubernetes objects in its <code>default</code> preset. The Catalog holds 2 presets of this version.</p>
-      <p><strong>Install it.</strong> <code>curl -fsSL -o try-objects.sh https://confighub.github.io/helm-expt/site/sh/nats-surveyor-0-20-9/default/try-objects.sh &amp;&amp; bash try-objects.sh</code></p>
-      <p><strong>OCI bundle.</strong> <code>oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-nats-surveyor-0-20-9-default:latest@sha256:bd7564515428f465b63349ccc53ad91528f9dfefc38e2b78e74ef499e28c62be</code></p>
-      <p><strong>Needs first.</strong> Nothing. The script applies any CRDs first.</p>
-      <p><strong>How it works.</strong> <a href="../d/docs/user/model-and-vocabulary.html">How the model works</a>, and <a href="../config.html">Helm in the Catalog</a>.</p>
+      <p><strong>What it is.</strong> <code>nats/surveyor</code> 0.20.9, pre-rendered as 3 Kubernetes objects in its <code>default</code> preset. (2 presets available.)</p>
+      <p><strong>Install nats-surveyor into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9 --space nats-surveyor --namespace default</code></p>
+      <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
+      <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nats/surveyor/0.20.9/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
+      <p><strong>Needs first.</strong> Nothing. Standard Kubernetes objects apply directly.</p>
+      <p><strong>Check it locally (no account, nothing is installed).</strong> <code>curl -fsSLO https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nats/surveyor/0.20.9/revisions/default/r001/rendered/release-objects.yaml &amp;&amp; kubectl apply --dry-run=client -f release-objects.yaml</code> (<a href="https://confighub.github.io/helm-expt/site/sh/nats-surveyor-0-20-9/default/try-objects.sh">cluster test script</a>)</p>
+      <p><strong>OCI bundle.</strong> <code>oci://ghcr.io/confighub/configs/catalog/catalog-nats-surveyor-0-20-9-default:bundle-bd7564515428@sha256:bd7564515428f465b63349ccc53ad91528f9dfefc38e2b78e74ef499e28c62be</code>, signed by the <a href="https://github.com/confighub/helm-expt/blob/main/.github/workflows/catalog-oci-publish.yml">catalog OCI workflow</a>: <code>cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/configs/catalog/catalog-nats-surveyor-0-20-9-default@sha256:bd7564515428f465b63349ccc53ad91528f9dfefc38e2b78e74ef499e28c62be</code></p>
+      <p><strong>Earlier location.</strong> <code>oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-nats-surveyor-0-20-9-default@sha256:bd7564515428f465b63349ccc53ad91528f9dfefc38e2b78e74ef499e28c62be</code></p>
+      <p><strong>Which to use.</strong> Package to install into ConfigHub; bundle for <code>cub variant upload</code>, Argo CD or Flux; YAML to read or apply by hand.</p>
+      <p><strong>Docs.</strong> <a href="../d/docs/user/model-and-vocabulary.html">Model</a> · <a href="../config.html">Helm in the Catalog</a>.</p>
     </section>
     <section aria-labelledby="pillars-here">
       <h2 id="pillars-here">What this page gives you</h2>
@@ -612,7 +784,7 @@
       <p>The recipe/package proof exists and useful variants exist, but this chart has not been promoted into the public catalog.</p>
       <div class="card"><table>
         <thead><tr><th>Question</th><th>Answer</th></tr></thead>
-        <tbody><tr><td>Catalog readiness</td><td>Review before use</td></tr><tr><td>Chart version</td><td>0.20.9</td></tr><tr><td>Exact installer package</td><td><code>oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nats-surveyor:0.20.9@sha256:7d989d267c54979f5cfdc133ac9f83ea6fd520a649aa584651c60c46bc29ca4d</code></td></tr><tr><td>OCI publication status</td><td>publication receipt recorded</td></tr><tr><td>Publisher signature</td><td>publisher signature recorded and verified</td></tr><tr><td>Latest upstream seen</td><td>not checked</td></tr><tr><td>Candidate base variants</td><td>default;default-reviewed</td></tr><tr><td>Not yet available</td><td>No specific missing capability is recorded. The first configuration still needs review.</td></tr><tr><td>Namespace</td><td>default</td></tr></tbody>
+        <tbody><tr><td>Catalog readiness</td><td>Review before use</td></tr><tr><td>Chart version</td><td>0.20.9</td></tr><tr><td>Exact installer package</td><td><code>oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450</code></td></tr><tr><td>OCI publication status</td><td>published on GitHub's registry; publication receipt recorded</td></tr><tr><td>Publisher signature</td><td>signed by the package publish workflow, verified</td></tr><tr><td>Latest upstream seen</td><td>not checked</td></tr><tr><td>Candidate base variants</td><td>default;default-reviewed</td></tr><tr><td>Not yet available</td><td>No specific missing capability is recorded. The first configuration still needs review.</td></tr><tr><td>Namespace</td><td>default</td></tr></tbody>
       </table></div>
       <style>
         table { border-collapse: collapse; width: 100%; }
@@ -628,7 +800,7 @@
     <p>Inspecting a source, producing objects, checking a destination, and checking a live result are different jobs. A Catalog match is useful for comparison but is not required. A missing destination or deployment is shown as not run or blocked, not as a failed configuration.</p>
     <div class="card"><table>
         <thead><tr><th>Question</th><th>Current answer</th><th>What it needs</th><th>Status</th></tr></thead>
-        <tbody><tr><td><strong>What do I have?</strong></td><td>Inspect the helm source, choices, locks, and any existing output before selecting a destination.</td><td>Destination access: no<br>Selected configuration deployed: no</td><td>Available to inspect<br><span class="small">evidence recorded</span></td></tr><tr><td><strong>What will it produce?</strong></td><td>Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.</td><td>Destination access: no<br>Selected configuration deployed: no</td><td>Checked: passed<br><span class="small">evidence recorded</span></td></tr><tr><td><strong>Can this destination accept it?</strong></td><td>No destination answer is available yet because target facts or lifecycle handling are incomplete.</td><td>Destination access: yes<br>Selected configuration deployed: no</td><td>Answer pending<br><span class="small">evidence pending</span></td></tr><tr><td><strong>Did it work?</strong></td><td>No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.</td><td>Destination access: yes<br>Selected configuration deployed: yes</td><td>Not run<br><span class="small">no run recorded</span></td></tr></tbody>
+        <tbody><tr><td><strong>What do I have?</strong></td><td>Inspect the helm source, choices, locks, and any existing output before selecting a destination.</td><td>Destination access: no <br>Selected configuration deployed: no</td><td>Available to inspect <br><span class="small">evidence recorded</span></td></tr><tr><td><strong>What will it produce?</strong></td><td>Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.</td><td>Destination access: no <br>Selected configuration deployed: no</td><td>Checked: passed <br><span class="small">evidence recorded</span></td></tr><tr><td><strong>Can this destination accept it?</strong></td><td>No destination answer is available yet because target facts or lifecycle handling are incomplete.</td><td>Destination access: yes <br>Selected configuration deployed: no</td><td>Answer pending <br><span class="small">evidence pending</span></td></tr><tr><td><strong>Did it work?</strong></td><td>No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.</td><td>Destination access: yes <br>Selected configuration deployed: yes</td><td>Not run <br><span class="small">no run recorded</span></td></tr></tbody>
       </table></div>
       <style>
         table { border-collapse: collapse; width: 100%; }
@@ -684,7 +856,7 @@
       <p>If new Helm values create a useful starting configuration, record another base variant with its own inputs and checks. If one environment changes a field after rendering, record that change in a ConfigHub variant.</p>
       <div class="card"><table>
         <thead><tr><th>Key</th><th>Where to look first</th><th>What it means</th></tr></thead>
-        <tbody><tr><td>Package users pull</td><td><code>oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nats-surveyor:0.20.9@sha256:7d989d267c54979f5cfdc133ac9f83ea6fd520a649aa584651c60c46bc29ca4d</code></td><td>The exact installer package for this chart version. The version tag is readable, and the manifest digest makes a published pull immutable. Public catalog package refs are published in Google Artifact Registry with anonymous read access. No ConfigHub account or Google registry login is needed for the local setup path.</td></tr><tr><td>Required before apply</td><td>None recorded for the recommended base variant.<br>No separate setup command recorded.</td><td>External resources the recommended base variant expects, such as an existing Secret, namespace, CRD, or target fact.</td></tr><tr><td>Kubernetes objects</td><td><a href="../../recipes/nats/surveyor/0.20.9/revisions/default/r001/rendered/release-objects.yaml">full rendered YAML</a></td><td>The full YAML captured from this base variant. It is the output of the render.</td></tr><tr><td>Render record</td><td><a href="../../data/helm-render-intents/intents/nats-surveyor-0-20-9-default.yaml">default render intent</a></td><td>The Helm inputs and evidence links that explain how the output was produced.</td></tr><tr><td>Complete starting record</td><td><a href="../../data/base-variant-records/records/nats-surveyor-0-20-9-default.yaml">default base-variant record</a></td><td>The record that connects the Helm inputs, Kubernetes objects, remaining requirements, setup work, checks, and OCI status.</td></tr><tr><td>Hooks, CRDs, and setup work</td><td><a href="#lifecycle">this page's setup section</a></td><td>Instructions and decisions for hooks, CRDs, generated Secrets, setup jobs, cluster requirements, or blockers.</td></tr></tbody>
+        <tbody><tr><td>Package users pull</td><td><code>oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450</code></td><td>The exact installer package for this chart version. The version tag is readable, and the manifest digest makes a published pull immutable. Catalog packages are published on GitHub's registry, ghcr.io/confighub/workshop-packages, with anonymous read access. Installing one into a Space needs a ConfigHub sign-in; the local setup path needs no account and no registry login.</td></tr><tr><td>Required before apply</td><td>None recorded for the recommended base variant.<br>No separate setup command recorded.</td><td>External resources the recommended base variant expects, such as an existing Secret, namespace, CRD, or target fact.</td></tr><tr><td>Kubernetes objects</td><td><a href="../../recipes/nats/surveyor/0.20.9/revisions/default/r001/rendered/release-objects.yaml">full rendered YAML</a></td><td>The full YAML captured from this base variant. It is the output of the render.</td></tr><tr><td>Render record</td><td><a href="../../data/helm-render-intents/intents/nats-surveyor-0-20-9-default.yaml">default render intent</a></td><td>The Helm inputs and evidence links that explain how the output was produced.</td></tr><tr><td>Complete starting record</td><td><a href="../../data/base-variant-records/records/nats-surveyor-0-20-9-default.yaml">default base-variant record</a></td><td>The record that connects the Helm inputs, Kubernetes objects, remaining requirements, setup work, checks, and OCI status.</td></tr><tr><td>Hooks, CRDs, and setup work</td><td><a href="#lifecycle">this page's setup section</a></td><td>Instructions and decisions for hooks, CRDs, generated Secrets, setup jobs, cluster requirements, or blockers.</td></tr></tbody>
       </table></div>
       <style>
         table { border-collapse: collapse; width: 100%; }
@@ -705,25 +877,30 @@
       <h2 id="run-this">Try This Chart</h2>
       <p>Review <strong>default</strong> before use. If a card says review or preparation is needed, treat that as a real limit rather than a ready install.</p>
       <div class="card">
+        <h3>Install it into ConfigHub</h3>
+        <pre><code>cub package install oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9 --space nats-surveyor --namespace default</code></pre>
+        <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <code>cub package install</code> is part of cub, with no plugin to add. <a href="../packages.html">How packages work</a>.</p>
+        <p>The rest of this card renders the same package on your machine, without a Space.</p>
         <h3>Package image</h3>
-        <p><strong>Exact package:</strong> <code>oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nats-surveyor:0.20.9@sha256:7d989d267c54979f5cfdc133ac9f83ea6fd520a649aa584651c60c46bc29ca4d</code><br><span style="color:var(--muted);font-size:.9rem">publication receipt recorded · <a href="../../runs/installer-oci/nats-surveyor/0.20.9/installer-package-publication-receipt.yaml">open the exact publication receipt</a></span></p>
-        <p>Readable version tag: <code>oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nats-surveyor:0.20.9</code>. The package is pinned so a republished tag cannot change what you get. The command below uses the exact manifest digest, so <code>cub installer</code> refuses different package bytes.</p>
+        <p><strong>Exact package:</strong> <code>oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450</code><br><span style="color:var(--muted);font-size:.9rem">published on GitHub's registry; publication receipt recorded · <a href="../../runs/ghcr-packages/nats-surveyor/v0.20.9.yaml">open the exact publication receipt</a></span></p>
+        <p>Readable version tag: <code>oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9</code>. The package is pinned so a republished tag cannot change what you get. The command below uses the exact manifest digest, so <code>cub installer</code> refuses different package bytes.</p>
         <h3>Check the package identity</h3>
-        <pre><code>cub installer inspect oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nats-surveyor:0.20.9@sha256:7d989d267c54979f5cfdc133ac9f83ea6fd520a649aa584651c60c46bc29ca4d --json</code></pre>
+        <pre><code>cub installer inspect oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450 --json</code></pre>
         <h3>Read how each configuration was made</h3>
-        <pre><code>cub installer pull 'oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nats-surveyor:0.20.9@sha256:7d989d267c54979f5cfdc133ac9f83ea6fd520a649aa584651c60c46bc29ca4d' --work-dir ./package-review
+        <pre><code>cub installer pull 'oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450' --work-dir ./package-review
 less ./package-review/package/records/README.md</code></pre>
         <p>The package's <code>records/</code> directory connects every base to its source choices, Helm render intent, Kubernetes objects, prerequisites, lifecycle work, and checks. These are supporting records, not Kubernetes objects.</p>
         <details>
         <summary><strong>Verify the package publisher</strong></summary>
-        <p>Run this command with <code>cosign</code>. It checks the expected publisher, the exact manifest digest, and the package annotations.</p>
-        <pre><code>cosign verify --certificate-identity helm-expt-package-signer@nth-fort-499605-q5.iam.gserviceaccount.com --certificate-oidc-issuer https://accounts.google.com --annotations confighub.com/package-path=packages/nats/surveyor/0.20.9 --annotations confighub.com/package-sha256=5fb53feeea148cb74518c3b31ee189c6a26b671174ccce9229e18f825c07a321 europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nats-surveyor:0.20.9@sha256:7d989d267c54979f5cfdc133ac9f83ea6fd520a649aa584651c60c46bc29ca4d</code></pre>
+        <p>Run this command with <code>cosign</code>. It checks that the package publish workflow on <code>main</code> of this repository signed this exact manifest digest.</p>
+        <pre><code>cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/nats-surveyor@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450</code></pre>
         <p>A valid signature identifies who signed these package bytes. It does not show that the configuration is suitable for your cluster; use this page's checks and setup instructions for that decision.</p>
-        <p><a href="../../runs/installer-oci-signatures/nats-surveyor/0.20.9/signature-receipt.yaml">Signature receipt</a> · <a href="../../runs/installer-oci-signatures/nats-surveyor/0.20.9/signature.sigstore.json">Sigstore bundle</a> · <a href="../d/docs/reference/installer-package-signing.html">How signature verification works</a></p>
+        <p><a href="../../runs/ghcr-packages/nats-surveyor/v0.20.9.yaml">Publication receipt</a> · <a href="https://github.com/confighub/helm-expt/blob/main/.github/workflows/packages-publish.yml">Publish workflow</a></p>
       </details>
-        <p>Public catalog package refs are published in Google Artifact Registry with anonymous read access. No ConfigHub account or Google registry login is needed for the local setup path.</p>
+      <p><strong>Earlier location.</strong> <code>oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nats-surveyor:0.20.9@sha256:7d989d267c54979f5cfdc133ac9f83ea6fd520a649aa584651c60c46bc29ca4d</code>, the Google registry copy this package was first published to, signed by a Google service account (<a href="../../runs/installer-oci-signatures/nats-surveyor/0.20.9/signature-receipt.yaml">signature receipt</a>). It stays readable; the package above is the one the Catalog names.</p>
+        <p>Catalog packages are published on GitHub's registry, ghcr.io/confighub/workshop-packages, with anonymous read access. Installing one into a Space needs a ConfigHub sign-in; the local setup path needs no account and no registry login.</p>
         <h3>First recorded command</h3>
-        <p><code>cub installer setup --pull oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nats-surveyor:0.20.9@sha256:7d989d267c54979f5cfdc133ac9f83ea6fd520a649aa584651c60c46bc29ca4d --base default --work-dir ./nats-surveyor-0-20-9-default --non-interactive --namespace default</code></p>
+        <p><code>cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450 --base default --work-dir ./nats-surveyor-0-20-9-default --non-interactive --namespace default</code></p>
         <details title="Additional scripts: apply it or upload it"><summary><strong>Advanced: apply it or upload it</strong></summary><p>Run the whole sequence as one script, prerequisites included: <a href="../sh/nats-surveyor-0-20-9/default/try.sh">try.sh</a> renders and applies to Kubernetes without an account; <a href="../sh/nats-surveyor-0-20-9/default/confighub.sh">confighub.sh</a> renders and uploads to your ConfigHub Space.</p><p><strong>Before you run <code>try.sh</code>:</strong> it changes your current kubectl context. It runs the named prerequisites and applies the rendered objects. Read it first and use a disposable test cluster. <code>confighub.sh</code> does not apply anything to Kubernetes.</p></details>
         <h3>You should see something like this</h3>
         <p class="install-cub-note installer-command-note"><strong>Here is what the command does.</strong> cub installer is an open-source plugin for the cub CLI. cub installer setup pulls a catalog package and writes its Kubernetes files locally, leaving delivery to kubectl, Argo CD or Flux. The generated scripts stop before doing any work when the plugin or <code>kustomize</code> is missing.</p>
@@ -736,8 +913,8 @@ use the chart option cards below to check pass, watch, blocked, and prerequisite
 
     <section class="entry-steps" aria-labelledby="use-in-confighub">
       <h2 id="use-in-confighub">Use this entry in ConfigHub</h2>
-      <p>Every Catalog entry page carries these five steps in this order. Each step says what the Catalog has run for this entry, and a step with a missing precondition gives no command.</p>
-      <p>Steps 1 and 2 need no account. <a href="../try.html#install-cub">Install the cub CLI</a> before any <code>cub</code> command. Step 2 uses <code>cub config diff</code>, which <code>cub plugin install confighub/cub-workshop@v0.6.61</code> adds. This page covers 2 entries, so open the one you want. A <a href="../d/docs/user/live-walk-entry-steps-2026-10-08.html">live walk on 2026-10-08</a> ran steps 3 to 5 for <code>bitnami-nginx-24-0-2-http-clusterip</code> and <code>nvidia-gpu-operator-v26-3-3-default</code>. These commands carry the changes that walk needed. It is a dated log and no receipt, so no state on this page rests on it.</p>
+      <p>Every Catalog entry follows the same five-step model across Helm, NVIDIA AICR, Timoni, and YAML, whether run by you or your agent. Steps 1 and 2 inspect and diff rendered objects locally with no account; steps 3 to 5 load a ConfigHub base, customize variants, and deliver via OCI.</p>
+      <p><a href="../try.html#install-cub">Install the cub CLI</a> before running <code>cub</code> commands. Only step 2 needs a plugin: <code>cub config diff</code> comes from <code>cub plugin install confighub/cub-workshop@v0.6.61</code>. Expand any of the 2 entries below. Command syntax for steps 3 to 5 comes from a <a href="../d/docs/user/live-walk-entry-steps-2026-10-08.html">recorded CLI walkthrough (2026-10-08)</a>, and applies to this entry only where a step badge says Run.</p>
       <details class="entry-steps-base" data-entry-steps="nats-surveyor-0-20-9-default" open>
         <summary>Helm chart, base <strong>default</strong>, version 0.20.9</summary>
         <details class="entry-inputs" data-entry-inputs="nats-surveyor-0-20-9-default" open>
@@ -781,10 +958,10 @@ c39b6dd56b5c2dfaedd3860e71d1eaaed9083354b35e4cef70eae6f9b982a7b1  nats-surveyor-
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># preview the upload of the published bundle; nothing is written</span>
-<span class="term-prompt">$</span> cub variant upload --dry-run --component nats-surveyor --variant default --space nats-surveyor-0-20-9-default --namespace default oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-nats-surveyor-0-20-9-default:latest@sha256:bd7564515428f465b63349ccc53ad91528f9dfefc38e2b78e74ef499e28c62be
+<span class="term-prompt">$</span> cub variant upload --dry-run --component nats-surveyor --variant default --space nats-surveyor-0-20-9-default --namespace default oci://ghcr.io/confighub/configs/catalog/catalog-nats-surveyor-0-20-9-default:bundle-bd7564515428@sha256:bd7564515428f465b63349ccc53ad91528f9dfefc38e2b78e74ef499e28c62be
 
 <span class="term-comment"># upload the bundle as a base Space of Units</span>
-<span class="term-prompt">$</span> cub variant upload --component nats-surveyor --variant default --space nats-surveyor-0-20-9-default --namespace default oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-nats-surveyor-0-20-9-default:latest@sha256:bd7564515428f465b63349ccc53ad91528f9dfefc38e2b78e74ef499e28c62be</code></pre>
+<span class="term-prompt">$</span> cub variant upload --component nats-surveyor --variant default --space nats-surveyor-0-20-9-default --namespace default oci://ghcr.io/confighub/configs/catalog/catalog-nats-surveyor-0-20-9-default:bundle-bd7564515428@sha256:bd7564515428f465b63349ccc53ad91528f9dfefc38e2b78e74ef499e28c62be</code></pre>
         </div>
         <div class="entry-step" data-step="deploy" data-state="not-run-for-this-entry">
           <h3>4. Deploy it <span class="status open">Not run for this entry</span></h3>
@@ -798,7 +975,7 @@ c39b6dd56b5c2dfaedd3860e71d1eaaed9083354b35e4cef70eae6f9b982a7b1  nats-surveyor-
         </div>
         <div class="entry-step" data-step="promote" data-state="run-for-this-entry">
           <h3>5. Promote a change <span class="status good">Run for this entry</span></h3>
-          <p>A promotion ran for this entry. Promotion carries a change in the base to the dev variant. The base changes when you edit a Unit or upload a newer version into the same Space. <a href="../d/docs/user/live-walk-bundle-route-2026-11-02.html">Read the log of the live walk on 2026-11-02</a> · <a href="https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/nats-surveyor-0-20-9-default.yaml">Read the record that states this</a>.</p>
+          <p>A promotion ran for this entry. Promotion copies a reviewed change from the shared base configuration to the dev environment variant without re-running Helm. <a href="../d/docs/user/live-walk-bundle-route-2026-11-02.html">Read the log of the live walk on 2026-11-02</a> · <a href="https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/nats-surveyor-0-20-9-default.yaml">Read the record that states this</a>.</p>
           <p>The promotion changes the dev Space and publishes nothing. The change reaches the cluster only after the publish. In a run on another entry, an edit made to the variant survived the promotion.</p>
           <pre class="terminal-body"><code><span class="term-comment"># preview what the dev variant would take from the base</span>
 <span class="term-prompt">$</span> cub variant promote nats-surveyor-0-20-9-default-dev --dry-run -o mutations
@@ -853,10 +1030,10 @@ c39b6dd56b5c2dfaedd3860e71d1eaaed9083354b35e4cef70eae6f9b982a7b1  nats-surveyor-
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># preview the upload of the published bundle; nothing is written</span>
-<span class="term-prompt">$</span> cub variant upload --dry-run --component nats-surveyor --variant default-reviewed --space nats-surveyor-0-20-9-default-reviewed --namespace default oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-nats-surveyor-0-20-9-default-reviewed:latest@sha256:34ff9a186ba2351c0e8b7dfe9c8df5e06add8c4663f5dd3df291e4e7d5e9c156
+<span class="term-prompt">$</span> cub variant upload --dry-run --component nats-surveyor --variant default-reviewed --space nats-surveyor-0-20-9-default-reviewed --namespace default oci://ghcr.io/confighub/configs/catalog/catalog-nats-surveyor-0-20-9-default-reviewed:bundle-34ff9a186ba2@sha256:34ff9a186ba2351c0e8b7dfe9c8df5e06add8c4663f5dd3df291e4e7d5e9c156
 
 <span class="term-comment"># upload the bundle as a base Space of Units</span>
-<span class="term-prompt">$</span> cub variant upload --component nats-surveyor --variant default-reviewed --space nats-surveyor-0-20-9-default-reviewed --namespace default oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-nats-surveyor-0-20-9-default-reviewed:latest@sha256:34ff9a186ba2351c0e8b7dfe9c8df5e06add8c4663f5dd3df291e4e7d5e9c156</code></pre>
+<span class="term-prompt">$</span> cub variant upload --component nats-surveyor --variant default-reviewed --space nats-surveyor-0-20-9-default-reviewed --namespace default oci://ghcr.io/confighub/configs/catalog/catalog-nats-surveyor-0-20-9-default-reviewed:bundle-34ff9a186ba2@sha256:34ff9a186ba2351c0e8b7dfe9c8df5e06add8c4663f5dd3df291e4e7d5e9c156</code></pre>
         </div>
         <div class="entry-step" data-step="deploy" data-state="not-run-for-this-entry">
           <h3>4. Deploy it <span class="status open">Not run for this entry</span></h3>
@@ -870,7 +1047,7 @@ c39b6dd56b5c2dfaedd3860e71d1eaaed9083354b35e4cef70eae6f9b982a7b1  nats-surveyor-
         </div>
         <div class="entry-step" data-step="promote" data-state="run-for-this-entry">
           <h3>5. Promote a change <span class="status good">Run for this entry</span></h3>
-          <p>A promotion ran for this entry. Promotion carries a change in the base to the dev variant. The base changes when you edit a Unit or upload a newer version into the same Space. <a href="../d/docs/user/live-walk-bundle-route-2026-11-02.html">Read the log of the live walk on 2026-11-02</a> · <a href="https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/nats-surveyor-0-20-9-default-reviewed.yaml">Read the record that states this</a>.</p>
+          <p>A promotion ran for this entry. Promotion copies a reviewed change from the shared base configuration to the dev environment variant without re-running Helm. <a href="../d/docs/user/live-walk-bundle-route-2026-11-02.html">Read the log of the live walk on 2026-11-02</a> · <a href="https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/nats-surveyor-0-20-9-default-reviewed.yaml">Read the record that states this</a>.</p>
           <p>The promotion changes the dev Space and publishes nothing. The change reaches the cluster only after the publish. In a run on another entry, an edit made to the variant survived the promotion.</p>
           <pre class="terminal-body"><code><span class="term-comment"># preview what the dev variant would take from the base</span>
 <span class="term-prompt">$</span> cub variant promote nats-surveyor-0-20-9-default-reviewed-dev --dry-run -o mutations
@@ -882,7 +1059,7 @@ c39b6dd56b5c2dfaedd3860e71d1eaaed9083354b35e4cef70eae6f9b982a7b1  nats-surveyor-
 <span class="term-prompt">$</span> cub release publish nats-surveyor-0-20-9-default-reviewed-dev</code></pre>
         </div>
       </details>
-      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span>These steps are the <code>nextSteps</code> array of <a href="../listings/nats-surveyor-0-20-9-default.json">nats-surveyor-0-20-9-default.json</a>, <a href="../listings/nats-surveyor-0-20-9-default-reviewed.json">nats-surveyor-0-20-9-default-reviewed.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
+      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span> These steps are the <code>nextSteps</code> array of <a href="../listings/nats-surveyor-0-20-9-default.json">nats-surveyor-0-20-9-default.json</a>, <a href="../listings/nats-surveyor-0-20-9-default-reviewed.json">nats-surveyor-0-20-9-default-reviewed.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
     </section>
 
     <section aria-labelledby="after-render">
@@ -943,7 +1120,7 @@ c39b6dd56b5c2dfaedd3860e71d1eaaed9083354b35e4cef70eae6f9b982a7b1  nats-surveyor-
           <dt>Status</dt><dd>Available in the catalog</dd>
           <dt>Helm values</dt><dd><a href="../../recipes/nats/surveyor/0.20.9/effective-values.yaml">effective-values.yaml</a></dd>
           <dt>ConfigHub changes</dt><dd>None in this catalog base. After upload, read Unit revision history or the derived variant.</dd>
-          <dt>How to run</dt><dd><code>cub installer setup --pull oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nats-surveyor:0.20.9@sha256:7d989d267c54979f5cfdc133ac9f83ea6fd520a649aa584651c60c46bc29ca4d --base default --work-dir ./nats-surveyor-0-20-9-default --non-interactive --namespace default</code></dd>
+          <dt>How to run</dt><dd><code>cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450 --base default --work-dir ./nats-surveyor-0-20-9-default --non-interactive --namespace default</code></dd>
           <dt>Scripts</dt><dd><a href="../sh/nats-surveyor-0-20-9/default/try.sh">try.sh</a> renders, settles the prerequisites in order, and applies with kubectl; <a href="../sh/nats-surveyor-0-20-9/default/confighub.sh">confighub.sh</a> renders and uploads to your ConfigHub Space.</dd>
           <dt>Evidence</dt><dd>ConfigHub upload and variant receipt</dd>
           <dt>Hooks/actions</dt><dd>No separate hook or action for this row.</dd>
@@ -970,7 +1147,7 @@ c39b6dd56b5c2dfaedd3860e71d1eaaed9083354b35e4cef70eae6f9b982a7b1  nats-surveyor-
           <dt>Status</dt><dd>Available in the catalog</dd>
           <dt>Helm values</dt><dd><a href="../../recipes/nats/surveyor/0.20.9/effective-values.yaml">effective-values.yaml</a></dd>
           <dt>ConfigHub changes</dt><dd>None in this catalog base. After upload, read Unit revision history or the derived variant.</dd>
-          <dt>How to run</dt><dd><code>cub installer setup --pull oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nats-surveyor:0.20.9@sha256:7d989d267c54979f5cfdc133ac9f83ea6fd520a649aa584651c60c46bc29ca4d --base default-reviewed --work-dir ./nats-surveyor-0-20-9-default-reviewed --non-interactive --namespace default</code></dd>
+          <dt>How to run</dt><dd><code>cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450 --base default-reviewed --work-dir ./nats-surveyor-0-20-9-default-reviewed --non-interactive --namespace default</code></dd>
           <dt>Scripts</dt><dd><a href="../sh/nats-surveyor-0-20-9/default-reviewed/try.sh">try.sh</a> renders, settles the prerequisites in order, and applies with kubectl; <a href="../sh/nats-surveyor-0-20-9/default-reviewed/confighub.sh">confighub.sh</a> renders and uploads to your ConfigHub Space.</dd>
           <dt>Evidence</dt><dd>ConfigHub upload and variant receipt</dd>
           <dt>Hooks/actions</dt><dd>No separate hook or action for this row.</dd>
@@ -1113,7 +1290,7 @@ c39b6dd56b5c2dfaedd3860e71d1eaaed9083354b35e4cef70eae6f9b982a7b1  nats-surveyor-
       <p>No special operating guide is assigned for this chart. Use the configuration status and test results on this page.</p>
       <div class="card"><table>
         <thead><tr><th>Question</th><th>Current answer</th></tr></thead>
-        <tbody><tr><td>User status</td><td>Works with operator review</td></tr><tr><td>Can I use it?</td><td>Tests and useful configurations exist, but the catalog review is not finished.</td></tr><tr><td>First base</td><td>default</td></tr><tr><td>Exact installer package</td><td><code>oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/nats-surveyor:0.20.9@sha256:7d989d267c54979f5cfdc133ac9f83ea6fd520a649aa584651c60c46bc29ca4d</code></td></tr><tr><td>Tests completed</td><td>Tests complete; ready for catalog review (render parity 2/2; Local live 0/2; Live parity 0/2)</td></tr><tr><td>Coverage</td><td>Partial</td></tr><tr><td>You must provide</td><td>nothing beyond a cluster and namespace</td></tr><tr><td>What the tools record</td><td>exact rendered objects with render parity and receipts; optional chart inputs handled by reviewed base configurations</td></tr><tr><td>Next action</td><td>run catalog promotion review</td></tr></tbody>
+        <tbody><tr><td>User status</td><td>Works with operator review</td></tr><tr><td>Can I use it?</td><td>Tests and useful configurations exist, but the catalog review is not finished.</td></tr><tr><td>First base</td><td>default</td></tr><tr><td>Exact installer package</td><td><code>oci://ghcr.io/confighub/workshop-packages/nats-surveyor:v0.20.9@sha256:61b976981244b85fa2ffae297c1b70f3501ab37391163c47882d51be2d17c450</code></td></tr><tr><td>Tests completed</td><td>Tests complete; ready for catalog review (render parity 2/2; Local live 0/2; Live parity 0/2)</td></tr><tr><td>Coverage</td><td>Partial</td></tr><tr><td>You must provide</td><td>nothing beyond a cluster and namespace</td></tr><tr><td>What the tools record</td><td>exact rendered objects with render parity and receipts; optional chart inputs handled by reviewed base configurations</td></tr><tr><td>Next action</td><td>run catalog promotion review</td></tr></tbody>
       </table></div>
       <style>
         table { border-collapse: collapse; width: 100%; }
@@ -1133,7 +1310,7 @@ c39b6dd56b5c2dfaedd3860e71d1eaaed9083354b35e4cef70eae6f9b982a7b1  nats-surveyor-
         <tbody><tr>
           <td data-label="Question">Can I pull these exact package bytes again?</td>
           <td data-label="Status">Checked</td>
-          <td data-label="Evidence"><a href="https://github.com/confighub/helm-expt/blob/main/runs/installer-oci/nats-surveyor/0.20.9/installer-package-publication-receipt.yaml">Package receipt</a></td>
+          <td data-label="Evidence"><a href="https://github.com/confighub/helm-expt/blob/main/runs/ghcr-packages/nats-surveyor/v0.20.9.yaml">Evidence</a></td>
         </tr><tr>
           <td data-label="Question">What does this chart contain?</td>
           <td data-label="Status">Partly checked</td>
@@ -1290,7 +1467,6 @@ c39b6dd56b5c2dfaedd3860e71d1eaaed9083354b35e4cef70eae6f9b982a7b1  nats-surveyor-
   openLinkedPlan();
 })();</script>
 </div>
-<nav class="cw-toc" aria-label="On this page and where next"><p class="cw-nav-title">On this page</p><ul><li><a href="#pillars-here">What this page gives you</a></li><li><a href="#summary">What To Use</a></li><li><a href="#assessment-questions">Four Separate Questions</a></li><li><a href="#setting-sources">Where This Chart's Settings Come From</a></li><li><a href="#flattening">What This Chart Contains</a></li><li><a href="#render-record-route">What The Starting Configuration Records</a></li><li><a href="#run-this">Try This Chart</a></li><li><a href="#use-in-confighub">Use this entry in ConfigHub</a></li><li><a href="#after-render">After You Render It</a></li><li><a href="#matrix-options">Available Configurations</a></li><li><a href="#shared-local-checks">Local Configuration Checks</a></li><li><a href="#images-pulled">Images This Chart Pulls</a></li><li><a href="#adoption-caveats">First-Run Caveats</a></li><li><a href="#playbooks">Advice And Current Status</a></li><li><a href="#proof">What Has Been Tested</a></li><li><a href="#quirks">What You Must Provide</a></li><li><a href="#lifecycle">Hooks, CRDs, And Setup Work</a></li><li><a href="#production">Before Production</a></li><li><a href="#files">Source And Evidence Files</a></li><li><a href="#technical-notes">Technical notes and disclaimers</a></li></ul><p class="cw-nav-title cw-next-title">Where next</p><ul><li><a href="../stack.html">Every stack &rarr;</a></li></ul></nav>
 </div>
 </body>
 </html>

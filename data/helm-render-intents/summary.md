@@ -10,15 +10,15 @@ The generator emits files only for real base rows in the master matrix. Candidat
 
 | Measure | Count |
 | --- | ---: |
-| Real base rows in the matrix | 344 |
-| Generated HelmRenderIntent objects | 344 |
+| Real base rows in the matrix | 365 |
+| Generated HelmRenderIntent objects | 365 |
 | Candidate/custom-discussion rows skipped | 67 |
 | Intents with lifecycle routes attached | 28 |
 | Intents whose routes name the Argo CD and Flux handling | 28 |
-| Intents with target facts declared by the base variant | 165 |
+| Intents with target facts declared by the base variant | 172 |
 | Intents with action records from observed prerequisite failures | 27 |
 | Lifecycle contract gaps named for follow-up | 17 |
-| Target-prerequisite reviews still missing | 167 |
+| Target-prerequisite reviews still missing | 181 |
 
 ## Contract Coverage
 
@@ -28,12 +28,12 @@ Every render intent now states whether its lifecycle and target-prerequisite con
 | --- | ---: |
 | `actionable-gap` | 17 |
 | `attached` | 12 |
-| `no-route-required` | 315 |
+| `no-route-required` | 336 |
 
 | Target-prerequisite state | Intents |
 | --- | ---: |
-| `actionable-gap` | 167 |
-| `attached` | 154 |
+| `actionable-gap` | 181 |
+| `attached` | 161 |
 | `attached-with-observed-actions` | 11 |
 | `no-target-facts-required` | 12 |
 
@@ -43,8 +43,8 @@ Open [contract-gaps.md](./contract-gaps.md) for the exact bases that still need 
 
 | Layer | Intents |
 | --- | ---: |
-| F2a | 165 |
-| F2b | 179 |
+| F2a | 174 |
+| F2b | 191 |
 
 ## Model
 
@@ -79,11 +79,11 @@ A render variant is the captured output of one base render. Open `rendered/relea
 
 | Component | Base variant | Render intent | Full rendered YAML | Package OCI | Other render records | Why it exists |
 | --- | --- | --- | --- | --- | --- | --- |
-| bitnami/redis 25.5.3 | `default` | [bitnami-redis-25-5-3-default](./intents/bitnami-redis-25-5-3-default.yaml) | [release-objects.yaml](../../recipes/bitnami/redis/25.5.3/revisions/default/r001/rendered/release-objects.yaml) | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bitnami-redis:25.5.3@sha256:a216ce212424e05b341ef5000f1798e6014b72b8bc3dce9f315285871037af2a` | [revision](../../recipes/bitnami/redis/25.5.3/revisions/default/r001/variant-revision.yaml) and [package base](../../packages/bitnami/redis/25.5.3/bases/default) | The Redis default render. Use it to compare with the existing-secret render. |
-| bitnami/redis 25.5.3 | `reuse-existing-secret` | [bitnami-redis-25-5-3-reuse-existing-secret](./intents/bitnami-redis-25-5-3-reuse-existing-secret.yaml) | [release-objects.yaml](../../recipes/bitnami/redis/25.5.3/revisions/reuse-existing-secret/r001/rendered/release-objects.yaml) | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bitnami-redis:25.5.3@sha256:a216ce212424e05b341ef5000f1798e6014b72b8bc3dce9f315285871037af2a` | [revision](../../recipes/bitnami/redis/25.5.3/revisions/reuse-existing-secret/r001/variant-revision.yaml) and [package base](../../packages/bitnami/redis/25.5.3/bases/reuse-existing-secret) | A Redis render that points at an existing Secret instead of using generated password material. |
-| argo-cd/argo-cd 9.5.15 | `no-crds` | [argo-cd-argo-cd-9-5-15-no-crds](./intents/argo-cd-argo-cd-9-5-15-no-crds.yaml) | [release-objects.yaml](../../recipes/argo-cd/argo-cd/9.5.15/revisions/no-crds/r001/rendered/release-objects.yaml) | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/argo-cd-argo-cd:9.5.15@sha256:9ec6bd1950e4b8b300ac61a62b85943a462dd7fc80d64e5bc79995f054c2ce4d` | [revision](../../recipes/argo-cd/argo-cd/9.5.15/revisions/no-crds/r001/variant-revision.yaml) and [package base](../../packages/argo-cd/argo-cd/9.5.15/bases/no-crds) | An Argo CD render that keeps CRDs out of this base so CRD ordering can be handled explicitly. |
-| prometheus-community/kube-prometheus-stack 85.3.3 | `no-crds` | [prometheus-community-kube-prometheus-stack-85-3-3-no-crds](./intents/prometheus-community-kube-prometheus-stack-85-3-3-no-crds.yaml) | [release-objects.yaml](../../recipes/prometheus-community/kube-prometheus-stack/85.3.3/revisions/no-crds/r001/rendered/release-objects.yaml) | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/prometheus-community-kube-prometheus-stack:85.3.3@sha256:d2da5e6ee7bb7cebe256d494b67a05911b940d1a1c69793886a9e99e60112b85` | [revision](../../recipes/prometheus-community/kube-prometheus-stack/85.3.3/revisions/no-crds/r001/variant-revision.yaml) and [package base](../../packages/prometheus-community/kube-prometheus-stack/85.3.3/bases/no-crds) | A kube-prometheus-stack render with CRDs owned outside the base and seven recorded lifecycle routes. |
-| prometheus-community/prometheus 29.8.0 | `server-only-ephemeral` | [prometheus-community-prometheus-29-8-0-server-only-ephemeral](./intents/prometheus-community-prometheus-29-8-0-server-only-ephemeral.yaml) | [release-objects.yaml](../../recipes/prometheus-community/prometheus/29.8.0/revisions/server-only-ephemeral/r001/rendered/release-objects.yaml) | `oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/prometheus-community-prometheus:29.8.0@sha256:2e329a09d75c78f2b078df4314a18a7ef1259082bc7f0cca9a62642e62113af3` | [revision](../../recipes/prometheus-community/prometheus/29.8.0/revisions/server-only-ephemeral/r001/variant-revision.yaml) and [package base](../../packages/prometheus-community/prometheus/29.8.0/bases/server-only-ephemeral) | A Prometheus render for the server path without the extra default components. |
+| bitnami/redis 25.5.3 | `default` | [bitnami-redis-25-5-3-default](./intents/bitnami-redis-25-5-3-default.yaml) | [release-objects.yaml](../../recipes/bitnami/redis/25.5.3/revisions/default/r001/rendered/release-objects.yaml) | `oci://ghcr.io/confighub/workshop-packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f` | [revision](../../recipes/bitnami/redis/25.5.3/revisions/default/r001/variant-revision.yaml) and [package base](../../packages/bitnami/redis/25.5.3/bases/default) | The Redis default render. Use it to compare with the existing-secret render. |
+| bitnami/redis 25.5.3 | `reuse-existing-secret` | [bitnami-redis-25-5-3-reuse-existing-secret](./intents/bitnami-redis-25-5-3-reuse-existing-secret.yaml) | [release-objects.yaml](../../recipes/bitnami/redis/25.5.3/revisions/reuse-existing-secret/r001/rendered/release-objects.yaml) | `oci://ghcr.io/confighub/workshop-packages/bitnami-redis:v25.5.3@sha256:f5e5253f42772718b159244b55ec68ba6526484fea540224f1a110aa6e763a8f` | [revision](../../recipes/bitnami/redis/25.5.3/revisions/reuse-existing-secret/r001/variant-revision.yaml) and [package base](../../packages/bitnami/redis/25.5.3/bases/reuse-existing-secret) | A Redis render that points at an existing Secret instead of using generated password material. |
+| argo-cd/argo-cd 9.5.15 | `no-crds` | [argo-cd-argo-cd-9-5-15-no-crds](./intents/argo-cd-argo-cd-9-5-15-no-crds.yaml) | [release-objects.yaml](../../recipes/argo-cd/argo-cd/9.5.15/revisions/no-crds/r001/rendered/release-objects.yaml) | `oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v9.5.15@sha256:99905bdd2e18e2a2dd221b57a9ced594e610b7db551ae5667e935be17f5b798e` | [revision](../../recipes/argo-cd/argo-cd/9.5.15/revisions/no-crds/r001/variant-revision.yaml) and [package base](../../packages/argo-cd/argo-cd/9.5.15/bases/no-crds) | An Argo CD render that keeps CRDs out of this base so CRD ordering can be handled explicitly. |
+| prometheus-community/kube-prometheus-stack 85.3.3 | `no-crds` | [prometheus-community-kube-prometheus-stack-85-3-3-no-crds](./intents/prometheus-community-kube-prometheus-stack-85-3-3-no-crds.yaml) | [release-objects.yaml](../../recipes/prometheus-community/kube-prometheus-stack/85.3.3/revisions/no-crds/r001/rendered/release-objects.yaml) | `oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v85.3.3@sha256:27200adce3d7c5fa9cde7d9e8219d605c6b7c14e092925e69c208784cdd6c2cf` | [revision](../../recipes/prometheus-community/kube-prometheus-stack/85.3.3/revisions/no-crds/r001/variant-revision.yaml) and [package base](../../packages/prometheus-community/kube-prometheus-stack/85.3.3/bases/no-crds) | A kube-prometheus-stack render with CRDs owned outside the base and seven recorded lifecycle routes. |
+| prometheus-community/prometheus 29.8.0 | `server-only-ephemeral` | [prometheus-community-prometheus-29-8-0-server-only-ephemeral](./intents/prometheus-community-prometheus-29-8-0-server-only-ephemeral.yaml) | [release-objects.yaml](../../recipes/prometheus-community/prometheus/29.8.0/revisions/server-only-ephemeral/r001/rendered/release-objects.yaml) | `oci://ghcr.io/confighub/workshop-packages/prometheus:v29.8.0@sha256:879053950be6c46c8ed5c0043c143b752f9cf1de9ac0ad3c462178690771f5e5` | [revision](../../recipes/prometheus-community/prometheus/29.8.0/revisions/server-only-ephemeral/r001/variant-revision.yaml) and [package base](../../packages/prometheus-community/prometheus/29.8.0/bases/server-only-ephemeral) | A Prometheus render for the server path without the extra default components. |
 
 ## Files
 

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="DM Sans, system-ui, -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11100f"/>
+      <stop offset="100%" stop-color="#1c1916"/>
+    </linearGradient>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f27138"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+
+  <text x="64" y="62" fill="#ff9c6e" font-size="15" font-weight="700" letter-spacing="2">SLIDE 6 · FLEET ROLLOUT EXAMPLE · NIST PQC</text>
+  <text x="64" y="106" fill="#faf8f5" font-size="34" font-weight="700">Upgrade TLS &amp; crypto across every cluster — via OCI</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(64,148)">
+    <rect x="0" y="0" width="316" height="328" rx="14" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="24" y="38" fill="#ff9c6e" font-size="13" font-weight="700" letter-spacing="1">1. PATCH SHARED BASE</text>
+    <text x="24" y="74" fill="#ffffff" font-size="22" font-weight="700">Fix once, keep overrides</text>
+    <text x="24" y="116" fill="#d6cfc4" font-size="15">• Query every service still on</text>
+    <text x="38" y="138" fill="#d6cfc4" font-size="15">legacy TLS / RSA ciphers</text>
+    <text x="24" y="176" fill="#d6cfc4" font-size="15">• Update shared base once to</text>
+    <text x="38" y="198" fill="#8ef2bd" font-size="14" font-family="monospace">ML-KEM / ML-DSA hybrid TLS</text>
+    <text x="24" y="236" fill="#d6cfc4" font-size="15">• Block legacy ciphers via Trigger</text>
+    <rect x="24" y="264" width="268" height="40" rx="8" fill="#11100f" stroke="#35312b"/>
+    <text x="158" y="289" fill="#ff9c6e" font-size="13" font-weight="600" text-anchor="middle">Per-team overrides preserved</text>
+  </g>
+
+  <line x1="386" y1="312" x2="418" y2="312" stroke="#f27138" stroke-width="2.5" marker-end="url(#arrOrange)"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(424,148)">
+    <rect x="0" y="0" width="316" height="328" rx="14" fill="#261b15" stroke="#f27138" stroke-width="2.5"/>
+    <text x="24" y="38" fill="#ff9c6e" font-size="13" font-weight="700" letter-spacing="1">2. VALIDATE &amp; APPROVE</text>
+    <text x="24" y="74" fill="#ffffff" font-size="22" font-weight="700">ConfigHub OCI Hub</text>
+    <text x="24" y="116" fill="#ffd4be" font-size="15">• Runs <tspan font-family="monospace">--validate-config</tspan></text>
+    <text x="38" y="138" fill="#ffd4be" font-size="15">+ PQC compliance Triggers</text>
+    <text x="24" y="176" fill="#ffd4be" font-size="15">• SecOps approves diff &amp; blast</text>
+    <text x="38" y="198" fill="#ffd4be" font-size="15">radius in <tspan fill="#8ef2bd" font-family="monospace">cub changeorder / cub variant approve</tspan></text>
+    <text x="24" y="236" fill="#8ef2bd" font-size="14" font-family="monospace">oci://.../pqc@sha256:...</text>
+    <rect x="24" y="264" width="268" height="40" rx="8" fill="#163626" stroke="#6ee7a8"/>
+    <text x="158" y="289" fill="#8ef2bd" font-size="13" font-weight="700" text-anchor="middle">1-digest rollback on any failure</text>
+  </g>
+
+  <!-- Split arrows -->
+  <line x1="746" y1="230" x2="788" y2="230" stroke="#f27138" stroke-width="2.5" marker-end="url(#arrOrange)"/>
+  <line x1="746" y1="394" x2="788" y2="394" stroke="#f27138" stroke-width="2.5" marker-end="url(#arrOrange)"/>
+
+  <!-- Step 3A -->
+  <g transform="translate(794,148)">
+    <rect x="0" y="0" width="342" height="154" rx="14" fill="#1c1a17" stroke="#4a443c" stroke-width="1.5"/>
+    <text x="22" y="36" fill="#ff9c6e" font-size="13" font-weight="700" letter-spacing="1">3A. SANDBOX REHEARSAL</text>
+    <text x="22" y="68" fill="#ffffff" font-size="19" font-weight="700">Verify before prod</text>
+    <text x="22" y="100" fill="#d6cfc4" font-size="14">Mount OCI bundle into PR previews</text>
+    <text x="22" y="124" fill="#d6cfc4" font-size="14">&amp; Daytona / google/ax sandboxes.</text>
+  </g>
+
+  <!-- Step 3B -->
+  <g transform="translate(794,322)">
+    <rect x="0" y="0" width="342" height="154" rx="14" fill="#1c1a17" stroke="#6ee7a8" stroke-width="1.5"/>
+    <text x="22" y="36" fill="#8ef2bd" font-size="13" font-weight="700" letter-spacing="1">3B. K8S FLEET ROLLOUT</text>
+    <text x="22" y="68" fill="#ffffff" font-size="19" font-weight="700">Roll across every cluster</text>
+    <text x="22" y="100" fill="#d6cfc4" font-size="14">Argo CD, Flux, Sveltos &amp; K8s 1.36</text>
+    <text x="22" y="124" fill="#8ef2bd" font-size="13" font-family="monospace">dev → staging → prod + cub audit</text>
+  </g>
+
+  <!-- Bottom compliance takeaway -->
+  <rect x="64" y="514" width="1072" height="72" rx="12" fill="#163626" stroke="#6ee7a8" stroke-width="1.5"/>
+  <text x="90" y="544" fill="#8ef2bd" font-size="14" font-weight="700" letter-spacing="1">INSTANT COMPLIANCE PROOF FOR CISO &amp; REGULATORS (cub audit):</text>
+  <text x="90" y="570" fill="#ffffff" font-size="15">One query proves which signed NIST PQC config digest is running across every app, sandbox, and cluster.</text>
+
+  <text x="64" y="632" fill="#b5aea3" font-size="14">confighub.com  ·  OCI Config Bundles + Policy Triggers + cub audit  ·  MIT AI Plugin v0.99.63</text>
+</svg>

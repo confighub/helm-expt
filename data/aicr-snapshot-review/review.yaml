@@ -221,9 +221,9 @@ spec:
       purpose: "Keep the two observations and their accepted interpretation as non-deployable Units for later comparison."
       commands:
         - "cub space create aicr-node-review --component aicr-node-state --variant reviewed --stage Review"
-        - "cub unit create --space aicr-node-review --provider None baseline-snapshot tests/fixtures/config-assessment/aicr-snapshot-baseline.yaml"
-        - "cub unit create --space aicr-node-review --provider None target-snapshot tests/fixtures/config-assessment/aicr-snapshot-target.yaml"
-        - "cub unit create --space aicr-node-review --provider None snapshot-review data/aicr-snapshot-review/review.yaml"
+        - "cub unit create --space aicr-node-review --unreleasable baseline-snapshot tests/fixtures/config-assessment/aicr-snapshot-baseline.yaml"
+        - "cub unit create --space aicr-node-review --unreleasable target-snapshot tests/fixtures/config-assessment/aicr-snapshot-target.yaml"
+        - "cub unit create --space aicr-node-review --unreleasable snapshot-review data/aicr-snapshot-review/review.yaml"
 status:
   result: "reviewed"
   decision: "The observed differences are compatible with the selected profiles. The target would have 2 findings if it were assigned the baseline profile."

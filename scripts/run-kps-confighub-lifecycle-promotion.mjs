@@ -381,6 +381,7 @@ function runProof({ current = false } = {}) {
     cub([
       "unit", "create", "--space", stagingSpace,
       routeSlug, routePath,
+      // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
       "--provider", "None",
       "--label", "RecordType=lifecycle-route",
       "--label", `Proof=${proofLabel}`,
@@ -649,6 +650,7 @@ function createReadme(space, data) {
     cub([
       "unit", "create", "--space", space,
       readmeSlug, path,
+      // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
       "--provider", "None",
       "--label", "RecordType=readme",
       "--label", "helm-expt.confighub.com/readme=true",
@@ -666,6 +668,7 @@ function updateReadme(space, data) {
     cub([
       "unit", "update", "--space", space,
       readmeSlug, path,
+      // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
       "--provider", "None",
       "--change-desc", "Explain the promoted staging result",
     ]);

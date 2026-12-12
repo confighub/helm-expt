@@ -14,7 +14,7 @@ config becomes shared state that a team promotes or governs.
 [ConfigHub Workshop website](https://confighub.github.io/helm-expt/site/):
 [try Redis in ten minutes](https://confighub.github.io/helm-expt/site/try.html),
 browse the [Catalog](https://confighub.github.io/helm-expt/site/charts/index.html),
-or [check your own config](https://confighub.github.io/helm-expt/site/ask.html).
+or [check your own config](https://confighub.github.io/helm-expt/site/ask.html). Working on an app with Claude Code or Codex? [Three things to try first](https://confighub.github.io/helm-expt/ai-agents/first-look.html) shows what to ask and what your agent can do.
 
 **If you are an AI agent**, start at
 [llms.txt](https://confighub.github.io/helm-expt/site/llms.txt), which indexes the
@@ -29,6 +29,31 @@ or pasting the prompt from
 The canonical
 [business purpose and user journey](./docs/reference/config-catalog-doctrine.md#business-purpose-and-user-journey)
 live in the catalog doctrine. All contents are experimental and unofficial.
+
+## Install a Package
+
+Every ConfigHub package is in one list on
+[Install a package](https://confighub.github.io/helm-expt/site/packages.html):
+one for every chart in the Catalog, built here, and the ones other ConfigHub
+repositories build, such as Argo CD, Flux and Sveltos. One command installs any
+of them into ConfigHub:
+
+```bash
+cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1 --space cert-manager --namespace cert-manager
+```
+
+How this repository builds and publishes them:
+
+- `packages/<repo>/<chart>/<version>/` holds each package, and
+  `recipes/<repo>/<chart>/<version>/` the chart source and choices that rebuild
+  it from the chart's upstream release.
+- A nightly workflow checks every chart for a new release, builds and checks the
+  new package, and opens a pull request. Merging it publishes the package to
+  `ghcr.io/confighub/workshop-packages/<name>`, signed by the publish workflow. Published
+  versions are never overwritten or removed.
+- [Nightly package updates](./docs/reference/package-updates.md) and
+  [Installer packages](./docs/user/model-and-vocabulary.md#installer-packages)
+  explain the details.
 
 ## Start Here
 
@@ -45,6 +70,19 @@ the section that matches the work in front of you.
 | [Operate](https://confighub.github.io/helm-expt/site/how-it-works.html) | Release, promote, gate, and roll back a reviewed configuration, and choose how it is delivered. |
 | [Docs](https://confighub.github.io/helm-expt/site/docs.html) | Find the instructions for the step you are doing. |
 | [ConfigHub Server](https://confighub.github.io/helm-expt/site/confighub.html) | Upload a reviewed configuration into ConfigHub, then make variants, approve changes, promote releases, and manage rollouts. |
+
+## Worked Examples By Tool
+
+Each worked example pairs the files a team maintains today with the ConfigHub view, the runnable commands, and the recorded output.
+
+| Topic | Entry points on the Workshop site |
+| --- | --- |
+| Argo CD | [Bring your Argo CD apps into ConfigHub](https://confighub.github.io/helm-expt/site/bring-argo-into-confighub.html), [App of apps](https://confighub.github.io/helm-expt/site/example-argo-cd-app-of-apps.html), and [ApplicationSet](https://confighub.github.io/helm-expt/site/example-argo-cd-applicationset.html) |
+| Flux | [Bring your Flux fleet into ConfigHub](https://confighub.github.io/helm-expt/site/bring-flux-into-confighub.html), [Two-cluster fleet](https://confighub.github.io/helm-expt/site/example-flux-fleet.html), and [Which version runs where](https://confighub.github.io/helm-expt/site/example-flux-which-version-where.html) |
+| Sveltos | [Bring your Sveltos fleet into ConfigHub](https://confighub.github.io/helm-expt/site/bring-sveltos-into-confighub.html) and [AI fleet repair and prevention](https://confighub.github.io/helm-expt/site/ai-chaos-in-production.html) |
+| NVIDIA AICR and GPU Operator | [Try NVIDIA AICR](https://confighub.github.io/helm-expt/site/try-aicr.html), [EKS GPU inference stack](https://confighub.github.io/helm-expt/site/eks-inference.html), and [NVIDIA GPU Operator](https://confighub.github.io/helm-expt/site/example-gpu-operator.html) |
+| NVKE | [NVKE two-cluster GPU add-on lab record](https://confighub.github.io/helm-expt/site/nvke.html) |
+| App config (day 1 and day 2) | [Your first app to live](https://confighub.github.io/helm-expt/site/d/docs/user/app-to-live-walkthrough.html) for day-1 plain-YAML upload and Argo CD delivery, and [Review one change before it ships](https://confighub.github.io/helm-expt/site/d/docs/user/workshop-review-a-change-guide.html) for day-2 edits, approvals, and promotion |
 
 ## What This Project Does
 

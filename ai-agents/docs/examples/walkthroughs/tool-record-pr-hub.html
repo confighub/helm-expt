@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Record your existing pull-request flow in a self-hosted hub with SSO — ConfigHub for coding agents documentation (examples/walkthroughs/tool-record-pr-hub.md).">
+<title>Record your existing pull-request flow in a self-hosted hub with SSO · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../../../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../../../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../../../index.html">Home</a>
+    <a href="../../../brief/index.html">Brief</a>
+    <a href="../../../brief/with/index.html">Guides</a>
+    <a href="../../../brief/starters.html">Starters</a>
+    <a href="../../../brief/stories.html">Stories</a>
+    <a href="../../../brief/trust.html">Trust</a>
+    <a href="../../../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../../../brief/reference.html">Docs</a> / <code>examples/walkthroughs/tool-record-pr-hub.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-record-pr-hub.md">Source on GitHub →</a>
+  </div>
+<!-- vo-walkthrough-v2-badges -->
+<div class="wt-badges">
+  <span class="wt-badge wt-accent">Tool · record pr hub</span>
+  <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
+  <span class="wt-badge">v0.99.63 · Verified</span>
+</div>
+<!-- /vo-walkthrough-v2-badges -->
+<h1 id="record-your-existing-pull-request-flow-in-a-self-hosted-hub-with-sso">Record your existing pull-request flow in a self-hosted hub with SSO</h1>
+<p>For a platform team that runs Kubernetes with GitOps (Argo CD or Flux) and reviews every configuration change in pull requests. You keep Git, branch protection, CODEOWNERS, and your GitOps controllers exactly as they are. Adding <code>cub repo record-pr</code> (or three optional inputs on the <a href="../../review-readme.html">PR review GitHub Action</a>) records each pull request's rendered configuration diff, reasons, and GitHub approvers as an immutable <code>PullRequestReview</code> attestation in a ConfigHub hub — self-hosted in your own cluster behind your company's OIDC or SAML single sign-on (SSO), or tried first on a local hub on your laptop.</p>
+<p>A <strong>hub</strong> is a ConfigHub server and database that stores configuration, the reason for each value, and an immutable record of who approved each change.</p>
+
+
+
+<!-- vo-walkthrough-v2-top -->
+<div class="wt-glance" aria-label="Walkthrough at a glance">
+  <div class="wt-card wt-card-bad">
+    <span class="wt-card-k">Without ConfigHub</span>
+    <span class="wt-card-v">audit questions (&quot;which PR raised ingress replicas in us-east, why, and who approved it?&quot;) mean searching editable GitHub comments and commit logs across repos by hand.</span>
+  </div>
+  <div class="wt-card wt-card-good">
+    <span class="wt-card-k">With ConfigHub</span>
+    <span class="wt-card-v">A hub is a ConfigHub server and database that stores configuration, the reason for each value, and an immutable record of who approved each change.</span>
+  </div>
+  <div class="wt-card wt-card-cmd">
+    <span class="wt-card-k">First command</span>
+    <code>cub auth login --server https://confighub.internal.example.com</code>
+  </div>
+</div>
+<div class="wt-stage-box" data-wt-stage>
+  <div class="wt-tabs" role="tablist" aria-label="Walkthrough preview mode">
+    <button type="button" class="wt-tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="true">Interactive Step-Through</button>
+    <button type="button" class="wt-tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false">Watch Companion Video (18s)</button>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+    <div class="wt-step-bar" role="group" aria-label="Walkthrough steps">
+        <button type="button" class="wt-step-btn" data-wt-step="0" aria-pressed="true">01 · Sign in (humans)</button>
+        <button type="button" class="wt-step-btn" data-wt-step="1" aria-pressed="false">02 · Create audit Space</button>
+        <button type="button" class="wt-step-btn" data-wt-step="2" aria-pressed="false">03 · Record a PR</button>
+        <button type="button" class="wt-step-btn" data-wt-step="3" aria-pressed="false">04 · Backfill recent PRs</button>
+        <button type="button" class="wt-step-btn" data-wt-step="4" aria-pressed="false">05 · Query the audit trail</button>
+    </div>
+    <div class="wt-step-grid">
+      <div class="wt-term">
+        <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
+        <pre data-wt-pre><span class="wt-prompt">$</span> cub auth login --server https://confighub.internal.example.com</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>cub auth login --server https://confighub.internal.example.com (via corporate OIDC/SAML SSO)</p>
+      </div>
+      <div class="wt-agent-say">
+        <strong>Or ask your coding agent</strong>
+        <span data-wt-agent>You sign in yourself; CI uses a scoped service account token (CONFIGHUB_PR_RECORDER_TOKEN) granted write access only to the audit Space</span>
+      </div>
+    </div>
+    <script type="application/json" data-wt-steps>[{"label": "Sign in (humans)", "lines": ["cub auth login --server https://confighub.internal.example.com"], "cmd": "cub auth login --server https://confighub.internal.example.com", "note": "cub auth login --server https://confighub.internal.example.com (via corporate OIDC/SAML SSO)", "agent": "You sign in yourself; CI uses a scoped service account token (CONFIGHUB_PR_RECORDER_TOKEN) granted write access only to the audit Space"}, {"label": "Create audit Space", "lines": ["cub space create platform-audit"], "cmd": "cub space create platform-audit", "note": "", "agent": "\"Create a platform-audit Space for recording pull request reviews.\""}, {"label": "Record a PR", "lines": ["cub repo record-pr --space platform-audit --repo ORG/REPO --pr 412 --base $BASE --head $HEAD --from-github", "APPROVED"], "cmd": "cub repo record-pr --space platform-audit --repo ORG/REPO --pr 412 --base $BASE --head $HEAD --from-github\nAPPROVED", "note": "cub repo record-pr --space platform-audit --repo ORG/REPO --pr 412 --base $BASE --head $HEAD --from-github (pulls verified APPROVED reviewers from GitHub API…", "agent": "\"Add hub-url, hub-space, and hub-token inputs to our confighubai/confighub-mini-plugin/review@v0 workflow so each PR is recorded in platform-audit with GitHub API approvers.\""}, {"label": "Backfill recent PRs", "lines": ["cub repo record-pr --space platform-audit --repo ORG/REPO --backfill 20"], "cmd": "cub repo record-pr --space platform-audit --repo ORG/REPO --backfill 20", "note": "", "agent": "\"Backfill the last 20 merged configuration commits into Space platform-audit so audit queries work on day one.\""}, {"label": "Query the audit trail", "lines": ["cub repo record-pr --space platform-audit --list"], "cmd": "cub repo record-pr --space platform-audit --list", "note": "", "agent": "\"List the pull request configuration reviews recorded in Space platform-audit.\""}]</script>
+  </div>
+  <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+    <div class="demo-meta">
+      <h2>Companion live recording (18s)</h2>
+      <span class="demo-tag">Companion recording · Team Cloud Hub &amp; human gate</span>
+    </div>
+    <p class="demo-caption">Live ConfigHub recording: scoped agent keys propose production changes (HTTP 403 on self-approval); owners review the exact diff and reason and approve once.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/rex-team-cloud-hub-poster.png?v=1">
+      <source src="../../../assets/rex-team-cloud-hub-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="agent-strip">
+  <p class="agent-strip-text"><strong>Want your coding agent to run this walkthrough?</strong> Hand it the dense markdown spec directly.</p>
+  <div class="agent-actions">
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/examples/walkthroughs/tool-record-pr-hub.md and guide me through this ConfigHub walkthrough step by step using strict cub &lt;noun&gt; &lt;verb&gt; commands.">Copy agent prompt</button>
+    <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-record-pr-hub.md">Source .md ↗</a>
+    <a class="btn-mono btn-ghost" href="../../../brief/with/rex.html">01 Rex &amp; live holds guide →</a>
+  </div>
+</div>
+<!-- /vo-walkthrough-v2-top -->
+<h2 id="quick-start">Quick start</h2>
+<p>You need: a GitOps repository on GitHub, and a ConfigHub hub (self-hosted in your cluster behind corporate SSO, or a local hub to try first).</p>
+<details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
+<tbody>
+<tr><td>Sign in (humans)</td><td><code>cub auth login --server https://confighub.internal.example.com</code> (via corporate OIDC/SAML SSO)</td><td>You sign in yourself; CI uses a scoped service account token (<code>CONFIGHUB_PR_RECORDER_TOKEN</code>) granted write access only to the audit Space</td></tr>
+<tr><td>Create audit Space</td><td><code>cub space create platform-audit</code></td><td>&quot;Create a <code>platform-audit</code> Space for recording pull request reviews.&quot;</td></tr>
+<tr><td>Record a PR</td><td><code>cub repo record-pr --space platform-audit --repo ORG/REPO --pr 412 --base $BASE --head $HEAD --from-github</code> (pulls verified <code>APPROVED</code> reviewers from GitHub API via <code>GITHUB_TOKEN</code>)</td><td>&quot;Add <code>hub-url</code>, <code>hub-space</code>, and <code>hub-token</code> inputs to our <code>confighubai/confighub-mini-plugin/review@v0</code> workflow so each PR is recorded in <code>platform-audit</code> with GitHub API approvers.&quot;</td></tr>
+<tr><td>Backfill recent PRs</td><td><code>cub repo record-pr --space platform-audit --repo ORG/REPO --backfill 20</code></td><td>&quot;Backfill the last 20 merged configuration commits into Space <code>platform-audit</code> so audit queries work on day one.&quot;</td></tr>
+<tr><td>Query the audit trail</td><td><code>cub repo record-pr --space platform-audit --list</code></td><td>&quot;List the pull request configuration reviews recorded in Space <code>platform-audit</code>.&quot;</td></tr>
+</tbody>
+</table></div>
+</details>
+<ul class="tight">
+<li><strong>Credentials stay local:</strong> secret values in changed files or commit messages are redacted before writing to the hub.</li>
+<li><strong>Idempotent &amp; noise-free:</strong> code-only PRs write nothing; re-running on the same PR and commit writes no duplicate attestation.</li>
+<li><strong>Security &amp; deployment:</strong> <a href="../../security-hub.html">hub security review</a> · <a href="../../self-hosted-helm.html">self-hosted Kubernetes Helm guide</a>.</li>
+</ul>
+<p>Without ConfigHub: audit questions (&quot;which PR raised <code>ingress</code> replicas in <code>us-east</code>, why, and who approved it?&quot;) mean searching editable GitHub comments and commit logs across repos by hand.</p>
+<p><strong>Where this grows (1:46 video):</strong> Watch the <a href="https://youtu.be/H7xtSqMZrao">ConfigHub Trailer</a> for multi-cluster fleet promotion, field guards, and <code>cub unit blame</code> alongside Argo CD, Flux, and Sveltos.</p>
+<h2 id="deeper-dive">Deeper dive</h2>
+<p>The rest of this page shows the full steps to test <code>cub repo record-pr</code> on a local hub, wire it into GitHub Actions against a self-hosted hub with SSO, and verify that credentials stay out of the hub.</p>
+<details>
+<summary>Show the full walkthrough</summary>
+<h2 id="human">Human</h2>
+<p>For a platform engineer testing the pull-request audit trail locally before pointing it at a self-hosted hub.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>Git, and <code>cub</code> with the local hub (<a href="../../install-mini.html">install the local hub</a>) or a self-hosted ConfigHub hub behind your company's SSO.</p>
+<h3 id="steps">Steps</h3>
+<ol class="tight">
+<li>Sign in to your self-hosted ConfigHub hub with your company's SSO (or install a local hub with <code>cub local start</code> to test locally) and create an audit Space:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub space create platform-audit</code></pre></div></li>
+<li>In a GitOps repository checkout, preview what would be recorded for a pull request without writing anything to the hub:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo record-pr --space platform-audit --repo acme/gitops-fleet --pr 412 \
+  --base main --head HEAD --author platform-bot --approved-by sec-lead,sre-oncall --dry-run</code></pre></div></li>
+<li>Record the pull request review into the hub as an immutable <code>PullRequestReview</code> attestation:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo record-pr --space platform-audit --repo acme/gitops-fleet --pr 412 \
+  --base main --head HEAD --author platform-bot --approved-by sec-lead,sre-oncall</code></pre></div>
+<p>Running the same command again for the same PR and head commit prints <code>already recorded in Space platform-audit; nothing was written.</code></p></li>
+<li>Query the recorded pull requests in that Space:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo record-pr --space platform-audit --list</code></pre></div></li>
+<li><p>In GitHub Actions, pass three optional inputs to the <a href="../../review-readme.html">configuration review Action</a>:</p>
+<div class="snip snip-output"><pre><code>- uses: confighubai/confighub-mini-plugin/review@v0
+  with:
+    hub-url: https://confighub.internal.example.com
+    hub-space: platform-audit
+    hub-token: ${{ secrets.CONFIGHUB_PR_RECORDER_TOKEN }}</code></pre></div>
+<p>The Action passes <code>GITHUB_TOKEN</code> and <code>--from-github</code> so <code>cub repo record-pr</code> pulls verified <code>APPROVED</code> reviewers directly from the GitHub API (ignoring comment-only or superseded reviews). To deploy the hub in Kubernetes behind OIDC (Dex, Okta, Entra ID), see <a href="../../self-hosted-helm.html">Self-hosting the ConfigHub hub in Kubernetes (Helm)</a>. To undo: remove those three inputs; Git and Argo CD/Flux keep working unchanged.</p></li>
+</ol>
+<h2 id="agent">Agent</h2>
+<p>Never pass or print <code>CUB_TOKEN</code> or any secret value. When asked to check what pull requests were recorded, run <code>cub repo record-pr --space SPACE --list</code> or <code>cub repo record-pr ... --dry-run</code>. Do not create or modify audit Spaces or service accounts in a production hub unless the person explicitly asks and approves.</p>
+<h2 id="testing">Testing</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Check</th><th>Result (26 November 2026)</th></tr></thead>
+<tbody>
+<tr><td>Cluster + OIDC</td><td><code>charts/confighub-hub/</code> v0.1.0 (<code>kind</code>, ConfigHub v0.11.1 + PVC) alongside live Dex <code>v2.41.1</code> (verified OIDC discovery, JWKS <code>kid</code>, RS256 ID token for <code>priya@acme.example.com</code>)</td></tr>
+<tr><td><code>--from-github</code> &amp; redaction</td><td>Recorded <code>acme/gitops-fleet#412</code> with verified approvers <code>sec-lead,sre-oncall</code> (excluded <code>COMMENTED</code> reviewer <code>commenter</code>) and <code>API_TOKEN (redacted)</code></td></tr>
+<tr><td>Idempotency &amp; <code>--backfill 3</code></td><td>Re-run wrote nothing; <code>--backfill 3</code> imported <code>#411</code> and skipped <code>#412</code></td></tr>
+<tr><td>In-place <code>helm upgrade</code></td><td>Pod replaced on same PVC; <code>--list</code> still returned <code>#412</code> with zero data loss</td></tr>
+<tr><td>Planted-fault unit tests</td><td><code>TestRecordPRToHubAndIdempotency</code> (<code>record-pr-duplicate</code>), <code>TestRecordPRRedactsCredentials</code> (<code>review-record-credential</code>), <code>TestRecordPRSkipsNonConfigAndDryRunWritesNothing</code>, <code>TestRecordPRBackfillRespectsLimitAndIdempotency</code> (<code>backfill-ignores-limit</code>), <code>TestRecordPRApproversFromGitHubAPI</code> (<code>record-pr-unapproved-reviewer</code>)</td></tr>
+</tbody>
+</table></div>
+<blockquote class="callout">
+<p>Show what <code>cub repo record-pr --dry-run</code> would record for the latest commit on this branch without writing anything to the hub.</p>
+</blockquote>
+<blockquote class="callout">
+<p>Record this pull request review into Space <code>platform-audit</code> and list the recorded pull requests.</p>
+</blockquote>
+<p>This proves: a platform team can record every pull request's rendered configuration changes, reasons, and GitHub-API-verified approvers as immutable attestations in a self-hosted Kubernetes hub alongside an OIDC provider without replacing Git or Argo CD/Flux, and without sending credentials.</p>
+<details>
+<summary>Test results</summary>
+<p>26 November 2026: passed end-to-end in <code>kind</code> (<code>charts/confighub-hub/</code> v0.1.0 + Dex <code>v2.41.1</code>), including <code>--from-github</code>, <code>--backfill 3</code>, idempotent re-run, credential redaction, and in-place <code>helm upgrade</code> persistence.</p>
+</details>
+</details>
+<!-- vo-walkthrough-v2-bot -->
+<section class="term-band" aria-label="Token impact">
+  <p class="term-kicker">Token &amp; context impact · Zero tax on normal code</p>
+  <div class="term-row"><span class="term-ok"><b>0 extra tokens on normal code</b></span><span class="term-val">Deterministic hooks and server-side RBAC enforce rules outside the LLM — zero system-prompt bloat.</span></div>
+  <div class="term-row"><span class="term-ok"><b>Quoted reasons on every diff</b></span><span class="term-val">Every setting carries who changed it and why, eliminating multi-turn archaeology before human approval.</span></div>
+</section>
+<div class="warm-box">
+  <p class="box-kicker">When you're ready for a hub · Team governance &amp; human gates</p>
+  <h3>Agents propose; a named human approves production once</h3>
+  <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub local push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
+</div>
+<nav class="wt-pager" aria-label="Walkthrough navigation">
+  <a href="tool-plugin.html">← Tool · plugin</a>
+  <a class="wt-pager-mid" href="README.html">All 54 Walkthroughs</a>
+  <span></span>
+</nav>
+<!-- /vo-walkthrough-v2-bot -->
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../../../index.html">Home</a> · <a href="../../../brief/index.html">Brief</a> · <a href="../../../brief/with/index.html">Guides</a> · <a href="../../../brief/starters.html">Starters</a> · <a href="../../../brief/stories.html">Stories</a> · <a href="../../../brief/agent-orchestration.html">Orchestration</a> · <a href="../../../brief/demos.html">Demos</a> · <a href="../../../brief/trust.html">Trust</a> · <a href="../../../brief/reference.html">Docs</a> · <a href="../../../../site/">K8s Workshop ↗</a> · <a href="../../../mini.md">mini.md</a> · <a href="../../../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/tool-record-pr-hub.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../../../assets/site.js"></script>
+<!-- vo-wt-v2-js -->
+<script>
+(function() {
+  document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+        const orig = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.querySelectorAll('[data-wt-stage]').forEach((box) => {
+    const tabs = box.querySelectorAll('[role="tab"]');
+    const panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+    const stepsEl = box.querySelector('[data-wt-steps]');
+    if (!stepsEl) return;
+    let steps = [];
+    try { steps = JSON.parse(stepsEl.textContent || '[]'); } catch (e) {}
+    const btns = box.querySelectorAll('[data-wt-step]');
+    const cmdPre = box.querySelector('[data-wt-pre]');
+    const noteOut = box.querySelector('[data-wt-note]');
+    const agentOut = box.querySelector('[data-wt-agent]');
+    const copyBtn = box.querySelector('[data-wt-copy]');
+    function render(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      if (cmdPre) {
+        const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
+        cmdPre.innerHTML = lines.map((ln) => {
+          const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+        }).join('\n');
+      }
+      if (noteOut) {
+        if (s.note) { noteOut.textContent = s.note; noteOut.hidden = false; }
+        else { noteOut.textContent = ''; noteOut.hidden = true; }
+      }
+      if (agentOut) agentOut.textContent = s.agent || '';
+      if (copyBtn) copyBtn.setAttribute('data-copy-val', s.cmd || '');
+    }
+    btns.forEach((b) => b.addEventListener('click', () => render(Number(b.getAttribute('data-wt-step')))));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const val = copyBtn.getAttribute('data-copy-val') || '';
+        navigator.clipboard.writeText(val).then(() => {
+          const orig = copyBtn.textContent; copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        });
+      });
+    }
+    render(0);
+  });
+})();
+</script>
+</body>
+</html>

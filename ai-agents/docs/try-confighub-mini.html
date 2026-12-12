@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A first run of the Local Hub — ConfigHub for coding agents documentation (docs/try-confighub-mini.md).">
+<title>A first run of the Local Hub · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../index.html">Home</a>
+    <a href="../brief/index.html">Brief</a>
+    <a href="../brief/with/index.html">Guides</a>
+    <a href="../brief/starters.html">Starters</a>
+    <a href="../brief/stories.html">Stories</a>
+    <a href="../brief/trust.html">Trust</a>
+    <a href="../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../brief/reference.html">Docs</a> / <code>docs/try-confighub-mini.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-confighub-mini.md">Source on GitHub →</a>
+  </div>
+<h1 id="a-first-run-of-the-local-hub">A first run of the Local Hub</h1>
+<p>This page is for someone trying the Local Hub for the first time, on their own machine. A <strong>hub</strong> is a ConfigHub server and database that stores your app's settings, the reason for each value, and who approved each change. The Local Hub comes exclusively from official <strong><code>confighub/cub-server</code></strong> (Apple Silicon Macs only, OSS, loopback <code>127.0.0.1</code>, stored in <code>~/.confighub/local</code> — ~125 MB download / ~490 MB on disk after first start; Linux and Intel Mac users use <strong>Cloud Hub</strong> via <code>cub auth login</code> or a local <code>kind</code> cluster). You install it, try one short story, put your agents' record into the hub if you have one, and tell us how it went.</p>
+<p>The words on this page are explained in <a href="README.html#words">the glossary</a>.</p>
+<h2 id="install-it">Install it</h2>
+<p>In a terminal (Apple Silicon Mac), run <code>cub plugin install server &amp;&amp; cub server local up</code> (or <code>cub local start</code>), or follow <a href="install-mini.html">the install steps</a> up to and including <code>cub space list</code>. In Claude Code, <code>/confighub:staging</code>, typed in an app's folder, starts the Local Hub too and gives that app a staging and a production copy of its settings. On Linux or Intel Mac, sign in to a <strong>Cloud Hub</strong> with <code>cub auth login</code> or deploy into a local <code>kind</code> cluster with <code>cub server install -i</code>.</p>
+<h2 id="try-one-story">Try one story</h2>
+<p>Each walkthrough shows every command and what it prints, and removes what it made at the end:</p>
+<ul class="tight">
+<li><a href="examples/walkthroughs/story-02-keep-your-changes.html">Run my app, and keep my changes when George updates it</a>: you change a start page someone else made, with a reason each time, and keep your changes through their next version. It is the package's <code>examples/startpage</code>.</li>
+<li><a href="examples/walkthroughs/tool-cub-mini.html">The <code>cub mini</code> commands</a>: the dozen commands a newcomer needs, on one small app.</li>
+<li><a href="examples/walkthroughs/story-13-first-hour.html">Your first hour</a>: production behind your approval, and an agent's own approval refused.</li>
+</ul>
+<p>The package's <code>START-HERE.txt</code> lists more stories, and its <code>./verify</code> checks, on your machine, the size and speed claimed for the local hub.</p>
+<h2 id="put-your-agents-record-into-the-hub">Put your agents' record into the hub</h2>
+<p>If you have used the Claude plugin in a repository, its record of what agents changed can go into the hub. Each recorded change becomes a revision, with the request or reason behind it. If you typed <code>/confighub:staging</code> in the repository, it is there already.</p>
+<ol class="tight">
+<li>Go to the repository, and see what would be written, without writing it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local copy --from-record --dry-run</code></pre></div>
+<p>In the repository from the <a href="try-the-plugin.html#try-it-in-five-minutes">five-minute try</a>, it printed:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>.env, as try-confighub-env:
+  would make try-confighub-env-base, the file as it was before the first recorded change, and try-confighub-env-local
+  would set CACHE off → on: Asked: Turn the cache on in .env for next week's sale. Don't commit. (agent session e7a0a61a, 27 October 2026 14:31)
+  would set CACHE on → off: Asked: We're chasing a memory leak: turn the cache off and set debug logging. Don't commit. (agent session f3e8ff28, 27 October 2026 14:32)
+  would set LOG_LEVEL warn → debug: Asked: We're chasing a memory leak: turn the cache off and set debug logging. Don't commit. (agent session f3e8ff28, 27 October 2026 14:32)</code></pre></div></li>
+<li>Write it:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local copy --from-record</code></pre></div>
+<p>Each file becomes a Component. Its base is the file as it was before the first recorded change, and each recorded change is a revision of its local copy. Running it again writes only what was recorded since.</p></li>
+</ol>
+<h2 id="remove-it">Remove it</h2>
+<p>This removes the hub and its data:</p>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub local uninstall --delete-data</code></pre></div>
+<h2 id="what-to-send-back">What to send back</h2>
+<ul class="tight">
+<li>Your machine: the output of <code>uname -sm</code>, and the package you downloaded.</li>
+<li>The last lines <code>./verify</code> printed, if you ran it.</li>
+<li>Where you got stuck, had to guess, or read something twice.</li>
+<li>Anything that surprised you, good or bad.</li>
+</ul>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../index.html">Home</a> · <a href="../brief/index.html">Brief</a> · <a href="../brief/with/index.html">Guides</a> · <a href="../brief/starters.html">Starters</a> · <a href="../brief/stories.html">Stories</a> · <a href="../brief/agent-orchestration.html">Orchestration</a> · <a href="../brief/demos.html">Demos</a> · <a href="../brief/trust.html">Trust</a> · <a href="../brief/reference.html">Docs</a> · <a href="../../site/">K8s Workshop ↗</a> · <a href="../mini.md">mini.md</a> · <a href="../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-confighub-mini.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

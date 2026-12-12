@@ -22,9 +22,10 @@ import { join } from "node:path";
 
 import { check, relativeRepo, repoRoot, sha256, trackedExists, write } from "./lib/proof-common.mjs";
 
+import { CATALOG_OCI_WORKFLOW, readCatalogOciIndex } from "./lib/catalog-oci.mjs";
 import { loadRoleAssignments, discoveryFor, testRoleAssignments } from "./lib/catalog-roles.mjs";
 import { entryPageWithoutChart } from "./lib/entry-page.mjs";
-import { ENTRY_STEPS_WALK, NEXT_STEPS, NEXT_STEP_STATES, buildNextSteps, customResourcesWithoutDefinition, compareVersions, deliveryRanOtherCommands, deriveStepState, nextStepClaimErrors, uploadPath } from "./lib/entry-next-steps.mjs";
+import { DEPLOY_WALK, NEXT_STEPS, PACKAGE_INSTALL_WALK, NEXT_STEP_STATES, buildNextSteps, customResourcesWithoutDefinition, compareVersions, deliveryRanOtherCommands, deriveStepState, nextStepClaimErrors, uploadPath } from "./lib/entry-next-steps.mjs";
 
 const SITE_BASE_URL = "https://confighub.github.io/helm-expt/site/";
 const GITHUB_BLOB_BASE_URL = "https://github.com/confighub/helm-expt/blob/main/";
@@ -127,7 +128,9 @@ const recordRoot = join(repoRoot, "data", "base-variant-records", "records");
 const listingRoot = join(repoRoot, "site", "listings");
 const schemaPath = join(repoRoot, "schemas", "catalog-listing.schema.json");
 const chartPageRoot = join(repoRoot, "site", "charts");
-const packageIndexPath = join(repoRoot, "data", "installer-oci-packages", "packages.json");
+// Every package version the catalog lists, published on GHCR or earlier; the
+// signed packages.json lists only the earlier registry's.
+const packageIndexPath = join(repoRoot, "data", "installer-oci-packages", "packages.csv");
 // Page names the package index guarantees, read once by chartPagesInPackageIndex().
 let indexedChartPages = null;
 
@@ -544,8 +547,12 @@ function chartPagesInPackageIndex() {
   if (indexedChartPages) return indexedChartPages;
   indexedChartPages = new Set();
   if (existsSync(packageIndexPath)) {
-    for (const row of JSON.parse(readFileSync(packageIndexPath, "utf8")).packages ?? []) {
-      indexedChartPages.add(`${slug(row.chart ?? "")}-${slug(row.version ?? "")}.html`);
+    // chart and version are the first two columns and never quoted.
+    const [header, ...lines] = readFileSync(packageIndexPath, "utf8").trimEnd().split("\n");
+    check(header.startsWith("chart,version,"), "data/installer-oci-packages/packages.csv does not start with chart,version");
+    for (const line of lines) {
+      const [chart, version] = line.split(",");
+      indexedChartPages.add(`${slug(chart)}-${slug(version)}.html`);
     }
   }
   return indexedChartPages;
@@ -667,6 +674,10 @@ function buildOci(id, spec) {
     }
     if (referenceField) bundle.referenceField = referenceField;
     if (leg.note) bundle.note = leg.note;
+    if (role === "literal-config") {
+      const ghcr = ghcrCopy(id, bundle);
+      if (ghcr) bundle.ghcr = ghcr;
+    }
     bundles.push(bundle);
   }
 
@@ -688,6 +699,41 @@ function buildOci(id, spec) {
     if (url) result.receiptUrl = url;
   }
   return result;
+}
+
+// Where the catalog OCI workflow publishes this entry's literal configuration
+// bundle on GHCR (data/catalog-oci/artifacts.csv). The bundle keeps its
+// recorded reference: until a committed receipt records the GHCR copy, that
+// copy is a destination rather than an address, and its state says so. A row
+// whose earlier location is not the digest this record cites is refused,
+// because the two would be describing different bytes.
+function ghcrCopy(id, bundle) {
+  // Read once, on first use: top-level code calls this before a module-level
+  // binding below its call site would be initialized.
+  ghcrCopy.rows ??= readCatalogOciIndex();
+  const row = ghcrCopy.rows.get(id);
+  if (!row) return null;
+  if (row.earlier_reference) {
+    const earlierDigest = row.earlier_reference.split("@").pop();
+    check(
+      bundle.digests.some((digest) => digest.value === earlierDigest),
+      `${id}: data/catalog-oci/artifacts.csv copies ${row.earlier_reference}, and the record cites no such digest; run npm run catalog-oci:generate`,
+    );
+  }
+  const ghcr = {
+    reference: `oci://${row.ghcr_reference}@${row.manifest_digest}`,
+    manifestDigest: row.manifest_digest,
+    state: row.ghcr_state,
+  };
+  if (row.ghcr_receipt) {
+    ghcr.receipt = row.ghcr_receipt;
+    const url = blobUrl(row.ghcr_receipt);
+    if (url) ghcr.receiptUrl = url;
+  }
+  ghcr.publisher = CATALOG_OCI_WORKFLOW;
+  ghcr.verifyCommand = row.verify_command;
+  if (row.same_digest_as_earlier) ghcr.sameDigestAsEarlier = row.same_digest_as_earlier === "true";
+  return ghcr;
 }
 
 // A reference on a bundle the catalog has not published names where the bundle
@@ -1357,21 +1403,40 @@ function runNextStepSelfTest(loaded) {
   const noComponent = structuredClone(published);
   commandsOf(noComponent, "upload").find(({ command }) => command.startsWith("cub installer upload")).command = "cub installer upload --work-dir ./example-1-0-0-default --space <your-space>";
   check(refuses(noComponent, withSibling, "uploads without --component"), "self-test: an upload without --component must be refused");
+  check(
+    /^cub package install oci:\/\/\S+@sha256:[0-9a-f]{64} --base \S+ --space <your-space> --namespace \S+ --non-interactive$/.test(commandsOf(published, "upload")[1].command),
+    "self-test: the upload step must show cub package install for the pinned package first",
+  );
+  const noInstall = structuredClone(published);
+  noInstall.nextSteps[2].commands = commandsOf(noInstall, "upload").filter(({ command }) => !command.startsWith("cub package install"));
+  check(refuses(noInstall, withSibling, "does not show cub package install"), "self-test: an upload step without cub package install must be refused");
+  const noTwoStep = structuredClone(published);
+  noTwoStep.nextSteps[2].commands = commandsOf(noTwoStep, "upload").filter(({ command }) => !command.startsWith("cub installer upload"));
+  check(refuses(noTwoStep, withSibling, "drops the two-step form"), "self-test: an upload step without the two-step form must be refused");
+  const unpinnedInstall = structuredClone(published);
+  commandsOf(unpinnedInstall, "upload")[1].command = commandsOf(unpinnedInstall, "upload")[1].command.replace(/@sha256:[0-9a-f]{64}/, "");
+  check(refuses(unpinnedInstall, withSibling, "installs a package the listing does not pin by digest"), "self-test: cub package install of an unpinned reference must be refused");
   for (const stepId of ["deploy", "promote"]) {
     const kept = commandsOf(published, stepId);
-    check(kept.some(({ command }) => command === "cub unit delete --space <your-space>-dev installer-record"), `self-test: step ${stepId} must delete the cloned installer-record Unit`);
+    check(!kept.some(({ command }) => /^cub unit delete /.test(command)), `self-test: step ${stepId} must delete no Unit`);
     check(/^cub release publish /.test(kept.at(-1).command), `self-test: step ${stepId} must end with a publish`);
-    const undeleted = structuredClone(published);
-    undeleted.nextSteps.find((step) => step.id === stepId).commands = kept.filter(({ command }) => !command.includes("installer-record"));
-    check(refuses(undeleted, withSibling, "does not delete the cloned installer-record Unit"), `self-test: step ${stepId} without the delete line must be refused`);
+    for (const record of ["installer", "installer-record"]) {
+      const deleting = structuredClone(published);
+      deleting.nextSteps.find((step) => step.id === stepId).commands.push({ command: `cub unit delete --space <your-space>-dev ${record}` }, { command: "cub release publish <your-space>-dev" });
+      check(refuses(deleting, withSibling, "deletes the installer record"), `self-test: step ${stepId} that deletes ${record} must be refused`);
+    }
     const unpublished2 = structuredClone(published);
     unpublished2.nextSteps.find((step) => step.id === stepId).commands = kept.slice(0, -1);
-    check(refuses(unpublished2, withSibling, "does not publish after it deletes"), `self-test: step ${stepId} that stops after the delete must be refused`);
+    check(refuses(unpublished2, withSibling, "does not end with a publish"), `self-test: step ${stepId} that stops before the publish must be refused`);
     const unlinked = structuredClone(published);
     delete unlinked.nextSteps.find((step) => step.id === stepId).liveWalk;
     check(refuses(unlinked, withSibling, "does not link the live walk"), `self-test: step ${stepId} without its walk link must be refused`);
   }
-  check(published.nextSteps[2].liveWalk.path === ENTRY_STEPS_WALK.path, "self-test: the upload step must link the live walk log");
+  check(published.nextSteps[2].liveWalk.path === PACKAGE_INSTALL_WALK.path, "self-test: the upload step must link the run of cub package install");
+  check(published.nextSteps[3].liveWalk.path === DEPLOY_WALK.path, "self-test: the deploy step must link the walk of the deploy and promote steps");
+  const oldUploadWalk = structuredClone(published);
+  oldUploadWalk.nextSteps[2].liveWalk = structuredClone(published.nextSteps[3].liveWalk);
+  check(refuses(oldUploadWalk, withSibling, "does not link the live walk that ran its commands"), "self-test: an upload step linking the older walk must be refused");
   const walkOnAnyStep = structuredClone(published);
   walkOnAnyStep.nextSteps[1].liveWalk = structuredClone(published.nextSteps[2].liveWalk);
   check(refuses(walkOnAnyStep, withSibling, "links the live walk, and the walk ran no command of this step"), "self-test: a walk link on a step it did not run must be refused");

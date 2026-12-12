@@ -8,11 +8,11 @@ auto-resolving would be cosmetic).
 ## Headline
 
 ```text
-flagged quirks: 301
-charts affected: 150
-  standard (confirm a catalog-wide home): 127
+flagged quirks: 325
+charts affected: 162
+  standard (confirm a catalog-wide home): 135
   build    (build a variant, then handle):  21
-  sme      (genuine per-chart human call):   153
+  sme      (genuine per-chart human call):   169
 ```
 
 ## Work it down in this order
@@ -23,14 +23,14 @@ _Resolution: confirm the catalog-wide ConfigHub home applies (CRD lifecycle / sc
 
 | Category | Flags | Charts |
 | --- | ---: | ---: |
-| `crds` | 35 | 35 |
+| `crds` | 37 | 37 |
 | `catalog-coverage` | 33 | 33 |
-| `crd-policy` | 15 | 15 |
+| `crd-policy` | 18 | 18 |
 | `stateful-storage` | 14 | 14 |
+| `replicaset-topology` | 4 | 4 |
+| `edge-ingress-policy` | 4 | 4 |
 | `apiservice` | 4 | 4 |
 | `operator-managed-operands` | 4 | 4 |
-| `replicaset-topology` | 3 | 3 |
-| `edge-ingress-policy` | 3 | 3 |
 | `ui-ingress-policy` | 3 | 3 |
 | `storage-retention` | 2 | 2 |
 | `component-selection` | 2 | 2 |
@@ -42,6 +42,7 @@ _Resolution: confirm the catalog-wide ConfigHub home applies (CRD lifecycle / sc
 | `mesh-gateway-policy` | 1 | 1 |
 | `service-exposure` | 1 | 1 |
 | `operate-policy` | 1 | 1 |
+| `package-base-patch` | 1 | 1 |
 | `provider-integration` | 1 | 1 |
 
 ### 2. Build — needs a concrete variant first
@@ -61,10 +62,10 @@ _Resolution: per-chart human call: confirm safe (lifecycle policy / explicit ext
 
 | Category | Flags | Charts |
 | --- | ---: | ---: |
-| `extension-slots` | 70 | 70 |
-| `tpl-extension-slots` | 67 | 67 |
-| `tpl` | 10 | 10 |
-| `gitops-handoff` | 3 | 3 |
+| `extension-slots` | 74 | 74 |
+| `tpl-extension-slots` | 72 | 72 |
+| `tpl` | 16 | 16 |
+| `gitops-handoff` | 4 | 4 |
 | `chart-deprecation` | 2 | 2 |
 | `platform-variant` | 1 | 1 |
 

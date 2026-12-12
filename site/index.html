@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ConfigHub Workshop &middot; Understand and test your configuration</title>
+  <title>ConfigHub AI Workshop for Kubernetes</title>
   <meta name="description" content="Inspect and test configuration from Helm, AICR AI-infrastructure packages, OCI, or Kubernetes YAML, then keep it local or manage it in ConfigHub.">
   <link rel="canonical" href="https://confighub.github.io/helm-expt/site/">
-  <meta property="og:title" content="ConfigHub Workshop &amp;middot; Understand and test your configuration">
+  <link rel="sitemap" type="application/xml" href="https://confighub.github.io/helm-expt/site/sitemap.xml">
+  <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub Workshop LLM index">
+  <meta property="og:title" content="ConfigHub AI Workshop for Kubernetes">
   <meta property="og:description" content="Inspect and test configuration from Helm, AICR AI-infrastructure packages, OCI, or Kubernetes YAML, then keep it local or manage it in ConfigHub.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://confighub.github.io/helm-expt/site/">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <style>
 
     .site-chrome {
@@ -53,26 +56,48 @@
 
   :root {
     color-scheme: light;
-    --bg: #ffffff; --surface: #ffffff; --surface-2: #f3f0e9;
-    --ink: #221c15; --muted: #6e6659; --faint: #9c9285;
-    --line: #e7e1d6; --line-strong: #d5cec2;
-    --accent: #ba3d03; --accent-ink: #a33502;
-    --pass: #1f8a4c; --pass-bg: #e4f3ea;
-    --watch: #b5761a; --watch-bg: #f7ecd8;
-    --blocked: #c53a3a; --blocked-bg: #f7e2e2;
-    --term-bg: #221c15; --term-ink: #ede7dd;
+    --bg: #f8f9fb; --surface: #ffffff; --surface-2: #eaf0f6;
+    --ink: #18243a; --muted: #4e5f75; --faint: #6c7d93;
+    --line: #d0d9e4; --line-strong: #c0cad6;
+    --accent: #244896; --on-accent: #ffffff; --accent-ink: #264d9b;
+    --pass: #13593f; --pass-bg: #e1f4eb;
+    --watch: #70460b; --watch-bg: #fff1d2;
+    --blocked: #b42318; --blocked-bg: #fee4e2;
+    --term-bg: #142238; --term-ink: #f0f5fc;
     --shadow: 0 1px 2px rgba(16,32,45,.06), 0 8px 24px rgba(16,32,45,.05);
-    --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, sans-serif;
-    --heading: Inter, ui-sans-serif, system-ui, sans-serif;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, sans-serif;
+    --heading: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #101a2a; --surface: #172337; --surface-2: #223247;
+      --ink: #f0f4fb; --muted: #becde0; --faint: #8fa3bd;
+      --line: #384961; --line-strong: #4a5e78;
+      --accent: #b3d2ff; --on-accent: #152944; --accent-ink: #9ec7ff;
+      --pass: #a1eccd; --pass-bg: #193e34;
+      --watch: #f8d791; --watch-bg: #3e3322;
+      --blocked: #ffb5ac; --blocked-bg: #442225;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #101a2a; --surface: #172337; --surface-2: #223247;
+    --ink: #f0f4fb; --muted: #becde0; --faint: #8fa3bd;
+    --line: #384961; --line-strong: #4a5e78;
+    --accent: #b3d2ff; --on-accent: #152944; --accent-ink: #9ec7ff;
+    --pass: #a1eccd; --pass-bg: #193e34;
+    --watch: #f8d791; --watch-bg: #3e3322;
+    --blocked: #ffb5ac; --blocked-bg: #442225;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); }
   .wrap { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
   .page { max-width: 1280px; margin: 0 auto; padding: 0 20px 8px; display: grid; grid-template-columns: 236px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 40px; align-items: start; }
   .page > header, .page > main, .page > footer { grid-column: 2; min-width: 0; }
-  .agent-prompt code { background: none; padding: 0; font-size: inherit; white-space: normal; }
-  .agent-prompt { font-family: var(--mono); font-size: .86rem; line-height: 1.55; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 14px; max-width: 860px; color: var(--ink); }
+  .agent-prompt code { background: none; padding: 0; font-size: inherit; white-space: pre-wrap; word-break: break-word; }
+  .agent-prompt { font-family: var(--mono); font-size: .86rem; line-height: 1.55; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 14px; max-width: 860px; color: var(--ink); white-space: pre-wrap; }
   .home-cmd { font-family: var(--mono); font-size: .86rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; max-width: 860px; overflow-x: auto; }
   .home-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
   .home-overview > section { min-width: 0; }
@@ -86,6 +111,14 @@
   .home-rail .rail-h a { font: inherit; letter-spacing: inherit; padding: 0; border: 0; color: inherit; }
   .home-rail a:hover { color: var(--ink); border-left-color: var(--accent); }
   .home-rail a.rail-primary { color: var(--ink); font-weight: 640; border-left-color: var(--accent); }
+  .home-rail details.rail-fold { margin: 4px 0 0; }
+  .home-rail details.rail-fold > summary { cursor: pointer; list-style: none; padding: 6px 0 6px 12px; color: var(--accent-ink); font-size: var(--cw-nav); font-weight: 550; border-left: 2px solid transparent; }
+  .home-rail details.rail-fold > summary::-webkit-details-marker { display: none; }
+  .home-rail details.rail-fold > summary::before { content: "›"; display: inline-block; width: 12px; transition: transform .15s; color: var(--faint); }
+  .home-rail details.rail-fold[open] > summary::before { transform: rotate(90deg); }
+  .prompt-drawer { margin-top: 16px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); padding: 12px 16px; }
+  .prompt-drawer > summary { cursor: pointer; font-weight: 600; font-size: .94rem; color: var(--accent-ink); }
+  .prompt-drawer[open] > summary { margin-bottom: 12px; }
   .eyebrow { font-family: var(--sans); font-size: var(--cw-meta); letter-spacing: 0; text-transform: none; color: var(--muted); }
   .hero-head .eyebrow a { color: var(--accent-ink, var(--ink)); text-decoration: underline; text-underline-offset: 2px; }
   h1,h2,h3 { text-wrap: balance; }
@@ -93,36 +126,54 @@
 
   .navlinks a:hover { color: var(--accent-ink); }
 
-  .hero-head { padding: 34px 0 0; border-top: 1px solid var(--line); container-type: inline-size; }
-  /* The headline holds one line. The left rail narrows the content column, so
-     the full-size display face wrapped "Compose a platform or stack / from the
-     public Catalog" in two; sized to the column it sits on a single line from a
-     laptop up, and wraps gracefully (never overflows) only when genuinely too
-     narrow, near the width where the rail folds away. */
-  .hero-head h1 { font-size: clamp(1.35rem, 3.8cqi, 2.4rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; margin: 12px 0 0; max-width: none; }
-  /* Top-aligned, not centred: the right column carries the terminal and two
-     notes now, so centring dropped the lead half a screen below the headline
-     and left a hole where the reader looks first. */
+  .hero-head {
+    position: relative; isolation: isolate; overflow: hidden;
+    padding: clamp(22px, 3vw, 34px); margin-top: 16px;
+    border-radius: 14px; color: #fff;
+    background: linear-gradient(108deg, #111e34 7%, #192f4c 65%, #164450);
+    container-type: inline-size;
+  }
+  .hero-head::before {
+    content: ""; position: absolute; z-index: -1; inset: 0 0 0 42%;
+    background-image: linear-gradient(#aed7e615 1px, transparent 1px), linear-gradient(90deg, #aed7e615 1px, transparent 1px);
+    background-size: 24px 24px; mask-image: linear-gradient(90deg, transparent, #000 52%);
+  }
+  .hero-head .eyebrow { color: #93e9c9; font-weight: 600; }
+  .hero-head .eyebrow a { color: #b5eddb; text-decoration: underline; text-underline-offset: 2px; }
+  .hero-head h1 { font-size: clamp(1.5rem, 3.8cqi, 2.55rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.06; margin: 10px 0 0; max-width: none; color: #fff; }
+  .hero-head .lead { font-size: 1rem; line-height: 1.58; margin: 14px 0 0; max-width: 72ch; color: #d5e2ef; }
+  .hero-head .hero-door-note { font-size: .9rem; color: #d5e2ef; margin: 12px 0 0; }
+  .hero-head .hero-door-note a { color: #b5eddb; }
   .boundary-chip { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; margin: 4px 0 0; }
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; padding: 32px 0 44px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; padding: 24px 0 32px; }
   .hero h1 { font-size: clamp(2rem, 4.3vw, 3.05rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; margin: 12px 0 16px; }
-  .hero-head .lead { font-size: 1rem; line-height: 1.65; margin: 22px 0 0; max-width: 78ch; }
-  /* The Catalog search sits in the hero head, so it shows without scrolling.
-     It takes the page's one typeface. */
-  .hero-search { display: flex; gap: 8px; max-width: 600px; margin: 18px 0 0; }
-  .hero-search input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: .95rem; }
-  .hero-search .btn { cursor: pointer; white-space: nowrap; font-family: var(--sans); }
+  .hero-search { display: flex; gap: 8px; max-width: 620px; margin: 16px 0 0; }
+  .hero-search input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 9px; background: rgba(255,255,255,.95); color: #18243a; font: inherit; font-size: .94rem; }
+  .hero-search .btn { cursor: pointer; white-space: nowrap; font-family: var(--sans); background: #93e9c9; color: #111e34; font-weight: 650; }
   @media (max-width: 560px) { .hero-search { flex-direction: column; } }
-  .hero > div:first-child > p { color: var(--muted); font-size: .95rem; line-height: 1.65; margin: 0 0 22px; }
-  .hero .lead { font-size: .95rem; color: var(--muted); margin: 0 0 22px; max-width: 48ch; }
-  /* The hero says one thing and offers three verbs. The four explainer
-     paragraphs that used to fill the column beside the terminal now live as
-     cards under "What is the Workshop?" below, one idea per card, so the top
-     of the page scans instead of reads. */
-  .what-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 4px 0 14px; }
-  .what-card { border: 1px solid var(--line); border-radius: 13px; padding: 16px 18px; background: var(--surface); box-shadow: none; }
-  .what-card h3 { margin: 0 0 6px; font-size: .98rem; font-weight: 700; }
-  .what-card p { margin: 0; font-size: .9rem; color: var(--muted); line-height: 1.5; }
+  .hero-picks { font-size: .88rem; color: #c7d8e8; margin: 12px 0 0; }
+  .hero-picks a { color: #b5eddb; text-decoration: underline; text-underline-offset: 2px; }
+  /* The first screen: one command, one line on what ConfigHub does, three links. */
+  .hero-start { padding: 20px 0 4px; max-width: 860px; }
+  .hero-start .home-cmd { margin: 0 0 12px; white-space: pre; }
+  .hero-start .home-cmd code { background: none; padding: 0; font-size: inherit; }
+  .hero-start-line { font-size: 1rem; line-height: 1.58; color: var(--ink); margin: 0 0 16px; max-width: 72ch; }
+  .hero-start .cta-row { margin-bottom: 0; }
+  #more-you-can-do > p { color: var(--muted); font-size: .94rem; max-width: 72ch; margin: 0 0 10px; }
+  #more-you-can-do > p a { color: var(--accent-ink); }
+  .hero > div:first-child > p { color: var(--muted); font-size: .94rem; line-height: 1.58; margin: 0 0 16px; }
+  .hero .lead { font-size: .95rem; color: var(--muted); margin: 0 0 16px; max-width: 52ch; }
+  .what-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 12px 0 18px; }
+  @media (max-width: 980px) { .what-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .what-cards { grid-template-columns: 1fr; } }
+  .what-card { border: 1px solid var(--line); border-top: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 11px; padding: 15px 17px; background: var(--surface); box-shadow: none; }
+  .what-card h3 { margin: 0 0 6px; font-size: .98rem; font-weight: 650; }
+  .what-card p { margin: 0 0 8px; font-size: .89rem; color: var(--muted); line-height: 1.5; }
+  .what-card p:last-child { margin-bottom: 0; }
+  .what-card a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+  #app-plugin-install { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 14px 16px; margin: 0 0 22px; }
+  #app-plugin-install p { margin: 0 0 8px; font-size: .92rem; }
+  #app-plugin-install details summary { cursor: pointer; font-weight: 600; font-size: .89rem; color: var(--accent-ink); }
   .what-links { font-size: .9rem; color: var(--muted); margin: 0; }
   /* One-glance strip of every format and pattern the catalog supports, linking
      into the Catalog's formats panel. So the home says "not Helm-only" up top. */
@@ -143,7 +194,7 @@
   .qtable th { color: var(--muted); font-weight: 600; font-size: .82rem; letter-spacing: .02em; text-transform: uppercase; }
   .qtable td:first-child { font-weight: 650; white-space: nowrap; }
   .btn { font-family: var(--sans); font-size: .92rem; font-weight: 560; padding: 11px 18px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent; }
-  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
   .btn.ghost { border-color: var(--line-strong); color: var(--ink); background: var(--surface); }
   .btn.ghost:hover { border-color: var(--accent); }
   /* The third action is a different kind of thing from the first two. They are
@@ -284,11 +335,11 @@
   .cw-content :is(.button, .route-help > summary, details.deep > summary) { font-size: var(--cw-body); }
   .cw-content :is(p, li, td) > code { border: 0; }
   code, pre, kbd, samp { font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace); }
-  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .cw-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--paper, var(--bg, var(--surface))) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
   .cw-header .site-chrome { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
   .cw-header .topbar { position: static; border-bottom: 0; background: transparent; backdrop-filter: none; max-width: none; padding: 10px 0; }
-  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 236px minmax(0, 1fr) 216px; gap: 0 40px; align-items: start; }
-  .cw-layout.no-toc { grid-template-columns: 236px minmax(0, 1fr); }
+  .cw-layout { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 224px minmax(0, 1fr) 216px; gap: 0 36px; align-items: start; }
+  .cw-layout.no-toc { grid-template-columns: 224px minmax(0, 1fr); }
   .cw-content { min-width: 0; overflow-wrap: anywhere; }
   /* The rule above would split a word across lines in a narrow table column.
      A cell breaks between words. Code, links and mono text may break anywhere,
@@ -333,126 +384,217 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="./index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="./charts/index.html">Configs</a><a href="./stack.html">Stacks</a><a href="./apps.html">Apps</a><a href="./plugins.html">Plugins</a><a href="./guides.html">Guides</a><a href="./docs.html">Docs</a><a class="nav-cta" href="./confighub.html">ConfigHub Server</a></span></nav></div></div>
+    <div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="./index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="./packages.html">Packages</a><a href="./../ai-agents/">Coding Agents</a><a href="./charts/index.html">Configs</a><a href="./stack.html">Stacks</a><a href="./apps.html">Apps</a><a href="./plugins.html">Plugins</a><a href="./guides.html">Guides</a><a href="./docs.html">Docs</a><a class="nav-cta" href="./confighub.html">ConfigHub Server</a></span></nav></div></div>
     <div class="page">
       <nav class="home-rail" aria-label="Getting Started Demos">
         <p class="rail-h"><strong>Getting Started Demos</strong></p>
         <a class="rail-primary" href="./journey-values-did-nothing.html">Helm ignores my values</a>
         <a href="./journey-preserve-my-fixes.html">AI overwrites my fixes</a>
         <a href="./journey-before-gitops.html">My chart behaves differently in GitOps</a>
-        <a href="./apps.html#before-and-after">See a Helm, Kustomize, Argo CD or Flux config before and after</a>
-        <a href="./example-argo-cd-app-of-apps.html">See an Argo CD example</a>
-        <a href="./example-flux-fleet.html">See a Flux fleet example</a>
-        <a href="./ai-chaos-in-production.html">See agents run a Sveltos fleet</a>
-        <a href="https://github.com/confighub/sveltos-confighub/blob/a759771deda2a1031daaff530d5c031ab81fc2bc/examples/gpu-operator/README.md">See a GPU fleet with Sveltos</a>
-        <a href="./d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a>
         <a href="./try-aicr.html">Try NVIDIA AICR for GPUs</a>
         <a href="./eks-inference.html">Try an EKS GPU inference platform</a>
-        <a href="./nvke.html">See GPU add-ons on NVKE clusters</a>
-        <a href="./guides.html#guides-platforms-fleets">Platforms and fleets</a>
-        <p class="rail-h"><strong><a href="./guides.html#guides-deep-dives">Deep Dives</a></strong></p>
-        <a href="./d/docs/user/model-and-vocabulary.html">How the model works</a>
-        <a href="./d/docs/user/model-and-vocabulary.html#words">What our words mean</a>
-        <a href="./ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a>
         <p class="rail-h"><strong><a href="./ai.html">AI: Claude and Codex patterns</a></strong></p>
         <a href="./ai.html#install-skill">Set up my AI agent</a>
         <a href="./ask.html">Check my charts and values</a>
         <p class="rail-h"><strong><a href="./confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p>
         <a href="./deploy-one-thing.html">Deploy one thing</a>
         <a href="./how-it-works.html">Promotions and Pipelines</a>
+        <details class="rail-fold">
+          <summary>More demos &amp; examples</summary>
+          <a href="./apps.html#before-and-after">See a Helm, Kustomize, Argo CD or Flux config before and after</a>
+          <a href="./example-argo-cd-app-of-apps.html">See an Argo CD example</a>
+          <a href="./example-flux-fleet.html">See a Flux fleet example</a>
+          <a href="./ai-chaos-in-production.html">See agents run a Sveltos fleet</a>
+          <a href="https://github.com/confighub/sveltos-confighub/blob/a759771deda2a1031daaff530d5c031ab81fc2bc/examples/gpu-operator/README.md">See a GPU fleet with Sveltos</a>
+          <a href="./d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a>
+          <a href="./nvke.html">See GPU add-ons on NVKE clusters</a>
+          <a href="./guides.html#guides-platforms-fleets">Platforms and fleets</a>
+        </details>
+        <p class="rail-h"><strong><a href="./guides.html#guides-deep-dives">Deep Dives</a></strong></p>
+        <details class="rail-fold">
+          <summary>Model &amp; architecture</summary>
+          <a href="./d/docs/user/model-and-vocabulary.html">How the model works</a>
+          <a href="./d/docs/user/model-and-vocabulary.html#words">What our words mean</a>
+          <a href="./ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a>
+        </details>
         <p class="rail-h"><strong>Common Questions</strong></p>
-        <a href="./charts/index.html">What’s in the Config Catalog?</a>
-        <a href="./apps.html">What does an example app look like?</a>
-        <a href="./compose-a-stack.html">How do I build my own platform?</a>
-        <a href="./stack.html">How do I run a pre-tested stack?</a>
-        <a href="./bring-argo-into-confighub.html">How do I bring in my Argo CD apps?</a>
-        <a href="./bring-flux-into-confighub.html">How do I bring in my Flux fleet?</a>
-        <a href="./bring-sveltos-into-confighub.html">How do I bring in my Sveltos fleet?</a>
-        <a href="./deploy-one-thing.html">How do I deploy one thing?</a>
-        <a href="./confighub.html#start-managing">How do I deploy and promote my app?</a>
-        <a href="./d/docs/user/workshop-gpu-operator-upgrade-guide.html">What does a GPU Operator upgrade change?</a>
-        <a href="./d/docs/user/workshop-review-a-change-guide.html">How do I review a change before it ships?</a>
-        <a href="./guides.html">Which Guide solves my problem?</a>
-        <a href="./guides.html#guides-helm-questions">How do I solve Helm problems?</a>
+        <details class="rail-fold">
+          <summary>14 common questions</summary>
+          <a href="./charts/index.html">What’s in the Config Catalog?</a>
+          <a href="./apps.html">What does an example app look like?</a>
+          <a href="./compose-a-stack.html">How do I build my own platform?</a>
+          <a href="./stack.html">How do I run a pre-tested stack?</a>
+          <a href="./bring-argo-into-confighub.html">How do I bring in my Argo CD apps?</a>
+          <a href="./bring-flux-into-confighub.html">How do I bring in my Flux fleet?</a>
+          <a href="./bring-sveltos-into-confighub.html">How do I bring in my Sveltos fleet?</a>
+          <a href="./deploy-one-thing.html">How do I deploy one thing?</a>
+          <a href="./confighub.html#start-managing">How do I deploy and promote my app?</a>
+          <a href="./d/docs/user/workshop-gpu-operator-upgrade-guide.html">What does a GPU Operator upgrade change?</a>
+          <a href="./d/docs/user/app-to-live-walkthrough.html">How do I put my first app into ConfigHub?</a>
+          <a href="./d/docs/user/workshop-review-a-change-guide.html">How do I review a change before it ships?</a>
+          <a href="./guides.html">Which Guide solves my problem?</a>
+          <a href="./guides.html#guides-helm-questions">How do I solve Helm problems?</a>
+        </details>
       </nav>
       <header>
         <div class="hero-head">
-          <span class="eyebrow"><a href="./config.html">Helm</a>, <a href="./try-aicr.html">AICR</a>, <a href="./oci.html">OCI</a>, <a href="./formats.html">YAML</a>, <a href="./bring-argo-into-confighub.html">Argo</a>, <a href="./bring-flux-into-confighub.html">Flux</a>, <a href="./bring-sveltos-into-confighub.html">Sveltos</a> and <a href="./formats.html">more</a></span>
-          <h1>Configuration catalog for Agents and Kubernetes</h1>
-          <p class="lead">ConfigHub Workshop gives agents, and the people working with them, a catalog of tested configuration as data, tools to act on it, and a ConfigHub on-ramp.</p>
-          <form class="hero-search" id="catalog-search" role="search" action="./charts/index.html" method="get"><input type="search" name="q" aria-label="Search the Catalog" placeholder="Find a chart, such as gpu-operator"><button class="btn primary" type="submit">Search the Catalog</button></form>
+          <h1>ConfigHub AI Workshop for Kubernetes</h1>
+          <p class="lead">Ready-made Kubernetes apps, such as cert-manager, ingress-nginx, Argo CD and Redis, each tested and published as a ConfigHub package you install with one command.</p>
+          <form class="hero-search" id="catalog-search" role="search" action="./charts/index.html" method="get"><input type="search" name="q" aria-label="Search the Catalog" placeholder="Search the Catalog, e.g. cert-manager, ingress-nginx, redis"><button class="btn primary" type="submit">Search the Catalog</button></form>
         </div>
-        <div class="hero">
-          <div>
-            <p class="lead">Start with your own chart or app. Use <code>cub</code> directly or ask your agent to inspect the rendered configuration, compare changes and run checks. Local checks need no account.</p>
-            <div class="cta-row">
-              <a class="btn primary" href="./guides.html#guides-existing-apps">I have an existing app</a>
-              <a class="btn primary" href="./ask.html">Check my charts and values</a>
-            </div>
-            <p>When your team needs to keep and share the result, ConfigHub adds version history, approvals and releases. Argo CD or Flux still delivers it using your existing setup.</p>
-            <div class="cta-row">
-              <a class="btn primary" href="./guides.html#guides-platforms-fleets">Build a platform or fleet</a>
-              <a class="btn primary" href="./ai.html">Set up my AI agent</a>
-            </div>
-          </div>
-          <div class="hero-term">
-          <div class="term" aria-label="Check a config free, check a platform free, then release by digest with an account">
-            <div class="term-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">use cub open source, or upload to ConfigHub Server</span></div>
-            <pre class="term-body"><code><span class="cmt"># what will this chart install?</span>
-<span class="pr">$</span> cub config check redis
-14 objects: 3 ConfigMap, 1 NetworkPolicy, 2 PodDisruptionBudget,
-1 Secret, 3 Service, 2 ServiceAccount, 2 StatefulSet
-
-<span class="cmt"># give a whole stack: <a href="./eks-inference.html">an EKS GPU inference platform</a></span>
-<span class="pr">$</span> cub stack sandbox eks-inference
-=> <span class="verdict">CHECKED</span>  130 objects, no conflicts across 8 components
-
-<span class="cmt"># Use ConfigHub to store, place and publish default redis config</span>
-<span class="pr">$</span> cub variant upload <span class="k">--component</span> redis <span class="k">--variant</span> base redis.yaml
-<span class="pr">$</span> cub variant create prod redis-base <span class="k">--target</span> prod/target
-<span class="pr">$</span> cub release publish redis-prod
-<span class="cmt"># note: your Argo CD or Flux pulls that digest and deploys it</span></code></pre>
-          </div>
+        <div class="hero-start">
+          <pre class="home-cmd"><code>cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.3 --space cert-manager --namespace cert-manager</code></pre>
+          <p class="hero-start-line">ConfigHub keeps your Kubernetes configuration with its history, lets you review, change and approve it, and hands it to Argo CD or Flux to deploy.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="./packages.html">Install a package</a>
+            <a class="btn ghost" href="./packages.html#every-package">Browse every package</a>
+            <a class="btn ghost" href="./packages.html#look-before-you-install">Look first, no account</a>
           </div>
         </div>
       </header>
 
       <main>
+        <section class="section" id="more-you-can-do">
+          <h2>More you can do</h2>
+          <p class="more-formats">Besides packages, the Workshop holds pre-rendered Kubernetes YAML, NVIDIA AI Cluster Runtime (AICR) GPU recipes, OCI bundles, and cub plugins for humans and AI agents. It covers <a href="./config.html">Helm</a>, <a href="./try-aicr.html">AICR</a>, <a href="./oci.html">OCI</a>, <a href="./formats.html">YAML</a>, <a href="./bring-argo-into-confighub.html">Argo</a>, <a href="./bring-flux-into-confighub.html">Flux</a>, <a href="./bring-sveltos-into-confighub.html">Sveltos</a> and <a href="./formats.html">more</a>.</p>
+          <p class="more-door-note">Working on a regular app without Kubernetes? <a href="../ai-agents/">Open ConfigHub for Coding Agents</a>, see the <a href="../ai-agents/agentic-ops.html">6-slide Agentic Ops visual story (OCI bundles &amp; PQC fleet blitz)</a>, or <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-the-plugin.md#try-it-in-five-minutes">remember one setting in five minutes</a> (<a href="#app-plugin-install">install the app plugin</a>).</p>
+          <p class="more-picks">Quick starts: <a href="./eks-inference.html">GPU fleets</a> · <a href="./why-did-helm-ignore-my-values.html">Ignored Helm values</a> · <a href="./try-aicr.html">NVIDIA AICR</a> · <a href="./compose-a-stack.html">Agentic platform</a> · <a href="./ai.html">Agent setup</a></p>
+          <div class="hero">
+          <div>
+            <p class="lead">Start with your chart, app, or GPU recipe. Local browser checks and open-source <code>cub</code> plugins need no account.</p>
+            <div class="cta-row">
+              <a class="btn primary" href="./ask.html">Check my charts and values</a>
+              <a class="btn ghost" href="./guides.html#guides-existing-apps">I have an existing app</a>
+            </div>
+            <p>Ready for shared history and approvals? There are two ways to put configuration into ConfigHub. For an app in the catalog, such as cert-manager, use <code>cub package install</code>: <a href="./packages.html">Install a package</a>. For Kubernetes YAML you already have, from <code>helm template</code>, <code>kustomize build</code> or your own files, use <code>cub variant upload</code>, as in step 3 here. Both store the same flattened Kubernetes objects (<a href="./packages.html#one-form">what that means</a>), and Argo CD or Flux delivers them with your existing setup.</p>
+            <div class="cta-row">
+              <a class="btn ghost" href="./ai.html">Set up my AI agent</a>
+              <a class="btn ghost" href="./guides.html#guides-platforms-fleets">Build a platform or fleet</a>
+            </div>
+          </div>
+          <div class="hero-term">
+          <div class="term" aria-label="Check a config free, check a platform free, then release by digest with an account">
+            <div class="term-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">use cub + plugins open source, or publish via ConfigHub + OCI</span></div>
+            <pre class="term-body"><code><span class="cmt"># 1. what will this chart actually install? (local, no account)</span>
+<span class="pr">$</span> cub config check redis
+14 objects: 3 ConfigMap, 1 NetworkPolicy, 2 PodDisruptionBudget,
+1 Secret, 3 Service, 2 ServiceAccount, 2 StatefulSet
+
+<span class="cmt"># 2. check a ready-to-run stack: <a href="./eks-inference.html">an EKS GPU inference platform</a></span>
+<span class="pr">$</span> cub stack sandbox eks-inference
+=&gt; <span class="verdict">CHECKED</span>  130 objects, no conflicts across 8 components
+
+<span class="cmt"># 3. keep YAML you already have in ConfigHub, copy it for prod, release it</span>
+<span class="pr">$</span> cub variant upload <span class="k">--component</span> redis <span class="k">--variant</span> base redis.yaml
+<span class="pr">$</span> cub variant create prod redis-base <span class="k">--target</span> prod/target
+<span class="pr">$</span> cub release publish redis/prod
+<span class="cmt"># note: your Argo CD or Flux pulls that release and deploys it</span></code></pre>
+          </div>
+          </div>
+        </div>
+        </section>
+        <section class="section" id="popular-examples">
+          <span class="eyebrow">Five ways to use the Workshop</span>
+          <h2>Choose your Kubernetes outcome</h2>
+          <div class="what-cards">
+            <div class="what-card">
+              <h3>1. GPU Fleets</h3>
+              <p>Inspect 138 NVIDIA AI Cluster Runtime (AICR) recipes, <code>gpu-operator</code> upgrades, NIMService variants, and GPU fleet rollouts.</p>
+              <p><a href="./try-aicr.html">NVIDIA AICR</a> · <a href="./eks-inference.html">EKS GPU stack</a> · <a href="./nvke.html">NVKE lab</a></p>
+            </div>
+            <div class="what-card">
+              <h3>2. AI Sandbox on K8s</h3>
+              <p>Test Helm, Timoni, and YAML OCI bundles locally with <code>cub stack sandbox</code> and <code>kind</code> before touching a live cluster.</p>
+              <p><a href="./try.html">10-minute sandbox</a> · <a href="./oci.html">OCI bundles</a> · <a href="./ask.html">Browser check</a></p>
+            </div>
+            <div class="what-card">
+              <h3>3. AI Operations for K8s</h3>
+              <p>Catch ignored Helm values, stop AI from overwriting fixes, and gate Argo CD, Flux, or Sveltos fleets behind approvals.</p>
+              <p><a href="./why-did-helm-ignore-my-values.html">Ignored values</a> · <a href="./ai-chaos-in-production.html">Sveltos fleet repair</a> · <a href="./deploy-with-flux-or-argo.html">GitOps</a></p>
+            </div>
+            <div class="what-card">
+              <h3>4. Agentic Platform</h3>
+              <p>Compose reusable platforms from 12 checked stacks, Kubara add-ons, and <code>base</code> to <code>variant</code> inheritance.</p>
+              <p><a href="./compose-a-stack.html">Build a platform</a> · <a href="./stack.html">12 stacks</a> · <a href="./bring-kubara-into-confighub.html">Kubara</a></p>
+            </div>
+            <div class="what-card">
+              <h3>5. Browse &amp; Use the Catalog</h3>
+              <p>Search 530 configs, 25 apps, 12 <code>cub</code> plugins, and 58 guides, or query them live via JSON.</p>
+              <p><a href="./charts/index.html">Catalog</a> · <a href="./plugins.html">12 cub plugins</a> · <a href="./llms.txt">llms.txt</a></p>
+            </div>
+          </div>
+        </section>
+        <section id="app-plugin-install" aria-label="Remember an app setting">
+    <p><strong>Why did my agent change this setting?</strong> <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-the-plugin.md#try-it-in-five-minutes">Remember one setting in five minutes</a> with the <code>confighubai/confighub-mini-plugin</code> app plugin. A fresh chat can explain an uncommitted edit to your app’s <code>.env</code>.</p>
+    <details><summary>Install the app plugin for Claude Code or Codex</summary>
+      <p>For Claude Code, run these in Terminal, then reopen the app folder.</p>
+      <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
+claude plugin install confighub@confighub</code></pre>
+      <p>For Codex CLI, use the <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/codex.md#set-it-up">Codex setup command</a>, approve the hooks and open a new session.</p>
+    </details>
+  </section>
         <section class="section" id="give-it-to-your-agent">
-          <span class="eyebrow">For your agent</span>
-          <h2>Prompt Claude or Codex to get started</h2>
-          <p class="intro">Paste this into Claude Code, Codex, or any agent that can run a shell.</p>
+          <span class="eyebrow">For your AI agent</span>
+          <h2>Give Claude Code or Codex the Catalog and cub tools</h2>
           <p class="agent-prompt"><code class="prompt-text">Use the ConfigHub Workshop catalog for Kubernetes config work. It holds configurations rendered to exact objects, each with a record of what was checked and what was not, across Helm, AICR (AI infrastructure), Timoni, Kubara, plain YAML, and OCI. Start at https://confighub.github.io/helm-expt/site/llms.txt, search only enough of the relevant section or listings index to identify one entry, then read that entry's listing and one relevant Guide. Do not load whole indexes or the whole catalog into model context. Do the work with `cub` and the cub workshop plugin (https://github.com/confighub/cub-workshop): `cub config`, `cub config values` and `cub config diff`, `cub stack check` and `cub stack sandbox`, `cub app match`. Prefer exact versions and digests.</code><button type="button" class="copy-prompt" aria-label="Copy this prompt">Copy</button></p>
-          <p class="intro">Or install the skill in your project. <a href="./ai.html">Use with your AI</a> has the fuller prompt.</p>
-          <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span>Start at <a href="./llms.txt">llms.txt</a>. It names the five section files first, and they hold the same lists as data.</aside>
-          <pre class="home-cmd"><code>npx skills add https://github.com/confighub/helm-expt/tree/main/skills/config-workshop</code></pre>
-          <p class="install-cub-note">New to <code>cub</code> and ConfigHub? <a href="./try.html#install-cub">Install the cub CLI</a> first. The public catalog uses OCI and standard config formats. You don’t need to sign up until you want to save changes in ConfigHub</p>
+          <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span> Start at <a href="./llms.txt">llms.txt</a>. It names the five section files first, and they hold the same lists as data.</aside>
+          <pre class="agent-prompt prompt-pre"><code class="prompt-text">npx skills add https://github.com/confighub/helm-expt/tree/main/skills/config-workshop</code><button type="button" class="copy-prompt" aria-label="Copy this prompt">Copy</button></pre>
+          <p class="install-cub-note">New to <code>cub</code>? <a href="./try.html#install-cub">Install cub</a>. <a href="./ai.html">Full agent guide</a>.</p>
+          <details class="prompt-drawer">
+            <summary>Show 5 ready-to-paste agent prompts (GPU Fleets, Sandbox, Ops, Platform, Catalog)</summary>
+            <div class="what-cards" style="margin-top:8px">
+            <div class="what-card">
+              <h3>Prompt 1 · GPU Fleets</h3>
+              <p class="agent-prompt" style="margin:6px 0"><code class="prompt-text">Check the 8-part eks-inference GPU stack locally with cub stack sandbox eks-inference and list any conflicts.</code><button type="button" class="copy-prompt" aria-label="Copy this prompt">Copy</button></p>
+              <p><strong>Observed:</strong> <code>CHECKED</code>: 130 objects, 0 conflicts across 8 components with no AWS account or GPU. <a href="./eks-inference.html">EKS GPU stack</a></p>
+            </div>
+            <div class="what-card">
+              <h3>Prompt 2 · AI Sandbox on K8s</h3>
+              <p class="agent-prompt" style="margin:6px 0"><code class="prompt-text">Run cub config check redis and list the exact Kubernetes objects and Secrets it installs locally.</code><button type="button" class="copy-prompt" aria-label="Copy this prompt">Copy</button></p>
+              <p><strong>Observed:</strong> 14 exact objects (2 StatefulSet, 3 ConfigMap, 1 Secret, 2 PDB, 3 Service) verified offline. <a href="./try.html">10-minute sandbox</a></p>
+            </div>
+            <div class="what-card">
+              <h3>Prompt 3 · AI Operations for K8s</h3>
+              <p class="agent-prompt" style="margin:6px 0"><code class="prompt-text">Run cub config values on my chart and values.yaml to find every setting Helm silently ignored.</code><button type="button" class="copy-prompt" aria-label="Copy this prompt">Copy</button></p>
+              <p><strong>Observed:</strong> Diffs rendered YAML with and without each key, catching misspelled paths before apply. <a href="./why-did-helm-ignore-my-values.html">Ignored values</a></p>
+            </div>
+            <div class="what-card">
+              <h3>Prompt 4 · Agentic Platform</h3>
+              <p class="agent-prompt" style="margin:6px 0"><code class="prompt-text">Compose gpu-operator, nvsentinel, and cluster-readiness-engine into a local stack.yaml and run cub stack check.</code><button type="button" class="copy-prompt" aria-label="Copy this prompt">Copy</button></p>
+              <p><strong>Observed:</strong> Flags duplicate CRDs, namespaces, and RBAC offline without touching a cluster. <a href="./d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack</a></p>
+            </div>
+            <div class="what-card">
+              <h3>Prompt 5 · Browse the Catalog</h3>
+              <p class="agent-prompt" style="margin:6px 0"><code class="prompt-text">Use https://confighub.github.io/helm-expt/site/llms.txt to inspect argo-cd 10.7.0 and list its CRDs and required Secrets.</code><button type="button" class="copy-prompt" aria-label="Copy this prompt">Copy</button></p>
+              <p><strong>Observed:</strong> 55 rendered objects, 3 CRDs, and the required <code>argocd-redis</code> Secret read from one listing. <a href="./charts/argo-cd-argo-cd.html">Argo CD entry</a></p>
+            </div>
+            </div>
+          </details>
         </section>
         <div class="home-overview">
         <section class="section" id="the-catalog">
           <span class="eyebrow">The Catalog</span>
           <h2>What the Catalog holds</h2>
           <ul class="home-sections">
-            <li><a href="./charts/index.html">Configs</a>: 528 configurations. 357 are tested and rendered to the exact objects they install. 133 are AICR recipes rendered as Argo CD Applications, and they have not been published or run. 38 are NIMService model variants kept as exact objects with their plans, and 37 of them are published as OCI.</li>
-            <li><a href="./stack.html">Stacks</a>: 12 stacks, sets of configs checked together before anything runs.</li>
-            <li><a href="./apps.html">Apps</a>: 25 worked example apps, plain or delivered by Argo CD, Flux or a generator.</li>
-            <li><a href="./plugins.html">Plugins</a>: 12 cub plugins, each marked by its state.</li>
-            <li><a href="./guides.html">Guides</a>: 58 known paths an agent walks with you, the five journeys first.</li>
-            <li><a href="./docs.html">Docs</a>: <a href="./d/docs/user/model-and-vocabulary.html">how the model works</a>, why you can trust it, and every reference.</li>
+            <li><a href="./charts/index.html">Configs</a>: 530 configurations across Helm, NVIDIA AI Cluster Runtime (AICR), Timoni, OCI, and YAML. 359 are tested and rendered to the exact objects they install. 133 are NVIDIA AI Cluster Runtime (AICR) recipes rendered as Argo CD Applications, and they have not been published or run. 38 are NVIDIA inference manifests (NIMService) kept as exact objects with their plans, and 37 of them are published as OCI.</li>
+            <li><a href="./stack.html">Stacks</a>: 12 ready-to-run stacks checked for CRD, namespace, and RBAC conflicts.</li>
+            <li><a href="./apps.html">Apps</a>: 25 worked example apps across Helm, Kustomize, Argo CD, and Flux.</li>
+            <li><a href="./plugins.html">Plugins</a>: 12 open-source <code>cub</code> plugins, each marked by its state.</li>
+            <li><a href="./guides.html">Guides</a>: 58 Guides for Helm, NVIDIA AICR, OCI, promotions, and fleets.</li>
+            <li><a href="./docs.html">Docs</a>: <a href="./d/docs/user/model-and-vocabulary.html">How the model works</a> and the reference index.</li>
           </ul>
         </section>
         <section class="section" id="what-is-the-workshop">
           <span class="eyebrow">The short version</span>
           <h2>What is the Workshop?</h2>
-          <p class="intro">The Catalog supplies configurations and evidence. Workshop combines it with Guides and tools. <code>cub</code> is the command-line interface that you and your agent use. ConfigHub Server keeps shared configuration and manages its releases. You can run local checks without a ConfigHub account. <a href="./d/docs/user/what-config-workshop-is.html">See the full detail</a>.</p>
-          <p class="intro">Other catalogs give you charts. We give your agents the rendered objects, digests and recorded checks to assess them before use.</p>
-          <p class="intro">Configuration as data starts with flattened, explicit objects you can inspect and compare. OCI is a shared transport for this configuration. Each entry records its source-specific processing and checks, including whether flattening is supported. Install decides which objects exist, and customise changes a copy for one place. <a href="./d/docs/user/model-and-vocabulary.html">How the model works</a> explains it.</p>
+          <p class="intro">Other catalogs give you charts. ConfigHub Workshop gives you pre-rendered Kubernetes objects, digests, recorded checks, and <code>cub</code> plugins. <a href="./d/docs/user/what-config-workshop-is.html">See the full detail</a>.</p>
+          <p class="intro">OCI is a shared transport for this configuration, and each entry records its source-specific processing and checks. You can run local checks without a ConfigHub account, then load a bundle into <a href="./confighub.html">ConfigHub Server</a> for shared bases, variants, and approvals.</p>
         </section>
         </div>
       </main>
 
       <footer class="foot">
-        <p class="sub">Every result links to the command, receipt, or known gap behind it. <a href="https://github.com/confighub/helm-expt/issues/new?template=site-feedback.yml">Send feedback</a>.</p>
+        <p class="sub">Every check result on this site links to the exact input files, CLI command, and recorded output behind it, and states its limits plainly. <a href="https://github.com/confighub/helm-expt/issues/new?template=site-feedback.yml">Send feedback</a>.</p>
       </footer>
     </div>
   </div>
@@ -478,6 +620,6 @@
     });
   }
 })();</script>
-<nav class="site-footer" aria-label="More of ConfigHub Workshop"><div class="site-footer-inner"><div class="sf-group"><span class="sf-h">Configs</span><a href="./d/docs/user/model-and-vocabulary.html">How the model works</a><a href="./charts/index.html">Find a configuration</a><a href="./did-this-chart-version-change.html">Did a version change?</a><a href="./did-your-bitnami-chart-stop-pulling.html">Did a chart stop pulling?</a></div><div class="sf-group"><span class="sf-h">Stacks</span><a href="./stack.html">Every stack</a><a href="./compose-a-stack.html">Compose and check a stack</a><a href="./eks-inference.html">Try an EKS GPU inference platform</a><a href="./try-aicr.html">Try NVIDIA AICR for GPUs</a><a href="./d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html">One AICR v1.0.0 recipe</a></div><div class="sf-group"><span class="sf-h">Apps</span><a href="./apps.html">Every app</a><a href="./put-an-app-on-a-platform.html">Put an app on a platform</a><a href="./testing.html">Find a starting configuration</a></div><div class="sf-group"><span class="sf-h">Plugins</span><a href="./plugins.html">Every cub plugin</a><a href="./bring-kubara-into-confighub.html">Kubara platforms</a></div><div class="sf-group"><span class="sf-h">Guides</span><a href="./guides.html">Every Guide</a><a href="./d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a><a href="./try.html">Try it: Redis in ten minutes</a><a href="./demo.html">The ten-minute demo</a><a href="./ai.html">Use with your AI</a><a href="./ask.html">Check my config</a><a href="./promote.html">Promote my config</a></div><div class="sf-group"><span class="sf-h">Docs</span><a href="./docs.html">Docs</a><a href="./config.html">How configuration works</a><a href="./proof.html">Why trust it</a><a href="./known-gaps.html">Known gaps</a><a href="./d/docs/user/what-config-workshop-is.html">What ConfigHub Workshop is</a><a href="./offering.html">Offering</a></div><div class="sf-group sf-cta"><span class="sf-h">ConfigHub</span><a href="https://hub.confighub.com/?utm_source=helm-expt&amp;utm_medium=site&amp;utm_campaign=footer">Upload a result into ConfigHub</a><a href="./confighub.html">ConfigHub Server</a></div></div></nav>
+<nav class="site-footer" aria-label="More of ConfigHub Workshop"><div class="site-footer-inner"><div class="sf-group"><span class="sf-h">Packages</span><a href="./packages.html">Install a package</a><a href="./packages.html#every-package">Every package</a><a href="./packages.html#look-before-you-install">Look first, no account</a></div><div class="sf-group"><span class="sf-h">Configs</span><a href="./d/docs/user/model-and-vocabulary.html">How the model works</a><a href="./charts/index.html">Find a configuration</a><a href="./did-this-chart-version-change.html">Did a version change?</a><a href="./did-your-bitnami-chart-stop-pulling.html">Did a chart stop pulling?</a></div><div class="sf-group"><span class="sf-h">Stacks</span><a href="./stack.html">Every stack</a><a href="./compose-a-stack.html">Compose and check a stack</a><a href="./eks-inference.html">Try an EKS GPU inference platform</a><a href="./try-aicr.html">Try NVIDIA AICR for GPUs</a><a href="./d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html">One AICR v1.0.0 recipe</a></div><div class="sf-group"><span class="sf-h">Apps</span><a href="./apps.html">Every app</a><a href="./put-an-app-on-a-platform.html">Put an app on a platform</a><a href="./testing.html">Find a starting configuration</a></div><div class="sf-group"><span class="sf-h">Plugins</span><a href="./plugins.html">Every cub plugin</a><a href="./bring-kubara-into-confighub.html">Kubara platforms</a></div><div class="sf-group"><span class="sf-h">Guides</span><a href="./guides.html">Every Guide</a><a href="./d/docs/user/deploy-gpu-operator-from-catalog.html">Deploy the GPU Operator</a><a href="./try.html">Try it: Redis in ten minutes</a><a href="./demo.html">The ten-minute demo</a><a href="./ai.html">Use with your AI</a><a href="./ask.html">Check my config</a><a href="./promote.html">Promote my config</a></div><div class="sf-group"><span class="sf-h">Docs</span><a href="./docs.html">Docs</a><a href="./config.html">How configuration works</a><a href="./proof.html">Why trust it</a><a href="./known-gaps.html">Known gaps</a><a href="./d/docs/user/what-config-workshop-is.html">What ConfigHub Workshop is</a><a href="./offering.html">Offering</a></div><div class="sf-group sf-cta"><span class="sf-h">ConfigHub</span><a href="https://hub.confighub.com/?utm_source=helm-expt&amp;utm_medium=site&amp;utm_campaign=footer">Upload a result into ConfigHub</a><a href="./confighub.html">ConfigHub Server</a></div></div></nav>
 </body>
 </html>

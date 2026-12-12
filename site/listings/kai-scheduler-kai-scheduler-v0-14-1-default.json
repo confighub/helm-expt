@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:33e9d603109b517560aaa5e244acc3a825977fd5e417b436da07b63930ac2a78",
+      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/kai-scheduler-kai-scheduler-v0-14-1-default.yaml",
-      "sha256": "sha256:de002e56c2fde16a315f2791b2abac3f27c9f743c221eb33ba7a076cde9fb6c6",
+      "sha256": "sha256:2dacc44ec789e8f41724e2e230af43aa0e49aca3ef138bc2fc24869045925c08",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/kai-scheduler-kai-scheduler-v0-14-1-default.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -36,7 +36,7 @@
     "name": "kai-scheduler/kai-scheduler",
     "version": "v0.14.1",
     "reference": "kai-scheduler/kai-scheduler@v0.14.1",
-    "ociRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/kai-scheduler-kai-scheduler:v0.14.1@sha256:5e7b31be9fa573c1d9eba1e990ac6ff678388be26754ab55b0fe0d4593f37510",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/kai-scheduler:v0.14.1@sha256:154b4d44ff1fb860a2bd12dc255b255c37d904a9ba0a1c95c71e5ce6b04740e0",
     "record": "data/helm-render-intents/intents/kai-scheduler-kai-scheduler-v0-14-1-default.yaml",
     "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/kai-scheduler-kai-scheduler-v0-14-1-default.yaml",
     "selection": {
@@ -92,7 +92,7 @@
     }
   },
   "oci": {
-    "sourcePackageRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/kai-scheduler-kai-scheduler:v0.14.1@sha256:5e7b31be9fa573c1d9eba1e990ac6ff678388be26754ab55b0fe0d4593f37510",
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/kai-scheduler:v0.14.1@sha256:154b4d44ff1fb860a2bd12dc255b255c37d904a9ba0a1c95c71e5ce6b04740e0",
     "bundles": [
       {
         "role": "source-package",
@@ -133,7 +133,17 @@
         "receipt": "data/certified-bundles/receipts/catalog/kai-scheduler-v0.14.1-default/receipt.yaml",
         "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/data/certified-bundles/receipts/catalog/kai-scheduler-v0.14.1-default/receipt.yaml",
         "referenceField": "observedReference",
-        "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution."
+        "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution.",
+        "ghcr": {
+          "reference": "oci://ghcr.io/confighub/configs/catalog/catalog-kai-scheduler-kai-scheduler-v0-14-1-default:bundle-f891d16770a4@sha256:f891d16770a42343d82ccfe06b51030e04987468b6c0349fa33750f21c4d5830",
+          "manifestDigest": "sha256:f891d16770a42343d82ccfe06b51030e04987468b6c0349fa33750f21c4d5830",
+          "state": "published-signed",
+          "receipt": "runs/catalog-oci/catalog-kai-scheduler-kai-scheduler-v0-14-1-default/bundle-f891d16770a4.yaml",
+          "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/runs/catalog-oci/catalog-kai-scheduler-kai-scheduler-v0-14-1-default/bundle-f891d16770a4.yaml",
+          "publisher": ".github/workflows/catalog-oci-publish.yml",
+          "verifyCommand": "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/configs/catalog/catalog-kai-scheduler-kai-scheduler-v0-14-1-default@sha256:f891d16770a42343d82ccfe06b51030e04987468b6c0349fa33750f21c4d5830",
+          "sameDigestAsEarlier": true
+        }
       },
       {
         "role": "confighub-upload",
@@ -746,12 +756,12 @@
         },
         {
           "comment": "preview the upload of the published bundle; nothing is written",
-          "command": "cub variant upload --dry-run --component kai-scheduler-kai-scheduler --variant default --space kai-scheduler-kai-scheduler-v0-14-1-default --namespace kai-scheduler --create-namespace oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-kai-scheduler-kai-scheduler-v0-14-1-default:latest@sha256:f891d16770a42343d82ccfe06b51030e04987468b6c0349fa33750f21c4d5830",
+          "command": "cub variant upload --dry-run --component kai-scheduler-kai-scheduler --variant default --space kai-scheduler-kai-scheduler-v0-14-1-default --namespace kai-scheduler --create-namespace oci://ghcr.io/confighub/configs/catalog/catalog-kai-scheduler-kai-scheduler-v0-14-1-default:bundle-f891d16770a4@sha256:f891d16770a42343d82ccfe06b51030e04987468b6c0349fa33750f21c4d5830",
           "needsAccount": true
         },
         {
           "comment": "upload the bundle as a base Space of Units",
-          "command": "cub variant upload --component kai-scheduler-kai-scheduler --variant default --space kai-scheduler-kai-scheduler-v0-14-1-default --namespace kai-scheduler --create-namespace oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-kai-scheduler-kai-scheduler-v0-14-1-default:latest@sha256:f891d16770a42343d82ccfe06b51030e04987468b6c0349fa33750f21c4d5830",
+          "command": "cub variant upload --component kai-scheduler-kai-scheduler --variant default --space kai-scheduler-kai-scheduler-v0-14-1-default --namespace kai-scheduler --create-namespace oci://ghcr.io/confighub/configs/catalog/catalog-kai-scheduler-kai-scheduler-v0-14-1-default:bundle-f891d16770a4@sha256:f891d16770a42343d82ccfe06b51030e04987468b6c0349fa33750f21c4d5830",
           "needsAccount": true,
           "writes": true
         }

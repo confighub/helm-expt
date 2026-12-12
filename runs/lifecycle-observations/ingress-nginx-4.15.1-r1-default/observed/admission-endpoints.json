@@ -1,0 +1,21 @@
+[
+  {
+    "name": "ingress-nginx-controller-admission-6g28w",
+    "ports": [
+      {
+        "appProtocol": "https",
+        "name": "https-webhook",
+        "port": 8443,
+        "protocol": "TCP"
+      }
+    ],
+    "endpoints": [
+      {
+        "addresses": [
+          "10.244.0.22"
+        ],
+        "ready": true
+      }
+    ]
+  }
+]

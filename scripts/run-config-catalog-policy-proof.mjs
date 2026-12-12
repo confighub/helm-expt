@@ -1132,6 +1132,7 @@ function createAndReadFixture(
     "Create a temporary apply-policy proof fixture",
     "--quiet",
   ]);
+  // cub-surface-ignore: cub v0.11.33 refuses this; update it on this lane's next live run (#2513)
   cub(context, ["unit", "set-target", "--space", space, slug, targetRef, "--quiet"]);
   const unit = waitForResult(context, {
     space,

@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:33e9d603109b517560aaa5e244acc3a825977fd5e417b436da07b63930ac2a78",
+      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/argo-cd-argo-cd-9-5-15-default.yaml",
-      "sha256": "sha256:db58896b1d0f07bcad6ee579ce9d5b405143dbbfdb4e274b06b842b6d83945a2",
+      "sha256": "sha256:371aabf7ca3f0057eae19ffcc97f884b3733c911db7d87a761935e5e7e1a429f",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/argo-cd-argo-cd-9-5-15-default.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -36,7 +36,7 @@
     "name": "argo-cd/argo-cd",
     "version": "9.5.15",
     "reference": "argo-cd/argo-cd@9.5.15",
-    "ociRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/argo-cd-argo-cd:9.5.15@sha256:9ec6bd1950e4b8b300ac61a62b85943a462dd7fc80d64e5bc79995f054c2ce4d",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v9.5.15@sha256:99905bdd2e18e2a2dd221b57a9ced594e610b7db551ae5667e935be17f5b798e",
     "record": "data/helm-render-intents/intents/argo-cd-argo-cd-9-5-15-default.yaml",
     "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/argo-cd-argo-cd-9-5-15-default.yaml",
     "selection": {
@@ -92,7 +92,7 @@
     }
   },
   "oci": {
-    "sourcePackageRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/argo-cd-argo-cd:9.5.15@sha256:9ec6bd1950e4b8b300ac61a62b85943a462dd7fc80d64e5bc79995f054c2ce4d",
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v9.5.15@sha256:99905bdd2e18e2a2dd221b57a9ced594e610b7db551ae5667e935be17f5b798e",
     "bundles": [
       {
         "role": "source-package",
@@ -133,7 +133,17 @@
         "receipt": "data/certified-bundles/receipts/catalog/argo-cd-9.5.15-default/receipt.yaml",
         "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/data/certified-bundles/receipts/catalog/argo-cd-9.5.15-default/receipt.yaml",
         "referenceField": "observedReference",
-        "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution."
+        "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution.",
+        "ghcr": {
+          "reference": "oci://ghcr.io/confighub/configs/catalog/catalog-argo-cd-argo-cd-9-5-15-default:bundle-d803c145ccb4@sha256:d803c145ccb4adf766ffe1e51e87b8c57dbf5d54fddc4875615cf899ba5a19db",
+          "manifestDigest": "sha256:d803c145ccb4adf766ffe1e51e87b8c57dbf5d54fddc4875615cf899ba5a19db",
+          "state": "published-signed",
+          "receipt": "runs/catalog-oci/catalog-argo-cd-argo-cd-9-5-15-default/bundle-d803c145ccb4.yaml",
+          "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/runs/catalog-oci/catalog-argo-cd-argo-cd-9-5-15-default/bundle-d803c145ccb4.yaml",
+          "publisher": ".github/workflows/catalog-oci-publish.yml",
+          "verifyCommand": "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/configs/catalog/catalog-argo-cd-argo-cd-9-5-15-default@sha256:d803c145ccb4adf766ffe1e51e87b8c57dbf5d54fddc4875615cf899ba5a19db",
+          "sameDigestAsEarlier": true
+        }
       },
       {
         "role": "confighub-upload",
@@ -674,6 +684,20 @@
           "version": "10.7.0",
           "base": "no-crds",
           "relation": "other-version"
+        },
+        {
+          "id": "argo-cd-argo-cd-10-20-0-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-0-default.json",
+          "version": "10.20.0",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "argo-cd-argo-cd-10-20-0-no-crds",
+          "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-0-no-crds.json",
+          "version": "10.20.0",
+          "base": "no-crds",
+          "relation": "other-version"
         }
       ]
     },
@@ -697,12 +721,12 @@
         },
         {
           "comment": "preview the upload of the published bundle; nothing is written",
-          "command": "cub variant upload --dry-run --component argo-cd-argo-cd --variant default --space argo-cd-argo-cd-9-5-15-default --namespace argocd --create-namespace oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-argo-cd-argo-cd-9-5-15-default:latest@sha256:d803c145ccb4adf766ffe1e51e87b8c57dbf5d54fddc4875615cf899ba5a19db",
+          "command": "cub variant upload --dry-run --component argo-cd-argo-cd --variant default --space argo-cd-argo-cd-9-5-15-default --namespace argocd --create-namespace oci://ghcr.io/confighub/configs/catalog/catalog-argo-cd-argo-cd-9-5-15-default:bundle-d803c145ccb4@sha256:d803c145ccb4adf766ffe1e51e87b8c57dbf5d54fddc4875615cf899ba5a19db",
           "needsAccount": true
         },
         {
           "comment": "upload the bundle as a base Space of Units",
-          "command": "cub variant upload --component argo-cd-argo-cd --variant default --space argo-cd-argo-cd-9-5-15-default --namespace argocd --create-namespace oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-argo-cd-argo-cd-9-5-15-default:latest@sha256:d803c145ccb4adf766ffe1e51e87b8c57dbf5d54fddc4875615cf899ba5a19db",
+          "command": "cub variant upload --component argo-cd-argo-cd --variant default --space argo-cd-argo-cd-9-5-15-default --namespace argocd --create-namespace oci://ghcr.io/confighub/configs/catalog/catalog-argo-cd-argo-cd-9-5-15-default:bundle-d803c145ccb4@sha256:d803c145ccb4adf766ffe1e51e87b8c57dbf5d54fddc4875615cf899ba5a19db",
           "needsAccount": true,
           "writes": true
         }

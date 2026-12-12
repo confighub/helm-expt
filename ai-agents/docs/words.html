@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Words (Glossary) — ConfigHub for coding agents documentation (docs/words.md).">
+<title>Words (Glossary) · ConfigHub for coding agents</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="../assets/init.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="eyebrow" href="../index.html">CONFIGHUB</a>
+  <nav class="topnav" aria-label="Primary navigation">
+    <a href="../index.html">Home</a>
+    <a href="../brief/index.html">Brief</a>
+    <a href="../brief/with/index.html">Guides</a>
+    <a href="../brief/starters.html">Starters</a>
+    <a href="../brief/stories.html">Stories</a>
+    <a href="../brief/trust.html">Trust</a>
+    <a href="../brief/reference.html" aria-current="page">Docs</a>
+    <a href="../../site/">K8s Workshop ↗</a>
+    <span class="themesw" role="group" aria-label="Color theme" data-theme-switch>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="system" aria-pressed="true">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<section class="doc-body">
+  <div class="doc-meta">
+    <span class="small muted"><a href="../brief/reference.html">Docs</a> / <code>docs/words.md</code></span>
+    <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/words.md">Source on GitHub →</a>
+  </div>
+<h1 id="words-glossary">Words (Glossary)</h1>
+<p>Every page uses these words in the same sense. A page links here instead of repeating them.</p>
+<ul class="tight">
+<li><strong>ConfigHub</strong> is a server that keeps your apps' configuration with every change, who made it and why, and holds a change to production until a person approves it. A <strong>hub</strong> is one running ConfigHub server.</li>
+<li><strong>The local hub</strong> is ConfigHub made small enough to run a hub on one machine, such as a laptop, a sandbox or a CI job. The server and its PostgreSQL database run as two ordinary processes. It is free and needs no account, no Docker and no cluster (<a href="install-mini.html">install it</a>).</li>
+<li>A <strong>shared hub</strong> is one your team reaches over the network: on confighub.com, where we run it for you, or on your own servers, where you run it. Both support many people in one organization.</li>
+<li><strong><code>cub</code></strong> is ConfigHub's command-line tool, and works with every hub. <strong><code>cub mini</code></strong> is the set of commands the local hub adds to it; each runs <code>cub</code>'s own commands and fills in the rest of the request (<a href="cub-mini-and-cub.html">which</a>). A <strong>context</strong> is a named hub and sign-in that <code>cub</code> uses.</li>
+<li>The <strong>plugin</strong> is the ConfigHub plugin for Claude Code and Codex. Its <strong>record</strong> is what it writes down about each change an agent makes: the value, from what to what, the request behind it and the reason. A <strong>session</strong> is one Claude Code or Codex conversation, from start to <code>/exit</code>, and a <strong>turn</strong> is one request you make in it and the agent's work on that request.</li>
+<li>A <strong>Space</strong> is a folder in a hub. It holds configuration as <strong>Units</strong>: one Unit for each file or resource. A name such as <code>pattern-web/web-service</code> is the Unit <code>web-service</code> in the Space <code>pattern-web</code>. A <strong>revision</strong> is one saved state of a Unit; the hub numbers each change to a Unit as its next revision.</li>
+<li>A <strong>Component</strong> is one app or piece of software, such as <code>api</code>. Its <strong>base</strong>, such as the Space <code>api-base</code>, holds the settings every copy shares, so a change is made once. A <strong>variant</strong>, or <strong>copy</strong>, is made from the base for one place the app runs, and keeps its <strong>own values</strong>, the ones it sets differently, when the base changes. <strong>Staging</strong> takes a change to the base at once. <strong>Production</strong>, the copy <code>cub</code> commands call <strong>live</strong> (<code>api-live</code>), takes a change only when you approve it.</li>
+<li>A <strong>change order</strong> asks for a change to reach a copy, usually production. It waits until a person <strong>approves</strong> it, with <code>cub variant approve --change-order</code>, or <strong>refuses</strong> it, with <code>cub variant approve --change-order BASE/ORDER --reject</code>. A <strong>ChangeWorkflow</strong> says what a change order needs first, such as a named person's approval. ConfigHub keeps each approval as an <strong>attestation</strong>: who approved, when and why, covering one revision.</li>
+<li>To <strong>promote</strong> a copy is to bring the base's changes into it. A <strong>release</strong> is a numbered, published version of a copy that a cluster pulls. A <strong>target</strong> is the cluster or service a copy is aimed at.</li>
+<li>A <strong>service account</strong> is an account for a program, such as an agent, rather than a person. Its <strong>key</strong> is a private key in a file, which the program signs in with. <strong>The agent's key</strong>, which <code>cub agent require-approval --agent</code> makes, can change the base and staging and propose a change to production, and cannot approve one. A <strong>reader key</strong> can read one copy and nothing else, for the machine or the cub plugin that delivers it.</li>
+<li>A <strong>Link</strong> ties a value in one Unit to another Unit, such as a database's address to the database's provider, so that a change to the provider reaches the copy.</li>
+<li>A <strong>starter</strong> is one short file of default settings for a kind of app, each with its reason (<a href="starters.html">starters</a>). A <strong>pattern</strong> is a set of shared defaults kept in the hub, such as <code>pattern-web</code>, that apps are made from; each app keeps its own values over them.</li>
+<li>A <strong>provider</strong> is a service that runs an app and takes its settings, such as Vercel. An <strong>cub plugin</strong> is the small program that delivers an approved copy to a provider.</li>
+<li><strong>Argo CD</strong> and <strong>Flux</strong> are GitOps controllers. They run in a cluster and keep it matching configuration they pull from a source, usually a Git repository. <strong>Self-heal</strong> means the controller puts back a change made on the cluster by hand. <strong>OCI</strong> is the format and protocol container registries use. Each hub has an OCI registry, which Argo CD and Flux can pull from as they pull images. <strong>k8sbot</strong> is ConfigHub's small program in the cluster that asks the controller to deploy each release, and reports back whether it is running; some <code>cub</code> messages and names still use its old name, argobot.</li>
+<li>A <strong>snapshot</strong> is one pinned revision of a copy, as a program reads it (<a href="examples/extensions/config-snapshot/README.html">the snapshot contract</a>).</li>
+</ul>
+</section>
+
+<footer>
+  <p>ConfigHub for coding agents · <a href="../index.html">Home</a> · <a href="../brief/index.html">Brief</a> · <a href="../brief/with/index.html">Guides</a> · <a href="../brief/starters.html">Starters</a> · <a href="../brief/stories.html">Stories</a> · <a href="../brief/agent-orchestration.html">Orchestration</a> · <a href="../brief/demos.html">Demos</a> · <a href="../brief/trust.html">Trust</a> · <a href="../brief/reference.html">Docs</a> · <a href="../../site/">K8s Workshop ↗</a> · <a href="../mini.md">mini.md</a> · <a href="../auth.md">auth.md</a> · <a href="https://confighub.com">confighub.com</a> · <a href="https://confighub.com/security">Security</a> · <a href="https://confighub.com/enterprise">Enterprise</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/words.md">Source on GitHub</a></p>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

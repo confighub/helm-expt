@@ -9,6 +9,8 @@ metadata:
 
 # ConfigHub Workshop
 
+For a local app whose next chat should remember **why an uncommitted setting changed**, use the [five-minute app plugin guide](https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-the-plugin.md#try-it-in-five-minutes). Claude Code installs `confighub@confighub` from the `confighubai/confighub-mini-plugin` marketplace. Codex uses the [Codex setup command](https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/codex.md#set-it-up). The Workshop skill covers the Kubernetes catalog.
+
 Use ConfigHub Workshop to answer a practical configuration question with exact
 objects and evidence. Do not turn an inspection request into a deployment.
 
@@ -17,6 +19,10 @@ Catalog and match a known question before installing anything or touching the
 user's files, then escalate only as far as the actual question needs. `cub`
 and the cub workshop plugin are the same commands a person would type by
 hand, so use them directly instead of inventing an API.
+
+When you run a `cub` command that writes, set `CONFIGHUB_AGENT` to your name
+and pass `--change-desc` with the reason. With that variable set, `cub` refuses
+a write without a reason and never prompts.
 
 ## Read The Catalog First
 

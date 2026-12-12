@@ -1,0 +1,5 @@
+$ kubectl apply --dry-run=server -f webhook-probe-ok.yaml
+ingress.networking.k8s.io/webhook-probe-ok created (server dry run)
+
+$ kubectl apply --dry-run=server -f webhook-probe-snippet.yaml
+Error from server (BadRequest): error when creating "webhook-probe-snippet.yaml": admission webhook "validate.nginx.ingress.kubernetes.io" denied the request: nginx.ingress.kubernetes.io/configuration-snippet annotation cannot be used. Snippet directives are disabled by the Ingress administrator

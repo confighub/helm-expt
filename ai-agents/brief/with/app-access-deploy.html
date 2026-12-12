@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build and ship an agentic app in 5 minutes with safe read-only staging data, named preview envs, human-approved live bindings, and 1-command team upgrade on Vercel or Fly.io.">
+<title>App · Access · Deploy (Vercel &amp; Fly.io) · Walkthrough</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../editorial.css?v=vo3">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../../index.html">
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">FLAGSHIP GUIDE · APP · ACCESS · DEPLOY · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+  </header>
+
+  <nav class="pager-top has-sub" aria-label="Primary navigation">
+    <a href="../../index.html">Home</a>
+    <a href="../../brief/index.html">Brief</a>
+    <a href="../../brief/with/index.html" aria-current="page">Guides</a>
+    <a href="../../brief/starters.html">Starters</a>
+    <a href="../../brief/stories.html">Stories</a>
+    <a href="../../brief/trust.html">Trust</a>
+    <a href="../../brief/reference.html">Docs</a>
+    <a class="pager-back" href="../../../site/">K8s Workshop ↗</a>
+  </nav>
+  <nav class="subnav" aria-label="Walkthrough guides">
+    <span class="subnav-label">Guides</span>
+    <a href="index.html">All (8)</a>
+    <a href="app-access-deploy.html" aria-current="page">00 App·Access</a>
+    <a href="vercel-stripe.html">01 Vercel</a>
+    <a href="rex.html">02 Rex</a>
+    <a href="multi-agent.html">03 Multi</a>
+    <a href="nono.html">04 nono</a>
+    <a href="env-share.html">05 Env Share</a>
+    <a href="helm-fleet.html">06 Helm</a>
+    <a href="managed-agents.html">07 Managed</a>
+    <a href="../agent-orchestration.html">Orchestration</a>
+    <a class="subnav-right" href="app-access-deploy.md">app-access-deploy.md ↗</a>
+  </nav>
+
+  <p class="kicker">Creation-First · Vercel + Supabase/Stripe &amp; Fly.io + Postgres · 5 Minutes</p>
+  <h1>App · Access · Deploy: build &amp; ship an agentic app with safe data access.</h1>
+  <p class="lead">Give Claude Code, Codex, or Antigravity easy preview environments (<code>cub env preview</code>, <code>cub env try</code>), safe read-only staging data with zero secrets on disk (<code>cub env share --mode test --proxy</code>), and human-approved live deploys to <strong>Vercel</strong> or <strong>Fly.io</strong> — then upgrade to <a href="https://hub.confighub.com">Cloud Hub</a> in one command when teammates join.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Want your coding agent to run this with you?</strong> Hand it the plain Markdown runbook — strictly canonical <code>cub &lt;noun&gt; &lt;verb&gt;</code> commands.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/app-access-deploy.md and walk me through setting up staging preview envs (cub env preview), safe read-only staging data access (--proxy), and approval-gated live deploy for this repo.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="app-access-deploy.md">For agents (app-access-deploy.md) ↗</a>
+    </div>
+  </div>
+
+  <article class="demo-block">
+    <div class="demo-meta">
+      <h2>Watch the proxy &amp; staging flow (15 seconds)</h2>
+      <span class="demo-tag">Zero secrets on disk · Staging vs. Live</span>
+    </div>
+    <p class="demo-caption">Share working staging access with a teammate or coding agent via <code>cub env share --mode test --proxy</code> while live keys stay locked behind human approval.</p>
+    <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/env-share-proxy-poster.png?v=1">
+      <source src="../../assets/env-share-proxy-demo.mp4?v=1" type="video/mp4">
+    </video>
+  </article>
+
+  <div class="table-scroll">
+    <table class="tbl-clean">
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>What you and your agent do</th>
+          <th>Canonical <code>cub</code> command</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. App (Easy Envs)</strong></td>
+          <td>Create isolated staging + live variants and spin up dynamic named previews without Git PR ceremony or <code>.env</code> drift.</td>
+          <td><code>cub local staging</code> · <code>cub env preview --staging</code> · <code>cub env try myapp NAME</code></td>
+        </tr>
+        <tr>
+          <td><strong>2. Access (Safe Data)</strong></td>
+          <td>Connect staging to read-only Supabase/Postgres/Stripe test data; share working access with teammates or sandboxes with zero secrets on disk.</td>
+          <td><code>cub env share myapp --mode test --proxy ...</code> · <code>cub env join</code></td>
+        </tr>
+        <tr>
+          <td><strong>3. Live Gate &amp; Deploy</strong></td>
+          <td>Keep live data bindings and production deploys behind human approval, then deliver 1:1 to Vercel or Fly.io.</td>
+          <td><code>cub variant approve --change-order</code> · <code>cub repo deliver myapp</code></td>
+        </tr>
+        <tr>
+          <td><strong>4. Upgrade for Teams</strong></td>
+          <td>Promote the exact same app, preview history, and approvals to shared Cloud Hub RBAC (or K8s fleets) with zero rewrite.</td>
+          <td><code>cub auth login</code> · <code>cub local push</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Step 1 · Link Vercel or Fly.io and spin up easy staging &amp; named preview envs</span>
+      <button type="button" data-copy-target="cmd-aad-1">Copy</button>
+    </div>
+    <pre><code id="cmd-aad-1"># Link your host once (pick Vercel + Supabase/Stripe, or Fly.io + Postgres)
+vercel link        # or: fly launch
+
+# Separate staging from live (or type /confighub:staging in Claude Code)
+cub local staging
+
+# Boot locally with staging settings, or create a named preview copy
+cub env preview --staging
+cub env try myapp partner-certifier
+cub env tries myapp</code></pre>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Step 2 · Safe Access — share read-only staging data with zero secrets on disk</span>
+      <button type="button" data-copy-target="cmd-aad-2">Copy</button>
+    </div>
+    <pre><code id="cmd-aad-2"># Owner · Vercel + Supabase/Stripe read-only staging proxy (capped &amp; expiring)
+cub env share myapp --mode test --ttl 7200 --max-requests 100 \
+  --proxy stripe=STRIPE_TEST_KEY \
+  --proxy supabase=SUPABASE_STAGING_ANON_KEY
+
+# Teammate or sandbox · joins in memory, never writes raw keys to .env
+cub env join "&lt;invite-url&gt;" -- npm run dev</code></pre>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Step 3 · Gate live data bindings &amp; deliver approved changes to Vercel or Fly.io</span>
+      <button type="button" data-copy-target="cmd-aad-3">Copy</button>
+    </div>
+    <pre><code id="cmd-aad-3"># Lock live keys locally and require human approval for live variant proposals
+cub agent lock DATABASE_URL --reason "Live Postgres URL — never overwrite from staging"
+cub agent require-approval myapp --variant live --agent claude-dev
+
+# Owner reviews waiting ChangeOrders, approves once, and delivers 1:1 to host
+cub changeorder list
+cub variant approve --change-order myapp-live/&lt;order-id&gt; --note "Verified in preview"
+cub repo deliver myapp</code></pre>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Step 4 · Upgrade seamlessly to Cloud Hub when teammates join (zero rewrite)</span>
+      <button type="button" data-copy-target="cmd-aad-4">Copy</button>
+    </div>
+    <pre><code id="cmd-aad-4"># Sign in to hub.confighub.com (or self-hosted ConfigHub) and push your app + history
+cub auth login
+cub local push</code></pre>
+  </div>
+
+  <div class="callout">
+    <strong>Token &amp; context impact:</strong> Agents read exact structured env state and recorded reasons (<code>cub agent why</code>) instead of burning tokens re-scanning repos, guessing missing variables, or retrying broken staging deploys — <strong>0 tokens</strong> added on normal code edits (~19 ms local hooks).
+  </div>
+
+  <div class="callout">
+    <strong>Clean scope boundary:</strong> Vercel, Fly.io, Unikraft, Daytona, and Kubernetes host your app and test databases; enterprise identity/API gateways handle runtime end-user row auth. ConfigHub owns durable config, dynamic preview variants, zero-secret delivery (<code>--proxy</code>), human-approved live data bindings, and seamless graduation to Cloud Hub for teams.
+  </div>
+
+  <footer class="foot">
+    <span>CONFIGHUB AGENTIC TOOLS · APP · ACCESS · DEPLOY</span>
+    <span class="foot-nav">
+      <a href="vercel-stripe.html">Next: Vercel &amp; Stripe Guards →</a>
+      <a href="env-share.html">Env Share Deep Dive →</a>
+      <a href="../../index.html">Home</a>
+    </span>
+  </footer>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://confighub.com">confighub.com ↗</a></p>
+</main>
+<script>
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    });
+  });
+});
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>

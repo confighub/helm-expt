@@ -1,0 +1,63 @@
+# ConfigHub + nono OS Sandbox — Agent Setup Runbook
+
+Human guide: `https://confighub.github.io/helm-expt/ai-agents/brief/with/nono.html`
+Starter manifest: `https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/nono.yaml`
+Target: Combine `nono` (OS kernel filesystem/process/network confinement) with ConfigHub (boot-time live-key refusal, brokered test API proxies, and scrubbed teardown config capture).
+
+## 1. Division of Responsibilities
+
+- **`nono`:** Kernel-level sandboxing (allowed directories, process isolation, network egress policy).
+- **ConfigHub:** Config & credential boundary (refuse live keys at boot, inject non-secret staging config or capped test proxies in memory, capture non-secret config diffs + reasons before teardown, require human approval before switching to live/prod).
+
+## 2. Standard `nono` Starter Keys (`NONO_*`)
+
+ConfigHub auto-detects `nono` when `NONO_SANDBOX_MODE` is present in `.env`:
+
+```env
+NONO_SANDBOX_MODE=test
+NONO_NETWORK_POLICY=restricted
+NONO_TIMEOUT_SECONDS=300
+NONO_CAPTURE_HANDOFF=true
+```
+
+- `NONO_SANDBOX_MODE=test` enforces boot-time live-key refusal (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, `prod_secret`, `production_key`).
+- Switching `NONO_SANDBOX_MODE` to `live` is wired to require explicit human production approval.
+
+## 3. Safe Sandbox Boot + Teardown Capture
+
+```bash
+# Wrap any nono run with ConfigHub test-mode boot check and exit capture:
+cub env exec --mode test --capture -- \
+  nono run --allow-cwd -- <agent-or-test-command>
+```
+
+Behavior:
+1. Scans resolved environment before exec; aborts with non-zero exit if any live/production credential matches.
+2. Runs the wrapped `nono` command without writing secrets to disk.
+3. On exit (including `SIGTERM` / timeout), captures scrubbed non-secret config diffs into the local ConfigHub record so tuned settings survive sandbox deletion.
+
+## 4. Brokered Test API Access (No Raw Keys Inside `nono`)
+
+When a sandboxed agent needs OpenAI, Anthropic, Stripe test mode, or Resend access without receiving the raw API key:
+
+```bash
+# Owner shares a time-limited, request-capped test proxy:
+cub env share <app> --mode test --ttl 7200 --max-requests 50 \
+  --proxy openai=OPENAI_API_KEY \
+  --proxy stripe=STRIPE_TEST_KEY
+
+# Sandbox joins strictly in memory (never writes .env to disk):
+cub env join <invite-url> -- nono run --allow-cwd -- <command>
+```
+
+Built-in `--proxy` service presets:
+- `openai` → `OPENAI_BASE_URL` → `https://api.openai.com`
+- `anthropic` → `ANTHROPIC_BASE_URL` → `https://api.anthropic.com` (`x-api-key`)
+- `stripe` → `STRIPE_API_BASE` → `https://api.stripe.com`
+- `resend` → `RESEND_BASE_URL` → `https://api.resend.com`
+
+## 5. Verification Checklist
+
+1. Confirm live-key refusal works: verify a dummy `sk_live_test_refusal` value causes `cub env exec --mode test` to abort before spawning `nono`.
+2. Confirm clean test-mode run exits `0` and `cub agent changes --export-md` lists captured non-secret edits with zero credential values.
+3. Confirm `nono` teardown does not erase recorded config reasons in `~/.confighub/`.
