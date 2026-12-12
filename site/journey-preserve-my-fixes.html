@@ -831,7 +831,7 @@ claude plugin install confighub@confighub</code></pre>
 <span class="term-prompt">$</span> git clone https://github.com/monadic/workshop-demo
 
 <span class="term-comment"># use the version this page describes</span>
-<span class="term-prompt">$</span> git -C workshop-demo checkout --quiet 0e91722fb417
+<span class="term-prompt">$</span> git -C workshop-demo checkout --quiet 83f3ed717e13
 
 <span class="term-comment"># open this journey</span>
 <span class="term-prompt">$</span> cd workshop-demo/2-my-fixes-survive
@@ -841,12 +841,12 @@ claude plugin install confighub@confighub</code></pre>
     </section>
     <section aria-labelledby="with-your-agent">
       <h2 id="with-your-agent">Or let your agent run it</h2>
-      <p>Give your agent the journey's <a href="https://github.com/monadic/workshop-demo/blob/0e91722fb4171d561eed5e25d3aeddb27abe6bbf/2-my-fixes-survive/PROMPT.md">PROMPT.md</a> and nothing else. It follows the same steps, with the same numbers, and shows you the command after each one. You decide at each step whether to go on.</p>
+      <p>Give your agent the journey's <a href="https://github.com/monadic/workshop-demo/blob/83f3ed717e139a62cc59475292fc5db16af0a16b/2-my-fixes-survive/PROMPT.md">PROMPT.md</a> and nothing else. It follows the same steps, with the same numbers, and shows you the command after each one. You decide at each step whether to go on.</p>
       <p>Keep this page and the README from your agent. They say what each step finds, so an agent that reads them knows the answers before it starts.</p>
     </section>
     <section aria-labelledby="the-steps">
       <h2 id="the-steps">The steps</h2>
-      <p>These are the steps in the journey's <a href="https://github.com/monadic/workshop-demo/blob/0e91722fb4171d561eed5e25d3aeddb27abe6bbf/2-my-fixes-survive/README.md">README</a>. Run them from the journey's folder. The output of a real run is in <a href="https://github.com/monadic/workshop-demo/tree/0e91722fb4171d561eed5e25d3aeddb27abe6bbf/2-my-fixes-survive/expected">expected/</a>.</p>
+      <p>These are the steps in the journey's <a href="https://github.com/monadic/workshop-demo/blob/83f3ed717e139a62cc59475292fc5db16af0a16b/2-my-fixes-survive/README.md">README</a>. Run them from the journey's folder. The output of a real run is in <a href="https://github.com/monadic/workshop-demo/tree/83f3ed717e139a62cc59475292fc5db16af0a16b/2-my-fixes-survive/expected">expected/</a>.</p>
       <pre class="terminal-body"><code><span class="term-comment"># the steps write their output here</span>
 <span class="term-prompt">$</span> mkdir -p work</code></pre>
       <h3 id="step-1">1. Look at the three fixes you made by hand</h3>
@@ -867,10 +867,12 @@ claude plugin install confighub@confighub</code></pre>
       <p>With <code>--exit-code</code> any change stops for a review, and <code>--out</code> writes both file hashes and every changed field to <code>work/review.json</code>.</p>
       <pre class="terminal-body"><code><span class="term-prompt">$</span> mkdir -p work
 
+<span class="term-prompt">$</span> rm -f work/review.json
+
 <span class="term-prompt">$</span> cub config diff app-committed.yaml app-regenerated.yaml --exit-code --out work/review.json
 
 <span class="term-prompt">$</span> grep -e '&quot;sha256&quot;' -e '&quot;changed&quot;' -e '&quot;path&quot;' work/review.json</code></pre>
-      <p>The diff exits 1 because fields changed, which is what stops a build. Look for two <code>sha256</code> lines, which pin the record to these exact files, and one <code>path</code> line for each field that changed.</p>
+      <p><code>--out</code> never overwrites an earlier record, so <code>rm</code> removes the last one first. The diff exits 1 because fields changed, which is what stops a build. Exit 2 means the diff could not run, for example because the record was already there. Look for two <code>sha256</code> lines, which pin the record to these exact files, and one <code>path</code> line for each field that changed.</p>
       <h3 id="step-6">6. With ConfigHub, let it remember your fixes</h3>
       <p>Step 4 was you, putting your fixes back by hand, and it will happen again next week. Log in with <code>cub auth login</code> first.</p>
       <p>Use these commands as the manual route, or use <code>DEMO_SPACE=my-workshop-space ./run.sh 6</code> and the same value with <code>./run.sh 7</code> as the script route. Do not mix them: the manual route does not write the local record that lets script step 7 continue, and script step 6 refuses a Space the manual route already created.</p>
@@ -882,10 +884,10 @@ claude plugin install confighub@confighub</code></pre>
 
 <span class="term-prompt">$</span> cub unit create --space &quot;$DEMO_SPACE&quot; shop-web --upstream-unit shop-web-generated --upstream-space &quot;$DEMO_SPACE&quot;
 
-<span class="term-prompt">$</span> cub unit update --space &quot;$DEMO_SPACE&quot; shop-web app-committed.yaml --protect --change-desc &quot;my three hand fixes&quot;
+<span class="term-prompt">$</span> cub unit update --space &quot;$DEMO_SPACE&quot; shop-web app-committed.yaml --guard Override=Upstream --change-desc &quot;my three hand fixes&quot;
 
 <span class="term-prompt">$</span> cub revision list --space &quot;$DEMO_SPACE&quot; shop-web</code></pre>
-      <p>The assistant's output lives in one Unit and your copy is cloned from it. <code>--protect</code> records the paths changed by your three fixes as local overrides. A plain update records a revision but does not newly protect those paths from a competing upstream edit.</p>
+      <p>The assistant's output lives in one Unit and your copy is cloned from it. <code>--guard Override=Upstream</code> records a guard on the paths your three fixes change. A later <code>--upgrade</code> does not overwrite a guarded path, and it reports any upstream change it withheld. A plain update records a revision but does not guard those paths from a competing upstream edit. <code>--guard</code> replaces <code>--protect</code>, which cub now reports as deprecated and which records the same guard.</p>
       <h3 id="step-7">7. Let the assistant rewrite it again</h3>
       <p>Today's rewrite lands in the assistant's Unit, and one command brings it into yours.</p>
       <pre class="terminal-body"><code><span class="term-prompt">$</span> export DEMO_SPACE=my-workshop-space
