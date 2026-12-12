@@ -1,8 +1,10 @@
 # A contract for changing flattened configuration
 
-**Draft for independent review · unofficial/experimental**
+**Revised after two independent reviews · 12 December 2026 · unofficial/experimental**
 
-When can an operator change a retained configuration without rebuilding its installer? Consider updating a Deployment image. Comparing two revisions can establish exactly which field changed. A different image can also migrate a database on startup. Permission to edit that field, compatibility with the database and successful execution are three different claims. This proposal gives each a decision and an evidence boundary. The Workshop has the underlying configuration and lifecycle records. The evaluator described here is proposed.
+**An operator can already change a variant without rebuilding its installer.** The release, not the installer, delivers that new revision. This proposal adds a way to assess which changes preserve installation decisions, which need source work, and what evidence supports approval and execution. It also follows an override through the next base update, so a temporary fix need not become an unnoticed permanent pin.
+
+Permission to change an image, compatibility with the retained configuration and successful rollout are three separate claims. The Workshop has records that support parts of this assessment. Most entries do **not** yet have machine-readable field permissions, and no general evaluator or execution gate is implemented by this document. Missing information must yield a useful, scoped assessment rather than an invented permission or a blanket ban on existing customisation.
 
 ## Motives and intended outcomes
 
@@ -11,20 +13,20 @@ The immediate motivation is to separate **building an installable package** from
 Five needs motivate the contract:
 
 1. **Keep the common model usable across formats.** People and agents should make the same source, configuration, lifecycle and delivery decisions for Helm, native installers and AICR, while retaining each format's real requirements.
-2. **Keep the variable surface small and explicit.** A package can harden most choices at build time and expose a constrained input schema for the remaining installation choices. Later operator customisation has its own declared ownership and limits. The motivating “99/1” split describes that aim, not a measured percentage or permission to override source-owned fields.
+2. **Keep the variable surface small and explicit.** A package can harden most choices at build time and expose a constrained input schema for the remaining installation choices. Later operator customisation has its own declared ownership and limits. The motivating “99/1” shorthand means harden most settings at build time and expose few constrained installation inputs; it is an aspiration, not a measured percentage or permission to override source-owned fields.
 3. **Preserve the whole bundle's behaviour.** Objects, lifecycle plans, prerequisites, ordering and post-deploy Jobs must remain accounted for. Running an unchanged authorised plan is different from editing it or changing the installation design.
 4. **Make approval depend on confidence.** A useful assessment distinguishes safe-to-deploy evidence, disruption risks, data-safe recovery and evidence that recovery can actually run. Moving an approved release is only one part of that work. One successful target is not proof for an entire fleet.
 5. **Reduce repeated work without hiding decisions.** Compute which claims changed, reuse only evidence whose dependencies remain valid, and bring a person the consequential choices. The same records should support deterministic tools and an AI-assisted workflow.
 
 Success means a reviewer can answer: **what stays fixed, what may change, who may change it, what must be rebuilt or re-resolved, and what evidence is still missing?** This proposal does not itself supply an automatic updater, a universal compatibility oracle, a new deployment controller or a guarantee of safe rollback.
 
-## Design constraint: no new format
+## Use the existing formats
 
 This is a specification for comparison and decision rules over existing records. It must not become another package format, configuration language, policy DSL, wrapper manifest, CRD or mandatory file that every producer has to emit. “Contract” means the applicable constraints and obligations assembled for one assessment, not a new serialized artifact. The notation below is for reasoning and independent review.
 
 Read native package inputs and schemas, AICR recipes and constraints, Kubernetes objects, existing ConfigHub policy and approval records, lifecycle resolutions and receipts in their current forms. A format-specific reader may extract only the facts a check needs. It must preserve their identity and meaning, not translate an entire ecosystem into a universal intermediate format. Continue using existing packages, OCI roles and delivery paths unchanged.
 
-If a required fact is absent, record that gap. Prefer the existing format's validation or extension mechanism where it can express the requirement. Any necessary addition belongs with its owning record and requires a separate, narrowly scoped proposal; it is not a reason to introduce a catch-all schema. An implementation should begin with checks over existing records, not a migration of those records.
+If a required fact is absent, record that gap. Prefer the existing format's validation or extension mechanism where it can express the requirement. Any necessary addition belongs with its owning record and requires a separate, narrowly scoped proposal; it is not a reason to introduce a catch-all schema. An implementation should begin with checks over existing records, not a migration of those records. An assessment needs a retained result for reproducibility; use an existing receipt/report family where possible. Any missing output fields need a small separate design. This is a ban on a new required input format or universal model schema, not a claim that recording an assessment creates no output.
 
 ## Start with the existing records
 
@@ -35,7 +37,7 @@ source and intent → exact base → derived variant → promoted release
 requirements → route intent → destination resolution → execution → receipt
 ```
 
-Source and intent record the inputs and installation choices. Flattening produces exact Kubernetes objects. A literal OCI bundle carries those objects **and the plan**, when lifecycle work is required. A plan can describe a post-install Job, a post-deploy lifecycle action, ordering or an external prerequisite. A post-deploy edit to managed desired objects creates a new variant revision for review and release. Its steps are written intent until a named actor performs them. A derived variant can change a requirement. Resolution binds the resulting steps to an exact variant, destination and delivery runtime. The proposed promotion gate assesses approval to release the reviewed downstream revision. An execution receipt identifies what subsequently ran and what was observed. [Configuration processing model](../user/model-and-vocabulary.md) · [Model reference](../user/model-reference.md)
+Source and intent record the inputs and installation choices. Flattening produces exact Kubernetes objects. A literal OCI bundle carries those objects **and the plan**, when lifecycle work is required. A plan can describe a post-install Job, a post-deploy lifecycle action, ordering or an external prerequisite. A post-deploy edit to managed desired objects creates a new variant revision for review and release. Its steps are written intent until a named actor performs them. A derived variant can change a requirement. Resolution binds the resulting steps to an exact variant, destination and delivery runtime. The proposed release-approval gate assesses approval to release the reviewed downstream revision. An execution receipt identifies what subsequently ran and what was observed. [Configuration processing model](../user/model-and-vocabulary.md) · [Model reference](../user/model-reference.md)
 
 | Identity | What a comparison tells the reviewer |
 | --- | --- |
@@ -43,12 +45,13 @@ Source and intent record the inputs and installation choices. Flattening produce
 | Source archive digest and input lock | Which upstream source bytes and dependency identities were selected. |
 | Installer OCI manifest digest | Which built installer artifact supplied its presets and inputs. Builds with the same version and source can produce different installer bytes. |
 | Literal bundle manifest digest | Which objects and plan were packaged. Editing the packaged plan changes this digest even with identical objects. |
+| Installer record and object metadata | The record identifies the package, preset and answers used to produce the base, not the current contents of every variant. Chart labels may retain source provenance; application-version labels can become stale after an override. Inspect their meaning and selector use before changing them. |
 | Configuration revision and configuration digest | Which revision was selected and which objects, inventory or file its declared digest role identifies. Different histories can produce equal objects. |
 | ConfigHub data hash | Which retained Unit revision is identified. A comparison across the full object set needs its own evidence. |
 | Release identity and release OCI digest | Which approved revision was published for delivery and which immutable artifact the consumer should use. |
 | Execution receipt identity | Which attempt, actor, target, release, step, inputs and observed outcome the evidence concerns. Two invocations can consume the same artifact. |
 
-Keep the identities separately where bytes or roles differ. Link them through records of production or comparison. A new variant revision can be delivered from an existing installer. Repeating an authorised step from an unchanged plan can produce a new receipt without changing any package bytes.
+Keep the identities separately where bytes or roles differ. Link them through records of production or comparison. A new variant revision can be delivered in a new release without rebuilding the installer. Repeating an authorised step from an unchanged plan can produce a new receipt without changing any package bytes.
 
 ## Consistency with existing records
 
@@ -57,11 +60,12 @@ Source comparison as of 12 December 2026, against `origin/main` at `4962238a781a
 | Current Workshop or Catalog record | How the proposal uses it |
 | --- | --- |
 | Install fixes developer intent. A preset names a reviewed choice in a package. After upload its objects become a base. Customise records operator intent in a derived variant. [Model vocabulary](../user/model-and-vocabulary.md) | Bind fixed decisions to source and base, and bound operator edits to the variant. A change that requires a different render returns to source. |
-| OCI has source, literal and release roles. A literal bundle carries its plan. Uploading it alone creates no installer record. A package install writes a hidden installer Unit. Non-Kubernetes plan documents and the installer Unit stay out of the release delivered to the cluster. [OCI and releases](../user/model-and-vocabulary.md) · [Certified bundle specification](../reference/certified-bundle-spec.md) | Compare the complete literal bundle. Resolve the Job, ordering and actor for this destination. Collect execution evidence separately from the release manifest. |
-| Server-side `cub variant promote` carries reviewed changes from upstream to downstream Spaces. Release approval, publication and observation are separate decisions. [Variant promotion model](../reference/variant-promotion-model.md) | “Promotion gate” below means approval for release. A successful variant promotion supplies no runtime proof. |
+| OCI has source, literal and release roles. A literal bundle carries its plan. Uploading it alone creates no installer record. A package install writes a hidden installer Unit. The hidden installer Unit is excluded from a release. Uploaded non-Kubernetes plan documents currently need explicit removal during delivery preparation; the entry commands describe that step. [OCI and releases](../user/model-and-vocabulary.md) · [Certified bundle specification](../reference/certified-bundle-spec.md) | Compare the complete literal bundle and verify the actual delivery set excludes installer metadata and non-deliverable plan documents. Retain the plan identity in the bundle/base record after removing its Units. Resolve its actor and collect execution evidence separately. |
+| Server-side `cub variant promote` carries reviewed changes from upstream to downstream Spaces. Release approval, publication and observation are separate decisions. [Variant promotion model](../reference/variant-promotion-model.md) | Keep base-to-variant merging separate from release approval and rollout. A successful variant promotion supplies no runtime proof; its retained local edits must be reassessed against the new base. |
 | `spec.configuration.digestRole` is `canonical-object-set`, `inventory-file` or `literal-yaml-file`; the base-revision digest has its own role. The OCI manifest and ConfigHub Unit data hash identify other subjects. [Base record schema](../../schemas/base-variant-record.schema.json) · [Digest roles and ownership](../user/model-reference.md) | Compare like roles or name the evidence that binds them. |
 | Resolution decisions are `ready`, `blocked`, `not-required` or `partial`. Evidence states are `planned`, `partly-observed` or `observed`. Catalog model support has its own criteria. [Resolution schema](../../schemas/lifecycle-route-resolution.schema.json) · [Model support report](../../data/model-completeness/summary.md) | Proposed gates and obligation outcomes apply only to a named change. None translates automatically into a resolution state or Catalog support. |
-| The direct kube-prometheus-stack resolution marks steps `automatic: true` and cites execution by the installer lifecycle runner on a fresh install. [Resolution](../../data/lifecycle-route-resolutions/kube-prometheus-stack-85-3-3-no-crds-direct.yaml) · [Execution receipt](../../runs/kps-lifecycle-route-proof/no-crds-receipt.yaml) | Use that evidence for product execution on that path. Automation grants no permission to execute a candidate or infer upgrade success. |
+| The KPS direct **resolution record** marks seven routes `automatic: true`. Its receipt names `scripts/run-kps-lifecycle-route-proof.mjs`, one fresh local kind install, no upgrade, and no autonomous ConfigHub route selection. [Resolution](../../data/lifecycle-route-resolutions/kube-prometheus-stack-85-3-3-no-crds-direct.yaml) · [Receipt](../../runs/kps-lifecycle-route-proof/no-crds-receipt.yaml) | This is observed execution by a repository script on one path, not general product automation. The higher-priority base record still says `unsafe-to-flatten` and portable intent is not automatic. Keep that tension explicit. |
+| Portable BundleRoute intent has its own `executedBy.automatic` flag: some apply-ordering routes permit automatic execution after resolution; recorded-plan steps require false. Runtime proof needs `proven` and `provenBy`. [Route schema](../../schemas/bundle-route.schema.json) · [Doctrine](../../tests/doctrine.md) | Distinguish portable permission, a destination resolution, observed script execution and autonomous product selection. The narrative “no plan step is automatic” is too broad across record types; neither that prose nor the KPS flag overrides the scoped receipt. |
 | AICR staging Flux records a locally built structure alongside blocked delivery and partly observed evidence. [Destination resolution](../../data/lifecycle-route-resolutions/aicr-eks-h100-training-kubeflow-v0-20-0-staging-flux.yaml) | A named mechanism alone cannot establish execution on the selected target. |
 | In AICR vocabulary a constraint is a machine-checkable precondition due before deployment. [AICR terms](../user/model-reference.md) | The proposed assessment includes those native preconditions alongside actor authority, phase-scoped invariants and postconditions, without replacing their format. |
 
@@ -101,113 +105,155 @@ These are requirements on a future implementation and its evidence inputs, not a
 | R7. Explicit recovery claims | State whether data preservation, rollback prerequisites and the reversal itself are checked, tested, blocked or unknown. Record partial side effects and failed attempts; recovery cannot erase a prior invariant violation. |
 | R8. Reproducible review | Bind each result to its subjects, policy, verifier and evidence dependencies. Return inspectable reasons, invalidate stale evidence and allow another reviewer or tool to reproduce the scoped decision. |
 
+## What the existing ownership records can establish
+
+At the audited commit, the [base-record summary](../../data/base-variant-records/summary.md) lists 530 records: 527 have partly declared ownership and three declared ownership. The 527 describe variant ownership in prose, not executable field permissions. The three AICR records refer to native source-value assessments, not a general mapping to rendered object paths. A complete field-permission gate cannot be inferred from these records. Three records are resolved for recorded targets; this is not the count of resolution files, nor proof of every route. No portable Catalog BundleRoute runtime at this snapshot has `proven: true`.
+
+Preserve all four existing ownership classes. Source-controlled decisions constrain an operator edit; variant-controlled fields can carry authorised local intent; destination-supplied values require an identified target and supplier; delivery-protected fields require the selected delivery mechanism to preserve them. The latter two are obligations, not ordinary editable fields. ConfigHub field protection preserves a choice through upstream promotion; it is **not** permission to make that choice.
+
+The first open design decision is where a reviewed allowed-change policy belongs and who maintains it. Candidate sources are richer ownership in the existing base record, policy over named functions, or a package's declared input-to-field mappings. None is selected here. Native inputs describe installation choices, not automatic operator permission. Source-value paths need a validated mapping or native re-evaluation before they constrain output paths. An unknown mapping stays unknown.
+
+Start with advisory assessments that report exact differences, known restrictions, invalidated evidence and missing decisions. Existing workflows remain available under their existing authority. Enforce only a specifically adopted gate whose required scope has adequate records and an accountable owner. Incomplete ownership must neither grant permission nor turn every Catalog entry into a new refusal.
+
 ## The formal view and the transition
 
-Let `B` be the reviewed base with its source record, `V₀` the accepted variant revision and `V₁` the proposed successor. At first derivation `V₀` can be the base. Let `P₀,P₁` denote their plans, including referenced executable identities, and `T` the destination facts and delivery runtime used for this decision. The baseline constraints `C` are read from the existing source, ownership and policy records that govern this base. Resolve their authority, scope and revision independently of the candidate, using existing access/approval records and signatures where the applicable trust policy requires them. A candidate that changes both its permissions and its workload has presented two proposals. Any widening of authority needs its own authorised policy decision before candidate evaluation. This requires no new signed contract artifact.
+Let `B₀,B₁` be the old and proposed bases with their source records, `V₀,V₁` the accepted and proposed variants, and `P₀,P₁` their plans. For an operator-only edit `B₁=B₀`. Let `T` identify the destination facts and delivery runtime. Define `Xᵢ` as the versioned desired records under comparison: source choices, installation inputs, base and variant objects, plan and executable references, and their provenance links. `X` does not contain every live fact or effect; those belong to the state and evidence described below.
 
-Write the computed view as `C = (F, M, A, I, E, W)`, with links to those existing records. These symbols do not define file fields or a wire protocol. Each element answers a question a reviewer can check.
+Resolve governing policy from trusted baseline records, independently of the candidate, using the applicable access, approval and artifact trust rules. Never read permission solely from the candidate that requests it. A simultaneous policy widening is a separate authorised proposal, assessed before the workload candidate. No new signed contract artifact is required.
 
-1. **Fixed installation decisions (F).** Name the recipe choices and their observable consequences, such as component membership, CRD schemas, identity and privilege boundaries. For a source-owned change, name the source record that must be revised.
-2. **Mutable surfaces (M).** Identify the object by group, kind, namespace and name. Within it, identify the field, operation, allowed values or relation to its previous value. Address list entries by declared keys. Ambiguous matches, additions, deletions and renames need explicit handling.
-3. **Ownership (A).** Name who may propose, approve and perform an action, in which phase, on which resource. A release controller, autoscaler and rotation Job can all have different rights.
-4. **Conditions (I).** Define what must hold before an action, throughout specified phases, and after completion. Include permitted transient states, time bounds and the observation that ends each phase.
-5. **Effects (E).** Declare each step's executable and inputs, reads and writes, including external accounts, credentials, databases and resources owned by another controller. Define ordering, retries after partial completion, and what stops execution.
-6. **Evidence (W).** For each claim, name the accepted checker or witness, trusted issuer, subjects, relevant environment, freshness and gate that consumes it. Require observations of live work at the phase where the claim becomes testable.
+Use `C=(F,M,A,I,E,W)` as a computed reasoning view, not file fields or a wire protocol.
 
-For an image update, the assessment reads the following facts from their existing homes. This table is a worked review, not an authoring format.
+- **Fixed decisions (F)** are named derived properties of `X`, such as selected components, source ownership, effective policy scope, CRD schemas or privilege boundaries. `π_F(X)` computes those properties with supported, versioned readers. It is not simply “every field outside M”. Unknown semantics make the affected property unknown.
+- **Permitted changes (M)** describe operations, values and relations in a stated scope. They can constrain a group of fields together, such as all seven references to one component image. Missing declarations mean unknown coverage, not an empty deny-all list. Additions, deletions and renames need assessment too.
+- **Authority (A)** identifies who may propose, approve and perform each action, in which phase. It is separate from field ownership and from a controller's technical ability to write.
+- **Conditions (I)** identify prerequisites, phase-scoped invariants, permitted transient states, deadlines and completion observations. They include destination values and delivery protection where required.
+- **Effects (E)** identify executable inputs, reads, writes, dependencies, ordering, retries and failure handling, including external systems and other writers.
+- **Evidence (W)** identifies accepted checks or witnesses, subjects, issuer trust, scope, freshness and the gate where each claim is due.
 
-| Question | Existing information to inspect |
-| --- | --- |
-| Which bytes changed? | The old and new Kubernetes Deployment, object comparison and image digests. |
-| Is changing that field permitted? | Source/profile ownership, the retained variant's protected fields and applicable ConfigHub policy/approval records. |
-| What must remain fixed? | The installation choices and their observed consequences, such as selectors, service account, privileges and any protected database schema. |
-| What work accompanies rollout? | Existing lifecycle requirements, resolved actors, ordering, prerequisites, retry and failure rules. |
-| What supports approval? | Admissible image-effect evidence and a mixed-version upgrade test for the exact candidate and relevant schema. If absent, the claim remains unknown. |
-| What proves the attempt's result? | Target rollout, schema and application observations, with partial failures and recovery recorded separately. |
-
-A digest identifies code; it does not establish that code's effects. Assess the issuer, checks, coverage and enforcement behind each claim. An independently verified database role that cannot alter schema supports a narrower claim than a successful health probe. Either may still leave other effects unknown. Native schemas keep their validation role; this comparison does not replace them.
-
-## What the decision means
-
-The syntactic footprint `Δ` is the canonical difference in object identities, fields, plans, references and inputs. Preserve meaningful list order, defaulting context and field presence. An unsupported normalisation makes the comparison unknown. The effect of executing new code can exceed every path in `Δ`. A changed image digest reopens the runtime and compatibility claims that depend on its contents.
-
-For a computable structural invariant, let `X` contain those desired records and let `π_F(X)` select the fixed installation decisions named by the trusted contract. Define:
+For a supported comparison, define the structural part as follows.
 
 ```text
-fixedPreserved(X₀, X₁, C) := canonical(π_F(X₀)) = canonical(π_F(X₁))
-permittedEdit(X₀, X₁, C) := every operation in Δ is allowed by M
+Δ := semantic difference of X₀ and X₁ under named native readers
+fixedPreserved := every defined property in F has the required relation
+                  between π_F(X₀) and π_F(X₁)
+permittedEdit := every operation in the assessed scope of Δ satisfies M
 structurallyWithinContract := fixedPreserved AND permittedEdit
 ```
 
-Fields outside the declared mutation surface must remain unchanged. Unknown selectors or unsupported comparisons make this result unknown. A fingerprint of the fixed projection, bound to the contract and canonicaliser versions, can cache that structural comparison; it is not a replacement for any existing artifact digest. Executing an unchanged plan need not change this desired-record fingerprint, even though live or external state changes. Those effects must still satisfy the following transition conditions. Structural acceptance alone never grants execution permission or proves image compatibility.
+These predicates can be supported, contradicted or unknown. Equality is the usual fixed relation for an operator edit. A separately authorised source update can revise a fixed decision; classify that as base work, not as an operator exception. State which parts of `Δ` lie outside the assessed scope. Only an explicitly complete permission policy can reject every undeclared edit. Ordinary labels, new objects or autoscaler writes are not globally forbidden by this proposal.
 
-Let `s` include the stipulated configuration, live and external state. An invariant is preserved when every allowed transition from a state satisfying it keeps it true at every point in its declared scope. A postcondition is required at successful completion. For a rolling upgrade, old and new workers may coexist during rollout while convergence on the new digest is required by the deadline. A final snapshot alone cannot establish continuous availability. The initial condition also needs evidence. A transition observed from an already broken starting state cannot demonstrate preservation.
+Canonicalisation must preserve meaning. Use declared keys only for lists whose schema supplies them; preserve sequence semantics for arguments and commands. Ambiguous duplicate keys or unsupported defaulting leave the affected comparison unknown, while a native validator can establish an actual violation. Evaluate security properties against the relevant defaulting and admission context. Embedded Helm values, CEL expressions and nested source references require their native semantics; a changed string is not evidence that its contents preserve ownership. If a reader cannot assess that boundary, report it and withhold only dependent claims.
 
-Apply this rule to the **composition** of steps and other permitted writers. An update that preserves a replica floor in isolation may violate it during another controller's rollout. Identify overlapping reads, writes and shared constraints such as capacity. Supply evidence for allowed interleavings, or enforce an order or exclusive ownership that rules them out. Include failure, retry and partial external effects. Assertions about arbitrary container programs, unseen writers or unbounded future states can exceed what a checker can decide. Limit acceptance to the declared scope, assumptions and evidence.
+A policy can remain byte-identical while a label change moves an object outside its selector. Compare effective policy coverage before and after; a weakening needs separate authority. Similarly, reopen obligations on dependent objects even when they have no changed fields: CPU requests affect HPA utilisation, selectors affect PDBs and Services, and ConfigMaps or Secrets affect their consumers. Static references give a bounded dependency set, not proof that every dynamic dependency is known.
 
-Assign each obligation a predicate, phase, due gate, subjects and witness. Before its due gate, a future observation is **pending**. An observed violation of an active invariant triggers the failure rule immediately. At its due gate the predicate is **supported**, **contradicted** or **unknown**. Evaluate three different claims:
+A structural fingerprint can cache supported comparisons. It does not replace an OCI digest or establish runtime safety. If an image tag moves while YAML stays identical, `Δ` can be empty and the executable can still change. Evidence about code must bind actual digests and how those bytes are selected at execution, including init containers, Jobs and images referenced through operators, arguments or configuration. Resolving a tag once does not enforce that resolution at deployment. Unknown executable identity withholds digest-specific compatibility claims; it does not erase an otherwise valid object comparison. The bundle spec's 37 tag / 3 digest count is not the current corpus: at the audited commit [Catalog receipts](../../data/certified-bundles/receipts/catalog) contain 325 tag and 21 digest image entries, counting references rather than unique images.
+
+## Follow the next base update too
+
+Assess three related transitions separately: source processing `B₀→B₁`, operator editing with a fixed base, and reconciliation of `B₁` with retained intent from `V₀`. Record provenance for source deltas and local deltas before assessing the combined `V₁`. Comparing only `V₀→V₁` would misclassify authorised source changes as forbidden operator edits.
+
+For every retained override, the proposed assessment asks whether to keep it, adopt the new base's choice, or review a conflict. A temporary override needs an owner and a review condition, such as the next base release, expressed in existing review/policy records where possible. When the base catches up, do not assume byte equality removes override intent or protection. Adopting upstream requires a reviewed change to that intent, a preview of the resulting variant and evidence that future promotion follows the base. This is a required behaviour to qualify, not a claim that an automatic expiry feature exists. The retained promotion report tests one protected replicas field; it does not prove general override removal. [Promotion model and limits](../reference/variant-promotion-model.md)
+
+An installer upgrade reuses installation answers and updates the base. It does not make its hidden record a description of every operator override. A variant may intentionally differ from those answers. Decide whether a proposed change belongs in installation inputs or remains local intent, then test the next base promotion accordingly. Do not silently rewrite the installer record to match every variant or assume all input-written fields are source-owned. An AWS region override, for example, also reopens target and credential checks.
+
+Keep metadata honest. A chart-version label can truthfully identify the source even when a variant changes its image; a displayed application-version label may now mislead. Preserve source provenance, expose the effective executable identity, and update descriptive metadata only where it has no unreviewed selector or policy consequences. The result is not “the new chart version” unless that source was actually processed.
+
+## Conditions, gates and delivery actors
+
+Let `s` include desired, live and relevant external state. Preservation means a supported initial condition remains true throughout every assessed transition and declared phase. A completion postcondition is different: old and new workers may coexist during rollout while convergence is required by a deadline. A final snapshot cannot establish uninterrupted availability. Assess interacting writers, failures, retries and external effects together. Unknown writers or arbitrary code can prevent a universal proof; a bounded observation must name its limits.
+
+Recovery is a separate transition from the observed degraded state. It needs authorised preconditions, the invariants still applicable during recovery and a restoration postcondition. It need not satisfy the already-broken steady-state condition before starting. A successful recovery does not erase the outage or establish data-safe rollback on another attempt.
+
+These proposed checks correspond to the model reference's promotion, delivery and observation phases, but do not rename `cub variant promote`.
 
 | Gate | What must be established now |
 | --- | --- |
-| Promotion | Required pre-evidence is supported. The resolved plan has authorised actors, a monitoring and recovery strategy, and a verified means to obtain each later witness, including on failure. Rollout and postconditions remain pending. |
-| Execution start or resume | Check live preconditions, authority, ownership and current external state for this attempt. Establish that monitoring is active before the guarded transition. A retry must account for writes the previous attempt may have completed. |
-| Successful completion | Obtain actual evidence for required steps, phase-scoped invariants and postconditions on this attempt. A gap in the required trace leaves that claim unknown. An observed violation contradicts it even if service recovers. |
+| Release approval | The adopted policy's required pre-evidence and authority are supported. The plan identifies actors, monitoring, recovery and a credible way to obtain later witnesses. Future observations remain pending. |
+| Execution start or resume | The actual writer or an effective barrier checks live prerequisites and authority, starts monitoring and accounts for previous partial writes. A check without enforcement cannot guarantee conditions at the write. |
+| Successful completion | Attempt-specific evidence covers required steps, active invariants and postconditions. Missing trace leaves the claim unknown; recovery does not turn a recorded violation into preservation. |
 
-A timeout can stop further writes. If availability already fell below the floor, record the outage. Before abort, compensation or retry, evaluate that transition's own preconditions, remaining invariants and effects from the observed partial state. If the outcome of an external write is unknown, reconcile it or withhold replay. Record recovery as a separate outcome. A prescribed strategy supports readiness for execution. A trace supports a claim about the observed attempt within its coverage. Neither establishes availability on a future run.
+| Delivery path | Who could enforce execution start | Evidence boundary today |
+| --- | --- | --- |
+| Direct runner | The executing runner can stop between supported stages. | The cited KPS script records one fresh local install, not a general product gate or upgrade proof. |
+| Automated Argo CD or Flux | Publication can control availability of a release; the controller initiates writes later. A genuine later barrier must be implemented and verified in that path. | No general start-time enforcement follows from this evaluator. State the check-to-apply race and reassess volatile claims. If policy requires an atomic start check, publication alone is insufficient. |
+| Manual or explicitly gated sync | A named operator or supported controller mechanism may hold the start. | Verify the actual configuration, scope, bypass paths and receipt before claiming enforcement. A proposed hook or sync window is not proof. |
 
-The procedure is deterministic for frozen input records, policy, verifier versions and decision time. It evaluates gates without running the plan.
+Do not smuggle an execution engine into the model. Existing controllers remain delivery actors. A release-approval check is useful on its own, provided its report does not claim protection during subsequent automatic sync.
+
+## Keep evidence and decisions distinct
+
+Use obligation identifiers from native requirements, route IDs and existing check IDs, qualified by subject and record revision. Missing identifiers or checks are a design gap, not an invitation to generate a new universal policy language.
+
+| Assessment result | Decision for a gate requiring that claim | Relationship to existing records |
+| --- | --- | --- |
+| Supported by admissible evidence | Satisfies that claim only. | May justify a recorded requirement being satisfied; does not make a whole route observed or an entry supported. |
+| Observation due later | Pending; cannot satisfy a gate where already due. | Can remain planned; planned is not observed. |
+| Missing, stale or unsupported evidence | Withhold the dependent gate; keep advisory findings usable. | May leave a resolution partial or blocked. No automatic status conversion. |
+| Known missing, remediable prerequisite | Withhold execution until resolved; identify the action needed. | Blocked readiness, not a failed configuration. |
+| Known policy violation, prohibited edit or observed invariant failure | Refuse the action under that policy, or record the failed attempt. | Contradiction is evidence about that claim, not permission to rewrite historical Catalog verdicts. |
+
+The procedure is deterministic only for frozen records, policies, native reader/verifier versions, trust and revocation state, relevant target observations and decision time. It assesses work; it does not execute it.
 
 ```text
-evaluate(gate, records, asOf):
-  authenticate baseline, policy, authorities and candidate subjects
-  compare source choices, canonical objects, plans, inputs and target facts
-  classify work and list gate obligations under the trusted baseline
-  mark future observations pending and carry earlier due obligations forward
-  for each due obligation in stable identifier order:
-    check authority, scope, conditions, effects and evidence as applicable
-    record contradicted, unknown, or supported, with reason and record IDs
-  refuse if any due obligation or active invariant is contradicted
-  otherwise withhold the gate if any due obligation is unknown
-  otherwise accept only the named gate and its scoped claims
-  return disposition, required work, evidence used and outstanding obligations
+evaluate(gate, records, trustSnapshot, asOf):
+  establish trusted baseline, actors, subjects and the adopted gate scope
+  separate source update, local edit and proposed promotion result
+  compare objects, plans, inputs, identities and native nested sources
+  derive known dependencies, effective policy scope and interacting writers
+  classify work; list missing mappings, unknown dependencies and obligations
+  carry earlier due obligations forward; mark later observations pending
+  check due obligations and joint/interference conditions in stable ID order
+  refuse known prohibited actions; record observed invariant failures
+  otherwise withhold for unknown evidence or unmet prerequisites due now
+  otherwise accept only the named gate and explicitly supported claims
+  retain reasons, evidence dependencies, unresolved work and override decisions
 ```
 
-Failed authentication refuses use of that authority. Missing input, unsupported checks, uncovered effects or stale evidence produce unknown for the affected obligation. Keep the reason when withholding permission. Approval by itself cannot establish a technical postcondition.
+Failed authority verification refuses reliance on that authority; unavailable verification leaves authority unknown. A person can approve bounded risk only where existing policy permits it. Their approval does not establish a missing technical fact. If an external write's result is uncertain, reconcile it before replay. Timeout, abort and compensation each have their own preconditions and evidence.
 
-Classify work with independent predicates. Several actions can apply to one transition.
+## Decide which artifacts need to change
 
-| Predicate | Required action when true |
+These predicates are independent. Several can apply, and none requires repackaging solely to record an execution.
+
+| Condition | Required work |
 | --- | --- |
-| Selected source or installation choice differs from the base | Regenerate or select the corresponding base and bind it to the source record. |
-| Required inputs, preset or installer behaviour cannot be supplied by the selected installer | Select an existing suitable package or build a new installer if none supplies them. |
-| Packaged object or plan bytes change | Identify the resulting literal bundle by its new digest when packaged. |
-| An authorised edit changes retained objects | Record the new configuration revision and review its release for delivery. |
-| Variant, destination facts, runtime or plan invalidate a resolution dependency | Resolve the affected steps again. |
-| Proposed action exceeds current authority or changes the governing policy | Withhold approval under the baseline. Obtain separately scoped policy authority for a policy change, then reevaluate. |
-| An actor executes or retries a step | Record an attempt-specific receipt, including partial or failed outcomes. |
+| Source or installation choice changes | Select or regenerate the corresponding base and retain its source/input record. |
+| Selected package cannot supply required behaviour or inputs | Select a suitable existing package, or build a new one. An already supported input change needs no rebuild. |
+| Packaged objects or plan bytes change | Give that resulting artifact its new digest, if packaging it. |
+| Retained objects or retained plan intent change | Record their revision and reassess affected release and route obligations. Keep plan references after removing non-deliverable Units. |
+| Resolution dependencies change | Resolve affected work for the new variant, target, runtime or plan. |
+| Policy or authority is widened | Obtain the separate policy decision before assessing the workload under it. |
+| An unchanged authorised plan runs again | Recheck attempt-specific prerequisites and record a new receipt. Reuse the package/plan only within its existing authority. |
 
-## Reusing evidence
+## Reuse only the evidence that still applies
 
-Index each result by claim, evidence kind and the **finite dependencies of that claim**. For a structural comparison, bind the old and new object and plan digests, canonicaliser and comparison rules. For upgrade compatibility, add old and new image digests, initial schema and data class, configuration, relevant API or platform versions and the test procedure. For destination resolution, bind the variant, plan, target identity and relevant fact snapshot, runtime, actor permissions and external prerequisite versions. Include the policy identity, issuer trust state, validity interval and decision time when assessing admissibility.
+Index structural results by compared objects/plans, rules and native readers. Index compatibility by executable digests, retained CRDs, RBAC, arguments, configuration, schema/data class, platform and test procedure. Index resolution by variant, plan, destination, runtime, actor permissions and prerequisite facts. Include applicable policy, issuer trust, revocation, validity and decision time.
 
-A changed dependency, revoked attestation, expired observation or missing dependency list prevents reuse for that claim. A finite test supports the specific paths and inputs exercised. A past execution receipt remains a record of its attempt. A new attempt needs its own outcome. Recheck volatile preconditions at execution and bind them to the action, for example with a resource-version precondition. An unenforced gap between a check and a write leaves a race.
+Changed dependencies or unknown dependency coverage prevent reuse of the affected claim. A finite test supports its exercised paths; an enforced restriction supports only what it actually prevents. A new digest, a signature or a healthy probe alone is no compatibility oracle. Recheck volatile prerequisites where the writer can enforce them. Otherwise name the race. A previous receipt remains valid history of its own attempt, never proof that the next attempt succeeds.
 
-## Cases for review
+## Cases for independent review
 
-| Case | Expected classification and evidence |
-| --- | --- |
-| Compatible application image | The allowed field carries a new digest. A signed effects review and mixed-version test for this digest pair and schema support promotion within their scope. Create the variant revision and release. Record the actual rollout and application probe afterwards. |
-| Native installer, different installation input | An existing package accepts the new input and produces a different exact base. Record the input, output and new base without inventing a package rebuild. A later permitted operator edit creates a variant revision without rerunning that processor. Neither operation supplies target-success evidence. |
-| AICR profile or target change | A different accelerator/platform criterion or profile changes source intent and requires recomposition. A mismatch between the selected recipe's requirements and observed hardware blocks destination readiness. A selected profile's owned fields cannot be bypassed through a variant. Apply that ownership only where the source actually declares it; the retained EKS H100 example is unprofiled. Nested generation/order evidence is not workload or reconciliation proof. |
-| Post-deploy credential rotation | An unchanged plan allows a particular Job to rotate one external credential. Check authority, old credential version and consumer readiness. A retry must recognise a completed external write before attempting another rotation. Record the credential version and successful consumer cutover without storing secret material. The installer version can stay fixed. |
-| The rotation plan changes | The Job now revokes the old credential before consumers acknowledge cutover. The object inventory can remain identical. Compare the plan, require a new bundle digest if packaged, and withhold promotion under the old overlap condition. Review the plan and resolution anew. |
-| Database migration hidden in an image update | The object diff contains one allowed field. If the new entry point alters a protected schema, the transition violates the contract. With only a pinned image and no effect evidence, compatibility is unknown. A migration needs its own authority, mixed-version handling and evidence for recovery. |
-| Concurrent scaling | A Job and an autoscaler each read spare capacity and scale two workloads up. Individually each fits. Together they exceed capacity. Bind both to a common quota or serialise reservations and recheck, then reassess the rollout. Separate successful tests do not settle the joint claim. |
-| Move to another target | Identical objects and plan reach a cluster without the required CRD or actor permission. Resolve again for this destination. A known missing prerequisite blocks execution. Missing observations leave readiness unknown. |
-| ACK EKS controller upgrade | Pending PR #2386 proposes chart 1.16.3 → 1.29.0. Both presets still render 20 objects. The candidate adds CRD fields, grants Kubernetes RBAC get/list on IAM workload identity provider and template resources and their status subresources, and flips the controller's cross-namespace default from true to false. Review the schema, privileges and existing cross-namespace references. Static rendering establishes differences. Runtime upgrade compatibility needs a scoped upgrade observation. [Pending package update](https://github.com/confighub/helm-expt/pull/2386) |
+The real update evidence below is pinned to [PR #2386's reviewed commit](https://github.com/confighub/helm-expt/commit/678af8762d0b4c7e8f33e8e94f45ba062da679c4), not its rolling branch. None of its eight updates establishes the motivating image-only shortcut: five change no image; Argo CD changes an image and configuration; EBS CSI changes an image and a namespace in a policy expression; ACK changes the controller's surrounding contract. Version labels change too. A source update with no image change still needs a semantic comparison before concluding that existing variants need no action.
 
-## Open decisions and independent review
+| Case and basis | Expected assessment | Requirements exercised |
+| --- | --- | --- |
+| Argo CD 10.20.0 → 10.20.9; recorded render delta | Seven image references change together, alongside SSH known-host configuration and version labels. A complete source upgrade is not an image-only override. A proposed override needs compatibility with retained configuration and coherent references. No live upgrade is established here. | R1–R4, R8 |
+| ACK EKS 1.16.3 → 1.29.0; recorded delta | Both presets retain 20 objects while CRD schemas, RBAC, cross-namespace behaviour, lazy binding and feature gates change. Review those changes as source work. Changing only its image is a counterexample candidate: compatibility with old CRDs, privileges and flags is unknown unless established, or refused if a requirement is known to fail. | R1–R5 |
+| Compatible image-only override; hypothetical | A scoped policy and evidence establish compatibility with all retained dependencies, not only the database. Create a variant/release without a new installer. State the override's next review and return-to-upstream decision. No current release example proves this complete path. | R1, R3–R8 |
+| Native installer input; supported mechanism, hypothetical new run | An accepted input can produce a new base from the same installer. Distinguish it from a variant override; preview the next upgrade and promotion against recorded answers and protection. Rendering does not establish target success. | R1–R5, R8 |
+| AICR profile ownership; recorded native assessment, hypothetical wrapper bypass | Re-evaluate nested values and source version against the selected profile. Do not let an Application's YAML string hide a prohibited choice. The retained EKS H100 example is unprofiled; do not import another profile's restrictions. Unknown input-to-output mapping limits the claim. | R2–R5 |
+| Credential rotation; hypothetical | An unchanged authorised plan may rotate credentials after deployment with no package rebuild. Check consumer cutover and uncertain external writes before retry. A changed revocation order changes plan semantics and invalidates old overlap evidence, even if object inventory is unchanged. | R3–R8 |
+| Selector escape or coupled scaling; counterexamples | Changing a policy selector can remove protection; changing CPU requests can change HPA behaviour without editing it. Two writers can individually fit but jointly exhaust capacity. Check effective scope, dependencies and enforced coordination. | R3–R6, R8 |
+| Mutable tag or hidden migration; counterexamples | Unchanged YAML does not bind running code. A pinned replacement still does not prove absence of schema changes. Withhold the unsupported claim, or refuse a known forbidden effect; do not infer safety from a field allowlist. | R1, R4, R6–R8 |
+| New target missing a CRD; hypothetical | Block execution with a specific remediable prerequisite. Missing observation is unknown. Neither is automatically a permanent refusal of the configuration. | R5–R6 |
+| Recovery and next base; hypothetical | From an observed degraded state, assess the authorised recovery, data preservation and restoration separately. Then preview reconciliation with the next base; keeping or retiring the local override is an explicit decision, not an assumed merge outcome. | R3–R8 |
 
-Which effect claims require an enforced restriction, which admit a trusted attestation, and which require a representative upgrade? Who can delegate policy authority across derived variants, and how does revocation affect already approved releases? Which external facts can be captured or locked at execution? Decide those questions per claim before treating the proposal as implementable.
+## Small first implementation and open decisions
 
-**Review prompt.** Check each asserted current behaviour against its cited specification, schema or receipt. Report discrepancies by source and scope using the repository authority order. Independently assess the proposed contract against both Workshop sequences above. Construct the smallest candidate that passes a written rule while violating its intended property. Include a candidate widening its own allowlist, an image with an external side effect, two individually permitted operations that interfere, a native installer input change that needs no package rebuild, and an AICR profile-owned change that cannot be passed off as a variant edit. For each, identify the gate, required evidence, assumption that fails, and smallest correction. Separate claims proven by structural comparison, claims supported by bounded tests or observations, and assumptions still unresolved. State which changes require a new installer, bundle, revision, resolution, approval or receipt and give one case where the model should answer unknown. Identify any rule that would reject a legitimate operator customisation. Reject any implementation interpretation that requires a new metaformat, mandatory wrapper or universal replacement schema; show how each required fact comes from an existing record or an explicitly identified gap.
+The first slice should compare real before/after records without mutation: identify source versus operator deltas, preserve plans and identity roles, flag metadata/permission gaps, and report affected known dependencies. Use the eight release updates as regression inputs, not as proof that image-only upgrades are safe. Add one explicitly qualified operator-edit case and a later base promotion before claiming the motivating end-to-end benefit.
+
+Before enforcement, decide where maintainers declare operation permissions, how source paths map to output fields, and who reviews those declarations. Decide how an override records its intended lifetime and returns to upstream control. Choose the minimum evidence per change class, with explicit risk acceptance where policy permits it; do not demand a universal absence-of-effects proof. Finally name the enforcing actor for each adopted delivery gate and prove its behaviour on that path, including recovery.
+
+This draft adds no new controller, authoring format or blanket gate to current users. Any extensions to existing ownership records, receipt output or product enforcement need their own small proposal and tests. Historical promotion and local execution receipts describe their dates and scope; this review did not rerun a server, cluster, promotion or delivery.
+
+**Review prompt.** Check the factual concordance and proposed semantics separately. For each minimal counterexample, name the trusted baseline, transition type, native processing boundary, required evidence, due gate and actual enforcing actor. Try permission self-widening, selector escape, embedded AICR values, partial multi-field image edits, a mutable tag with unchanged YAML, interacting writers and a temporary override through the next base promotion. Include a legitimate customisation with incomplete ownership and a recovery from degraded state. Separate supported structural claims, bounded observations and unknowns. Show which existing records suffice and which need a separately reviewed addition. Reject any solution requiring a new metaformat or claiming authority, compatibility or execution merely from a digest.
