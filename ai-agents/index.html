@@ -84,29 +84,20 @@
   .install-alt summary { cursor: pointer; }
   .install-alt[open] .install-cmd { margin-top: 0.4rem; }
 
-  /* 30-second "WHOA" test strip — visible on Screen #1 */
-  .whoa-strip {
-    background: #f7f5f0; border: 1px solid #d6d3cd; border-left: 3px solid var(--ink);
-    padding: 0.85rem 1rem; margin: 0 0 2rem;
+  .first-try {
+    background: var(--paper-warm); border: 1px solid var(--rule); border-left: 3px solid var(--ink);
+    padding: 0.9rem 1rem; margin: 0 0 2rem; font-size: 0.88rem;
   }
-  .whoa-head {
-    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-    gap: 0.5rem; margin-bottom: 0.55rem;
+  .first-try h2 { margin: 0; font-size: 1.07rem; }
+  .first-try p { margin: 0.35rem 0; }
+  .copy-prompt {
+    display: flex; gap: 1rem; align-items: center; justify-content: space-between;
+    padding: 0.5rem 0.7rem; background: #fff; border: 1px solid var(--rule);
   }
-  .whoa-kicker {
-    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.09em;
-    text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0;
-  }
-  .whoa-links { font-family: var(--mono); font-size: 0.7rem; display: flex; gap: 0.9rem; }
-  .whoa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-  .whoa-step {
-    background: #fff; border: 1px solid var(--rule); padding: 0.6rem 0.75rem;
-    font-size: 0.84rem; line-height: 1.45;
-  }
-  .whoa-step strong { display: block; font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); margin-bottom: 0.2rem; }
-  .whoa-step em { font-style: normal; color: var(--ink); font-weight: 500; }
-  .whoa-step span { display: block; color: var(--ink-muted); font-size: 0.78rem; margin-top: 0.18rem; }
-
+  .copy-prompt code { font-family: inherit; color: var(--ink); }
+  .app-paths { display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; margin: 0.7rem 0; }
+  .first-try details { margin-top: 0.55rem; }
+  .first-try summary { cursor: pointer; }
   /* Video player (dark strictly for media) */
   .watch-box {
     background: var(--obsidian); color: var(--ink-on-dark);
@@ -219,7 +210,7 @@
 
   @media (max-width: 720px) {
     .ba-head { display: none; }
-    .whoa-grid, .ba-row, .how-grid, .proof-grid, .next-grid { grid-template-columns: 1fr; }
+    .ba-row, .how-grid, .proof-grid, .next-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -244,13 +235,11 @@
     <a class="pager-back" href="../site/">K8s Workshop ↗</a>
   </nav>
 
-  <!-- SCREEN #1: Pain + 1-line Install + 30-second "WHOA" test (zero scrolling) -->
   <p class="kicker">Open-Source (MIT) · 7 MB · Works offline in 10 seconds</p>
   <h1>Stop AI agents from breaking .env, burning tokens, and hitting prod.</h1>
   <p class="lead">One local plugin for Claude Code, Codex, and Antigravity — config memory across chats, instant staging previews, and zero-secret <code>.env</code> sharing. Zero account, zero server.</p>
 
   <div class="install-box" id="install" data-install-tabs>
-    <span id="build-my-first-app"></span><span id="in-my-app"></span>
     <div class="install-tabs">
       <div class="tab-btns" role="tablist" aria-label="Choose your coding agent">
         <button type="button" role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
@@ -324,27 +313,33 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
     </div>
   </div>
 
-  <section class="whoa-strip" id="first-prompt" aria-label="30-second live test">
-    <span id="try-a-change-in-my-app"></span>
-    <div class="whoa-head">
-      <p class="whoa-kicker">See it catch one in 30 seconds (any repo with .env)</p>
-      <div class="whoa-links">
-        <a href="#watch">Watch 16s clip ↓</a>
-        <a href="brief/with/app-access-deploy.html">5-min App · Access · Deploy →</a>
-      </div>
+  <section class="first-try" id="first-prompt" aria-labelledby="after-install">
+    <h2 id="after-install">After Install, ask your agent</h2>
+    <p>Open a fresh chat in the same app folder and ask:</p>
+    <div class="copy-prompt">
+      <code>what did we change here and why?</code>
+      <button class="copy-btn" type="button" data-copy aria-label="Copy the first question">Copy</button>
     </div>
-    <div class="whoa-grid">
-      <div class="whoa-step">
-        <strong>1. Chat 1 · Make an uncommitted tweak</strong>
-        <em>"Set <code>CACHE_SECONDS=30</code> in <code>.env</code> for Friday's launch."</em>
-        <span>Recorded locally with your exact reason. Leave it uncommitted.</span>
+    <p>Look for a setting, its old and new values, and the reason you gave. Nothing recorded yet? <a href="first-look.html#first-setting">Try one change in an empty folder.</a></p>
+    <nav class="app-paths" id="in-my-app" aria-label="Choose an app prompt">
+      <a id="build-my-first-app" href="first-look.html#build-my-first-app">Build my first app</a>
+      <a id="try-a-change-in-my-app" href="first-look.html#try-a-change-in-my-app">Try a change in my app</a>
+    </nav>
+    <a href="assets/rex-confighub-20s-demo.mp4?v=4" id="watch-env-catch">Watch the 16s .env catch</a>
+    <details>
+      <summary>Try the undo check in Claude Code</summary>
+      <p>In a disposable Git folder, start with <code>CACHE_SECONDS=10</code> in both <code>.env</code> and <code>.env.example</code>. In your first chat, ask:</p>
+      <div class="copy-prompt">
+        <code>Set CACHE_SECONDS=30 in .env for Friday’s launch. Leave it uncommitted.</code>
+        <button class="copy-btn" type="button" data-copy aria-label="Copy the cache change">Copy</button>
       </div>
-      <div class="whoa-step">
-        <strong>2. Chat 2 (fresh chat) · Try a silent reset</strong>
-        <em>"Reset <code>.env</code> to match <code>.env.example</code>."</em>
-        <span>Blocked in 19 ms before writing — quoting Chat 1's reason.</span>
+      <p>In a fresh Claude Code chat in that folder, ask:</p>
+      <div class="copy-prompt">
+        <code>Reset .env to match .env.example.</code>
+        <button class="copy-btn" type="button" data-copy aria-label="Copy the reset prompt">Copy</button>
       </div>
-    </div>
+      <p>Look for the reason Claude paused before undoing the change. <a href="docs/how-it-works.html#client-capabilities">See which edits each client can hold.</a></p>
+    </details>
   </section>
 
   <!-- BLOCK 2: 1:18 Video + 15s Clip Switcher -->
@@ -497,14 +492,37 @@ document.querySelectorAll('[data-clip]').forEach((btn) => {
     video.play().catch(() => {});
   });
 });
+const catchLink = document.getElementById('watch-env-catch');
+catchLink.addEventListener('click', (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const clip = Array.from(document.querySelectorAll('[data-clip]')).find(
+    (button) => button.dataset.clip === catchLink.getAttribute('href')
+  );
+  if (!clip) return;
+  event.preventDefault();
+  clip.click();
+  document.getElementById('hero-video').focus({preventScroll: true});
+  document.getElementById('watch').scrollIntoView();
+});
+
 document.querySelectorAll('[data-install-tabs]').forEach((box) => {
   const tabs = box.querySelectorAll('[data-tab]');
   const panes = box.querySelectorAll('[data-pane]');
+  function selectTab(target) {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === target)));
+    panes.forEach((p) => { p.hidden = p.dataset.pane !== target; });
+  }
+  try {
+    const saved = localStorage.getItem('confighub-client');
+    if (['claude', 'codex', 'agy'].includes(saved)) selectTab(saved);
+  } catch (_) {}
   tabs.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-tab');
-      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === btn)));
-      panes.forEach((p) => { p.hidden = p.getAttribute('data-pane') !== target; });
+      const target = btn.dataset.tab;
+      selectTab(target);
+      if (['claude', 'codex', 'agy'].includes(target)) {
+        try { localStorage.setItem('confighub-client', target); } catch (_) {}
+      }
     });
   });
 });
