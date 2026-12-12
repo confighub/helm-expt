@@ -380,7 +380,8 @@ ${commandBlock("MGMT_CONTEXT=<management-cluster-context> bash onboard/apply.sh"
       <h2 id="sveltos-connect">3. Connect live profiles</h2>
       <p>Only live profiles need handover. The generated script checks the planned render, Helm’s recorded release, cluster reachability, and current ownership before changing a profile.</p>
 ${commandBlock("MGMT_CONTEXT=<management-cluster-context> bash onboard/handover.sh")}
-      <p>It is a managed fleet operation, not a universal single-profile shortcut. Keep workload Secrets out of exported review files, review the printed recovery order, and retain backups. The guide records open limits around handover rollback and chart-rendered Secret handling.</p>
+      <p>Keep workload Secrets out of exported review files and retain backups. The generated <code>rollback.sh</code> uses the original profiles saved by handover to hand control back. Keep Helm's release records: recovery after removing them has not been tested. Rollback stops if a saved profile has changed, and does not support <code>--management-release</code>. Read ${link(`${referenceUrl}#going-back`, "the handover recovery procedure")} before proceeding.</p>
+      <p>Chart-rendered Secret values stay on the management cluster, outside ConfigHub. The plan lists their names and keys only. <strong>Secret changes reach all selected clusters at once, not in rollout stages.</strong> Read ${link(`${referenceUrl}#secrets-a-chart-renders`, "how chart Secrets are delivered")} before changing them.</p>
       <p>${link(`${referenceUrl}#if-your-profiles-are-live`, "Advanced handover and recovery reference")}.</p>
     </section>
 
