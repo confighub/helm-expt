@@ -75,6 +75,7 @@ import { check, repoRoot, sha256File } from "./lib/proof-common.mjs";
 import { ghcrPackageIdentity, ghcrPackageReceiptRel } from "./lib/ghcr-packages.mjs";
 import { insertTableEntry } from "./lib/reviewed-expectations.mjs";
 import { requiredInstallerPackageVersion } from "./lib/installer-package-version.mjs";
+import { NAMESPACE_PROBE, fieldsUnlikeHelm } from "./lib/namespace-step.mjs";
 
 const require = createRequire(import.meta.url);
 const yaml = require("./lib/js-yaml-vendored.cjs");
@@ -1241,6 +1242,71 @@ function selfTest() {
   const named = setCorpusNamespace(row, "b");
   check(named === row.replace('      version: "1.0.0"', '      version: "1.0.0"\n      namespace: "b"'), "a row with no namespace did not take one after its version");
   check(setCorpusNamespace(named, "other") === named, "a row that names its namespace was changed");
+
+  // The move check sees a namespace the chart writes inside a string. The
+  // chart here is installed into a namespace named after it, so its name is
+  // also in a label and a command, and those are not namespaces.
+  const chartIn = (namespace, policyNamespace = namespace) => `apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: node-sa
+  namespace: ${namespace}
+  labels:
+    app.kubernetes.io/name: driver
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: node
+  labels:
+    app.kubernetes.io/name: driver
+spec:
+  matchConditions:
+    - name: node-service-account
+      expression: request.userInfo.username == "system:serviceaccount:${policyNamespace}:node-sa"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: scripts
+  namespace: ${namespace}
+data:
+  setup.sh: |
+    /bin/driver --peer driver-0.driver-headless.${policyNamespace}.svc.cluster.local
+    exit 0
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: auth-reader
+  namespace: kube-system
+subjects:
+  - kind: ServiceAccount
+    name: node-sa
+    namespace: ${namespace}
+`;
+  const stale = fieldsUnlikeHelm({ helmProbeYaml: chartIn(NAMESPACE_PROBE), cubProbeYaml: chartIn(NAMESPACE_PROBE, "driver"), namespace: "driver" });
+  check(
+    JSON.stringify(stale.unlike.map((item) => `${item.object} ${item.field} ${item.string}`)) ===
+      JSON.stringify([
+        'ValidatingAdmissionPolicy node spec.matchConditions[name=node-service-account].expression "request.userInfo.username == \\"system:serviceaccount:driver:node-sa\\""',
+        'ConfigMap scripts data["setup.sh"] line 1 "/bin/driver --peer driver-0.driver-headless.driver.svc.cluster.local"',
+      ]),
+    `the move check did not name the two strings that still hold the rendered namespace: ${JSON.stringify(stale.unlike)}`,
+  );
+  check(stale.dependentFields === 3, `the move check counted ${stale.dependentFields} fields Helm writes the namespace into, not 3`);
+  const moved = fieldsUnlikeHelm({ helmProbeYaml: chartIn(NAMESPACE_PROBE), cubProbeYaml: chartIn(NAMESPACE_PROBE), namespace: "driver" });
+  check(moved.unlike.length === 0, "the move check reported a package that follows the namespace everywhere");
+  // An object Helm keeps in kube-system and the package moved is reported too.
+  const dragged = fieldsUnlikeHelm({
+    helmProbeYaml: chartIn(NAMESPACE_PROBE),
+    cubProbeYaml: chartIn(NAMESPACE_PROBE).replace("namespace: kube-system", `namespace: ${NAMESPACE_PROBE}`),
+    namespace: "driver",
+  });
+  check(
+    dragged.unlike.length === 1 && dragged.unlike[0].object === "RoleBinding auth-reader" && dragged.unlike[0].field === "metadata.namespace" && dragged.unlike[0].helm === '"kube-system"',
+    `the move check did not report an object moved out of kube-system: ${JSON.stringify(dragged.unlike)}`,
+  );
 
   // A version declared pending publication is appended once, to an empty or a filled register.
   const temp = mkdtempSync(join(tmpdir(), "helm-expt-package-updates-self-test-"));
