@@ -852,7 +852,8 @@ for base in ingress-nginx kyverno kyverno-policies; do cub config check onboard/
       <h2 id="sveltos-connect">3. Connect live profiles</h2>
       <p>Only live profiles need handover. The generated script checks the planned render, Helm’s recorded release, cluster reachability, and current ownership before changing a profile.</p>
 <pre><code>MGMT_CONTEXT=&lt;management-cluster-context&gt; bash onboard/handover.sh</code></pre>
-      <p>It is a managed fleet operation, not a universal single-profile shortcut. Keep workload Secrets out of exported review files, review the printed recovery order, and retain backups. The guide records open limits around handover rollback and chart-rendered Secret handling.</p>
+      <p>Keep workload Secrets out of exported review files and retain backups. The generated <code>rollback.sh</code> uses the original profiles saved by handover to hand control back. Keep Helm's release records: recovery after removing them has not been tested. Rollback stops if a saved profile has changed, and does not support <code>--management-release</code>. Read <a href="https://github.com/confighub/sveltos-confighub/blob/v0.18.0/docs/user/onboard-your-sveltos-fleet.md#going-back">the handover recovery procedure</a> before proceeding.</p>
+      <p>Chart-rendered Secret values stay on the management cluster, outside ConfigHub. The plan lists their names and keys only. <strong>Secret changes reach all selected clusters at once, not in rollout stages.</strong> Read <a href="https://github.com/confighub/sveltos-confighub/blob/v0.18.0/docs/user/onboard-your-sveltos-fleet.md#secrets-a-chart-renders">how chart Secrets are delivered</a> before changing them.</p>
       <p><a href="https://github.com/confighub/sveltos-confighub/blob/v0.18.0/docs/user/onboard-your-sveltos-fleet.md#if-your-profiles-are-live">Advanced handover and recovery reference</a>.</p>
     </section>
 

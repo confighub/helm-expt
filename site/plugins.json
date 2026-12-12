@@ -66,7 +66,7 @@
         "tag": "v0.18.0"
       },
       "install": "cub plugin install confighub/sveltos-confighub",
-      "note": "Sveltos pulls with a read-only service account's token, which needs cub v0.8.13 or newer. Handover rollback and chart-rendered Secret handling remain open upstream work; review those limits before importing a fleet.",
+      "note": "Sveltos pulls with a read-only service account's token, which needs cub v0.8.13 or newer. Handover records support rollback while Helm's release records remain, except with --management-release. Chart-rendered Secret values stay on the management cluster, outside ConfigHub; their changes reach all selected clusters at once, not in rollout stages.",
       "guide": {
         "address": "https://confighub.github.io/helm-expt/site/bring-sveltos-into-confighub.html",
         "title": "Onboard a Sveltos fleet"

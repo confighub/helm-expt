@@ -90,7 +90,7 @@
       <tr>
         <td>Roll out NIST Post-Quantum TLS (<code>ML-KEM</code> / <code>ML-DSA</code>)</td>
         <td>TLS &amp; cipher settings are scattered across 400 repos, Helm values, Envoy configs, and sandboxes — taking quarters of manual PRs.</td>
-        <td>Patch the shared base once, block legacy <code>TLSv1.2</code>/<code>RSA-2048</code> fail-closed, rehearse in sandboxes, and publish one signed OCI digest across every cluster.</td>
+        <td>Patch the shared base once, block legacy <code>TLSv1.2</code>/<code>RSA-2048</code> fail-closed, rehearse in sandboxes, and publish one immutable, digest-pinned OCI release across every cluster.</td>
       </tr>
       <tr>
         <td>Govern autonomous SRE &amp; coding agents</td>
@@ -107,7 +107,7 @@
     <p class="term-kicker">How Helm, ConfigHub &amp; Argo CD / Flux avoid fighting over fields</p>
     <div class="term-row"><span class="term-ok"><b>Helm &amp; Git</b> (packaging)</span><span class="term-val">Own chart templates and base defaults; upstream chart upgrades import as a new base revision without overwriting guarded live values.</span></div>
     <div class="term-row"><span class="term-ok"><b>ConfigHub</b> (live values &amp; guards)</span><span class="term-val">Holds rendered per-cluster Units, <code>cub unit set-guard</code> overrides (e.g. rightsized CPU/memory), atomic ChangeSets, and human approvals.</span></div>
-    <div class="term-row"><span class="term-ok"><b>Argo CD / Flux</b> (reconciler)</span><span class="term-val">Pulls signed, immutable OCI artifacts published by ConfigHub — zero Git PR loop and zero reconciliation tug-of-war.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Argo CD / Flux</b> (reconciler)</span><span class="term-val">Pulls immutable, digest-pinned OCI artifacts published by ConfigHub — zero Git PR loop and zero reconciliation tug-of-war.</span></div>
   </section>
 
   <section class="term-band" aria-label="The 4-step AI Operations Factory loop">
@@ -150,12 +150,12 @@ cub variant approve --change-order acme-base/raise-web-memory</code></pre>
   <div class="warm-box" style="margin-top:1.75rem">
     <p class="box-kicker">Flagship Fleet Blitz · NIST Post-Quantum Cryptography (FIPS 203 ML-KEM &amp; FIPS 204 ML-DSA) via OCI</p>
     <h3>Patch 500 app configs, sandboxes &amp; Kubernetes fleets for PQC without 500 PRs</h3>
-    <p>Inventory every legacy cipher in seconds (<code>cub unit list --where</code>), patch the shared base once with a fail-closed Policy Trigger, rehearse in isolated sandboxes mounting the exact OCI Config Bundle (zero Docker rebuilds), and roll signed OCI digests across Argo CD, Flux, Sveltos, and Kubernetes 1.36+ <code>volumes[].image</code> with full <code>cub audit</code> compliance proof.</p>
+    <p>Inventory every legacy cipher in seconds (<code>cub unit list --where</code>), patch the shared base once with a fail-closed Policy Trigger, rehearse in isolated sandboxes mounting the exact OCI Config Bundle (zero Docker rebuilds), and roll immutable, digest-pinned OCI releases across Argo CD, Flux, Sveltos, and Kubernetes 1.36+ <code>volumes[].image</code> with full <code>cub audit</code> compliance proof.</p>
     <p style="margin-top:.55rem"><a href="../../storyboards.html#pqc-fleet"><strong>Walk the interactive PQC storyboard →</strong></a> · <a href="../../docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.html"><strong>Signed evidence &amp; OCI promotions (<code>cosign</code> / <code>SPIFFE</code> / Flux) →</strong></a> · <a href="../../agentic-ops.html#slide-6">Slide 6 architecture diagram →</a> · <a href="https://github.com/confighub/helm-expt/releases/download/demo-videos-v1/05-slide6-pqc-fleet-blitz-oci.mp4">Watch 64s silent PQC demo ↗</a></p>
   </div>
 
   <div class="warm-box" style="margin-top:1.25rem">
-    <p class="box-kicker">Continuous path · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
+    <p class="box-kicker">Continuous path · Zero Hub (MIT plugin) → Cloud Hub (optional Local Hub)</p>
     <h3>Start with one repo on your laptop, scale to 100 clusters without rewriting workflows</h3>
     <p>Begin locally with <code>cub repo inventory</code> and <code>cub repo drift</code> (no server required), then connect to Cloud Hub for fleet-wide ChangeSets, upgrade-proof Helm overrides, RBAC/SSO, and instant OCI delivery.</p>
   </div>
@@ -165,7 +165,7 @@ cub variant approve --change-order acme-base/raise-web-memory</code></pre>
     <span class="foot-nav">
       <a href="env-share.html">← 05 Env Share</a>
       <a href="managed-agents.html">07 Managed Agents →</a>
-      <a href="index.html">All 7 guides ↺</a>
+      <a href="index.html">All 8 guides ↺</a>
     </span>
   </footer>
   <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
