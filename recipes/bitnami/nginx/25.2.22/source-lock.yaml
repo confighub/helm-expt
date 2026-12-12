@@ -1,0 +1,20 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "bitnami-nginx-25.2.22"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "bitnami"
+  repositoryURL: "https://charts.bitnami.com/bitnami"
+  chart: "nginx"
+  version: "25.2.22"
+  appVersion: "1.31.11"
+  deprecated: false
+  packageSHA256: "c6acecda0ab5ce754b456fc813891eb26494d357c43c472704417a20130a48fd"
+  packageBytes: 62211
+  exactArtifact:
+    url: "oci://registry-1.docker.io/bitnamicharts/nginx:25.2.22"
+    sha256: "c6acecda0ab5ce754b456fc813891eb26494d357c43c472704417a20130a48fd"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/http-clusterip/r001/receipts/render-receipt.yaml"

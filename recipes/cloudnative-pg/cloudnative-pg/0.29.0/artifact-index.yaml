@@ -62,18 +62,18 @@ spec:
     deferredVariants:
       []
   proofSummary:
-    adoptionBucket: "needs-useful-variant"
-    userStatus: "proof-grade-needs-user-shaped-variant"
-    strongestEvidence: "render-parity"
+    adoptionBucket: ""
+    userStatus: ""
+    strongestEvidence: ""
     proofLanes:
       renderParity: "1/1"
       inConfigHub: "0/1"
       localLive: "0/1"
       gitopsLive: "0/1"
       liveParity: "0/1"
-    featureSummary: "crds;webhooks;values-schema;extension-slots;remote-dependencies;dependency-range-frozen"
-    hardGap: "-"
-    nextAction: "add at least one user-shaped variant before catalog promotion"
+    featureSummary: "none-recorded"
+    hardGap: ""
+    nextAction: ""
   installerPackage:
     path: "packages/cloudnative-pg/cloudnative-pg/0.29.0"
     ociRef: "oci://ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.29.0@sha256:0b81eaf4a0ef721ee0f3d1f5dadb5fa801dd3bf60c6948079fac4f2c183749ef"

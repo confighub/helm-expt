@@ -8,17 +8,17 @@ bespoke per chart — see `data/catalog-promotion-wave2/variant-work-orders.yaml
 ## Headline
 
 ```text
-charts: 192
-charts needing variant work: 123
-charts already variant-complete: 69
-total variants to build: 149
+charts: 200
+charts needing variant work: 129
+charts already variant-complete: 71
+total variants to build: 158
 ```
 
 ## Build volume by dimension (highest-leverage first)
 
-- `existing-secret`: 78 charts
-- `no-crds`: 45 charts
-- `ha`: 22 charts
+- `existing-secret`: 83 charts
+- `no-crds`: 47 charts
+- `ha`: 24 charts
 - `ingress-tls`: 3 charts
 - `tls`: 1 charts
 
@@ -30,28 +30,34 @@ total variants to build: 149
 | `argo-cd/argo-cd@10.1.3` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@10.2.1` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@10.20.0` | 2 | existing-secret, ha |
+| `argo-cd/argo-cd@10.20.9` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@10.7.0` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@9.5.15` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@9.5.17` | 2 | existing-secret, ha |
 | `argo-cd/argocd-image-updater@1.2.2` | 1 | existing-secret, no-crds |
 | `argo-cd/argocd-image-updater@1.5.0` | 1 | existing-secret, no-crds |
+| `argo-cd/argocd-image-updater@1.5.1` | 1 | existing-secret, no-crds |
 | `autoscaler/vertical-pod-autoscaler@0.9.0` | 2 | existing-secret |
 | `aws-controllers-k8s/ec2-chart@1.18.4` | 2 | existing-secret, no-crds |
 | `aws-controllers-k8s/eks-chart@1.16.3` | 2 | existing-secret, no-crds |
+| `aws-controllers-k8s/eks-chart@1.29.0` | 2 | existing-secret, no-crds |
 | `aws-controllers-k8s/iam-chart@1.7.3` | 2 | existing-secret, no-crds |
 | `bitnami/apache@11.4.29` | 2 | existing-secret |
 | `bitnami/contour@21.1.4` | 3 | existing-secret |
 | `bitnami/elasticsearch@22.1.6` | 3 | existing-secret |
 | `bitnami/memcached@8.5.5` | 1 | existing-secret |
+| `bitnami/memcached@8.8.10` | 1 | existing-secret |
 | `bitnami/memcached@8.8.8` | 1 | existing-secret |
 | `bitnami/mysql@14.0.3` | 2 | ha |
 | `bitnami/nginx@24.0.2` | 2 | existing-secret |
 | `bitnami/nginx@24.0.4` | 2 | existing-secret |
 | `bitnami/nginx@25.0.0` | 2 | existing-secret |
 | `bitnami/nginx@25.2.19` | 2 | existing-secret |
+| `bitnami/nginx@25.2.22` | 2 | existing-secret |
 | `bitnami/opensearch@2.0.10` | 3 | existing-secret |
 | `bitnami/phpmyadmin@20.0.0` | 2 | existing-secret |
 | `bitnami/postgresql@18.12.28` | 2 | ha |
+| `bitnami/postgresql@18.12.33` | 2 | ha |
 | `bitnami/postgresql@18.6.10` | 2 | ha |
 | `bitnami/postgresql@18.6.7` | 2 | ha |
 | `bitnami/postgresql@18.7.0` | 2 | ha |

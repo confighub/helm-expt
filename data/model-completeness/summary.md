@@ -14,47 +14,45 @@ supported, that choice must be tracked as its own chart-recipe-variant row in `d
 ## Headline
 
 ```text
-charts: 192
-supported (Level 2, all 6): 176
-not yet supported: 16
-variant-rich (enhancement, >1 variant): 126
+charts: 200
+supported (Level 2, all 6): 186
+not yet supported: 14
+variant-rich (enhancement, >1 variant): 131
 ```
 
 ## Per-criterion coverage (the 6 support criteria)
 
-- `render_equivalent`: 192/192
-- `behaviorally_complete`: 186/192
-- `readable`: 181/192
-- `usable`: 192/192
-- `verifiable`: 192/192
-- `honestly_scoped`: 192/192
-- _enhancement_ `variant_complete`: 126/192  (not a support criterion)
+- `render_equivalent`: 200/200
+- `behaviorally_complete`: 194/200
+- `readable`: 192/200
+- `usable`: 200/200
+- `verifiable`: 200/200
+- `honestly_scoped`: 200/200
+- _enhancement_ `variant_complete`: 131/200  (not a support criterion)
 
 ## Gap by criterion (how many charts each one blocks)
 
-- `readable`: 11
+- `readable`: 8
 - `behaviorally_complete`: 6
 
 ## Not yet supported (the work queue)
 
 | Chart | Score | Missing support criteria |
 | --- | ---: | --- |
-| `argo-cd/argocd-image-updater@1.5.0` | 5/6 | readable |
-| `aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1` | 5/6 | readable |
-| `bitnami/memcached@8.8.8` | 5/6 | readable |
-| `bitnami/mongodb@20.0.23` | 5/6 | readable |
-| `bitnami/nginx@25.2.19` | 5/6 | readable |
-| `bitnami/postgresql@18.12.28` | 5/6 | readable |
-| `cloudnative-pg/cloudnative-pg@0.29.2` | 5/6 | readable |
-| `coredns/coredns@1.50.8` | 5/6 | readable |
+| `argo-cd/argo-cd@10.20.9` | 5/6 | readable |
+| `argo-cd/argocd-image-updater@1.5.1` | 5/6 | readable |
+| `aws-controllers-k8s/eks-chart@1.29.0` | 5/6 | readable |
+| `aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0` | 5/6 | readable |
+| `bitnami/memcached@8.8.10` | 5/6 | readable |
+| `bitnami/mongodb@20.0.26` | 5/6 | readable |
+| `bitnami/nginx@25.2.22` | 5/6 | readable |
+| `bitnami/postgresql@18.12.33` | 5/6 | readable |
 | `external-secrets/external-secrets@2.10.0` | 5/6 | behaviorally_complete |
-| `external-secrets/external-secrets@2.15.0` | 4/6 | behaviorally_complete, readable |
+| `external-secrets/external-secrets@2.15.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.5.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.7.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.8.0` | 5/6 | behaviorally_complete |
-| `ingress-nginx/ingress-nginx@4.15.1-r1` | 5/6 | readable |
 | `jetstack/cert-manager@v1.20.2` | 5/6 | behaviorally_complete |
-| `jetstack/cert-manager@v1.21.3` | 5/6 | readable |
 
 ## Notes
 

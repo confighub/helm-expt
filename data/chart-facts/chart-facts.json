@@ -60,7 +60,7 @@
     "dependency_refresh_survival": "—"
   },
   "argo-cd/argocd-image-updater": {
-    "version": "1.2.2",
+    "version": "1.5.0",
     "not_yet_enabled": "no-crds (template-baked CRDs; no clean chart toggle yet)",
     "buildable_not_yet_run": "existing-secret (buildable — not yet run)",
     "dependency_lock": "empty closure; no dependency provenance",
@@ -132,7 +132,7 @@
     "dependency_refresh_survival": "—"
   },
   "aws-ebs-csi-driver/aws-ebs-csi-driver": {
-    "version": "2.60.1",
+    "version": "2.68.1",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "—",
     "dependency_lock": "empty closure; no dependency provenance",
@@ -180,10 +180,10 @@
     "dependency_refresh_survival": "not-in-refresh-survival-surface"
   },
   "bitnami/memcached": {
-    "version": "8.5.5",
+    "version": "8.8.8",
     "not_yet_enabled": "existing-secret (chart ships no Secret toggle)",
     "buildable_not_yet_run": "—",
-    "dependency_lock": "locked 1 deps; no dependency provenance",
+    "dependency_lock": "locked 1 deps; source-derived Chart.yaml provenance",
     "hook_status": "—",
     "hook_route_evidence": "—",
     "hook_route_next_action": "—",
@@ -312,7 +312,7 @@
     "dependency_refresh_survival": "—"
   },
   "cloudnative-pg/cloudnative-pg": {
-    "version": "0.29.0",
+    "version": "0.29.2",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "existing-secret (buildable — not yet run); no-crds (buildable — not yet run)",
     "dependency_lock": "locked 1 deps; Chart.lock digest",
@@ -360,7 +360,7 @@
     "dependency_refresh_survival": "—"
   },
   "coredns/coredns": {
-    "version": "1.45.2",
+    "version": "1.50.8",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "existing-secret (buildable — not yet run)",
     "dependency_lock": "empty closure; no dependency provenance",

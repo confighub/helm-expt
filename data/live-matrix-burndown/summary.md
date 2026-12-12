@@ -19,27 +19,27 @@ For the cell-level completion count, use
 
 | Metric | Rows |
 | --- | ---: |
-| Matrix variant rows | 637 |
-| Variants needing at least one live command | 262 |
-| Live commands remaining | 474 |
-| GitOps/OCI + live Helm-vs-ConfigHub commands | 239 |
-| Two-cluster kind parity commands | 235 |
-| Watch/blocked/review rows | 214 |
-| Ready-to-run todo rows | 260 |
+| Matrix variant rows | 658 |
+| Variants needing at least one live command | 275 |
+| Live commands remaining | 500 |
+| GitOps/OCI + live Helm-vs-ConfigHub commands | 252 |
+| Two-cluster kind parity commands | 248 |
+| Watch/blocked/review rows | 226 |
+| Ready-to-run todo rows | 274 |
 
 ## By Work Type
 
 | Work type | Rows |
 | --- | ---: |
-| `kind-parity` | 235 |
-| `live-parity` | 239 |
+| `kind-parity` | 248 |
+| `live-parity` | 252 |
 
 ## By Current Status
 
 | Status | Rows |
 | --- | ---: |
-| `blocked` | 71 |
-| `todo` | 346 |
+| `blocked` | 72 |
+| `todo` | 371 |
 | `watch` | 57 |
 
 ## By Run Readiness
@@ -48,9 +48,9 @@ For the cell-level completion count, use
 | --- | ---: |
 | `inspect-diff-first` | 16 |
 | `inspect-receipt-first` | 2 |
-| `model-or-stage-first` | 137 |
-| `ready-to-run` | 260 |
-| `review-target-first` | 59 |
+| `model-or-stage-first` | 148 |
+| `ready-to-run` | 274 |
+| `review-target-first` | 60 |
 
 Rows marked `model-or-stage-first` are not safe copy-paste commands yet. For
 example, a two-cluster kind row may need a versioned receipt path before rerun
@@ -99,19 +99,19 @@ generated priority. They are good candidates for a serial live block.
 | argo-cd/argo-cd | 10.1.3 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.1.3 --base default |
 | argo-cd/argo-cd | 10.2.1 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.2.1 --base default |
 | argo-cd/argo-cd | 10.20.0 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.20.0 --base default |
+| argo-cd/argo-cd | 10.20.9 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.20.9 --base default |
 | argo-cd/argo-cd | 10.7.0 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.7.0 --base default |
-| argo-cd/argocd-image-updater | 1.5.0 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.0 --base default |
+| argo-cd/argocd-image-updater | 1.5.0 | default | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.0 --base default |
+| argo-cd/argocd-image-updater | 1.5.1 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.1 --base default |
 | aws-controllers-k8s/ec2-chart | 1.18.4 | default | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/ec2-chart/1.18.4 --base default |
 | aws-controllers-k8s/ec2-chart | 1.18.4 | eks-inference | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/ec2-chart/1.18.4 --base eks-inference |
 | aws-controllers-k8s/eks-chart | 1.16.3 | default | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.16.3 --base default |
 | aws-controllers-k8s/eks-chart | 1.16.3 | eks-inference | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.16.3 --base eks-inference |
+| aws-controllers-k8s/eks-chart | 1.29.0 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.29.0 --base default |
+| aws-controllers-k8s/eks-chart | 1.29.0 | eks-inference | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.29.0 --base eks-inference |
 | aws-controllers-k8s/iam-chart | 1.7.3 | default | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.7.3 --base default |
 | aws-controllers-k8s/iam-chart | 1.7.3 | eks-inference | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.7.3 --base eks-inference |
 | aws-ebs-csi-driver/aws-ebs-csi-driver | 2.59.0 | aicr-eks-training-v0-20-0 | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base aicr-eks-training-v0-20-0 |
-| aws-ebs-csi-driver/aws-ebs-csi-driver | 2.59.0 | aicr-eks-training-v1-0-0 | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base aicr-eks-training-v1-0-0 |
-| aws-ebs-csi-driver/aws-ebs-csi-driver | 2.59.0 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base default |
-| aws-ebs-csi-driver/aws-ebs-csi-driver | 2.68.1 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1 --base default |
-| bitnami/memcached | 8.8.8 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/bitnami/memcached/8.8.8 --base default |
 
 ## Full Queue
 

@@ -1,0 +1,75 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "argo-cd-argo-cd-10.20.9"
+spec:
+  chart:
+    name: "argo-cd"
+    repository: "argo-cd"
+    version: "10.20.9"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/argo-cd/argo-cd/10.20.9 -o <tmp>/argo-cd-10.20.9.tgz"
+    sha256: "9bcca595d5d4c17b72c1dbcdf9594291cd588c45c2514c92b770bbd58c668945"
+  package:
+    name: "argo-cd-argo-cd"
+    path: "packages/argo-cd/argo-cd/10.20.9"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "9fdf3541d94844746cd81ed75227787c136c1c9a515c5832d18fd9a161fc98a3"
+        bytes: 255
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "c3d77c50e1f94d4530cca9d7c23b97f5c60fe295b6b458617f48b9a37f8284eb"
+        bytes: 2130735
+      -
+        path: "bases/no-crds/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/no-crds/upstream.yaml"
+        sha256: "8e891703463abd69c2000e0504107bed70906b02c236d7bce3dcb1dec2240fcd"
+        bytes: 118566
+      -
+        path: "collector/target-facts.sh"
+        sha256: "b277d3619608f3466855acec1967d7e90adaa529533a4580d3884340613d341a"
+        bytes: 3976
+      -
+        path: "installer.yaml"
+        sha256: "89dbd6fe6eff9865ec5443fa8eac66f65310b9321a8c331da61d603381c578dc"
+        bytes: 1946
+      -
+        path: "prerequisites/target-facts/no-crds-crds.yaml"
+        sha256: "19d165dceea097e89393f2f73dae81318f8bf5e5938ff3e10749af72592c3da6"
+        bytes: 1965704
+    version: "v10.20.9"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||argocd"
+      base: "default"
+      command: "cub installer setup --pull packages/argo-cd/argo-cd/10.20.9 --base default --work-dir <tmp> --non-interactive --namespace argocd"
+      cubInstallObjectCountIncludingSupport: 55
+      helmReleaseObjectCount: 54
+      semanticObjectMatches: "54/54"
+      separatedSecretCount: 2
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "default"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||argocd"
+      base: "no-crds"
+      command: "cub installer setup --pull packages/argo-cd/argo-cd/10.20.9 --base no-crds --work-dir <tmp> --non-interactive --namespace argocd"
+      cubInstallObjectCountIncludingSupport: 52
+      helmReleaseObjectCount: 51
+      semanticObjectMatches: "51/51"
+      separatedSecretCount: 2
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "no-crds"

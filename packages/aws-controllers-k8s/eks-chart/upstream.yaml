@@ -7,10 +7,11 @@ type: helm
 repository: oci://public.ecr.aws/aws-controllers-k8s
 chart: eks-chart
 # The newest chart version packaged here.
-version: 1.16.3
+version: 1.29.0
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:<tag> --space <space>
 name: ack-eks-controller
 # Every version packaged here: its directory, and the tag it is published as.
 versions:
   - {directory: 1.16.3, tag: v1.16.3}
+  - {directory: 1.29.0, tag: v1.29.0}

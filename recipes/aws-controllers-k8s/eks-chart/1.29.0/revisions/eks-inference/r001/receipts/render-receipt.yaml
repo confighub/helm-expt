@@ -1,0 +1,24 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "ack-eks-eks-inference-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.31.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+  inputs:
+    sourceLockSHA256: "6dace8b0e06460646b2e8e790103929c8e1510de3d7e8c75e7282b64a770784b"
+    dependencyLockSHA256: "f6851d374c135c130dde0c8758e693146cb266182e88759678ed2899de27f4dc"
+    effectiveValuesSHA256: "a3fce7b73cc4ea59ecb1973692ee2baa0e16c5e4369ac7b58ebafea8f670b4ed"
+  outputs:
+    renderedObjectSetSHA256: "567aedaf17cdc8b565049216752ef237da10fd33e7d9f5d6a888a6b60c509a7f"
+    renderedObjectInventorySHA256: "a6e547ac0068d66783e4f760480b6a7ee8fa188e34c8d57aef38c42ee42376ac"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 20
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

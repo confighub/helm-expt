@@ -1,0 +1,283 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "ingress-nginx-ingress-nginx-4.15.1-r1"
+  chart: "ingress-nginx/ingress-nginx"
+  version: "4.15.1-r1"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "ingress-nginx/ingress-nginx"
+    version: "4.15.1-r1"
+    appVersion: "1.15.1"
+    sourceLock: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/source-lock.yaml"
+    dependencyLock: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/dependency-lock.yaml"
+    repository: "https://kubernetes.github.io/ingress-nginx"
+    packageSHA256: "3eff0bd18151d6e6b1c441463410571443dda1ac78292cb189346628de784f0c"
+  recipe:
+    path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/helm-plan.yaml"
+    chartDossier: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/chart-dossier.yaml"
+    controlPoints: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/control-points.yaml"
+    valueModel: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/helm-pain-report.yaml"
+    controlPointCategories:
+      - "admission-webhook"
+      - "capability-profile"
+      - "cluster-rbac"
+      - "dependency-lock"
+      - "hook-policy"
+      - "installer-support-object"
+      - "package-base-patch"
+      - "source-lock"
+      - "target-facts"
+      - "tpl"
+  catalogStatus:
+    path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/catalog-status.yaml"
+    status: "catalog-candidate"
+    supportLevel: "promotion-review-needed"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+      - "admission-disabled"
+      - "internal-clusterip"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: ""
+    userStatus: ""
+    strongestEvidence: ""
+    proofLanes:
+      renderParity: "3/3"
+      inConfigHub: "0/3"
+      localLive: "0/3"
+      gitopsLive: "0/3"
+      liveParity: "0/3"
+    featureSummary: "none-recorded"
+    hardGap: ""
+    nextAction: ""
+  installerPackage:
+    path: "packages/ingress-nginx/ingress-nginx/4.15.1-r1"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1@sha256:da731361667595245b7be12cf1a27d620bcee15643db2d5d35ed19a8aa347a41"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1"
+    manifestDigest: "sha256:da731361667595245b7be12cf1a27d620bcee15643db2d5d35ed19a8aa347a41"
+    layerDigest: "sha256:407de20635466dd9fc9e211e34f3a50ce6f82f7ce8150ab10afc393718fbe393"
+    publicationReceipt: "runs/ghcr-packages/ingress-nginx/v4.15.1-r1.yaml"
+    name: "ingress-nginx"
+    tag: "v4.15.1-r1"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/ingress-nginx@sha256:da731361667595245b7be12cf1a27d620bcee15643db2d5d35ed19a8aa347a41"
+    installer: "packages/ingress-nginx/ingress-nginx/4.15.1-r1/installer.yaml"
+    receipt: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "0cbaded32c55bc4e98b197e4fa91e3318d5d83766c49b0b8683ac543552fcdbc"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/ingress-nginx/ingress-nginx/4.15.1-r1/bases/default"
+        default: true
+        description: "ingress-nginx default variant rendered from ingress-nginx/ingress-nginx@4.15.1"
+      -
+        name: "admission-disabled"
+        path: "packages/ingress-nginx/ingress-nginx/4.15.1-r1/bases/admission-disabled"
+        default: false
+        description: "ingress-nginx admission webhook disabled variant rendered from ingress-nginx/ingress-nginx@4.15.1"
+      -
+        name: "internal-clusterip"
+        path: "packages/ingress-nginx/ingress-nginx/4.15.1-r1/bases/internal-clusterip"
+        default: false
+        description: "ingress-nginx internal ClusterIP controller variant rendered from ingress-nginx/ingress-nginx@4.15.1"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/variants/default/variant.yaml"
+      namespace: "ingress-nginx"
+      releaseName: "ingress-nginx"
+      valuesProfile: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "keep-admission-jobs-as-argo-sync-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "default"
+        path: "packages/ingress-nginx/ingress-nginx/4.15.1-r1/bases/default"
+        default: true
+        description: "ingress-nginx default variant rendered from ingress-nginx/ingress-nginx@4.15.1"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1@sha256:da731361667595245b7be12cf1a27d620bcee15643db2d5d35ed19a8aa347a41 --base default --work-dir <tmp> --non-interactive --namespace ingress-nginx"
+        helmReleaseObjectCount: 18
+        cubInstallObjectCountIncludingSupport: 19
+        semanticObjectMatches: "18/18"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||ingress-nginx"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/variant-revision.yaml"
+          digest: "513abf5d165501ebf028dbc6bf84da6815adc4043b55edf6fc0b9899695e1f7e"
+          renderedObjectSetSHA256: "bd8eaecf1947090d776de86bef2ab4fbff9d29db799ac462cfbca53591da62cf"
+          renderedObjects: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 18
+          helmObjectCount: 18
+          cubInstallObjectCountIncludingSupport: 19
+          semanticObjectMatches: "18/18"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "bd8eaecf1947090d776de86bef2ab4fbff9d29db799ac462cfbca53591da62cf"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "bd8eaecf1947090d776de86bef2ab4fbff9d29db799ac462cfbca53591da62cf"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "bd8eaecf1947090d776de86bef2ab4fbff9d29db799ac462cfbca53591da62cf"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "bd8eaecf1947090d776de86bef2ab4fbff9d29db799ac462cfbca53591da62cf"
+    -
+      name: "admission-disabled"
+      variant: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/variants/admission-disabled/variant.yaml"
+      namespace: "ingress-nginx"
+      releaseName: "ingress-nginx"
+      valuesProfile: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/effective-values-admission-disabled.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "admission-disabled"
+        path: "packages/ingress-nginx/ingress-nginx/4.15.1-r1/bases/admission-disabled"
+        default: false
+        description: "ingress-nginx admission webhook disabled variant rendered from ingress-nginx/ingress-nginx@4.15.1"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1@sha256:da731361667595245b7be12cf1a27d620bcee15643db2d5d35ed19a8aa347a41 --base admission-disabled --work-dir <tmp> --non-interactive --namespace ingress-nginx"
+        helmReleaseObjectCount: 9
+        cubInstallObjectCountIncludingSupport: 10
+        semanticObjectMatches: "9/9"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||ingress-nginx"
+      revisions:
+        -
+          name: "admission-disabled-r001"
+          revision: "r001"
+          variantRevision: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/variant-revision.yaml"
+          digest: "c024995ab756782d4e5c7f8883e63144cd31ae4bbaabcb140380ba1a354803b2"
+          renderedObjectSetSHA256: "ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e"
+          renderedObjects: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/object-inventory.yaml"
+          objectCount: 9
+          helmObjectCount: 9
+          cubInstallObjectCountIncludingSupport: 10
+          semanticObjectMatches: "9/9"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e"
+    -
+      name: "internal-clusterip"
+      variant: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/variants/internal-clusterip/variant.yaml"
+      namespace: "ingress-nginx"
+      releaseName: "ingress-nginx"
+      valuesProfile: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/effective-values-internal-clusterip.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "internal-clusterip"
+        path: "packages/ingress-nginx/ingress-nginx/4.15.1-r1/bases/internal-clusterip"
+        default: false
+        description: "ingress-nginx internal ClusterIP controller variant rendered from ingress-nginx/ingress-nginx@4.15.1"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1@sha256:da731361667595245b7be12cf1a27d620bcee15643db2d5d35ed19a8aa347a41 --base internal-clusterip --work-dir <tmp> --non-interactive --namespace ingress-nginx"
+        helmReleaseObjectCount: 9
+        cubInstallObjectCountIncludingSupport: 10
+        semanticObjectMatches: "9/9"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||ingress-nginx"
+      revisions:
+        -
+          name: "internal-clusterip-r001"
+          revision: "r001"
+          variantRevision: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/variant-revision.yaml"
+          digest: "9b74be76b136d786a561734ee1da858485269e5fdcd149c817c9415ffbffa2d7"
+          renderedObjectSetSHA256: "a94ba2b56636baf7e732766c12c98d808b57c276156fa7a3a752b4137bf5f46a"
+          renderedObjects: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/rendered/object-inventory.yaml"
+          objectCount: 9
+          helmObjectCount: 9
+          cubInstallObjectCountIncludingSupport: 10
+          semanticObjectMatches: "9/9"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "a94ba2b56636baf7e732766c12c98d808b57c276156fa7a3a752b4137bf5f46a"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "a94ba2b56636baf7e732766c12c98d808b57c276156fa7a3a752b4137bf5f46a"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "a94ba2b56636baf7e732766c12c98d808b57c276156fa7a3a752b4137bf5f46a"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "a94ba2b56636baf7e732766c12c98d808b57c276156fa7a3a752b4137bf5f46a"

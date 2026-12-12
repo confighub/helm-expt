@@ -103,7 +103,7 @@ or a limitation decision before they should be treated as catalog offers.
 | `external-dns/external-dns@1.21.1` | `not-yet-public-catalog-proof-ready` | `live-helm-vs-confighub-parity` | Run catalog promotion review and add selected live lanes for the base a user would actually try. |
 | `gitlab/gitlab-runner@0.89.0` | `not-yet-user-ready` | `in-confighub-proof` | Design at least one useful base variant before catalog promotion. |
 | `kyverno/kyverno@3.9.0` | `not-yet-user-ready` | `render-parity` | Design at least one useful base variant before catalog promotion. |
-| `cloudnative-pg/cloudnative-pg@0.29.0` | `not-yet-user-ready` | `render-parity` | Design at least one useful base variant before catalog promotion. |
+| `cloudnative-pg/cloudnative-pg@0.29.2` | `not-yet-user-ready` | `render-parity` | Design at least one useful base variant before catalog promotion. |
 | `fluent/fluent-bit@0.57.6` | `not-yet-user-ready` | `live-helm-vs-confighub-parity` | Design at least one useful base variant before catalog promotion. |
 | `runix/pgadmin4@1.62.0` | `not-yet-user-ready` | `live-helm-vs-confighub-parity` | Design at least one useful base variant before catalog promotion. |
 | `nfs-subdir-external-provisioner/nfs-subdir-external-provisioner@4.0.18` | `not-yet-user-ready` | `in-confighub-proof` | Design at least one useful base variant before catalog promotion. |

@@ -11,12 +11,12 @@ offline against pinned trust material, bound to bytes this repository holds.
 The obvious next question is how far that can reach, and nobody had asked it.
 This asks once per retained chart.
 
-Surveyed **2026-11-28**. For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.
+Surveyed **2026-12-11**. For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.
 
 ## The answer
 
-**48 of 192 retained charts** publish a Helm provenance file, which is
-25% of the catalog. 93 publish none, and 51 could not be asked, mostly
+**50 of 200 retained charts** publish a Helm provenance file, which is
+25% of the catalog. 92 publish none, and 58 could not be asked, mostly
 because their charts are hosted in a way this convention does not cover.
 
 That number is the ceiling on any provenance claim the catalog could make by
@@ -31,10 +31,10 @@ never done it.
 | Repository | Retained charts | Signed | Verdict |
 | --- | --- | --- | --- |
 | https://aquasecurity.github.io/helm-charts | 1 | 0 | publishes none |
-| https://argoproj.github.io/argo-helm | 11 | 11 | signs every retained chart |
+| https://argoproj.github.io/argo-helm | 13 | 13 | signs every retained chart |
 | https://aws.github.io/eks-charts | 1 | 0 | publishes none |
 | https://bitnami-labs.github.io/sealed-secrets | 1 | 0 | could not be asked |
-| https://charts.bitnami.com/bitnami | 25 | 0 | OCI-hosted, no provenance convention |
+| https://charts.bitnami.com/bitnami | 29 | 0 | OCI-hosted, no provenance convention |
 | https://charts.crossplane.io/stable | 1 | 0 | publishes none |
 | https://charts.dexidp.io | 1 | 0 | publishes none |
 | https://charts.external-secrets.io | 5 | 5 | signs every retained chart |
@@ -55,11 +55,11 @@ never done it.
 | https://helm.ngc.nvidia.com/nvidia | 6 | 0 | publishes none |
 | https://helm.releases.hashicorp.com | 3 | 3 | signs every retained chart |
 | https://helm.runix.net | 1 | 0 | publishes none |
-| https://istio-release.storage.googleapis.com/charts | 2 | 0 | publishes none |
+| https://istio-release.storage.googleapis.com/charts | 2 | 0 | could not be asked |
 | https://jaegertracing.github.io/helm-charts | 2 | 0 | publishes none |
 | https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart | 1 | 0 | publishes none |
 | https://kedacore.github.io/charts | 1 | 0 | publishes none |
-| https://kubernetes-sigs.github.io/aws-ebs-csi-driver | 3 | 0 | publishes none |
+| https://kubernetes-sigs.github.io/aws-ebs-csi-driver | 4 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/descheduler | 1 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/external-dns | 1 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/metrics-server | 3 | 0 | publishes none |
@@ -92,7 +92,7 @@ never done it.
 | oci://ghcr.io/nvidia | 5 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/nvidia/nodewright/charts | 2 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/traefik/helm | 2 | 0 | OCI-hosted, no provenance convention |
-| oci://public.ecr.aws/aws-controllers-k8s | 3 | 0 | OCI-hosted, no provenance convention |
+| oci://public.ecr.aws/aws-controllers-k8s | 4 | 0 | OCI-hosted, no provenance convention |
 | oci://public.ecr.aws/karpenter | 1 | 0 | OCI-hosted, no provenance convention |
 | oci://registry-1.docker.io/cloudpirates/nginx | 1 | 0 | OCI-hosted, no provenance convention |
 | oci://registry-1.docker.io/cloudpirates/rabbitmq | 1 | 0 | OCI-hosted, no provenance convention |
@@ -105,6 +105,7 @@ never done it.
 | `argo-cd` | 10.1.3 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 10.2.1 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 10.20.0 | https://argoproj.github.io/argo-helm |
+| `argo-cd` | 10.20.9 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 10.7.0 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 9.5.15 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 9.5.17 | https://argoproj.github.io/argo-helm |
@@ -113,6 +114,7 @@ never done it.
 | `argo-workflows` | 1.0.14 | https://argoproj.github.io/argo-helm |
 | `argocd-image-updater` | 1.2.2 | https://argoproj.github.io/argo-helm |
 | `argocd-image-updater` | 1.5.0 | https://argoproj.github.io/argo-helm |
+| `argocd-image-updater` | 1.5.1 | https://argoproj.github.io/argo-helm |
 | `cert-manager` | v1.20.2 | https://charts.jetstack.io |
 | `cert-manager` | v1.21.0 | https://charts.jetstack.io |
 | `cert-manager` | v1.21.1 | https://charts.jetstack.io |
@@ -164,11 +166,11 @@ check at the point they pull the chart.
 
 ## Why the rest could not be asked
 
-- **25** are listed in an HTTP index that points at an OCI reference rather than a tarball, which is the migration that followed one publisher's repricing.
-- **21** sit in an OCI repository, which has no index and no provenance convention.
+- **29** are listed in an HTTP index that points at an OCI reference rather than a tarball, which is the migration that followed one publisher's repricing.
+- **22** sit in an OCI repository, which has no index and no provenance convention.
+- **3** sit in a repository whose index could not be read.
 - **2** answered with a refusal rather than an answer.
 - **2** name a version the current index no longer lists.
-- **1** sit in a repository whose index could not be read.
 
 An unanswered question is not a negative answer, so none of these count as
 unsigned. The OCI rows are the interesting ones: a chart served from a registry
@@ -177,7 +179,7 @@ registry-native signature rather than from this mechanism.
 
 ## When a publisher stops signing
 
-No chart has changed verdict since the previous survey. This is the first record for some of them, and a first record cannot show a change.
+Since the previous survey, 2 chart(s) changed verdict: `gateway` 1.30.0 moved from unsigned to unknown; `istiod` 1.30.0 moved from unsigned to unknown.
 
 A provenance claim that quietly disappears is worse than one never made. Each
 run compares its answers against the previous snapshot and records every chart

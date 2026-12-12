@@ -8,10 +8,41 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argocd-image-updater.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argocd-image-updater.html",
   "counts": {
-    "versions": 1,
-    "bases": 1
+    "versions": 2,
+    "bases": 2
   },
   "versions": [
+    {
+      "version": "1.5.0",
+      "page": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argocd-image-updater-1-5-0.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.0@sha256:e3db14250e2f592714a74972622400201a11a6d31bbf277864699c0d2d46f3c2",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.0 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "argo-cd-argocd-image-updater-1-5-0-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argocd-image-updater-1-5-0-default.json"
+          },
+          "objectCount": 11,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009",
+            "objectSetDigest": "sha256:d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009"
+          }
+        }
+      ]
+    },
     {
       "version": "1.2.2",
       "page": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argocd-image-updater-1-2-2.html",
@@ -44,7 +75,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "1.2.2",
+        "base": "default",
+        "listing": "argo-cd-argocd-image-updater-1-2-2-default"
+      },
+      "to": {
+        "version": "1.5.0",
+        "base": "default",
+        "listing": "argo-cd-argocd-image-updater-1-5-0-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 11,
+      "unchanged": 0,
+      "line": "From 1.2.2 to 1.5.0 on the default base, 11 of 11 objects change."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

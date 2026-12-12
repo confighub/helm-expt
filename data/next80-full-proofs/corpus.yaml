@@ -164,7 +164,8 @@ spec:
       repositoryURL: "https://kubernetes-sigs.github.io/aws-ebs-csi-driver"
       chart: "aws-ebs-csi-driver"
       ref: "aws-ebs-csi-driver/aws-ebs-csi-driver"
-      version: "2.68.1"
+      version: "2.69.0"
+      namespace: "aws-ebs-csi-driver"
       proofFocus: "CSI driver, DaemonSet, RBAC, storage lifecycle"
     - rank: 43
       repository: "autoscaler"
@@ -339,7 +340,8 @@ spec:
       repositoryURL: "https://charts.bitnami.com/bitnami"
       chart: "memcached"
       ref: "bitnami/memcached"
-      version: "8.8.8"
+      version: "8.8.10"
+      namespace: "memcached"
       proofFocus: "cache workload, Service, simple scale knobs"
     - rank: 68
       repository: "bitnami"
@@ -389,7 +391,8 @@ spec:
       repositoryURL: "https://argoproj.github.io/argo-helm"
       chart: "argocd-image-updater"
       ref: "argo-cd/argocd-image-updater"
-      version: "1.5.0"
+      version: "1.5.1"
+      namespace: "argocd-image-updater"
       proofFocus: "GitOps companion controller, RBAC, Secret/config"
     - rank: 75
       repository: "hashicorp"
