@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="02 · Ownership Matrix: Decide cleanly what Git owns, what Plugin (Zero Hub mode) owns locally, and what Cloud Hub owns for teams and remote agents.">
+<meta name="description" content="03 · Ownership Matrix: Decide cleanly what Git owns, what Zero Hub (MIT plugin) owns locally, and what Cloud Hub owns for teams and remote agents.">
 <title>03 · Who Owns What · ConfigHub Editorial Brief</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -16,7 +16,7 @@
       <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">CONFIG IS THE NEW BOTTLENECK · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+    <span class="mast-right">APPS · ACCESS · AGENTS · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
   </header>
 
   <nav class="pager-top has-sub" aria-label="Primary navigation">
@@ -40,8 +40,8 @@
   </nav>
 
   <p class="kicker">03 · Who owns what</p>
-  <h1>Seven handoff jobs. Give each one to the right layer.</h1>
-  <p class="lead">Ordered from simplest to full team scale — starting with just <strong>Plugin (Zero Hub mode)</strong> (no hub, no sign-in) and stepping up seamlessly to full <strong>ConfigHub Cloud Hub</strong>.</p>
+  <h1>Apps, access, and handoffs. Give each job to the right layer.</h1>
+  <p class="lead">Keep source code in Git. Give local preview envs, read-only staging proxies, and cross-chat config memory to <strong>Zero Hub (MIT plugin)</strong> — then promote cleanly to <strong>ConfigHub Cloud Hub</strong> when teammates, remote sandboxes, or production fleets arrive.</p>
 
   <section class="band" aria-label="Ownership matrix">
     <table class="matrix">
@@ -49,7 +49,7 @@
         <tr>
           <th>Handoff challenge</th>
           <th>Git</th>
-          <th>Plugin<br>(Zero Hub)</th>
+          <th>Zero Hub<br>(MIT plugin)</th>
           <th>Cloud Hub</th>
         </tr>
       </thead>
@@ -61,37 +61,37 @@
           <td><span class="sq sq-dot"></span></td>
         </tr>
         <tr>
-          <td>01 · Zero context bloat &amp; cache intact<small>Silent on code; injects only on touched config</small></td>
+          <td>01 · Preview envs &amp; zero-secret staging proxy<small><code>cub env preview</code> + <code>cub env share --proxy</code> (no Slack <code>.env</code>)</small></td>
           <td><span class="sq sq-dot"></span></td>
           <td><span class="sq sq-plugin" title="Owns it"></span></td>
           <td><span class="sq sq-backup-hub" title="Backs it up"></span></td>
         </tr>
         <tr>
-          <td>02 · Zero handoff.md decay<small>Exact diffs + verbatim prompt across quota hits</small></td>
+          <td>02 · Zero context bloat &amp; lower token burn<small>Silent on code; injects only on touched config</small></td>
           <td><span class="sq sq-dot"></span></td>
           <td><span class="sq sq-plugin" title="Owns it"></span></td>
           <td><span class="sq sq-backup-hub" title="Backs it up"></span></td>
         </tr>
         <tr>
-          <td>03 · Intent &amp; rejected choices<small>Preserves chose + weighed (e.g. 1000 → 429)</small></td>
+          <td>03 · Zero handoff.md decay<small>Exact diffs + verbatim prompt across quota hits</small></td>
           <td><span class="sq sq-dot"></span></td>
           <td><span class="sq sq-plugin" title="Owns it"></span></td>
           <td><span class="sq sq-backup-hub" title="Backs it up"></span></td>
         </tr>
         <tr>
-          <td>04 · Cross-harness rule enforcement<small>20 ms Go hooks under Claude, Codex &amp; AGY</small></td>
+          <td>04 · Intent &amp; rejected choices<small>Preserves chose + weighed (e.g. 1000 → 429)</small></td>
           <td><span class="sq sq-dot"></span></td>
           <td><span class="sq sq-plugin" title="Owns it"></span></td>
           <td><span class="sq sq-backup-hub" title="Backs it up"></span></td>
         </tr>
         <tr>
-          <td>05 · No wrapper lock-in (harness squeeze)<small>Runs invisibly inside first-party CLIs &amp; Rex</small></td>
+          <td>05 · Cross-harness hooks &amp; no wrapper lock-in<small>~19 ms Go hooks under Claude, Codex, AGY &amp; Rex</small></td>
           <td><span class="sq sq-dot"></span></td>
           <td><span class="sq sq-plugin" title="Owns it"></span></td>
           <td><span class="sq sq-backup-hub" title="Backs it up"></span></td>
         </tr>
         <tr>
-          <td>06 · Team ChangeSets &amp; 403 prod RBAC<small>Sequentializes concurrent releases; proposer != approver</small></td>
+          <td>06 · Approval-gated live bindings &amp; 403 prod RBAC<small>Agents iterate in staging; proposer != approver on prod</small></td>
           <td><span class="sq sq-dot"></span></td>
           <td><span class="sq sq-dot"></span></td>
           <td><span class="sq sq-hub" title="Owns it"></span></td>
@@ -116,12 +116,12 @@
       <p>Keep source code, PR discussions, ADRs, and research notebooks in Git. Nothing in ConfigHub asks you to move code out of Git.</p>
     </div>
     <div class="ruled-col">
-      <p class="col-kicker">Plugin (Zero Hub mode)</p>
-      <p>Solves challenges 01–05 on a single laptop with zero sign-in and no <code>cub</code> install — stopping silent reverts in 20 ms across Claude, Codex, and Antigravity.</p>
+      <p class="col-kicker">Zero Hub (MIT plugin)</p>
+      <p>Solves jobs 01–05 on a single laptop with zero sign-in and no <code>cub</code> install — spinning up previews, proxying staging data without disk secrets, and stopping silent reverts in ~19 ms.</p>
     </div>
     <div class="ruled-col">
       <p class="col-kicker">Cloud Hub</p>
-      <p>Takes over cleanly at 06–07: sequentializes concurrent agent releases, enforces cryptographic <code>ServiceAccount</code> gates, and connects remote sandboxes.</p>
+      <p>Takes over in one command (<code>cub local push</code>) at 06–07: sequentializes concurrent agent releases, enforces <code>ServiceAccount</code> HTTP <code>403</code> prod gates, and connects remote sandboxes &amp; fleets.</p>
     </div>
   </div>
 

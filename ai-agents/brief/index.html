@@ -3,11 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Agents write the code now. Config is where they quietly collide. A 5-page low-density brief on Plugin (Zero Hub mode) to Full ConfigHub.">
-<title>01 · The Short Version · ConfigHub Editorial Brief</title>
+<meta name="description" content="Cut token waste, .env chaos, and prod anxiety when building with AI agents. App · Access · Deploy in 60 seconds offline, scaling cleanly to Cloud Hub.">
+<title>01 · The Short Version · ConfigHub Brief</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="editorial.css?v=vo3">
+<style>
+  .ba-wrap { margin: 0 0 2.15rem; border-top: 2px solid var(--ink); }
+  .ba-head {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem;
+    padding: 0.65rem 0 0.55rem; border-bottom: 1px solid var(--rule);
+  }
+  .ba-col-label {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 600; margin: 0;
+  }
+  .ba-col-before { color: #57534e; }
+  .ba-col-after { color: var(--accent); }
+  .ba-row {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem;
+    padding: 0.8rem 0; border-bottom: 1px solid var(--rule);
+  }
+  .ba-cell { padding: 0.75rem 0.95rem; font-size: 0.88rem; line-height: 1.5; }
+  .ba-cell-before {
+    background: #f7f5f0; border-left: 2px solid #a8a29e; color: var(--ink-muted);
+  }
+  .ba-cell-after {
+    background: #ffffff; border: 1px solid #e5e2dc; border-left: 3px solid var(--accent); color: var(--ink);
+  }
+  .ba-topic {
+    display: block; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.08em;
+    text-transform: uppercase; margin: 0 0 0.28rem; font-weight: 600;
+  }
+  .ba-cell-before .ba-topic { color: #57534e; }
+  .ba-cell-after .ba-topic { color: var(--accent); }
+  .ba-cell strong { color: var(--ink); }
+  .ba-cell code { font-size: 0.84em; }
+  .mech-box {
+    background: var(--paper-warm); border: 1px solid #d6d3cd; border-top: 2px solid var(--accent);
+    padding: 1.15rem 1.3rem; margin: 0 0 1.85rem;
+  }
+  .mech-box h3 {
+    font-family: var(--display); font-size: 1.05rem; font-weight: 600;
+    margin: 0 0 0.45rem; color: var(--ink);
+  }
+  .mech-box p { margin: 0; font-size: 0.9rem; line-height: 1.55; color: #292524; }
+  .mech-box p + p { margin-top: 0.55rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.85rem 0 0; }
+  @media (max-width: 720px) {
+    .ba-head { display: none; }
+    .ba-row { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 <main class="sheet">
@@ -16,7 +63,7 @@
       <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">CONFIG IS THE NEW BOTTLENECK · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+    <span class="mast-right">APPS · ACCESS · AGENTS · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
   </header>
 
   <nav class="pager-top has-sub" aria-label="Primary navigation">
@@ -39,56 +86,101 @@
     <a class="subnav-right" href="factory-deck.html">Journey Deck (8 slides) ↗</a>
   </nav>
 
-  <p class="kicker">The short version</p>
-  <h1>Agents write the code now. Config is where they quietly collide.</h1>
-  <p class="lead">Coding agents write and refactor code fast — then quietly overwrite <code>.env</code>, leak live keys into test runs, or fire direct production CLI commands. This 5-page brief shows where plain Git silently breaks, how <strong>Plugin (Zero Hub mode)</strong> stops it offline in 10 seconds, and how Local Hub and Cloud Hub scale to teams and fleets.</p>
+  <p class="kicker">01 · The short version · Apps · Access · Agents</p>
+  <h1>Cut the token waste, .env chaos, and prod anxiety when building with AI agents.</h1>
+  <p class="lead">Coding agents build features fast — then stall on the same three daily pains: pasting <code>.env</code> secrets in Slack to share a preview, burning tokens re-explaining settings every fresh chat (and quietly undoing yesterday's fix), and all-or-nothing access to real data and production. This 5-page brief shows how <strong>ConfigHub</strong> gives Claude Code, Codex, and Antigravity <strong>App · Access · Deploy</strong> in 60 seconds offline — then upgrades cleanly to <a href="https://hub.confighub.com">Cloud Hub</a> when your team or fleet grows.</p>
+
+  <section class="ba-wrap" aria-label="Before and after ConfigHub">
+    <div class="ba-head">
+      <p class="ba-col-label ba-col-before">Before · Plain Git + .env + Coding Agents</p>
+      <p class="ba-col-label ba-col-after">After · With ConfigHub</p>
+    </div>
+    <div class="ba-row">
+      <div class="ba-cell ba-cell-before">
+        <span class="ba-topic">01 · Preview &amp; team sharing — Before</span>
+        Sharing a working preview means pasting raw <code>.env</code> secrets in Slack and debugging why it broke on a teammate's laptop.
+      </div>
+      <div class="ba-cell ba-cell-after">
+        <span class="ba-topic">01 · Preview &amp; team sharing — After</span>
+        Spin up named previews (<code>cub env preview</code>) and share working access via <code>cub env share --mode test --proxy</code> — <strong>zero secrets written to disk or Slack</strong>.
+      </div>
+    </div>
+    <div class="ba-row">
+      <div class="ba-cell ba-cell-before">
+        <span class="ba-topic">02 · Agent memory &amp; token cost — Before</span>
+        Every new chat burns tokens re-discovering settings and silently undoes earlier fixes (<strong>76%</strong> of runs in controlled A/B tests).
+      </div>
+      <div class="ba-cell ba-cell-after">
+        <span class="ba-topic">02 · Agent memory &amp; token cost — After</span>
+        Every setting remembers who changed it and why — agents stop guessing, spend fewer tokens, and cause <strong>0% silent reverts</strong>.
+      </div>
+    </div>
+    <div class="ba-row">
+      <div class="ba-cell ba-cell-before">
+        <span class="ba-topic">03 · Data access &amp; live deploys — Before</span>
+        All-or-nothing access: either agents can't touch real data, or they hold live keys and run <code>vercel</code> / <code>fly</code> prod commands directly.
+      </div>
+      <div class="ba-cell ba-cell-after">
+        <span class="ba-topic">03 · Data access &amp; live deploys — After</span>
+        Agents work freely on <strong>read-only staging data</strong>; live data bindings and production deploys wait for one human approval, then scale to Cloud Hub for teams.
+      </div>
+    </div>
+  </section>
 
   <ol class="num-list">
     <li>
       <span class="num-id">01</span>
       <div class="num-body">
-        <h2>Plain Git does not catch silent config reverts</h2>
-        <p>When Agent 2 opens cold on the same repo, it resets <code>.env</code> or uncommitted overrides with zero merge conflict.</p>
+        <h2>App — Easy preview envs without <code>.env</code> chaos</h2>
+        <p>Spin up named staging and feature previews (<code>cub env preview</code>, <code>cub env try</code>) so you and your agents test real configurations side by side without duplicating <code>.env</code> files or waiting on Git PR ceremony.</p>
       </div>
     </li>
     <li>
       <span class="num-id">02</span>
       <div class="num-body">
-        <h2>Keep code in Git. Put config and why in one shared ledger.</h2>
-        <p>Decide cleanly what Git owns, what <strong>Plugin (Zero Hub mode)</strong> owns locally, and what Cloud Hub owns for teams.</p>
+        <h2>Access — Safe read-only staging data, zero secrets on disk</h2>
+        <p>Give agents and teammates working access to staging APIs and databases via <code>cub env share --mode test --proxy</code> — headers are injected in memory only, with zero raw keys written to disk or pasted in Slack.</p>
       </div>
     </li>
     <li>
       <span class="num-id">03</span>
       <div class="num-body">
-        <h2>Enforce rules in 20 ms hooks, not markdown prose</h2>
-        <p>One 7 MB MIT binary sits under Claude Code, Codex CLI, and Antigravity — zero extra tokens on normal code edits.</p>
+        <h2>Agents — Config memory in ~19 ms hooks, lower token burn</h2>
+        <p>One 7 MB open-source (MIT) binary sits under Claude Code, Codex CLI, and Antigravity. Normal code edits incur <strong>0 extra tokens</strong>; conflicting config writes pause and quote who set the value and why (<code>144/190 → 0/190</code> silent reverts).</p>
       </div>
     </li>
     <li>
       <span class="num-id">04</span>
       <div class="num-body">
-        <h2>Start with one plugin. Upgrade only when you need a hub.</h2>
-        <p>No hub, no sign-in, and no <code>cub</code> required on day one. Upgrade in one step when teams or remote agents arrive.</p>
+        <h2>Deploy — Fast in staging, human-approved for live &amp; production</h2>
+        <p>Agents iterate freely in staging while live data bindings and deploys to Vercel, Fly.io, Unikraft, or Kubernetes wait for one explicit approval (<code>cub variant approve --change-order</code> → <code>cub repo deliver</code>).</p>
       </div>
     </li>
     <li>
       <span class="num-id">05</span>
       <div class="num-body">
-        <h2>Human approval belongs on production, not every shell call</h2>
-        <p>Agents iterate freely locally; <code>ChangeSet</code> locks and server-enforced <code>ServiceAccount</code> gates protect prod.</p>
+        <h2>Team upgrade — Zero Hub offline on Day 1, Cloud Hub in one command</h2>
+        <p>No server, no account, and no <code>cub</code> install required on Day 1. When teammates, remote sandboxes, or 50-cluster fleets arrive, run <code>cub local push</code> to move the exact app, field locks, and history straight into <a href="https://hub.confighub.com">Cloud Hub</a> (with an optional offline Local Hub detour on Apple Silicon Macs).</p>
       </div>
     </li>
   </ol>
 
+  <div class="mech-box">
+    <p class="box-kicker">How it works — and why it beats prompt rules or plain Git</p>
+    <h3>Three deterministic layers — zero prompt bloat</h3>
+    <p><strong>1. Local hooks &amp; ledger (~19 ms):</strong> Native <code>PreToolUse</code> / <code>PostToolUse</code> hooks record every config edit (value, actor, plain-English reason) into <code>.agent-config-record</code>. Only conflicting config writes or direct prod CLIs pause — normal code edits pass straight through with zero added tokens.</p>
+    <p><strong>2. In-memory staging proxy &amp; preview slots:</strong> <code>cub env preview</code> isolates variants locally, and <code>cub env share --mode test --proxy</code> forwards staging requests without ever writing raw credentials to disk.</p>
+    <p><strong>3. Hub governance when teams arrive:</strong> Promoting to <a href="https://hub.confighub.com">Cloud Hub</a> adds server-enforced <code>ServiceAccount</code> RBAC (HTTP <code>403</code> on agent self-approval), atomic <code>ChangeSet</code>s, and immutable digest-pinned OCI delivery across fleets.</p>
+  </div>
+
   <div class="cols-2">
     <div class="warm-box">
-      <p class="box-kicker">Who this is for</p>
-      <p>Developers and engineering leaders running Claude Code, Codex CLI, and Antigravity in parallel — across laptops, quota rollovers, and remote sandboxes.</p>
+      <p class="box-kicker">Try it in 5 minutes</p>
+      <p>Run the Creation-First <a href="with/app-access-deploy.html"><strong>App · Access · Deploy guide →</strong></a> (Vercel + Supabase/Stripe or Fly.io + Postgres), or paste the 60-second installer on the <a href="../index.html#install"><strong>Home page →</strong></a>.</p>
     </div>
     <div class="warm-box">
-      <p class="box-kicker">What's inside</p>
-      <p>Measured Git failure rates, a 7-step ownership matrix, our 3-layer confidence ladder, and three 16-second real-world Rex demos.</p>
+      <p class="box-kicker">What's in the next 4 pages</p>
+      <p><a href="problem.html"><strong>02 Problem</strong></a> (measured 76% → 0% reverts &amp; token burn), <a href="ownership.html"><strong>03 Ownership</strong></a> (Git vs. Zero Hub vs. Cloud Hub), <a href="layers.html"><strong>04 Layers</strong></a> (3-stage ladder + Operations Factory), and <a href="demos.html"><strong>05 Demos</strong></a> (five live clips).</p>
     </div>
   </div>
 
