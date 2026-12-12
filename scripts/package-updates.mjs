@@ -1297,6 +1297,21 @@ subjects:
   check(stale.dependentFields === 3, `the move check counted ${stale.dependentFields} fields Helm writes the namespace into, not 3`);
   const moved = fieldsUnlikeHelm({ helmProbeYaml: chartIn(NAMESPACE_PROBE), cubProbeYaml: chartIn(NAMESPACE_PROBE), namespace: "driver" });
   check(moved.unlike.length === 0, "the move check reported a package that follows the namespace everywhere");
+  // A Secret the chart keeps in kube-system names the namespace only inside
+  // its base64 value, and that is read too.
+  const secretIn = (namespace) => `apiVersion: v1
+kind: Secret
+metadata:
+  name: endpoint
+  namespace: kube-system
+data:
+  url: ${Buffer.from(`http://api.${namespace}.svc`).toString("base64")}
+`;
+  const encoded = fieldsUnlikeHelm({ helmProbeYaml: secretIn(NAMESPACE_PROBE), cubProbeYaml: secretIn("driver"), namespace: "driver" });
+  check(
+    encoded.unlike.length === 1 && encoded.unlike[0].object === "Secret endpoint" && encoded.unlike[0].field === "data.url" && encoded.unlike[0].string === '"http://api.driver.svc"',
+    `the move check did not read a namespace inside a Secret value: ${JSON.stringify(encoded.unlike)}`,
+  );
   // An object Helm keeps in kube-system and the package moved is reported too.
   const dragged = fieldsUnlikeHelm({
     helmProbeYaml: chartIn(NAMESPACE_PROBE),

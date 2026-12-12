@@ -242,7 +242,9 @@ export function fieldsUnlikeHelm({ helmProbeYaml, cubProbeYaml, namespace, probe
       if (field || !inCub) unlike.push({ object, field: field ?? "metadata.namespace", string, helm: JSON.stringify(helm) });
       if (!inCub) continue;
     }
-    if (!semantic.helm[key].includes(probe)) continue;
+    // A Secret is always read: its values are in base64, where the probe
+    // namespace cannot be seen until they are decoded.
+    if (kind !== "Secret" && !semantic.helm[key].includes(probe)) continue;
     const cub = JSON.parse(semantic.cub[cubKey]);
     const visit = (helmValue, cubValue, path) => {
       if (Array.isArray(helmValue)) {
