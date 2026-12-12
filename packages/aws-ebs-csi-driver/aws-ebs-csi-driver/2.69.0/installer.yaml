@@ -1,0 +1,31 @@
+apiVersion: "installer.confighub.com/v1alpha1"
+kind: "Package"
+metadata:
+  name: "aws-ebs-csi-driver-aws-ebs-csi-driver"
+  version: "v2.69.0"
+spec:
+  bases:
+    -
+      name: "default"
+      path: "bases/default"
+      default: true
+      description: "aws-ebs-csi-driver/aws-ebs-csi-driver default variant rendered from aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0"
+  transformers:
+    -
+      description: "Set the namespace on every namespaced resource and on RBAC subjects."
+      invocations:
+        -
+          name: "set-namespace"
+          args:
+            - "{{ .Namespace }}"
+      toolchain: "Kubernetes/YAML"
+      whereResource: ""
+    -
+      description: "Keep the EBS node policy principal aligned with the selected install namespace."
+      invocations:
+        -
+          name: "set-yq"
+          args:
+            - "(.spec.matchConditions[] | select(.name == \"node-service-account\") | .expression) = \"request.userInfo.username == \\\"system:serviceaccount:{{ .Namespace }}:ebs-csi-node-sa\\\"\""
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'admissionregistration.k8s.io/v1/ValidatingAdmissionPolicy' AND ConfigHub.ResourceNameWithoutScope = 'ebs-csi-node'"

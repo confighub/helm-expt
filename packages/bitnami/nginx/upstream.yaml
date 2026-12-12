@@ -7,7 +7,7 @@ type: helm
 repository: https://charts.bitnami.com/bitnami
 chart: nginx
 # The newest chart version packaged here.
-version: 25.2.19
+version: 25.2.22
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:<tag> --space <space>
 name: bitnami-nginx
@@ -17,3 +17,4 @@ versions:
   - {directory: 24.0.4, tag: v24.0.4}
   - {directory: 25.0.0, tag: v25.0.0}
   - {directory: 25.2.19, tag: v25.2.19}
+  - {directory: 25.2.22, tag: v25.2.22}

@@ -200,6 +200,12 @@ function verifyAll({ checkPackageExecution }) {
 }
 
 function verifySelfTest() {
+  const namespaceTests = spawnSync(process.execPath, ["--test", join(repoRoot, "tests", "namespace-step.test.mjs")], {
+    cwd: repoRoot,
+    env: process.env,
+    stdio: "inherit",
+  });
+  check(namespaceTests.status === 0, "namespace transformer regression tests failed");
   const licensed = loadCorpus().find((row) => row.licenses);
   check(licensed, "license self-test needs a licensed corpus entry");
   verifyLicenses(licensed, { spec: { licenses: licensed.licenses } });

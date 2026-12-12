@@ -7,6 +7,7 @@ apache,11.4.29,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 argo-cd,10.1.3,https://argoproj.github.io/argo-helm,signed,provenance-file-published
 argo-cd,10.2.1,https://argoproj.github.io/argo-helm,signed,provenance-file-published
 argo-cd,10.20.0,https://argoproj.github.io/argo-helm,signed,provenance-file-published
+argo-cd,10.20.9,https://argoproj.github.io/argo-helm,signed,provenance-file-published
 argo-cd,10.7.0,https://argoproj.github.io/argo-helm,signed,provenance-file-published
 argo-cd,9.5.15,https://argoproj.github.io/argo-helm,signed,provenance-file-published
 argo-cd,9.5.17,https://argoproj.github.io/argo-helm,signed,provenance-file-published
@@ -15,9 +16,11 @@ argo-rollouts,2.40.9,https://argoproj.github.io/argo-helm,signed,provenance-file
 argo-workflows,1.0.14,https://argoproj.github.io/argo-helm,signed,provenance-file-published
 argocd-image-updater,1.2.2,https://argoproj.github.io/argo-helm,signed,provenance-file-published
 argocd-image-updater,1.5.0,https://argoproj.github.io/argo-helm,signed,provenance-file-published
+argocd-image-updater,1.5.1,https://argoproj.github.io/argo-helm,signed,provenance-file-published
 aws-ebs-csi-driver,2.59.0,https://kubernetes-sigs.github.io/aws-ebs-csi-driver,unsigned,no-provenance-file
 aws-ebs-csi-driver,2.60.1,https://kubernetes-sigs.github.io/aws-ebs-csi-driver,unsigned,no-provenance-file
 aws-ebs-csi-driver,2.68.1,https://kubernetes-sigs.github.io/aws-ebs-csi-driver,unsigned,no-provenance-file
+aws-ebs-csi-driver,2.69.0,https://kubernetes-sigs.github.io/aws-ebs-csi-driver,unsigned,no-provenance-file
 aws-efa-k8s-device-plugin,v0.5.29,https://aws.github.io/eks-charts,unsigned,no-provenance-file
 cert-manager,v1.20.2,https://charts.jetstack.io,signed,provenance-file-published
 cert-manager,v1.21.0,https://charts.jetstack.io,signed,provenance-file-published
@@ -41,6 +44,7 @@ dra-driver-nvidia-gpu,0.5.0,oci://registry.k8s.io/dra-driver-nvidia/charts,unkno
 ec2-chart,1.18.4,oci://public.ecr.aws/aws-controllers-k8s,unknown,oci
 eck-operator,3.4.0,https://helm.elastic.co,unsigned,no-provenance-file
 eks-chart,1.16.3,oci://public.ecr.aws/aws-controllers-k8s,unknown,oci
+eks-chart,1.29.0,oci://public.ecr.aws/aws-controllers-k8s,unknown,oci
 elasticsearch,22.1.6,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 external-dns,1.21.1,https://kubernetes-sigs.github.io/external-dns,unsigned,no-provenance-file
 external-secrets,2.10.0,https://charts.external-secrets.io,signed,provenance-file-published
@@ -54,7 +58,7 @@ filebeat,8.5.1,https://helm.elastic.co,unsigned,no-provenance-file
 fluent-bit,0.57.6,https://fluent.github.io/helm-charts,unsigned,no-provenance-file
 fluentd,0.5.3,https://fluent.github.io/helm-charts,unsigned,no-provenance-file
 gatekeeper,3.22.2,https://open-policy-agent.github.io/gatekeeper/charts,unsigned,no-provenance-file
-gateway,1.30.0,https://istio-release.storage.googleapis.com/charts,unsigned,no-provenance-file
+gateway,1.30.0,https://istio-release.storage.googleapis.com/charts,unknown,unreachable
 gitlab-runner,0.89.0,https://charts.gitlab.io,signed,provenance-file-published
 goldilocks,10.3.0,https://charts.fairwinds.com/stable,unknown,status-403
 gpu-operator,v25.10.1,https://helm.ngc.nvidia.com/nvidia,unsigned,no-provenance-file
@@ -65,7 +69,7 @@ grafana,10.5.15,https://grafana.github.io/helm-charts,unsigned,no-provenance-fil
 iam-chart,1.7.3,oci://public.ecr.aws/aws-controllers-k8s,unknown,oci
 ingress-nginx,4.15.1,https://kubernetes.github.io/ingress-nginx,unsigned,no-provenance-file
 ingress-nginx,4.15.1-r1,https://kubernetes.github.io/ingress-nginx,unknown,version-not-in-index
-istiod,1.30.0,https://istio-release.storage.googleapis.com/charts,unsigned,no-provenance-file
+istiod,1.30.0,https://istio-release.storage.googleapis.com/charts,unknown,unreachable
 jaeger,4.8.0,https://jaegertracing.github.io/helm-charts,unsigned,no-provenance-file
 jaeger-operator,2.57.0,https://jaegertracing.github.io/helm-charts,unsigned,no-provenance-file
 k8s-ephemeral-storage-metrics,1.19.2,https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart,unsigned,no-provenance-file
@@ -100,6 +104,7 @@ longhorn,1.11.2,https://charts.longhorn.io,unsigned,no-provenance-file
 longhorn,1.12.0,https://charts.longhorn.io,unsigned,no-provenance-file
 longhorn,1.12.1,https://charts.longhorn.io,unsigned,no-provenance-file
 memcached,8.5.5,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
+memcached,8.8.10,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 memcached,8.8.8,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 metallb,0.16.1,https://metallb.github.io/metallb,unsigned,no-provenance-file
 metricbeat,8.5.1,https://helm.elastic.co,unsigned,no-provenance-file
@@ -110,6 +115,7 @@ mongodb,19.0.7,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 mongodb,19.0.9,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 mongodb,19.1.0,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 mongodb,20.0.23,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
+mongodb,20.0.26,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 mysql,14.0.3,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 mysql-operator,2.3.0,https://mysql.github.io/mysql-operator,unknown,version-not-in-index
 nack,0.34.0,https://nats-io.github.io/k8s/helm/charts,unsigned,no-provenance-file
@@ -120,6 +126,7 @@ nginx,24.0.2,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 nginx,24.0.4,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 nginx,25.0.0,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 nginx,25.2.19,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
+nginx,25.2.22,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 node-feature-discovery,0.19.0,https://kubernetes-sigs.github.io/node-feature-discovery/charts,signed,provenance-file-published
 nodewright,v0.17.1,oci://ghcr.io/nvidia/nodewright/charts,unknown,oci
 nodewright,v0.19.0,oci://ghcr.io/nvidia/nodewright/charts,unknown,oci
@@ -139,6 +146,7 @@ phpmyadmin,20.0.0,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 policy-reporter,3.10.0,https://kyverno.github.io/policy-reporter,signed,provenance-file-published
 policy-reporter,3.9.1,https://kyverno.github.io/policy-reporter,signed,provenance-file-published
 postgresql,18.12.28,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
+postgresql,18.12.33,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 postgresql,18.6.10,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 postgresql,18.6.7,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 postgresql,18.7.0,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart

@@ -1,0 +1,22 @@
+apiVersion: "installer.confighub.com/v1alpha1"
+kind: "Package"
+metadata:
+  name: "argo-cd-argocd-image-updater"
+  version: "v1.5.1"
+spec:
+  bases:
+    -
+      name: "default"
+      path: "bases/default"
+      default: true
+      description: "argo-cd/argocd-image-updater default variant rendered from argo-cd/argocd-image-updater@1.5.1"
+  transformers:
+    -
+      description: "Set the namespace on every namespaced resource and on RBAC subjects."
+      invocations:
+        -
+          name: "set-namespace"
+          args:
+            - "{{ .Namespace }}"
+      toolchain: "Kubernetes/YAML"
+      whereResource: ""

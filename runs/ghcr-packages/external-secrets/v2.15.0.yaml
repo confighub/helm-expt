@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "external-secrets"
+spec:
+  chart: "external-secrets/external-secrets"
+  version: "2.15.0"
+  packagePath: "packages/external-secrets/external-secrets/2.15.0"
+  tag: "v2.15.0"
+  reference: "ghcr.io/confighub/workshop-packages/external-secrets:v2.15.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/external-secrets@sha256:e69a347ed8c1c3bc8049277be078691ca6d8fb71408b67fd1c24565522ba61a4"
+  manifestDigest: "sha256:e69a347ed8c1c3bc8049277be078691ca6d8fb71408b67fd1c24565522ba61a4"
+  layerDigest: "sha256:735bdc11c38385a2b6690060193512b8e1e21df5c4131fdfe45e5945ff0154b1"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/external-secrets:v2.15.0 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:e69a347ed8c1c3bc8049277be078691ca6d8fb71408b67fd1c24565522ba61a4"
+  observedAt: "2026-12-11T21:19:39.082Z"
+status:
+  result: "pass"

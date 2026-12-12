@@ -1,0 +1,50 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "argo-cd-argocd-image-updater-1-5-1"
+spec:
+  chart:
+    repository: "argo-cd"
+    name: "argocd-image-updater"
+    version: "1.5.1"
+  package:
+    path: "packages/argo-cd/argocd-image-updater/1.5.1"
+    name: "argo-cd-argocd-image-updater"
+    version: "v1.5.1"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "c06cf658f95df84d653e010fc23dfbab9efa5a6cb2221a248aa5df9a5675650a"
+        bytes: 208
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "fe91bde9b4f77c42423b7df614186fd23c0622766f22846015bf1c9e37b29d1b"
+        bytes: 61658
+      -
+        path: "installer.yaml"
+        sha256: "653ad9c444f82851e4cb9df65a51a5edf71add2d56183425404879e0dd54a57d"
+        bytes: 619
+  deterministicBundle:
+    command: "cub installer package packages/argo-cd/argocd-image-updater/1.5.1 -o <tmp>/argo-cd-argocd-image-updater-1-5-1.tgz"
+    sha256: "421f5778819e9b8fff3d6d7c8138744124730253e53b1e33e4935662603717ac"
+    byteIdenticalAcrossTwoLocalBundles: true
+  setupChecks:
+    -
+      variant: "default"
+      base: "default"
+      command: "cub installer setup --pull packages/argo-cd/argocd-image-updater/1.5.1 --base default --work-dir <tmp> --non-interactive --namespace argocd-image-updater"
+      helmReleaseObjectCount: 11
+      cubInstallObjectCountIncludingSupport: 12
+      semanticObjectMatches: "11/11"
+      separatedSecretCount: 0
+      allowedCubOnlyObjects:
+        - "v1|Namespace||argocd-image-updater"
+      namespaceMove:
+        probeNamespace: "namespace-move-check"
+        objectsInProbeNamespace: 8
+        objectsLeftInRenderedNamespace: 0
+        namespaceFieldsStillNamingRenderedNamespace: 0

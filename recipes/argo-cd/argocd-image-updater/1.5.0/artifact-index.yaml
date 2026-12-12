@@ -1,0 +1,148 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "argo-cd-argocd-image-updater-1.5.0"
+  chart: "argo-cd/argocd-image-updater"
+  version: "1.5.0"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "argo-cd/argocd-image-updater"
+    version: "1.5.0"
+    appVersion: "v1.5.0"
+    sourceLock: "recipes/argo-cd/argocd-image-updater/1.5.0/source-lock.yaml"
+    dependencyLock: "recipes/argo-cd/argocd-image-updater/1.5.0/dependency-lock.yaml"
+    repository: "https://argoproj.github.io/argo-helm"
+    packageSHA256: "b36e5a4a3307c2c51fb4450ae597b289430f4d01a507059e1f66ee8185cb5318"
+  recipe:
+    path: "recipes/argo-cd/argocd-image-updater/1.5.0/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/argo-cd/argocd-image-updater/1.5.0/helm-plan.yaml"
+    chartDossier: "recipes/argo-cd/argocd-image-updater/1.5.0/chart-dossier.yaml"
+    controlPoints: "recipes/argo-cd/argocd-image-updater/1.5.0/control-points.yaml"
+    valueModel: "recipes/argo-cd/argocd-image-updater/1.5.0/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/argo-cd/argocd-image-updater/1.5.0/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "cluster-rbac"
+      - "crds"
+      - "dependency-lock"
+      - "extension-slots"
+      - "generated-facts"
+      - "helm-equivalence"
+      - "rendered-manifest-scan"
+      - "source-lock"
+      - "tpl-extension-slots"
+      - "variant-revision"
+  catalogStatus:
+    path: "recipes/argo-cd/argocd-image-updater/1.5.0/catalog-status.yaml"
+    status: "proof-grade"
+    supportLevel: "machine-proof-only"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: "needs-useful-variant"
+    userStatus: "proof-grade-needs-user-shaped-variant"
+    strongestEvidence: "render-parity"
+    proofLanes:
+      renderParity: "1/1"
+      inConfigHub: "0/1"
+      localLive: "0/1"
+      gitopsLive: "0/1"
+      liveParity: "0/1"
+    featureSummary: "crds;extension-slots"
+    hardGap: "no-crds (template-baked CRDs; no clean chart toggle yet)"
+    nextAction: "add at least one user-shaped variant before catalog promotion"
+  installerPackage:
+    path: "packages/argo-cd/argocd-image-updater/1.5.0"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.0@sha256:e3db14250e2f592714a74972622400201a11a6d31bbf277864699c0d2d46f3c2"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.0"
+    manifestDigest: "sha256:e3db14250e2f592714a74972622400201a11a6d31bbf277864699c0d2d46f3c2"
+    layerDigest: "sha256:06ea2326a4858883c30ce9a5e84834688a47fb36e57a74a1456e56ec4bfd52f0"
+    publicationReceipt: "runs/ghcr-packages/argocd-image-updater/v1.5.0.yaml"
+    name: "argocd-image-updater"
+    tag: "v1.5.0"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.0 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/argocd-image-updater@sha256:e3db14250e2f592714a74972622400201a11a6d31bbf277864699c0d2d46f3c2"
+    installer: "packages/argo-cd/argocd-image-updater/1.5.0/installer.yaml"
+    receipt: "recipes/argo-cd/argocd-image-updater/1.5.0/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "890deddf6a763ca50f0e5290e4a511b69065a724c3c034d3813bb0ef08718dbe"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/argo-cd/argocd-image-updater/1.5.0/bases/default"
+        default: true
+        description: "argo-cd/argocd-image-updater default variant rendered from argo-cd/argocd-image-updater@1.5.0"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/argo-cd/argocd-image-updater/1.5.0/variants/default/variant.yaml"
+      namespace: "default"
+      releaseName: "argocd-image-updater"
+      valuesProfile: "recipes/argo-cd/argocd-image-updater/1.5.0/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "default"
+        path: "packages/argo-cd/argocd-image-updater/1.5.0/bases/default"
+        default: true
+        description: "argo-cd/argocd-image-updater default variant rendered from argo-cd/argocd-image-updater@1.5.0"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.0@sha256:e3db14250e2f592714a74972622400201a11a6d31bbf277864699c0d2d46f3c2 --base default --work-dir <tmp> --non-interactive --namespace default"
+        helmReleaseObjectCount: 11
+        cubInstallObjectCountIncludingSupport: 12
+        semanticObjectMatches: "11/11"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||default"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/variant-revision.yaml"
+          digest: "e0eaed084122708ad701261966690086da135835667bcad0ea6af58ed6367f13"
+          renderedObjectSetSHA256: "d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009"
+          renderedObjects: "recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 11
+          helmObjectCount: 11
+          cubInstallObjectCountIncludingSupport: 12
+          semanticObjectMatches: "11/11"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009"

@@ -8,11 +8,11 @@ auto-resolving would be cosmetic).
 ## Headline
 
 ```text
-flagged quirks: 325
-charts affected: 162
-  standard (confirm a catalog-wide home): 135
-  build    (build a variant, then handle):  21
-  sme      (genuine per-chart human call):   169
+flagged quirks: 342
+charts affected: 170
+  standard (confirm a catalog-wide home): 140
+  build    (build a variant, then handle):  22
+  sme      (genuine per-chart human call):   180
 ```
 
 ## Work it down in this order
@@ -23,12 +23,12 @@ _Resolution: confirm the catalog-wide ConfigHub home applies (CRD lifecycle / sc
 
 | Category | Flags | Charts |
 | --- | ---: | ---: |
-| `crds` | 37 | 37 |
+| `crds` | 38 | 38 |
 | `catalog-coverage` | 33 | 33 |
-| `crd-policy` | 18 | 18 |
+| `crd-policy` | 20 | 20 |
 | `stateful-storage` | 14 | 14 |
-| `replicaset-topology` | 4 | 4 |
-| `edge-ingress-policy` | 4 | 4 |
+| `replicaset-topology` | 5 | 5 |
+| `edge-ingress-policy` | 5 | 5 |
 | `apiservice` | 4 | 4 |
 | `operator-managed-operands` | 4 | 4 |
 | `ui-ingress-policy` | 3 | 3 |
@@ -52,7 +52,7 @@ _Resolution: build the variant that handles it (existing-secret base, rotation v
 | Category | Flags | Charts |
 | --- | ---: | ---: |
 | `secret-material` | 14 | 14 |
-| `credentials-secrets` | 5 | 5 |
+| `credentials-secrets` | 6 | 6 |
 | `rendered-secret-ownership` | 1 | 1 |
 | `sync-secret-rotation` | 1 | 1 |
 
@@ -62,10 +62,10 @@ _Resolution: per-chart human call: confirm safe (lifecycle policy / explicit ext
 
 | Category | Flags | Charts |
 | --- | ---: | ---: |
-| `extension-slots` | 74 | 74 |
-| `tpl-extension-slots` | 72 | 72 |
-| `tpl` | 16 | 16 |
-| `gitops-handoff` | 4 | 4 |
+| `extension-slots` | 78 | 78 |
+| `tpl-extension-slots` | 75 | 75 |
+| `tpl` | 19 | 19 |
+| `gitops-handoff` | 5 | 5 |
 | `chart-deprecation` | 2 | 2 |
 | `platform-variant` | 1 | 1 |
 

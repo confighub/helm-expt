@@ -4,16 +4,16 @@ This report checks the rendered default configuration for every catalog chart an
 
 Broad permissions are sometimes necessary, especially for operators and platform services. The purpose of this report is to show where those permissions occur so a team can decide whether each one is appropriate for its use.
 
-Scanned **174** default renders; **136** ship RBAC; **101** contain at least one broad/risky rule by these conservative heuristics.
+Scanned **179** default renders; **140** ship RBAC; **104** contain at least one broad/risky rule by these conservative heuristics.
 
 Findings across the catalog:
 
 | Finding | Charts | Meaning |
 | --- | ---: | --- |
-| `full-wildcard` | 14 | a rule grants `*` verbs on `*` resources (admin-like) |
-| `secret-read` | 96 | a rule can read Secrets (`get`/`list`/`watch` or `*`) |
+| `full-wildcard` | 15 | a rule grants `*` verbs on `*` resources (admin-like) |
+| `secret-read` | 99 | a rule can read Secrets (`get`/`list`/`watch` or `*`) |
 | `priv-escalation` | 2 | a rule has `escalate`/`bind`/`impersonate` |
-| `all-resources` | 13 | a rule targets `*` resources (non-wildcard verbs) |
+| `all-resources` | 14 | a rule targets `*` resources (non-wildcard verbs) |
 
 ## Charts to review first
 
@@ -27,6 +27,7 @@ Findings across the catalog:
 | `argo-cd/argo-cd/9.5.15` | 3 | 6 | 10 | `all-resources`, `full-wildcard`, `secret-read` |
 | `argo-cd/argo-cd/9.5.17` | 3 | 6 | 10 | `all-resources`, `full-wildcard`, `secret-read` |
 | `argo-cd/argo-cd/10.20.0` | 2 | 6 | 8 | `all-resources`, `full-wildcard`, `secret-read` |
+| `argo-cd/argo-cd/10.20.9` | 2 | 6 | 8 | `all-resources`, `full-wildcard`, `secret-read` |
 | `jetstack/cert-manager/v1.20.2` | 13 | 4 | 8 | `secret-read` |
 | `jetstack/cert-manager/v1.21.0` | 13 | 3 | 8 | `secret-read` |
 | `jetstack/cert-manager/v1.21.1` | 13 | 3 | 8 | `secret-read` |
@@ -43,8 +44,7 @@ Findings across the catalog:
 | `minio-operator/operator/7.1.1` | 1 | 0 | 3 | `full-wildcard`, `secret-read` |
 | `external-secrets/external-secrets/2.15.0` | 5 | 2 | 3 | `secret-read` |
 | `ingress-nginx/ingress-nginx/4.15.1-r1` | 2 | 2 | 3 | `secret-read` |
-| `prometheus-community/kube-prometheus-stack/84.4.0` | 4 | 1 | 3 | `secret-read` |
-| _… and 76 more_ | | | | |
+| _… and 79 more_ | | | | |
 
 ## What happens after a finding
 

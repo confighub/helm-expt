@@ -8,8 +8,8 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/ingress-nginx-ingress-nginx.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/ingress-nginx-ingress-nginx.html",
   "counts": {
-    "versions": 1,
-    "bases": 3
+    "versions": 2,
+    "bases": 6
   },
   "versions": [
     {
@@ -78,9 +78,94 @@
           }
         }
       ]
+    },
+    {
+      "version": "4.15.1-r1",
+      "page": "https://confighub.github.io/helm-expt/site/charts/ingress-nginx-ingress-nginx-4-15-1-r1.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1@sha256:da731361667595245b7be12cf1a27d620bcee15643db2d5d35ed19a8aa347a41",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/ingress-nginx:v4.15.1-r1 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "ingress-nginx-ingress-nginx-4-15-1-r1-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-default.json"
+          },
+          "objectCount": 18,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:bd8eaecf1947090d776de86bef2ab4fbff9d29db799ac462cfbca53591da62cf",
+            "objectSetDigest": "sha256:bd8eaecf1947090d776de86bef2ab4fbff9d29db799ac462cfbca53591da62cf"
+          }
+        },
+        {
+          "base": "admission-disabled",
+          "default": false,
+          "listing": {
+            "id": "ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled",
+            "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.json"
+          },
+          "objectCount": 9,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e",
+            "objectSetDigest": "sha256:ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e"
+          }
+        },
+        {
+          "base": "internal-clusterip",
+          "default": false,
+          "listing": {
+            "id": "ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip",
+            "url": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip.json"
+          },
+          "objectCount": 9,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:a94ba2b56636baf7e732766c12c98d808b57c276156fa7a3a752b4137bf5f46a",
+            "objectSetDigest": "sha256:a94ba2b56636baf7e732766c12c98d808b57c276156fa7a3a752b4137bf5f46a"
+          }
+        }
+      ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "4.15.1-r1",
+        "base": "default",
+        "listing": "ingress-nginx-ingress-nginx-4-15-1-r1-default"
+      },
+      "to": {
+        "version": "4.15.1",
+        "base": "default",
+        "listing": "ingress-nginx-ingress-nginx-4-15-1-default"
+      },
+      "added": 0,
+      "removed": 7,
+      "changed": 0,
+      "unchanged": 11,
+      "line": "From 4.15.1-r1 to 4.15.1 on the default base, none of the 18 objects changes and 7 are removed."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

@@ -1,0 +1,231 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "bitnami-nginx-25.2.19"
+  chart: "bitnami/nginx"
+  version: "25.2.19"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "bitnami/nginx"
+    version: "25.2.19"
+    appVersion: "1.31.10"
+    sourceLock: "recipes/bitnami/nginx/25.2.19/source-lock.yaml"
+    dependencyLock: "recipes/bitnami/nginx/25.2.19/dependency-lock.yaml"
+    repository: "https://charts.bitnami.com/bitnami"
+    packageSHA256: "e1a4c1abc8cd8f26bc067df11ac122475cb9250aee70c9b37867ca202d583b08"
+  recipe:
+    path: "recipes/bitnami/nginx/25.2.19/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/bitnami/nginx/25.2.19/helm-plan.yaml"
+    chartDossier: "recipes/bitnami/nginx/25.2.19/chart-dossier.yaml"
+    controlPoints: "recipes/bitnami/nginx/25.2.19/control-points.yaml"
+    valueModel: "recipes/bitnami/nginx/25.2.19/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/bitnami/nginx/25.2.19/helm-pain-report.yaml"
+    controlPointCategories:
+      - "availability-policy"
+      - "capability-profile"
+      - "dependency-lock"
+      - "deployment-workload"
+      - "edge-ingress-policy"
+      - "extension-slots"
+      - "generated-facts"
+      - "installer-support-object"
+      - "network-policy"
+      - "source-lock"
+      - "target-facts"
+  catalogStatus:
+    path: "recipes/bitnami/nginx/25.2.19/catalog-status.yaml"
+    status: "catalog-candidate"
+    supportLevel: "promotion-review-needed"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "http-clusterip"
+      - "existing-tls-ingress"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: ""
+    userStatus: ""
+    strongestEvidence: ""
+    proofLanes:
+      renderParity: "2/2"
+      inConfigHub: "0/2"
+      localLive: "0/2"
+      gitopsLive: "0/2"
+      liveParity: "0/2"
+    featureSummary: "none-recorded"
+    hardGap: ""
+    nextAction: ""
+  installerPackage:
+    path: "packages/bitnami/nginx/25.2.19"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v25.2.19@sha256:3444c743fccc40b3a02628f42a4854c022825ea3f3122b1c080cbbf2a3250542"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v25.2.19"
+    manifestDigest: "sha256:3444c743fccc40b3a02628f42a4854c022825ea3f3122b1c080cbbf2a3250542"
+    layerDigest: "sha256:3feff72cfe3c1bb1c7359ef25dc89ed4a61a4144dadadf478ee3803bb2f09cd8"
+    publicationReceipt: "runs/ghcr-packages/bitnami-nginx/v25.2.19.yaml"
+    name: "bitnami-nginx"
+    tag: "v25.2.19"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v25.2.19 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/bitnami-nginx@sha256:3444c743fccc40b3a02628f42a4854c022825ea3f3122b1c080cbbf2a3250542"
+    installer: "packages/bitnami/nginx/25.2.19/installer.yaml"
+    receipt: "recipes/bitnami/nginx/25.2.19/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "8fa2340d925c25d98938601f71b968532e68e9ea10046f3030f1789095171d12"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "http-clusterip"
+        path: "packages/bitnami/nginx/25.2.19/bases/http-clusterip"
+        default: true
+        description: "nginx plain HTTP ClusterIP variant rendered from bitnami/nginx@25.2.19"
+      -
+        name: "existing-tls-ingress"
+        path: "packages/bitnami/nginx/25.2.19/bases/existing-tls-ingress"
+        default: false
+        description: "nginx existing TLS with ingress variant rendered from bitnami/nginx@25.2.19"
+  variants:
+    -
+      name: "http-clusterip"
+      variant: "recipes/bitnami/nginx/25.2.19/variants/http-clusterip/variant.yaml"
+      namespace: "nginx"
+      releaseName: "nginx"
+      valuesProfile: "recipes/bitnami/nginx/25.2.19/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "http-clusterip"
+        path: "packages/bitnami/nginx/25.2.19/bases/http-clusterip"
+        default: true
+        description: "nginx plain HTTP ClusterIP variant rendered from bitnami/nginx@25.2.19"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v25.2.19@sha256:3444c743fccc40b3a02628f42a4854c022825ea3f3122b1c080cbbf2a3250542 --base http-clusterip --work-dir <tmp> --non-interactive --namespace nginx"
+        helmReleaseObjectCount: 5
+        cubInstallObjectCountIncludingSupport: 6
+        semanticObjectMatches: "5/5"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||nginx"
+      revisions:
+        -
+          name: "http-clusterip-r001"
+          revision: "r001"
+          variantRevision: "recipes/bitnami/nginx/25.2.19/revisions/http-clusterip/r001/variant-revision.yaml"
+          digest: "e611351876fe21c6ab59061b5d18abe92a22ce1b6ad70db8d39d8c188410bfd7"
+          renderedObjectSetSHA256: "957aa0d636d1d3f5663067c471a1b8da9ebaea4374e62c1c1f28c4ea7876c75d"
+          renderedObjects: "recipes/bitnami/nginx/25.2.19/revisions/http-clusterip/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/bitnami/nginx/25.2.19/revisions/http-clusterip/r001/rendered/object-inventory.yaml"
+          objectCount: 5
+          helmObjectCount: 5
+          cubInstallObjectCountIncludingSupport: 6
+          semanticObjectMatches: "5/5"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/bitnami/nginx/25.2.19/revisions/http-clusterip/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "957aa0d636d1d3f5663067c471a1b8da9ebaea4374e62c1c1f28c4ea7876c75d"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/bitnami/nginx/25.2.19/revisions/http-clusterip/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "957aa0d636d1d3f5663067c471a1b8da9ebaea4374e62c1c1f28c4ea7876c75d"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/bitnami/nginx/25.2.19/revisions/http-clusterip/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "957aa0d636d1d3f5663067c471a1b8da9ebaea4374e62c1c1f28c4ea7876c75d"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/bitnami/nginx/25.2.19/revisions/http-clusterip/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "957aa0d636d1d3f5663067c471a1b8da9ebaea4374e62c1c1f28c4ea7876c75d"
+    -
+      name: "existing-tls-ingress"
+      variant: "recipes/bitnami/nginx/25.2.19/variants/existing-tls-ingress/variant.yaml"
+      namespace: "nginx"
+      releaseName: "nginx"
+      valuesProfile: "recipes/bitnami/nginx/25.2.19/effective-values-existing-tls-ingress.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredSecrets:
+          -
+            keys:
+              - "tls.crt"
+              - "tls.key"
+              - "ca.crt"
+            name: "nginx-backend-tls"
+            namespace: "nginx"
+            purpose: "TLS certificate material mounted by the NGINX pod"
+          -
+            keys:
+              - "tls.crt"
+              - "tls.key"
+            name: "nginx-ingress-tls"
+            namespace: "nginx"
+            purpose: "TLS certificate material referenced by the Ingress"
+      targetFactSummary: "required Secret nginx/nginx-backend-tls keys tls.crt,tls.key,ca.crt; required Secret nginx/nginx-ingress-tls keys tls.crt,tls.key"
+      packageBase:
+        name: "existing-tls-ingress"
+        path: "packages/bitnami/nginx/25.2.19/bases/existing-tls-ingress"
+        default: false
+        description: "nginx existing TLS with ingress variant rendered from bitnami/nginx@25.2.19"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v25.2.19@sha256:3444c743fccc40b3a02628f42a4854c022825ea3f3122b1c080cbbf2a3250542 --base existing-tls-ingress --work-dir <tmp> --non-interactive --namespace nginx"
+        helmReleaseObjectCount: 6
+        cubInstallObjectCountIncludingSupport: 7
+        semanticObjectMatches: "6/6"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||nginx"
+      revisions:
+        -
+          name: "existing-tls-ingress-r001"
+          revision: "r001"
+          variantRevision: "recipes/bitnami/nginx/25.2.19/revisions/existing-tls-ingress/r001/variant-revision.yaml"
+          digest: "96ac716033331fe75f983a61f3d64f64aea018ae0325017ff89d4a1f1d5fcc78"
+          renderedObjectSetSHA256: "f7d9a82f89261b1cbef8eaf62d7817c6ea2b3d74cf96d250ecdb664bb988cb4f"
+          renderedObjects: "recipes/bitnami/nginx/25.2.19/revisions/existing-tls-ingress/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/bitnami/nginx/25.2.19/revisions/existing-tls-ingress/r001/rendered/object-inventory.yaml"
+          objectCount: 6
+          helmObjectCount: 6
+          cubInstallObjectCountIncludingSupport: 7
+          semanticObjectMatches: "6/6"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/bitnami/nginx/25.2.19/revisions/existing-tls-ingress/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "f7d9a82f89261b1cbef8eaf62d7817c6ea2b3d74cf96d250ecdb664bb988cb4f"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/bitnami/nginx/25.2.19/revisions/existing-tls-ingress/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "f7d9a82f89261b1cbef8eaf62d7817c6ea2b3d74cf96d250ecdb664bb988cb4f"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/bitnami/nginx/25.2.19/revisions/existing-tls-ingress/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "f7d9a82f89261b1cbef8eaf62d7817c6ea2b3d74cf96d250ecdb664bb988cb4f"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/bitnami/nginx/25.2.19/revisions/existing-tls-ingress/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "f7d9a82f89261b1cbef8eaf62d7817c6ea2b3d74cf96d250ecdb664bb988cb4f"

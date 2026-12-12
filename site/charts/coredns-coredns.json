@@ -8,10 +8,41 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/coredns-coredns.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/coredns-coredns.html",
   "counts": {
-    "versions": 1,
-    "bases": 1
+    "versions": 2,
+    "bases": 2
   },
   "versions": [
+    {
+      "version": "1.50.8",
+      "page": "https://confighub.github.io/helm-expt/site/charts/coredns-coredns-1-50-8.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/coredns:v1.50.8@sha256:f4870055570901a37ced8f2a7790cf90cde97ef0fa10594ff59073b0b8845e41",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/coredns:v1.50.8 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "coredns-coredns-1-50-8-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/coredns-coredns-1-50-8-default.json"
+          },
+          "objectCount": 6,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/coredns/coredns/1.50.8/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/coredns/coredns/1.50.8/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:bac037f1d4392f9620f016d1d45f9e9bd9427137caf1544b467711f53e7344b4",
+            "objectSetDigest": "sha256:bac037f1d4392f9620f016d1d45f9e9bd9427137caf1544b467711f53e7344b4"
+          }
+        }
+      ]
+    },
     {
       "version": "1.45.2",
       "page": "https://confighub.github.io/helm-expt/site/charts/coredns-coredns-1-45-2.html",
@@ -44,7 +75,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "1.45.2",
+        "base": "default",
+        "listing": "coredns-coredns-1-45-2-default"
+      },
+      "to": {
+        "version": "1.50.8",
+        "base": "default",
+        "listing": "coredns-coredns-1-50-8-default"
+      },
+      "added": 1,
+      "removed": 0,
+      "changed": 5,
+      "unchanged": 0,
+      "line": "From 1.45.2 to 1.50.8 on the default base, 5 of 5 objects change and 1 is added."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

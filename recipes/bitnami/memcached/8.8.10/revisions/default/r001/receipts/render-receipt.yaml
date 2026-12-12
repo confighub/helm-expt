@@ -1,0 +1,30 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "bitnami-memcached-8-8-10-default-r001"
+  labels:
+    confighub.io/chart-ref: "bitnami/memcached"
+    confighub.io/chart-version: "8.8.10"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.30.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "12c3b6e5ab939751bc9993ca26e39876fa9da26ec4f505ddb2e10a64b337f128"
+    dependencyLockSHA256: "cf30a613bc3679d03d018a8dc84546ac200f2bccf4513e6e4c005484f8c4afe1"
+    effectiveValuesSHA256: "e33de3677c5f823838cc0bc2dddad21bc06ec5c44a48116d615df266add11cdf"
+  outputs:
+    renderedObjectSetSHA256: "7e031a461ec8e93e549b9c956241b6f2a77f8a445cf06b9c33340641e9d88e41"
+    renderedObjectInventorySHA256: "db03f42913d2c5c60da63009ddd2c437bd7807aabbaaddf788d85125c115fc95"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 5
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

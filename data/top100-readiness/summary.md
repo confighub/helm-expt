@@ -10,7 +10,7 @@ works now, what works with help, and what still needs product or operator work.
 charts: 122
 top-20 catalog-supported: 20
 next-80 proof-grade: 102
-charts with live evidence on at least one variant: 79
+charts with live evidence on at least one variant: 76
 charts with named hard gaps: 22
 source top-100 charts with Helm hooks: 11
 maintained hook lifecycle rows: 5
@@ -43,9 +43,9 @@ source-reviewed hook routes not yet maintained: 8
 | --- | ---: | --- | --- | --- |
 | Use the public catalog | 20 | Open `CATALOG.md` and `data/top20-base-readiness/start-here.md`. | The user chooses a base, checks its proof lane, and avoids production claims until a support decision exists. | `argo-cd/argo-cd@9.5.15`<br>`bitnami/mongodb@19.0.7`<br>`bitnami/mysql@14.0.3`<br>`bitnami/nginx@24.0.2`<br>`bitnami/postgresql@18.6.7` |
 | Promote proof-grade charts | 34 | Run catalog review on the closest proof-grade rows. | A chart has reviewed variants, live evidence for selected bases, and an updated catalog status. | `external-dns/external-dns@1.21.1`<br>`kedacore/keda@2.19.0`<br>`prometheus-community/kube-state-metrics@7.4.0`<br>`elastic/eck-operator@3.4.0`<br>`nats/nats@2.14.0` |
-| Design user-shaped variants | 46 | Add one realistic base variant that a Helm user would actually pick. | The chart stops being default-only and moves into promotion review or limitation review. | `traefik/traefik@41.4.0`<br>`gitlab/gitlab-runner@0.89.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.0`<br>`fluent/fluent-bit@0.57.6` |
+| Design user-shaped variants | 46 | Add one realistic base variant that a Helm user would actually pick. | The chart stops being default-only and moves into promotion review or limitation review. | `traefik/traefik@41.4.0`<br>`gitlab/gitlab-runner@0.89.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.2`<br>`fluent/fluent-bit@0.57.6` |
 | Resolve limitations and compatibility blockers | 7 | Decide whether to support, disclose, defer, or refuse the named gap for the target scope. | The catalog page, compatibility decision, or hard-gap row agrees on the supported path. | `bitnami/elasticsearch@22.1.6`<br>`bitnami/spark@10.0.3`<br>`bitnami/zookeeper@13.8.7`<br>`bitnami/phpmyadmin@20.0.0`<br>`bitnami/contour@21.1.4` |
-| Expand live evidence | 43 | Select rows that only have render parity and add local, GitOps, or live Helm-vs-ConfigHub evidence. | The strongest evidence moves beyond render parity for the selected chart/base. | `traefik/traefik@41.4.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.0`<br>`prometheus-community/prometheus-blackbox-exporter@11.18.0`<br>`stakater/reloader@2.2.16` |
+| Expand live evidence | 46 | Select rows that only have render parity and add local, GitOps, or live Helm-vs-ConfigHub evidence. | The strongest evidence moves beyond render parity for the selected chart/base. | `traefik/traefik@41.4.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.2`<br>`prometheus-community/prometheus-blackbox-exporter@11.18.0`<br>`stakater/reloader@2.2.16` |
 | Promote reviewed hook routes | 8 | Open `data/hook-route-candidates/summary.md` and choose one candidate route. | The route has a maintained lifecycle receipt, runtime observation path, or explicit blocker. | `k8s-dashboard/kubernetes-dashboard@7.14.0`<br>`gitlab/gitlab@10.0.0`<br>`bitnami/kafka@32.4.3`<br>`bitnami/minio@17.0.21`<br>`datadog/datadog@3.214.0` |
 
 ## Proof-Focus Rows
@@ -143,10 +143,10 @@ decision before catalog promotion.
 
 | Evidence | Count | Meaning |
 | --- | ---: | --- |
-| `in-confighub-proof` | 13 | Rendered objects uploaded to ConfigHub and passed the ConfigHub proof lane. |
-| `live-helm-vs-confighub-parity` | 67 | Plain Helm and ConfigHub delivery reached equivalent live outcomes for at least one variant. |
+| `in-confighub-proof` | 12 | Rendered objects uploaded to ConfigHub and passed the ConfigHub proof lane. |
+| `live-helm-vs-confighub-parity` | 64 | Plain Helm and ConfigHub delivery reached equivalent live outcomes for at least one variant. |
 | `local-kubernetes-live` | 7 | Rendered objects were applied to Kubernetes and observed for at least one variant. |
-| `render-parity` | 30 | Regular Helm and cub installer setup render-equivalent objects. |
+| `render-parity` | 34 | Regular Helm and cub installer setup render-equivalent objects. |
 | `two-cluster-kind-parity` | 5 | Plain Helm and cub installer output reached equivalent live outcomes in separate vanilla kind clusters. |
 
 ## How To Read This
@@ -173,7 +173,7 @@ decision before catalog promotion.
 | Backlog | First rows |
 | --- | --- |
 | Promotion review | `external-dns/external-dns@1.21.1`<br>`kedacore/keda@2.19.0`<br>`prometheus-community/kube-state-metrics@7.4.0`<br>`elastic/eck-operator@3.4.0`<br>`nats/nats@2.14.0` |
-| User-shaped variants | `traefik/traefik@41.4.0`<br>`gitlab/gitlab-runner@0.89.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.0`<br>`fluent/fluent-bit@0.57.6` |
+| User-shaped variants | `traefik/traefik@41.4.0`<br>`gitlab/gitlab-runner@0.89.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.2`<br>`fluent/fluent-bit@0.57.6` |
 | Named limitation review | `bitnami/elasticsearch@22.1.6`<br>`bitnami/spark@10.0.3`<br>`bitnami/zookeeper@13.8.7`<br>`bitnami/phpmyadmin@20.0.0`<br>`bitnami/contour@21.1.4` |
 
 ## First Rows
@@ -204,7 +204,7 @@ decision before catalog promotion.
 | `external-dns/external-dns@1.21.1` | `promote-after-review` | `live-helm-vs-confighub-parity` | 3 | run catalog promotion review | - | `catalog-promotion-review` |
 | `gitlab/gitlab-runner@0.89.0` | `needs-useful-variant` | `in-confighub-proof` | 1 | add at least one user-shaped variant before catalog promotion | - | `user-shaped-variant-backlog` |
 | `kyverno/kyverno@3.9.0` | `needs-useful-variant` | `render-parity` | 1 | add at least one user-shaped variant before catalog promotion | - | `user-shaped-variant-backlog` |
-| `cloudnative-pg/cloudnative-pg@0.29.0` | `needs-useful-variant` | `render-parity` | 1 | add at least one user-shaped variant before catalog promotion | - | `user-shaped-variant-backlog` |
+| `cloudnative-pg/cloudnative-pg@0.29.2` | `needs-useful-variant` | `render-parity` | 1 | add at least one user-shaped variant before catalog promotion | - | `user-shaped-variant-backlog` |
 
 ## Files
 

@@ -9,8 +9,8 @@
     "recipes/<chart>/<version>/ support artifacts"
   ],
   "maxBlockSize": 5,
-  "readyRowCount": 260,
-  "blockCount": 52,
+  "readyRowCount": 274,
+  "blockCount": 56,
   "blocks": [
     {
       "block_id": "GP-01",
@@ -994,7 +994,7 @@
       "predicted_residue_families": [
         "gitops-runtime"
       ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted gitops-runtime (argo-cd/argo-cd@10.1.3, argo-cd/argo-cd@10.2.1, argo-cd/argo-cd@10.20.0, argo-cd/argo-cd@10.7.0, argo-cd/argocd-image-updater@1.5.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted gitops-runtime (argo-cd/argo-cd@10.1.3, argo-cd/argo-cd@10.2.1, argo-cd/argo-cd@10.20.0, argo-cd/argo-cd@10.20.9, argo-cd/argo-cd@10.7.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
       "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
       "rows": [
         {
@@ -1051,6 +1051,23 @@
         {
           "work_type": "live-parity",
           "chart": "argo-cd/argo-cd",
+          "version": "10.20.9",
+          "base": "default",
+          "command": "npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.20.9 --base default",
+          "current_status": "todo",
+          "lane_cells": "G=todo;P=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "derived",
+          "predicted_residue_family": "gitops-runtime",
+          "predicted_target_profile": "vanilla kind proof rig with ConfigHub OCI/Argo — expect a controller-health residue to explain",
+          "prediction_basis": "sibling receipt — argo-cd/argo-cd already classified gitops-runtime (runs/live-helm-confighub-compare/argo-cd-argo-cd-default-9-5-17/receipt.yaml)",
+          "confidence": "high",
+          "serial_safety_notes": "light controller — safe within a block"
+        },
+        {
+          "work_type": "live-parity",
+          "chart": "argo-cd/argo-cd",
           "version": "10.7.0",
           "base": "default",
           "command": "npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.7.0 --base default",
@@ -1064,7 +1081,19 @@
           "prediction_basis": "sibling receipt — argo-cd/argo-cd already classified gitops-runtime (runs/live-helm-confighub-compare/argo-cd-argo-cd-default-9-5-17/receipt.yaml)",
           "confidence": "high",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-12",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "gitops-runtime"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted gitops-runtime (argo-cd/argocd-image-updater@1.5.0, argo-cd/argocd-image-updater@1.5.1, bitnami/mongodb@20.0.23, bitnami/mongodb@20.0.26); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "argo-cd/argocd-image-updater",
@@ -1081,19 +1110,24 @@
           "prediction_basis": "family pattern — argo-cd: 1/1 classified rows are gitops-runtime",
           "confidence": "medium",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-12",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "gitops-runtime"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted gitops-runtime (bitnami/mongodb@20.0.23, bitnami/nginx@25.2.19, grafana/grafana@10.5.15); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
+        {
+          "work_type": "live-parity",
+          "chart": "argo-cd/argocd-image-updater",
+          "version": "1.5.1",
+          "base": "default",
+          "command": "npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.1 --base default",
+          "current_status": "todo",
+          "lane_cells": "G=todo;P=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "derived",
+          "predicted_residue_family": "gitops-runtime",
+          "predicted_target_profile": "vanilla kind proof rig with ConfigHub OCI/Argo — expect a controller-health residue to explain",
+          "prediction_basis": "family pattern — argo-cd: 1/1 classified rows are gitops-runtime",
+          "confidence": "medium",
+          "serial_safety_notes": "light controller — safe within a block"
+        },
         {
           "work_type": "live-parity",
           "chart": "bitnami/mongodb",
@@ -1114,9 +1148,55 @@
         {
           "work_type": "live-parity",
           "chart": "bitnami/mongodb",
+          "version": "20.0.26",
+          "base": "existing-secret-replicaset",
+          "command": "npm run live-parity:run -- --recipe recipes/bitnami/mongodb/20.0.26 --base existing-secret-replicaset",
+          "current_status": "todo",
+          "lane_cells": "G=todo;P=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "derived",
+          "predicted_residue_family": "gitops-runtime",
+          "predicted_target_profile": "vanilla kind proof rig with ConfigHub OCI/Argo — expect a controller-health residue to explain",
+          "prediction_basis": "sibling receipt — bitnami/mongodb already classified gitops-runtime (runs/live-helm-confighub-compare/bitnami-mongodb-existing-secret-replicaset-19-0-9/receipt.yaml)",
+          "confidence": "high",
+          "serial_safety_notes": "stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup"
+        },
+        {
+          "work_type": "live-parity",
+          "chart": "bitnami/mongodb",
           "version": "20.0.23",
           "base": "static-passwords",
           "command": "npm run live-parity:run -- --recipe recipes/bitnami/mongodb/20.0.23 --base static-passwords",
+          "current_status": "todo",
+          "lane_cells": "G=todo;P=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "derived",
+          "predicted_residue_family": "gitops-runtime",
+          "predicted_target_profile": "vanilla kind proof rig with ConfigHub OCI/Argo — expect a controller-health residue to explain",
+          "prediction_basis": "sibling receipt — bitnami/mongodb already classified gitops-runtime (runs/live-helm-confighub-compare/bitnami-mongodb-existing-secret-replicaset-19-0-9/receipt.yaml)",
+          "confidence": "high",
+          "serial_safety_notes": "stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup"
+        }
+      ]
+    },
+    {
+      "block_id": "GP-13",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "gitops-runtime"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted gitops-runtime (bitnami/mongodb@20.0.26, bitnami/nginx@25.2.19, bitnami/nginx@25.2.22); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
+        {
+          "work_type": "live-parity",
+          "chart": "bitnami/mongodb",
+          "version": "20.0.26",
+          "base": "static-passwords",
+          "command": "npm run live-parity:run -- --recipe recipes/bitnami/mongodb/20.0.26 --base static-passwords",
           "current_status": "todo",
           "lane_cells": "G=todo;P=todo",
           "support_artifact": "",
@@ -1148,6 +1228,23 @@
         {
           "work_type": "live-parity",
           "chart": "bitnami/nginx",
+          "version": "25.2.22",
+          "base": "existing-tls-ingress",
+          "command": "npm run live-parity:run -- --recipe recipes/bitnami/nginx/25.2.22 --base existing-tls-ingress",
+          "current_status": "todo",
+          "lane_cells": "G=todo;P=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "derived",
+          "predicted_residue_family": "gitops-runtime",
+          "predicted_target_profile": "vanilla kind proof rig with ConfigHub OCI/Argo — expect a controller-health residue to explain",
+          "prediction_basis": "sibling receipt — bitnami/nginx already classified gitops-runtime (runs/live-helm-confighub-compare/bitnami-nginx-existing-tls-ingress-24-0-4/receipt.yaml)",
+          "confidence": "high",
+          "serial_safety_notes": "light controller — safe within a block"
+        },
+        {
+          "work_type": "live-parity",
+          "chart": "bitnami/nginx",
           "version": "25.2.19",
           "base": "http-clusterip",
           "command": "npm run live-parity:run -- --recipe recipes/bitnami/nginx/25.2.19 --base http-clusterip",
@@ -1164,6 +1261,36 @@
         },
         {
           "work_type": "live-parity",
+          "chart": "bitnami/nginx",
+          "version": "25.2.22",
+          "base": "http-clusterip",
+          "command": "npm run live-parity:run -- --recipe recipes/bitnami/nginx/25.2.22 --base http-clusterip",
+          "current_status": "todo",
+          "lane_cells": "G=yes;P=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "derived",
+          "predicted_residue_family": "gitops-runtime",
+          "predicted_target_profile": "vanilla kind proof rig with ConfigHub OCI/Argo — expect a controller-health residue to explain",
+          "prediction_basis": "sibling receipt — bitnami/nginx already classified gitops-runtime (runs/live-helm-confighub-compare/bitnami-nginx-existing-tls-ingress-24-0-4/receipt.yaml)",
+          "confidence": "high",
+          "serial_safety_notes": "light controller — safe within a block"
+        }
+      ]
+    },
+    {
+      "block_id": "GP-14",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "gitops-runtime",
+        "model-gap-render"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted gitops-runtime / model-gap-render (grafana/grafana@10.5.15, prometheus-community/prometheus@29.8.0, prometheus-community/kube-prometheus-stack@84.4.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
+        {
+          "work_type": "live-parity",
           "chart": "grafana/grafana",
           "version": "10.5.15",
           "base": "customer-acme-prod",
@@ -1178,20 +1305,7 @@
           "prediction_basis": "recipe artifact recipes/grafana/grafana/10.5.15/gitops-runtime-review.yaml",
           "confidence": "medium",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-13",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "gitops-runtime",
-        "model-gap-render"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted gitops-runtime / model-gap-render (grafana/grafana@10.5.15, prometheus-community/prometheus@29.8.0, prometheus-community/kube-prometheus-stack@84.4.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "grafana/grafana",
@@ -1259,7 +1373,19 @@
           "prediction_basis": "sibling receipt — prometheus-community/kube-prometheus-stack already classified model-gap-render (runs/live-kind-parity/prometheus-community-kube-prometheus-stack-default/receipt.yaml)",
           "confidence": "high",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-15",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "model-gap-render"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted model-gap-render (prometheus-community/kube-prometheus-stack@84.4.0, prometheus-community/kube-prometheus-stack@87.15.1, prometheus-community/kube-prometheus-stack@87.19.2, prometheus-community/kube-prometheus-stack@88.6.3); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "prometheus-community/kube-prometheus-stack",
@@ -1276,19 +1402,7 @@
           "prediction_basis": "sibling receipt — prometheus-community/kube-prometheus-stack already classified model-gap-render (runs/live-kind-parity/prometheus-community-kube-prometheus-stack-default/receipt.yaml)",
           "confidence": "high",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-14",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "model-gap-render"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted model-gap-render (prometheus-community/kube-prometheus-stack@84.4.0, prometheus-community/kube-prometheus-stack@87.15.1, prometheus-community/kube-prometheus-stack@87.19.2, prometheus-community/kube-prometheus-stack@88.6.3); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "prometheus-community/kube-prometheus-stack",
@@ -1356,7 +1470,19 @@
           "prediction_basis": "sibling receipt — prometheus-community/kube-prometheus-stack already classified model-gap-render (runs/live-kind-parity/prometheus-community-kube-prometheus-stack-default/receipt.yaml)",
           "confidence": "high",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-16",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "model-gap-render"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted model-gap-render (prometheus-community/kube-prometheus-stack@87.15.1, prometheus-community/kube-prometheus-stack@87.19.2, prometheus-community/kube-prometheus-stack@88.6.3); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "prometheus-community/kube-prometheus-stack",
@@ -1373,19 +1499,7 @@
           "prediction_basis": "sibling receipt — prometheus-community/kube-prometheus-stack already classified model-gap-render (runs/live-kind-parity/prometheus-community-kube-prometheus-stack-default/receipt.yaml)",
           "confidence": "high",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-15",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "model-gap-render"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted model-gap-render (prometheus-community/kube-prometheus-stack@87.19.2, prometheus-community/kube-prometheus-stack@88.6.3, prometheus-community/kube-prometheus-stack@87.15.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "prometheus-community/kube-prometheus-stack",
@@ -1453,7 +1567,21 @@
           "prediction_basis": "sibling receipt — prometheus-community/kube-prometheus-stack already classified model-gap-render (runs/live-kind-parity/prometheus-community-kube-prometheus-stack-default/receipt.yaml)",
           "confidence": "high",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-17",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "model-gap-render",
+        "operate-policy",
+        "remote-image"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted model-gap-render / operate-policy / remote-image (prometheus-community/kube-prometheus-stack@88.6.3, hashicorp/vault@0.32.0, bitnami/memcached@8.8.10, bitnami/memcached@8.8.8); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "prometheus-community/kube-prometheus-stack",
@@ -1470,20 +1598,7 @@
           "prediction_basis": "sibling receipt — prometheus-community/kube-prometheus-stack already classified model-gap-render (runs/live-kind-parity/prometheus-community-kube-prometheus-stack-default/receipt.yaml)",
           "confidence": "high",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-16",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "operate-policy",
-        "remote-image"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted operate-policy / remote-image (hashicorp/vault@0.32.0, bitnami/memcached@8.8.8, bitnami/postgresql@18.12.28); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "hashicorp/vault",
@@ -1521,9 +1636,9 @@
         {
           "work_type": "live-parity",
           "chart": "bitnami/memcached",
-          "version": "8.8.8",
+          "version": "8.8.10",
           "base": "default",
-          "command": "npm run live-parity:run -- --recipe recipes/bitnami/memcached/8.8.8 --base default",
+          "command": "npm run live-parity:run -- --recipe recipes/bitnami/memcached/8.8.10 --base default",
           "current_status": "todo",
           "lane_cells": "G=todo;P=todo",
           "support_artifact": "",
@@ -1537,10 +1652,56 @@
         },
         {
           "work_type": "live-parity",
+          "chart": "bitnami/memcached",
+          "version": "8.8.8",
+          "base": "default",
+          "command": "npm run live-parity:run -- --recipe recipes/bitnami/memcached/8.8.8 --base default",
+          "current_status": "todo",
+          "lane_cells": "G=todo;P=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "derived",
+          "predicted_residue_family": "remote-image",
+          "predicted_target_profile": "vanilla kind proof rig — image must be pullable on the target",
+          "prediction_basis": "family pattern — bitnami: 26/41 classified rows are remote-image",
+          "confidence": "medium",
+          "serial_safety_notes": "light controller — safe within a block"
+        }
+      ]
+    },
+    {
+      "block_id": "GP-18",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "remote-image"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted remote-image (bitnami/postgresql@18.12.28, bitnami/postgresql@18.12.33, bitnami/redis@25.5.3); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
+        {
+          "work_type": "live-parity",
           "chart": "bitnami/postgresql",
           "version": "18.12.28",
           "base": "existing-secret",
           "command": "npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.28 --base existing-secret",
+          "current_status": "todo",
+          "lane_cells": "G=yes;P=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "derived",
+          "predicted_residue_family": "remote-image",
+          "predicted_target_profile": "vanilla kind proof rig — image must be pullable on the target",
+          "prediction_basis": "family pattern — bitnami: 26/41 classified rows are remote-image",
+          "confidence": "medium",
+          "serial_safety_notes": "stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup"
+        },
+        {
+          "work_type": "live-parity",
+          "chart": "bitnami/postgresql",
+          "version": "18.12.33",
+          "base": "existing-secret",
+          "command": "npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.33 --base existing-secret",
           "current_status": "todo",
           "lane_cells": "G=yes;P=todo",
           "support_artifact": "",
@@ -1568,21 +1729,24 @@
           "prediction_basis": "family pattern — bitnami: 26/41 classified rows are remote-image",
           "confidence": "medium",
           "serial_safety_notes": "stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-17",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "remote-image",
-        "render-input",
-        "target-fit"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted remote-image / render-input / target-fit (bitnami/redis@25.5.3, velero/velero@12.1.0, aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
+        {
+          "work_type": "live-parity",
+          "chart": "bitnami/postgresql",
+          "version": "18.12.33",
+          "base": "static-passwords",
+          "command": "npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.33 --base static-passwords",
+          "current_status": "todo",
+          "lane_cells": "G=todo;P=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "derived",
+          "predicted_residue_family": "remote-image",
+          "predicted_target_profile": "vanilla kind proof rig — image must be pullable on the target",
+          "prediction_basis": "family pattern — bitnami: 26/41 classified rows are remote-image",
+          "confidence": "medium",
+          "serial_safety_notes": "stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup"
+        },
         {
           "work_type": "live-parity",
           "chart": "bitnami/redis",
@@ -1599,7 +1763,20 @@
           "prediction_basis": "family pattern — bitnami: 26/41 classified rows are remote-image",
           "confidence": "medium",
           "serial_safety_notes": "stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-19",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "render-input",
+        "target-fit"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted render-input / target-fit (velero/velero@12.1.0, aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0, aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "velero/velero",
@@ -1667,26 +1844,43 @@
           "prediction_basis": "sibling receipt — aws-ebs-csi-driver/aws-ebs-csi-driver already classified target-fit (runs/live-helm-confighub-compare/aws-ebs-csi-driver-aws-ebs-csi-driver-default/receipt.yaml)",
           "confidence": "high",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-18",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "target-fit",
-        "target-prerequisite"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted target-fit / target-prerequisite (aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1, metrics-server/metrics-server@3.13.1, metrics-server/metrics-server@3.14.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "aws-ebs-csi-driver/aws-ebs-csi-driver",
           "version": "2.68.1",
           "base": "default",
           "command": "npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1 --base default",
+          "current_status": "todo",
+          "lane_cells": "G=todo;P=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "derived",
+          "predicted_residue_family": "target-fit",
+          "predicted_target_profile": "non-vanilla target profile — a platform identity/capability the chart needs",
+          "prediction_basis": "sibling receipt — aws-ebs-csi-driver/aws-ebs-csi-driver already classified target-fit (runs/live-helm-confighub-compare/aws-ebs-csi-driver-aws-ebs-csi-driver-default/receipt.yaml)",
+          "confidence": "high",
+          "serial_safety_notes": "light controller — safe within a block"
+        }
+      ]
+    },
+    {
+      "block_id": "GP-20",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "target-fit",
+        "target-prerequisite"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with predicted target-fit / target-prerequisite (aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0, metrics-server/metrics-server@3.13.1, metrics-server/metrics-server@3.14.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
+        {
+          "work_type": "live-parity",
+          "chart": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+          "version": "2.69.0",
+          "base": "default",
+          "command": "npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0 --base default",
           "current_status": "todo",
           "lane_cells": "G=todo;P=todo",
           "support_artifact": "",
@@ -1769,7 +1963,7 @@
       ]
     },
     {
-      "block_id": "GP-19",
+      "block_id": "GP-21",
       "partition": "G/P",
       "hardness": "app",
       "predicted_residue_families": [
@@ -1867,13 +2061,13 @@
       ]
     },
     {
-      "block_id": "GP-20",
+      "block_id": "GP-22",
       "partition": "G/P",
       "hardness": "app",
       "predicted_residue_families": [
         "unknown"
       ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/ec2-chart@1.18.4, aws-controllers-k8s/eks-chart@1.16.3, aws-controllers-k8s/iam-chart@1.7.3); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/ec2-chart@1.18.4, aws-controllers-k8s/eks-chart@1.16.3, aws-controllers-k8s/eks-chart@1.29.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
       "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
       "rows": [
         {
@@ -1913,6 +2107,23 @@
         {
           "work_type": "live-parity",
           "chart": "aws-controllers-k8s/eks-chart",
+          "version": "1.29.0",
+          "base": "default",
+          "command": "npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.29.0 --base default",
+          "current_status": "todo",
+          "lane_cells": "G=todo;P=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "unknown",
+          "predicted_residue_family": "unknown",
+          "predicted_target_profile": "unknown",
+          "prediction_basis": "",
+          "confidence": "unknown",
+          "serial_safety_notes": "light controller — safe within a block"
+        },
+        {
+          "work_type": "live-parity",
+          "chart": "aws-controllers-k8s/eks-chart",
           "version": "1.16.3",
           "base": "eks-inference",
           "command": "npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.16.3 --base eks-inference",
@@ -1927,6 +2138,35 @@
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
         },
+        {
+          "work_type": "live-parity",
+          "chart": "aws-controllers-k8s/eks-chart",
+          "version": "1.29.0",
+          "base": "eks-inference",
+          "command": "npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.29.0 --base eks-inference",
+          "current_status": "todo",
+          "lane_cells": "G=todo;P=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "unknown",
+          "predicted_residue_family": "unknown",
+          "predicted_target_profile": "unknown",
+          "prediction_basis": "",
+          "confidence": "unknown",
+          "serial_safety_notes": "light controller — safe within a block"
+        }
+      ]
+    },
+    {
+      "block_id": "GP-23",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/iam-chart@1.7.3, cloudnative-pg/cloudnative-pg@0.29.0, cloudnative-pg/cloudnative-pg@0.29.2, cloudpirates/nginx@0.16.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "aws-controllers-k8s/iam-chart",
@@ -1960,19 +2200,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-21",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (cloudnative-pg/cloudnative-pg@0.29.0, cloudnative-pg/cloudnative-pg@0.29.2, cloudpirates/nginx@0.16.1, cloudpirates/rabbitmq@0.21.13); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "cloudnative-pg/cloudnative-pg",
@@ -2023,7 +2251,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-24",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (cloudpirates/rabbitmq@0.21.13, cloudpirates/redis@0.34.11, coredns/coredns@1.50.8); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "cloudpirates/rabbitmq",
@@ -2057,19 +2297,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-22",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (cloudpirates/redis@0.34.11, coredns/coredns@1.50.8, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "cloudpirates/redis",
@@ -2120,7 +2348,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-25",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "dra-driver-nvidia/dra-driver-nvidia-gpu",
@@ -2154,19 +2394,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-23",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, eks/aws-efa-k8s-device-plugin@v0.5.29); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "dra-driver-nvidia/dra-driver-nvidia-gpu",
@@ -2217,7 +2445,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-26",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, eks/aws-efa-k8s-device-plugin@v0.5.29, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "dra-driver-nvidia/dra-driver-nvidia-gpu",
@@ -2251,19 +2491,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-24",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (eks/aws-efa-k8s-device-plugin@v0.5.29, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2, kai-scheduler/kai-scheduler@v0.14.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "eks/aws-efa-k8s-device-plugin",
@@ -2314,7 +2542,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-27",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2, kai-scheduler/kai-scheduler@v0.14.1, kai-scheduler/kai-scheduler@v0.16.9); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics",
@@ -2348,19 +2588,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-25",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (kai-scheduler/kai-scheduler@v0.16.9, kai-scheduler/kai-scheduler@v0.14.1, karpenter/karpenter@1.14.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "kai-scheduler/kai-scheduler",
@@ -2411,7 +2639,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-28",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (karpenter/karpenter@1.14.0, kubeflow/kubeflow-trainer@2.2.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "karpenter/karpenter",
@@ -2445,19 +2685,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-26",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (karpenter/karpenter@1.14.0, kubeflow/kubeflow-trainer@2.2.0, longhorn/longhorn@1.12.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "karpenter/karpenter",
@@ -2508,7 +2736,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-29",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (kubeflow/kubeflow-trainer@2.2.0, longhorn/longhorn@1.12.0, longhorn/longhorn@1.12.1, metallb/metallb@0.16.1, node-feature-discovery/node-feature-discovery@0.19.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "kubeflow/kubeflow-trainer",
@@ -2542,19 +2782,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-27",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (longhorn/longhorn@1.12.1, metallb/metallb@0.16.1, node-feature-discovery/node-feature-discovery@0.19.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "longhorn/longhorn",
@@ -2605,7 +2833,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-30",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (node-feature-discovery/node-feature-discovery@0.19.0, nvidia/cluster-readiness-engine@v0.6.0, nvidia/nodewright@v0.17.1, nvidia/nodewright@v0.19.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "node-feature-discovery/node-feature-discovery",
@@ -2639,19 +2879,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-28",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/cluster-readiness-engine@v0.6.0, nvidia/nodewright@v0.17.1, nvidia/nodewright@v0.19.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "nvidia/cluster-readiness-engine",
@@ -2702,7 +2930,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-31",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nodewright@v0.17.1, nvidia/nodewright@v0.19.0, nvidia/nvidia-device-plugin@0.19.3); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "nvidia/nodewright",
@@ -2736,19 +2976,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-29",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvidia-device-plugin@0.19.3, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "nvidia/nvidia-device-plugin",
@@ -2799,7 +3027,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-32",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.9.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "nvidia/nvsentinel",
@@ -2833,19 +3073,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-30",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.9.0, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "nvidia/nvsentinel",
@@ -2896,7 +3124,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-33",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "G/P: run the 4 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.26.0, nvidia/nvsentinel@v1.9.0, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "nvidia/nvsentinel",
@@ -2930,19 +3170,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-31",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0, nvidia/nvsentinel@v1.9.0, oauth2-proxy/oauth2-proxy@10.7.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "nvidia/nvsentinel",
@@ -2976,7 +3204,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-34",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "G/P: run the 4 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.26.0, nvidia/nvsentinel@v1.9.0, oauth2-proxy/oauth2-proxy@10.7.0, policy-reporter/policy-reporter@3.10.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "nvidia/nvsentinel",
@@ -3027,19 +3267,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        }
-      ]
-    },
-    {
-      "block_id": "GP-32",
-      "partition": "G/P",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (policy-reporter/policy-reporter@3.10.0, policy-reporter/policy-reporter@3.9.1, stakater/reloader@2.2.14, stakater/reloader@2.2.16, valkey/valkey@0.11.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "live-parity",
           "chart": "policy-reporter/policy-reporter",
@@ -3056,7 +3284,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "light controller — safe within a block"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "GP-35",
+      "partition": "G/P",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "G/P: run the 4 ready live-parity row(s) with no prior residue signal (first observation) (policy-reporter/policy-reporter@3.9.1, stakater/reloader@2.2.14, stakater/reloader@2.2.16, valkey/valkey@0.11.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "live-parity",
           "chart": "policy-reporter/policy-reporter",
@@ -3916,7 +4156,7 @@
         "target-runtime",
         "unknown"
       ],
-      "block_goal": "K: run the 5 ready kind-parity row(s) with predicted target-runtime / unknown (grafana/loki@7.3.0, aws-controllers-k8s/ec2-chart@1.18.4, aws-controllers-k8s/eks-chart@1.16.3); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
+      "block_goal": "K: run the 5 ready kind-parity row(s) with predicted target-runtime / unknown (grafana/loki@7.3.0, aws-controllers-k8s/ec2-chart@1.18.4, aws-controllers-k8s/eks-chart@1.16.3, aws-controllers-k8s/eks-chart@1.29.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
       "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
       "rows": [
         {
@@ -3990,9 +4230,9 @@
         {
           "work_type": "kind-parity",
           "chart": "aws-controllers-k8s/eks-chart",
-          "version": "1.16.3",
-          "base": "eks-inference",
-          "command": "npm run kind-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.16.3 --base eks-inference",
+          "version": "1.29.0",
+          "base": "default",
+          "command": "npm run kind-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.29.0 --base default",
           "current_status": "todo",
           "lane_cells": "K=todo",
           "support_artifact": "",
@@ -4013,9 +4253,43 @@
       "predicted_residue_families": [
         "unknown"
       ],
-      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/iam-chart@1.7.3, cloudpirates/nginx@0.16.1, cloudpirates/rabbitmq@0.21.13); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
+      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/eks-chart@1.16.3, aws-controllers-k8s/eks-chart@1.29.0, aws-controllers-k8s/iam-chart@1.7.3, cloudpirates/nginx@0.16.1); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
       "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
       "rows": [
+        {
+          "work_type": "kind-parity",
+          "chart": "aws-controllers-k8s/eks-chart",
+          "version": "1.16.3",
+          "base": "eks-inference",
+          "command": "npm run kind-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.16.3 --base eks-inference",
+          "current_status": "todo",
+          "lane_cells": "K=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "unknown",
+          "predicted_residue_family": "unknown",
+          "predicted_target_profile": "unknown",
+          "prediction_basis": "",
+          "confidence": "unknown",
+          "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
+        },
+        {
+          "work_type": "kind-parity",
+          "chart": "aws-controllers-k8s/eks-chart",
+          "version": "1.29.0",
+          "base": "eks-inference",
+          "command": "npm run kind-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.29.0 --base eks-inference",
+          "current_status": "todo",
+          "lane_cells": "K=todo",
+          "support_artifact": "",
+          "receipt": "",
+          "prediction_status": "unknown",
+          "predicted_residue_family": "unknown",
+          "predicted_target_profile": "unknown",
+          "prediction_basis": "",
+          "confidence": "unknown",
+          "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
+        },
         {
           "work_type": "kind-parity",
           "chart": "aws-controllers-k8s/iam-chart",
@@ -4066,7 +4340,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "K-11",
+      "partition": "K",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (cloudpirates/rabbitmq@0.21.13, cloudpirates/redis@0.34.11, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "kind-parity",
           "chart": "cloudpirates/rabbitmq",
@@ -4100,19 +4386,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        }
-      ]
-    },
-    {
-      "block_id": "K-11",
-      "partition": "K",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (cloudpirates/redis@0.34.11, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "kind-parity",
           "chart": "cloudpirates/redis",
@@ -4163,7 +4437,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "K-12",
+      "partition": "K",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "kind-parity",
           "chart": "dra-driver-nvidia/dra-driver-nvidia-gpu",
@@ -4197,19 +4483,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        }
-      ]
-    },
-    {
-      "block_id": "K-12",
-      "partition": "K",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, eks/aws-efa-k8s-device-plugin@v0.5.29); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "kind-parity",
           "chart": "dra-driver-nvidia/dra-driver-nvidia-gpu",
@@ -4260,7 +4534,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "K-13",
+      "partition": "K",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (eks/aws-efa-k8s-device-plugin@v0.5.29, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "kind-parity",
           "chart": "eks/aws-efa-k8s-device-plugin",
@@ -4294,19 +4580,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        }
-      ]
-    },
-    {
-      "block_id": "K-13",
-      "partition": "K",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2, kai-scheduler/kai-scheduler@v0.14.1, kai-scheduler/kai-scheduler@v0.16.9); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "kind-parity",
           "chart": "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics",
@@ -4357,7 +4631,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "K-14",
+      "partition": "K",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (kai-scheduler/kai-scheduler@v0.14.1, kai-scheduler/kai-scheduler@v0.16.9, karpenter/karpenter@1.14.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "kind-parity",
           "chart": "kai-scheduler/kai-scheduler",
@@ -4391,19 +4677,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        }
-      ]
-    },
-    {
-      "block_id": "K-14",
-      "partition": "K",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (kai-scheduler/kai-scheduler@v0.14.1, kai-scheduler/kai-scheduler@v0.16.9, karpenter/karpenter@1.14.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "kind-parity",
           "chart": "kai-scheduler/kai-scheduler",
@@ -4454,7 +4728,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "K-15",
+      "partition": "K",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (karpenter/karpenter@1.14.0, kubeflow/kubeflow-trainer@2.2.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "kind-parity",
           "chart": "karpenter/karpenter",
@@ -4488,19 +4774,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        }
-      ]
-    },
-    {
-      "block_id": "K-15",
-      "partition": "K",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (kubeflow/kubeflow-trainer@2.2.0, metallb/metallb@0.16.1, node-feature-discovery/node-feature-discovery@0.19.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "kind-parity",
           "chart": "kubeflow/kubeflow-trainer",
@@ -4551,7 +4825,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "K-16",
+      "partition": "K",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (metallb/metallb@0.16.1, node-feature-discovery/node-feature-discovery@0.19.0, nvidia/cluster-readiness-engine@v0.6.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "kind-parity",
           "chart": "metallb/metallb",
@@ -4585,19 +4871,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        }
-      ]
-    },
-    {
-      "block_id": "K-16",
-      "partition": "K",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (node-feature-discovery/node-feature-discovery@0.19.0, nvidia/cluster-readiness-engine@v0.6.0, nvidia/nodewright@v0.17.1, nvidia/nodewright@v0.19.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "kind-parity",
           "chart": "node-feature-discovery/node-feature-discovery",
@@ -4648,7 +4922,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "K-17",
+      "partition": "K",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nodewright@v0.17.1, nvidia/nodewright@v0.19.0, nvidia/nvidia-device-plugin@0.19.3); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "kind-parity",
           "chart": "nvidia/nodewright",
@@ -4682,19 +4968,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        }
-      ]
-    },
-    {
-      "block_id": "K-17",
-      "partition": "K",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nodewright@v0.17.1, nvidia/nodewright@v0.19.0, nvidia/nvidia-device-plugin@0.19.3); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "kind-parity",
           "chart": "nvidia/nodewright",
@@ -4745,7 +5019,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "K-18",
+      "partition": "K",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nvidia-device-plugin@0.19.3, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.9.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "kind-parity",
           "chart": "nvidia/nvidia-device-plugin",
@@ -4779,19 +5065,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        }
-      ]
-    },
-    {
-      "block_id": "K-18",
-      "partition": "K",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.9.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "kind-parity",
           "chart": "nvidia/nvsentinel",
@@ -4842,7 +5116,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "K-19",
+      "partition": "K",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "K: run the 4 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0, nvidia/nvsentinel@v1.9.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "kind-parity",
           "chart": "nvidia/nvsentinel",
@@ -4876,19 +5162,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        }
-      ]
-    },
-    {
-      "block_id": "K-19",
-      "partition": "K",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.26.0, nvidia/nvsentinel@v1.9.0, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "kind-parity",
           "chart": "nvidia/nvsentinel",
@@ -4922,7 +5196,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "K-20",
+      "partition": "K",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "K: run the 4 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0, nvidia/nvsentinel@v1.9.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "kind-parity",
           "chart": "nvidia/nvsentinel",
@@ -4973,19 +5259,7 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        }
-      ]
-    },
-    {
-      "block_id": "K-20",
-      "partition": "K",
-      "hardness": "app",
-      "predicted_residue_families": [
-        "unknown"
-      ],
-      "block_goal": "K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.9.0, oauth2-proxy/oauth2-proxy@10.7.0, policy-reporter/policy-reporter@3.10.0, policy-reporter/policy-reporter@3.9.1, valkey/valkey@0.11.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
-      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
-      "rows": [
+        },
         {
           "work_type": "kind-parity",
           "chart": "nvidia/nvsentinel",
@@ -5002,7 +5276,19 @@
           "prediction_basis": "",
           "confidence": "unknown",
           "serial_safety_notes": "two-cluster kind run (provisions two clusters)"
-        },
+        }
+      ]
+    },
+    {
+      "block_id": "K-21",
+      "partition": "K",
+      "hardness": "app",
+      "predicted_residue_families": [
+        "unknown"
+      ],
+      "block_goal": "K: run the 4 ready kind-parity row(s) with no prior residue signal (first observation) (oauth2-proxy/oauth2-proxy@10.7.0, policy-reporter/policy-reporter@3.10.0, policy-reporter/policy-reporter@3.9.1, valkey/valkey@0.11.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.",
+      "stop_condition": "Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.",
+      "rows": [
         {
           "work_type": "kind-parity",
           "chart": "oauth2-proxy/oauth2-proxy",
