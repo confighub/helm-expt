@@ -26,11 +26,11 @@ spec:
         bytes: 39713
       -
         path: "installer.yaml"
-        sha256: "1ef03706638535eeded5d5707b680e32ff35a6011b42747c54ae41c472eb5980"
-        bytes: 648
+        sha256: "25bdbf7512a447866f14a8391665400f3ce7dc3237fa58dffd531aa9fb052d89"
+        bytes: 1222
   deterministicBundle:
     command: "cub installer package packages/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0 -o <tmp>/aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0.tgz"
-    sha256: "a1d100ad407ba40ffd187df656f9fb016ed3196985634ffdcc715688663c172d"
+    sha256: "d0152aef00819b6f1988a825744dbfdeef376c9d6d67912a37749bc86bc70e5a"
     byteIdenticalAcrossTwoLocalBundles: true
   setupChecks:
     -
@@ -48,3 +48,4 @@ spec:
         objectsInProbeNamespace: 10
         objectsLeftInRenderedNamespace: 0
         namespaceFieldsStillNamingRenderedNamespace: 0
+        ebsNodePolicyPrincipalMatchesInstallNamespace: true

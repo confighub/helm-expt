@@ -20,3 +20,12 @@ spec:
             - "{{ .Namespace }}"
       toolchain: "Kubernetes/YAML"
       whereResource: ""
+    -
+      description: "Keep the EBS node policy principal aligned with the selected install namespace."
+      invocations:
+        -
+          name: "set-yq"
+          args:
+            - "(.spec.matchConditions[] | select(.name == \"node-service-account\") | .expression) = \"request.userInfo.username == \\\"system:serviceaccount:{{ .Namespace }}:ebs-csi-node-sa\\\"\""
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'admissionregistration.k8s.io/v1/ValidatingAdmissionPolicy' AND ConfigHub.ResourceNameWithoutScope = 'ebs-csi-node'"
