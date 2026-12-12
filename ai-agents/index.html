@@ -80,6 +80,10 @@
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem;
   }
 
+  .install-alt { margin-top: 0.55rem; font-size: 0.82rem; color: var(--ink-muted); }
+  .install-alt summary { cursor: pointer; }
+  .install-alt[open] .install-cmd { margin-top: 0.4rem; }
+
   /* 30-second "WHOA" test strip — visible on Screen #1 */
   .whoa-strip {
     background: #f7f5f0; border: 1px solid #d6d3cd; border-left: 3px solid var(--ink);
@@ -271,12 +275,21 @@
 
     <div class="install-pane" data-pane="codex" hidden>
       <div class="install-cmd">
-        <pre><code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code></pre>
+        <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin.git "$HOME/confighub-mini-plugin" &amp;&amp;
+  "$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup</code></pre>
         <button class="copy-btn" type="button" data-copy>Copy</button>
       </div>
       <div class="install-note">
-        <span>Open <code>codex</code>, run <code>/hooks</code>, and approve once. Inspect anytime via <code>confighub agent changes</code>.</span>
+        <span>Requires Git and Codex CLI. Open <code>codex</code>, run <code>/hooks</code>, approve the ConfigHub hooks, then start a fresh session.</span>
+        <a href="docs/codex.html#set-it-up">Codex setup guide</a>
       </div>
+      <details class="install-alt">
+        <summary>Install with Homebrew instead</summary>
+        <div class="install-cmd">
+          <pre><code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code></pre>
+          <button class="copy-btn" type="button" data-copy>Copy</button>
+        </div>
+      </details>
     </div>
 
     <div class="install-pane" data-pane="agy" hidden>
