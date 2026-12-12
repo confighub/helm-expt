@@ -1,18 +1,18 @@
 name,chart,repository,newest_tag,tags,reference
 ack-ec2-controller,aws-controllers-k8s/ec2-chart,oci://public.ecr.aws/aws-controllers-k8s,v1.18.4,v1.18.4,oci://ghcr.io/confighub/workshop-packages/ack-ec2-controller
-ack-eks-controller,aws-controllers-k8s/eks-chart,oci://public.ecr.aws/aws-controllers-k8s,v1.16.3,v1.16.3,oci://ghcr.io/confighub/workshop-packages/ack-eks-controller
+ack-eks-controller,aws-controllers-k8s/eks-chart,oci://public.ecr.aws/aws-controllers-k8s,v1.29.0,v1.16.3 v1.29.0,oci://ghcr.io/confighub/workshop-packages/ack-eks-controller
 ack-iam-controller,aws-controllers-k8s/iam-chart,oci://public.ecr.aws/aws-controllers-k8s,v1.7.3,v1.7.3,oci://ghcr.io/confighub/workshop-packages/ack-iam-controller
 alertmanager,prometheus-community/alertmanager,https://prometheus-community.github.io/helm-charts,v1.37.0,v1.37.0,oci://ghcr.io/confighub/workshop-packages/alertmanager
 alloy,grafana/alloy,https://grafana.github.io/helm-charts,v1.12.1,v1.8.2 v1.11.0 v1.12.1,oci://ghcr.io/confighub/workshop-packages/alloy
 apache,bitnami/apache,https://charts.bitnami.com/bitnami,v11.4.29,v11.4.29,oci://ghcr.io/confighub/workshop-packages/apache
-argo-cd-helm,argo-cd/argo-cd,https://argoproj.github.io/argo-helm,v10.20.0,v9.5.15 v9.5.17 v10.1.3 v10.2.1 v10.7.0 v10.20.0,oci://ghcr.io/confighub/workshop-packages/argo-cd-helm
+argo-cd-helm,argo-cd/argo-cd,https://argoproj.github.io/argo-helm,v10.20.9,v9.5.15 v9.5.17 v10.1.3 v10.2.1 v10.7.0 v10.20.0 v10.20.9,oci://ghcr.io/confighub/workshop-packages/argo-cd-helm
 argo-events,argo-cd/argo-events,https://argoproj.github.io/argo-helm,v2.4.21,v2.4.21,oci://ghcr.io/confighub/workshop-packages/argo-events
 argo-rollouts,argo-cd/argo-rollouts,https://argoproj.github.io/argo-helm,v2.40.9,v2.40.9,oci://ghcr.io/confighub/workshop-packages/argo-rollouts
 argo-workflows,argo-cd/argo-workflows,https://argoproj.github.io/argo-helm,v1.0.14,v1.0.14,oci://ghcr.io/confighub/workshop-packages/argo-workflows
-argocd-image-updater,argo-cd/argocd-image-updater,https://argoproj.github.io/argo-helm,v1.5.0,v1.2.2 v1.5.0,oci://ghcr.io/confighub/workshop-packages/argocd-image-updater
-aws-ebs-csi-driver,aws-ebs-csi-driver/aws-ebs-csi-driver,https://kubernetes-sigs.github.io/aws-ebs-csi-driver,v2.68.1,v2.59.0 v2.60.1 v2.68.1,oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver
+argocd-image-updater,argo-cd/argocd-image-updater,https://argoproj.github.io/argo-helm,v1.5.1,v1.2.2 v1.5.0 v1.5.1,oci://ghcr.io/confighub/workshop-packages/argocd-image-updater
+aws-ebs-csi-driver,aws-ebs-csi-driver/aws-ebs-csi-driver,https://kubernetes-sigs.github.io/aws-ebs-csi-driver,v2.69.0,v2.59.0 v2.60.1 v2.68.1 v2.69.0,oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver
 aws-efa-k8s-device-plugin,eks/aws-efa-k8s-device-plugin,https://aws.github.io/eks-charts,v0.5.29,v0.5.29,oci://ghcr.io/confighub/workshop-packages/aws-efa-k8s-device-plugin
-bitnami-nginx,bitnami/nginx,https://charts.bitnami.com/bitnami,v25.2.19,v24.0.2 v24.0.4 v25.0.0 v25.2.19,oci://ghcr.io/confighub/workshop-packages/bitnami-nginx
+bitnami-nginx,bitnami/nginx,https://charts.bitnami.com/bitnami,v25.2.22,v24.0.2 v24.0.4 v25.0.0 v25.2.19 v25.2.22,oci://ghcr.io/confighub/workshop-packages/bitnami-nginx
 bitnami-rabbitmq,bitnami/rabbitmq,https://charts.bitnami.com/bitnami,v16.0.14,v16.0.14,oci://ghcr.io/confighub/workshop-packages/bitnami-rabbitmq
 bitnami-redis,bitnami/redis,https://charts.bitnami.com/bitnami,v27.0.0,v25.5.3 v27.0.0,oci://ghcr.io/confighub/workshop-packages/bitnami-redis
 cert-manager,jetstack/cert-manager,https://charts.jetstack.io,v1.21.3,v1.20.2 v1.21.0 v1.21.1 v1.21.3,oci://ghcr.io/confighub/workshop-packages/cert-manager
@@ -66,13 +66,13 @@ linkerd-crds,linkerd/linkerd-crds,https://helm.linkerd.io/stable,v1.8.0,v1.8.0,o
 logstash,elastic/logstash,https://helm.elastic.co,v8.5.1,v8.5.1,oci://ghcr.io/confighub/workshop-packages/logstash
 loki,grafana/loki,https://grafana.github.io/helm-charts,v7.3.0,v7.0.0 v7.1.0 v7.3.0,oci://ghcr.io/confighub/workshop-packages/loki
 longhorn,longhorn/longhorn,https://charts.longhorn.io,v1.12.1,v1.11.2 v1.12.0 v1.12.1,oci://ghcr.io/confighub/workshop-packages/longhorn
-memcached,bitnami/memcached,https://charts.bitnami.com/bitnami,v8.8.8,v8.5.5 v8.8.8,oci://ghcr.io/confighub/workshop-packages/memcached
+memcached,bitnami/memcached,https://charts.bitnami.com/bitnami,v8.8.10,v8.5.5 v8.8.8 v8.8.10,oci://ghcr.io/confighub/workshop-packages/memcached
 metallb,metallb/metallb,https://metallb.github.io/metallb,v0.16.1,v0.16.1,oci://ghcr.io/confighub/workshop-packages/metallb
 metricbeat,elastic/metricbeat,https://helm.elastic.co,v8.5.1,v8.5.1,oci://ghcr.io/confighub/workshop-packages/metricbeat
 metrics-server-helm,metrics-server/metrics-server,https://kubernetes-sigs.github.io/metrics-server/,v3.14.0,v3.13.0 v3.13.1 v3.14.0,oci://ghcr.io/confighub/workshop-packages/metrics-server-helm
 minio-operator,minio-operator/operator,https://operator.min.io,v7.1.1,v7.1.1,oci://ghcr.io/confighub/workshop-packages/minio-operator
 minio-tenant,minio-operator/tenant,https://operator.min.io,v7.1.1,v7.1.1,oci://ghcr.io/confighub/workshop-packages/minio-tenant
-mongodb,bitnami/mongodb,https://charts.bitnami.com/bitnami,v20.0.23,v19.0.7 v19.0.9 v19.1.0 v20.0.23,oci://ghcr.io/confighub/workshop-packages/mongodb
+mongodb,bitnami/mongodb,https://charts.bitnami.com/bitnami,v20.0.26,v19.0.7 v19.0.9 v19.1.0 v20.0.23 v20.0.26,oci://ghcr.io/confighub/workshop-packages/mongodb
 mysql,bitnami/mysql,https://charts.bitnami.com/bitnami,v14.0.3,v14.0.3,oci://ghcr.io/confighub/workshop-packages/mysql
 mysql-operator,mysql/mysql-operator,https://mysql.github.io/mysql-operator/,v2.3.0,v2.3.0,oci://ghcr.io/confighub/workshop-packages/mysql-operator
 nack,nats/nack,https://nats-io.github.io/k8s/helm/charts/,v0.34.0,v0.34.0,oci://ghcr.io/confighub/workshop-packages/nack
@@ -91,7 +91,7 @@ pg-operator,percona/pg-operator,https://percona.github.io/percona-helm-charts/,v
 pgadmin4,runix/pgadmin4,https://helm.runix.net,v1.62.0,v1.62.0,oci://ghcr.io/confighub/workshop-packages/pgadmin4
 phpmyadmin,bitnami/phpmyadmin,https://charts.bitnami.com/bitnami,v20.0.0,v20.0.0,oci://ghcr.io/confighub/workshop-packages/phpmyadmin
 policy-reporter,policy-reporter/policy-reporter,https://kyverno.github.io/policy-reporter,v3.10.0,v3.9.1 v3.10.0,oci://ghcr.io/confighub/workshop-packages/policy-reporter
-postgresql,bitnami/postgresql,https://charts.bitnami.com/bitnami,v18.12.28,v18.6.7 v18.6.10 v18.7.0 v18.12.28,oci://ghcr.io/confighub/workshop-packages/postgresql
+postgresql,bitnami/postgresql,https://charts.bitnami.com/bitnami,v18.12.33,v18.6.7 v18.6.10 v18.7.0 v18.12.28 v18.12.33,oci://ghcr.io/confighub/workshop-packages/postgresql
 prometheus,prometheus-community/prometheus,https://prometheus-community.github.io/helm-charts,v29.9.0,v29.8.0 v29.9.0,oci://ghcr.io/confighub/workshop-packages/prometheus
 prometheus-adapter,prometheus-community/prometheus-adapter,https://prometheus-community.github.io/helm-charts,v5.3.0,v5.3.0,oci://ghcr.io/confighub/workshop-packages/prometheus-adapter
 prometheus-blackbox-exporter,prometheus-community/prometheus-blackbox-exporter,https://prometheus-community.github.io/helm-charts,v11.18.0,v11.10.0 v11.15.1 v11.18.0,oci://ghcr.io/confighub/workshop-packages/prometheus-blackbox-exporter

@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { compareChartVersions } from "./lib/catalog-chart-pages.mjs";
 import "./verify-configuration-review-contract.mjs";
 import "./verify-config-processing-model.mjs";
 import "./verify-site-inspection-record.mjs";
@@ -1099,6 +1100,8 @@ if (fs.existsSync(catalogIndexPath)) {
 
 const chartPagesDir = path.join(root, "site/charts");
 if (fs.existsSync(chartPagesDir)) {
+  const sharedCheckPages = new Set(JSON.parse(fs.readFileSync(path.join(root, "data/catalog-shared-checks/index.json"), "utf8")).entries.map((entry) =>
+    `site/charts/${`${entry.chart}-${entry.version}`.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.html`));
   const chartPages = fs.readdirSync(chartPagesDir)
     .filter((name) => name.endsWith(".html") && name !== "index.html" && !isChartLandingPage(name))
     .map((name) => path.join(chartPagesDir, name));
@@ -1183,22 +1186,30 @@ if (fs.existsSync(chartPagesDir)) {
     ]) {
       if (!html.includes(phrase)) failures.push(`${file}: missing shared local check guidance ${JSON.stringify(phrase)}`);
     }
-    for (const phrase of [
-      "Local Configuration Checks",
-      "We ran <code>cub check v0.7.3</code> against the exact rendered objects",
-      "The result is advisory",
-      "Exact input",
-      "Full <code>cub check</code> result",
-      "Exact YAML",
-      "Separate Catalog review",
-      "What this does not check:",
-      "ConfigHub validation and approval are separate managed controls.",
-    ]) {
-      if (!html.includes(phrase)) failures.push(`${file}: missing shared check evidence ${JSON.stringify(phrase)}`);
+    if (sharedCheckPages.has(file)) {
+      for (const phrase of [
+        "Local Configuration Checks",
+        "We ran <code>cub check v0.7.3</code> against the exact rendered objects",
+        "The result is advisory",
+        "Exact input",
+        "Full <code>cub check</code> result",
+        "Exact YAML",
+        "Separate Catalog review",
+        "What this does not check:",
+        "ConfigHub validation and approval are separate managed controls.",
+      ]) {
+        if (!html.includes(phrase)) failures.push(`${file}: missing shared check evidence ${JSON.stringify(phrase)}`);
+      }
+      if (!/sha256:[a-f0-9]{64}/.test(html)) failures.push(`${file}: shared check evidence does not expose an exact object digest`);
+      if (!/data\/catalog-shared-checks\/receipts\/[^"#?]+\.json/.test(html)) failures.push(`${file}: shared check evidence does not link its full receipt`);
+      if (!html.includes('data/catalog-shared-checks/summary.md')) failures.push(`${file}: shared check evidence does not link the human summary`);
+      if (html.includes('data-shared-check-state="not-run"')) failures.push(`${file}: shared checks exist but the page says not run`);
+    } else {
+      for (const phrase of ['data-shared-check-state="not-run"', 'There is no committed shared check result for this exact version.', 'A result for another version does not apply.']) {
+        if (!html.includes(phrase)) failures.push(`${file}: missing explicit shared-check evidence gap ${JSON.stringify(phrase)}`);
+      }
+      if (html.includes('We ran <code>cub check') || /data\/catalog-shared-checks\/receipts\/[^"#?]+\.json/.test(html)) failures.push(`${file}: claims a shared check result without a receipt for this version`);
     }
-    if (!/sha256:[a-f0-9]{64}/.test(html)) failures.push(`${file}: shared check evidence does not expose an exact object digest`);
-    if (!/data\/catalog-shared-checks\/receipts\/[^"#?]+\.json/.test(html)) failures.push(`${file}: shared check evidence does not link its full receipt`);
-    if (!html.includes('data/catalog-shared-checks/summary.md')) failures.push(`${file}: shared check evidence does not link the human summary`);
     for (const question of coverageQuestions) {
       if (!html.includes(question)) failures.push(`${file}: does not state version-specific coverage for ${JSON.stringify(question)}`);
     }
@@ -1837,15 +1848,9 @@ const ENTRY_STEPS_COMMENT_MAX = 88;
   if (chartFiles.length !== catalogCounts.components) {
     failures.push(`site/charts: ${chartFiles.length} chart file(s) for ${catalogCounts.components} Helm chart row(s) on the Catalog page`);
   }
-  // Numbers compare as numbers, so 1.9.0 is older than 1.20.0.
-  const versionNumbers = (version) => String(version).replace(/^v/, "").split(/[-+]/)[0].split(".").map(Number);
-  const isNewer = (left, right) => {
-    const [a, b] = [versionNumbers(left), versionNumbers(right)];
-    for (let index = 0; index < Math.max(a.length, b.length); index += 1) {
-      if ((a[index] ?? 0) !== (b[index] ?? 0)) return (a[index] ?? 0) > (b[index] ?? 0);
-    }
-    return false;
-  };
+  // Keep prerelease precedence as well as numeric version order. The chart
+  // page self-test checks these rules independently with explicit examples.
+  const isNewer = (left, right) => compareChartVersions(left, right) > 0;
   const liveExamplesText = fs.readFileSync(path.join(root, "data/catalog-live-examples/examples.yaml"), "utf8");
   const liveExampleCharts = new Set([...liveExamplesText.matchAll(/^\s*- chart:\s*(\S+)\s*$/gm)].map((match) => match[1]));
   const schema = readJson("site/chart.schema.json");

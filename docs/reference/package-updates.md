@@ -148,7 +148,8 @@ A version being built is therefore rendered by Helm a second time, into the
 probe namespace, and compared with the package set up into it. Every field
 that holds the probe namespace in Helm's render must hold the same value in
 the package. A field that differs fails the chart, and the message names the
-object, the field and the string:
+object, the field and the string. This is the message for that policy when
+its package has no step for it:
 
 ```text
 aws-ebs-csi-driver/aws-ebs-csi-driver set up into another namespace is unlike the chart Helm renders into it, in 1 field(s) that set-namespace does not get right:
@@ -170,11 +171,10 @@ field.
 A version that fails is not built, so it is never published. That is
 deliberate, because a published version is never rebuilt. The package needs a
 step after `set-namespace` that writes the string with the install namespace
-in it. This one makes the policy above follow the
-namespace:
+in it. This one makes the policy above follow the namespace:
 
 ```yaml
-- description: "ValidatingAdmissionPolicy ebs-csi-node names the node ServiceAccount of the install namespace."
+- description: "Keep the EBS node policy principal aligned with the selected install namespace."
   invocations:
     - name: "set-yq"
       args:
@@ -183,9 +183,14 @@ namespace:
   whereResource: "ConfigHub.ResourceType = 'admissionregistration.k8s.io/v1/ValidatingAdmissionPolicy' AND ConfigHub.ResourceNameWithoutScope = 'ebs-csi-node'"
 ```
 
+`namespaceTransformers` writes that step for `aws-ebs-csi-driver`, from
+version 2.69.0. The move check also reads that one policy by name on every
+run, with or without a Helm render, and the receipt records it as
+`ebsNodePolicyPrincipalMatchesInstallNamespace`.
+
 A declaration on the proof kit lists such a step in `packageTransformers`.
-The `next80` and `successor-track` generators take no hand-written step yet,
-so a chart of theirs that fails stays on its published version.
+The `next80` and `successor-track` generators take no other hand-written
+step yet, so a chart of theirs that fails stays on its published version.
 
 The comparison needs Helm and the chart archive. It runs when the proof kit,
 `next80` or `successor-track` builds a version, and that includes a kit
@@ -206,16 +211,19 @@ node scripts/run-with-pinned-installer.mjs -- node scripts/namespace-move-report
 node scripts/run-with-pinned-installer.mjs -- node scripts/namespace-move-report.mjs --all
 ```
 
-On 2026-12-12 it named these published versions, out of the 28 that carry the
-step. Each one works in the namespace it was rendered into. Installed into
-another namespace with `--namespace`, the field in the last column does not
-follow. They keep their bytes. A generator fails the next version of each
+On 2026-12-12 it named these versions, out of the 36 in the repository that
+carry the step. Each one works in the namespace it was rendered into.
+Installed into another namespace with `--namespace`, the field in the last
+column does not follow. They keep their bytes. `argo-cd` 10.20.9 and
+`mongodb` 20.0.26 were built before the comparison existed and were waiting
+for publication on that date. A generator fails the next version of each
 chart until its package has the step. `prometheus` is built by hand, so its
 next version needs this report run on it.
 
 | Package versions | Base | What does not follow the namespace |
 | --- | --- | --- |
-| `bitnami/mongodb` 19.0.7, 19.0.9, 19.1.0, 20.0.23 | `existing-secret-replicaset` | The replica set script in ConfigMap `mongodb-scripts` reaches its members at `mongodb-headless.mongodb.svc.cluster.local`. |
+| `argo-cd/argo-cd` 10.20.9 | both | The notifications controller Deployment passes `--namespace=argocd`. |
+| `bitnami/mongodb` 19.0.7, 19.0.9, 19.1.0, 20.0.23, 20.0.26 | `existing-secret-replicaset` | The replica set script in ConfigMap `mongodb-scripts` reaches its members at `mongodb-headless.mongodb.svc.cluster.local`. |
 | `hashicorp/consul` 2.0.0 | both | The server StatefulSet names its volume claim `data-consul`, where Helm names it after the namespace. |
 | `hashicorp/consul` 2.0.0 | `secure-mesh-existing-secrets` | The `server-acl-init` Job passes `-k8s-namespace=consul`, and ConfigMap `helm-values` records `consul` as the release namespace. |
 | `karpenter/karpenter` 1.14.0 | all three | Role and RoleBinding `karpenter-dns` move with the package. Helm keeps them in `kube-system`. |

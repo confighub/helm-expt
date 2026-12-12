@@ -18,7 +18,7 @@ top-500 = source-feature reconnaissance plus any matching recipe proof
 rows: 122
 top-20 catalog-supported entries: 20
 next-80 proof-grade entries: 102
-retained newer candidate versions: 39
+retained newer candidate versions: 50
 catalog-supported: 20
 proof-grade: 88
 multi-variant entries: 76
@@ -115,7 +115,7 @@ catalog reconnaissance. They need real variants before catalog support.
 | 22 | 18 | `external-dns/external-dns` | `1.21.1` | tpl;crds;cluster-rbac |
 | 23 | 21 | `gitlab/gitlab-runner` | `0.89.0` | generated-facts;tpl;capabilities |
 | 24 | 38 | `kyverno/kyverno` | `3.9.0` | lookup;generated-facts;tpl;capabilities;hooks;crds;cluster-rbac;stateful-storage |
-| 25 | 41 | `cloudnative-pg/cloudnative-pg` | `0.29.0` | generated-facts;tpl;crds;cluster-rbac;webhooks |
+| 25 | 41 | `cloudnative-pg/cloudnative-pg` | `0.29.2` | generated-facts;tpl;crds;cluster-rbac;webhooks |
 | 26 | 42 | `fluent/fluent-bit` | `0.57.6` | tpl;capabilities;hooks;cluster-rbac |
 | 27 | 45 | `runix/pgadmin4` | `1.62.0` | tpl;capabilities;stateful-storage |
 

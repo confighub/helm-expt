@@ -50,18 +50,18 @@ spec:
     deferredVariants:
       []
   proofSummary:
-    adoptionBucket: "needs-useful-variant"
-    userStatus: "proof-grade-needs-user-shaped-variant"
-    strongestEvidence: "live-helm-vs-confighub-parity"
+    adoptionBucket: ""
+    userStatus: ""
+    strongestEvidence: ""
     proofLanes:
       renderParity: "1/1"
       inConfigHub: "1/1"
       localLive: "1/1"
       gitopsLive: "1/1"
       liveParity: "1/1"
-    featureSummary: "crds;extension-slots"
-    hardGap: "no-crds (template-baked CRDs; no clean chart toggle yet)"
-    nextAction: "add at least one user-shaped variant before catalog promotion"
+    featureSummary: "none-recorded"
+    hardGap: ""
+    nextAction: ""
   installerPackage:
     path: "packages/argo-cd/argocd-image-updater/1.2.2"
     ociRef: "oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.2.2@sha256:6e78d3e592eedcb265e4cff3d9a9982f7583e889ddcf6b2922ca82587c1c626b"

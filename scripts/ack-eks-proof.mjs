@@ -26,9 +26,20 @@ const chart = {
 
 const versionExpectations = {
   "1.16.3": { defaultObjects: 20, eksInferenceObjects: 20 },
+  "1.29.0": { defaultObjects: 20, eksInferenceObjects: 20 },
 };
-const artifactPackageSHA256 = "3d76c60ddb8f3272236e0408899eddbb1710f6f59c6464bda43162d94d8a6054";
-const artifactManifestDigest = "sha256:77d88dd5a04ccc913da49bdb19dc962c83ac67579c0ae061f8c2aaf5ed12365c";
+const artifactPins = {
+  "1.16.3": {
+    packageSHA256: "3d76c60ddb8f3272236e0408899eddbb1710f6f59c6464bda43162d94d8a6054",
+    manifestDigest: "sha256:77d88dd5a04ccc913da49bdb19dc962c83ac67579c0ae061f8c2aaf5ed12365c",
+  },
+  "1.29.0": {
+    packageSHA256: "3c63e06ce524349e4e444630a095ab325f50fd7009dbc36fc76b87b924ff2552",
+    manifestDigest: "sha256:68e77c7b4e3b92404948d7bd6d010932e418c55172bf630303c91917bd60835b",
+  },
+};
+if (!artifactPins[chart.version]) throw new Error(`ACK EKS ${chart.version} needs reviewed OCI artifact pins`);
+const { packageSHA256: artifactPackageSHA256, manifestDigest: artifactManifestDigest } = artifactPins[chart.version];
 const expected = reviewedExpectations("ack-eks", chart.version, versionExpectations, import.meta.url);
 
 // Raw values text captured verbatim from the lean entry's variants/<name>/values.yaml
@@ -162,7 +173,9 @@ runProofCli({
           url: `oci://public.ecr.aws/aws-controllers-k8s/eks-chart:${chart.version}`,
           packageSHA256: artifactPackageSHA256,
           manifestDigest: artifactManifestDigest,
-          note: "OCI manifest digest observed at the original eks-inference import; the tarball packageSHA256 is the render-time pin.",
+          note: chart.version === "1.16.3"
+            ? "OCI manifest digest observed at the original eks-inference import; the tarball packageSHA256 is the render-time pin."
+            : "OCI manifest digest observed from the named upstream version; its Helm chart layer digest matches the tarball packageSHA256 used as the render-time pin.",
         },
       },
     },
@@ -278,7 +291,7 @@ runProofCli({
         variant: "default",
         disposition: "chart-default-kept",
         reason:
-          "public.ecr.aws/aws-controllers-k8s/eks-controller at tag 1.16.3, pinned to appVersion; the tag is a version tag, not a digest; single image across both bases",
+          `public.ecr.aws/aws-controllers-k8s/eks-controller at tag ${chart.version}, pinned to appVersion; the tag is a version tag, not a digest; single image across both bases`,
       },
       {
         path: "featureGates",
@@ -303,7 +316,7 @@ runProofCli({
       category: "source-lock",
       status: "handled",
       evidence: "source-lock.yaml",
-      note: "artifact-addressed at oci://public.ecr.aws/aws-controllers-k8s/eks-chart version 1.16.3 with a recorded packageSHA256; the kit expresses exact-artifact pinning only through the HELM_EXPT_CHART_ARTIFACT_URL and HELM_EXPT_CHART_ARTIFACT_SHA256 env vars, so generate and verify runs must export both. The OCI manifestDigest has no kit field and is preserved in artifact-manifest-digest.yaml",
+      note: `artifact-addressed at oci://public.ecr.aws/aws-controllers-k8s/eks-chart version ${chart.version} with a recorded packageSHA256; the kit expresses exact-artifact pinning only through the HELM_EXPT_CHART_ARTIFACT_URL and HELM_EXPT_CHART_ARTIFACT_SHA256 env vars, so generate and verify runs must export both. The OCI manifestDigest has no kit field and is preserved in artifact-manifest-digest.yaml`,
     },
     {
       category: "dependency-lock",
@@ -356,17 +369,27 @@ runProofCli({
         "The chart comment recommends enabling leaderElection before raising deployment.replicas above 1; nothing in the templates enforces it.",
         "In the default base AWS_REGION renders empty; the controller then depends on ambient region configuration, and serviceAccount.annotations is the empty IRSA slot.",
         "This chart has no karpenter or NVIDIA/NFD surface; those caveats belong to sibling eks-inference charts, not this one.",
+        ...(chart.version === "1.29.0"
+          ? [
+              "Version 1.29.0 expands the existing v1alpha1 CRD schemas, including EKS Cluster deletion-protection/control-plane settings and PodIdentityAssociation workloadIdentityConfig; it also adds IAM workloadidentityproviders/templates get/list permissions and defaults --enable-cross-namespace to false. These are render-level changes; runtime upgrade compatibility has not been proven.",
+            ]
+          : []),
       ],
     },
     maintainedNotes: [
       "Both bases render exactly 20 objects: 10 CustomResourceDefinitions from crds/ plus a Deployment, a ServiceAccount named ack-eks-controller, 2 ClusterRoles, 2 ClusterRoleBindings, 3 Roles, and 1 RoleBinding.",
-      "The chart runs one image, public.ecr.aws/aws-controllers-k8s/eks-controller:1.16.3, with the tag pinned to appVersion.",
+      `The chart runs one image, public.ecr.aws/aws-controllers-k8s/eks-controller:${chart.version}, with the tag pinned to appVersion.`,
       "The witness counts zero hooks, zero lookups, zero resource-policy keep annotations, zero Capabilities branches, zero generated secrets, and zero subcharts; both flattening verdicts place the chart in the flatten-with-routes lane with the CRD ordering declaration as the one route.",
       "The chart's one weird thing is its env-var indirection: almost every values setting renders as an env var that the container args dereference by name, for example --aws-region \"$(AWS_REGION)\". This makes AWS_REGION addressable by name, which is why the eks-inference pipeline binds the region with set-env-var rather than a positional path.",
       "deletionPolicy defaults to delete, which removes the AWS resource before the Kubernetes resource. The eks-inference base pins retain because a pruned eks.services.k8s.aws/Cluster CR would tear down a live EKS control plane under a pruning reconciler.",
       "Eight of the ten CRDs are eks.services.k8s.aws kinds matching the reconcile.resources list; the other two (fieldexports, iamroleselectors) belong to the shared services.k8s.aws group.",
       "installScope cluster produces the ClusterRole and ClusterRoleBinding; namespace scope would replace the binding with per-namespace RoleBindings ranged over watchNamespace. Neither base exercises the namespace branch.",
       "The container runs with readOnlyRootFilesystem, runAsNonRoot, all capabilities dropped, and a RuntimeDefault seccomp profile.",
+      ...(chart.version === "1.29.0"
+        ? [
+            "Version 1.29.0 expands the existing v1alpha1 CRD schemas, including EKS Cluster deletion-protection/control-plane settings and PodIdentityAssociation workloadIdentityConfig; it adds IAM get/list access to workloadidentityproviders and workloadidentitytemplates, and changes --enable-cross-namespace from true to false. Render and package proofs do not establish runtime upgrade compatibility.",
+          ]
+        : []),
     ],
     knownControlPoints: [
       "source-lock",
@@ -384,14 +407,13 @@ runProofCli({
     scanGate: "warn-production-blocked",
     extraReadiness: {
       summary:
-        "Both bases render 20 objects deterministically from the artifact-addressed 1.16.3 package, and the flattening verdicts clear every quirk class except CRD ordering, which the shipped crds/controller split already routes. The default base audits the chart exactly as shipped, including deletionPolicy delete; the eks-inference base pins retain and defers aws.region to a placeholder filled per target. Nothing in either base depends on hooks, lookups, or generated secrets, so the flattened bundle equals the Helm render plus the ack-system Namespace support object.",
+        `Both bases render 20 objects deterministically from the artifact-addressed ${chart.version} package, and the flattening verdicts clear every quirk class except CRD ordering, which the shipped crds/controller split already routes. The default base audits the chart exactly as shipped, including deletionPolicy delete; the eks-inference base pins retain and defers aws.region to a placeholder filled per target. Nothing in either base depends on hooks, lookups, or generated secrets, so the flattened bundle equals the Helm render plus the ack-system Namespace support object.`,
     },
-    nextAction:
-      "promote beyond local-test only after the ack-system/aws-creds target Secret exists, the aws.region placeholder is bound per target, and the CRD ordering route ships with the bundle",
+    nextAction: `promote beyond local-test only after the ack-system/aws-creds target Secret exists, the aws.region placeholder is bound per target, and the CRD ordering route ships with the bundle${chart.version === "1.29.0" ? "; review the CRD schema and IAM permission changes, and establish runtime upgrade compatibility first" : ""}`,
   },
   readme: {
     intro:
-      "This is the promoted proof slice for the ACK service controller for Amazon EKS, pulled from oci://public.ecr.aws/aws-controllers-k8s/eks-chart at version tag 1.16.3 and pinned by packageSHA256. Both bases render 20 objects: ten CRDs (eight eks.services.k8s.aws kinds plus two shared services.k8s.aws kinds) and ten controller objects, of which six are namespaced in ack-system and four are cluster-scoped RBAC objects.",
+      `This is the promoted proof slice for the ACK service controller for Amazon EKS, pulled from oci://public.ecr.aws/aws-controllers-k8s/eks-chart at version tag ${chart.version} and pinned by packageSHA256. Both bases render 20 objects: ten CRDs (eight eks.services.k8s.aws kinds plus two shared services.k8s.aws kinds) and ten controller objects, of which six are namespaced in ack-system and four are cluster-scoped RBAC objects.`,
     proves: [
       "regular Helm output is preserved by `cub installer setup`, plus the explained Namespace support object;",
       "both bases render the same 20-object identity set deterministically under the pinned 1.31.0 capability profile;",
@@ -414,6 +436,10 @@ runProofCli({
     check(manifestDoc.kind === "ArtifactManifestDigest", "artifact-manifest-digest.yaml must be ArtifactManifestDigest");
     check(manifestDoc.spec.manifestDigest === artifactManifestDigest, "OCI manifest digest mismatch");
     check(manifestDoc.spec.packageSHA256 === artifactPackageSHA256, "artifact packageSHA256 mismatch");
+    const sourceLock = readYaml(join(root, "source-lock.yaml"));
+    check(manifestDoc.spec.url === `oci://public.ecr.aws/aws-controllers-k8s/eks-chart:${chart.version}`, "artifact manifest URL differs from the chart version");
+    check(sourceLock.spec.version === chart.version && sourceLock.spec.packageSHA256 === manifestDoc.spec.packageSHA256,
+      "artifact manifest pin differs from the rendered source lock");
     check(controlPoints.spec.points?.some((point) => point.category === "crd-policy"), "crd-policy control point missing");
     check(
       controlPoints.spec.points?.some((point) => point.category === "credentials-secrets"),

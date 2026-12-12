@@ -1,7 +1,22 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-11-28T17:17:02.920Z",
-  "changesSinceLastSurvey": [],
+  "observedAt": "2026-12-11T21:48:58.825Z",
+  "changesSinceLastSurvey": [
+    {
+      "chart": "gateway",
+      "version": "1.30.0",
+      "from": "unsigned",
+      "to": "unknown",
+      "reason": "unreachable"
+    },
+    {
+      "chart": "istiod",
+      "version": "1.30.0",
+      "from": "unsigned",
+      "to": "unknown",
+      "reason": "unreachable"
+    }
+  ],
   "method": "For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.",
   "repositories": 68,
   "charts": [
@@ -48,6 +63,18 @@
       "version": "10.20.0",
       "sourceType": "HelmChart",
       "tarball": "https://github.com/argoproj/argo-helm/releases/download/argo-cd-10.20.0/argo-cd-10.20.0.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/argo-cd/argo-cd/10.20.9/source-lock.yaml",
+      "repositoryURL": "https://argoproj.github.io/argo-helm",
+      "chart": "argo-cd",
+      "version": "10.20.9",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/argoproj/argo-helm/releases/download/argo-cd-10.20.9/argo-cd-10.20.9.tgz",
       "provStatus": 200,
       "provenance": "signed",
       "reason": "provenance-file-published",
@@ -150,6 +177,18 @@
       "detail": ""
     },
     {
+      "lock": "recipes/argo-cd/argocd-image-updater/1.5.1/source-lock.yaml",
+      "repositoryURL": "https://argoproj.github.io/argo-helm",
+      "chart": "argocd-image-updater",
+      "version": "1.5.1",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/argoproj/argo-helm/releases/download/argocd-image-updater-1.5.1/argocd-image-updater-1.5.1.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
       "lock": "recipes/autoscaler/cluster-autoscaler/9.57.0/source-lock.yaml",
       "repositoryURL": "https://kubernetes.github.io/autoscaler",
       "chart": "cluster-autoscaler",
@@ -188,6 +227,16 @@
       "repositoryURL": "oci://public.ecr.aws/aws-controllers-k8s",
       "chart": "eks-chart",
       "version": "1.16.3",
+      "sourceType": "HelmChart",
+      "provenance": "unknown",
+      "reason": "oci",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/aws-controllers-k8s/eks-chart/1.29.0/source-lock.yaml",
+      "repositoryURL": "oci://public.ecr.aws/aws-controllers-k8s",
+      "chart": "eks-chart",
+      "version": "1.29.0",
       "sourceType": "HelmChart",
       "provenance": "unknown",
       "reason": "oci",
@@ -240,6 +289,18 @@
       "detail": ""
     },
     {
+      "lock": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0/source-lock.yaml",
+      "repositoryURL": "https://kubernetes-sigs.github.io/aws-ebs-csi-driver",
+      "chart": "aws-ebs-csi-driver",
+      "version": "2.69.0",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/kubernetes-sigs/aws-ebs-csi-driver/releases/download/helm-chart-aws-ebs-csi-driver-2.69.0/aws-ebs-csi-driver-2.69.0.tgz",
+      "provStatus": 404,
+      "provenance": "unsigned",
+      "reason": "no-provenance-file",
+      "detail": ""
+    },
+    {
       "lock": "recipes/bitnami/apache/11.4.29/source-lock.yaml",
       "repositoryURL": "https://charts.bitnami.com/bitnami",
       "chart": "apache",
@@ -279,6 +340,17 @@
       "version": "8.5.5",
       "sourceType": "HelmChart",
       "tarball": "oci://registry-1.docker.io/bitnamicharts/memcached:8.5.5",
+      "provenance": "unknown",
+      "reason": "oci-hosted-chart",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/bitnami/memcached/8.8.10/source-lock.yaml",
+      "repositoryURL": "https://charts.bitnami.com/bitnami",
+      "chart": "memcached",
+      "version": "8.8.10",
+      "sourceType": "HelmChart",
+      "tarball": "oci://registry-1.docker.io/bitnamicharts/memcached:8.8.10",
       "provenance": "unknown",
       "reason": "oci-hosted-chart",
       "detail": ""
@@ -339,6 +411,17 @@
       "detail": ""
     },
     {
+      "lock": "recipes/bitnami/mongodb/20.0.26/source-lock.yaml",
+      "repositoryURL": "https://charts.bitnami.com/bitnami",
+      "chart": "mongodb",
+      "version": "20.0.26",
+      "sourceType": "HelmChart",
+      "tarball": "oci://registry-1.docker.io/bitnamicharts/mongodb:20.0.26",
+      "provenance": "unknown",
+      "reason": "oci-hosted-chart",
+      "detail": ""
+    },
+    {
       "lock": "recipes/bitnami/mysql/14.0.3/source-lock.yaml",
       "repositoryURL": "https://charts.bitnami.com/bitnami",
       "chart": "mysql",
@@ -394,6 +477,17 @@
       "detail": ""
     },
     {
+      "lock": "recipes/bitnami/nginx/25.2.22/source-lock.yaml",
+      "repositoryURL": "https://charts.bitnami.com/bitnami",
+      "chart": "nginx",
+      "version": "25.2.22",
+      "sourceType": "HelmChart",
+      "tarball": "oci://registry-1.docker.io/bitnamicharts/nginx:25.2.22",
+      "provenance": "unknown",
+      "reason": "oci-hosted-chart",
+      "detail": ""
+    },
+    {
       "lock": "recipes/bitnami/opensearch/2.0.10/source-lock.yaml",
       "repositoryURL": "https://charts.bitnami.com/bitnami",
       "chart": "opensearch",
@@ -422,6 +516,17 @@
       "version": "18.12.28",
       "sourceType": "HelmChart",
       "tarball": "oci://registry-1.docker.io/bitnamicharts/postgresql:18.12.28",
+      "provenance": "unknown",
+      "reason": "oci-hosted-chart",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/bitnami/postgresql/18.12.33/source-lock.yaml",
+      "repositoryURL": "https://charts.bitnami.com/bitnami",
+      "chart": "postgresql",
+      "version": "18.12.33",
+      "sourceType": "HelmChart",
+      "tarball": "oci://registry-1.docker.io/bitnamicharts/postgresql:18.12.33",
       "provenance": "unknown",
       "reason": "oci-hosted-chart",
       "detail": ""
@@ -1108,11 +1213,9 @@
       "chart": "gateway",
       "version": "1.30.0",
       "sourceType": "HelmChart",
-      "tarball": "https://istio-release.storage.googleapis.com/charts/gateway-1.30.0.tgz",
-      "provStatus": 404,
-      "provenance": "unsigned",
-      "reason": "no-provenance-file",
-      "detail": ""
+      "provenance": "unknown",
+      "reason": "unreachable",
+      "detail": 403
     },
     {
       "lock": "recipes/istio/istiod/1.30.0/source-lock.yaml",
@@ -1120,11 +1223,9 @@
       "chart": "istiod",
       "version": "1.30.0",
       "sourceType": "HelmChart",
-      "tarball": "https://istio-release.storage.googleapis.com/charts/istiod-1.30.0.tgz",
-      "provStatus": 404,
-      "provenance": "unsigned",
-      "reason": "no-provenance-file",
-      "detail": ""
+      "provenance": "unknown",
+      "reason": "unreachable",
+      "detail": 403
     },
     {
       "lock": "recipes/jaegertracing/jaeger-operator/2.57.0/source-lock.yaml",

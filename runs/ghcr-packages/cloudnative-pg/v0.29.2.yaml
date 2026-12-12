@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "cloudnative-pg"
+spec:
+  chart: "cloudnative-pg/cloudnative-pg"
+  version: "0.29.2"
+  packagePath: "packages/cloudnative-pg/cloudnative-pg/0.29.2"
+  tag: "v0.29.2"
+  reference: "ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.29.2"
+  immutableReference: "ghcr.io/confighub/workshop-packages/cloudnative-pg@sha256:e541c382f0afe46fd75bf1cc8064c32a89bb4c76498a8b54cf2bb9e1ca60e35d"
+  manifestDigest: "sha256:e541c382f0afe46fd75bf1cc8064c32a89bb4c76498a8b54cf2bb9e1ca60e35d"
+  layerDigest: "sha256:9a2015fa07929a00d67364db3c98ba920ac47c4984f352c9e45716151f23319e"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.29.2 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:e541c382f0afe46fd75bf1cc8064c32a89bb4c76498a8b54cf2bb9e1ca60e35d"
+  observedAt: "2026-12-11T21:19:38.641Z"
+status:
+  result: "pass"

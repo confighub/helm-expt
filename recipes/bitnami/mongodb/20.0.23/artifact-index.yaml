@@ -1,0 +1,226 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "bitnami-mongodb-20.0.23"
+  chart: "bitnami/mongodb"
+  version: "20.0.23"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "bitnami/mongodb"
+    version: "20.0.23"
+    appVersion: "9.0.8"
+    sourceLock: "recipes/bitnami/mongodb/20.0.23/source-lock.yaml"
+    dependencyLock: "recipes/bitnami/mongodb/20.0.23/dependency-lock.yaml"
+    repository: "https://charts.bitnami.com/bitnami"
+    packageSHA256: "f5f95b56730e8d53ef541465618acd3734794093d83ba95e2e3235531ea97175"
+  recipe:
+    path: "recipes/bitnami/mongodb/20.0.23/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/bitnami/mongodb/20.0.23/helm-plan.yaml"
+    chartDossier: "recipes/bitnami/mongodb/20.0.23/chart-dossier.yaml"
+    controlPoints: "recipes/bitnami/mongodb/20.0.23/control-points.yaml"
+    valueModel: "recipes/bitnami/mongodb/20.0.23/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/bitnami/mongodb/20.0.23/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "dependency-lock"
+      - "generated-facts"
+      - "hook-policy"
+      - "image-digest"
+      - "installer-support-object"
+      - "network-policy"
+      - "pdb-policy"
+      - "pvc-policy"
+      - "replicaset-topology"
+      - "source-lock"
+      - "stateful-workload"
+      - "target-facts"
+      - "tpl"
+  catalogStatus:
+    path: "recipes/bitnami/mongodb/20.0.23/catalog-status.yaml"
+    status: "catalog-candidate"
+    supportLevel: "promotion-review-needed"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "static-passwords"
+      - "existing-secret-replicaset"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: ""
+    userStatus: ""
+    strongestEvidence: ""
+    proofLanes:
+      renderParity: "2/2"
+      inConfigHub: "0/2"
+      localLive: "0/2"
+      gitopsLive: "0/2"
+      liveParity: "0/2"
+    featureSummary: "none-recorded"
+    hardGap: ""
+    nextAction: ""
+  installerPackage:
+    path: "packages/bitnami/mongodb/20.0.23"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/mongodb:v20.0.23@sha256:c52875cc14632b2be83e2c5b8a5ce3883846933cedbe7402c5855ba1f9495019"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/mongodb:v20.0.23"
+    manifestDigest: "sha256:c52875cc14632b2be83e2c5b8a5ce3883846933cedbe7402c5855ba1f9495019"
+    layerDigest: "sha256:a5c47dc584ce339c23ac285d0c9898d55a736ef7d0b6c2275108112f3c6ec075"
+    publicationReceipt: "runs/ghcr-packages/mongodb/v20.0.23.yaml"
+    name: "mongodb"
+    tag: "v20.0.23"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/mongodb:v20.0.23 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/mongodb@sha256:c52875cc14632b2be83e2c5b8a5ce3883846933cedbe7402c5855ba1f9495019"
+    installer: "packages/bitnami/mongodb/20.0.23/installer.yaml"
+    receipt: "recipes/bitnami/mongodb/20.0.23/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "893fb5f04206e40522ebd470c4f4e85b66bd0e98ebd58c3d2418b1209671d426"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "static-passwords"
+        path: "packages/bitnami/mongodb/20.0.23/bases/static-passwords"
+        default: true
+        description: "mongodb generated passwords variant rendered from bitnami/mongodb@20.0.23"
+      -
+        name: "existing-secret-replicaset"
+        path: "packages/bitnami/mongodb/20.0.23/bases/existing-secret-replicaset"
+        default: false
+        description: "mongodb existing Secret replica set variant rendered from bitnami/mongodb@20.0.23"
+  variants:
+    -
+      name: "static-passwords"
+      variant: "recipes/bitnami/mongodb/20.0.23/variants/static-passwords/variant.yaml"
+      namespace: "mongodb"
+      releaseName: "mongodb"
+      valuesProfile: "recipes/bitnami/mongodb/20.0.23/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "static-passwords"
+        path: "packages/bitnami/mongodb/20.0.23/bases/static-passwords"
+        default: true
+        description: "mongodb generated passwords variant rendered from bitnami/mongodb@20.0.23"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/mongodb:v20.0.23@sha256:c52875cc14632b2be83e2c5b8a5ce3883846933cedbe7402c5855ba1f9495019 --base static-passwords --work-dir <tmp> --non-interactive --namespace mongodb"
+        helmReleaseObjectCount: 8
+        cubInstallObjectCountIncludingSupport: 9
+        semanticObjectMatches: "8/8"
+        separatedSecretCount: 1
+        allowedCubOnlyObjects:
+          - "v1|Namespace||mongodb"
+      revisions:
+        -
+          name: "static-passwords-r001"
+          revision: "r001"
+          variantRevision: "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/variant-revision.yaml"
+          digest: "d2d0dcf1f8a4b26a8b27734cff1f3e11d47e05fc2a0687ea6f33e66ab15484a1"
+          renderedObjectSetSHA256: "e2166c58b0354eff7cd78daa6c41aacf9ac47e61b9532091914e6f99fd516cf6"
+          renderedObjects: "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/rendered/object-inventory.yaml"
+          objectCount: 8
+          helmObjectCount: 8
+          cubInstallObjectCountIncludingSupport: 9
+          semanticObjectMatches: "8/8"
+          separatedSecretFiles: 1
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "e2166c58b0354eff7cd78daa6c41aacf9ac47e61b9532091914e6f99fd516cf6"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "e2166c58b0354eff7cd78daa6c41aacf9ac47e61b9532091914e6f99fd516cf6"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "e2166c58b0354eff7cd78daa6c41aacf9ac47e61b9532091914e6f99fd516cf6"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "e2166c58b0354eff7cd78daa6c41aacf9ac47e61b9532091914e6f99fd516cf6"
+    -
+      name: "existing-secret-replicaset"
+      variant: "recipes/bitnami/mongodb/20.0.23/variants/existing-secret-replicaset/variant.yaml"
+      namespace: "mongodb"
+      releaseName: "mongodb"
+      valuesProfile: "recipes/bitnami/mongodb/20.0.23/effective-values-existing-secret-replicaset.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredSecrets:
+          -
+            keys:
+              - "mongodb-root-password"
+              - "mongodb-replica-set-key"
+            name: "mongodb-auth"
+            namespace: "mongodb"
+            purpose: "MongoDB root password and MongoDB-valid replica-set key"
+      targetFactSummary: "required Secret mongodb/mongodb-auth keys mongodb-root-password,mongodb-replica-set-key"
+      packageBase:
+        name: "existing-secret-replicaset"
+        path: "packages/bitnami/mongodb/20.0.23/bases/existing-secret-replicaset"
+        default: false
+        description: "mongodb existing Secret replica set variant rendered from bitnami/mongodb@20.0.23"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/mongodb:v20.0.23@sha256:c52875cc14632b2be83e2c5b8a5ce3883846933cedbe7402c5855ba1f9495019 --base existing-secret-replicaset --work-dir <tmp> --non-interactive --namespace mongodb"
+        helmReleaseObjectCount: 10
+        cubInstallObjectCountIncludingSupport: 11
+        semanticObjectMatches: "10/10"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||mongodb"
+      revisions:
+        -
+          name: "existing-secret-replicaset-r001"
+          revision: "r001"
+          variantRevision: "recipes/bitnami/mongodb/20.0.23/revisions/existing-secret-replicaset/r001/variant-revision.yaml"
+          digest: "6881cdbd6a423275c67d1aa09eebab1c7836a05ad285bf1d731aebbbdf2c16eb"
+          renderedObjectSetSHA256: "d0e85709f4d06edfcd6a001a5f87d6e1d311172931a5ae0131d0efa921f24e31"
+          renderedObjects: "recipes/bitnami/mongodb/20.0.23/revisions/existing-secret-replicaset/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/bitnami/mongodb/20.0.23/revisions/existing-secret-replicaset/r001/rendered/object-inventory.yaml"
+          objectCount: 10
+          helmObjectCount: 10
+          cubInstallObjectCountIncludingSupport: 11
+          semanticObjectMatches: "10/10"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/bitnami/mongodb/20.0.23/revisions/existing-secret-replicaset/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "d0e85709f4d06edfcd6a001a5f87d6e1d311172931a5ae0131d0efa921f24e31"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/bitnami/mongodb/20.0.23/revisions/existing-secret-replicaset/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "d0e85709f4d06edfcd6a001a5f87d6e1d311172931a5ae0131d0efa921f24e31"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/bitnami/mongodb/20.0.23/revisions/existing-secret-replicaset/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "d0e85709f4d06edfcd6a001a5f87d6e1d311172931a5ae0131d0efa921f24e31"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/bitnami/mongodb/20.0.23/revisions/existing-secret-replicaset/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "d0e85709f4d06edfcd6a001a5f87d6e1d311172931a5ae0131d0efa921f24e31"

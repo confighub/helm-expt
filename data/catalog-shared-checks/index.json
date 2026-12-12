@@ -1,6 +1,6 @@
 {
   "schemaVersion": "catalog-shared-check-index-v1",
-  "generatedAt": "2026-11-27T20:43:31Z",
+  "generatedAt": "2026-12-12T18:08:29Z",
   "scope": "Exact rendered Kubernetes objects for every maintained Helm base revision under recipes/.",
   "authority": "advisory-local-check",
   "scanner": {
@@ -13,14 +13,14 @@
     "catalogSHA256": "7ff79a126ad99bba2505fec8b2b7711c03f50eb362141128ec1c83e27a5036ba"
   },
   "summary": {
-    "configurations": 346,
-    "configurationsWithFindings": 333,
+    "configurations": 378,
+    "configurationsWithFindings": 365,
     "configurationsWithoutFindings": 13,
-    "findings": 3733,
+    "findings": 4009,
     "severityCounts": {
-      "critical": 994,
-      "warning": 2130,
-      "info": 609
+      "critical": 1061,
+      "warning": 2274,
+      "info": 674
     },
     "distinctControls": 48
   },
@@ -29,71 +29,78 @@
       "id": "CCVE-2025-3746",
       "name": "Deployment does not disable automountServiceAccountToken",
       "severity": "warning",
-      "configurationCount": 244,
-      "findingCount": 455
+      "configurationCount": 262,
+      "findingCount": 489
     },
     {
       "id": "CCVE-2025-3740",
       "name": "Deployment explicitly sets replicas to 1",
       "severity": "info",
-      "configurationCount": 243,
-      "findingCount": 434
+      "configurationCount": 267,
+      "findingCount": 478
     },
     {
       "id": "CCVE-2025-3728",
       "name": "Deployment containers omit resource limits",
       "severity": "warning",
-      "configurationCount": 163,
-      "findingCount": 303
+      "configurationCount": 176,
+      "findingCount": 336
     },
     {
       "id": "CCVE-2025-3732",
       "name": "Deployment containers omit resource requests",
       "severity": "warning",
-      "configurationCount": 148,
-      "findingCount": 283
+      "configurationCount": 158,
+      "findingCount": 313
     },
     {
       "id": "CCVE-2025-4078",
       "name": "ClusterRole grants secrets read permissions",
       "severity": "critical",
-      "configurationCount": 133,
-      "findingCount": 254
+      "configurationCount": 146,
+      "findingCount": 286
     },
     {
       "id": "CCVE-2025-4005",
       "name": "Volume argocd-repo-server-tls references Secret argocd/argocd-repo-server-tls which is not present in scanned documents",
       "severity": "warning",
-      "configurationCount": 61,
-      "findingCount": 163
+      "configurationCount": 67,
+      "findingCount": 177
     },
     {
       "id": "CCVE-2025-3745",
       "name": "emptyDir volume has no sizeLimit",
       "severity": "info",
-      "configurationCount": 112,
-      "findingCount": 155
+      "configurationCount": 127,
+      "findingCount": 176
     },
     {
       "id": "CCVE-2025-3735",
       "name": "Container does not enforce readOnlyRootFilesystem",
       "severity": "warning",
-      "configurationCount": 137,
-      "findingCount": 148
+      "configurationCount": 140,
+      "findingCount": 151
     },
     {
       "id": "CCVE-2025-3758",
       "name": "DaemonSet does not disable automountServiceAccountToken",
       "severity": "warning",
-      "configurationCount": 70,
-      "findingCount": 134
+      "configurationCount": 72,
+      "findingCount": 138
     },
     {
       "id": "CCVE-2025-3736",
       "name": "Container does not drop ALL capabilities",
       "severity": "warning",
-      "configurationCount": 101,
-      "findingCount": 113
+      "configurationCount": 103,
+      "findingCount": 115
+    },
+    {
+      "id": "CCVE-2025-3755",
+      "name": "DaemonSet container does not set runAsNonRoot",
+      "severity": "critical",
+      "configurationCount": 49,
+      "findingCount": 112
     },
     {
       "id": "CCVE-2025-3734",
@@ -101,13 +108,6 @@
       "severity": "critical",
       "configurationCount": 99,
       "findingCount": 110
-    },
-    {
-      "id": "CCVE-2025-3755",
-      "name": "DaemonSet container does not set runAsNonRoot",
-      "severity": "critical",
-      "configurationCount": 47,
-      "findingCount": 108
     },
     {
       "id": "CCVE-2025-3733",
@@ -120,8 +120,8 @@
       "id": "CCVE-2025-4075",
       "name": "ClusterRole grants nodes/proxy enabling Kubelet API RCE",
       "severity": "critical",
-      "configurationCount": 63,
-      "findingCount": 81
+      "configurationCount": 65,
+      "findingCount": 85
     },
     {
       "id": "CCVE-2025-3726",
@@ -134,8 +134,8 @@
       "id": "CCVE-2025-4076",
       "name": "ClusterRoleBinding binds nodes/proxy ClusterRole to subjects",
       "severity": "critical",
-      "configurationCount": 62,
-      "findingCount": 76
+      "configurationCount": 64,
+      "findingCount": 80
     },
     {
       "id": "CCVE-2025-4001",
@@ -148,8 +148,15 @@
       "id": "CCVE-2025-3752",
       "name": "StatefulSet does not disable automountServiceAccountToken",
       "severity": "warning",
-      "configurationCount": 42,
-      "findingCount": 55
+      "configurationCount": 44,
+      "findingCount": 57
+    },
+    {
+      "id": "CCVE-2025-5013",
+      "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+      "severity": "warning",
+      "configurationCount": 47,
+      "findingCount": 57
     },
     {
       "id": "CCVE-2025-3756",
@@ -159,11 +166,11 @@
       "findingCount": 52
     },
     {
-      "id": "CCVE-2025-5013",
-      "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
-      "severity": "warning",
-      "configurationCount": 41,
-      "findingCount": 51
+      "id": "CCVE-2025-4081",
+      "name": "ClusterRole uses wildcard resources with broad verbs",
+      "severity": "critical",
+      "configurationCount": 27,
+      "findingCount": 47
     },
     {
       "id": "CCVE-2025-3757",
@@ -173,46 +180,46 @@
       "findingCount": 46
     },
     {
-      "id": "CCVE-2025-4081",
-      "name": "ClusterRole uses wildcard resources with broad verbs",
-      "severity": "critical",
-      "configurationCount": 25,
-      "findingCount": 43
-    },
-    {
       "id": "CCVE-2025-3749",
       "name": "StatefulSet containers omit resource limits",
       "severity": "warning",
-      "configurationCount": 37,
-      "findingCount": 42
+      "configurationCount": 39,
+      "findingCount": 44
     },
     {
       "id": "CCVE-2025-4079",
       "name": "ClusterRole grants serviceaccounts/token create",
       "severity": "critical",
-      "configurationCount": 29,
-      "findingCount": 40
-    },
-    {
-      "id": "CCVE-2025-3750",
-      "name": "StatefulSet containers omit resource requests",
-      "severity": "warning",
-      "configurationCount": 37,
-      "findingCount": 38
+      "configurationCount": 33,
+      "findingCount": 44
     },
     {
       "id": "CCVE-2025-3743",
       "name": "Deployment uses Recreate strategy",
       "severity": "warning",
-      "configurationCount": 35,
-      "findingCount": 37
+      "configurationCount": 39,
+      "findingCount": 41
+    },
+    {
+      "id": "CCVE-2025-3750",
+      "name": "StatefulSet containers omit resource requests",
+      "severity": "warning",
+      "configurationCount": 39,
+      "findingCount": 40
     },
     {
       "id": "CCVE-2025-4080",
       "name": "ClusterRole grants CSR approval update permissions",
       "severity": "critical",
-      "configurationCount": 21,
-      "findingCount": 35
+      "configurationCount": 23,
+      "findingCount": 39
+    },
+    {
+      "id": "CCVE-2025-4077",
+      "name": "ClusterRole grants pods/exec create",
+      "severity": "critical",
+      "configurationCount": 32,
+      "findingCount": 34
     },
     {
       "id": "CCVE-2025-0043",
@@ -222,11 +229,11 @@
       "findingCount": 32
     },
     {
-      "id": "CCVE-2025-4077",
-      "name": "ClusterRole grants pods/exec create",
+      "id": "CCVE-2025-5019",
+      "name": "Workload stores a sensitive environment value directly",
       "severity": "critical",
-      "configurationCount": 29,
-      "findingCount": 31
+      "configurationCount": 18,
+      "findingCount": 27
     },
     {
       "id": "CCVE-2025-2704",
@@ -243,18 +250,11 @@
       "findingCount": 22
     },
     {
-      "id": "CCVE-2025-5019",
-      "name": "Workload stores a sensitive environment value directly",
-      "severity": "critical",
-      "configurationCount": 14,
-      "findingCount": 21
-    },
-    {
       "id": "CCVE-2025-1741",
       "name": "Webhook timeout value too high blocks cluster upgrades",
       "severity": "warning",
-      "configurationCount": 9,
-      "findingCount": 15
+      "configurationCount": 12,
+      "findingCount": 21
     },
     {
       "id": "CCVE-2025-3176",
@@ -269,6 +269,13 @@
       "severity": "info",
       "configurationCount": 9,
       "findingCount": 9
+    },
+    {
+      "id": "CCVE-2025-3201",
+      "name": "IngressClass not found when Ingress specifies ingressClassName",
+      "severity": "critical",
+      "configurationCount": 8,
+      "findingCount": 8
     },
     {
       "id": "CCVE-2025-3748",
@@ -306,11 +313,11 @@
       "findingCount": 6
     },
     {
-      "id": "CCVE-2025-3201",
-      "name": "IngressClass not found when Ingress specifies ingressClassName",
-      "severity": "critical",
-      "configurationCount": 6,
-      "findingCount": 6
+      "id": "CCVE-2025-3731",
+      "name": "Container image uses latest tag or has no tag",
+      "severity": "warning",
+      "configurationCount": 5,
+      "findingCount": 5
     },
     {
       "id": "CCVE-2025-3754",
@@ -338,13 +345,6 @@
       "name": "RoleBinding to non-existent ClusterRole creates security risk",
       "severity": "critical",
       "configurationCount": 2,
-      "findingCount": 3
-    },
-    {
-      "id": "CCVE-2025-3731",
-      "name": "Container image uses latest tag or has no tag",
-      "severity": "warning",
-      "configurationCount": 3,
       "findingCount": 3
     },
     {
@@ -1443,6 +1443,254 @@
       "renderPath": "recipes/argo-cd/argo-cd/10.20.0/revisions/no-crds/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/argo-cd/argo-cd/10.20.0/revisions/no-crds/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/argo-cd-argo-cd-10-20-0-no-crds.json"
+    },
+    {
+      "id": "argo-cd-argo-cd-10-20-9-default",
+      "chart": "argo-cd/argo-cd",
+      "version": "10.20.9",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 47,
+      "severityCounts": {
+        "critical": 12,
+        "warning": 25,
+        "info": 10
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4075",
+          "name": "ClusterRole grants nodes/proxy enabling Kubelet API RCE",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4076",
+          "name": "ClusterRoleBinding binds nodes/proxy ClusterRole to subjects",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4080",
+          "name": "ClusterRole grants CSR approval update permissions",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4081",
+          "name": "ClusterRole uses wildcard resources with broad verbs",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4077",
+          "name": "ClusterRole grants pods/exec create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4079",
+          "name": "ClusterRole grants serviceaccounts/token create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-4005",
+          "name": "Volume argocd-repo-server-tls references Secret argocd/argocd-repo-server-tls which is not present in scanned documents",
+          "severity": "warning",
+          "count": 5
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 4
+        },
+        {
+          "id": "CCVE-2025-3743",
+          "name": "Deployment uses Recreate strategy",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3749",
+          "name": "StatefulSet containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3750",
+          "name": "StatefulSet containers omit resource requests",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3752",
+          "name": "StatefulSet does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 4
+        }
+      ],
+      "objectCount": 54,
+      "objectSetSHA256": "sha256:8bd12fabaf6a62abacc03f406738635bc6ab8ed063b86438024e5357da658fd1",
+      "renderFileSHA256": "sha256:c3d77c50e1f94d4530cca9d7c23b97f5c60fe295b6b458617f48b9a37f8284eb",
+      "scanTime": "2026-12-12T18:07:00Z",
+      "renderPath": "recipes/argo-cd/argo-cd/10.20.9/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/argo-cd/argo-cd/10.20.9/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/argo-cd-argo-cd-10-20-9-default.json"
+    },
+    {
+      "id": "argo-cd-argo-cd-10-20-9-no-crds",
+      "chart": "argo-cd/argo-cd",
+      "version": "10.20.9",
+      "base": "no-crds",
+      "outcome": "findings",
+      "findingCount": 47,
+      "severityCounts": {
+        "critical": 12,
+        "warning": 25,
+        "info": 10
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4075",
+          "name": "ClusterRole grants nodes/proxy enabling Kubelet API RCE",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4076",
+          "name": "ClusterRoleBinding binds nodes/proxy ClusterRole to subjects",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4080",
+          "name": "ClusterRole grants CSR approval update permissions",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4081",
+          "name": "ClusterRole uses wildcard resources with broad verbs",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4077",
+          "name": "ClusterRole grants pods/exec create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4079",
+          "name": "ClusterRole grants serviceaccounts/token create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-4005",
+          "name": "Volume argocd-repo-server-tls references Secret argocd/argocd-repo-server-tls which is not present in scanned documents",
+          "severity": "warning",
+          "count": 5
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 4
+        },
+        {
+          "id": "CCVE-2025-3743",
+          "name": "Deployment uses Recreate strategy",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3749",
+          "name": "StatefulSet containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3750",
+          "name": "StatefulSet containers omit resource requests",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3752",
+          "name": "StatefulSet does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 4
+        }
+      ],
+      "objectCount": 51,
+      "objectSetSHA256": "sha256:c9565672ab00e4828f168bd4878a2f11a96ca583fca499c78347f3e0145838a1",
+      "renderFileSHA256": "sha256:8e891703463abd69c2000e0504107bed70906b02c236d7bce3dcb1dec2240fcd",
+      "scanTime": "2026-12-12T18:07:01Z",
+      "renderPath": "recipes/argo-cd/argo-cd/10.20.9/revisions/no-crds/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/argo-cd/argo-cd/10.20.9/revisions/no-crds/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/argo-cd-argo-cd-10-20-9-no-crds.json"
     },
     {
       "id": "argo-cd-argo-cd-10-7-0-default",
@@ -2773,6 +3021,134 @@
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/argo-cd-argocd-image-updater-1-2-2-default.json"
     },
     {
+      "id": "argo-cd-argocd-image-updater-1-5-0-default",
+      "chart": "argo-cd/argocd-image-updater",
+      "version": "1.5.0",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 7,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 5,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3743",
+          "name": "Deployment uses Recreate strategy",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4005",
+          "name": "Volume argocd-image-updater-tls references Secret default/argocd-image-updater-tls which is not present in scanned documents",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 11,
+      "objectSetSHA256": "sha256:c2be34afa4b3beaa47377d834d4915b6ae0f3c2223fe3a81681479ceae5a4e53",
+      "renderFileSHA256": "sha256:d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009",
+      "scanTime": "2026-12-12T18:07:07Z",
+      "renderPath": "recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/argo-cd-argocd-image-updater-1-5-0-default.json"
+    },
+    {
+      "id": "argo-cd-argocd-image-updater-1-5-1-default",
+      "chart": "argo-cd/argocd-image-updater",
+      "version": "1.5.1",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 7,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 5,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3743",
+          "name": "Deployment uses Recreate strategy",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4005",
+          "name": "Volume argocd-image-updater-tls references Secret argocd-image-updater/argocd-image-updater-tls which is not present in scanned documents",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 11,
+      "objectSetSHA256": "sha256:5f77048dbe57b4b62887080e43eac55bebfe45c9eb6a2dc9c86bc4227008de75",
+      "renderFileSHA256": "sha256:fe91bde9b4f77c42423b7df614186fd23c0622766f22846015bf1c9e37b29d1b",
+      "scanTime": "2026-12-12T18:07:08Z",
+      "renderPath": "recipes/argo-cd/argocd-image-updater/1.5.1/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/argo-cd/argocd-image-updater/1.5.1/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/argo-cd-argocd-image-updater-1-5-1-default.json"
+    },
+    {
       "id": "autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed",
       "chart": "autoscaler/cluster-autoscaler",
       "version": "9.57.0",
@@ -3146,6 +3522,86 @@
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-controllers-k8s-eks-chart-1-16-3-eks-inference.json"
     },
     {
+      "id": "aws-controllers-k8s-eks-chart-1-29-0-default",
+      "chart": "aws-controllers-k8s/eks-chart",
+      "version": "1.29.0",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 1,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 20,
+      "objectSetSHA256": "sha256:8399d6fe9c6649d471e045f8f630650d1306bc4e1d0643b18ffd716d71ea410f",
+      "renderFileSHA256": "sha256:ed0604d107727568b9b24d4e523fc93b3e421870a181ea216106d2c21dea8d26",
+      "scanTime": "2026-12-12T18:07:12Z",
+      "renderPath": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-controllers-k8s-eks-chart-1-29-0-default.json"
+    },
+    {
+      "id": "aws-controllers-k8s-eks-chart-1-29-0-eks-inference",
+      "chart": "aws-controllers-k8s/eks-chart",
+      "version": "1.29.0",
+      "base": "eks-inference",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 1,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 20,
+      "objectSetSHA256": "sha256:3595f4454fc1f6e8eff0f8fab01ba12c8b0c70f44ba154c00e37a4c0b47f60f1",
+      "renderFileSHA256": "sha256:567aedaf17cdc8b565049216752ef237da10fd33e7d9f5d6a888a6b60c509a7f",
+      "scanTime": "2026-12-12T18:07:13Z",
+      "renderPath": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-controllers-k8s-eks-chart-1-29-0-eks-inference.json"
+    },
+    {
       "id": "aws-controllers-k8s-iam-chart-1-7-3-default",
       "chart": "aws-controllers-k8s/iam-chart",
       "version": "1.7.3",
@@ -3432,6 +3888,110 @@
       "renderPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.60.1/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.60.1/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-ebs-csi-driver-aws-ebs-csi-driver-2-60-1-default.json"
+    },
+    {
+      "id": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1-default",
+      "chart": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+      "version": "2.68.1",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 7,
+      "severityCounts": {
+        "critical": 2,
+        "warning": 4,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3755",
+          "name": "DaemonSet container does not set runAsNonRoot",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3758",
+          "name": "DaemonSet does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3736",
+          "name": "Container does not drop ALL capabilities",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 21,
+      "objectSetSHA256": "sha256:7e782788473b3b798285adf4319e27ecdcba93c1096acf69ebb876d0ab1bd68f",
+      "renderFileSHA256": "sha256:5bcd714e56c4544da0b2179c24df84a49ae3677295d54476457f58254dbe31b0",
+      "scanTime": "2026-12-12T18:07:16Z",
+      "renderPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1-default.json"
+    },
+    {
+      "id": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0-default",
+      "chart": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+      "version": "2.69.0",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 7,
+      "severityCounts": {
+        "critical": 2,
+        "warning": 4,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3755",
+          "name": "DaemonSet container does not set runAsNonRoot",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3758",
+          "name": "DaemonSet does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3736",
+          "name": "Container does not drop ALL capabilities",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 21,
+      "objectSetSHA256": "sha256:9a84a6a20fa5f8630c52dd32b216e454eb7fe8df5ec93368371955921cbc5e39",
+      "renderFileSHA256": "sha256:0f7cc6b909040a3f42d51ec61f02cf14202a987860f6a4df7c2e9b215ed43488",
+      "scanTime": "2026-12-12T18:07:16Z",
+      "renderPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0-default.json"
     },
     {
       "id": "bitnami-apache-11-4-29-default",
@@ -3782,6 +4342,86 @@
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-memcached-8-5-5-default.json"
     },
     {
+      "id": "bitnami-memcached-8-8-10-default",
+      "chart": "bitnami/memcached",
+      "version": "8.8.10",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3731",
+          "name": "Container image uses latest tag or has no tag",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 5,
+      "objectSetSHA256": "sha256:5e2bdf071ed36d4dd7b3a0c5b25b888de2089607fd5d03f97a3c634bab21839e",
+      "renderFileSHA256": "sha256:7e031a461ec8e93e549b9c956241b6f2a77f8a445cf06b9c33340641e9d88e41",
+      "scanTime": "2026-12-12T18:07:21Z",
+      "renderPath": "recipes/bitnami/memcached/8.8.10/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/memcached/8.8.10/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-memcached-8-8-10-default.json"
+    },
+    {
+      "id": "bitnami-memcached-8-8-8-default",
+      "chart": "bitnami/memcached",
+      "version": "8.8.8",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3731",
+          "name": "Container image uses latest tag or has no tag",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 5,
+      "objectSetSHA256": "sha256:a6e10b7b9672ca4d24173589c4f7ff716a7f80fa049442683deded270558c31f",
+      "renderFileSHA256": "sha256:c3b0ef45cbfe0e7f71ab944fbd49cb6f0fbc6b79120214a3265ffe9caa65783d",
+      "scanTime": "2026-12-12T18:07:21Z",
+      "renderPath": "recipes/bitnami/memcached/8.8.8/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/memcached/8.8.8/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-memcached-8-8-8-default.json"
+    },
+    {
       "id": "bitnami-mongodb-19-0-7-existing-secret-replicaset",
       "chart": "bitnami/mongodb",
       "version": "19.0.7",
@@ -4002,6 +4642,154 @@
       "renderPath": "recipes/bitnami/mongodb/19.1.0/revisions/static-passwords/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/bitnami/mongodb/19.1.0/revisions/static-passwords/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-mongodb-19-1-0-static-passwords.json"
+    },
+    {
+      "id": "bitnami-mongodb-20-0-23-existing-secret-replicaset",
+      "chart": "bitnami/mongodb",
+      "version": "20.0.23",
+      "base": "existing-secret-replicaset",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5019",
+          "name": "Workload stores a sensitive environment value directly",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-5013",
+          "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+          "severity": "warning",
+          "count": 1
+        }
+      ],
+      "objectCount": 10,
+      "objectSetSHA256": "sha256:94ccbb0f1a9fe212b92d9add9cc672587c81404adec14e30d0eaf57b124eb7fe",
+      "renderFileSHA256": "sha256:d0e85709f4d06edfcd6a001a5f87d6e1d311172931a5ae0131d0efa921f24e31",
+      "scanTime": "2026-12-12T18:07:24Z",
+      "renderPath": "recipes/bitnami/mongodb/20.0.23/revisions/existing-secret-replicaset/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/mongodb/20.0.23/revisions/existing-secret-replicaset/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-mongodb-20-0-23-existing-secret-replicaset.json"
+    },
+    {
+      "id": "bitnami-mongodb-20-0-23-static-passwords",
+      "chart": "bitnami/mongodb",
+      "version": "20.0.23",
+      "base": "static-passwords",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 0,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5019",
+          "name": "Workload stores a sensitive environment value directly",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 8,
+      "objectSetSHA256": "sha256:cd467d001a87718c1ff696d008f15a5f828e13a9d64271287cb0e3560e225e89",
+      "renderFileSHA256": "sha256:e2166c58b0354eff7cd78daa6c41aacf9ac47e61b9532091914e6f99fd516cf6",
+      "scanTime": "2026-12-12T18:07:25Z",
+      "renderPath": "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-mongodb-20-0-23-static-passwords.json"
+    },
+    {
+      "id": "bitnami-mongodb-20-0-26-existing-secret-replicaset",
+      "chart": "bitnami/mongodb",
+      "version": "20.0.26",
+      "base": "existing-secret-replicaset",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5019",
+          "name": "Workload stores a sensitive environment value directly",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-5013",
+          "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+          "severity": "warning",
+          "count": 1
+        }
+      ],
+      "objectCount": 10,
+      "objectSetSHA256": "sha256:fa3e0a7c3ca03d854311ac75e39e362b6744ff1d3ef80e3eadfac9b2bb71a88e",
+      "renderFileSHA256": "sha256:e635d26eb28d4b74267c978121aee51fe8085636930037772552b1a083b8b9d5",
+      "scanTime": "2026-12-12T18:07:25Z",
+      "renderPath": "recipes/bitnami/mongodb/20.0.26/revisions/existing-secret-replicaset/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/mongodb/20.0.26/revisions/existing-secret-replicaset/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-mongodb-20-0-26-existing-secret-replicaset.json"
+    },
+    {
+      "id": "bitnami-mongodb-20-0-26-static-passwords",
+      "chart": "bitnami/mongodb",
+      "version": "20.0.26",
+      "base": "static-passwords",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 0,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5019",
+          "name": "Workload stores a sensitive environment value directly",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 8,
+      "objectSetSHA256": "sha256:d738743a4037accb4bd80f5a78f5027aef93cc1b32f917bd151960fa621891e8",
+      "renderFileSHA256": "sha256:40c76463159cf4f51a3b12944d6eb09b937022fc80660c6d0025598acdac89f1",
+      "scanTime": "2026-12-12T18:07:26Z",
+      "renderPath": "recipes/bitnami/mongodb/20.0.26/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/mongodb/20.0.26/revisions/static-passwords/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-mongodb-20-0-26-static-passwords.json"
     },
     {
       "id": "bitnami-mysql-14-0-3-existing-secret",
@@ -4282,6 +5070,154 @@
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-nginx-25-0-0-http-clusterip.json"
     },
     {
+      "id": "bitnami-nginx-25-2-19-existing-tls-ingress",
+      "chart": "bitnami/nginx",
+      "version": "25.2.19",
+      "base": "existing-tls-ingress",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 0,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3201",
+          "name": "IngressClass not found when Ingress specifies ingressClassName",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 6,
+      "objectSetSHA256": "sha256:d77e4068b383f2060d1b15d4802a2480d12ef6f0bd32694b2db0a785e1854b2f",
+      "renderFileSHA256": "sha256:f7d9a82f89261b1cbef8eaf62d7817c6ea2b3d74cf96d250ecdb664bb988cb4f",
+      "scanTime": "2026-12-12T18:07:30Z",
+      "renderPath": "recipes/bitnami/nginx/25.2.19/revisions/existing-tls-ingress/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/nginx/25.2.19/revisions/existing-tls-ingress/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-nginx-25-2-19-existing-tls-ingress.json"
+    },
+    {
+      "id": "bitnami-nginx-25-2-19-http-clusterip",
+      "chart": "bitnami/nginx",
+      "version": "25.2.19",
+      "base": "http-clusterip",
+      "outcome": "findings",
+      "findingCount": 2,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 0,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 5,
+      "objectSetSHA256": "sha256:30237d88bc0e2dec0c54830e364ab6a89e243d89cf4c4eb212d6d9c7d0c0a01a",
+      "renderFileSHA256": "sha256:957aa0d636d1d3f5663067c471a1b8da9ebaea4374e62c1c1f28c4ea7876c75d",
+      "scanTime": "2026-12-12T18:07:30Z",
+      "renderPath": "recipes/bitnami/nginx/25.2.19/revisions/http-clusterip/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/nginx/25.2.19/revisions/http-clusterip/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-nginx-25-2-19-http-clusterip.json"
+    },
+    {
+      "id": "bitnami-nginx-25-2-22-existing-tls-ingress",
+      "chart": "bitnami/nginx",
+      "version": "25.2.22",
+      "base": "existing-tls-ingress",
+      "outcome": "findings",
+      "findingCount": 3,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 0,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3201",
+          "name": "IngressClass not found when Ingress specifies ingressClassName",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 6,
+      "objectSetSHA256": "sha256:1fc8e774f054a7ea3db29c06bcb022f4d4f3305ddb36d12221c96931e412444d",
+      "renderFileSHA256": "sha256:499d6b8014040d86ac9cd962f0b3ca1bbc172e3d6eab9159f7dae2ba91cb8902",
+      "scanTime": "2026-12-12T18:07:31Z",
+      "renderPath": "recipes/bitnami/nginx/25.2.22/revisions/existing-tls-ingress/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/nginx/25.2.22/revisions/existing-tls-ingress/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-nginx-25-2-22-existing-tls-ingress.json"
+    },
+    {
+      "id": "bitnami-nginx-25-2-22-http-clusterip",
+      "chart": "bitnami/nginx",
+      "version": "25.2.22",
+      "base": "http-clusterip",
+      "outcome": "findings",
+      "findingCount": 2,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 0,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 5,
+      "objectSetSHA256": "sha256:2b9e257beb017d3e861f7f91399d03a268da6e4b13ea8a36a420d83c73350328",
+      "renderFileSHA256": "sha256:add83f62342d111eaf0f5756be0ba4108c579d783808b0259d5abd3ef800ff9d",
+      "scanTime": "2026-12-12T18:07:31Z",
+      "renderPath": "recipes/bitnami/nginx/25.2.22/revisions/http-clusterip/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/nginx/25.2.22/revisions/http-clusterip/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-nginx-25-2-22-http-clusterip.json"
+    },
+    {
       "id": "bitnami-opensearch-2-0-10-default",
       "chart": "bitnami/opensearch",
       "version": "2.0.10",
@@ -4444,6 +5380,118 @@
       "renderPath": "recipes/bitnami/phpmyadmin/20.0.0/revisions/legacy/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/bitnami/phpmyadmin/20.0.0/revisions/legacy/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-phpmyadmin-20-0-0-legacy.json"
+    },
+    {
+      "id": "bitnami-postgresql-18-12-28-existing-secret",
+      "chart": "bitnami/postgresql",
+      "version": "18.12.28",
+      "base": "existing-secret",
+      "outcome": "findings",
+      "findingCount": 1,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5013",
+          "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+          "severity": "warning",
+          "count": 1
+        }
+      ],
+      "objectCount": 6,
+      "objectSetSHA256": "sha256:f495b7f323f85f36b4e5e02330669b4d6a982f5772af31a60cf0eba813d44fa6",
+      "renderFileSHA256": "sha256:b7942ee83ef89100204111d2d213f42715c865044ddc4957b2220c6ef94bab04",
+      "scanTime": "2026-12-12T18:07:34Z",
+      "renderPath": "recipes/bitnami/postgresql/18.12.28/revisions/existing-secret/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/postgresql/18.12.28/revisions/existing-secret/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-postgresql-18-12-28-existing-secret.json"
+    },
+    {
+      "id": "bitnami-postgresql-18-12-28-static-passwords",
+      "chart": "bitnami/postgresql",
+      "version": "18.12.28",
+      "base": "static-passwords",
+      "outcome": "findings",
+      "findingCount": 1,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5013",
+          "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+          "severity": "warning",
+          "count": 1
+        }
+      ],
+      "objectCount": 7,
+      "objectSetSHA256": "sha256:3e0aced582141102515793ca99cb195cc965d3efbd27457a3bf0cf14550ee04a",
+      "renderFileSHA256": "sha256:0b2376a77b07524f8f78e0c1e48f1c41ecd55887c7a67f1d569268d615bf976c",
+      "scanTime": "2026-12-12T18:07:34Z",
+      "renderPath": "recipes/bitnami/postgresql/18.12.28/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/postgresql/18.12.28/revisions/static-passwords/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-postgresql-18-12-28-static-passwords.json"
+    },
+    {
+      "id": "bitnami-postgresql-18-12-33-existing-secret",
+      "chart": "bitnami/postgresql",
+      "version": "18.12.33",
+      "base": "existing-secret",
+      "outcome": "findings",
+      "findingCount": 1,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5013",
+          "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+          "severity": "warning",
+          "count": 1
+        }
+      ],
+      "objectCount": 6,
+      "objectSetSHA256": "sha256:3289cf2ed08d1b430a0a716cffa8ad6cb2a69e828dab2c150593b99584202dbe",
+      "renderFileSHA256": "sha256:d6f56f4741584707643a6fa7d8c48bdb4fc4c6e9447b95d5862d13aa752e9dd9",
+      "scanTime": "2026-12-12T18:07:35Z",
+      "renderPath": "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-postgresql-18-12-33-existing-secret.json"
+    },
+    {
+      "id": "bitnami-postgresql-18-12-33-static-passwords",
+      "chart": "bitnami/postgresql",
+      "version": "18.12.33",
+      "base": "static-passwords",
+      "outcome": "findings",
+      "findingCount": 1,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-5013",
+          "name": "Helm-managed StatefulSet may orphan PVCs on release lifecycle operations",
+          "severity": "warning",
+          "count": 1
+        }
+      ],
+      "objectCount": 7,
+      "objectSetSHA256": "sha256:b7b298d1a6331e29bb313fc0e0bd11b44043b0a250634a489af9887cbcfab219",
+      "renderFileSHA256": "sha256:d2d01d54817a464d8c772cd41f7fcbd10d97b270bc105137704f6d6bc4e10d20",
+      "scanTime": "2026-12-12T18:07:35Z",
+      "renderPath": "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/bitnami-postgresql-18-12-33-static-passwords.json"
     },
     {
       "id": "bitnami-postgresql-18-6-10-existing-secret",
@@ -5187,6 +6235,76 @@
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/cloudnative-pg-cloudnative-pg-0-29-0-default.json"
     },
     {
+      "id": "cloudnative-pg-cloudnative-pg-0-29-2-default",
+      "chart": "cloudnative-pg/cloudnative-pg",
+      "version": "0.29.2",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 8,
+      "severityCounts": {
+        "critical": 2,
+        "warning": 4,
+        "info": 2
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4077",
+          "name": "ClusterRole grants pods/exec create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4005",
+          "name": "Volume webhook-certificates references Secret cnpg-system/cnpg-webhook-cert which is not present in scanned documents",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3745",
+          "name": "emptyDir volume has no sizeLimit",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 22,
+      "objectSetSHA256": "sha256:f1522e2eb70c3b6e5016cbb28268073ac525671be72e47dd1bf23c6f3da76b31",
+      "renderFileSHA256": "sha256:b97596c9b148427c22e15c86348f8c32f3ace35b78b540f288fe8796b0c177ef",
+      "scanTime": "2026-12-12T18:07:45Z",
+      "renderPath": "recipes/cloudnative-pg/cloudnative-pg/0.29.2/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/cloudnative-pg/cloudnative-pg/0.29.2/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/cloudnative-pg-cloudnative-pg-0-29-2-default.json"
+    },
+    {
       "id": "cloudpirates-nginx-0-16-1-default",
       "chart": "cloudpirates/nginx",
       "version": "0.16.1",
@@ -5455,6 +6573,40 @@
       "renderPath": "recipes/coredns/coredns/1.45.2/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/coredns/coredns/1.45.2/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/coredns-coredns-1-45-2-default.json"
+    },
+    {
+      "id": "coredns-coredns-1-50-8-default",
+      "chart": "coredns/coredns",
+      "version": "1.50.8",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 2,
+      "severityCounts": {
+        "critical": 0,
+        "warning": 1,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 6,
+      "objectSetSHA256": "sha256:2006bf47e3dbf27ce351885939ba4c4eec8e0e2e0d51a88fbe4df95acc8e5daf",
+      "renderFileSHA256": "sha256:bac037f1d4392f9620f016d1d45f9e9bd9427137caf1544b467711f53e7344b4",
+      "scanTime": "2026-12-12T18:07:48Z",
+      "renderPath": "recipes/coredns/coredns/1.50.8/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/coredns/coredns/1.50.8/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/coredns-coredns-1-50-8-default.json"
     },
     {
       "id": "crossplane-stable-crossplane-2-3-1-default",
@@ -6958,6 +8110,122 @@
       "renderPath": "recipes/external-secrets/external-secrets/2.10.0/revisions/no-crds/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/external-secrets/external-secrets/2.10.0/revisions/no-crds/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/external-secrets-external-secrets-2-10-0-no-crds.json"
+    },
+    {
+      "id": "external-secrets-external-secrets-2-15-0-default",
+      "chart": "external-secrets/external-secrets",
+      "version": "2.15.0",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 15,
+      "severityCounts": {
+        "critical": 3,
+        "warning": 9,
+        "info": 3
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4079",
+          "name": "ClusterRole grants serviceaccounts/token create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 3
+        }
+      ],
+      "objectCount": 49,
+      "objectSetSHA256": "sha256:c2603611a3f89ec2350878b87f1899372d9346e854f8130ff3a0c154cf68ac90",
+      "renderFileSHA256": "sha256:34a7a83602b0c3f83d584f5a5c8f0e7d6b26f4f3c4f6806797ce740981e9f271",
+      "scanTime": "2026-12-12T18:08:00Z",
+      "renderPath": "recipes/external-secrets/external-secrets/2.15.0/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/external-secrets/external-secrets/2.15.0/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/external-secrets-external-secrets-2-15-0-default.json"
+    },
+    {
+      "id": "external-secrets-external-secrets-2-15-0-no-crds",
+      "chart": "external-secrets/external-secrets",
+      "version": "2.15.0",
+      "base": "no-crds",
+      "outcome": "findings",
+      "findingCount": 15,
+      "severityCounts": {
+        "critical": 3,
+        "warning": 9,
+        "info": 3
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-4079",
+          "name": "ClusterRole grants serviceaccounts/token create",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 3
+        }
+      ],
+      "objectCount": 24,
+      "objectSetSHA256": "sha256:063039c3addb24231c5f370f8b3317bde2421ef5d10abedcb8a82e34712eb66e",
+      "renderFileSHA256": "sha256:281080bf2613190099636859de76cbaf8109499a4dc9c3d85bd47e7dcab4a886",
+      "scanTime": "2026-12-12T18:08:00Z",
+      "renderPath": "recipes/external-secrets/external-secrets/2.15.0/revisions/no-crds/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/external-secrets/external-secrets/2.15.0/revisions/no-crds/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/external-secrets-external-secrets-2-15-0-no-crds.json"
     },
     {
       "id": "external-secrets-external-secrets-2-5-0-default",
@@ -9882,6 +11150,168 @@
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/ingress-nginx-ingress-nginx-4-15-1-internal-clusterip.json"
     },
     {
+      "id": "ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled",
+      "chart": "ingress-nginx/ingress-nginx",
+      "version": "4.15.1-r1",
+      "base": "admission-disabled",
+      "outcome": "findings",
+      "findingCount": 5,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 3,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3735",
+          "name": "Container does not enforce readOnlyRootFilesystem",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 9,
+      "objectSetSHA256": "sha256:29663ff2be3a838cd5576e23efa031051cb9cf764dd80f895141225d5b3a2652",
+      "renderFileSHA256": "sha256:ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e",
+      "scanTime": "2026-12-12T18:08:21Z",
+      "renderPath": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.json"
+    },
+    {
+      "id": "ingress-nginx-ingress-nginx-4-15-1-r1-default",
+      "chart": "ingress-nginx/ingress-nginx",
+      "version": "4.15.1-r1",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 6,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 4,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3735",
+          "name": "Container does not enforce readOnlyRootFilesystem",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-4005",
+          "name": "Volume webhook-cert references Secret ingress-nginx/ingress-nginx-admission which is not present in scanned documents",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 18,
+      "objectSetSHA256": "sha256:10bb0ccb5f8e85531d5610f87a3f50518f53868936929ac5e5062499ba3a2ebc",
+      "renderFileSHA256": "sha256:bd8eaecf1947090d776de86bef2ab4fbff9d29db799ac462cfbca53591da62cf",
+      "scanTime": "2026-12-12T18:08:22Z",
+      "renderPath": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/ingress-nginx-ingress-nginx-4-15-1-r1-default.json"
+    },
+    {
+      "id": "ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip",
+      "chart": "ingress-nginx/ingress-nginx",
+      "version": "4.15.1-r1",
+      "base": "internal-clusterip",
+      "outcome": "findings",
+      "findingCount": 5,
+      "severityCounts": {
+        "critical": 1,
+        "warning": 3,
+        "info": 1
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3735",
+          "name": "Container does not enforce readOnlyRootFilesystem",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 1
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 1
+        }
+      ],
+      "objectCount": 9,
+      "objectSetSHA256": "sha256:c16ec6399544a46fc5816c6501531367930360250428e1ff87e940d09981edb6",
+      "renderFileSHA256": "sha256:a94ba2b56636baf7e732766c12c98d808b57c276156fa7a3a752b4137bf5f46a",
+      "scanTime": "2026-12-12T18:08:22Z",
+      "renderPath": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip.json"
+    },
+    {
       "id": "istio-gateway-1-30-0-controller-default-reviewed",
       "chart": "istio/gateway",
       "version": "1.30.0",
@@ -10658,6 +12088,180 @@
       "renderPath": "recipes/jetstack/cert-manager/v1.21.1/revisions/default/r001/rendered/release-objects.yaml",
       "catalogReceiptPath": "recipes/jetstack/cert-manager/v1.21.1/revisions/default/r001/receipts/scan-receipt.yaml",
       "sharedReceiptPath": "data/catalog-shared-checks/receipts/jetstack-cert-manager-v1-21-1-default.json"
+    },
+    {
+      "id": "jetstack-cert-manager-v1-21-3-crds-enabled",
+      "chart": "jetstack/cert-manager",
+      "version": "v1.21.3",
+      "base": "crds-enabled",
+      "outcome": "findings",
+      "findingCount": 20,
+      "severityCounts": {
+        "critical": 6,
+        "warning": 11,
+        "info": 3
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-1741",
+          "name": "Webhook timeout value too high blocks cluster upgrades",
+          "severity": "warning",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 3
+        }
+      ],
+      "objectCount": 46,
+      "objectSetSHA256": "sha256:597264e38025addfa5fac3a1c3c1afaa819c085a0a69cc1d6188fcb5ee44fb83",
+      "renderFileSHA256": "sha256:22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6",
+      "scanTime": "2026-12-12T18:08:29Z",
+      "renderPath": "recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/jetstack-cert-manager-v1-21-3-crds-enabled.json"
+    },
+    {
+      "id": "jetstack-cert-manager-v1-21-3-default",
+      "chart": "jetstack/cert-manager",
+      "version": "v1.21.3",
+      "base": "default",
+      "outcome": "findings",
+      "findingCount": 20,
+      "severityCounts": {
+        "critical": 6,
+        "warning": 11,
+        "info": 3
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-1741",
+          "name": "Webhook timeout value too high blocks cluster upgrades",
+          "severity": "warning",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 3
+        }
+      ],
+      "objectCount": 46,
+      "objectSetSHA256": "sha256:597264e38025addfa5fac3a1c3c1afaa819c085a0a69cc1d6188fcb5ee44fb83",
+      "renderFileSHA256": "sha256:22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6",
+      "scanTime": "2026-12-12T18:08:29Z",
+      "renderPath": "recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/jetstack-cert-manager-v1-21-3-default.json"
+    },
+    {
+      "id": "jetstack-cert-manager-v1-21-3-no-crds",
+      "chart": "jetstack/cert-manager",
+      "version": "v1.21.3",
+      "base": "no-crds",
+      "outcome": "findings",
+      "findingCount": 20,
+      "severityCounts": {
+        "critical": 6,
+        "warning": 11,
+        "info": 3
+      },
+      "findings": [
+        {
+          "id": "CCVE-2025-4078",
+          "name": "ClusterRole grants secrets read permissions",
+          "severity": "critical",
+          "count": 6
+        },
+        {
+          "id": "CCVE-2025-3728",
+          "name": "Deployment containers omit resource limits",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3732",
+          "name": "Deployment containers omit resource requests",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-3746",
+          "name": "Deployment does not disable automountServiceAccountToken",
+          "severity": "warning",
+          "count": 3
+        },
+        {
+          "id": "CCVE-2025-1741",
+          "name": "Webhook timeout value too high blocks cluster upgrades",
+          "severity": "warning",
+          "count": 2
+        },
+        {
+          "id": "CCVE-2025-3740",
+          "name": "Deployment explicitly sets replicas to 1",
+          "severity": "info",
+          "count": 3
+        }
+      ],
+      "objectCount": 40,
+      "objectSetSHA256": "sha256:c8c7805fe28113dd8e6c2908dc49833db2b35d47979fc7548145ad20b51495c6",
+      "renderFileSHA256": "sha256:3611a973de53880c9b1f814eed9ad48c5ad5bbc30badc75a856c18f26ac1a1f8",
+      "scanTime": "2026-12-12T18:08:29Z",
+      "renderPath": "recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/rendered/release-objects.yaml",
+      "catalogReceiptPath": "recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/receipts/scan-receipt.yaml",
+      "sharedReceiptPath": "data/catalog-shared-checks/receipts/jetstack-cert-manager-v1-21-3-no-crds.json"
     },
     {
       "id": "jetstack-trust-manager-v0-22-1-default",

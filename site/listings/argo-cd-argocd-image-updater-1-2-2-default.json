@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
+      "sha256": "sha256:5200b5ada49c945b300e6b0d400177ceb37c34be1736b2e255b4b471b252e5e8",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/argo-cd-argocd-image-updater-1-2-2-default.yaml",
-      "sha256": "sha256:b8d1165046f22d91d378531c8000c8cb778a58e6630ce4321d950b81a80bbb85",
+      "sha256": "sha256:8b4062bdb1dde4c0e20dc2ad4f243066287435ad5f0d70a01f9edaf4a5b05f03",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/argo-cd-argocd-image-updater-1-2-2-default.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -331,8 +331,8 @@
         "declared": "yes"
       },
       "lifecycle_observation": {
-        "status": "not_checked",
-        "declared": "todo"
+        "status": "not_applicable",
+        "declared": "n/a"
       },
       "gitops_oci_live": {
         "status": "checked",
@@ -528,15 +528,32 @@
     {
       "id": "compare",
       "label": "Compare with another version or base",
-      "state": "not-available",
-      "summary": "The Catalog holds no other version or base of this entry's source in the same format.",
+      "state": "not-run-for-this-entry",
+      "summary": "The listing records no comparison for this entry. The commands run on the retained files, with no account.",
       "basis": [
         "variants.known",
         "source.name",
         "flattened.format"
       ],
-      "commands": [],
-      "unblock": "A second entry for argo-cd/argocd-image-updater in this format would give this step a sibling."
+      "commands": [
+        {
+          "comment": "fetch the default base at version 1.5.0",
+          "command": "curl -fsSL -o argo-cd-argocd-image-updater-1-5-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what changes from 1.2.2 to 1.5.0",
+          "command": "cub config diff argo-cd-argocd-image-updater-1-2-2-default.yaml argo-cd-argocd-image-updater-1-5-0-default.yaml --summary"
+        }
+      ],
+      "siblings": [
+        {
+          "id": "argo-cd-argocd-image-updater-1-5-0-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argocd-image-updater-1-5-0-default.json",
+          "version": "1.5.0",
+          "base": "default",
+          "relation": "other-version"
+        }
+      ]
     },
     {
       "id": "upload",

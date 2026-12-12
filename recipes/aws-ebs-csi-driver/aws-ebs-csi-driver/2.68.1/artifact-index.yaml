@@ -1,0 +1,146 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "aws-ebs-csi-driver-aws-ebs-csi-driver-2.68.1"
+  chart: "aws-ebs-csi-driver/aws-ebs-csi-driver"
+  version: "2.68.1"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "aws-ebs-csi-driver/aws-ebs-csi-driver"
+    version: "2.68.1"
+    appVersion: "1.68.1"
+    sourceLock: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/source-lock.yaml"
+    dependencyLock: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/dependency-lock.yaml"
+    repository: "https://kubernetes-sigs.github.io/aws-ebs-csi-driver"
+    packageSHA256: "5c70af27126ec8f207baa15df630032c8cb70e4ccecbe753947f4be39543b732"
+  recipe:
+    path: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/helm-plan.yaml"
+    chartDossier: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/chart-dossier.yaml"
+    controlPoints: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/control-points.yaml"
+    valueModel: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "cluster-rbac"
+      - "dependency-lock"
+      - "helm-equivalence"
+      - "lifecycle-policy"
+      - "rendered-manifest-scan"
+      - "source-lock"
+      - "tpl-extension-slots"
+      - "variant-revision"
+  catalogStatus:
+    path: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/catalog-status.yaml"
+    status: "proof-grade"
+    supportLevel: "machine-proof-only"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: "needs-useful-variant"
+    userStatus: "proof-grade-needs-user-shaped-variant"
+    strongestEvidence: "render-parity"
+    proofLanes:
+      renderParity: "1/1"
+      inConfigHub: "0/1"
+      localLive: "0/1"
+      gitopsLive: "0/1"
+      liveParity: "0/1"
+    featureSummary: "required-values;values-schema;extension-slots"
+    hardGap: "-"
+    nextAction: "add at least one user-shaped variant before catalog promotion"
+  installerPackage:
+    path: "packages/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.68.1@sha256:2d4ce9b1ea01901b6366e7929cc5554cccbbb04e188d04e776fa56122c73e441"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.68.1"
+    manifestDigest: "sha256:2d4ce9b1ea01901b6366e7929cc5554cccbbb04e188d04e776fa56122c73e441"
+    layerDigest: "sha256:c4c1bf0d445fa0ad7f143e19b8ca5a4fd952dd621d6a6903f312617e36ba309a"
+    publicationReceipt: "runs/ghcr-packages/aws-ebs-csi-driver/v2.68.1.yaml"
+    name: "aws-ebs-csi-driver"
+    tag: "v2.68.1"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.68.1 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver@sha256:2d4ce9b1ea01901b6366e7929cc5554cccbbb04e188d04e776fa56122c73e441"
+    installer: "packages/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/installer.yaml"
+    receipt: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "0b54918ef67021a3086f3051d0360abe1a47ea0374ec789ae7964db90ea3b0d2"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/bases/default"
+        default: true
+        description: "aws-ebs-csi-driver/aws-ebs-csi-driver default variant rendered from aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/variants/default/variant.yaml"
+      namespace: "default"
+      releaseName: "aws-ebs-csi-driver"
+      valuesProfile: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "default"
+        path: "packages/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/bases/default"
+        default: true
+        description: "aws-ebs-csi-driver/aws-ebs-csi-driver default variant rendered from aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.68.1@sha256:2d4ce9b1ea01901b6366e7929cc5554cccbbb04e188d04e776fa56122c73e441 --base default --work-dir <tmp> --non-interactive --namespace default"
+        helmReleaseObjectCount: 21
+        cubInstallObjectCountIncludingSupport: 22
+        semanticObjectMatches: "21/21"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||default"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/variant-revision.yaml"
+          digest: "0cb21f783dc901c5032fc4afb773b455e50a6a47bf88f46f249d7047061c4d93"
+          renderedObjectSetSHA256: "5bcd714e56c4544da0b2179c24df84a49ae3677295d54476457f58254dbe31b0"
+          renderedObjects: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 21
+          helmObjectCount: 21
+          cubInstallObjectCountIncludingSupport: 22
+          semanticObjectMatches: "21/21"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "5bcd714e56c4544da0b2179c24df84a49ae3677295d54476457f58254dbe31b0"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "5bcd714e56c4544da0b2179c24df84a49ae3677295d54476457f58254dbe31b0"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "5bcd714e56c4544da0b2179c24df84a49ae3677295d54476457f58254dbe31b0"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "5bcd714e56c4544da0b2179c24df84a49ae3677295d54476457f58254dbe31b0"

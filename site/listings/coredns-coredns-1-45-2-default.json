@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:b235f895066aae4ed86405b8a79bcfadf244bab6cb35c662d5ed5492387ebacd",
+      "sha256": "sha256:5200b5ada49c945b300e6b0d400177ceb37c34be1736b2e255b4b471b252e5e8",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -475,15 +475,32 @@
     {
       "id": "compare",
       "label": "Compare with another version or base",
-      "state": "not-available",
-      "summary": "The Catalog holds no other version or base of this entry's source in the same format.",
+      "state": "not-run-for-this-entry",
+      "summary": "The listing records no comparison for this entry. The commands run on the retained files, with no account.",
       "basis": [
         "variants.known",
         "source.name",
         "flattened.format"
       ],
-      "commands": [],
-      "unblock": "A second entry for coredns/coredns in this format would give this step a sibling."
+      "commands": [
+        {
+          "comment": "fetch the default base at version 1.50.8",
+          "command": "curl -fsSL -o coredns-coredns-1-50-8-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/coredns/coredns/1.50.8/revisions/default/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what changes from 1.45.2 to 1.50.8",
+          "command": "cub config diff coredns-coredns-1-45-2-default.yaml coredns-coredns-1-50-8-default.yaml --summary"
+        }
+      ],
+      "siblings": [
+        {
+          "id": "coredns-coredns-1-50-8-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/coredns-coredns-1-50-8-default.json",
+          "version": "1.50.8",
+          "base": "default",
+          "relation": "other-version"
+        }
+      ]
     },
     {
       "id": "upload",

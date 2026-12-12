@@ -7,7 +7,7 @@ type: helm
 repository: https://argoproj.github.io/argo-helm
 chart: argocd-image-updater
 # The newest chart version packaged here.
-version: 1.5.0
+version: 1.5.1
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:<tag> --space <space>
 name: argocd-image-updater
@@ -15,3 +15,4 @@ name: argocd-image-updater
 versions:
   - {directory: 1.2.2, tag: v1.2.2}
   - {directory: 1.5.0, tag: v1.5.0}
+  - {directory: 1.5.1, tag: v1.5.1}

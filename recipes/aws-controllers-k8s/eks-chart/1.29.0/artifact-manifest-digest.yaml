@@ -1,0 +1,9 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ArtifactManifestDigest"
+metadata:
+  name: "aws-controllers-k8s-eks-chart-1.29.0"
+spec:
+  url: "oci://public.ecr.aws/aws-controllers-k8s/eks-chart:1.29.0"
+  packageSHA256: "3c63e06ce524349e4e444630a095ab325f50fd7009dbc36fc76b87b924ff2552"
+  manifestDigest: "sha256:68e77c7b4e3b92404948d7bd6d010932e418c55172bf630303c91917bd60835b"
+  note: "OCI manifest digest observed from the named upstream version; its Helm chart layer digest matches the tarball packageSHA256 used as the render-time pin."

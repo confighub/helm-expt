@@ -1,0 +1,342 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "jetstack-cert-manager-v1.21.3"
+  chart: "jetstack/cert-manager"
+  version: "v1.21.3"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "jetstack/cert-manager"
+    version: "v1.21.3"
+    appVersion: "v1.21.3"
+    sourceLock: "recipes/jetstack/cert-manager/v1.21.3/source-lock.yaml"
+    dependencyLock: "recipes/jetstack/cert-manager/v1.21.3/dependency-lock.yaml"
+    repository: "https://charts.jetstack.io"
+    packageSHA256: "9ec67938b2981d8b333af61b3fcf53e26b4f6f5deb7ccda3de4ea116bb373a17"
+  recipe:
+    path: "recipes/jetstack/cert-manager/v1.21.3/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/jetstack/cert-manager/v1.21.3/helm-plan.yaml"
+    chartDossier: "recipes/jetstack/cert-manager/v1.21.3/chart-dossier.yaml"
+    controlPoints: "recipes/jetstack/cert-manager/v1.21.3/control-points.yaml"
+    valueModel: "recipes/jetstack/cert-manager/v1.21.3/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/jetstack/cert-manager/v1.21.3/helm-pain-report.yaml"
+    controlPointCategories:
+      - "admission-webhook"
+      - "capability-profile"
+      - "cluster-rbac"
+      - "crd-policy"
+      - "dependency-lock"
+      - "hook-policy"
+      - "installer-support-object"
+      - "source-lock"
+      - "tpl"
+  catalogStatus:
+    path: "recipes/jetstack/cert-manager/v1.21.3/catalog-status.yaml"
+    status: "catalog-candidate"
+    supportLevel: "promotion-review-needed"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+      - "crds-enabled"
+      - "no-crds"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: ""
+    userStatus: ""
+    strongestEvidence: ""
+    proofLanes:
+      renderParity: "3/3"
+      inConfigHub: "0/3"
+      localLive: "0/3"
+      gitopsLive: "0/3"
+      liveParity: "0/3"
+    featureSummary: "none-recorded"
+    hardGap: ""
+    nextAction: ""
+  installerPackage:
+    path: "packages/jetstack/cert-manager/v1.21.3"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.3@sha256:b727f3975b17197b6bdb8319c8d5737cffe1782c78830e8410048774fe46f1ce"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.3"
+    manifestDigest: "sha256:b727f3975b17197b6bdb8319c8d5737cffe1782c78830e8410048774fe46f1ce"
+    layerDigest: "sha256:8e7bf98578e5442e761ba9c8334e6ee26d252f19a14ac950baa27c396844ab2b"
+    publicationReceipt: "runs/ghcr-packages/cert-manager/v1.21.3.yaml"
+    name: "cert-manager"
+    tag: "v1.21.3"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.3 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/cert-manager@sha256:b727f3975b17197b6bdb8319c8d5737cffe1782c78830e8410048774fe46f1ce"
+    installer: "packages/jetstack/cert-manager/v1.21.3/installer.yaml"
+    receipt: "recipes/jetstack/cert-manager/v1.21.3/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "85e98d9544843dd40b085ebfb450e567330f3ce51a8c56ff327d51a5f76cb8e4"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/jetstack/cert-manager/v1.21.3/bases/default"
+        default: true
+        description: "cert-manager default variant rendered from jetstack/cert-manager@v1.21.3"
+      -
+        name: "crds-enabled"
+        path: "packages/jetstack/cert-manager/v1.21.3/bases/crds-enabled"
+        default: false
+        description: "cert-manager CRDs enabled variant rendered from jetstack/cert-manager@v1.21.3"
+      -
+        name: "no-crds"
+        path: "packages/jetstack/cert-manager/v1.21.3/bases/no-crds"
+        default: false
+        description: "cert-manager CRDs disabled variant rendered from jetstack/cert-manager@v1.21.3"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/jetstack/cert-manager/v1.21.3/variants/default/variant.yaml"
+      namespace: "cert-manager"
+      releaseName: "cert-manager"
+      valuesProfile: "recipes/jetstack/cert-manager/v1.21.3/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "default"
+        path: "packages/jetstack/cert-manager/v1.21.3/bases/default"
+        default: true
+        description: "cert-manager default variant rendered from jetstack/cert-manager@v1.21.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.3@sha256:b727f3975b17197b6bdb8319c8d5737cffe1782c78830e8410048774fe46f1ce --base default --work-dir <tmp> --non-interactive --namespace cert-manager"
+        helmReleaseObjectCount: 46
+        cubInstallObjectCountIncludingSupport: 47
+        semanticObjectMatches: "46/46"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||cert-manager"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/variant-revision.yaml"
+          digest: "c28cdd71122d366d32b9415e6ff8fa7269205a49ab800c298f443b5266ea1057"
+          renderedObjectSetSHA256: "22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6"
+          renderedObjects: "recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 46
+          helmObjectCount: 46
+          cubInstallObjectCountIncludingSupport: 47
+          semanticObjectMatches: "46/46"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6"
+    -
+      name: "crds-enabled"
+      variant: "recipes/jetstack/cert-manager/v1.21.3/variants/crds-enabled/variant.yaml"
+      namespace: "cert-manager"
+      releaseName: "cert-manager"
+      valuesProfile: "recipes/jetstack/cert-manager/v1.21.3/effective-values-crds-enabled.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "crds-enabled"
+        path: "packages/jetstack/cert-manager/v1.21.3/bases/crds-enabled"
+        default: false
+        description: "cert-manager CRDs enabled variant rendered from jetstack/cert-manager@v1.21.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.3@sha256:b727f3975b17197b6bdb8319c8d5737cffe1782c78830e8410048774fe46f1ce --base crds-enabled --work-dir <tmp> --non-interactive --namespace cert-manager"
+        helmReleaseObjectCount: 46
+        cubInstallObjectCountIncludingSupport: 47
+        semanticObjectMatches: "46/46"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||cert-manager"
+      revisions:
+        -
+          name: "crds-enabled-r001"
+          revision: "r001"
+          variantRevision: "recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/variant-revision.yaml"
+          digest: "fd5dbae5023e6c157703c2d0093f5bbdc366d4978224f6b557723cdb4377359e"
+          renderedObjectSetSHA256: "22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6"
+          renderedObjects: "recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/rendered/object-inventory.yaml"
+          objectCount: 46
+          helmObjectCount: 46
+          cubInstallObjectCountIncludingSupport: 47
+          semanticObjectMatches: "46/46"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6"
+    -
+      name: "no-crds"
+      variant: "recipes/jetstack/cert-manager/v1.21.3/variants/no-crds/variant.yaml"
+      namespace: "cert-manager"
+      releaseName: "cert-manager"
+      valuesProfile: "recipes/jetstack/cert-manager/v1.21.3/effective-values-no-crds.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredCRDs:
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "challenges.acme.cert-manager.io"
+            purpose: "cert-manager CRD staged before the default chart and its startup API check"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "orders.acme.cert-manager.io"
+            purpose: "cert-manager CRD staged before the default chart and its startup API check"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "certificaterequests.cert-manager.io"
+            purpose: "cert-manager CRD staged before the default chart and its startup API check"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "certificates.cert-manager.io"
+            purpose: "cert-manager CRD staged before the default chart and its startup API check"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "clusterissuers.cert-manager.io"
+            purpose: "cert-manager CRD staged before the default chart and its startup API check"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "issuers.cert-manager.io"
+            purpose: "cert-manager CRD staged before the default chart and its startup API check"
+            sourceVariant: "default"
+      targetFactSummary: "required CRD challenges.acme.cert-manager.io; required CRD orders.acme.cert-manager.io; required CRD certificaterequests.cert-manager.io; required CRD certificates.cert-manager.io; required CRD clusterissuers.cert-manager.io; required CRD issuers.cert-manager.io"
+      packageBase:
+        name: "no-crds"
+        path: "packages/jetstack/cert-manager/v1.21.3/bases/no-crds"
+        default: false
+        description: "cert-manager CRDs disabled variant rendered from jetstack/cert-manager@v1.21.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.3@sha256:b727f3975b17197b6bdb8319c8d5737cffe1782c78830e8410048774fe46f1ce --base no-crds --work-dir <tmp> --non-interactive --namespace cert-manager"
+        helmReleaseObjectCount: 40
+        cubInstallObjectCountIncludingSupport: 41
+        semanticObjectMatches: "40/40"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||cert-manager"
+      revisions:
+        -
+          name: "no-crds-r001"
+          revision: "r001"
+          variantRevision: "recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/variant-revision.yaml"
+          digest: "f42a2216b12565bef39caf104b2ad4d0c3cead71b05275fa11a350d8e29c7335"
+          renderedObjectSetSHA256: "3611a973de53880c9b1f814eed9ad48c5ad5bbc30badc75a856c18f26ac1a1f8"
+          renderedObjects: "recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/rendered/object-inventory.yaml"
+          objectCount: 40
+          helmObjectCount: 40
+          cubInstallObjectCountIncludingSupport: 41
+          semanticObjectMatches: "40/40"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "3611a973de53880c9b1f814eed9ad48c5ad5bbc30badc75a856c18f26ac1a1f8"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "3611a973de53880c9b1f814eed9ad48c5ad5bbc30badc75a856c18f26ac1a1f8"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "3611a973de53880c9b1f814eed9ad48c5ad5bbc30badc75a856c18f26ac1a1f8"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "3611a973de53880c9b1f814eed9ad48c5ad5bbc30badc75a856c18f26ac1a1f8"

@@ -5,13 +5,13 @@
   "method": "Read from each entry's committed rendered objects: every image key whose value is a registry reference, under containers, initContainers, ephemeralContainers or a custom resource.",
   "boundary": "What the objects name, not what a registry holds. A tag can answer to different bytes later, and this index resolves nothing; cub config check --images asks the registry.",
   "summary": {
-    "entries": 530,
-    "entriesRead": 391,
+    "entries": 549,
+    "entriesRead": 410,
     "entriesWithoutRetainedObjects": 139,
-    "imageReferences": 740,
-    "distinctImages": 311,
-    "pinnedByDigest": 50,
-    "namedByTag": 690
+    "imageReferences": 773,
+    "distinctImages": 326,
+    "pinnedByDigest": 62,
+    "namedByTag": 711
   },
   "entries": [
     {
@@ -1193,6 +1193,17 @@
       ]
     },
     {
+      "id": "argo-cd-argocd-image-updater-1-5-0-default",
+      "objects": "recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "quay.io/argoprojlabs/argocd-image-updater:v1.5.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed",
       "objects": "recipes/autoscaler/cluster-autoscaler/9.57.0/revisions/controller-default-reviewed/r001/rendered/release-objects.yaml",
       "read": true,
@@ -1438,6 +1449,37 @@
       ]
     },
     {
+      "id": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1-default",
+      "objects": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "public.ecr.aws/csi-components/csi-attacher:v4.13.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/csi-components/csi-node-driver-registrar:v2.18.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/csi-components/csi-provisioner:v6.4.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/csi-components/csi-resizer:v2.3.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/csi-components/livenessprobe:v2.20.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/ebs-csi-driver/aws-ebs-csi-driver:v1.68.1",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "bitnami-apache-11-4-29-default",
       "objects": "recipes/bitnami/apache/11.4.29/revisions/default/r001/rendered/release-objects.yaml",
       "read": true,
@@ -1561,6 +1603,17 @@
       ]
     },
     {
+      "id": "bitnami-memcached-8-8-8-default",
+      "objects": "recipes/bitnami/memcached/8.8.8/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/memcached:latest",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "bitnami-mongodb-19-0-7-existing-secret-replicaset",
       "objects": "recipes/bitnami/mongodb/19.0.7/revisions/existing-secret-replicaset/r001/rendered/release-objects.yaml",
       "read": true,
@@ -1618,6 +1671,28 @@
     {
       "id": "bitnami-mongodb-19-1-0-static-passwords",
       "objects": "recipes/bitnami/mongodb/19.1.0/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/mongodb@sha256:594309a857f5254bc2ee6b5e538f680696f9c7e2bf20279ca3fec49f682de44e",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-mongodb-20-0-23-existing-secret-replicaset",
+      "objects": "recipes/bitnami/mongodb/20.0.23/revisions/existing-secret-replicaset/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/mongodb@sha256:594309a857f5254bc2ee6b5e538f680696f9c7e2bf20279ca3fec49f682de44e",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-mongodb-20-0-23-static-passwords",
+      "objects": "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/rendered/release-objects.yaml",
       "read": true,
       "images": [
         {
@@ -1715,6 +1790,28 @@
       ]
     },
     {
+      "id": "bitnami-nginx-25-2-19-existing-tls-ingress",
+      "objects": "recipes/bitnami/nginx/25.2.19/revisions/existing-tls-ingress/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/nginx@sha256:805bcc863fc3f602589fc75cae91eeedebad234d5ce5a476c96b03a747821e7f",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-nginx-25-2-19-http-clusterip",
+      "objects": "recipes/bitnami/nginx/25.2.19/revisions/http-clusterip/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/nginx@sha256:805bcc863fc3f602589fc75cae91eeedebad234d5ce5a476c96b03a747821e7f",
+          "pinned": true
+        }
+      ]
+    },
+    {
       "id": "bitnami-opensearch-2-0-10-default",
       "objects": "recipes/bitnami/opensearch/2.0.10/revisions/default/r001/rendered/release-objects.yaml",
       "read": true,
@@ -1778,6 +1875,28 @@
         {
           "reference": "docker.io/bitnamilegacy/phpmyadmin:5.2.2-debian-12-r22",
           "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "bitnami-postgresql-18-12-28-existing-secret",
+      "objects": "recipes/bitnami/postgresql/18.12.28/revisions/existing-secret/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/postgresql@sha256:2d3c068e58f89e0e29c6d41ffa3d00ff253e87a9426662c3ef11d2a0942ee653",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-postgresql-18-12-28-static-passwords",
+      "objects": "recipes/bitnami/postgresql/18.12.28/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/postgresql@sha256:2d3c068e58f89e0e29c6d41ffa3d00ff253e87a9426662c3ef11d2a0942ee653",
+          "pinned": true
         }
       ]
     },
@@ -2013,6 +2132,17 @@
       ]
     },
     {
+      "id": "cloudnative-pg-cloudnative-pg-0-29-2-default",
+      "objects": "recipes/cloudnative-pg/cloudnative-pg/0.29.2/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "cloudpirates-nginx-0-16-1-default",
       "objects": "recipes/cloudpirates/nginx/0.16.1/revisions/default/r001/rendered/release-objects.yaml",
       "read": true,
@@ -2093,6 +2223,17 @@
       "images": [
         {
           "reference": "coredns/coredns:1.13.1",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "coredns-coredns-1-50-8-default",
+      "objects": "recipes/coredns/coredns/1.50.8/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "coredns/coredns:1.14.7",
           "pinned": false
         }
       ]
@@ -2384,6 +2525,36 @@
         {
           "reference": "ghcr.io/external-secrets/external-secrets:v2.10.0",
           "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "external-secrets-external-secrets-2-15-0-default",
+      "objects": "recipes/external-secrets/external-secrets/2.15.0/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/external-secrets/external-secrets:v2.15.0",
+          "pinned": false
+        },
+        {
+          "reference": "registry.k8s.io/kubectl:v1.35.0@sha256:0bb95b2a450875fc8ceaea2f9987a99fe27c228846e2e00b93b65ebb0d59034e",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "external-secrets-external-secrets-2-15-0-no-crds",
+      "objects": "recipes/external-secrets/external-secrets/2.15.0/revisions/no-crds/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/external-secrets/external-secrets:v2.15.0",
+          "pinned": false
+        },
+        {
+          "reference": "registry.k8s.io/kubectl:v1.35.0@sha256:0bb95b2a450875fc8ceaea2f9987a99fe27c228846e2e00b93b65ebb0d59034e",
+          "pinned": true
         }
       ]
     },
@@ -3055,6 +3226,43 @@
       ]
     },
     {
+      "id": "ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled",
+      "objects": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/admission-disabled/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry.k8s.io/ingress-nginx/controller:v1.15.1@sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "ingress-nginx-ingress-nginx-4-15-1-r1-default",
+      "objects": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry.k8s.io/ingress-nginx/controller:v1.15.1@sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1",
+          "pinned": true
+        },
+        {
+          "reference": "registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.6.9@sha256:01038e7de14b78d702d2849c3aad72fd25903c4765af63cf16aa3398f5d5f2dd",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip",
+      "objects": "recipes/ingress-nginx/ingress-nginx/4.15.1-r1/revisions/internal-clusterip/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry.k8s.io/ingress-nginx/controller:v1.15.1@sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1",
+          "pinned": true
+        }
+      ]
+    },
+    {
       "id": "istio-gateway-1-30-0-controller-default-reviewed",
       "objects": "recipes/istio/gateway/1.30.0/revisions/controller-default-reviewed/r001/rendered/release-objects.yaml",
       "read": true,
@@ -3239,6 +3447,63 @@
         },
         {
           "reference": "quay.io/jetstack/cert-manager-webhook:v1.21.1",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "jetstack-cert-manager-v1-21-3-crds-enabled",
+      "objects": "recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "quay.io/jetstack/cert-manager-cainjector:v1.21.3",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-controller:v1.21.3",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-webhook:v1.21.3",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "jetstack-cert-manager-v1-21-3-default",
+      "objects": "recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "quay.io/jetstack/cert-manager-cainjector:v1.21.3",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-controller:v1.21.3",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-webhook:v1.21.3",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "jetstack-cert-manager-v1-21-3-no-crds",
+      "objects": "recipes/jetstack/cert-manager/v1.21.3/revisions/no-crds/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "quay.io/jetstack/cert-manager-cainjector:v1.21.3",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-controller:v1.21.3",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-webhook:v1.21.3",
           "pinned": false
         }
       ]

@@ -1,0 +1,80 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderedObjectInventory"
+metadata:
+  name: "argo-cd-argocd-image-updater-1-5-1-default-r001"
+  labels:
+    confighub.io/chart-ref: "argo-cd/argocd-image-updater"
+    confighub.io/chart-version: "1.5.1"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  source: "rendered/release-objects.yaml"
+  sourceSHA256: "fe91bde9b4f77c42423b7df614186fd23c0622766f22846015bf1c9e37b29d1b"
+  objectCount: 11
+  objects:
+    -
+      apiVersion: "apiextensions.k8s.io/v1"
+      identity: "apiextensions.k8s.io/v1|CustomResourceDefinition||imageupdaters.argocd-image-updater.argoproj.io"
+      kind: "CustomResourceDefinition"
+      name: "imageupdaters.argocd-image-updater.argoproj.io"
+      namespace: ""
+    -
+      apiVersion: "apps/v1"
+      identity: "apps/v1|Deployment|argocd-image-updater|argocd-image-updater-controller"
+      kind: "Deployment"
+      name: "argocd-image-updater-controller"
+      namespace: "argocd-image-updater"
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||argocd-image-updater"
+      kind: "ClusterRoleBinding"
+      name: "argocd-image-updater"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||argocd-image-updater"
+      kind: "ClusterRole"
+      name: "argocd-image-updater"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|RoleBinding|argocd-image-updater|argocd-image-updater"
+      kind: "RoleBinding"
+      name: "argocd-image-updater"
+      namespace: "argocd-image-updater"
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|RoleBinding|argocd-image-updater|argocd-image-updater-leader-election-rolebinding"
+      kind: "RoleBinding"
+      name: "argocd-image-updater-leader-election-rolebinding"
+      namespace: "argocd-image-updater"
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|Role|argocd-image-updater|argocd-image-updater"
+      kind: "Role"
+      name: "argocd-image-updater"
+      namespace: "argocd-image-updater"
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|Role|argocd-image-updater|argocd-image-updater-leader-election-role"
+      kind: "Role"
+      name: "argocd-image-updater-leader-election-role"
+      namespace: "argocd-image-updater"
+    -
+      apiVersion: "v1"
+      identity: "v1|ConfigMap|argocd-image-updater|argocd-image-updater-config"
+      kind: "ConfigMap"
+      name: "argocd-image-updater-config"
+      namespace: "argocd-image-updater"
+    -
+      apiVersion: "v1"
+      identity: "v1|ConfigMap|argocd-image-updater|argocd-image-updater-ssh-config"
+      kind: "ConfigMap"
+      name: "argocd-image-updater-ssh-config"
+      namespace: "argocd-image-updater"
+    -
+      apiVersion: "v1"
+      identity: "v1|ServiceAccount|argocd-image-updater|argocd-image-updater"
+      kind: "ServiceAccount"
+      name: "argocd-image-updater"
+      namespace: "argocd-image-updater"

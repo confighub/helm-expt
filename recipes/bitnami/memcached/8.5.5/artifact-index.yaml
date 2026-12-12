@@ -49,18 +49,18 @@ spec:
     deferredVariants:
       []
   proofSummary:
-    adoptionBucket: "needs-useful-variant"
-    userStatus: "proof-grade-needs-user-shaped-variant"
-    strongestEvidence: "live-helm-vs-confighub-parity"
+    adoptionBucket: ""
+    userStatus: ""
+    strongestEvidence: ""
     proofLanes:
       renderParity: "1/1"
       inConfigHub: "1/1"
       localLive: "1/1"
       gitopsLive: "1/1"
       liveParity: "1/1"
-    featureSummary: "generated-secrets;install-vs-upgrade;extension-slots"
-    hardGap: "existing-secret (chart ships no Secret toggle)"
-    nextAction: "add at least one user-shaped variant before catalog promotion"
+    featureSummary: "none-recorded"
+    hardGap: ""
+    nextAction: ""
   installerPackage:
     path: "packages/bitnami/memcached/8.5.5"
     ociRef: "oci://ghcr.io/confighub/workshop-packages/memcached:v8.5.5@sha256:a84973a47bdff47c1ed09b350a3f44f5c2409d57d45e0750029ad2d3045a7157"

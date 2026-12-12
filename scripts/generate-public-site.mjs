@@ -14192,7 +14192,11 @@ function sharedLocalChecksSectionHtml(catalog, entry) {
   const checks = (catalog.catalogSharedChecks?.entries ?? [])
     .filter((check) => check.chart === entry.chart && check.version === entry.version)
     .sort((left, right) => left.base.localeCompare(right.base));
-  if (!checks.length) return "";
+  if (!checks.length) return `<section aria-labelledby="shared-local-checks" data-shared-check-state="not-run">
+      <h2 id="shared-local-checks">Local Configuration Checks</h2>
+      <p><strong>Not checked.</strong> There is no committed shared check result for this exact version. A result for another version does not apply. Render the selected package and run the shared local checks shown above.</p>
+      <p>Local checks are advisory. They do not establish hook execution, target readiness, workload health or rollback. ConfigHub validation and approval are separate managed controls.</p>
+    </section>`;
   const scanner = catalog.catalogSharedChecks.scanner;
   const rows = checks.map((check) => {
     const severities = [

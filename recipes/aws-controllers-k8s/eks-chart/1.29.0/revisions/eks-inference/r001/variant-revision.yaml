@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "eks-inference-r001"
+spec:
+  variant: "../../../variants/eks-inference/variant.yaml"
+  revision: "r001"
+  digest: "f8e4a2b2288b812762d4a441c7da9a15666d76b6be071cc840bc173c7d5c1523"
+  digestInputs:
+    recipeSHA256: "3d4eabf8b9a5f64e7afd127cf9cf42faa246f627c9246367e30ed6c4b596471d"
+    variantSHA256: "268147c123354ca5c1a42ac5eb32ff9605c7645e8794a0ffeec9d3ecacc1dc57"
+    effectiveValuesSHA256: "a3fce7b73cc4ea59ecb1973692ee2baa0e16c5e4369ac7b58ebafea8f670b4ed"
+    rendererSHA256: "71197d8e44f8f8af4f7b4be1ac2e1cd7518322c5acc7992e053490b356141768"
+    renderedObjectSetSHA256: "567aedaf17cdc8b565049216752ef237da10fd33e7d9f5d6a888a6b60c509a7f"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 20

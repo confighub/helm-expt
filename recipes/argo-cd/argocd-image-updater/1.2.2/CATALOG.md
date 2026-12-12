@@ -28,13 +28,13 @@ for exact base-variant evidence.
 
 | Field | Value |
 | --- | --- |
-| Adoption bucket | needs-useful-variant |
-| User status | proof-grade-needs-user-shaped-variant |
-| Strongest evidence | live-helm-vs-confighub-parity |
+| Adoption bucket | - |
+| User status | - |
+| Strongest evidence | - |
 | Proof lanes | render parity 1/1; ConfigHub 1/1; local live 1/1; GitOps live 1/1; live parity 1/1 |
-| Feature summary | crds;extension-slots |
-| Hard gap | no-crds (template-baked CRDs; no clean chart toggle yet) |
-| Next action | add at least one user-shaped variant before catalog promotion |
+| Feature summary | none-recorded |
+| Hard gap | - |
+| Next action | - |
 
 ## Artifact Chain
 

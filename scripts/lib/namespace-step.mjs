@@ -15,10 +15,15 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { canonicalObjectMaps, check, objectFilesFromDirs, readYaml, repoRoot, runCub } from "./proof-common.mjs";
+import { canonicalObjectMaps, check, objectFilesFromDirs, parseDocs, readYaml, repoRoot, runCub } from "./proof-common.mjs";
 
 export const NAMESPACE_STEP_REGISTER = "data/package-updates/published-without-namespace-step.yaml";
 export const NAMESPACE_PROBE = "namespace-move-check";
+
+const EBS_CHART_REF = "aws-ebs-csi-driver/aws-ebs-csi-driver";
+const EBS_NODE_POLICY_NAME = "ebs-csi-node";
+const EBS_NODE_POLICY_CONDITION = "node-service-account";
+const EBS_NODE_SERVICE_ACCOUNT = "ebs-csi-node-sa";
 
 export const NAMESPACE_STEP = Object.freeze({
   description: "Set the namespace on every namespaced resource and on RBAC subjects.",
@@ -61,7 +66,58 @@ export function namespaceTransformers(ref, namespace, renderedYamls) {
       whereResource: `ConfigHub.ResourceType = '${object.type}' AND ConfigHub.ResourceNameWithoutScope = '${object.name}'`,
     };
   });
-  return [namespaceStep(), ...restores];
+  const ebsPolicy = ebsNodePolicyNamespaceTransformer(ref, namespace, renderedYamls);
+  return [namespaceStep(), ...restores, ...(ebsPolicy ? [ebsPolicy] : [])];
+}
+
+function isEbsChart(ref) {
+  return ref === EBS_CHART_REF || ref.startsWith(`${EBS_CHART_REF} `);
+}
+
+function expectedEbsNodePrincipal(namespace) {
+  return `request.userInfo.username == "system:serviceaccount:${namespace}:${EBS_NODE_SERVICE_ACCOUNT}"`;
+}
+
+function ebsNodePolicyNamespaceTransformer(ref, namespace, renderedYamls) {
+  if (!isEbsChart(ref)) return null;
+  const docs = renderedYamls.flatMap((yaml) => parseDocs(yaml));
+  const policies = docs.filter((doc) => doc.apiVersion === "admissionregistration.k8s.io/v1"
+    && doc.kind === "ValidatingAdmissionPolicy"
+    && doc.metadata?.name === EBS_NODE_POLICY_NAME);
+  check(policies.length === 1, `${ref} must render exactly one ${EBS_NODE_POLICY_NAME} ValidatingAdmissionPolicy before namespace parameterization`);
+  const conditions = policies[0].spec?.matchConditions?.filter((condition) => condition?.name === EBS_NODE_POLICY_CONDITION) ?? [];
+  check(conditions.length === 1 && conditions[0].expression === expectedEbsNodePrincipal(namespace), `${ref} ${EBS_NODE_POLICY_NAME} ${EBS_NODE_POLICY_CONDITION} expression changed; update the reviewed namespace transformer`);
+  const serviceAccounts = docs.filter((doc) => doc.apiVersion === "v1"
+    && doc.kind === "ServiceAccount"
+    && doc.metadata?.name === EBS_NODE_SERVICE_ACCOUNT);
+  check(serviceAccounts.length === 1 && serviceAccounts[0].metadata?.namespace === namespace, `${ref} must render exactly one ${EBS_NODE_SERVICE_ACCOUNT} ServiceAccount in ${namespace}`);
+  return {
+    description: "Keep the EBS node policy principal aligned with the selected install namespace.",
+    invocations: [{
+      name: "set-yq",
+      args: [`(.spec.matchConditions[] | select(.name == "${EBS_NODE_POLICY_CONDITION}") | .expression) = "request.userInfo.username == \\\"system:serviceaccount:{{ .Namespace }}:${EBS_NODE_SERVICE_ACCOUNT}\\\""`],
+    }],
+    toolchain: "Kubernetes/YAML",
+    whereResource: `ConfigHub.ResourceType = 'admissionregistration.k8s.io/v1/ValidatingAdmissionPolicy' AND ConfigHub.ResourceNameWithoutScope = '${EBS_NODE_POLICY_NAME}'`,
+  };
+}
+
+// This is deliberately scoped to the one reviewed EBS CEL principal. It does
+// not claim that arbitrary namespace strings embedded elsewhere were rewritten.
+export function ebsNodePolicyNamespaceEvidence(ref, namespace, yaml) {
+  if (!isEbsChart(ref)) return undefined;
+  const docs = parseDocs(yaml);
+  const policies = docs.filter((doc) => doc.apiVersion === "admissionregistration.k8s.io/v1"
+    && doc.kind === "ValidatingAdmissionPolicy"
+    && doc.metadata?.name === EBS_NODE_POLICY_NAME);
+  check(policies.length === 1, `${ref} setup must contain exactly one ${EBS_NODE_POLICY_NAME} ValidatingAdmissionPolicy`);
+  const conditions = policies[0].spec?.matchConditions?.filter((condition) => condition?.name === EBS_NODE_POLICY_CONDITION) ?? [];
+  check(conditions.length === 1 && conditions[0].expression === expectedEbsNodePrincipal(namespace), `${ref} ${EBS_NODE_POLICY_CONDITION} principal does not follow install namespace ${namespace}`);
+  const serviceAccounts = docs.filter((doc) => doc.apiVersion === "v1"
+    && doc.kind === "ServiceAccount"
+    && doc.metadata?.name === EBS_NODE_SERVICE_ACCOUNT);
+  check(serviceAccounts.length === 1 && serviceAccounts[0].metadata?.namespace === namespace, `${ref} ${EBS_NODE_SERVICE_ACCOUNT} ServiceAccount does not follow install namespace ${namespace}`);
+  return { ebsNodePolicyPrincipalMatchesInstallNamespace: true };
 }
 
 export function hasNamespaceStep(transformers) {
@@ -330,6 +386,7 @@ export function inspectNamespaceMove({ namespace, packageRoot, base = "default",
     objectsLeft: left,
     namespaceFieldsStillNamingRenderedNamespace: fieldsLeft,
     ...(strings ? { namespaceDependentFields: strings.dependentFields, fieldsUnlikeHelm: strings.unlike } : {}),
+    setupYaml: yaml,
   };
 }
 
@@ -344,6 +401,10 @@ export function inspectNamespaceMove({ namespace, packageRoot, base = "default",
 export function checkNamespaceMove({ ref, namespace, packageRoot, base = "default", tempRoot, renderInto, objectsMayStay = false }) {
   const move = inspectNamespaceMove({ namespace, packageRoot, base, tempRoot, renderInto });
   check(objectsMayStay || move.objectsLeft.length === 0, `${ref} set-namespace left object(s) in ${namespace}: ${move.objectsLeft.join(", ")}`);
+  // The step written for the EBS node policy is checked by name as well, on
+  // every run: this check needs no Helm render, so it also holds when a
+  // published package is verified from the repository.
+  const policyEvidence = ebsNodePolicyNamespaceEvidence(ref, NAMESPACE_PROBE, move.setupYaml);
   const unlike = renderInto ? move.fieldsUnlikeHelm : [];
   check(
     unlike.length === 0,
@@ -354,6 +415,7 @@ export function checkNamespaceMove({ ref, namespace, packageRoot, base = "defaul
     objectsInProbeNamespace: move.objectsInProbeNamespace,
     objectsLeftInRenderedNamespace: move.objectsLeft.length,
     namespaceFieldsStillNamingRenderedNamespace: move.namespaceFieldsStillNamingRenderedNamespace,
+    ...(policyEvidence ?? {}),
     ...(renderInto ? { namespaceDependentFields: move.namespaceDependentFields, fieldsUnlikeHelmInProbeNamespace: 0 } : {}),
   };
 }

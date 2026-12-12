@@ -1,0 +1,25 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "postgresql-existing-secret-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.30.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "8701228452179cccb2deeff2fc31be5dcb773b8f452cb52a8d7996d83222d0ec"
+    dependencyLockSHA256: "e4aacb99ec199c0354b9dbabaa201232f62816b123f55ba4313ec458808093fc"
+    effectiveValuesSHA256: "b5e7f1d086dfb05db8e16f29b8a557f8ffd64dc8ee14bd6eedb4f01470e25c60"
+  outputs:
+    renderedObjectSetSHA256: "d6f56f4741584707643a6fa7d8c48bdb4fc4c6e9447b95d5862d13aa752e9dd9"
+    renderedObjectInventorySHA256: "5d0d0842b23f763698b375ab04799686898230f61b5e246040e9b8263058d93e"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 6
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

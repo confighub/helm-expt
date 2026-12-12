@@ -731,7 +731,7 @@
 <p>The Catalog holds no cluster, no Secrets and nothing of yours. It doesn't replace a generator. It runs each generator once and keeps the result, because the result is what you need to read, compare and deliver.</p>
 <h3 id="every-type-of-config-ends-up-as-objects">Every type of config ends up as objects</h3>
 <p>A <b>generator</b> is the tool that turns a type of config into Kubernetes objects. Some types have no generator, because they are already objects.</p>
-<table><thead><tr><th>Type of config</th><th>Generator</th><th>What you choose</th><th>What the Catalog keeps</th><th>Entries</th></tr></thead><tbody><tr><td>Helm chart</td><td><code>helm template</code></td><td>A version and values</td><td>Plain objects, for each preset</td><td>347</td></tr>
+<table><thead><tr><th>Type of config</th><th>Generator</th><th>What you choose</th><th>What the Catalog keeps</th><th>Entries</th></tr></thead><tbody><tr><td>Helm chart</td><td><code>helm template</code></td><td>A version and values</td><td>Plain objects, for each preset</td><td>366</td></tr>
 <tr><td>NVIDIA AICR recipe</td><td><code>aicr</code>, then <code>helm template</code></td><td>Five criteria: service, accelerator, OS, intent and platform</td><td>Argo CD Applications. Most still name a chart that Argo CD renders later.</td><td>138</td></tr>
 <tr><td>Plain YAML</td><td>None</td><td>Which file</td><td>The objects as they are</td><td>39</td></tr>
 <tr><td>Timoni module</td><td><code>timoni build</code></td><td>A version and values</td><td>Plain objects</td><td>2</td></tr>
@@ -739,7 +739,7 @@
 <tr><td>Configuration OCI</td><td>None</td><td>A digest</td><td>The objects as they are</td><td>1</td></tr>
 <tr><td>Kubara platform</td><td>Kubara</td><td>The platform's inputs</td><td>Argo CD bootstrap objects</td><td>1</td></tr>
 <tr><td>Sveltos ClusterProfile</td><td>None</td><td>Which profile</td><td>The profile as it is</td><td>1</td></tr></tbody></table>
-<p>Helm and AICR have the most entries because each is one choice among many. One chart version with three presets is three entries, and AICR has one entry for each combination of criteria the Catalog keeps. The installer package row counts the one entry whose source is a package someone else wrote. The Catalog's own installer packages are built from Helm entries: 344 of the 345 Helm entries are held in one.</p>
+<p>Helm and AICR have the most entries because each is one choice among many. One chart version with three presets is three entries, and AICR has one entry for each combination of criteria the Catalog keeps. The installer package row counts the one entry whose source is a package someone else wrote. The Catalog's own installer packages are built from Helm entries: all 366 Helm entries are held in one.</p>
 <h2 id="step-1-flatten">Step 1. Flatten</h2>
 <p>Before flattening, you choose a recipe. Flattening runs the source's own tool once and keeps the objects it produces. Nothing runs that tool again when you install.</p>
 <p>Three tools are easy to mix up, and they do different jobs.</p>
@@ -795,7 +795,7 @@ cub release publish my-app-prod</code></pre>
 <h2 id="installer-packages">Installer packages</h2>
 <p>ConfigHub's installer packages come from two repositories. Both use the same format and the same installer. They differ in where a package's objects come from, what it has been checked against, and where it is published.</p>
 <table><thead><tr><th>Repository</th><th>Builds packages for</th><th>Takes the objects from</th><th>Publishes to</th><th>Installed by</th></tr></thead><tbody><tr><td><code>confighub/packages</code></td><td>Argo CD, Flux and Sveltos from their projects' own install manifests, and a few Helm charts with hardened values, such as Crossplane</td><td>Those manifests or that chart, at each upstream release</td><td><code>ghcr.io/confighub/packages</code></td><td>Name: <code>cub package install argocd</code></td></tr>
-<tr><td>This Catalog</td><td>Software installed from a Helm chart: 124 charts, 181 chart versions</td><td>The chart, flattened once per preset</td><td><code>ghcr.io/confighub/workshop-packages</code></td><td>Full address: <code>cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1</code></td></tr></tbody></table>
+<tr><td>This Catalog</td><td>Software installed from a Helm chart: 124 charts, 192 chart versions</td><td>The chart, flattened once per preset</td><td><code>ghcr.io/confighub/workshop-packages</code></td><td>Full address: <code>cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1</code></td></tr></tbody></table>
 <p><code>cub package install &lt;name&gt;</code> looks a bare name up in <code>ghcr.io/confighub/packages</code>. A package there has been run against ConfigHub's guardrails. A Catalog package has been tested as its chart page says, and most have not yet been run against the guardrails, so the Catalog publishes to its own path. Until December 2026 it published to <code>ghcr.io/confighub/packages</code> as well, and those older copies are no longer updated.</p>
 <h3 id="package-names">Package names</h3>
 <p>A package is named after its chart: <code>jetstack/cert-manager</code> is <code>cert-manager</code>. There are three exceptions:</p>

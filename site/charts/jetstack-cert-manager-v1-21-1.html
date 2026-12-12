@@ -736,7 +736,7 @@
     <p><a class="button primary" href="../promote.html?chart=jetstack%2Fcert-manager&current=v1.21.1&base=default">Plan an upgrade or promotion</a></p>
     <p class="entry-steps-link"><a href="#use-in-confighub">Use this entry in ConfigHub</a> in five steps, from fetching its exact objects to promoting a change.</p>
     <p class="chart-page-link"><a href="./jetstack-cert-manager.html">See every version of jetstack/cert-manager and what changes between them</a>.</p><p class="chart-guide-links"><strong>Guides.</strong> <a href="../example-cert-manager.html">Open the worked cert-manager YAML walkthrough</a> to inspect all 40 rendered objects, startupcheck hook Jobs, and 6 CRDs. <a href="../d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack from Catalog entries</a> shows how to combine this chart with others and check them together.</p>
-    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./jetstack-cert-manager-v1-21-1.html"><strong>v1.21.1</strong></a> · <a href="./jetstack-cert-manager-v1-21-0.html">v1.21.0</a> · <a href="./jetstack-cert-manager-v1-20-2.html">v1.20.2</a></p>
+    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./jetstack-cert-manager-v1-21-3.html">v1.21.3</a> · <a href="./jetstack-cert-manager-v1-21-1.html"><strong>v1.21.1</strong></a> · <a href="./jetstack-cert-manager-v1-21-0.html">v1.21.0</a> · <a href="./jetstack-cert-manager-v1-20-2.html">v1.20.2</a></p>
   </header>
   <main>
     <section class="at-a-glance" aria-label="At a glance">
@@ -841,7 +841,7 @@ e07b13b5b7f193be263181e405388fc362e7850dc1bac9561cad4bb8f4609ad3  jetstack-cert-
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, crds-enabled. The Catalog holds 2 other versions, v1.20.2 and v1.21.0.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, crds-enabled. The Catalog holds 3 other versions, v1.20.2, v1.21.0 and v1.21.3.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the crds-enabled base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-1-crds-enabled.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.1/revisions/crds-enabled/r001/rendered/release-objects.yaml
 
@@ -933,7 +933,7 @@ b086f94f9123688449e03f4a7af2071f8f97ad4ccafa226c375fc2bb44a6c2db  jetstack-cert-
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, default. The Catalog holds 2 other versions, v1.20.2 and v1.21.0.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, default. The Catalog holds 3 other versions, v1.20.2, v1.21.0 and v1.21.3.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the default base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-1-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.1/revisions/default/r001/rendered/release-objects.yaml
 

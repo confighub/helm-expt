@@ -7,7 +7,7 @@
     "site/listings/index.json",
     "site/listings/<id>.json"
   ],
-  "count": 530,
+  "count": 549,
   "rows": [
     {
       "id": "aicr-a100-aks-training-v1-0-0-argocd",
@@ -3530,6 +3530,28 @@
       }
     },
     {
+      "id": "argo-cd-argocd-image-updater-1-5-0-default",
+      "name": "argo-cd/argocd-image-updater",
+      "format": "helm",
+      "version": "1.5.0",
+      "base": "default",
+      "summary": "argo-cd/argocd-image-updater 1.5.0, helm, base default: 11 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 11,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argocd-image-updater-1-5-0-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argocd-image-updater-1-5-0-default.json"
+      }
+    },
+    {
       "id": "autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed",
       "name": "autoscaler/cluster-autoscaler",
       "format": "helm",
@@ -3838,6 +3860,28 @@
       }
     },
     {
+      "id": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1-default",
+      "name": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+      "format": "helm",
+      "version": "2.68.1",
+      "base": "default",
+      "summary": "aws-ebs-csi-driver/aws-ebs-csi-driver 2.68.1, helm, base default: 21 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 21,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:5bcd714e56c4544da0b2179c24df84a49ae3677295d54476457f58254dbe31b0",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1-default.json"
+      }
+    },
+    {
       "id": "bitnami-apache-11-4-29-default",
       "name": "bitnami/apache",
       "format": "helm",
@@ -4036,6 +4080,28 @@
       }
     },
     {
+      "id": "bitnami-memcached-8-8-8-default",
+      "name": "bitnami/memcached",
+      "format": "helm",
+      "version": "8.8.8",
+      "base": "default",
+      "summary": "bitnami/memcached 8.8.8, helm, base default: 5 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 5,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:c3b0ef45cbfe0e7f71ab944fbd49cb6f0fbc6b79120214a3265ffe9caa65783d",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/bitnami-memcached-8-8-8-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/bitnami-memcached-8-8-8-default.json"
+      }
+    },
+    {
       "id": "bitnami-mongodb-19-0-7-existing-secret-replicaset",
       "name": "bitnami/mongodb",
       "format": "helm",
@@ -4165,6 +4231,50 @@
       "listing": "https://confighub.github.io/helm-expt/site/listings/bitnami-mongodb-19-1-0-static-passwords.json",
       "next": {
         "address": "https://confighub.github.io/helm-expt/site/listings/bitnami-mongodb-19-1-0-static-passwords.json"
+      }
+    },
+    {
+      "id": "bitnami-mongodb-20-0-23-existing-secret-replicaset",
+      "name": "bitnami/mongodb",
+      "format": "helm",
+      "version": "20.0.23",
+      "base": "existing-secret-replicaset",
+      "summary": "bitnami/mongodb 20.0.23, helm, base existing-secret-replicaset: 10 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 10,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "not-run/not-run",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:d0e85709f4d06edfcd6a001a5f87d6e1d311172931a5ae0131d0efa921f24e31",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/bitnami-mongodb-20-0-23-existing-secret-replicaset.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/bitnami-mongodb-20-0-23-existing-secret-replicaset.json"
+      }
+    },
+    {
+      "id": "bitnami-mongodb-20-0-23-static-passwords",
+      "name": "bitnami/mongodb",
+      "format": "helm",
+      "version": "20.0.23",
+      "base": "static-passwords",
+      "summary": "bitnami/mongodb 20.0.23, helm, base static-passwords: 8 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 8,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:e2166c58b0354eff7cd78daa6c41aacf9ac47e61b9532091914e6f99fd516cf6",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/bitnami-mongodb-20-0-23-static-passwords.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/bitnami-mongodb-20-0-23-static-passwords.json"
       }
     },
     {
@@ -4344,6 +4454,50 @@
       }
     },
     {
+      "id": "bitnami-nginx-25-2-19-existing-tls-ingress",
+      "name": "bitnami/nginx",
+      "format": "helm",
+      "version": "25.2.19",
+      "base": "existing-tls-ingress",
+      "summary": "bitnami/nginx 25.2.19, helm, base existing-tls-ingress: 6 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 6,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "not-run/not-run",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:f7d9a82f89261b1cbef8eaf62d7817c6ea2b3d74cf96d250ecdb664bb988cb4f",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/bitnami-nginx-25-2-19-existing-tls-ingress.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/bitnami-nginx-25-2-19-existing-tls-ingress.json"
+      }
+    },
+    {
+      "id": "bitnami-nginx-25-2-19-http-clusterip",
+      "name": "bitnami/nginx",
+      "format": "helm",
+      "version": "25.2.19",
+      "base": "http-clusterip",
+      "summary": "bitnami/nginx 25.2.19, helm, base http-clusterip: 5 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 5,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:957aa0d636d1d3f5663067c471a1b8da9ebaea4374e62c1c1f28c4ea7876c75d",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/bitnami-nginx-25-2-19-http-clusterip.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/bitnami-nginx-25-2-19-http-clusterip.json"
+      }
+    },
+    {
       "id": "bitnami-opensearch-2-0-10-default",
       "name": "bitnami/opensearch",
       "format": "helm",
@@ -4451,6 +4605,50 @@
       "listing": "https://confighub.github.io/helm-expt/site/listings/bitnami-phpmyadmin-20-0-0-legacy.json",
       "next": {
         "address": "https://confighub.github.io/helm-expt/site/listings/bitnami-phpmyadmin-20-0-0-legacy.json"
+      }
+    },
+    {
+      "id": "bitnami-postgresql-18-12-28-existing-secret",
+      "name": "bitnami/postgresql",
+      "format": "helm",
+      "version": "18.12.28",
+      "base": "existing-secret",
+      "summary": "bitnami/postgresql 18.12.28, helm, base existing-secret: 6 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 6,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "not-run/not-run",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:b7942ee83ef89100204111d2d213f42715c865044ddc4957b2220c6ef94bab04",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/bitnami-postgresql-18-12-28-existing-secret.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/bitnami-postgresql-18-12-28-existing-secret.json"
+      }
+    },
+    {
+      "id": "bitnami-postgresql-18-12-28-static-passwords",
+      "name": "bitnami/postgresql",
+      "format": "helm",
+      "version": "18.12.28",
+      "base": "static-passwords",
+      "summary": "bitnami/postgresql 18.12.28, helm, base static-passwords: 7 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 7,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:0b2376a77b07524f8f78e0c1e48f1c41ecd55887c7a67f1d569268d615bf976c",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/bitnami-postgresql-18-12-28-static-passwords.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/bitnami-postgresql-18-12-28-static-passwords.json"
       }
     },
     {
@@ -4916,6 +5114,28 @@
       }
     },
     {
+      "id": "cloudnative-pg-cloudnative-pg-0-29-2-default",
+      "name": "cloudnative-pg/cloudnative-pg",
+      "format": "helm",
+      "version": "0.29.2",
+      "base": "default",
+      "summary": "cloudnative-pg/cloudnative-pg 0.29.2, helm, base default: 22 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 22,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:b97596c9b148427c22e15c86348f8c32f3ace35b78b540f288fe8796b0c177ef",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/cloudnative-pg-cloudnative-pg-0-29-2-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/cloudnative-pg-cloudnative-pg-0-29-2-default.json"
+      }
+    },
+    {
       "id": "cloudpirates-nginx-0-16-1-default",
       "name": "cloudpirates/nginx",
       "format": "helm",
@@ -5067,6 +5287,28 @@
       "listing": "https://confighub.github.io/helm-expt/site/listings/coredns-coredns-1-45-2-default.json",
       "next": {
         "address": "https://confighub.github.io/helm-expt/site/listings/coredns-coredns-1-45-2-default.json"
+      }
+    },
+    {
+      "id": "coredns-coredns-1-50-8-default",
+      "name": "coredns/coredns",
+      "format": "helm",
+      "version": "1.50.8",
+      "base": "default",
+      "summary": "coredns/coredns 1.50.8, helm, base default: 6 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 6,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:bac037f1d4392f9620f016d1d45f9e9bd9427137caf1544b467711f53e7344b4",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/coredns-coredns-1-50-8-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/coredns-coredns-1-50-8-default.json"
       }
     },
     {
@@ -5639,6 +5881,50 @@
       "listing": "https://confighub.github.io/helm-expt/site/listings/external-secrets-external-secrets-2-10-0-no-crds.json",
       "next": {
         "address": "https://confighub.github.io/helm-expt/site/listings/external-secrets-external-secrets-2-10-0-no-crds.json"
+      }
+    },
+    {
+      "id": "external-secrets-external-secrets-2-15-0-default",
+      "name": "external-secrets/external-secrets",
+      "format": "helm",
+      "version": "2.15.0",
+      "base": "default",
+      "summary": "external-secrets/external-secrets 2.15.0, helm, base default: 49 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 49,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:34a7a83602b0c3f83d584f5a5c8f0e7d6b26f4f3c4f6806797ce740981e9f271",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/external-secrets-external-secrets-2-15-0-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/external-secrets-external-secrets-2-15-0-default.json"
+      }
+    },
+    {
+      "id": "external-secrets-external-secrets-2-15-0-no-crds",
+      "name": "external-secrets/external-secrets",
+      "format": "helm",
+      "version": "2.15.0",
+      "base": "no-crds",
+      "summary": "external-secrets/external-secrets 2.15.0, helm, base no-crds: 24 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 24,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "not-run/not-run",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:281080bf2613190099636859de76cbaf8109499a4dc9c3d85bd47e7dcab4a886",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/external-secrets-external-secrets-2-15-0-no-crds.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/external-secrets-external-secrets-2-15-0-no-crds.json"
       }
     },
     {
@@ -6632,6 +6918,72 @@
       }
     },
     {
+      "id": "ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled",
+      "name": "ingress-nginx/ingress-nginx",
+      "format": "helm",
+      "version": "4.15.1-r1",
+      "base": "admission-disabled",
+      "summary": "ingress-nginx/ingress-nginx 4.15.1-r1, helm, base admission-disabled: 9 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 9,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled.json"
+      }
+    },
+    {
+      "id": "ingress-nginx-ingress-nginx-4-15-1-r1-default",
+      "name": "ingress-nginx/ingress-nginx",
+      "format": "helm",
+      "version": "4.15.1-r1",
+      "base": "default",
+      "summary": "ingress-nginx/ingress-nginx 4.15.1-r1, helm, base default: 18 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 18,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:bd8eaecf1947090d776de86bef2ab4fbff9d29db799ac462cfbca53591da62cf",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-default.json"
+      }
+    },
+    {
+      "id": "ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip",
+      "name": "ingress-nginx/ingress-nginx",
+      "format": "helm",
+      "version": "4.15.1-r1",
+      "base": "internal-clusterip",
+      "summary": "ingress-nginx/ingress-nginx 4.15.1-r1, helm, base internal-clusterip: 9 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 9,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:a94ba2b56636baf7e732766c12c98d808b57c276156fa7a3a752b4137bf5f46a",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip.json"
+      }
+    },
+    {
       "id": "istio-gateway-1-30-0-controller-default-reviewed",
       "name": "istio/gateway",
       "format": "helm",
@@ -6915,6 +7267,72 @@
       "listing": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-21-1-default.json",
       "next": {
         "address": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-21-1-default.json"
+      }
+    },
+    {
+      "id": "jetstack-cert-manager-v1-21-3-crds-enabled",
+      "name": "jetstack/cert-manager",
+      "format": "helm",
+      "version": "v1.21.3",
+      "base": "crds-enabled",
+      "summary": "jetstack/cert-manager v1.21.3, helm, base crds-enabled: 46 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 46,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-21-3-crds-enabled.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-21-3-crds-enabled.json"
+      }
+    },
+    {
+      "id": "jetstack-cert-manager-v1-21-3-default",
+      "name": "jetstack/cert-manager",
+      "format": "helm",
+      "version": "v1.21.3",
+      "base": "default",
+      "summary": "jetstack/cert-manager v1.21.3, helm, base default: 46 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 46,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:22946a4e11320dd935739d4376af70e0a86c0973726702aac1fee611d1d7a9a6",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-21-3-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-21-3-default.json"
+      }
+    },
+    {
+      "id": "jetstack-cert-manager-v1-21-3-no-crds",
+      "name": "jetstack/cert-manager",
+      "format": "helm",
+      "version": "v1.21.3",
+      "base": "no-crds",
+      "summary": "jetstack/cert-manager v1.21.3, helm, base no-crds: 40 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 40,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "not-run/not-run",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:3611a973de53880c9b1f814eed9ad48c5ad5bbc30badc75a856c18f26ac1a1f8",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-21-3-no-crds.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-21-3-no-crds.json"
       }
     },
     {

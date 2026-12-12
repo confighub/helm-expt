@@ -8,10 +8,41 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/bitnami-memcached.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/bitnami-memcached.html",
   "counts": {
-    "versions": 1,
-    "bases": 1
+    "versions": 2,
+    "bases": 2
   },
   "versions": [
+    {
+      "version": "8.8.8",
+      "page": "https://confighub.github.io/helm-expt/site/charts/bitnami-memcached-8-8-8.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/memcached:v8.8.8@sha256:ebc18e5b5a64ba4562497849c507925f418cec73d8b1694a1c25fd189efc42a3",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/memcached:v8.8.8 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "bitnami-memcached-8-8-8-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-memcached-8-8-8-default.json"
+          },
+          "objectCount": 5,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/bitnami/memcached/8.8.8/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/memcached/8.8.8/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:c3b0ef45cbfe0e7f71ab944fbd49cb6f0fbc6b79120214a3265ffe9caa65783d",
+            "objectSetDigest": "sha256:c3b0ef45cbfe0e7f71ab944fbd49cb6f0fbc6b79120214a3265ffe9caa65783d"
+          }
+        }
+      ]
+    },
     {
       "version": "8.5.5",
       "page": "https://confighub.github.io/helm-expt/site/charts/bitnami-memcached-8-5-5.html",
@@ -44,7 +75,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "8.5.5",
+        "base": "default",
+        "listing": "bitnami-memcached-8-5-5-default"
+      },
+      "to": {
+        "version": "8.8.8",
+        "base": "default",
+        "listing": "bitnami-memcached-8-8-8-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 5,
+      "unchanged": 0,
+      "line": "From 8.5.5 to 8.8.8 on the default base, 5 of 5 objects change."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {
