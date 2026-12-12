@@ -1,0 +1,1087 @@
+[
+  {
+    "stage": "02-chart-promotion",
+    "variant": "keep",
+    "observedAt": "2026-12-12T20:52:51+00:00",
+    "expectedPlan": "37173431e3efb8d65abe22430e0628b4f36e2e0090b33f3efc19f51348706161",
+    "preview": {
+      "DryRun": true,
+      "Plan": "37173431e3efb8d65abe22430e0628b4f36e2e0090b33f3efc19f51348706161",
+      "Spaces": [
+        {
+          "Action": "Promote",
+          "Links": [
+            {
+              "Action": "Unchanged",
+              "LinkID": "4ee9eb61-d5d8-4882-b2de-c533ce6b7060",
+              "Slug": "nginx-networkpolicy-to-nginx-d475e93a89",
+              "UpstreamLinkID": "5f9889ae-055e-4736-9684-72759459c7c8"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "25ad4077-bfc0-41c7-91b8-9c9b49181e8d",
+              "Slug": "nginx-pdb-to-nginx-959510bc1f",
+              "UpstreamLinkID": "9cce6ea9-750d-4680-86d7-373143c11134"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "51696d25-6152-485f-bfa3-9861a62ffdb4",
+              "Slug": "nginx-service-to-nginx-3be03cf91f",
+              "UpstreamLinkID": "7512da04-c967-4a51-bacd-6a3ecd4dcc46"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "6773c1b9-c4c1-4393-bfbd-9bce9d9dae32",
+              "Slug": "nginx-to-nginx-serviceaccount-57d9531688",
+              "UpstreamLinkID": "cf32d932-fb17-459a-93be-976965aa65f9"
+            }
+          ],
+          "SpaceID": "1bf4dc59-4dd5-4c1b-9068-435b4e0961da",
+          "SpaceSlug": "nginx-keep",
+          "Units": [
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 5,
+              "Slug": "nginx",
+              "UnitID": "9d8ab016-e307-433b-bd9d-39062e5a08c1",
+              "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+            },
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-networkpolicy",
+              "UnitID": "a6cf9b6c-39e4-4970-9f68-a36b3419f4dd",
+              "UpstreamUnitID": "a39f5f30-f0be-4e4b-80ce-dfe98b7a3a12"
+            },
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-pdb",
+              "UnitID": "74e581ac-c655-4f25-9a0c-750e4494a6ca",
+              "UpstreamUnitID": "ad7884a0-5cb2-40be-a06e-b938b0178742"
+            },
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-service",
+              "UnitID": "7107e8f6-f8d3-43bb-a5dc-a4dbdfbba32c",
+              "UpstreamUnitID": "47a18b77-c579-4379-b3fd-4c58d419f102"
+            },
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-serviceaccount",
+              "UnitID": "dadc7ee6-cf29-43e7-b398-73a1e8854ff8",
+              "UpstreamUnitID": "c765a272-a489-4491-bc2d-7b2a0fccc366"
+            }
+          ],
+          "UpstreamSpaceID": "214be5fe-8317-42af-b06e-3e6d56222414",
+          "UpstreamSpaceSlug": "nginx-base"
+        }
+      ]
+    },
+    "result": {
+      "Plan": "37173431e3efb8d65abe22430e0628b4f36e2e0090b33f3efc19f51348706161",
+      "Spaces": [
+        {
+          "Action": "Promote",
+          "Links": [
+            {
+              "Action": "Unchanged",
+              "LinkID": "4ee9eb61-d5d8-4882-b2de-c533ce6b7060",
+              "Slug": "nginx-networkpolicy-to-nginx-d475e93a89",
+              "UpstreamLinkID": "5f9889ae-055e-4736-9684-72759459c7c8"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "25ad4077-bfc0-41c7-91b8-9c9b49181e8d",
+              "Slug": "nginx-pdb-to-nginx-959510bc1f",
+              "UpstreamLinkID": "9cce6ea9-750d-4680-86d7-373143c11134"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "51696d25-6152-485f-bfa3-9861a62ffdb4",
+              "Slug": "nginx-service-to-nginx-3be03cf91f",
+              "UpstreamLinkID": "7512da04-c967-4a51-bacd-6a3ecd4dcc46"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "6773c1b9-c4c1-4393-bfbd-9bce9d9dae32",
+              "Slug": "nginx-to-nginx-serviceaccount-57d9531688",
+              "UpstreamLinkID": "cf32d932-fb17-459a-93be-976965aa65f9"
+            }
+          ],
+          "SpaceID": "1bf4dc59-4dd5-4c1b-9068-435b4e0961da",
+          "SpaceSlug": "nginx-keep",
+          "Units": [
+            {
+              "Action": "Upgrade",
+              "HeadRevisionNum": 6,
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 5,
+              "Slug": "nginx",
+              "UnitID": "9d8ab016-e307-433b-bd9d-39062e5a08c1",
+              "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+            },
+            {
+              "Action": "Upgrade",
+              "HeadRevisionNum": 4,
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-networkpolicy",
+              "UnitID": "a6cf9b6c-39e4-4970-9f68-a36b3419f4dd",
+              "UpstreamUnitID": "a39f5f30-f0be-4e4b-80ce-dfe98b7a3a12"
+            },
+            {
+              "Action": "Upgrade",
+              "HeadRevisionNum": 4,
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-pdb",
+              "UnitID": "74e581ac-c655-4f25-9a0c-750e4494a6ca",
+              "UpstreamUnitID": "ad7884a0-5cb2-40be-a06e-b938b0178742"
+            },
+            {
+              "Action": "Upgrade",
+              "HeadRevisionNum": 4,
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-service",
+              "UnitID": "7107e8f6-f8d3-43bb-a5dc-a4dbdfbba32c",
+              "UpstreamUnitID": "47a18b77-c579-4379-b3fd-4c58d419f102"
+            },
+            {
+              "Action": "Upgrade",
+              "HeadRevisionNum": 4,
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-serviceaccount",
+              "UnitID": "dadc7ee6-cf29-43e7-b398-73a1e8854ff8",
+              "UpstreamUnitID": "c765a272-a489-4491-bc2d-7b2a0fccc366"
+            }
+          ],
+          "UpstreamSpaceID": "214be5fe-8317-42af-b06e-3e6d56222414",
+          "UpstreamSpaceSlug": "nginx-base"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "02-chart-promotion",
+    "variant": "follow",
+    "observedAt": "2026-12-12T20:52:51+00:00",
+    "expectedPlan": "c45912dce97e6d0d54af9fa33d59e985f49e33b50555349f45b3c884f7e9d774",
+    "preview": {
+      "DryRun": true,
+      "Plan": "c45912dce97e6d0d54af9fa33d59e985f49e33b50555349f45b3c884f7e9d774",
+      "Spaces": [
+        {
+          "Action": "Promote",
+          "Links": [
+            {
+              "Action": "Unchanged",
+              "LinkID": "8ebb720d-fa43-4b25-b247-f2a1f20bc5d7",
+              "Slug": "nginx-networkpolicy-to-nginx-d475e93a89",
+              "UpstreamLinkID": "5f9889ae-055e-4736-9684-72759459c7c8"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "fb5a5ed8-3e2c-44e4-94ba-7b81dc7ddbce",
+              "Slug": "nginx-pdb-to-nginx-959510bc1f",
+              "UpstreamLinkID": "9cce6ea9-750d-4680-86d7-373143c11134"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "9451d18f-ce3a-454f-ac23-4a6c30386514",
+              "Slug": "nginx-service-to-nginx-3be03cf91f",
+              "UpstreamLinkID": "7512da04-c967-4a51-bacd-6a3ecd4dcc46"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "5fdffc6c-031a-460d-9881-ce5302e0be97",
+              "Slug": "nginx-to-nginx-serviceaccount-57d9531688",
+              "UpstreamLinkID": "cf32d932-fb17-459a-93be-976965aa65f9"
+            }
+          ],
+          "SpaceID": "2bbada08-1383-434d-a456-ae84d97f5b3b",
+          "SpaceSlug": "nginx-follow",
+          "Units": [
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 5,
+              "Slug": "nginx",
+              "UnitID": "c0cbd84b-24fb-4ec0-b328-d773aad14b51",
+              "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+            },
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-networkpolicy",
+              "UnitID": "ba9e94d2-d60c-4813-91d8-e5fb94dbec02",
+              "UpstreamUnitID": "a39f5f30-f0be-4e4b-80ce-dfe98b7a3a12"
+            },
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-pdb",
+              "UnitID": "205bdb43-5f1a-46df-8f73-7ea93935eb54",
+              "UpstreamUnitID": "ad7884a0-5cb2-40be-a06e-b938b0178742"
+            },
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-service",
+              "UnitID": "962c74cb-6ad6-48e4-a404-f5c699b01955",
+              "UpstreamUnitID": "47a18b77-c579-4379-b3fd-4c58d419f102"
+            },
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-serviceaccount",
+              "UnitID": "f4adee8c-54f9-4d7b-9041-fffaebf1dd3e",
+              "UpstreamUnitID": "c765a272-a489-4491-bc2d-7b2a0fccc366"
+            }
+          ],
+          "UpstreamSpaceID": "214be5fe-8317-42af-b06e-3e6d56222414",
+          "UpstreamSpaceSlug": "nginx-base"
+        }
+      ]
+    },
+    "result": {
+      "Plan": "c45912dce97e6d0d54af9fa33d59e985f49e33b50555349f45b3c884f7e9d774",
+      "Spaces": [
+        {
+          "Action": "Promote",
+          "Links": [
+            {
+              "Action": "Unchanged",
+              "LinkID": "8ebb720d-fa43-4b25-b247-f2a1f20bc5d7",
+              "Slug": "nginx-networkpolicy-to-nginx-d475e93a89",
+              "UpstreamLinkID": "5f9889ae-055e-4736-9684-72759459c7c8"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "fb5a5ed8-3e2c-44e4-94ba-7b81dc7ddbce",
+              "Slug": "nginx-pdb-to-nginx-959510bc1f",
+              "UpstreamLinkID": "9cce6ea9-750d-4680-86d7-373143c11134"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "9451d18f-ce3a-454f-ac23-4a6c30386514",
+              "Slug": "nginx-service-to-nginx-3be03cf91f",
+              "UpstreamLinkID": "7512da04-c967-4a51-bacd-6a3ecd4dcc46"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "5fdffc6c-031a-460d-9881-ce5302e0be97",
+              "Slug": "nginx-to-nginx-serviceaccount-57d9531688",
+              "UpstreamLinkID": "cf32d932-fb17-459a-93be-976965aa65f9"
+            }
+          ],
+          "SpaceID": "2bbada08-1383-434d-a456-ae84d97f5b3b",
+          "SpaceSlug": "nginx-follow",
+          "Units": [
+            {
+              "Action": "Upgrade",
+              "HeadRevisionNum": 6,
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 5,
+              "Slug": "nginx",
+              "UnitID": "c0cbd84b-24fb-4ec0-b328-d773aad14b51",
+              "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+            },
+            {
+              "Action": "Upgrade",
+              "HeadRevisionNum": 4,
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-networkpolicy",
+              "UnitID": "ba9e94d2-d60c-4813-91d8-e5fb94dbec02",
+              "UpstreamUnitID": "a39f5f30-f0be-4e4b-80ce-dfe98b7a3a12"
+            },
+            {
+              "Action": "Upgrade",
+              "HeadRevisionNum": 4,
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-pdb",
+              "UnitID": "205bdb43-5f1a-46df-8f73-7ea93935eb54",
+              "UpstreamUnitID": "ad7884a0-5cb2-40be-a06e-b938b0178742"
+            },
+            {
+              "Action": "Upgrade",
+              "HeadRevisionNum": 4,
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-service",
+              "UnitID": "962c74cb-6ad6-48e4-a404-f5c699b01955",
+              "UpstreamUnitID": "47a18b77-c579-4379-b3fd-4c58d419f102"
+            },
+            {
+              "Action": "Upgrade",
+              "HeadRevisionNum": 4,
+              "PreviousHeadMutationNum": 2,
+              "PreviousHeadRevisionNum": 3,
+              "Slug": "nginx-serviceaccount",
+              "UnitID": "f4adee8c-54f9-4d7b-9041-fffaebf1dd3e",
+              "UpstreamUnitID": "c765a272-a489-4491-bc2d-7b2a0fccc366"
+            }
+          ],
+          "UpstreamSpaceID": "214be5fe-8317-42af-b06e-3e6d56222414",
+          "UpstreamSpaceSlug": "nginx-base"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "03-base-three",
+    "variant": "keep",
+    "observedAt": "2026-12-12T20:52:52+00:00",
+    "expectedPlan": "e4b8c67c80603afbb9c88dc5a06f7d3f216baf88190a5bf865d40fbad022252d",
+    "preview": {
+      "DryRun": true,
+      "Plan": "e4b8c67c80603afbb9c88dc5a06f7d3f216baf88190a5bf865d40fbad022252d",
+      "Spaces": [
+        {
+          "Action": "Promote",
+          "Links": [
+            {
+              "Action": "Unchanged",
+              "LinkID": "4ee9eb61-d5d8-4882-b2de-c533ce6b7060",
+              "Slug": "nginx-networkpolicy-to-nginx-d475e93a89",
+              "UpstreamLinkID": "5f9889ae-055e-4736-9684-72759459c7c8"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "25ad4077-bfc0-41c7-91b8-9c9b49181e8d",
+              "Slug": "nginx-pdb-to-nginx-959510bc1f",
+              "UpstreamLinkID": "9cce6ea9-750d-4680-86d7-373143c11134"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "51696d25-6152-485f-bfa3-9861a62ffdb4",
+              "Slug": "nginx-service-to-nginx-3be03cf91f",
+              "UpstreamLinkID": "7512da04-c967-4a51-bacd-6a3ecd4dcc46"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "6773c1b9-c4c1-4393-bfbd-9bce9d9dae32",
+              "Slug": "nginx-to-nginx-serviceaccount-57d9531688",
+              "UpstreamLinkID": "cf32d932-fb17-459a-93be-976965aa65f9"
+            }
+          ],
+          "SpaceID": "1bf4dc59-4dd5-4c1b-9068-435b4e0961da",
+          "SpaceSlug": "nginx-keep",
+          "Units": [
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 4,
+              "PreviousHeadRevisionNum": 6,
+              "Slug": "nginx",
+              "UnitID": "9d8ab016-e307-433b-bd9d-39062e5a08c1",
+              "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-networkpolicy",
+              "UnitID": "a6cf9b6c-39e4-4970-9f68-a36b3419f4dd",
+              "UpstreamUnitID": "a39f5f30-f0be-4e4b-80ce-dfe98b7a3a12"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-pdb",
+              "UnitID": "74e581ac-c655-4f25-9a0c-750e4494a6ca",
+              "UpstreamUnitID": "ad7884a0-5cb2-40be-a06e-b938b0178742"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-service",
+              "UnitID": "7107e8f6-f8d3-43bb-a5dc-a4dbdfbba32c",
+              "UpstreamUnitID": "47a18b77-c579-4379-b3fd-4c58d419f102"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-serviceaccount",
+              "UnitID": "dadc7ee6-cf29-43e7-b398-73a1e8854ff8",
+              "UpstreamUnitID": "c765a272-a489-4491-bc2d-7b2a0fccc366"
+            }
+          ],
+          "UpstreamSpaceID": "214be5fe-8317-42af-b06e-3e6d56222414",
+          "UpstreamSpaceSlug": "nginx-base"
+        }
+      ]
+    },
+    "result": {
+      "Plan": "e4b8c67c80603afbb9c88dc5a06f7d3f216baf88190a5bf865d40fbad022252d",
+      "Spaces": [
+        {
+          "Action": "Promote",
+          "Links": [
+            {
+              "Action": "Unchanged",
+              "LinkID": "4ee9eb61-d5d8-4882-b2de-c533ce6b7060",
+              "Slug": "nginx-networkpolicy-to-nginx-d475e93a89",
+              "UpstreamLinkID": "5f9889ae-055e-4736-9684-72759459c7c8"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "25ad4077-bfc0-41c7-91b8-9c9b49181e8d",
+              "Slug": "nginx-pdb-to-nginx-959510bc1f",
+              "UpstreamLinkID": "9cce6ea9-750d-4680-86d7-373143c11134"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "51696d25-6152-485f-bfa3-9861a62ffdb4",
+              "Slug": "nginx-service-to-nginx-3be03cf91f",
+              "UpstreamLinkID": "7512da04-c967-4a51-bacd-6a3ecd4dcc46"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "6773c1b9-c4c1-4393-bfbd-9bce9d9dae32",
+              "Slug": "nginx-to-nginx-serviceaccount-57d9531688",
+              "UpstreamLinkID": "cf32d932-fb17-459a-93be-976965aa65f9"
+            }
+          ],
+          "SpaceID": "1bf4dc59-4dd5-4c1b-9068-435b4e0961da",
+          "SpaceSlug": "nginx-keep",
+          "Units": [
+            {
+              "Action": "Upgrade",
+              "Conflicts": [
+                {
+                  "Path": "spec.replicas",
+                  "Reason": "ProtectedPath",
+                  "Resource": {
+                    "ResourceCategory": "Resource",
+                    "ResourceName": "nginx/nginx",
+                    "ResourceNameWithoutScope": "nginx",
+                    "ResourceType": "apps/v1/Deployment"
+                  },
+                  "Source": {
+                    "MutationType": "Update",
+                    "Value": "3\n"
+                  },
+                  "Target": {
+                    "Index": 3,
+                    "MutationType": "Update",
+                    "Protected": true,
+                    "Value": "2\n"
+                  },
+                  "UnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+                }
+              ],
+              "HeadRevisionNum": 7,
+              "PreviousHeadMutationNum": 4,
+              "PreviousHeadRevisionNum": 6,
+              "Slug": "nginx",
+              "UnitID": "9d8ab016-e307-433b-bd9d-39062e5a08c1",
+              "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-networkpolicy",
+              "UnitID": "a6cf9b6c-39e4-4970-9f68-a36b3419f4dd",
+              "UpstreamUnitID": "a39f5f30-f0be-4e4b-80ce-dfe98b7a3a12"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-pdb",
+              "UnitID": "74e581ac-c655-4f25-9a0c-750e4494a6ca",
+              "UpstreamUnitID": "ad7884a0-5cb2-40be-a06e-b938b0178742"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-service",
+              "UnitID": "7107e8f6-f8d3-43bb-a5dc-a4dbdfbba32c",
+              "UpstreamUnitID": "47a18b77-c579-4379-b3fd-4c58d419f102"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-serviceaccount",
+              "UnitID": "dadc7ee6-cf29-43e7-b398-73a1e8854ff8",
+              "UpstreamUnitID": "c765a272-a489-4491-bc2d-7b2a0fccc366"
+            }
+          ],
+          "UpstreamSpaceID": "214be5fe-8317-42af-b06e-3e6d56222414",
+          "UpstreamSpaceSlug": "nginx-base"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "03-base-three",
+    "variant": "follow",
+    "observedAt": "2026-12-12T20:52:52+00:00",
+    "expectedPlan": "4d67e3c2b4997d6f1475d49377ee3926ece1450d5a7a5f2e9ef9022ca26c724d",
+    "preview": {
+      "DryRun": true,
+      "Plan": "4d67e3c2b4997d6f1475d49377ee3926ece1450d5a7a5f2e9ef9022ca26c724d",
+      "Spaces": [
+        {
+          "Action": "Promote",
+          "Links": [
+            {
+              "Action": "Unchanged",
+              "LinkID": "8ebb720d-fa43-4b25-b247-f2a1f20bc5d7",
+              "Slug": "nginx-networkpolicy-to-nginx-d475e93a89",
+              "UpstreamLinkID": "5f9889ae-055e-4736-9684-72759459c7c8"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "fb5a5ed8-3e2c-44e4-94ba-7b81dc7ddbce",
+              "Slug": "nginx-pdb-to-nginx-959510bc1f",
+              "UpstreamLinkID": "9cce6ea9-750d-4680-86d7-373143c11134"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "9451d18f-ce3a-454f-ac23-4a6c30386514",
+              "Slug": "nginx-service-to-nginx-3be03cf91f",
+              "UpstreamLinkID": "7512da04-c967-4a51-bacd-6a3ecd4dcc46"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "5fdffc6c-031a-460d-9881-ce5302e0be97",
+              "Slug": "nginx-to-nginx-serviceaccount-57d9531688",
+              "UpstreamLinkID": "cf32d932-fb17-459a-93be-976965aa65f9"
+            }
+          ],
+          "SpaceID": "2bbada08-1383-434d-a456-ae84d97f5b3b",
+          "SpaceSlug": "nginx-follow",
+          "Units": [
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 4,
+              "PreviousHeadRevisionNum": 6,
+              "Slug": "nginx",
+              "UnitID": "c0cbd84b-24fb-4ec0-b328-d773aad14b51",
+              "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-networkpolicy",
+              "UnitID": "ba9e94d2-d60c-4813-91d8-e5fb94dbec02",
+              "UpstreamUnitID": "a39f5f30-f0be-4e4b-80ce-dfe98b7a3a12"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-pdb",
+              "UnitID": "205bdb43-5f1a-46df-8f73-7ea93935eb54",
+              "UpstreamUnitID": "ad7884a0-5cb2-40be-a06e-b938b0178742"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-service",
+              "UnitID": "962c74cb-6ad6-48e4-a404-f5c699b01955",
+              "UpstreamUnitID": "47a18b77-c579-4379-b3fd-4c58d419f102"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-serviceaccount",
+              "UnitID": "f4adee8c-54f9-4d7b-9041-fffaebf1dd3e",
+              "UpstreamUnitID": "c765a272-a489-4491-bc2d-7b2a0fccc366"
+            }
+          ],
+          "UpstreamSpaceID": "214be5fe-8317-42af-b06e-3e6d56222414",
+          "UpstreamSpaceSlug": "nginx-base"
+        }
+      ]
+    },
+    "result": {
+      "Plan": "4d67e3c2b4997d6f1475d49377ee3926ece1450d5a7a5f2e9ef9022ca26c724d",
+      "Spaces": [
+        {
+          "Action": "Promote",
+          "Links": [
+            {
+              "Action": "Unchanged",
+              "LinkID": "8ebb720d-fa43-4b25-b247-f2a1f20bc5d7",
+              "Slug": "nginx-networkpolicy-to-nginx-d475e93a89",
+              "UpstreamLinkID": "5f9889ae-055e-4736-9684-72759459c7c8"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "fb5a5ed8-3e2c-44e4-94ba-7b81dc7ddbce",
+              "Slug": "nginx-pdb-to-nginx-959510bc1f",
+              "UpstreamLinkID": "9cce6ea9-750d-4680-86d7-373143c11134"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "9451d18f-ce3a-454f-ac23-4a6c30386514",
+              "Slug": "nginx-service-to-nginx-3be03cf91f",
+              "UpstreamLinkID": "7512da04-c967-4a51-bacd-6a3ecd4dcc46"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "5fdffc6c-031a-460d-9881-ce5302e0be97",
+              "Slug": "nginx-to-nginx-serviceaccount-57d9531688",
+              "UpstreamLinkID": "cf32d932-fb17-459a-93be-976965aa65f9"
+            }
+          ],
+          "SpaceID": "2bbada08-1383-434d-a456-ae84d97f5b3b",
+          "SpaceSlug": "nginx-follow",
+          "Units": [
+            {
+              "Action": "Upgrade",
+              "Conflicts": [
+                {
+                  "Path": "spec.replicas",
+                  "Reason": "ProtectedPath",
+                  "Resource": {
+                    "ResourceCategory": "Resource",
+                    "ResourceName": "nginx/nginx",
+                    "ResourceNameWithoutScope": "nginx",
+                    "ResourceType": "apps/v1/Deployment"
+                  },
+                  "Source": {
+                    "MutationType": "Update",
+                    "Value": "3\n"
+                  },
+                  "Target": {
+                    "Index": 3,
+                    "MutationType": "Update",
+                    "Protected": true,
+                    "Value": "2\n"
+                  },
+                  "UnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+                }
+              ],
+              "HeadRevisionNum": 7,
+              "PreviousHeadMutationNum": 4,
+              "PreviousHeadRevisionNum": 6,
+              "Slug": "nginx",
+              "UnitID": "c0cbd84b-24fb-4ec0-b328-d773aad14b51",
+              "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-networkpolicy",
+              "UnitID": "ba9e94d2-d60c-4813-91d8-e5fb94dbec02",
+              "UpstreamUnitID": "a39f5f30-f0be-4e4b-80ce-dfe98b7a3a12"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-pdb",
+              "UnitID": "205bdb43-5f1a-46df-8f73-7ea93935eb54",
+              "UpstreamUnitID": "ad7884a0-5cb2-40be-a06e-b938b0178742"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-service",
+              "UnitID": "962c74cb-6ad6-48e4-a404-f5c699b01955",
+              "UpstreamUnitID": "47a18b77-c579-4379-b3fd-4c58d419f102"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-serviceaccount",
+              "UnitID": "f4adee8c-54f9-4d7b-9041-fffaebf1dd3e",
+              "UpstreamUnitID": "c765a272-a489-4491-bc2d-7b2a0fccc366"
+            }
+          ],
+          "UpstreamSpaceID": "214be5fe-8317-42af-b06e-3e6d56222414",
+          "UpstreamSpaceSlug": "nginx-base"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "06-base-four",
+    "variant": "keep",
+    "observedAt": "2026-12-12T20:52:56+00:00",
+    "expectedPlan": "f9a3a8d7e0b2635fbf0fe3732984b92b13a08c1a9cd486cf8c116b8b76a1f6a1",
+    "preview": {
+      "DryRun": true,
+      "Plan": "f9a3a8d7e0b2635fbf0fe3732984b92b13a08c1a9cd486cf8c116b8b76a1f6a1",
+      "Spaces": [
+        {
+          "Action": "Promote",
+          "Links": [
+            {
+              "Action": "Unchanged",
+              "LinkID": "4ee9eb61-d5d8-4882-b2de-c533ce6b7060",
+              "Slug": "nginx-networkpolicy-to-nginx-d475e93a89",
+              "UpstreamLinkID": "5f9889ae-055e-4736-9684-72759459c7c8"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "25ad4077-bfc0-41c7-91b8-9c9b49181e8d",
+              "Slug": "nginx-pdb-to-nginx-959510bc1f",
+              "UpstreamLinkID": "9cce6ea9-750d-4680-86d7-373143c11134"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "51696d25-6152-485f-bfa3-9861a62ffdb4",
+              "Slug": "nginx-service-to-nginx-3be03cf91f",
+              "UpstreamLinkID": "7512da04-c967-4a51-bacd-6a3ecd4dcc46"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "6773c1b9-c4c1-4393-bfbd-9bce9d9dae32",
+              "Slug": "nginx-to-nginx-serviceaccount-57d9531688",
+              "UpstreamLinkID": "cf32d932-fb17-459a-93be-976965aa65f9"
+            }
+          ],
+          "SpaceID": "1bf4dc59-4dd5-4c1b-9068-435b4e0961da",
+          "SpaceSlug": "nginx-keep",
+          "Units": [
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 5,
+              "PreviousHeadRevisionNum": 7,
+              "Slug": "nginx",
+              "UnitID": "9d8ab016-e307-433b-bd9d-39062e5a08c1",
+              "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-networkpolicy",
+              "UnitID": "a6cf9b6c-39e4-4970-9f68-a36b3419f4dd",
+              "UpstreamUnitID": "a39f5f30-f0be-4e4b-80ce-dfe98b7a3a12"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-pdb",
+              "UnitID": "74e581ac-c655-4f25-9a0c-750e4494a6ca",
+              "UpstreamUnitID": "ad7884a0-5cb2-40be-a06e-b938b0178742"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-service",
+              "UnitID": "7107e8f6-f8d3-43bb-a5dc-a4dbdfbba32c",
+              "UpstreamUnitID": "47a18b77-c579-4379-b3fd-4c58d419f102"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-serviceaccount",
+              "UnitID": "dadc7ee6-cf29-43e7-b398-73a1e8854ff8",
+              "UpstreamUnitID": "c765a272-a489-4491-bc2d-7b2a0fccc366"
+            }
+          ],
+          "UpstreamSpaceID": "214be5fe-8317-42af-b06e-3e6d56222414",
+          "UpstreamSpaceSlug": "nginx-base"
+        }
+      ]
+    },
+    "result": {
+      "Plan": "f9a3a8d7e0b2635fbf0fe3732984b92b13a08c1a9cd486cf8c116b8b76a1f6a1",
+      "Spaces": [
+        {
+          "Action": "Promote",
+          "Links": [
+            {
+              "Action": "Unchanged",
+              "LinkID": "4ee9eb61-d5d8-4882-b2de-c533ce6b7060",
+              "Slug": "nginx-networkpolicy-to-nginx-d475e93a89",
+              "UpstreamLinkID": "5f9889ae-055e-4736-9684-72759459c7c8"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "25ad4077-bfc0-41c7-91b8-9c9b49181e8d",
+              "Slug": "nginx-pdb-to-nginx-959510bc1f",
+              "UpstreamLinkID": "9cce6ea9-750d-4680-86d7-373143c11134"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "51696d25-6152-485f-bfa3-9861a62ffdb4",
+              "Slug": "nginx-service-to-nginx-3be03cf91f",
+              "UpstreamLinkID": "7512da04-c967-4a51-bacd-6a3ecd4dcc46"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "6773c1b9-c4c1-4393-bfbd-9bce9d9dae32",
+              "Slug": "nginx-to-nginx-serviceaccount-57d9531688",
+              "UpstreamLinkID": "cf32d932-fb17-459a-93be-976965aa65f9"
+            }
+          ],
+          "SpaceID": "1bf4dc59-4dd5-4c1b-9068-435b4e0961da",
+          "SpaceSlug": "nginx-keep",
+          "Units": [
+            {
+              "Action": "Upgrade",
+              "Conflicts": [
+                {
+                  "Path": "spec.replicas",
+                  "Reason": "ProtectedPath",
+                  "Resource": {
+                    "ResourceCategory": "Resource",
+                    "ResourceName": "nginx/nginx",
+                    "ResourceNameWithoutScope": "nginx",
+                    "ResourceType": "apps/v1/Deployment"
+                  },
+                  "Source": {
+                    "MutationType": "Update",
+                    "Value": "4\n"
+                  },
+                  "Target": {
+                    "Index": 3,
+                    "MutationType": "Update",
+                    "Protected": true,
+                    "Value": "2\n"
+                  },
+                  "UnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+                }
+              ],
+              "HeadRevisionNum": 8,
+              "PreviousHeadMutationNum": 5,
+              "PreviousHeadRevisionNum": 7,
+              "Slug": "nginx",
+              "UnitID": "9d8ab016-e307-433b-bd9d-39062e5a08c1",
+              "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-networkpolicy",
+              "UnitID": "a6cf9b6c-39e4-4970-9f68-a36b3419f4dd",
+              "UpstreamUnitID": "a39f5f30-f0be-4e4b-80ce-dfe98b7a3a12"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-pdb",
+              "UnitID": "74e581ac-c655-4f25-9a0c-750e4494a6ca",
+              "UpstreamUnitID": "ad7884a0-5cb2-40be-a06e-b938b0178742"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-service",
+              "UnitID": "7107e8f6-f8d3-43bb-a5dc-a4dbdfbba32c",
+              "UpstreamUnitID": "47a18b77-c579-4379-b3fd-4c58d419f102"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-serviceaccount",
+              "UnitID": "dadc7ee6-cf29-43e7-b398-73a1e8854ff8",
+              "UpstreamUnitID": "c765a272-a489-4491-bc2d-7b2a0fccc366"
+            }
+          ],
+          "UpstreamSpaceID": "214be5fe-8317-42af-b06e-3e6d56222414",
+          "UpstreamSpaceSlug": "nginx-base"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "06-base-four",
+    "variant": "follow",
+    "observedAt": "2026-12-12T20:52:56+00:00",
+    "expectedPlan": "aef6ece04767145f856de9c00c72a4379b930a83b0539a3125b7de3c0aac109b",
+    "preview": {
+      "DryRun": true,
+      "Plan": "aef6ece04767145f856de9c00c72a4379b930a83b0539a3125b7de3c0aac109b",
+      "Spaces": [
+        {
+          "Action": "Promote",
+          "Links": [
+            {
+              "Action": "Unchanged",
+              "LinkID": "8ebb720d-fa43-4b25-b247-f2a1f20bc5d7",
+              "Slug": "nginx-networkpolicy-to-nginx-d475e93a89",
+              "UpstreamLinkID": "5f9889ae-055e-4736-9684-72759459c7c8"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "fb5a5ed8-3e2c-44e4-94ba-7b81dc7ddbce",
+              "Slug": "nginx-pdb-to-nginx-959510bc1f",
+              "UpstreamLinkID": "9cce6ea9-750d-4680-86d7-373143c11134"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "9451d18f-ce3a-454f-ac23-4a6c30386514",
+              "Slug": "nginx-service-to-nginx-3be03cf91f",
+              "UpstreamLinkID": "7512da04-c967-4a51-bacd-6a3ecd4dcc46"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "5fdffc6c-031a-460d-9881-ce5302e0be97",
+              "Slug": "nginx-to-nginx-serviceaccount-57d9531688",
+              "UpstreamLinkID": "cf32d932-fb17-459a-93be-976965aa65f9"
+            }
+          ],
+          "SpaceID": "2bbada08-1383-434d-a456-ae84d97f5b3b",
+          "SpaceSlug": "nginx-follow",
+          "Units": [
+            {
+              "Action": "Upgrade",
+              "PreviousHeadMutationNum": 6,
+              "PreviousHeadRevisionNum": 9,
+              "Slug": "nginx",
+              "UnitID": "c0cbd84b-24fb-4ec0-b328-d773aad14b51",
+              "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-networkpolicy",
+              "UnitID": "ba9e94d2-d60c-4813-91d8-e5fb94dbec02",
+              "UpstreamUnitID": "a39f5f30-f0be-4e4b-80ce-dfe98b7a3a12"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-pdb",
+              "UnitID": "205bdb43-5f1a-46df-8f73-7ea93935eb54",
+              "UpstreamUnitID": "ad7884a0-5cb2-40be-a06e-b938b0178742"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-service",
+              "UnitID": "962c74cb-6ad6-48e4-a404-f5c699b01955",
+              "UpstreamUnitID": "47a18b77-c579-4379-b3fd-4c58d419f102"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-serviceaccount",
+              "UnitID": "f4adee8c-54f9-4d7b-9041-fffaebf1dd3e",
+              "UpstreamUnitID": "c765a272-a489-4491-bc2d-7b2a0fccc366"
+            }
+          ],
+          "UpstreamSpaceID": "214be5fe-8317-42af-b06e-3e6d56222414",
+          "UpstreamSpaceSlug": "nginx-base"
+        }
+      ]
+    },
+    "result": {
+      "Plan": "aef6ece04767145f856de9c00c72a4379b930a83b0539a3125b7de3c0aac109b",
+      "Spaces": [
+        {
+          "Action": "Promote",
+          "Links": [
+            {
+              "Action": "Unchanged",
+              "LinkID": "8ebb720d-fa43-4b25-b247-f2a1f20bc5d7",
+              "Slug": "nginx-networkpolicy-to-nginx-d475e93a89",
+              "UpstreamLinkID": "5f9889ae-055e-4736-9684-72759459c7c8"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "fb5a5ed8-3e2c-44e4-94ba-7b81dc7ddbce",
+              "Slug": "nginx-pdb-to-nginx-959510bc1f",
+              "UpstreamLinkID": "9cce6ea9-750d-4680-86d7-373143c11134"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "9451d18f-ce3a-454f-ac23-4a6c30386514",
+              "Slug": "nginx-service-to-nginx-3be03cf91f",
+              "UpstreamLinkID": "7512da04-c967-4a51-bacd-6a3ecd4dcc46"
+            },
+            {
+              "Action": "Unchanged",
+              "LinkID": "5fdffc6c-031a-460d-9881-ce5302e0be97",
+              "Slug": "nginx-to-nginx-serviceaccount-57d9531688",
+              "UpstreamLinkID": "cf32d932-fb17-459a-93be-976965aa65f9"
+            }
+          ],
+          "SpaceID": "2bbada08-1383-434d-a456-ae84d97f5b3b",
+          "SpaceSlug": "nginx-follow",
+          "Units": [
+            {
+              "Action": "Upgrade",
+              "HeadRevisionNum": 10,
+              "PreviousHeadMutationNum": 6,
+              "PreviousHeadRevisionNum": 9,
+              "Slug": "nginx",
+              "UnitID": "c0cbd84b-24fb-4ec0-b328-d773aad14b51",
+              "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-networkpolicy",
+              "UnitID": "ba9e94d2-d60c-4813-91d8-e5fb94dbec02",
+              "UpstreamUnitID": "a39f5f30-f0be-4e4b-80ce-dfe98b7a3a12"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-pdb",
+              "UnitID": "205bdb43-5f1a-46df-8f73-7ea93935eb54",
+              "UpstreamUnitID": "ad7884a0-5cb2-40be-a06e-b938b0178742"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-service",
+              "UnitID": "962c74cb-6ad6-48e4-a404-f5c699b01955",
+              "UpstreamUnitID": "47a18b77-c579-4379-b3fd-4c58d419f102"
+            },
+            {
+              "Action": "Unchanged",
+              "PreviousHeadMutationNum": 3,
+              "PreviousHeadRevisionNum": 4,
+              "Slug": "nginx-serviceaccount",
+              "UnitID": "f4adee8c-54f9-4d7b-9041-fffaebf1dd3e",
+              "UpstreamUnitID": "c765a272-a489-4491-bc2d-7b2a0fccc366"
+            }
+          ],
+          "UpstreamSpaceID": "214be5fe-8317-42af-b06e-3e6d56222414",
+          "UpstreamSpaceSlug": "nginx-base"
+        }
+      ]
+    }
+  }
+]

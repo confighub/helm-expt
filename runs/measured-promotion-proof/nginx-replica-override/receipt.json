@@ -1,0 +1,63 @@
+{
+  "apiVersion": "catalog.confighub.com/v1alpha1",
+  "kind": "MeasuredPromotionProofReceipt",
+  "metadata": {
+    "name": "nginx-replica-override"
+  },
+  "spec": {
+    "recordedAt": "2026-12-12T20:55:11+00:00",
+    "sourceCommit": "1b69cc7e84799977a87b553a714b6c3f08aed504",
+    "tools": {
+      "cubClient": "v0.11.1",
+      "configHubServer": "v0.11.1",
+      "kubectl": "v1.36.0",
+      "kubernetes": "v1.35.0",
+      "kind": "v0.31.0"
+    },
+    "actor": "Authenticated local administrator on a disposable ConfigHub server. Direct kubectl apply to a separate disposable single-node cluster.",
+    "inputFilesSha256": {
+      "25.2.19": {
+        "recipes/bitnami/nginx/25.2.19/source-lock.yaml": "15c133110b76ee4059114bd906cef0562752500b1df2a04210d2aab761255a82",
+        "recipes/bitnami/nginx/25.2.19/publication/installer-package-receipt.yaml": "dfb4e25a99b582b6c0d81adb1ef3ac0050cbf23552baf89823fbfb35479957d9",
+        "recipes/bitnami/nginx/25.2.19/helm-plan.yaml": "25d9004f45fbdc416e96b84ae6a5e157ab35d94a5a1ab6a1226ccc8ea2d4033c",
+        "recipes/bitnami/nginx/25.2.19/revisions/http-clusterip/r001/rendered/release-objects.yaml": "957aa0d636d1d3f5663067c471a1b8da9ebaea4374e62c1c1f28c4ea7876c75d",
+        "packages/bitnami/nginx/25.2.19/installer.yaml": "a02cee1c1a3b59b6a7d68fdc0d2cd3c7bdcda4a8e496bd535f9ae3fc2f366f94"
+      },
+      "25.2.22": {
+        "recipes/bitnami/nginx/25.2.22/source-lock.yaml": "fc516c6c4f861542a7466960e6477fb8d83ee3499c1b61ba7517c6b2cbe4a464",
+        "recipes/bitnami/nginx/25.2.22/publication/installer-package-receipt.yaml": "9de0ead37141e69235c877cc42a3be14d457e23d0487dfb9397efc687cd8a1a7",
+        "recipes/bitnami/nginx/25.2.22/helm-plan.yaml": "61192f6a3663e9307927a09fea252548d02f40630f33defa67da419fd32bbbb1",
+        "recipes/bitnami/nginx/25.2.22/revisions/http-clusterip/r001/rendered/release-objects.yaml": "add83f62342d111eaf0f5756be0ba4108c579d783808b0259d5abd3ef800ff9d",
+        "packages/bitnami/nginx/25.2.22/installer.yaml": "f5e6dafb9e1e665fa2e361f0fa1cba59ca369a686fb884f8240880878f46d713"
+      }
+    },
+    "inputRole": "The retained five-object HTTP ClusterIP renders were uploaded directly. The installer, source lock and Helm plan identify their Catalog context. No installer setup, OCI release or plan job ran in this trial.",
+    "image": "registry-1.docker.io/bitnami/nginx@sha256:805bcc863fc3f602589fc75cae91eeedebad234d5ce5a476c96b03a747821e7f",
+    "experiment": "Chart update, then controlled base defaults of three and four, both on 25.2.22. Only the Deployment replica count changed between those base revisions. Each sibling has its own namespace.",
+    "serverEvidence": {
+      "unit-revisions.json": "Seven authenticated readbacks of three Deployment Units, with their diffs from the preceding readback. P denotes field protection.",
+      "promotions.json": "Six server previews and six executions bound to the exact returned plan. ProtectedPath conflicts retain local values.",
+      "unprotect-only-control.json": "Independent server-only repeat. No alignment edit. The value remained two immediately after unprotect and became four on the next changed default.",
+      "chart-diff.json": "All changed leaf values between the two retained five-object renders, sequences compared positionally in this fixture."
+    },
+    "targetEvidence": {
+      "target-keep.json": "Admission refusal, retry, five applied objects, per-Unit IDs, ready pods and HTTP probe.",
+      "target-follow.json": "Same steps for the second namespace.",
+      "nginx-keep.yaml": "Exact five documents applied for final keep variant.",
+      "nginx-follow.yaml": "Exact five documents applied for final follow variant.",
+      "live-transitions.json": "After applying the final bundles, historical Deployment revisions were replayed on those same objects in chronological order. Desired/ready pairs were 2/2, 2/3 and 2/4 across the siblings. Each service returned HTTP 200 at each stage."
+    },
+    "nodeImageImport": {
+      "observed": {
+        "reason": "Failed",
+        "message": "Error: failed to check if this is a checkpoint image: failed to get image from containerd \"sha256:2b98928ae41af720a0f7f6aebc042f6570667af497e599cd7172ee31307021cb\": image \"docker.io/library/import-2026-12-12@sha256:805bcc863fc3f602589fc75cae91eeedebad234d5ce5a476c96b03a747821e7f\": not found"
+      },
+      "remediation": "Registered the locally imported arm64 image under its fully qualified containerd alias on the test node. The Pods retried with their original digest and unchanged manifests."
+    },
+    "limits": [
+      "A protected scalar in one stateless workload and one delivery path. Runtime probes use service port-forward.",
+      "Direct apply and sequential endpoint samples establish convergence. There was no continuous traffic measurement, GitOps reconciliation, data rollback or post-install job execution.",
+      "The prior Helm plan records separate production restrictions. This receipt does not change that disposition."
+    ]
+  }
+}

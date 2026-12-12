@@ -1,0 +1,133 @@
+{
+  "namespace": "nginx-follow",
+  "units": [
+    {
+      "unit": "nginx-networkpolicy",
+      "revisionID": "d74ff8d3-5db8-4170-abf3-a5d3e311f874",
+      "revision": 4,
+      "sha256": "09d56bef85f289f6b494eec791f189524edc7872cb8800fe923aa07cfcad793e",
+      "kind": "NetworkPolicy"
+    },
+    {
+      "unit": "nginx-pdb",
+      "revisionID": "f5a01283-e144-422d-96e5-6cfe29d64d94",
+      "revision": 4,
+      "sha256": "b6969b2600a5047bb91c41635fb87c7a7babd2ee06e6d4de20f41772fa3332a7",
+      "kind": "PodDisruptionBudget"
+    },
+    {
+      "unit": "nginx-service",
+      "revisionID": "2d909cbc-f914-476e-b993-5fec7b706feb",
+      "revision": 4,
+      "sha256": "3e21c6804900f6a835aca1e3814fb32d71a04e8a8d6c432c2437fe55cdbe0f65",
+      "kind": "Service"
+    },
+    {
+      "unit": "nginx-serviceaccount",
+      "revisionID": "df53daf5-c47b-4978-89ab-aeefd542af0a",
+      "revision": 4,
+      "sha256": "6a61e58c9a28d36b82fd67afad55bcee5dd4b712bb138afdbb4046d63fedc569",
+      "kind": "ServiceAccount"
+    },
+    {
+      "unit": "nginx",
+      "revisionID": "e5833463-90b9-45f1-bdfb-93e45a054253",
+      "revision": 10,
+      "sha256": "a4664862c16cca1ad08e976cc364f52e89d36dda59ca6b31c3fd6169be0e68b8",
+      "kind": "Deployment"
+    }
+  ],
+  "bundleSha256": "80c43622ea90ec20436e1937edc47c0ad67ce0637eeb94167a6d560c3b745c45",
+  "preflight": {
+    "firstExitCode": 1,
+    "errors": [
+      "Error from server (NotFound): error when creating \"STDIN\": namespaces \"nginx-follow\" not found",
+      "Error from server (NotFound): error when creating \"STDIN\": namespaces \"nginx-follow\" not found",
+      "Error from server (NotFound): error when creating \"STDIN\": namespaces \"nginx-follow\" not found",
+      "Error from server (NotFound): error when creating \"STDIN\": namespaces \"nginx-follow\" not found",
+      "Error from server (NotFound): error when creating \"STDIN\": namespaces \"nginx-follow\" not found"
+    ],
+    "remediation": "Created the target namespace",
+    "retry": [
+      "networkpolicy.networking.k8s.io/nginx created (server dry run)",
+      "poddisruptionbudget.policy/nginx created (server dry run)",
+      "service/nginx created (server dry run)",
+      "serviceaccount/nginx created (server dry run)",
+      "deployment.apps/nginx created (server dry run)"
+    ]
+  },
+  "applied": [
+    "networkpolicy.networking.k8s.io/nginx created",
+    "poddisruptionbudget.policy/nginx created",
+    "service/nginx created",
+    "serviceaccount/nginx created",
+    "deployment.apps/nginx created"
+  ],
+  "observedAt": "2026-12-12T20:54:20+00:00",
+  "deploymentUID": "e597a08b-d13a-48cb-8866-35529e5a6034",
+  "counts": {
+    "desired": 4,
+    "replicas": 4,
+    "readyReplicas": 4,
+    "availableReplicas": 4,
+    "updatedReplicas": 4,
+    "observedGeneration": 1,
+    "generation": 1
+  },
+  "pods": [
+    {
+      "name": "nginx-84f79cdcf6-fpwkd",
+      "uid": "cf883bb1-b124-4fdc-b056-337f11cd8dea",
+      "containers": [
+        {
+          "name": "nginx",
+          "ready": true,
+          "imageID": "docker.io/library/import-2026-12-12@sha256:805bcc863fc3f602589fc75cae91eeedebad234d5ce5a476c96b03a747821e7f",
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "name": "nginx-84f79cdcf6-gmttv",
+      "uid": "14ba331b-bbd9-4d0b-b630-35db5b449de9",
+      "containers": [
+        {
+          "name": "nginx",
+          "ready": true,
+          "imageID": "docker.io/library/import-2026-12-12@sha256:805bcc863fc3f602589fc75cae91eeedebad234d5ce5a476c96b03a747821e7f",
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "name": "nginx-84f79cdcf6-sg8gc",
+      "uid": "c5706062-837d-4e45-8770-a66644aa225f",
+      "containers": [
+        {
+          "name": "nginx",
+          "ready": true,
+          "imageID": "docker.io/library/import-2026-12-12@sha256:805bcc863fc3f602589fc75cae91eeedebad234d5ce5a476c96b03a747821e7f",
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "name": "nginx-84f79cdcf6-xqg64",
+      "uid": "2a5c9b59-c547-4d6d-8cec-28d64e696482",
+      "containers": [
+        {
+          "name": "nginx",
+          "ready": true,
+          "imageID": "docker.io/library/import-2026-12-12@sha256:805bcc863fc3f602589fc75cae91eeedebad234d5ce5a476c96b03a747821e7f",
+          "restartCount": 0
+        }
+      ]
+    }
+  ],
+  "probe": {
+    "method": "GET / via kubectl port-forward service/nginx",
+    "httpStatus": 200,
+    "bytes": 896,
+    "responseSha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+  }
+}

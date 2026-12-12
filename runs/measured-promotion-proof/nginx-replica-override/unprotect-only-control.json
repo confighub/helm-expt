@@ -1,0 +1,90 @@
+[
+  {
+    "stage": "old base 1, protected local 2",
+    "replicas": 2,
+    "chart": "nginx-25.2.19",
+    "flags": [
+      "P"
+    ],
+    "baseRevisionID": "1358db1d-4bac-4133-b67a-ecc91327a838",
+    "variantRevisionID": "2f7226e8-335e-4236-9ada-3ca9ec375f72",
+    "variantRevision": 5,
+    "at": "2026-12-12T20:55:39+00:00"
+  },
+  {
+    "stage": "updated chart still defaults to 1",
+    "replicas": 2,
+    "chart": "nginx-25.2.22",
+    "flags": [
+      "P"
+    ],
+    "baseRevisionID": "0009979d-fcd4-4e38-b959-0fb48a280363",
+    "variantRevisionID": "a2a0fdb5-2bca-439c-869d-f6920fa3b0cc",
+    "variantRevision": 6,
+    "at": "2026-12-12T20:55:40+00:00",
+    "plan": "d87f24979ef890904cf61404064e9c57b010b176ff36fcc05e7f021377365893",
+    "replicaConflicts": []
+  },
+  {
+    "stage": "base 3",
+    "replicas": 2,
+    "chart": "nginx-25.2.22",
+    "flags": [
+      "PX"
+    ],
+    "baseRevisionID": "010936a5-0bca-4603-a123-e95cd27bd7e7",
+    "variantRevisionID": "f2019c7d-2034-4962-b4db-1f75fd06ead4",
+    "variantRevision": 7,
+    "at": "2026-12-12T20:55:40+00:00",
+    "plan": "dee768ff2f6d1c1d17ee312ad08d7452cf790145e57d13185b919ba60048a12a",
+    "replicaConflicts": [
+      {
+        "Path": "spec.replicas",
+        "Reason": "ProtectedPath",
+        "Resource": {
+          "ResourceCategory": "Resource",
+          "ResourceName": "nginx/nginx",
+          "ResourceNameWithoutScope": "nginx",
+          "ResourceType": "apps/v1/Deployment"
+        },
+        "Source": {
+          "MutationType": "Update",
+          "Value": "3\n"
+        },
+        "Target": {
+          "Index": 3,
+          "MutationType": "Update",
+          "Protected": true,
+          "Value": "2\n"
+        },
+        "UnitID": "035275fe-2c37-44f3-b95e-738fac923b73"
+      }
+    ]
+  },
+  {
+    "stage": "removed protection only",
+    "replicas": 2,
+    "chart": "nginx-25.2.22",
+    "flags": [
+      "X"
+    ],
+    "baseRevisionID": "010936a5-0bca-4603-a123-e95cd27bd7e7",
+    "variantRevisionID": "238d675f-caf4-4eb4-a562-fcc188776dc1",
+    "variantRevision": 8,
+    "at": "2026-12-12T20:55:41+00:00"
+  },
+  {
+    "stage": "base 4, no alignment edit",
+    "replicas": 4,
+    "chart": "nginx-25.2.22",
+    "flags": [
+      "U"
+    ],
+    "baseRevisionID": "88ccade2-15da-40c2-8780-463661fa9792",
+    "variantRevisionID": "36ddb191-a0c9-4e89-9581-ea4a63137e70",
+    "variantRevision": 9,
+    "at": "2026-12-12T20:55:41+00:00",
+    "plan": "a2bacf04d5c405b628170e97479ec75595954dde72dba4062f4a64b01440698e",
+    "replicaConflicts": []
+  }
+]
