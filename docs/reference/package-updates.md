@@ -215,8 +215,8 @@ On 2026-12-12 it named these versions, out of the 36 in the repository that
 carry the step. Each one works in the namespace it was rendered into.
 Installed into another namespace with `--namespace`, the field in the last
 column does not follow. They keep their bytes. `argo-cd` 10.20.9 and
-`mongodb` 20.0.26 were built before the comparison existed and were waiting
-for publication on that date. A generator fails the next version of each
+`mongodb` 20.0.26 were built and published on that date, before the
+comparison existed. A generator fails the next version of each
 chart until its package has the step. `prometheus` is built by hand, so its
 next version needs this report run on it.
 
