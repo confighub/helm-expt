@@ -16,7 +16,7 @@
       <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">CONFIG IS THE NEW BOTTLENECK · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+    <span class="mast-right">APPS · ACCESS · AGENTS · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
   </header>
 
   <nav class="pager-top has-sub" aria-label="Primary navigation">
@@ -41,7 +41,7 @@
 
   <p class="kicker">05 · Proof it works</p>
   <h1>Five live demos. Zero contrived deploys.</h1>
-  <p class="lead">Every clip below runs on a real developer failure mode — separate-worktree <code>.env</code> clobbers on an innocent billing PR, mid-flight quota rollovers, and concurrent Cloud Hub releases — with zero contrived deploys.</p>
+  <p class="lead">Every clip below runs on real multi-agent workflows — stopping separate-worktree <code>.env</code> clobbers on an innocent billing PR, carrying exact config context across mid-flight quota rollovers, and sequencing Cloud Hub team releases. Want to run the Creation-First staging preview &amp; proxy flow yourself? Start with the <a href="with/app-access-deploy.html"><strong>5-min App · Access · Deploy guide →</strong></a>.</p>
 
   <section class="term-band" aria-label="What a reviewer sees">
     <p class="term-kicker">What the hook &amp; hub enforce · Verified v0.99.63</p>
@@ -55,7 +55,7 @@
   <article class="demo-block">
     <div class="demo-meta">
       <h2>01 · Separate worktrees, zero Git conflict</h2>
-      <span class="demo-tag">Plugin (Zero Hub mode) · Steps 1, 3, 4, 5</span>
+      <span class="demo-tag">Zero Hub (MIT plugin) · Steps 1, 3, 4, 5</span>
     </div>
     <p class="demo-caption">Normal code tests add 0 tokens; Codex in <code>wt/billing-pr</code> runs an innocent billing PR prompt, rebuilds <code>.gitignore</code>d <code>.env</code> from <code>.env.example</code>, and both the <code>600 → 100</code> clobber and <code>fly secrets set</code> are caught in 19 ms with rejected-choice recall (<code>1000 → 429</code>).</p>
     <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/rex-live-catch-poster.png?v=4">
@@ -66,7 +66,7 @@
   <article class="demo-block">
     <div class="demo-meta">
       <h2>02 · Mid-flight quota rollover (Claude → Codex → AGY)</h2>
-      <span class="demo-tag">Plugin (Zero Hub) → Cloud Hub · Steps 2, 4, 5</span>
+      <span class="demo-tag">Zero Hub → Cloud Hub · Steps 2, 4, 5</span>
     </div>
     <p class="demo-caption">Claude hits quota without writing <code>handoff.md</code>; Codex opens cold, receives Claude's verbatim quote, Antigravity stays synced, and <code>cub local push</code> upgrades in one command.</p>
     <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/rex-quota-rollover-poster.png?v=4">
@@ -109,7 +109,7 @@
 
   <div class="cols-2">
     <div class="line-box">
-      <p class="box-kicker">Try Plugin (Zero Hub mode) now</p>
+      <p class="box-kicker">Try Zero Hub (MIT plugin) now</p>
       <h3>One command. Zero sign-in.</h3>
       <div class="cmd-box">claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</div>
     </div>

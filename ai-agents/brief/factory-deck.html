@@ -390,7 +390,7 @@ body.present .slide.active { display: flex; }
         <div class="t-dim">  Yesterday you raised RATE_LIMIT to 600 to stop</div>
         <div class="t-dim">  checkout 429 errors during the traffic spike.</div>
         <div style="margin-top:12px" class="t-ok">✓ Kept RATE_LIMIT=600 · added only the Stripe key</div>
-        <div class="t-dim" style="margin-top:12px;padding-top:10px;border-top:1px solid #232938">Plugin (Zero Hub mode) · runs locally · repo untouched</div>
+        <div class="t-dim" style="margin-top:12px;padding-top:10px;border-top:1px solid #232938">Zero Hub (MIT plugin) · runs locally · repo untouched</div>
       </div>
     </div>
     <div class="ft">
@@ -621,7 +621,7 @@ body.present .slide.active { display: flex; }
         <div class="spec-list">
           <div class="spec-row"><span class="spec-k">Helm &amp; Git</span><span>Package templates and base defaults; upstream chart upgrades import as a new base revision without wiping guarded overrides.</span></div>
           <div class="spec-row"><span class="spec-k">ConfigHub</span><span>Holds rendered per-cluster Units, <code>cub unit set-guard</code> locks, atomic ChangeSets, and one-tap human approvals.</span></div>
-          <div class="spec-row"><span class="spec-k">Argo / Flux</span><span>Reconciles signed, immutable OCI artifacts published by ConfigHub — zero field-ownership tug-of-war.</span></div>
+          <div class="spec-row"><span class="spec-k">Argo / Flux</span><span>Reconciles immutable, digest-pinned OCI artifacts published by ConfigHub — zero field-ownership tug-of-war.</span></div>
         </div>
       </div>
     </div>
