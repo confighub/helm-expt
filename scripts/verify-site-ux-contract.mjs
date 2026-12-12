@@ -1100,7 +1100,7 @@ if (fs.existsSync(catalogIndexPath)) {
 
 const chartPagesDir = path.join(root, "site/charts");
 if (fs.existsSync(chartPagesDir)) {
-  const sharedCheckPages = new Set(readJson("data/catalog-shared-checks/index.json").entries.map((entry) =>
+  const sharedCheckPages = new Set(JSON.parse(fs.readFileSync(path.join(root, "data/catalog-shared-checks/index.json"), "utf8")).entries.map((entry) =>
     `site/charts/${`${entry.chart}-${entry.version}`.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.html`));
   const chartPages = fs.readdirSync(chartPagesDir)
     .filter((name) => name.endsWith(".html") && name !== "index.html" && !isChartLandingPage(name))
