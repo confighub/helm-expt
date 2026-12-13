@@ -89,6 +89,24 @@ files. Render and compare it yourself in this session, or point to the
 browser-only Check my config and Promote my config pages for the same
 comparison with nothing installed.
 
+For an image-change assessment on the user's own app, follow the
+[own-app assessment](https://confighub.github.io/helm-expt/site/d/docs/user/workshop-byo-charts-guide.html#assess-an-image-change-for-your-own-app).
+Bind the comparison to installed setup output or released manifests when
+available. Ask for the object, container, and requested new digest. Inspect
+every changed path in the JSON and call out additions, removals, other edits,
+and any missing baseline or intent. An image-only conclusion requires the
+exact requested value as well as the exact path.
+
+Use installer v0.7.1's read-only HTTP check only when the user supplies the
+installed package, Space, context, Service, pinned image and known-good body
+checksum. Report the JSON decision and next action. A managed repeat can be
+verified as up to date after Flux or Argo CD delivers it. For TLS-dependent
+workloads, report missing trust only after a successful lookup establishes
+absence, stale trust when a fresh handshake confirms a rotated certificate no longer
+chains to the installed CA, and
+unknown trust when the target cannot be inspected. Keep those observations
+separate from the file diff and the supported HTTP result.
+
 A question that needs a real command, a local stack check result, or the
 evidence a Guide produces needs `cub` and the cub workshop plugin. Installing
 both is one line and needs no account.

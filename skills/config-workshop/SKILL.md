@@ -90,7 +90,7 @@ browser-only Check my config and Promote my config pages for the same
 comparison with nothing installed.
 
 For an image-change assessment on the user's own app, follow the
-[own-app assessment](../../docs/user/workshop-byo-charts-guide.md#assess-an-image-change-for-your-own-app).
+[own-app assessment](https://confighub.github.io/helm-expt/site/d/docs/user/workshop-byo-charts-guide.html#assess-an-image-change-for-your-own-app).
 Bind the comparison to installed setup output or released manifests when
 available. Ask for the object, container, and requested new digest. Inspect
 every changed path in the JSON and call out additions, removals, other edits,

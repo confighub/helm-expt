@@ -68,9 +68,9 @@ cub installer version
 This route covers a default installer preset with no extra components or setup
 prerequisites, a Service selecting one Deployment, a single ready backend,
 and one unambiguous container from the image repository. Use the installed
-package's `name:version`, the Space and Kubernetes context you intend to
-inspect, and a known-good SHA-256 of the expected response body from a trusted
-reference. A checksum derived from the unverified response under test cannot
+package's `name:version`, the Space in your active ConfigHub organization,
+the Kubernetes context you intend to inspect, and a known-good SHA-256 of
+the expected response body from a trusted reference. A checksum derived from the unverified response under test cannot
 serve as that reference.
 
 Set `package`, `space`, `cluster`, `repository`, `pinned_image`, `service`,
