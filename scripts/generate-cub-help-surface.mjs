@@ -3,6 +3,7 @@
 // check reader-facing sources without a CLI.
 //
 //   --write    runs `cub ... --help` on this machine and rewrites the snapshot.
+//   --write --plugin NAME refreshes only that installed plugin's commands.
 //   --verify   (default) reads the committed snapshot and checks its shape. It
 //              never runs cub, because CI installs an older CLI.
 //
@@ -17,6 +18,8 @@ import { loadSnapshot, snapshotRelativePath, validateSnapshot } from "./lib/cub-
 
 const snapshotPath = join(repoRoot, snapshotRelativePath);
 const mode = process.argv.includes("--write") ? "write" : "verify";
+const pluginOption = process.argv.indexOf("--plugin");
+const pluginName = pluginOption < 0 ? null : process.argv[pluginOption + 1];
 
 // Plugins whose commands the site documents. Each is walked from the command
 // names `cub plugin list` reports for it.
@@ -37,7 +40,8 @@ const hiddenFlagProbes = [
 ];
 
 if (mode === "write") {
-  const snapshot = buildSnapshot();
+  check(pluginName === null || documentedPlugins.includes(pluginName), "--plugin must name a documented plugin");
+  const snapshot = pluginName ? refreshPlugin(loadSnapshot(), pluginName) : buildSnapshot();
   validateSnapshot(snapshot);
   writeFileSync(snapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`);
   console.log(
@@ -64,9 +68,7 @@ function buildSnapshot() {
   const commit = versionText.match(/Commit:\s+([0-9a-f]{40})/)?.[1];
   check(Boolean(version), "could not read the cub client version");
 
-  const installed = JSON.parse(
-    execFileSync("cub", ["plugin", "list", "-o", "json"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }),
-  );
+  const installed = installedPlugins();
   const commands = {};
   const rootHelp = help([]);
   const root = parseCobra(rootHelp);
@@ -76,15 +78,7 @@ function buildSnapshot() {
 
   const plugins = {};
   for (const name of documentedPlugins) {
-    const plugin = installed.find((item) => item.name === name);
-    check(Boolean(plugin), `plugin ${name} is not installed, so its help cannot be recorded`);
-    plugins[name] = { version: plugin.version, commands: plugin.commands.map((item) => item.name).sort() };
-    for (const command of plugin.commands) {
-      const source = `plugin ${name} ${plugin.version}`;
-      const text = help([command.name]);
-      if (/^\s*Available Commands:|^Flags:/m.test(text)) walkCobra([command.name], source, commands);
-      else recordUsageText(command.name, text, source, commands);
-    }
+    plugins[name] = recordPlugin(installed, name, commands);
   }
 
   for (const [path, flag] of hiddenFlagProbes) {
@@ -108,6 +102,36 @@ function buildSnapshot() {
     topLevel: [...coreGroups, ...Object.values(plugins).flatMap((plugin) => plugin.commands)].sort(),
     commands: Object.fromEntries(Object.entries(commands).sort(([a], [b]) => a.localeCompare(b))),
   };
+}
+
+function installedPlugins() {
+  return JSON.parse(execFileSync("cub", ["plugin", "list", "-o", "json"], {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  }));
+}
+
+function recordPlugin(installed, name, commands) {
+  const plugin = installed.find((item) => item.name === name);
+  check(Boolean(plugin), `plugin ${name} is not installed, so its help cannot be recorded`);
+  for (const command of plugin.commands) {
+    const source = `plugin ${name} ${plugin.version}`;
+    const text = help([command.name]);
+    if (/^\s*Available Commands:|^Flags:/m.test(text)) walkCobra([command.name], source, commands);
+    else recordUsageText(command.name, text, source, commands);
+  }
+  return { version: plugin.version, commands: plugin.commands.map((item) => item.name).sort() };
+}
+
+function refreshPlugin(snapshot, name) {
+  const previous = new Set(snapshot.plugins[name].commands);
+  const commands = Object.fromEntries(Object.entries(snapshot.commands)
+    .filter(([path]) => !previous.has(path.split(" ")[0])));
+  const updated = recordPlugin(installedPlugins(), name, commands);
+  snapshot.plugins[name] = updated;
+  snapshot.topLevel = [...snapshot.topLevel.filter((command) => !previous.has(command)), ...updated.commands].sort();
+  snapshot.commands = Object.fromEntries(Object.entries(commands).sort(([a], [b]) => a.localeCompare(b)));
+  return snapshot;
 }
 
 function parseCobra(text) {

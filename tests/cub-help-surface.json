@@ -16,7 +16,7 @@
       ]
     },
     "installer": {
-      "version": "0.3.4",
+      "version": "0.7.1",
       "commands": [
         "installer"
       ]
@@ -3787,25 +3787,28 @@
       ]
     },
     "installer": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [
+        "build",
+        "check",
         "deps",
         "doc",
         "edit",
         "init",
         "inspect",
+        "install",
         "list",
         "login",
         "logout",
         "new",
-        "package",
         "plan",
         "preflight",
         "pull",
         "push",
         "render",
         "setup",
+        "show",
         "sign",
         "tag",
         "transformer",
@@ -3819,8 +3822,34 @@
         "--help"
       ]
     },
+    "installer build": {
+      "source": "plugin installer 0.7.1",
+      "style": "cobra",
+      "subcommands": [],
+      "flags": [
+        "--help",
+        "--out"
+      ]
+    },
+    "installer check": {
+      "source": "plugin installer 0.7.1",
+      "style": "cobra",
+      "subcommands": [],
+      "flags": [
+        "--expect-body-sha256",
+        "--help",
+        "--http-path",
+        "--http-port",
+        "--http-service",
+        "--json",
+        "--kube-context",
+        "--namespace",
+        "--set-image",
+        "--space"
+      ]
+    },
     "installer deps": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [
         "build",
@@ -3832,7 +3861,7 @@
       ]
     },
     "installer deps build": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -3841,7 +3870,7 @@
       ]
     },
     "installer deps tree": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -3850,7 +3879,7 @@
       ]
     },
     "installer deps update": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -3859,7 +3888,7 @@
       ]
     },
     "installer doc": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -3869,7 +3898,7 @@
       ]
     },
     "installer edit": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [
         "add",
@@ -3881,7 +3910,7 @@
       ]
     },
     "installer edit add": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [
         "component",
@@ -3893,7 +3922,7 @@
       ]
     },
     "installer edit add component": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -3908,7 +3937,7 @@
       ]
     },
     "installer edit add dependency": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -3921,7 +3950,7 @@
       ]
     },
     "installer edit add input": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -3937,7 +3966,7 @@
       ]
     },
     "installer edit remove": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [
         "component",
@@ -3949,7 +3978,7 @@
       ]
     },
     "installer edit remove component": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -3958,7 +3987,7 @@
       ]
     },
     "installer edit remove dependency": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -3967,7 +3996,7 @@
       ]
     },
     "installer edit remove input": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -3976,7 +4005,7 @@
       ]
     },
     "installer edit set": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [
         "component",
@@ -3988,7 +4017,7 @@
       ]
     },
     "installer edit set component": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4003,7 +4032,7 @@
       ]
     },
     "installer edit set dependency": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4016,7 +4045,7 @@
       ]
     },
     "installer edit set input": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4032,7 +4061,7 @@
       ]
     },
     "installer init": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4045,7 +4074,7 @@
       ]
     },
     "installer inspect": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4053,8 +4082,45 @@
         "--json"
       ]
     },
+    "installer install": {
+      "source": "plugin installer 0.7.1",
+      "style": "cobra",
+      "subcommands": [],
+      "flags": [
+        "--base",
+        "--changeset",
+        "--component",
+        "--components",
+        "--environment",
+        "--expect-body-sha256",
+        "--help",
+        "--http-path",
+        "--http-port",
+        "--http-service",
+        "--input",
+        "--kube-context",
+        "--layer",
+        "--namespace",
+        "--non-interactive",
+        "--owner",
+        "--region",
+        "--reuse",
+        "--select",
+        "--set-image",
+        "--space",
+        "--space-annotation",
+        "--space-label",
+        "--space-pattern",
+        "--target",
+        "--unit-annotation",
+        "--unit-label",
+        "--variant",
+        "--work-dir",
+        "--yes"
+      ]
+    },
     "installer list": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4062,7 +4128,7 @@
       ]
     },
     "installer login": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4073,7 +4139,7 @@
       ]
     },
     "installer logout": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4081,7 +4147,7 @@
       ]
     },
     "installer new": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4096,17 +4162,8 @@
         "--update-kustomization"
       ]
     },
-    "installer package": {
-      "source": "plugin installer 0.3.4",
-      "style": "cobra",
-      "subcommands": [],
-      "flags": [
-        "--help",
-        "--out"
-      ]
-    },
     "installer plan": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4129,7 +4186,7 @@
       ]
     },
     "installer preflight": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4138,7 +4195,7 @@
       ]
     },
     "installer pull": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4147,7 +4204,7 @@
       ]
     },
     "installer push": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4155,7 +4212,7 @@
       ]
     },
     "installer render": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4164,7 +4221,7 @@
       ]
     },
     "installer setup": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4183,8 +4240,18 @@
         "--work-dir"
       ]
     },
+    "installer show": {
+      "source": "plugin installer 0.7.1",
+      "style": "cobra",
+      "subcommands": [],
+      "flags": [
+        "--help",
+        "--json",
+        "--space"
+      ]
+    },
     "installer sign": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4195,7 +4262,7 @@
       ]
     },
     "installer tag": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4203,7 +4270,7 @@
       ]
     },
     "installer transformer": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4211,7 +4278,7 @@
       ]
     },
     "installer upload": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4235,7 +4302,7 @@
       ]
     },
     "installer verify": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4247,7 +4314,7 @@
       ]
     },
     "installer version": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4255,7 +4322,7 @@
       ]
     },
     "installer vet": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
@@ -4264,7 +4331,7 @@
       ]
     },
     "installer wizard": {
-      "source": "plugin installer 0.3.4",
+      "source": "plugin installer 0.7.1",
       "style": "cobra",
       "subcommands": [],
       "flags": [
