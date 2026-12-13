@@ -1,0 +1,105 @@
+{
+  "observedOn": "2026-12-13",
+  "installerCommit": "ea164c4137d3f5737e9da26874422bfcbb1d7b4a",
+  "catalogCommit": "f3795bd8d76f22723ddee35c0bc4a596a50658c7",
+  "package": "prometheus-community-kube-state-metrics:7.4.0",
+  "preset": "default",
+  "server": "isolated ConfigHub v0.11.1",
+  "cluster": "single-node kind v1.35.0, linux/arm64",
+  "pluginInvocation": "cub v0.11.33 with the published installer v0.7.0 Darwin arm64 plugin, SHA-256 af0bf3cbd12e8b0c6d352d0ae8ad5cacb72583a61a046a014e967abfc767163a",
+  "expectedPage": {
+    "urlPath": "/healthz",
+    "bytes": 2,
+    "sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+    "source": "In both upstream revisions pkg/app/server.go writes http.StatusText(http.StatusOK), the bytes OK without a newline.",
+    "sources": [
+      "https://github.com/kubernetes/kube-state-metrics/blob/2ef24549bff9865db214ccb03cc36f1fc214d1be/pkg/app/server.go#L599-L602",
+      "https://github.com/kubernetes/kube-state-metrics/blob/45e1513e95beaaa2f2df92af9958cd9837bb66ab/pkg/app/server.go#L599-L602"
+    ]
+  },
+  "releasedImages": [
+    "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.19.0@sha256:6b2f0b6f2f86ac5b1aa883a033a8dd55bb96c16d191ec973393bdaadaddac914",
+    "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.19.1@sha256:85108987d044b18a098126732f98602df408888c0f7d456241f5abefb9744bc1"
+  ],
+  "releases": [
+    {
+      "Digest": "sha256:53ff4a47cf1e04466e92a21d1ba2bffcff216e9a4229e2e56e5694ef0e1b6336",
+      "ManifestDigest": "sha256:5268b188a8802784d84ab8563e9c71a14b7cbb0dbd7e4f4ae232abb2759fe22a",
+      "ReleaseID": "f08e68de-cc16-41e4-9d0a-bb1af2061143",
+      "ReleaseNum": 1,
+      "UnitCount": 6
+    },
+    {
+      "Digest": "sha256:aba00c095e5b775f9f3724a4ef33fb8c552f7b8af2367a646335158ff7e4754f",
+      "ManifestDigest": "sha256:692015d4b040b6a42a1d1215d82c9f689efb6d5dc5f1f0e6d91b37db271babfa",
+      "ReleaseID": "8b0a3b97-f4ca-40c3-b936-21271206c26f",
+      "ReleaseNum": 2,
+      "UnitCount": 6
+    }
+  ],
+  "setup": "Pinned the Catalog image at initial setup with --set-image. The chart, default base and stored installer record were retained throughout the patch.",
+  "delivery": "Operator published and applied both digest-verified OCI releases.",
+  "checkBefore": {
+    "context": "kind-workshop-ksm-070",
+    "space": "ksm-trial",
+    "namespace": "default",
+    "record": "prometheus-community-kube-state-metrics 7.4.0",
+    "found": "Deployment default/kube-state-metrics configures registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.19.0@sha256:6b2f0b6f2f86ac5b1aa883a033a8dd55bb96c16d191ec973393bdaadaddac914 for container kube-state-metrics.",
+    "decision": "preview-candidate",
+    "update": "An image-only update is a candidate for an in-place rollout.",
+    "next": "Update the image in the existing ConfigHub Unit, then deliver its release."
+  },
+  "wrongChecksumInstall": [
+    "Found on kind-workshop-ksm-070: Deployment default/kube-state-metrics configures registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.19.0@sha256:6b2f0b6f2f86ac5b1aa883a033a8dd55bb96c16d191ec973393bdaadaddac914 for container kube-state-metrics.",
+    "ConfigHub Space ksm-trial: prometheus-community-kube-state-metrics 7.4.0",
+    "Update without reinstalling: The installed workload did not pass its baseline HTTP check.",
+    "Next: Service default/kube-state-metrics response body digest was sha256:565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3, expected sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "Error: image update has not completed: inspect"
+  ],
+  "firstInstall": [
+    "Found on kind-workshop-ksm-070: Deployment default/kube-state-metrics configures registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.19.0@sha256:6b2f0b6f2f86ac5b1aa883a033a8dd55bb96c16d191ec973393bdaadaddac914 for container kube-state-metrics.",
+    "ConfigHub Space ksm-trial: prometheus-community-kube-state-metrics 7.4.0",
+    "Update without reinstalling: An image-only update is a candidate for an in-place rollout.",
+    "Next: Update the image in the existing ConfigHub Unit, then deliver its release.",
+    "Updated Unit ksm-trial/kube-state-metrics to registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.19.1@sha256:85108987d044b18a098126732f98602df408888c0f7d456241f5abefb9744bc1 without running setup. Publish and deliver its release to roll out the image."
+  ],
+  "pendingCheck": {
+    "context": "kind-workshop-ksm-070",
+    "space": "ksm-trial",
+    "namespace": "default",
+    "record": "prometheus-community-kube-state-metrics 7.4.0",
+    "found": "Deployment default/kube-state-metrics configures registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.19.0@sha256:6b2f0b6f2f86ac5b1aa883a033a8dd55bb96c16d191ec973393bdaadaddac914 for container kube-state-metrics.",
+    "decision": "await-delivery",
+    "update": "The cluster is on a different Unit revision.",
+    "next": "Check the current release and its delivery before retrying install."
+  },
+  "kubernetesApply": [
+    "clusterrole.rbac.authorization.k8s.io/kube-state-metrics unchanged",
+    "clusterrolebinding.rbac.authorization.k8s.io/kube-state-metrics unchanged",
+    "service/kube-state-metrics unchanged",
+    "serviceaccount/kube-state-metrics unchanged",
+    "deployment.apps/kube-state-metrics configured",
+    "namespace/default unchanged"
+  ],
+  "healthyCheck": {
+    "context": "kind-workshop-ksm-070",
+    "space": "ksm-trial",
+    "namespace": "default",
+    "record": "prometheus-community-kube-state-metrics 7.4.0",
+    "found": "Deployment default/kube-state-metrics configures registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.19.1@sha256:85108987d044b18a098126732f98602df408888c0f7d456241f5abefb9744bc1 for container kube-state-metrics.",
+    "decision": "up-to-date",
+    "update": "Already up to date. The requested image is serving the expected HTTP page.",
+    "next": "No action needed."
+  },
+  "repeatInstall": [
+    "Found on kind-workshop-ksm-070: Deployment default/kube-state-metrics configures registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.19.1@sha256:85108987d044b18a098126732f98602df408888c0f7d456241f5abefb9744bc1 for container kube-state-metrics.",
+    "ConfigHub Space ksm-trial: prometheus-community-kube-state-metrics 7.4.0",
+    "Update without reinstalling: Already up to date. The requested image is serving the expected HTTP page.",
+    "Next: No action needed."
+  ],
+  "releaseDiff": [
+    "Deployment container image",
+    "Deployment ConfigHub origin revision number"
+  ],
+  "scope": "One digest-pinned image patch with direct delivery. The installer checked /healthz. The trial independently scraped /metrics and compared the named fixture Deployment desired replica count with the Kubernetes API before and after scaling it. Scraper ingestion, continuous availability, and controller delivery were not exercised."
+}
