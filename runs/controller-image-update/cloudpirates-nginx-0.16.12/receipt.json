@@ -1,0 +1,24 @@
+{
+  "chart": "cloudpirates/nginx",
+  "chartVersion": "0.16.12",
+  "chartArchiveDigest": "sha256:78a8758c3c923aae67e22ff6360902ce09389012fd9e582fc25bd3e14ed4a139",
+  "preset": "default",
+  "images": {
+    "baseline": "docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+    "patch": "docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2"
+  },
+  "expectedResponse": {
+    "bytes": 896,
+    "sha256": "sha256:201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+  },
+  "cub": "v0.11.33",
+  "configHubServer": "v0.11.1",
+  "releasedInstaller": {
+    "version": "v0.7.0",
+    "binarySha256": "af0bf3cbd12e8b0c6d352d0ae8ad5cacb72583a61a046a014e967abfc767163a"
+  },
+  "candidateInstaller": {
+    "commit": "3cae750c6a17adbe0dea251b5ce23b320bcc81f9",
+    "binarySha256": "0131571a4641204acb57f3887e0d84edd8fe7cb925d0542bf1c446f37102541c"
+  }
+}

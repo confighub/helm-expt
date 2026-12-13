@@ -1,0 +1,507 @@
+{
+  "controllerImages": [
+    {
+      "name": "kustomize-controller",
+      "image": "ghcr.io/fluxcd/kustomize-controller:v1.9.6"
+    },
+    {
+      "name": "source-controller",
+      "image": "ghcr.io/fluxcd/source-controller:v1.9.6"
+    }
+  ],
+  "releases": {
+    "baseline": {
+      "ReleaseID": "ee8e589f-5ecc-4bfb-bc8f-481f2689dfb2",
+      "ReleaseNum": 1,
+      "Digest": "sha256:fc50719ef815a6040c8d180d556ec8b6c11042934b9c39174f911e2ba8755dae",
+      "ManifestDigest": "sha256:a71b4c1834df684704ec416538bb23fcc47f8e00fad46f468e20faf6104befe4",
+      "UnitCount": 4,
+      "mirrorManifestDigest": "sha256:a71b4c1834df684704ec416538bb23fcc47f8e00fad46f468e20faf6104befe4",
+      "layerMediaType": "application/vnd.oci.image.layer.v1.tar+gzip"
+    },
+    "patch": {
+      "ReleaseID": "46869c5b-9554-42ff-855b-7d3f48383583",
+      "ReleaseNum": 2,
+      "Digest": "sha256:11c696cf1d4473921e42b91f1475aaaf2a91eaaac620a40936fab2731c19e6c3",
+      "ManifestDigest": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+      "UnitCount": 4,
+      "mirrorManifestDigest": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+      "layerMediaType": "application/vnd.oci.image.layer.v1.tar+gzip"
+    }
+  },
+  "commands": {
+    "releasedBeforeCheck": {
+      "argv": [
+        "cub",
+        "installer",
+        "check",
+        "cloudpirates-nginx:0.16.12",
+        "--space",
+        "nginx-flux",
+        "--kube-context",
+        "kind-cw-image-flux",
+        "--set-image",
+        "docker.io/nginx=docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+        "--http-service",
+        "nginx",
+        "--expect-body-sha256",
+        "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0",
+        "--json"
+      ],
+      "exitCode": 0,
+      "output": {
+        "context": "kind-cw-image-flux",
+        "space": "nginx-flux",
+        "namespace": "nginx-flux",
+        "record": "cloudpirates-nginx 0.16.12",
+        "found": "Deployment nginx-flux/nginx configures docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913 for container nginx. Tracking metadata names Flux.",
+        "decision": "trace-owner",
+        "update": "Unknown.",
+        "next": "Trace the owning source or release and preview the image change there."
+      },
+      "stderr": ""
+    },
+    "releasedBeforeInstall": {
+      "argv": [
+        "cub",
+        "installer",
+        "install",
+        "cloudpirates-nginx:0.16.12",
+        "--space",
+        "nginx-flux",
+        "--kube-context",
+        "kind-cw-image-flux",
+        "--set-image",
+        "docker.io/nginx=docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+        "--http-service",
+        "nginx",
+        "--expect-body-sha256",
+        "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      ],
+      "exitCode": 1,
+      "output": "Found on kind-cw-image-flux: Deployment nginx-flux/nginx configures docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913 for container nginx. Tracking metadata names Flux.\nConfigHub Space nginx-flux: cloudpirates-nginx 0.16.12\nUpdate without reinstalling: Unknown.\nNext: Trace the owning source or release and preview the image change there.",
+      "stderr": "Error: image update has not completed: trace-owner"
+    },
+    "releasedRepeatCheck": {
+      "argv": [
+        "cub",
+        "installer",
+        "check",
+        "cloudpirates-nginx:0.16.12",
+        "--space",
+        "nginx-flux",
+        "--kube-context",
+        "kind-cw-image-flux",
+        "--set-image",
+        "docker.io/nginx=docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+        "--http-service",
+        "nginx",
+        "--expect-body-sha256",
+        "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0",
+        "--json"
+      ],
+      "exitCode": 0,
+      "output": {
+        "context": "kind-cw-image-flux",
+        "space": "nginx-flux",
+        "namespace": "nginx-flux",
+        "record": "cloudpirates-nginx 0.16.12",
+        "found": "Deployment nginx-flux/nginx configures docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2 for container nginx. Tracking metadata names Flux.",
+        "decision": "trace-owner",
+        "update": "Unknown.",
+        "next": "Trace the owning source or release and preview the image change there."
+      },
+      "stderr": ""
+    },
+    "releasedRepeatInstall": {
+      "argv": [
+        "cub",
+        "installer",
+        "install",
+        "cloudpirates-nginx:0.16.12",
+        "--space",
+        "nginx-flux",
+        "--kube-context",
+        "kind-cw-image-flux",
+        "--set-image",
+        "docker.io/nginx=docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+        "--http-service",
+        "nginx",
+        "--expect-body-sha256",
+        "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      ],
+      "exitCode": 1,
+      "output": "Found on kind-cw-image-flux: Deployment nginx-flux/nginx configures docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2 for container nginx. Tracking metadata names Flux.\nConfigHub Space nginx-flux: cloudpirates-nginx 0.16.12\nUpdate without reinstalling: Unknown.\nNext: Trace the owning source or release and preview the image change there.",
+      "stderr": "Error: image update has not completed: trace-owner"
+    },
+    "candidateRepeatCheck": {
+      "argv": [
+        "cub",
+        "installer",
+        "check",
+        "cloudpirates-nginx:0.16.12",
+        "--space",
+        "nginx-flux",
+        "--kube-context",
+        "kind-cw-image-flux",
+        "--set-image",
+        "docker.io/nginx=docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+        "--http-service",
+        "nginx",
+        "--expect-body-sha256",
+        "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0",
+        "--json"
+      ],
+      "exitCode": 0,
+      "output": {
+        "context": "kind-cw-image-flux",
+        "space": "nginx-flux",
+        "namespace": "nginx-flux",
+        "record": "cloudpirates-nginx 0.16.12",
+        "found": "Deployment nginx-flux/nginx configures docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2 for container nginx. Tracking metadata names Flux.",
+        "decision": "up-to-date",
+        "update": "Already up to date. The requested image is serving the expected HTTP page.",
+        "next": "No action needed."
+      },
+      "stderr": ""
+    },
+    "candidateRepeatInstall": {
+      "argv": [
+        "cub",
+        "installer",
+        "install",
+        "cloudpirates-nginx:0.16.12",
+        "--space",
+        "nginx-flux",
+        "--kube-context",
+        "kind-cw-image-flux",
+        "--set-image",
+        "docker.io/nginx=docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+        "--http-service",
+        "nginx",
+        "--expect-body-sha256",
+        "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      ],
+      "exitCode": 0,
+      "output": "Found on kind-cw-image-flux: Deployment nginx-flux/nginx configures docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2 for container nginx. Tracking metadata names Flux.\nConfigHub Space nginx-flux: cloudpirates-nginx 0.16.12\nUpdate without reinstalling: Already up to date. The requested image is serving the expected HTTP page.\nNext: No action needed.",
+      "stderr": ""
+    }
+  },
+  "observations": {
+    "baseline": {
+      "sampledAt": "2026-12-13T22:04:18.665417+00:00",
+      "controller": {
+        "sourceReady": true,
+        "ready": true,
+        "sourceDigest": "sha256:a71b4c1834df684704ec416538bb23fcc47f8e00fad46f468e20faf6104befe4",
+        "revision": "sha256:a71b4c1834df684704ec416538bb23fcc47f8e00fad46f468e20faf6104befe4",
+        "sourceGeneration": 1,
+        "controllerGeneration": 1
+      },
+      "release": "sha256:a71b4c1834df684704ec416538bb23fcc47f8e00fad46f468e20faf6104befe4",
+      "units": {
+        "nginx-service": {
+          "UnitID": "0efdd699-1289-4464-8562-a06e45c09971",
+          "HeadRevisionNum": 2,
+          "DataHash": "4d62e12bb265f629bf6f1958dc8d7040631b3b2580c193eadd6d297c0d7680a3"
+        },
+        "nginx": {
+          "UnitID": "296ec355-1fae-48ab-b370-a1bd9ad99139",
+          "HeadRevisionNum": 2,
+          "DataHash": "09eac1e2a718ae1c6ca3b93f514897e16be010c155296a89c9da0f0cdd5e03f0"
+        },
+        "nginx-serviceaccount": {
+          "UnitID": "8cc01c73-0f4b-45cb-9678-bd6b7982c675",
+          "HeadRevisionNum": 2,
+          "DataHash": "22819d86e8b92dc8c80a6747fdd965aa46dea8326e10247c1ec16e9183fef4e7"
+        },
+        "namespace": {
+          "UnitID": "a9ec40f7-1ce9-4907-9179-d98c2d8797b3",
+          "HeadRevisionNum": 2,
+          "DataHash": "a2abcb6e376496ead4182f89c456af0ff033746f85593d5906631cd663d04da3"
+        },
+        "installer": {
+          "UnitID": "d8cf4c3e-cbf0-41bf-9628-c0b857894637",
+          "HeadRevisionNum": 2,
+          "DataHash": "759d57e7d1f96a5482a86dc830df7513a94c50d0e2da0de3575f0f539f51ed0a"
+        }
+      },
+      "deploymentUID": "7837c333-f0e3-4831-80f0-a8c17aef4e9e",
+      "deploymentGeneration": 1,
+      "serviceUID": "1b887db0-8ede-457b-8534-bc638a5067ad",
+      "origin": {
+        "spaceId": "a2b887b7-89c4-4a28-982f-2d4efd86cd3d",
+        "spaceSlug": "nginx-flux",
+        "unitId": "296ec355-1fae-48ab-b370-a1bd9ad99139",
+        "unitSlug": "nginx",
+        "revisionNum": 2
+      },
+      "deploymentOwner": {
+        "kustomize.toolkit.fluxcd.io/name": "image-update",
+        "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+      },
+      "serviceOwner": {
+        "kustomize.toolkit.fluxcd.io/name": "image-update",
+        "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+      },
+      "servingPodUID": "7eed31c0-03f2-46f2-baee-ac50ad12807d",
+      "runtimeImageID": "docker.io/library/nginx@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+      "response": {
+        "bytes": 896,
+        "sha256": "sha256:201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      }
+    },
+    "delivered": {
+      "sampledAt": "2026-12-13T22:04:35.584926+00:00",
+      "controller": {
+        "sourceReady": true,
+        "ready": true,
+        "sourceDigest": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+        "revision": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+        "sourceGeneration": 2,
+        "controllerGeneration": 1
+      },
+      "release": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+      "units": {
+        "nginx-service": {
+          "UnitID": "0efdd699-1289-4464-8562-a06e45c09971",
+          "HeadRevisionNum": 2,
+          "DataHash": "4d62e12bb265f629bf6f1958dc8d7040631b3b2580c193eadd6d297c0d7680a3"
+        },
+        "nginx": {
+          "UnitID": "296ec355-1fae-48ab-b370-a1bd9ad99139",
+          "HeadRevisionNum": 3,
+          "DataHash": "eb01415f2606e8d65b64664b2e5dad7fa9b3980ad1237fdb431585ae4a030cb7"
+        },
+        "nginx-serviceaccount": {
+          "UnitID": "8cc01c73-0f4b-45cb-9678-bd6b7982c675",
+          "HeadRevisionNum": 2,
+          "DataHash": "22819d86e8b92dc8c80a6747fdd965aa46dea8326e10247c1ec16e9183fef4e7"
+        },
+        "namespace": {
+          "UnitID": "a9ec40f7-1ce9-4907-9179-d98c2d8797b3",
+          "HeadRevisionNum": 2,
+          "DataHash": "a2abcb6e376496ead4182f89c456af0ff033746f85593d5906631cd663d04da3"
+        },
+        "installer": {
+          "UnitID": "d8cf4c3e-cbf0-41bf-9628-c0b857894637",
+          "HeadRevisionNum": 2,
+          "DataHash": "759d57e7d1f96a5482a86dc830df7513a94c50d0e2da0de3575f0f539f51ed0a"
+        }
+      },
+      "deploymentUID": "7837c333-f0e3-4831-80f0-a8c17aef4e9e",
+      "deploymentGeneration": 2,
+      "serviceUID": "1b887db0-8ede-457b-8534-bc638a5067ad",
+      "origin": {
+        "spaceId": "a2b887b7-89c4-4a28-982f-2d4efd86cd3d",
+        "spaceSlug": "nginx-flux",
+        "unitId": "296ec355-1fae-48ab-b370-a1bd9ad99139",
+        "unitSlug": "nginx",
+        "revisionNum": 3
+      },
+      "deploymentOwner": {
+        "kustomize.toolkit.fluxcd.io/name": "image-update",
+        "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+      },
+      "serviceOwner": {
+        "kustomize.toolkit.fluxcd.io/name": "image-update",
+        "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+      },
+      "servingPodUID": "282551cf-c726-4c58-8743-03f352877745",
+      "runtimeImageID": "docker.io/library/nginx@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+      "response": {
+        "bytes": 896,
+        "sha256": "sha256:201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      }
+    },
+    "afterReleasedInstall": {
+      "sampledAt": "2026-12-13T22:04:36.300394+00:00",
+      "controller": {
+        "sourceReady": true,
+        "ready": true,
+        "sourceDigest": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+        "revision": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+        "sourceGeneration": 2,
+        "controllerGeneration": 1
+      },
+      "release": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+      "units": {
+        "nginx-service": {
+          "UnitID": "0efdd699-1289-4464-8562-a06e45c09971",
+          "HeadRevisionNum": 2,
+          "DataHash": "4d62e12bb265f629bf6f1958dc8d7040631b3b2580c193eadd6d297c0d7680a3"
+        },
+        "nginx": {
+          "UnitID": "296ec355-1fae-48ab-b370-a1bd9ad99139",
+          "HeadRevisionNum": 3,
+          "DataHash": "eb01415f2606e8d65b64664b2e5dad7fa9b3980ad1237fdb431585ae4a030cb7"
+        },
+        "nginx-serviceaccount": {
+          "UnitID": "8cc01c73-0f4b-45cb-9678-bd6b7982c675",
+          "HeadRevisionNum": 2,
+          "DataHash": "22819d86e8b92dc8c80a6747fdd965aa46dea8326e10247c1ec16e9183fef4e7"
+        },
+        "namespace": {
+          "UnitID": "a9ec40f7-1ce9-4907-9179-d98c2d8797b3",
+          "HeadRevisionNum": 2,
+          "DataHash": "a2abcb6e376496ead4182f89c456af0ff033746f85593d5906631cd663d04da3"
+        },
+        "installer": {
+          "UnitID": "d8cf4c3e-cbf0-41bf-9628-c0b857894637",
+          "HeadRevisionNum": 2,
+          "DataHash": "759d57e7d1f96a5482a86dc830df7513a94c50d0e2da0de3575f0f539f51ed0a"
+        }
+      },
+      "deploymentUID": "7837c333-f0e3-4831-80f0-a8c17aef4e9e",
+      "deploymentGeneration": 2,
+      "serviceUID": "1b887db0-8ede-457b-8534-bc638a5067ad",
+      "origin": {
+        "spaceId": "a2b887b7-89c4-4a28-982f-2d4efd86cd3d",
+        "spaceSlug": "nginx-flux",
+        "unitId": "296ec355-1fae-48ab-b370-a1bd9ad99139",
+        "unitSlug": "nginx",
+        "revisionNum": 3
+      },
+      "deploymentOwner": {
+        "kustomize.toolkit.fluxcd.io/name": "image-update",
+        "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+      },
+      "serviceOwner": {
+        "kustomize.toolkit.fluxcd.io/name": "image-update",
+        "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+      },
+      "servingPodUID": "282551cf-c726-4c58-8743-03f352877745",
+      "runtimeImageID": "docker.io/library/nginx@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+      "response": {
+        "bytes": 896,
+        "sha256": "sha256:201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      }
+    },
+    "beforeCandidateInstall": {
+      "sampledAt": "2026-12-13T22:04:39.651918+00:00",
+      "controller": {
+        "sourceReady": true,
+        "ready": true,
+        "sourceDigest": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+        "revision": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+        "sourceGeneration": 2,
+        "controllerGeneration": 1
+      },
+      "release": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+      "units": {
+        "nginx-service": {
+          "UnitID": "0efdd699-1289-4464-8562-a06e45c09971",
+          "HeadRevisionNum": 2,
+          "DataHash": "4d62e12bb265f629bf6f1958dc8d7040631b3b2580c193eadd6d297c0d7680a3"
+        },
+        "nginx": {
+          "UnitID": "296ec355-1fae-48ab-b370-a1bd9ad99139",
+          "HeadRevisionNum": 3,
+          "DataHash": "eb01415f2606e8d65b64664b2e5dad7fa9b3980ad1237fdb431585ae4a030cb7"
+        },
+        "nginx-serviceaccount": {
+          "UnitID": "8cc01c73-0f4b-45cb-9678-bd6b7982c675",
+          "HeadRevisionNum": 2,
+          "DataHash": "22819d86e8b92dc8c80a6747fdd965aa46dea8326e10247c1ec16e9183fef4e7"
+        },
+        "namespace": {
+          "UnitID": "a9ec40f7-1ce9-4907-9179-d98c2d8797b3",
+          "HeadRevisionNum": 2,
+          "DataHash": "a2abcb6e376496ead4182f89c456af0ff033746f85593d5906631cd663d04da3"
+        },
+        "installer": {
+          "UnitID": "d8cf4c3e-cbf0-41bf-9628-c0b857894637",
+          "HeadRevisionNum": 2,
+          "DataHash": "759d57e7d1f96a5482a86dc830df7513a94c50d0e2da0de3575f0f539f51ed0a"
+        }
+      },
+      "deploymentUID": "7837c333-f0e3-4831-80f0-a8c17aef4e9e",
+      "deploymentGeneration": 2,
+      "serviceUID": "1b887db0-8ede-457b-8534-bc638a5067ad",
+      "origin": {
+        "spaceId": "a2b887b7-89c4-4a28-982f-2d4efd86cd3d",
+        "spaceSlug": "nginx-flux",
+        "unitId": "296ec355-1fae-48ab-b370-a1bd9ad99139",
+        "unitSlug": "nginx",
+        "revisionNum": 3
+      },
+      "deploymentOwner": {
+        "kustomize.toolkit.fluxcd.io/name": "image-update",
+        "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+      },
+      "serviceOwner": {
+        "kustomize.toolkit.fluxcd.io/name": "image-update",
+        "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+      },
+      "servingPodUID": "282551cf-c726-4c58-8743-03f352877745",
+      "runtimeImageID": "docker.io/library/nginx@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+      "response": {
+        "bytes": 896,
+        "sha256": "sha256:201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      }
+    },
+    "afterCandidateInstall": {
+      "sampledAt": "2026-12-13T22:04:41.433631+00:00",
+      "controller": {
+        "sourceReady": true,
+        "ready": true,
+        "sourceDigest": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+        "revision": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+        "sourceGeneration": 2,
+        "controllerGeneration": 1
+      },
+      "release": "sha256:4b7321dd5e66b84bdc344ee4c9f2c9c14a9db7fe7b71ad73b842ee8bd2df38d2",
+      "units": {
+        "nginx-service": {
+          "UnitID": "0efdd699-1289-4464-8562-a06e45c09971",
+          "HeadRevisionNum": 2,
+          "DataHash": "4d62e12bb265f629bf6f1958dc8d7040631b3b2580c193eadd6d297c0d7680a3"
+        },
+        "nginx": {
+          "UnitID": "296ec355-1fae-48ab-b370-a1bd9ad99139",
+          "HeadRevisionNum": 3,
+          "DataHash": "eb01415f2606e8d65b64664b2e5dad7fa9b3980ad1237fdb431585ae4a030cb7"
+        },
+        "nginx-serviceaccount": {
+          "UnitID": "8cc01c73-0f4b-45cb-9678-bd6b7982c675",
+          "HeadRevisionNum": 2,
+          "DataHash": "22819d86e8b92dc8c80a6747fdd965aa46dea8326e10247c1ec16e9183fef4e7"
+        },
+        "namespace": {
+          "UnitID": "a9ec40f7-1ce9-4907-9179-d98c2d8797b3",
+          "HeadRevisionNum": 2,
+          "DataHash": "a2abcb6e376496ead4182f89c456af0ff033746f85593d5906631cd663d04da3"
+        },
+        "installer": {
+          "UnitID": "d8cf4c3e-cbf0-41bf-9628-c0b857894637",
+          "HeadRevisionNum": 2,
+          "DataHash": "759d57e7d1f96a5482a86dc830df7513a94c50d0e2da0de3575f0f539f51ed0a"
+        }
+      },
+      "deploymentUID": "7837c333-f0e3-4831-80f0-a8c17aef4e9e",
+      "deploymentGeneration": 2,
+      "serviceUID": "1b887db0-8ede-457b-8534-bc638a5067ad",
+      "origin": {
+        "spaceId": "a2b887b7-89c4-4a28-982f-2d4efd86cd3d",
+        "spaceSlug": "nginx-flux",
+        "unitId": "296ec355-1fae-48ab-b370-a1bd9ad99139",
+        "unitSlug": "nginx",
+        "revisionNum": 3
+      },
+      "deploymentOwner": {
+        "kustomize.toolkit.fluxcd.io/name": "image-update",
+        "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+      },
+      "serviceOwner": {
+        "kustomize.toolkit.fluxcd.io/name": "image-update",
+        "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+      },
+      "servingPodUID": "282551cf-c726-4c58-8743-03f352877745",
+      "runtimeImageID": "docker.io/library/nginx@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+      "response": {
+        "bytes": 896,
+        "sha256": "sha256:201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      }
+    }
+  }
+}
