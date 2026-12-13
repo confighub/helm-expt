@@ -1,0 +1,100 @@
+{
+  "observedOn": "2026-12-13",
+  "installerCommit": "5deddab0ab510147cc4667a850b96cf76b0d7a7a",
+  "catalogCommit": "a888f7f4db69c1ff5a707078b7c63d1a28d3d803",
+  "package": "cloudpirates-nginx:0.16.1",
+  "preset": "default",
+  "server": "isolated ConfigHub v0.11.1",
+  "cluster": "single-node kind v1.35.0, linux/arm64",
+  "pluginInvocation": "cub v0.11.33 dispatching the installer PR binary from an isolated plugin directory",
+  "expectedPage": {
+    "urlPath": "/",
+    "pathInBothImages": "/usr/share/nginx/html/index.html",
+    "sha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0",
+    "bytes": 896,
+    "source": "File extracted separately from both pinned linux/arm64 images using docker create and docker cp."
+  },
+  "releasedImages": [
+    "docker.io/nginx:1.31.3-alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752",
+    "docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913"
+  ],
+  "releases": [
+    {
+      "Digest": "sha256:e259563ca7dba884c902eac1752d4eaa1d9d3876109f7d0f983310656c193779",
+      "ManifestDigest": "sha256:0e3d32fc189fa95357f9ce8d5baa4535a3b502df4cafac044258d242c28891de",
+      "ReleaseID": "9f7229da-5830-41fb-88b3-bacb9f7741c4",
+      "ReleaseNum": 3,
+      "UnitCount": 4
+    },
+    {
+      "Digest": "sha256:47348b8c8aca06ca9b1481ae5c51546a9475f3b9de6534fcff616c25a2882e63",
+      "ManifestDigest": "sha256:65e492d910d8c0617f04ba97c01c1980cb587dd697caef938db40d33064e1b38",
+      "ReleaseID": "66132342-624c-4cce-8c91-e7f9f12e078e",
+      "ReleaseNum": 4,
+      "UnitCount": 4
+    }
+  ],
+  "setup": "Fresh installer setup/upload once. An initial rehearsal preceded this confirmation. Its Deployment Unit was restored to the original image and released before the confirmation; no second installation was used.",
+  "delivery": "The operator published each immutable Space release, downloaded its manifest and layer by digest, and used kubectl apply on that release. No GitOps controller was used.",
+  "checkBefore": {
+    "context": "kind-workshop-nginx-proof",
+    "space": "web-trial",
+    "namespace": "default",
+    "record": "cloudpirates-nginx 0.16.1",
+    "found": "Deployment default/nginx configures docker.io/nginx:1.31.3-alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 for container nginx.",
+    "decision": "preview-candidate",
+    "update": "An image-only update is a candidate for an in-place rollout.",
+    "next": "Update the image in the existing ConfigHub Unit, then deliver its release."
+  },
+  "wrongChecksumInstall": [
+    "Found on kind-workshop-nginx-proof: Deployment default/nginx configures docker.io/nginx:1.31.3-alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 for container nginx.",
+    "ConfigHub Space web-trial: cloudpirates-nginx 0.16.1",
+    "Update without reinstalling: The installed workload did not pass its baseline HTTP check.",
+    "Next: Service default/nginx response body digest was sha256:201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0, expected sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "Error: image update has not completed: inspect"
+  ],
+  "firstInstall": [
+    "Found on kind-workshop-nginx-proof: Deployment default/nginx configures docker.io/nginx:1.31.3-alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 for container nginx.",
+    "ConfigHub Space web-trial: cloudpirates-nginx 0.16.1",
+    "Update without reinstalling: An image-only update is a candidate for an in-place rollout.",
+    "Next: Update the image in the existing ConfigHub Unit, then deliver its release.",
+    "Updated Unit web-trial/nginx to docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913 without running setup. Publish and deliver its release to roll out the image."
+  ],
+  "pendingCheck": {
+    "context": "kind-workshop-nginx-proof",
+    "space": "web-trial",
+    "namespace": "default",
+    "record": "cloudpirates-nginx 0.16.1",
+    "found": "Deployment default/nginx configures docker.io/nginx:1.31.3-alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 for container nginx.",
+    "decision": "await-delivery",
+    "update": "The cluster is on a different Unit revision.",
+    "next": "Check the current release and its delivery before retrying install."
+  },
+  "kubernetesApply": [
+    "namespace/default unchanged",
+    "service/nginx unchanged",
+    "serviceaccount/nginx unchanged",
+    "deployment.apps/nginx configured"
+  ],
+  "healthyCheck": {
+    "context": "kind-workshop-nginx-proof",
+    "space": "web-trial",
+    "namespace": "default",
+    "record": "cloudpirates-nginx 0.16.1",
+    "found": "Deployment default/nginx configures docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913 for container nginx.",
+    "decision": "up-to-date",
+    "update": "Already up to date. The requested image is serving the expected HTTP page.",
+    "next": "No action needed."
+  },
+  "repeatInstall": [
+    "Found on kind-workshop-nginx-proof: Deployment default/nginx configures docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913 for container nginx.",
+    "ConfigHub Space web-trial: cloudpirates-nginx 0.16.1",
+    "Update without reinstalling: Already up to date. The requested image is serving the expected HTTP page.",
+    "Next: No action needed."
+  ],
+  "releaseDiff": [
+    "Deployment container image",
+    "Deployment ConfigHub origin revision number"
+  ],
+  "scope": "One single-replica default preset, one image transition and the GET / page. Continuous availability was not measured."
+}
