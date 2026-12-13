@@ -1,0 +1,629 @@
+{
+  "release": "https://github.com/confighub/installer/releases/tag/v0.7.0",
+  "workflow": "https://github.com/confighub/installer/actions/runs/49158412617",
+  "commit": "ea164c4137d3f5737e9da26874422bfcbb1d7b4a",
+  "installedWith": "cub plugin install confighub/installer@v0.7.0",
+  "binary": {
+    "platform": "darwin-arm64",
+    "verifiedSHA256": "af0bf3cbd12e8b0c6d352d0ae8ad5cacb72583a61a046a014e967abfc767163a",
+    "version": "installer 0.7.0"
+  },
+  "target": "ConfigHub v0.11.1 and single-node kind v1.35.0. Direct apply of digest-verified OCI Space releases.",
+  "results": {
+    "nginx": {
+      "unitRevisions": [
+        2,
+        3,
+        3
+      ],
+      "deploymentGenerations": [
+        1,
+        2,
+        2
+      ],
+      "decisions": [
+        "preview-candidate",
+        "await-delivery",
+        "up-to-date"
+      ],
+      "repeat": [
+        "Update without reinstalling: Already up to date. The requested image is serving the expected HTTP page.",
+        "Next: No action needed."
+      ],
+      "observations": {
+        "before": {
+          "at": "2026-12-13T20:21:18.178585+00:00",
+          "units": {
+            "nginx": {
+              "UnitID": "4fae4029-3c23-4c6b-a15a-143091a64ce6",
+              "HeadRevisionNum": 2,
+              "DataHash": "d154d80c23d630e9efa2b55ba1c1fec76a5a3502da5cabdb11a9024601626eed"
+            },
+            "nginx-service": {
+              "UnitID": "5ac107ed-420e-4bbb-aac7-24c5d77e4881",
+              "HeadRevisionNum": 2,
+              "DataHash": "a0ccc48a743ae272bd4af56759e3cc9c1f18e242a9b4ea61456a553d3f4b2a66"
+            },
+            "nginx-serviceaccount": {
+              "UnitID": "45dd0236-e3f2-4897-bbf4-65ace5e4033b",
+              "HeadRevisionNum": 2,
+              "DataHash": "28db2429e4ccc2f61d204f9ea13f9a392b5f97874b31acd959f785b6b9627e72"
+            },
+            "namespace": {
+              "UnitID": "e7f6db50-4a7e-4eb8-adfb-35f548ddbea0",
+              "HeadRevisionNum": 2,
+              "DataHash": "933b135fc165c49bab289ed9fb14eec1492f82344b8cc2354251311fc791289c"
+            },
+            "installer": {
+              "UnitID": "8e9637e2-3c9d-44a7-a956-4a9ff72ee66d",
+              "HeadRevisionNum": 2,
+              "DataHash": "1e07b7127afd1ddd34a16a449091455b27d568f708b38a665093639d1319ac2e"
+            }
+          },
+          "deployment": {
+            "uid": "9819cfc5-977f-4837-8f38-541b7242c448",
+            "generation": 1,
+            "resourceVersion": "877"
+          },
+          "service": {
+            "uid": "74d1714d-a9b3-47fc-a7bc-34480d6c62ce",
+            "resourceVersion": "832"
+          },
+          "desired": "docker.io/nginx:1.31.3-alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752",
+          "origin": {
+            "spaceId": "e552091c-4723-43ab-92a1-fd20a34b0fff",
+            "spaceSlug": "web-trial",
+            "unitId": "4fae4029-3c23-4c6b-a15a-143091a64ce6",
+            "unitSlug": "nginx",
+            "revisionNum": 2
+          },
+          "pods": [
+            {
+              "uid": "555b4b7f-d34b-4799-b299-beba105888ec",
+              "deleting": false,
+              "start": "2026-12-13T20:21:02Z",
+              "containers": [
+                {
+                  "imageID": "docker.io/library/nginx@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752",
+                  "ready": true,
+                  "restartCount": 0
+                }
+              ]
+            }
+          ],
+          "page": {
+            "bytes": 896,
+            "sha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+          },
+          "workDirEntries": []
+        },
+        "refused": {
+          "at": "2026-12-13T20:21:19.030172+00:00",
+          "units": {
+            "nginx": {
+              "UnitID": "4fae4029-3c23-4c6b-a15a-143091a64ce6",
+              "HeadRevisionNum": 2,
+              "DataHash": "d154d80c23d630e9efa2b55ba1c1fec76a5a3502da5cabdb11a9024601626eed"
+            },
+            "nginx-service": {
+              "UnitID": "5ac107ed-420e-4bbb-aac7-24c5d77e4881",
+              "HeadRevisionNum": 2,
+              "DataHash": "a0ccc48a743ae272bd4af56759e3cc9c1f18e242a9b4ea61456a553d3f4b2a66"
+            },
+            "nginx-serviceaccount": {
+              "UnitID": "45dd0236-e3f2-4897-bbf4-65ace5e4033b",
+              "HeadRevisionNum": 2,
+              "DataHash": "28db2429e4ccc2f61d204f9ea13f9a392b5f97874b31acd959f785b6b9627e72"
+            },
+            "namespace": {
+              "UnitID": "e7f6db50-4a7e-4eb8-adfb-35f548ddbea0",
+              "HeadRevisionNum": 2,
+              "DataHash": "933b135fc165c49bab289ed9fb14eec1492f82344b8cc2354251311fc791289c"
+            },
+            "installer": {
+              "UnitID": "8e9637e2-3c9d-44a7-a956-4a9ff72ee66d",
+              "HeadRevisionNum": 2,
+              "DataHash": "1e07b7127afd1ddd34a16a449091455b27d568f708b38a665093639d1319ac2e"
+            }
+          },
+          "deployment": {
+            "uid": "9819cfc5-977f-4837-8f38-541b7242c448",
+            "generation": 1,
+            "resourceVersion": "877"
+          },
+          "service": {
+            "uid": "74d1714d-a9b3-47fc-a7bc-34480d6c62ce",
+            "resourceVersion": "832"
+          },
+          "desired": "docker.io/nginx:1.31.3-alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752",
+          "origin": {
+            "spaceId": "e552091c-4723-43ab-92a1-fd20a34b0fff",
+            "spaceSlug": "web-trial",
+            "unitId": "4fae4029-3c23-4c6b-a15a-143091a64ce6",
+            "unitSlug": "nginx",
+            "revisionNum": 2
+          },
+          "pods": [
+            {
+              "uid": "555b4b7f-d34b-4799-b299-beba105888ec",
+              "deleting": false,
+              "start": "2026-12-13T20:21:02Z",
+              "containers": [
+                {
+                  "imageID": "docker.io/library/nginx@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752",
+                  "ready": true,
+                  "restartCount": 0
+                }
+              ]
+            }
+          ],
+          "page": {
+            "bytes": 896,
+            "sha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+          },
+          "workDirEntries": []
+        },
+        "after": {
+          "at": "2026-12-13T20:21:33.500915+00:00",
+          "units": {
+            "nginx": {
+              "UnitID": "4fae4029-3c23-4c6b-a15a-143091a64ce6",
+              "HeadRevisionNum": 3,
+              "DataHash": "6da8515559cf1816eb332f4cd393a859fff8818e6973c7a47b9ed5dc3d7e4204"
+            },
+            "nginx-service": {
+              "UnitID": "5ac107ed-420e-4bbb-aac7-24c5d77e4881",
+              "HeadRevisionNum": 2,
+              "DataHash": "a0ccc48a743ae272bd4af56759e3cc9c1f18e242a9b4ea61456a553d3f4b2a66"
+            },
+            "nginx-serviceaccount": {
+              "UnitID": "45dd0236-e3f2-4897-bbf4-65ace5e4033b",
+              "HeadRevisionNum": 2,
+              "DataHash": "28db2429e4ccc2f61d204f9ea13f9a392b5f97874b31acd959f785b6b9627e72"
+            },
+            "namespace": {
+              "UnitID": "e7f6db50-4a7e-4eb8-adfb-35f548ddbea0",
+              "HeadRevisionNum": 2,
+              "DataHash": "933b135fc165c49bab289ed9fb14eec1492f82344b8cc2354251311fc791289c"
+            },
+            "installer": {
+              "UnitID": "8e9637e2-3c9d-44a7-a956-4a9ff72ee66d",
+              "HeadRevisionNum": 2,
+              "DataHash": "1e07b7127afd1ddd34a16a449091455b27d568f708b38a665093639d1319ac2e"
+            }
+          },
+          "deployment": {
+            "uid": "9819cfc5-977f-4837-8f38-541b7242c448",
+            "generation": 2,
+            "resourceVersion": "939"
+          },
+          "service": {
+            "uid": "74d1714d-a9b3-47fc-a7bc-34480d6c62ce",
+            "resourceVersion": "832"
+          },
+          "desired": "docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+          "origin": {
+            "spaceId": "e552091c-4723-43ab-92a1-fd20a34b0fff",
+            "spaceSlug": "web-trial",
+            "unitId": "4fae4029-3c23-4c6b-a15a-143091a64ce6",
+            "unitSlug": "nginx",
+            "revisionNum": 3
+          },
+          "pods": [
+            {
+              "uid": "555b4b7f-d34b-4799-b299-beba105888ec",
+              "deleting": true,
+              "start": "2026-12-13T20:21:02Z",
+              "containers": [
+                {
+                  "imageID": "docker.io/library/nginx@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752",
+                  "ready": false,
+                  "restartCount": 0
+                }
+              ]
+            },
+            {
+              "uid": "c97c3d2b-dc83-483c-9e6c-c77badedd68d",
+              "deleting": false,
+              "start": "2026-12-13T20:21:19Z",
+              "containers": [
+                {
+                  "imageID": "docker.io/library/nginx@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+                  "ready": true,
+                  "restartCount": 0
+                }
+              ]
+            }
+          ],
+          "page": {
+            "bytes": 896,
+            "sha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+          },
+          "workDirEntries": []
+        },
+        "repeated": {
+          "at": "2026-12-13T20:21:34.356389+00:00",
+          "units": {
+            "nginx": {
+              "UnitID": "4fae4029-3c23-4c6b-a15a-143091a64ce6",
+              "HeadRevisionNum": 3,
+              "DataHash": "6da8515559cf1816eb332f4cd393a859fff8818e6973c7a47b9ed5dc3d7e4204"
+            },
+            "nginx-service": {
+              "UnitID": "5ac107ed-420e-4bbb-aac7-24c5d77e4881",
+              "HeadRevisionNum": 2,
+              "DataHash": "a0ccc48a743ae272bd4af56759e3cc9c1f18e242a9b4ea61456a553d3f4b2a66"
+            },
+            "nginx-serviceaccount": {
+              "UnitID": "45dd0236-e3f2-4897-bbf4-65ace5e4033b",
+              "HeadRevisionNum": 2,
+              "DataHash": "28db2429e4ccc2f61d204f9ea13f9a392b5f97874b31acd959f785b6b9627e72"
+            },
+            "namespace": {
+              "UnitID": "e7f6db50-4a7e-4eb8-adfb-35f548ddbea0",
+              "HeadRevisionNum": 2,
+              "DataHash": "933b135fc165c49bab289ed9fb14eec1492f82344b8cc2354251311fc791289c"
+            },
+            "installer": {
+              "UnitID": "8e9637e2-3c9d-44a7-a956-4a9ff72ee66d",
+              "HeadRevisionNum": 2,
+              "DataHash": "1e07b7127afd1ddd34a16a449091455b27d568f708b38a665093639d1319ac2e"
+            }
+          },
+          "deployment": {
+            "uid": "9819cfc5-977f-4837-8f38-541b7242c448",
+            "generation": 2,
+            "resourceVersion": "939"
+          },
+          "service": {
+            "uid": "74d1714d-a9b3-47fc-a7bc-34480d6c62ce",
+            "resourceVersion": "832"
+          },
+          "desired": "docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+          "origin": {
+            "spaceId": "e552091c-4723-43ab-92a1-fd20a34b0fff",
+            "spaceSlug": "web-trial",
+            "unitId": "4fae4029-3c23-4c6b-a15a-143091a64ce6",
+            "unitSlug": "nginx",
+            "revisionNum": 3
+          },
+          "pods": [
+            {
+              "uid": "c97c3d2b-dc83-483c-9e6c-c77badedd68d",
+              "deleting": false,
+              "start": "2026-12-13T20:21:19Z",
+              "containers": [
+                {
+                  "imageID": "docker.io/library/nginx@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+                  "ready": true,
+                  "restartCount": 0
+                }
+              ]
+            }
+          ],
+          "page": {
+            "bytes": 896,
+            "sha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+          },
+          "workDirEntries": []
+        }
+      },
+      "releases": [
+        {
+          "UnitCount": 4,
+          "ReleaseNum": 1,
+          "ReleaseID": "aae158d0-ae56-4534-9729-d4523a74072f",
+          "Digest": "sha256:b91758e760fc99e9f40380b5e0c25c32f8af752807de8fb6ee5822bcc18f81b5",
+          "ManifestDigest": "sha256:6cc8bdc5025245f2ccec5f36c31976c87fdb2db0fb6305b51b1b4d5e95c31f25"
+        },
+        {
+          "UnitCount": 4,
+          "ReleaseNum": 2,
+          "ReleaseID": "3df59c65-a239-4cb4-82d9-edf66d452fc9",
+          "Digest": "sha256:52d75826f88695c8f140bbfaa670d401ae78df600514ed950b90bbc17b3fc26f",
+          "ManifestDigest": "sha256:38334a8c0e5696bc1f3b26bdb66f04f501c4567c0c185d1cf468e531f173f103"
+        }
+      ],
+      "deliveredChanges": [
+        "namespace/default unchanged",
+        "service/nginx unchanged",
+        "serviceaccount/nginx unchanged",
+        "deployment.apps/nginx configured"
+      ]
+    },
+    "metrics-server": {
+      "unitRevisions": [
+        2,
+        3,
+        3
+      ],
+      "deploymentGenerations": [
+        1,
+        2,
+        2
+      ],
+      "decisions": [
+        "preview-candidate",
+        "await-delivery",
+        "up-to-date"
+      ],
+      "repeat": [
+        "Update without reinstalling: Already up to date. The v0.8.1 image is running and serving fresh node metrics.",
+        "Next: No action needed."
+      ],
+      "observations": {
+        "before": {
+          "sampledUTC": "2026-12-13T20:22:01.773317+00:00",
+          "deployment": {
+            "uid": "57a139a7-1502-40e8-891e-40c0f06e442b",
+            "generation": 1,
+            "resourceVersion": "1023",
+            "image": "registry.k8s.io/metrics-server/metrics-server:v0.8.0",
+            "observedGeneration": 1,
+            "readyReplicas": 1,
+            "origin": {
+              "spaceId": "166aacd9-60cc-4e9d-b34a-194f5af7373f",
+              "spaceSlug": "metrics-trial",
+              "unitId": "39d3771d-6109-4729-9a26-4f9bd64f07fe",
+              "unitSlug": "metrics-server",
+              "revisionNum": 2
+            }
+          },
+          "service": {
+            "uid": "09ddfc11-f993-4908-b409-54f4dc94cdf7",
+            "generation": null,
+            "resourceVersion": "948"
+          },
+          "apiservice": {
+            "uid": "8e34c819-6332-4a28-84ab-63370ccdeccd",
+            "generation": null,
+            "resourceVersion": "1024",
+            "available": "True"
+          },
+          "pods": [
+            {
+              "uid": "2c9c4fc2-c4f6-4bba-b246-3cf5122a0b56",
+              "start": "2026-12-13T20:21:36Z",
+              "statuses": [
+                {
+                  "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:89258156d0e9af60403eafd44da9676fd66f600c7934d468ccc17e42b199aee2",
+                  "ready": true,
+                  "restartCount": 0,
+                  "state": {
+                    "running": {
+                      "startedAt": "2026-12-13T20:21:40Z"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "timestamp": "2026-12-13T20:21:50Z",
+              "usage": {
+                "cpu": "162258344n",
+                "memory": "706616Ki"
+              },
+              "window": "20.043s"
+            }
+          ],
+          "units": {
+            "metrics-server": {
+              "UnitID": "39d3771d-6109-4729-9a26-4f9bd64f07fe",
+              "HeadRevisionNum": 2,
+              "DataHash": "0e55f82c98c95aacad42ca879d556961c35263173f656afbb83e58c281c6de01"
+            },
+            "installer": {
+              "UnitID": "4582c85a-f1ed-40d8-b7ba-816fee87e1f6",
+              "HeadRevisionNum": 2,
+              "DataHash": "878a54d3f459abd64d3ef51e9c32606cdbd8318d6c0997610a9828f0f9ade123"
+            }
+          }
+        },
+        "after": {
+          "sampledUTC": "2026-12-13T20:22:28.268693+00:00",
+          "deployment": {
+            "uid": "57a139a7-1502-40e8-891e-40c0f06e442b",
+            "generation": 2,
+            "resourceVersion": "1094",
+            "image": "registry.k8s.io/metrics-server/metrics-server@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41",
+            "observedGeneration": 2,
+            "readyReplicas": 1,
+            "origin": {
+              "spaceId": "166aacd9-60cc-4e9d-b34a-194f5af7373f",
+              "spaceSlug": "metrics-trial",
+              "unitId": "39d3771d-6109-4729-9a26-4f9bd64f07fe",
+              "unitSlug": "metrics-server",
+              "revisionNum": 3
+            }
+          },
+          "service": {
+            "uid": "09ddfc11-f993-4908-b409-54f4dc94cdf7",
+            "generation": null,
+            "resourceVersion": "948"
+          },
+          "apiservice": {
+            "uid": "8e34c819-6332-4a28-84ab-63370ccdeccd",
+            "generation": null,
+            "resourceVersion": "1024",
+            "available": "True"
+          },
+          "pods": [
+            {
+              "uid": "be631c55-719a-4ac0-9305-606b1bc12f8a",
+              "start": "2026-12-13T20:22:03Z",
+              "statuses": [
+                {
+                  "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41",
+                  "ready": true,
+                  "restartCount": 0,
+                  "state": {
+                    "running": {
+                      "startedAt": "2026-12-13T20:22:06Z"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "2c9c4fc2-c4f6-4bba-b246-3cf5122a0b56",
+              "start": "2026-12-13T20:21:36Z",
+              "statuses": [
+                {
+                  "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:89258156d0e9af60403eafd44da9676fd66f600c7934d468ccc17e42b199aee2",
+                  "ready": true,
+                  "restartCount": 0,
+                  "state": {
+                    "running": {
+                      "startedAt": "2026-12-13T20:21:40Z"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "timestamp": "2026-12-13T20:22:20Z",
+              "usage": {
+                "cpu": "176295626n",
+                "memory": "710744Ki"
+              },
+              "window": "20.032s"
+            }
+          ],
+          "units": {
+            "metrics-server": {
+              "UnitID": "39d3771d-6109-4729-9a26-4f9bd64f07fe",
+              "HeadRevisionNum": 3,
+              "DataHash": "111f0ae510b891bd43bc12fc85588cf9ca89cb53ad02a32831c3b4f01c6a1fe6"
+            },
+            "installer": {
+              "UnitID": "4582c85a-f1ed-40d8-b7ba-816fee87e1f6",
+              "HeadRevisionNum": 2,
+              "DataHash": "878a54d3f459abd64d3ef51e9c32606cdbd8318d6c0997610a9828f0f9ade123"
+            }
+          }
+        },
+        "repeat": {
+          "sampledUTC": "2026-12-13T20:22:29.062684+00:00",
+          "deployment": {
+            "uid": "57a139a7-1502-40e8-891e-40c0f06e442b",
+            "generation": 2,
+            "resourceVersion": "1099",
+            "image": "registry.k8s.io/metrics-server/metrics-server@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41",
+            "observedGeneration": 2,
+            "readyReplicas": 1,
+            "origin": {
+              "spaceId": "166aacd9-60cc-4e9d-b34a-194f5af7373f",
+              "spaceSlug": "metrics-trial",
+              "unitId": "39d3771d-6109-4729-9a26-4f9bd64f07fe",
+              "unitSlug": "metrics-server",
+              "revisionNum": 3
+            }
+          },
+          "service": {
+            "uid": "09ddfc11-f993-4908-b409-54f4dc94cdf7",
+            "generation": null,
+            "resourceVersion": "948"
+          },
+          "apiservice": {
+            "uid": "8e34c819-6332-4a28-84ab-63370ccdeccd",
+            "generation": null,
+            "resourceVersion": "1024",
+            "available": "True"
+          },
+          "pods": [
+            {
+              "uid": "be631c55-719a-4ac0-9305-606b1bc12f8a",
+              "start": "2026-12-13T20:22:03Z",
+              "statuses": [
+                {
+                  "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41",
+                  "ready": true,
+                  "restartCount": 0,
+                  "state": {
+                    "running": {
+                      "startedAt": "2026-12-13T20:22:06Z"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "2c9c4fc2-c4f6-4bba-b246-3cf5122a0b56",
+              "start": "2026-12-13T20:21:36Z",
+              "statuses": [
+                {
+                  "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:89258156d0e9af60403eafd44da9676fd66f600c7934d468ccc17e42b199aee2",
+                  "ready": false,
+                  "restartCount": 0,
+                  "state": {
+                    "terminated": {
+                      "containerID": "containerd://e9a1eb2f51f7f8d515d1b6b7fbc82487c8587a6edba88b46ed65710aacf26552",
+                      "exitCode": 0,
+                      "finishedAt": "2026-12-13T20:22:28Z",
+                      "reason": "Completed",
+                      "startedAt": "2026-12-13T20:21:40Z"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "timestamp": "2026-12-13T20:22:20Z",
+              "usage": {
+                "cpu": "176295626n",
+                "memory": "710744Ki"
+              },
+              "window": "20.032s"
+            }
+          ],
+          "units": {
+            "metrics-server": {
+              "UnitID": "39d3771d-6109-4729-9a26-4f9bd64f07fe",
+              "HeadRevisionNum": 3,
+              "DataHash": "111f0ae510b891bd43bc12fc85588cf9ca89cb53ad02a32831c3b4f01c6a1fe6"
+            },
+            "installer": {
+              "UnitID": "4582c85a-f1ed-40d8-b7ba-816fee87e1f6",
+              "HeadRevisionNum": 2,
+              "DataHash": "878a54d3f459abd64d3ef51e9c32606cdbd8318d6c0997610a9828f0f9ade123"
+            }
+          }
+        }
+      },
+      "releases": [
+        {
+          "UnitCount": 10,
+          "ReleaseNum": 1,
+          "ReleaseID": "10422e08-081c-44e8-a33c-d3bbd77e5c25",
+          "Digest": "sha256:7b82a85088bf1f9362c15c0a3572da49175eb6d9b0e69f2d775c23bba72da3ff",
+          "ManifestDigest": "sha256:c4fcaed3c0fdb5496670d632f3d24a6c4a00c25968782d955ba1bea4840bdcb5"
+        },
+        {
+          "UnitCount": 10,
+          "ReleaseNum": 2,
+          "ReleaseID": "88f97895-53e3-41b5-ac7f-c93d634e7b97",
+          "Digest": "sha256:6708b213ca8eda59c5cf8d5220b1d4bd147f94653b3dbdb88b98125fd6c86746",
+          "ManifestDigest": "sha256:ecdbf2822a53f5661cdd9c2c58dcc37434df43ea2ce10178ddaf98ab127df1fa"
+        }
+      ],
+      "deliveredChanges": [
+        "rolebinding.rbac.authorization.k8s.io/metrics-server-auth-reader unchanged",
+        "service/metrics-server unchanged",
+        "serviceaccount/metrics-server unchanged",
+        "clusterrolebinding.rbac.authorization.k8s.io/metrics-server:system:auth-delegator unchanged",
+        "deployment.apps/metrics-server configured",
+        "namespace/kube-system unchanged",
+        "clusterrole.rbac.authorization.k8s.io/system:metrics-server-aggregated-reader unchanged",
+        "clusterrole.rbac.authorization.k8s.io/system:metrics-server unchanged",
+        "clusterrolebinding.rbac.authorization.k8s.io/system:metrics-server unchanged",
+        "apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io unchanged"
+      ]
+    }
+  }
+}
