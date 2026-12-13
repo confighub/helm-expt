@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-13T21:18:01.277848+00:00",
+  "units": {
+    "kube-state-metrics": {
+      "UnitID": "b750c609-66fe-423e-8653-dd28252a7bdb",
+      "HeadRevisionNum": 3,
+      "DataHash": "3ccef5dd7c2f069ab7cdb20988f2e89c7ca180bb535e4c5318746d56b15ad109"
+    },
+    "installer": {
+      "UnitID": "f5537132-a4f2-44c7-99a4-bf9484c4a959",
+      "HeadRevisionNum": 2,
+      "DataHash": "2f8b8d61b5ca00716f0057f530b4b113dff5ae312c403ec28473819e3c4bb07e"
+    }
+  },
+  "desired": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.19.1@sha256:85108987d044b18a098126732f98602df408888c0f7d456241f5abefb9744bc1",
+  "origin": {
+    "spaceId": "bf800598-3e69-4ce0-b0ce-35a10c8d7cd7",
+    "spaceSlug": "ksm-trial",
+    "unitId": "b750c609-66fe-423e-8653-dd28252a7bdb",
+    "unitSlug": "kube-state-metrics",
+    "revisionNum": 3
+  },
+  "deployment": {
+    "uid": "19f64657-1b35-46e1-bdb7-7fea5dbe6a16",
+    "generation": 2
+  },
+  "service": {
+    "uid": "368656c8-c4d7-4de3-9bd9-1888a106da24"
+  },
+  "page": {
+    "bytes": 2,
+    "sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+  },
+  "metric": {
+    "fixtureUID": "548f2696-ae23-4c67-b8bf-2fe86ef90fe3",
+    "apiReplicas": 2,
+    "sample": "kube_deployment_spec_replicas{namespace=\"default\",deployment=\"workshop-observation\"} 2"
+  },
+  "pods": [
+    {
+      "uid": "d3501b05-a2d5-4f84-b50b-94d928b16191",
+      "serving": true,
+      "imageID": "registry.k8s.io/kube-state-metrics/kube-state-metrics@sha256:85108987d044b18a098126732f98602df408888c0f7d456241f5abefb9744bc1"
+    }
+  ]
+}
