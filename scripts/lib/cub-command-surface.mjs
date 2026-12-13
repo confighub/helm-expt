@@ -193,8 +193,7 @@ export function scanText(file, text, snapshot, { groups, unknownCommands = true,
     const runnable = isShell || shellFence[index];
     const context = isMarkdown && !runnable ? [lines[index - 1], lines[index], lines[index + 1]].filter(Boolean).join(" ") : logical;
     const waived = !runnable && notCurrentPattern.test(context);
-    const withoutPackageLabels = runnable ? logical : logical.replace(/"cub installer package(?: script)?"/g, '""');
-    const readable = reportLabels.reduce((value, label) => value.split(label).join(""), withoutPackageLabels);
+    const readable = reportLabels.reduce((value, label) => value.split(label).join(""), logical);
     for (const { tokens, tagged, codeLike, opener } of invocations(readable, joined)) {
       // Markdown prose names a command in backticks. Elsewhere a command is
       // written as code: see invocations().

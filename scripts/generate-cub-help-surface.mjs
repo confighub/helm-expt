@@ -120,6 +120,21 @@ function recordPlugin(installed, name, commands) {
     if (/^\s*Available Commands:|^Flags:/m.test(text)) walkCobra([command.name], source, commands);
     else recordUsageText(command.name, text, source, commands);
   }
+  // Installer keeps the deprecated package command callable for scripts,
+  // but omits it from root help. Record it only while its own help responds.
+  if (name === "installer" && !commands.installer.subcommands.includes("package")) {
+    const packageHelp = help(["installer", "package"]);
+    if (/^ +installer package <dir> \[flags\]$/m.test(packageHelp)) {
+      commands.installer.subcommands.push("package");
+      commands.installer.subcommands.sort();
+      commands["installer package"] = {
+        source: `plugin installer ${plugin.version}`,
+        style: "cobra",
+        subcommands: [],
+        flags: parseCobra(packageHelp).flags,
+      };
+    }
+  }
   return { version: plugin.version, commands: plugin.commands.map((item) => item.name).sort() };
 }
 

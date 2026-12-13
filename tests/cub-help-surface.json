@@ -3802,6 +3802,7 @@
         "login",
         "logout",
         "new",
+        "package",
         "plan",
         "preflight",
         "pull",
@@ -4160,6 +4161,15 @@
         "--space-slug",
         "--stdout",
         "--update-kustomization"
+      ]
+    },
+    "installer package": {
+      "source": "plugin installer 0.7.1",
+      "style": "cobra",
+      "subcommands": [],
+      "flags": [
+        "--help",
+        "--out"
       ]
     },
     "installer plan": {
