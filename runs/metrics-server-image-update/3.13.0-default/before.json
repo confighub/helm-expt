@@ -1,0 +1,85 @@
+{
+  "sampledUTC": "2026-12-13T17:45:18.434887+00:00",
+  "deployment": {
+    "uid": "5f379cff-52e4-4a41-8626-e4a87718095a",
+    "generation": 4,
+    "resourceVersion": "1099",
+    "image": "registry.k8s.io/metrics-server/metrics-server:v0.8.0",
+    "observedGeneration": 4,
+    "readyReplicas": 1,
+    "origin": {
+      "spaceId": "1d92a901-be95-4b4d-a103-68ea461e3dc7",
+      "spaceSlug": "metrics-trial",
+      "unitId": "1d454779-8033-4463-b5b8-cc4cb09bb42e",
+      "unitSlug": "metrics-server",
+      "revisionNum": 4
+    }
+  },
+  "service": {
+    "uid": "9bd2b5bf-5e2e-479d-b02f-5c7cbba84c6a",
+    "generation": null,
+    "resourceVersion": "672"
+  },
+  "apiservice": {
+    "uid": "b90bd658-ad7f-45d9-b605-dcc669059085",
+    "generation": null,
+    "resourceVersion": "1100",
+    "available": "True"
+  },
+  "pods": [
+    {
+      "uid": "daca86b4-09b5-4e30-a90e-9a647af9313d",
+      "start": "2026-12-13T17:42:36Z",
+      "statuses": [
+        {
+          "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41",
+          "ready": true,
+          "restartCount": 0,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-13T17:42:40Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uid": "92209303-e012-4866-9ee1-817a70d54747",
+      "start": "2026-12-13T17:44:56Z",
+      "statuses": [
+        {
+          "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:89258156d0e9af60403eafd44da9676fd66f600c7934d468ccc17e42b199aee2",
+          "ready": true,
+          "restartCount": 0,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-13T17:44:57Z"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "timestamp": "2026-12-13T17:45:03Z",
+      "usage": {
+        "cpu": "205433802n",
+        "memory": "705332Ki"
+      },
+      "window": "10.023s"
+    }
+  ],
+  "units": {
+    "metrics-server": {
+      "UnitID": "1d454779-8033-4463-b5b8-cc4cb09bb42e",
+      "HeadRevisionNum": 4,
+      "DataHash": "0e55f82c98c95aacad42ca879d556961c35263173f656afbb83e58c281c6de01"
+    },
+    "installer": {
+      "UnitID": "1b6a22b4-d1f8-4467-bd93-e18a3824ae7b",
+      "HeadRevisionNum": 2,
+      "DataHash": "5343400fceeaac838be78840768ec1be3675a5f8f066d9689a9374a3f9d549eb"
+    }
+  }
+}
