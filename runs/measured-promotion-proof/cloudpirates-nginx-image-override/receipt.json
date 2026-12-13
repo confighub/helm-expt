@@ -1,0 +1,56 @@
+{
+  "observedOn": "2026-12-13",
+  "serverAndCLI": "ConfigHub v0.11.1",
+  "target": "kind v1.35.0, linux/arm64, single node, one replica per variant",
+  "chart": "oci://registry-1.docker.io/cloudpirates/nginx",
+  "charts": {
+    "0.16.1": {
+      "ociChartManifestDigest": "sha256:0a752cfaa3f1f9f4e3fcad97d76988a719b48d4286dc1b83a5a385853b0d0bc2",
+      "archiveSHA256": "sha256:23d670c0674a94cfd6baecb2e07b20d9cda1c07c43fe7eb9b71fa7fcffa5da6e",
+      "helmTemplateSHA256": "sha256:440795493edd74fefbf2b656bbaccbe8c4c3fac8183aeee981cda648f0c88deb"
+    },
+    "0.16.12": {
+      "ociChartManifestDigest": "sha256:5103ff5e8c1b9db6217353dd5beb3ab06a841c0fc6b066f866d88a24737de724",
+      "archiveSHA256": "sha256:78a8758c3c923aae67e22ff6360902ce09389012fd9e582fc25bd3e14ed4a139",
+      "helmTemplateSHA256": "sha256:e94ac28338101f53369dd5dd02ed81aaa334add746b0b47b3f732bca45e08bdd"
+    }
+  },
+  "render": "helm v4.1.4, helm template nginx <chart-archive> --namespace nginx-base with chart defaults",
+  "baseImageTransition": [
+    "1.31.3-alpine",
+    "1.31.6-alpine"
+  ],
+  "sharedStartingPin": "1.31.4-alpine",
+  "delivery": "Published each Space release, verified its OCI manifest and layer by digest, and directly applied the three released objects into its own namespace.",
+  "serving": {
+    "keep": {
+      "namespace": "nginx-keep",
+      "readyServiceEndpointPodUID": "b51b4a9b-4dfe-46eb-848e-6e69197f74f7",
+      "containerID": "ffa04b47bf2bbe904d7f7fe4f9b74703be0eeaee7d365041724a35329a406853",
+      "runtimeImageRef": "docker.io/library/nginx@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+      "ociIndexDigest": "sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+      "linuxArm64ManifestDigest": "sha256:57744b8fa99abc438b1fbde6bd69e4270d0984ccfdee60c661ec22243047373a",
+      "runtimeAndManifestImageConfigDigest": "sha256:c961b530972080b857d1f447363cc411023cf31727e06e14aba0f76cebee6aa5",
+      "nginxVersionInServingPod": "nginx version: nginx/1.31.4",
+      "body": {
+        "bytes": 896,
+        "sha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      }
+    },
+    "follow": {
+      "namespace": "nginx-follow",
+      "readyServiceEndpointPodUID": "c4c6ed87-b40d-45d3-b9ed-8db5083e0af3",
+      "containerID": "06d90c2127feefb8eaac010e54ad26ca6d5618e39b279e795aa91af8a47c0c67",
+      "runtimeImageRef": "docker.io/library/nginx@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+      "ociIndexDigest": "sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+      "linuxArm64ManifestDigest": "sha256:84dd96a0337ae0f15be81afa8c6bd99d06a514a2ab71a1503aba91ce4392ecc2",
+      "runtimeAndManifestImageConfigDigest": "sha256:a2b80c421aaa02ba1ef4ef2d3c991112674e676f9db05fd42d456f2529b83a86",
+      "nginxVersionInServingPod": "nginx version: nginx/1.31.6",
+      "body": {
+        "bytes": 896,
+        "sha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      }
+    }
+  },
+  "scope": "One real Helm base upgrade, two default-preset image variants. The observations sample each Service with exactly one ready endpoint. They do not measure continuous availability, GitOps delivery, or rollback."
+}

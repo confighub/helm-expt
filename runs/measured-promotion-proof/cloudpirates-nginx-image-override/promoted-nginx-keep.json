@@ -1,0 +1,142 @@
+{
+  "preview": {
+    "plan": "5080ee06197ecd2f4e1dab649ec25aa68e3dc8c1d42e0fd0f572ba44fd6acbf6",
+    "spaces": [
+      {
+        "units": [
+          {
+            "Slug": "nginx",
+            "Action": "Upgrade"
+          },
+          {
+            "Slug": "nginx-service",
+            "Action": "Upgrade"
+          },
+          {
+            "Slug": "nginx-serviceaccount",
+            "Action": "Upgrade"
+          }
+        ]
+      }
+    ]
+  },
+  "appliedPlan": {
+    "plan": "5080ee06197ecd2f4e1dab649ec25aa68e3dc8c1d42e0fd0f572ba44fd6acbf6",
+    "spaces": [
+      {
+        "units": [
+          {
+            "Slug": "nginx",
+            "Action": "Upgrade",
+            "Conflicts": [
+              {
+                "Path": "spec.template.spec.containers.?name=nginx;@0.image",
+                "Reason": "ProtectedPath",
+                "Resource": {
+                  "ResourceCategory": "Resource",
+                  "ResourceName": "nginx-base/nginx",
+                  "ResourceNameWithoutScope": "nginx",
+                  "ResourceType": "apps/v1/Deployment"
+                },
+                "Source": {
+                  "MutationType": "Update",
+                  "Value": "\"docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2\"\n"
+                },
+                "Target": {
+                  "Index": 3,
+                  "MutationType": "Update",
+                  "Protected": true,
+                  "Value": "\"docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913\"\n"
+                },
+                "UnitID": "7e40bd13-7f3a-4cc3-b56a-aa831fa3ce7b"
+              }
+            ]
+          },
+          {
+            "Slug": "nginx-service",
+            "Action": "Upgrade"
+          },
+          {
+            "Slug": "nginx-serviceaccount",
+            "Action": "Upgrade"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "at": "2026-12-13T21:47:40.302822+00:00",
+    "image": "docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+    "chart": "nginx-0.16.12",
+    "flags": [
+      "PX"
+    ],
+    "units": {
+      "nginx": {
+        "UnitID": "027b429d-03e8-4f2b-922d-4ae8fdaf61f6",
+        "HeadRevisionNum": 6,
+        "UpstreamUnitID": "7e40bd13-7f3a-4cc3-b56a-aa831fa3ce7b",
+        "UpstreamRevisionNum": 3,
+        "DataHash": "abe4528d2b122d960e108a533cf84ed8c303ace5039330aa6a85159982ffb627"
+      },
+      "nginx-service": {
+        "UnitID": "2283baf0-f49f-4d89-b974-708ab951994f",
+        "HeadRevisionNum": 4,
+        "UpstreamUnitID": "ba0d7f76-e12d-44cb-ae84-b7c806f1fa48",
+        "UpstreamRevisionNum": 3,
+        "DataHash": "ccf0f56212598f953eb23a0621a6ddb4db9f714a69f2d03b5c0fb3d843fbe343"
+      },
+      "nginx-serviceaccount": {
+        "UnitID": "f67066f3-3b19-490e-b3bd-0131ace7b25b",
+        "HeadRevisionNum": 4,
+        "UpstreamUnitID": "077410bf-6aa8-4ad2-a529-2ca2be02d876",
+        "UpstreamRevisionNum": 3,
+        "DataHash": "ae26aa2e4469758cbb0cf9ed4c363fdc8d8de2ba4927fabee93e5c634bb1943c"
+      }
+    }
+  },
+  "live": {
+    "release": {
+      "ReleaseID": "3993a4bb-22ba-4317-bad7-a8c5cbb7e3df",
+      "ReleaseNum": 2,
+      "Digest": "sha256:6a815715f63a7828ffcd01e5dbf268f8a4eac050dc65477d910760de9a3adfb9",
+      "ManifestDigest": "sha256:680427338530eb017dc20d2f6b9839a72fe2b5edff82f37286c97a908b411bd8",
+      "UnitCount": 3
+    },
+    "apply": [
+      "serviceaccount/nginx configured",
+      "deployment.apps/nginx configured",
+      "service/nginx configured"
+    ],
+    "serving": {
+      "at": "2026-12-13T21:47:41.126087+00:00",
+      "serviceUID": "9416dd7b-58e9-43bb-bbe2-4d3631c3cabb",
+      "deploymentUID": "93e4bed6-fba8-4a21-af35-40c7de587d7f",
+      "generation": 2,
+      "labels": {
+        "app.kubernetes.io/instance": "nginx",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "nginx",
+        "app.kubernetes.io/version": "1.31.6",
+        "helm.sh/chart": "nginx-0.16.12"
+      },
+      "desiredImage": "docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+      "origin": {
+        "spaceId": "22896b38-abf7-46a3-85d4-d4447054066a",
+        "spaceSlug": "nginx-keep",
+        "unitId": "027b429d-03e8-4f2b-922d-4ae8fdaf61f6",
+        "unitSlug": "nginx",
+        "revisionNum": 6
+      },
+      "podUID": "b51b4a9b-4dfe-46eb-848e-6e69197f74f7",
+      "pod": "nginx-86d7c759d9-hb6qh",
+      "replicaSetUID": "7a1bf620-a6c0-40cb-bf4d-229a6851fa77",
+      "runtimeImageID": "docker.io/library/nginx@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+      "endpointSliceAndEndpointsUID": "b51b4a9b-4dfe-46eb-848e-6e69197f74f7",
+      "GET /": {
+        "bytes": 896,
+        "sha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      }
+    }
+  }
+}
