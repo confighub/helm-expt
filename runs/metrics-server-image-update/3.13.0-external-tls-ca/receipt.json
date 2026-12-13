@@ -1,0 +1,116 @@
+{
+  "package": "metrics-server/metrics-server",
+  "chartVersion": "3.13.0",
+  "base": "external-tls-ca",
+  "installer": "v0.7.0",
+  "clusterVersion": "v1.35.0",
+  "delivery": "direct apply, single-node kind",
+  "baseline": {
+    "observedAt": "2026-12-13T22:26:51.871377+00:00",
+    "apiServiceUID": "fad6a821-13c2-47a6-a0bf-d97f863c4883",
+    "trustBundleSha256": "a69c6948ed4d87c459ad8089a0baba867b48bc385d1f2f8fec47b96fdfa6dfd8",
+    "insecureSkipTLSVerify": false,
+    "available": {
+      "lastTransitionTime": "2026-12-13T22:26:46Z",
+      "message": "all checks passed",
+      "reason": "Passed",
+      "status": "True",
+      "type": "Available"
+    },
+    "serviceUID": "4e7ed1c3-5b3f-4412-963f-d6de6f50bb07",
+    "deploymentUID": "c654468a-f222-4b7b-982d-7afdea7bd580",
+    "deploymentGeneration": 1,
+    "podUID": "c9d3fd98-aeef-4895-b69e-aa6c3edbb734",
+    "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:89258156d0e9af60403eafd44da9676fd66f600c7934d468ccc17e42b199aee2",
+    "secretUID": "3e3f0758-e07f-4148-979b-3429c78ec8e5",
+    "servingCertificateSha256": "25f5b077a51a76120bcf1bafcfbac89648ff94e68d0cb9ba57b29c2849212978",
+    "nodeMetricsReadExit": 0,
+    "samples": [
+      {
+        "node": "cw-ca-rotate-control-plane",
+        "timestamp": "2026-12-13T22:26:30Z",
+        "window": "10.01s"
+      }
+    ]
+  },
+  "staleTrust": {
+    "observedAt": "2026-12-13T22:28:40.054972+00:00",
+    "apiServiceUID": "fad6a821-13c2-47a6-a0bf-d97f863c4883",
+    "trustBundleSha256": "a69c6948ed4d87c459ad8089a0baba867b48bc385d1f2f8fec47b96fdfa6dfd8",
+    "insecureSkipTLSVerify": false,
+    "available": {
+      "lastTransitionTime": "2026-12-13T22:26:46Z",
+      "message": "all checks passed",
+      "reason": "Passed",
+      "status": "True",
+      "type": "Available"
+    },
+    "serviceUID": "4e7ed1c3-5b3f-4412-963f-d6de6f50bb07",
+    "deploymentUID": "c654468a-f222-4b7b-982d-7afdea7bd580",
+    "deploymentGeneration": 1,
+    "podUID": "c9d3fd98-aeef-4895-b69e-aa6c3edbb734",
+    "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:89258156d0e9af60403eafd44da9676fd66f600c7934d468ccc17e42b199aee2",
+    "secretUID": "3e3f0758-e07f-4148-979b-3429c78ec8e5",
+    "servingCertificateSha256": "ba3b0f01525f46b08fe84a4cbed9e7f25abbe94e493fab4f56f06a624baa1632",
+    "nodeMetricsReadExit": 1,
+    "nodeMetricsError": "Error from server (ServiceUnavailable): the server is currently unable to handle the request"
+  },
+  "refreshedTrust": {
+    "observedAt": "2026-12-13T22:28:40.802846+00:00",
+    "apiServiceUID": "fad6a821-13c2-47a6-a0bf-d97f863c4883",
+    "trustBundleSha256": "8299cd941e6de98db67218f7e1c5dd27d0279a6d2abad2f4c70968871fd1c621",
+    "insecureSkipTLSVerify": false,
+    "available": {
+      "lastTransitionTime": "2026-12-13T22:26:46Z",
+      "message": "all checks passed",
+      "reason": "Passed",
+      "status": "True",
+      "type": "Available"
+    },
+    "serviceUID": "4e7ed1c3-5b3f-4412-963f-d6de6f50bb07",
+    "deploymentUID": "c654468a-f222-4b7b-982d-7afdea7bd580",
+    "deploymentGeneration": 1,
+    "podUID": "c9d3fd98-aeef-4895-b69e-aa6c3edbb734",
+    "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:89258156d0e9af60403eafd44da9676fd66f600c7934d468ccc17e42b199aee2",
+    "secretUID": "3e3f0758-e07f-4148-979b-3429c78ec8e5",
+    "servingCertificateSha256": "ba3b0f01525f46b08fe84a4cbed9e7f25abbe94e493fab4f56f06a624baa1632",
+    "nodeMetricsReadExit": 0,
+    "samples": [
+      {
+        "node": "cw-ca-rotate-control-plane",
+        "timestamp": "2026-12-13T22:28:30Z",
+        "window": "10.017s"
+      }
+    ]
+  },
+  "setupWithReusedInputs": {
+    "targetFactChecks": {
+      "base": "external-tls-ca",
+      "mode": "live",
+      "result": "pass"
+    },
+    "unchangedManifests": 10
+  },
+  "setupWithNewCA": {
+    "changedObject": "apiservice-v1beta1-metrics-k8s-io.yaml",
+    "onlyChangedField": "spec.caBundle",
+    "unchangedManifests": 9
+  },
+  "unreachableTarget": {
+    "collectorExit": 1,
+    "collectorOutput": "required Secret kube-system/metrics-server-tls was not found\nError: collector: collector /bin/sh exited 1",
+    "kubectlExit": 1,
+    "kubectlDiagnostic": "The connection to the server 127.0.0.1:1 was refused - did you specify the right host or port?",
+    "renderedManifests": 0
+  },
+  "freshTLSConnectionsAfterRotation": {
+    "service": "metrics-server.kube-system.svc",
+    "hostnameVerified": true,
+    "installedCAExit": 1,
+    "installedCAResult": "unable to get local issuer certificate",
+    "newCAExit": 0,
+    "newCAResult": "OK",
+    "warmConnectionSampleBeforeReconnect": "2026-12-13T22:28:00Z",
+    "reconnectControl": "Requested closure of API server connections to this Service in disposable kind. A fresh aggregated read then returned ServiceUnavailable. A metadata annotation requested another availability evaluation."
+  }
+}
