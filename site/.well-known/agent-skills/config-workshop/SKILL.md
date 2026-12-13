@@ -105,7 +105,10 @@ workloads, report missing trust only after a successful lookup establishes
 absence, stale trust when a fresh handshake confirms a rotated certificate no longer
 chains to the installed CA, and
 unknown trust when the target cannot be inspected. Keep those observations
-separate from the file diff and the supported HTTP result.
+separate from the file diff and the supported HTTP result. The structured
+Metrics Server trust decisions require the unreleased
+[installer trust change](https://github.com/confighub/installer/pull/124).
+With v0.7.1, cite independent target observations for those decisions.
 
 A question that needs a real command, a local stack check result, or the
 evidence a Guide produces needs `cub` and the cub workshop plugin. Installing

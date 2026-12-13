@@ -58,7 +58,8 @@ target.
 ### Check an app already installed through ConfigHub
 
 Install [installer v0.7.1](https://github.com/confighub/installer/releases/tag/v0.7.1)
-and confirm the version before accessing the target.
+and confirm the version before accessing the target. Use `kubectl` with
+read access to the selected Kubernetes context.
 
 ```sh
 cub plugin install confighub/installer@v0.7.1
@@ -94,8 +95,11 @@ the ready backend's runtime digest, and the expected HTTP response. The
 controller still delivers changes through its existing source. If the
 requested image has yet to be delivered, follow the owning source and check
 again after reconciliation. v0.7.0 stops at `trace-owner` for the managed
-repeat. The [Flux and Argo CD receipts](../../runs/controller-image-update/cloudpirates-nginx-0.16.12/README.md)
-record both outcomes. This journey ends with the read-only check.
+repeat. The [controller comparison](../../runs/controller-image-update/cloudpirates-nginx-0.16.12/README.md)
+records the difference, and the
+[released v0.7.1 trials](https://github.com/confighub/helm-expt/pull/2605)
+record verified repeats with the shipped binary. This journey ends with the
+read-only check.
 
 ### Read trust evidence separately
 
@@ -108,10 +112,30 @@ application response. A warm connection or a passing object-presence check
 can miss stale trust. If the target is unreachable or access is denied,
 record trust as unknown and restore access before drawing a conclusion.
 The present collector can report a missing Secret even for a connection
-error. v0.7.1's managed HTTP check does not provide a missing/stale/unreachable
-TLS diagnosis. Treat dedicated trust diagnostics as future tooling and use
-the independent observations in the
+error. For v0.7.1, use the independent observations in the
 [Metrics Server CA-rotation receipt](../../runs/metrics-server-image-update/3.13.0-external-tls-ca/README.md).
+
+With a build from the unreleased [installer trust change](https://github.com/confighub/installer/pull/124),
+use this read-only check for an installed Metrics Server 3.13.0 external TLS
+preset.
+
+```sh
+cub installer check metrics-server --space "$space" --kube-context "$cluster" --json
+```
+
+- `serving-ca-mismatch` means the installed APIService CA does not trust the
+  certificate chain served by the backend. Check whether the serving CA rotated.
+- `missing-serving-secret` means the API reported that the expected Secret is
+  absent. Restore the required Secret before retrying.
+- `target-unavailable` means the check could not read the target or Secret.
+  Restore connectivity or read access before drawing a conclusion.
+- `serving-hostname-mismatch` means the certificate does not cover the
+  registered Service DNS name.
+
+On a successful handshake, `found` confirms trust and `decision` stays
+`inspect` for the external TLS preset. The probe needs Kubernetes
+port-forward permission and covers one backend. Verify aggregator
+connectivity and metrics freshness separately.
 
 ### Give an assistant the same assessment
 
