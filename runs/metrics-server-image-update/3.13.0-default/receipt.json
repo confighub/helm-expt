@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-13",
+  "installerCommit": "11945a9571bb97a3cc2e9f21bb87f16859740eb9",
+  "catalogCommit": "a888f7f4db69c1ff5a707078b7c63d1a28d3d803",
+  "target": "disposable kind, Kubernetes v1.35.0, single node",
+  "server": "isolated ConfigHub v0.11.1",
+  "package": "metrics-server-metrics-server:3.13.0",
+  "preset": "default",
+  "request": "install metrics-server-metrics-server:3.13.0 --space metrics-trial --kube-context kind-workshop-metrics-proof --set-image registry.k8s.io/metrics-server/metrics-server=registry.k8s.io/metrics-server/metrics-server:v0.8.1",
+  "delivery": "Operator published the Space release, pulled and verified its OCI manifest and blob by digest, then applied the released objects with kubectl. The installer wrote the desired Unit.",
+  "sequence": "The first run used the explicit image digest. A separate setup control re-rendered ten manifests in its own directory without uploading them. A release restored v0.8.0. The retained confirmation then used the v0.8.1 tag with the same install request before and after delivery.",
+  "releases": [
+    {
+      "ReleaseNum": 3,
+      "ReleaseID": "a04636d1-b512-4042-beff-5325b37838d4",
+      "Digest": "sha256:66b1c915cfdf62d5e28bf790912d30b3a9a538b991a1c5c9a26bbc2fc93e5ce0",
+      "ManifestDigest": "sha256:5b7620593729819b1988624cd4266fe73a641a4ad084daa8ed05e14357841934",
+      "UnitCount": 10
+    },
+    {
+      "ReleaseNum": 4,
+      "ReleaseID": "09591c4f-10ec-4546-a363-f1bf800be425",
+      "Digest": "sha256:4b0ac86a32e9f7d78e663975a4a0cb97b772fa26db55e450995ee1e9e119d4b0",
+      "ManifestDigest": "sha256:5e5d83c52166a099fef8ea032f1bd33b8f5ee97e25eb248d1627591b4813fed3",
+      "UnitCount": 10
+    }
+  ],
+  "releaseDiff": {
+    "totalFiles": 10,
+    "changedFiles": [
+      "metrics-server.yaml"
+    ],
+    "changedData": [
+      "Deployment.spec.template.spec.containers[name=metrics-server].image",
+      "Deployment.metadata.annotations[confighub.com/origin].revisionNum"
+    ]
+  },
+  "automaticInstall": [
+    "Found on kind-workshop-metrics-proof: Deployment kube-system/metrics-server exists; configured image: registry.k8s.io/metrics-server/metrics-server:v0.8.0.",
+    "ConfigHub Space metrics-trial: metrics-server-metrics-server 3.13.0",
+    "Update without reinstalling: An image-only update is a candidate for an in-place rollout.",
+    "Next: Update the image in the existing ConfigHub Unit, then deliver its release.",
+    "Updated Unit metrics-trial/metrics-server to v0.8.1 without running setup. Publish and deliver its release to roll out the image."
+  ],
+  "beforeDelivery": {
+    "context": "kind-workshop-metrics-proof",
+    "space": "metrics-trial",
+    "namespace": "kube-system",
+    "record": "metrics-server-metrics-server 3.13.0",
+    "found": "Deployment kube-system/metrics-server exists; configured image: registry.k8s.io/metrics-server/metrics-server:v0.8.0.",
+    "decision": "await-delivery",
+    "update": "The cluster is on a different Unit revision.",
+    "next": "Check the current release and its delivery before retrying install."
+  },
+  "afterDelivery": {
+    "context": "kind-workshop-metrics-proof",
+    "space": "metrics-trial",
+    "namespace": "kube-system",
+    "record": "metrics-server-metrics-server 3.13.0",
+    "found": "Deployment kube-system/metrics-server exists; configured image: registry.k8s.io/metrics-server/metrics-server@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41.",
+    "decision": "up-to-date",
+    "update": "Already up to date. The v0.8.1 image is running and serving fresh node metrics.",
+    "next": "No action needed."
+  },
+  "repeatInstall": [
+    "Found on kind-workshop-metrics-proof: Deployment kube-system/metrics-server exists; configured image: registry.k8s.io/metrics-server/metrics-server@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41.",
+    "ConfigHub Space metrics-trial: metrics-server-metrics-server 3.13.0",
+    "Update without reinstalling: Already up to date. The v0.8.1 image is running and serving fresh node metrics.",
+    "Next: No action needed."
+  ],
+  "setupControl": {
+    "renderedManifests": 10,
+    "outputInUpdateWorkingDirectory": []
+  },
+  "kubernetesApply": [
+    "rolebinding.rbac.authorization.k8s.io/metrics-server-auth-reader unchanged",
+    "service/metrics-server unchanged",
+    "serviceaccount/metrics-server unchanged",
+    "clusterrolebinding.rbac.authorization.k8s.io/metrics-server:system:auth-delegator unchanged",
+    "deployment.apps/metrics-server configured",
+    "namespace/kube-system unchanged",
+    "clusterrole.rbac.authorization.k8s.io/system:metrics-server-aggregated-reader unchanged",
+    "clusterrole.rbac.authorization.k8s.io/system:metrics-server unchanged",
+    "clusterrolebinding.rbac.authorization.k8s.io/system:metrics-server unchanged",
+    "apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io unchanged"
+  ],
+  "scope": "Image update and repeated no-op, one default installation on direct release delivery. Continuous availability, other presets, GitOps controller reconciliation and other charts were not measured.",
+  "firstTrial": {
+    "before": {
+      "sampledUTC": "2026-12-13T17:42:27.440448+00:00",
+      "deployment": {
+        "uid": "5f379cff-52e4-4a41-8626-e4a87718095a",
+        "generation": 2,
+        "resourceVersion": "677",
+        "image": "registry.k8s.io/metrics-server/metrics-server:v0.8.0",
+        "observedGeneration": 2,
+        "readyReplicas": 1,
+        "origin": {
+          "spaceId": "1d92a901-be95-4b4d-a103-68ea461e3dc7",
+          "spaceSlug": "metrics-trial",
+          "unitId": "1d454779-8033-4463-b5b8-cc4cb09bb42e",
+          "unitSlug": "metrics-server",
+          "revisionNum": 2
+        }
+      },
+      "service": {
+        "uid": "9bd2b5bf-5e2e-479d-b02f-5c7cbba84c6a",
+        "generation": null,
+        "resourceVersion": "672"
+      },
+      "apiservice": {
+        "uid": "b90bd658-ad7f-45d9-b605-dcc669059085",
+        "generation": null,
+        "resourceVersion": "682",
+        "available": "True"
+      },
+      "pods": [
+        {
+          "uid": "c6f1b5b1-6f5d-4ae4-b77d-22b640bdd925",
+          "start": "2026-12-13T17:38:50Z",
+          "statuses": [
+            {
+              "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:89258156d0e9af60403eafd44da9676fd66f600c7934d468ccc17e42b199aee2",
+              "ready": true,
+              "restartCount": 0,
+              "state": {
+                "running": {
+                  "startedAt": "2026-12-13T17:38:54Z"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "timestamp": "2026-12-13T17:42:23Z",
+          "usage": {
+            "cpu": "75779735n",
+            "memory": "637772Ki"
+          },
+          "window": "20.035s"
+        }
+      ],
+      "units": {
+        "metrics-server": {
+          "UnitID": "1d454779-8033-4463-b5b8-cc4cb09bb42e",
+          "HeadRevisionNum": 2,
+          "DataHash": "0e55f82c98c95aacad42ca879d556961c35263173f656afbb83e58c281c6de01"
+        },
+        "installer": {
+          "UnitID": "1b6a22b4-d1f8-4467-bd93-e18a3824ae7b",
+          "HeadRevisionNum": 2,
+          "DataHash": "5343400fceeaac838be78840768ec1be3675a5f8f066d9689a9374a3f9d549eb"
+        }
+      }
+    },
+    "after": {
+      "sampledUTC": "2026-12-13T17:43:15.394241+00:00",
+      "deployment": {
+        "uid": "5f379cff-52e4-4a41-8626-e4a87718095a",
+        "generation": 3,
+        "resourceVersion": "885",
+        "image": "registry.k8s.io/metrics-server/metrics-server@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41",
+        "observedGeneration": 3,
+        "readyReplicas": 1,
+        "origin": {
+          "spaceId": "1d92a901-be95-4b4d-a103-68ea461e3dc7",
+          "spaceSlug": "metrics-trial",
+          "unitId": "1d454779-8033-4463-b5b8-cc4cb09bb42e",
+          "unitSlug": "metrics-server",
+          "revisionNum": 3
+        }
+      },
+      "service": {
+        "uid": "9bd2b5bf-5e2e-479d-b02f-5c7cbba84c6a",
+        "generation": null,
+        "resourceVersion": "672"
+      },
+      "apiservice": {
+        "uid": "b90bd658-ad7f-45d9-b605-dcc669059085",
+        "generation": null,
+        "resourceVersion": "682",
+        "available": "True"
+      },
+      "pods": [
+        {
+          "uid": "daca86b4-09b5-4e30-a90e-9a647af9313d",
+          "start": "2026-12-13T17:42:36Z",
+          "statuses": [
+            {
+              "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41",
+              "ready": true,
+              "restartCount": 0,
+              "state": {
+                "running": {
+                  "startedAt": "2026-12-13T17:42:40Z"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "timestamp": "2026-12-13T17:43:03Z",
+          "usage": {
+            "cpu": "108589943n",
+            "memory": "728520Ki"
+          },
+          "window": "10.023s"
+        }
+      ],
+      "units": {
+        "metrics-server": {
+          "UnitID": "1d454779-8033-4463-b5b8-cc4cb09bb42e",
+          "HeadRevisionNum": 3,
+          "DataHash": "111f0ae510b891bd43bc12fc85588cf9ca89cb53ad02a32831c3b4f01c6a1fe6"
+        },
+        "installer": {
+          "UnitID": "1b6a22b4-d1f8-4467-bd93-e18a3824ae7b",
+          "HeadRevisionNum": 2,
+          "DataHash": "5343400fceeaac838be78840768ec1be3675a5f8f066d9689a9374a3f9d549eb"
+        }
+      }
+    },
+    "repeat": {
+      "sampledUTC": "2026-12-13T17:43:16.108703+00:00",
+      "deployment": {
+        "uid": "5f379cff-52e4-4a41-8626-e4a87718095a",
+        "generation": 3,
+        "resourceVersion": "885",
+        "image": "registry.k8s.io/metrics-server/metrics-server@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41",
+        "observedGeneration": 3,
+        "readyReplicas": 1,
+        "origin": {
+          "spaceId": "1d92a901-be95-4b4d-a103-68ea461e3dc7",
+          "spaceSlug": "metrics-trial",
+          "unitId": "1d454779-8033-4463-b5b8-cc4cb09bb42e",
+          "unitSlug": "metrics-server",
+          "revisionNum": 3
+        }
+      },
+      "service": {
+        "uid": "9bd2b5bf-5e2e-479d-b02f-5c7cbba84c6a",
+        "generation": null,
+        "resourceVersion": "672"
+      },
+      "apiservice": {
+        "uid": "b90bd658-ad7f-45d9-b605-dcc669059085",
+        "generation": null,
+        "resourceVersion": "682",
+        "available": "True"
+      },
+      "pods": [
+        {
+          "uid": "daca86b4-09b5-4e30-a90e-9a647af9313d",
+          "start": "2026-12-13T17:42:36Z",
+          "statuses": [
+            {
+              "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41",
+              "ready": true,
+              "restartCount": 0,
+              "state": {
+                "running": {
+                  "startedAt": "2026-12-13T17:42:40Z"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "timestamp": "2026-12-13T17:43:03Z",
+          "usage": {
+            "cpu": "108589943n",
+            "memory": "728520Ki"
+          },
+          "window": "10.023s"
+        }
+      ],
+      "units": {
+        "metrics-server": {
+          "UnitID": "1d454779-8033-4463-b5b8-cc4cb09bb42e",
+          "HeadRevisionNum": 3,
+          "DataHash": "111f0ae510b891bd43bc12fc85588cf9ca89cb53ad02a32831c3b4f01c6a1fe6"
+        },
+        "installer": {
+          "UnitID": "1b6a22b4-d1f8-4467-bd93-e18a3824ae7b",
+          "HeadRevisionNum": 2,
+          "DataHash": "5343400fceeaac838be78840768ec1be3675a5f8f066d9689a9374a3f9d549eb"
+        }
+      }
+    }
+  },
+  "confirmationBaseline": "During the second run the baseline Pod list also included the Pod draining from the control restore. The first run started with one ready v0.8.0 Pod. Both repeated install results verified the serving backend and fresh node metrics."
+}
