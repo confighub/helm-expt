@@ -1,0 +1,521 @@
+{
+  "controllerImages": [
+    {
+      "name": "argocd-repo-server",
+      "image": "quay.io/argoproj/argocd:v3.6.1"
+    },
+    {
+      "name": "argocd-application-controller",
+      "image": "quay.io/argoproj/argocd:v3.6.1"
+    }
+  ],
+  "releases": {
+    "baseline": {
+      "ReleaseID": "190bcace-1e95-42d6-8c6c-02f9c334215e",
+      "ReleaseNum": 1,
+      "Digest": "sha256:d08dbfacf0bbc1ed315a237aa2fc1cd17511da0992716c989c4ea635048e4ce6",
+      "ManifestDigest": "sha256:c08ce456c0899473971d5475bc040d19d229a06660afe870a1664200bb5a9031",
+      "UnitCount": 4,
+      "mirrorManifestDigest": "sha256:c08ce456c0899473971d5475bc040d19d229a06660afe870a1664200bb5a9031",
+      "layerMediaType": "application/vnd.oci.image.layer.v1.tar+gzip"
+    },
+    "patch": {
+      "ReleaseID": "a8a2ae17-9e3c-4b07-9f1f-ec774a00d00a",
+      "ReleaseNum": 2,
+      "Digest": "sha256:d80bcba4b1a5679a2440c26936b40c6d4557677f5e64ca12d28131c2ed73529d",
+      "ManifestDigest": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+      "UnitCount": 4,
+      "mirrorManifestDigest": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+      "layerMediaType": "application/vnd.oci.image.layer.v1.tar+gzip"
+    }
+  },
+  "commands": {
+    "releasedBeforeCheck": {
+      "argv": [
+        "cub",
+        "installer",
+        "check",
+        "cloudpirates-nginx:0.16.12",
+        "--space",
+        "nginx-argo",
+        "--kube-context",
+        "kind-cw-image-argo",
+        "--set-image",
+        "docker.io/nginx=docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+        "--http-service",
+        "nginx",
+        "--expect-body-sha256",
+        "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0",
+        "--json"
+      ],
+      "exitCode": 0,
+      "output": {
+        "context": "kind-cw-image-argo",
+        "space": "nginx-argo",
+        "namespace": "nginx-argo",
+        "record": "cloudpirates-nginx 0.16.12",
+        "found": "Deployment nginx-argo/nginx configures docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913 for container nginx. Tracking metadata names Argo CD.",
+        "decision": "trace-owner",
+        "update": "Unknown.",
+        "next": "Trace the owning source or release and preview the image change there."
+      },
+      "stderr": ""
+    },
+    "releasedBeforeInstall": {
+      "argv": [
+        "cub",
+        "installer",
+        "install",
+        "cloudpirates-nginx:0.16.12",
+        "--space",
+        "nginx-argo",
+        "--kube-context",
+        "kind-cw-image-argo",
+        "--set-image",
+        "docker.io/nginx=docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+        "--http-service",
+        "nginx",
+        "--expect-body-sha256",
+        "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      ],
+      "exitCode": 1,
+      "output": "Found on kind-cw-image-argo: Deployment nginx-argo/nginx configures docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913 for container nginx. Tracking metadata names Argo CD.\nConfigHub Space nginx-argo: cloudpirates-nginx 0.16.12\nUpdate without reinstalling: Unknown.\nNext: Trace the owning source or release and preview the image change there.",
+      "stderr": "Error: image update has not completed: trace-owner"
+    },
+    "releasedRepeatCheck": {
+      "argv": [
+        "cub",
+        "installer",
+        "check",
+        "cloudpirates-nginx:0.16.12",
+        "--space",
+        "nginx-argo",
+        "--kube-context",
+        "kind-cw-image-argo",
+        "--set-image",
+        "docker.io/nginx=docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+        "--http-service",
+        "nginx",
+        "--expect-body-sha256",
+        "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0",
+        "--json"
+      ],
+      "exitCode": 0,
+      "output": {
+        "context": "kind-cw-image-argo",
+        "space": "nginx-argo",
+        "namespace": "nginx-argo",
+        "record": "cloudpirates-nginx 0.16.12",
+        "found": "Deployment nginx-argo/nginx configures docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2 for container nginx. Tracking metadata names Argo CD.",
+        "decision": "trace-owner",
+        "update": "Unknown.",
+        "next": "Trace the owning source or release and preview the image change there."
+      },
+      "stderr": ""
+    },
+    "releasedRepeatInstall": {
+      "argv": [
+        "cub",
+        "installer",
+        "install",
+        "cloudpirates-nginx:0.16.12",
+        "--space",
+        "nginx-argo",
+        "--kube-context",
+        "kind-cw-image-argo",
+        "--set-image",
+        "docker.io/nginx=docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+        "--http-service",
+        "nginx",
+        "--expect-body-sha256",
+        "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      ],
+      "exitCode": 1,
+      "output": "Found on kind-cw-image-argo: Deployment nginx-argo/nginx configures docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2 for container nginx. Tracking metadata names Argo CD.\nConfigHub Space nginx-argo: cloudpirates-nginx 0.16.12\nUpdate without reinstalling: Unknown.\nNext: Trace the owning source or release and preview the image change there.",
+      "stderr": "Error: image update has not completed: trace-owner"
+    },
+    "candidateRepeatCheck": {
+      "argv": [
+        "cub",
+        "installer",
+        "check",
+        "cloudpirates-nginx:0.16.12",
+        "--space",
+        "nginx-argo",
+        "--kube-context",
+        "kind-cw-image-argo",
+        "--set-image",
+        "docker.io/nginx=docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+        "--http-service",
+        "nginx",
+        "--expect-body-sha256",
+        "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0",
+        "--json"
+      ],
+      "exitCode": 0,
+      "output": {
+        "context": "kind-cw-image-argo",
+        "space": "nginx-argo",
+        "namespace": "nginx-argo",
+        "record": "cloudpirates-nginx 0.16.12",
+        "found": "Deployment nginx-argo/nginx configures docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2 for container nginx. Tracking metadata names Argo CD.",
+        "decision": "up-to-date",
+        "update": "Already up to date. The requested image is serving the expected HTTP page.",
+        "next": "No action needed."
+      },
+      "stderr": ""
+    },
+    "candidateRepeatInstall": {
+      "argv": [
+        "cub",
+        "installer",
+        "install",
+        "cloudpirates-nginx:0.16.12",
+        "--space",
+        "nginx-argo",
+        "--kube-context",
+        "kind-cw-image-argo",
+        "--set-image",
+        "docker.io/nginx=docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+        "--http-service",
+        "nginx",
+        "--expect-body-sha256",
+        "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      ],
+      "exitCode": 0,
+      "output": "Found on kind-cw-image-argo: Deployment nginx-argo/nginx configures docker.io/nginx:1.31.6-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2 for container nginx. Tracking metadata names Argo CD.\nConfigHub Space nginx-argo: cloudpirates-nginx 0.16.12\nUpdate without reinstalling: Already up to date. The requested image is serving the expected HTTP page.\nNext: No action needed.",
+      "stderr": ""
+    }
+  },
+  "observations": {
+    "baseline": {
+      "sampledAt": "2026-12-13T22:06:28.328640+00:00",
+      "controller": {
+        "sync": "Synced",
+        "health": "Healthy",
+        "phase": "Succeeded",
+        "revision": "sha256:c08ce456c0899473971d5475bc040d19d229a06660afe870a1664200bb5a9031",
+        "operationRevision": "sha256:c08ce456c0899473971d5475bc040d19d229a06660afe870a1664200bb5a9031",
+        "finishedAt": "2026-12-13T22:06:13Z"
+      },
+      "release": "sha256:c08ce456c0899473971d5475bc040d19d229a06660afe870a1664200bb5a9031",
+      "units": {
+        "nginx-service": {
+          "UnitID": "1e38d897-8a6d-4900-8d19-e8876edde0b7",
+          "HeadRevisionNum": 2,
+          "DataHash": "6dd60d4843037700538970782cb973ab8d370b9bc47e986d2210da1f6a578d5e"
+        },
+        "nginx": {
+          "UnitID": "28f1a578-7d19-4912-958e-1ab63a59dd6d",
+          "HeadRevisionNum": 2,
+          "DataHash": "ba7035fed6eab41096bc71cc7e0ee35e781cb44ecb7ddffa3c9244e2d92d8a2e"
+        },
+        "nginx-serviceaccount": {
+          "UnitID": "4519317a-6641-48e0-bf24-5933dc7b397f",
+          "HeadRevisionNum": 2,
+          "DataHash": "0be6f88943be57113864b08dbe106e23c94fc9b7223ace4a41d7562099199c54"
+        },
+        "installer": {
+          "UnitID": "819aaec8-27fb-4f8c-a47a-1af8213ade14",
+          "HeadRevisionNum": 2,
+          "DataHash": "7b72fddc2d55a265d2ba8947896d66e03a8d4480144fd03a3d6715fc8712d0e8"
+        },
+        "namespace": {
+          "UnitID": "a5a9010b-5f11-4561-93ae-17f8cc1dbb72",
+          "HeadRevisionNum": 2,
+          "DataHash": "3d7e87831cb28ff6b956742c3e17503731ef214e335ff21d61e827c36c0473d2"
+        }
+      },
+      "deploymentUID": "8bab0ee3-a69e-486b-9414-c6fed2890fb1",
+      "deploymentGeneration": 1,
+      "serviceUID": "0c997966-d29e-4a92-9617-05e1d9d64b6e",
+      "origin": {
+        "spaceId": "f54ba726-abc1-481c-a361-a860b327e590",
+        "spaceSlug": "nginx-argo",
+        "unitId": "28f1a578-7d19-4912-958e-1ab63a59dd6d",
+        "unitSlug": "nginx",
+        "revisionNum": 2
+      },
+      "deploymentOwner": {
+        "argocd.argoproj.io/tracking-id": "image-update:apps/Deployment:nginx-argo/nginx"
+      },
+      "serviceOwner": {
+        "argocd.argoproj.io/tracking-id": "image-update:/Service:nginx-argo/nginx"
+      },
+      "servingPodUID": "22e53a2b-479b-40be-b1b5-7666ae95a1c9",
+      "runtimeImageID": "docker.io/library/nginx@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+      "response": {
+        "bytes": 896,
+        "sha256": "sha256:201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      }
+    },
+    "delivered": {
+      "sampledAt": "2026-12-13T22:06:41.941242+00:00",
+      "controller": {
+        "sync": "Synced",
+        "health": "Healthy",
+        "phase": "Succeeded",
+        "revision": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+        "operationRevision": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+        "finishedAt": "2026-12-13T22:06:29Z"
+      },
+      "release": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+      "units": {
+        "nginx-service": {
+          "UnitID": "1e38d897-8a6d-4900-8d19-e8876edde0b7",
+          "HeadRevisionNum": 2,
+          "DataHash": "6dd60d4843037700538970782cb973ab8d370b9bc47e986d2210da1f6a578d5e"
+        },
+        "nginx": {
+          "UnitID": "28f1a578-7d19-4912-958e-1ab63a59dd6d",
+          "HeadRevisionNum": 3,
+          "DataHash": "a6be0b7b585ee747bb0694800bdebbfdb550dd45e1b49555374889256834b0b1"
+        },
+        "nginx-serviceaccount": {
+          "UnitID": "4519317a-6641-48e0-bf24-5933dc7b397f",
+          "HeadRevisionNum": 2,
+          "DataHash": "0be6f88943be57113864b08dbe106e23c94fc9b7223ace4a41d7562099199c54"
+        },
+        "installer": {
+          "UnitID": "819aaec8-27fb-4f8c-a47a-1af8213ade14",
+          "HeadRevisionNum": 2,
+          "DataHash": "7b72fddc2d55a265d2ba8947896d66e03a8d4480144fd03a3d6715fc8712d0e8"
+        },
+        "namespace": {
+          "UnitID": "a5a9010b-5f11-4561-93ae-17f8cc1dbb72",
+          "HeadRevisionNum": 2,
+          "DataHash": "3d7e87831cb28ff6b956742c3e17503731ef214e335ff21d61e827c36c0473d2"
+        }
+      },
+      "deploymentUID": "8bab0ee3-a69e-486b-9414-c6fed2890fb1",
+      "deploymentGeneration": 2,
+      "serviceUID": "0c997966-d29e-4a92-9617-05e1d9d64b6e",
+      "origin": {
+        "spaceId": "f54ba726-abc1-481c-a361-a860b327e590",
+        "spaceSlug": "nginx-argo",
+        "unitId": "28f1a578-7d19-4912-958e-1ab63a59dd6d",
+        "unitSlug": "nginx",
+        "revisionNum": 3
+      },
+      "deploymentOwner": {
+        "argocd.argoproj.io/tracking-id": "image-update:apps/Deployment:nginx-argo/nginx"
+      },
+      "serviceOwner": {
+        "argocd.argoproj.io/tracking-id": "image-update:/Service:nginx-argo/nginx"
+      },
+      "servingPodUID": "6c36f0e6-446e-4a16-a4f3-18305ab2fe9e",
+      "runtimeImageID": "docker.io/library/nginx@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+      "response": {
+        "bytes": 896,
+        "sha256": "sha256:201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      }
+    },
+    "afterReleasedInstall": {
+      "sampledAt": "2026-12-13T22:06:42.604330+00:00",
+      "controller": {
+        "sync": "Synced",
+        "health": "Healthy",
+        "phase": "Succeeded",
+        "revision": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+        "operationRevision": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+        "finishedAt": "2026-12-13T22:06:29Z"
+      },
+      "release": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+      "units": {
+        "nginx-service": {
+          "UnitID": "1e38d897-8a6d-4900-8d19-e8876edde0b7",
+          "HeadRevisionNum": 2,
+          "DataHash": "6dd60d4843037700538970782cb973ab8d370b9bc47e986d2210da1f6a578d5e"
+        },
+        "nginx": {
+          "UnitID": "28f1a578-7d19-4912-958e-1ab63a59dd6d",
+          "HeadRevisionNum": 3,
+          "DataHash": "a6be0b7b585ee747bb0694800bdebbfdb550dd45e1b49555374889256834b0b1"
+        },
+        "nginx-serviceaccount": {
+          "UnitID": "4519317a-6641-48e0-bf24-5933dc7b397f",
+          "HeadRevisionNum": 2,
+          "DataHash": "0be6f88943be57113864b08dbe106e23c94fc9b7223ace4a41d7562099199c54"
+        },
+        "installer": {
+          "UnitID": "819aaec8-27fb-4f8c-a47a-1af8213ade14",
+          "HeadRevisionNum": 2,
+          "DataHash": "7b72fddc2d55a265d2ba8947896d66e03a8d4480144fd03a3d6715fc8712d0e8"
+        },
+        "namespace": {
+          "UnitID": "a5a9010b-5f11-4561-93ae-17f8cc1dbb72",
+          "HeadRevisionNum": 2,
+          "DataHash": "3d7e87831cb28ff6b956742c3e17503731ef214e335ff21d61e827c36c0473d2"
+        }
+      },
+      "deploymentUID": "8bab0ee3-a69e-486b-9414-c6fed2890fb1",
+      "deploymentGeneration": 2,
+      "serviceUID": "0c997966-d29e-4a92-9617-05e1d9d64b6e",
+      "origin": {
+        "spaceId": "f54ba726-abc1-481c-a361-a860b327e590",
+        "spaceSlug": "nginx-argo",
+        "unitId": "28f1a578-7d19-4912-958e-1ab63a59dd6d",
+        "unitSlug": "nginx",
+        "revisionNum": 3
+      },
+      "deploymentOwner": {
+        "argocd.argoproj.io/tracking-id": "image-update:apps/Deployment:nginx-argo/nginx"
+      },
+      "serviceOwner": {
+        "argocd.argoproj.io/tracking-id": "image-update:/Service:nginx-argo/nginx"
+      },
+      "servingPodUID": "6c36f0e6-446e-4a16-a4f3-18305ab2fe9e",
+      "runtimeImageID": "docker.io/library/nginx@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+      "response": {
+        "bytes": 896,
+        "sha256": "sha256:201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      }
+    },
+    "beforeCandidateInstall": {
+      "sampledAt": "2026-12-13T22:06:43.138718+00:00",
+      "controller": {
+        "sync": "Synced",
+        "health": "Healthy",
+        "phase": "Succeeded",
+        "revision": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+        "operationRevision": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+        "finishedAt": "2026-12-13T22:06:29Z"
+      },
+      "release": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+      "units": {
+        "nginx-service": {
+          "UnitID": "1e38d897-8a6d-4900-8d19-e8876edde0b7",
+          "HeadRevisionNum": 2,
+          "DataHash": "6dd60d4843037700538970782cb973ab8d370b9bc47e986d2210da1f6a578d5e"
+        },
+        "nginx": {
+          "UnitID": "28f1a578-7d19-4912-958e-1ab63a59dd6d",
+          "HeadRevisionNum": 3,
+          "DataHash": "a6be0b7b585ee747bb0694800bdebbfdb550dd45e1b49555374889256834b0b1"
+        },
+        "nginx-serviceaccount": {
+          "UnitID": "4519317a-6641-48e0-bf24-5933dc7b397f",
+          "HeadRevisionNum": 2,
+          "DataHash": "0be6f88943be57113864b08dbe106e23c94fc9b7223ace4a41d7562099199c54"
+        },
+        "installer": {
+          "UnitID": "819aaec8-27fb-4f8c-a47a-1af8213ade14",
+          "HeadRevisionNum": 2,
+          "DataHash": "7b72fddc2d55a265d2ba8947896d66e03a8d4480144fd03a3d6715fc8712d0e8"
+        },
+        "namespace": {
+          "UnitID": "a5a9010b-5f11-4561-93ae-17f8cc1dbb72",
+          "HeadRevisionNum": 2,
+          "DataHash": "3d7e87831cb28ff6b956742c3e17503731ef214e335ff21d61e827c36c0473d2"
+        }
+      },
+      "deploymentUID": "8bab0ee3-a69e-486b-9414-c6fed2890fb1",
+      "deploymentGeneration": 2,
+      "serviceUID": "0c997966-d29e-4a92-9617-05e1d9d64b6e",
+      "origin": {
+        "spaceId": "f54ba726-abc1-481c-a361-a860b327e590",
+        "spaceSlug": "nginx-argo",
+        "unitId": "28f1a578-7d19-4912-958e-1ab63a59dd6d",
+        "unitSlug": "nginx",
+        "revisionNum": 3
+      },
+      "deploymentOwner": {
+        "argocd.argoproj.io/tracking-id": "image-update:apps/Deployment:nginx-argo/nginx"
+      },
+      "serviceOwner": {
+        "argocd.argoproj.io/tracking-id": "image-update:/Service:nginx-argo/nginx"
+      },
+      "servingPodUID": "6c36f0e6-446e-4a16-a4f3-18305ab2fe9e",
+      "runtimeImageID": "docker.io/library/nginx@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+      "response": {
+        "bytes": 896,
+        "sha256": "sha256:201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      }
+    },
+    "afterCandidateInstall": {
+      "sampledAt": "2026-12-13T22:06:44.715813+00:00",
+      "controller": {
+        "sync": "Synced",
+        "health": "Healthy",
+        "phase": "Succeeded",
+        "revision": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+        "operationRevision": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+        "finishedAt": "2026-12-13T22:06:29Z"
+      },
+      "release": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+      "units": {
+        "nginx-service": {
+          "UnitID": "1e38d897-8a6d-4900-8d19-e8876edde0b7",
+          "HeadRevisionNum": 2,
+          "DataHash": "6dd60d4843037700538970782cb973ab8d370b9bc47e986d2210da1f6a578d5e"
+        },
+        "nginx": {
+          "UnitID": "28f1a578-7d19-4912-958e-1ab63a59dd6d",
+          "HeadRevisionNum": 3,
+          "DataHash": "a6be0b7b585ee747bb0694800bdebbfdb550dd45e1b49555374889256834b0b1"
+        },
+        "nginx-serviceaccount": {
+          "UnitID": "4519317a-6641-48e0-bf24-5933dc7b397f",
+          "HeadRevisionNum": 2,
+          "DataHash": "0be6f88943be57113864b08dbe106e23c94fc9b7223ace4a41d7562099199c54"
+        },
+        "installer": {
+          "UnitID": "819aaec8-27fb-4f8c-a47a-1af8213ade14",
+          "HeadRevisionNum": 2,
+          "DataHash": "7b72fddc2d55a265d2ba8947896d66e03a8d4480144fd03a3d6715fc8712d0e8"
+        },
+        "namespace": {
+          "UnitID": "a5a9010b-5f11-4561-93ae-17f8cc1dbb72",
+          "HeadRevisionNum": 2,
+          "DataHash": "3d7e87831cb28ff6b956742c3e17503731ef214e335ff21d61e827c36c0473d2"
+        }
+      },
+      "deploymentUID": "8bab0ee3-a69e-486b-9414-c6fed2890fb1",
+      "deploymentGeneration": 2,
+      "serviceUID": "0c997966-d29e-4a92-9617-05e1d9d64b6e",
+      "origin": {
+        "spaceId": "f54ba726-abc1-481c-a361-a860b327e590",
+        "spaceSlug": "nginx-argo",
+        "unitId": "28f1a578-7d19-4912-958e-1ab63a59dd6d",
+        "unitSlug": "nginx",
+        "revisionNum": 3
+      },
+      "deploymentOwner": {
+        "argocd.argoproj.io/tracking-id": "image-update:apps/Deployment:nginx-argo/nginx"
+      },
+      "serviceOwner": {
+        "argocd.argoproj.io/tracking-id": "image-update:/Service:nginx-argo/nginx"
+      },
+      "servingPodUID": "6c36f0e6-446e-4a16-a4f3-18305ab2fe9e",
+      "runtimeImageID": "docker.io/library/nginx@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2",
+      "response": {
+        "bytes": 896,
+        "sha256": "sha256:201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+      }
+    }
+  },
+  "syncHistory": {
+    "history": [
+      {
+        "id": 0,
+        "revision": "sha256:c08ce456c0899473971d5475bc040d19d229a06660afe870a1664200bb5a9031",
+        "deployedAt": "2026-12-13T22:06:13Z"
+      },
+      {
+        "id": 1,
+        "revision": "sha256:b4bdaae4a7ce793c53f235c8d2ee0ed3c11b974368988ba527fd738564245ee2",
+        "deployedAt": "2026-12-13T22:06:29Z"
+      }
+    ],
+    "resources": [
+      {
+        "group": "apps",
+        "kind": "Deployment",
+        "name": "nginx",
+        "namespace": "nginx-argo",
+        "status": "Synced",
+        "message": "deployment.apps/nginx unchanged"
+      }
+    ]
+  }
+}
