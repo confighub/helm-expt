@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-13T19:08:06.990738+00:00",
+  "units": {
+    "nginx": {
+      "UnitID": "bd9238e8-0813-410d-a0ef-2e2f7ee8ff8d",
+      "HeadRevisionNum": 5,
+      "DataHash": "6da8515559cf1816eb332f4cd393a859fff8818e6973c7a47b9ed5dc3d7e4204"
+    },
+    "nginx-service": {
+      "UnitID": "859d1c43-b192-4ed2-bf04-6736502ee20f",
+      "HeadRevisionNum": 2,
+      "DataHash": "a0ccc48a743ae272bd4af56759e3cc9c1f18e242a9b4ea61456a553d3f4b2a66"
+    },
+    "nginx-serviceaccount": {
+      "UnitID": "383c491e-88ea-4a39-9161-4537af606b6a",
+      "HeadRevisionNum": 2,
+      "DataHash": "28db2429e4ccc2f61d204f9ea13f9a392b5f97874b31acd959f785b6b9627e72"
+    },
+    "namespace": {
+      "UnitID": "6f6e3f14-7c0e-465d-b1c8-523adb17aec1",
+      "HeadRevisionNum": 2,
+      "DataHash": "933b135fc165c49bab289ed9fb14eec1492f82344b8cc2354251311fc791289c"
+    },
+    "installer": {
+      "UnitID": "0d60704d-9940-4073-8a6c-dc9bdda6e2a9",
+      "HeadRevisionNum": 2,
+      "DataHash": "b5189f7907379d27183c644367d0ded6c586654a004d74bfc721cf811f700359"
+    }
+  },
+  "deployment": {
+    "uid": "9807ca2c-1e21-4c90-b58f-a233b3d0190e",
+    "generation": 4,
+    "resourceVersion": "903"
+  },
+  "service": {
+    "uid": "0721ddd7-81db-4740-ba32-3218b4a67b73",
+    "resourceVersion": "471"
+  },
+  "desired": "docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+  "origin": {
+    "spaceId": "2827ca74-acc2-42e5-80bf-5ea94c673215",
+    "spaceSlug": "web-trial",
+    "unitId": "bd9238e8-0813-410d-a0ef-2e2f7ee8ff8d",
+    "unitSlug": "nginx",
+    "revisionNum": 5
+  },
+  "pods": [
+    {
+      "uid": "b3772bf7-334e-40e6-8f48-427ce6c02919",
+      "deleting": true,
+      "start": "2026-12-13T19:07:29Z",
+      "containers": [
+        {
+          "imageID": "docker.io/library/nginx@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752",
+          "ready": false,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "uid": "d42e5638-e798-4833-887a-85ff68d6840e",
+      "deleting": false,
+      "start": "2026-12-13T19:07:57Z",
+      "containers": [
+        {
+          "imageID": "docker.io/library/nginx@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    }
+  ],
+  "page": {
+    "bytes": 896,
+    "sha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+  },
+  "workDirEntries": []
+}
