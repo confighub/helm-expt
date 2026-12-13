@@ -1,0 +1,104 @@
+{
+  "reviewedProtectedPlan": {
+    "plan": "02ef4c21c6ac2d8aa58c81803a12eab401efaa679eb6c14246dbd1935a6a98b1",
+    "spaces": [
+      {
+        "units": [
+          {
+            "Slug": "nginx",
+            "Action": "Upgrade"
+          },
+          {
+            "Slug": "nginx-service",
+            "Action": "Upgrade"
+          },
+          {
+            "Slug": "nginx-serviceaccount",
+            "Action": "Upgrade"
+          }
+        ]
+      }
+    ]
+  },
+  "freshUnprotectedPlan": {
+    "plan": "2bc2a43a5819fc722247129b455e1fab5dd6a9e8f9f200839ffd6a0557d33e05",
+    "spaces": [
+      {
+        "units": [
+          {
+            "Slug": "nginx",
+            "Action": "Upgrade"
+          },
+          {
+            "Slug": "nginx-service",
+            "Action": "Upgrade"
+          },
+          {
+            "Slug": "nginx-serviceaccount",
+            "Action": "Upgrade"
+          }
+        ]
+      }
+    ]
+  },
+  "before": {
+    "at": "2026-12-13T21:47:39.491142+00:00",
+    "image": "docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+    "chart": "nginx-0.16.1",
+    "flags": [],
+    "units": {
+      "nginx-serviceaccount": {
+        "UnitID": "183cfb66-f404-44e6-8da3-937019f56cd2",
+        "HeadRevisionNum": 3,
+        "UpstreamUnitID": "077410bf-6aa8-4ad2-a529-2ca2be02d876",
+        "UpstreamRevisionNum": 2,
+        "DataHash": "845356db2748eff4038c8c52e3cbaf2d7ee397c3751fa410da56efb4fe415954"
+      },
+      "nginx-service": {
+        "UnitID": "2a4cd092-3c10-4ca4-b4d2-bb51431502cc",
+        "HeadRevisionNum": 3,
+        "UpstreamUnitID": "ba0d7f76-e12d-44cb-ae84-b7c806f1fa48",
+        "UpstreamRevisionNum": 2,
+        "DataHash": "b74d7f28b1e468a561fd6e1312376baa98f47b5b4b09f32b3bb734fc1dbf9af0"
+      },
+      "nginx": {
+        "UnitID": "90886a09-f550-4678-9213-351f6c9c0bf2",
+        "HeadRevisionNum": 6,
+        "UpstreamUnitID": "7e40bd13-7f3a-4cc3-b56a-aa831fa3ce7b",
+        "UpstreamRevisionNum": 2,
+        "DataHash": "239b4244383210cbd4279b2ce1596cc1a520bd96bbd6f9e6911ae51466b0d4eb"
+      }
+    }
+  },
+  "after": {
+    "at": "2026-12-13T21:47:39.843122+00:00",
+    "image": "docker.io/nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913",
+    "chart": "nginx-0.16.1",
+    "flags": [],
+    "units": {
+      "nginx-serviceaccount": {
+        "UnitID": "183cfb66-f404-44e6-8da3-937019f56cd2",
+        "HeadRevisionNum": 3,
+        "UpstreamUnitID": "077410bf-6aa8-4ad2-a529-2ca2be02d876",
+        "UpstreamRevisionNum": 2,
+        "DataHash": "845356db2748eff4038c8c52e3cbaf2d7ee397c3751fa410da56efb4fe415954"
+      },
+      "nginx-service": {
+        "UnitID": "2a4cd092-3c10-4ca4-b4d2-bb51431502cc",
+        "HeadRevisionNum": 3,
+        "UpstreamUnitID": "ba0d7f76-e12d-44cb-ae84-b7c806f1fa48",
+        "UpstreamRevisionNum": 2,
+        "DataHash": "b74d7f28b1e468a561fd6e1312376baa98f47b5b4b09f32b3bb734fc1dbf9af0"
+      },
+      "nginx": {
+        "UnitID": "90886a09-f550-4678-9213-351f6c9c0bf2",
+        "HeadRevisionNum": 6,
+        "UpstreamUnitID": "7e40bd13-7f3a-4cc3-b56a-aa831fa3ce7b",
+        "UpstreamRevisionNum": 2,
+        "DataHash": "239b4244383210cbd4279b2ce1596cc1a520bd96bbd6f9e6911ae51466b0d4eb"
+      }
+    }
+  },
+  "exitCode": 1,
+  "message": "Failed: HTTP 412 for req JnulrglvYmispXBOoTzLaTmEvXLeYMEH: the promotion no longer matches the plan that was previewed; preview it again"
+}
