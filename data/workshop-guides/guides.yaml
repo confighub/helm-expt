@@ -189,7 +189,7 @@ spec:
     title: Can I update my app without reinstalling it?
     summary: Check whether Metrics Server needs an image update, deliver the patch and verify that it serves fresh metrics.
     page: d/docs/user/workshop-byo-charts-guide.html
-    command: 'cub installer check metrics-server --space "$space" --kube-context "$cluster"'
+    command: 'cub package show --space "$space"'
   - id: send-a-public-chart
     group: helm-questions
     title: Send a missing or broken public chart
