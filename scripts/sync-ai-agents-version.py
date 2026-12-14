@@ -63,8 +63,8 @@ HISTORICAL_LINE_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Matches standalone current-version tokens `0.99.6x` (including `v0.99.63`, NOT followed by `+` like `v0.99.65+`).
-CURRENT_VER_RE = re.compile(r"(?<![\d.])0\.99\.6\d(?!\+)")
+# Matches standalone current-version tokens `0.99.60`–`0.99.99` (including `v0.99.69`, NOT followed by `+` like `v0.99.65+`).
+CURRENT_VER_RE = re.compile(r"(?<![\d.])0\.99\.[6-9]\d(?!\+)")
 
 
 def sync_text(text: str, version: str) -> str:
