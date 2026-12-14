@@ -97,7 +97,12 @@ every changed path in the JSON and call out additions, removals, other edits,
 and any missing baseline or intent. An image-only conclusion requires the
 exact requested value as well as the exact path.
 
-Use installer v0.7.2's read-only HTTP check only when the user supplies the
+Use core `cub package show` to inspect an existing installation. Match the
+package source, Space and base. With approval, use `cub package install`
+with the full package address in that Space. Reusing answers still renders
+the package. Verify delivery separately on the cluster.
+
+Use the optional installer v0.7.2 plugin's read-only HTTP check only when the user supplies the
 installed package, Space, context, Service, pinned image and known-good body
 checksum. Report the JSON decision and next action. A managed repeat can be
 verified as up to date after Flux or Argo CD delivers it. For TLS-dependent
@@ -105,9 +110,9 @@ workloads, report missing trust only after a successful lookup establishes
 absence, stale trust when a fresh handshake confirms a rotated certificate no longer
 chains to the installed CA, and
 unknown trust when the target cannot be inspected. Keep those observations
-separate from the file diff and the supported HTTP result. For the Metrics Server 3.13.0
-external TLS preset, use the released v0.7.2 read-only trust check in the
-Guide. Report the decision and next action. A verified handshake covers one
+separate from the file diff and the supported HTTP result. The v0.7.2 external TLS shortcut requires the older
+`metrics-server-metrics-server` 3.13.0 install record. For
+`metrics-server-helm`, inspect the target independently. Report the decision and next action. A verified handshake covers one
 Service backend and leaves an external-preset image change for review.
 
 A question that needs a real command, a local stack check result, or the

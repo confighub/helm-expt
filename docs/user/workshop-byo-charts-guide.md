@@ -1,49 +1,64 @@
 # Can I update my app without reinstalling it?
 
-For example, what if you wanted to update a metrics server that’s already running in your cluster? You can ask the installer whether it can roll out the new image and keep the rest of your setup. The check itself changes nothing.
+For example, what if you wanted to update a metrics server that’s already running in your cluster? You can keep the installation and change the image. ConfigHub remembers the choices you made when you installed the package.
 
 ## Check an app already installed through ConfigHub
 
-This example patches Metrics Server from v0.8.0 to v0.8.1 using package 3.13.0 with its default settings. With [cub](https://confighub.github.io/helm-expt/site/try.html#install-cub) and the [installer plugin](#install-the-plugin), run the check in your Space and cluster context.
+Let’s take Metrics Server from v0.8.0 to v0.8.1. Sign in with [cub](https://confighub.github.io/helm-expt/site/try.html#install-cub). Replace `my-metrics` with your existing Space to see what ConfigHub has saved.
 
 ```sh
 space=my-metrics
-cluster=my-cluster
-cub installer check metrics-server \
-  --space "$space" --kube-context "$cluster"
+cub package show --space "$space"
+cub unit data --space "$space" metrics-server
 ```
 
-Read the last two lines: **Update without reinstalling** and **Next**.
+Look for the package **metrics-server-helm**, version **v3.13.0**, and the **default** base. In the Deployment, find the `image:` line.
 
-- **Already up to date.** The new image is running and serving fresh metrics. Stop here.
-- **An image-only update is a candidate.** You can patch this installation. Continue below.
-- **Waiting for delivery.** ConfigHub has a change that the cluster hasn’t received yet. Check your release and wait for delivery.
-- **The installer can’t tell yet.** Leave the installation in place. Follow **Next** to find what it couldn’t verify, then check again.
+- **ConfigHub already shows v0.8.1?** Skip to [checking the cluster](#check-the-rollout).
+- **Still on v0.8.0?** If the package and base match, continue below.
+- **Something else?** Check the Space and package source before you write. An install in a new Space creates a separate installation.
 
 ## Apply the image patch
 
-Run this only if the check offers the update and you want to proceed. The installer checks again, then records the new image in ConfigHub.
+The command is called `install` even when you’re upgrading. In the same Space, `--reuse` keeps your previous answers and `--set-image` changes the image. Use the full Workshop address shown by `cub package show`.
 
 ```sh
 image=registry.k8s.io/metrics-server/metrics-server
-cub installer install metrics-server-metrics-server:3.13.0 \
-  --space "$space" --kube-context "$cluster" \
-  --set-image "$image=$image:v0.8.1"
+cub package install oci://ghcr.io/confighub/workshop-packages/metrics-server-helm:v3.13.0 \
+  --space "$space" --reuse --set-image "$image=$image:v0.8.1"
 ```
 
-**Publish and deliver that ConfigHub release** through your usual route. Until delivery, the old image can still be running. Then repeat the first check.
+**What changes?** In this example, `cub` renders ten manifests again. It updates the Deployment and the installation record in ConfigHub. The other nine Units stay the same.
 
-In our trial Kubernetes replaced the Pod and kept the same Deployment and Service. Metrics Server served fresh metrics. Running the install command again returned “Already up to date.” [See the before and after](https://github.com/confighub/helm-expt/blob/main/runs/metrics-server-image-update/3.13.0-default/receipt.json).
+## Check the rollout
+
+Publish and deliver the [ConfigHub release](https://confighub.github.io/helm-expt/site/how-it-works.html) through your usual route. Until then, the cluster can still be running the old image.
+
+With `kubectl` pointed at your target cluster, check the rollout and read a fresh sample.
+
+```sh
+kubectl -n kube-system rollout status deployment/metrics-server
+kubectl -n kube-system get pods -l app.kubernetes.io/name=metrics-server \
+  -o 'custom-columns=READY:.status.containerStatuses[*].ready,IMAGE:.spec.containers[*].image'
+kubectl get --raw /apis/metrics.k8s.io/v1beta1/nodes
+```
+
+Look for a ready Pod with `v0.8.1` and a recent metrics timestamp. Kubernetes can replace the Pod while keeping the same Deployment and Service. [See the recorded update](../../runs/core-package-update/metrics-server-3.13.0/README.md).
 
 ## Other starting points
 
 <details>
-<summary>I need the installer plugin</summary>
+<summary>What about the installer plugin?</summary>
 
 ### Install the plugin
 
+Core `cub package` handles the upgrade above. The optional plugin adds live checks for specific installations. Our [earlier image-only trial](https://github.com/confighub/helm-expt/blob/main/runs/metrics-server-image-update/3.13.0-default/receipt.json) used the older package named `metrics-server-metrics-server`. Its shortcut can skip setup for that patch. It does not recognize the current `metrics-server-helm` record.
+
+For the optional checks below, install the plugin and set `cluster` to your Kubernetes context.
+
 ```sh
 cub plugin install confighub/installer@v0.7.2
+cluster=my-cluster
 ```
 
 </details>
@@ -53,7 +68,7 @@ cub plugin install confighub/installer@v0.7.2
 
 ### Check a web app
 
-For a ConfigHub-installed HTTP app such as NGINX, check the image **and the page it serves**. Use the installed package name and version, the Service name, the new image pinned by digest, and the SHA-256 of a response you already trust. This check supports a default preset with a single ready backend and one matching Deployment container.
+For NGINX, the [optional plugin](#install-the-plugin) can check the image **and the page it serves**. Use the installed package name and version, the Service name, the new image pinned by digest, and the SHA-256 of a response you already trust. This check supports a default preset with a single ready backend and one matching Deployment container.
 
 ```sh
 cub installer check "$package" --space "$space" --kube-context "$cluster" \
@@ -63,7 +78,7 @@ cub installer check "$package" --space "$space" --kube-context "$cluster" \
 
 The default request is `GET /` on port 80. Use `--http-path` or `--http-port` for a different endpoint.
 
-If the expected page comes from the requested image, you’re done. If **Next** offers a directly managed update, use the same arguments with `install`, deliver the release, and check again. If Flux or Argo CD owns delivery, change its source and let it reconcile. [NGINX trials with Flux and Argo CD](../../runs/installer-release-verification/v0.7.1/README.md).
+If the expected page comes from the requested image, you’re done. For a directly managed package, review its source and saved settings before using `cub package install` in its Space. If Flux or Argo CD owns delivery, change its source and let it reconcile. [NGINX trials with Flux and Argo CD](../../runs/installer-release-verification/v0.7.1/README.md).
 
 </details>
 
@@ -72,9 +87,7 @@ If the expected page comes from the requested image, you’re done. If **Next** 
 
 ### Read trust evidence separately
 
-If Metrics Server stops serving metrics after a certificate change, check
-the installed trust before considering a reinstall. With installer v0.7.2
-and the Metrics Server 3.13.0 `external-tls-ca` preset, run:
+This [plugin check](#install-the-plugin) applies only to the older `metrics-server-metrics-server` 3.13.0 package with the `external-tls-ca` preset. Confirm its name with `cub package show` first.
 
 ```sh
 cub installer check metrics-server --space "$space" --kube-context "$cluster" --json
@@ -135,7 +148,8 @@ Open the new report. Exit 0 means the files compare equal. Exit 1 with a fresh r
 ```text
 Can I update this app without reinstalling it? Ask me which image I want,
 which ConfigHub Space holds the app, and which Kubernetes context to check.
-Use the read-only installer check for my app. Tell me what is running and
+Read the package record with cub package show. Compare the saved image
+with the live Pod if you have access. Tell me what is running and
 whether to update, wait for delivery, or stop. Explain any missing evidence.
 Leave the installation unchanged.
 

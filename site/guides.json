@@ -328,7 +328,7 @@
       "summary": "Check whether Metrics Server needs an image update, deliver the patch and verify that it serves fresh metrics.",
       "state": "published",
       "address": "https://confighub.github.io/helm-expt/site/d/docs/user/workshop-byo-charts-guide.html",
-      "firstCommand": "cub installer check metrics-server --space \"$space\" --kube-context \"$cluster\"",
+      "firstCommand": "cub package show --space \"$space\"",
       "next": {
         "address": "https://confighub.github.io/helm-expt/site/d/docs/user/workshop-byo-charts-guide.html"
       }
