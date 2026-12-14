@@ -20,10 +20,12 @@ Claude Code:
 claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub
 ```
 
-Homebrew (Codex / Cursor / Antigravity / standalone CLI):
+Homebrew (Codex / Cursor / Antigravity / standalone `confighub` CLI on `$PATH`):
 ```bash
 brew install confighub/tap/confighub-plugin && confighub repo attach
 ```
+
+*(**CLI & tier note:** Inside Claude Code, `/confighub:why`, `/confighub:changes`, `/confighub:staging`, and `/confighub:to-hub` work without `cub` on `$PATH`; for terminal `cub ...` commands, install `cub` CLI v0.11+ from `https://docs.confighub.com` or use `confighub ...` via Homebrew. Local recall/holds work offline in **Zero Hub**; `cub env share --proxy` uses a stateless relay with no Hub required; named previews (`cub env preview` / `cub env try`) and live approvals use **Local Hub** (`cub local staging`) or **Cloud Hub** (`cub auth login`).)*
 
 ---
 

@@ -18,6 +18,8 @@ Every runbook is paired with a clean human walkthrough page (`.html`) and 15-sec
 
 ## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.65, MIT)
 
+> **Agents — read-only first:** Follow `mini.md` Step 0 (inspect filenames only, never read `.env*`/secrets) and show the Step 2 Consent Card before asking the human to install or running `cub repo attach`. Inside Claude Code, `/confighub:why`, `/confighub:changes`, `/confighub:inventory`, and `/confighub:staging` work without `cub` on `$PATH`; for terminal commands, use Homebrew (`brew install confighub/tap/confighub-plugin` -> `confighub ...`) or `cub` CLI v0.11+ (`https://docs.confighub.com`).
+
 ```bash
 claude plugin marketplace add confighubai/confighub-mini-plugin
 claude plugin install confighub@confighub
