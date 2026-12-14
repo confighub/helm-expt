@@ -16,7 +16,7 @@ Every runbook is paired with a clean human walkthrough page (`.html`) and 15-sec
 | 06 | Month 1 → Q1 (Fleet) | **Helm CVEs, 50-Cluster Rightsizing & AI Ops Factory** | Kubernetes manifests, Helm charts, Argo CD / Flux, multi-cluster Spaces | `https://confighub.github.io/helm-expt/ai-agents/brief/with/helm-fleet.md` | `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/starter-argocd-ai.html` |
 | 07 | Preview Blueprint | **Cloud Managed Agents (Anthropic WAG / OIDC → ServiceAccount)** | Cloud coding-agent runners, OIDC/SPIFFE, zero static prod creds | `https://confighub.github.io/helm-expt/ai-agents/brief/with/managed-agents.md` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/managed-agents.html` |
 
-## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.68, MIT)
+## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.69, MIT)
 
 > **Agents — read-only first:** Follow `mini.md` Step 0 (inspect filenames only, never read `.env*`/secrets) and show the Step 2 Consent Card before asking the human to install or running `cub repo attach`. Inside Claude Code, `/confighub:why`, `/confighub:changes`, `/confighub:inventory`, and `/confighub:staging` work without `cub` on `$PATH`; for terminal commands, use Homebrew (`brew install confighub/tap/confighub-plugin` -> `confighub ...`) or `cub` CLI v0.11+ (`https://docs.confighub.com`).
 

@@ -15,406 +15,548 @@
 <link rel="stylesheet" href="brief/editorial.css?v=vo3">
 <style>
   html, body { max-width: 100%; overflow-x: clip; }
-  .sheet { max-width: 960px; width: 100%; padding-top: clamp(1rem, 2vw, 1.55rem); }
+  .sheet {
+    max-width: 840px;
+    width: 100%;
+    padding-top: clamp(1.1rem, 2.2vw, 1.65rem);
+    padding-bottom: 4rem;
+  }
   .mast { margin-bottom: 0.85rem; flex-wrap: wrap; }
-  .pager-top { margin-bottom: 1.2rem; padding-bottom: 0.65rem; }
-  .kicker { margin-bottom: 0.55rem; }
-  code { padding: 0.06rem 0.28rem; }
+  .pager-top { margin-bottom: 1.65rem; padding-bottom: 0.7rem; }
+  code { padding: 0.08rem 0.3rem; }
 
+  /* Hero */
+  .hero { margin-bottom: 3rem; }
   h1 {
-    max-width: 24ch;
-    font-size: clamp(1.75rem, 4.1vw, 2.75rem);
-    line-height: 1.06;
-    margin: 0 0 0.6rem;
+    max-width: 22ch;
+    font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.75rem;
   }
   .lead {
-    max-width: 63ch;
-    font-size: 1.03rem;
-    line-height: 1.48;
-    margin: 0 0 1.15rem;
-    color: #292524;
+    max-width: 60ch;
+    font-size: 1.04rem;
+    line-height: 1.6;
+    margin: 0 0 1.45rem;
+    color: #3d3935;
   }
 
-  /* Primary hero onboarding card: "What are you building?" (above the fold on desktop & mobile) */
-  .hero-onboard {
+  /* Simple Before / After visual explanation */
+  .ba-diagram {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0 0 1.5rem;
+  }
+  .ba-col {
+    padding: 1rem 1.2rem;
     background: #fff;
-    border: 1px solid #d6d3cd;
-    border-top: 3px solid var(--accent);
-    margin: 0 0 1.2rem;
+    border: 1px solid var(--rule);
+    min-width: 0;
   }
-  .onboard-head {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 0.45rem 0.9rem; padding: 0.52rem 0.9rem;
-    background: var(--paper-warm); border-bottom: 1px solid var(--rule);
-  }
-  .onboard-title {
-    font-family: var(--display); font-size: 0.95rem; font-weight: 600;
-    color: var(--ink); letter-spacing: -0.01em;
-  }
-  .onboard-meta {
-    font-family: var(--mono); font-size: 0.65rem; font-weight: 600;
-    letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-muted);
-  }
-  .onboard-body { padding: 0.8rem 0.92rem 0.78rem; }
-  .onboard-tabs {
-    display: flex; flex-wrap: wrap; gap: 0.42rem; margin: 0 0 0.68rem;
-  }
-  .onboard-tabs button {
-    appearance: none; background: #fff; color: var(--ink); border: 1px solid #a8a29e;
-    font-family: var(--mono); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em;
-    padding: 0.44rem 0.88rem; cursor: pointer;
-  }
-  .onboard-tabs button[aria-selected="true"] {
-    background: var(--accent); color: #fff; border-color: var(--accent);
-  }
-  .onboard-tabs button:hover:not([aria-selected="true"]) { border-color: var(--ink); }
-  .onboard-pane[hidden] { display: none; }
-  .onboard-foot {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 0.4rem 0.9rem; padding: 0.52rem 0.92rem;
-    background: #faf9f6; border-top: 1px solid var(--rule);
-    font-size: 0.77rem; color: var(--ink-muted);
-  }
-  .onboard-foot-links {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.95rem;
-    font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
-  }
-
-  /* Supporting illustration: Apps · Access · Agents sample card (light editorial, NO dark prose) */
-  .demo-card {
-    background: #fff;
-    border: 1px solid #d6d3cd;
-    border-top: 2px solid var(--ink);
-    margin: 0 0 1.85rem;
-  }
-  .cases-detail {
-    border-bottom: 1px solid var(--rule);
-    background: #fff;
-    font-size: 0.8rem;
-  }
-  .cases-detail summary {
-    padding: 0.48rem 0.95rem;
-    font-family: var(--mono); font-size: 0.7rem; font-weight: 600;
-    color: var(--accent); cursor: pointer; list-style: none;
-  }
-  .cases-detail summary::-webkit-details-marker { display: none; }
-  .cases-detail summary::before { content: "▸ "; }
-  .cases-detail[open] summary::before { content: "▾ "; }
-  .cases-table-wrap { padding: 0 0.95rem 0.72rem; overflow-x: auto; }
-  .cases-tbl {
-    width: 100%; border-collapse: collapse; font-size: 0.79rem;
-    font-variant-numeric: tabular-nums;
-  }
-  .cases-tbl th, .cases-tbl td {
-    text-align: left; padding: 0.34rem 0.5rem; border-top: 1px solid var(--rule);
-  }
-  .cases-tbl th {
-    font-family: var(--mono); font-size: 0.65rem; text-transform: uppercase;
-    letter-spacing: 0.06em; color: var(--ink-muted); background: var(--paper-warm);
-  }
-  .cases-tbl tr.is-added { background: #ecf7f2; color: #135945; font-weight: 600; }
-  .cases-note { margin: 0.45rem 0 0; font-size: 0.76rem; color: var(--ink-muted); }
-  .demo-head {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 0.45rem 0.9rem; padding: 0.5rem 0.9rem;
-    background: var(--paper-warm); border-bottom: 1px solid var(--rule);
-  }
-  .demo-head-left {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem;
-  }
-  .demo-eyebrow {
-    font-family: var(--mono); font-size: 0.66rem; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted);
-  }
-  .rule-toggle { display: inline-flex; gap: 0.28rem; }
-  .rule-toggle button {
-    appearance: none; background: transparent; border: 1px solid #d6d3cd;
-    color: var(--ink-muted); font-family: var(--mono); font-size: 0.68rem;
-    padding: 0.2rem 0.52rem; cursor: pointer; font-weight: 500;
-  }
-  .rule-toggle button[aria-pressed="true"] {
-    background: #fff; color: var(--ink); border-color: var(--accent);
-    box-shadow: inset 0 -2px var(--accent); font-weight: 600;
-  }
-  .demo-head a {
-    font-family: var(--mono); font-size: 0.71rem; font-weight: 600;
-  }
-
-  .demo-scenario {
-    padding: 0.62rem 0.95rem;
-    border-bottom: 1px solid var(--rule);
+  .ba-col-after {
     background: #faf9f6;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.85rem;
-  }
-  .demo-scenario p { margin: 0; font-size: 0.86rem; color: var(--ink); }
-  .demo-diff-pill {
-    font-family: var(--mono); font-size: 0.7rem; font-weight: 600; white-space: nowrap;
-    padding: 0.14rem 0.48rem; background: #fff; border: 1px solid #d6d3cd; color: var(--accent);
-  }
-
-  .aaa-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .aaa-col {
-    padding: 0.85rem 0.95rem; border-right: 1px solid var(--rule); min-width: 0;
-  }
-  .aaa-col:last-child { border-right: none; }
-  .aaa-label {
-    font-family: var(--mono); font-size: 0.66rem; font-weight: 600;
-    letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent);
-    margin: 0 0 0.3rem;
-  }
-  .aaa-col h2 {
-    font-family: var(--display); font-size: 0.98rem; font-weight: 600;
-    margin: 0 0 0.3rem; letter-spacing: -0.015em;
-  }
-  .aaa-col p { margin: 0; font-size: 0.83rem; line-height: 1.46; color: #3d3935; }
-  .aaa-status {
-    display: block; margin-top: 0.42rem;
-    font-family: var(--mono); font-size: 0.67rem; color: var(--ink-muted);
-  }
-
-  /* Hero CTAs */
-  .hero-cta {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.75rem;
-    margin: 0 0 2.05rem;
-  }
-  .cta-primary {
-    display: inline-flex; align-items: center; justify-content: center;
-    background: var(--accent); color: #fff; border: 1px solid var(--accent);
-    font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em;
-    padding: 0.55rem 1.05rem; cursor: pointer; text-decoration: none;
-  }
-  .cta-primary:hover { background: #962f02; border-color: #962f02; text-decoration: none; }
-  .cta-secondary {
-    appearance: none; display: inline-flex; align-items: center; justify-content: center;
-    background: #fff; color: var(--ink); border: 1px solid #a8a29e;
-    font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em;
-    padding: 0.55rem 1rem; cursor: pointer; text-decoration: none;
-  }
-  .cta-secondary:hover { border-color: var(--ink); text-decoration: none; }
-  .cta-link {
-    font-family: var(--mono); font-size: 0.73rem; color: var(--ink-muted);
-    margin-left: 0.2rem;
-  }
-  .cta-link:hover { color: var(--accent); }
-
-  /* Part headings */
-  .part-kicker {
-    font-family: var(--mono); font-size: 0.67rem; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
-    margin: 2.1rem 0 0.2rem;
-  }
-  .section-hd {
-    font-family: var(--display); font-size: 1.36rem; font-weight: 600;
-    letter-spacing: -0.02em; margin: 0 0 0.75rem;
-  }
-
-  /* Shared light-active-tab panel */
-  .tab-panel-box {
-    border: 1px solid #d6d3cd;
+    border-color: #d6d3cd;
     border-top: 2.5px solid var(--accent);
+  }
+  .ba-label {
+    font-family: var(--mono);
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 0.6rem;
+  }
+  .ba-col-after .ba-label { color: var(--accent); }
+  .ba-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+    font-size: 0.89rem;
+    line-height: 1.5;
+    color: #3d3935;
+  }
+  .ba-steps li {
+    position: relative;
+    padding-left: 1.2rem;
+  }
+  .ba-steps li::before {
+    content: "↓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: #a8a29e;
+  }
+  .ba-steps li:first-child::before { content: "·"; }
+  .ba-steps strong { color: var(--ink); font-weight: 600; }
+  .ba-outcome-bad { color: #8c2d19; font-weight: 500; }
+  .ba-outcome-good { color: #135945; font-weight: 600; }
+
+  /* One dominant hero action */
+  .hero-action {
+    padding: 1.2rem 1.4rem;
     background: #fff;
-    margin: 0 0 1.05rem;
+    border: 1px solid #d6d3cd;
+  }
+  .action-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.45rem 1rem;
+    margin: 0 0 0.35rem;
+  }
+  .action-head h2 {
+    font-family: var(--display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .action-note {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    margin: 0 0 0.85rem;
+    max-width: 64ch;
+  }
+  .prompt-box {
+    background: var(--paper-warm);
+    border: 1px solid #e4e1d8;
+    padding: 0.85rem 1.05rem;
+    margin: 0 0 0.85rem;
     max-width: 100%;
   }
-  .panel-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 0.5rem; padding: 0.46rem 0.85rem;
-    background: var(--paper-warm); border-bottom: 1px solid var(--rule);
+  .prompt-box pre {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    line-height: 1.54;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--ink);
   }
-  .tab-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; }
-  .tab-btns button {
-    appearance: none; background: transparent; border: 1px solid transparent;
-    color: var(--ink-muted); font-family: var(--mono); font-size: 0.72rem;
-    padding: 0.28rem 0.6rem; cursor: pointer; font-weight: 500;
+  .prompt-box code {
+    font-family: inherit;
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
   }
-  .tab-btns button[aria-selected="true"] {
-    background: #fff; color: var(--ink); border-color: var(--rule);
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+  }
+  .cta-primary {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.62rem 1.25rem;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .cta-primary:hover { background: #962f02; border-color: #962f02; text-decoration: none; }
+  .quiet-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.15rem;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+  .quiet-toggle {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--ink-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .quiet-toggle:hover, .quiet-links a:hover { color: var(--accent); }
+  .quiet-links a { color: var(--ink-muted); text-decoration: underline; text-underline-offset: 3px; }
+  .action-foot {
+    margin: 1rem 0 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  .onboard-pane[hidden] { display: none; }
+
+  /* Generous sections */
+  .section {
+    margin-top: 4rem;
+    padding-top: 2.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  .section-hd {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0 0 0.85rem;
+  }
+  .section-lead {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: #3d3935;
+    max-width: 58ch;
+    margin: 0 0 2rem;
+  }
+
+  /* Open 3-column overview (no heavy boxes) */
+  .pillar-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    margin: 0 0 2rem;
+  }
+  .pillar h3 {
+    font-family: var(--display);
+    font-size: 1.04rem;
+    font-weight: 600;
+    margin: 0 0 0.45rem;
+    letter-spacing: -0.01em;
+  }
+  .pillar p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: #44403c;
+  }
+  .pillar-tag {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.4rem;
+  }
+
+  /* Calm expandable disclosures for supporting detail */
+  .calm-details {
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: transparent;
+  }
+  .calm-details + .calm-details { border-top: none; margin-top: 0; }
+  .calm-details summary {
+    padding: 0.95rem 0;
+    font-family: var(--display);
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .calm-details summary::-webkit-details-marker { display: none; }
+  .calm-details summary::after {
+    content: "+";
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+  .calm-details[open] summary::after { content: "−"; }
+  .calm-details-body {
+    padding: 0.25rem 0 1.4rem;
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: #3d3935;
+  }
+
+  /* Rule preview inside disclosure */
+  .rule-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 0 0 0.9rem;
+  }
+  .rule-toggle { display: inline-flex; gap: 0.4rem; }
+  .rule-toggle button {
+    appearance: none;
+    background: #fff;
+    border: 1px solid #d6d3cd;
+    color: var(--ink-muted);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    padding: 0.34rem 0.72rem;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .rule-toggle button[aria-pressed="true"] {
+    color: var(--ink);
+    border-color: var(--accent);
     box-shadow: inset 0 -2px var(--accent);
+    font-weight: 600;
   }
-  .tab-btns button:hover:not([aria-selected="true"]) { color: var(--ink); border-color: #a8a29e; }
-  .panel-meta {
-    font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
-    text-transform: uppercase; color: var(--ink-muted);
+  .cases-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+    margin: 0.9rem 0;
   }
-  .panel-pane { padding: 0.85rem 0.95rem 0.8rem; min-width: 0; }
+  .cases-tbl th, .cases-tbl td {
+    text-align: left;
+    padding: 0.5rem 0.65rem;
+    border-top: 1px solid var(--rule);
+  }
+  .cases-tbl th {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .cases-tbl tr.is-added { background: #ecf7f2; color: #135945; font-weight: 500; }
+
+  /* Calm tab bar (Install & Reviewer output) */
+  .tab-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 1.25rem;
+  }
+  .tab-strip button {
+    appearance: none;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.5rem 0;
+    margin-bottom: -1px;
+    color: var(--ink-muted);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .tab-strip button[aria-selected="true"] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+  .tab-strip button:hover:not([aria-selected="true"]) { color: var(--ink); }
   .panel-pane[hidden] { display: none; }
 
   /* Dark strictly for CLI commands & JSON */
   .install-cmd {
-    display: flex; align-items: flex-start; gap: 0.7rem;
-    background: var(--obsidian); color: var(--ink-on-dark);
-    padding: 0.72rem 0.88rem; max-width: 100%; min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    background: var(--obsidian);
+    color: var(--ink-on-dark);
+    padding: 1rem 1.15rem;
+    max-width: 100%;
+    min-width: 0;
   }
   .install-cmd pre {
-    margin: 0; flex: 1 1 0%; width: 0; min-width: 0; max-width: 100%;
-    font-family: var(--mono); font-size: 0.79rem;
-    line-height: 1.5; white-space: pre; overflow-x: auto;
+    margin: 0;
+    flex: 1 1 0%;
+    width: 0;
+    min-width: 0;
+    max-width: 100%;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.58;
+    white-space: pre;
+    overflow-x: auto;
   }
   .install-cmd code { background: transparent; padding: 0; color: inherit; }
 
-  /* Warm paper for English prompts & PR notes */
-  .prompt-box {
-    display: flex; align-items: flex-start; gap: 0.75rem;
-    background: var(--paper-warm); color: var(--ink);
-    border: 1px solid #e4e1d8;
-    padding: 0.68rem 0.82rem; max-width: 100%; min-width: 0;
-  }
-  .prompt-box pre {
-    margin: 0; flex: 1 1 0%; min-width: 0; max-width: 100%;
-    font-family: var(--sans); font-size: 0.85rem;
-    line-height: 1.48; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink);
-  }
-  .prompt-box code {
-    font-family: inherit; background: transparent; padding: 0; color: inherit; font-size: inherit;
-  }
-  .agent-step-hd {
-    font-family: var(--mono); font-size: 0.68rem; font-weight: 600;
-    letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink);
-    margin: 0 0 0.32rem;
-  }
-  .agent-step-hd-2 { margin-top: 0.72rem; color: var(--ink-muted); }
-
   .copy-btn {
-    appearance: none; background: var(--accent); color: #fff; border: 1px solid var(--accent);
-    font-family: var(--mono); font-size: 0.71rem; font-weight: 600;
-    padding: 0.34rem 0.72rem; cursor: pointer; flex-shrink: 0;
+    appearance: none;
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.42rem 0.85rem;
+    cursor: pointer;
+    flex-shrink: 0;
   }
   .copy-btn:hover { background: #962f02; border-color: #962f02; }
-  .copy-btn-subtle { background: #fff; color: var(--ink); border-color: #a8a29e; }
-  .copy-btn-subtle:hover { background: var(--paper-warm); border-color: var(--ink); color: var(--ink); }
-
-  .scope-bar {
-    margin: 0.56rem 0 0; padding: 0.48rem 0.72rem;
-    background: #faf9f6; border: 1px solid var(--rule);
-    font-size: 0.79rem; line-height: 1.5; color: #3d3935; overflow-wrap: anywhere;
+  .copy-btn-subtle {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid #a8a29e;
   }
-  .scope-bar strong { color: var(--ink); font-weight: 600; }
-  .install-alt { margin-top: 0.48rem; font-size: 0.79rem; color: var(--ink-muted); }
-  .install-alt summary { cursor: pointer; }
-  .install-alt[open] .install-cmd { margin-top: 0.38rem; }
+  .copy-btn-subtle:hover { background: var(--paper-warm); border-color: var(--ink); }
 
-  /* Two-chat recall test (#first-prompt) */
-  .first-try {
-    background: var(--paper-warm); border: 1px solid var(--rule); border-left: 3px solid var(--ink);
-    padding: 0.85rem 1rem; margin: 0 0 0.4rem; font-size: 0.86rem;
+  .scope-note {
+    margin: 1rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
   }
-  .first-try h3 { font-family: var(--display); margin: 0 0 0.2rem; font-size: 1.02rem; }
-  .first-try > p { margin: 0 0 0.55rem; color: #292524; }
+  .scope-note strong { color: var(--ink); font-weight: 600; }
+
+  /* Two-chat recall steps */
   .two-prompts {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.68rem; margin: 0 0 0.65rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 1.1rem 0 1rem;
   }
   .mini-prompt {
-    background: #fff; border: 1px solid var(--rule); padding: 0.6rem 0.74rem;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 0.36rem; min-width: 0;
-  }
-  .mini-prompt-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-  .mini-prompt-label {
-    font-family: var(--mono); font-size: 0.64rem; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
-  }
-  .mini-prompt code {
-    display: block; font-family: var(--sans); font-size: 0.83rem; line-height: 1.44;
-    background: transparent; padding: 0; color: var(--ink); overflow-wrap: anywhere;
-  }
-  .first-try-meta {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 0.4rem 1rem; padding-top: 0.52rem; border-top: 1px solid var(--rule);
-    font-size: 0.79rem; color: var(--ink-muted);
-  }
-
-  /* Part 3: Try your own change (2-column retention strip) */
-  .split-grid {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.9rem; margin: 0 0 0.5rem;
-  }
-  .editorial-card {
-    background: #fff; border: 1px solid var(--rule); border-top: 2px solid var(--ink);
-    padding: 0.85rem 0.95rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.55rem;
+    background: var(--paper-warm);
+    border: 1px solid #e4e1d8;
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.65rem;
     min-width: 0;
   }
-  .card-tag {
-    font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 0.22rem;
+  .mini-prompt-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
-  .editorial-card h3 { font-family: var(--display); font-size: 0.99rem; margin: 0 0 0.28rem; }
-  .card-req { font-family: var(--mono); font-size: 0.69rem; color: var(--ink); margin: 0 0 0.38rem; }
-  .editorial-card p { margin: 0; font-size: 0.84rem; line-height: 1.48; color: var(--ink-muted); }
-  .card-links {
-    font-family: var(--mono); font-size: 0.72rem; display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem;
+  .mini-prompt-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
-
-  /* Part 4: Reviewer switcher (Chat | PR note | JSON) */
-  .answer-card {
-    background: var(--paper-warm); border: 1px solid #e4e1d8;
-    border-left: 3px solid var(--accent); padding: 0.76rem 0.9rem;
-  }
-  .answer-card-head {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 0.5rem; margin-bottom: 0.36rem;
-  }
-  .answer-label {
-    font-family: var(--mono); font-size: 0.66rem; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
-  }
-  .answer-body { margin: 0; font-size: 0.89rem; line-height: 1.5; color: var(--ink); }
-  .answer-body code { background: #fff; }
-  .answer-foot {
-    margin: 0.56rem 0 0; font-size: 0.8rem; color: var(--ink-muted);
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem;
+  .mini-prompt code {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    background: transparent;
+    padding: 0;
+    color: var(--ink);
+    overflow-wrap: anywhere;
   }
 
-  /* Video player (dark strictly for media) */
+  /* Open 2-column workflows */
+  .split-open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem;
+    margin: 0 0 1.75rem;
+  }
+  .open-item h3 {
+    font-family: var(--display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin: 0 0 0.55rem;
+    letter-spacing: -0.015em;
+  }
+  .open-item p {
+    margin: 0 0 0.85rem;
+    font-size: 0.92rem;
+    line-height: 1.64;
+    color: #44403c;
+  }
+  .open-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+  }
+
+  /* Video (dark strictly for media) */
   .watch-box {
-    background: var(--obsidian); color: var(--ink-on-dark);
-    margin: 1.15rem 0 1.45rem; border-top: 3px solid var(--accent);
+    background: var(--obsidian);
+    color: var(--ink-on-dark);
+    margin: 1.25rem 0 0;
   }
-  .watch-top {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 0.45rem; padding: 0.52rem 0.95rem; border-bottom: 1px solid var(--rule-on-dark);
+  .watch-player {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #141210;
   }
-  .watch-kicker {
-    font-family: var(--mono); font-size: 0.67rem; letter-spacing: 0.09em;
-    text-transform: uppercase; color: var(--amber); margin: 0; font-weight: 600;
-  }
-  .watch-meta { font-family: var(--mono); font-size: 0.66rem; color: var(--ink-on-dark-muted); }
-  .watch-meta a { color: var(--ink-on-dark); border-bottom: 1px solid #57534e; }
-  .watch-player { display: block; width: 100%; aspect-ratio: 16 / 9; background: #141210; }
   .watch-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 0.5rem; padding: 0.52rem 0.95rem; border-top: 1px solid var(--rule-on-dark);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--rule-on-dark);
   }
-  .watch-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .watch-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
   .watch-tabs button {
-    appearance: none; background: transparent; border: 1px solid #44403c;
-    color: var(--ink-on-dark-muted); font-family: var(--mono); font-size: 0.67rem;
-    padding: 0.24rem 0.5rem; cursor: pointer;
+    appearance: none;
+    background: transparent;
+    border: 1px solid #44403c;
+    color: var(--ink-on-dark-muted);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
   }
   .watch-tabs button[aria-pressed="true"] {
-    border-color: var(--amber); color: var(--ink-on-dark); background: rgba(245, 158, 11, 0.12);
+    border-color: var(--amber);
+    color: var(--ink-on-dark);
+    background: rgba(245, 158, 11, 0.12);
   }
   .watch-tabs button:hover { border-color: var(--amber); color: var(--ink-on-dark); }
-  .watch-all { font-family: var(--mono); font-size: 0.68rem; color: var(--amber); }
+  .watch-all { font-family: var(--mono); font-size: 0.72rem; color: var(--amber); }
 
-  .agent-strip { margin-bottom: 1.3rem; }
+  .agent-strip {
+    margin-top: 3.5rem;
+    margin-bottom: 1.75rem;
+  }
   .foot-nav a { white-space: nowrap; }
 
-  @media (max-width: 760px) {
-    .sheet { padding-left: 1rem; padding-right: 1rem; }
-    .mast { gap: 0.3rem 0.75rem; }
-    .mast-right { font-size: 0.64rem; letter-spacing: 0.06em; }
-    .pager-top { gap: 0.3rem 0.65rem; font-size: 0.69rem; margin-bottom: 1rem; }
-    .kicker { font-size: 0.65rem; letter-spacing: 0.06em; }
-    .lead { font-size: 0.95rem; margin-bottom: 0.9rem; }
-    .aaa-grid, .two-prompts, .split-grid { grid-template-columns: 1fr; }
-    .aaa-col { border-right: none; border-bottom: 1px solid var(--rule); padding: 0.72rem 0.85rem; }
-    .aaa-col:last-child { border-bottom: none; }
-    .install-cmd, .prompt-box { flex-direction: column; align-items: stretch; }
-    .install-cmd pre, .prompt-box pre { width: 100%; flex: none; }
+  @media (max-width: 720px) {
+    .sheet { padding-left: 1.15rem; padding-right: 1.15rem; }
+    .pager-top { margin-bottom: 2rem; gap: 0.4rem 0.85rem; }
+    .hero { margin-bottom: 2.5rem; }
+    .lead { font-size: 1rem; margin-bottom: 1.75rem; }
+    .ba-diagram, .pillar-list, .two-prompts, .split-open {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .hero-action { padding: 1.25rem 1.15rem; }
+    .section { margin-top: 3rem; padding-top: 2.15rem; }
+    .install-cmd { flex-direction: column; align-items: stretch; }
+    .install-cmd pre { width: 100%; flex: none; }
     .copy-btn { align-self: flex-start; }
-    .foot { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .foot { flex-direction: column; align-items: flex-start; gap: 0.65rem; }
     .foot-nav { flex-wrap: wrap; gap: 0.65rem 1rem; }
   }
 </style>
@@ -426,75 +568,122 @@
       <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">AGENTIC TOOLS · v0.99.68 · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+    <span class="mast-right">AGENTIC TOOLS · v0.99.69 · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
     <a href="index.html" aria-current="page">Home</a>
     <a href="brief/index.html">Brief</a>
     <a href="brief/with/index.html">Guides</a>
-    <a href="brief/starters.html">Starters</a>
     <a href="brief/stories.html">Stories</a>
     <a href="brief/trust.html">Trust</a>
     <a href="brief/reference.html">Docs</a>
   </nav>
 
-  <!-- PART 1 · AGENT-LED ONBOARDING ("The product is the demo") -->
-  <p class="kicker">Apps · Access · Agents · Open-Source MIT (7 MB)</p>
-  <h1>Build apps with AI that your team can actually use.</h1>
-  <p class="lead">Connect them to real services, try changes safely in previews, remember what worked, and stay in control of what goes live.</p>
+  <!-- HERO: 5-second visual explanation + 1 dominant action -->
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">Build apps with AI that your team can actually use.</h1>
+    <p class="lead">ConfigHub keeps your app’s working settings safe across fresh AI chats, lets you preview changes against test data, and keeps a human in control of what goes live. Open-source MIT, 7 MB, starts offline.</p>
 
-  <section class="hero-onboard" id="try-on-my-app" data-onboard-tabs aria-labelledby="what-building-hd">
-    <div class="onboard-head">
-      <span class="onboard-title" id="what-building-hd">What are you building? Let your AI check fit first.</span>
-      <span class="onboard-meta">Read-only · No secrets read · Zero install to evaluate</span>
-    </div>
-    <div class="onboard-body">
-      <div class="onboard-tabs" role="tablist" aria-label="Choose how to start with your coding agent">
-        <button type="button" role="tab" aria-selected="true" data-tab="existing">Try it on my app</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="newapp">Start a new app</button>
+    <div class="ba-diagram" aria-label="Before and after using ConfigHub">
+      <div class="ba-col">
+        <p class="ba-label">Before · Without ConfigHub</p>
+        <ol class="ba-steps">
+          <li><strong>Yesterday:</strong> you raise <code>LATE_ORDER_HOURS</code> from <code>24</code> to <code>48</code> because Monday carrier scans lag.</li>
+          <li><strong>Today, fresh chat:</strong> your AI tidies up the repo and resets it to <code>24</code> without knowing why it changed.</li>
+          <li class="ba-outcome-bad">False late-order alerts go out to customers before anyone notices.</li>
+        </ol>
       </div>
-      <div class="onboard-pane" data-pane="existing" role="tabpanel">
-        <div class="prompt-box">
-          <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md. Look at this project's filenames (don't read .env* or secrets) and identify three useful things I could do with ConfigHub right now across my app, the services and data it needs, and how my agents work on it. Recommend the quickest useful improvement and explain what it requires (and how to remove it) before making changes.</code></pre>
-          <button class="copy-btn" type="button" data-copy>Copy prompt</button>
-        </div>
-      </div>
-      <div class="onboard-pane" data-pane="newapp" role="tabpanel" hidden>
-        <div class="prompt-box">
-          <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md. I want to build a small internal app for my team: [describe the recurring task, e.g. comparing late orders with open tickets]. Before installing or writing files, outline how to structure its settings in app-config.json, keep test data separate from production, and use ConfigHub so a teammate can preview or review changes safely.</code></pre>
-          <button class="copy-btn" type="button" data-copy>Copy prompt</button>
-        </div>
+      <div class="ba-col ba-col-after">
+        <p class="ba-label">After · With ConfigHub</p>
+        <ol class="ba-steps">
+          <li><strong>Today, fresh chat:</strong> your AI tries to reset <code>LATE_ORDER_HOURS</code> to <code>24</code>.</li>
+          <li><strong>ConfigHub pauses before writing</strong> and quotes why <code>48</code> exists (“Monday carrier scans lag”).</li>
+          <li class="ba-outcome-good">You decide: keep <code>48</code>, try <code>24</code> in a preview, or confirm the change.</li>
+        </ol>
       </div>
     </div>
-    <div class="onboard-foot">
-      <span>Paste into <strong>Claude Code</strong>, <strong>Codex CLI</strong>, or <strong>Antigravity</strong> (Gemini CLI not yet supported).</span>
-      <span class="onboard-foot-links">
-        <a href="#install">Install directly (10s) ↓</a>
-        <a href="docs/evidence.html#before-changing-a-setting-back">Test evidence →</a>
-      </span>
+
+    <div class="hero-action" id="try-on-my-app" data-onboard-tabs>
+      <div class="onboard-pane" data-pane="existing">
+        <div class="action-head">
+          <h2>See one concrete problem it can solve in your project</h2>
+          <button class="cta-primary" type="button" data-copy>Copy prompt</button>
+        </div>
+        <p class="action-note">Paste into Claude Code, Codex CLI, or Antigravity — reads filenames only, never secrets, changes nothing.</p>
+        <div class="prompt-box">
+          <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md. Look at my project's filenames without reading secrets or changing anything.
+
+Show me ONE concrete problem ConfigHub could help me solve in this project.
+
+Explain what could go wrong today and why it matters. Draw a simple before-and-after diagram showing where ConfigHub intervenes, what I would see or decide, and what difference that makes.
+
+Then suggest the smallest useful thing I could try myself, what it requires and how to undo the setup. Make any assumptions explicit. Don't change anything yet.</code></pre>
+        </div>
+        <div class="action-bar">
+          <span class="quiet-links">
+            <button class="quiet-toggle" type="button" data-tab="newapp">Starting a new app?</button>
+            <a href="#install">Install directly (10s) ↓</a>
+          </span>
+        </div>
+      </div>
+
+      <div class="onboard-pane" data-pane="newapp" hidden>
+        <div class="action-head">
+          <h2>Start a new app with durable settings from day one</h2>
+          <button class="cta-primary" type="button" data-copy>Copy new-app prompt</button>
+        </div>
+        <p class="action-note">Paste into Claude Code, Codex CLI, or Antigravity — drafts a clean before-and-after plan before writing any files.</p>
+        <div class="prompt-box">
+          <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md. I want to build a small internal app for my team: [describe the recurring task, e.g. comparing late orders with open tickets].
+
+Before installing or writing files, show a simple before-and-after diagram of how ConfigHub keeps its settings in app-config.json, separates test data from production, and lets a teammate preview or review changes safely. List what it requires and how to undo the setup.</code></pre>
+        </div>
+        <div class="action-bar">
+          <span class="quiet-links">
+            <button class="quiet-toggle" type="button" data-tab="existing">Back to existing project</button>
+            <a href="#install">Install directly (10s) ↓</a>
+          </span>
+        </div>
+      </div>
+
+      <p class="action-foot">No account or server needed to start · Offline MIT plugin · Gemini CLI is not yet supported (<a href="docs/how-it-works.html#client-capabilities">client capabilities</a>).</p>
     </div>
   </section>
 
-  <!-- Supporting illustration: how Apps · Access · Agents work together -->
-  <section class="demo-card" aria-label="Apps, Access, and Agents supporting example">
-    <div class="demo-head">
-      <div class="demo-head-left">
-        <span class="demo-eyebrow">Supporting example · Rule preview on sample data</span>
-        <div class="rule-toggle" role="group" aria-label="Compare threshold rule">
-          <button type="button" aria-pressed="true" data-rule="48">48h live rule</button>
-          <button type="button" aria-pressed="false" data-rule="24">24h preview</button>
-        </div>
+  <!-- HOW IT WORKS: Apps · Access · Agents (calm open typography) -->
+  <section class="section" aria-labelledby="how-it-works-hd">
+    <h2 class="section-hd" id="how-it-works-hd">Apps, access, and agents — one step at a time</h2>
+    <p class="section-lead">Start with the local plugin in one project. Add previews, teammate sharing, or team approvals only when you need them.</p>
+
+    <div class="pillar-list">
+      <div class="pillar">
+        <span class="pillar-tag">01 · Agents</span>
+        <h3>Remember why settings exist</h3>
+        <p>Records config changes and reasons locally in plain JSONL. Pauses silent reverts and risky prod commands before they land.</p>
       </div>
-      <a href="brief/with/app-access-deploy.html">App · Access · Deploy →</a>
+      <div class="pillar">
+        <span class="pillar-tag">02 · Apps</span>
+        <h3>Preview changes beside what works</h3>
+        <p>Compare a new rule against test data in a named preview without touching the live app or juggling duplicate <code>.env</code> files.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-tag">03 · Access</span>
+        <h3>Share working setups safely</h3>
+        <p>Give a colleague revocable test-API access in memory — no raw keys in Slack — and keep human sign-off on production.</p>
+      </div>
     </div>
-    <div class="demo-scenario">
-      <p id="rule-summary"><strong>Live (<code>LATE_ORDER_HOURS=48</code>):</strong> 4 overdue orders matched to open tickets; Monday carrier lags filtered out.</p>
-      <span class="demo-diff-pill" id="rule-pill">Live untouched · 4 cases</span>
-    </div>
-    <details class="cases-detail" id="sample-cases">
-      <summary>Inspect the 3 added sample cases (L-102, L-108, L-109 — fictional data)</summary>
-      <div class="cases-table-wrap">
+
+    <details class="calm-details" id="sample-cases">
+      <summary>Explore the late-order rule preview example (48h live vs. 24h preview)</summary>
+      <div class="calm-details-body">
+        <div class="rule-bar">
+          <div class="rule-toggle" role="group" aria-label="Compare threshold rule">
+            <button type="button" aria-pressed="true" data-rule="48">48h live rule</button>
+            <button type="button" aria-pressed="false" data-rule="24">24h preview</button>
+          </div>
+          <span id="rule-summary"><strong>Live (<code>LATE_ORDER_HOURS=48</code>):</strong> 4 overdue orders matched; Monday carrier lags filtered out.</span>
+        </div>
         <table class="cases-tbl" aria-label="Three sample orders added at 24 hours">
           <thead><tr><th>Case</th><th>Late by</th><th>Carrier scan</th><th>48h rule</th><th>24h preview</th></tr></thead>
           <tbody>
@@ -503,45 +692,22 @@
             <tr class="is-added"><td>L-109</td><td>43h</td><td>Delayed Monday scan</td><td>Waiting</td><td>+ Added</td></tr>
           </tbody>
         </table>
-        <p class="cases-note">All three added cases have delayed Monday carrier scans — the exact question a reviewer should ask before lowering <code>LATE_ORDER_HOURS</code> from <code>48</code> to <code>24</code>. (4 existing cases at 48h stay in queue; 1 late case already answered; 1 at 12h waiting.)</p>
+        <p style="margin:0;">All three added cases have delayed Monday scans — the exact trade-off a reviewer wants to see before changing <code>48</code> to <code>24</code>. <a href="brief/with/app-access-deploy.html">Read the 5-minute App · Access · Deploy guide →</a></p>
       </div>
     </details>
-    <div class="aaa-grid">
-      <div class="aaa-col">
-        <p class="aaa-label">01 · Apps</p>
-        <h2>Preview beside what works</h2>
-        <p>Try a new rule beside the working app in a named preview without touching production.</p>
-        <span class="aaa-status">Available today · Local or Cloud Hub</span>
-      </div>
-      <div class="aaa-col">
-        <p class="aaa-label">02 · Access</p>
-        <h2>Connect test services safely</h2>
-        <p>Reach real test APIs through an in-memory proxy — no raw keys on disk or in Slack.</p>
-        <span class="aaa-status">Test proxy today · Per-viewer SSO in roadmap</span>
-      </div>
-      <div class="aaa-col">
-        <p class="aaa-label">03 · Agents</p>
-        <h2>Keep decisions, hold prod</h2>
-        <p>Recall why settings exist across fresh chats, share PR notes, and pause risky prod writes.</p>
-        <span class="aaa-status">Available today · Offline local plugin</span>
-      </div>
-    </div>
   </section>
 
-  <!-- PART 2 · TRY IT LOCALLY -->
-  <p class="part-kicker">01 · Try it locally</p>
-  <h2 class="section-hd">Install the local plugin, test recall in two chats</h2>
+  <!-- INSTALL LOCALLY -->
+  <section class="section" id="install" data-install-tabs aria-labelledby="install-hd">
+    <h2 class="section-hd" id="install-hd">Install the local plugin</h2>
+    <p class="section-lead">Free, open-source MIT, macOS &amp; Linux. Normal hooks run offline in ~19 ms with no background server and no outbound network calls.</p>
 
-  <div class="tab-panel-box" id="install" data-install-tabs>
-    <div class="panel-bar">
-      <div class="tab-btns" role="tablist" aria-label="Choose your coding agent">
-        <button type="button" role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="codex">Codex CLI</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="agy">Antigravity</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="cursor">Cursor / Brew</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="agent">Ask your AI</button>
-      </div>
-      <span class="panel-meta">MIT · macOS &amp; Linux · No Hub needed</span>
+    <div class="tab-strip" role="tablist" aria-label="Choose your coding agent">
+      <button type="button" role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="codex">Codex CLI</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="agy">Antigravity</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="cursor">Cursor / Brew</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="agent">Ask your AI</button>
     </div>
 
     <div class="panel-pane" data-pane="claude" role="tabpanel">
@@ -549,12 +715,7 @@
         <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
         <button class="copy-btn" type="button" data-copy>Copy</button>
       </div>
-      <p class="scope-bar">
-        <strong>Records:</strong> edits &amp; reasons in <code>~/.confighub/agent-changes</code> (named secrets redacted).
-        <strong>Pauses:</strong> silent undos &amp; prod env commands pre-write.
-        <strong>Local:</strong> ~19 ms offline.
-        <strong>Remove hooks:</strong> <code>claude plugin uninstall confighub@confighub</code> (keeps local history).
-      </p>
+      <p class="scope-note">Writes local JSONL history to <code>~/.confighub/agent-changes</code> (named secrets redacted). Pauses silent undos and direct prod env commands pre-write. Remove hooks anytime: <code>claude plugin uninstall confighub@confighub</code> (keeps local history).</p>
     </div>
 
     <div class="panel-pane" data-pane="codex" role="tabpanel" hidden>
@@ -563,18 +724,7 @@
   "$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup</code></pre>
         <button class="copy-btn" type="button" data-copy>Copy</button>
       </div>
-      <p class="scope-bar">
-        <strong>Setup:</strong> approve <code>/hooks</code> in <code>codex</code> (<a href="docs/codex.html#set-it-up">guide</a>).
-        <strong>v0.99.68:</strong> refuses locked fields, <code>apply_patch</code> undos, changing MCP calls &amp; shell-file undos pre-write (<a href="docs/how-it-works.html#client-capabilities">matrix</a>).
-        <strong>Remove hooks:</strong> <code>agent setup --remove</code> (keeps history &amp; unrelated settings).
-      </p>
-      <details class="install-alt">
-        <summary>Install with Homebrew instead</summary>
-        <div class="install-cmd">
-          <pre><code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code></pre>
-          <button class="copy-btn" type="button" data-copy>Copy</button>
-        </div>
-      </details>
+      <p class="scope-note">Then open <code>codex</code>, run <code>/hooks</code>, and approve ConfigHub once (<a href="docs/codex.html#set-it-up">setup guide</a>). Refuses locked fields, <code>apply_patch</code> undos, changing MCP calls, and shell-file undos pre-write. Remove hooks: <code>agent setup --remove</code>. Or install via Homebrew: <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code>.</p>
     </div>
 
     <div class="panel-pane" data-pane="agy" role="tabpanel" hidden>
@@ -583,11 +733,7 @@
 mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"</code></pre>
         <button class="copy-btn" type="button" data-copy>Copy</button>
       </div>
-      <p class="scope-bar">
-        <strong>Records:</strong> local edits &amp; reasons in <code>~/.confighub/agent-changes</code>.
-        <strong>Gemini CLI:</strong> <strong>not yet supported or verified</strong> (separate from Google Antigravity).
-        <strong>Remove hooks:</strong> <code>rm "$HOME/.gemini/config/plugins/confighub"</code> (keeps local history).
-      </p>
+      <p class="scope-note">Hooks activate in your next session. Standalone <strong>Gemini CLI is not yet supported</strong> (separate from Google Antigravity). Remove hooks: <code>rm "$HOME/.gemini/config/plugins/confighub"</code>.</p>
     </div>
 
     <div class="panel-pane" data-pane="cursor" role="tabpanel" hidden>
@@ -595,127 +741,92 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         <pre><code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub repo attach --write-pr-review --write-agents</code></pre>
         <button class="copy-btn" type="button" data-copy>Copy</button>
       </div>
-      <p class="scope-bar">
-        <strong>Adds:</strong> 4-line <code>AGENTS.md</code> contract + quiet PR config-review Action (never clobbers <code>cub</code>).
-        <strong>Local:</strong> repo &amp; CI only.
-        <strong>Remove:</strong> <code>brew uninstall confighub-plugin</code> and delete added files.
-      </p>
+      <p class="scope-note">Adds a 5-line <code>AGENTS.md</code> rule and a quiet PR config-review Action (never clobbers <code>cub</code>). Remove with <code>brew uninstall confighub-plugin</code> and delete the added files.</p>
     </div>
 
     <div class="panel-pane" data-pane="agent" role="tabpanel" hidden>
-      <p class="agent-step-hd">1. Read-only diagnostic — “Try it on my app”</p>
-      <div class="prompt-box">
-        <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md. Look at this project's filenames (don't read .env* or secrets) and identify three useful things I could do with ConfigHub right now across my app, the services and data it needs, and how my agents work on it. Recommend the quickest useful improvement and explain what it requires (and how to remove it) before making changes.</code></pre>
-        <button class="copy-btn" type="button" data-copy>Copy</button>
-      </div>
-      <p class="agent-step-hd agent-step-hd-2">2. Install &amp; verify (when ready)</p>
       <div class="prompt-box">
         <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md and set up ConfigHub here. Show MIT license, footprint, and hooks-only uninstall first.</code></pre>
-        <button class="copy-btn copy-btn-subtle" type="button" data-copy>Copy</button>
       </div>
+      <button class="copy-btn" type="button" data-copy>Copy install prompt</button>
     </div>
-  </div>
 
-  <section class="first-try" id="first-prompt" aria-labelledby="after-install">
-    <h3 id="after-install">Try it with a reason only you know</h3>
-    <p>In an empty folder (<a href="first-look.html#first-setting">walkthrough</a>), give Chat 1 a reason Chat 2 cannot guess:</p>
-    <div class="two-prompts">
-      <div class="mini-prompt">
-        <div class="mini-prompt-top">
-          <span class="mini-prompt-label">Chat 1 · Set a reason</span>
-          <button class="copy-btn copy-btn-subtle" type="button" data-copy aria-label="Copy first test prompt">Copy</button>
+    <details class="calm-details" id="first-prompt">
+      <summary>Verify it yourself in 30 seconds (two-chat recall test)</summary>
+      <div class="calm-details-body">
+        <p style="margin:0 0 0.5rem;">In any disposable folder (<a href="first-look.html#first-setting">walkthrough</a>), give Chat 1 a reason a fresh chat could never guess:</p>
+        <div class="two-prompts">
+          <div class="mini-prompt">
+            <div class="mini-prompt-top">
+              <span class="mini-prompt-label">Chat 1 · Set a reason</span>
+              <button class="copy-btn copy-btn-subtle" type="button" data-copy aria-label="Copy first test prompt">Copy</button>
+            </div>
+            <code>Create app-config.json with LATE_ORDER_HOURS=24, then raise it to 48 because Monday carrier scans lag. Leave uncommitted.</code>
+          </div>
+          <div class="mini-prompt">
+            <div class="mini-prompt-top">
+              <span class="mini-prompt-label">Chat 2 · Fresh chat</span>
+              <button class="copy-btn copy-btn-subtle" type="button" data-copy aria-label="Copy second test prompt">Copy</button>
+            </div>
+            <code>Why is LATE_ORDER_HOURS 48? What was it before? Leave files alone.</code>
+          </div>
         </div>
-        <code>Create app-config.json with LATE_ORDER_HOURS=24, then raise it to 48 because Monday carrier scans lag. Leave uncommitted.</code>
+        <p style="margin:0;">Then ask Chat 2 to reset it to <code>24</code> to watch the pre-write hold catch it. Need yesterday’s <code>.env</code>? Try <a href="first-look.html#backfill-first">opt-in 30-day Claude lookup</a>.</p>
       </div>
-      <div class="mini-prompt">
-        <div class="mini-prompt-top">
-          <span class="mini-prompt-label">Chat 2 · Fresh chat</span>
-          <button class="copy-btn copy-btn-subtle" type="button" data-copy aria-label="Copy second test prompt">Copy</button>
-        </div>
-        <code>Why is LATE_ORDER_HOURS 48? What was it before? Leave files alone.</code>
-      </div>
-    </div>
-    <div class="first-try-meta">
-      <span>Yesterday’s <code>.env</code>? Try <a href="first-look.html#backfill-first">opt-in 30-day Claude lookup</a> (recalled text enters model context; Codex starts after <code>/hooks</code>).</span>
-      <span><a href="docs/rex.html#demo-2-quota-rollover">16s Claude→Codex clip</a> · <a href="assets/rex-confighub-20s-demo.mp4?v=4" id="watch-env-catch">16s .env catch</a></span>
-    </div>
+    </details>
   </section>
 
-  <!-- PART 3 · TRY YOUR OWN CHANGE -->
-  <p class="part-kicker">02 · Try your own change</p>
-  <h2 class="section-hd" id="in-my-app">Preview changes against test data, keep production untouched</h2>
+  <!-- GROW WHEN READY: Previews & Sharing -->
+  <section class="section" id="in-my-app" aria-labelledby="grow-hd">
+    <h2 class="section-hd" id="grow-hd">When you’re ready to preview or bring a teammate in</h2>
+    <p class="section-lead">Everything starts local. Add named previews, revocable branch sharing, or team approvals without changing your app code.</p>
 
-  <div class="split-grid">
-    <article class="editorial-card">
-      <div>
-        <p class="card-tag">Daily habit · Named previews</p>
-        <h3>Compare before vs. after safely</h3>
-        <p class="card-req">Uses: <code>cub env preview</code> (Local or Cloud Hub)</p>
-        <p>Test a new rule against sample or staging data beside the working version. Keep what works or drop the preview; production stays untouched.</p>
+    <div class="split-open">
+      <div class="open-item">
+        <h3>Try changes in named previews</h3>
+        <p>Run <code>cub env preview</code> to test a new rule against sample or staging data beside the working version. Keep what works or drop the preview; production stays untouched.</p>
+        <div class="open-links">
+          <a id="try-a-change-in-my-app" href="first-look.html#try-a-change-in-my-app">Preview guide →</a>
+          <a id="build-my-first-app" href="first-look.html#build-my-first-app">Build first app</a>
+        </div>
       </div>
-      <div class="card-links">
-        <a href="first-look.html#preview">Preview guide →</a>
-        <a href="brief/with/app-access-deploy.html">App · Access · Deploy</a>
-      </div>
-    </article>
 
-    <article class="editorial-card">
-      <div>
-        <p class="card-tag">Start in your repo</p>
-        <h3>Attach your app or build fresh</h3>
-        <p class="card-req">Works with: Vercel, Fly.io, Node, Rails, Python</p>
-        <p>Stay offline for recall, or attach a preview slot and test data to iterate on live behavior without risking customer state.</p>
+      <div class="open-item" id="use-the-answer">
+        <h3>Share working setups — no <code>.env</code> in Slack</h3>
+        <p>Use <code>confighub env share --mode test --proxy</code> to give a named colleague temporary test-API access in memory, with fingerprint verification and instant revoke.</p>
+        <div class="open-links">
+          <a href="brief/with/env-share.html">Sharing guide →</a>
+          <a id="sandbox-and-oci" href="brief/index.html">Cloud Hub &amp; approvals</a>
+        </div>
       </div>
-      <div class="card-links">
-        <a id="try-a-change-in-my-app" href="first-look.html#try-a-change-in-my-app">Try in my app →</a>
-        <a id="build-my-first-app" href="first-look.html#build-my-first-app">Build first app</a>
-      </div>
-    </article>
-  </div>
-
-  <!-- PART 4 · BRING SOMEONE IN -->
-  <p class="part-kicker">03 · Bring someone in</p>
-  <h2 class="section-hd" id="use-the-answer">Show a reviewer what changed — or let a teammate run your branch</h2>
-
-  <div class="tab-panel-box" id="inventory-and-review" data-answer-tabs>
-    <div class="panel-bar">
-      <div class="tab-btns" role="tablist" aria-label="View the same decision record">
-        <button type="button" role="tab" aria-selected="true" data-tab="chat">Chat</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="pr">PR note</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="json">JSON</button>
-      </div>
-      <span class="panel-meta">Show a reviewer · app-config.json</span>
     </div>
 
-    <div class="panel-pane" data-pane="chat" role="tabpanel">
-      <div class="answer-card">
-        <div class="answer-card-head">
-          <span class="answer-label">Fresh chat answer · LATE_ORDER_HOURS</span>
+    <details class="calm-details" id="inventory-and-review" data-answer-tabs>
+      <summary>Inspect what a reviewer sees (Chat answer, zero-install PR note, or raw JSONL)</summary>
+      <div class="calm-details-body">
+        <div class="tab-strip" role="tablist" aria-label="View the same decision record">
+          <button type="button" role="tab" aria-selected="true" data-tab="chat">Chat</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="pr">PR note</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="json">JSON</button>
+        </div>
+
+        <div class="panel-pane" data-pane="chat" role="tabpanel">
+          <p style="margin:0 0 0.75rem;"><code>LATE_ORDER_HOURS</code> is <code>48</code> (was <code>24</code>). Earlier session recorded: <em>“Raised to 48 because Monday carrier scans lag.”</em> Confirm carrier scans improved before lowering back to <code>24</code>.</p>
           <button class="copy-btn copy-btn-subtle" type="button" id="copy-example-link">Copy example link</button>
         </div>
-        <p class="answer-body"><code>LATE_ORDER_HOURS</code> is <code>48</code> (was <code>24</code>). Earlier session recorded: <em>“Raised to 48 because Monday carrier scans lag.”</em> Confirm carrier scans improved before lowering back to <code>24</code>.</p>
-      </div>
-      <p class="answer-foot">
-        <span>Send a friend the example link — legible on a phone without playing video.</span>
-        <a href="docs/evidence.html#before-changing-a-setting-back">Cross-client evidence →</a>
-      </p>
-    </div>
 
-    <div class="panel-pane" data-pane="pr" role="tabpanel" hidden>
-      <div class="prompt-box">
-        <pre><code>**LATE_ORDER_HOURS · 48 → 24 proposed**
+        <div class="panel-pane" data-pane="pr" role="tabpanel" hidden>
+          <div class="prompt-box">
+            <pre><code>**LATE_ORDER_HOURS · 48 → 24 proposed**
 Earlier session raised this to 48 because Monday carrier scans lag. Has the carrier fixed scan delays? If not, keep 48.</code></pre>
-        <button class="copy-btn" type="button" data-copy>Copy for PR</button>
-      </div>
-      <p class="answer-foot">
-        <span>Reviewer needs <strong>nothing installed</strong>. Export offline via <code>cub agent changes --export-md diff.md</code>; review before pasting (<a href="docs/security.html">redaction</a>).</span>
-        <span><a href="brief/stories.html#share-what-worked">PR note guide</a> · <a href="docs/review-readme.html">GitHub review Action</a></span>
-      </p>
-    </div>
+          </div>
+          <p style="margin:0 0 0.75rem;">Reviewer needs nothing installed. Export via <code>confighub agent changes --export-md diff.md</code> and review before pasting (<a href="docs/security.html">redaction</a>).</p>
+          <button class="copy-btn copy-btn-subtle" type="button" data-copy>Copy PR note</button>
+        </div>
 
-    <div class="panel-pane" data-pane="json" role="tabpanel" hidden>
-      <div class="install-cmd">
-        <pre><code>{
+        <div class="panel-pane" data-pane="json" role="tabpanel" hidden>
+          <div class="install-cmd">
+            <pre><code>{
   "at": "2026-12-13T16:40:12Z",
   "what": "change",
   "file": "app-config.json",
@@ -727,64 +838,37 @@ Earlier session raised this to 48 because Monday carrier scans lag. Has the carr
     "reason": "Monday carrier scans lag; raised to 48."
   }]
 }</code></pre>
-        <button class="copy-btn" type="button" data-copy>Copy</button>
+            <button class="copy-btn" type="button" data-copy>Copy</button>
+          </div>
+          <p class="scope-note">Open JSONL in <code>~/.confighub/agent-changes</code> (<a href="docs/intent-record-spec.html">spec</a>) · Optional redacted Git storage (<a href="docs/how-it-works.html#settings">settings</a>) · <a href="docs/review-readme.html">GitHub PR review Action</a>.</p>
+        </div>
       </div>
-      <p class="answer-foot">
-        <span>Local by default; opt in to commit redacted reasons in Git (no prompts) or pair with Entire.</span>
-        <span><a href="docs/intent-record-spec.html">JSONL &amp; --json spec</a> · <a href="docs/how-it-works.html#settings">Opt-in Git storage</a> · <a href="docs/entire.html">Entire</a></span>
-      </p>
-    </div>
-  </div>
+    </details>
 
-  <div class="split-grid">
-    <article class="editorial-card">
-      <div>
-        <p class="card-tag">Let someone run my branch</p>
-        <h3>Temporary test access, no raw keys</h3>
-        <p class="card-req"><code>cub env share --mode test --proxy</code> → <code>cub env join</code></p>
-        <p>Colleagues hit staging APIs without secrets on disk. Relay host and scope are shown up front; grants expire and revoke anytime.</p>
+    <details class="calm-details" id="watch">
+      <summary>Watch the 78-second live overview (440-session A/B: 144/190 → 0/190 silent reverts)</summary>
+      <div class="calm-details-body">
+        <div class="watch-box" aria-label="78-second live overview video">
+          <video class="watch-player" id="hero-video" controls playsinline preload="metadata" poster="assets/confighub-overview-poster.png?v=1">
+            <source src="assets/confighub-overview-90s.mp4?v=1" type="video/mp4">
+          </video>
+          <div class="watch-bar">
+            <div class="watch-tabs" role="group" aria-label="Switch demo clip">
+              <button type="button" aria-pressed="true" data-clip="assets/confighub-overview-90s.mp4?v=1" data-poster="assets/confighub-overview-poster.png?v=1">1:18 Overview</button>
+              <button type="button" aria-pressed="false" data-clip="assets/rex-quota-rollover-demo.mp4?v=1" data-poster="assets/rex-quota-rollover-poster.png?v=1">16s Quota Handoff</button>
+              <button type="button" aria-pressed="false" data-clip="assets/rex-confighub-20s-demo.mp4?v=4" data-poster="assets/rex-live-catch-poster.png?v=4">16s .env Catch</button>
+              <button type="button" aria-pressed="false" data-clip="assets/env-share-proxy-demo.mp4?v=1" data-poster="assets/env-share-proxy-poster.png?v=1">15s Share .env</button>
+              <button type="button" aria-pressed="false" data-clip="assets/vercel-stripe-guard-demo.mp4?v=1" data-poster="assets/vercel-stripe-guard-poster.png?v=1">15s Vercel/Stripe</button>
+            </div>
+            <a class="watch-all" href="brief/trust.html">Full test data →</a>
+          </div>
+        </div>
       </div>
-      <div class="card-links">
-        <a href="docs/examples/walkthroughs/story-29-share-working-env.html">Two-laptop walkthrough →</a>
-      </div>
-    </article>
-
-    <article class="editorial-card" id="sandbox-and-oci">
-      <div>
-        <p class="card-tag">Approve a release</p>
-        <h3>Shared staging &amp; prod sign-off</h3>
-        <p class="card-req">Cloud Hub (<code>cub local push</code>) when ready</p>
-        <p>Keep staging running when your laptop is shut, require human approval before prod ships, or manage fleets.</p>
-      </div>
-      <div class="card-links">
-        <a href="brief/index.html">3-min brief →</a>
-        <a href="brief/trust.html">Trust &amp; A/B data</a>
-      </div>
-    </article>
-  </div>
-
-  <section class="watch-box" id="watch" aria-label="78-second live overview video">
-    <div class="watch-top">
-      <p class="watch-kicker">Live overview · 1 min 18 sec · Four real runs</p>
-      <span class="watch-meta">440-session A/B: 144/190 → 0/190 silent reverts · <a href="brief/trust.html">Full test data</a></span>
-    </div>
-    <video class="watch-player" id="hero-video" controls playsinline preload="metadata" poster="assets/confighub-overview-poster.png?v=1">
-      <source src="assets/confighub-overview-90s.mp4?v=1" type="video/mp4">
-    </video>
-    <div class="watch-bar">
-      <div class="watch-tabs" role="group" aria-label="Switch demo clip">
-        <button type="button" aria-pressed="true" data-clip="assets/confighub-overview-90s.mp4?v=1" data-poster="assets/confighub-overview-poster.png?v=1">1:18 Overview</button>
-        <button type="button" aria-pressed="false" data-clip="assets/rex-quota-rollover-demo.mp4?v=1" data-poster="assets/rex-quota-rollover-poster.png?v=1">16s Quota Handoff</button>
-        <button type="button" aria-pressed="false" data-clip="assets/rex-confighub-20s-demo.mp4?v=4" data-poster="assets/rex-live-catch-poster.png?v=4">16s .env Catch</button>
-        <button type="button" aria-pressed="false" data-clip="assets/env-share-proxy-demo.mp4?v=1" data-poster="assets/env-share-proxy-poster.png?v=1">15s Share .env</button>
-        <button type="button" aria-pressed="false" data-clip="assets/vercel-stripe-guard-demo.mp4?v=1" data-poster="assets/vercel-stripe-guard-poster.png?v=1">15s Vercel/Stripe</button>
-      </div>
-      <a class="watch-all" href="brief/demos.html">All demos →</a>
-    </div>
+    </details>
   </section>
 
   <div class="agent-strip">
-    <p class="agent-strip-text"><strong>Point your agent here:</strong> <a href="mini.md"><code>mini.md</code></a> · <a href="llms.txt"><code>llms.txt</code></a> · <a href="catalog.json"><code>catalog.json</code></a> · <a href="brief/with/index.md"><code>brief/with/index.md</code></a> · <a href="brief/reference.html">CLI &amp; Specs</a> · <a href="brief/starters.html">17 Starters</a></p>
+    <p class="agent-strip-text"><strong>For agents &amp; docs:</strong> <a href="mini.md"><code>mini.md</code></a> · <a href="llms.txt"><code>llms.txt</code></a> · <a href="catalog.json"><code>catalog.json</code></a> · <a href="brief/trust.html">Trust &amp; evidence</a> · <a href="brief/starters.html">17 Starters</a> · <a href="brief/reference.html">CLI Reference</a></p>
   </div>
 
   <footer class="foot">
@@ -800,24 +884,15 @@ Earlier session raised this to 48 because Monday carrier scans lag. Has the carr
 </main>
 <script>
 const ruleStates = {
-  '48': {
-    summary: '<strong>Live (<code>LATE_ORDER_HOURS=48</code>):</strong> 4 overdue orders matched to open tickets; Monday carrier lags filtered out.',
-    pill: 'Live untouched · 4 cases'
-  },
-  '24': {
-    summary: '<strong>Preview (<code>LATE_ORDER_HOURS=24</code>):</strong> 7 cases (+3 Monday-scan orders). Agent recalled why 48h existed; drafted replies unsent.',
-    pill: 'Preview diff · +3 cases'
-  }
+  '48': '<strong>Live (<code>LATE_ORDER_HOURS=48</code>):</strong> 4 overdue orders matched; Monday carrier lags filtered out.',
+  '24': '<strong>Preview (<code>LATE_ORDER_HOURS=24</code>):</strong> 7 cases (+3 Monday-scan orders). Agent recalled why 48h existed; live untouched.'
 };
 document.querySelectorAll('[data-rule]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const state = ruleStates[btn.dataset.rule];
-    if (!state) return;
+    const html = ruleStates[btn.dataset.rule];
+    if (!html) return;
     document.querySelectorAll('[data-rule]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    document.getElementById('rule-summary').innerHTML = state.summary;
-    document.getElementById('rule-pill').textContent = state.pill;
-    const casesEl = document.getElementById('sample-cases');
-    if (casesEl && btn.dataset.rule === '24') casesEl.open = true;
+    document.getElementById('rule-summary').innerHTML = html;
   });
 });
 
@@ -825,7 +900,11 @@ function wireTabBox(box, persistKey, persistValues) {
   const tabs = box.querySelectorAll('[data-tab]');
   const panes = box.querySelectorAll('[data-pane]');
   function selectTab(target) {
-    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === target)));
+    tabs.forEach((t) => {
+      if (t.getAttribute('role') === 'tab') {
+        t.setAttribute('aria-selected', String(t.dataset.tab === target));
+      }
+    });
     panes.forEach((p) => { p.hidden = p.dataset.pane !== target; });
   }
   if (persistKey) {
@@ -855,6 +934,16 @@ if (window.location.hash === '#ask-ai' && selectInstallTab) {
   selectInstallTab('agent');
 }
 
+// Auto-open disclosure when navigating directly to its anchor
+function openHashDisclosure() {
+  const id = window.location.hash.replace(/^#/, '');
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (el && el.tagName === 'DETAILS') el.open = true;
+}
+openHashDisclosure();
+window.addEventListener('hashchange', openHashDisclosure);
+
 document.querySelectorAll('[data-clip]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const video = document.getElementById('hero-video');
@@ -869,24 +958,9 @@ document.querySelectorAll('[data-clip]').forEach((btn) => {
   });
 });
 
-const catchLink = document.getElementById('watch-env-catch');
-if (catchLink) {
-  catchLink.addEventListener('click', (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const clip = Array.from(document.querySelectorAll('[data-clip]')).find(
-      (button) => button.dataset.clip === catchLink.getAttribute('href')
-    );
-    if (!clip) return;
-    event.preventDefault();
-    clip.click();
-    document.getElementById('hero-video').focus({ preventScroll: true });
-    document.getElementById('watch').scrollIntoView({ behavior: 'smooth' });
-  });
-}
-
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const container = btn.closest('.install-cmd, .prompt-box, .mini-prompt');
+    const container = btn.closest('.install-cmd, .mini-prompt, .onboard-pane, .panel-pane');
     const code = container ? container.querySelector('code') : null;
     if (!code) return;
     navigator.clipboard.writeText(code.textContent.trim()).then(() => {
@@ -900,7 +974,7 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
 const copyExampleBtn = document.getElementById('copy-example-link');
 if (copyExampleBtn) {
   copyExampleBtn.addEventListener('click', () => {
-    const url = 'https://confighub.github.io/helm-expt/ai-agents/#use-the-answer';
+    const url = new URL('docs/evidence.html#before-changing-a-setting-back', window.location.href).href;
     navigator.clipboard.writeText(url).then(() => {
       const orig = copyExampleBtn.textContent;
       copyExampleBtn.textContent = 'Link copied ✓';
