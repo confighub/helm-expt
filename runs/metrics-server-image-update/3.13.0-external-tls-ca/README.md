@@ -21,3 +21,5 @@ The direct-apply trial deliberately exposed a trust mismatch. It tests recovery 
 ## Installer diagnosis
 
 A second live trial used the build from [installer PR #124](https://github.com/confighub/installer/pull/124). The explicit check identified a CA mismatch, an incorrect Service hostname, a missing serving Secret and an unreachable target. After the correct CA was delivered, the check verified the serving certificate on a fresh connection. The same install request assessed the target and stopped before any ConfigHub Unit changed. The external TLS preset still requires review before an image update. [Commands and results](installer-trust-check.json)
+
+The [released v0.7.2 replay](../../installer-release-verification/v0.7.2/README.md) repeats the check and install requests with the public plugin and adds a Secret missing its private key.

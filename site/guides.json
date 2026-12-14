@@ -324,11 +324,11 @@
       "id": "byo-charts",
       "group": "helm-questions",
       "groupTitle": "Helm questions",
-      "title": "Render your own chart to exact objects, adapt them as data, and keep them",
-      "summary": "Render your own chart and values, an AI-written one included, then check, diff, adapt a field, and keep the reviewed objects for your own Argo CD or Flux.",
+      "title": "Check what a Helm change will do to your app",
+      "summary": "Compare two NGINX configurations to spot an exposed Service and a literal API key. Then try your own Helm change.",
       "state": "published",
       "address": "https://confighub.github.io/helm-expt/site/d/docs/user/workshop-byo-charts-guide.html",
-      "firstCommand": "helm template nginx oci://registry-1.docker.io/bitnamicharts/nginx --version 24.0.2 --namespace nginx --values examples/byo-helm-values/reviewed-values.yaml --output-dir ./rendered",
+      "firstCommand": "cub config diff data/byo-helm-values-review/proposed-render.yaml data/byo-helm-values-review/reviewed-render.yaml --summary",
       "next": {
         "address": "https://confighub.github.io/helm-expt/site/d/docs/user/workshop-byo-charts-guide.html"
       }
