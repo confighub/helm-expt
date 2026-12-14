@@ -894,7 +894,8 @@ the app adapted: Traefik's class, a secret through external-secrets
       <p>The app told the platform what it had to be, and the platform grew by one service to carry it. <a href="./put-an-app-on-a-platform.html#demo">Apps</a> walks the same negotiation step by step.</p>
       <h3>A Kubara platform becomes a stack</h3>
       <p>When a Kubara platform already exists, its own output becomes a stack, rendered with the values Kubara generated. The check then judges the platform you actually have rather than the catalog's copy of its parts. A platform, as <a href="./stack.html#what-a-stack-is">Stacks and fleets</a> defines it, is what a stack becomes once it runs under governance with apps on it.</p>
-      <pre class="terminal-body"><code><span class="term-prompt">$</span> kubara --work-dir . --config-file config.yaml --env-file .env generate --helm
+      <pre class="terminal-body"><code><span class="term-comment"># Kubara v0.19+; on v0.15-v0.18 also pass --env-file .env</span>
+<span class="term-prompt">$</span> kubara --work-dir . --config-file config.yaml generate --helm
 
 <span class="term-prompt">$</span> cub stack from-kubara . --app shop-web-kubara
 renders each umbrella chart with its values; one owner per object
