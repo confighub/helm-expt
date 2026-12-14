@@ -827,7 +827,7 @@
       <h2 id="stays-adds">1. What stays Kubara, and what ConfigHub adds</h2>
       <div class="card"><table>
         <thead><tr><th>Kubara stays</th><th>ConfigHub adds</th></tr></thead>
-        <tbody><tr><td>Ordered catalogs, ServiceDefinitions, config.yaml, values overlays, generated platform files, hub/spoke intent</td><td>A base for each component and a variant for each cluster, holding each service as Kubara's hub delivers it, with the Workshop Catalog's evidence for each pinned chart version</td></tr><tr><td>Git as the portable platform hand-off</td><td>After handover, each cluster's approved release, served as OCI from ConfigHub; hand-back returns delivery to Git</td></tr><tr><td>Argo CD as the cluster reconciler</td><td>A rollout workflow for each component: stages in order, an approval before each release, and a Healthy gate that reads argobot's live status</td></tr></tbody>
+        <tbody><tr><td>Ordered catalogs, ServiceDefinitions, config.yaml, values overlays, generated platform files, hub/spoke intent</td><td>A base for each component and a variant for each cluster, holding each service as Kubara's hub delivers it, with the Workshop Catalog's evidence for each pinned chart version</td></tr><tr><td>Git as the portable platform hand-off</td><td>After handover, each cluster's approved release, served as OCI from ConfigHub; hand-back returns delivery to Git</td></tr><tr><td>Argo CD as the cluster reconciler</td><td>A rollout workflow for each component: stages in order, an approval before each release, and a Healthy gate that reads k8sbot's live status</td></tr></tbody>
       </table></div>
       <style>
         table { border-collapse: collapse; width: 100%; }
