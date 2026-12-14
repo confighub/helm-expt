@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Check what a Helm change will do to your app · ConfigHub Workshop</title>
-  <meta name="description" content="Check what a Helm change will do to your app: a repository document from the helm-expt proof corpus, rendered for the site.">
+  <title>Can I update my app without reinstalling it? · ConfigHub Workshop</title>
+  <meta name="description" content="Can I update my app without reinstalling it?: a repository document from the helm-expt proof corpus, rendered for the site.">
   <link rel="canonical" href="https://confighub.github.io/helm-expt/site/d/docs/user/workshop-byo-charts-guide.html">
   <link rel="sitemap" type="application/xml" href="https://confighub.github.io/helm-expt/site/sitemap.xml">
   <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub Workshop LLM index">
-  <meta property="og:title" content="Check what a Helm change will do to your app · ConfigHub Workshop">
-  <meta property="og:description" content="Check what a Helm change will do to your app: a repository document from the helm-expt proof corpus, rendered for the site.">
+  <meta property="og:title" content="Can I update my app without reinstalling it? · ConfigHub Workshop">
+  <meta property="og:description" content="Can I update my app without reinstalling it?: a repository document from the helm-expt proof corpus, rendered for the site.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://confighub.github.io/helm-expt/site/d/docs/user/workshop-byo-charts-guide.html">
   <style>
@@ -694,33 +694,72 @@
 <div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="../../../index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="../../../packages.html">Packages</a><a href="../../../../ai-agents/">Coding Agents</a><a href="../../../charts/index.html">Configs</a><a href="../../../stack.html">Stacks</a><a href="../../../apps.html">Apps</a><a href="../../../plugins.html">Plugins</a><a href="../../../guides.html">Guides</a><a href="../../../docs.html">Docs</a><a class="nav-cta" href="../../../confighub.html">ConfigHub Server</a></span></nav></div></div>
 <div class="cw-layout no-toc cw-guide">
 <nav class="cw-sidebar" aria-label="Sections"><p class="cw-nav-title"><strong><a href="../../../index.html#popular-examples">Five K8s use cases</a></strong></p><ul><li><a href="../../../try-aicr.html">1. GPU Fleets</a></li><li><a href="../../../try.html">2. AI Sandbox on K8s</a></li><li><a href="../../../why-did-helm-ignore-my-values.html">3. AI Operations for K8s</a></li><li><a href="../../../compose-a-stack.html">4. Agentic Platform</a></li><li><a href="../../../charts/index.html">5. Browse the Catalog</a></li></ul>
-      <p class="cw-nav-title"><strong>In this Guide</strong></p><ul><li><a href="../../../guides.html">All Guides</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#assess-an-image-change-for-your-own-app">Assess an image change for your own app</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#set-up-the-pinned-tooling">Set up the pinned tooling</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#1-render-your-chart-and-see-what-it-needs">1. Render your chart and see what it needs</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#2-see-exactly-what-your-ai-changed">2. See exactly what your AI changed</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#3-adapt-a-field-the-chart-does-not-expose">3. Adapt a field the chart does not expose</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#4-keep-the-reviewed-objects-and-let-your-existing-gitops-deliver-them">4. Keep the reviewed objects and let your existing GitOps deliver them</a></li></ul>
+      <p class="cw-nav-title"><strong>In this Guide</strong></p><ul><li><a href="../../../guides.html">All Guides</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#check-an-app-already-installed-through-confighub">Check an app already installed through ConfigHub</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#apply-the-image-patch">Apply the image patch</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#other-starting-points">Other starting points</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#assess-an-image-change-for-your-own-app">Assess an image change for your own app</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#set-up-the-pinned-tooling">Set up the pinned tooling</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#1-render-your-chart-and-see-what-it-needs">1. Render your chart and see what it needs</a></li></ul>
       <p class="cw-nav-title"><strong><a href="../../../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../../../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
       <p class="cw-nav-title"><strong><a href="../../../ai.html">AI: Claude and Codex patterns</a></strong></p><ul><li><a href="../../../ai.html#install-skill">Set up my AI agent</a></li><li><a href="../../../ask.html">Check my charts and values</a></li></ul>
       <p class="cw-nav-title"><strong><a href="../../../confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p><ul><li><a href="../../../deploy-one-thing.html">Deploy one thing</a></li><li><a href="../../../how-it-works.html">Promotions and Pipelines</a></li></ul>
-<details><summary>More in this Guide</summary><ul><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#check-your-agent-the-same-way-every-time">Check your agent the same way every time</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#give-an-assistant-the-whole-path">Give an assistant the whole path</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#know-what-this-guide-does-not-settle">Know what this Guide does not settle</a></li></ul></details></nav>
+<details><summary>More in this Guide</summary><ul><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#2-see-exactly-what-your-ai-changed">2. See exactly what your AI changed</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#3-adapt-a-field-the-chart-does-not-expose">3. Adapt a field the chart does not expose</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#4-keep-the-reviewed-objects-and-let-your-existing-gitops-deliver-them">4. Keep the reviewed objects and let your existing GitOps deliver them</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#check-your-agent-the-same-way-every-time">Check your agent the same way every time</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#give-an-assistant-the-whole-path">Give an assistant the whole path</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#know-what-this-guide-does-not-settle">Know what this Guide does not settle</a></li></ul></details></nav>
 <div class="cw-content" id="cw-content" tabindex="-1">
 <details class="cw-mobile-nav"><summary>In this Guide</summary><p class="cw-nav-title"><strong><a href="../../../index.html#popular-examples">Five K8s use cases</a></strong></p><ul><li><a href="../../../try-aicr.html">1. GPU Fleets</a></li><li><a href="../../../try.html">2. AI Sandbox on K8s</a></li><li><a href="../../../why-did-helm-ignore-my-values.html">3. AI Operations for K8s</a></li><li><a href="../../../compose-a-stack.html">4. Agentic Platform</a></li><li><a href="../../../charts/index.html">5. Browse the Catalog</a></li></ul>
-      <p class="cw-nav-title"><strong>In this Guide</strong></p><ul><li><a href="../../../guides.html">All Guides</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#assess-an-image-change-for-your-own-app">Assess an image change for your own app</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#set-up-the-pinned-tooling">Set up the pinned tooling</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#1-render-your-chart-and-see-what-it-needs">1. Render your chart and see what it needs</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#2-see-exactly-what-your-ai-changed">2. See exactly what your AI changed</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#3-adapt-a-field-the-chart-does-not-expose">3. Adapt a field the chart does not expose</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#4-keep-the-reviewed-objects-and-let-your-existing-gitops-deliver-them">4. Keep the reviewed objects and let your existing GitOps deliver them</a></li></ul>
+      <p class="cw-nav-title"><strong>In this Guide</strong></p><ul><li><a href="../../../guides.html">All Guides</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#check-an-app-already-installed-through-confighub">Check an app already installed through ConfigHub</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#apply-the-image-patch">Apply the image patch</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#other-starting-points">Other starting points</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#assess-an-image-change-for-your-own-app">Assess an image change for your own app</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#set-up-the-pinned-tooling">Set up the pinned tooling</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#1-render-your-chart-and-see-what-it-needs">1. Render your chart and see what it needs</a></li></ul>
       <p class="cw-nav-title"><strong><a href="../../../guides.html#guides-deep-dives">Deep Dives</a></strong></p><ul><li><a href="../../../d/docs/user/model-and-vocabulary.html">How the model works</a></li><li><a href="../../../d/docs/user/model-and-vocabulary.html#words">What our words mean</a></li><li><a href="../../../ai-chaos-in-production.html">Can AI fix my Sveltos fleet?</a></li></ul>
       <p class="cw-nav-title"><strong><a href="../../../ai.html">AI: Claude and Codex patterns</a></strong></p><ul><li><a href="../../../ai.html#install-skill">Set up my AI agent</a></li><li><a href="../../../ask.html">Check my charts and values</a></li></ul>
       <p class="cw-nav-title"><strong><a href="../../../confighub.html#start-managing">ConfigHub: Deploy and manage</a></strong></p><ul><li><a href="../../../deploy-one-thing.html">Deploy one thing</a></li><li><a href="../../../how-it-works.html">Promotions and Pipelines</a></li></ul>
-<details><summary>More in this Guide</summary><ul><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#check-your-agent-the-same-way-every-time">Check your agent the same way every time</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#give-an-assistant-the-whole-path">Give an assistant the whole path</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#know-what-this-guide-does-not-settle">Know what this Guide does not settle</a></li></ul></details></details>
+<details><summary>More in this Guide</summary><ul><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#2-see-exactly-what-your-ai-changed">2. See exactly what your AI changed</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#3-adapt-a-field-the-chart-does-not-expose">3. Adapt a field the chart does not expose</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#4-keep-the-reviewed-objects-and-let-your-existing-gitops-deliver-them">4. Keep the reviewed objects and let your existing GitOps deliver them</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#check-your-agent-the-same-way-every-time">Check your agent the same way every time</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#give-an-assistant-the-whole-path">Give an assistant the whole path</a></li><li><a href="../../../d/docs/user/workshop-byo-charts-guide.html#know-what-this-guide-does-not-settle">Know what this Guide does not settle</a></li></ul></details></details>
   <header class="hero human-hero">
     
-    <h1>Check what a Helm change will do to your app</h1>
-    <p class="lead">You asked for three NGINX replicas and a way for the app to read an API key. The proposed Helm values did both. They also exposed the Service through a load balancer and put the key directly in the Deployment. Would you have spotted that in the values file? You can also <a href="../../../../docs/user/workshop-byo-charts-guide.md">view this as a markdown file</a>.</p>
+    <h1>Can I update my app without reinstalling it?</h1>
+    <p class="lead">Yes. We updated the Metrics Server image from v0.8.0 to v0.8.1 without reinstalling it. Here’s how to check your installation before changing anything.</p>
   </header>
   <main>
     <article class="doc-body">
 
-<p>Workshop lets you compare the Kubernetes objects Helm produces. You can see which parts of a change to keep, what to send back for review, and which questions need a live cluster. Start on your laptop. You can use <code>cub</code> yourself or <a href="#give-an-assistant-the-same-assessment">give the task to your assistant</a>.</p>
-<p><b>Try the NGINX example.</b> From the <a href="https://github.com/confighub/helm-expt">Workshop checkout</a> with the <a href="#set-up-the-pinned-tooling">Workshop plugin installed</a>, run:</p>
-<p class="install-cub-note">New to <code>cub</code>? <a href="../../../try.html#install-cub">Install the cub CLI</a> first. Public catalog packages pull and render anonymously, and you sign in only once a command saves or changes ConfigHub data.</p>
-  <pre><code>cub config diff data/byo-helm-values-review/proposed-render.yaml data/byo-helm-values-review/reviewed-render.yaml --summary</code></pre>
-<p>Look for <b>2 changed, 3 unchanged</b>. The reviewed version keeps the three replicas, reads the key from a Secret and keeps the Service internal. Both versions have five objects. You learn what matters by reading the changed fields. This comparison needs no account or cluster. <a href="#2-see-exactly-what-your-ai-changed">Inspect the Deployment and Service changes</a>.</p>
-<p><b>Choose your starting point</b></p>
-<ul><li><b>I have a chart and values.</b> <a href="#1-render-your-chart-and-see-what-it-needs">Render them and see what my app needs</a>.</li><li><b>I have two versions.</b> <a href="#assess-an-image-change-for-your-own-app">Check whether I got just the change I asked for</a>.</li><li><b>Can I update my installed app without reinstalling?</b> <a href="#check-an-app-already-installed-through-confighub">Check what is already serving and who should deliver the change</a>.</li><li><b>Metrics Server stopped serving metrics after a certificate change.</b> <a href="#read-trust-evidence-separately">Check its serving certificate</a>.</li><li><b>I want to keep an approved change.</b> <a href="#4-keep-the-reviewed-objects-and-let-your-existing-gitops-deliver-them">Save it in ConfigHub and deliver it through my existing controller</a>.</li></ul>
+<h2 id="check-an-app-already-installed-through-confighub">Check an app already installed through ConfigHub</h2>
+<p>For Metrics Server 3.13.0 with the default settings, enter your Space and cluster context below. You’ll need <a href="https://confighub.github.io/helm-expt/site/try.html#install-cub">cub</a> and the <a href="#install-the-plugin">installer plugin</a>.</p>
+<pre><code>space=my-metrics
+cluster=my-cluster
+cub installer check metrics-server \
+  --space &quot;$space&quot; --kube-context &quot;$cluster&quot;</code></pre>
+<p>Read the last two lines: <b>Update without reinstalling</b> and <b>Next</b>.</p>
+<ul><li><b>Already up to date.</b> The new image is running and serving fresh metrics. Stop here.</li><li><b>An image-only update is a candidate.</b> You can patch this installation. Continue below.</li><li><b>Waiting for delivery.</b> ConfigHub has a change that the cluster hasn’t received yet. Check your release and wait for delivery.</li><li><b>The installer can’t tell yet.</b> Leave the installation in place. Follow <b>Next</b> to find what it couldn’t verify, then check again.</li></ul>
+<h2 id="apply-the-image-patch">Apply the image patch</h2>
+<p>Run this only if the check offers the update and you want to proceed. The installer checks again, then records the new image in ConfigHub.</p>
+<pre><code>image=registry.k8s.io/metrics-server/metrics-server
+cub installer install metrics-server-metrics-server:3.13.0 \
+  --space &quot;$space&quot; --kube-context &quot;$cluster&quot; \
+  --set-image &quot;$image=$image:v0.8.1&quot;</code></pre>
+<p><b>Publish and deliver that ConfigHub release</b> through your usual route. Until delivery, the old image can still be running. Then repeat the first check.</p>
+<p>In our trial Kubernetes replaced the Pod and kept the same Deployment and Service. Metrics Server served fresh metrics. Running the install command again returned “Already up to date.” <a href="https://github.com/confighub/helm-expt/blob/main/runs/metrics-server-image-update/3.13.0-default/receipt.json">See the before and after</a>.</p>
+<h2 id="other-starting-points">Other starting points</h2>
+<details>
+<summary>I need the installer plugin</summary>
+<h3 id="install-the-plugin">Install the plugin</h3>
+<pre><code>cub plugin install confighub/installer@v0.7.2</code></pre>
+</details>
+<details>
+<summary>I use NGINX, Flux or Argo CD</summary>
+<h3 id="check-a-web-app">Check a web app</h3>
+<p>For a ConfigHub-installed HTTP app such as NGINX, check the image <b>and the page it serves</b>. Use the installed package name and version, the Service name, the new image pinned by digest, and the SHA-256 of a response you already trust. This check supports a default preset with a single ready backend and one matching Deployment container.</p>
+<pre><code>cub installer check &quot;$package&quot; --space &quot;$space&quot; --kube-context &quot;$cluster&quot; \
+  --set-image &quot;$repository=$pinned_image&quot; --http-service &quot;$service&quot; \
+  --expect-body-sha256 &quot;$expected_sha256&quot;</code></pre>
+<p>The default request is <code>GET /</code> on port 80. Use <code>--http-path</code> or <code>--http-port</code> for a different endpoint.</p>
+<p>If the expected page comes from the requested image, you’re done. If <b>Next</b> offers a directly managed update, use the same arguments with <code>install</code>, deliver the release, and check again. If Flux or Argo CD owns delivery, change its source and let it reconcile. <a href="https://github.com/confighub/helm-expt/blob/main/runs/installer-release-verification/v0.7.1/README.md">NGINX trials with Flux and Argo CD</a>.</p>
+</details>
+<details>
+<summary>I supply my own Metrics Server certificate</summary>
+<h3 id="read-trust-evidence-separately">Read trust evidence separately</h3>
+<p>If Metrics Server stops serving metrics after a certificate change, check the installed trust before considering a reinstall. With installer v0.7.2 and the Metrics Server 3.13.0 <code>external-tls-ca</code> preset, run:</p>
+<pre><code>cub installer check metrics-server --space &quot;$space&quot; --kube-context &quot;$cluster&quot; --json</code></pre>
+<p>Read <code>found</code>, <code>decision</code> and <code>next</code>. The check opens a fresh TLS connection to one backend of the registered Service, using the Service DNS name and the CA in the live APIService. It needs permission to read the serving Secret and port-forward to a Pod.</p>
+<table><thead><tr><th>Decision</th><th>What to do next</th></tr></thead><tbody><tr><td><code>serving-ca-mismatch</code></td><td>Confirm the CA rotation with the certificate owner. If it was intended, supply the trusted CA as base64-encoded PEM in <code>apiServiceCaBundle</code>, deliver the resulting <code>APIService.spec.caBundle</code>, and check again.</td></tr>
+<tr><td><code>serving-hostname-mismatch</code></td><td>Check the registered Service name and use a certificate valid for its DNS name.</td></tr>
+<tr><td><code>missing-serving-secret</code> or <code>incomplete-serving-secret</code></td><td>Restore the expected serving Secret with both <code>tls.crt</code> and <code>tls.key</code> in the selected namespace.</td></tr>
+<tr><td><code>target-unavailable</code></td><td>Check the context, connectivity and read permissions. The Secret’s presence is still unknown.</td></tr></tbody></table>
+<p>When <code>found</code> confirms a verified handshake, <code>decision</code> stays <code>inspect</code>. Trust is verified for that backend. An image change on this preset still requires review, and the install command stops before writing. To check that the aggregated API also serves current metrics, read <code>kubectl get --raw /apis/metrics.k8s.io/v1beta1/nodes</code> and inspect the sample timestamp. <a href="https://github.com/confighub/helm-expt/blob/main/runs/installer-release-verification/v0.7.2/README.md">Released-plugin trial</a></p>
+</details>
+<details>
+<summary>I have Helm files and want to review a change</summary>
 <h2 id="assess-an-image-change-for-your-own-app">Assess an image change for your own app</h2>
 <p>Suppose you ask an agent to pin the cert-manager controller image. In our trial one proposal also added a CPU request of <code>150m</code>. That affects where Kubernetes can schedule the Pod. Hold that proposal until you decide whether you want the extra change.</p>
 <h3 id="compare-the-files-locally">Compare the files locally</h3>
@@ -731,36 +770,22 @@ review_dir=&quot;$(mktemp -d)&quot;
 cub config diff &quot;$before&quot; &quot;$candidate&quot; --json --exit-code --out &quot;$review_dir/assessment-diff.json&quot;</code></pre>
 <p>Open the new report. Exit 0 means the files compare equal. Exit 1 with a fresh report means they differ. An error without a report leaves the comparison incomplete.</p>
 <ol><li><b>Check the baseline.</b> Match <code>before.sha256</code> to the trusted file hash if you have one. A sample render can demonstrate a difference. An installed-state claim needs the actual installed baseline.</li><li><b>Read every entry in <code>changes</code>.</b> Expand any lists. For an image pin, check the exact container and new digest. Call out any other field, object addition or removal.</li><li><b>Decide.</b> If the only edit matches the request, the file review is complete. If something else changed, separate it or ask the owner to approve it. The report’s <code>notChecked</code> section lists what still needs other evidence.</li></ol>
-<h3 id="check-an-app-already-installed-through-confighub">Check an app already installed through ConfigHub</h3>
-<p><b>Can I make this image change without reinstalling my app?</b> First check what is already running. For a simple HTTP app, the installer can follow its Service to a single ready backend, read the running digest and check the response. This path covers the default preset with one matching Deployment container and no extra components or setup prerequisites.</p>
-<p>Install the <a href="https://github.com/confighub/installer/releases/tag/v0.7.2">v0.7.2 plugin</a>:</p>
-<pre><code>cub plugin install confighub/installer@v0.7.2
-cub installer version</code></pre>
-<p>Use your installed package’s <code>name:version</code>, ConfigHub Space, Kubernetes context and Service. Set <code>repository</code> and <code>pinned_image</code> to the image repository and requested digest-pinned reference. Take <code>expected_sha256</code> from an independently verified response. The default request is <code>GET /</code> on port 80. Use <code>--http-path</code> or <code>--http-port</code> if needed.</p>
-<pre><code>cub installer check &quot;$package&quot; --space &quot;$space&quot; --kube-context &quot;$cluster&quot; \
-  --set-image &quot;$repository=$pinned_image&quot; --http-service &quot;$service&quot; \
-  --expect-body-sha256 &quot;$expected_sha256&quot; --json</code></pre>
-<p>Read <code>decision</code> and <code>next</code> to choose what to do.</p>
-<ul><li><b>Already up to date</b> (<code>up-to-date</code>). The requested image is serving the expected page. You can stop.</li><li><b>Directly managed, with a proposed image update</b> (<code>preview-candidate</code>). Review the proposal. To make that change, repeat the command with <code>install</code> in place of <code>check</code> and omit <code>--json</code>. Deliver the updated ConfigHub release and check again.</li><li><b>Flux or Argo CD owns delivery.</b> Change the owning source and let the controller deliver it. Then check again. The <a href="https://github.com/confighub/helm-expt/blob/main/runs/installer-release-verification/v0.7.1/README.md">controller trials with v0.7.1</a> show the same check returning <code>up-to-date</code> after delivery.</li><li><b>Anything else.</b> Follow <code>next</code> to find what still needs attention before changing the installation.</li></ul>
-<h3 id="read-trust-evidence-separately">Read trust evidence separately</h3>
-<p>If Metrics Server stops serving metrics after a certificate change, check the installed trust before considering a reinstall. With installer v0.7.2 and the Metrics Server 3.13.0 <code>external-tls-ca</code> preset, run:</p>
-<pre><code>cub installer check metrics-server --space &quot;$space&quot; --kube-context &quot;$cluster&quot; --json</code></pre>
-<p>Read <code>found</code>, <code>decision</code> and <code>next</code>. The check opens a fresh TLS connection to one backend of the registered Service, using the Service DNS name and the CA in the live APIService. It needs permission to read the serving Secret and port-forward to a Pod.</p>
-<table><thead><tr><th>Decision</th><th>What to do next</th></tr></thead><tbody><tr><td><code>serving-ca-mismatch</code></td><td>Confirm the CA rotation with the certificate owner. If it was intended, supply the trusted CA as base64-encoded PEM in <code>apiServiceCaBundle</code>, deliver the resulting <code>APIService.spec.caBundle</code>, and check again.</td></tr>
-<tr><td><code>serving-hostname-mismatch</code></td><td>Check the registered Service name and use a certificate valid for its DNS name.</td></tr>
-<tr><td><code>missing-serving-secret</code> or <code>incomplete-serving-secret</code></td><td>Restore the expected serving Secret with both <code>tls.crt</code> and <code>tls.key</code> in the selected namespace.</td></tr>
-<tr><td><code>target-unavailable</code></td><td>Check the context, connectivity and read permissions. The Secret’s presence is still unknown.</td></tr></tbody></table>
-<p>When <code>found</code> confirms a verified handshake, <code>decision</code> stays <code>inspect</code>. Trust is verified for that backend. An image change on this preset still requires review, and the install command stops before writing. To check that the aggregated API also serves current metrics, read <code>kubectl get --raw /apis/metrics.k8s.io/v1beta1/nodes</code> and inspect the sample timestamp. <a href="https://github.com/confighub/helm-expt/blob/main/runs/installer-release-verification/v0.7.2/README.md">Released-plugin trial</a></p>
+</details>
+<details>
+<summary>I want my assistant to check the change</summary>
 <h3 id="give-an-assistant-the-same-assessment">Give an assistant the same assessment</h3>
-<pre><code>I asked for one image change. Compare my baseline and candidate manifests
-with cub config diff. I’ll give you the Deployment, container and new digest.
-Show me the requested change and every other edit. Tell me whether to keep
-the proposal or send it back, and why. Say what the files alone can prove.
+<pre><code>Can I update this app without reinstalling it? Ask me which image I want,
+which ConfigHub Space holds the app, and which Kubernetes context to check.
+Use the read-only installer check for my app. Tell me what is running and
+whether to update, wait for delivery, or stop. Explain any missing evidence.
+Leave the installation unchanged.
 
-If I give you my installed package, Space, Kubernetes context, Service and
-expected response checksum, use cub installer check to see what is serving.
-For Metrics Server with external TLS, use the trust check above. Explain the
-next action in plain English. Leave the app and cluster unchanged.</code></pre>
+If I only have manifest files, compare them locally. Show the image change I
+asked for and anything else that changed. Tell me what still needs checking
+on the cluster.</code></pre>
+</details>
+<details>
+<summary>Walk through the NGINX Helm example from start to finish</summary>
 <h2 id="set-up-the-pinned-tooling">Set up the pinned tooling</h2>
 <p>For the local comparison, <a href="https://docs.confighub.com/get-started/setup/#install-the-cli">install cub</a> and add the Workshop plugin:</p>
 <pre><code>cub plugin install confighub/cub-workshop@v0.6.61</code></pre>
@@ -775,6 +800,9 @@ cub config check ./rendered-nginx.yaml</code></pre>
 <p><b>Look for</b> exit <code>0</code> and five objects in the <code>nginx</code> namespace: a Deployment, NetworkPolicy, PodDisruptionBudget, Service, and ServiceAccount. The report lists <code>nginx</code> as a namespace that must already exist. The counters for CRDs, hooks, setup Jobs, and admission webhooks that need certificates are zero. <a href="../../../../data/byo-helm-values-review/review.yaml">Retained object list</a></p>
 <p>The Deployment also expects the <code>ai-provider-credentials</code> Secret through <code>envFrom</code>. Check that dependency separately before delivery. The local report does not establish whether the destination has the Secret, accepts the objects, or supplies the APIs they need. <a href="../../../../data/config-workshop-command-contract/helm/promoted-workshop-result.json">Recorded target facts</a></p>
 <h2 id="2-see-exactly-what-your-ai-changed">2. See exactly what your AI changed</h2>
+<p>You asked for three NGINX replicas and a way to read an API key. The proposed values also made the Service public and put the key in the Deployment. The reviewed version keeps the Service internal and reads the key from a Secret.</p>
+<pre><code>cub config diff data/byo-helm-values-review/proposed-render.yaml data/byo-helm-values-review/reviewed-render.yaml --summary</code></pre>
+<p>Look for <b>2 changed, 3 unchanged</b>.</p>
 <p><b>Did the proposal change anything you did not expect?</b> Compare the original proposal with the reviewed render. A values diff shows what someone changed in the inputs. The object diff shows what the chart produced in response.</p>
 <pre><code>cub config diff data/byo-helm-values-review/proposed-render.yaml data/byo-helm-values-review/reviewed-render.yaml --json --exit-code --out byo-values-diff.json</code></pre>
 <p><b>Look for</b> exit <code>1</code> with a JSON report, which means the files differ. Of the five objects, the Deployment and Service changed. Three were unchanged.</p>
@@ -820,6 +848,8 @@ read-only previews. Tell me what each preview would change and mark anything
 you could not check.</code></pre>
 <h2 id="know-what-this-guide-does-not-settle">Know what this Guide does not settle</h2>
 <p>A render and a diff show the desired objects. A promotion preview shows the proposed managed changes. To verify delivery on your destination, check its required Secret and APIs, then observe the reconciled workloads and a real request. <a href="verification-lanes.html">Verification lanes</a> · <a href="../../../../runs/byo-helm-values-proof/receipt.yaml">Local NGINX receipt</a></p>
+</details>
+<p><a href="https://github.com/confighub/helm-expt/blob/main/docs/user/workshop-byo-charts-guide.md">View Markdown source</a></p>
     </article>
   </main>
   <footer><p>Generated from the committed markdown file <code>docs/user/workshop-byo-charts-guide.md</code>. The source file is the authoritative version.</p></footer>

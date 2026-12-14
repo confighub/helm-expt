@@ -324,11 +324,11 @@
       "id": "byo-charts",
       "group": "helm-questions",
       "groupTitle": "Helm questions",
-      "title": "Check what a Helm change will do to your app",
-      "summary": "Compare two NGINX configurations to spot an exposed Service and a literal API key. Then try your own Helm change.",
+      "title": "Can I update my app without reinstalling it?",
+      "summary": "Check whether Metrics Server needs an image update, deliver the patch and verify that it serves fresh metrics.",
       "state": "published",
       "address": "https://confighub.github.io/helm-expt/site/d/docs/user/workshop-byo-charts-guide.html",
-      "firstCommand": "cub config diff data/byo-helm-values-review/proposed-render.yaml data/byo-helm-values-review/reviewed-render.yaml --summary",
+      "firstCommand": "cub installer check metrics-server --space \"$space\" --kube-context \"$cluster\"",
       "next": {
         "address": "https://confighub.github.io/helm-expt/site/d/docs/user/workshop-byo-charts-guide.html"
       }
