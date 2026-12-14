@@ -1,10 +1,10 @@
 # Can I update my app without reinstalling it?
 
-Yes. We updated the Metrics Server image from v0.8.0 to v0.8.1 without reinstalling it. Here’s how to check your installation before changing anything.
+For example, what if you wanted to update a metrics server that’s already running in your cluster? You can ask the installer whether it can roll out the new image and keep the rest of your setup. The check itself changes nothing.
 
 ## Check an app already installed through ConfigHub
 
-For Metrics Server 3.13.0 with the default settings, enter your Space and cluster context below. You’ll need [cub](https://confighub.github.io/helm-expt/site/try.html#install-cub) and the [installer plugin](#install-the-plugin).
+This example patches Metrics Server from v0.8.0 to v0.8.1 using package 3.13.0 with its default settings. With [cub](https://confighub.github.io/helm-expt/site/try.html#install-cub) and the [installer plugin](#install-the-plugin), run the check in your Space and cluster context.
 
 ```sh
 space=my-metrics
