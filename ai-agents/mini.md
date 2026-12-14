@@ -24,8 +24,11 @@ When a user asks *"What could I do with ConfigHub in this project right now?"* (
      - **Agents (workflow & review):** Explain how your client's hooks prevent silent config undos across fresh chats and let a colleague review a PR note (`cub agent changes --export-md diff.md`) with zero install.
   2. **The quickest useful improvement:** Pick the single smallest 1–2 minute first step for this repo and list its exact prerequisites before changing anything.
   3. **Client limits (`v0.99.65`):** State exactly what the user's client can record and pause before execution (see Client Capabilities table below, backed by the [distributed `v0.99.65` Codex receipt](https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-12-14/codex-v0.99.65/README.md)). If the user is on **Gemini CLI**, state explicitly that Gemini CLI is **not yet supported/verified** (separate from Google Antigravity).
-  4. **What stays local & how to undo cleanly:** Local history lives in `~/.confighub/agent-changes` (open JSONL, 30-day retention, no background server, no outbound hook calls; earlier local chat transcripts are **off** by default; recalled reasons injected into chat reach your model provider as context). Show the **hooks-only** removal command first (which keeps local history and unrelated settings intact) and list optional history/Hub deletion separately. Wait for the user to ask before installing.
-- **For a new repo ("Start a new app"):** Before writing files or installing anything, outline: (a) one clean `app-config.json` (plus `.env.example`) separating runtime rules from code, (b) how sample/test data stays separate from live services (`--mode test` / named previews), (c) how a teammate can inspect a PR note or join a test preview, and (d) the smallest local setup needed once the user approves.
+  4. **What stays local & how to undo cleanly:** Local history lives in `~/.confighub/agent-changes` (open JSONL, 30-day retention, no background server, no outbound hook calls; earlier local chat transcripts are **off** by default; recalled reasons injected into chat reach your model provider as context). Show the **hooks-only** removal command first (which keeps local history and unrelated settings intact) and list optional history/Hub deletion separately.
+  5. **Close with one concrete, permission-gated offer to act and verify (never stop at a passive summary):** Finish your reply with a single direct question tailored to the repo's quickest win:
+     > *"I found three opportunities. The quickest is to [specific improvement on their actual config file, e.g. record and protect the settings in `app-config.json`]. I can set that up locally, verify it works, and show you the result. Shall I proceed?"*
+     If the user says yes, present the Step 2 Consent Card / install command, complete the setup once approved, verify it on their project (Step 6), and show the verified result.
+- **For a new repo ("Start a new app"):** Before writing files or installing anything, outline: (a) one clean `app-config.json` (plus `.env.example`) separating runtime rules from code, (b) how sample/test data stays separate from live services (`--mode test` / named previews), (c) how a teammate can inspect a PR note or join a test preview, and (d) close with one concrete permission-gated offer to scaffold the first setting file and verify local recall once approved.
 
 ---
 
@@ -38,7 +41,7 @@ Source of truth: `https://confighub.github.io/helm-expt/ai-agents/docs/how-it-wo
 | **Claude Code** | Supported | Supported file edits, shell commands, and MCP calls | **Yes:** pre-write undo hold (`CUB_MINI_STOP_BEFORE_UNDO`, on by default) and direct prod env command hold refuse across same-turn retries; native `ask` confirmation prompt available | Opt-in 30-day earlier transcript backfill (`CUB_MINI_EARLIER_SESSIONS=lazy` or `=1`, off by default) |
 | **Codex CLI** *(tested on Codex `0.163.0`, macOS)* | Supported | Supported completed file, `apply_patch`, shell, and MCP changes after hook setup | **Yes (`v0.99.65+`):** pre-write refusal (`deny`, no native approval prompt) holds **`apply_patch` edits on locked fields & reasoned undos** (default mode releases after explicit confirmation in a new prompt; `ask` refuses every retry), plus **changing MCP calls** and **supported shell-command file undos** at `ask` | Local recording starts when hooks are enabled (`agent setup` + `/hooks` approval); remove hooks independently via `agent setup --remove` |
 | **Google Antigravity** | Supported | Native `hooks.json` plugin (`confighub mini hook --agy`) in `~/.gemini/config/plugins/confighub` | Recall and hooks activate in next session; inspect with bundled `confighub agent changes` | Separate from Gemini CLI; remove with `rm -f ~/.gemini/config/plugins/confighub` |
-| **Gemini CLI** | **Not yet supported / unverified** | Not verified | Not verified | Do **not** direct Gemini CLI users to the Antigravity symlink; track future support separately |
+| **Gemini CLI** | **Not yet supported / deprioritized** | Not verified | Not verified | Google transitioned individual Gemini CLI users toward **Antigravity CLI** (already natively supported above); do **not** point standalone Gemini CLI users at the Antigravity symlink |
 
 ---
 
@@ -149,8 +152,8 @@ mkdir -p "$HOME/.gemini/config/plugins" && ln -sfn "$HOME/confighub-mini-plugin/
 
 For terminal commands without installing `cub`, run `"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes` (or install `cub` CLI v0.11+ from `https://docs.confighub.com`).
 
-### Gemini CLI (not yet supported)
-**Gemini CLI is not yet supported or verified** in `v0.99.65` (it uses a separate hook format from Google Antigravity). Tell Gemini CLI users clearly that native Gemini CLI hooks are not yet available, and do not point them at the Antigravity symlink.
+### Gemini CLI (not supported — use Google Antigravity)
+Standalone **Gemini CLI** hooks are **not supported or verified** (Google transitioned individual Gemini CLI users toward Antigravity CLI, which ConfigHub already supports natively above). Tell standalone Gemini CLI users clearly that native Gemini CLI hooks are not available, and do not point them at the Antigravity symlink.
 
 ### Cursor, Windsurf & Other Agent Harnesses
 Append the 5-line `AGENTS.md` rule in Step 4 and optionally generate a stack-specific recipe using `https://confighub.github.io/helm-expt/ai-agents/recipes/template.md`.
