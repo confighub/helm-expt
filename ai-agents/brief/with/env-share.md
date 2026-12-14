@@ -1,12 +1,28 @@
-# Safe Teammate & Sandbox Env Handoff (`cub env share` / `join`) — Agent Runbook
+# Safe Teammate & Sandbox Env Handoff (`confighub env share` / `join`) — Agent Runbook
 
 Human guide: `https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.html`
 Target: Share non-secret staging config + E2E-sealed test keys or request-capped brokered API proxies (`--proxy`) strictly in process memory — replacing Slack `.env` copy-paste.
 
-## 1. Security Invariants (Enforced in Go)
+## 0. Clean Homebrew-Only Install (Zero `cub` CLI Required)
+
+Homebrew installs the standalone `confighub` binary on `$PATH` (never clobbers `cub`; if you already have `cub` v0.11+ installed, `cub env share` and `cub env join` work identically):
+
+```bash
+brew install confighub/tap/confighub-plugin
+confighub --version
+```
+
+## 1. Security Invariants (Enforced in Go, `v0.99.68`)
 
 - `--mode test` is mandatory; live production patterns (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, `prod_secret`, `production_key`, or keys containing `prod`) are structurally refused before leaving the owner's machine.
-- E2E-sealed test keys use ephemeral X25519 keypairs (`agentauth.SealToPublicKey` / `OpenSealed`) and are decrypted strictly in child-process memory by `cub env join` (nothing written to `.env` on disk).
+- **Stream isolation (`stdout` vs. `stderr`):** `confighub env share` writes **only** the recipient-safe invite card to `stdout` (safe to pipe or copy). Private owner controls (`X-Owner-Token`, proxy revoke URLs, and approval logs) go strictly to `stderr`.
+- **Recipient label + key-fingerprint verification:** Passing `--for <recipient>` includes `--as <recipient>` in both printed `run` and `1st-run` join commands so copying the exact printed command works even when the recipient's local `$USER` differs. Any join request with a mismatched `--as` label is skipped automatically.
+- **Explicit approve / decline:** Matching a self-reported label does not establish identity. Both sides print the 16-character ephemeral X25519 key fingerprint to `stderr`:
+  - Recipient `stderr`: `Waiting for owner approval as "<label>" (key fingerprint: <fp>)...`
+  - Owner `stderr`: `Approve join request <id> from "<label>" (key fingerprint: <fp>)? [y/N]: `
+  - Answering **`y` / `yes`** seals and delivers settings/proxy tokens strictly into child-process memory (zero `.env` written to disk).
+  - Answering **`n`** (or pressing Enter) sends `Action: "decline"` to the relay and verifies `status == "declined"`, immediately delivering an explicit `"was declined"` refusal to the recipient with zero credentials released and zero command execution.
+  - Non-interactive `--approve-wait` refuses silent auto-approval unless `--yes` is explicitly passed for CI/scripts.
 - Tier-3 `--proxy` grants mint short-lived, request-capped `ch_proxy_...` tokens on the relay so neither teammates nor sandboxes ever possess the owner's real upstream API key.
 
 ## 2. Built-In `--proxy` Service Presets
@@ -19,22 +35,27 @@ Target: Share non-secret staging config + E2E-sealed test keys or request-capped
 | `resend` | `RESEND_BASE_URL` | `https://api.resend.com` | `Authorization: Bearer` |
 | custom | `KEY_ENV:BASE_URL_ENV:UPSTREAM_URL` | user-supplied | `Authorization: Bearer` |
 
-## 3. Commands
+## 3. Commands (Clean Homebrew-Only Installation)
 
 ```bash
-# Owner shares non-secret staging env + capped OpenAI & Stripe test proxies
+# Owner shares non-secret staging env + capped OpenAI & Stripe test proxies for a named colleague
 # (defaults to live stateless relay https://confighub-env-relay.fly.dev; override with --server or CONFIGHUB_ENV_RELAY):
-cub env share <app> --mode test --ttl 7200 --max-requests 50 \
+confighub env share storefront --for reviewer@team --mode test --ttl 7200 --max-requests 50 \
   --proxy openai=OPENAI_API_KEY \
   --proxy stripe=STRIPE_TEST_KEY \
   --approve-wait
 
-# Teammate or sandbox joins strictly in memory:
-cub env join <invite-url> -- npm run dev
+# Teammate joins using the exact printed command (works even if their local $USER is "reviewer"):
+confighub env join <invite-url> --as reviewer@team -- npm run dev
 
-# Or wrap nono sandbox directly:
-cub env join <invite-url> -- nono run --allow-cwd -- claude -p "Run integration tests"
+# Fresh machine (exact Homebrew 1st-run printed on the invite card):
+brew install confighub/tap/confighub-plugin && confighub env join <invite-url> --as reviewer@team -- npm run dev
+
+# Or wrap a nono sandbox directly:
+confighub env join <invite-url> --as reviewer@team -- nono run --allow-cwd -- claude -p "Run integration tests"
 ```
+
+Compare the 16-char key fingerprint shown on both terminals (`stderr`), then type `y` to approve or `n` to decline immediately.
 
 ## 4. Self-Hosting the Stateless Relay (`cmd/agentauth-server`)
 
@@ -42,11 +63,11 @@ Ready-to-deploy files in `confighubai/confighub-mini`:
 - `cmd/agentauth-server/Dockerfile`
 - `cmd/agentauth-server/fly.toml`
 - Health endpoint: `GET /healthz`
-- Unfurlable Vo invite preview page (with OpenGraph tags + 1st-run bootstrap command): `GET /env/{code}`
+- Unfurlable invite preview page (with OpenGraph tags + 1st-run bootstrap command): `GET /env/{code}`
 
 ```bash
 # Run locally for testing:
-go run ./cmd/agentauth-server --listen :8787 --base-url http://127.0.0.1:8787
+go run ./cmd/agentauth-server -listen 127.0.0.1:8787 -base-url http://127.0.0.1:8787
 
 # Deploy to Fly.io:
 fly deploy --config cmd/agentauth-server/fly.toml --dockerfile cmd/agentauth-server/Dockerfile
@@ -54,6 +75,6 @@ fly deploy --config cmd/agentauth-server/fly.toml --dockerfile cmd/agentauth-ser
 
 ## 5. Verification Checklist
 
-1. Verify live key refusal: `cub env share app --mode test --include-test-key STRIPE_PROD_KEY` exits non-zero when value matches `sk_live_*`.
-2. Verify `/env/{code}` returns HTTP `200` with `og:title` and `1st-run` install+join command.
-3. Verify `cub env join <url> -- env` injects staging settings in memory and creates zero `.env` files on disk.
+1. Verify live key refusal: `confighub env share app --mode test --include-test-key STRIPE_PROD_KEY` exits non-zero when value matches `sk_live_*`.
+2. Verify stream isolation: `stdout` contains only the recipient invite card (no `X-Owner-Token` or `/revoke`); owner controls appear only on `stderr`.
+3. Verify exact printed join command + fingerprint check: run with `--for reviewer@team --approve-wait` while recipient runs the exact printed `confighub env join <url> --as reviewer@team -- env` with a different `$USER`; confirm matching key fingerprints on both `stderr` streams, confirm `n` immediately returns `"was declined"` with zero output, and confirm `y` injects staging settings in memory with zero `.env` files created on disk.
