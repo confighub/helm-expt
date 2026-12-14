@@ -6,6 +6,8 @@ it does not deploy them. The first result is local, with no ConfigHub account
 or cluster. You need network access once to pull a chart you have not rendered
 before.
 
+For an image-only request, start with [Assess an image change for your own app](#assess-an-image-change-for-your-own-app).
+
 This Guide then compares two versions, adapts a field the chart does not
 expose, and keeps the reviewed objects for delivery by your existing Argo CD
 or Flux. Stop after move 3 for a local review. Move 4 introduces ConfigHub
@@ -16,6 +18,145 @@ The example is this repository's `bitnami/nginx` 24.0.2 with AI-proposed
 values reviewed by a person. For your own chart, replace the chart reference,
 values file, and namespace. Complete the setup below before running the first
 command.
+
+## Assess an image change for your own app
+
+Start with the app's installed setup output or released manifests and the
+candidate you want to review. For an app you have yet to install, render the
+current and proposed chart and values with the same release name and
+namespace. Use a Catalog render as a reference when you lack the installed
+manifests. Record what the baseline represents, its expected digest if you
+have one, and the requested object identity, container name and new image digest.
+
+### Compare the files locally
+
+With the Workshop plugin from the setup below, run this on two
+multi-document YAML files. Set `before` and `candidate` to their paths.
+
+```sh
+review_dir="$(mktemp -d)"
+cub config diff "$before" "$candidate" --json --exit-code --out "$review_dir/assessment-diff.json"
+```
+
+Record the exit status and open the report in `review_dir`. The local diff
+needs no sign-in. If `cub` prints an expired-session warning, use the diff
+report and exit status to tell whether the comparison completed. Exit 0 means
+the files compare equal. Exit 1 with a fresh report means they differ. A
+command error or a missing report leaves the comparison incomplete. Verify that
+`before.sha256` matches any expected file digest and use `changes` to account
+for every added or removed object and changed field. Expand array-valued
+changes and inspect both sides. For an image-only request, the only allowed
+change is the named Deployment's
+`/spec/template/spec/containers/<container-name>/image`, with the exact
+requested digest. A different image, an additional edit, or an unexpected
+object requires review. With absent intent or an unverified installed
+baseline, report the observed changes and leave the installed-change
+assessment open. This diff does not take an intent argument or classify
+the changes for you. Read `notChecked` before drawing conclusions about the
+target.
+
+### Check an app already installed through ConfigHub
+
+Install [installer v0.7.1](https://github.com/confighub/installer/releases/tag/v0.7.1)
+and confirm the version before accessing the target. Use `kubectl` with
+read access to the selected Kubernetes context.
+
+```sh
+cub plugin install confighub/installer@v0.7.1
+cub installer version
+```
+
+This route covers a default installer preset with no extra components or setup
+prerequisites, a Service selecting one Deployment, a single ready backend,
+and one unambiguous container from the image repository. Use the installed
+package's `name:version`, the Space in your active ConfigHub organization,
+the Kubernetes context you intend to inspect, and a known-good SHA-256 of
+the expected response body from a trusted reference. A checksum derived from the unverified response under test cannot
+serve as that reference.
+
+Set `package`, `space`, `cluster`, `repository`, `pinned_image`, `service`,
+and `expected_sha256` to those values. Use a digest-pinned image from the same
+repository. This checks `GET /` on Service port 80 by default. Supply
+`--http-path` and `--http-port` for another endpoint.
+
+```sh
+cub installer check "$package" --space "$space" --kube-context "$cluster" \
+  --set-image "$repository=$pinned_image" --http-service "$service" \
+  --expect-body-sha256 "$expected_sha256" --json
+```
+
+Skip this step when you have only local files and report target checks as
+not run. When you can reach the target, read `decision`, `update` and `next`
+even when the command exits 0. A successful command can return a report
+that asks you to inspect the target. For Flux or Argo CD, v0.7.1 can report
+`up-to-date` (Already up to date) after checking shared
+controller ownership, the ConfigHub Deployment Unit and released revision,
+the ready backend's runtime digest, and the expected HTTP response. The
+controller still delivers changes through its existing source. If the
+requested image has yet to be delivered, follow the owning source and check
+again after reconciliation. v0.7.0 stops at `trace-owner` for the managed
+repeat. The [controller comparison](../../runs/controller-image-update/cloudpirates-nginx-0.16.12/README.md)
+records the difference, and the
+[released v0.7.1 trials](https://github.com/confighub/helm-expt/pull/2605)
+record verified repeats with the shipped binary. This journey ends with the
+read-only check.
+
+### Read trust evidence separately
+
+An empty file diff can coexist with broken trust. For workloads such as
+Metrics Server with the external TLS preset, a reachable target can show that
+a required Secret is missing. A present Secret can hold a rotated certificate
+that the installed CA no longer trusts. Check the serving certificate against
+the installed CA and Service DNS name in a fresh handshake, then check the
+application response. A warm connection or a passing object-presence check
+can miss stale trust. If the target is unreachable or access is denied,
+record trust as unknown and restore access before drawing a conclusion.
+The present collector can report a missing Secret even for a connection
+error. For v0.7.1, use the independent observations in the
+[Metrics Server CA-rotation receipt](../../runs/metrics-server-image-update/3.13.0-external-tls-ca/README.md).
+
+With a build from the unreleased [installer trust change](https://github.com/confighub/installer/pull/124),
+use this read-only check for an installed Metrics Server 3.13.0 external TLS
+preset.
+
+```sh
+cub installer check metrics-server --space "$space" --kube-context "$cluster" --json
+```
+
+- `serving-ca-mismatch` means the installed APIService CA does not trust the
+  certificate chain served by the backend. Check whether the serving CA rotated.
+- `missing-serving-secret` means the API reported that the expected Secret is
+  absent. Restore the required Secret before retrying.
+- `target-unavailable` means the check could not read the target or Secret.
+  Restore connectivity or read access before drawing a conclusion.
+- `serving-hostname-mismatch` means the certificate does not cover the
+  registered Service DNS name.
+
+On a successful handshake, `found` confirms trust and `decision` stays
+`inspect` for the external TLS preset. The probe needs Kubernetes
+port-forward permission and covers one backend. Verify aggregator
+connectivity and metrics freshness separately.
+
+### Give an assistant the same assessment
+
+```text
+Assess my app using “Assess an image change for your own app” in
+docs/user/workshop-byo-charts-guide.md. I will give you the original and
+candidate manifest files (or the two chart and values revisions plus release
+name and namespace), the original file digest if available, and my requested
+object, container and image digest. Identify the baseline source. Run the
+local diff, report its exit status and file hashes, and list every changed
+object and path. Say whether the exact request is present and list every
+extra edit or any input that prevents that judgment.
+
+If I supply an installed package name:version, ConfigHub Space, Kubernetes
+context, HTTP Service and known-good body checksum, run the v0.7.1 read-only
+check for the same pinned image. Report decision, update and next from the
+JSON. For a trust-dependent workload, report missing, stale or unknown trust
+only when the evidence supports it and say which observations you could
+make. Keep local comparisons and target evidence distinct. Stop after the
+assessment. Leave the package, controller and cluster unchanged.
+```
 
 ## Set up the pinned tooling
 
