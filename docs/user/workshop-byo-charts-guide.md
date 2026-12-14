@@ -62,9 +62,9 @@ cub installer check "$package" --space "$space" --kube-context "$cluster" \
 
 Read `decision` and `next` to choose what to do.
 
-- **Already up to date.** The requested image is serving the expected page. You can stop.
+- **Already up to date** (`up-to-date`). The requested image is serving the expected page. You can stop.
 - **Directly managed, with a proposed image update** (`preview-candidate`). Review the proposal. To make that change, repeat the command with `install` in place of `check` and omit `--json`. Deliver the updated ConfigHub release and check again.
-- **Flux or Argo CD owns delivery.** Change the owning source and let the controller deliver it. Then check again. The [Flux and Argo CD trials](../../runs/installer-release-verification/v0.7.1/README.md) show what a successful repeat looks like.
+- **Flux or Argo CD owns delivery.** Change the owning source and let the controller deliver it. Then check again. The [controller trials with v0.7.1](../../runs/installer-release-verification/v0.7.1/README.md) show the same check returning `up-to-date` after delivery.
 - **Anything else.** Follow `next` to find what still needs attention before changing the installation.
 
 ### Read trust evidence separately
