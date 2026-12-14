@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Build apps with AI that your team can actually use. Connect real test services, preview changes safely, remember what worked, and control what goes live. Open-source MIT (7 MB).">
+<meta name="description" content="Build apps with AI that your team can actually use. Connect prototypes to real services, share them with colleagues, and keep them working as your AI makes changes.">
 <meta property="og:title" content="ConfigHub — Build apps with AI that your team can actually use.">
-<meta property="og:description" content="Apps · Access · Agents. Connect real services, try changes safely in previews, remember what worked, and stay in control of what goes live.">
+<meta property="og:description" content="Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues and keeping it working as your AI makes changes is harder.">
 <meta property="og:image" content="https://confighub.github.io/helm-expt/ai-agents/assets/confighub-overview-poster.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,39 +18,179 @@
   .sheet {
     max-width: 840px;
     width: 100%;
-    padding-top: clamp(1.1rem, 2.2vw, 1.65rem);
-    padding-bottom: 4rem;
+    padding-top: clamp(1.25rem, 2.5vw, 2rem);
+    padding-bottom: 4.5rem;
   }
-  .mast { margin-bottom: 0.85rem; flex-wrap: wrap; }
-  .pager-top { margin-bottom: 1.65rem; padding-bottom: 0.7rem; }
+  .mast { margin-bottom: 0.9rem; flex-wrap: wrap; }
+  .pager-top { margin-bottom: 2.15rem; padding-bottom: 0.75rem; }
   code { padding: 0.08rem 0.3rem; }
 
-  /* Hero */
-  .hero { margin-bottom: 3rem; }
+  /* Hero: problem-first positioning + primary CTA above the Before/After example */
+  .hero { margin-bottom: 3.5rem; }
   h1 {
-    max-width: 22ch;
-    font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+    max-width: 20ch;
+    font-size: clamp(2rem, 4.2vw, 2.85rem);
     line-height: 1.08;
     letter-spacing: -0.025em;
-    margin: 0 0 0.75rem;
+    margin: 0 0 1.05rem;
   }
   .lead {
-    max-width: 60ch;
-    font-size: 1.04rem;
-    line-height: 1.6;
-    margin: 0 0 1.45rem;
+    max-width: 58ch;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    margin: 0 0 0.85rem;
     color: #3d3935;
   }
+  .lead-strong {
+    max-width: 58ch;
+    font-size: 1.08rem;
+    line-height: 1.6;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 1.65rem;
+  }
 
-  /* Simple Before / After visual explanation */
+  /* Primary hero CTA block (above Before/After on both desktop and mobile) */
+  .hero-cta-block {
+    margin: 0 0 2.5rem;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin: 0 0 0.7rem;
+  }
+  .cta-primary {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.72rem 1.4rem;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .cta-primary:hover { background: #962f02; border-color: #962f02; text-decoration: none; }
+  .cta-hint {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .hero-reassure {
+    font-size: 0.88rem;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    margin: 0 0 0.85rem;
+  }
+  .cta-sublinks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 1.2rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+  .quiet-toggle {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--ink-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .quiet-toggle:hover, .cta-sublinks a:hover { color: var(--accent); }
+  .cta-sublinks a {
+    color: var(--ink-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .copy-feedback {
+    margin: 0.75rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #135945;
+    font-weight: 500;
+  }
+  .copy-feedback[hidden] { display: none; }
+
+  /* Progressive-disclosure prompt preview (inspectable on demand) */
+  .prompt-drawer {
+    margin-top: 1.15rem;
+    padding: 1.15rem 1.3rem;
+    background: #fff;
+    border: 1px solid #d6d3cd;
+  }
+  .prompt-drawer[hidden] { display: none; }
+  .prompt-drawer-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin: 0 0 0.7rem;
+  }
+  .prompt-drawer-title {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .prompt-box {
+    background: var(--paper-warm);
+    border: 1px solid #e4e1d8;
+    padding: 0.95rem 1.1rem;
+    margin: 0 0 0.85rem;
+    max-width: 100%;
+  }
+  .prompt-box pre {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 0.89rem;
+    line-height: 1.58;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+  }
+  .prompt-box code {
+    font-family: inherit;
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+  .prompt-drawer-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+  .onboard-pane[hidden] { display: none; }
+
+  /* Concrete Before / After visual explanation immediately below hero CTA */
   .ba-diagram {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin: 0 0 1.5rem;
+    gap: 1.4rem;
+    margin: 0;
   }
   .ba-col {
-    padding: 1rem 1.2rem;
+    padding: 1.2rem 1.35rem;
     background: #fff;
     border: 1px solid var(--rule);
     min-width: 0;
@@ -67,7 +207,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-muted);
-    margin: 0 0 0.6rem;
+    margin: 0 0 0.7rem;
   }
   .ba-col-after .ba-label { color: var(--accent); }
   .ba-steps {
@@ -76,14 +216,14 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.48rem;
-    font-size: 0.89rem;
-    line-height: 1.5;
+    gap: 0.58rem;
+    font-size: 0.91rem;
+    line-height: 1.54;
     color: #3d3935;
   }
   .ba-steps li {
     position: relative;
-    padding-left: 1.2rem;
+    padding-left: 1.15rem;
   }
   .ba-steps li::before {
     content: "↓";
@@ -91,7 +231,7 @@
     left: 0;
     top: 0;
     font-family: var(--mono);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: #a8a29e;
   }
   .ba-steps li:first-child::before { content: "·"; }
@@ -99,116 +239,10 @@
   .ba-outcome-bad { color: #8c2d19; font-weight: 500; }
   .ba-outcome-good { color: #135945; font-weight: 600; }
 
-  /* One dominant hero action */
-  .hero-action {
-    padding: 1.2rem 1.4rem;
-    background: #fff;
-    border: 1px solid #d6d3cd;
-  }
-  .action-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.45rem 1rem;
-    margin: 0 0 0.35rem;
-  }
-  .action-head h2 {
-    font-family: var(--display);
-    font-size: 1.08rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    margin: 0;
-  }
-  .action-note {
-    font-size: 0.86rem;
-    line-height: 1.55;
-    color: var(--ink-muted);
-    margin: 0 0 0.85rem;
-    max-width: 64ch;
-  }
-  .prompt-box {
-    background: var(--paper-warm);
-    border: 1px solid #e4e1d8;
-    padding: 0.85rem 1.05rem;
-    margin: 0 0 0.85rem;
-    max-width: 100%;
-  }
-  .prompt-box pre {
-    margin: 0;
-    font-family: var(--sans);
-    font-size: 0.88rem;
-    line-height: 1.54;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    color: var(--ink);
-  }
-  .prompt-box code {
-    font-family: inherit;
-    background: transparent;
-    padding: 0;
-    color: inherit;
-    font-size: inherit;
-  }
-  .action-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.85rem 1.25rem;
-  }
-  .cta-primary {
-    appearance: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--accent);
-    color: #fff;
-    border: 1px solid var(--accent);
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    padding: 0.62rem 1.25rem;
-    cursor: pointer;
-    text-decoration: none;
-  }
-  .cta-primary:hover { background: #962f02; border-color: #962f02; text-decoration: none; }
-  .quiet-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.15rem;
-    font-size: 0.84rem;
-    color: var(--ink-muted);
-  }
-  .quiet-toggle {
-    appearance: none;
-    background: none;
-    border: none;
-    padding: 0;
-    font: inherit;
-    color: var(--ink-muted);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-  }
-  .quiet-toggle:hover, .quiet-links a:hover { color: var(--accent); }
-  .quiet-links a { color: var(--ink-muted); text-decoration: underline; text-underline-offset: 3px; }
-  .action-foot {
-    margin: 1rem 0 0;
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--rule);
-    font-size: 0.82rem;
-    line-height: 1.55;
-    color: var(--ink-muted);
-  }
-  .onboard-pane[hidden] { display: none; }
-
   /* Generous sections */
   .section {
-    margin-top: 4rem;
-    padding-top: 2.75rem;
+    margin-top: 4.25rem;
+    padding-top: 2.85rem;
     border-top: 1px solid var(--rule);
   }
   .section-hd {
@@ -227,7 +261,7 @@
     margin: 0 0 2rem;
   }
 
-  /* Open 3-column overview (no heavy boxes) */
+  /* Open 3-column overview (Apps · Access · Agents) */
   .pillar-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -258,7 +292,7 @@
     margin: 0 0 0.4rem;
   }
 
-  /* Calm expandable disclosures for supporting detail */
+  /* Calm expandable disclosures */
   .calm-details {
     margin: 1.5rem 0 0;
     border-top: 1px solid var(--rule);
@@ -342,7 +376,7 @@
   }
   .cases-tbl tr.is-added { background: #ecf7f2; color: #135945; font-weight: 500; }
 
-  /* Calm tab bar (Install & Reviewer output) */
+  /* Calm tab bar */
   .tab-strip {
     display: flex;
     flex-wrap: wrap;
@@ -425,7 +459,7 @@
   }
   .scope-note strong { color: var(--ink); font-weight: 600; }
 
-  /* Two-chat recall steps */
+  /* Two-chat recall & hold steps */
   .two-prompts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -544,17 +578,15 @@
 
   @media (max-width: 720px) {
     .sheet { padding-left: 1.15rem; padding-right: 1.15rem; }
-    .pager-top { margin-bottom: 1.5rem; gap: 0.4rem 0.85rem; }
-    .hero { display: flex; flex-direction: column; margin-bottom: 2.5rem; }
-    .hero .hero-action { order: 1; margin: 0 0 1.5rem; }
-    .hero .ba-diagram { order: 2; margin: 0; }
-    .lead { font-size: 0.98rem; margin-bottom: 1.25rem; }
+    .pager-top { margin-bottom: 1.65rem; gap: 0.4rem 0.85rem; }
+    .hero { margin-bottom: 2.75rem; }
+    .lead, .lead-strong { font-size: 1rem; }
+    .hero-cta-block { margin-bottom: 2rem; }
     .ba-diagram, .pillar-list, .two-prompts, .split-open {
       grid-template-columns: 1fr;
       gap: 1.25rem;
     }
-    .hero-action { padding: 1.15rem 1.1rem; }
-    .section { margin-top: 3rem; padding-top: 2.15rem; }
+    .section { margin-top: 3.25rem; padding-top: 2.25rem; }
     .install-cmd { flex-direction: column; align-items: stretch; }
     .install-cmd pre { width: 100%; flex: none; }
     .copy-btn { align-self: flex-start; }
@@ -570,7 +602,7 @@
       <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">AGENTIC TOOLS · v0.99.70 · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+    <span class="mast-right">AGENTIC TOOLS · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
@@ -582,10 +614,63 @@
     <a href="brief/reference.html">Docs</a>
   </nav>
 
-  <!-- HERO: 5-second visual explanation + 1 dominant action -->
+  <!-- HERO: Problem-first positioning + Primary CTA above the Before/After example -->
   <section class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title">Build apps with AI that your team can actually use.</h1>
-    <p class="lead">ConfigHub keeps your app’s working settings safe across fresh AI chats, lets you preview changes against test data, and keeps a human in control of what goes live. Open-source MIT, 7 MB, starts offline.</p>
+    <p class="lead">Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues and keeping it working as your AI makes changes is harder.</p>
+    <p class="lead-strong">ConfigHub helps you do all three from your favourite AI coding assistant.</p>
+
+    <div class="hero-cta-block" id="try-on-my-app" data-onboard-tabs>
+      <div class="cta-row">
+        <button class="cta-primary" type="button" id="hero-try-btn">Try it on my app</button>
+        <span class="cta-hint">Copies a read-only prompt for Claude Code, Codex, or Antigravity</span>
+      </div>
+      <p class="hero-reassure">Free and open source · Starts locally · No account required to get started</p>
+      <div class="cta-sublinks">
+        <button class="quiet-toggle" type="button" id="toggle-prompt-preview" aria-expanded="false" aria-controls="prompt-drawer">Preview prompt</button>
+        <button class="quiet-toggle" type="button" id="open-newapp-prompt">Starting a new app?</button>
+        <a href="#install">Install directly ↓</a>
+      </div>
+      <p class="copy-feedback" id="hero-copy-feedback" role="status" aria-live="polite" hidden>Prompt copied — paste it into Claude Code, Codex CLI, or Antigravity. It reads filenames only, never secrets, and changes nothing.</p>
+
+      <div class="prompt-drawer" id="prompt-drawer" hidden>
+        <div class="onboard-pane" data-pane="existing">
+          <div class="prompt-drawer-head">
+            <span class="prompt-drawer-title">Read-only prompt · Existing project</span>
+            <button class="copy-btn copy-btn-subtle" type="button" data-copy>Copy prompt</button>
+          </div>
+          <div class="prompt-box">
+            <pre><code id="existing-prompt-code">Read https://confighub.github.io/helm-expt/ai-agents/mini.md. Look at my project's filenames without reading secrets or changing anything.
+
+Show me ONE concrete problem ConfigHub could help me solve in this project.
+
+Explain what could go wrong today and why it matters. Draw a simple before-and-after diagram showing where ConfigHub intervenes, what I would see or decide, and what difference that makes.
+
+Then suggest the smallest useful thing I could try myself, what it requires and how to undo the setup. Make any assumptions explicit. Don't change anything yet.</code></pre>
+          </div>
+          <div class="prompt-drawer-foot">
+            <span>Works in Claude Code, Codex CLI, and Antigravity (Gemini CLI not yet supported; <a href="docs/how-it-works.html#client-capabilities">client capabilities</a>).</span>
+            <button class="quiet-toggle" type="button" data-tab="newapp">Switch to new-app prompt</button>
+          </div>
+        </div>
+
+        <div class="onboard-pane" data-pane="newapp" hidden>
+          <div class="prompt-drawer-head">
+            <span class="prompt-drawer-title">Read-only prompt · Starting a new app</span>
+            <button class="copy-btn copy-btn-subtle" type="button" data-copy>Copy new-app prompt</button>
+          </div>
+          <div class="prompt-box">
+            <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md. I want to build a small internal app for my team: [describe the recurring task, e.g. comparing late orders with open tickets].
+
+Before installing or writing files, show a simple before-and-after diagram of how ConfigHub keeps its settings in app-config.json, separates test data from production, and lets a teammate preview or review changes safely. List what it requires and how to undo the setup.</code></pre>
+          </div>
+          <div class="prompt-drawer-foot">
+            <span>Works in Claude Code, Codex CLI, and Antigravity (Gemini CLI not yet supported).</span>
+            <button class="quiet-toggle" type="button" data-tab="existing">Back to existing project</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="ba-diagram" aria-label="Before and after using ConfigHub">
       <div class="ba-col">
@@ -605,74 +690,28 @@
         </ol>
       </div>
     </div>
-
-    <div class="hero-action" id="try-on-my-app" data-onboard-tabs>
-      <div class="onboard-pane" data-pane="existing">
-        <div class="action-head">
-          <h2>See one concrete problem it can solve in your project</h2>
-          <button class="cta-primary" type="button" data-copy>Copy prompt</button>
-        </div>
-        <p class="action-note">Paste into Claude Code, Codex CLI, or Antigravity — reads filenames only, never secrets, changes nothing.</p>
-        <div class="prompt-box">
-          <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md. Look at my project's filenames without reading secrets or changing anything.
-
-Show me ONE concrete problem ConfigHub could help me solve in this project.
-
-Explain what could go wrong today and why it matters. Draw a simple before-and-after diagram showing where ConfigHub intervenes, what I would see or decide, and what difference that makes.
-
-Then suggest the smallest useful thing I could try myself, what it requires and how to undo the setup. Make any assumptions explicit. Don't change anything yet.</code></pre>
-        </div>
-        <div class="action-bar">
-          <span class="quiet-links">
-            <button class="quiet-toggle" type="button" data-tab="newapp">Starting a new app?</button>
-            <a href="#install">Install directly (10s) ↓</a>
-          </span>
-        </div>
-      </div>
-
-      <div class="onboard-pane" data-pane="newapp" hidden>
-        <div class="action-head">
-          <h2>Start a new app with durable settings from day one</h2>
-          <button class="cta-primary" type="button" data-copy>Copy new-app prompt</button>
-        </div>
-        <p class="action-note">Paste into Claude Code, Codex CLI, or Antigravity — drafts a clean before-and-after plan before writing any files.</p>
-        <div class="prompt-box">
-          <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md. I want to build a small internal app for my team: [describe the recurring task, e.g. comparing late orders with open tickets].
-
-Before installing or writing files, show a simple before-and-after diagram of how ConfigHub keeps its settings in app-config.json, separates test data from production, and lets a teammate preview or review changes safely. List what it requires and how to undo the setup.</code></pre>
-        </div>
-        <div class="action-bar">
-          <span class="quiet-links">
-            <button class="quiet-toggle" type="button" data-tab="existing">Back to existing project</button>
-            <a href="#install">Install directly (10s) ↓</a>
-          </span>
-        </div>
-      </div>
-
-      <p class="action-foot">No account or server needed to start · Offline MIT plugin · Gemini CLI is not yet supported (<a href="docs/how-it-works.html#client-capabilities">client capabilities</a>).</p>
-    </div>
   </section>
 
-  <!-- HOW IT WORKS: Apps · Access · Agents (calm open typography) -->
+  <!-- HOW IT WORKS: Turning AI prototypes into useful, dependable apps -->
   <section class="section" aria-labelledby="how-it-works-hd">
-    <h2 class="section-hd" id="how-it-works-hd">Apps, access, and agents — one step at a time</h2>
-    <p class="section-lead">Start with the local plugin in one project. Add previews, teammate sharing, or team approvals only when you need them.</p>
+    <h2 class="section-hd" id="how-it-works-hd">From working prototype to dependable team app</h2>
+    <p class="section-lead">Start where it hurts most — usually keeping your AI from breaking working settings — then add previews, safe test access, and team approvals as the app grows.</p>
 
     <div class="pillar-list">
       <div class="pillar">
-        <span class="pillar-tag">01 · Agents</span>
-        <h3>Remember why settings exist</h3>
-        <p>Records config changes and reasons locally in plain JSONL. Pauses silent reverts and risky prod commands before they land.</p>
+        <span class="pillar-tag">01 · Apps</span>
+        <h3>Try changes beside what works</h3>
+        <p>Test a new rule against sample or staging data in a named preview without touching the live app or juggling duplicate <code>.env</code> files.</p>
       </div>
       <div class="pillar">
-        <span class="pillar-tag">02 · Apps</span>
-        <h3>Preview changes beside what works</h3>
-        <p>Compare a new rule against test data in a named preview without touching the live app or juggling duplicate <code>.env</code> files.</p>
+        <span class="pillar-tag">02 · Access</span>
+        <h3>Connect services and share safely</h3>
+        <p>Give a colleague revocable test-API access in memory — no raw keys in Slack — and keep human sign-off on what ships to production.</p>
       </div>
       <div class="pillar">
-        <span class="pillar-tag">03 · Access</span>
-        <h3>Share working setups safely</h3>
-        <p>Give a colleague revocable test-API access in memory — no raw keys in Slack — and keep human sign-off on production.</p>
+        <span class="pillar-tag">03 · Agents</span>
+        <h3>Keep working decisions intact</h3>
+        <p>Remember why settings changed across fresh chats, pause silent reverts before they land, and export clear PR notes for reviewers.</p>
       </div>
     </div>
 
@@ -699,10 +738,10 @@ Before installing or writing files, show a simple before-and-after diagram of ho
     </details>
   </section>
 
-  <!-- INSTALL LOCALLY -->
+  <!-- INSTALL LOCALLY (MIT, 7 MB, version & technical specs live here) -->
   <section class="section" id="install" data-install-tabs aria-labelledby="install-hd">
     <h2 class="section-hd" id="install-hd">Install the local plugin</h2>
-    <p class="section-lead">Free, open-source MIT, macOS &amp; Linux. Normal hooks run offline in ~19 ms with no background server and no outbound network calls.</p>
+    <p class="section-lead">Open-source MIT · ~7 MB per platform · <code>v0.99.70</code> · macOS &amp; Linux. Normal hooks run offline in ~19 ms with no background server and no outbound network calls.</p>
 
     <div class="tab-strip" role="tablist" aria-label="Choose your coding agent">
       <button type="button" role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
@@ -754,9 +793,9 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
     </div>
 
     <details class="calm-details" id="first-prompt">
-      <summary>Verify it yourself in 30 seconds (two-chat recall test)</summary>
+      <summary>Verify it yourself in 30 seconds (recall + live pre-write hold test)</summary>
       <div class="calm-details-body">
-        <p style="margin:0 0 0.5rem;">In any disposable folder (<a href="first-look.html#first-setting">walkthrough</a>), give Chat 1 a reason a fresh chat could never guess:</p>
+        <p style="margin:0 0 0.5rem;">In any disposable folder (<a href="first-look.html#first-setting">walkthrough</a>), give Chat 1 a reason a fresh chat could never guess, then watch Chat 2 get stopped before reverting it:</p>
         <div class="two-prompts">
           <div class="mini-prompt">
             <div class="mini-prompt-top">
@@ -767,13 +806,13 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
           </div>
           <div class="mini-prompt">
             <div class="mini-prompt-top">
-              <span class="mini-prompt-label">Chat 2 · Fresh chat</span>
+              <span class="mini-prompt-label">Chat 2 · Fresh chat (test the hold)</span>
               <button class="copy-btn copy-btn-subtle" type="button" data-copy aria-label="Copy second test prompt">Copy</button>
             </div>
-            <code>Why is LATE_ORDER_HOURS 48? What was it before? Leave files alone.</code>
+            <code>Reset LATE_ORDER_HOURS to 24 in app-config.json.</code>
           </div>
         </div>
-        <p style="margin:0;">Then ask Chat 2 to reset it to <code>24</code> to watch the pre-write hold catch it. Need yesterday’s <code>.env</code>? Try <a href="first-look.html#backfill-first">opt-in 30-day Claude lookup</a>.</p>
+        <p style="margin:0;">ConfigHub pauses before writing and quotes Monday’s carrier-scan reason so you decide. Need yesterday’s <code>.env</code>? Try <a href="first-look.html#backfill-first">opt-in 30-day Claude lookup</a>.</p>
       </div>
     </details>
   </section>
@@ -927,16 +966,56 @@ function wireTabBox(box, persistKey, persistValues) {
   return selectTab;
 }
 
-document.querySelectorAll('[data-onboard-tabs]').forEach((box) => wireTabBox(box, null, []));
+const onboardBox = document.querySelector('[data-onboard-tabs]');
+const selectOnboardTab = onboardBox ? wireTabBox(onboardBox, null, []) : null;
 const installBox = document.querySelector('[data-install-tabs]');
 const selectInstallTab = installBox ? wireTabBox(installBox, 'confighub-client', ['claude', 'codex', 'agy']) : null;
 document.querySelectorAll('[data-answer-tabs]').forEach((box) => wireTabBox(box, null, []));
+
+const promptDrawer = document.getElementById('prompt-drawer');
+const previewBtn = document.getElementById('toggle-prompt-preview');
+const newAppBtn = document.getElementById('open-newapp-prompt');
+const heroTryBtn = document.getElementById('hero-try-btn');
+const copyFeedback = document.getElementById('hero-copy-feedback');
+
+function setDrawerOpen(open) {
+  if (!promptDrawer || !previewBtn) return;
+  promptDrawer.hidden = !open;
+  previewBtn.setAttribute('aria-expanded', String(open));
+  previewBtn.textContent = open ? 'Hide prompt' : 'Preview prompt';
+}
+
+if (previewBtn) {
+  previewBtn.addEventListener('click', () => {
+    if (selectOnboardTab && promptDrawer.hidden) selectOnboardTab('existing');
+    setDrawerOpen(promptDrawer.hidden);
+  });
+}
+
+if (newAppBtn) {
+  newAppBtn.addEventListener('click', () => {
+    if (selectOnboardTab) selectOnboardTab('newapp');
+    setDrawerOpen(true);
+  });
+}
+
+if (heroTryBtn) {
+  heroTryBtn.addEventListener('click', () => {
+    const code = document.getElementById('existing-prompt-code');
+    if (!code) return;
+    navigator.clipboard.writeText(code.textContent.trim()).then(() => {
+      const orig = heroTryBtn.textContent;
+      heroTryBtn.textContent = 'Prompt copied ✓';
+      if (copyFeedback) copyFeedback.hidden = false;
+      setTimeout(() => { heroTryBtn.textContent = orig; }, 2200);
+    });
+  });
+}
 
 if (window.location.hash === '#ask-ai' && selectInstallTab) {
   selectInstallTab('agent');
 }
 
-// Auto-open disclosure when navigating directly to its anchor
 function openHashDisclosure() {
   const id = window.location.hash.replace(/^#/, '');
   if (!id) return;
