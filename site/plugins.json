@@ -43,7 +43,7 @@
         "tag": "v0.7.0"
       },
       "install": "cub plugin install confighub/kubara-confighub",
-      "note": "Tested on kind only. Use 0.6.0 or newer with hub.confighub.com or any ConfigHub from v0.10 on; older handover scripts stop at their second step. Argo CD pulls with a read-only service account and k8sbot runs as a second one. Issuing their credentials takes Impersonate on each service account.",
+      "note": "Tested on kind only (Kubara v0.15, v0.16, and v0.19.0). Use 0.6.0 or newer with hub.confighub.com or any ConfigHub from v0.10 on (0.7.0 adds Kubara v0.19.0 PlatformSetup, 2026.50.2 catalogs, cluster-credential-rotator, and k8sbot v0.2.18); older handover scripts stop at their second step. Argo CD pulls with a read-only service account and k8sbot runs as a second one. Issuing their credentials takes Impersonate on each service account.",
       "guide": {
         "address": "https://github.com/confighub/kubara-confighub/blob/main/docs/user/cub-kubara.md",
         "title": "Run a Kubara platform through ConfigHub"
