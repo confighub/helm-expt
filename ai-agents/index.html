@@ -35,13 +35,85 @@
     color: #292524;
   }
 
-  /* Part 1: Apps · Access · Agents live workflow card (light editorial, NO dark prose) */
+  /* Primary hero onboarding card: "What are you building?" (above the fold on desktop & mobile) */
+  .hero-onboard {
+    background: #fff;
+    border: 1px solid #d6d3cd;
+    border-top: 3px solid var(--accent);
+    margin: 0 0 1.2rem;
+  }
+  .onboard-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.45rem 0.9rem; padding: 0.52rem 0.9rem;
+    background: var(--paper-warm); border-bottom: 1px solid var(--rule);
+  }
+  .onboard-title {
+    font-family: var(--display); font-size: 0.95rem; font-weight: 600;
+    color: var(--ink); letter-spacing: -0.01em;
+  }
+  .onboard-meta {
+    font-family: var(--mono); font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-muted);
+  }
+  .onboard-body { padding: 0.8rem 0.92rem 0.78rem; }
+  .onboard-tabs {
+    display: flex; flex-wrap: wrap; gap: 0.42rem; margin: 0 0 0.68rem;
+  }
+  .onboard-tabs button {
+    appearance: none; background: #fff; color: var(--ink); border: 1px solid #a8a29e;
+    font-family: var(--mono); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em;
+    padding: 0.44rem 0.88rem; cursor: pointer;
+  }
+  .onboard-tabs button[aria-selected="true"] {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  .onboard-tabs button:hover:not([aria-selected="true"]) { border-color: var(--ink); }
+  .onboard-pane[hidden] { display: none; }
+  .onboard-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.4rem 0.9rem; padding: 0.52rem 0.92rem;
+    background: #faf9f6; border-top: 1px solid var(--rule);
+    font-size: 0.77rem; color: var(--ink-muted);
+  }
+  .onboard-foot-links {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.95rem;
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
+  }
+
+  /* Supporting illustration: Apps · Access · Agents sample card (light editorial, NO dark prose) */
   .demo-card {
     background: #fff;
     border: 1px solid #d6d3cd;
-    border-top: 2.5px solid var(--accent);
-    margin: 0 0 1.05rem;
+    border-top: 2px solid var(--ink);
+    margin: 0 0 1.85rem;
   }
+  .cases-detail {
+    border-bottom: 1px solid var(--rule);
+    background: #fff;
+    font-size: 0.8rem;
+  }
+  .cases-detail summary {
+    padding: 0.48rem 0.95rem;
+    font-family: var(--mono); font-size: 0.7rem; font-weight: 600;
+    color: var(--accent); cursor: pointer; list-style: none;
+  }
+  .cases-detail summary::-webkit-details-marker { display: none; }
+  .cases-detail summary::before { content: "▸ "; }
+  .cases-detail[open] summary::before { content: "▾ "; }
+  .cases-table-wrap { padding: 0 0.95rem 0.72rem; overflow-x: auto; }
+  .cases-tbl {
+    width: 100%; border-collapse: collapse; font-size: 0.79rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .cases-tbl th, .cases-tbl td {
+    text-align: left; padding: 0.34rem 0.5rem; border-top: 1px solid var(--rule);
+  }
+  .cases-tbl th {
+    font-family: var(--mono); font-size: 0.65rem; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--ink-muted); background: var(--paper-warm);
+  }
+  .cases-tbl tr.is-added { background: #ecf7f2; color: #135945; font-weight: 600; }
+  .cases-note { margin: 0.45rem 0 0; font-size: 0.76rem; color: var(--ink-muted); }
   .demo-head {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 0.45rem 0.9rem; padding: 0.5rem 0.9rem;
@@ -367,15 +439,48 @@
     <a href="brief/reference.html">Docs</a>
   </nav>
 
-  <!-- PART 1 · SEE THE APP (Screen #1: Apps · Access · Agents) -->
+  <!-- PART 1 · AGENT-LED ONBOARDING ("The product is the demo") -->
   <p class="kicker">Apps · Access · Agents · Open-Source MIT (7 MB)</p>
   <h1>Build apps with AI that your team can actually use.</h1>
   <p class="lead">Connect them to real services, try changes safely in previews, remember what worked, and stay in control of what goes live.</p>
 
-  <section class="demo-card" aria-label="Apps, Access, and Agents workflow example">
+  <section class="hero-onboard" id="try-on-my-app" data-onboard-tabs aria-labelledby="what-building-hd">
+    <div class="onboard-head">
+      <span class="onboard-title" id="what-building-hd">What are you building? Let your AI check fit first.</span>
+      <span class="onboard-meta">Read-only · No secrets read · Zero install to evaluate</span>
+    </div>
+    <div class="onboard-body">
+      <div class="onboard-tabs" role="tablist" aria-label="Choose how to start with your coding agent">
+        <button type="button" role="tab" aria-selected="true" data-tab="existing">Try it on my app</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="newapp">Start a new app</button>
+      </div>
+      <div class="onboard-pane" data-pane="existing" role="tabpanel">
+        <div class="prompt-box">
+          <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md. Look at this project's filenames (don't read .env* or secrets) and identify three useful things I could do with ConfigHub right now across my app, the services and data it needs, and how my agents work on it. Recommend the quickest useful improvement and explain what it requires (and how to remove it) before making changes.</code></pre>
+          <button class="copy-btn" type="button" data-copy>Copy prompt</button>
+        </div>
+      </div>
+      <div class="onboard-pane" data-pane="newapp" role="tabpanel" hidden>
+        <div class="prompt-box">
+          <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md. I want to build a small internal app for my team: [describe the recurring task, e.g. comparing late orders with open tickets]. Before installing or writing files, outline how to structure its settings in app-config.json, keep test data separate from production, and use ConfigHub so a teammate can preview or review changes safely.</code></pre>
+          <button class="copy-btn" type="button" data-copy>Copy prompt</button>
+        </div>
+      </div>
+    </div>
+    <div class="onboard-foot">
+      <span>Paste into <strong>Claude Code</strong>, <strong>Codex CLI</strong>, or <strong>Antigravity</strong> (Gemini CLI not yet supported).</span>
+      <span class="onboard-foot-links">
+        <a href="#install">Install directly (10s) ↓</a>
+        <a href="docs/evidence.html#before-changing-a-setting-back">Test evidence →</a>
+      </span>
+    </div>
+  </section>
+
+  <!-- Supporting illustration: how Apps · Access · Agents work together -->
+  <section class="demo-card" aria-label="Apps, Access, and Agents supporting example">
     <div class="demo-head">
       <div class="demo-head-left">
-        <span class="demo-eyebrow">Example · Late-order support queue (sample data)</span>
+        <span class="demo-eyebrow">Supporting example · Rule preview on sample data</span>
         <div class="rule-toggle" role="group" aria-label="Compare threshold rule">
           <button type="button" aria-pressed="true" data-rule="48">48h live rule</button>
           <button type="button" aria-pressed="false" data-rule="24">24h preview</button>
@@ -387,11 +492,25 @@
       <p id="rule-summary"><strong>Live (<code>LATE_ORDER_HOURS=48</code>):</strong> 4 overdue orders matched to open tickets; Monday carrier lags filtered out.</p>
       <span class="demo-diff-pill" id="rule-pill">Live untouched · 4 cases</span>
     </div>
+    <details class="cases-detail" id="sample-cases">
+      <summary>Inspect the 3 added sample cases (L-102, L-108, L-109 — fictional data)</summary>
+      <div class="cases-table-wrap">
+        <table class="cases-tbl" aria-label="Three sample orders added at 24 hours">
+          <thead><tr><th>Case</th><th>Late by</th><th>Carrier scan</th><th>48h rule</th><th>24h preview</th></tr></thead>
+          <tbody>
+            <tr class="is-added"><td>L-102</td><td>30h</td><td>Delayed Monday scan</td><td>Waiting</td><td>+ Added</td></tr>
+            <tr class="is-added"><td>L-108</td><td>24h</td><td>Delayed Monday scan</td><td>Waiting</td><td>+ Added</td></tr>
+            <tr class="is-added"><td>L-109</td><td>43h</td><td>Delayed Monday scan</td><td>Waiting</td><td>+ Added</td></tr>
+          </tbody>
+        </table>
+        <p class="cases-note">All three added cases have delayed Monday carrier scans — the exact question a reviewer should ask before lowering <code>LATE_ORDER_HOURS</code> from <code>48</code> to <code>24</code>. (4 existing cases at 48h stay in queue; 1 late case already answered; 1 at 12h waiting.)</p>
+      </div>
+    </details>
     <div class="aaa-grid">
       <div class="aaa-col">
         <p class="aaa-label">01 · Apps</p>
         <h2>Preview beside what works</h2>
-        <p>Try a 24h rule beside the working 48h queue in a named preview without touching production.</p>
+        <p>Try a new rule beside the working app in a named preview without touching production.</p>
         <span class="aaa-status">Available today · Local or Cloud Hub</span>
       </div>
       <div class="aaa-col">
@@ -403,17 +522,11 @@
       <div class="aaa-col">
         <p class="aaa-label">03 · Agents</p>
         <h2>Keep decisions, hold prod</h2>
-        <p>Recall why 48h was chosen across chats, draft replies for review, and pause risky prod writes.</p>
+        <p>Recall why settings exist across fresh chats, share PR notes, and pause risky prod writes.</p>
         <span class="aaa-status">Available today · Offline local plugin</span>
       </div>
     </div>
   </section>
-
-  <div class="hero-cta">
-    <a class="cta-primary" href="#install">Try it locally</a>
-    <button class="cta-secondary" type="button" id="cta-ask-ai">Ask my AI if it fits</button>
-    <a class="cta-link" href="docs/evidence.html#before-changing-a-setting-back">Published test data →</a>
-  </div>
 
   <!-- PART 2 · TRY IT LOCALLY -->
   <p class="part-kicker">01 · Try it locally</p>
@@ -440,7 +553,7 @@
         <strong>Records:</strong> edits &amp; reasons in <code>~/.confighub/agent-changes</code> (named secrets redacted).
         <strong>Pauses:</strong> silent undos &amp; prod env commands pre-write.
         <strong>Local:</strong> ~19 ms offline.
-        <strong>Remove:</strong> <code>claude plugin uninstall confighub@confighub</code>.
+        <strong>Remove hooks:</strong> <code>claude plugin uninstall confighub@confighub</code> (keeps local history).
       </p>
     </div>
 
@@ -453,7 +566,7 @@
       <p class="scope-bar">
         <strong>Setup:</strong> approve <code>/hooks</code> in <code>codex</code> (<a href="docs/codex.html#set-it-up">guide</a>).
         <strong>v0.99.65:</strong> refuses locked fields, <code>apply_patch</code> undos, changing MCP calls &amp; shell-file undos pre-write (<a href="docs/how-it-works.html#client-capabilities">matrix</a>).
-        <strong>Remove:</strong> <code>agent setup --remove</code>.
+        <strong>Remove hooks:</strong> <code>agent setup --remove</code> (keeps history &amp; unrelated settings).
       </p>
       <details class="install-alt">
         <summary>Install with Homebrew instead</summary>
@@ -473,7 +586,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
       <p class="scope-bar">
         <strong>Records:</strong> local edits &amp; reasons in <code>~/.confighub/agent-changes</code>.
         <strong>Gemini CLI:</strong> <strong>not yet supported or verified</strong> (separate from Google Antigravity).
-        <strong>Remove:</strong> <code>rm "$HOME/.gemini/config/plugins/confighub"</code>.
+        <strong>Remove hooks:</strong> <code>rm "$HOME/.gemini/config/plugins/confighub"</code> (keeps local history).
       </p>
     </div>
 
@@ -490,14 +603,14 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
     </div>
 
     <div class="panel-pane" data-pane="agent" role="tabpanel" hidden>
-      <p class="agent-step-hd">1. Read-only check — “Would this help in my repo?”</p>
+      <p class="agent-step-hd">1. Read-only diagnostic — “Try it on my app”</p>
       <div class="prompt-box">
-        <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md and https://confighub.github.io/helm-expt/ai-agents/docs/how-it-works.html#client-capabilities. From filenames and public docs only, summarize app fit, access needed, what the agent can do alone, client limits, what leaves my laptop, and uninstall. Do not read secrets, install, or edit files.</code></pre>
+        <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md. Look at this project's filenames (don't read .env* or secrets) and identify three useful things I could do with ConfigHub right now across my app, the services and data it needs, and how my agents work on it. Recommend the quickest useful improvement and explain what it requires (and how to remove it) before making changes.</code></pre>
         <button class="copy-btn" type="button" data-copy>Copy</button>
       </div>
       <p class="agent-step-hd agent-step-hd-2">2. Install &amp; verify (when ready)</p>
       <div class="prompt-box">
-        <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md and set up ConfigHub here. Show MIT license, footprint, and uninstall first.</code></pre>
+        <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md and set up ConfigHub here. Show MIT license, footprint, and hooks-only uninstall first.</code></pre>
         <button class="copy-btn copy-btn-subtle" type="button" data-copy>Copy</button>
       </div>
     </div>
@@ -703,6 +816,8 @@ document.querySelectorAll('[data-rule]').forEach((btn) => {
     document.querySelectorAll('[data-rule]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     document.getElementById('rule-summary').innerHTML = state.summary;
     document.getElementById('rule-pill').textContent = state.pill;
+    const casesEl = document.getElementById('sample-cases');
+    if (casesEl && btn.dataset.rule === '24') casesEl.open = true;
   });
 });
 
@@ -731,16 +846,13 @@ function wireTabBox(box, persistKey, persistValues) {
   return selectTab;
 }
 
+document.querySelectorAll('[data-onboard-tabs]').forEach((box) => wireTabBox(box, null, []));
 const installBox = document.querySelector('[data-install-tabs]');
 const selectInstallTab = installBox ? wireTabBox(installBox, 'confighub-client', ['claude', 'codex', 'agy']) : null;
 document.querySelectorAll('[data-answer-tabs]').forEach((box) => wireTabBox(box, null, []));
 
-const askAiCta = document.getElementById('cta-ask-ai');
-if (askAiCta && selectInstallTab && installBox) {
-  askAiCta.addEventListener('click', () => {
-    selectInstallTab('agent');
-    installBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+if (window.location.hash === '#ask-ai' && selectInstallTab) {
+  selectInstallTab('agent');
 }
 
 document.querySelectorAll('[data-clip]').forEach((btn) => {
