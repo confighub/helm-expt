@@ -229,7 +229,7 @@ and proof limits rather than treating a plan or import as live health.
 | I use plain YAML. Which questions apply? | Answer the questions plain Kubernetes YAML users ask | workshop-yaml-guide.md |
 | I use AICR. Which questions apply? | Answer the questions AICR users ask | workshop-aicr-guide.md |
 | I use Kubara. Which questions apply? | Answer the questions Kubara users ask | workshop-kubara-guide.md |
-| I brought my own Helm chart, maybe AI-written. How do I render, check, and keep it? | Check what a Helm change will do to your app | workshop-byo-charts-guide.md |
+| I have an app installed through ConfigHub. Does this image patch need a reinstall? | Can I update my app without reinstalling it? | workshop-byo-charts-guide.md |
 
 Complete a Guide's Prerequisites And Setup section once, from the checkout
 it names, then skip that section in later Guides that reuse it. Every Guide

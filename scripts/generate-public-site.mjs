@@ -2738,6 +2738,19 @@ function renderMarkdownBody(markdown, docRepoPath, renderedDocs) {
       blocks.push(`<pre><code>${escapeHtml(buffer.join("\n"))}</code></pre>`);
       continue;
     }
+    // Keep native disclosures usable in both the source Guide and the site.
+    // Only these literal tags are supported. Summary text is escaped.
+    if (line === "<details>" || line === "</details>") {
+      blocks.push(line);
+      i++;
+      continue;
+    }
+    const summary = line.match(/^<summary>([^<>]+)<\/summary>$/);
+    if (summary) {
+      blocks.push(`<summary>${escapeHtml(summary[1])}</summary>`);
+      i++;
+      continue;
+    }
     const heading = line.match(/^(#{1,6})\s+(.*)$/);
     if (heading) {
       const level = heading[1].length;
@@ -2902,7 +2915,9 @@ function docPageContent(repoPath, sourceHref, body) {
       const up = "../".repeat(repoPath.split("/").length);
       const aicrPointer = aicrDocument ? ` It is one of the <a href="${up}try-aicr.html#aicr-pages">NVIDIA AICR pages</a>.` : "";
       return {
-        lead: `${match[1]}${aicrPointer} You can also <a href="${sourceHref}">view this as a markdown file</a>.`,
+        lead: body.includes(`href="${GITHUB_BLOB_BASE_URL}${repoPath}"`)
+          ? `${match[1]}${aicrPointer}`
+          : `${match[1]}${aicrPointer} You can also <a href="${sourceHref}">view this as a markdown file</a>.`,
         body: `${body.slice(0, start)}${body.slice(end)}`,
       };
     }

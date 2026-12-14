@@ -1,71 +1,74 @@
-# Check what a Helm change will do to your app
+# Can I update my app without reinstalling it?
 
-You asked for three NGINX replicas and a way for the app to read an API key. The proposed Helm values did both. They also exposed the Service through a load balancer and put the key directly in the Deployment. Would you have spotted that in the values file?
+For example, what if you wanted to update a metrics server that’s already running in your cluster? You can ask the installer whether it can roll out the new image and keep the rest of your setup. The check itself changes nothing.
 
-Workshop lets you compare the Kubernetes objects Helm produces. You can see which parts of a change to keep, what to send back for review, and which questions need a live cluster. Start on your laptop. You can use `cub` yourself or [give the task to your assistant](#give-an-assistant-the-same-assessment).
+## Check an app already installed through ConfigHub
 
-**Try the NGINX example.** From the [Workshop checkout](https://github.com/confighub/helm-expt) with the [Workshop plugin installed](#set-up-the-pinned-tooling), run:
-
-```sh
-cub config diff data/byo-helm-values-review/proposed-render.yaml data/byo-helm-values-review/reviewed-render.yaml --summary
-```
-
-Look for **2 changed, 3 unchanged**. The reviewed version keeps the three replicas, reads the key from a Secret and keeps the Service internal. Both versions have five objects. You learn what matters by reading the changed fields. This comparison needs no account or cluster. [Inspect the Deployment and Service changes](#2-see-exactly-what-your-ai-changed).
-
-**Choose your starting point**
-
-- **I have a chart and values.** [Render them and see what my app needs](#1-render-your-chart-and-see-what-it-needs).
-- **I have two versions.** [Check whether I got just the change I asked for](#assess-an-image-change-for-your-own-app).
-- **Can I update my installed app without reinstalling?** [Check what is already serving and who should deliver the change](#check-an-app-already-installed-through-confighub).
-- **Metrics Server stopped serving metrics after a certificate change.** [Check its serving certificate](#read-trust-evidence-separately).
-- **I want to keep an approved change.** [Save it in ConfigHub and deliver it through my existing controller](#4-keep-the-reviewed-objects-and-let-your-existing-gitops-deliver-them).
-
-## Assess an image change for your own app
-
-Suppose you ask an agent to pin the cert-manager controller image. In our trial one proposal also added a CPU request of `150m`. That affects where Kubernetes can schedule the Pod. Hold that proposal until you decide whether you want the extra change.
-
-### Compare the files locally
-
-Use the installed setup output or released manifests as your baseline. If the app has never been installed, render both proposals with the same release name and namespace. Write down the Deployment, container and image digest you asked for.
+This example patches Metrics Server from v0.8.0 to v0.8.1 using package 3.13.0 with its default settings. With [cub](https://confighub.github.io/helm-expt/site/try.html#install-cub) and the [installer plugin](#install-the-plugin), run the check in your Space and cluster context.
 
 ```sh
-before=./before.yaml
-candidate=./candidate.yaml
-review_dir="$(mktemp -d)"
-cub config diff "$before" "$candidate" --json --exit-code --out "$review_dir/assessment-diff.json"
+space=my-metrics
+cluster=my-cluster
+cub installer check metrics-server \
+  --space "$space" --kube-context "$cluster"
 ```
 
-Open the new report. Exit 0 means the files compare equal. Exit 1 with a fresh report means they differ. An error without a report leaves the comparison incomplete.
+Read the last two lines: **Update without reinstalling** and **Next**.
 
-1. **Check the baseline.** Match `before.sha256` to the trusted file hash if you have one. A sample render can demonstrate a difference. An installed-state claim needs the actual installed baseline.
-2. **Read every entry in `changes`.** Expand any lists. For an image pin, check the exact container and new digest. Call out any other field, object addition or removal.
-3. **Decide.** If the only edit matches the request, the file review is complete. If something else changed, separate it or ask the owner to approve it. The report’s `notChecked` section lists what still needs other evidence.
+- **Already up to date.** The new image is running and serving fresh metrics. Stop here.
+- **An image-only update is a candidate.** You can patch this installation. Continue below.
+- **Waiting for delivery.** ConfigHub has a change that the cluster hasn’t received yet. Check your release and wait for delivery.
+- **The installer can’t tell yet.** Leave the installation in place. Follow **Next** to find what it couldn’t verify, then check again.
 
-### Check an app already installed through ConfigHub
+## Apply the image patch
 
-**Can I make this image change without reinstalling my app?** First check what is already running. For a simple HTTP app, the installer can follow its Service to a single ready backend, read the running digest and check the response. This path covers the default preset with one matching Deployment container and no extra components or setup prerequisites.
+Run this only if the check offers the update and you want to proceed. The installer checks again, then records the new image in ConfigHub.
 
-Install the [v0.7.2 plugin](https://github.com/confighub/installer/releases/tag/v0.7.2):
+```sh
+image=registry.k8s.io/metrics-server/metrics-server
+cub installer install metrics-server-metrics-server:3.13.0 \
+  --space "$space" --kube-context "$cluster" \
+  --set-image "$image=$image:v0.8.1"
+```
+
+**Publish and deliver that ConfigHub release** through your usual route. Until delivery, the old image can still be running. Then repeat the first check.
+
+In our trial Kubernetes replaced the Pod and kept the same Deployment and Service. Metrics Server served fresh metrics. Running the install command again returned “Already up to date.” [See the before and after](https://github.com/confighub/helm-expt/blob/main/runs/metrics-server-image-update/3.13.0-default/receipt.json).
+
+## Other starting points
+
+<details>
+<summary>I need the installer plugin</summary>
+
+### Install the plugin
 
 ```sh
 cub plugin install confighub/installer@v0.7.2
-cub installer version
 ```
 
-Use your installed package’s `name:version`, ConfigHub Space, Kubernetes context and Service. Set `repository` and `pinned_image` to the image repository and requested digest-pinned reference. Take `expected_sha256` from an independently verified response. The default request is `GET /` on port 80. Use `--http-path` or `--http-port` if needed.
+</details>
+
+<details>
+<summary>I use NGINX, Flux or Argo CD</summary>
+
+### Check a web app
+
+For a ConfigHub-installed HTTP app such as NGINX, check the image **and the page it serves**. Use the installed package name and version, the Service name, the new image pinned by digest, and the SHA-256 of a response you already trust. This check supports a default preset with a single ready backend and one matching Deployment container.
 
 ```sh
 cub installer check "$package" --space "$space" --kube-context "$cluster" \
   --set-image "$repository=$pinned_image" --http-service "$service" \
-  --expect-body-sha256 "$expected_sha256" --json
+  --expect-body-sha256 "$expected_sha256"
 ```
 
-Read `decision` and `next` to choose what to do.
+The default request is `GET /` on port 80. Use `--http-path` or `--http-port` for a different endpoint.
 
-- **Already up to date** (`up-to-date`). The requested image is serving the expected page. You can stop.
-- **Directly managed, with a proposed image update** (`preview-candidate`). Review the proposal. To make that change, repeat the command with `install` in place of `check` and omit `--json`. Deliver the updated ConfigHub release and check again.
-- **Flux or Argo CD owns delivery.** Change the owning source and let the controller deliver it. Then check again. The [controller trials with v0.7.1](../../runs/installer-release-verification/v0.7.1/README.md) show the same check returning `up-to-date` after delivery.
-- **Anything else.** Follow `next` to find what still needs attention before changing the installation.
+If the expected page comes from the requested image, you’re done. If **Next** offers a directly managed update, use the same arguments with `install`, deliver the release, and check again. If Flux or Argo CD owns delivery, change its source and let it reconcile. [NGINX trials with Flux and Argo CD](../../runs/installer-release-verification/v0.7.1/README.md).
+
+</details>
+
+<details>
+<summary>I supply my own Metrics Server certificate</summary>
 
 ### Read trust evidence separately
 
@@ -96,19 +99,55 @@ that the aggregated API also serves current metrics, read
 `kubectl get --raw /apis/metrics.k8s.io/v1beta1/nodes` and inspect the
 sample timestamp. [Released-plugin trial](../../runs/installer-release-verification/v0.7.2/README.md)
 
+</details>
+
+<details>
+<summary>I have Helm files and want to review a change</summary>
+
+## Assess an image change for your own app
+
+Suppose you ask an agent to pin the cert-manager controller image. In our trial one proposal also added a CPU request of `150m`. That affects where Kubernetes can schedule the Pod. Hold that proposal until you decide whether you want the extra change.
+
+### Compare the files locally
+
+Use the installed setup output or released manifests as your baseline. If the app has never been installed, render both proposals with the same release name and namespace. Write down the Deployment, container and image digest you asked for.
+
+```sh
+before=./before.yaml
+candidate=./candidate.yaml
+review_dir="$(mktemp -d)"
+cub config diff "$before" "$candidate" --json --exit-code --out "$review_dir/assessment-diff.json"
+```
+
+Open the new report. Exit 0 means the files compare equal. Exit 1 with a fresh report means they differ. An error without a report leaves the comparison incomplete.
+
+1. **Check the baseline.** Match `before.sha256` to the trusted file hash if you have one. A sample render can demonstrate a difference. An installed-state claim needs the actual installed baseline.
+2. **Read every entry in `changes`.** Expand any lists. For an image pin, check the exact container and new digest. Call out any other field, object addition or removal.
+3. **Decide.** If the only edit matches the request, the file review is complete. If something else changed, separate it or ask the owner to approve it. The report’s `notChecked` section lists what still needs other evidence.
+
+</details>
+
+<details>
+<summary>I want my assistant to check the change</summary>
+
 ### Give an assistant the same assessment
 
 ```text
-I asked for one image change. Compare my baseline and candidate manifests
-with cub config diff. I’ll give you the Deployment, container and new digest.
-Show me the requested change and every other edit. Tell me whether to keep
-the proposal or send it back, and why. Say what the files alone can prove.
+Can I update this app without reinstalling it? Ask me which image I want,
+which ConfigHub Space holds the app, and which Kubernetes context to check.
+Use the read-only installer check for my app. Tell me what is running and
+whether to update, wait for delivery, or stop. Explain any missing evidence.
+Leave the installation unchanged.
 
-If I give you my installed package, Space, Kubernetes context, Service and
-expected response checksum, use cub installer check to see what is serving.
-For Metrics Server with external TLS, use the trust check above. Explain the
-next action in plain English. Leave the app and cluster unchanged.
+If I only have manifest files, compare them locally. Show the image change I
+asked for and anything else that changed. Tell me what still needs checking
+on the cluster.
 ```
+
+</details>
+
+<details>
+<summary>Walk through the NGINX Helm example from start to finish</summary>
 
 ## Set up the pinned tooling
 
@@ -153,6 +192,14 @@ the objects, or supplies the APIs they need.
 [Recorded target facts](../../data/config-workshop-command-contract/helm/promoted-workshop-result.json)
 
 ## 2. See exactly what your AI changed
+
+You asked for three NGINX replicas and a way to read an API key. The proposed values also made the Service public and put the key in the Deployment. The reviewed version keeps the Service internal and reads the key from a Secret.
+
+```sh
+cub config diff data/byo-helm-values-review/proposed-render.yaml data/byo-helm-values-review/reviewed-render.yaml --summary
+```
+
+Look for **2 changed, 3 unchanged**.
 
 **Did the proposal change anything you did not expect?** Compare the original
 proposal with the reviewed render. A values diff shows what someone changed
@@ -290,3 +337,7 @@ proposed managed changes. To verify delivery on your destination, check its
 required Secret and APIs, then observe the reconciled workloads and a real
 request. [Verification lanes](./verification-lanes.md) ·
 [Local NGINX receipt](../../runs/byo-helm-values-proof/receipt.yaml)
+
+</details>
+
+[View Markdown source](https://github.com/confighub/helm-expt/blob/main/docs/user/workshop-byo-charts-guide.md)
