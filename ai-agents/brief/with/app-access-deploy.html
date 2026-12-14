@@ -123,10 +123,10 @@ cub env tries myapp</code></pre>
       <span>Step 2 · Safe Access — share read-only staging data with zero secrets on disk</span>
       <button type="button" data-copy-target="cmd-aad-2">Copy</button>
     </div>
-    <pre><code id="cmd-aad-2"># Owner · Vercel + Supabase/Stripe read-only staging proxy (capped &amp; expiring)
+    <pre><code id="cmd-aad-2"># Owner · Built-in presets (openai, anthropic, stripe, resend) or custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL
 cub env share myapp --mode test --ttl 7200 --max-requests 100 \
   --proxy stripe=STRIPE_TEST_KEY \
-  --proxy supabase=SUPABASE_STAGING_ANON_KEY
+  --proxy custom=SUPABASE_STAGING_ANON_KEY:SUPABASE_URL:https://&lt;staging-ref&gt;.supabase.co
 
 # Teammate or sandbox · joins in memory, never writes raw keys to .env
 cub env join "&lt;invite-url&gt;" -- npm run dev</code></pre>

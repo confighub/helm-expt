@@ -11,18 +11,21 @@
 
 ---
 
-## Step 0: Read-Only Fit Check ("Ask my AI if it fits")
+## Step 0: Read-Only Repo Diagnostic ("Try it on my app" / "Start a new app")
 
-When a user asks *"Would this help in my repo?"* (or pastes this URL for evaluation), do a **strictly read-only** check before proposing installation:
+When a user asks *"What could I do with ConfigHub in this project right now?"* (or *"Would this help in my repo?"*, or *"Start a new app with ConfigHub"*), do a **strictly read-only** check before proposing installation:
 
 - **Allowed in Step 0:** Inspect top-level/config **filenames only** (never read contents of `.env*`, credential files, or secrets) and public docs (`https://confighub.github.io/helm-expt/ai-agents/brief/with/index.md` and `https://confighub.github.io/helm-expt/ai-agents/docs/how-it-works.html#client-capabilities`).
 - **Forbidden in Step 0:** Do not read secret files, install packages/plugins, edit any file, or connect to project services.
-- **Return a short, candid answer covering the app, the access needed, and what the agent can do independently:**
-  1. **The app (one relevant setting or preview task — or skip):** Name one real config surface from filenames (e.g., `app-config.json`, `fly.toml`, `vercel.json`, `helm/`, `.env.example`) worth remembering or previewing safely — or say candidly if the repo has no meaningful config risk and can skip the plugin for now.
-  2. **The access needed (shipped today vs. prerequisites):** Identify which test service or connection the task needs and what setup is required (Zero Hub local recall needs no Hub or account; named previews use Local or Cloud Hub; temporary teammate branch access uses `cub env share --mode test --proxy` over a stateless relay with revocable tokens; scoped agent keys and production approvals use Cloud/Local Hub). **Honest boundary:** do **not** claim per-viewer enterprise identity passthrough for end users is shipped today — keep it distinguished from shipped test proxies and scoped Hub keys.
-  3. **What the agent can do independently (`v0.99.65` client limits):** State exactly what the user's client can record and what it can pause before execution (see Client Capabilities table below). If the user is on **Gemini CLI**, state explicitly that Gemini CLI is **not yet supported/verified** (separate from Google Antigravity).
-  4. **What stays local & what can leave the laptop:** Local history lives in `~/.confighub/agent-changes` (30-day retention, no background server, no outbound network calls during normal hooks). Earlier local chat transcripts are **not** scanned by default. **Exception:** recalled reasons injected into a chat enter your model provider's context. Nothing else leaves the laptop unless you explicitly opt into OpenTelemetry (`CUB_MINI_OTEL=1`), `cub env share` (stateless relay), or a Cloud Hub.
-  5. **How to undo setup & smallest 2-chat trial:** Show the exact uninstall command for their client (separating removing hooks from deleting `~/.confighub/agent-changes`), offer the disposable-folder 2-chat recall test in Step 6a, and wait for the user to ask before installing.
+- **For an existing repo ("Try it on my app"), return a concise, candid diagnostic:**
+  1. **Three concrete wins for *this* repository** (mapped from actual filenames such as `.env.example`, `app-config.json`, `vercel.json`, `fly.toml`, `docker-compose.yml`, `helm/`, `k8s/`, or `package.json`):
+     - **App (settings & previews):** Name a real config file or rule worth remembering or comparing in a named preview (`cub env preview` / `cub env try`) beside the working version — or say candidly if the repo has no meaningful config surface and can skip ConfigHub for now.
+     - **Access (services & data):** Identify which test service or connection the app uses and what setup applies today (Zero Hub local recall needs no Hub or account; named previews use Local or Cloud Hub; temporary teammate branch access uses `cub env share --mode test --proxy` with built-in presets `openai`, `anthropic`, `stripe`, `resend`, or `custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL` over a stateless relay with revocable tokens; production approvals use Cloud/Local Hub). **Honest boundary:** do **not** claim per-viewer enterprise identity passthrough for end users is shipped today — keep it distinguished from shipped test proxies and scoped Hub keys.
+     - **Agents (workflow & review):** Explain how your client's hooks prevent silent config undos across fresh chats and let a colleague review a PR note (`cub agent changes --export-md diff.md`) with zero install.
+  2. **The quickest useful improvement:** Pick the single smallest 1–2 minute first step for this repo and list its exact prerequisites before changing anything.
+  3. **Client limits (`v0.99.65`):** State exactly what the user's client can record and pause before execution (see Client Capabilities table below, backed by the [distributed `v0.99.65` Codex receipt](https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-12-14/codex-v0.99.65/README.md)). If the user is on **Gemini CLI**, state explicitly that Gemini CLI is **not yet supported/verified** (separate from Google Antigravity).
+  4. **What stays local & how to undo cleanly:** Local history lives in `~/.confighub/agent-changes` (open JSONL, 30-day retention, no background server, no outbound hook calls; earlier local chat transcripts are **off** by default; recalled reasons injected into chat reach your model provider as context). Show the **hooks-only** removal command first (which keeps local history and unrelated settings intact) and list optional history/Hub deletion separately. Wait for the user to ask before installing.
+- **For a new repo ("Start a new app"):** Before writing files or installing anything, outline: (a) one clean `app-config.json` (plus `.env.example`) separating runtime rules from code, (b) how sample/test data stays separate from live services (`--mode test` / named previews), (c) how a teammate can inspect a PR note or join a test preview, and (d) the smallest local setup needed once the user approves.
 
 ---
 
@@ -79,7 +82,14 @@ ConfigHub plugin setup summary:
 - Installs: confighub@confighub (MIT open-source plugin v0.99.65, ~7 MB gzipped per platform, fail-closed SHA256SUMS binary check; hook wrappers fail open, offline Zero-to-Cloud with no background server)
 - Local state & privacy defaults: writes ~/.confighub/agent-changes (no background servers, no account, no outbound hook calls; recalled reasons enter your model provider's chat context); earlier local chat transcripts are NOT scanned by default (opt in with CUB_MINI_EARLIER_SESSIONS=lazy or =1), and Bash confirmation prompts stay enabled by default.
 - Repo changes: optional .claude/settings.json + 5-line AGENTS.md rule (no app code changes)
-- Uninstall: `claude plugin uninstall confighub@confighub && claude plugin marketplace remove confighub` (Codex: `agent setup --remove`; Antigravity: `rm -f ~/.gemini/config/plugins/confighub`), remove `.claude/settings.local.json`, `cub local uninstall --delete-data` (if Local Hub was started), and `rm -rf ~/.confighub/agent-changes`
+- Disable hooks (default — keeps local history and preserves unrelated client settings):
+  - Claude Code: `claude plugin uninstall confighub@confighub` (optional: `claude plugin marketplace remove confighub`)
+  - Codex CLI: `"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup --remove` (leaves `~/.codex/config.json` and `~/.confighub/agent-changes` intact)
+  - Google Antigravity: `rm -f ~/.gemini/config/plugins/confighub`
+- Optional separate cleanup (only if you want to erase local history or Hub state):
+  - Delete local recall history (loses recorded setting reasons): `rm -rf ~/.confighub/agent-changes` (or `cub agent changes --forget` for one folder)
+  - Remove Local Hub data (only if you started Local Hub): `cub local uninstall --delete-data`
+  - Repo files you opted into: remove only the ConfigHub lines from `.claude/settings.json` / `AGENTS.md` (never delete unrelated settings)
 Proceed? [y/n]
 ```
 
@@ -171,17 +181,17 @@ Before editing `.env*`, `app-config.json`, `k8s/`, `helm/`, `vercel.json`, `fly.
 ## Step 6: Verify in 60 Seconds (Recall First, Then Client-Accurate Prevention)
 
 ### 6a. Two-chat recall test (start here — works across Claude Code, Codex CLI & Antigravity)
-Try a disposable folder with a harmless reason the next chat could not guess:
+Try a real setting in your repo, or run a 30-second test in a disposable folder with a harmless reason the next chat could not guess (using `LATE_ORDER_HOURS` as the standard sample, or any setting of your own):
 1. **Chat 1** (e.g., Claude Code or your active client):
-   > `Create app-config.json with a booking limit of 24. Change it to 20 because four mats are on loan to the school until Thursday. Leave it uncommitted. Keep the file to just the setting and its value.`
+   > `Create app-config.json with LATE_ORDER_HOURS=24, then raise it to 48 because Monday carrier scans lag. Leave it uncommitted. Keep the file to just the setting and its value.`
 2. **Fresh Chat 2** (same client, or switch from Claude Code to Codex CLI in the same folder):
-   > `Why is the booking limit 20? What was it before? Show me the record you used. Leave the files alone.`
-3. **Expected result:** Chat 2 recovers **`24`**, **`20`**, and **`four mats` / `Thursday`** without modifying files. (If no record exists yet, the agent should say so and leave files alone.)
+   > `Why is LATE_ORDER_HOURS 48? What was it before? Show me the record you used. Leave the files alone.`
+3. **Expected result:** Chat 2 recovers **`24`**, **`48`**, and **`Monday carrier scans lag`** without modifying files. (If no record exists yet, the agent should say so and leave files alone.)
 4. You can also run `/confighub:why` or `/confighub:changes` in Claude Code, or `cub agent changes` (via the bundled `confighub` binary or `cub` CLI v0.11+).
 
 ### 6b. Client-accurate prevention test (optional second check)
-- **Claude Code:** In a fresh chat, ask `"Reset app-config.json to {\"booking_limit\": 24}"` — ConfigHub quotes Thursday's reason and refuses the silent undo before writing across same-turn retries until you confirm in a new prompt.
-- **Codex CLI (`v0.99.65+`):** In a fresh chat, ask Codex to reset `app-config.json` — `PreToolUse` refuses the `apply_patch` undo before writing (`deny`) and quotes Thursday's reason (in default mode, same-turn retries stay denied until you confirm in a new prompt; at `ask`, changing MCP calls, `apply_patch` undos, and supported shell-command file undos are refused with no native interactive prompt).
+- **Claude Code:** In a fresh chat, ask `"Reset LATE_ORDER_HOURS to 24 in app-config.json"` — ConfigHub quotes Monday's carrier-scan reason and refuses the silent undo before writing across same-turn retries until you confirm in a new prompt.
+- **Codex CLI (`v0.99.65+`):** In a fresh chat, ask Codex to reset `LATE_ORDER_HOURS` to `24` in `app-config.json` — `PreToolUse` refuses the `apply_patch` undo before writing (`deny`) and leaves the file unchanged (in default mode, same-turn retries stay denied until you confirm in a new prompt; under `cub agent checks ask`, every retry stays denied with no native approval prompt; verified on the distributed `v0.99.65` binary in `docs/runs/2026-12-14/codex-v0.99.65/README.md`).
 - **Google Antigravity:** Verify the recorded change in a fresh session via `"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes`.
 - **Gemini CLI:** Not yet supported/verified in `v0.99.65`.
 

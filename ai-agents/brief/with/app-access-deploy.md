@@ -20,10 +20,12 @@ Claude Code:
 claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub
 ```
 
-Homebrew (Codex / Cursor / Antigravity / standalone CLI):
+Homebrew (Codex / Cursor / Antigravity / standalone `confighub` CLI on `$PATH`):
 ```bash
 brew install confighub/tap/confighub-plugin && confighub repo attach
 ```
+
+*(**CLI & tier note:** Inside Claude Code, `/confighub:why`, `/confighub:changes`, `/confighub:staging`, and `/confighub:to-hub` work without `cub` on `$PATH`; for terminal `cub ...` commands, install `cub` CLI v0.11+ from `https://docs.confighub.com` or use `confighub ...` via Homebrew. Local recall/holds work offline in **Zero Hub**; `cub env share --proxy` uses a stateless relay with no Hub required; named previews (`cub env preview` / `cub env try`) and live approvals use **Local Hub** (`cub local staging`) or **Cloud Hub** (`cub auth login`).)*
 
 ---
 
@@ -71,15 +73,17 @@ Bind your staging variant to a **read-only / test Supabase branch, Stripe test k
 Share that exact working preview environment with a teammate or isolated agent sandbox (Daytona / `nono`) without pasting `.env` in Slack:
 
 ```bash
-# Owner (Vercel + Supabase/Stripe example):
+# Owner (built-in presets: openai, anthropic, stripe, resend — plus custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL):
 cub env share myapp --mode test --ttl 7200 --max-requests 100 \
   --proxy stripe=STRIPE_TEST_KEY \
-  --proxy supabase=SUPABASE_STAGING_ANON_KEY
+  --proxy custom=SUPABASE_STAGING_ANON_KEY:SUPABASE_URL:https://<staging-ref>.supabase.co
 
 # Owner (Fly + Postgres / OpenAI example):
 cub env share myapp --mode test --ttl 7200 --max-requests 100 \
   --proxy openai=OPENAI_API_KEY
 ```
+
+*(Built-in `--proxy` presets in `v0.99.65`: `openai`, `anthropic`, `stripe`, `resend`. Use `custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL` for any other HTTP API such as a staging Supabase project. A request cap alone does not make a service read-only — pair it with a restricted test/read-only upstream credential.)*
 
 Teammate joins in one command (secrets stay strictly in memory, never written to `.env`):
 

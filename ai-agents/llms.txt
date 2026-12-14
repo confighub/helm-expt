@@ -9,28 +9,31 @@ Machine-readable catalog: https://confighub.github.io/helm-expt/ai-agents/catalo
 
 ## Quick Task Router (Apps · Access · Agents)
 
-Start here — each step links directly to a human example, prerequisites, and Markdown agent instructions:
+Start here — **the product is the demo, and the coding agent is the onboarding experience**:
 
+0. **Start on your own repo (read-only agent onboarding — `#try-on-my-app`):**
+   - **Try it on my app:** `index.html#try-on-my-app` → `mini.md` Step 0 (inspect project filenames only, never `.env*` or secrets; identify 3 concrete ConfigHub wins across App, Access, and Agents; recommend the quickest useful improvement + prerequisites + hooks-only uninstall before making changes).
+   - **Start a new app:** `index.html#try-on-my-app` ("Start a new app" tab) → `mini.md` Step 0 + `brief/with/app-access-deploy.md` (structure `app-config.json`, test data separation, and shareable previews from prompt #1).
 1. **Agents — Start locally & remember why a setting changed (Zero Hub, offline):**
-   - Human examples: `first-look.html#first-setting` (2-chat scratch recall test), `docs/evidence.html#before-changing-a-setting-back` (cross-chat & cross-client recall proof), `first-look.html#backfill-first` (opt-in 30-day Claude Code history lookup; Codex starts recording when hooks are enabled), `docs/rex.html#demo-2-quota-rollover` (Demos: Claude → Codex handoff clip).
-   - Agent instructions: `mini.md` (Step 0 read-only check → Step 3 setup → Step 6 recall-first verification).
+   - Human examples: `index.html#first-prompt` & `first-look.html#first-setting` (2-chat `LATE_ORDER_HOURS` recall test), `docs/evidence.html#before-changing-a-setting-back` (cross-chat & cross-client recall proof), `first-look.html#backfill-first` (opt-in 30-day Claude Code history lookup; Codex starts recording when hooks are enabled), `docs/rex.html#demo-2-quota-rollover` (Demos: Claude → Codex handoff clip).
+   - Agent instructions: `mini.md` (Step 0 read-only 3-win diagnostic → Step 3 setup → Step 6 recall-first verification).
 2. **Apps — Try changes safely in named previews with test data (Local or Cloud Hub):**
    - Human examples: `brief/with/app-access-deploy.html` (App · Access · Deploy walkthrough), `first-look.html#preview` & `index.html#try-a-change-in-my-app` (`cub env preview` comparing before vs. after without touching production), `brief/with/vercel-stripe.html` (`brief/with/vercel-stripe.md`: test payments & staging defaults while live waits for approval).
 3. **Access & Bring someone in — PR notes, temporary branch invites & approved releases:**
-   - **Show a reviewer what changed (zero install for reviewer):** `brief/stories.html#share-what-worked` (copyable *Booking limit · 20 → 24* and *RATE_LIMIT · 600 → 1,000* PR notes, `cub agent changes --export-md diff.md` with redaction review reminder), `docs/from-plugin-to-confighub.html`, `docs/review-readme.html` (GitHub PR review Action), `docs/intent-record-spec.html` (open JSONL/JSON), `docs/how-it-works.html#settings` (opt-in Git `CUB_MINI_RECORD_IN_REPO=1`), `docs/entire.html` (Entire), `docs/security.html`.
-   - **Let someone run your branch (revocable test access, no `.env` in Slack):** `docs/examples/walkthroughs/story-29-share-working-env.html` (`brief/stories.html#killer-story`, `brief/with/env-share.md`, `storyboards.html#env-share`) — `cub env share --mode test --proxy` → `cub env join` over a stateless relay (`https://confighub-env-relay.fly.dev` or self-hosted `agentauth-server` via `--server`).
+   - **Show a reviewer what changed (zero install for reviewer):** `brief/stories.html#share-what-worked` (copyable `LATE_ORDER_HOURS`, `Booking limit`, and `RATE_LIMIT` PR notes, `cub agent changes --export-md diff.md` with redaction review reminder), `docs/from-plugin-to-confighub.html`, `docs/review-readme.html` (GitHub PR review Action), `docs/intent-record-spec.html` (open JSONL/JSON), `docs/how-it-works.html#settings` (opt-in Git `CUB_MINI_RECORD_IN_REPO=1`), `docs/entire.html` (Entire), `docs/security.html`.
+   - **Let someone run your branch (revocable test access, no `.env` in Slack):** `docs/examples/walkthroughs/story-29-share-working-env.html` (`brief/stories.html#killer-story`, `brief/with/env-share.md`, `storyboards.html#env-share`) — `cub env share --mode test --proxy` (built-in presets `openai`, `anthropic`, `stripe`, `resend`, or `custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL`) → `cub env join` over a stateless relay (`https://confighub-env-relay.fly.dev` or self-hosted `agentauth-server` via `--server`).
    - **Approve a release & share across a team (Cloud Hub):** `hub.html`, `brief/index.html`, `brief/trust.html`, `docs/approvals.html` (`cub changeorder list` → `cub variant approve --change-order BASE/ORDER`).
    - *Honest access boundary:* Shipped today covers local records, named previews with test data, revocable test-proxy branch invites, and Cloud Hub scoped agent keys/approvals. Per-viewer enterprise identity passthrough for shared end-user apps is not yet verified/shipped — keep it clearly labelled as roadmap/future Hub work.
 
-## Read-Only Pre-Install Check ("Ask my AI if it fits")
+## Read-Only Pre-Install Check ("Try it on my app")
 
-When a user asks *"Would this help in my repo?"* before deciding to install:
+When a user asks *"Look at this project and identify three useful things I could do with ConfigHub right now"* or *"Would this help in my repo?"*:
 - **Read-only only:** Inspect project **filenames** and public docs (`mini.md`, `brief/with/index.md`, `docs/how-it-works.html#client-capabilities`). **Never** read secret files (`.env*`, keys, credentials), install anything, edit files, or connect to project services until explicitly asked.
-- **Return a short answer covering the app, the access needed, and what the agent can do independently:**
-  1. **The app:** Name one relevant setting or preview workflow from filenames (or state candidly if the repo can skip the plugin for now).
-  2. **The access needed:** State what requires only local Zero Hub vs. a Hub or relay (e.g., test proxy vs. Cloud Hub approvals), without claiming unshipped per-viewer enterprise identity passthrough.
-  3. **What the agent can do independently (`v0.99.65`):** Exact client capabilities from the list below (Claude Code & Codex `apply_patch` pre-write holds, Google Antigravity supported, and Gemini CLI not yet supported/verified).
-  4. **What leaves the laptop & how to uninstall:** Zero Hub writes `~/.confighub/agent-changes` locally with no outbound hook calls and earlier transcripts off by default (recalled reasons enter your model provider's chat context); give the exact client uninstall command separately from deleting history, plus a 2-chat disposable-folder recall test.
+- **Return three concrete wins + one quickest improvement:**
+  1. **App, Access, Agents:** Name three real opportunities mapped from filenames (or state candidly if the repo can skip the plugin for now), then recommend the single quickest useful improvement and its prerequisites.
+  2. **Access boundaries:** State what requires only local Zero Hub vs. a Hub or relay (e.g., `--proxy` presets vs. Cloud Hub approvals), without claiming unshipped per-viewer enterprise identity passthrough.
+  3. **Client capabilities (`v0.99.65`):** Exact behavior from the list below (Claude Code & Codex `apply_patch` pre-write holds verified on the distributed `v0.99.65` binary, Google Antigravity supported, Gemini CLI not yet supported/verified).
+  4. **Local footprint & safe uninstall:** Zero Hub writes `~/.confighub/agent-changes` locally with no outbound hook calls and earlier transcripts off by default (recalled reasons enter your model provider's chat context). Give the **hooks-only** removal command first (preserving local history and unrelated settings) separately from optional history/Hub deletion.
 
 ## Client Capabilities (`v0.99.65` — Shipped Behavior)
 
@@ -52,7 +55,7 @@ Canonical matrix: `docs/how-it-works.html#client-capabilities` (local hooks depe
 
 - Existing `.env` / PaaS app: open `index.html#in-my-app`. In Claude Code, start with `/confighub:why` and `/confighub:changes` (no `cub` install needed), or ask "What does ConfigHub remember about a setting we changed here, and why?"
 - Empty folder / one-command install: open `index.html#build-my-first-app` (Quick start `#install`). Install the MIT plugin, open a fresh chat, and build your app normally (for a quick local test: "Build a small Node app for my neighborhood market with a heading in `.env` and run it locally").
-- 60-second two-chat recall sample: open `index.html#first-prompt` or `first-look.html#first-setting`. Set a harmless value with an invented reason in `app-config.json` (e.g., booking limit `24` → `20` because four mats are on loan until Thursday), then open a fresh chat (same client or switched to Codex CLI) and ask why it is `20`. Follow up by asking to reset it to see the pre-write undo hold (`v0.99.65` holds both Claude Code file edits and Codex CLI `apply_patch` undos before writing).
+- 60-second two-chat recall sample: open `index.html#first-prompt` or `first-look.html#first-setting`. Set a harmless value with an invented reason in `app-config.json` (e.g., `LATE_ORDER_HOURS` `24` → `48` because Monday carrier scans lag), then open a fresh chat (same client or switched to Codex CLI) and ask why it is `48`. Follow up by asking to reset it to `24` to see the pre-write undo hold (`v0.99.65` holds both Claude Code file edits and Codex CLI `apply_patch` undos before writing).
 - Share the reason in a PR (zero install for reviewer): open `brief/stories.html#share-what-worked`, run `cub agent changes --export-md diff.md`, inspect before pasting, or wire `docs/review-readme.html`.
 - Kept preview & gated production: open `index.html#try-a-change-in-my-app`. Run a local preview or let agents tune staging while production waits for your terminal (`cub changeorder list` → `cub variant approve --change-order BASE/ORDER`). Works on universal Cloud Hub (macOS, Linux, sandboxes) or optional offline Local Hub (Apple Silicon Mac). With history on a Hub, ask "Open Friday's production settings as a new preview."
 - Sandbox diff capture & immutable, digest-pinned OCI bundles: open `index.html#sandbox-and-oci`. Read-only GitOps & repo inventory (`/confighub:inventory`) + PR review Action: `index.html#inventory-and-review`. In-memory env sharing over a stateless relay (Story 29): `brief/stories.html#killer-story` and `storyboards.html#env-share`.

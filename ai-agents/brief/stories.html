@@ -212,7 +212,7 @@
   </div>
 
   <div class="search-row">
-    <input class="search-input" id="storySearch" type="search" placeholder="Search (try a change, share staging, pull request, test payments, undo, Git, Entire)…" aria-label="Search scenarios">
+    <input class="search-input" id="storySearch" type="search" placeholder="Search (try a change, share my app, late orders, test data, pull request, undo, Git, Entire)…" aria-label="Search scenarios">
     <span class="search-count" id="storyCount">Showing all scenarios</span>
   </div>
 
@@ -227,7 +227,7 @@
     </thead>
     <tbody id="storyBody">
       <!-- Local Safety (Zero Hub) -->
-      <tr data-stage="zero" data-tags="safety" data-story-id="share-pr-note" data-keywords="pull request pr review comment colleague reviewer share what worked export-md markdown diff">
+      <tr data-stage="zero" data-tags="safety" data-story-id="share-pr-note" data-keywords="pull request pr review comment colleague reviewer share what worked share my app late orders support queue late_order_hours export-md markdown diff">
         <td><span class="stage-tag stage-zero">Zero Hub</span></td>
         <td><a href="#share-what-worked">Share why a setting changed in a pull request</a></td>
         <td>Paste a reviewed PR note showing what a change would undo and what to check — zero install or account for your reviewer.</td>
@@ -257,13 +257,13 @@
         <td>Agent tries a prod command with your shell creds (<code>fly</code>/<code>vercel</code>/<code>heroku</code>) — held once before running.</td>
         <td><code>PreToolUse</code> hold</td>
       </tr>
-      <tr id="killer-story" data-stage="zero" data-tags="safety" data-story-id="story-29" data-keywords="share staging share friend wants to help connect company data who can see this env staging branch teammate colleague slack proxy revoke">
+      <tr id="killer-story" data-stage="zero" data-tags="safety" data-story-id="story-29" data-keywords="share staging share my app share friend wants to help connect company data who can see this test data env staging branch teammate colleague slack proxy revoke">
         <td><span class="stage-tag stage-zero">Zero Hub</span></td>
         <td><a href="../docs/examples/walkthroughs/story-29-share-working-env.html">Share working staging without Slack <code>.env</code></a></td>
         <td>Hand a teammate a capped in-memory proxy or encrypted test keys — zero raw secrets pasted in chat.</td>
         <td><code>cub env share</code></td>
       </tr>
-      <tr data-stage="local" data-tags="staging" data-story-id="app-access-deploy" data-keywords="try a change test payments connect company data who can see this preview stripe supabase resend staging access">
+      <tr data-stage="local" data-tags="staging" data-story-id="app-access-deploy" data-keywords="try a change late orders support queue late_order_hours test data test payments connect company data who can see this share my app preview stripe supabase resend staging access">
         <td><span class="stage-tag stage-local">Local / Cloud</span></td>
         <td><a href="with/app-access-deploy.html">Connect test services &amp; test payments in a safe preview</a></td>
         <td>Wire Stripe test mode, Supabase, and real staging data (<a href="with/vercel-stripe.html">Vercel + Stripe guide</a>) to compare changes beside your working app while live waits for approval.</td>
@@ -423,12 +423,21 @@
   <section id="share-what-worked" class="share-band" aria-labelledby="share-what-worked-heading">
     <p class="box-kicker">Share the reason · Pull request review</p>
     <h2 id="share-what-worked-heading">Share what worked — zero install for your reviewer</h2>
-    <p class="share-lead">A colleague reviewing your pull request does not need the plugin or a ConfigHub account. Paste a short, reviewed note explaining what a proposed setting change would undo and what to verify before merging.</p>
+    <p class="share-lead">A colleague reviewing your pull request does not need the plugin or a ConfigHub account. Paste a short, reviewed note explaining what a proposed setting change would undo and what to verify before merging. <strong>What sharing permits:</strong> a PR note shares only the text you inspect; a temporary <code>cub env share --mode test --proxy</code> invite gives a developer capped, revocable test-API access to run your branch (not your raw keys, and not per-viewer production SSO).</p>
 
     <div class="pr-note-card">
       <div class="pr-note-hd">
-        <span class="pr-note-label">Sample PR review note (works for any setting — e.g. Booking limit or RATE_LIMIT)</span>
-        <button class="btn-mono" type="button" data-copy-prompt="**Booking limit · 20 → 24 proposed**&#10;We lowered it from 24 to 20 because four yoga mats are on loan to the school until Thursday. Has the studio confirmed they're back? If so, this change restores the original capacity.">Copy for PR</button>
+        <span class="pr-note-label">Sample PR review note (works for any setting — e.g. LATE_ORDER_HOURS, Booking limit, or RATE_LIMIT)</span>
+        <button class="btn-mono" type="button" data-copy-prompt="**LATE_ORDER_HOURS · 48 → 24 proposed**&#10;Three orders (L-102, L-108, L-109) would enter the queue — all three have delayed Monday carrier scans. Can we confirm the carrier fixed scan lag before lowering the rule?">Copy for PR</button>
+      </div>
+      <p class="pr-note-title">LATE_ORDER_HOURS · 48 → 24 proposed</p>
+      <p class="pr-note-body">Three orders (<code>L-102</code>, <code>L-108</code>, <code>L-109</code>) would enter the queue — all three have delayed Monday carrier scans. Can we confirm the carrier fixed scan lag before lowering the rule?</p>
+    </div>
+
+    <div class="pr-note-card">
+      <div class="pr-note-hd">
+        <span class="pr-note-label">Capacity / booking example</span>
+        <button class="btn-mono btn-ghost" type="button" data-copy-prompt="**Booking limit · 20 → 24 proposed**&#10;We lowered it from 24 to 20 because four yoga mats are on loan to the school until Thursday. Has the studio confirmed they're back? If so, this change restores the original capacity.">Copy for PR</button>
       </div>
       <p class="pr-note-title">Booking limit · 20 → 24 proposed</p>
       <p class="pr-note-body">We lowered it from 24 to 20 because four yoga mats are on loan to the school until Thursday. Has the studio confirmed they’re back? If so, this change restores the original capacity.</p>
