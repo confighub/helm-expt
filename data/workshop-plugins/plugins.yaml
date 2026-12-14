@@ -16,7 +16,7 @@ spec:
       summary: Checks, composes and publishes configuration from the Catalog.
       repository: confighub/cub-workshop
       state: released
-      release: {tag: v0.6.61, date: "2026-10-26"}
+      release: {tag: v0.6.62, date: "2026-12-14"}
       install: cub plugin install confighub/cub-workshop
     - id: kubara
       name: Kubara
@@ -26,7 +26,7 @@ spec:
       note: Tested on kind only. Use 0.6.0 or newer with hub.confighub.com or any ConfigHub from v0.10 on; older handover scripts stop at their second step. Argo CD pulls with a read-only service account and k8sbot runs as a second one. Issuing their credentials takes Impersonate on each service account.
       repository: confighub/kubara-confighub
       state: released
-      release: {tag: v0.6.0, date: "2026-12-08"}
+      release: {tag: v0.7.0, date: "2026-12-14"}
       install: cub plugin install confighub/kubara-confighub
     - id: sveltos
       name: Sveltos
@@ -53,7 +53,7 @@ spec:
       summary: Renders and installs configuration-as-data packages.
       repository: confighub/installer
       state: released
-      release: {tag: v0.6.2, date: "2026-12-09"}
+      release: {tag: v0.7.2, date: "2026-12-14"}
       install: cub plugin install confighub/installer
     - id: helm
       name: Helm
