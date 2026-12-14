@@ -1,0 +1,190 @@
+{
+  "release": "https://github.com/confighub/installer/releases/tag/v0.7.2",
+  "commit": "8e3824910aebf40aa865e59287f4eb4ddac57a4e",
+  "workflow": "https://github.com/confighub/installer/actions/runs/49183767661",
+  "installCommand": "cub plugin install confighub/installer@v0.7.2",
+  "reportedVersion": "installer 0.7.2",
+  "asset": "installer-darwin-arm64",
+  "verifiedSHA256": "6cf7903c76c25c4c3d0e715765d6424bfeefdb95275c1c32a0587a34dcc1b519",
+  "ConfigHubServer": "v0.11.1",
+  "cub": "v0.11.33",
+  "kubernetes": "kind v1.35.0",
+  "package": "metrics-server-metrics-server:3.13.0",
+  "preset": "external-tls-ca",
+  "checkCommand": "cub installer check metrics-server --space tls-trial --kube-context CONTEXT --json",
+  "installCommandUnderTest": "cub installer install metrics-server-metrics-server:3.13.0 --space tls-trial --kube-context CONTEXT --set-image registry.k8s.io/metrics-server/metrics-server=registry.k8s.io/metrics-server/metrics-server:v0.8.1",
+  "observations": {
+    "healthy": {
+      "observedAt": "2026-12-14T00:20:00.993709+00:00",
+      "checkExit": 0,
+      "check": {
+        "context": "kind-cw-trust",
+        "space": "tls-trial",
+        "namespace": "kube-system",
+        "record": "metrics-server-metrics-server 3.13.0",
+        "found": "A fresh TLS connection verified the serving certificate for metrics-server.kube-system.svc against the live APIService CA bundle.",
+        "decision": "inspect",
+        "update": "The external TLS preset requires a separate review before changing the image.",
+        "next": "Review the external TLS preset before making an image change."
+      },
+      "installExit": 1,
+      "installStdout": "Found on kind-cw-trust: A fresh TLS connection verified the serving certificate for metrics-server.kube-system.svc against the live APIService CA bundle.\nConfigHub Space tls-trial: metrics-server-metrics-server 3.13.0\nUpdate without reinstalling: The external TLS preset requires a separate review before changing the image.\nNext: Review the external TLS preset before making an image change.\n",
+      "installStderr": "Error: image update has not completed: inspect\n",
+      "unitsUnchangedAfterCheckAndInstall": true
+    },
+    "rotated": {
+      "observedAt": "2026-12-14T00:21:03.352061+00:00",
+      "checkExit": 0,
+      "check": {
+        "context": "kind-cw-trust",
+        "space": "tls-trial",
+        "namespace": "kube-system",
+        "record": "metrics-server-metrics-server 3.13.0",
+        "found": "The live APIService CA bundle does not trust the certificate chain served by metrics-server.kube-system.svc.",
+        "decision": "serving-ca-mismatch",
+        "update": "The external TLS preset requires a separate review before changing the image.",
+        "next": "Check the serving certificate chain and deliver the CA bundle that trusts it, then check again."
+      },
+      "installExit": 1,
+      "installStdout": "Found on kind-cw-trust: The live APIService CA bundle does not trust the certificate chain served by metrics-server.kube-system.svc.\nConfigHub Space tls-trial: metrics-server-metrics-server 3.13.0\nUpdate without reinstalling: The external TLS preset requires a separate review before changing the image.\nNext: Check the serving certificate chain and deliver the CA bundle that trusts it, then check again.\n",
+      "installStderr": "Error: image update has not completed: serving-ca-mismatch\n",
+      "unitsUnchangedAfterCheckAndInstall": true
+    },
+    "refreshed": {
+      "observedAt": "2026-12-14T00:21:04.461050+00:00",
+      "checkExit": 0,
+      "check": {
+        "context": "kind-cw-trust",
+        "space": "tls-trial",
+        "namespace": "kube-system",
+        "record": "metrics-server-metrics-server 3.13.0",
+        "found": "A fresh TLS connection verified the serving certificate for metrics-server.kube-system.svc against the live APIService CA bundle.",
+        "decision": "inspect",
+        "update": "The external TLS preset requires a separate review before changing the image.",
+        "next": "Review the external TLS preset before making an image change."
+      },
+      "installExit": 1,
+      "installStdout": "Found on kind-cw-trust: A fresh TLS connection verified the serving certificate for metrics-server.kube-system.svc against the live APIService CA bundle.\nConfigHub Space tls-trial: metrics-server-metrics-server 3.13.0\nUpdate without reinstalling: The external TLS preset requires a separate review before changing the image.\nNext: Review the external TLS preset before making an image change.\n",
+      "installStderr": "Error: image update has not completed: inspect\n",
+      "unitsUnchangedAfterCheckAndInstall": true
+    },
+    "wrong-dns": {
+      "observedAt": "2026-12-14T00:22:22.157160+00:00",
+      "checkExit": 0,
+      "check": {
+        "context": "kind-cw-trust",
+        "space": "tls-trial",
+        "namespace": "kube-system",
+        "record": "metrics-server-metrics-server 3.13.0",
+        "found": "The serving certificate does not cover metrics-server.kube-system.svc.",
+        "decision": "serving-hostname-mismatch",
+        "update": "The external TLS preset requires a separate review before changing the image.",
+        "next": "Use a serving certificate with the registered Service DNS name and check again."
+      },
+      "installExit": 1,
+      "installStdout": "Found on kind-cw-trust: The serving certificate does not cover metrics-server.kube-system.svc.\nConfigHub Space tls-trial: metrics-server-metrics-server 3.13.0\nUpdate without reinstalling: The external TLS preset requires a separate review before changing the image.\nNext: Use a serving certificate with the registered Service DNS name and check again.\n",
+      "installStderr": "Error: image update has not completed: serving-hostname-mismatch\n",
+      "unitsUnchangedAfterCheckAndInstall": true
+    },
+    "missing": {
+      "observedAt": "2026-12-14T00:22:22.559736+00:00",
+      "checkExit": 0,
+      "check": {
+        "context": "kind-cw-trust",
+        "space": "tls-trial",
+        "namespace": "kube-system",
+        "record": "metrics-server-metrics-server 3.13.0",
+        "found": "Serving Secret kube-system/metrics-server-tls was not found.",
+        "decision": "missing-serving-secret",
+        "update": "The external TLS preset requires a separate review before changing the image.",
+        "next": "Provision the serving Secret in the selected namespace and check again."
+      },
+      "installExit": 1,
+      "installStdout": "Found on kind-cw-trust: Serving Secret kube-system/metrics-server-tls was not found.\nConfigHub Space tls-trial: metrics-server-metrics-server 3.13.0\nUpdate without reinstalling: The external TLS preset requires a separate review before changing the image.\nNext: Provision the serving Secret in the selected namespace and check again.\n",
+      "installStderr": "Error: image update has not completed: missing-serving-secret\n",
+      "unitsUnchangedAfterCheckAndInstall": true
+    },
+    "incomplete": {
+      "observedAt": "2026-12-14T00:22:22.949371+00:00",
+      "checkExit": 0,
+      "check": {
+        "context": "kind-cw-trust",
+        "space": "tls-trial",
+        "namespace": "kube-system",
+        "record": "metrics-server-metrics-server 3.13.0",
+        "found": "Serving Secret kube-system/metrics-server-tls lacks tls.crt or tls.key.",
+        "decision": "incomplete-serving-secret",
+        "update": "The external TLS preset requires a separate review before changing the image.",
+        "next": "Supply both serving TLS fields in the Secret and check again."
+      },
+      "installExit": 1,
+      "installStdout": "Found on kind-cw-trust: Serving Secret kube-system/metrics-server-tls lacks tls.crt or tls.key.\nConfigHub Space tls-trial: metrics-server-metrics-server 3.13.0\nUpdate without reinstalling: The external TLS preset requires a separate review before changing the image.\nNext: Supply both serving TLS fields in the Secret and check again.\n",
+      "installStderr": "Error: image update has not completed: incomplete-serving-secret\n",
+      "unitsUnchangedAfterCheckAndInstall": true
+    },
+    "unreachable": {
+      "observedAt": "2026-12-14T00:22:23.277975+00:00",
+      "checkExit": 0,
+      "check": {
+        "context": "unavailable",
+        "space": "tls-trial",
+        "namespace": "",
+        "record": "metrics-server-metrics-server 3.13.0",
+        "found": "Target not yet verified.",
+        "decision": "target-unavailable",
+        "update": "Unknown. Target inspection was incomplete.",
+        "next": "Check read access and connectivity to unavailable (read apiservice/v1beta1.metrics.k8s.io: exit status 1)."
+      },
+      "installExit": 1,
+      "installStdout": "Found on unavailable: Target not yet verified.\nConfigHub Space tls-trial: metrics-server-metrics-server 3.13.0\nUpdate without reinstalling: Unknown. Target inspection was incomplete.\nNext: Check read access and connectivity to unavailable (read apiservice/v1beta1.metrics.k8s.io: exit status 1).\n",
+      "installStderr": "Error: image update has not completed: target-unavailable\n",
+      "unitsUnchangedAfterCheckAndInstall": true
+    }
+  },
+  "configHubUnits": {
+    "system-metrics-server-aggregated-reader-clusterrole": [
+      2,
+      "f6eebb9be53987508b62a5df8cb2a874997e2c8c3ffa592b2cf65f264d75eda5"
+    ],
+    "installer": [
+      2,
+      "5c5fb34c6a80017ba86926f59197ae73f3cf3dddcfc369565bc277b30f513e67"
+    ],
+    "metrics-server": [
+      2,
+      "9c8262d3610cec8b10df4d105ba250a418c7648cfd2640f92ff0cc26cd60c341"
+    ],
+    "namespace": [
+      2,
+      "4484776d2c3d810f7db9de9221ee6e5016f86c3884527327420acf9e833bd251"
+    ],
+    "system-metrics-server-clusterrolebinding": [
+      2,
+      "ad6f512e8c2207ce53763ebb36964c8a7f5a1e2c421792f1d007d1dd4f1d1303"
+    ],
+    "metrics-server-auth-reader-rolebinding": [
+      2,
+      "3401b10b938a6360cd399c6884899be8e4f01865eed3f67e61cf8224abafd2e4"
+    ],
+    "v1beta1.metrics.k8s.io-apiservice": [
+      2,
+      "923abd88a799460f6a31110b3584a8f20c3b72a637f73d765cad81b2c4ba5a67"
+    ],
+    "metrics-server-serviceaccount": [
+      2,
+      "5c495395c7c99ac3fac6e4bb6e72947f023c85ae8a0459e1694373460421a71e"
+    ],
+    "metrics-server-service": [
+      2,
+      "1b1e7b8cc5ceaaa156df6c4f04fbc4ad6f3234bb7d86b19533cc7b836b3db265"
+    ],
+    "metrics-server-system-auth-delegator-clusterrolebinding": [
+      2,
+      "dfbe6f8ceb61aa20186f90bc147b5d66ecd8b57e2b86d963767d2ded86e3efcf"
+    ],
+    "system-metrics-server-clusterrole": [
+      2,
+      "861bc6169896034ee0ad0838e0c5525b73d4d5eb8886016e5629a2d588cadfac"
+    ]
+  }
+}

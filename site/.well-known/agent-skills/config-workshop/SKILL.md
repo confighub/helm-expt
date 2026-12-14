@@ -97,7 +97,7 @@ every changed path in the JSON and call out additions, removals, other edits,
 and any missing baseline or intent. An image-only conclusion requires the
 exact requested value as well as the exact path.
 
-Use installer v0.7.1's read-only HTTP check only when the user supplies the
+Use installer v0.7.2's read-only HTTP check only when the user supplies the
 installed package, Space, context, Service, pinned image and known-good body
 checksum. Report the JSON decision and next action. A managed repeat can be
 verified as up to date after Flux or Argo CD delivers it. For TLS-dependent
@@ -105,10 +105,10 @@ workloads, report missing trust only after a successful lookup establishes
 absence, stale trust when a fresh handshake confirms a rotated certificate no longer
 chains to the installed CA, and
 unknown trust when the target cannot be inspected. Keep those observations
-separate from the file diff and the supported HTTP result. The structured
-Metrics Server trust decisions require the unreleased
-[installer trust change](https://github.com/confighub/installer/pull/124).
-With v0.7.1, cite independent target observations for those decisions.
+separate from the file diff and the supported HTTP result. For the Metrics Server 3.13.0
+external TLS preset, use the released v0.7.2 read-only trust check in the
+Guide. Report the decision and next action. A verified handshake covers one
+Service backend and leaves an external-preset image change for review.
 
 A question that needs a real command, a local stack check result, or the
 evidence a Guide produces needs `cub` and the cub workshop plugin. Installing
@@ -229,7 +229,7 @@ and proof limits rather than treating a plan or import as live health.
 | I use plain YAML. Which questions apply? | Answer the questions plain Kubernetes YAML users ask | workshop-yaml-guide.md |
 | I use AICR. Which questions apply? | Answer the questions AICR users ask | workshop-aicr-guide.md |
 | I use Kubara. Which questions apply? | Answer the questions Kubara users ask | workshop-kubara-guide.md |
-| I brought my own Helm chart, maybe AI-written. How do I render, check, and keep it? | Render your own chart to exact objects, adapt them as data, and keep them | workshop-byo-charts-guide.md |
+| I brought my own Helm chart, maybe AI-written. How do I render, check, and keep it? | Check what a Helm change will do to your app | workshop-byo-charts-guide.md |
 
 Complete a Guide's Prerequisites And Setup section once, from the checkout
 it names, then skip that section in later Guides that reuse it. Every Guide
