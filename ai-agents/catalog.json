@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "generated_at": "2026-12-14",
   "local_hub_plugin": "confighub/cub-server",
-  "plugin_version": "0.99.64",
-  "current_release": "v0.99.64",
+  "plugin_version": "0.99.65",
+  "current_release": "v0.99.65",
   "canonical_cli": "cub",
   "canonical_nouns": ["env", "bundle", "agent", "repo", "secret", "changeorder", "variant", "local"],
   "slash_commands": ["/confighub:help", "/confighub:why", "/confighub:changes", "/confighub:inventory", "/confighub:staging", "/confighub:to-hub"],
@@ -18,11 +18,11 @@
     "rules": [
       "Inspect project filenames and public examples only.",
       "Never read secret files (.env*, keys, credentials), install anything, modify files, or connect to project services until explicitly asked.",
-      "Return a short answer covering the app (one relevant setting or preview task, or say to skip), the access needed (distinguishing shipped local/test-proxy/Hub keys from unshipped per-viewer enterprise identity passthrough), and what the agent can do independently (exact v0.99.64 client limits, what can leave the laptop, how to uninstall, and a 2-chat recall test)."
+      "Return a short answer covering the app (one relevant setting or preview task, or say to skip), the access needed (distinguishing shipped local/test-proxy/Hub keys from unshipped per-viewer enterprise identity passthrough), and what the agent can do independently (exact v0.99.65 client limits, what can leave the laptop, how to uninstall, and a 2-chat recall test)."
     ]
   },
   "client_capabilities": {
-    "release": "v0.99.64",
+    "release": "v0.99.65",
     "reference_url": "https://confighub.github.io/helm-expt/ai-agents/docs/how-it-works.html#client-capabilities",
     "clients": {
       "claude_code": {
@@ -33,11 +33,11 @@
         "uninstall": "claude plugin uninstall confighub@confighub && claude plugin marketplace remove confighub"
       },
       "codex_cli": {
-        "status": "supported_with_limits",
+        "status": "supported",
         "tested_at_client_version": "0.163.0 (macOS)",
-        "records": "Supported completed file, shell, and MCP changes after hook setup (agent setup + /hooks approval); apply_patch edits are recorded afterwards",
-        "apply_patch_held_before_write": false,
-        "pre_write_refusal": "Partial — refuses changing MCP calls and supported shell-command file undos via deny at ask (no native approval prompt). apply_patch is NOT held before writing in v0.99.64.",
+        "records": "Supported completed file, apply_patch, shell, and MCP changes after hook setup (agent setup + /hooks approval)",
+        "apply_patch_held_before_write": true,
+        "pre_write_refusal": "Yes (v0.99.65+) — refuses apply_patch edits on locked fields and reasoned undos pre-write via deny (default mode releases after explicit confirmation in a new prompt; ask refuses every retry), plus changing MCP calls and supported shell-command file undos at ask (no native approval prompt).",
         "earlier_sessions_backfill": "Not applicable — local recording starts when hooks are enabled",
         "uninstall": "confighub agent setup --remove (separate from deleting ~/.confighub/agent-changes)"
       },
@@ -51,8 +51,8 @@
       "gemini_cli": {
         "status": "not_yet_supported",
         "verified": false,
-        "records": "Not yet supported or verified in v0.99.64",
-        "pre_write_refusal": "Not yet supported or verified in v0.99.64",
+        "records": "Not yet supported or verified in v0.99.65",
+        "pre_write_refusal": "Not yet supported or verified in v0.99.65",
         "note": "Separate from Google Antigravity; do not direct Gemini CLI users to the Antigravity plugin symlink."
       }
     }
@@ -116,7 +116,7 @@
       "name": "Zero Hub (ConfigHub Plugin — Universal Offline Start)",
       "url": "https://confighub.github.io/helm-expt/ai-agents/plugin.html",
       "repo": "https://github.com/confighubai/confighub-mini-plugin",
-      "summary": "Universal 10-second offline start on macOS & Linux: MIT-licensed AI plugin v0.99.64 (~7 MB gzipped per platform, 0 servers) with native hooks, launcher, starters, read-only repo inventory, and deterministic immutable, digest-pinned OCI Config Bundle builder (cub bundle init|validate|build|inspect|podspec + PostToolUse --validate-config for K8s 1.36+ volumes[].image) for Claude Code, Codex CLI (apply_patch recorded afterwards in v0.99.64), and Google Antigravity (Gemini CLI not yet supported). Keeps the request with supported setting edits in ~/.confighub (open JSONL; pattern-based credential redaction; earlier local chat transcripts off by default, opt in with CUB_MINI_EARLIER_SESSIONS=lazy or =1), zero background processes, and no account."
+      "summary": "Universal 10-second offline start on macOS & Linux: MIT-licensed AI plugin v0.99.65 (~7 MB gzipped per platform, 0 servers) with native hooks, launcher, starters, read-only repo inventory, and deterministic immutable, digest-pinned OCI Config Bundle builder (cub bundle init|validate|build|inspect|podspec + PostToolUse --validate-config for K8s 1.36+ volumes[].image) for Claude Code, Codex CLI (pre-write apply_patch hold on locked fields & reasoned undos in v0.99.65+), and Google Antigravity (Gemini CLI not yet supported). Keeps the request with supported setting edits in ~/.confighub (open JSONL; pattern-based credential redaction; earlier local chat transcripts off by default, opt in with CUB_MINI_EARLIER_SESSIONS=lazy or =1), zero background processes, and no account."
     },
     {
       "step": 2,
@@ -139,7 +139,7 @@
     {
       "path": "index.html",
       "title": "ConfigHub for Coding Agents",
-      "purpose": "Front door (Apps · Access · Agents — Build apps with AI that your team can actually use) for Claude Code, Codex CLI, and Google Antigravity (v0.99.64; Gemini CLI noted as not yet supported): concrete team app workflow, client-accurate install tabs with read-only Ask your AI check, named previews with test data, Chat | PR note | JSON switcher, and team progression."
+      "purpose": "Front door (Apps · Access · Agents — Build apps with AI that your team can actually use) for Claude Code, Codex CLI, and Google Antigravity (v0.99.65; Gemini CLI noted as not yet supported): concrete team app workflow, client-accurate install tabs with read-only Ask your AI check, named previews with test data, Chat | PR note | JSON switcher, and team progression."
     },
     {
       "path": "brief/with/app-access-deploy.html",
@@ -164,7 +164,7 @@
     {
       "path": "mini.md",
       "title": "Idempotent Agent Setup (mini.md)",
-      "purpose": "Single-file agent bootstrap guide (v0.99.64) with Step 0 read-only fit check, honest client capability table (Claude Code, Codex CLI apply_patch limits, Google Antigravity, Gemini CLI not yet supported), 4-line [y/n] Consent Card, marketplace clash check, 1-file .claude/settings.json PR handoff, and recall-first verification."
+      "purpose": "Single-file agent bootstrap guide (v0.99.65) with Step 0 read-only fit check, honest client capability table (Claude Code, Codex CLI apply_patch pre-write hold, Google Antigravity, Gemini CLI not yet supported), 4-line [y/n] Consent Card, marketplace clash check, 1-file .claude/settings.json PR handoff, and recall-first verification."
     },
     {
       "path": "auth.md",
@@ -279,7 +279,7 @@
     {
       "path": "docs/examples/walkthroughs/story-35-cross-console-swarms.html",
       "title": "Story 35: One MIT Plugin Across Claude Code, Codex & Antigravity Swarms",
-      "purpose": "Drop one MIT plugin (v0.99.64) into Claude Code, Codex CLI, and Google Antigravity, share uncommitted config reasons across sibling git worktrees, and halt all consoles with cub agent halt."
+      "purpose": "Drop one MIT plugin (v0.99.65) into Claude Code, Codex CLI, and Google Antigravity, share uncommitted config reasons across sibling git worktrees, and halt all consoles with cub agent halt."
     },
     {
       "path": "reference.html",
@@ -538,7 +538,7 @@
     {
       "id": "reopen-friday-production-preview",
       "title": "Open Friday's production settings as a new preview",
-      "tested_at": "mini.29 (historical benchmark; current plugin release is v0.99.64)",
+      "tested_at": "mini.29 (historical benchmark; current plugin release is v0.99.65)",
       "prompt": "Open Friday’s production settings as a new preview.",
       "observed_result": "With published mini.29 on an attached local Node app using web and Daytona starter defaults, the historical preview queued its job after three attempts. Production kept delivering on attempt four. Both returning clients found the same running preview without its URL. Two older revision dates were seeded in the disposable hub.",
       "guide_url": "https://confighub.github.io/helm-expt/ai-agents/mini.html#saved-production"
