@@ -228,7 +228,7 @@ footer > a:first-child { font-weight: 650; }
 
     <div class="setup-box" id="setup">
       <div class="setup-head">
-        <p class="setup-title">Add ConfigHub to Claude Code, Codex, or Antigravity (macOS &amp; Linux · MIT-licensed AI plugin v0.99.63 · Zero Hub offline to Cloud Hub)</p>
+        <p class="setup-title">Add ConfigHub to Claude Code, Codex, or Antigravity (macOS &amp; Linux · MIT-licensed AI plugin v0.99.68 · Zero Hub offline to Cloud Hub)</p>
         <div class="tabs" role="group" aria-label="Choose your coding agent">
           <button type="button" data-set-client="claude" aria-pressed="true" aria-label="Claude Code">Claude Code</button><span class="sr-sep"> · </span>
           <button type="button" data-set-client="codex" aria-pressed="false" aria-label="Codex CLI">Codex CLI</button><span class="sr-sep"> · </span>
@@ -251,7 +251,7 @@ footer > a:first-child { font-weight: 650; }
           <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
 "$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup</code></pre>
         </div>
-        <p class="small" style="margin:.35rem 0 0"><strong>2. Open <code>codex</code>, run <code>/hooks</code>, and approve ConfigHub once</strong>, then open a fresh chat in your project folder. <em>(macOS tested · post-edit recall.)</em> Hooks need zero <code>cub</code> install; inspect in Terminal anytime with <code>~/.codex/confighub/bin/confighub agent changes</code> or install <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a>. (<a href="docs/codex.html#set-it-up">Checksum &amp; removal steps</a> · <a href="mini.md">Agent setup via <code>mini.md</code></a>)</p>
+        <p class="small" style="margin:.35rem 0 0"><strong>2. Open <code>codex</code>, run <code>/hooks</code>, and approve ConfigHub once</strong>, then open a fresh chat in your project folder. <em>(macOS tested · <code>v0.99.65+</code> refuses locked fields &amp; reasoned <code>apply_patch</code> undos pre-write.)</em> Hooks need zero <code>cub</code> install; inspect in Terminal anytime with <code>~/.codex/confighub/bin/confighub agent changes</code> or install via Homebrew (<code>brew install confighub/tap/confighub-plugin</code>). (<a href="docs/codex.html#set-it-up">Checksum &amp; removal steps</a> · <a href="mini.md">Agent setup via <code>mini.md</code></a>)</p>
       </div>
 
       <div class="only-agy">
