@@ -46,6 +46,10 @@ path.
 
 ## Prerequisites
 
+These tutorials use the installer plugin to inspect files on your laptop.
+To install a package directly in ConfigHub, use [`cub package install`](./choosing-commands.md)
+instead. That command comes with `cub`.
+
 Install or verify the local tools before Tutorial 1:
 
 ```sh

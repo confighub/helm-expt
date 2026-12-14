@@ -33,8 +33,9 @@ released.
 | Quick render | You only want to see the Kubernetes objects a chart produces. | `helm template` | No ConfigHub state. |
 | Arbitrary Helm import | You want to import a chart and values as a ConfigHub base. | `cub helm` plugin | Needs a ConfigHub account. |
 | One-shot upload | You want rendered files or a literal configuration OCI loaded as ConfigHub Units now. | `cub variant upload --component <name> --variant <name> <files-or-oci-ref>` | Needs a ConfigHub account. |
-| Public catalog package | You want a maintained public base with render parity, receipts, scans, and proof. | `cub installer setup --pull <installer OCI ref> --base <base>` | Public packages can be browsed, pulled, rendered, inspected, and verified without private ConfigHub state. |
-| Reviewed ConfigHub base | You want the catalog render stored as Units before creating variants or approvals. | `cub installer upload` | Needs a ConfigHub account. |
+| Install or update a package | You want to save a Workshop package in ConfigHub. | `cub package install <full-oci-ref> --space <space>` | Sign in first. Releasing to a cluster is a separate step. |
+| Local preview | You want to inspect the package before signing in. | `cub installer setup --pull <installer OCI ref> --base <base>` | Public packages can be browsed, pulled, rendered, inspected, and verified without private ConfigHub state. |
+| Reviewed ConfigHub base | You want to upload the exact files you reviewed locally. | `cub installer upload` | Needs a ConfigHub account. |
 | Derived operations | You want dev/prod/customer/target variants, gates, links, policies, scans, promotions, observations, or bulk work. | `cub variant create`, `cub unit diff`, `cub function vet`, changesets | ConfigHub-managed workflow. |
 | Existing app adoption | You already have Argo, Flux, KRM, rendered manifests, or live resources. | See [Adopting Existing Apps](./adopting-existing-apps.md). | Usually managed import; private state belongs in ConfigHub. |
 
@@ -45,7 +46,7 @@ The public lane is useful before a team commits to a platform workflow:
 - browse the [catalog dashboard](../../site/index.html), chart pages, proof
   status, and known gaps;
 - render and inspect public charts with `helm template`;
-- render and inspect public catalog packages with `cub installer`;
+- render and inspect public catalog packages with the optional `cub installer` plugin;
 - pull public installer package OCI refs where available;
 - verify available signatures, digests, rendered objects, and local receipts;
 - run repo verifiers such as `npm run site:verify`, `npm run docs:verify`, and
@@ -90,8 +91,8 @@ state, and production workflows.
 ## Rule Of Thumb
 
 If the change alters Helm inputs, object count, object shape, topology, CRDs,
-RBAC, lifecycle behavior, or chart branches, route it through a `cub installer`
-base.
+RBAC, lifecycle behavior, or chart branches, choose or create a package
+base that includes that change.
 
 If the change refines an already-reviewed object set with environment, target,
 labels, gates, links, approved post-render fields, observation policy, or

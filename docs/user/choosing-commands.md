@@ -2,9 +2,10 @@
 
 **UNOFFICIAL/EXPERIMENTAL**
 
-This guide explains which command path to use for a Helm chart. The commands
-answer different questions. They are complementary, not replacements for each
-other.
+This guide explains which command path to use for a Helm chart. If you
+already have a Workshop package, use `cub package install` to save it in
+ConfigHub. If you only want to inspect the files on your laptop, use the
+installer plugin.
 
 ## Short Version
 
@@ -14,7 +15,9 @@ other.
 | See which Units `cub helm install` would create, update or empty, without writing anything. | `cub helm template` |
 | Store an arbitrary Helm chart, its inputs, and its rendered base in ConfigHub. | `cub helm install` |
 | Load rendered files or a literal configuration OCI into ConfigHub Units. | `cub variant upload --component <name> --variant <name> <files-or-oci-ref>` |
-| Use a maintained catalog entry with supported bases, receipts, scans, and live evidence. | `cub installer setup --pull <installer OCI ref> --base <base>` |
+| Install or update a Workshop package in ConfigHub. | `cub package install <full-oci-ref> --space <space>` |
+| Find installed packages or inspect one Space. | `cub package list` or `cub package show --space <space>` |
+| Preview a package on your laptop without signing in. | `cub installer setup --pull <installer OCI ref> --base <base>` |
 | Keep one selected catalog preset as a local OCI layout or push it to a registry. | Add `--output-oci <path-or-oci-ref>` to `cub installer setup`. |
 | Upload a reviewed rendered base into ConfigHub. | `cub installer upload` |
 | Clone a reviewed ConfigHub Space into an environment, region, customer, or target variant. | `cub variant create` |
@@ -22,14 +25,9 @@ other.
 | Bring an existing Argo, Flux, KRM, rendered-manifest, app, platform, stack, or live-cluster estate into the model. | Read or export it from its current controller, upload the reviewed YAML with `cub variant upload`, then decide whether to keep it or build a maintained recipe. |
 | Prove a repo artifact or live lane has not drifted. | the relevant `npm run ...` verifier |
 
-`cub helm` and `cub installer` are preparation tools. `cub helm template`
-previews what `cub helm install` would store, and writes nothing. `cub helm install` records its source
-and rendered base in ConfigHub. `cub installer` reads a maintained catalog
-package with named configurations and recorded requirements.
-
-The [official ConfigHub tutorial](https://docs.confighub.com/get-started/tutorial/)
-teaches the product journey after configuration enters ConfigHub. New users do
-not need to compare the two plugins before following that tutorial.
+Installing in ConfigHub writes Units. Releasing them to a cluster is a
+separate step. The [official ConfigHub tutorial](https://docs.confighub.com/get-started/tutorial/)
+shows what you can do once the configuration is in ConfigHub.
 
 A one-shot render is only operationally safe if its inputs are recorded. For a
 Helm chart, that means chart source, version, release name, namespace, values
@@ -54,6 +52,7 @@ path below.
 | `cub helm template` | The Units it says the install would create, update or empty. | You previewed an install. Nothing was written to ConfigHub, and no live-cluster claim is implied. |
 | `cub helm install` | The `<component>-helm` source Space, `<component>-base` rendered Space, and their Units. | ConfigHub stores the chart inputs and rendered base. No maintained catalog or Kubernetes delivery claim is implied. |
 | `cub variant upload` | ConfigHub Space and Unit list, source reference or OCI digest, labels, and diffs. | Rendered configuration became ConfigHub Units once. No maintained recipe or catalog support claim is implied. |
+| `cub package install` | `cub package show --space <space>` and the Units in that Space. | The install record describes the selected package and its inputs. Check the cluster separately to see what runs. |
 | `cub installer setup --pull ... --base ...` | Per-chart `CATALOG.md`, `helm-equivalence-receipt.yaml`, and `data/outcome-coverage/base-outcomes.csv`. | The selected base has a recorded recipe/package proof and render-parity status. |
 | `cub installer setup ... --output-oci ...` | Installer pull-back check, source package digest, selected base, validator results, rendered object-set digest, and the controller receipt when one exists. | The selected preset's non-secret objects were written as OCI. Argo CD or Flux delivery is claimed only when a live receipt names that output digest. |
 | `cub installer upload` | ConfigHub Units, upload/scan/safe-operation receipts, and `data/outcome-coverage/base-outcomes.csv`. | The rendered base exists in ConfigHub with the receipt lanes that are present for that row. |
@@ -73,7 +72,8 @@ full catalog model on day one.
 | Preview an adoption | `cub helm template` | See which Units `cub helm install` would write, without writing them. |
 | Adopt an arbitrary Helm chart | `cub helm install` | Store a HelmSource Unit and the rendered base Units in two ConfigHub Spaces. |
 | Adopt files or OCI | `cub variant upload --component <name> --variant <name> <files-or-oci-ref>` | Load rendered files or a literal configuration OCI into ConfigHub Units. |
-| Use a maintained catalog entry | `cub installer setup --pull <installer OCI ref> --base <base> [--output-oci <path-or-ref>]` | Start from a reviewed recipe/package base with locks, values, labels, receipts, and checks; optionally keep the selected result as OCI. |
+| Install a package in ConfigHub | `cub package install <full-oci-ref> --space <space>` | Save the rendered configuration and the choices you made. |
+| Preview a package locally | `cub installer setup --pull <installer OCI ref> --base <base> [--output-oci <path-or-ref>]` | Start from a reviewed recipe/package base with locks, values, labels, receipts, and checks; optionally keep the selected result as OCI. |
 | Operate | `cub installer upload`, `cub variant create`, `cub variant promote`, ConfigHub changesets, scans, approvals, OCI/GitOps, observations | Manage reviewed objects as ConfigHub Units and derived variants. |
 
 Existing apps enter through the same model without a recipe rewrite:
@@ -173,28 +173,29 @@ variants, source/dependency locks, effective values, control-point reports,
 Helm-equivalence receipts, scan/gate receipts, live parity receipts, upgrade
 policy, or patch support.
 
+### Install or update a package in ConfigHub
+
+Core `cub` includes these commands. For example, to install Redis in a
+Space called `bitnami-redis`, copy the full address from the Workshop
+package page. A short name looks in a different registry.
+
+```sh
+cub auth login
+cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-redis:v25.5.3 --space bitnami-redis --namespace redis
+cub package show --space bitnami-redis
+```
+
+Already installed? Run `cub package list` to find the Space. Check its
+record with `cub package show` before you change anything. Installing the
+same package into that Space again reads the answers you gave last time.
+See [Can I update my app without reinstalling it?](./workshop-byo-charts-guide.md).
+
 ### `cub installer`
 
-Use this when you want the maintained recipe/package path.
-
-In helm-expt, a `cub installer` package is the catalog artifact. It has named
-base variants, rendered objects, receipts, checks, and a support story.
-Public users pull the package with its `oci://` ref. Maintainers may use the
-local `packages/...` source path from a repo checkout when they are running
-proof scripts or editing the package.
-
-Good for:
-
-- using a curated public catalog entry;
-- selecting a reviewed base such as `default`, `existing-secret`,
-  `server-only`, `no-crds`, or `http-clusterip`;
-- proving the rendered objects match regular Helm under recorded inputs;
-- uploading reviewed objects into ConfigHub;
-- publishing or handing off to OCI/GitOps;
-- supporting future refreshes, patches, variants, and promotion.
-
-Use `cub installer setup` to render a package. Use `cub installer upload` to
-load the rendered objects into ConfigHub.
+Use this optional plugin when you want to review files before signing in.
+`cub installer setup` renders your chosen base locally. If you decide to
+save those exact files in ConfigHub, use `cub installer upload` from the
+reviewed work directory. Running `cub package install` would render again.
 
 ### `cub variant create`
 
@@ -272,7 +273,7 @@ path, future chart refreshes, and catalog-grade proof.
 | "Show me what storing this chart in ConfigHub would change." | `cub helm template` |
 | "Store this arbitrary chart and values in ConfigHub." | `cub helm install` |
 | "Load these rendered files or this literal OCI bundle into ConfigHub." | `cub variant upload --component <name> --variant <name> <files-or-oci-ref>` |
-| "Use the supported Redis catalog entry." | `cub installer setup --pull oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bitnami-redis:25.5.3@sha256:a216ce212424e05b341ef5000f1798e6014b72b8bc3dce9f315285871037af2a --base default` |
+| "Install the Redis catalog entry in ConfigHub." | `cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-redis:v25.5.3 --space bitnami-redis --namespace redis` |
 | "Use a values file that changes storage, ingress, RBAC, CRDs, components, or topology." | create or choose a `cub installer` base variant |
 | "Fill `extraDeploy`, `serverBlock`, `tpl`, sidecar, raw manifest, or config-block slots." | create or choose a reviewed `cub installer` base variant |
 | "Create prod-us-east from this reviewed Prometheus base." | `cub variant create` over the uploaded ConfigHub Space |

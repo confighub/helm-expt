@@ -192,7 +192,7 @@ const checks = [
   },
   {
     file: "site/try.html",
-    terms: ["Try it: Redis in ten minutes", "Helm or <code>cub installer</code>?", "14 Kubernetes objects", "The chart renders 13 objects", "adds one explicit Namespace", "1. Install cub and the package plugin", "2. Render the Redis package", "3. Inspect the result", "reuse-existing-secret", "cub plugin install confighub/installer", "kustomize version", "--output-oci", "You have finished the first example", "choose how to deploy the reviewed result", "check your configuration with your AI assistant", "choose a Helm, AICR, OCI, YAML, promotion, or fleet example", "continue the detailed Redis walkthrough", "keep the result in ConfigHub"],
+    terms: ["Try it: Redis in ten minutes", "Helm or <code>cub installer</code>?", "14 Kubernetes objects", "The chart renders 13 objects", "adds one explicit Namespace", "1. Install cub", "cub package install", "For the local Redis preview", "2. Render the Redis package", "3. Inspect the result", "reuse-existing-secret", "cub plugin install confighub/installer", "kustomize version", "--output-oci", "You have finished the first example", "choose how to deploy the reviewed result", "check your configuration with your AI assistant", "choose a Helm, AICR, OCI, YAML, promotion, or fleet example", "continue the detailed Redis walkthrough", "keep the result in ConfigHub"],
   },
   {
     file: "site/redis-walkthrough.html",
@@ -1320,6 +1320,11 @@ if (fs.existsSync(choosingCommandsPath)) {
   const introduction = choosingCommands.indexOf("This guide explains which command path to use");
   const commandNote = choosingCommands.indexOf("Here is what the command does.");
   const firstInstallerCommand = choosingCommands.indexOf("cub installer setup");
+  const coreInstall = choosingCommands.indexOf("cub package install");
+  if (!(coreInstall > introduction && coreInstall < firstInstallerCommand &&
+      choosingCommands.includes("cub package show") && choosingCommands.includes("cub package list"))) {
+    failures.push("choosing-commands must lead with core package install and explain how to inspect an installation");
+  }
   if (!(introduction >= 0 && firstInstallerCommand > introduction && commandNote > firstInstallerCommand)) {
     failures.push("site/d/docs/user/choosing-commands.html: installer explanation must sit beside the first installer command, after the document introduction");
   }

@@ -1,11 +1,9 @@
 # Coming from Helm? How your habits map to cub
 
-**UNOFFICIAL/EXPERIMENTAL.** A Helm-fluent dev's cheat-sheet. `cub installer` uses **declared,
-typed inputs** and **named bases** — not free-form `--set` — so a little muscle-memory
-translation is needed. The good news: cub **safely rejects** Helm idioms (it never silently
-mishandles them); the gap this page fills is the migration guidance cub's error messages
-don't yet give you (measured in the Helm-fluent-migrant friction lane: every Helm idiom is
-rejected, but with a generic "unknown flag/input" and no hint toward the cub way).
+**UNOFFICIAL/EXPERIMENTAL.** To install a Workshop package in ConfigHub, copy its
+full OCI address and run `cub package install <full-oci-ref> --space <space>`.
+The command comes with `cub`. The examples below describe how the optional
+installer plugin handles Helm flags when you preview a package locally.
 
 ## The one big difference
 
