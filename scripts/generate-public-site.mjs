@@ -5084,10 +5084,13 @@ function tryHtml(catalog) {
   </details>
 
   <section aria-labelledby="install-cub">
-    <h2 id="install-cub">1. Install cub and the package plugin</h2>
-    <p>Install the ConfigHub CLI. Then install the plugin that reads catalog packages.</p>
-    <pre><code>${CUB_CLI_INSTALL_COMMAND}
+    <h2 id="install-cub">1. Install cub</h2>
+    <p>To <a href="./packages.html">install a package in ConfigHub</a>, use <code>cub package install</code>. It comes with <code>cub</code>. For the local Redis preview, you also need the installer plugin and Kustomize.</p>
+    <pre><code># Install cub
+${CUB_CLI_INSTALL_COMMAND}
 export PATH="$HOME/.confighub/bin:$PATH"
+
+# For the local Redis preview only
 ${INSTALLER_PLUGIN_INSTALL_COMMAND}
 cub installer version
 kustomize version</code></pre>
@@ -5874,7 +5877,7 @@ em{font-style:italic;color:var(--ink);}
 <main>
   <p><a href="./try.html">Use the short Try page</a> if you only want the first local package run.</p>
   <h2 id="install-cub">Install cub and the installer plugin</h2>
-  <p>The catalog commands use <code>cub installer</code>, a released open-source plugin. Install the cub CLI, install the plugin from its GitHub release, and make sure <code>kustomize</code> is available:</p>
+  <p>The local Redis examples use the <code>cub installer</code> plugin. Install the cub CLI, install the plugin from its GitHub release, and make sure <code>kustomize</code> is available:</p>
   <pre><code>${CUB_CLI_INSTALL_COMMAND}
 export PATH="$HOME/.confighub/bin:$PATH"
 ${INSTALLER_PLUGIN_INSTALL_COMMAND}
@@ -9549,7 +9552,8 @@ function chooseToolGuideHtml() {
       ["Preview an adoption", "<code>cub helm template</code>", "See which Units <code>cub helm install</code> would write, without writing them. It needs a ConfigHub connection."],
       ["Adopt a chart", "<code>cub helm install</code>", "Store a HelmSource Unit and the rendered base Units in two ConfigHub Spaces."],
       ["Adopt files or OCI", "<code>cub variant upload</code>", "Load rendered files or a literal configuration OCI into ConfigHub Units."],
-      ["Use a maintained entry", "<code>cub installer setup --pull &lt;installer OCI ref&gt; --base &lt;base&gt;</code>", "Start from a reviewed package base with locks, values, receipts, and checks."],
+      ["Install or update a package", "<code>cub package install &lt;full-oci-ref&gt; --space &lt;space&gt;</code>", "Save the configuration in ConfigHub. Release it separately when you are ready."],
+      ["Preview a package locally", "<code>cub installer setup --pull &lt;installer OCI ref&gt; --base &lt;base&gt;</code>", "Start from a reviewed package base with locks, values, receipts, and checks."],
       ["Operate", "<code>cub variant create</code>, <code>cub variant promote</code>, releases, scans, approvals", "Manage reviewed objects as ConfigHub Units and derived variants."],
     ], { rawSecondColumn: true })}
       </div>
@@ -10181,7 +10185,7 @@ function knownGapsHtml(catalog) {
       <h3 id="edges">Rendering for Flux, Argo CD, or kubectl</h3>
       <p><strong>The chart's normal default carries password material in its rendered Secret.</strong> The catalog recommends <code>reuse-existing-secret</code> instead. That preset names the Secret the target must provide, and the rendered OCI contains no password.</p>
       <p><strong><code>kubectl</code> does not wait for the namespace.</strong> Create the namespace first. A controller such as Argo or Flux can order this for you.</p>
-      <p><strong><code>cub installer push</code> publishes the multi-preset source package.</strong> Users pull that package with <code>cub installer setup --pull</code>. <a href="./oci.html">See every OCI shape and which consumer needs which layout</a>.</p>
+      <p><strong><code>cub installer push</code> publishes the multi-preset source package.</strong> Use <code>cub package install</code> to save it in ConfigHub or <code>cub installer setup --pull</code> to preview it locally. <a href="./oci.html">See every OCI shape and which consumer needs which layout</a>.</p>
       <p>A chart with hooks, admission webhooks, or its own CRDs needs more than a render. Its chart page says which lifecycle steps apply.</p>
       <p>Plain <code>kubectl apply</code> does not infer CRD order or wait for CRDs to become established. <a href="./handle-hooks-and-crds.html#crd-menu">See who owns each CRD and how the order is proved</a>, and <a href="#gaps">read the first-install CRD known gap</a> before using a direct apply path.</p>
       <p>${escapeHtml(INSTALLER_OCI_AUTH_NOTE)}</p>
@@ -16575,7 +16579,17 @@ function commandRoutes() {
       path: "existing-app-adoption",
     },
     {
-      goal: "Use a maintained catalog entry with supported bases and proof.",
+      goal: "Install or update a Workshop package in ConfigHub without releasing it.",
+      command: "cub package install <full-oci-ref> --space <space>",
+      path: "package-install",
+    },
+    {
+      goal: "Find installed packages and inspect an installation in a Space.",
+      command: "cub package list, cub package show --space <space>",
+      path: "package-inspection",
+    },
+    {
+      goal: "Preview a catalog base locally without signing in.",
       command: "cub installer setup --pull oci://... --base <base>",
       path: "maintained-catalog-base",
     },

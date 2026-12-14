@@ -60,7 +60,17 @@
       "path": "existing-app-adoption"
     },
     {
-      "goal": "Use a maintained catalog entry with supported bases and proof.",
+      "goal": "Install or update a Workshop package in ConfigHub without releasing it.",
+      "command": "cub package install <full-oci-ref> --space <space>",
+      "path": "package-install"
+    },
+    {
+      "goal": "Find installed packages and inspect an installation in a Space.",
+      "command": "cub package list, cub package show --space <space>",
+      "path": "package-inspection"
+    },
+    {
+      "goal": "Preview a catalog base locally without signing in.",
       "command": "cub installer setup --pull oci://... --base <base>",
       "path": "maintained-catalog-base"
     },

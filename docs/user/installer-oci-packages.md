@@ -4,18 +4,20 @@
 
 These are the catalog's earlier package references, in a Google registry. The
 same packages are now published under `ghcr.io/confighub/workshop-packages`
-and installed by their full address; see
-[installer packages](model-and-vocabulary.md#installer-packages).
+and installed with core `cub package install <full-oci-ref> --space <space>`.
+See [installer packages](model-and-vocabulary.md#installer-packages) for current examples.
+
+## Reproduce a local preview from the earlier registry
 
 The catalog should let a user try a chart without cloning this repo. That is
 why each chart version now has an installer package OCI ref.
 
 The generated package index lists every current and retained package version.
-Published refs are in Google Artifact Registry with public read access. The
+The earlier refs point to Google Artifact Registry. The
 local setup path does not require a ConfigHub account, a Google registry login,
 or a clone of this repo.
 
-The user-facing command is:
+To render one of those versions locally, use the installer plugin.
 
 ```sh
 cub installer setup --pull 'oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/<repo>-<chart>:<version>@sha256:<manifest-digest>' \

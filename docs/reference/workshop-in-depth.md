@@ -1,7 +1,6 @@
 # The ConfigHub Workshop in depth
 
-This is the technical detail that used to live in the repository README. It is
-moved here unchanged so the README can stay a short front door.
+This page expands on the repository README.
 
 ## The Idea
 
@@ -194,11 +193,17 @@ Use the shortest command that answers the question you are asking:
 | Store an arbitrary chart, its inputs, and its rendered base in ConfigHub. | `cub helm install` |
 | Load rendered files or a literal configuration OCI into ConfigHub Units. | `cub variant upload --component <name> --variant <name> <files-or-oci-ref>` |
 | Adopt an existing Argo, Flux, KRM, or rendered-manifest app. | Read or export it from its current controller, then upload the reviewed YAML with `cub variant upload`. |
-| Use a maintained catalog entry with supported bases, receipts, scans, and live evidence. | `cub installer setup --pull <installer OCI ref> --base <base>` |
+| Install or update a Workshop package in ConfigHub. | `cub package install <full-oci-ref> --space <space>` |
+| Inspect an installed package. | `cub package list`, then `cub package show --space <space>` |
+| Render a maintained base locally. | `cub installer setup --pull <installer OCI ref> --base <base>` |
 | Upload a reviewed rendered base into ConfigHub. | `cub installer upload` |
 | Create an environment, region, customer, or target variant after upload. | `cub variant create` |
 
-The durable catalog path starts at `cub installer`. The future bridge from a
+Core `cub` can install a package directly into ConfigHub. A release is
+a separate step. Use the installer plugin to preview files locally or
+upload the exact files you reviewed.
+
+The future bridge from a
 direct Helm render/install into a maintained recipe is tracked as
 `cub installer import helm`; it is not used as a current command in this repo.
 For the full routing table, see [Choosing Commands](../../docs/user/choosing-commands.md).

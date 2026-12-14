@@ -20,6 +20,11 @@ during delivery.
 
 ## The path, end to end
 
+If you want to start with a Workshop package in ConfigHub, sign in and run
+[`cub package install`](./choosing-commands.md). Review the Units in that
+Space, then continue at step 4. Start at step 1 if you want to review
+files locally before uploading them.
+
 1. **Choose and render a source.** For Helm, `cub installer` pulls a public
    installer-package OCI and selects one preset configuration. AICR and other
    sources have their own generation step.

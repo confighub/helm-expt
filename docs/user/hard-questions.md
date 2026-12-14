@@ -23,17 +23,20 @@ helm template <release> <chart> --values values.yaml > rendered.yaml
 cub variant upload --component <name> --variant base rendered.yaml
 ```
 
-Use `cub installer` packages when you want a maintained base with receipts and
-proof:
+If the Catalog already has a package for your chart, copy its full OCI
+address. To save it in ConfigHub, sign in and use the built-in command.
+
+```sh
+cub package install <full-oci-ref> --space <space>
+```
+
+That saves the configuration. Releasing it to a cluster is a separate step.
+To inspect the files first without an account, use the optional plugin
+instead. See [Choosing Commands](./choosing-commands.md).
 
 ```sh
 cub installer setup --pull <installer OCI ref> --base <base>
 ```
-
-Public catalog pages show the installer package OCI ref for each chart version,
-so a real command uses `--pull oci://...`, not a checkout-local path. See
-[Choosing Commands](./choosing-commands.md) and
-[Installer Package OCI Refs](./installer-oci-packages.md).
 
 ## Do I have to rewrite my charts?
 

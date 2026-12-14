@@ -57,7 +57,7 @@ import?", read [Why This Exists](./why-this-exists.md).
 | 7 | [Installer Package OCI Refs](./installer-oci-packages.md) | The public package refs users pull with `cub installer setup --pull oci://...`, plus the difference between package OCI and delivery OCI. |
 | 8 | [Helm Render Intents](./helm-render-intents.md) | The compact two-layer model: base variants for render, managed variants after render, with the full proof chain underneath. |
 | 9 | [Verification](./verification.md) | The landing page for npm proof commands, committed evidence, fresh live lanes, and render-record-route. |
-| 10 | [Choosing Commands](./choosing-commands.md) | When to use `helm template`, `cub installer`, `cub variant upload`, `cub variant create`, and repo verifiers. |
+| 10 | [Choosing Commands](./choosing-commands.md) | When to use `helm template`, `cub package install`, the local `cub installer` preview, `cub variant upload`, `cub variant create`, and repo verifiers. |
 | 11 | [AI-Assisted Helm Changes](./ai-assisted-helm-changes.md) | How AI can propose changes without bypassing diffs, gates, approvals, delivery, or observation. |
 | 12 | [Broken Chart Triage](./broken-chart-triage.md) | How to turn a broken chart into a named render, target, lifecycle, image, runtime, or model finding. |
 | 13 | [Known Gaps We Surface](./known-gaps-we-surface.md) | Why current watch findings are visible and how to read them. |
