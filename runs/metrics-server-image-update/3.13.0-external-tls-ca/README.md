@@ -17,3 +17,7 @@ Passing the new CA to setup changed one field in one of ten objects, `APIService
 5. Point a separate live setup at an unreachable test API endpoint. The collector exits before rendering. Its error mentions a missing Secret. The connection error from an independent read establishes that the Secret's presence is unknown.
 
 The direct-apply trial deliberately exposed a trust mismatch. It tests recovery with one APIService change. A planned rotation with overlapping trust and uninterrupted service would require a separate trial. Keep private keys and kubeconfigs outside the receipts.
+
+## Installer diagnosis
+
+A second live trial used the build from [installer PR #124](https://github.com/confighub/installer/pull/124). The explicit check identified a CA mismatch, an incorrect Service hostname, a missing serving Secret and an unreachable target. After the correct CA was delivered, the check verified the serving certificate on a fresh connection. The same install request assessed the target and stopped before any ConfigHub Unit changed. The external TLS preset still requires review before an image update. [Commands and results](installer-trust-check.json)
