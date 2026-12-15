@@ -194,6 +194,31 @@
     .sheet { padding-left: 1.15rem; padding-right: 1.15rem; }
     .two-prompts { grid-template-columns: 1fr; }
     .simple-foot { flex-direction: column; align-items: flex-start; }
+    .cap-wrap { overflow-x: visible; }
+    .cap-tbl { min-width: 0; display: block; }
+    .cap-tbl thead { display: none; }
+    .cap-tbl tbody { display: flex; flex-direction: column; gap: 1rem; }
+    .cap-tbl tr {
+      display: block;
+      border: 1px solid var(--rule);
+      background: #fff;
+      padding: 0.85rem 1rem;
+    }
+    .cap-tbl td {
+      display: block;
+      border: none;
+      padding: 0.25rem 0;
+    }
+    .cap-tbl td:first-child { font-size: 0.96rem; padding-bottom: 0.4rem; }
+    .cap-tbl td[data-label]::before {
+      content: attr(data-label) ": ";
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
   }
 </style>
 </head>
@@ -226,23 +251,23 @@
         <tbody>
           <tr>
             <td><strong>Claude Code</strong></td>
-            <td>Supported file edits, shell commands, and MCP calls</td>
-            <td>Yes — holds silent reverts and direct prod env commands across retries until you confirm in a new prompt (native <code>ask</code> prompt also supported)</td>
+            <td data-label="Records">Supported file edits, shell commands, and MCP calls</td>
+            <td data-label="Pauses before writing">Yes — holds silent reverts and direct prod env commands across retries until you confirm in a new prompt (native <code>ask</code> prompt also supported)</td>
           </tr>
           <tr>
             <td><strong>Codex CLI</strong></td>
-            <td>Completed file, <code>apply_patch</code>, shell, and MCP changes after <code>/hooks</code> approval</td>
-            <td>Yes — refuses locked fields and reasoned <code>apply_patch</code> reverts before writing (<code>deny</code>; confirms in next prompt under default checks)</td>
+            <td data-label="Records">Completed file, <code>apply_patch</code>, shell, and MCP changes after <code>/hooks</code> approval</td>
+            <td data-label="Pauses before writing">Yes — refuses locked fields and reasoned <code>apply_patch</code> reverts before writing (<code>deny</code>; confirms in next prompt under default checks)</td>
           </tr>
           <tr>
             <td><strong>Google Antigravity</strong></td>
-            <td>Native <code>hooks.json</code> plugin recording local config edits</td>
-            <td>Activates in next session; inspect recorded reasons with bundled <code>confighub agent changes</code></td>
+            <td data-label="Records">Native <code>hooks.json</code> plugin recording local config edits</td>
+            <td data-label="Pauses before writing">Activates in next session; inspect recorded reasons with bundled <code>confighub agent changes</code></td>
           </tr>
           <tr>
             <td><strong>Gemini CLI</strong></td>
-            <td>Not yet supported</td>
-            <td>Not yet supported (separate from Antigravity)</td>
+            <td data-label="Records">Not yet supported</td>
+            <td data-label="Pauses before writing">Not yet supported (separate from Antigravity)</td>
           </tr>
         </tbody>
       </table>
