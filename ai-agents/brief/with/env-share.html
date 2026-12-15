@@ -113,13 +113,12 @@ confighub env share storefront --for reviewer@team --mode test --ttl 7200 --max-
 
   <div class="snip">
     <div class="snip-hd">
-      <span>Teammate · Paste the exact generated command (works on a fresh Homebrew machine)</span>
-      <button type="button" data-copy-target="cmd-es-join">Copy</button>
+      <span>Example invitation · Teammate runs the exact command printed on their own invite card</span>
     </div>
-    <pre><code id="cmd-es-join"># Exact command printed on the invite card (carries --as reviewer@team automatically):
+    <pre><code id="cmd-es-join"># Example only — replace with the URL and --as label from your invite card:
 confighub env join https://confighub-env-relay.fly.dev/env/CH-7K4M --as reviewer@team -- npm run dev
 
-# Fresh machine without ConfigHub installed yet (1st-run line on the invite card):
+# Fresh machine without ConfigHub installed yet (1st-run line on your invite card):
 brew install confighub/tap/confighub-plugin &amp;&amp; confighub env join https://confighub-env-relay.fly.dev/env/CH-7K4M --as reviewer@team -- npm run dev</code></pre>
   </div>
 
