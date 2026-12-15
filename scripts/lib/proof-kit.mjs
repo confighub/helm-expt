@@ -712,7 +712,7 @@ ${proofCommands(ctx)}
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
-  verifyPackage(ctx);
+  verifyPackage(ctx, { building: true });
   console.log(`Wrote ${packageRelative}`);
   console.log(`Wrote ${relativeRepo(receiptPath)}`);
 }
@@ -883,7 +883,10 @@ function verifyProofSelfTest(ctx) {
   }
 }
 
-function verifyPackage(ctx) {
+// `building` is set when the package was just generated. The move check of a
+// package being built also renders the chart with Helm into the probe
+// namespace; a published package is verified from the files in the repository.
+function verifyPackage(ctx, { building = false } = {}) {
   const { chart, variants, packageRoot, packageRelative, receiptPath } = ctx;
   verifyProof(ctx);
   const generateCommand = ctx.offlineCandidate
@@ -958,7 +961,7 @@ function verifyPackage(ctx) {
     check(firstSHA === secondSHA, "package SHA changed across two local bundles");
     check(readFileSync(firstPackage).equals(readFileSync(secondPackage)), "package bytes changed across two local bundles");
     check(firstSHA === receipt.spec.deterministicBundle.sha256, "deterministic bundle SHA mismatch");
-    for (const variant of variants) verifySetupVariant(ctx, tempRoot, variant, receipt);
+    for (const variant of variants) verifySetupVariant(ctx, tempRoot, variant, receipt, { building });
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
@@ -1046,7 +1049,7 @@ function yamlValue(value) {
   return value ? `\n${toYaml(value, 4)}` : " null";
 }
 
-function verifySetupVariant(ctx, tempRoot, variant, receipt) {
+function verifySetupVariant(ctx, tempRoot, variant, receipt, { building = false } = {}) {
   const { chart } = ctx;
   const checkReceipt = (receipt.spec.setupChecks ?? []).find((item) => item.variant === variant.name);
   check(Boolean(checkReceipt), `receipt missing setup check for ${variant.name}`);
@@ -1070,7 +1073,27 @@ function verifySetupVariant(ctx, tempRoot, variant, receipt) {
   const semantic = canonicalObjectMaps(helmYaml, cubYaml);
   if (kitAddsNamespaceStep(ctx)) {
     adoptSetNamespace(semantic, chart.namespace);
-    checkNamespaceMove({ ref: `${ctx.chartRef} ${variant.name}`, namespace: chart.namespace, packageRoot: ctx.packageRoot, base: variant.base, tempRoot });
+    checkNamespaceMove({
+      ref: `${ctx.chartRef} ${variant.name}`,
+      namespace: chart.namespace,
+      packageRoot: ctx.packageRoot,
+      base: variant.base,
+      tempRoot,
+      ...(building ? { renderInto: (namespace) => renderInto(ctx, variant, namespace) } : {}),
+    });
+  } else if (building && hasNamespaceStep(ctx.spec.packageTransformers)) {
+    // A declaration that lists set-namespace keeps the step it wrote, and the
+    // objects it leaves where they are. A version of it being built still has
+    // to match the chart Helm renders into another namespace.
+    checkNamespaceMove({
+      ref: `${ctx.chartRef} ${variant.name}`,
+      namespace: chart.namespace,
+      packageRoot: ctx.packageRoot,
+      base: variant.base,
+      tempRoot,
+      renderInto: (namespace) => renderInto(ctx, variant, namespace),
+      objectsMayStay: true,
+    });
   }
   const helmObjects = new Set(Object.keys(semantic.helm));
   const cubObjects = new Set(Object.keys(semantic.cub));
@@ -1142,6 +1165,11 @@ function pullSource(ctx) {
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
+}
+
+// The variant rendered by Helm into another namespace, from the same inputs.
+function renderInto(ctx, variant, namespace) {
+  return normalizeYaml(renderVariant({ ...ctx, chart: { ...ctx.chart, namespace } }, variant).first);
 }
 
 function renderVariant(ctx, variant) {

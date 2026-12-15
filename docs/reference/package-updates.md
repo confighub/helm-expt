@@ -125,9 +125,112 @@ Every version built after those carries the step
   left one off: on an object, or on a ServiceAccount subject of a binding.
   Those fields are accepted. Any other difference still fails.
 - **The move check.** The package is set up a second time into a namespace no
-  chart uses. An object left in the rendered namespace fails the chart.
+  chart uses, `namespace-move-check`. An object left in the rendered namespace
+  fails the chart.
+- **The comparison with Helm in that namespace.** A version being built is
+  rendered by Helm into the same probe namespace, and a field in which the
+  package is unlike that render fails the chart.
 
-Which generators apply it:
+#### Strings that name the namespace
+
+`set-namespace` rewrites an object's own namespace and the subjects of a
+binding. It does not look inside a string, so a namespace the chart writes
+into one stays as it was rendered.
+
+`aws-ebs-csi-driver` 2.69.0 renders an admission policy that matches the user
+name `system:serviceaccount:<namespace>:ebs-csi-node-sa`. Installed into another
+namespace, the package moves the ServiceAccount and the policy still names the
+namespace the chart was rendered into, so the policy stops matching. A Service
+address (`<name>.<namespace>.svc`), a `--namespace=<namespace>` argument and a
+`<namespace>/<name>` reference go wrong the same way.
+
+A version being built is therefore rendered by Helm a second time, into the
+probe namespace, and compared with the package set up into it. Every field
+that holds the probe namespace in Helm's render must hold the same value in
+the package. A field that differs fails the chart, and the message names the
+object, the field and the string. This is the message for that policy when
+its package has no step for it:
+
+```text
+aws-ebs-csi-driver/aws-ebs-csi-driver set up into another namespace is unlike the chart Helm renders into it, in 1 field(s) that set-namespace does not get right:
+  ValidatingAdmissionPolicy ebs-csi-node spec.matchConditions[name=node-service-account].expression holds "request.userInfo.username == \"system:serviceaccount:aws-ebs-csi-driver:ebs-csi-node-sa\"" where Helm writes "request.userInfo.username == \"system:serviceaccount:namespace-move-check:ebs-csi-node-sa\""
+```
+
+The comparison also fails an object that Helm keeps in a namespace the chart
+names, such as `kube-system`, when `set-namespace` moved it. An object the
+chart puts in `kube-system` and a restore step puts back is the same on both
+sides and passes.
+
+The probe namespace is what makes the comparison exact. The update gives a
+chart its own name as its namespace, so that name is also in labels, image
+names and commands, and a search for it would report those. Only the
+namespace is ever `namespace-move-check`. A Secret's values are decoded
+before they are compared, and a string that holds JSON is compared field by
+field.
+
+A version that fails is not built, so it is never published. That is
+deliberate, because a published version is never rebuilt. The package needs a
+step after `set-namespace` that writes the string with the install namespace
+in it. This one makes the policy above follow the namespace:
+
+```yaml
+- description: "Keep the EBS node policy principal aligned with the selected install namespace."
+  invocations:
+    - name: "set-yq"
+      args:
+        - '(.spec.matchConditions[] | select(.name == "node-service-account") | .expression) = "request.userInfo.username == \"system:serviceaccount:{{ .Namespace }}:ebs-csi-node-sa\""'
+  toolchain: "Kubernetes/YAML"
+  whereResource: "ConfigHub.ResourceType = 'admissionregistration.k8s.io/v1/ValidatingAdmissionPolicy' AND ConfigHub.ResourceNameWithoutScope = 'ebs-csi-node'"
+```
+
+`namespaceTransformers` writes that step for `aws-ebs-csi-driver`, from
+version 2.69.0. The move check also reads that one policy by name on every
+run, with or without a Helm render, and the receipt records it as
+`ebsNodePolicyPrincipalMatchesInstallNamespace`.
+
+A declaration on the proof kit lists such a step in `packageTransformers`.
+The `next80` and `successor-track` generators take no other hand-written
+step yet, so a chart of theirs that fails stays on its published version.
+
+The comparison needs Helm and the chart archive. It runs when the proof kit,
+`next80` or `successor-track` builds a version, and that includes a kit
+declaration that lists `set-namespace` itself. It does not run when a published package is verified
+from the files in the repository. The package receipt of a `next80` or
+`successor-track` version records it under `namespaceMove`, as
+`namespaceDependentFields` (the fields Helm writes the namespace into) and
+`fieldsUnlikeHelmInProbeNamespace` (always `0` in a version that was built).
+
+#### Published versions the comparison reports
+
+`scripts/namespace-move-report.mjs` runs the same comparison on a package that
+exists. It renders the chart again from what the recipe records, checks that
+render against the stored one, and writes nothing.
+
+```sh
+node scripts/run-with-pinned-installer.mjs -- node scripts/namespace-move-report.mjs packages/bitnami/mongodb/20.0.23
+node scripts/run-with-pinned-installer.mjs -- node scripts/namespace-move-report.mjs --all
+```
+
+On 2026-12-12 it named these versions, out of the 36 in the repository that
+carry the step. Each one works in the namespace it was rendered into.
+Installed into another namespace with `--namespace`, the field in the last
+column does not follow. They keep their bytes. `argo-cd` 10.20.9 and
+`mongodb` 20.0.26 were built and published on that date, before the
+comparison existed. A generator fails the next version of each
+chart until its package has the step. `prometheus` is built by hand, so its
+next version needs this report run on it.
+
+| Package versions | Base | What does not follow the namespace |
+| --- | --- | --- |
+| `argo-cd/argo-cd` 10.20.9 | both | The notifications controller Deployment passes `--namespace=argocd`. |
+| `bitnami/mongodb` 19.0.7, 19.0.9, 19.1.0, 20.0.23, 20.0.26 | `existing-secret-replicaset` | The replica set script in ConfigMap `mongodb-scripts` reaches its members at `mongodb-headless.mongodb.svc.cluster.local`. |
+| `hashicorp/consul` 2.0.0 | both | The server StatefulSet names its volume claim `data-consul`, where Helm names it after the namespace. |
+| `hashicorp/consul` 2.0.0 | `secure-mesh-existing-secrets` | The `server-acl-init` Job passes `-k8s-namespace=consul`, and ConfigMap `helm-values` records `consul` as the release namespace. |
+| `karpenter/karpenter` 1.14.0 | all three | Role and RoleBinding `karpenter-dns` move with the package. Helm keeps them in `kube-system`. |
+| `metrics-server/metrics-server` 3.13.0, 3.13.1, 3.14.0 | both | RoleBinding `metrics-server-auth-reader` moves with the package. Helm keeps it in `kube-system`. |
+| `prometheus-community/prometheus` 29.8.0 | `default` | The Alertmanager discovery rule in ConfigMap `prometheus-server` keeps pods of namespace `monitoring` only. |
+
+#### Which generators apply the step
 
 | Family | How a version gets the step |
 | --- | --- |

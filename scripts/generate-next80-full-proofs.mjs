@@ -812,14 +812,18 @@ function packageAndSetupCheck(chart, paths, releaseObjects, expectedObjectCount)
     const secondSHA = sha256File(secondPackage);
     check(firstSHA === secondSHA, `${chart.ref} package SHA changed across two local bundles`);
     check(readFileSync(firstPackage).equals(readFileSync(secondPackage)), `${chart.ref} package bytes changed across two local bundles`);
-    const setup = runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObjectCount);
+    // A version being built is also rendered by Helm into the probe namespace,
+    // so a namespace the chart writes inside a string is seen.
+    const setup = runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObjectCount, {
+      renderInto: (namespace) => normalizeRelease(renderDefault({ ...chart, namespace }).first),
+    });
     return { bundleSHA256: firstSHA, ...setup };
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
 }
 
-function runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObjectCount) {
+function runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObjectCount, { renderInto } = {}) {
   const workDir = join(tempRoot, "work");
   runCub([
     "installer",
@@ -853,7 +857,7 @@ function runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObje
   }
   check(semanticDiffs.length === 0, `${chart.ref} semantic diffs: ${semanticDiffs.join(", ")}`);
   const namespaceMove = hasNamespaceStep(chart)
-    ? checkNamespaceMove({ ref: chart.ref, namespace: chart.namespace, packageRoot: paths.packageRoot, tempRoot })
+    ? checkNamespaceMove({ ref: chart.ref, namespace: chart.namespace, packageRoot: paths.packageRoot, tempRoot, renderInto })
     : null;
   return {
     ...(namespaceMove ? { namespaceMove } : {}),
