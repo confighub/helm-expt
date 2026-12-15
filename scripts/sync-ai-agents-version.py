@@ -24,6 +24,7 @@ VERSION_FILE = AI_AGENTS / "VERSION"
 # are explicitly preserved.
 MANAGED_FILES = [
     "AGENTS.md",
+    "SKILL.md",
     "agentic-ops.html",
     "auth.md",
     "brief/agent-orchestration.html",
@@ -49,6 +50,7 @@ MANAGED_FILES = [
     "docs/plugin-readme.html",
     "docs/security.html",
     "first-look.html",
+    "how-it-works.html",
     "index.html",
     "learn.html",
     "llms.txt",

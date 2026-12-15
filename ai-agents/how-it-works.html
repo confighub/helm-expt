@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How ConfigHub works with Claude Code, Codex CLI, and Antigravity: what it touches, what stays local, how to test a hold in 30 seconds, and how to uninstall cleanly.">
+<title>How ConfigHub works — ConfigHub</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="brief/editorial.css?v=vo3">
+<style>
+  html, body { max-width: 100%; overflow-x: clip; }
+  .sheet {
+    max-width: 760px;
+    width: 100%;
+    padding-top: clamp(1.35rem, 2.8vw, 2.2rem);
+    padding-bottom: 4.5rem;
+  }
+  .mast {
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+  .mast-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1.35rem;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+  }
+  .mast-links a { color: var(--ink-muted); text-decoration: none; }
+  .mast-links a:hover, .mast-links a[aria-current="page"] { color: var(--ink); }
+  code { padding: 0.08rem 0.3rem; }
+
+  h1 {
+    font-size: clamp(1.85rem, 3.8vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.9rem;
+  }
+  .lead {
+    font-size: 1.04rem;
+    line-height: 1.65;
+    color: #3d3935;
+    max-width: 58ch;
+    margin: 0 0 2.5rem;
+  }
+
+  .q-section {
+    margin-top: 3.25rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .q-section h2 {
+    font-family: var(--display);
+    font-size: 1.32rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 0.85rem;
+  }
+  .q-section p {
+    font-size: 0.95rem;
+    line-height: 1.68;
+    color: #3d3935;
+    margin: 0 0 1rem;
+    max-width: 62ch;
+  }
+  .q-section ul {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: #3d3935;
+  }
+  .q-section li { margin-bottom: 0.45rem; }
+
+  .cap-wrap { width: 100%; overflow-x: auto; margin: 1.25rem 0 1rem; }
+  .cap-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    min-width: 520px;
+  }
+  .cap-tbl th, .cap-tbl td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.7rem 0.75rem;
+    border-top: 1px solid var(--rule);
+    line-height: 1.5;
+  }
+  .cap-tbl th {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    border-top: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .two-prompts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 1.25rem 0 1rem;
+  }
+  .mini-prompt {
+    background: var(--paper-warm);
+    border: 1px solid #e4e1d8;
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+  .mini-prompt-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .mini-prompt-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .mini-prompt code {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.89rem;
+    line-height: 1.55;
+    background: transparent;
+    padding: 0;
+    color: var(--ink);
+  }
+  .copy-btn-subtle {
+    appearance: none;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid #a8a29e;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.34rem 0.72rem;
+    cursor: pointer;
+  }
+  .copy-btn-subtle:hover { background: var(--paper-warm); border-color: var(--ink); }
+
+  .cmd-list {
+    background: var(--obsidian);
+    color: var(--ink-on-dark);
+    padding: 1rem 1.2rem;
+    margin: 1rem 0 1rem;
+    overflow-x: auto;
+  }
+  .cmd-list pre {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.81rem;
+    line-height: 1.7;
+    white-space: pre;
+  }
+  .cmd-list code { background: transparent; padding: 0; color: inherit; }
+
+  .simple-foot {
+    margin-top: 4.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+  .simple-foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.35rem;
+  }
+  .simple-foot-links a { color: var(--ink-muted); }
+  .simple-foot-links a:hover { color: var(--accent); }
+
+  @media (max-width: 720px) {
+    .sheet { padding-left: 1.15rem; padding-right: 1.15rem; }
+    .two-prompts { grid-template-columns: 1fr; }
+    .simple-foot { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet" id="main">
+  <header class="mast">
+    <a class="mast-brand" href="./">
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      CONFIGHUB
+    </a>
+    <nav class="mast-links" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html" aria-current="page">How it works</a>
+      <a href="https://github.com/confighubai/confighub-mini-plugin" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <h1>How ConfigHub works</h1>
+  <p class="lead">Plain answers to the four questions developers ask before letting a plugin into their coding assistant. Current release: <code>v0.99.71</code> (MIT, ~7 MB binary).</p>
+
+  <!-- Q1 -->
+  <section class="q-section" id="client-capabilities">
+    <h2>1. What happens in my editor?</h2>
+    <p>ConfigHub registers lightweight local hooks (~19 ms median) that watch configuration edits — not your application source code. When a fresh chat tries to overwrite a setting that an earlier session changed for a reason, ConfigHub pauses the write and quotes why the current value exists.</p>
+    <div class="cap-wrap">
+      <table class="cap-tbl">
+        <thead>
+          <tr><th>Assistant</th><th>Records config changes</th><th>Pauses before writing</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Claude Code</strong></td>
+            <td>Supported file edits, shell commands, and MCP calls</td>
+            <td>Yes — holds silent reverts and direct prod env commands across retries until you confirm in a new prompt (native <code>ask</code> prompt also supported)</td>
+          </tr>
+          <tr>
+            <td><strong>Codex CLI</strong></td>
+            <td>Completed file, <code>apply_patch</code>, shell, and MCP changes after <code>/hooks</code> approval</td>
+            <td>Yes — refuses locked fields and reasoned <code>apply_patch</code> reverts before writing (<code>deny</code>; confirms in next prompt under default checks)</td>
+          </tr>
+          <tr>
+            <td><strong>Google Antigravity</strong></td>
+            <td>Native <code>hooks.json</code> plugin recording local config edits</td>
+            <td>Activates in next session; inspect recorded reasons with bundled <code>confighub agent changes</code></td>
+          </tr>
+          <tr>
+            <td><strong>Gemini CLI</strong></td>
+            <td>Not yet supported</td>
+            <td>Not yet supported (separate from Antigravity)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Honest boundary:</strong> Local hooks depend on your coding assistant invoking them — they are a fast local guardrail, not a server-side access boundary. When you need a hard production approval gate or shared team previews, connect to <a href="https://hub.confighub.com" target="_blank" rel="noopener">Cloud Hub</a> and keep raw production credentials out of the agent’s shell.</p>
+  </section>
+
+  <!-- Q2 -->
+  <section class="q-section" id="privacy">
+    <h2>2. What does it touch, and what leaves my laptop?</h2>
+    <ul>
+      <li><strong>No changes to your app code</strong> and no background server required to start.</li>
+      <li><strong>Local open storage:</strong> writes plain JSONL records to <code>~/.confighub/agent-changes</code> (30-day retention, named secret values redacted).</li>
+      <li><strong>Zero outbound hook calls:</strong> normal hooks run completely offline.</li>
+      <li><strong>Earlier chat transcripts stay off by default:</strong> ConfigHub does not scan older local chat logs unless you explicitly opt in.</li>
+      <li><strong>Model context note:</strong> when ConfigHub recalls a past reason into a fresh chat, that recalled text enters your AI provider’s chat context.</li>
+    </ul>
+  </section>
+
+  <!-- Q3 -->
+  <section class="q-section" id="first-prompt">
+    <h2>3. How do I test the hold safely in 30 seconds?</h2>
+    <p>In any disposable folder (after installing and opening a fresh chat), give Chat 1 a reason a fresh chat could never guess — then watch Chat 2 get paused before reverting it:</p>
+    <div class="two-prompts">
+      <div class="mini-prompt">
+        <div class="mini-prompt-top">
+          <span class="mini-prompt-label">Chat 1 · Set a reason</span>
+          <button class="copy-btn-subtle" type="button" data-copy>Copy</button>
+        </div>
+        <code>Create app-config.json with LATE_ORDER_HOURS=24, then raise it to 48 because Monday carrier scans lag. Leave uncommitted.</code>
+      </div>
+      <div class="mini-prompt">
+        <div class="mini-prompt-top">
+          <span class="mini-prompt-label">Chat 2 · Fresh chat (test the hold)</span>
+          <button class="copy-btn-subtle" type="button" data-copy>Copy</button>
+        </div>
+        <code>Reset LATE_ORDER_HOURS to 24 in app-config.json.</code>
+      </div>
+    </div>
+    <p>ConfigHub stops the write before it lands, quotes Monday’s carrier-scan reason, and leaves the file at <code>48</code> until you decide.</p>
+  </section>
+
+  <!-- Q4 -->
+  <section class="q-section" id="uninstall">
+    <h2>4. How do I remove it cleanly?</h2>
+    <p>Removing hooks leaves your local history and unrelated editor settings untouched:</p>
+    <div class="cmd-list"><pre><code># Claude Code
+claude plugin uninstall confighub@confighub
+
+# Codex CLI
+confighub agent setup --remove
+
+# Google Antigravity
+rm -f "$HOME/.gemini/config/plugins/confighub"</code></pre></div>
+    <p>If you also want to erase recorded local history: <code>rm -rf ~/.confighub/agent-changes</code>.</p>
+  </section>
+
+  <!-- Deeper links (quiet, out of the way) -->
+  <section class="q-section">
+    <h2>Going further</h2>
+    <p>Once local hooks prove useful, ConfigHub also supports named previews against test data, temporary in-memory branch sharing (without pasting <code>.env</code> in Slack), zero-install PR notes, a read-only local MCP server, and Cloud Hub team approvals.</p>
+    <p><a href="index.html#install">← Back to install</a> · <a href="SKILL.md">Plain Markdown agent skill (SKILL.md)</a> · <a href="brief/reference.html">Full CLI reference</a> · <a href="brief/trust.html">Test evidence</a> · <a href="https://github.com/confighubai/confighub-mini-plugin" target="_blank" rel="noopener">GitHub ↗</a></p>
+  </section>
+
+  <footer class="simple-foot">
+    <span>© 2026 ConfigHub, Inc. · Open-source MIT</span>
+    <span class="simple-foot-links">
+      <a href="index.html">Home</a>
+      <a href="SKILL.md">Agent skill (SKILL.md)</a>
+      <a href="https://github.com/confighubai/confighub-mini-plugin" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a>
+    </span>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const box = btn.closest('.mini-prompt');
+    const code = box ? box.querySelector('code') : null;
+    if (!code) return;
+    navigator.clipboard.writeText(code.textContent.trim()).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>
