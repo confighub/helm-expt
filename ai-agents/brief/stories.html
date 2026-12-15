@@ -425,13 +425,37 @@
     <h2 id="share-what-worked-heading">Share what worked — zero install for your reviewer</h2>
     <p class="share-lead">A colleague reviewing your pull request does not need the plugin or a ConfigHub account. Paste a short, reviewed note explaining what a proposed setting change would undo and what to verify before merging. <strong>What sharing permits:</strong> a PR note shares only the text you inspect; a temporary <code>cub env share --mode test --proxy</code> invite gives a developer capped, revocable test-API access to run your branch (not your raw keys, and not per-viewer production SSO).</p>
 
-    <div class="pr-note-card">
+    <div class="pr-note-card" id="reviewer-formats" data-format-tabs>
       <div class="pr-note-hd">
-        <span class="pr-note-label">Sample PR review note (works for any setting — e.g. LATE_ORDER_HOURS, Booking limit, or RATE_LIMIT)</span>
+        <div role="tablist" aria-label="View the same decision record" style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+          <button class="btn-mono" type="button" role="tab" aria-selected="true" data-ftab="pr">PR note</button>
+          <button class="btn-mono btn-ghost" type="button" role="tab" aria-selected="false" data-ftab="chat">Fresh chat answer</button>
+          <button class="btn-mono btn-ghost" type="button" role="tab" aria-selected="false" data-ftab="json">Raw JSONL</button>
+        </div>
         <button class="btn-mono" type="button" data-copy-prompt="**LATE_ORDER_HOURS · 48 → 24 proposed**&#10;Three orders (L-102, L-108, L-109) would enter the queue — all three have delayed Monday carrier scans. Can we confirm the carrier fixed scan lag before lowering the rule?">Copy for PR</button>
       </div>
-      <p class="pr-note-title">LATE_ORDER_HOURS · 48 → 24 proposed</p>
-      <p class="pr-note-body">Three orders (<code>L-102</code>, <code>L-108</code>, <code>L-109</code>) would enter the queue — all three have delayed Monday carrier scans. Can we confirm the carrier fixed scan lag before lowering the rule?</p>
+      <div data-fpane="pr" role="tabpanel">
+        <p class="pr-note-title">LATE_ORDER_HOURS · 48 → 24 proposed</p>
+        <p class="pr-note-body">Three orders (<code>L-102</code>, <code>L-108</code>, <code>L-109</code>) would enter the queue — all three have delayed Monday carrier scans. Can we confirm the carrier fixed scan lag before lowering the rule?</p>
+      </div>
+      <div data-fpane="chat" role="tabpanel" hidden>
+        <p class="pr-note-title">Fresh chat answer · LATE_ORDER_HOURS</p>
+        <p class="pr-note-body"><code>LATE_ORDER_HOURS</code> is <code>48</code> (was <code>24</code>). Earlier session recorded: <em>“Raised to 48 because Monday carrier scans lag.”</em> Confirm carrier scans improved before lowering back to <code>24</code>.</p>
+      </div>
+      <div data-fpane="json" role="tabpanel" hidden>
+        <pre style="margin:0.5rem 0 0;background:var(--obsidian);color:var(--ink-on-dark);padding:0.85rem 1rem;font-family:var(--mono);font-size:0.78rem;line-height:1.5;overflow-x:auto;"><code>{
+  "at": "2026-12-13T16:40:12Z",
+  "what": "change",
+  "file": "app-config.json",
+  "kind": "json",
+  "values": [{
+    "path": "LATE_ORDER_HOURS",
+    "old": "24",
+    "new": "48",
+    "reason": "Monday carrier scans lag; raised to 48."
+  }]
+}</code></pre>
+      </div>
     </div>
 
     <div class="pr-note-card">
@@ -565,6 +589,22 @@ document.querySelectorAll('.filter-pill').forEach((pill) => {
 });
 searchEl.addEventListener('input', applyFilters);
 applyFilters();
+
+document.querySelectorAll('[data-format-tabs]').forEach((box) => {
+  const tabs = box.querySelectorAll('[data-ftab]');
+  const panes = box.querySelectorAll('[data-fpane]');
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-ftab');
+      tabs.forEach((t) => {
+        const on = t.getAttribute('data-ftab') === target;
+        t.setAttribute('aria-selected', String(on));
+        t.classList.toggle('btn-ghost', !on);
+      });
+      panes.forEach((p) => { p.hidden = p.getAttribute('data-fpane') !== target; });
+    });
+  });
+});
 </script>
 </body>
 </html>
