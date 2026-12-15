@@ -83,7 +83,7 @@ cub env share myapp --mode test --ttl 7200 --max-requests 100 \
   --proxy openai=OPENAI_API_KEY
 ```
 
-*(Built-in `--proxy` presets in `v0.99.70`: `openai`, `anthropic`, `stripe`, `resend`. Use `custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL` for any other HTTP API such as a staging Supabase project. A request cap alone does not make a service read-only — pair it with a restricted test/read-only upstream credential.)*
+*(Built-in `--proxy` presets in `v0.99.71`: `openai`, `anthropic`, `stripe`, `resend`. Use `custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL` for any other HTTP API such as a staging Supabase project. A request cap alone does not make a service read-only — pair it with a restricted test/read-only upstream credential.)*
 
 Teammate joins in one command (secrets stay strictly in memory, never written to `.env`):
 
