@@ -1,0 +1,149 @@
+[
+  {
+    "step": "replay-both-2",
+    "record": "03-both-kept",
+    "variants": {
+      "keep": {
+        "unitRevisionID": "db526b60-c9e7-4e53-b552-9707a8baaa5b",
+        "revisionYamlSha256": "2d7f4fcda93031d9fb76dbf8bfd0d8982b6d5943cddab425085ab5d936b57dee",
+        "apply": "deployment.apps/nginx configured",
+        "deploymentUID": "d4acce6d-0877-47ee-adf5-6a6837e604cc",
+        "generation": 1,
+        "desired": 2,
+        "readyReplicas": 2,
+        "updatedReplicas": 2,
+        "availableReplicas": 2,
+        "observedGeneration": 1,
+        "readyEndpointPodUIDs": [
+          "704bb580-b5d0-49fb-9e7a-32a1283f5710",
+          "73f2a759-8a57-4583-bce4-e6dd0838de85"
+        ],
+        "http": {
+          "status": 200,
+          "bodySha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+        },
+        "observedAt": "2026-12-12T20:54:47+00:00"
+      },
+      "follow": {
+        "unitRevisionID": "cb328669-ea26-4fb6-8449-b05a961d99ba",
+        "revisionYamlSha256": "f11d97a3e0bd8741a03609739bb6c7fc0774737cd193d821c7680981d4d05b8b",
+        "apply": "deployment.apps/nginx configured",
+        "deploymentUID": "e597a08b-d13a-48cb-8866-35529e5a6034",
+        "generation": 2,
+        "desired": 2,
+        "readyReplicas": 2,
+        "updatedReplicas": 2,
+        "availableReplicas": 2,
+        "observedGeneration": 2,
+        "readyEndpointPodUIDs": [
+          "c5706062-837d-4e45-8770-a66644aa225f",
+          "cf883bb1-b124-4fdc-b056-337f11cd8dea"
+        ],
+        "http": {
+          "status": 200,
+          "bodySha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+        },
+        "observedAt": "2026-12-12T20:54:47+00:00"
+      }
+    }
+  },
+  {
+    "step": "adopt-base-3",
+    "record": "05-follow-aligned",
+    "variants": {
+      "keep": {
+        "unitRevisionID": "db526b60-c9e7-4e53-b552-9707a8baaa5b",
+        "revisionYamlSha256": "2d7f4fcda93031d9fb76dbf8bfd0d8982b6d5943cddab425085ab5d936b57dee",
+        "apply": "deployment.apps/nginx configured",
+        "deploymentUID": "d4acce6d-0877-47ee-adf5-6a6837e604cc",
+        "generation": 1,
+        "desired": 2,
+        "readyReplicas": 2,
+        "updatedReplicas": 2,
+        "availableReplicas": 2,
+        "observedGeneration": 1,
+        "readyEndpointPodUIDs": [
+          "704bb580-b5d0-49fb-9e7a-32a1283f5710",
+          "73f2a759-8a57-4583-bce4-e6dd0838de85"
+        ],
+        "http": {
+          "status": 200,
+          "bodySha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+        },
+        "observedAt": "2026-12-12T20:54:47+00:00"
+      },
+      "follow": {
+        "unitRevisionID": "1ab5933c-4558-48a1-bd22-85a117fbe191",
+        "revisionYamlSha256": "42c6c583f4ca1f213c037714aed7c9075137b2e2ee18f7ad93fc612bee8996d5",
+        "apply": "deployment.apps/nginx configured",
+        "deploymentUID": "e597a08b-d13a-48cb-8866-35529e5a6034",
+        "generation": 3,
+        "desired": 3,
+        "readyReplicas": 3,
+        "updatedReplicas": 3,
+        "availableReplicas": 3,
+        "observedGeneration": 3,
+        "readyEndpointPodUIDs": [
+          "bf4bde01-b8ad-4278-8d6e-b1305fe7604e",
+          "c5706062-837d-4e45-8770-a66644aa225f",
+          "cf883bb1-b124-4fdc-b056-337f11cd8dea"
+        ],
+        "http": {
+          "status": 200,
+          "bodySha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+        },
+        "observedAt": "2026-12-12T20:54:57+00:00"
+      }
+    }
+  },
+  {
+    "step": "next-base-4",
+    "record": "06-next-base",
+    "variants": {
+      "keep": {
+        "unitRevisionID": "bcb0ce39-e846-4039-835d-ab0664058e00",
+        "revisionYamlSha256": "2d7f4fcda93031d9fb76dbf8bfd0d8982b6d5943cddab425085ab5d936b57dee",
+        "apply": "deployment.apps/nginx configured",
+        "deploymentUID": "d4acce6d-0877-47ee-adf5-6a6837e604cc",
+        "generation": 1,
+        "desired": 2,
+        "readyReplicas": 2,
+        "updatedReplicas": 2,
+        "availableReplicas": 2,
+        "observedGeneration": 1,
+        "readyEndpointPodUIDs": [
+          "704bb580-b5d0-49fb-9e7a-32a1283f5710",
+          "73f2a759-8a57-4583-bce4-e6dd0838de85"
+        ],
+        "http": {
+          "status": 200,
+          "bodySha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+        },
+        "observedAt": "2026-12-12T20:54:58+00:00"
+      },
+      "follow": {
+        "unitRevisionID": "e5833463-90b9-45f1-bdfb-93e45a054253",
+        "revisionYamlSha256": "a4664862c16cca1ad08e976cc364f52e89d36dda59ca6b31c3fd6169be0e68b8",
+        "apply": "deployment.apps/nginx configured",
+        "deploymentUID": "e597a08b-d13a-48cb-8866-35529e5a6034",
+        "generation": 4,
+        "desired": 4,
+        "readyReplicas": 4,
+        "updatedReplicas": 4,
+        "availableReplicas": 4,
+        "observedGeneration": 4,
+        "readyEndpointPodUIDs": [
+          "4cf5268a-28ac-433b-937a-6d9a727e1cf5",
+          "bf4bde01-b8ad-4278-8d6e-b1305fe7604e",
+          "c5706062-837d-4e45-8770-a66644aa225f",
+          "cf883bb1-b124-4fdc-b056-337f11cd8dea"
+        ],
+        "http": {
+          "status": 200,
+          "bodySha256": "201cd1bf3d32e7f5fd8aa22c6de5370852fe03fb654ee22d345dd82f16a246a0"
+        },
+        "observedAt": "2026-12-12T20:55:11+00:00"
+      }
+    }
+  }
+]

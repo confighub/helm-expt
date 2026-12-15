@@ -1,0 +1,624 @@
+[
+  {
+    "stage": "00-cloned",
+    "observedAt": "2026-12-12T20:52:49+00:00",
+    "deployment": {
+      "base": {
+        "space": "nginx-base",
+        "namespace": "nginx",
+        "replicas": 1,
+        "chart": "nginx-25.2.19",
+        "replicaBlameFlags": [],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-base",
+            "RevisionNum": 2
+          }
+        ],
+        "yamlSha256": "f5b212df300767b38bb842ba6b7130c20787228f919de3ef564cbb5ed4c585e3",
+        "unit": {
+          "UnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "HeadRevisionID": "51a5ed4e-35ae-40d3-b8b4-eba4607b7e12",
+          "HeadRevisionNum": 2
+        }
+      },
+      "keep": {
+        "space": "nginx-keep",
+        "namespace": "nginx-keep",
+        "replicas": 1,
+        "chart": "nginx-25.2.19",
+        "replicaBlameFlags": [],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-keep",
+            "RevisionNum": 2
+          },
+          {
+            "SpaceSlug": "nginx-base",
+            "RevisionNum": 2
+          }
+        ],
+        "yamlSha256": "9234d722eba22a9d3df647c17b6e09b36ef8bac58c97436e3bfcc15822755a26",
+        "unit": {
+          "UnitID": "9d8ab016-e307-433b-bd9d-39062e5a08c1",
+          "HeadRevisionID": "973f5749-6788-4246-84ce-79ff0bad40b7",
+          "HeadRevisionNum": 3,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 2
+        }
+      },
+      "follow": {
+        "space": "nginx-follow",
+        "namespace": "nginx-follow",
+        "replicas": 1,
+        "chart": "nginx-25.2.19",
+        "replicaBlameFlags": [],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-follow",
+            "RevisionNum": 2
+          },
+          {
+            "SpaceSlug": "nginx-base",
+            "RevisionNum": 2
+          }
+        ],
+        "yamlSha256": "f37f4d06a7bb16e423f73f24b84fe19c4bdcf706428e7941b66672e6dc86a833",
+        "unit": {
+          "UnitID": "c0cbd84b-24fb-4ec0-b328-d773aad14b51",
+          "HeadRevisionID": "7ef0e9c1-ec79-4f9f-98fa-839fd4d8af55",
+          "HeadRevisionNum": 3,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 2
+        }
+      }
+    }
+  },
+  {
+    "stage": "01-protected",
+    "observedAt": "2026-12-12T20:52:50+00:00",
+    "deployment": {
+      "base": {
+        "space": "nginx-base",
+        "namespace": "nginx",
+        "replicas": 1,
+        "chart": "nginx-25.2.19",
+        "replicaBlameFlags": [],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-base",
+            "RevisionNum": 2
+          }
+        ],
+        "yamlSha256": "f5b212df300767b38bb842ba6b7130c20787228f919de3ef564cbb5ed4c585e3",
+        "unit": {
+          "UnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "HeadRevisionID": "51a5ed4e-35ae-40d3-b8b4-eba4607b7e12",
+          "HeadRevisionNum": 2
+        },
+        "objectDiff": []
+      },
+      "keep": {
+        "space": "nginx-keep",
+        "namespace": "nginx-keep",
+        "replicas": 2,
+        "chart": "nginx-25.2.19",
+        "replicaBlameFlags": [
+          "P"
+        ],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-keep",
+            "RevisionNum": 4
+          }
+        ],
+        "yamlSha256": "de4cbf6be2e2a1f4c9d0ead33d3065ee93732aeda04c4ed8dfd1c9a2190e5576",
+        "unit": {
+          "UnitID": "9d8ab016-e307-433b-bd9d-39062e5a08c1",
+          "HeadRevisionID": "e73f32db-1288-4886-989d-ec4d3380c38b",
+          "HeadRevisionNum": 5,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 2
+        },
+        "objectDiff": [
+          {
+            "path": "/spec/replicas",
+            "old": 1,
+            "new": 2
+          }
+        ]
+      },
+      "follow": {
+        "space": "nginx-follow",
+        "namespace": "nginx-follow",
+        "replicas": 2,
+        "chart": "nginx-25.2.19",
+        "replicaBlameFlags": [
+          "P"
+        ],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-follow",
+            "RevisionNum": 4
+          }
+        ],
+        "yamlSha256": "ba870d9652e9f398bb5b2e7468f2015478413f16e489a283dd5efd29ac47156e",
+        "unit": {
+          "UnitID": "c0cbd84b-24fb-4ec0-b328-d773aad14b51",
+          "HeadRevisionID": "95b09e3e-f1e6-404e-bd04-11f0ea43c2e4",
+          "HeadRevisionNum": 5,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 2
+        },
+        "objectDiff": [
+          {
+            "path": "/spec/replicas",
+            "old": 1,
+            "new": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "stage": "02-upstream-chart",
+    "observedAt": "2026-12-12T20:52:52+00:00",
+    "deployment": {
+      "base": {
+        "space": "nginx-base",
+        "namespace": "nginx",
+        "replicas": 1,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-base",
+            "RevisionNum": 2
+          }
+        ],
+        "yamlSha256": "959d305f71d4224ebe90940b88c9a304737b07253733b6b1c801a9397aadf655",
+        "unit": {
+          "UnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "HeadRevisionID": "d240fd36-e099-4ba2-9830-5b7b74f77060",
+          "HeadRevisionNum": 3
+        },
+        "objectDiff": [
+          {
+            "path": "/metadata/labels/app.kubernetes.io~1version",
+            "old": "1.31.10",
+            "new": "1.31.11"
+          },
+          {
+            "path": "/metadata/labels/helm.sh~1chart",
+            "old": "nginx-25.2.19",
+            "new": "nginx-25.2.22"
+          },
+          {
+            "path": "/spec/template/metadata/labels/app.kubernetes.io~1version",
+            "old": "1.31.10",
+            "new": "1.31.11"
+          },
+          {
+            "path": "/spec/template/metadata/labels/helm.sh~1chart",
+            "old": "nginx-25.2.19",
+            "new": "nginx-25.2.22"
+          }
+        ]
+      },
+      "keep": {
+        "space": "nginx-keep",
+        "namespace": "nginx-keep",
+        "replicas": 2,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [
+          "P"
+        ],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-keep",
+            "RevisionNum": 4
+          }
+        ],
+        "yamlSha256": "2d7f4fcda93031d9fb76dbf8bfd0d8982b6d5943cddab425085ab5d936b57dee",
+        "unit": {
+          "UnitID": "9d8ab016-e307-433b-bd9d-39062e5a08c1",
+          "HeadRevisionID": "a26904ce-fe04-4217-87fb-10edc1e05d9d",
+          "HeadRevisionNum": 6,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 3
+        },
+        "objectDiff": [
+          {
+            "path": "/metadata/labels/app.kubernetes.io~1version",
+            "old": "1.31.10",
+            "new": "1.31.11"
+          },
+          {
+            "path": "/metadata/labels/helm.sh~1chart",
+            "old": "nginx-25.2.19",
+            "new": "nginx-25.2.22"
+          },
+          {
+            "path": "/spec/template/metadata/labels/app.kubernetes.io~1version",
+            "old": "1.31.10",
+            "new": "1.31.11"
+          },
+          {
+            "path": "/spec/template/metadata/labels/helm.sh~1chart",
+            "old": "nginx-25.2.19",
+            "new": "nginx-25.2.22"
+          }
+        ]
+      },
+      "follow": {
+        "space": "nginx-follow",
+        "namespace": "nginx-follow",
+        "replicas": 2,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [
+          "P"
+        ],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-follow",
+            "RevisionNum": 4
+          }
+        ],
+        "yamlSha256": "f11d97a3e0bd8741a03609739bb6c7fc0774737cd193d821c7680981d4d05b8b",
+        "unit": {
+          "UnitID": "c0cbd84b-24fb-4ec0-b328-d773aad14b51",
+          "HeadRevisionID": "10319616-962a-48af-988c-33118fcb5125",
+          "HeadRevisionNum": 6,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 3
+        },
+        "objectDiff": [
+          {
+            "path": "/metadata/labels/app.kubernetes.io~1version",
+            "old": "1.31.10",
+            "new": "1.31.11"
+          },
+          {
+            "path": "/metadata/labels/helm.sh~1chart",
+            "old": "nginx-25.2.19",
+            "new": "nginx-25.2.22"
+          },
+          {
+            "path": "/spec/template/metadata/labels/app.kubernetes.io~1version",
+            "old": "1.31.10",
+            "new": "1.31.11"
+          },
+          {
+            "path": "/spec/template/metadata/labels/helm.sh~1chart",
+            "old": "nginx-25.2.19",
+            "new": "nginx-25.2.22"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "stage": "03-both-kept",
+    "observedAt": "2026-12-12T20:52:53+00:00",
+    "deployment": {
+      "base": {
+        "space": "nginx-base",
+        "namespace": "nginx",
+        "replicas": 3,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-base",
+            "RevisionNum": 4
+          }
+        ],
+        "yamlSha256": "28d7ae50674652d6f2c275489cc8de9bbc7bb715f971d3a7be56fa04a0f83423",
+        "unit": {
+          "UnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "HeadRevisionID": "e70afd07-aa2d-4c79-ab9e-113e8c293da9",
+          "HeadRevisionNum": 4
+        },
+        "objectDiff": [
+          {
+            "path": "/spec/replicas",
+            "old": 1,
+            "new": 3
+          }
+        ]
+      },
+      "keep": {
+        "space": "nginx-keep",
+        "namespace": "nginx-keep",
+        "replicas": 2,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [
+          "PX"
+        ],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-keep",
+            "RevisionNum": 4
+          }
+        ],
+        "yamlSha256": "2d7f4fcda93031d9fb76dbf8bfd0d8982b6d5943cddab425085ab5d936b57dee",
+        "unit": {
+          "UnitID": "9d8ab016-e307-433b-bd9d-39062e5a08c1",
+          "HeadRevisionID": "db526b60-c9e7-4e53-b552-9707a8baaa5b",
+          "HeadRevisionNum": 7,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 4
+        },
+        "objectDiff": []
+      },
+      "follow": {
+        "space": "nginx-follow",
+        "namespace": "nginx-follow",
+        "replicas": 2,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [
+          "PX"
+        ],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-follow",
+            "RevisionNum": 4
+          }
+        ],
+        "yamlSha256": "f11d97a3e0bd8741a03609739bb6c7fc0774737cd193d821c7680981d4d05b8b",
+        "unit": {
+          "UnitID": "c0cbd84b-24fb-4ec0-b328-d773aad14b51",
+          "HeadRevisionID": "cb328669-ea26-4fb6-8449-b05a961d99ba",
+          "HeadRevisionNum": 7,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 4
+        },
+        "objectDiff": []
+      }
+    }
+  },
+  {
+    "stage": "04-guard-removed",
+    "observedAt": "2026-12-12T20:52:54+00:00",
+    "deployment": {
+      "base": {
+        "space": "nginx-base",
+        "namespace": "nginx",
+        "replicas": 3,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-base",
+            "RevisionNum": 4
+          }
+        ],
+        "yamlSha256": "28d7ae50674652d6f2c275489cc8de9bbc7bb715f971d3a7be56fa04a0f83423",
+        "unit": {
+          "UnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "HeadRevisionID": "e70afd07-aa2d-4c79-ab9e-113e8c293da9",
+          "HeadRevisionNum": 4
+        },
+        "objectDiff": []
+      },
+      "keep": {
+        "space": "nginx-keep",
+        "namespace": "nginx-keep",
+        "replicas": 2,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [
+          "PX"
+        ],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-keep",
+            "RevisionNum": 4
+          }
+        ],
+        "yamlSha256": "2d7f4fcda93031d9fb76dbf8bfd0d8982b6d5943cddab425085ab5d936b57dee",
+        "unit": {
+          "UnitID": "9d8ab016-e307-433b-bd9d-39062e5a08c1",
+          "HeadRevisionID": "db526b60-c9e7-4e53-b552-9707a8baaa5b",
+          "HeadRevisionNum": 7,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 4
+        },
+        "objectDiff": []
+      },
+      "follow": {
+        "space": "nginx-follow",
+        "namespace": "nginx-follow",
+        "replicas": 2,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [
+          "X"
+        ],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-follow",
+            "RevisionNum": 4
+          }
+        ],
+        "yamlSha256": "f11d97a3e0bd8741a03609739bb6c7fc0774737cd193d821c7680981d4d05b8b",
+        "unit": {
+          "UnitID": "c0cbd84b-24fb-4ec0-b328-d773aad14b51",
+          "HeadRevisionID": "f281059f-d6bc-4801-9a56-fbd0ce76e9a8",
+          "HeadRevisionNum": 8,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 4
+        },
+        "objectDiff": []
+      }
+    }
+  },
+  {
+    "stage": "05-follow-aligned",
+    "observedAt": "2026-12-12T20:52:56+00:00",
+    "deployment": {
+      "base": {
+        "space": "nginx-base",
+        "namespace": "nginx",
+        "replicas": 3,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-base",
+            "RevisionNum": 4
+          }
+        ],
+        "yamlSha256": "28d7ae50674652d6f2c275489cc8de9bbc7bb715f971d3a7be56fa04a0f83423",
+        "unit": {
+          "UnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "HeadRevisionID": "e70afd07-aa2d-4c79-ab9e-113e8c293da9",
+          "HeadRevisionNum": 4
+        },
+        "objectDiff": []
+      },
+      "keep": {
+        "space": "nginx-keep",
+        "namespace": "nginx-keep",
+        "replicas": 2,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [
+          "PX"
+        ],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-keep",
+            "RevisionNum": 4
+          }
+        ],
+        "yamlSha256": "2d7f4fcda93031d9fb76dbf8bfd0d8982b6d5943cddab425085ab5d936b57dee",
+        "unit": {
+          "UnitID": "9d8ab016-e307-433b-bd9d-39062e5a08c1",
+          "HeadRevisionID": "db526b60-c9e7-4e53-b552-9707a8baaa5b",
+          "HeadRevisionNum": 7,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 4
+        },
+        "objectDiff": []
+      },
+      "follow": {
+        "space": "nginx-follow",
+        "namespace": "nginx-follow",
+        "replicas": 3,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [
+          "X"
+        ],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-follow",
+            "RevisionNum": 9
+          }
+        ],
+        "yamlSha256": "42c6c583f4ca1f213c037714aed7c9075137b2e2ee18f7ad93fc612bee8996d5",
+        "unit": {
+          "UnitID": "c0cbd84b-24fb-4ec0-b328-d773aad14b51",
+          "HeadRevisionID": "1ab5933c-4558-48a1-bd22-85a117fbe191",
+          "HeadRevisionNum": 9,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 4
+        },
+        "objectDiff": [
+          {
+            "path": "/spec/replicas",
+            "old": 2,
+            "new": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "stage": "06-next-base",
+    "observedAt": "2026-12-12T20:52:57+00:00",
+    "deployment": {
+      "base": {
+        "space": "nginx-base",
+        "namespace": "nginx",
+        "replicas": 4,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-base",
+            "RevisionNum": 5
+          }
+        ],
+        "yamlSha256": "dcaaafa76e01d130bae9dc1f64bf938337903d386ad1e0ab02c428f8a8ebd2de",
+        "unit": {
+          "UnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "HeadRevisionID": "c9b95769-47dd-412b-96c2-533e2ee66173",
+          "HeadRevisionNum": 5
+        },
+        "objectDiff": [
+          {
+            "path": "/spec/replicas",
+            "old": 3,
+            "new": 4
+          }
+        ]
+      },
+      "keep": {
+        "space": "nginx-keep",
+        "namespace": "nginx-keep",
+        "replicas": 2,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [
+          "PX"
+        ],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-keep",
+            "RevisionNum": 4
+          }
+        ],
+        "yamlSha256": "2d7f4fcda93031d9fb76dbf8bfd0d8982b6d5943cddab425085ab5d936b57dee",
+        "unit": {
+          "UnitID": "9d8ab016-e307-433b-bd9d-39062e5a08c1",
+          "HeadRevisionID": "bcb0ce39-e846-4039-835d-ab0664058e00",
+          "HeadRevisionNum": 8,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 5
+        },
+        "objectDiff": []
+      },
+      "follow": {
+        "space": "nginx-follow",
+        "namespace": "nginx-follow",
+        "replicas": 4,
+        "chart": "nginx-25.2.22",
+        "replicaBlameFlags": [
+          "U"
+        ],
+        "replicaBlameOrigin": [
+          {
+            "SpaceSlug": "nginx-follow",
+            "RevisionNum": 10
+          },
+          {
+            "SpaceSlug": "nginx-base",
+            "RevisionNum": 5
+          }
+        ],
+        "yamlSha256": "a4664862c16cca1ad08e976cc364f52e89d36dda59ca6b31c3fd6169be0e68b8",
+        "unit": {
+          "UnitID": "c0cbd84b-24fb-4ec0-b328-d773aad14b51",
+          "HeadRevisionID": "e5833463-90b9-45f1-bdfb-93e45a054253",
+          "HeadRevisionNum": 10,
+          "UpstreamUnitID": "448b9dad-bfcb-4fb3-978f-263b08c7dfe6",
+          "UpstreamRevisionNum": 5
+        },
+        "objectDiff": [
+          {
+            "path": "/spec/replicas",
+            "old": 3,
+            "new": 4
+          }
+        ]
+      }
+    }
+  }
+]
