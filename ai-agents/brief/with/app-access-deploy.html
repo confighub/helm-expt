@@ -8,6 +8,19 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="../editorial.css?v=vo3">
+<style>
+  .rule-demo { background: #fff; border: 1px solid var(--rule); padding: 1.1rem 1.25rem; margin: 1.5rem 0; }
+  .rule-demo-hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 0 0 0.75rem; }
+  .rule-demo-hd h3 { font-family: var(--display); font-size: 1.02rem; margin: 0; }
+  .rule-toggle { display: inline-flex; gap: 0.35rem; }
+  .rule-toggle button { appearance: none; background: #fff; border: 1px solid #d6d3cd; color: var(--ink-muted); font-family: var(--mono); font-size: 0.73rem; padding: 0.32rem 0.7rem; cursor: pointer; font-weight: 500; }
+  .rule-toggle button[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); box-shadow: inset 0 -2px var(--accent); font-weight: 600; }
+  .rule-summary { margin: 0 0 0.85rem; font-size: 0.9rem; color: #3d3935; }
+  .cases-tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; margin: 0 0 0.75rem; }
+  .cases-tbl th, .cases-tbl td { text-align: left; padding: 0.45rem 0.6rem; border-top: 1px solid var(--rule); }
+  .cases-tbl th { font-family: var(--mono); font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+  .cases-tbl tr.is-added { background: #ecf7f2; color: #135945; font-weight: 500; }
+</style>
 </head>
 <body>
 <main class="sheet">
@@ -118,6 +131,28 @@ cub env try myapp partner-certifier
 cub env tries myapp</code></pre>
   </div>
 
+  <section class="rule-demo" id="sample-cases" aria-labelledby="rule-demo-hd">
+    <div class="rule-demo-hd">
+      <h3 id="rule-demo-hd">Interactive example · Compare a rule preview beside live (sample data)</h3>
+      <div class="rule-toggle" role="group" aria-label="Compare threshold rule">
+        <button type="button" aria-pressed="true" data-rule="48">48h live rule</button>
+        <button type="button" aria-pressed="false" data-rule="24">24h preview</button>
+      </div>
+    </div>
+    <p class="rule-summary" id="rule-summary"><strong>Live (<code>LATE_ORDER_HOURS=48</code>):</strong> 4 overdue orders matched to open tickets; Monday carrier lags filtered out.</p>
+    <div class="table-scroll">
+      <table class="cases-tbl" aria-label="Three sample orders added at 24 hours">
+        <thead><tr><th>Case</th><th>Late by</th><th>Carrier scan</th><th>48h live</th><th>24h preview</th></tr></thead>
+        <tbody>
+          <tr class="is-added"><td>L-102</td><td>30h</td><td>Delayed Monday scan</td><td>Waiting</td><td>+ Added</td></tr>
+          <tr class="is-added"><td>L-108</td><td>24h</td><td>Delayed Monday scan</td><td>Waiting</td><td>+ Added</td></tr>
+          <tr class="is-added"><td>L-109</td><td>43h</td><td>Delayed Monday scan</td><td>Waiting</td><td>+ Added</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:0;font-size:0.84rem;color:var(--ink-muted);">All three added cases have delayed Monday carrier scans — the exact trade-off a reviewer wants to see before lowering <code>LATE_ORDER_HOURS</code> from <code>48</code> to <code>24</code>.</p>
+  </section>
+
   <div class="snip">
     <div class="snip-hd">
       <span>Step 2 · Safe Access — share read-only staging data with zero secrets on disk</span>
@@ -176,6 +211,18 @@ cub local push</code></pre>
   <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://confighub.com">confighub.com ↗</a></p>
 </main>
 <script>
+const ruleStates = {
+  '48': '<strong>Live (<code>LATE_ORDER_HOURS=48</code>):</strong> 4 overdue orders matched to open tickets; Monday carrier lags filtered out.',
+  '24': '<strong>Preview (<code>LATE_ORDER_HOURS=24</code>):</strong> 7 cases (+3 Monday-scan orders). Agent recalled why 48h existed; live untouched.'
+};
+document.querySelectorAll('[data-rule]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const html = ruleStates[btn.dataset.rule];
+    if (!html) return;
+    document.querySelectorAll('[data-rule]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    document.getElementById('rule-summary').innerHTML = html;
+  });
+});
 document.querySelectorAll('[data-copy-target]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const el = document.getElementById(btn.getAttribute('data-copy-target'));
