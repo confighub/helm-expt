@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Build apps with AI that your team can actually use. Connect prototypes to real services, share them with colleagues, and keep them working as your AI makes changes.">
+<meta name="description" content="Connect apps to real services, share them with colleagues, and help multiple AI agents avoid undoing each other’s configuration changes.">
 <meta property="og:title" content="ConfigHub — Build apps with AI that your team can actually use.">
-<meta property="og:description" content="Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues and keeping it working as your AI makes changes is harder.">
+<meta property="og:description" content="Connect apps to real services, share them with colleagues, and help multiple AI agents avoid undoing each other’s configuration changes.">
 <meta property="og:image" content="https://confighub.github.io/helm-expt/ai-agents/assets/confighub-overview-poster.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -438,7 +438,7 @@
   <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title">Build apps with AI that your team can actually use.</h1>
-    <p class="lead">Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues and keeping it working as your AI makes changes is harder.</p>
+    <p class="lead">Getting a prototype working is easy. It’s harder to connect real services, share the app with colleagues and keep AI agents from undoing each other’s config changes.</p>
     <p class="lead-strong">ConfigHub helps you do all three from your favourite AI coding assistant.</p>
 
     <div class="hero-cta-block" id="try-on-my-app" data-onboard-tabs>
@@ -497,17 +497,17 @@ Before installing or writing files, show a simple before-and-after diagram of ho
       <div class="ba-col">
         <p class="ba-label">Before · Without ConfigHub</p>
         <ol class="ba-steps">
-          <li><strong>Yesterday:</strong> you raise <code>LATE_ORDER_HOURS</code> from <code>24</code> to <code>48</code> because Monday carrier scans lag.</li>
-          <li><strong>Today, fresh chat:</strong> your AI tidies up the repo and resets it to <code>24</code> without knowing why it changed.</li>
+          <li>You ask <strong>Claude Code</strong> to raise <code>LATE_ORDER_HOURS</code> from <code>24</code> to <code>48</code> because Monday carrier scans lag.</li>
+          <li>Later, <strong>Codex</strong> resets it to <code>24</code> without knowing why it changed.</li>
           <li class="ba-outcome-bad">False late-order alerts go out to customers before anyone notices.</li>
         </ol>
       </div>
       <div class="ba-col ba-col-after">
         <p class="ba-label">After · With ConfigHub</p>
         <ol class="ba-steps">
-          <li><strong>Today, fresh chat:</strong> your AI tries to reset <code>LATE_ORDER_HOURS</code> to <code>24</code>.</li>
-          <li><strong>ConfigHub pauses before writing</strong> and quotes why <code>48</code> exists (“Monday carrier scans lag”).</li>
-          <li class="ba-outcome-good">You decide: keep <code>48</code>, try <code>24</code> in a preview, or confirm the change.</li>
+          <li><strong>Codex</strong> tries to reset <code>LATE_ORDER_HOURS</code> to <code>24</code> in the same project.</li>
+          <li><strong>ConfigHub pauses the edit</strong> and shows why you asked Claude Code to use <code>48</code> (“Monday carrier scans lag”).</li>
+          <li class="ba-outcome-good">You can keep <code>48</code>, try <code>24</code> in a preview, or confirm the change.</li>
         </ol>
       </div>
     </div>
@@ -532,8 +532,8 @@ Before installing or writing files, show a simple before-and-after diagram of ho
         <p>Let a teammate run your branch against test APIs or review why a setting changed — without pasting <code>.env</code> files in Slack.</p>
       </div>
       <div class="pillar">
-        <h3>Keep working decisions intact</h3>
-        <p>Remember why settings exist across fresh chats, and pause silent reverts or direct production edits before they land.</p>
+        <h3>Work with multiple AI agents</h3>
+        <p>Across fresh chats and <a href="docs/swarms-and-durable-config.html#swarm-topologies-1-machine-vs-sandboxes-vs-multi-machine-fleets">local Git worktrees</a>, agents can see why a setting changed. ConfigHub can pause accidental reversals and direct production edits.</p>
       </div>
     </div>
 
