@@ -8,17 +8,17 @@ bespoke per chart — see `data/catalog-promotion-wave2/variant-work-orders.yaml
 ## Headline
 
 ```text
-charts: 200
-charts needing variant work: 129
-charts already variant-complete: 71
-total variants to build: 158
+charts: 208
+charts needing variant work: 135
+charts already variant-complete: 73
+total variants to build: 166
 ```
 
 ## Build volume by dimension (highest-leverage first)
 
-- `existing-secret`: 83 charts
-- `no-crds`: 47 charts
-- `ha`: 24 charts
+- `existing-secret`: 88 charts
+- `no-crds`: 49 charts
+- `ha`: 25 charts
 - `ingress-tls`: 3 charts
 - `tls`: 1 charts
 
@@ -37,6 +37,7 @@ total variants to build: 158
 | `argo-cd/argocd-image-updater@1.2.2` | 1 | existing-secret, no-crds |
 | `argo-cd/argocd-image-updater@1.5.0` | 1 | existing-secret, no-crds |
 | `argo-cd/argocd-image-updater@1.5.1` | 1 | existing-secret, no-crds |
+| `argo-cd/argocd-image-updater@1.5.3` | 1 | existing-secret, no-crds |
 | `autoscaler/vertical-pod-autoscaler@0.9.0` | 2 | existing-secret |
 | `aws-controllers-k8s/ec2-chart@1.18.4` | 2 | existing-secret, no-crds |
 | `aws-controllers-k8s/eks-chart@1.16.3` | 2 | existing-secret, no-crds |
@@ -47,6 +48,7 @@ total variants to build: 158
 | `bitnami/elasticsearch@22.1.6` | 3 | existing-secret |
 | `bitnami/memcached@8.5.5` | 1 | existing-secret |
 | `bitnami/memcached@8.8.10` | 1 | existing-secret |
+| `bitnami/memcached@8.8.11` | 1 | existing-secret |
 | `bitnami/memcached@8.8.8` | 1 | existing-secret |
 | `bitnami/mysql@14.0.3` | 2 | ha |
 | `bitnami/nginx@24.0.2` | 2 | existing-secret |
@@ -58,6 +60,7 @@ total variants to build: 158
 | `bitnami/phpmyadmin@20.0.0` | 2 | existing-secret |
 | `bitnami/postgresql@18.12.28` | 2 | ha |
 | `bitnami/postgresql@18.12.33` | 2 | ha |
+| `bitnami/postgresql@18.12.34` | 2 | ha |
 | `bitnami/postgresql@18.6.10` | 2 | ha |
 | `bitnami/postgresql@18.6.7` | 2 | ha |
 | `bitnami/postgresql@18.7.0` | 2 | ha |
@@ -67,11 +70,14 @@ total variants to build: 158
 | `cloudnative-pg/cloudnative-pg@0.28.2` | 2 | existing-secret |
 | `cloudnative-pg/cloudnative-pg@0.29.0` | 1 | existing-secret, no-crds |
 | `cloudnative-pg/cloudnative-pg@0.29.2` | 1 | existing-secret, no-crds |
+| `cloudnative-pg/cloudnative-pg@0.30.0` | 1 | existing-secret, no-crds |
 | `cloudpirates/rabbitmq@0.21.13` | 2 | ha |
 | `cloudpirates/redis@0.34.11` | 2 | ha |
 | `coredns/coredns@1.45.2` | 1 | existing-secret |
+| `coredns/coredns@1.50.10` | 1 | existing-secret |
 | `coredns/coredns@1.50.8` | 1 | existing-secret |
 | `crossplane-stable/crossplane@2.3.1` | 1 | existing-secret |
+| `crossplane-stable/crossplane@2.5.0` | 1 | existing-secret |
 | `dex/dex@0.24.0` | 1 | existing-secret |
 | `dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1` | 3 | no-crds |
 | `dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0` | 3 | no-crds |

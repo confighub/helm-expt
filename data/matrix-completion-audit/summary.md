@@ -18,29 +18,29 @@ columns). It changes no status and runs nothing.
 
 ## Completion classes
 
-1591 non-green cells:
+1636 non-green cells:
 
 | Class | Cells | Meaning |
 | --- | ---: | --- |
-| `needs-target-or-prereq-fix` | 1359 | Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change. |
+| `needs-target-or-prereq-fix` | 1404 | Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change. |
 | `already-decided` | 124 | A watch row with a recorded product decision: evidence plus a named residue. Usable today with the caveat. |
 | `needs-run` | 63 | A command exists — just run it (the burn-down / run-block surfaces have the exact command). |
 | `needs-modeling` | 45 | The catalog/model has to change before this can pass. |
 
 | Lane | Cells |
 | --- | ---: |
-| `promotion` | 658 |
-| `G` | 239 |
-| `P` | 239 |
-| `L` | 230 |
-| `K` | 162 |
+| `promotion` | 675 |
+| `G` | 248 |
+| `P` | 248 |
+| `L` | 239 |
+| `K` | 163 |
 | `lifecycle` | 63 |
 
 | State | Cells |
 | --- | ---: |
-| `missing` | 639 |
-| `blocked` | 288 |
-| `not-applicable-source` | 200 |
+| `missing` | 666 |
+| `blocked` | 298 |
+| `not-applicable-source` | 208 |
 | `proven` | 179 |
 | `watch` | 124 |
 | `not-applicable-candidate` | 67 |
@@ -55,7 +55,7 @@ A command exists — just run it (the burn-down / run-block surfaces have the ex
 | Chart | Variant | Lane | State | Reason | Next action |
 | --- | --- | --- | --- | --- | --- |
 | argo-cd/argo-workflows@1.0.14 | controller-default-reviewed | lifecycle | todo | lifecycle route(s) defined (todo:1) but not yet observed live | observe the routed lifecycle action and record a receipt (see lifecycle-route-actions) |
-| argo-cd/argocd-image-updater@1.5.0 | default | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
+| argo-cd/argocd-image-updater@1.5.1 | default | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
 | bitnami/contour@21.1.4 | default | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | observe the routed lifecycle action and record a receipt (see lifecycle-route-actions) |
 | bitnami/contour@21.1.4 | no-crds | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | observe the routed lifecycle action and record a receipt (see lifecycle-route-actions) |
 | cloudnative-pg/cloudnative-pg@0.29.2 | default | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
@@ -118,7 +118,7 @@ A command exists — just run it (the burn-down / run-block surfaces have the ex
 | strimzi/strimzi-kafka-operator@1.0.0 | no-crds | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
 | traefik/traefik@41.4.0 | default | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
 
-## needs-target-or-prereq-fix (1359)
+## needs-target-or-prereq-fix (1404)
 
 Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change.
 
@@ -203,6 +203,11 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | argo-cd/argocd-image-updater@1.5.1 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | argo-cd/argocd-image-updater@1.5.1 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | argo-cd/argocd-image-updater@1.5.1 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| argo-cd/argocd-image-updater@1.5.3 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| argo-cd/argocd-image-updater@1.5.3 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argocd-image-updater@1.5.3 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argocd-image-updater@1.5.3 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argocd-image-updater@1.5.3 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | autoscaler/cluster-autoscaler@9.57.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | autoscaler/cluster-autoscaler@9.57.0 | controller-default-reviewed | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
 | autoscaler/cluster-autoscaler@9.57.0 | default + review | promotion | not-applicable-candidate | candidate rows are planning rows, not server-side promotion evidence | turn this candidate into a real base or derived variant before server-side promotion applies |
@@ -286,6 +291,12 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0 | default | K | blocked | variant-keyed K rig: the chart-variant's only two-cluster kind parity receipt is on 2.60.1 and is blocked (parity: semantic object diff), so no version has a passing K proof — runs/live-kind-parity/aws-ebs-csi-driver-aws-ebs-csi-driver-default/receipt.yaml | resolve the variant's K blocker on 2.60.1; the K rig keys receipts by chart-variant, so re-running this version would overwrite that receipt |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | bitnami/apache@11.4.29 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | bitnami/apache@11.4.29 | default | L | blocked | local-live blocked: target-prerequisite: deployment/apache: prerequisite-blocked (stuck creating: missing mount/secret/config) (apache-5fdf47cb6-f4p8z[PodInitializing ready=false restarts=0;] node-collector-66b46f8d9-qnkc6[Completed ready=false restarts=0;] scan-vulnerabilityreport-56d95) | Turn the missing target condition into a target fact, preflight, lifecycle route, or better base variant. |
 | bitnami/apache@11.4.29 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
@@ -312,6 +323,11 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | bitnami/memcached@8.8.10 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | bitnami/memcached@8.8.10 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | bitnami/memcached@8.8.10 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| bitnami/memcached@8.8.11 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| bitnami/memcached@8.8.11 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| bitnami/memcached@8.8.11 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| bitnami/memcached@8.8.11 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| bitnami/memcached@8.8.11 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | bitnami/memcached@8.8.8 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | bitnami/memcached@8.8.8 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | bitnami/memcached@8.8.8 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
@@ -396,6 +412,15 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | bitnami/postgresql@18.12.33 | static-passwords | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | bitnami/postgresql@18.12.33 | static-passwords | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | bitnami/postgresql@18.12.33 | static-passwords | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| bitnami/postgresql@18.12.34 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| bitnami/postgresql@18.12.34 | existing-secret | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| bitnami/postgresql@18.12.34 | existing-secret | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| bitnami/postgresql@18.12.34 | existing-secret | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| bitnami/postgresql@18.12.34 | existing-secret | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| bitnami/postgresql@18.12.34 | static-passwords | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| bitnami/postgresql@18.12.34 | static-passwords | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| bitnami/postgresql@18.12.34 | static-passwords | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| bitnami/postgresql@18.12.34 | static-passwords | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | bitnami/postgresql@18.6.10 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | bitnami/postgresql@18.6.10 | static-passwords | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
 | bitnami/postgresql@18.6.7 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
@@ -435,6 +460,11 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | cloudnative-pg/cloudnative-pg@0.29.2 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | cloudnative-pg/cloudnative-pg@0.29.2 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | cloudnative-pg/cloudnative-pg@0.29.2 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| cloudnative-pg/cloudnative-pg@0.30.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| cloudnative-pg/cloudnative-pg@0.30.0 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| cloudnative-pg/cloudnative-pg@0.30.0 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| cloudnative-pg/cloudnative-pg@0.30.0 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| cloudnative-pg/cloudnative-pg@0.30.0 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | cloudpirates/nginx@0.16.1 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | cloudpirates/nginx@0.16.1 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | cloudpirates/nginx@0.16.1 | default | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
@@ -466,6 +496,11 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | coredns/coredns@1.45.2 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | coredns/coredns@1.45.2 | controller-default-reviewed | promotion | not-applicable-candidate | candidate rows are planning rows, not server-side promotion evidence | turn this candidate into a real base or derived variant before server-side promotion applies |
 | coredns/coredns@1.45.2 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
+| coredns/coredns@1.50.10 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| coredns/coredns@1.50.10 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| coredns/coredns@1.50.10 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| coredns/coredns@1.50.10 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| coredns/coredns@1.50.10 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | coredns/coredns@1.50.8 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | coredns/coredns@1.50.8 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | coredns/coredns@1.50.8 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
@@ -473,9 +508,19 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | coredns/coredns@1.50.8 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | crossplane-stable/crossplane@2.3.1 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | crossplane-stable/crossplane@2.3.1 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
+| crossplane-stable/crossplane@2.5.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| crossplane-stable/crossplane@2.5.0 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| crossplane-stable/crossplane@2.5.0 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| crossplane-stable/crossplane@2.5.0 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| crossplane-stable/crossplane@2.5.0 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | descheduler/descheduler@0.36.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | descheduler/descheduler@0.36.0 | cluster-metrics-readonly | promotion | not-applicable-candidate | candidate rows are planning rows, not server-side promotion evidence | turn this candidate into a real base or derived variant before server-side promotion applies |
 | descheduler/descheduler@0.36.0 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
+| descheduler/descheduler@0.37.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| descheduler/descheduler@0.37.0 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| descheduler/descheduler@0.37.0 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| descheduler/descheduler@0.37.0 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| descheduler/descheduler@0.37.0 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | dex/dex@0.24.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | dex/dex@0.24.0 | default + review | promotion | not-applicable-candidate | candidate rows are planning rows, not server-side promotion evidence | turn this candidate into a real base or derived variant before server-side promotion applies |
 | dex/dex@0.24.0 | default | K | blocked | target-runtime: pod crash loop (parity passed) | Review the runtime residue (crash loop / readiness) on the target and record a runtime-review support artifact. |

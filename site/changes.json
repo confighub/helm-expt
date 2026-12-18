@@ -4,8 +4,8 @@
   "retention": {
     "policy": "additive_only",
     "retained_components": 124,
-    "retained_package_versions": 192,
-    "published_package_versions": 192,
+    "retained_package_versions": 200,
+    "published_package_versions": 200,
     "oldest_publication_receipt_at": "2026-08-26T06:59:31.658Z",
     "upstream_republished_version_pairs": 2,
     "license_gate": "evidence_required_before_listing",
@@ -222,6 +222,62 @@
           "status": "checked",
           "evidence_urls": [
             "https://github.com/confighub/helm-expt/blob/main/runs/ghcr-packages/argo-cd-helm/v10.20.0.yaml"
+          ]
+        },
+        "chart_analysis": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "render_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "values_diagnostics": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "lifecycle_observation": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "local_kubernetes": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "gitops_oci": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "live_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "two_cluster": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "promotion": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "upstream_republish": {
+          "status": "not_checked",
+          "evidence_urls": []
+        }
+      }
+    },
+    {
+      "chart": "argo-cd/argo-cd",
+      "version": "10.20.9",
+      "aliases": [],
+      "digest": "cf46a6226a1340ac31f3f1fdd39dbd212e7fa001c3867e20600f27d2c630f291",
+      "canonical_url": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argo-cd-10-20-9.html",
+      "package_oci_ref": "oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.9",
+      "coverage": {
+        "retained_package": {
+          "status": "checked",
+          "evidence_urls": [
+            "https://github.com/confighub/helm-expt/blob/main/runs/ghcr-packages/argo-cd-helm/v10.20.9.yaml"
           ]
         },
         "chart_analysis": {
@@ -775,21 +831,77 @@
           ]
         },
         "chart_analysis": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "render_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "values_diagnostics": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "lifecycle_observation": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "local_kubernetes": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "gitops_oci": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "live_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "two_cluster": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "promotion": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "upstream_republish": {
+          "status": "not_checked",
+          "evidence_urls": []
+        }
+      }
+    },
+    {
+      "chart": "argo-cd/argocd-image-updater",
+      "version": "1.5.1",
+      "aliases": [],
+      "digest": "d77599bf8b51444f24a7ad58b429122596c1a7bd1f04d023a7ea4b0084bfd0e9",
+      "canonical_url": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argocd-image-updater-1-5-1.html",
+      "package_oci_ref": "oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.1",
+      "coverage": {
+        "retained_package": {
+          "status": "checked",
+          "evidence_urls": [
+            "https://github.com/confighub/helm-expt/blob/main/runs/ghcr-packages/argocd-image-updater/v1.5.1.yaml"
+          ]
+        },
+        "chart_analysis": {
           "status": "partial",
           "evidence_urls": [
-            "https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.0/source-lock.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.0/CATALOG.md",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/variant-revision.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.0/helm-pain-report.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.0/control-points.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.1/source-lock.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.1/CATALOG.md",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.1/revisions/default/r001/variant-revision.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.1/helm-pain-report.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.1/control-points.yaml",
             "https://github.com/confighub/helm-expt/blob/main/data/outcome-coverage/feature-outcomes.csv"
           ]
         },
         "render_parity": {
           "status": "checked",
           "evidence_urls": [
-            "https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/variant-revision.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/argo-cd-argocd-image-updater-1-5-0-default.yaml"
+            "https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.1/revisions/default/r001/variant-revision.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/argo-cd-argocd-image-updater-1-5-1-default.yaml"
           ]
         },
         "values_diagnostics": {
@@ -1069,23 +1181,79 @@
           ]
         },
         "chart_analysis": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "render_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "values_diagnostics": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "lifecycle_observation": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "local_kubernetes": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "gitops_oci": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "live_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "two_cluster": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "promotion": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "upstream_republish": {
+          "status": "not_checked",
+          "evidence_urls": []
+        }
+      }
+    },
+    {
+      "chart": "aws-controllers-k8s/eks-chart",
+      "version": "1.29.0",
+      "aliases": [],
+      "digest": "b55c8904b1b5342f4505392e379c4f8e4c2a3a4d957814b1b482e36ef8dead80",
+      "canonical_url": "https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-eks-chart-1-29-0.html",
+      "package_oci_ref": "oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.0",
+      "coverage": {
+        "retained_package": {
+          "status": "checked",
+          "evidence_urls": [
+            "https://github.com/confighub/helm-expt/blob/main/runs/ghcr-packages/ack-eks-controller/v1.29.0.yaml"
+          ]
+        },
+        "chart_analysis": {
           "status": "partial",
           "evidence_urls": [
-            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.16.3/source-lock.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.16.3/CATALOG.md",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.16.3/revisions/default/r001/variant-revision.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.16.3/helm-pain-report.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.16.3/control-points.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.29.0/source-lock.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.29.0/CATALOG.md",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/variant-revision.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.29.0/helm-pain-report.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.29.0/control-points.yaml",
             "https://github.com/confighub/helm-expt/blob/main/data/outcome-coverage/feature-outcomes.csv"
           ]
         },
         "render_parity": {
           "status": "checked",
           "evidence_urls": [
-            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.16.3/revisions/default/r001/variant-revision.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-16-3-default.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.16.3/revisions/eks-inference/r001/variant-revision.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-16-3-eks-inference.yaml"
+            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/variant-revision.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-0-default.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/variant-revision.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-0-eks-inference.yaml"
           ]
         },
         "values_diagnostics": {
@@ -1317,21 +1485,77 @@
           ]
         },
         "chart_analysis": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "render_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "values_diagnostics": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "lifecycle_observation": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "local_kubernetes": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "gitops_oci": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "live_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "two_cluster": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "promotion": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "upstream_republish": {
+          "status": "not_checked",
+          "evidence_urls": []
+        }
+      }
+    },
+    {
+      "chart": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+      "version": "2.69.0",
+      "aliases": [],
+      "digest": "988b8248d56adef6fedc5668afb86757d8ae7d5e288335fe4cc44a1378b1e902",
+      "canonical_url": "https://confighub.github.io/helm-expt/site/charts/aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0.html",
+      "package_oci_ref": "oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.69.0",
+      "coverage": {
+        "retained_package": {
+          "status": "checked",
+          "evidence_urls": [
+            "https://github.com/confighub/helm-expt/blob/main/runs/ghcr-packages/aws-ebs-csi-driver/v2.69.0.yaml"
+          ]
+        },
+        "chart_analysis": {
           "status": "partial",
           "evidence_urls": [
-            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/source-lock.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/CATALOG.md",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/variant-revision.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/helm-pain-report.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/control-points.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0/source-lock.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0/CATALOG.md",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0/revisions/default/r001/variant-revision.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0/helm-pain-report.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0/control-points.yaml",
             "https://github.com/confighub/helm-expt/blob/main/data/outcome-coverage/feature-outcomes.csv"
           ]
         },
         "render_parity": {
           "status": "checked",
           "evidence_urls": [
-            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1/revisions/default/r001/variant-revision.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1-default.yaml"
+            "https://github.com/confighub/helm-expt/blob/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0/revisions/default/r001/variant-revision.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0-default.yaml"
           ]
         },
         "values_diagnostics": {
@@ -1653,6 +1877,72 @@
     },
     {
       "chart": "bitnami/memcached",
+      "version": "8.8.10",
+      "aliases": [],
+      "digest": "3b1bd5a1dcdf2bf3ebfec56cd51261fc86d3bb3048b25feca4eacc40e242f008",
+      "canonical_url": "https://confighub.github.io/helm-expt/site/charts/bitnami-memcached-8-8-10.html",
+      "package_oci_ref": "oci://ghcr.io/confighub/workshop-packages/memcached:v8.8.10",
+      "coverage": {
+        "retained_package": {
+          "status": "checked",
+          "evidence_urls": [
+            "https://github.com/confighub/helm-expt/blob/main/runs/ghcr-packages/memcached/v8.8.10.yaml"
+          ]
+        },
+        "chart_analysis": {
+          "status": "partial",
+          "evidence_urls": [
+            "https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.10/source-lock.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.10/CATALOG.md",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.10/revisions/default/r001/variant-revision.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.10/helm-pain-report.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.10/control-points.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/data/outcome-coverage/feature-outcomes.csv"
+          ]
+        },
+        "render_parity": {
+          "status": "checked",
+          "evidence_urls": [
+            "https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.10/revisions/default/r001/variant-revision.yaml",
+            "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/bitnami-memcached-8-8-10-default.yaml"
+          ]
+        },
+        "values_diagnostics": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "lifecycle_observation": {
+          "status": "not_applicable",
+          "evidence_urls": []
+        },
+        "local_kubernetes": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "gitops_oci": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "live_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "two_cluster": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "promotion": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "upstream_republish": {
+          "status": "not_checked",
+          "evidence_urls": []
+        }
+      }
+    },
+    {
+      "chart": "bitnami/memcached",
       "version": "8.8.8",
       "aliases": [],
       "digest": "71959d038e36dc13e5991e71895d85271722261ddf1a8532621380501135f325",
@@ -1666,29 +1956,19 @@
           ]
         },
         "chart_analysis": {
-          "status": "partial",
-          "evidence_urls": [
-            "https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.8/source-lock.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.8/CATALOG.md",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.8/revisions/default/r001/variant-revision.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.8/helm-pain-report.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.8/control-points.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/data/outcome-coverage/feature-outcomes.csv"
-          ]
+          "status": "not_checked",
+          "evidence_urls": []
         },
         "render_parity": {
-          "status": "checked",
-          "evidence_urls": [
-            "https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.8/revisions/default/r001/variant-revision.yaml",
-            "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/bitnami-memcached-8-8-8-default.yaml"
-          ]
+          "status": "not_checked",
+          "evidence_urls": []
         },
         "values_diagnostics": {
           "status": "not_checked",
           "evidence_urls": []
         },
         "lifecycle_observation": {
-          "status": "not_applicable",
+          "status": "not_checked",
           "evidence_urls": []
         },
         "local_kubernetes": {
@@ -1919,6 +2199,62 @@
           "status": "checked",
           "evidence_urls": [
             "https://github.com/confighub/helm-expt/blob/main/runs/ghcr-packages/mongodb/v20.0.23.yaml"
+          ]
+        },
+        "chart_analysis": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "render_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "values_diagnostics": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "lifecycle_observation": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "local_kubernetes": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "gitops_oci": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "live_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "two_cluster": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "promotion": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "upstream_republish": {
+          "status": "not_checked",
+          "evidence_urls": []
+        }
+      }
+    },
+    {
+      "chart": "bitnami/mongodb",
+      "version": "20.0.26",
+      "aliases": [],
+      "digest": "3a4f7f769a594e4454342d4949c07fdb102a1e4ab332e6bbeeb926e0a34ccdc6",
+      "canonical_url": "https://confighub.github.io/helm-expt/site/charts/bitnami-mongodb-20-0-26.html",
+      "package_oci_ref": "oci://ghcr.io/confighub/workshop-packages/mongodb:v20.0.26",
+      "coverage": {
+        "retained_package": {
+          "status": "checked",
+          "evidence_urls": [
+            "https://github.com/confighub/helm-expt/blob/main/runs/ghcr-packages/mongodb/v20.0.26.yaml"
           ]
         },
         "chart_analysis": {
@@ -2290,6 +2626,62 @@
       }
     },
     {
+      "chart": "bitnami/nginx",
+      "version": "25.2.22",
+      "aliases": [],
+      "digest": "137daabd7360b9e3794355051bd6a5e6d6d65c92bea9e0c99733a061681748bc",
+      "canonical_url": "https://confighub.github.io/helm-expt/site/charts/bitnami-nginx-25-2-22.html",
+      "package_oci_ref": "oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v25.2.22",
+      "coverage": {
+        "retained_package": {
+          "status": "checked",
+          "evidence_urls": [
+            "https://github.com/confighub/helm-expt/blob/main/runs/ghcr-packages/bitnami-nginx/v25.2.22.yaml"
+          ]
+        },
+        "chart_analysis": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "render_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "values_diagnostics": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "lifecycle_observation": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "local_kubernetes": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "gitops_oci": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "live_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "two_cluster": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "promotion": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "upstream_republish": {
+          "status": "not_checked",
+          "evidence_urls": []
+        }
+      }
+    },
+    {
       "chart": "bitnami/opensearch",
       "version": "2.0.10",
       "aliases": [],
@@ -2450,6 +2842,62 @@
           "status": "checked",
           "evidence_urls": [
             "https://github.com/confighub/helm-expt/blob/main/runs/ghcr-packages/postgresql/v18.12.28.yaml"
+          ]
+        },
+        "chart_analysis": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "render_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "values_diagnostics": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "lifecycle_observation": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "local_kubernetes": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "gitops_oci": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "live_parity": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "two_cluster": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "promotion": {
+          "status": "not_checked",
+          "evidence_urls": []
+        },
+        "upstream_republish": {
+          "status": "not_checked",
+          "evidence_urls": []
+        }
+      }
+    },
+    {
+      "chart": "bitnami/postgresql",
+      "version": "18.12.33",
+      "aliases": [],
+      "digest": "8a8447f8c2149d3d5c709d4b63b0442e61f456fc0dd4052b096b79b11b762f99",
+      "canonical_url": "https://confighub.github.io/helm-expt/site/charts/bitnami-postgresql-18-12-33.html",
+      "package_oci_ref": "oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.33",
+      "coverage": {
+        "retained_package": {
+          "status": "checked",
+          "evidence_urls": [
+            "https://github.com/confighub/helm-expt/blob/main/runs/ghcr-packages/postgresql/v18.12.33.yaml"
           ]
         },
         "chart_analysis": {

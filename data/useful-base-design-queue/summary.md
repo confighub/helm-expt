@@ -28,8 +28,8 @@ proposal statuses: proposal-not-built=46
 | Family | Charts | Proposed base shape | First charts |
 | --- | ---: | --- | --- |
 | application-or-addon | 11 | default-reviewed | traefik/traefik@41.4.0; cloudnative-pg/cloudnative-pg@0.29.2; grafana/alloy@1.12.1; valkey/valkey@0.11.0; policy-reporter/policy-reporter@3.10.0; cloudpirates/nginx@0.16.1 |
-| platform-controller | 10 | controller-default-reviewed | kyverno/kyverno@3.9.0; projectcalico/tigera-operator@v3.32.0; stakater/reloader@2.2.16; coredns/coredns@1.50.8; kyverno/kyverno-policies@3.9.0; argo-cd/argocd-image-updater@1.5.0 |
-| storage-platform | 8 | storage-default-reviewed | nfs-subdir-external-provisioner/nfs-subdir-external-provisioner@4.0.18; bitnami/memcached@8.8.8; minio-operator/operator@7.1.1; aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1; jetstack/cert-manager-csi-driver@v0.14.0; minio-operator/tenant@7.1.1 |
+| platform-controller | 10 | controller-default-reviewed | kyverno/kyverno@3.9.0; projectcalico/tigera-operator@v3.32.0; stakater/reloader@2.2.16; coredns/coredns@1.50.8; kyverno/kyverno-policies@3.9.0; argo-cd/argocd-image-updater@1.5.1 |
+| storage-platform | 8 | storage-default-reviewed | nfs-subdir-external-provisioner/nfs-subdir-external-provisioner@4.0.18; bitnami/memcached@8.8.10; minio-operator/operator@7.1.1; aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0; jetstack/cert-manager-csi-driver@v0.14.0; minio-operator/tenant@7.1.1 |
 | logging-telemetry-agent | 7 | node-or-cluster-collector | fluent/fluent-bit@0.57.6; falcosecurity/falco@9.0.0; jaegertracing/jaeger@4.8.0; fluent/fluentd@0.5.3; elastic/metricbeat@8.5.1; falcosecurity/falcosidekick@0.13.1 |
 | monitoring-metrics | 6 | cluster-metrics-readonly | fairwinds-stable/goldilocks@10.3.0; descheduler/descheduler@0.36.0; prometheus-community/prometheus-blackbox-exporter@11.18.0; prometheus-community/prometheus-operator-crds@29.0.0; prometheus-community/prometheus-pushgateway@3.6.0; opencost/opencost@2.5.21 |
 | web-admin-ui | 3 | web-ui-existing-secret | runix/pgadmin4@1.62.0; elastic/kibana@8.5.1; dex/dex@0.24.0 |
