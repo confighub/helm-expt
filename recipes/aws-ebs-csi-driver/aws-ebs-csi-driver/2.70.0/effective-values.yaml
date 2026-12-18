@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default"
+  labels:
+    confighub.io/chart-ref: "aws-ebs-csi-driver/aws-ebs-csi-driver"
+    confighub.io/chart-version: "2.70.0"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  profile: "chart-defaults"
+  defaultValuesSHA256: "f6f94fe26a2cadc689c6ca1b387b105da956810bacb972f85031e110f85fc0dd"
+  mergedValuesCaptured: false
+  values:
+    {}
