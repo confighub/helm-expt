@@ -41,9 +41,9 @@ average coverage: 85%
 | Chart | Coverage | Bucket | Next action |
 | --- | ---: | --- | --- |
 | `aws-controllers-k8s/ec2-chart@1.18.4` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
-| `aws-controllers-k8s/eks-chart@1.16.3` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
+| `aws-controllers-k8s/eks-chart@1.29.0` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
 | `aws-controllers-k8s/iam-chart@1.7.3` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
-| `aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
+| `aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
 | `cloudnative-pg/cloudnative-pg@0.29.2` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
 | `cloudpirates/nginx@0.16.1` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
 | `cloudpirates/rabbitmq@0.21.13` | 75% | `promote-after-review` | run catalog promotion review |

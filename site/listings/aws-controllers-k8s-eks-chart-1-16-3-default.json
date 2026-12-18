@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:5200b5ada49c945b300e6b0d400177ceb37c34be1736b2e255b4b471b252e5e8",
+      "sha256": "sha256:2e2f52198b74feb44bf88a9723486f98cc3ebbc280db1745461271f84fc6f13b",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -527,6 +527,14 @@
         {
           "comment": "list what differs between the two bases",
           "command": "cub config diff aws-controllers-k8s-eks-chart-1-16-3-default.yaml aws-controllers-k8s-eks-chart-1-16-3-eks-inference.yaml --summary"
+        },
+        {
+          "comment": "fetch the default base at version 1.29.0",
+          "command": "curl -fsSL -o aws-controllers-k8s-eks-chart-1-29-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what changes from 1.16.3 to 1.29.0",
+          "command": "cub config diff aws-controllers-k8s-eks-chart-1-16-3-default.yaml aws-controllers-k8s-eks-chart-1-29-0-default.yaml --summary"
         }
       ],
       "siblings": [
@@ -536,6 +544,20 @@
           "version": "1.16.3",
           "base": "eks-inference",
           "relation": "other-base"
+        },
+        {
+          "id": "aws-controllers-k8s-eks-chart-1-29-0-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-0-default.json",
+          "version": "1.29.0",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "aws-controllers-k8s-eks-chart-1-29-0-eks-inference",
+          "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-0-eks-inference.json",
+          "version": "1.29.0",
+          "base": "eks-inference",
+          "relation": "other-version"
         }
       ]
     },

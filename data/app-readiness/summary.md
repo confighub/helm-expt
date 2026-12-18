@@ -4,22 +4,23 @@ This report checks the rendered default configuration for every catalog chart an
 
 Broad permissions are sometimes necessary, especially for operators and platform services. The purpose of this report is to show where those permissions occur so a team can decide whether each one is appropriate for its use.
 
-Scanned **179** default renders; **140** ship RBAC; **104** contain at least one broad/risky rule by these conservative heuristics.
+Scanned **186** default renders; **146** ship RBAC; **107** contain at least one broad/risky rule by these conservative heuristics.
 
 Findings across the catalog:
 
 | Finding | Charts | Meaning |
 | --- | ---: | --- |
-| `full-wildcard` | 15 | a rule grants `*` verbs on `*` resources (admin-like) |
-| `secret-read` | 99 | a rule can read Secrets (`get`/`list`/`watch` or `*`) |
-| `priv-escalation` | 2 | a rule has `escalate`/`bind`/`impersonate` |
-| `all-resources` | 14 | a rule targets `*` resources (non-wildcard verbs) |
+| `full-wildcard` | 16 | a rule grants `*` verbs on `*` resources (admin-like) |
+| `secret-read` | 102 | a rule can read Secrets (`get`/`list`/`watch` or `*`) |
+| `priv-escalation` | 3 | a rule has `escalate`/`bind`/`impersonate` |
+| `all-resources` | 15 | a rule targets `*` resources (non-wildcard verbs) |
 
 ## Charts to review first
 
 | Chart | ClusterRoles | Roles | Risky rules | Findings |
 | --- | ---: | ---: | ---: | --- |
 | `crossplane-stable/crossplane/2.3.1` | 12 | 0 | 22 | `all-resources`, `full-wildcard`, `priv-escalation`, `secret-read` |
+| `crossplane-stable/crossplane/2.5.0` | 12 | 0 | 22 | `all-resources`, `full-wildcard`, `priv-escalation`, `secret-read` |
 | `rook-release/rook-ceph/v1.19.5` | 33 | 14 | 16 | `secret-read` |
 | `argo-cd/argo-cd/10.1.3` | 3 | 6 | 10 | `all-resources`, `full-wildcard`, `secret-read` |
 | `argo-cd/argo-cd/10.2.1` | 3 | 6 | 10 | `all-resources`, `full-wildcard`, `secret-read` |
@@ -43,8 +44,7 @@ Findings across the catalog:
 | `kedacore/keda/2.19.0` | 4 | 1 | 3 | `all-resources`, `secret-read` |
 | `minio-operator/operator/7.1.1` | 1 | 0 | 3 | `full-wildcard`, `secret-read` |
 | `external-secrets/external-secrets/2.15.0` | 5 | 2 | 3 | `secret-read` |
-| `ingress-nginx/ingress-nginx/4.15.1-r1` | 2 | 2 | 3 | `secret-read` |
-| _… and 79 more_ | | | | |
+| _… and 82 more_ | | | | |
 
 ## What happens after a finding
 

@@ -14,21 +14,21 @@ supported, that choice must be tracked as its own chart-recipe-variant row in `d
 ## Headline
 
 ```text
-charts: 200
-supported (Level 2, all 6): 186
+charts: 208
+supported (Level 2, all 6): 194
 not yet supported: 14
-variant-rich (enhancement, >1 variant): 131
+variant-rich (enhancement, >1 variant): 132
 ```
 
 ## Per-criterion coverage (the 6 support criteria)
 
-- `render_equivalent`: 200/200
-- `behaviorally_complete`: 194/200
-- `readable`: 192/200
-- `usable`: 200/200
-- `verifiable`: 200/200
-- `honestly_scoped`: 200/200
-- _enhancement_ `variant_complete`: 131/200  (not a support criterion)
+- `render_equivalent`: 208/208
+- `behaviorally_complete`: 202/208
+- `readable`: 200/208
+- `usable`: 208/208
+- `verifiable`: 208/208
+- `honestly_scoped`: 208/208
+- _enhancement_ `variant_complete`: 132/208  (not a support criterion)
 
 ## Gap by criterion (how many charts each one blocks)
 
@@ -39,14 +39,14 @@ variant-rich (enhancement, >1 variant): 131
 
 | Chart | Score | Missing support criteria |
 | --- | ---: | --- |
-| `argo-cd/argo-cd@10.20.9` | 5/6 | readable |
-| `argo-cd/argocd-image-updater@1.5.1` | 5/6 | readable |
-| `aws-controllers-k8s/eks-chart@1.29.0` | 5/6 | readable |
-| `aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0` | 5/6 | readable |
-| `bitnami/memcached@8.8.10` | 5/6 | readable |
-| `bitnami/mongodb@20.0.26` | 5/6 | readable |
-| `bitnami/nginx@25.2.22` | 5/6 | readable |
-| `bitnami/postgresql@18.12.33` | 5/6 | readable |
+| `argo-cd/argocd-image-updater@1.5.3` | 5/6 | readable |
+| `aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0` | 5/6 | readable |
+| `bitnami/memcached@8.8.11` | 5/6 | readable |
+| `bitnami/postgresql@18.12.34` | 5/6 | readable |
+| `cloudnative-pg/cloudnative-pg@0.30.0` | 5/6 | readable |
+| `coredns/coredns@1.50.10` | 5/6 | readable |
+| `crossplane-stable/crossplane@2.5.0` | 5/6 | readable |
+| `descheduler/descheduler@0.37.0` | 5/6 | readable |
 | `external-secrets/external-secrets@2.10.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.15.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.5.0` | 5/6 | behaviorally_complete |

@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "mongodb"
+spec:
+  chart: "bitnami/mongodb"
+  version: "20.0.26"
+  packagePath: "packages/bitnami/mongodb/20.0.26"
+  tag: "v20.0.26"
+  reference: "ghcr.io/confighub/workshop-packages/mongodb:v20.0.26"
+  immutableReference: "ghcr.io/confighub/workshop-packages/mongodb@sha256:cd1f4f4de909172fb7506dacdd7dd5997d2f55bb4cb038f505489980eba9159b"
+  manifestDigest: "sha256:cd1f4f4de909172fb7506dacdd7dd5997d2f55bb4cb038f505489980eba9159b"
+  layerDigest: "sha256:3a4f7f769a594e4454342d4949c07fdb102a1e4ab332e6bbeeb926e0a34ccdc6"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/mongodb:v20.0.26 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:cd1f4f4de909172fb7506dacdd7dd5997d2f55bb4cb038f505489980eba9159b"
+  observedAt: "2026-12-18T10:49:17.428Z"
+status:
+  result: "pass"

@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "descheduler-descheduler-0-37-0-default"
+  labels:
+    confighub.io/chart-ref: "descheduler/descheduler"
+    confighub.io/chart-version: "0.37.0"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  profile: "chart-defaults"
+  defaultValuesSHA256: "c18abf9d10b94a1418ed73594317f9f9797bcea57011752b443aa4a8251e7030"
+  mergedValuesCaptured: false
+  values:
+    {}

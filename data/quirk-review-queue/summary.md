@@ -8,11 +8,11 @@ auto-resolving would be cosmetic).
 ## Headline
 
 ```text
-flagged quirks: 342
-charts affected: 170
-  standard (confirm a catalog-wide home): 140
-  build    (build a variant, then handle):  22
-  sme      (genuine per-chart human call):   180
+flagged quirks: 357
+charts affected: 178
+  standard (confirm a catalog-wide home): 142
+  build    (build a variant, then handle):  23
+  sme      (genuine per-chart human call):   192
 ```
 
 ## Work it down in this order
@@ -23,7 +23,7 @@ _Resolution: confirm the catalog-wide ConfigHub home applies (CRD lifecycle / sc
 
 | Category | Flags | Charts |
 | --- | ---: | ---: |
-| `crds` | 38 | 38 |
+| `crds` | 40 | 40 |
 | `catalog-coverage` | 33 | 33 |
 | `crd-policy` | 20 | 20 |
 | `stateful-storage` | 14 | 14 |
@@ -51,7 +51,7 @@ _Resolution: build the variant that handles it (existing-secret base, rotation v
 
 | Category | Flags | Charts |
 | --- | ---: | ---: |
-| `secret-material` | 14 | 14 |
+| `secret-material` | 15 | 15 |
 | `credentials-secrets` | 6 | 6 |
 | `rendered-secret-ownership` | 1 | 1 |
 | `sync-secret-rotation` | 1 | 1 |
@@ -62,9 +62,9 @@ _Resolution: per-chart human call: confirm safe (lifecycle policy / explicit ext
 
 | Category | Flags | Charts |
 | --- | ---: | ---: |
-| `extension-slots` | 78 | 78 |
-| `tpl-extension-slots` | 75 | 75 |
-| `tpl` | 19 | 19 |
+| `tpl-extension-slots` | 82 | 82 |
+| `extension-slots` | 82 | 82 |
+| `tpl` | 20 | 20 |
 | `gitops-handoff` | 5 | 5 |
 | `chart-deprecation` | 2 | 2 |
 | `platform-variant` | 1 | 1 |

@@ -5,13 +5,13 @@
   "method": "Read from each entry's committed rendered objects: every image key whose value is a registry reference, under containers, initContainers, ephemeralContainers or a custom resource.",
   "boundary": "What the objects name, not what a registry holds. A tag can answer to different bytes later, and this index resolves nothing; cub config check --images asks the registry.",
   "summary": {
-    "entries": 549,
-    "entriesRead": 410,
+    "entries": 562,
+    "entriesRead": 423,
     "entriesWithoutRetainedObjects": 139,
-    "imageReferences": 773,
-    "distinctImages": 326,
-    "pinnedByDigest": 62,
-    "namedByTag": 711
+    "imageReferences": 795,
+    "distinctImages": 329,
+    "pinnedByDigest": 68,
+    "namedByTag": 727
   },
   "entries": [
     {
@@ -979,6 +979,44 @@
       ]
     },
     {
+      "id": "argo-cd-argo-cd-10-20-9-default",
+      "objects": "recipes/argo-cd/argo-cd/10.20.9/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ecr-public.aws.com/docker/library/redis:8.6.4-alpine",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/dexidp/dex:v2.46.1",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/argoproj/argocd:v3.6.6",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "argo-cd-argo-cd-10-20-9-no-crds",
+      "objects": "recipes/argo-cd/argo-cd/10.20.9/revisions/no-crds/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ecr-public.aws.com/docker/library/redis:8.6.4-alpine",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/dexidp/dex:v2.46.1",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/argoproj/argocd:v3.6.6",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "argo-cd-argo-cd-10-7-0-default",
       "objects": "recipes/argo-cd/argo-cd/10.7.0/revisions/default/r001/rendered/release-objects.yaml",
       "read": true,
@@ -1204,6 +1242,17 @@
       ]
     },
     {
+      "id": "argo-cd-argocd-image-updater-1-5-1-default",
+      "objects": "recipes/argo-cd/argocd-image-updater/1.5.1/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "quay.io/argoprojlabs/argocd-image-updater:v1.5.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed",
       "objects": "recipes/autoscaler/cluster-autoscaler/9.57.0/revisions/controller-default-reviewed/r001/rendered/release-objects.yaml",
       "read": true,
@@ -1298,6 +1347,28 @@
       "images": [
         {
           "reference": "public.ecr.aws/aws-controllers-k8s/eks-controller:1.16.3",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "aws-controllers-k8s-eks-chart-1-29-0-default",
+      "objects": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "public.ecr.aws/aws-controllers-k8s/eks-controller:1.29.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "aws-controllers-k8s-eks-chart-1-29-0-eks-inference",
+      "objects": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "public.ecr.aws/aws-controllers-k8s/eks-controller:1.29.0",
           "pinned": false
         }
       ]
@@ -1480,6 +1551,37 @@
       ]
     },
     {
+      "id": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0-default",
+      "objects": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "public.ecr.aws/csi-components/csi-attacher:v4.13.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/csi-components/csi-node-driver-registrar:v2.18.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/csi-components/csi-provisioner:v6.4.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/csi-components/csi-resizer:v2.3.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/csi-components/livenessprobe:v2.20.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/ebs-csi-driver/aws-ebs-csi-driver:v1.69.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "bitnami-apache-11-4-29-default",
       "objects": "recipes/bitnami/apache/11.4.29/revisions/default/r001/rendered/release-objects.yaml",
       "read": true,
@@ -1603,6 +1705,17 @@
       ]
     },
     {
+      "id": "bitnami-memcached-8-8-10-default",
+      "objects": "recipes/bitnami/memcached/8.8.10/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/memcached:latest",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "bitnami-memcached-8-8-8-default",
       "objects": "recipes/bitnami/memcached/8.8.8/revisions/default/r001/rendered/release-objects.yaml",
       "read": true,
@@ -1693,6 +1806,28 @@
     {
       "id": "bitnami-mongodb-20-0-23-static-passwords",
       "objects": "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/mongodb@sha256:594309a857f5254bc2ee6b5e538f680696f9c7e2bf20279ca3fec49f682de44e",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-mongodb-20-0-26-existing-secret-replicaset",
+      "objects": "recipes/bitnami/mongodb/20.0.26/revisions/existing-secret-replicaset/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/mongodb@sha256:594309a857f5254bc2ee6b5e538f680696f9c7e2bf20279ca3fec49f682de44e",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-mongodb-20-0-26-static-passwords",
+      "objects": "recipes/bitnami/mongodb/20.0.26/revisions/static-passwords/r001/rendered/release-objects.yaml",
       "read": true,
       "images": [
         {
@@ -1812,6 +1947,28 @@
       ]
     },
     {
+      "id": "bitnami-nginx-25-2-22-existing-tls-ingress",
+      "objects": "recipes/bitnami/nginx/25.2.22/revisions/existing-tls-ingress/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/nginx@sha256:805bcc863fc3f602589fc75cae91eeedebad234d5ce5a476c96b03a747821e7f",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-nginx-25-2-22-http-clusterip",
+      "objects": "recipes/bitnami/nginx/25.2.22/revisions/http-clusterip/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/nginx@sha256:805bcc863fc3f602589fc75cae91eeedebad234d5ce5a476c96b03a747821e7f",
+          "pinned": true
+        }
+      ]
+    },
+    {
       "id": "bitnami-opensearch-2-0-10-default",
       "objects": "recipes/bitnami/opensearch/2.0.10/revisions/default/r001/rendered/release-objects.yaml",
       "read": true,
@@ -1892,6 +2049,28 @@
     {
       "id": "bitnami-postgresql-18-12-28-static-passwords",
       "objects": "recipes/bitnami/postgresql/18.12.28/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/postgresql@sha256:2d3c068e58f89e0e29c6d41ffa3d00ff253e87a9426662c3ef11d2a0942ee653",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-postgresql-18-12-33-existing-secret",
+      "objects": "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/postgresql@sha256:2d3c068e58f89e0e29c6d41ffa3d00ff253e87a9426662c3ef11d2a0942ee653",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-postgresql-18-12-33-static-passwords",
+      "objects": "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/rendered/release-objects.yaml",
       "read": true,
       "images": [
         {

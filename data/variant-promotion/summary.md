@@ -23,7 +23,7 @@ Status values:
 | Status | Rows |
 | --- | ---: |
 | blocked | 2 |
-| missing-confighub-proof | 180 |
+| missing-confighub-proof | 189 |
 | proven | 179 |
 | proven-with-watch | 17 |
 
@@ -32,7 +32,7 @@ Matrix values:
 | Matrix value | Rows |
 | --- | ---: |
 | no | 2 |
-| todo | 180 |
+| todo | 189 |
 | watch | 17 |
 | yes | 179 |
 
@@ -77,13 +77,13 @@ show the changeset-bound path passing.
 | `argo-cd/argo-cd@9.5.17/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argocd-image-updater@1.5.0/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argocd-image-updater@1.5.1/default` | missing-confighub-proof | run the ConfigHub proof lane first |
+| `argo-cd/argocd-image-updater@1.5.3/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `aws-controllers-k8s/ec2-chart@1.18.4/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `aws-controllers-k8s/ec2-chart@1.18.4/eks-inference` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `aws-controllers-k8s/eks-chart@1.16.3/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `aws-controllers-k8s/eks-chart@1.16.3/eks-inference` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `aws-controllers-k8s/eks-chart@1.29.0/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `aws-controllers-k8s/eks-chart@1.29.0/eks-inference` | missing-confighub-proof | run the ConfigHub proof lane first |
-| `aws-controllers-k8s/iam-chart@1.7.3/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 
 ## Regenerate
 

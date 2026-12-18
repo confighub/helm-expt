@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "postgresql"
+spec:
+  chart: "bitnami/postgresql"
+  version: "18.12.33"
+  packagePath: "packages/bitnami/postgresql/18.12.33"
+  tag: "v18.12.33"
+  reference: "ghcr.io/confighub/workshop-packages/postgresql:v18.12.33"
+  immutableReference: "ghcr.io/confighub/workshop-packages/postgresql@sha256:334b0a6f48d9b04ae43cc0930447e04a601d81451c32605066747529b63e345d"
+  manifestDigest: "sha256:334b0a6f48d9b04ae43cc0930447e04a601d81451c32605066747529b63e345d"
+  layerDigest: "sha256:8a8447f8c2149d3d5c709d4b63b0442e61f456fc0dd4052b096b79b11b762f99"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.33 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:334b0a6f48d9b04ae43cc0930447e04a601d81451c32605066747529b63e345d"
+  observedAt: "2026-12-18T10:49:18.716Z"
+status:
+  result: "pass"

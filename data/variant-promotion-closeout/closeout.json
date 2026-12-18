@@ -7,13 +7,13 @@
     "data/master-catalog-matrix/matrix.csv"
   ],
   "changesetBug": "https://github.com/confighub/helm-expt/issues/682",
-  "variantCount": 378,
+  "variantCount": 387,
   "byOwnerClass": {
-    "run-proof": 199,
+    "run-proof": 208,
     "not-applicable-if-any": 179
   },
   "byReadiness": {
-    "blocked-needs-confighub-proof": 180,
+    "blocked-needs-confighub-proof": 189,
     "promotion-proven": 179,
     "watch-grade": 17,
     "blocked-proof-failed": 2
@@ -384,6 +384,20 @@
       "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
     },
     {
+      "chart": "argo-cd/argocd-image-updater",
+      "version": "1.5.3",
+      "base": "default",
+      "promotion_state": "todo",
+      "promotion_status": "missing-confighub-proof",
+      "server_clone_exists": "no",
+      "promote_readiness": "blocked-needs-confighub-proof",
+      "owner_class": "run-proof",
+      "blocked_by": "",
+      "evidence_receipt": "",
+      "next_action": "run the ConfigHub proof lane first",
+      "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
+    },
+    {
       "chart": "autoscaler/cluster-autoscaler",
       "version": "9.57.0",
       "base": "controller-default-reviewed",
@@ -636,6 +650,20 @@
       "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
     },
     {
+      "chart": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+      "version": "2.70.0",
+      "base": "default",
+      "promotion_state": "todo",
+      "promotion_status": "missing-confighub-proof",
+      "server_clone_exists": "no",
+      "promote_readiness": "blocked-needs-confighub-proof",
+      "owner_class": "run-proof",
+      "blocked_by": "",
+      "evidence_receipt": "",
+      "next_action": "run the ConfigHub proof lane first",
+      "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
+    },
+    {
       "chart": "bitnami/apache",
       "version": "11.4.29",
       "base": "default",
@@ -764,6 +792,20 @@
     {
       "chart": "bitnami/memcached",
       "version": "8.8.10",
+      "base": "default",
+      "promotion_state": "todo",
+      "promotion_status": "missing-confighub-proof",
+      "server_clone_exists": "no",
+      "promote_readiness": "blocked-needs-confighub-proof",
+      "owner_class": "run-proof",
+      "blocked_by": "",
+      "evidence_receipt": "",
+      "next_action": "run the ConfigHub proof lane first",
+      "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
+    },
+    {
+      "chart": "bitnami/memcached",
+      "version": "8.8.11",
       "base": "default",
       "promotion_state": "todo",
       "promotion_status": "missing-confighub-proof",
@@ -1225,6 +1267,34 @@
     },
     {
       "chart": "bitnami/postgresql",
+      "version": "18.12.34",
+      "base": "existing-secret",
+      "promotion_state": "todo",
+      "promotion_status": "missing-confighub-proof",
+      "server_clone_exists": "no",
+      "promote_readiness": "blocked-needs-confighub-proof",
+      "owner_class": "run-proof",
+      "blocked_by": "",
+      "evidence_receipt": "",
+      "next_action": "run the ConfigHub proof lane first",
+      "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
+    },
+    {
+      "chart": "bitnami/postgresql",
+      "version": "18.12.34",
+      "base": "static-passwords",
+      "promotion_state": "todo",
+      "promotion_status": "missing-confighub-proof",
+      "server_clone_exists": "no",
+      "promote_readiness": "blocked-needs-confighub-proof",
+      "owner_class": "run-proof",
+      "blocked_by": "",
+      "evidence_receipt": "",
+      "next_action": "run the ConfigHub proof lane first",
+      "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
+    },
+    {
+      "chart": "bitnami/postgresql",
       "version": "18.6.10",
       "base": "existing-secret",
       "promotion_state": "watch",
@@ -1532,6 +1602,20 @@
       "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
     },
     {
+      "chart": "cloudnative-pg/cloudnative-pg",
+      "version": "0.30.0",
+      "base": "default",
+      "promotion_state": "todo",
+      "promotion_status": "missing-confighub-proof",
+      "server_clone_exists": "no",
+      "promote_readiness": "blocked-needs-confighub-proof",
+      "owner_class": "run-proof",
+      "blocked_by": "",
+      "evidence_receipt": "",
+      "next_action": "run the ConfigHub proof lane first",
+      "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
+    },
+    {
       "chart": "cloudpirates/nginx",
       "version": "0.16.1",
       "base": "default",
@@ -1617,6 +1701,20 @@
     },
     {
       "chart": "coredns/coredns",
+      "version": "1.50.10",
+      "base": "default",
+      "promotion_state": "todo",
+      "promotion_status": "missing-confighub-proof",
+      "server_clone_exists": "no",
+      "promote_readiness": "blocked-needs-confighub-proof",
+      "owner_class": "run-proof",
+      "blocked_by": "",
+      "evidence_receipt": "",
+      "next_action": "run the ConfigHub proof lane first",
+      "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
+    },
+    {
+      "chart": "coredns/coredns",
       "version": "1.50.8",
       "base": "default",
       "promotion_state": "todo",
@@ -1644,6 +1742,20 @@
       "reason": "server-side promotion receipt passed"
     },
     {
+      "chart": "crossplane-stable/crossplane",
+      "version": "2.5.0",
+      "base": "default",
+      "promotion_state": "todo",
+      "promotion_status": "missing-confighub-proof",
+      "server_clone_exists": "no",
+      "promote_readiness": "blocked-needs-confighub-proof",
+      "owner_class": "run-proof",
+      "blocked_by": "",
+      "evidence_receipt": "",
+      "next_action": "run the ConfigHub proof lane first",
+      "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
+    },
+    {
       "chart": "descheduler/descheduler",
       "version": "0.36.0",
       "base": "default",
@@ -1656,6 +1768,20 @@
       "evidence_receipt": "runs/descheduler-default-confighub-proof/latest/variant-promotion-receipt.yaml",
       "next_action": "keep receipt fresh when the upstream base changes",
       "reason": "server-side promotion receipt passed"
+    },
+    {
+      "chart": "descheduler/descheduler",
+      "version": "0.37.0",
+      "base": "default",
+      "promotion_state": "todo",
+      "promotion_status": "missing-confighub-proof",
+      "server_clone_exists": "no",
+      "promote_readiness": "blocked-needs-confighub-proof",
+      "owner_class": "run-proof",
+      "blocked_by": "",
+      "evidence_receipt": "",
+      "next_action": "run the ConfigHub proof lane first",
+      "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
     },
     {
       "chart": "dex/dex",

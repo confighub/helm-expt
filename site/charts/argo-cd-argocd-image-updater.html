@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>argo-cd/argocd-image-updater Helm chart · ConfigHub Workshop</title>
-  <meta name="description" content="The ConfigHub Workshop Catalog holds two versions and 2 bases of the Helm chart argo-cd/argocd-image-updater. See what changes between them, then use one in ConfigHub.">
+  <meta name="description" content="The ConfigHub Workshop Catalog holds three versions and 3 bases of the Helm chart argo-cd/argocd-image-updater. See what changes between them, then use one in ConfigHub.">
   <link rel="canonical" href="https://confighub.github.io/helm-expt/site/charts/argo-cd-argocd-image-updater.html">
   <link rel="sitemap" type="application/xml" href="https://confighub.github.io/helm-expt/site/sitemap.xml">
   <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub Workshop LLM index">
   <meta property="og:title" content="argo-cd/argocd-image-updater Helm chart · ConfigHub Workshop">
-  <meta property="og:description" content="The ConfigHub Workshop Catalog holds two versions and 2 bases of the Helm chart argo-cd/argocd-image-updater. See what changes between them, then use one in ConfigHub.">
+  <meta property="og:description" content="The ConfigHub Workshop Catalog holds three versions and 3 bases of the Helm chart argo-cd/argocd-image-updater. See what changes between them, then use one in ConfigHub.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://confighub.github.io/helm-expt/site/charts/argo-cd-argocd-image-updater.html">
   <style>
@@ -728,7 +728,7 @@
     .cw-mobile-nav { display: block; }
   }</style>
 </head>
-<body data-chart-page="argo-cd/argocd-image-updater" data-chart-description="The ConfigHub Workshop Catalog holds two versions and 2 bases of the Helm chart argo-cd/argocd-image-updater. See what changes between them, then use one in ConfigHub.">
+<body data-chart-page="argo-cd/argocd-image-updater" data-chart-description="The ConfigHub Workshop Catalog holds three versions and 3 bases of the Helm chart argo-cd/argocd-image-updater. See what changes between them, then use one in ConfigHub.">
 <a class="cw-skip" href="#cw-content">Skip to content</a>
 <div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="../index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="../packages.html">Packages</a><a href="../../ai-agents/">Coding Agents</a><a href="../charts/index.html">Configs</a><a href="../stack.html">Stacks</a><a href="../apps.html">Apps</a><a href="../plugins.html">Plugins</a><a href="../guides.html">Guides</a><a href="../docs.html">Docs</a><a class="nav-cta" href="../confighub.html">ConfigHub Server</a></span></nav></div></div>
 <div class="cw-layout no-toc">
@@ -756,19 +756,19 @@
   <header>
     
     <h1>Find, compare and use argo-cd/argocd-image-updater</h1>
-    <p class="lead">The Catalog holds two versions of the Helm chart argo-cd/argocd-image-updater, with 2 bases across them. The newest is 1.5.0. Each packaged preset pre-renders explicit Kubernetes YAML, and loading its OCI bundle into ConfigHub creates a shared base for environment variants.</p>
+    <p class="lead">The Catalog holds three versions of the Helm chart argo-cd/argocd-image-updater, with 3 bases across them. The newest is 1.5.1. Each packaged preset pre-renders explicit Kubernetes YAML, and loading its OCI bundle into ConfigHub creates a shared base for environment variants.</p>
     <p data-chart-what>Filed under Delivery and automation. Use these pre-rendered manifests alongside upstream Helm or GitOps to inspect exact RBAC rules, CRDs, hook Jobs, and version-to-version YAML diffs before upgrading.</p>
-    <p data-chart-run-state>The Catalog pre-rendered all 2 presets to plain Kubernetes YAML and recorded SHA-256 digests you can inspect or diff with no account. Static rendering and package checks ran offline; live cluster deployment has not been executed here, so verify CRDs, hooks, and Secrets before applying.</p>
+    <p data-chart-run-state>The Catalog pre-rendered all 3 presets to plain Kubernetes YAML and recorded SHA-256 digests you can inspect or diff with no account. Static rendering and package checks ran offline; live cluster deployment has not been executed here, so verify CRDs, hooks, and Secrets before applying.</p>
     <p class="entry-steps-link"><a href="#use-in-confighub">Use this entry in ConfigHub</a> in five steps, from fetching its exact objects to promoting a change.</p>
     <p><a href="#versions">Pick a version</a> · <a href="#see-what-changes">See what changes</a> · <a href="./index.html">Back to the Catalog</a></p>
     <p class="chart-guide-links"><strong>Guides.</strong> <a href="../d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack from Catalog entries</a> shows how to combine this chart with others and check them together.</p>
   </header>
   <main>
     <section class="at-a-glance" aria-label="At a glance">
-      <p><strong>What it is.</strong> <code>argo-cd/argocd-image-updater</code> 1.5.0, pre-rendered as 11 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install argocd-image-updater into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.0 --space argocd-image-updater --namespace default</code></p>
+      <p><strong>What it is.</strong> <code>argo-cd/argocd-image-updater</code> 1.5.1, pre-rendered as 11 Kubernetes objects in its <code>default</code> preset.</p>
+      <p><strong>Install argocd-image-updater into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.1 --space argocd-image-updater --namespace argocd-image-updater</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
-      <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
+      <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argocd-image-updater/1.5.1/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Render it locally (no account).</strong> Pull locally with <code>cub installer</code>. <a href="#use-in-confighub">Five steps below</a>.</p>
       
       <p><strong>Which to use.</strong> Package to install into ConfigHub; YAML to read or apply by hand.</p>
@@ -778,8 +778,23 @@
       <h2 id="versions">Pick a version and a preset</h2>
       <p>Versions are listed newest first. Click Read YAML in any row to inspect the exact Kubernetes objects on GitHub, or pass the JSON record to your AI agent.</p>
       <p>Flattening (rendering once to plain YAML) shows whether manifests deliver directly via OCI, Argo CD, Flux, or kubectl, or carry a plan for ordered CRD and Secret setup.</p>
+      <article class="chart-version" data-chart-version="1.5.1">
+        <h3 id="version-1-5-1">1.5.1 <span class="status good">newest</span></h3>
+        <p>One rendered preset. The installer package has a reserved reference and is not published yet. <a href="./argo-cd-argocd-image-updater-1-5-1.html">Open version detail page for 1.5.1</a>.</p>
+        <div class="card"><table>
+        <thead><tr><th>Preset</th><th>K8s objects</th><th>Flattening &amp; GitOps status</th><th>OCI bundle</th><th>Review flag</th><th>Inspect</th></tr></thead>
+        <tbody><tr><td>default <span class="status">default</span></td><td>11</td><td>not-assessed</td><td>Not published</td><td>None</td><td><a href="https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.1/revisions/default/r001/rendered/release-objects.yaml">Read YAML</a> · <a href="https://github.com/confighub/helm-expt/blob/main/recipes/argo-cd/argocd-image-updater/1.5.1/effective-values.yaml">Values</a> · <a href="../listings/argo-cd-argocd-image-updater-1-5-1-default.json">JSON</a></td></tr></tbody>
+      </table></div>
+      <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 8px; vertical-align: top; }
+        td { overflow-wrap: break-word; }
+        td code, td a { overflow-wrap: anywhere; }
+        th { color: var(--muted); font-weight: 600; }
+      </style>
+      </article>
       <article class="chart-version" data-chart-version="1.5.0">
-        <h3 id="version-1-5-0">1.5.0 <span class="status good">newest</span></h3>
+        <h3 id="version-1-5-0">1.5.0</h3>
         <p>One rendered preset. The installer package has a reserved reference and is not published yet. <a href="./argo-cd-argocd-image-updater-1-5-0.html">Open version detail page for 1.5.0</a>.</p>
         <div class="card"><table>
         <thead><tr><th>Preset</th><th>K8s objects</th><th>Flattening &amp; GitOps status</th><th>OCI bundle</th><th>Review flag</th><th>Inspect</th></tr></thead>
@@ -816,12 +831,12 @@
       <form class="chart-compare-control" data-compare-control hidden>
         <fieldset>
           <legend>Before</legend>
-          <label>Version <select name="from-version"><option value="1.5.0">1.5.0</option><option value="1.2.2" selected>1.2.2</option></select></label>
+          <label>Version <select name="from-version"><option value="1.5.1">1.5.1</option><option value="1.5.0" selected>1.5.0</option><option value="1.2.2">1.2.2</option></select></label>
           <label>Base <select name="from-base"><option value="default" selected>default (default)</option></select></label>
         </fieldset>
         <fieldset>
           <legend>After</legend>
-          <label>Version <select name="to-version"><option value="1.5.0" selected>1.5.0</option><option value="1.2.2">1.2.2</option></select></label>
+          <label>Version <select name="to-version"><option value="1.5.1" selected>1.5.1</option><option value="1.5.0">1.5.0</option><option value="1.2.2">1.2.2</option></select></label>
           <label>Base <select name="to-base"><option value="default" selected>default (default)</option></select></label>
         </fieldset>
         <button class="button primary" type="submit">Compare</button>
@@ -831,24 +846,25 @@
       <h3 id="compare-command">Run the same diff yourself</h3>
       <p>These commands fetch the same two files and compare them on your machine, with no account. They follow the pair you choose above. <code>cub plugin install confighub/cub-workshop@v0.6.61</code> adds <code>cub config diff</code>.</p>
       <div data-compare-command><pre class="terminal-body"><code><span class="term-comment"># fetch the first retained file</span>
-<span class="term-prompt">$</span> curl -fsSL -o argo-cd-argocd-image-updater-1-2-2-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argocd-image-updater/1.2.2/revisions/default/r001/rendered/release-objects.yaml
-
-<span class="term-comment"># fetch the second retained file</span>
 <span class="term-prompt">$</span> curl -fsSL -o argo-cd-argocd-image-updater-1-5-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/rendered/release-objects.yaml
 
+<span class="term-comment"># fetch the second retained file</span>
+<span class="term-prompt">$</span> curl -fsSL -o argo-cd-argocd-image-updater-1-5-1-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argocd-image-updater/1.5.1/revisions/default/r001/rendered/release-objects.yaml
+
 <span class="term-comment"># check the bytes against the two listings</span>
-<span class="term-prompt">$</span> shasum -a 256 argo-cd-argocd-image-updater-1-2-2-default.yaml argo-cd-argocd-image-updater-1-5-0-default.yaml
-0b3646b69dab9a21cad5cbc550a95ffb9ac4be833cc2d076b1fd12cbe4e4eaf2  argo-cd-argocd-image-updater-1-2-2-default.yaml
+<span class="term-prompt">$</span> shasum -a 256 argo-cd-argocd-image-updater-1-5-0-default.yaml argo-cd-argocd-image-updater-1-5-1-default.yaml
 d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009  argo-cd-argocd-image-updater-1-5-0-default.yaml
+fe91bde9b4f77c42423b7df614186fd23c0622766f22846015bf1c9e37b29d1b  argo-cd-argocd-image-updater-1-5-1-default.yaml
 
 <span class="term-comment"># count what changes</span>
-<span class="term-prompt">$</span> cub config diff argo-cd-argocd-image-updater-1-2-2-default.yaml argo-cd-argocd-image-updater-1-5-0-default.yaml --summary
+<span class="term-prompt">$</span> cub config diff argo-cd-argocd-image-updater-1-5-0-default.yaml argo-cd-argocd-image-updater-1-5-1-default.yaml --summary
 
 <span class="term-comment"># list every changed field</span>
-<span class="term-prompt">$</span> cub config diff argo-cd-argocd-image-updater-1-2-2-default.yaml argo-cd-argocd-image-updater-1-5-0-default.yaml</code></pre></div>
+<span class="term-prompt">$</span> cub config diff argo-cd-argocd-image-updater-1-5-0-default.yaml argo-cd-argocd-image-updater-1-5-1-default.yaml</code></pre></div>
       <h3 id="stored-summaries">Read one line for each version step</h3>
       <p>These lines are the only diff content this page stores. Each one was computed when the site was generated, by the same code, on the default base of both versions.</p>
       <ul class="chart-summaries">
+        <li data-chart-summary="1.5.0/default 1.5.1/default">From 1.5.0 to 1.5.1 on the default base, 2 of 11 objects change, 8 are added and 8 are removed. <a href="?from=1.5.0%2Fdefault&amp;to=1.5.1%2Fdefault#see-what-changes" data-compare-from="1.5.0/default" data-compare-to="1.5.1/default">Compute this diff</a>.</li>
         <li data-chart-summary="1.2.2/default 1.5.0/default">From 1.2.2 to 1.5.0 on the default base, 11 of 11 objects change. <a href="?from=1.2.2%2Fdefault&amp;to=1.5.0%2Fdefault#see-what-changes" data-compare-from="1.2.2/default" data-compare-to="1.5.0/default">Compute this diff</a>.</li>
       </ul>
     </section>
@@ -858,18 +874,18 @@ d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009  argo-cd-argocd
     <section class="entry-steps" aria-labelledby="use-in-confighub">
       <h2 id="use-in-confighub">Use this entry in ConfigHub</h2>
       <p>Every Catalog entry follows the same five-step model across Helm, NVIDIA AICR, Timoni, and YAML, whether run by you or your agent. Steps 1 and 2 inspect and diff rendered objects locally with no account; steps 3 to 5 load a ConfigHub base, customize variants, and deliver via OCI.</p>
-      <p><a href="../try.html#install-cub">Install the cub CLI</a> before running <code>cub</code> commands. Only step 2 needs a plugin: <code>cub config diff</code> comes from <code>cub plugin install confighub/cub-workshop@v0.6.61</code>. Command syntax for step 3 comes from a <a href="../d/docs/user/live-walk-cub-package-install-2026-11-26.html">recorded run (2026-11-26)</a>, and for steps 4 and 5 from a <a href="../d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">recorded run (2026-11-27)</a>. It applies to this entry only where a step badge says Run. These are the steps for 1.5.0, the newest version, on its default base.</p>
-      <div data-entry-steps="argo-cd-argocd-image-updater-1-5-0-default">
-        <details class="entry-inputs" data-entry-inputs="argo-cd-argocd-image-updater-1-5-0-default" open>
+      <p><a href="../try.html#install-cub">Install the cub CLI</a> before running <code>cub</code> commands. Only step 2 needs a plugin: <code>cub config diff</code> comes from <code>cub plugin install confighub/cub-workshop@v0.6.61</code>. Command syntax for step 3 comes from a <a href="../d/docs/user/live-walk-cub-package-install-2026-11-26.html">recorded run (2026-11-26)</a>, and for steps 4 and 5 from a <a href="../d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">recorded run (2026-11-27)</a>. It applies to this entry only where a step badge says Run. These are the steps for 1.5.1, the newest version, on its default base.</p>
+      <div data-entry-steps="argo-cd-argocd-image-updater-1-5-1-default">
+        <details class="entry-inputs" data-entry-inputs="argo-cd-argocd-image-updater-1-5-1-default" open>
         <summary>What is fixed, and what you supply</summary>
         <p><strong>Fixed when this entry was built.</strong> These went into the build, so the objects already carry them. To change one, build the entry again from its source.</p>
-        <ul class="entry-inputs-list"><li><code>chart</code> is <code>argo-cd/argocd-image-updater</code></li><li><code>version</code> is <code>1.5.0</code></li><li><code>base</code> is <code>default</code></li><li><code>valuesProfile</code> is <code>recipes/argo-cd/argocd-image-updater/1.5.0/effective-values.yaml</code></li><li><code>namespace</code> is <code>default</code></li><li><code>releaseName</code> is <code>argocd-image-updater</code></li><li><code>capabilityProfile</code> is <code>{&quot;apiVersions&quot;:[],&quot;kubeVersion&quot;:&quot;1.30.0&quot;}</code></li></ul>
+        <ul class="entry-inputs-list"><li><code>chart</code> is <code>argo-cd/argocd-image-updater</code></li><li><code>version</code> is <code>1.5.1</code></li><li><code>base</code> is <code>default</code></li><li><code>valuesProfile</code> is <code>recipes/argo-cd/argocd-image-updater/1.5.1/effective-values.yaml</code></li><li><code>namespace</code> is <code>argocd-image-updater</code></li><li><code>releaseName</code> is <code>argocd-image-updater</code></li><li><code>capabilityProfile</code> is <code>{&quot;apiVersions&quot;:[],&quot;kubeVersion&quot;:&quot;1.30.0&quot;}</code></li></ul>
         <p><strong>Yours to supply or check.</strong> The listing records no input for the destination. The Catalog has not ruled one out for your cluster.</p>
       </details>
-        <span id="plan"></span><details class="entry-inputs" id="plan-argo-cd-argocd-image-updater-1-5-0-default" data-entry-plan="argo-cd-argocd-image-updater-1-5-0-default" open>
+        <span id="plan"></span><details class="entry-inputs" id="plan-argo-cd-argocd-image-updater-1-5-1-default" data-entry-plan="argo-cd-argocd-image-updater-1-5-1-default" open>
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        <p><strong>Test the install steps yourself.</strong> <a href="../sh/argo-cd-argocd-image-updater-1-5-0/default/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/argo-cd-argocd-image-updater-1-5-1/default/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -880,23 +896,23 @@ d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009  argo-cd-argocd
           <p>An upload can create more Units than the objects counted here. The installer renders a Namespace, and the upload adds a Unit that holds the installer record.</p>
           <p class="install-cub-note installer-command-note"><strong>Here is what the command does.</strong> cub installer is an open-source plugin for the cub CLI. cub installer setup pulls a catalog package and writes its Kubernetes files locally, leaving delivery to kubectl, Argo CD or Flux. The generated scripts stop before doing any work when the plugin or <code>kustomize</code> is missing.</p>
   <pre class="terminal-body"><code><span class="term-comment"># fetch the retained objects for this entry</span>
-<span class="term-prompt">$</span> curl -fsSL -o argo-cd-argocd-image-updater-1-5-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/rendered/release-objects.yaml
+<span class="term-prompt">$</span> curl -fsSL -o argo-cd-argocd-image-updater-1-5-1-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argocd-image-updater/1.5.1/revisions/default/r001/rendered/release-objects.yaml
 
 <span class="term-comment"># check the bytes against the listing</span>
-<span class="term-prompt">$</span> shasum -a 256 argo-cd-argocd-image-updater-1-5-0-default.yaml
-d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009  argo-cd-argocd-image-updater-1-5-0-default.yaml
+<span class="term-prompt">$</span> shasum -a 256 argo-cd-argocd-image-updater-1-5-1-default.yaml
+fe91bde9b4f77c42423b7df614186fd23c0622766f22846015bf1c9e37b29d1b  argo-cd-argocd-image-updater-1-5-1-default.yaml
 
 <span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.0@sha256:e3db14250e2f592714a74972622400201a11a6d31bbf277864699c0d2d46f3c2 --base default --work-dir ./argo-cd-argocd-image-updater-1-5-0-default --non-interactive --namespace default</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.1@sha256:6d7787dd6e08c8e5fe50fc22b13a0c409d12690955e07cdfe3da2e295e325884 --base default --work-dir ./argo-cd-argocd-image-updater-1-5-1-default --non-interactive --namespace argocd-image-updater</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. The Catalog holds one other version, 1.2.2.</p>
-          <pre class="terminal-body"><code><span class="term-comment"># fetch the default base at version 1.2.2</span>
-<span class="term-prompt">$</span> curl -fsSL -o argo-cd-argocd-image-updater-1-2-2-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argocd-image-updater/1.2.2/revisions/default/r001/rendered/release-objects.yaml
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. The Catalog holds 2 other versions, 1.2.2 and 1.5.0.</p>
+          <pre class="terminal-body"><code><span class="term-comment"># fetch the default base at version 1.5.0</span>
+<span class="term-prompt">$</span> curl -fsSL -o argo-cd-argocd-image-updater-1-5-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/rendered/release-objects.yaml
 
-<span class="term-comment"># list what changed from 1.2.2 to 1.5.0</span>
-<span class="term-prompt">$</span> cub config diff argo-cd-argocd-image-updater-1-2-2-default.yaml argo-cd-argocd-image-updater-1-5-0-default.yaml --summary</code></pre>
+<span class="term-comment"># list what changed from 1.5.0 to 1.5.1</span>
+<span class="term-prompt">$</span> cub config diff argo-cd-argocd-image-updater-1-5-0-default.yaml argo-cd-argocd-image-updater-1-5-1-default.yaml --summary</code></pre>
         </div>
         <div class="entry-step" data-step="upload" data-state="not-run-for-this-entry">
           <h3>3. Upload it as a variant <span class="status open">Not run for this entry</span></h3>
@@ -909,10 +925,10 @@ d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009  argo-cd-argocd
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
-<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.0@sha256:e3db14250e2f592714a74972622400201a11a6d31bbf277864699c0d2d46f3c2 --base default --space &lt;your-space&gt; --namespace default --non-interactive
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.1@sha256:6d7787dd6e08c8e5fe50fc22b13a0c409d12690955e07cdfe3da2e295e325884 --base default --space &lt;your-space&gt; --namespace argocd-image-updater --non-interactive
 
 <span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
-<span class="term-prompt">$</span> cub installer upload --work-dir ./argo-cd-argocd-image-updater-1-5-0-default --space &lt;your-space&gt; --component &lt;your-component&gt;
+<span class="term-prompt">$</span> cub installer upload --work-dir ./argo-cd-argocd-image-updater-1-5-1-default --space &lt;your-space&gt; --component &lt;your-component&gt;
 
 <span class="term-comment"># list the Units the upload created</span>
 <span class="term-prompt">$</span> cub unit list --space &lt;your-space&gt;</code></pre>
@@ -944,12 +960,13 @@ d35bf05ae6d584af7eb435612de3ac8c788b0c7b3095e85bdfa9d36497994009  argo-cd-argocd
 <span class="term-prompt">$</span> cub release publish &lt;your-space&gt;-dev</code></pre>
         </div>
       </div>
-      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span> These steps are the <code>nextSteps</code> array of <a href="../listings/argo-cd-argocd-image-updater-1-5-0-default.json">argo-cd-argocd-image-updater-1-5-0-default.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
+      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span> These steps are the <code>nextSteps</code> array of <a href="../listings/argo-cd-argocd-image-updater-1-5-1-default.json">argo-cd-argocd-image-updater-1-5-1-default.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
     </section>
     <section aria-labelledby="other-bases" class="chart-other-bases">
       <h2 id="other-bases">Use another version or base</h2>
       <p>Every other base carries the same five steps, with its own states and commands, on the page of its version.</p>
       <ul>
+        <li><a href="./argo-cd-argocd-image-updater-1-5-0.html#use-in-confighub">The same five steps on the page for 1.5.0</a> cover the base default.</li>
         <li><a href="./argo-cd-argocd-image-updater-1-2-2.html#use-in-confighub">The same five steps on the page for 1.2.2</a> cover the base default.</li>
       </ul>
     </section>

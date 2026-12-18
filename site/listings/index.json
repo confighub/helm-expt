@@ -16,18 +16,18 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:5200b5ada49c945b300e6b0d400177ceb37c34be1736b2e255b4b471b252e5e8",
+      "sha256": "sha256:2e2f52198b74feb44bf88a9723486f98cc3ebbc280db1745461271f84fc6f13b",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "recordKind": "BaseVariantRecord"
   },
   "counts": {
-    "listings": 549,
+    "listings": 562,
     "formats": {
       "aicr": 138,
       "configuration-oci": 1,
       "cub-installer": 1,
-      "helm": 366,
+      "helm": 379,
       "kubara": 1,
       "kubernetes-yaml": 39,
       "sveltos": 1,
@@ -2242,6 +2242,40 @@
       "imagesNamedByTag": 3
     },
     {
+      "id": "argo-cd-argo-cd-10-20-9-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-9-default.json",
+      "name": "argo-cd/argo-cd",
+      "format": "helm",
+      "version": "10.20.9",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 54,
+      "digest": "sha256:c3d77c50e1f94d4530cca9d7c23b97f5c60fe295b6b458617f48b9a37f8284eb",
+      "flatteningVerdict": "not-assessed",
+      "images": 3,
+      "imagesNamedByTag": 3
+    },
+    {
+      "id": "argo-cd-argo-cd-10-20-9-no-crds",
+      "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-9-no-crds.json",
+      "name": "argo-cd/argo-cd",
+      "format": "helm",
+      "version": "10.20.9",
+      "base": "no-crds",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 51,
+      "digest": "sha256:8e891703463abd69c2000e0504107bed70906b02c236d7bce3dcb1dec2240fcd",
+      "flatteningVerdict": "not-assessed",
+      "images": 3,
+      "imagesNamedByTag": 3
+    },
+    {
       "id": "argo-cd-argo-cd-10-7-0-default",
       "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-7-0-default.json",
       "name": "argo-cd/argo-cd",
@@ -2497,6 +2531,23 @@
       "imagesNamedByTag": 1
     },
     {
+      "id": "argo-cd-argocd-image-updater-1-5-1-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argocd-image-updater-1-5-1-default.json",
+      "name": "argo-cd/argocd-image-updater",
+      "format": "helm",
+      "version": "1.5.1",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 11,
+      "digest": "sha256:fe91bde9b4f77c42423b7df614186fd23c0622766f22846015bf1c9e37b29d1b",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
       "id": "autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed",
       "url": "https://confighub.github.io/helm-expt/site/listings/autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed.json",
       "name": "autoscaler/cluster-autoscaler",
@@ -2633,6 +2684,40 @@
       "imagesNamedByTag": 1
     },
     {
+      "id": "aws-controllers-k8s-eks-chart-1-29-0-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-0-default.json",
+      "name": "aws-controllers-k8s/eks-chart",
+      "format": "helm",
+      "version": "1.29.0",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 20,
+      "digest": "sha256:ed0604d107727568b9b24d4e523fc93b3e421870a181ea216106d2c21dea8d26",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "aws-controllers-k8s-eks-chart-1-29-0-eks-inference",
+      "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-0-eks-inference.json",
+      "name": "aws-controllers-k8s/eks-chart",
+      "format": "helm",
+      "version": "1.29.0",
+      "base": "eks-inference",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 20,
+      "digest": "sha256:567aedaf17cdc8b565049216752ef237da10fd33e7d9f5d6a888a6b60c509a7f",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
       "id": "aws-controllers-k8s-iam-chart-1-7-3-default",
       "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-iam-chart-1-7-3-default.json",
       "name": "aws-controllers-k8s/iam-chart",
@@ -2747,6 +2832,23 @@
       },
       "objectCount": 21,
       "digest": "sha256:5bcd714e56c4544da0b2179c24df84a49ae3677295d54476457f58254dbe31b0",
+      "flatteningVerdict": "not-assessed",
+      "images": 6,
+      "imagesNamedByTag": 6
+    },
+    {
+      "id": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0-default.json",
+      "name": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+      "format": "helm",
+      "version": "2.69.0",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 21,
+      "digest": "sha256:0f7cc6b909040a3f42d51ec61f02cf14202a987860f6a4df7c2e9b215ed43488",
       "flatteningVerdict": "not-assessed",
       "images": 6,
       "imagesNamedByTag": 6
@@ -2905,6 +3007,23 @@
       "imagesNamedByTag": 1
     },
     {
+      "id": "bitnami-memcached-8-8-10-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-memcached-8-8-10-default.json",
+      "name": "bitnami/memcached",
+      "format": "helm",
+      "version": "8.8.10",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 5,
+      "digest": "sha256:7e031a461ec8e93e549b9c956241b6f2a77f8a445cf06b9c33340641e9d88e41",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
       "id": "bitnami-memcached-8-8-8-default",
       "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-memcached-8-8-8-default.json",
       "name": "bitnami/memcached",
@@ -3053,6 +3172,40 @@
       },
       "objectCount": 8,
       "digest": "sha256:e2166c58b0354eff7cd78daa6c41aacf9ac47e61b9532091914e6f99fd516cf6",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "bitnami-mongodb-20-0-26-existing-secret-replicaset",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-mongodb-20-0-26-existing-secret-replicaset.json",
+      "name": "bitnami/mongodb",
+      "format": "helm",
+      "version": "20.0.26",
+      "base": "existing-secret-replicaset",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 10,
+      "digest": "sha256:e635d26eb28d4b74267c978121aee51fe8085636930037772552b1a083b8b9d5",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "bitnami-mongodb-20-0-26-static-passwords",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-mongodb-20-0-26-static-passwords.json",
+      "name": "bitnami/mongodb",
+      "format": "helm",
+      "version": "20.0.26",
+      "base": "static-passwords",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 8,
+      "digest": "sha256:40c76463159cf4f51a3b12944d6eb09b937022fc80660c6d0025598acdac89f1",
       "flatteningVerdict": "not-assessed",
       "images": 1,
       "imagesNamedByTag": 0
@@ -3228,6 +3381,40 @@
       "imagesNamedByTag": 0
     },
     {
+      "id": "bitnami-nginx-25-2-22-existing-tls-ingress",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-nginx-25-2-22-existing-tls-ingress.json",
+      "name": "bitnami/nginx",
+      "format": "helm",
+      "version": "25.2.22",
+      "base": "existing-tls-ingress",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 6,
+      "digest": "sha256:499d6b8014040d86ac9cd962f0b3ca1bbc172e3d6eab9159f7dae2ba91cb8902",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "bitnami-nginx-25-2-22-http-clusterip",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-nginx-25-2-22-http-clusterip.json",
+      "name": "bitnami/nginx",
+      "format": "helm",
+      "version": "25.2.22",
+      "base": "http-clusterip",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 5,
+      "digest": "sha256:add83f62342d111eaf0f5756be0ba4108c579d783808b0259d5abd3ef800ff9d",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
       "id": "bitnami-opensearch-2-0-10-default",
       "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-opensearch-2-0-10-default.json",
       "name": "bitnami/opensearch",
@@ -3342,6 +3529,40 @@
       },
       "objectCount": 7,
       "digest": "sha256:0b2376a77b07524f8f78e0c1e48f1c41ecd55887c7a67f1d569268d615bf976c",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "bitnami-postgresql-18-12-33-existing-secret",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-postgresql-18-12-33-existing-secret.json",
+      "name": "bitnami/postgresql",
+      "format": "helm",
+      "version": "18.12.33",
+      "base": "existing-secret",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 6,
+      "digest": "sha256:d6f56f4741584707643a6fa7d8c48bdb4fc4c6e9447b95d5862d13aa752e9dd9",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "bitnami-postgresql-18-12-33-static-passwords",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-postgresql-18-12-33-static-passwords.json",
+      "name": "bitnami/postgresql",
+      "format": "helm",
+      "version": "18.12.33",
+      "base": "static-passwords",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 7,
+      "digest": "sha256:d2d01d54817a464d8c772cd41f7fcbd10d97b270bc105137704f6d6bc4e10d20",
       "flatteningVerdict": "not-assessed",
       "images": 1,
       "imagesNamedByTag": 0

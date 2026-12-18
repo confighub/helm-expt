@@ -4,6 +4,7 @@
 <p class="note">This report checks committed default renders for broad RBAC rules. It needs no cluster and does not run Helm again. A finding asks for review; it does not declare that a chart is wrong. Red intensity scales with the number of rules found.</p>
 <table><tr><th>Chart</th><th>ClusterRoles</th><th>Roles</th><th>Risky rules</th><th>Findings</th></tr>
 <tr><td><code>crossplane-stable/crossplane/2.3.1</code></td><td class="n">12</td><td class="n">0</td><td class="n" style="background:rgba(207,34,46,0.58)">22</td><td>all-resources, full-wildcard, priv-escalation, secret-read</td></tr>
+<tr><td><code>crossplane-stable/crossplane/2.5.0</code></td><td class="n">12</td><td class="n">0</td><td class="n" style="background:rgba(207,34,46,0.58)">22</td><td>all-resources, full-wildcard, priv-escalation, secret-read</td></tr>
 <tr><td><code>rook-release/rook-ceph/v1.19.5</code></td><td class="n">33</td><td class="n">14</td><td class="n" style="background:rgba(207,34,46,0.44)">16</td><td>secret-read</td></tr>
 <tr><td><code>argo-cd/argo-cd/10.1.3</code></td><td class="n">3</td><td class="n">6</td><td class="n" style="background:rgba(207,34,46,0.31)">10</td><td>all-resources, full-wildcard, secret-read</td></tr>
 <tr><td><code>argo-cd/argo-cd/10.2.1</code></td><td class="n">3</td><td class="n">6</td><td class="n" style="background:rgba(207,34,46,0.31)">10</td><td>all-resources, full-wildcard, secret-read</td></tr>
@@ -55,6 +56,7 @@
 <tr><td><code>argo-cd/argocd-image-updater/1.2.2</code></td><td class="n">1</td><td class="n">2</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>secret-read</td></tr>
 <tr><td><code>argo-cd/argocd-image-updater/1.5.0</code></td><td class="n">1</td><td class="n">2</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>secret-read</td></tr>
 <tr><td><code>argo-cd/argocd-image-updater/1.5.1</code></td><td class="n">1</td><td class="n">2</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>secret-read</td></tr>
+<tr><td><code>argo-cd/argocd-image-updater/1.5.3</code></td><td class="n">1</td><td class="n">2</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>secret-read</td></tr>
 <tr><td><code>aws-controllers-k8s/ec2-chart/1.18.4</code></td><td class="n">2</td><td class="n">3</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>secret-read</td></tr>
 <tr><td><code>aws-controllers-k8s/eks-chart/1.16.3</code></td><td class="n">2</td><td class="n">3</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>secret-read</td></tr>
 <tr><td><code>aws-controllers-k8s/eks-chart/1.29.0</code></td><td class="n">2</td><td class="n">3</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>secret-read</td></tr>
@@ -63,6 +65,7 @@
 <tr><td><code>cloudnative-pg/cloudnative-pg/0.28.2</code></td><td class="n">3</td><td class="n">0</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>secret-read</td></tr>
 <tr><td><code>cloudnative-pg/cloudnative-pg/0.29.0</code></td><td class="n">3</td><td class="n">0</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>secret-read</td></tr>
 <tr><td><code>cloudnative-pg/cloudnative-pg/0.29.2</code></td><td class="n">3</td><td class="n">0</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>secret-read</td></tr>
+<tr><td><code>cloudnative-pg/cloudnative-pg/0.30.0</code></td><td class="n">3</td><td class="n">0</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>secret-read</td></tr>
 <tr><td><code>dex/dex/0.24.0</code></td><td class="n">1</td><td class="n">1</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>full-wildcard</td></tr>
 <tr><td><code>elastic/eck-operator/3.4.0</code></td><td class="n">3</td><td class="n">0</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>secret-read</td></tr>
 <tr><td><code>elastic/metricbeat/8.5.1</code></td><td class="n">2</td><td class="n">1</td><td class="n" style="background:rgba(207,34,46,0.10)">1</td><td>secret-read</td></tr>

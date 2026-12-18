@@ -7,7 +7,7 @@ type: helm
 repository: https://charts.bitnami.com/bitnami
 chart: postgresql
 # The newest chart version packaged here.
-version: 18.12.33
+version: 18.12.34
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/postgresql:<tag> --space <space>
 name: postgresql
@@ -18,3 +18,4 @@ versions:
   - {directory: 18.7.0, tag: v18.7.0}
   - {directory: 18.12.28, tag: v18.12.28}
   - {directory: 18.12.33, tag: v18.12.33}
+  - {directory: 18.12.34, tag: v18.12.34}

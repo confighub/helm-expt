@@ -164,7 +164,7 @@ spec:
       repositoryURL: "https://kubernetes-sigs.github.io/aws-ebs-csi-driver"
       chart: "aws-ebs-csi-driver"
       ref: "aws-ebs-csi-driver/aws-ebs-csi-driver"
-      version: "2.69.0"
+      version: "2.70.0"
       namespace: "aws-ebs-csi-driver"
       proofFocus: "CSI driver, DaemonSet, RBAC, storage lifecycle"
     - rank: 43
@@ -200,7 +200,8 @@ spec:
       repositoryURL: "https://charts.crossplane.io/stable"
       chart: "crossplane"
       ref: "crossplane-stable/crossplane"
-      version: "2.3.1"
+      version: "2.5.0"
+      namespace: "crossplane"
       proofFocus: "control plane, CRDs, RBAC, providers"
     - rank: 48
       repository: "runix"
@@ -340,7 +341,7 @@ spec:
       repositoryURL: "https://charts.bitnami.com/bitnami"
       chart: "memcached"
       ref: "bitnami/memcached"
-      version: "8.8.10"
+      version: "8.8.11"
       namespace: "memcached"
       proofFocus: "cache workload, Service, simple scale knobs"
     - rank: 68
@@ -391,7 +392,7 @@ spec:
       repositoryURL: "https://argoproj.github.io/argo-helm"
       chart: "argocd-image-updater"
       ref: "argo-cd/argocd-image-updater"
-      version: "1.5.1"
+      version: "1.5.3"
       namespace: "argocd-image-updater"
       proofFocus: "GitOps companion controller, RBAC, Secret/config"
     - rank: 75
@@ -455,14 +456,16 @@ spec:
       repositoryURL: "https://coredns.github.io/helm"
       chart: "coredns"
       ref: "coredns/coredns"
-      version: "1.50.8"
+      version: "1.50.10"
+      namespace: "coredns"
       proofFocus: "DNS deployment, Service, config"
     - rank: 84
       repository: "descheduler"
       repositoryURL: "https://kubernetes-sigs.github.io/descheduler/"
       chart: "descheduler"
       ref: "descheduler/descheduler"
-      version: "0.36.0"
+      version: "0.37.0"
+      namespace: "descheduler"
       proofFocus: "scheduler maintenance controller, RBAC, CronJob/Deployment modes"
     - rank: 85
       repository: "haproxytech"

@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/bitnami-mongodb.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/bitnami-mongodb.html",
   "counts": {
-    "versions": 4,
-    "bases": 8
+    "versions": 5,
+    "bases": 10
   },
   "versions": [
+    {
+      "version": "20.0.26",
+      "page": "https://confighub.github.io/helm-expt/site/charts/bitnami-mongodb-20-0-26.html",
+      "defaultBase": "static-passwords",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/mongodb:v20.0.26@sha256:cd1f4f4de909172fb7506dacdd7dd5997d2f55bb4cb038f505489980eba9159b",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/mongodb:v20.0.26 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "static-passwords",
+          "default": true,
+          "listing": {
+            "id": "bitnami-mongodb-20-0-26-static-passwords",
+            "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-mongodb-20-0-26-static-passwords.json"
+          },
+          "objectCount": 8,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/bitnami/mongodb/20.0.26/revisions/static-passwords/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/mongodb/20.0.26/revisions/static-passwords/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:40c76463159cf4f51a3b12944d6eb09b937022fc80660c6d0025598acdac89f1",
+            "objectSetDigest": "sha256:40c76463159cf4f51a3b12944d6eb09b937022fc80660c6d0025598acdac89f1"
+          }
+        },
+        {
+          "base": "existing-secret-replicaset",
+          "default": false,
+          "listing": {
+            "id": "bitnami-mongodb-20-0-26-existing-secret-replicaset",
+            "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-mongodb-20-0-26-existing-secret-replicaset.json"
+          },
+          "objectCount": 10,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/bitnami/mongodb/20.0.26/revisions/existing-secret-replicaset/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/mongodb/20.0.26/revisions/existing-secret-replicaset/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:e635d26eb28d4b74267c978121aee51fe8085636930037772552b1a083b8b9d5",
+            "objectSetDigest": "sha256:e635d26eb28d4b74267c978121aee51fe8085636930037772552b1a083b8b9d5"
+          }
+        }
+      ]
+    },
     {
       "version": "20.0.23",
       "page": "https://confighub.github.io/helm-expt/site/charts/bitnami-mongodb-20-0-23.html",
@@ -210,6 +259,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "20.0.23",
+        "base": "static-passwords",
+        "listing": "bitnami-mongodb-20-0-23-static-passwords"
+      },
+      "to": {
+        "version": "20.0.26",
+        "base": "static-passwords",
+        "listing": "bitnami-mongodb-20-0-26-static-passwords"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 8,
+      "unchanged": 0,
+      "line": "From 20.0.23 to 20.0.26 on the static-passwords base, 8 of 8 objects change."
+    },
     {
       "from": {
         "version": "19.1.0",

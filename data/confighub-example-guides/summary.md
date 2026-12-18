@@ -17,9 +17,9 @@ What extra work, such as CRDs, Secrets, hooks, or setup jobs, is still mine to h
 
 | Count | Value |
 | --- | ---: |
-| Public package charts | 117 |
-| Public preset config guides | 216 |
-| Guides with prerequisites | 86 |
+| Public package charts | 116 |
+| Public preset config guides | 214 |
+| Guides with prerequisites | 85 |
 | Guides with recorded lifecycle routes | 11 |
 
 ## How To Use This
@@ -52,8 +52,6 @@ The generated CSV is [guides.csv](./guides.csv).
 | `autoscaler/vertical-pod-autoscaler@0.9.0` | `no-crds` | Use this when your platform, GitOps bootstrap, or another chart owns the CRDs. | [guide](./spaces/autoscaler-vertical-pod-autoscaler-0-9-0-no-crds/README.md) | [chart page](https://confighub.github.io/helm-expt/site/charts/autoscaler-vertical-pod-autoscaler-0-9-0.html) |
 | `aws-controllers-k8s/ec2-chart@1.18.4` | `default` | Use this when you want to start from the chart author's normal path, with the inputs recorded. | [guide](./spaces/aws-controllers-k8s-ec2-chart-1-18-4-default/README.md) | [chart page](https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-ec2-chart-1-18-4.html) |
 | `aws-controllers-k8s/ec2-chart@1.18.4` | `eks-inference` | ec2-chart eks-inference variant rendered from aws-controllers-k8s/ec2-chart@1.18.4. | [guide](./spaces/aws-controllers-k8s-ec2-chart-1-18-4-eks-inference/README.md) | [chart page](https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-ec2-chart-1-18-4.html) |
-| `aws-controllers-k8s/eks-chart@1.16.3` | `default` | Use this when you want to start from the chart author's normal path, with the inputs recorded. | [guide](./spaces/aws-controllers-k8s-eks-chart-1-16-3-default/README.md) | [chart page](https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-eks-chart-1-16-3.html) |
-| `aws-controllers-k8s/eks-chart@1.16.3` | `eks-inference` | eks-chart eks-inference variant rendered from aws-controllers-k8s/eks-chart@1.16.3. | [guide](./spaces/aws-controllers-k8s-eks-chart-1-16-3-eks-inference/README.md) | [chart page](https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-eks-chart-1-16-3.html) |
 | `aws-controllers-k8s/iam-chart@1.7.3` | `default` | Use this when you want to start from the chart author's normal path, with the inputs recorded. | [guide](./spaces/aws-controllers-k8s-iam-chart-1-7-3-default/README.md) | [chart page](https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-iam-chart-1-7-3.html) |
 | `aws-controllers-k8s/iam-chart@1.7.3` | `eks-inference` | iam-chart EKS inference (retained values) variant rendered from aws-controllers-k8s/iam-chart@1.7.3. | [guide](./spaces/aws-controllers-k8s-iam-chart-1-7-3-eks-inference/README.md) | [chart page](https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-iam-chart-1-7-3.html) |
 | `bitnami/apache@11.4.29` | `default` | Use this when you want to start from the chart author's normal path, with the inputs recorded. | [guide](./spaces/bitnami-apache-11-4-29-default/README.md) | [chart page](https://confighub.github.io/helm-expt/site/charts/bitnami-apache-11-4-29.html) |

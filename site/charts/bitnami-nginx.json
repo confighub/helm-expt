@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/bitnami-nginx.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/bitnami-nginx.html",
   "counts": {
-    "versions": 4,
-    "bases": 8
+    "versions": 5,
+    "bases": 10
   },
   "versions": [
+    {
+      "version": "25.2.22",
+      "page": "https://confighub.github.io/helm-expt/site/charts/bitnami-nginx-25-2-22.html",
+      "defaultBase": "http-clusterip",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v25.2.22@sha256:153e4a51689f0d840da64a6e519b6826e4ff9209573336c0a69ce329dc05280c",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/bitnami-nginx:v25.2.22 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "http-clusterip",
+          "default": true,
+          "listing": {
+            "id": "bitnami-nginx-25-2-22-http-clusterip",
+            "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-nginx-25-2-22-http-clusterip.json"
+          },
+          "objectCount": 5,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/bitnami/nginx/25.2.22/revisions/http-clusterip/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/nginx/25.2.22/revisions/http-clusterip/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:add83f62342d111eaf0f5756be0ba4108c579d783808b0259d5abd3ef800ff9d",
+            "objectSetDigest": "sha256:add83f62342d111eaf0f5756be0ba4108c579d783808b0259d5abd3ef800ff9d"
+          }
+        },
+        {
+          "base": "existing-tls-ingress",
+          "default": false,
+          "listing": {
+            "id": "bitnami-nginx-25-2-22-existing-tls-ingress",
+            "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-nginx-25-2-22-existing-tls-ingress.json"
+          },
+          "objectCount": 6,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/bitnami/nginx/25.2.22/revisions/existing-tls-ingress/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/nginx/25.2.22/revisions/existing-tls-ingress/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:499d6b8014040d86ac9cd962f0b3ca1bbc172e3d6eab9159f7dae2ba91cb8902",
+            "objectSetDigest": "sha256:499d6b8014040d86ac9cd962f0b3ca1bbc172e3d6eab9159f7dae2ba91cb8902"
+          }
+        }
+      ]
+    },
     {
       "version": "25.2.19",
       "page": "https://confighub.github.io/helm-expt/site/charts/bitnami-nginx-25-2-19.html",
@@ -210,6 +259,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "25.2.19",
+        "base": "http-clusterip",
+        "listing": "bitnami-nginx-25-2-19-http-clusterip"
+      },
+      "to": {
+        "version": "25.2.22",
+        "base": "http-clusterip",
+        "listing": "bitnami-nginx-25-2-22-http-clusterip"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 5,
+      "unchanged": 0,
+      "line": "From 25.2.19 to 25.2.22 on the http-clusterip base, 5 of 5 objects change."
+    },
     {
       "from": {
         "version": "25.0.0",

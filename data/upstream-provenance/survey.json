@@ -1,22 +1,7 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-11T21:48:58.825Z",
-  "changesSinceLastSurvey": [
-    {
-      "chart": "gateway",
-      "version": "1.30.0",
-      "from": "unsigned",
-      "to": "unknown",
-      "reason": "unreachable"
-    },
-    {
-      "chart": "istiod",
-      "version": "1.30.0",
-      "from": "unsigned",
-      "to": "unknown",
-      "reason": "unreachable"
-    }
-  ],
+  "observedAt": "2026-12-18T11:25:14.025Z",
+  "changesSinceLastSurvey": [],
   "method": "For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.",
   "repositories": 68,
   "charts": [
@@ -189,6 +174,18 @@
       "detail": ""
     },
     {
+      "lock": "recipes/argo-cd/argocd-image-updater/1.5.3/source-lock.yaml",
+      "repositoryURL": "https://argoproj.github.io/argo-helm",
+      "chart": "argocd-image-updater",
+      "version": "1.5.3",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/argoproj/argo-helm/releases/download/argocd-image-updater-1.5.3/argocd-image-updater-1.5.3.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
       "lock": "recipes/autoscaler/cluster-autoscaler/9.57.0/source-lock.yaml",
       "repositoryURL": "https://kubernetes.github.io/autoscaler",
       "chart": "cluster-autoscaler",
@@ -301,6 +298,18 @@
       "detail": ""
     },
     {
+      "lock": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/source-lock.yaml",
+      "repositoryURL": "https://kubernetes-sigs.github.io/aws-ebs-csi-driver",
+      "chart": "aws-ebs-csi-driver",
+      "version": "2.70.0",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/kubernetes-sigs/aws-ebs-csi-driver/releases/download/helm-chart-aws-ebs-csi-driver-2.70.0/aws-ebs-csi-driver-2.70.0.tgz",
+      "provStatus": 404,
+      "provenance": "unsigned",
+      "reason": "no-provenance-file",
+      "detail": ""
+    },
+    {
       "lock": "recipes/bitnami/apache/11.4.29/source-lock.yaml",
       "repositoryURL": "https://charts.bitnami.com/bitnami",
       "chart": "apache",
@@ -351,6 +360,17 @@
       "version": "8.8.10",
       "sourceType": "HelmChart",
       "tarball": "oci://registry-1.docker.io/bitnamicharts/memcached:8.8.10",
+      "provenance": "unknown",
+      "reason": "oci-hosted-chart",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/bitnami/memcached/8.8.11/source-lock.yaml",
+      "repositoryURL": "https://charts.bitnami.com/bitnami",
+      "chart": "memcached",
+      "version": "8.8.11",
+      "sourceType": "HelmChart",
+      "tarball": "oci://registry-1.docker.io/bitnamicharts/memcached:8.8.11",
       "provenance": "unknown",
       "reason": "oci-hosted-chart",
       "detail": ""
@@ -532,6 +552,17 @@
       "detail": ""
     },
     {
+      "lock": "recipes/bitnami/postgresql/18.12.34/source-lock.yaml",
+      "repositoryURL": "https://charts.bitnami.com/bitnami",
+      "chart": "postgresql",
+      "version": "18.12.34",
+      "sourceType": "HelmChart",
+      "tarball": "oci://registry-1.docker.io/bitnamicharts/postgresql:18.12.34",
+      "provenance": "unknown",
+      "reason": "oci-hosted-chart",
+      "detail": ""
+    },
+    {
       "lock": "recipes/bitnami/postgresql/18.6.10/source-lock.yaml",
       "repositoryURL": "https://charts.bitnami.com/bitnami",
       "chart": "postgresql",
@@ -656,6 +687,18 @@
       "detail": ""
     },
     {
+      "lock": "recipes/cloudnative-pg/cloudnative-pg/0.30.0/source-lock.yaml",
+      "repositoryURL": "https://cloudnative-pg.github.io/charts",
+      "chart": "cloudnative-pg",
+      "version": "0.30.0",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/cloudnative-pg/charts/releases/download/cloudnative-pg-v0.30.0/cloudnative-pg-0.30.0.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
       "lock": "recipes/cloudpirates/nginx/0.16.1/source-lock.yaml",
       "repositoryURL": "oci://registry-1.docker.io/cloudpirates/nginx",
       "chart": "nginx",
@@ -698,6 +741,18 @@
       "detail": ""
     },
     {
+      "lock": "recipes/coredns/coredns/1.50.10/source-lock.yaml",
+      "repositoryURL": "https://coredns.github.io/helm",
+      "chart": "coredns",
+      "version": "1.50.10",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/coredns/helm/releases/download/coredns-1.50.10/coredns-1.50.10.tgz",
+      "provStatus": 404,
+      "provenance": "unsigned",
+      "reason": "no-provenance-file",
+      "detail": ""
+    },
+    {
       "lock": "recipes/coredns/coredns/1.50.8/source-lock.yaml",
       "repositoryURL": "https://coredns.github.io/helm",
       "chart": "coredns",
@@ -722,12 +777,36 @@
       "detail": ""
     },
     {
+      "lock": "recipes/crossplane-stable/crossplane/2.5.0/source-lock.yaml",
+      "repositoryURL": "https://charts.crossplane.io/stable",
+      "chart": "crossplane",
+      "version": "2.5.0",
+      "sourceType": "HelmChart",
+      "tarball": "https://charts.crossplane.io/stable/crossplane-2.5.0.tgz",
+      "provStatus": 404,
+      "provenance": "unsigned",
+      "reason": "no-provenance-file",
+      "detail": ""
+    },
+    {
       "lock": "recipes/descheduler/descheduler/0.36.0/source-lock.yaml",
       "repositoryURL": "https://kubernetes-sigs.github.io/descheduler",
       "chart": "descheduler",
       "version": "0.36.0",
       "sourceType": "HelmChart",
       "tarball": "https://github.com/kubernetes-sigs/descheduler/releases/download/descheduler-helm-chart-0.36.0/descheduler-0.36.0.tgz",
+      "provStatus": 404,
+      "provenance": "unsigned",
+      "reason": "no-provenance-file",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/descheduler/descheduler/0.37.0/source-lock.yaml",
+      "repositoryURL": "https://kubernetes-sigs.github.io/descheduler",
+      "chart": "descheduler",
+      "version": "0.37.0",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/kubernetes-sigs/descheduler/releases/download/descheduler-helm-chart-0.37.0/descheduler-0.37.0.tgz",
       "provStatus": 404,
       "provenance": "unsigned",
       "reason": "no-provenance-file",

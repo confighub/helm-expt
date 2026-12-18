@@ -206,6 +206,13 @@
       "applicable": []
     },
     {
+      "chart": "argo-cd/argocd-image-updater",
+      "version": "1.5.3",
+      "top_skill": "none",
+      "matched_signals": [],
+      "applicable": []
+    },
+    {
       "chart": "autoscaler/cluster-autoscaler",
       "version": "9.57.0",
       "top_skill": "live-parity",
@@ -289,6 +296,13 @@
     {
       "chart": "aws-ebs-csi-driver/aws-ebs-csi-driver",
       "version": "2.69.0",
+      "top_skill": "none",
+      "matched_signals": [],
+      "applicable": []
+    },
+    {
+      "chart": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+      "version": "2.70.0",
       "top_skill": "none",
       "matched_signals": [],
       "applicable": []
@@ -411,13 +425,6 @@
     {
       "chart": "bitnami/memcached",
       "version": "8.8.10",
-      "top_skill": "none",
-      "matched_signals": [],
-      "applicable": []
-    },
-    {
-      "chart": "bitnami/memcached",
-      "version": "8.8.8",
       "top_skill": "hook-and-secret-lifecycle",
       "matched_signals": [
         "generated-facts",
@@ -438,6 +445,20 @@
           "why": "needs Secrets, CRDs, APIService readiness, storage, or generated runtime state before apply"
         }
       ]
+    },
+    {
+      "chart": "bitnami/memcached",
+      "version": "8.8.11",
+      "top_skill": "none",
+      "matched_signals": [],
+      "applicable": []
+    },
+    {
+      "chart": "bitnami/memcached",
+      "version": "8.8.8",
+      "top_skill": "none",
+      "matched_signals": [],
+      "applicable": []
     },
     {
       "chart": "bitnami/mongodb",
@@ -680,6 +701,13 @@
     {
       "chart": "bitnami/postgresql",
       "version": "18.12.33",
+      "top_skill": "none",
+      "matched_signals": [],
+      "applicable": []
+    },
+    {
+      "chart": "bitnami/postgresql",
+      "version": "18.12.34",
       "top_skill": "none",
       "matched_signals": [],
       "applicable": []
@@ -948,6 +976,13 @@
       ]
     },
     {
+      "chart": "cloudnative-pg/cloudnative-pg",
+      "version": "0.30.0",
+      "top_skill": "none",
+      "matched_signals": [],
+      "applicable": []
+    },
+    {
       "chart": "cloudpirates/nginx",
       "version": "0.16.1",
       "top_skill": "none",
@@ -983,6 +1018,13 @@
           "why": "has live, GitOps/OCI, or two-cluster parity work"
         }
       ]
+    },
+    {
+      "chart": "coredns/coredns",
+      "version": "1.50.10",
+      "top_skill": "none",
+      "matched_signals": [],
+      "applicable": []
     },
     {
       "chart": "coredns/coredns",
@@ -1023,6 +1065,13 @@
       ]
     },
     {
+      "chart": "crossplane-stable/crossplane",
+      "version": "2.5.0",
+      "top_skill": "none",
+      "matched_signals": [],
+      "applicable": []
+    },
+    {
       "chart": "descheduler/descheduler",
       "version": "0.36.0",
       "top_skill": "live-parity",
@@ -1037,6 +1086,13 @@
           "why": "has live, GitOps/OCI, or two-cluster parity work"
         }
       ]
+    },
+    {
+      "chart": "descheduler/descheduler",
+      "version": "0.37.0",
+      "top_skill": "none",
+      "matched_signals": [],
+      "applicable": []
     },
     {
       "chart": "dex/dex",

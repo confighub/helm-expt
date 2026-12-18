@@ -1,0 +1,52 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "descheduler-descheduler-0-37-0"
+spec:
+  chart:
+    repository: "descheduler"
+    name: "descheduler"
+    version: "0.37.0"
+  package:
+    path: "packages/descheduler/descheduler/0.37.0"
+    name: "descheduler-descheduler"
+    version: "v0.37.0"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "0c2fd883c3999b237f7c8db7ae140f9bfc3020820e6c6e43e978d50b9494f79c"
+        bytes: 204
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "3c14854c1bec6c57efbf6df470146574b744116b13af1dcca66cbdcc5f9ba8f7"
+        bytes: 5995
+      -
+        path: "installer.yaml"
+        sha256: "31131a5bcd3e03f3e89553035e1ad32ff9e979c11870f9212a14e7785b03b4b4"
+        bytes: 606
+  deterministicBundle:
+    command: "cub installer package packages/descheduler/descheduler/0.37.0 -o <tmp>/descheduler-descheduler-0-37-0.tgz"
+    sha256: "44c308614be306301d4c994fc98b7fea8ee7eb28dcea0451665216f07cdedf46"
+    byteIdenticalAcrossTwoLocalBundles: true
+  setupChecks:
+    -
+      variant: "default"
+      base: "default"
+      command: "cub installer setup --pull packages/descheduler/descheduler/0.37.0 --base default --work-dir <tmp> --non-interactive --namespace descheduler"
+      helmReleaseObjectCount: 5
+      cubInstallObjectCountIncludingSupport: 6
+      semanticObjectMatches: "5/5"
+      separatedSecretCount: 0
+      allowedCubOnlyObjects:
+        - "v1|Namespace||descheduler"
+      namespaceMove:
+        probeNamespace: "namespace-move-check"
+        objectsInProbeNamespace: 3
+        objectsLeftInRenderedNamespace: 0
+        namespaceFieldsStillNamingRenderedNamespace: 0
+        namespaceDependentFields: 1
+        fieldsUnlikeHelmInProbeNamespace: 0

@@ -1,0 +1,23 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "default-r001"
+  labels:
+    confighub.io/chart-ref: "argo-cd/argocd-image-updater"
+    confighub.io/chart-version: "1.5.3"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  variant: "../../../variants/default/variant.yaml"
+  revision: "r001"
+  digest: "601cdc6b695182abc36722bcbd2c1350d22b781c06b2263b80c10f19f35af593"
+  digestInputs:
+    recipeSHA256: "45fd9aa937f713e1a18430cf69b4c6df7d454f83ab9c9f2524fbbac669f1e916"
+    variantSHA256: "8fd13bdb87fe167d089fd5b561d370120490b7ddf89f474b4746392fe6915b68"
+    effectiveValuesSHA256: "d837c908ed1647162d92e6edf25f8c7fcb42e7d2eb620e6d33a31d9455398eee"
+    rendererSHA256: "5c7201e34962ec7b6216bef8811ca3569ea9e9632f53c90247d215523f0de22b"
+    renderedObjectSetSHA256: "31da39a6b2ccbfc7ee20a1c27a5418572a488d54b4cf3b82c916722d7bf7bc64"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 11
