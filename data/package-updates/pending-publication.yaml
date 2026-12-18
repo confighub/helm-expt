@@ -11,20 +11,4 @@ spec:
     each version published since its last run and removes the version from
     this list; an entry whose receipt exists fails the chain until it is
     removed.
-  packages:
-    - chart: "argo-cd/argo-cd"
-      version: "10.20.9"
-    - chart: "argo-cd/argocd-image-updater"
-      version: "1.5.1"
-    - chart: "aws-controllers-k8s/eks-chart"
-      version: "1.29.0"
-    - chart: "aws-ebs-csi-driver/aws-ebs-csi-driver"
-      version: "2.69.0"
-    - chart: "bitnami/memcached"
-      version: "8.8.10"
-    - chart: "bitnami/mongodb"
-      version: "20.0.26"
-    - chart: "bitnami/nginx"
-      version: "25.2.22"
-    - chart: "bitnami/postgresql"
-      version: "18.12.33"
+  packages: []

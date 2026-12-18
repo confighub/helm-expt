@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "memcached"
+spec:
+  chart: "bitnami/memcached"
+  version: "8.8.10"
+  packagePath: "packages/bitnami/memcached/8.8.10"
+  tag: "v8.8.10"
+  reference: "ghcr.io/confighub/workshop-packages/memcached:v8.8.10"
+  immutableReference: "ghcr.io/confighub/workshop-packages/memcached@sha256:16f91c4b9ead0dd99a188b2da43f8924b55201a91f65fdbb434d6c79f884b066"
+  manifestDigest: "sha256:16f91c4b9ead0dd99a188b2da43f8924b55201a91f65fdbb434d6c79f884b066"
+  layerDigest: "sha256:3b1bd5a1dcdf2bf3ebfec56cd51261fc86d3bb3048b25feca4eacc40e242f008"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/memcached:v8.8.10 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:16f91c4b9ead0dd99a188b2da43f8924b55201a91f65fdbb434d6c79f884b066"
+  observedAt: "2026-12-18T10:49:18.171Z"
+status:
+  result: "pass"
