@@ -228,7 +228,7 @@
   </nav>
 
   <h1>How ConfigHub works</h1>
-  <p class="lead">Plain answers to the four questions developers ask before letting a plugin into their coding assistant. Current release: <code>v0.99.72</code> (MIT, ~7 MB binary).</p>
+  <p class="lead">Plain answers to the four questions developers ask before letting a plugin into their coding assistant. Current release: <code>v0.99.73</code> (MIT, ~7 MB binary).</p>
 
   <!-- Q1 -->
   <section class="q-section" id="client-capabilities">
@@ -263,7 +263,7 @@
         </tbody>
       </table>
     </div>
-    <p><strong>Honest boundary:</strong> Local hooks depend on your coding assistant invoking them — they are a fast local guardrail, not a server-side access boundary. When you need a hard production approval gate or shared team previews, connect to <a href="https://hub.confighub.com" target="_blank" rel="noopener">Cloud Hub</a> and keep raw production credentials out of the agent’s shell.</p>
+    <p><strong>Honest boundary:</strong> Local hooks depend on your coding assistant invoking them — ordinary OS processes, scripts, or external editors writing directly to disk bypass client hooks completely. Hooks are a fast local guardrail (covering <code>.env</code>, YAML, TOML, JSON, and JSONC such as <code>wrangler.jsonc</code>), not a server-side access boundary. When you need a hard production approval gate or shared team previews, connect to <a href="https://hub.confighub.com" target="_blank" rel="noopener">Cloud Hub</a> and keep raw production credentials out of the agent’s shell.</p>
   </section>
 
   <!-- Q2 -->

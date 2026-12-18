@@ -68,7 +68,7 @@ cub unit list
 
 ## 6. Cloud Sandbox & Swarm Integrations
 
-- `confighubai/agent-layers` (`roles/sandbox-space` vendored at `v0.99.72` with 30s `SessionStart` timeout)
+- `confighubai/agent-layers` (`roles/sandbox-space` vendored at `v0.99.73` with 30s `SessionStart` timeout)
 - `c3agent`: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-33-c3agent-durable-config.html`
 - `google/ax`: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-34-google-ax-durable-config.html`
 - Swarm topology overview: `https://confighub.github.io/helm-expt/ai-agents/swarms.html`
