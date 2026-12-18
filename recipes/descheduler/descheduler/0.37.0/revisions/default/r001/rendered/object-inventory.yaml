@@ -1,0 +1,44 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderedObjectInventory"
+metadata:
+  name: "descheduler-descheduler-0-37-0-default-r001"
+  labels:
+    confighub.io/chart-ref: "descheduler/descheduler"
+    confighub.io/chart-version: "0.37.0"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  source: "rendered/release-objects.yaml"
+  sourceSHA256: "3c14854c1bec6c57efbf6df470146574b744116b13af1dcca66cbdcc5f9ba8f7"
+  objectCount: 5
+  objects:
+    -
+      apiVersion: "batch/v1"
+      identity: "batch/v1|CronJob|descheduler|descheduler"
+      kind: "CronJob"
+      name: "descheduler"
+      namespace: "descheduler"
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||descheduler"
+      kind: "ClusterRoleBinding"
+      name: "descheduler"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||descheduler"
+      kind: "ClusterRole"
+      name: "descheduler"
+      namespace: ""
+    -
+      apiVersion: "v1"
+      identity: "v1|ConfigMap|descheduler|descheduler"
+      kind: "ConfigMap"
+      name: "descheduler"
+      namespace: "descheduler"
+    -
+      apiVersion: "v1"
+      identity: "v1|ServiceAccount|descheduler|descheduler"
+      kind: "ServiceAccount"
+      name: "descheduler"
+      namespace: "descheduler"
