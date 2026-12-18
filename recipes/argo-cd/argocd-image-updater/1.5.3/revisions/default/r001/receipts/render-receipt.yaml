@@ -1,0 +1,30 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "argo-cd-argocd-image-updater-1-5-3-default-r001"
+  labels:
+    confighub.io/chart-ref: "argo-cd/argocd-image-updater"
+    confighub.io/chart-version: "1.5.3"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.30.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "f2b28bfd4645da61bef627a0e04fa03e24b8f7355124fdef8fb8730ff91e599b"
+    dependencyLockSHA256: "86b979d24aae5126a19159f70d29a73f2485c5432e68ed21b00a7c36ea46811f"
+    effectiveValuesSHA256: "d837c908ed1647162d92e6edf25f8c7fcb42e7d2eb620e6d33a31d9455398eee"
+  outputs:
+    renderedObjectSetSHA256: "31da39a6b2ccbfc7ee20a1c27a5418572a488d54b4cf3b82c916722d7bf7bc64"
+    renderedObjectInventorySHA256: "f55fb23e01316af35a6783417b859951abe69acbcee648606291266a0a6f00b0"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 11
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

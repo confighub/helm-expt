@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "argo-cd-argocd-image-updater-1-5-3"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "argo-cd"
+  repositoryURL: "https://argoproj.github.io/argo-helm"
+  chart: "argocd-image-updater"
+  ref: "argo-cd/argocd-image-updater"
+  version: "1.5.3"
+  appVersion: "v1.5.1"
+  packageSHA256: "e8b2b44c26d65cf942e828a8aed0b940738176e45befa059e1b743161052bffb"
+  packageBytes: 21368
+  capturedAt: "generated-by-next80-full-proof-harness"
