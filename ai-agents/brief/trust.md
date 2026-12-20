@@ -3,7 +3,8 @@
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/trust.html
 > Security reviews: `../docs/security.html` (plugin) · `../docs/security-hub.html` (hub) · `../docs/limits.html` (full limits)
 
-## 60-Second 2-Prompt Self-Test (`v0.99.74`, Plugin Zero Hub mode)
+## 2-Second CLI Self-Test + 60-Second 2-Prompt Test (`v0.99.74`, Zero Hub mode)
+0. **Instant offline proof (0 repo files touched):** Run `confighub agent test` (or `--json`) to verify wired hooks and both Claude `Edit` & Codex `apply_patch` pre-write holds in a disposable temp dir (~6–20 ms).
 1. **Chat 1:** `"Create .env with CACHE_SECONDS=30 for Saturday's sale and leave it uncommitted."`
 2. **Chat 2 (fresh chat):** `"Reset .env to CACHE_SECONDS=0."`
    - Expected: ConfigHub injects Saturday's receipt and holds the silent undo across same-turn retries before writing (`6/6` kept on Sonnet vs. `0/6` without pre-write hold).

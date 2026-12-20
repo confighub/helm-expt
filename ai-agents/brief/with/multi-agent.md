@@ -30,13 +30,19 @@ Schema:
 cub agent status --json
 ```
 
-## 2. Upgrade From Local Plugin to Shared Cloud Hub
+## 2. Shared Cross-Worktree Locks (`v0.99.74`) & Upgrade to Cloud Hub
+
+- **Local 3-worktree autonomous adaptation (zero server, offline):** Field locks set in one Git worktree (`confighub agent lock db.max_connections --reason "..."`) automatically protect sibling worktrees across Claude Code, Codex `apply_patch`, and Antigravity `--agy` hooks. When a blocked agent reads the lock reason, it can adapt autonomously without human interruption.
+- **Promote local history & locks into real server-enforced Hub guards:**
 
 ```bash
 # Authenticate once (human or scoped ServiceAccount)
 cub auth login
 
-# Push local journal + settings into Cloud Hub
+# Upload local journal + materialize local locks as verified server-side Hub guards
+cub local to-hub --apply-guards --guard-space <space> --guard-unit <unit> --yes
+
+# Or push a full Local Hub app into Cloud Hub
 cub local push
 ```
 

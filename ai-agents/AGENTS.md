@@ -15,14 +15,19 @@ Use this surface (`https://confighub.github.io/helm-expt/ai-agents/`) when a use
 
 ## Install Commands (macOS & Linux only)
 
-- **Claude Code (person runs this):**
+- **All detected assistants in one command (Homebrew — Claude Code, Codex CLI, Antigravity):**
+  ```sh
+  brew install confighub/tap/confighub-plugin && confighub agent setup
+  ```
+  - Auto-detects installed assistants on the machine, wires local CLI hooks (preserving existing hooks & Claude marketplace plugins), and runs `confighub agent test` (2-second offline hold self-test, 0 repo files touched). Remove cleanly anytime: `confighub agent setup --remove`.
+- **Claude Code marketplace alternative (person runs this):**
   ```sh
   claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub
   ```
   - Add `--scope project` for a single repository; earlier local chat transcripts are **not** scanned by default (opt in with `CUB_MINI_EARLIER_SESSIONS=lazy` or `=1`; set `CUB_MINI_MODE=team` for strict prod holds).
   - **Marketplace clash check:** Check `claude plugin marketplace list` first; if `confighub` already points to `confighub/confighub-skills`, stop and ask the user before installing.
-- **Codex CLI:** Use the pinned `git clone --depth 1 --branch v0` + `confighub agent setup` flow (fail-closed `SHA256SUMS` binary check; hook wrappers fail open so a bad binary never locks out the editor; no `curl | bash`), then **2. Open `codex`, run `/hooks`, and approve ConfigHub once** (`v0.99.65+` macOS tested · pre-write refusal on `apply_patch` locked fields & reasoned undos; inspect via `~/.codex/confighub/bin/confighub agent changes` without installing `cub`), documented in `https://confighub.github.io/helm-expt/ai-agents/mini.md` and `https://confighub.github.io/helm-expt/ai-agents/docs/codex.html#set-it-up`.
-- **Google Antigravity (native `hooks.json`, `v0.99.74`):** Clone `--branch v0` and symlink `plugins/confighub` into `~/.gemini/config/plugins/confighub` (`confighub mini hook --agy`) — hooks activate immediately with zero `cub` install; for terminal commands use `"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub"` or install `cub` CLI v0.11+ from `https://docs.confighub.com`, documented in `https://confighub.github.io/helm-expt/ai-agents/mini.md`.
+- **Codex CLI:** After `confighub agent setup`, open `codex`, run `/hooks`, and approve ConfigHub once (`v0.99.65+` macOS tested · pre-write refusal on `apply_patch` locked fields & reasoned undos; `v0.99.74` shares field locks across sibling Git worktrees; inspect via `confighub agent changes` without installing `cub`), documented in `https://confighub.github.io/helm-expt/ai-agents/mini.md` and `https://confighub.github.io/helm-expt/ai-agents/docs/codex.html#set-it-up`.
+- **Google Antigravity (native `hooks.json`, `v0.99.74`):** Wired automatically by `confighub agent setup`, or clone `--branch v0` and symlink `plugins/confighub` into `~/.gemini/config/plugins/confighub` (`confighub mini hook --agy`) — hooks activate immediately with zero `cub` install.
 - **Slash commands vs. `cub` CLI:** In Claude Code, start with `/confighub:why` and `/confighub:changes` (no `cub` install needed). For `cub ...` terminal commands and Cloud/Local Hub, install the `cub` CLI v0.11+ from `https://docs.confighub.com` (or run the plugin's bundled `confighub` binary).
 
 ## Operating Rules for Agents
