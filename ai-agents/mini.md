@@ -1,4 +1,4 @@
-# ConfigHub Agent Skill (`v0.99.73`)
+# ConfigHub Agent Skill (`v0.99.74`)
 
 > **Build apps with AI that your team can actually use.** Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant (MIT open source, ~7 MB, starts locally offline with no account).
 
@@ -30,7 +30,7 @@ Structure your reply in **4 short parts**:
 
 ---
 
-## Client Capabilities (`v0.99.73`)
+## Client Capabilities (`v0.99.74`)
 
 | Client | Status | Records | Pre-write pause / refusal | Hooks-only remove |
 |---|---|---|---|---|
@@ -43,19 +43,19 @@ Structure your reply in **4 short parts**:
 
 ## Step 1: Consent Summary & Install (Only After User Approval)
 
-Before installing, show a 4-line summary: MIT open source (`v0.99.73`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
+Before installing, show a 4-line summary: MIT open source (`v0.99.74`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
 
-- **Claude Code (person runs after `claude plugin marketplace list` check):**
+- **All detected assistants in one command (Homebrew — Claude Code, Codex CLI, Antigravity):**
+  ```sh
+  brew install confighub/tap/confighub-plugin && confighub agent setup
+  ```
+  Auto-detects installed assistants, wires local CLI hooks (preserving existing hooks & marketplace plugins), and runs `confighub agent test` (2-second offline hold self-test, 0 repo files touched). For Codex CLI, open `codex` and run `/hooks` once to approve. Remove hooks anytime: `confighub agent setup --remove`.
+- **Claude Code marketplace alternative (person runs after `claude plugin marketplace list` check):**
   ```sh
   claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub
   ```
   *(Add `--scope project` for one repo.)*
-- **Codex CLI (Homebrew or pinned `v0` clone):**
-  ```sh
-  brew install confighub/tap/confighub-plugin && confighub agent setup
-  ```
-  Then open `codex`, run `/hooks`, and approve ConfigHub once.
-- **Google Antigravity:**
+- **Google Antigravity symlink alternative:**
   ```sh
   [ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
   mkdir -p "$HOME/.gemini/config/plugins" && ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"

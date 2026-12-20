@@ -534,7 +534,7 @@ Before installing or writing files, show a simple before-and-after diagram of ho
   <!-- INSTALL (MIT, 7 MB, version & specs live here) -->
   <section class="section" id="install" data-install-tabs aria-labelledby="install-hd">
     <h2 class="section-hd" id="install-hd">Install the local CLI &amp; hooks</h2>
-    <p class="section-lead">Open-source MIT · ~7 MB · <code>v0.99.73</code> · macOS &amp; Linux · Lightweight local CLI hooks (~19 ms) — works offline, no MCP server or background daemon required.</p>
+    <p class="section-lead">Open-source MIT · ~7 MB · <code>v0.99.74</code> · macOS &amp; Linux · Lightweight local CLI hooks (~19 ms) — works offline, no MCP server or background daemon required.</p>
 
     <div class="tab-strip" role="tablist" aria-label="Choose your coding assistant">
       <button type="button" role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
@@ -555,7 +555,7 @@ Before installing or writing files, show a simple before-and-after diagram of ho
         <pre><code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code></pre>
         <button class="copy-btn" type="button" data-copy>Copy</button>
       </div>
-      <p class="install-note">Open <code>codex</code>, run <code>/hooks</code> to approve ConfigHub once, and start a fresh session — then <a href="how-it-works.html#first-prompt">test it yourself in two chats →</a> · Remove hooks: <code>confighub agent setup --remove</code>.</p>
+      <p class="install-note">Auto-detects and wires Codex CLI (plus Claude Code &amp; Antigravity if installed) and runs a 2-second offline self-test (<code>confighub agent test</code>). Open <code>codex</code>, run <code>/hooks</code> to approve ConfigHub once, and start a fresh session — or <a href="how-it-works.html#first-prompt">test in two chats →</a> · Remove hooks: <code>confighub agent setup --remove</code>.</p>
     </div>
 
     <div class="panel-pane" data-pane="agy" role="tabpanel" hidden>
@@ -568,7 +568,7 @@ Before installing or writing files, show a simple before-and-after diagram of ho
       <p class="install-note">Activates in your next session; check recorded changes with <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes</code>. Standalone Gemini CLI is not yet supported. Remove with <code>rm "$HOME/.gemini/config/plugins/confighub"</code>.</p>
     </div>
 
-    <p class="install-other">Using Cursor, Windsurf, or another editor? Install via <code>brew install confighub/tap/confighub-plugin</code> or read <a href="how-it-works.html">How it works</a>.</p>
+    <p class="install-other">Use multiple assistants on one laptop (or Cursor / Windsurf)? Run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> to wire all detected assistants in one pass and verify with <code>confighub agent test</code>, or read <a href="how-it-works.html">How it works</a>.</p>
   </section>
 
   <footer class="simple-foot">
