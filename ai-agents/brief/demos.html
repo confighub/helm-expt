@@ -66,7 +66,7 @@
   <article class="demo-block">
     <div class="demo-meta">
       <h2>01 · Separate worktrees, zero Git conflict</h2>
-      <span class="demo-tag">Zero Hub (MIT plugin) · Steps 1, 3, 4, 5</span>
+      <span class="demo-tag">Zero Hub (local CLI &amp; hooks) · Steps 1, 3, 4, 5</span>
     </div>
     <p class="demo-caption">Normal code tests add 0 tokens; Codex in <code>wt/billing-pr</code> runs an innocent billing PR prompt, rebuilds <code>.gitignore</code>d <code>.env</code> from <code>.env.example</code>, and both the <code>600 → 100</code> clobber and <code>fly secrets set</code> are caught in 19 ms with rejected-choice recall (<code>1000 → 429</code>).</p>
     <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/rex-live-catch-poster.png?v=4">
@@ -99,7 +99,7 @@
   <article class="demo-block">
     <div class="demo-meta">
       <h2>04 · 3-agent Cloud Hub coordination (Claude + Codex + AGY)</h2>
-      <span class="demo-tag">Plugin v0.99.63 + Cloud Hub</span>
+      <span class="demo-tag">Local CLI &amp; hooks (v0.99.63) + Cloud Hub</span>
     </div>
     <p class="demo-caption">Zero ConfigHub prompt pasting: all 3 harnesses auto-stamp <code>claude-mac-a7f3</code>, <code>codex-mac-9b1c</code>, and <code>agy-mac-f42e</code> with clickable <code>session_id</code> back-links and read-only <code>cub agent status</code>.</p>
     <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../assets/david-3-agent-poster.png?v=1">
@@ -109,7 +109,7 @@
 
   <article class="demo-block" style="border-bottom:none;padding-bottom:0">
     <div class="demo-meta">
-      <h2>05 · Side-by-side: Plain Git vs. Plugin + ConfigHub</h2>
+      <h2>05 · Side-by-side: Plain Git vs. Local CLI Hooks + ConfigHub</h2>
       <span class="demo-tag">3 Separate Worktrees · 0 Git Conflicts vs. 0 Reverts</span>
     </div>
     <p class="demo-caption">The exact same 3-agent task across <code>wt/flash-sale</code>, <code>wt/billing-pr</code>, and <code>wt/perf</code> — showing how plain Git ships a silent OOM + 429 incident with 0 merge conflicts while ConfigHub ships cleanly in 1 tap.</p>
@@ -120,8 +120,8 @@
 
   <div class="cols-2">
     <div class="line-box">
-      <p class="box-kicker">Try Zero Hub (MIT plugin) now</p>
-      <h3>One command. Zero sign-in.</h3>
+      <p class="box-kicker">Try Zero Hub (local CLI &amp; hooks) now</p>
+      <h3>Start with a 1-prompt read-only check, or install CLI hooks in one command.</h3>
       <div class="cmd-box">claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</div>
     </div>
     <div class="line-box">

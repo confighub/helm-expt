@@ -145,8 +145,8 @@
     <li>
       <span class="num-id">03</span>
       <div class="num-body">
-        <h2>Agents — Config memory in ~19 ms hooks, lower token burn</h2>
-        <p>One 7 MB open-source (MIT) binary sits under Claude Code, Codex CLI, and Antigravity. Normal code edits incur <strong>0 extra tokens</strong>; conflicting config writes pause and quote who set the value and why (<code>144/190 → 0/190</code> silent reverts).</p>
+        <h2>Agents — Zero-install check → ~19 ms CLI hooks, shared signals</h2>
+        <p>Start with a zero-install read-only prompt (<code>mini.md</code>) to inspect one concrete risk in your repo first. When ready for protection, one 7 MB open-source (MIT) binary registers lightweight CLI hooks under Claude Code, Codex CLI, and Antigravity — no MCP server required. Parallel chats and worktrees coordinate through shared config signals and recorded reasons, causing <strong>0% silent reverts</strong> (<code>144/190 → 0/190</code>) with <strong>0 extra tokens</strong> on normal code edits.</p>
       </div>
     </li>
     <li>
@@ -168,7 +168,7 @@
   <div class="mech-box">
     <p class="box-kicker">How it works — and why it beats prompt rules or plain Git</p>
     <h3>Three deterministic layers — zero prompt bloat</h3>
-    <p><strong>1. Local hooks &amp; ledger (~19 ms):</strong> Native <code>PreToolUse</code> / <code>PostToolUse</code> hooks record every config edit (value, actor, plain-English reason) into <code>.agent-config-record</code>. Only conflicting config writes or direct prod CLIs pause — normal code edits pass straight through with zero added tokens.</p>
+    <p><strong>1. Local CLI hooks &amp; shared ledger (~19 ms, no MCP server):</strong> Start with a zero-install read-only check, then register native <code>PreToolUse</code> / <code>PostToolUse</code> CLI hooks that record every config edit (value, actor, plain-English reason) into <code>.agent-config-record</code>. Parallel agents coordinate through those shared config signals — only conflicting writes or direct prod CLIs pause, while normal code edits pass straight through with zero added tokens.</p>
     <p><strong>2. In-memory staging proxy &amp; preview slots:</strong> <code>cub env preview</code> isolates variants locally, and <code>cub env share --mode test --proxy</code> forwards staging requests without ever writing raw credentials to disk.</p>
     <p><strong>3. Hub governance when teams arrive:</strong> Promoting to <a href="https://hub.confighub.com">Cloud Hub</a> adds server-enforced <code>ServiceAccount</code> RBAC (HTTP <code>403</code> on agent self-approval), atomic <code>ChangeSet</code>s, and immutable digest-pinned OCI delivery across fleets.</p>
   </div>

@@ -59,7 +59,7 @@
   <article class="demo-block">
     <div class="demo-meta">
       <h2>Watch it happen (20 seconds)</h2>
-      <span class="demo-tag">Plugin (Zero Hub mode) + OSC 7501</span>
+      <span class="demo-tag">Zero Hub (local CLI &amp; hooks) + OSC 7501</span>
     </div>
     <p class="demo-caption">Pane 1 raises <code>RATE_LIMIT</code> to 600 for checkout. Later, Pane 4 works on a billing PR in another worktree, tries to reset <code>.env</code> back to 100, and tries to run <code>fly secrets set</code> on prod. ConfigHub stops both before disk, flashes Rex's badge, and pings your phone.</p>
     <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/rex-live-catch-poster.png?v=4">
@@ -71,8 +71,8 @@
     <li>
       <span class="num-id">01</span>
       <div class="num-body">
-        <h2>Install the local plugin (no account, no server)</h2>
-        <p>Works underneath Claude Code, Codex CLI, and Antigravity in <strong>Plugin (Zero Hub mode)</strong>. Normal code edits pass straight through with zero overhead.</p>
+        <h2>Install the local CLI &amp; hooks (no account, no MCP server)</h2>
+        <p>Works underneath Claude Code, Codex CLI, and Antigravity in <strong>Zero Hub mode</strong> (lightweight ~19 ms CLI hooks, zero background daemon). Normal code edits pass straight through with zero overhead.</p>
       </div>
     </li>
     <li>
@@ -93,7 +93,7 @@
 
   <div class="snip">
     <div class="snip-hd">
-      <span>Step 1 · Install plugin</span>
+      <span>Step 1 · Install local CLI &amp; hooks</span>
       <button type="button" data-copy-target="cmd-rex-install">Copy</button>
     </div>
     <pre><code id="cmd-rex-install">claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; \
