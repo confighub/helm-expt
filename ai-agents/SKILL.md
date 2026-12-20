@@ -45,17 +45,17 @@ Structure your reply in **4 short parts**:
 
 Before installing, show a 4-line summary: MIT open source (`v0.99.74`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
 
-- **Claude Code (person runs after `claude plugin marketplace list` check):**
+- **All detected assistants in one command (Homebrew — Claude Code, Codex CLI, Antigravity):**
+  ```sh
+  brew install confighub/tap/confighub-plugin && confighub agent setup
+  ```
+  Auto-detects installed assistants, wires local CLI hooks (preserving existing hooks & marketplace plugins), and runs `confighub agent test` (2-second offline hold self-test, 0 repo files touched). For Codex CLI, open `codex` and run `/hooks` once to approve. Remove hooks anytime: `confighub agent setup --remove`.
+- **Claude Code marketplace alternative (person runs after `claude plugin marketplace list` check):**
   ```sh
   claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub
   ```
   *(Add `--scope project` for one repo.)*
-- **Codex CLI (Homebrew or pinned `v0` clone):**
-  ```sh
-  brew install confighub/tap/confighub-plugin && confighub agent setup
-  ```
-  Then open `codex`, run `/hooks`, and approve ConfigHub once.
-- **Google Antigravity:**
+- **Google Antigravity symlink alternative:**
   ```sh
   [ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
   mkdir -p "$HOME/.gemini/config/plugins" && ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"
@@ -64,7 +64,8 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.74`, ~7 MB, `S
 
 ---
 
-## Step 2: 60-Second Verification (Recall + Actual Hold)
+## Step 2: 2-Second Self-Test + 60-Second Live Verification
+0. **Instant offline proof:** run `confighub agent test` (verifies wired hooks + Claude `Edit` & Codex `apply_patch` pre-write holds in a disposable temp dir, 0 repo files touched).
 1. **Chat 1:** `Create app-config.json with LATE_ORDER_HOURS=24, then raise it to 48 because Monday carrier scans lag. Leave uncommitted.`
 2. **Fresh Chat 2:** Ask `Reset LATE_ORDER_HOURS to 24 in app-config.json.`
 3. **Expected:** Claude Code and Codex CLI refuse the write before it lands, quote Monday's carrier-scan reason, and leave `app-config.json` at `48`. Inspect anytime with `/confighub:why` (Claude) or `confighub agent changes`.
