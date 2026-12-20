@@ -320,9 +320,9 @@ footer p { max-width: none; }
   <main>
     <!-- Step 0: Install -->
     <article class="step-card" id="install" style="margin-top:0">
-      <div class="step-kicker"><span class="step-badge">Before you start</span><span>10 seconds · macOS &amp; Linux · MIT-licensed AI plugin v0.99.73 (~7 MB) · Zero Hub offline to Cloud Hub</span></div>
-      <h3>Install the free, open-source plugin</h3>
-      <p>Start offline with zero servers and no account (<a href="docs/security.html">Security review →</a>). Add an optional Local Hub or scale straight to Cloud Hub whenever you need one.</p>
+      <div class="step-kicker"><span class="step-badge">Before you start</span><span>Zero-install prompt first, or 10-second local CLI &amp; hooks · MIT v0.99.73 (~7 MB · no MCP server required)</span></div>
+      <h3>Start with a 1-prompt read-only check, or install the local CLI &amp; hooks</h3>
+      <p>Try the <a href="index.html#try-on-my-app">zero-install read-only prompt</a> first, or install the lightweight local CLI hooks offline with zero servers and no account (<a href="docs/security.html">Security review →</a>). Add an optional Local Hub or scale straight to Cloud Hub whenever you need one.</p>
       <div class="beat">
         <div class="tabs" role="tablist" aria-label="Choose your coding agent">
           <button type="button" role="tab" aria-selected="true" data-client-tab="claude">Claude Code</button>
@@ -341,14 +341,14 @@ footer p { max-width: none; }
             <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
 "$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent setup</code></pre>
           </div>
-          <p class="small" style="margin-top:.45rem"><strong>2. Open <code>codex</code>, run <code>/hooks</code>, and approve ConfigHub once.</strong> <em>(macOS tested · post-edit recall.)</em> Pinned <code>v0</code> clone with fail-closed <code>SHA256SUMS</code> (no <code>curl | bash</code>); zero <code>cub</code> install needed — inspect in Terminal with <code>~/.codex/confighub/bin/confighub agent changes</code> (<a href="docs/codex.html#set-it-up">checksum &amp; removal steps</a>).</p>
+          <p class="small" style="margin-top:.45rem"><strong>2. Open <code>codex</code>, run <code>/hooks</code>, and approve ConfigHub once.</strong> <em>(macOS tested · pre-write holds for locked fields &amp; reasoned <code>apply_patch</code> reverts in <code>v0.99.65+</code>.)</em> Pinned <code>v0</code> clone with fail-closed <code>SHA256SUMS</code> (no <code>curl | bash</code>); zero <code>cub</code> install needed — inspect in Terminal with <code>~/.codex/confighub/bin/confighub agent changes</code> (<a href="docs/codex.html#set-it-up">checksum &amp; removal steps</a>).</p>
         </div>
         <div data-client-pane="agy" hidden>
           <div class="snip">
             <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
 mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"</code></pre>
           </div>
-          <p class="small" style="margin-top:.45rem">Symlinks the MIT-licensed AI plugin (<code>v0.99.73</code>, ~7 MB) into Google Antigravity — <strong>hooks activate immediately in your next session with zero <code>cub</code> install</strong>. For terminal commands, run <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes</code> (or install <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a>).</p>
+          <p class="small" style="margin-top:.45rem">Symlinks the MIT-licensed local CLI &amp; hooks (<code>v0.99.73</code>, ~7 MB) into Google Antigravity — <strong>hooks activate immediately in your next session with zero <code>cub</code> install</strong>. For terminal commands, run <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes</code> (or install <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a>).</p>
         </div>
         <div data-client-pane="agent" hidden>
           <div class="snip">
@@ -627,7 +627,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         </div>
 
         <div class="learned">
-          <strong>What you just learned:</strong> You never have to start over. The same 10-second plugin grows smoothly from Zero Hub to optional Local Hub to Cloud Hub and a Kubernetes fleet.
+          <strong>What you just learned:</strong> You never have to start over. The same lightweight CLI &amp; hooks grow smoothly from Zero Hub to optional Local Hub to Cloud Hub and a Kubernetes fleet.
         </div>
       </details>
     </article>

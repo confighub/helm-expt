@@ -228,7 +228,7 @@ footer > a:first-child { font-weight: 650; }
 
     <div class="setup-box" id="setup">
       <div class="setup-head">
-        <p class="setup-title">Add ConfigHub to Claude Code, Codex, or Antigravity (macOS &amp; Linux · MIT-licensed AI plugin v0.99.73 · Zero Hub offline to Cloud Hub)</p>
+        <p class="setup-title">Add ConfigHub CLI &amp; hooks to Claude Code, Codex, or Antigravity (macOS &amp; Linux · MIT v0.99.73 · Zero-install prompt first, or local CLI hooks offline — no MCP server required)</p>
         <div class="tabs" role="group" aria-label="Choose your coding agent">
           <button type="button" data-set-client="claude" aria-pressed="true" aria-label="Claude Code">Claude Code</button><span class="sr-sep"> · </span>
           <button type="button" data-set-client="codex" aria-pressed="false" aria-label="Codex CLI">Codex CLI</button><span class="sr-sep"> · </span>
@@ -260,7 +260,7 @@ footer > a:first-child { font-weight: 650; }
           <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
 mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"</code></pre>
         </div>
-        <p class="small" style="margin:.35rem 0 0">Symlinks the MIT-licensed ConfigHub plugin into Google Antigravity — <strong>hooks activate immediately in your next session with zero <code>cub</code> install</strong>. For terminal commands, run <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes</code> (or install <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a>). (<a href="mini.md">Agent setup via <code>mini.md</code></a> · <a href="docs/security.html">Security review →</a>)</p>
+        <p class="small" style="margin:.35rem 0 0">Symlinks ConfigHub’s MIT local CLI &amp; hooks into Google Antigravity — <strong>hooks activate immediately in your next session with zero <code>cub</code> install</strong>. For terminal commands, run <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes</code> (or install <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a>). (<a href="mini.md">Agent setup via <code>mini.md</code></a> · <a href="docs/security.html">Security review →</a>)</p>
       </div>
     </div>
 
@@ -274,9 +274,9 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
   </header>
 
   <section class="story" id="remember">
-    <p class="tag">01 · Zero Hub (plugin alone) · Start offline · Zero servers, zero account</p>
+    <p class="tag">01 · Zero Hub (local CLI &amp; hooks) · Start offline · Zero servers, zero account</p>
     <h2>Find out why a setting changed—across fresh chats</h2>
-    <p class="problem">Git shows the edit after you commit. The plugin keeps your request with every supported edit in <code>~/.confighub</code> right away (and can optionally backfill your last 30 days of local Claude Code sessions when you opt in).</p>
+    <p class="problem">Git shows the edit after you commit. ConfigHub’s local CLI hooks keep your request with every supported edit in <code>~/.confighub</code> right away (and can optionally backfill your last 30 days of local Claude Code sessions when you opt in).</p>
 
     <details class="adv-details" id="backfill-first" style="margin:.9rem 0 1.25rem">
       <summary>Already have a real mystery in <code>.env.local</code>? Optional 30-day backfill (opt-in)</summary>
@@ -305,7 +305,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
           </div>
           <p class="small only-claude">ConfigHub automatically supplies the recorded change and reason to your fresh chat. You can also inspect it directly with <code>/confighub:why cache</code>.</p>
           <p class="small only-codex">You can also inspect the record in Terminal with <code>cub agent changes</code> (or <code>~/.codex/confighub/bin/confighub agent changes</code>).</p>
-          <p class="small only-agy">Antigravity reads the recorded change and reason from the plugin automatically (zero <code>cub</code> install needed), or inspect in Terminal with <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent why cache</code> (or <code>cub agent why cache</code> once <code>cub</code> CLI is installed).</p>
+          <p class="small only-agy">Antigravity reads the recorded change and reason from the local hooks automatically (zero <code>cub</code> install needed), or inspect in Terminal with <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent why cache</code> (or <code>cub agent why cache</code> once <code>cub</code> CLI is installed).</p>
         </li>
       </ol>
 
@@ -342,7 +342,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         </tbody>
       </table>
     </details>
-    <p class="story-foot">More detail: <a href="docs/try-the-plugin.html#try-it-in-five-minutes">Five-minute plugin guide</a> · <a href="stories.html#first-experiences">Audited first-use stories</a> · <a href="docs/evidence.html">Measured runs with and without the plugin</a></p>
+    <p class="story-foot">More detail: <a href="docs/try-the-plugin.html#try-it-in-five-minutes">Five-minute quickstart</a> · <a href="stories.html#first-experiences">Audited first-use stories</a> · <a href="docs/evidence.html">Measured runs with and without ConfigHub</a></p>
   </section>
 
   <section class="story" id="preview">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Composable plugins and integrations for ConfigHub: Claude Code, Codex, Google Antigravity, nono, Daytona, Vercel, Fly, AWS Parameter Store, Vault, OpenTelemetry, and cub plugins.">
+<meta name="description" content="Composable CLI hooks, sandboxes, and delivery integrations for ConfigHub: Claude Code, Codex, Google Antigravity, nono, Daytona, Vercel, Fly, AWS Parameter Store, Vault, OpenTelemetry, and cub extensions.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Integrations · ConfigHub for coding agents</title>
 <script src="assets/init.js"></script>
@@ -36,7 +36,7 @@
     <div>
       <p class="kicker">Composable ecosystem · Honest status on every integration</p>
       <h1>Integrations, sandboxes, and delivery tools</h1>
-      <p class="lead">ConfigHub hands each job to the tool built for it. Combine an agent or sandbox plugin with a <a href="starters.html">starter</a> and a delivery plugin, such as <strong>nono + Vercel starter</strong> for a sandboxed agent shipping approved settings to Vercel.</p>
+      <p class="lead">ConfigHub hands each job to the tool built for it — starting with a zero-install read-only prompt and lightweight CLI hooks (no MCP server required). Combine an agent or sandbox integration with a <a href="starters.html">starter</a> and a delivery target, such as <strong>nono + Vercel starter</strong> for a sandboxed agent shipping approved settings to Vercel.</p>
     </div>
     <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -44,7 +44,7 @@
 
 <section id="catalog">
   <h2>Browse by role</h2>
-  <p>Filter plugins by where they sit in your workflow. Status badges come directly from tested runs in <a href="docs/integrations.html">integrations.md</a>.</p>
+  <p>Filter integrations by where they sit in your workflow. Status badges come directly from tested runs in <a href="docs/integrations.html">integrations.md</a>.</p>
   <div class="filter-bar" data-filter-group="plugins" role="group" aria-label="Filter plugins">
     <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
     <button type="button" class="chip" data-filter="agent" aria-pressed="false">Agents &amp; Sandboxes</button>
@@ -56,19 +56,19 @@
   <div class="grid3" data-filter-target="plugins">
     <div class="card" data-tags="agent">
       <span class="badge ok">Works</span>
-      <h3>Claude Code plugin</h3>
-      <p class="small">Session hooks, pre-edit undo warnings, <code>/confighub:why</code>, MCP guardrails, and opt-in local previews.</p>
-      <p class="small"><a href="plugin.html">Plugin guide</a></p>
+      <h3>Claude Code CLI hooks</h3>
+      <p class="small">Lightweight session hooks (~19 ms, no MCP server required), pre-edit undo holds, <code>/confighub:why</code>, optional MCP guardrails, and opt-in local previews.</p>
+      <p class="small"><a href="plugin.html">Local CLI &amp; hooks guide</a></p>
     </div>
     <div class="card" data-tags="agent">
       <span class="badge ok">Works</span>
-      <h3>Codex CLI setup</h3>
-      <p class="small">Post-edit recording for <code>apply_patch</code> and CLI commands, plus app-scoped launchers for safe previews.</p>
+      <h3>Codex CLI hooks</h3>
+      <p class="small">Pre-write holds for locked fields &amp; reasoned <code>apply_patch</code> reverts (<code>v0.99.65+</code>), plus app-scoped launchers for safe previews.</p>
       <p class="small"><a href="docs/codex.html#set-it-up">Codex setup</a></p>
     </div>
     <div class="card" data-tags="agent">
       <span class="badge ok">Works</span>
-      <h3>Google Antigravity plugin</h3>
+      <h3>Google Antigravity hooks</h3>
       <p class="small">Drop into <code>~/.gemini/config/plugins/confighub</code> with native <code>hooks.json</code> (<code>confighub mini hook --agy</code>) for cross-worktree memory, undo guards, and global <code>cub agent halt</code>.</p>
       <p class="small"><a href="docs/examples/walkthroughs/story-35-cross-console-swarms.html">Story 35 (Cross-console swarms)</a> · <a href="mini.md"><code>mini.md</code></a></p>
     </div>

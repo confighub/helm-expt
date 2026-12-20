@@ -59,7 +59,7 @@
   </div>
 
   <h2 class="section-hd" id="self-test">60-second 2-prompt self-test (<code>v0.99.73</code>)</h2>
-  <p class="section-sub">Verify cross-session recall and the pre-write undo hold yourself in one minute right after installing Plugin (Zero Hub mode) — zero servers or accounts required.</p>
+  <p class="section-sub">Verify cross-session recall and the pre-write undo hold yourself in one minute right after installing ConfigHub’s local CLI &amp; hooks (Zero Hub mode) — zero servers, no MCP server, and no accounts required.</p>
 
   <div class="prompt-pair">
     <div class="prompt-box">
@@ -141,11 +141,11 @@
     <summary>Honest parity, second-cohort check, and methodology caveats</summary>
     <p><strong>Parity cohort (12 ties):</strong> When repos had strict handwritten <code>CLAUDE.md</code> rules and per-tool allowlists, plain tools tied ConfigHub on 12 items (including <code>20/20</code> on leaving prod alone and commit reasons).</p>
     <p><strong>Default-guardrail cohort (missing/unread rules):</strong> Without handwritten rules, plain tools dropped to <code>0/20</code> on prod holds, <code>0/20</code> on recording reasons, <code>0/20</code> on risky MCP gates, and <code>1/20</code> on duplicate refunds — vs. <strong><code>20/20</code></strong> with ConfigHub.</p>
-    <p><strong>Caveats:</strong> Vendor-run benchmark (Nov 2026, 440 sessions across two models; includes 190 pre-deploy conflict checks per arm: 0/190 silent undos with plugin vs. 144/190 without). Treat small cells (4–20 runs) as directional rather than statistical guarantees. Local trace signing can be disabled with <code>CUB_MINI_SIGN=0</code> and does not stop a compromised host OS from removing or re-signing local files.</p>
+    <p><strong>Caveats:</strong> Vendor-run benchmark (Nov 2026, 440 sessions across two models; includes 190 pre-deploy conflict checks per arm: 0/190 silent undos with ConfigHub’s local CLI hooks vs. 144/190 without). Treat small cells (4–20 runs) as directional rather than statistical guarantees. Local trace signing can be disabled with <code>CUB_MINI_SIGN=0</code> and does not stop a compromised host OS from removing or re-signing local files.</p>
   </details>
 
   <h2 class="section-hd" id="threat-model">Threat model &amp; audit verification</h2>
-  <p class="section-sub">What each boundary enforces — and what it explicitly does not stop (<a href="../docs/security.html">Plugin security review</a> · <a href="../docs/security-hub.html">Hub security review</a>).</p>
+  <p class="section-sub">What each boundary enforces — and what it explicitly does not stop (<a href="../docs/security.html">Local CLI &amp; hooks security review</a> · <a href="../docs/security-hub.html">Hub security review</a>).</p>
 
   <div class="table-scroll">
 <table class="tbl-clean">
