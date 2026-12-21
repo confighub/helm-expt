@@ -5,9 +5,9 @@ Every runbook is paired with a clean human walkthrough page (`.html`) and 15-sec
 
 ## One Product, One Flow — Sandbox = Compute, Space = Durable Context
 
-- **Global OOTB (Claude / Codex / Antigravity):** `confighub agent setup` (or `claude plugin install confighub@confighub`), then work normally.
-- **Non-Global Space (zero edits to `~/.claude` or `~/.codex`):** `confighub agent run claude --space <SPACE> --test` — scopes ephemeral session hooks and makes local `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and YAML decisions/locks durable in `<SPACE>` (Zero Hub offline, or verified against Local/Cloud Hub).
-- **Sandboxes (`nono`, Coder, Daytona):** pair OS/container isolation with a ConfigHub Space (`brief/with/nono.md` or `brief/with/coder.md`) so decisions survive teardown and coordinate across containers.
+- **Global OOTB (Claude / Codex / Antigravity):** `confighub agent setup` (or `claude plugin install confighub@confighub`, or `cub plugin install confighubai/confighub-mini-plugin` for existing `cub` users), then work normally.
+- **Non-Global Space (zero edits to `~/.claude` or `~/.codex`):** `confighub agent run claude --space <SPACE> --test` — scopes ephemeral session hooks and makes local `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and `AppConfig/YAML` decisions/locks durable in `<SPACE>` (Zero Hub offline, or promoted directly via `cub local to-hub --space <SPACE> --yes`).
+- **Sandboxes (`nono`, Coder, Daytona):** pair OS/container isolation with a ConfigHub Space (`brief/with/nono.md`, `brief/with/coder.md`, or runnable `examples/attach/daytona`) so decisions survive teardown and coordinate across containers.
 
 ## Available Runbooks (9)
 
@@ -28,6 +28,10 @@ Every runbook is paired with a clean human walkthrough page (`.html`) and 15-sec
 > **Agents — read-only first:** Follow `mini.md` Step 0 (inspect filenames only, never read `.env*`/secrets) and show the Step 2 Consent Card before asking the human to install or running `cub repo attach`. Inside Claude Code, `/confighub:why`, `/confighub:changes`, `/confighub:inventory`, and `/confighub:staging` work without `cub` on `$PATH`; for terminal commands, use Homebrew (`brew install confighub/tap/confighub-plugin` -> `confighub ...`) or `cub` CLI v0.11+ (`https://docs.confighub.com`).
 
 ```bash
+# Existing cub v0.11+ users (one command — adds cub agent/env/repo/local/bundle/mini)
+cub plugin install confighubai/confighub-mini-plugin
+
+# Or Claude Code marketplace (zero cub required)
 claude plugin marketplace add confighubai/confighub-mini-plugin
 claude plugin install confighub@confighub
 
