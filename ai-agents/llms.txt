@@ -1,6 +1,6 @@
 # ConfigHub Agentic Tools — Durable Configuration for Coding Agents
 
-> **Current plugin release: `v0.99.76`** (`https://github.com/confighubai/confighub-mini-plugin`, MIT, ~7 MB/platform) — the open-source developer entrance to **ConfigHub** (`https://confighub.com` · Cloud Hub `https://hub.confighub.com`). **One product, one flow:** a sandbox (`nono`, Coder, Daytona, worktree) is disposable compute; a **ConfigHub Space** is the durable context where local `.env`, TOML, YAML, and JSON decisions and locks live from Zero Hub to Cloud Hub.
+> **Current plugin release: `v0.99.77`** (`https://github.com/confighubai/confighub-mini-plugin`, MIT, ~7 MB/platform) — the open-source developer entrance to **ConfigHub** (`https://confighub.com` · Cloud Hub `https://hub.confighub.com`). **One product, one flow:** a sandbox (`nono`, Coder, Daytona, worktree) is disposable compute; a **ConfigHub Space** is the durable context where local `.env`, TOML, YAML, and JSON decisions and locks live from Zero Hub to Cloud Hub.
 
 > **Apps · Access · Agents:** Getting an AI-built prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping AI agents from undoing each other's config changes is harder.
 
@@ -20,7 +20,7 @@
 - **Named previews & human-approved production (Hub):** `first-look.html#try-a-change-in-my-app` · `hub.html` · `docs/approvals.html` (`cub changeorder list` → `cub variant approve --change-order BASE/ORDER`).
 - **Kubernetes / Helm fleet operations:** use the Kubernetes Workshop at `https://confighub.github.io/helm-expt/site/llms.txt` (Redis handoff: `https://confighub.github.io/helm-expt/site/redis-walkthrough.html#local-to-shared`).
 
-## Client Capabilities & Honest Boundaries (`v0.99.76`)
+## Client Capabilities & Honest Boundaries (`v0.99.77`)
 
 Canonical matrix: `docs/how-it-works.html#client-capabilities` and `how-it-works.html#client-capabilities`.
 
@@ -43,12 +43,12 @@ Canonical matrix: `docs/how-it-works.html#client-capabilities` and `how-it-works
 
 ## Canonical CLI Groups (`cub <noun> <verb>` / `confighub <noun> <verb>`)
 
-- `cub agent`: `why`, `changes`, `card`, `lock` (shared across sibling Git worktrees & local Spaces in `v0.99.76`), `run` (`--space <SPACE> --test`, non-global session-scoped hooks), `undo`, `status`, `halt`, `permissions`, `checks`, `setup`, `test`, `mcp` (strictly read-only local stdio MCP: `repo_fit_check`, `config_why`, `config_changes`, `preview_status`, `available_connections`)
+- `cub agent`: `why`, `changes`, `card`, `lock` (shared across sibling Git worktrees & local Spaces in `v0.99.77`), `run` (`--space <SPACE> --test`, non-global session-scoped hooks), `undo`, `status`, `halt`, `permissions`, `checks`, `setup`, `test`, `mcp` (strictly read-only local stdio MCP: `repo_fit_check`, `config_why`, `config_changes`, `preview_status`, `available_connections`)
 - `cub env`: `share`, `join`, `exec`, `preview`, `shell`, `try`
 - `cub repo`: `attach`, `inventory`, `review`, `adopt`, `deliver`, `rollback`, `drift`, `starter`, `starter-export`
 - `cub bundle`: `init`, `validate`, `build`, `inspect`, `podspec` (K8s 1.36+ `volumes[].image`)
 - `cub changeorder` / `cub variant approve`: `cub changeorder list`, `cub variant approve --change-order BASE/ORDER`
-- `cub local`: `start`, `stop`, `status`, `open`, `staging`, `push`, `to-hub`, `uninstall`
+- `cub local`: `start`, `stop`, `status`, `open`, `staging`, `push`, `to-hub` (promotes Kubernetes YAML + all structured `AppConfig/*` formats: `.env`, `.properties`, `AppConfig/YAML` incl. `configHub.configSchema`/`configName`, `.toml`, `.json`/`.jsonc`, `.ini`, plus schema-aware `--apply-guards`), `uninstall`
 - `cub secret`: `confighub/cub-secret` preview plugin (`cub secret list` indexes ESO `ExternalSecret` / CSI `SecretProviderClass` refs without plaintext values)
 - Claude Code slash commands: `/confighub:help`, `/confighub:why`, `/confighub:changes`, `/confighub:inventory`, `/confighub:staging`, `/confighub:to-hub`
 
