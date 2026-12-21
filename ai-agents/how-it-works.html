@@ -277,14 +277,18 @@
       <li><strong>Model context note:</strong> when ConfigHub recalls a past reason into a fresh chat, that recalled text enters your AI provider’s chat context.</li>
     </ul>
     <p style="margin-top:1rem"><strong>Prefer not to install hooks globally into <code>~/.claude</code> or <code>~/.codex</code>?</strong> Use a <strong>non-global ConfigHub Space</strong> — a sandbox (<code>nono</code>, Coder, Daytona, worktree) is disposable compute, while a <strong>Space</strong> is the durable context where your local <code>.env</code>, <code>pyproject.toml</code>, <code>config.toml</code>, <code>wrangler.jsonc</code>, and YAML decisions and locks live from Zero Hub to Cloud Hub:</p>
-    <div class="cmd-list"><pre><code># Launch Claude or Codex inside a Space with ephemeral session hooks (zero global ~/.claude or ~/.codex edits)
+    <div class="cmd-list"><pre><code># Existing cub v0.11+ user? Add the plugin in one line:
+cub plugin install confighubai/confighub-mini-plugin
+
+# Launch Claude or Codex inside a Space with ephemeral session hooks (zero global ~/.claude or ~/.codex edits)
 confighub agent run claude --space shop-staging --test
 
-# Inspect, lock, or recall decisions in that Space from any folder or worktree
+# Inspect, lock, recall, or promote decisions (.env, TOML, AppConfig/YAML, JSON/JSONC, INI) in that Space
 confighub agent card --space shop-staging
 confighub agent lock DB_MAX_CONNS --space shop-staging --reason "RDS connection ceiling"
-confighub agent why DB_MAX_CONNS --space shop-staging</code></pre></div>
-    <p>Using containers or kernel sandboxes? See the matching <a href="brief/with/coder.html">Coder workspaces guide</a> and <a href="brief/with/nono.html"><code>nono</code> OS sandbox guide</a>.</p>
+confighub agent why DB_MAX_CONNS --space shop-staging
+cub local to-hub --space shop-staging --yes</code></pre></div>
+    <p>Using containers or kernel sandboxes? See the matching <a href="brief/with/coder.html">Coder workspaces guide</a>, <a href="brief/with/nono.html"><code>nono</code> OS sandbox guide</a>, and runnable <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/daytona" target="_blank" rel="noopener">Daytona sandbox example ↗</a>.</p>
   </section>
 
   <!-- Q3 -->
@@ -322,7 +326,10 @@ claude plugin uninstall confighub@confighub
 confighub agent setup --remove
 
 # Google Antigravity
-rm -f "$HOME/.gemini/config/plugins/confighub"</code></pre></div>
+rm -f "$HOME/.gemini/config/plugins/confighub"
+
+# cub CLI plugin
+cub plugin uninstall confighub-mini-plugin</code></pre></div>
     <p>If you also want to erase recorded local history: <code>rm -rf ~/.confighub/agent-changes</code>.</p>
   </section>
 

@@ -4,8 +4,10 @@ Human guide: `https://confighub.github.io/helm-expt/ai-agents/brief/with/helm-fl
 Full 8-slide narrative: `https://confighub.github.io/helm-expt/ai-agents/brief/factory-deck.html`
 Target: Execute post-install operational writes (CVE remediation, CPU/memory rightsizing, policy-gated multi-cluster rollouts) through ConfigHub's API & ChangeSets while keeping production approvals strictly human.
 
-## 1. Core Architectural Rule
+## 1. Core Architectural Rule & One-Line `cub` Plugin Install
 
+- **Install once for existing `cub` + GitOps (Flux / Argo CD / Sveltos) users:** `cub plugin install confighubai/confighub-mini-plugin` adds `cub agent`, `cub env`, `cub repo`, `cub local`, and `cub bundle` right alongside built-in `cub` fleet commands.
+- **Start locally in a GitOps repo (Zero Hub → Hub):** Launch an agent non-globally inside a durable Space (`cub agent run claude --space fleet-staging --test`), lock tuned `values.yaml` / `AppConfig/YAML` / K8s fields (`cub agent lock`), and graduate local edits + schema-aware guards directly into a Hub Space via `cub local to-hub --space fleet-staging --apply-guards --guard-space <space> --guard-unit <unit> --yes`.
 - **Install vs. Operate:** Helm and Git install and package applications; ConfigHub owns post-install operational writes, protected field overrides, and cross-fleet promotion.
 - **Write Plane:** Always write via the ConfigHub API / `cub` CLI (`cub function set`, `cub draft`, `cub changeset`) — never pull/push Git locally to make operational edits.
 - **Human Gate:** Agent credentials (`ServiceAccount`) can query, draft, dry-run, and open ChangeSets/ChangeOrders, and receive HTTP `403` on production approvals.

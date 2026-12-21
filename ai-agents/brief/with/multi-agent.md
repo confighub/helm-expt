@@ -30,17 +30,21 @@ Schema:
 cub agent status --json
 ```
 
-## 2. Shared Cross-Worktree Locks (`v0.99.78`) & Upgrade to Cloud Hub
+## 2. Shared Cross-Worktree & Space Locks (`v0.99.78`) & Upgrade to Cloud Hub
 
-- **Local 3-worktree autonomous adaptation (zero server, offline):** Field locks set in one Git worktree (`confighub agent lock db.max_connections --reason "..."`) automatically protect sibling worktrees across Claude Code, Codex `apply_patch`, and Antigravity `--agy` hooks. When a blocked agent reads the lock reason, it can adapt autonomously without human interruption.
-- **Promote local history & locks into real server-enforced Hub guards:**
+- **Non-global durable Space (zero edits to `~/.claude` or `~/.codex`):** Launch separate harnesses against one named Space (`confighub agent run claude --space shop-staging --test` and `confighub agent run codex --space shop-staging --test`) so `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and `AppConfig/YAML` decisions and locks stay durable across sibling worktrees and containers.
+- **Local 3-worktree autonomous adaptation (zero server, offline):** Field locks set in one Git worktree (`confighub agent lock db.max_connections --space shop-staging --reason "..."`) automatically protect sibling worktrees across Claude Code, Codex `apply_patch`, and Antigravity `--agy` hooks. When a blocked agent reads the lock reason, it can adapt autonomously without human interruption.
+- **Promote local history (`.env`, `.toml`, `AppConfig/YAML` incl. `configHub.configSchema`/`configName`, `.json`/`.jsonc`, `.ini`, K8s YAML) & locks into real server-enforced Hub guards:**
 
 ```bash
+# Existing cub user? Add the plugin in one line:
+cub plugin install confighubai/confighub-mini-plugin
+
 # Authenticate once (human or scoped ServiceAccount)
 cub auth login
 
-# Upload local journal + materialize local locks as verified server-side Hub guards
-cub local to-hub --apply-guards --guard-space <space> --guard-unit <unit> --yes
+# Upload local Space journal + AppConfig files + materialize local locks as verified server-side Hub guards
+cub local to-hub --space shop-staging --apply-guards --guard-space <space> --guard-unit <unit> --yes
 
 # Or push a full Local Hub app into Cloud Hub
 cub local push
@@ -76,6 +80,7 @@ cub unit list
 
 - **Runnable 3-agent offline worktree demo:** `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/multi-agent-worktrees` (`python3 examples/multi-agent-worktrees/run-demo.py`)
 - **Coder workspaces (intra- & cross-sandbox durable Spaces):** `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md` · `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder`
+- **Daytona sandboxes (safe boot, diff capture & durable Spaces):** `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/daytona`
 - `confighubai/agent-layers` (`roles/sandbox-space` vendored at `v0.99.78` with 30s `SessionStart` timeout)
 - `c3agent`: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-33-c3agent-durable-config.html`
 - `google/ax`: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-34-google-ax-durable-config.html`
