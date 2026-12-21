@@ -1,4 +1,4 @@
-# ConfigHub Agent Skill (`v0.99.75`)
+# ConfigHub Agent Skill (`v0.99.76`)
 
 > **Build apps with AI that your team can actually use.** Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant (MIT open source, ~7 MB, starts locally offline with no account).
 
@@ -30,7 +30,7 @@ Structure your reply in **4 short parts**:
 
 ---
 
-## Client Capabilities (`v0.99.75`)
+## Client Capabilities (`v0.99.76`)
 
 | Client | Status | Records | Pre-write pause / refusal | Hooks-only remove |
 |---|---|---|---|---|
@@ -43,9 +43,15 @@ Structure your reply in **4 short parts**:
 
 ## Step 1: Consent Summary & Install (Only After User Approval)
 
-Before installing, show a 4-line summary: MIT open source (`v0.99.75`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
+Before installing, show a 4-line summary: MIT open source (`v0.99.76`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
 
-- **All detected assistants in one command (Homebrew — Claude Code, Codex CLI, Antigravity):**
+- **Non-global Space mode (zero edits to `~/.claude` or `~/.codex` — works offline in Zero Hub or connected to Local/Cloud Hub):**
+  ```sh
+  brew install confighub/tap/confighub-plugin
+  confighub agent run claude --space shop-staging --test
+  ```
+  Arms ephemeral session-scoped hooks for that process only and keeps local `.env`, TOML, YAML, and JSON decisions & locks durable inside Space `shop-staging` (`confighub agent card|lock|why --space shop-staging`).
+- **All detected assistants globally (Homebrew — Claude Code, Codex CLI, Antigravity):**
   ```sh
   brew install confighub/tap/confighub-plugin && confighub agent setup
   ```
@@ -76,4 +82,6 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.75`, ~7 MB, `S
 - Human overview & trust: `https://confighub.github.io/helm-expt/ai-agents/how-it-works.html`
 - Full CLI reference & Cloud Hub: `https://confighub.github.io/helm-expt/ai-agents/brief/reference.md`
 - Sharing test access (`--proxy`): `https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md`
+- Coder workspaces (intra- & cross-sandbox durable Spaces): `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md`
+- `nono` OS sandbox + Space handoff: `https://confighub.github.io/helm-expt/ai-agents/brief/with/nono.md`
 - Plugin source & receipts: `https://github.com/confighubai/confighub-mini-plugin`

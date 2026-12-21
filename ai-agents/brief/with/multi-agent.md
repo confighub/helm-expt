@@ -30,7 +30,7 @@ Schema:
 cub agent status --json
 ```
 
-## 2. Shared Cross-Worktree Locks (`v0.99.75`) & Upgrade to Cloud Hub
+## 2. Shared Cross-Worktree Locks (`v0.99.76`) & Upgrade to Cloud Hub
 
 - **Local 3-worktree autonomous adaptation (zero server, offline):** Field locks set in one Git worktree (`confighub agent lock db.max_connections --reason "..."`) automatically protect sibling worktrees across Claude Code, Codex `apply_patch`, and Antigravity `--agy` hooks. When a blocked agent reads the lock reason, it can adapt autonomously without human interruption.
 - **Promote local history & locks into real server-enforced Hub guards:**
@@ -76,7 +76,7 @@ cub unit list
 
 - **Runnable 3-agent offline worktree demo:** `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/multi-agent-worktrees` (`python3 examples/multi-agent-worktrees/run-demo.py`)
 - **Coder workspaces (intra- & cross-sandbox durable Spaces):** `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md` · `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder`
-- `confighubai/agent-layers` (`roles/sandbox-space` vendored at `v0.99.75` with 30s `SessionStart` timeout)
+- `confighubai/agent-layers` (`roles/sandbox-space` vendored at `v0.99.76` with 30s `SessionStart` timeout)
 - `c3agent`: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-33-c3agent-durable-config.html`
 - `google/ax`: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-34-google-ax-durable-config.html`
 - Swarm topology overview: `https://confighub.github.io/helm-expt/ai-agents/swarms.html`

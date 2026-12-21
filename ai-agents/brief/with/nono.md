@@ -61,3 +61,8 @@ Built-in `--proxy` service presets:
 1. Confirm live-key refusal works: verify a dummy `sk_live_test_refusal` value causes `cub env exec --mode test` to abort before spawning `nono`.
 2. Confirm clean test-mode run exits `0` and `cub agent changes --export-md` lists captured non-secret edits with zero credential values.
 3. Confirm `nono` teardown does not erase recorded config reasons in `~/.confighub/`.
+
+## 6. Same Space Flow Across Workspaces & Sandboxes
+
+- **Durable Space naming:** Pass `--space <SPACE>` (or export `CONFIGHUB_SPACE=<SPACE>`) across `confighub agent run`, `confighub agent card`, `confighub agent lock`, `confighub agent why`, and `confighub local to-hub` so local `.env`, TOML, YAML, and JSON decisions stay durable in one named Space across `nono` runs, worktrees, or remote containers.
+- **Container / remote sandboxes (Coder, Daytona, Devcontainers):** `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md`
