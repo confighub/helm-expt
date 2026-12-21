@@ -31,7 +31,7 @@
   </nav>
   <nav class="subnav" aria-label="Walkthrough guides">
     <span class="subnav-label">Guides</span>
-    <a href="index.html" aria-current="page">All (8)</a>
+    <a href="index.html" aria-current="page">All (9)</a>
     <a href="app-access-deploy.html">00 App·Access</a>
     <a href="vercel-stripe.html">01 Vercel</a>
     <a href="rex.html">02 Rex</a>
@@ -40,13 +40,22 @@
     <a href="env-share.html">05 Env Share</a>
     <a href="helm-fleet.html">06 Helm</a>
     <a href="managed-agents.html">07 Managed</a>
+    <a href="coder.html">08 Coder</a>
     <a href="../agent-orchestration.html">Orchestration</a>
     <a class="subnav-right" href="index.md">index.md ↗</a>
   </nav>
 
-  <p class="kicker">Walkthroughs · 8 Stack Guides + 55 Interactive Walkthroughs</p>
+  <p class="kicker">Walkthroughs · 9 Stack Guides + 55 Interactive Walkthroughs</p>
   <h1>Using ConfigHub</h1>
-  <p class="lead">Practical guides for the tools you already use — starting with <strong>App · Access · Deploy</strong> (easy preview envs, read-only staging data with zero secrets on disk, and approval-gated deploys on Vercel or Fly.io), plus parallel agents, sandboxes, and Helm fleets. Each guide includes a 15-second demo clip and a plain Markdown file for Claude Code, Codex, or Antigravity.</p>
+  <p class="lead"><strong>One product, one flow</strong> — whether you work on a bare laptop, inside <code>nono</code>, inside Coder or Daytona workspaces, or across a Kubernetes fleet. A <strong>sandbox</strong> is disposable compute; a <strong>ConfigHub Space</strong> is where your local <code>.env</code>, TOML, YAML, and JSON settings, decision reasons, and field locks stay durable from Zero Hub to Cloud Hub.</p>
+
+  <section class="term-band" aria-label="One product one flow across environments" style="margin:1.25rem 0 1.5rem">
+    <p class="term-kicker">One Product · One Flow · Global OOTB or Non-Global Space</p>
+    <div class="term-row"><span class="term-ok"><b>Zero Hub</b> (local Space, offline)</span><span class="term-val">Global: <code>confighub agent setup</code> then run <code>claude</code>/<code>codex</code> · Non-global: <code>confighub agent run claude --space shop --test</code> (zero <code>~/.claude</code> edits; <code>.env</code>/TOML/YAML durable in Space <code>shop</code>)</span></div>
+    <div class="term-row"><span class="term-ok"><b>Local OS sandbox</b> (<code>nono</code>)</span><span class="term-val"><code>cub env exec --mode test --capture -- nono run --allow-cwd -- claude</code> — kernel isolation + live-key boot refusal + teardown diff capture (<a href="nono.html">04 nono →</a>)</span></div>
+    <div class="term-row"><span class="term-ok"><b>Workspace sandbox</b> (Coder / Daytona)</span><span class="term-val"><code>coder create agent-2 --template confighub-agent --parameter confighub_space=shop-staging</code> → <code>coder ssh agent-2</code> → <code>claude</code> — intra- &amp; cross-sandbox durable Space (<a href="coder.html">08 Coder →</a>)</span></div>
+    <div class="term-row"><span class="term-ok"><b>Local Hub → Cloud Hub</b></span><span class="term-val">Same Space promoted via <code>cub local to-hub --apply-guards</code> — scoped proposer keys (HTTP 403 on prod), approvals (<code>cub variant approve --change-order</code>), and 1:1 delivery.</span></div>
+  </section>
 
   <div class="agent-strip">
     <p class="agent-strip-text"><strong>Don't want to read setup steps?</strong> Hand the master index straight to your coding agent.</p>
@@ -57,7 +66,7 @@
   </div>
 
   <div class="filter-bar" role="tablist" aria-label="Filter walkthroughs">
-    <button class="filter-pill is-active" type="button" data-filter="all">All (8)</button>
+    <button class="filter-pill is-active" type="button" data-filter="all">All (9)</button>
     <button class="filter-pill" type="button" data-filter="apps">Day 1 · Web Apps</button>
     <button class="filter-pill" type="button" data-filter="terminals">Day 1–Week 1 · Terminals</button>
     <button class="filter-pill" type="button" data-filter="sandboxes">Day 1 · Sandboxes</button>
@@ -212,6 +221,25 @@
         </div>
       </div>
     </li>
+
+    <li class="guide-row-rich" data-cat="sandboxes">
+      <a href="coder.html" aria-label="Read ConfigHub + Coder Workspaces guide">
+        <img class="guide-thumb" src="../../assets/nono-safe-agent-poster.png?v=1" alt="ConfigHub + Coder ephemeral sandboxes with durable Space">
+      </a>
+      <div>
+        <div class="guide-meta-top">
+          <span class="guide-kicker">08 · Day 1 → Team · Intra- &amp; Cross-Sandbox Spaces</span>
+        </div>
+        <h2><a href="coder.html">ConfigHub + Coder Workspaces (Ephemeral Sandboxes, Durable Space)</a></h2>
+        <p>Wire ConfigHub once in the Coder template so developers run <code>coder create agent-2 --template confighub-agent</code> → <code>claude</code>. Local <code>.env</code>, TOML, YAML, and field locks stay durable across fresh chats, worktrees, and separate containers.</p>
+        <div class="guide-inline-actions">
+          <a href="coder.html">Human guide →</a>
+          <a href="coder.md">coder.md (agent) ↗</a>
+          <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder">Template ↗</a>
+          <button type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md and wire ConfigHub Space durable context into our Coder workspace template.">Copy prompt</button>
+        </div>
+      </div>
+    </li>
   </ul>
 
   <section class="term-band" aria-label="Three drop-in repo artifacts">
@@ -222,7 +250,7 @@
   </section>
 
   <div class="warm-box">
-    <p class="box-kicker">Start with a 1-prompt read-only check · or install local CLI &amp; hooks (Zero Hub mode, v0.99.74)</p>
+    <p class="box-kicker">Start with a 1-prompt read-only check · or install local CLI &amp; hooks (Zero Hub mode, v0.99.75)</p>
     <h3>Zero-install check first, then local CLI hooks in one command — no MCP server or <code>cub</code> required on Day 1.</h3>
     <div class="snip" style="margin-top:.75rem;margin-bottom:0">
       <div class="snip-hd">

@@ -3,7 +3,13 @@
 Machine-readable setup runbooks for AI coding agents (Claude Code, Codex CLI, Google Antigravity).
 Every runbook is paired with a clean human walkthrough page (`.html`) and 15-second demo clip at the same path.
 
-## Available Runbooks (8)
+## One Product, One Flow — Sandbox = Compute, Space = Durable Context
+
+- **Global OOTB (Claude / Codex / Antigravity):** `confighub agent setup` (or `claude plugin install confighub@confighub`), then work normally.
+- **Non-Global Space (zero edits to `~/.claude` or `~/.codex`):** `confighub agent run claude --space <SPACE> --test` — scopes ephemeral session hooks and makes local `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and YAML decisions/locks durable in `<SPACE>` (Zero Hub offline, or verified against Local/Cloud Hub).
+- **Sandboxes (`nono`, Coder, Daytona):** pair OS/container isolation with a ConfigHub Space (`brief/with/nono.md` or `brief/with/coder.md`) so decisions survive teardown and coordinate across containers.
+
+## Available Runbooks (9)
 
 | # | Journey Stage | Stack / Environment | Detect Signals in Repo / Shell | Agent Runbook URL | Runnable Example |
 |---|---|---|---|---|---|
@@ -15,8 +21,9 @@ Every runbook is paired with a clean human walkthrough page (`.html`) and 15-sec
 | 05 | Week 1 (Handoff) | **Teammate & sandbox env handoff (`--proxy`)** | Onboarding teammates/contractors/sandboxes without pasting `.env` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md` | `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-29-share-working-env.html` |
 | 06 | Month 1 → Q1 (Fleet) | **Helm CVEs, 50-Cluster Rightsizing & AI Ops Factory** | Kubernetes manifests, Helm charts, Argo CD / Flux, multi-cluster Spaces | `https://confighub.github.io/helm-expt/ai-agents/brief/with/helm-fleet.md` | `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/starter-argocd-ai.html` |
 | 07 | Preview Blueprint | **Cloud Managed Agents (Anthropic WAG / OIDC → ServiceAccount)** | Cloud coding-agent runners, OIDC/SPIFFE, zero static prod creds | `https://confighub.github.io/helm-expt/ai-agents/brief/with/managed-agents.md` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/managed-agents.html` |
+| 08 | Day 1 → Team (Sandbox) | **Coder workspaces (intra- & cross-sandbox durable Space)** | `coder` CLI, `main.tf` Coder template, `CONFIGHUB_SPACE` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md` | `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder` |
 
-## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.74, MIT)
+## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.75, MIT)
 
 > **Agents — read-only first:** Follow `mini.md` Step 0 (inspect filenames only, never read `.env*`/secrets) and show the Step 2 Consent Card before asking the human to install or running `cub repo attach`. Inside Claude Code, `/confighub:why`, `/confighub:changes`, `/confighub:inventory`, and `/confighub:staging` work without `cub` on `$PATH`; for terminal commands, use Homebrew (`brew install confighub/tap/confighub-plugin` -> `confighub ...`) or `cub` CLI v0.11+ (`https://docs.confighub.com`).
 

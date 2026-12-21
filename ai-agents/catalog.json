@@ -2,11 +2,27 @@
   "schema_version": "1.0",
   "generated_at": "2026-12-14",
   "local_hub_plugin": "confighub/cub-server",
-  "plugin_version": "0.99.74",
-  "current_release": "v0.99.74",
+  "plugin_version": "0.99.75",
+  "current_release": "v0.99.75",
   "canonical_cli": "cub",
-  "canonical_nouns": ["env", "bundle", "agent", "repo", "secret", "changeorder", "variant", "local"],
-  "slash_commands": ["/confighub:help", "/confighub:why", "/confighub:changes", "/confighub:inventory", "/confighub:staging", "/confighub:to-hub"],
+  "canonical_nouns": [
+    "env",
+    "bundle",
+    "agent",
+    "repo",
+    "secret",
+    "changeorder",
+    "variant",
+    "local"
+  ],
+  "slash_commands": [
+    "/confighub:help",
+    "/confighub:why",
+    "/confighub:changes",
+    "/confighub:inventory",
+    "/confighub:staging",
+    "/confighub:to-hub"
+  ],
   "title": "ConfigHub for Coding Agents",
   "base_url": "https://confighub.github.io/helm-expt/ai-agents/",
   "summary": "Build apps with AI that your team can actually use. Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant.",
@@ -18,21 +34,21 @@
     "rules": [
       "Inspect project filenames and public examples only.",
       "Never read secret files (.env*, keys, credentials), install anything, modify files, or connect to project services until explicitly asked.",
-      "Use Apps · Access · Agents internally to spot where the user is struggling to turn an AI-built prototype into a useful, dependable app, and pick ONE concrete problem ConfigHub can solve in this repository (or candidly say to skip if there is no config surface). Lead with what could go wrong today and why it matters.",
+      "Use Apps \u00b7 Access \u00b7 Agents internally to spot where the user is struggling to turn an AI-built prototype into a useful, dependable app, and pick ONE concrete problem ConfigHub can solve in this repository (or candidly say to skip if there is no config surface). Lead with what could go wrong today and why it matters.",
       "Draw a simple before-and-after diagram showing a single decision: where ConfigHub intervenes, what the user sees or decides, and what difference that makes.",
       "Suggest the smallest useful thing the user can try (when recommending a hold on Claude Code or Codex CLI v0.99.65+, include an actual hold reversal test rather than stopping at recall), state exact prerequisites, client capabilities, what stays local vs. leaves the laptop, separate hooks-only removal (preserving unrelated settings and local history) from optional data deletion, make all assumptions explicit, and keep other capabilities discoverable afterwards."
     ]
   },
   "client_capabilities": {
-    "release": "v0.99.74",
+    "release": "v0.99.75",
     "reference_url": "https://confighub.github.io/helm-expt/ai-agents/docs/how-it-works.html#client-capabilities",
     "clients": {
       "claude_code": {
         "status": "supported",
         "records": "Supported file edits, shell commands, and MCP calls",
-        "pre_write_refusal": "Yes — refuses silent file/deploy undos (CUB_MINI_STOP_BEFORE_UNDO, on by default) and direct production env commands across same-turn retries; native ask confirmation prompt supported",
+        "pre_write_refusal": "Yes \u2014 refuses silent file/deploy undos (CUB_MINI_STOP_BEFORE_UNDO, on by default) and direct production env commands across same-turn retries; native ask confirmation prompt supported",
         "earlier_sessions_backfill": "Opt-in 30-day local Claude Code transcript lookup (CUB_MINI_EARLIER_SESSIONS=lazy or =1, off by default)",
-        "uninstall": "claude plugin uninstall confighub@confighub (hooks only — keeps ~/.confighub/agent-changes and unrelated settings)"
+        "uninstall": "claude plugin uninstall confighub@confighub (hooks only \u2014 keeps ~/.confighub/agent-changes and unrelated settings)"
       },
       "codex_cli": {
         "status": "supported",
@@ -40,9 +56,9 @@
         "receipt_url": "https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-12-14/codex-v0.99.65/README.md",
         "records": "Supported completed file, apply_patch, shell, and MCP changes after hook setup (agent setup + /hooks approval)",
         "apply_patch_held_before_write": true,
-        "pre_write_refusal": "Yes (v0.99.65+) — refuses apply_patch edits on locked fields and reasoned undos pre-write via deny (default mode releases after explicit confirmation in a new prompt; under cub agent checks ask every retry stays refused), plus changing MCP calls and supported shell-command file undos at ask (no native approval prompt).",
-        "earlier_sessions_backfill": "Not applicable — local recording starts when hooks are enabled",
-        "uninstall": "confighub agent setup --remove (hooks only — preserves ~/.codex/config.json and ~/.confighub/agent-changes)"
+        "pre_write_refusal": "Yes (v0.99.65+) \u2014 refuses apply_patch edits on locked fields and reasoned undos pre-write via deny (default mode releases after explicit confirmation in a new prompt; under cub agent checks ask every retry stays refused), plus changing MCP calls and supported shell-command file undos at ask (no native approval prompt).",
+        "earlier_sessions_backfill": "Not applicable \u2014 local recording starts when hooks are enabled",
+        "uninstall": "confighub agent setup --remove (hooks only \u2014 preserves ~/.codex/config.json and ~/.confighub/agent-changes)"
       },
       "google_antigravity": {
         "status": "supported",
@@ -54,8 +70,8 @@
       "gemini_cli": {
         "status": "not_yet_supported",
         "verified": false,
-        "records": "Not yet supported or verified in v0.99.74",
-        "pre_write_refusal": "Not yet supported or verified in v0.99.74",
+        "records": "Not yet supported or verified in v0.99.75",
+        "pre_write_refusal": "Not yet supported or verified in v0.99.75",
         "note": "Google transitioned individual Gemini CLI users toward Antigravity CLI (natively supported above); do not direct standalone Gemini CLI users to the Antigravity plugin symlink."
       }
     }
@@ -64,53 +80,110 @@
     {
       "id": "fit-check",
       "stage": "Evaluate (read-only)",
-      "title": "Try it on my app — 1 concrete problem & before/after diagram (read-only)",
-      "user_phrases": ["what are you building", "try it on my app", "would this help in my repo", "evaluate", "read-only check", "gemini cli", "codex limits", "who can see this"],
+      "title": "Try it on my app \u2014 1 concrete problem & before/after diagram (read-only)",
+      "user_phrases": [
+        "what are you building",
+        "try it on my app",
+        "would this help in my repo",
+        "evaluate",
+        "read-only check",
+        "gemini cli",
+        "codex limits",
+        "who can see this"
+      ],
       "example_url": "https://confighub.github.io/helm-expt/ai-agents/#try-on-my-app",
       "agent_doc_url": "https://confighub.github.io/helm-expt/ai-agents/mini.md",
       "evidence_url": "https://confighub.github.io/helm-expt/ai-agents/docs/how-it-works.html#client-capabilities"
     },
     {
       "id": "start-new-app",
-      "stage": "Apps · New project",
+      "stage": "Apps \u00b7 New project",
       "title": "Start a new internal app with durable config, previews, and safe test data",
-      "user_phrases": ["start a new app", "build a new app", "new internal tool", "late orders", "support queue", "test data"],
+      "user_phrases": [
+        "start a new app",
+        "build a new app",
+        "new internal tool",
+        "late orders",
+        "support queue",
+        "test data"
+      ],
       "example_url": "https://confighub.github.io/helm-expt/ai-agents/#try-on-my-app",
       "agent_doc_url": "https://confighub.github.io/helm-expt/ai-agents/brief/with/app-access-deploy.md",
       "evidence_url": "https://confighub.github.io/helm-expt/ai-agents/brief/with/app-access-deploy.html"
     },
     {
       "id": "remember-reason",
-      "stage": "Agents · Local recall",
+      "stage": "Agents \u00b7 Local recall",
       "title": "Remember why a setting changed across fresh chats (and tool switches)",
-      "user_phrases": ["working yesterday", "keeps breaking", "undo", "revert", "switch agents", "Claude hit its limit", "Codex handoff", "why did we change this"],
+      "user_phrases": [
+        "working yesterday",
+        "keeps breaking",
+        "undo",
+        "revert",
+        "switch agents",
+        "Claude hit its limit",
+        "Codex handoff",
+        "why did we change this"
+      ],
       "example_url": "https://confighub.github.io/helm-expt/ai-agents/first-look.html#first-setting",
       "agent_doc_url": "https://confighub.github.io/helm-expt/ai-agents/mini.md",
       "evidence_url": "https://confighub.github.io/helm-expt/ai-agents/docs/evidence.html#before-changing-a-setting-back"
     },
     {
       "id": "try-preview",
-      "stage": "Apps · Previews & test data",
+      "stage": "Apps \u00b7 Previews & test data",
       "title": "Try a change in a named preview with test services and test payments",
-      "user_phrases": ["try a change", "preview", "test data", "late orders", "support queue", "LATE_ORDER_HOURS", "test payments", "connect company data", "compare before and after"],
+      "user_phrases": [
+        "try a change",
+        "preview",
+        "test data",
+        "late orders",
+        "support queue",
+        "LATE_ORDER_HOURS",
+        "test payments",
+        "connect company data",
+        "compare before and after"
+      ],
       "example_url": "https://confighub.github.io/helm-expt/ai-agents/brief/with/app-access-deploy.html",
       "agent_doc_url": "https://confighub.github.io/helm-expt/ai-agents/brief/with/vercel-stripe.md",
       "evidence_url": "https://confighub.github.io/helm-expt/ai-agents/first-look.html#preview"
     },
     {
       "id": "share-pr-note",
-      "stage": "Access · Show a reviewer what changed",
+      "stage": "Access \u00b7 Show a reviewer what changed",
       "title": "Share what worked in a pull request (zero install for reviewer)",
-      "user_phrases": ["pull request", "PR", "review", "share", "export-md", "Markdown diff", "Git", "Entire", "JSONL"],
+      "user_phrases": [
+        "pull request",
+        "PR",
+        "review",
+        "share",
+        "export-md",
+        "Markdown diff",
+        "Git",
+        "Entire",
+        "JSONL"
+      ],
       "example_url": "https://confighub.github.io/helm-expt/ai-agents/brief/stories.html#share-what-worked",
       "agent_doc_url": "https://confighub.github.io/helm-expt/ai-agents/docs/from-plugin-to-confighub.html",
       "evidence_url": "https://confighub.github.io/helm-expt/ai-agents/docs/review-readme.html"
     },
     {
       "id": "work-together",
-      "stage": "Access · Let someone run a branch & approve releases",
+      "stage": "Access \u00b7 Let someone run a branch & approve releases",
       "title": "Share staging access temporarily or approve a production release",
-      "user_phrases": ["share staging", "share my app", "share", "share env", "connect company data", "who can see this", "teammate branch", "staging handoff", "production", "approve release", "production gate"],
+      "user_phrases": [
+        "share staging",
+        "share my app",
+        "share",
+        "share env",
+        "connect company data",
+        "who can see this",
+        "teammate branch",
+        "staging handoff",
+        "production",
+        "approve release",
+        "production gate"
+      ],
       "example_url": "https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-29-share-working-env.html",
       "agent_doc_url": "https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md",
       "evidence_url": "https://confighub.github.io/helm-expt/ai-agents/brief/trust.html"
@@ -125,15 +198,15 @@
     {
       "step": 1,
       "id": "plugin",
-      "name": "Zero Hub (ConfigHub Plugin — Universal Offline Start)",
+      "name": "Zero Hub (ConfigHub Plugin \u2014 Universal Offline Start)",
       "url": "https://confighub.github.io/helm-expt/ai-agents/plugin.html",
       "repo": "https://github.com/confighubai/confighub-mini-plugin",
-      "summary": "Universal 10-second offline start on macOS & Linux: MIT-licensed AI plugin v0.99.74 (~7 MB gzipped per platform, 0 servers) with native hooks, strictly read-only local stdio MCP (confighub agent mcp: repo_fit_check, config_why, config_changes, preview_status, available_connections), recipient-safe env invites (cub env share --for), clean PR diff notes (--export-md --no-footer), launcher, starters, read-only repo inventory, and deterministic immutable, digest-pinned OCI Config Bundle builder (cub bundle init|validate|build|inspect|podspec + PostToolUse --validate-config for K8s 1.36+ volumes[].image) for Claude Code, Codex CLI (pre-write apply_patch hold on locked fields & reasoned undos in v0.99.65+), and Google Antigravity (standalone Gemini CLI not supported). Keeps the request with supported setting edits in ~/.confighub (open JSONL; pattern-based credential redaction; earlier local chat transcripts off by default, opt in with CUB_MINI_EARLIER_SESSIONS=lazy or =1), zero background processes, and no account."
+      "summary": "Universal 10-second offline start on macOS & Linux: MIT-licensed AI plugin v0.99.75 (~7 MB gzipped per platform, 0 servers) with native hooks, strictly read-only local stdio MCP (confighub agent mcp: repo_fit_check, config_why, config_changes, preview_status, available_connections), recipient-safe env invites (cub env share --for), clean PR diff notes (--export-md --no-footer), launcher, starters, read-only repo inventory, and deterministic immutable, digest-pinned OCI Config Bundle builder (cub bundle init|validate|build|inspect|podspec + PostToolUse --validate-config for K8s 1.36+ volumes[].image) for Claude Code, Codex CLI (pre-write apply_patch hold on locked fields & reasoned undos in v0.99.65+), and Google Antigravity (standalone Gemini CLI not supported). Keeps the request with supported setting edits in ~/.confighub (open JSONL; pattern-based credential redaction; earlier local chat transcripts off by default, opt in with CUB_MINI_EARLIER_SESSIONS=lazy or =1), zero background processes, and no account."
     },
     {
       "step": 2,
       "id": "hub",
-      "name": "Cloud Hub (Universal Shared Hub — Hosted or Self-Hosted Helm)",
+      "name": "Cloud Hub (Universal Shared Hub \u2014 Hosted or Self-Hosted Helm)",
       "url": "https://confighub.github.io/helm-expt/ai-agents/hub.html",
       "url_confighub": "https://confighub.github.io/helm-expt/site/confighub.html",
       "summary": "Universal shared staging and production Hub (hub.confighub.com or self-hosted Helm + OIDC) working identically on macOS (Apple Silicon & Intel), Linux, sandboxes, and c3agent pods. Adds base/staging/live environments, PR-triggered isolated envs, named human approvals, CI agents, and signed audit trails."
@@ -151,11 +224,11 @@
     {
       "path": "index.html",
       "title": "ConfigHub for Coding Agents",
-      "purpose": "Front door (Apps · Access · Agents — Build apps with AI that your team can actually use) for Claude Code, Codex CLI, and Google Antigravity (v0.99.74; Gemini CLI noted as not yet supported): concrete team app workflow, client-accurate install tabs with read-only Ask your AI check, named previews with test data, Chat | PR note | JSON switcher, and team progression."
+      "purpose": "Front door (Apps \u00b7 Access \u00b7 Agents \u2014 Build apps with AI that your team can actually use) for Claude Code, Codex CLI, and Google Antigravity (v0.99.75; Gemini CLI noted as not yet supported): concrete team app workflow, client-accurate install tabs with read-only Ask your AI check, named previews with test data, Chat | PR note | JSON switcher, and team progression."
     },
     {
       "path": "brief/with/app-access-deploy.html",
-      "title": "App · Access · Deploy Walkthrough",
+      "title": "App \u00b7 Access \u00b7 Deploy Walkthrough",
       "purpose": "Connect an AI-built app to real test services, preview changes beside the working version, and approve production releases cleanly."
     },
     {
@@ -176,7 +249,7 @@
     {
       "path": "mini.md",
       "title": "Idempotent Agent Setup (mini.md)",
-      "purpose": "Single-file agent bootstrap guide (v0.99.74) with Step 0 read-only fit check, honest client capability table (Claude Code, Codex CLI apply_patch pre-write hold, Google Antigravity, Gemini CLI not yet supported), 4-line [y/n] Consent Card, marketplace clash check, 1-file .claude/settings.json PR handoff, and recall-first verification."
+      "purpose": "Single-file agent bootstrap guide (v0.99.75) with Step 0 read-only fit check, honest client capability table (Claude Code, Codex CLI apply_patch pre-write hold, Google Antigravity, Gemini CLI not yet supported), 4-line [y/n] Consent Card, marketplace clash check, 1-file .claude/settings.json PR handoff, and recall-first verification."
     },
     {
       "path": "auth.md",
@@ -225,7 +298,7 @@
     },
     {
       "path": "brief/stories.html#share-what-worked",
-      "title": "Share what worked — zero install for your reviewer",
+      "title": "Share what worked \u2014 zero install for your reviewer",
       "purpose": "Copyable PR review notes (Booking limit & RATE_LIMIT), offline Markdown export (cub agent changes --export-md diff.md) with redaction reminder, and link to GitHub PR review Action."
     },
     {
@@ -291,7 +364,7 @@
     {
       "path": "docs/examples/walkthroughs/story-35-cross-console-swarms.html",
       "title": "Story 35: One MIT Plugin Across Claude Code, Codex & Antigravity Swarms",
-      "purpose": "Drop one MIT plugin (v0.99.74) into Claude Code, Codex CLI, and Google Antigravity, share uncommitted config reasons across sibling git worktrees, and halt all consoles with cub agent halt."
+      "purpose": "Drop one MIT plugin (v0.99.75) into Claude Code, Codex CLI, and Google Antigravity, share uncommitted config reasons across sibling git worktrees, and halt all consoles with cub agent halt."
     },
     {
       "path": "reference.html",
@@ -550,8 +623,8 @@
     {
       "id": "reopen-friday-production-preview",
       "title": "Open Friday's production settings as a new preview",
-      "tested_at": "mini.29 (historical benchmark; current plugin release is v0.99.74)",
-      "prompt": "Open Friday’s production settings as a new preview.",
+      "tested_at": "mini.29 (historical benchmark; current plugin release is v0.99.75)",
+      "prompt": "Open Friday\u2019s production settings as a new preview.",
       "observed_result": "With published mini.29 on an attached local Node app using web and Daytona starter defaults, the historical preview queued its job after three attempts. Production kept delivering on attempt four. Both returning clients found the same running preview without its URL. Two older revision dates were seeded in the disposable hub.",
       "guide_url": "https://confighub.github.io/helm-expt/ai-agents/mini.html#saved-production"
     }
