@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ConfigHub + Coder: ephemeral sandboxes for compute, ConfigHub Spaces for durable .env, TOML, YAML, and JSON decisions across fresh chats and separate containers.">
+<title>ConfigHub + Coder Workspaces · Walkthrough</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../editorial.css?v=vo3">
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../../index.html">
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">WALKTHROUGH 08 · CODER WORKSPACES · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+  </header>
+
+  <nav class="pager-top has-sub" aria-label="Primary navigation">
+    <a href="../../index.html">Home</a>
+    <a href="../../brief/index.html">Brief</a>
+    <a href="../../brief/with/index.html" aria-current="page">Guides</a>
+    <a href="../../brief/starters.html">Starters</a>
+    <a href="../../brief/stories.html">Stories</a>
+    <a href="../../brief/trust.html">Trust</a>
+    <a href="../../brief/reference.html">Docs</a>
+    <a class="pager-back" href="../../../site/">K8s Workshop ↗</a>
+  </nav>
+  <nav class="subnav" aria-label="Walkthrough guides">
+    <span class="subnav-label">Guides</span>
+    <a href="index.html">All (9)</a>
+    <a href="app-access-deploy.html">00 App·Access</a>
+    <a href="vercel-stripe.html">01 Vercel</a>
+    <a href="rex.html">02 Rex</a>
+    <a href="multi-agent.html">03 Multi</a>
+    <a href="nono.html">04 nono</a>
+    <a href="env-share.html">05 Env Share</a>
+    <a href="helm-fleet.html">06 Helm</a>
+    <a href="managed-agents.html">07 Managed</a>
+    <a href="coder.html" aria-current="page">08 Coder</a>
+    <a href="../agent-orchestration.html">Orchestration</a>
+    <a class="subnav-right" href="coder.md">coder.md ↗</a>
+  </nav>
+
+  <p class="kicker">ConfigHub + Coder · Ephemeral Compute, Durable Space</p>
+  <h1>Coder runs disposable sandboxes. ConfigHub holds the durable Space attached to them.</h1>
+  <p class="lead">A Coder workspace is compute you can destroy and recreate at any time. A <strong>ConfigHub Space</strong> is where your app's durable config context lives — local <code>.env</code>, <code>pyproject.toml</code>, <code>config.toml</code>, <code>wrangler.jsonc</code>, and YAML settings, their decision reasons (<code>why</code>), and active field locks. Wire ConfigHub once in the workspace template and every developer just types <code>claude</code> or <code>codex</code>.</p>
+
+  <div class="agent-strip">
+    <p class="agent-strip-text"><strong>Using Coder, Daytona, or Devcontainers?</strong> Hand the Markdown runbook to your coding agent to add the template startup block.</p>
+    <div class="agent-actions">
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md and wire ConfigHub Space context (confighub agent setup + CONFIGHUB_SPACE) into our Coder workspace template.">Copy agent prompt</button>
+      <a class="btn-mono btn-ghost" href="coder.md">For agents (coder.md) ↗</a>
+    </div>
+  </div>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Zero extra wrapper inside the sandbox — just create, SSH, and run claude</span>
+      <button type="button" data-copy-target="cmd-coder-hero">Copy</button>
+    </div>
+    <pre><code id="cmd-coder-hero">$ coder create agent-2 --template confighub-agent --parameter confighub_space=shop-staging --yes
+Workspace agent-2 created · joined ConfigHub space "shop-staging" (2 active locks)
+$ coder ssh agent-2
+coder@agent-2:~$ claude
+✻ Welcome to Claude Code!
+&gt; fix the checkout timeout by raising DB_MAX_CONNS to 80
+● Read(deploy-config.yaml)
+● Edit(deploy-config.yaml)
+  ⏸ ConfigHub held DB_MAX_CONNS=50 — locked by agent-1 ("RDS connection ceiling")
+● Edit(pgbouncer.yaml)  # adds connection pooling instead of breaking the DB</code></pre>
+  </div>
+
+  <section class="term-band" aria-label="Intra-sandbox and cross-sandbox model">
+    <p class="term-kicker">One Space concept · Works intra-sandbox, cross-sandbox, and on bare laptops</p>
+    <div class="term-row"><span class="term-ok"><b>Intra-sandbox</b> (Zero Hub local Space)</span><span class="term-val">Inside one Coder workspace, <code>.env</code>, <code>pyproject.toml</code>, <code>config.toml</code>, and YAML edits &amp; locks persist across fresh chats and sibling Git worktrees with zero Hub account.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Cross-sandbox</b> (Cloud Hub Space)</span><span class="term-val">Promote local locks via <code>cub local to-hub --apply-guards</code> so <code>agent-1</code> and <code>agent-2</code> (or recreated containers after <code>coder delete</code>) share server-enforced guards over HTTPS.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Bare laptop</b> (non-global Space)</span><span class="term-val">No Coder server needed: run <code>confighub agent run claude --space shop-staging --test</code> to arm ephemeral session hooks with zero edits to <code>~/.claude</code> or <code>~/.codex</code>.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Production wall</b></span><span class="term-val">Each sandbox gets a scoped proposer identity (edit staging, HTTP 403 on prod) — never raw production credentials on disk.</span></div>
+  </section>
+
+  <ol class="num-list">
+    <li>
+      <span class="num-id">01</span>
+      <div class="num-body">
+        <h2>Push the Coder template once</h2>
+        <p>Our runnable template (<a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder"><code>examples/attach/coder/main.tf</code> ↗</a>) downloads the pinned, SHA-256-verified <code>confighub</code> binary (~7 MB, MIT) at container boot, runs <code>confighub agent setup --client all</code> + the 2-second <code>confighub agent test</code> hold check, and exports <code>CONFIGHUB_SPACE</code>.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">02</span>
+      <div class="num-body">
+        <h2>Intra-sandbox: make local <code>.env</code> and TOML durable inside one workspace</h2>
+        <p>Start with zero signup. Inside <code>agent-1</code>, every edit to <code>.env</code>, <code>pyproject.toml</code>, <code>config.toml</code>, <code>wrangler.jsonc</code>, or YAML is recorded in Space <code>shop-staging</code> with secrets scrubbed. Open a fresh chat or a second worktree inside <code>agent-1</code> and ConfigHub still remembers why settings exist and holds locked keys pre-write.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num-id">03</span>
+      <div class="num-body">
+        <h2>Cross-sandbox: share the Space across containers and survive teardown</h2>
+        <p>When a second workspace (<code>agent-2</code>), a CI runner, or a teammate joins <code>shop-staging</code>, promote local locks once with <code>confighub local to-hub --apply-guards</code>. Even after <code>coder delete agent-1</code>, every decision, guard, and staging connection lives durably in ConfigHub.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="snip">
+    <div class="snip-hd">
+      <span>Push template &amp; launch intra-sandbox or cross-sandbox workspaces</span>
+      <button type="button" data-copy-target="cmd-coder-push">Copy</button>
+    </div>
+    <pre><code id="cmd-coder-push"># 1. Push the MIT template once
+git clone https://github.com/confighubai/confighub-mini-plugin.git
+coder templates push confighub-agent --directory confighub-mini-plugin/examples/attach/coder --yes
+
+# 2. Spin up two sandboxes attached to Space "shop-staging"
+coder create agent-1 --template confighub-agent --parameter confighub_space=shop-staging --yes
+coder create agent-2 --template confighub-agent --parameter confighub_space=shop-staging --yes
+
+# 3. Same non-global Space flow on a laptop without Coder (zero ~/.claude edits):
+confighub agent run claude --space shop-staging --test</code></pre>
+  </div>
+
+  <div class="warm-box" style="margin-top:1.75rem">
+    <p class="box-kicker">One product · One flow</p>
+    <h3>Need kernel sandboxing on a laptop instead of Docker containers?</h3>
+    <p>Pair the exact same Space concept with <a href="nono.html"><strong><code>nono</code> (04 nono)</strong></a> for local Seatbelt/Landlock confinement, or try the <a href="multi-agent.html"><strong>3-agent local worktree demo (03 Multi)</strong></a> offline in 5 seconds.</p>
+  </div>
+
+  <footer class="foot">
+    <span>PAIRS WITH CODER, DAYTONA, DEVCONTAINERS &amp; NONO · <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder">RUNNABLE TEMPLATE ↗</a></span>
+    <span class="foot-nav">
+      <a href="managed-agents.html">← 07 Managed Agents</a>
+      <a href="index.html">All Guides →</a>
+    </span>
+  </footer>
+  <p class="legal-note">© 2026 ConfigHub, Inc. · ConfigHub™ is a trademark of ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">ConfigHub Agentic Tools</a> (MIT) · <a href="https://confighub.com">confighub.com ↗</a></p>
+</main>
+<script>
+document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy-prompt')).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>
