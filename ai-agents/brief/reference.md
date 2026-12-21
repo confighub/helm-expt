@@ -1,7 +1,7 @@
 # ConfigHub CLI, Specs & Machine Index — Agent Reference
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/reference.html
-> Plugin version: `v0.99.77` (MIT) · Bundled CLI: `confighub` / `cub`
+> Plugin version: `v0.99.78` (MIT) · Bundled CLI: `confighub` / `cub`
 
 ## 6 Claude Code Slash Commands
 - `/confighub:help` — repo-aware 1-screen menu (`cub agent card --guide`)
@@ -14,7 +14,7 @@
 ## Canonical `cub <noun> <verb>` Command Groups
 - **`cub repo`:** `attach` (auto-detect stack + guards + AGENTS.md + quiet PR review), `inventory`, `review`, `adopt`, `deliver` (`--compare --card`), `rollback`, `upload` (`--roll-on-configmap`), `set`, `status`, `drift`, `upgrade`, `starter`, `starter-export`, `deploy-from-hub`, `back-to-git`.
 - **`cub env`:** `share` (`--proxy`, `--include-test-key`, `--server`, default relay `https://confighub-env-relay.fly.dev`), `join`, `exec` (`--mode test --capture`), `preview`, `shell`, `try`.
-- **`cub agent`:** `why`, `status`, `changes` (`--verify`, `--export-html`, `--export-md`), `lock` (shared across sibling Git worktrees in `v0.99.77`), `undo`, `halt`, `card`, `setup` (auto-detects Claude Code, Codex CLI, and Antigravity; clean `--remove`), `test` (2-second offline pre-write hold self-test, 0 repo files touched), `permissions`, `checks`, `mcp`, `require-approval`, `run`, `reach`, `revoke`, `auth`.
+- **`cub agent`:** `why`, `status`, `changes` (`--verify`, `--export-html`, `--export-md`), `lock` (shared across sibling Git worktrees in `v0.99.78`), `undo`, `halt`, `card`, `setup` (auto-detects Claude Code, Codex CLI, and Antigravity; clean `--remove`), `test` (2-second offline pre-write hold self-test, 0 repo files touched), `permissions`, `checks`, `mcp`, `require-approval`, `run`, `reach`, `revoke`, `auth`.
 - **`cub bundle`:** `init`, `validate`, `build`, `inspect`, `podspec` (deterministic, non-secret OCI Config Bundles for K8s 1.36+ `volumes[].image`).
 - **`cub secret`:** `cub plugin install confighub/cub-secret` (`v0.1.0` preview) -> `cub secret list` (projects ESO `ExternalSecret` / CSI `SecretProviderClass` keys with zero plaintext stored).
 - **`cub variant approve` & `cub changeorder`:** `cub changeorder list`, `cub variant approve --change-order BASE/ORDER [--note "..."] [--reject]`, plus interactive flags on the same command: `--tui` (`[a]/[r]/[g]/[s]/[q]`), `--gui` (ConfigHub Web GUI), and `--web [--bind 127.0.0.1:8787]` (mobile/Tailscale 1-tap Approval Inbox).
