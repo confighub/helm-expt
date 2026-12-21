@@ -228,7 +228,7 @@
   </nav>
 
   <h1>How ConfigHub works</h1>
-  <p class="lead">Plain answers to the four questions developers ask before adding ConfigHub’s local CLI hooks to their coding assistant — after trying the zero-install read-only prompt first. Current release: <code>v0.99.75</code> (MIT, ~7 MB binary; no MCP server required).</p>
+  <p class="lead">Plain answers to the four questions developers ask before adding ConfigHub’s local CLI hooks to their coding assistant — after trying the zero-install read-only prompt first. Current release: <code>v0.99.76</code> (MIT, ~7 MB binary; no MCP server required).</p>
 
   <!-- Q1 -->
   <section class="q-section" id="client-capabilities">
@@ -276,6 +276,15 @@
       <li><strong>Earlier chat transcripts stay off by default:</strong> ConfigHub does not scan older local chat logs unless you explicitly opt in.</li>
       <li><strong>Model context note:</strong> when ConfigHub recalls a past reason into a fresh chat, that recalled text enters your AI provider’s chat context.</li>
     </ul>
+    <p style="margin-top:1rem"><strong>Prefer not to install hooks globally into <code>~/.claude</code> or <code>~/.codex</code>?</strong> Use a <strong>non-global ConfigHub Space</strong> — a sandbox (<code>nono</code>, Coder, Daytona, worktree) is disposable compute, while a <strong>Space</strong> is the durable context where your local <code>.env</code>, <code>pyproject.toml</code>, <code>config.toml</code>, <code>wrangler.jsonc</code>, and YAML decisions and locks live from Zero Hub to Cloud Hub:</p>
+    <div class="cmd-list"><pre><code># Launch Claude or Codex inside a Space with ephemeral session hooks (zero global ~/.claude or ~/.codex edits)
+confighub agent run claude --space shop-staging --test
+
+# Inspect, lock, or recall decisions in that Space from any folder or worktree
+confighub agent card --space shop-staging
+confighub agent lock DB_MAX_CONNS --space shop-staging --reason "RDS connection ceiling"
+confighub agent why DB_MAX_CONNS --space shop-staging</code></pre></div>
+    <p>Using containers or kernel sandboxes? See the matching <a href="brief/with/coder.html">Coder workspaces guide</a> and <a href="brief/with/nono.html"><code>nono</code> OS sandbox guide</a>.</p>
   </section>
 
   <!-- Q3 -->
