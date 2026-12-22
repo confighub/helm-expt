@@ -1,18 +1,24 @@
-# Safe Teammate & Sandbox Env Handoff (`confighub env share` / `join`) — Agent Runbook
+# Safe Teammate & Sandbox Env Handoff (`cub agent share` / `cub agent join`) — Agent Runbook
 
 Human guide: `https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.html`
 Target: Share non-secret staging config + E2E-sealed test keys or request-capped brokered API proxies (`--proxy`) strictly in process memory — replacing Slack `.env` copy-paste.
 
-## 0. Clean Homebrew-Only Install (Zero `cub` CLI Required)
+## 0. One-Line Install (`cub` Plugin or Standalone Homebrew)
 
-Homebrew installs the standalone `confighub` binary on `$PATH` (never clobbers `cub`; if you already have `cub` v0.11+ installed, `cub env share` and `cub env join` work identically):
+With `cub` v0.11+ installed (`cub agent share` / `cub agent join`, compatibility alias `cub env share` / `cub env join`):
 
 ```bash
-brew install confighub/tap/confighub-plugin
-confighub --version
+cub plugin install confighubai/confighub-mini-plugin
 ```
 
-## 1. Security Invariants (Enforced in Go, `v0.99.81`)
+Or standalone via Homebrew without `cub` (`confighub local shim` safely enables `cub ...` without clobbering a real `cub`):
+
+```bash
+brew install confighub/tap/confighub-plugin && confighub local shim
+cub --version
+```
+
+## 1. Security Invariants (Enforced in Go, `v0.99.82`)
 
 - `--mode test` is mandatory; live production patterns (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, `prod_secret`, `production_key`, or keys containing `prod`) are structurally refused before leaving the owner's machine.
 - **Stream isolation (`stdout` vs. `stderr`):** `confighub env share` writes **only** the recipient-safe invite card to `stdout` (safe to pipe or copy). Private owner controls (`X-Owner-Token`, proxy revoke URLs, and approval logs) go strictly to `stderr`.
@@ -59,7 +65,7 @@ Compare the 16-char key fingerprint shown on both terminals (`stderr`), then typ
 
 ## 4. Self-Hosting the Stateless Relay (`cmd/agentauth-server`)
 
-Ready-to-deploy files in `confighubai/confighub-mini`:
+Ready-to-deploy files in `confighubai/confighub-mini-plugin`:
 - `cmd/agentauth-server/Dockerfile`
 - `cmd/agentauth-server/fly.toml`
 - Health endpoint: `GET /healthz`

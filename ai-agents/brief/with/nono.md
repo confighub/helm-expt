@@ -26,7 +26,12 @@ NONO_CAPTURE_HANDOFF=true
 ## 3. Safe Sandbox Boot + Teardown Capture
 
 ```bash
-# Wrap any nono run with ConfigHub test-mode boot check and exit capture:
+# Free OSS Agents Tier shorthands (auto-arms live-key refusal + attaches durable Space):
+cub agent connect vercel stripe
+cub agent claude --in nono
+cub agent sandbox nono -- <agent-or-test-command>
+
+# Or wrap any nono run with explicit --capture:
 cub env exec --mode test --capture -- \
   nono run --allow-cwd -- <agent-or-test-command>
 ```
@@ -42,12 +47,12 @@ When a sandboxed agent needs OpenAI, Anthropic, Stripe test mode, or Resend acce
 
 ```bash
 # Owner shares a time-limited, request-capped test proxy:
-cub env share <app> --mode test --ttl 7200 --max-requests 50 \
+cub agent share <app> --mode test --ttl 7200 --max-requests 50 \
   --proxy openai=OPENAI_API_KEY \
   --proxy stripe=STRIPE_TEST_KEY
 
 # Sandbox joins strictly in memory (never writes .env to disk):
-cub env join <invite-url> -- nono run --allow-cwd -- <command>
+cub agent join <invite-url> -- nono run --allow-cwd -- <command>
 ```
 
 Built-in `--proxy` service presets:
@@ -64,5 +69,5 @@ Built-in `--proxy` service presets:
 
 ## 6. Same Space Flow Across Workspaces & Sandboxes
 
-- **Durable Space naming:** Pass `--space <SPACE>` (or export `CONFIGHUB_SPACE=<SPACE>`) across `confighub agent run`, `confighub agent card`, `confighub agent lock`, `confighub agent why`, and `confighub local to-hub` so local `.env`, TOML, YAML, and JSON decisions stay durable in one named Space across `nono` runs, worktrees, or remote containers.
+- **Durable Space naming:** Pass `--space <SPACE>` (or export `CONFIGHUB_SPACE=<SPACE>`) across `cub agent claude|codex|agy`, `cub agent card`, `cub agent lock`, `cub agent why`, and `cub agent push` so local `.env`, TOML, YAML, and JSON decisions stay durable in one named Space across `nono` runs, worktrees, or remote containers.
 - **Container / remote sandboxes (Coder, Daytona, Devcontainers):** `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md`

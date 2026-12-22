@@ -9,7 +9,7 @@ Mental model: **Sandbox (Coder / Daytona / nono / worktree) = disposable compute
 Include this in `coder_agent.main.startup_script` (full Terraform template in `examples/attach/coder/main.tf`):
 
 ```bash
-VERSION="v0.99.81"
+VERSION="v0.99.82"
 ARCH="$(uname -m)"
 case "$ARCH" in x86_64|amd64) ARCH="amd64" ;; aarch64|arm64) ARCH="arm64" ;; esac
 ASSET="confighub-linux-${ARCH}.gz"
@@ -41,24 +41,24 @@ Inside a single Coder workspace (`coder create agent-1 --template confighub-agen
 When two or more ephemeral Coder workspaces (`agent-1`, `agent-2`) or teammates share a Space:
 1. Promote local decisions and locks once from `agent-1`:
    ```bash
-   confighub local to-hub --space shop-staging --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes
+   cub agent push --cloud --space shop-staging --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes
    ```
 2. Spin up `agent-2` bound to `confighub_space=shop-staging` (with its own scoped Ed25519 proposer identity — edit staging, HTTP 403 on prod).
 3. Inside `agent-2`, developers simply run `claude` or `codex`: locked fields are held pre-write with `agent-1`'s reason so `agent-2` adapts autonomously without breaking the database or waiting on a human.
 
-## 4. Non-Global Laptop Equivalent (No Coder Required)
+## 4. Direct Launch from a Laptop (`--in coder:WORKSPACE` or Local Space)
 
-To run the exact same Space-scoped flow on a laptop without editing global `~/.claude` or `~/.codex`:
+Run the exact same Space-scoped flow from your laptop terminal without editing global `~/.claude` or `~/.codex`:
 
 ```bash
-confighub agent run claude --space shop-staging --test
-# Or for Codex CLI:
-confighub agent run codex --space shop-staging --test
+cub agent claude --space shop-staging --in coder:agent-2   # launches inside Coder workspace agent-2
+cub agent claude --space shop-staging                      # or locally in Zero Hub
+cub agent codex --space shop-staging
 
 # Inspect, lock, or recall decisions in that Space from any folder:
-confighub agent card --space shop-staging
-confighub agent lock DB_MAX_CONNS --space shop-staging --reason "RDS connection ceiling"
-confighub agent why DB_MAX_CONNS --space shop-staging
+cub agent card --space shop-staging
+cub agent lock DB_MAX_CONNS --space shop-staging --reason "RDS connection ceiling"
+cub agent why DB_MAX_CONNS --space shop-staging
 ```
 
 Behavior:

@@ -228,7 +228,7 @@
   </nav>
 
   <h1>How ConfigHub works</h1>
-  <p class="lead">Plain answers to the four questions developers ask before adding ConfigHub’s local CLI hooks to their coding assistant — after trying the zero-install read-only prompt first. Current release: <code>v0.99.81</code> (MIT, ~7 MB binary; no MCP server required).</p>
+  <p class="lead">Plain answers to the four questions developers ask before adding ConfigHub’s local CLI hooks to their coding assistant — after trying the zero-install read-only prompt first. Current release: <code>v0.99.82</code> (MIT, ~7 MB binary; no MCP server required).</p>
 
   <!-- Q1 -->
   <section class="q-section" id="client-capabilities">
@@ -277,17 +277,18 @@
       <li><strong>Model context note:</strong> when ConfigHub recalls a past reason into a fresh chat, that recalled text enters your AI provider’s chat context.</li>
     </ul>
     <p style="margin-top:1rem"><strong>Prefer not to install hooks globally into <code>~/.claude</code> or <code>~/.codex</code>?</strong> Use a <strong>non-global ConfigHub Space</strong> — a sandbox (<code>nono</code>, Coder, Daytona, worktree) is disposable compute, while a <strong>Space</strong> is the durable context where your local <code>.env</code>, <code>pyproject.toml</code>, <code>config.toml</code>, <code>wrangler.jsonc</code>, and YAML decisions and locks live from Zero Hub to Cloud Hub:</p>
-    <div class="cmd-list"><pre><code># Existing cub v0.11+ user? Add the plugin in one line:
-cub plugin install confighubai/confighub-mini-plugin
+    <div class="cmd-list"><pre><code># Install on classic cub (adds just 2 extras: cub agent &amp; cub bundle):
+cub plugin install confighubai/confighub-mini-plugin   # standalone Homebrew: brew install confighub/tap/confighub-plugin &amp;&amp; confighub local shim
 
-# Launch Claude or Codex inside a Space with ephemeral session hooks (zero global ~/.claude or ~/.codex edits)
-confighub agent run claude --space shop-staging --test
+# Attach stacks once &amp; launch Claude/Codex in a Space (zero global ~/.claude or ~/.codex edits)
+cub agent connect vercel stripe
+cub agent claude --space shop-staging --in nono        # or --in coder:WS / --in daytona:SB / --with vercel
 
-# Inspect, lock, recall, or promote decisions (.env, TOML, AppConfig/YAML, JSON/JSONC, INI) in that Space
-confighub agent card --space shop-staging
-confighub agent lock DB_MAX_CONNS --space shop-staging --reason "RDS connection ceiling"
-confighub agent why DB_MAX_CONNS --space shop-staging
-cub local to-hub --space shop-staging --yes</code></pre></div>
+# Inspect, lock, recall, or graduate decisions (.env, TOML, AppConfig/YAML, JSON/JSONC, INI) to Local or Cloud Hub
+cub agent card --space shop-staging
+cub agent lock DB_MAX_CONNS --space shop-staging --reason "RDS connection ceiling"
+cub agent why DB_MAX_CONNS --space shop-staging
+cub agent push --space shop-staging                    # interactive Local/Cloud Hub bridge (--local / --cloud)</code></pre></div>
     <p>Using containers or kernel sandboxes? See the matching <a href="brief/with/coder.html">Coder workspaces guide</a>, <a href="brief/with/nono.html"><code>nono</code> OS sandbox guide</a>, runnable <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/daytona" target="_blank" rel="noopener">Daytona sandbox example ↗</a>, and <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/devcontainer" target="_blank" rel="noopener">Dev Container / Codespaces / DevPod pack ↗</a>.</p>
   </section>
 

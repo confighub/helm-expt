@@ -2,19 +2,24 @@
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/starters.html
 > Shipped YAML directory: https://github.com/confighubai/confighub-mini-plugin/tree/main/starters
-> Plugin version: `v0.99.81` (MIT, works offline in Plugin Zero Hub mode)
+> Plugin version: `v0.99.82` (MIT, works offline in Plugin Zero Hub mode)
 
 ## What a Starter Is
 A starter is a single versioned YAML file of safe default settings, guardrails, and plain-English reasons — zero application code or copy-once templates. Apps created from a starter stay linked to it so shared fixes propagate while per-app overrides remain untouched.
 
-## Fast Path for Coding Agents (1 Command)
+## Fast Path for Coding Agents (Free OSS Agents Tier)
 ```bash
-# Auto-detect the repository stack and attach guards, AGENTS.md, and quiet PR review
+# Attach deploy/API stacks durably to this Space & launch in a sandbox
+cub agent connect vercel stripe
+cub agent claude --in nono
+
+# Or auto-detect the repository stack and write optional drop-ins (AGENTS.md, quiet PR review)
 cub repo attach
 
 # Or export an existing working app into a secret-free starter YAML for teammates/forks
 cub repo starter-export . --out confighub.starter.yaml
 ```
+*Runnable attach packs also ship in [`examples/attach/`](https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach) for **Coder**, **Daytona**, **Dev Containers / Codespaces / DevPod**, **nono**, **Rex**, and **Vercel + Stripe**.*
 
 ## All 17 Shipped YAML Starters
 
