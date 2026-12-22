@@ -1,4 +1,4 @@
-# ConfigHub Agent Skill (`v0.99.81`)
+# ConfigHub Agent Skill (`v0.99.82`)
 
 > **Build apps with AI that your team can actually use.** Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant (MIT open source, ~7 MB, starts locally offline with no account).
 
@@ -30,7 +30,7 @@ Structure your reply in **4 short parts**:
 
 ---
 
-## Client Capabilities (`v0.99.81`)
+## Client Capabilities (`v0.99.82`)
 
 | Client | Status | Records | Pre-write pause / refusal | Hooks-only remove |
 |---|---|---|---|---|
@@ -43,19 +43,20 @@ Structure your reply in **4 short parts**:
 
 ## Step 1: Consent Summary & Install (Only After User Approval)
 
-Before installing, show a 4-line summary: MIT open source (`v0.99.81`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
+Before installing, show a 4-line summary: MIT open source (`v0.99.82`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
 
-- **Non-global Space mode (zero edits to `~/.claude` or `~/.codex` — works offline in Zero Hub or connected to Local/Cloud Hub):**
+- **Free OSS Agents Tier (non-global Space mode — zero edits to `~/.claude` or `~/.codex`):**
   ```sh
-  brew install confighub/tap/confighub-plugin
-  confighub agent run claude --space shop-staging --test
+  cub plugin install confighubai/confighub-mini-plugin   # or standalone: brew install confighub/tap/confighub-plugin && confighub local shim
+  cub agent connect vercel stripe
+  cub agent claude --space shop-staging --in nono        # or --in coder:WS / --in daytona:SB / --with vercel
   ```
-  Arms ephemeral session-scoped hooks for that process only and keeps local `.env`, TOML, YAML, and JSON decisions & locks durable inside Space `shop-staging` (`confighub agent card|lock|why --space shop-staging`).
+  Arms ephemeral session-scoped hooks for that process only, auto-refuses live keys (`sk_live_*`/`rk_live_*`/`pk_live_*`), keeps `.env`, TOML, YAML, and JSON decisions & locks durable inside Space `shop-staging` (`cub agent card|lock|why`), and graduates to Local or Cloud Hub via `cub agent push`.
 - **All detected assistants globally (Homebrew — Claude Code, Codex CLI, Antigravity):**
   ```sh
-  brew install confighub/tap/confighub-plugin && confighub agent setup
+  brew install confighub/tap/confighub-plugin && confighub local shim && cub agent setup
   ```
-  Auto-detects installed assistants, wires local CLI hooks (preserving existing hooks & marketplace plugins), and runs `confighub agent test` (2-second offline hold self-test, 0 repo files touched). For Codex CLI, open `codex` and run `/hooks` once to approve. Remove hooks anytime: `confighub agent setup --remove`.
+  Auto-detects installed assistants, wires local CLI hooks (preserving existing hooks & marketplace plugins), and runs `cub agent test` (2-second offline hold self-test, 0 repo files touched). For Codex CLI, open `codex` and run `/hooks` once to approve. Remove hooks anytime: `cub agent setup --remove`.
 - **Claude Code marketplace alternative (person runs after `claude plugin marketplace list` check):**
   ```sh
   claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub

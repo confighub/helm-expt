@@ -77,8 +77,8 @@ coder@agent-2:~$ claude
   <section class="term-band" aria-label="Intra-sandbox and cross-sandbox model">
     <p class="term-kicker">One Space concept · Works intra-sandbox, cross-sandbox, and on bare laptops</p>
     <div class="term-row"><span class="term-ok"><b>Intra-sandbox</b> (Zero Hub local Space)</span><span class="term-val">Inside one Coder workspace, <code>.env</code>, <code>pyproject.toml</code>, <code>config.toml</code>, and YAML edits &amp; locks persist across fresh chats and sibling Git worktrees with zero Hub account.</span></div>
-    <div class="term-row"><span class="term-ok"><b>Cross-sandbox</b> (Cloud Hub Space)</span><span class="term-val">Promote local locks via <code>cub local to-hub --apply-guards</code> so <code>agent-1</code> and <code>agent-2</code> (or recreated containers after <code>coder delete</code>) share server-enforced guards over HTTPS.</span></div>
-    <div class="term-row"><span class="term-ok"><b>Bare laptop</b> (non-global Space)</span><span class="term-val">No Coder server needed: run <code>confighub agent run claude --space shop-staging --test</code> to arm ephemeral session hooks with zero edits to <code>~/.claude</code> or <code>~/.codex</code>.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Cross-sandbox</b> (Cloud Hub Space)</span><span class="term-val">Promote local locks via <code>cub agent push --cloud --apply-guards</code> so <code>agent-1</code> and <code>agent-2</code> (or recreated containers after <code>coder delete</code>) share server-enforced guards over HTTPS.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Bare laptop</b> (non-global Space)</span><span class="term-val">Run <code>cub agent claude --space shop-staging --in coder:agent-2</code> (or drop <code>--in</code> locally) to arm ephemeral session hooks with zero edits to <code>~/.claude</code> or <code>~/.codex</code>.</span></div>
     <div class="term-row"><span class="term-ok"><b>Production wall</b></span><span class="term-val">Each sandbox gets a scoped proposer identity (edit staging, HTTP 403 on prod) — never raw production credentials on disk.</span></div>
   </section>
 
@@ -101,7 +101,7 @@ coder@agent-2:~$ claude
       <span class="num-id">03</span>
       <div class="num-body">
         <h2>Cross-sandbox: share the Space across containers and survive teardown</h2>
-        <p>When a second workspace (<code>agent-2</code>), a CI runner, or a teammate joins <code>shop-staging</code>, promote local locks once with <code>confighub local to-hub --apply-guards</code>. Even after <code>coder delete agent-1</code>, every decision, guard, and staging connection lives durably in ConfigHub.</p>
+        <p>When a second workspace (<code>agent-2</code>), a CI runner, or a teammate joins <code>shop-staging</code>, promote local locks once with <code>cub agent push --cloud --apply-guards</code>. Even after <code>coder delete agent-1</code>, every decision, guard, and staging connection lives durably in ConfigHub.</p>
       </div>
     </li>
   </ol>
@@ -120,7 +120,7 @@ coder create agent-1 --template confighub-agent --parameter confighub_space=shop
 coder create agent-2 --template confighub-agent --parameter confighub_space=shop-staging --yes
 
 # 3. Same non-global Space flow on a laptop without Coder (zero ~/.claude edits):
-confighub agent run claude --space shop-staging --test</code></pre>
+cub agent claude --space shop-staging --in coder:agent-2</code></pre>
   </div>
 
   <div class="warm-box" style="margin-top:1.75rem">
