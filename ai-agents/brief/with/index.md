@@ -7,7 +7,7 @@ Every runbook is paired with a clean human walkthrough page (`.html`) and 15-sec
 
 - **Global OOTB (Claude / Codex / Antigravity):** `confighub agent setup` (or `claude plugin install confighub@confighub`, or `cub plugin install confighubai/confighub-mini-plugin` for existing `cub` users), then work normally.
 - **Non-Global Space (zero edits to `~/.claude` or `~/.codex`):** `confighub agent run claude --space <SPACE> --test` — scopes ephemeral session hooks and makes local `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and `AppConfig/YAML` decisions/locks durable in `<SPACE>` (Zero Hub offline, or promoted directly via `cub local to-hub --space <SPACE> --yes`).
-- **Sandboxes (`nono`, Coder, Daytona):** pair OS/container isolation with a ConfigHub Space (`brief/with/nono.md`, `brief/with/coder.md`, or runnable `examples/attach/daytona`) so decisions survive teardown and coordinate across containers.
+- **Sandboxes (`nono`, Coder, Daytona, Codespaces / DevPod):** pair OS/container isolation with a ConfigHub Space (`brief/with/nono.md`, `brief/with/coder.md`, `examples/attach/daytona`, or `examples/attach/devcontainer`) so decisions survive teardown and coordinate across containers.
 
 ## Available Runbooks (9)
 
