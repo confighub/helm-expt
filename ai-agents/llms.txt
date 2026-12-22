@@ -1,6 +1,6 @@
 # ConfigHub Agentic Tools — Durable Configuration for Coding Agents
 
-> **Current plugin release: `v0.99.79`** (`https://github.com/confighubai/confighub-mini-plugin`, MIT, ~7 MB/platform) — the open-source developer entrance to **ConfigHub** (`https://confighub.com` · Cloud Hub `https://hub.confighub.com`). **One product, one flow:** a sandbox (`nono`, Coder, Daytona, worktree) is disposable compute; a **ConfigHub Space** is the durable context where local `.env`, TOML, YAML, and JSON decisions and locks live from Zero Hub to Cloud Hub.
+> **Current plugin release: `v0.99.81`** (`https://github.com/confighubai/confighub-mini-plugin`, MIT, ~7 MB/platform) — the open-source developer entrance to **ConfigHub** (`https://confighub.com` · Cloud Hub `https://hub.confighub.com`). **One product, one flow:** a sandbox (`nono`, Coder, Daytona, worktree) is disposable compute; a **ConfigHub Space** is the durable context where local `.env`, TOML, YAML, and JSON decisions and locks live from Zero Hub to Cloud Hub.
 
 > **Apps · Access · Agents:** Getting an AI-built prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping AI agents from undoing each other's config changes is harder.
 
@@ -20,7 +20,7 @@
 - **Named previews & human-approved production (Hub):** `first-look.html#try-a-change-in-my-app` · `hub.html` · `docs/approvals.html` (`cub changeorder list` → `cub variant approve --change-order BASE/ORDER`).
 - **Kubernetes / Helm fleet operations:** use the Kubernetes Workshop at `https://confighub.github.io/helm-expt/site/llms.txt` (Redis handoff: `https://confighub.github.io/helm-expt/site/redis-walkthrough.html#local-to-shared`).
 
-## Client Capabilities & Honest Boundaries (`v0.99.79`)
+## Client Capabilities & Honest Boundaries (`v0.99.81`)
 
 Canonical matrix: `docs/how-it-works.html#client-capabilities` and `how-it-works.html#client-capabilities`.
 
@@ -34,23 +34,20 @@ Canonical matrix: `docs/how-it-works.html#client-capabilities` and `how-it-works
 
 ## Install & Uninstall (Person Runs Install, or Agent Opens `.claude/settings.json` PR)
 
-- **Free OSS Agents Tier (non-global Space mode, zero edits to `~/.claude` or `~/.codex`):** `cub agent connect vercel stripe && cub agent claude --in nono` (or `codex` / `agy`, `--in coder:WS`, `--in daytona:SB`, `--with vercel`) — auto-resolves a durable Space, arms ephemeral session-scoped hooks, strips owner/prod tokens, auto-refuses live keys (`sk_live_*`/`rk_live_*`/`pk_live_*`), and stores local `.env`, TOML, YAML, and JSON decisions & locks durably across folders and sandboxes. Run any command inside a sandbox via `cub agent sandbox nono -- npm test`, share via `cub agent share`, or graduate to a Hub via `cub agent push`.
-- **Native `cub` CLI plugin (one command for any `cub` v0.11+ user):** `cub plugin install confighubai/confighub-mini-plugin` — installs `cub agent`, `cub env`, `cub repo`, `cub local`, `cub bundle`, and `cub mini` directly into `cub`.
-- **All detected assistants in one command (macOS & Linux via Homebrew):** `brew install confighub/tap/confighub-plugin && confighub agent setup` — auto-detects and wires Claude Code, Codex CLI, and Google Antigravity in one pass (preserving existing hooks & marketplace plugins) and runs `confighub agent test` (undo: `confighub agent setup --remove`). For Codex CLI, open `codex` and run `/hooks` once to approve.
+- **Free OSS Agents Tier (non-global Space mode, zero edits to `~/.claude` or `~/.codex`):** `cub agent connect vercel stripe && cub agent claude --in nono` (or `codex` / `agy`, `--in coder:WS`, `--in daytona:SB`, `--with vercel`) — auto-resolves a durable Space, arms ephemeral session-scoped hooks, strips owner/prod tokens, auto-refuses live keys (`sk_live_*`/`rk_live_*`/`pk_live_*`), and stores local `.env`, TOML, YAML, and JSON decisions & locks durably across folders and sandboxes. Run any command inside a sandbox via `cub agent sandbox nono -- npm test`, share/join via `cub agent share` / `cub agent join`, preview via `cub agent preview`, or graduate seamlessly via `cub agent push` (interactive Local Hub `--local` / Cloud Hub `--cloud` bridge). Inside Claude/Codex/Antigravity, just speak plain English (or `/confighub:*`); inside a Coder/Daytona/Dev Container template, just run `claude` or `codex`.
+- **Native `cub` CLI plugin (recommended one-line install — adds just 2 public extras: `cub agent` & `cub bundle`):** `cub plugin install confighubai/confighub-mini-plugin`.
+- **All detected assistants via Homebrew (standalone fallback when `cub` isn't installed yet):** `brew install confighub/tap/confighub-plugin && confighub local shim && cub agent setup` (`confighub local shim` safely enables `cub ...` without ever clobbering a real `cub`; undo: `cub agent setup --remove`). For Codex CLI, open `codex` and run `/hooks` once to approve.
 - **Claude Code marketplace alternative:** `claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub` (undo: `claude plugin uninstall confighub@confighub`).
 - **Google Antigravity symlink alternative:** clone `--branch v0` and symlink `plugins/confighub` to `~/.gemini/config/plugins/confighub`.
 - **Optional Local Hub (offline laptop, Apple Silicon Mac):** `cub plugin install server && cub server local up` (or `/confighub:staging`). Linux & Intel Mac use Cloud Hub (`cub auth login`).
 - **Optional data removal:** `rm -rf ~/.confighub/agent-changes`.
 
-## Canonical CLI Groups (`cub <noun> <verb>` / `confighub <noun> <verb>`)
+## Canonical CLI Surface (2 Plugin Extras on Classic `cub`)
 
-- `cub agent`: `claude | codex | agy` (direct shorthands with auto-Space, `--in nono|daytona:SB|coder:WS`, `--with STACK`), `connect` (durable Space stacks + read-only repo auto-detection), `sandbox`, `share`, `push`, `why`, `changes`, `card`, `lock` (shared across sibling Git worktrees & local Spaces in `v0.99.79`), `run`, `undo`, `status`, `halt`, `permissions`, `checks`, `setup`, `test`, `mcp` (strictly read-only local stdio MCP: `repo_fit_check`, `config_why`, `config_changes`, `preview_status`, `available_connections`)
-- `cub env`: `share`, `join`, `exec`, `preview`, `shell`, `try`
-- `cub repo`: `attach`, `inventory`, `review`, `adopt`, `deliver`, `rollback`, `drift`, `starter`, `starter-export`
-- `cub bundle`: `init`, `validate`, `build`, `inspect`, `podspec` (K8s 1.36+ `volumes[].image`)
-- `cub changeorder` / `cub variant approve`: `cub changeorder list`, `cub variant approve --change-order BASE/ORDER`
-- `cub local`: `start`, `stop`, `status`, `open`, `staging`, `push`, `to-hub` (promotes Kubernetes YAML + all structured `AppConfig/*` formats: `.env`, `.properties`, `AppConfig/YAML` incl. `configHub.configSchema`/`configName`, `.toml`, `.json`/`.jsonc`, `.ini`, plus schema-aware `--apply-guards`), `uninstall`
-- `cub secret`: `confighub/cub-secret` preview plugin (`cub secret list` indexes ESO `ExternalSecret` / CSI `SecretProviderClass` refs without plaintext values)
+- `cub agent`: `claude | codex | agy` (direct shorthands with auto-Space, `--in nono|daytona:SB|coder:WS`, `--with STACK`), `connect` (durable Space stacks + read-only repo auto-detection), `sandbox`, `why`, `lock` (shared across sibling Git worktrees & local Spaces), `share`, `join`, `preview`, `push` (interactive Local/Cloud Hub bridge via `--local` / `--cloud` — promotes Kubernetes YAML + all `AppConfig/*` formats `.env`, `.properties`, `AppConfig/YAML` incl. `configHub.configSchema`/`configName`, `.toml`, `.json`/`.jsonc`, `.ini`, plus schema-aware `--apply-guards`), `changes`, `card`, `undo`, `status`, `halt`, `permissions`, `checks`, `setup`, `test`, `mcp` (read-only local stdio MCP)
+- `cub bundle`: `init`, `validate`, `build`, `inspect`, `podspec` (immutable OCI Config Bundles for K8s 1.36+ `volumes[].image`)
+- Classic `cub` Hub commands: `cub server local up|down|status|open` (Local Hub), `cub auth login` (Cloud Hub), `cub space | unit | variant | changeorder | release | audit`, `cub changeorder list`, `cub variant approve --change-order BASE/ORDER`, `cub secret list` (`confighub/cub-secret`)
+- Quiet backwards-compatible aliases (all still supported): `cub env`, `cub repo`, `cub local`, `cub mini`
 - Claude Code slash commands: `/confighub:help`, `/confighub:why`, `/confighub:changes`, `/confighub:inventory`, `/confighub:staging`, `/confighub:to-hub`
 
 ## Agent Markdown Companions (Fetch These First)

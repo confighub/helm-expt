@@ -9,7 +9,7 @@ Mental model: **Sandbox (Coder / Daytona / nono / worktree) = disposable compute
 Include this in `coder_agent.main.startup_script` (full Terraform template in `examples/attach/coder/main.tf`):
 
 ```bash
-VERSION="v0.99.79"
+VERSION="v0.99.81"
 ARCH="$(uname -m)"
 case "$ARCH" in x86_64|amd64) ARCH="amd64" ;; aarch64|arm64) ARCH="arm64" ;; esac
 ASSET="confighub-linux-${ARCH}.gz"
