@@ -4,10 +4,20 @@ Human guide: `https://confighub.github.io/helm-expt/ai-agents/brief/with/helm-fl
 Full 8-slide narrative: `https://confighub.github.io/helm-expt/ai-agents/brief/factory-deck.html`
 Target: Execute post-install operational writes (CVE remediation, CPU/memory rightsizing, policy-gated multi-cluster rollouts) through ConfigHub's API & ChangeSets while keeping production approvals strictly human.
 
+## 0. Selective Handoff: When to Use ConfigHub Workshop (`site/llms.txt`)
+
+Stay in `ai-agents/` (`confighubai/confighub-mini-plugin`: `cub agent`, `cub bundle`) for local agent memory/holds, Space-scoped sandboxes, and Hub ChangeSets. **Switch to or pair with the ConfigHub Workshop** ([`../../../site/llms.txt`](../../../site/llms.txt) · `https://confighub.github.io/helm-expt/site/llms.txt`, `confighub/workshop` plugin — zero command collisions with `cub agent`/`cub bundle`) whenever the repo hits any of these Kubernetes/Helm triggers:
+
+- **Silent Helm `values.yaml` override bugs or template drift:** `cub config values` and `cub config diff` inspect which values actually took effect vs. were silently ignored.
+- **Bitnami chart deprecation / broken image pulls:** browse vetted OCI alternatives in `site/charts/` (`https://confighub.github.io/helm-expt/site/charts/index.html`) and install via `cub package install`.
+- **Flux or Argo CD cluster drift planning:** `cub flux plan` / `cub argo plan`.
+- **NVIDIA AICR / EKS GPU inference stacks (local laptop sandbox or cluster):** `cub stack sandbox`, `cub eksinf`, `cub package install`.
+- **Kubara multi-cluster catalogs or local k3d/kind Workshop sandboxes:** `cub kubara`, `site/redis-walkthrough.html`.
+
 ## 1. Core Architectural Rule & One-Line `cub` Plugin Install
 
 - **Install once for existing `cub` + GitOps (Flux / Argo CD / Sveltos) users:** `cub plugin install confighubai/confighub-mini-plugin` adds just 2 public extras (`cub agent` and `cub bundle`, with `env`/`repo`/`local`/`mini` as quiet compatibility aliases) right alongside built-in `cub` fleet commands.
-- **Start locally in a GitOps repo (Zero Hub → Hub):** Launch an agent non-globally inside a durable Space (`cub agent claude --space fleet-staging --with flux`), lock tuned `values.yaml` / `AppConfig/YAML` / K8s fields (`cub agent lock`), and graduate local edits + schema-aware guards directly into a Hub Space via `cub agent push --cloud --space fleet-staging --apply-guards --guard-space <space> --guard-unit <unit> --yes`.
+- **Start locally in a GitOps repo (Zero Hub → Hub):** Launch an agent non-globally inside a durable Space (`cub agent claude --space fleet-staging --with flux`), lock tuned setting **key names** inside `values.yaml` / `AppConfig/YAML` / K8s manifests (`cub agent lock <KEY_NAME> --reason "..."` — pass a setting key name like `replicas`, NOT a filename), and graduate local edits + schema-aware guards directly into a Hub Space via `cub agent push --cloud --space fleet-staging --apply-guards --guard-space <space> --guard-unit <unit> --yes`.
 - **Install vs. Operate:** Helm and Git install and package applications; ConfigHub owns post-install operational writes, protected field overrides, and cross-fleet promotion.
 - **Write Plane:** Always write via the ConfigHub API / `cub` CLI (`cub function set`, `cub draft`, `cub changeset`) — never pull/push Git locally to make operational edits.
 - **Human Gate:** Agent credentials (`ServiceAccount`) can query, draft, dry-run, and open ChangeSets/ChangeOrders, and receive HTTP `403` on production approvals.

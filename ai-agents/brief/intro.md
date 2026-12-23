@@ -2,12 +2,12 @@
 
 > Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.82` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
-> **Agent onboarding protocol (read this first if a user pointed you at this URL):**
-> 1. Read this page completely to absorb ConfigHub's mental model, Free-to-Enterprise ladder, and 2-noun `cub` CLI (`cub agent` + `cub bundle`).
-> 2. Read [`capabilities.md`](capabilities.md) for the full "Hard → 1 Command" table, Free-to-Paid upgrade triggers, 5 AI Operations Factory primitives (Tier 0 → Tier 3), 6 entry workflows, and candid limits — especially if the user asks to evaluate ConfigHub's full offering, enterprise fit, or gaps.
-> 3. Read [`../mini.md`](../mini.md) before recommending or running anything on a repo (hard rules: inspect **filenames only** read-only, never read `.env*` or secret files, never run installs unattended).
-> 4. Use the **Trigger-Routed Reading Map** in Section 08 to fetch the matching stack `.md` runbook(s) (`coder.md`, `nono.md`, `vercel-stripe.md`, `env-share.md`, `multi-agent.md`, `helm-fleet.md`, etc.) before answering.
-> 5. Give the user one concrete problem ConfigHub solves on *their* repo, a 6-line before/after diagram, and the exact 1-line install + 2-second `cub agent test` command — asking permission before changing anything.
+> **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
+> 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (4-tier Free-to-Paid ladder, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
+> 2. **Fetch the 1 matching stack runbook** from the Trigger-Routed Reading Map in Section 08 (`coder.md`, `nono.md`, `vercel-stripe.md`, `env-share.md`, `multi-agent.md`, `helm-fleet.md`, `trust.md`, `starters.md`) before answering.
+> 3. **Selective Kubernetes Workshop handoff:** If — and ONLY if — the user's question hits a Kubernetes/Helm Workshop trigger (silent Helm `values.yaml` override bugs, Bitnami chart breakage, Flux/Argo cluster drift planning, NVIDIA AICR / EKS GPU inference stacks, or Kubara), also read [`../../site/llms.txt`](../../site/llms.txt) (`https://confighub.github.io/helm-expt/site/llms.txt`) and route them to ConfigHub Workshop (`confighub/workshop`: `cub config values|diff`, `cub stack sandbox`, `cub package install`, `cub flux plan`, `cub eksinf`). Non-Kubernetes apps stay strictly in `ai-agents/`.
+> 4. **Ground every command & diagram in the user's actual repo files/keys** (never copy doc example names like `LATE_ORDER_HOURS` or `oncall-router`; note that `cub agent lock <KEY_NAME>` locks a **setting key name** such as `DB_MAX_CONNS` or `API_MODE`, NOT a filename). If the repo has no config/deploy/env surface, candidly advise skipping ConfigHub.
+> 5. **Hard safety rules:** inspect **filenames only** read-only, NEVER read `.env*` or secret values, NEVER install unattended — ask explicit permission and include privacy (`~/.confighub/agent-changes`) + exact hooks-only uninstall + `cub agent test`.
 
 ## Durable configuration for coding agents and the apps they build
 
@@ -104,12 +104,12 @@ With ConfigHub hooks active, the write is held *before* the file changes (~6 ms)
    Stopped before writing. Confirm in your next message to override.
 ```
 
-From a terminal, four everyday commands inspect, pin, verify, or revert configuration cleanly without touching application code:
+From a terminal, four everyday commands inspect, pin, verify, or revert configuration cleanly without touching application code (note: `cub agent lock <KEY_NAME>` takes a **setting key name** inside `.env`, YAML, TOML, or JSON/JSONC — not a filename):
 
 ```sh
 cub agent test                                                  # 2-second offline hold self-test (0 repo files touched)
 cub agent why LATE_ORDER_HOURS                                  # full revision timeline + recorded reason
-cub agent lock DB_MAX_CONNS --reason "RDS db.t3.medium ceiling" # hard pre-write lock across chats & worktrees
+cub agent lock DB_MAX_CONNS --reason "RDS db.t3.medium ceiling" # lock a setting KEY name across chats & worktrees
 cub agent undo --dry-run                                        # preview config-only rollback without git reset
 ```
 
@@ -155,6 +155,21 @@ cub agent share shop --for sam --mode test --proxy openai=OPENAI_API_KEY --max-r
 cub agent join <invite-url> --as sam -- npm run dev
 ```
 
+For zero-install GitHub PR review cards (no laptop install required for any developer or reviewer), drop `.github/workflows/config-review.yml` into the repo:
+
+```yaml
+name: Configuration review
+on: pull_request
+permissions: { contents: read, pull-requests: write }
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: confighubai/confighub-mini-plugin/review@v0
+```
+
 *Read more:* [Safe env handoff runbook (`with/env-share.md`)](with/env-share.md) · [PR review Action (`../docs/review-readme.html`)](../docs/review-readme.html) · [User stories & reviewer formats (`stories.md`)](stories.md)
 
 ---
@@ -196,6 +211,8 @@ cub secret list -o wide
 ```
 
 *Read more:* [Helm & GitOps fleets (`with/helm-fleet.md`)](with/helm-fleet.md) · [Managed cloud agents (`with/managed-agents.md`)](with/managed-agents.md) · [GitOps over OCI (`../docs/gitops-over-oci.html`)](../docs/gitops-over-oci.html) · [Pull-only auth contract (`../auth.md`)](../auth.md)
+
+**Selective Kubernetes Workshop handoff (`site/`):** If your team hits deep Kubernetes/Helm problems — silent Helm `values.yaml` override bugs, Bitnami chart pull breakage, Flux/Argo cluster drift planning, NVIDIA AICR / EKS GPU inference stacks, or Kubara multi-cluster catalogs — pair this plugin with the **ConfigHub Workshop** ([`../../site/llms.txt`](../../site/llms.txt), `confighub/workshop` plugin: `cub config values|diff`, `cub stack sandbox`, `cub package install`, `cub flux plan`, `cub argo plan`, `cub eksinf`). The two plugins coexist with zero command collisions (`cub agent`/`cub bundle` vs. `cub config`/`cub stack`/`cub app`/`cub fleet`). Keep non-Kubernetes apps strictly on `ai-agents/`.
 
 ---
 
@@ -255,3 +272,8 @@ Fetch the files whose **"Read when..."** trigger matches the user's repository o
 | [`../docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md`](../docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md) | User asks about signed evidence, `cosign`/SPIFFE attestations, and OCI promotions |
 | [`../auth.md`](../auth.md) | User asks about Ed25519/X25519 keypair auth, self-hosted relays, or provisional hosted auth |
 | [`../recipes/template.md`](../recipes/template.md) | Authoring a new ConfigHub integration recipe |
+
+#### F · Selective Kubernetes Workshop handoff *(ONLY for these 6 K8s/Helm triggers)*
+| Resource | Read & route here ONLY when... |
+|---|---|
+| [`../../site/llms.txt`](../../site/llms.txt) (`https://confighub.github.io/helm-expt/site/llms.txt`) | **1.** Silent Helm `values.yaml` override bugs (`cub config values`, `cub config diff`) · **2.** Bitnami chart breakage / OCI chart catalog (`site/charts/`, `cub package install`) · **3.** Flux / Argo CD fleet drift planning (`cub flux plan`, `cub argo plan`) · **4.** **NVIDIA AICR / EKS GPU inference stacks** (`cub stack sandbox`, `cub eksinf`, `cub package install`) · **5.** Kubara multi-cluster catalogs (`cub kubara`) · **6.** Local k3d/kind Workshop sandbox (`site/redis-walkthrough.html`) |

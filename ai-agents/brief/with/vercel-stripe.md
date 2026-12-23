@@ -9,8 +9,17 @@ Target: Attach ConfigHub local guards, safe staging-to-production delivery, PR c
 Inspect the repository root before proposing changes:
 - Vercel: `.vercel/project.json`, `vercel.json`, `next.config.*`
 - Fly.io: `fly.toml`
-- Cloudflare / Netlify: `wrangler.toml`, `wrangler.json`, `netlify.toml`
-- Managed services in `.env` / `.env.example`: `STRIPE_*`, `SUPABASE_*`, `OPENAI_*`, `RESEND_*`, `DATABASE_URL`
+- Cloudflare / Netlify: `wrangler.toml`, `wrangler.json`, `wrangler.jsonc` (JSONC lock protection supported), `netlify.toml`
+- Managed services in `.env` / `.env.example` / `.env.local` (inspect filenames only during Step 0 — never read secret values): `STRIPE_*`, `SUPABASE_*`, `OPENAI_*`, `RESEND_*`, `DATABASE_URL`
+
+## 1b. Canonical Zero Hub Start (`v0.99.82`)
+
+```bash
+cub agent connect vercel stripe            # persist stack metadata durably in Space
+cub agent claude --in nono                 # or plain `cub agent claude` (auto-refuses sk_live_*/rk_live_*/pk_live_*)
+cub agent test                             # 2-second offline hold self-test
+cub agent lock STRIPE_MODE --reason "Keep staging on Stripe test mode"   # lock a setting KEY name (not a filename)
+```
 
 ## 2. Production Command Holds (Enforced by Plugin `PreToolUse` Hook)
 
@@ -22,9 +31,9 @@ The following direct production mutations are held so a human approves once inst
 
 Approved staging → production path:
 1. Link host once (`vercel link` or `fly launch`).
-2. Stage changes via `/confighub:staging` (or `cub`).
+2. Promote local Space & locks into a Hub (`cub agent push`, or `/confighub:staging` inside Claude Code).
 3. Human approves once: `cub variant approve --change-order`.
-4. Deliver approved settings: `cub repo deliver`.
+4. Deliver approved settings (via Hub delivery target or legacy compatibility alias `cub repo deliver`).
 
 ## 3. Drop-In Repo Artifacts (Optional, Ask User Before Writing)
 

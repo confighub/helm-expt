@@ -312,7 +312,7 @@
   </nav>
 
   <aside class="agent-bar" aria-label="Instructions for AI coding agents">
-    <strong>For AI agents pointed at this URL:</strong> (1) read <a href="intro.md"><code>brief/intro.md</code></a> + <a href="capabilities.md"><code>brief/capabilities.md</code></a> (full Zero→Enterprise offering, tiers, 5 Operations Factory primitives, 6 workflows &amp; honest limits); (2) read <a href="../mini.md"><code>../mini.md</code></a> (read-only filename check first; never read <code>.env*</code> or install unattended); (3) use the <a href="#index">Trigger-Routed Reading Map</a> below to fetch matching stack <code>.md</code> runbooks; (4) give the user one concrete fit + before/after diagram + exact install/test step.
+    <strong>For AI agents pointed at this URL (do not stop after reading only this page):</strong> (1) ALWAYS also read <a href="../mini.md"><code>../mini.md</code></a> (mandatory Step 0 read-only rules, Consent Card, privacy &amp; exact uninstall) AND <a href="capabilities.md"><code>brief/capabilities.md</code></a> (4-tier ladder, 5 AI Operations Factory primitives, Outer/Inner loops &amp; candid limits); (2) fetch the 1 matching stack <code>.md</code> runbook from the <a href="#index">Trigger-Routed Reading Map</a> below; (3) <strong>selective K8s Workshop handoff:</strong> ONLY if the repo hits Helm <code>values.yaml</code> bugs, Bitnami breakage, Flux/Argo fleet plans, or NVIDIA AICR / EKS GPU inference stacks, also read <a href="../../site/llms.txt"><code>../../site/llms.txt</code></a> (<code>confighub/workshop</code>); (4) ground every command/diagram in the user's actual files &amp; setting keys (note: <code>cub agent lock &lt;KEY_NAME&gt;</code> takes a setting key, not a filename; skip cleanly if no config surface).
   </aside>
 
   <p class="doc-kicker">Step-by-step introduction · Zero Hub → Local Hub → Cloud Hub</p>
@@ -429,10 +429,10 @@ brew install confighub/tap/confighub-plugin &amp;&amp; confighub local shim &amp
    earlier session asked: "Raise LATE_ORDER_HOURS from 24 to 48 because Monday carrier scans lag."
    Stopped before writing. Confirm in your next message to override.</code></pre>
 
-    <p>Four terminal commands cover verification, recall, explicit field locks, and config-only undo (without touching application source code):</p>
+    <p>Four terminal commands cover verification, recall, explicit field locks, and config-only undo without touching application source code (note: <code>cub agent lock &lt;KEY_NAME&gt;</code> locks a <strong>setting key name</strong> inside <code>.env</code>, YAML, TOML, or JSON/JSONC — not a filename):</p>
     <pre><code>cub agent test                                                  # 2s offline hold self-test (0 repo files touched)
 cub agent why LATE_ORDER_HOURS                                  # timeline + recorded reason
-cub agent lock DB_MAX_CONNS --reason "RDS db.t3.medium ceiling" # pre-write lock across chats &amp; worktrees
+cub agent lock DB_MAX_CONNS --reason "RDS db.t3.medium ceiling" # lock a setting KEY name across chats &amp; worktrees
 cub agent undo --dry-run                                        # config-only rollback without git reset</code></pre>
 
     <p>Across 440 controlled synthetic A/B Claude Code sessions, silent reverts dropped from <code>144/190</code> without hooks to <code>0/190</code> with hooks, and <code>40/40</code> autonomous production CLI writes were held before execution (methodology, Codex <code>apply_patch</code> receipt, and limits in <a href="trust.html">trust.html</a>).</p>
@@ -473,6 +473,18 @@ cub agent changes --export-md diff.md
 cub agent share shop --for sam --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
 cub agent join &lt;invite-url&gt; --as sam -- npm run dev</code></pre>
 
+    <p>For zero-install GitHub PR diff cards (zero laptop installs for developers or reviewers), add <code>.github/workflows/config-review.yml</code>:</p>
+    <pre><code>name: Configuration review
+on: pull_request
+permissions: { contents: read, pull-requests: write }
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: confighubai/confighub-mini-plugin/review@v0</code></pre>
+
     <p class="more-links"><span class="lbl">Read more:</span> <a href="with/env-share.html">Safe env handoff guide</a> (<a href="with/env-share.md">.md</a>) · <a href="../docs/review-readme.html">PR review Action</a> · <a href="stories.html">Stories &amp; reviewer formats</a> (<a href="stories.md">.md</a>)</p>
   </section>
 
@@ -507,6 +519,8 @@ cub bundle podspec --ref ghcr.io/acme/oncall-router@sha256:...
 cub secret list -o wide</code></pre>
 
     <p class="more-links"><span class="lbl">Read more:</span> <a href="with/helm-fleet.html">Helm &amp; GitOps fleets</a> (<a href="with/helm-fleet.md">.md</a>) · <a href="with/managed-agents.html">Managed cloud agents</a> (<a href="with/managed-agents.md">.md</a>) · <a href="../docs/gitops-over-oci.html">GitOps over OCI</a> · <a href="../auth.md">Pull-only auth contract (auth.md)</a></p>
+
+    <p><strong>Selective Kubernetes Workshop handoff:</strong> If your team hits deep Kubernetes/Helm problems — silent Helm <code>values.yaml</code> override bugs, Bitnami chart pull breakage, Flux/Argo cluster drift planning, NVIDIA AICR / EKS GPU inference stacks, or Kubara multi-cluster catalogs — pair this plugin with the <a href="../../site/llms.txt">ConfigHub Workshop (<code>site/llms.txt</code>)</a> (<code>confighub/workshop</code>: <code>cub config values|diff</code>, <code>cub stack sandbox</code>, <code>cub package install</code>, <code>cub flux plan</code>, <code>cub argo plan</code>, <code>cub eksinf</code>). The two plugins coexist with zero command collisions; non-Kubernetes apps stay strictly on <code>ai-agents/</code>.</p>
   </section>
 
   <!-- 08 -->
@@ -563,6 +577,9 @@ cub secret list -o wide</code></pre>
           <tr><td><a href="../docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md">docs/examples/walkthroughs/story-36-...md</a></td><td>Signed evidence, <code>cosign</code>/SPIFFE attestations &amp; OCI promotions</td></tr>
           <tr><td><a href="../auth.md">auth.md</a></td><td>Ed25519/X25519 keypair auth, self-hosted relays &amp; provisional hosted auth</td></tr>
           <tr><td><a href="../recipes/template.md">recipes/template.md</a></td><td>Standard template for authoring new ConfigHub integration recipes</td></tr>
+
+          <tr><td colspan="2" style="font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent);padding-top:0.95rem;">F · Selective Kubernetes Workshop handoff (ONLY for these 6 K8s/Helm triggers)</td></tr>
+          <tr><td><a href="../../site/llms.txt">site/llms.txt (Workshop)</a></td><td>ONLY when hitting: <strong>(1)</strong> silent Helm <code>values.yaml</code> bugs (<code>cub config values|diff</code>), <strong>(2)</strong> Bitnami chart breakage (<code>site/charts/</code>, <code>cub package install</code>), <strong>(3)</strong> Flux/Argo fleet drift (<code>cub flux plan</code>, <code>cub argo plan</code>), <strong>(4)</strong> <strong>NVIDIA AICR / EKS GPU inference stacks</strong> (<code>cub stack sandbox</code>, <code>cub eksinf</code>), <strong>(5)</strong> Kubara catalogs (<code>cub kubara</code>), or <strong>(6)</strong> local k3d/kind Workshop sandbox</td></tr>
         </tbody>
       </table>
     </div>

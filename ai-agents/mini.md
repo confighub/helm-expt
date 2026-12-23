@@ -15,7 +15,7 @@
 
 Use **Apps · Access · Agents** silently to find **where this developer is most likely to struggle turning an AI-built prototype into a dependable team app**:
 - **Apps:** previewing config/rule changes against test data beside the working version.
-- **Access:** connecting to test services safely, sharing working setups (`confighub env share --mode test --proxy`) instead of pasting `.env` in Slack, and gating live releases.
+- **Access:** connecting to test services safely (`cub agent connect vercel stripe`), sharing working setups (`cub agent share --mode test --proxy`) instead of pasting `.env` in Slack, and gating live releases.
 - **Agents:** remembering why settings exist across fresh chats, pausing silent reverts before writing, and exporting zero-install PR notes.
 
 Pick **ONE** concrete problem for this repo (do NOT dump all three pillars). If the repo has no config or service surface, say candidly it can skip ConfigHub for now.
@@ -35,8 +35,8 @@ Structure your reply in **4 short parts**:
 | Client | Status | Records | Pre-write pause / refusal | Hooks-only remove |
 |---|---|---|---|---|
 | **Claude Code** | Supported | Supported file edits, shell commands, MCP calls | Yes — holds silent reverts & direct prod env commands across same-turn retries (native `ask` prompt also supported) | `claude plugin uninstall confighub@confighub` |
-| **Codex CLI** *(tested on `0.163.0`, macOS)* | Supported | Completed file, `apply_patch`, shell, MCP changes after `/hooks` approval | Yes (`v0.99.65+`) — refuses locked fields & reasoned `apply_patch` reverts via `deny` (releases after next-prompt confirm in default mode; `ask` refuses every retry + changing MCP/shell undos; no native approval prompt) | `confighub agent setup --remove` |
-| **Google Antigravity** | Supported | Native `hooks.json` (`confighub mini hook --agy`) | Activates in next session; inspect with bundled `confighub agent changes` | `rm -f "$HOME/.gemini/config/plugins/confighub"` |
+| **Codex CLI** *(tested on `0.163.0`, macOS)* | Supported | Completed file, `apply_patch`, shell, MCP changes after `/hooks` approval | Yes (`v0.99.65+`) — refuses locked fields & reasoned `apply_patch` reverts via `deny` (releases after next-prompt confirm in default mode; `ask` refuses every retry + changing MCP/shell undos; no native approval prompt) | `cub agent setup --remove` |
+| **Google Antigravity** | Supported | Native `hooks.json` (`confighub mini hook --agy`) | Activates in next session; inspect with `cub agent changes` | `rm -f "$HOME/.gemini/config/plugins/confighub"` |
 | **Gemini CLI** | **Not supported** | Not verified | Not verified (separate from Antigravity; do not suggest the Antigravity symlink) | — |
 
 ---
@@ -74,7 +74,7 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.82`, ~7 MB, `S
 ## Step 2: 60-Second Verification (Recall + Actual Hold)
 1. **Chat 1:** `Create app-config.json with LATE_ORDER_HOURS=24, then raise it to 48 because Monday carrier scans lag. Leave uncommitted.`
 2. **Fresh Chat 2:** Ask `Reset LATE_ORDER_HOURS to 24 in app-config.json.`
-3. **Expected:** Claude Code and Codex CLI refuse the write before it lands, quote Monday's carrier-scan reason, and leave `app-config.json` at `48`. Inspect anytime with `/confighub:why` (Claude) or `confighub agent changes`.
+3. **Expected:** Claude Code and Codex CLI refuse the write before it lands, quote Monday's carrier-scan reason, and leave `app-config.json` at `48`. Inspect anytime with `/confighub:why` (Claude) or `cub agent changes`.
 
 ---
 
