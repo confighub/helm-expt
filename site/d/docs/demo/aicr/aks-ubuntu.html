@@ -798,7 +798,24 @@ helm template aicr-argocd ./argocd-helm-bundle --namespace argocd \
       </details>
         <div class="entry-step" data-step="get-objects" data-state="run-for-this-entry">
           <h3>1. Get the exact objects <span class="status good">Run for this entry</span></h3>
-          <p>The Catalog retains this entry's 16 Argo CD Applications as files in the repository, with no single file or inventory to fetch. <a href="https://github.com/confighub/helm-expt/blob/main/examples/aicr/aks-ubuntu/argocd-rendered">Open the retained files</a>.</p>
+          <p>The Catalog rendered this entry and retains its 16 Argo CD Applications as files that one inventory lists.</p>
+          <pre class="terminal-body"><code><span class="term-comment"># make the directories the inventory names</span>
+<span class="term-prompt">$</span> mkdir -p aicr-aks-ubuntu-v1-5-0-argocd/templates
+
+<span class="term-comment"># fetch the inventory, then every file it lists</span>
+<span class="term-prompt">$</span> curl -fsSL -o aicr-aks-ubuntu-v1-5-0-argocd/checksums.txt https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/aks-ubuntu/argocd-rendered/checksums.txt
+
+<span class="term-prompt">$</span> cut -c67- aicr-aks-ubuntu-v1-5-0-argocd/checksums.txt | xargs -I{} curl -fsSL -o aicr-aks-ubuntu-v1-5-0-argocd/{} https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/aks-ubuntu/argocd-rendered/{}
+
+<span class="term-comment"># check every file against the inventory</span>
+<span class="term-prompt">$</span> (cd aicr-aks-ubuntu-v1-5-0-argocd &amp;&amp; shasum -a 256 -c checksums.txt)
+
+<span class="term-comment"># check the inventory against the listing digest</span>
+<span class="term-prompt">$</span> shasum -a 256 aicr-aks-ubuntu-v1-5-0-argocd/checksums.txt
+a7a3bae5fb92bf07540ccaab8b7b4c9f8f39e145d39f1c026b86c682d18831f4  aicr-aks-ubuntu-v1-5-0-argocd/checksums.txt
+
+<span class="term-comment"># join the files into one for step 2</span>
+<span class="term-prompt">$</span> cat aicr-aks-ubuntu-v1-5-0-argocd/templates/*.yaml &gt; aicr-aks-ubuntu-v1-5-0-argocd.yaml</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-available">
           <h3>2. Compare with another version or base <span class="status none">Not available yet</span></h3>

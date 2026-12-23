@@ -609,15 +609,39 @@
       "id": "get-objects",
       "label": "Get the exact objects",
       "state": "run-for-this-entry",
-      "summary": "The Catalog retains this entry's 13 Argo CD Applications as files in the repository, with no single file or inventory to fetch.",
+      "summary": "The Catalog rendered this entry and retains its 13 Argo CD Applications as files that one inventory lists.",
       "basis": [
         "flattened.materializationStatus",
         "flattened.retainedObjects",
         "flattened.inventory",
         "flattened.digest"
       ],
-      "commands": [],
-      "link": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-any/argocd-rendered"
+      "commands": [
+        {
+          "comment": "make the directories the inventory names",
+          "command": "mkdir -p aicr-h100-any-v1-5-0-argocd/templates"
+        },
+        {
+          "comment": "fetch the inventory, then every file it lists",
+          "command": "curl -fsSL -o aicr-h100-any-v1-5-0-argocd/checksums.txt https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/h100-any/argocd-rendered/checksums.txt"
+        },
+        {
+          "command": "cut -c67- aicr-h100-any-v1-5-0-argocd/checksums.txt | xargs -I{} curl -fsSL -o aicr-h100-any-v1-5-0-argocd/{} https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/h100-any/argocd-rendered/{}"
+        },
+        {
+          "comment": "check every file against the inventory",
+          "command": "(cd aicr-h100-any-v1-5-0-argocd && shasum -a 256 -c checksums.txt)"
+        },
+        {
+          "comment": "check the inventory against the listing digest",
+          "command": "shasum -a 256 aicr-h100-any-v1-5-0-argocd/checksums.txt",
+          "expect": "a4fef3b98ccce4ba200f73a35feb42d2a685d353f4240575812aaeab8f5a4561  aicr-h100-any-v1-5-0-argocd/checksums.txt"
+        },
+        {
+          "comment": "join the files into one for step 2",
+          "command": "cat aicr-h100-any-v1-5-0-argocd/templates/*.yaml > aicr-h100-any-v1-5-0-argocd.yaml"
+        }
+      ]
     },
     {
       "id": "compare",

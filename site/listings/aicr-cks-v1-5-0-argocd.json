@@ -37,17 +37,20 @@
     "version": "v1.5.0",
     "reference": "cks@v1.5.0",
     "record": "examples/aicr/cks/generation-receipt.yaml",
+    "recordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/generation-receipt.yaml",
     "selection": {
       "name": "cks",
       "kind": "source-variant",
       "provider": "NVIDIA AICR",
-      "record": "examples/aicr/cks/generation-receipt.yaml"
+      "record": "examples/aicr/cks/generation-receipt.yaml",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/generation-receipt.yaml"
     },
     "pin": {
       "digest": "sha256:58a4e0385a673aa407b014d21864c694261c81fae6a4fb2e4145404fa3ce45c1",
       "role": "aicr-platform-index",
       "revision": "generated-v1.5.0",
-      "record": "examples/aicr/cks/digest-index/platform-index.json"
+      "record": "examples/aicr/cks/digest-index/platform-index.json",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/digest-index/platform-index.json"
     },
     "fixedAtBuildTime": [
       "accelerator=any",
@@ -79,9 +82,13 @@
       "The component Applications still reference their own sources, so those nested sources are processed later by Argo CD."
     ],
     "objects": "examples/aicr/cks/argocd-rendered",
+    "objectsUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/argocd-rendered",
     "inventory": "examples/aicr/cks/argocd-rendered/checksums.txt",
+    "inventoryUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/argocd-rendered/checksums.txt",
     "digestRecord": "examples/aicr/cks/argocd-rendered/checksums.txt",
-    "verdictRecord": "data/aicr-flattening-verdicts/aicr-cks/flattening-safety-verdict.yaml"
+    "digestRecordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/argocd-rendered/checksums.txt",
+    "verdictRecord": "data/aicr-flattening-verdicts/aicr-cks/flattening-safety-verdict.yaml",
+    "verdictRecordUrl": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-cks/flattening-safety-verdict.yaml"
   },
   "oci": {
     "sourcePackageRef": "",
@@ -297,7 +304,13 @@
         "orderHint": 3
       }
     ],
-    "records": []
+    "records": [
+      {
+        "name": "sync-wave-ordering.yaml",
+        "path": "data/aicr-flattening-verdicts/aicr-cks/sync-wave-ordering.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-cks/sync-wave-ordering.yaml"
+      }
+    ]
   },
   "lifecycle": {
     "installTimeStatus": "destination-facts-recorded-not-run",
@@ -401,7 +414,23 @@
         "requiredInputs": [
           "An AICR snapshot, recipe, generated bundle, or exact generated output"
         ],
-        "records": []
+        "records": [
+          {
+            "name": "generation-receipt.yaml",
+            "path": "examples/aicr/cks/generation-receipt.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/generation-receipt.yaml"
+          },
+          {
+            "name": "argocd-rendered",
+            "path": "examples/aicr/cks/argocd-rendered",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/argocd-rendered"
+          },
+          {
+            "name": "checksums.txt",
+            "path": "examples/aicr/cks/argocd-rendered/checksums.txt",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/argocd-rendered/checksums.txt"
+          }
+        ]
       },
       {
         "id": "materialization",
@@ -415,7 +444,18 @@
         "requiredInputs": [
           "The selected provider-curated AICR leaf and its overlay choices; a recipe is needed for recipe-dependent generation or validation"
         ],
-        "records": []
+        "records": [
+          {
+            "name": "generation-receipt.yaml",
+            "path": "examples/aicr/cks/generation-receipt.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/generation-receipt.yaml"
+          },
+          {
+            "name": "checksums.txt",
+            "path": "examples/aicr/cks/argocd-rendered/checksums.txt",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/argocd-rendered/checksums.txt"
+          }
+        ]
       },
       {
         "id": "destination",
@@ -430,7 +470,13 @@
           "The exact candidate configuration",
           "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
         ],
-        "records": []
+        "records": [
+          {
+            "name": "sync-wave-ordering.yaml",
+            "path": "data/aicr-flattening-verdicts/aicr-cks/sync-wave-ordering.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-cks/sync-wave-ordering.yaml"
+          }
+        ]
       },
       {
         "id": "post-deployment",
@@ -452,6 +498,16 @@
   "evidence": {
     "links": [
       {
+        "name": "flatteningVerdict",
+        "path": "data/aicr-flattening-verdicts/aicr-cks/flattening-safety-verdict.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-cks/flattening-safety-verdict.yaml"
+      },
+      {
+        "name": "orderingRoute",
+        "path": "data/aicr-flattening-verdicts/aicr-cks/sync-wave-ordering.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-cks/sync-wave-ordering.yaml"
+      },
+      {
         "name": "literalConfigPlan",
         "path": "data/aicr-mirror-artifacts/cks/literal-config-oci.yaml",
         "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-mirror-artifacts/cks/literal-config-oci.yaml"
@@ -460,28 +516,52 @@
         "name": "sourcePackagePlan",
         "path": "data/aicr-mirror-artifacts/cks/source-package-oci.yaml",
         "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-mirror-artifacts/cks/source-package-oci.yaml"
+      },
+      {
+        "name": "entryPage",
+        "path": "docs/demo/aicr/cks.md",
+        "url": "https://github.com/confighub/helm-expt/blob/main/docs/demo/aicr/cks.md"
+      },
+      {
+        "name": "sourceBundle",
+        "path": "examples/aicr/cks/argocd-helm-bundle",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/argocd-helm-bundle"
+      },
+      {
+        "name": "sourceBundleInventory",
+        "path": "examples/aicr/cks/argocd-helm-bundle-checksums.txt",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/argocd-helm-bundle-checksums.txt"
+      },
+      {
+        "name": "argocd-rendered",
+        "path": "examples/aicr/cks/argocd-rendered",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/argocd-rendered"
+      },
+      {
+        "name": "checksums.txt",
+        "path": "examples/aicr/cks/argocd-rendered/checksums.txt",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/argocd-rendered/checksums.txt"
+      },
+      {
+        "name": "digestIndex",
+        "path": "examples/aicr/cks/digest-index/platform-index.json",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/digest-index/platform-index.json"
+      },
+      {
+        "name": "sourceGenerationReceipt",
+        "path": "examples/aicr/cks/generation-receipt.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/generation-receipt.yaml"
+      },
+      {
+        "name": "recipe",
+        "path": "examples/aicr/cks/recipe.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/cks/recipe.yaml"
       }
     ],
     "attributes": [
       {
         "name": "appliedOverlays",
         "value": "base > monitoring-hpa > cks"
-      },
-      {
-        "name": "digestIndex",
-        "value": "examples/aicr/cks/digest-index/platform-index.json"
-      },
-      {
-        "name": "entryPage",
-        "value": "docs/demo/aicr/cks.md"
-      },
-      {
-        "name": "flatteningVerdict",
-        "value": "data/aicr-flattening-verdicts/aicr-cks/flattening-safety-verdict.yaml"
-      },
-      {
-        "name": "orderingRoute",
-        "value": "data/aicr-flattening-verdicts/aicr-cks/sync-wave-ordering.yaml"
       },
       {
         "name": "overlayDependentEntryCount",
@@ -492,24 +572,8 @@
         "value": "base-overlay"
       },
       {
-        "name": "recipe",
-        "value": "examples/aicr/cks/recipe.yaml"
-      },
-      {
         "name": "retention",
         "value": "retained-and-rendered-not-published-not-deployed"
-      },
-      {
-        "name": "sourceBundle",
-        "value": "examples/aicr/cks/argocd-helm-bundle"
-      },
-      {
-        "name": "sourceBundleInventory",
-        "value": "examples/aicr/cks/argocd-helm-bundle-checksums.txt"
-      },
-      {
-        "name": "sourceGenerationReceipt",
-        "value": "examples/aicr/cks/generation-receipt.yaml"
       }
     ]
   },
@@ -517,16 +581,40 @@
     {
       "id": "get-objects",
       "label": "Get the exact objects",
-      "state": "not-available",
-      "summary": "The record does not hold rendered objects a reader can fetch for this entry.",
+      "state": "run-for-this-entry",
+      "summary": "The Catalog rendered this entry and retains its 8 Argo CD Applications as files that one inventory lists.",
       "basis": [
         "flattened.materializationStatus",
         "flattened.retainedObjects",
         "flattened.inventory",
         "flattened.digest"
       ],
-      "commands": [],
-      "unblock": "A retained object file or inventory for this entry would make this step available."
+      "commands": [
+        {
+          "comment": "make the directories the inventory names",
+          "command": "mkdir -p aicr-cks-v1-5-0-argocd/templates"
+        },
+        {
+          "comment": "fetch the inventory, then every file it lists",
+          "command": "curl -fsSL -o aicr-cks-v1-5-0-argocd/checksums.txt https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/cks/argocd-rendered/checksums.txt"
+        },
+        {
+          "command": "cut -c67- aicr-cks-v1-5-0-argocd/checksums.txt | xargs -I{} curl -fsSL -o aicr-cks-v1-5-0-argocd/{} https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/cks/argocd-rendered/{}"
+        },
+        {
+          "comment": "check every file against the inventory",
+          "command": "(cd aicr-cks-v1-5-0-argocd && shasum -a 256 -c checksums.txt)"
+        },
+        {
+          "comment": "check the inventory against the listing digest",
+          "command": "shasum -a 256 aicr-cks-v1-5-0-argocd/checksums.txt",
+          "expect": "b60490987f2be997ac5db65c8eb413de9ab6c4260b74797ee16f23ad42e55070  aicr-cks-v1-5-0-argocd/checksums.txt"
+        },
+        {
+          "comment": "join the files into one for step 2",
+          "command": "cat aicr-cks-v1-5-0-argocd/templates/*.yaml > aicr-cks-v1-5-0-argocd.yaml"
+        }
+      ]
     },
     {
       "id": "compare",

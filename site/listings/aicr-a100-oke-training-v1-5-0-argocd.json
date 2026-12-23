@@ -614,15 +614,39 @@
       "id": "get-objects",
       "label": "Get the exact objects",
       "state": "run-for-this-entry",
-      "summary": "The Catalog retains this entry's 14 Argo CD Applications as files in the repository, with no single file or inventory to fetch.",
+      "summary": "The Catalog rendered this entry and retains its 14 Argo CD Applications as files that one inventory lists.",
       "basis": [
         "flattened.materializationStatus",
         "flattened.retainedObjects",
         "flattened.inventory",
         "flattened.digest"
       ],
-      "commands": [],
-      "link": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/a100-oke-training/argocd-rendered"
+      "commands": [
+        {
+          "comment": "make the directories the inventory names",
+          "command": "mkdir -p aicr-a100-oke-training-v1-5-0-argocd/templates"
+        },
+        {
+          "comment": "fetch the inventory, then every file it lists",
+          "command": "curl -fsSL -o aicr-a100-oke-training-v1-5-0-argocd/checksums.txt https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/a100-oke-training/argocd-rendered/checksums.txt"
+        },
+        {
+          "command": "cut -c67- aicr-a100-oke-training-v1-5-0-argocd/checksums.txt | xargs -I{} curl -fsSL -o aicr-a100-oke-training-v1-5-0-argocd/{} https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/a100-oke-training/argocd-rendered/{}"
+        },
+        {
+          "comment": "check every file against the inventory",
+          "command": "(cd aicr-a100-oke-training-v1-5-0-argocd && shasum -a 256 -c checksums.txt)"
+        },
+        {
+          "comment": "check the inventory against the listing digest",
+          "command": "shasum -a 256 aicr-a100-oke-training-v1-5-0-argocd/checksums.txt",
+          "expect": "96f5210e357e8d5dff971590308f98042331806f913e7a93e5fc071a474d17f8  aicr-a100-oke-training-v1-5-0-argocd/checksums.txt"
+        },
+        {
+          "comment": "join the files into one for step 2",
+          "command": "cat aicr-a100-oke-training-v1-5-0-argocd/templates/*.yaml > aicr-a100-oke-training-v1-5-0-argocd.yaml"
+        }
+      ]
     },
     {
       "id": "compare",

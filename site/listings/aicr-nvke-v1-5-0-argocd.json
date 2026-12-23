@@ -37,17 +37,20 @@
     "version": "v1.5.0",
     "reference": "nvke@v1.5.0",
     "record": "examples/aicr/nvke/generation-receipt.yaml",
+    "recordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/generation-receipt.yaml",
     "selection": {
       "name": "nvke",
       "kind": "source-variant",
       "provider": "NVIDIA AICR",
-      "record": "examples/aicr/nvke/generation-receipt.yaml"
+      "record": "examples/aicr/nvke/generation-receipt.yaml",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/generation-receipt.yaml"
     },
     "pin": {
       "digest": "sha256:b0e975ccaf6be52ae32a173f382f44cfe9dadfdfe8480b5f15a6719bd72efd0c",
       "role": "aicr-platform-index",
       "revision": "generated-v1.5.0",
-      "record": "examples/aicr/nvke/digest-index/platform-index.json"
+      "record": "examples/aicr/nvke/digest-index/platform-index.json",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/digest-index/platform-index.json"
     },
     "fixedAtBuildTime": [
       "accelerator=any",
@@ -79,9 +82,13 @@
       "The component Applications still reference their own sources, so those nested sources are processed later by Argo CD."
     ],
     "objects": "examples/aicr/nvke/argocd-rendered",
+    "objectsUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/argocd-rendered",
     "inventory": "examples/aicr/nvke/argocd-rendered/checksums.txt",
+    "inventoryUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/argocd-rendered/checksums.txt",
     "digestRecord": "examples/aicr/nvke/argocd-rendered/checksums.txt",
-    "verdictRecord": "data/aicr-flattening-verdicts/aicr-nvke/flattening-safety-verdict.yaml"
+    "digestRecordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/argocd-rendered/checksums.txt",
+    "verdictRecord": "data/aicr-flattening-verdicts/aicr-nvke/flattening-safety-verdict.yaml",
+    "verdictRecordUrl": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-nvke/flattening-safety-verdict.yaml"
   },
   "oci": {
     "sourcePackageRef": "",
@@ -324,7 +331,13 @@
         "orderHint": 4
       }
     ],
-    "records": []
+    "records": [
+      {
+        "name": "sync-wave-ordering.yaml",
+        "path": "data/aicr-flattening-verdicts/aicr-nvke/sync-wave-ordering.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-nvke/sync-wave-ordering.yaml"
+      }
+    ]
   },
   "lifecycle": {
     "installTimeStatus": "destination-facts-recorded-not-run",
@@ -428,7 +441,23 @@
         "requiredInputs": [
           "An AICR snapshot, recipe, generated bundle, or exact generated output"
         ],
-        "records": []
+        "records": [
+          {
+            "name": "generation-receipt.yaml",
+            "path": "examples/aicr/nvke/generation-receipt.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/generation-receipt.yaml"
+          },
+          {
+            "name": "argocd-rendered",
+            "path": "examples/aicr/nvke/argocd-rendered",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/argocd-rendered"
+          },
+          {
+            "name": "checksums.txt",
+            "path": "examples/aicr/nvke/argocd-rendered/checksums.txt",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/argocd-rendered/checksums.txt"
+          }
+        ]
       },
       {
         "id": "materialization",
@@ -442,7 +471,18 @@
         "requiredInputs": [
           "The selected provider-curated AICR leaf and its overlay choices; a recipe is needed for recipe-dependent generation or validation"
         ],
-        "records": []
+        "records": [
+          {
+            "name": "generation-receipt.yaml",
+            "path": "examples/aicr/nvke/generation-receipt.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/generation-receipt.yaml"
+          },
+          {
+            "name": "checksums.txt",
+            "path": "examples/aicr/nvke/argocd-rendered/checksums.txt",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/argocd-rendered/checksums.txt"
+          }
+        ]
       },
       {
         "id": "destination",
@@ -457,7 +497,13 @@
           "The exact candidate configuration",
           "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
         ],
-        "records": []
+        "records": [
+          {
+            "name": "sync-wave-ordering.yaml",
+            "path": "data/aicr-flattening-verdicts/aicr-nvke/sync-wave-ordering.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-nvke/sync-wave-ordering.yaml"
+          }
+        ]
       },
       {
         "id": "post-deployment",
@@ -479,6 +525,16 @@
   "evidence": {
     "links": [
       {
+        "name": "flatteningVerdict",
+        "path": "data/aicr-flattening-verdicts/aicr-nvke/flattening-safety-verdict.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-nvke/flattening-safety-verdict.yaml"
+      },
+      {
+        "name": "orderingRoute",
+        "path": "data/aicr-flattening-verdicts/aicr-nvke/sync-wave-ordering.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-nvke/sync-wave-ordering.yaml"
+      },
+      {
         "name": "literalConfigPlan",
         "path": "data/aicr-mirror-artifacts/nvke/literal-config-oci.yaml",
         "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-mirror-artifacts/nvke/literal-config-oci.yaml"
@@ -487,28 +543,52 @@
         "name": "sourcePackagePlan",
         "path": "data/aicr-mirror-artifacts/nvke/source-package-oci.yaml",
         "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-mirror-artifacts/nvke/source-package-oci.yaml"
+      },
+      {
+        "name": "entryPage",
+        "path": "docs/demo/aicr/nvke.md",
+        "url": "https://github.com/confighub/helm-expt/blob/main/docs/demo/aicr/nvke.md"
+      },
+      {
+        "name": "sourceBundle",
+        "path": "examples/aicr/nvke/argocd-helm-bundle",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/argocd-helm-bundle"
+      },
+      {
+        "name": "sourceBundleInventory",
+        "path": "examples/aicr/nvke/argocd-helm-bundle-checksums.txt",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/argocd-helm-bundle-checksums.txt"
+      },
+      {
+        "name": "argocd-rendered",
+        "path": "examples/aicr/nvke/argocd-rendered",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/argocd-rendered"
+      },
+      {
+        "name": "checksums.txt",
+        "path": "examples/aicr/nvke/argocd-rendered/checksums.txt",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/argocd-rendered/checksums.txt"
+      },
+      {
+        "name": "digestIndex",
+        "path": "examples/aicr/nvke/digest-index/platform-index.json",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/digest-index/platform-index.json"
+      },
+      {
+        "name": "sourceGenerationReceipt",
+        "path": "examples/aicr/nvke/generation-receipt.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/generation-receipt.yaml"
+      },
+      {
+        "name": "recipe",
+        "path": "examples/aicr/nvke/recipe.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/nvke/recipe.yaml"
       }
     ],
     "attributes": [
       {
         "name": "appliedOverlays",
         "value": "base > monitoring-hpa > nvke"
-      },
-      {
-        "name": "digestIndex",
-        "value": "examples/aicr/nvke/digest-index/platform-index.json"
-      },
-      {
-        "name": "entryPage",
-        "value": "docs/demo/aicr/nvke.md"
-      },
-      {
-        "name": "flatteningVerdict",
-        "value": "data/aicr-flattening-verdicts/aicr-nvke/flattening-safety-verdict.yaml"
-      },
-      {
-        "name": "orderingRoute",
-        "value": "data/aicr-flattening-verdicts/aicr-nvke/sync-wave-ordering.yaml"
       },
       {
         "name": "overlayDependentEntryCount",
@@ -519,24 +599,8 @@
         "value": "base-overlay"
       },
       {
-        "name": "recipe",
-        "value": "examples/aicr/nvke/recipe.yaml"
-      },
-      {
         "name": "retention",
         "value": "retained-and-rendered-not-published-not-deployed"
-      },
-      {
-        "name": "sourceBundle",
-        "value": "examples/aicr/nvke/argocd-helm-bundle"
-      },
-      {
-        "name": "sourceBundleInventory",
-        "value": "examples/aicr/nvke/argocd-helm-bundle-checksums.txt"
-      },
-      {
-        "name": "sourceGenerationReceipt",
-        "value": "examples/aicr/nvke/generation-receipt.yaml"
       }
     ]
   },
@@ -544,16 +608,40 @@
     {
       "id": "get-objects",
       "label": "Get the exact objects",
-      "state": "not-available",
-      "summary": "The record does not hold rendered objects a reader can fetch for this entry.",
+      "state": "run-for-this-entry",
+      "summary": "The Catalog rendered this entry and retains its 13 Argo CD Applications as files that one inventory lists.",
       "basis": [
         "flattened.materializationStatus",
         "flattened.retainedObjects",
         "flattened.inventory",
         "flattened.digest"
       ],
-      "commands": [],
-      "unblock": "A retained object file or inventory for this entry would make this step available."
+      "commands": [
+        {
+          "comment": "make the directories the inventory names",
+          "command": "mkdir -p aicr-nvke-v1-5-0-argocd/templates"
+        },
+        {
+          "comment": "fetch the inventory, then every file it lists",
+          "command": "curl -fsSL -o aicr-nvke-v1-5-0-argocd/checksums.txt https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/nvke/argocd-rendered/checksums.txt"
+        },
+        {
+          "command": "cut -c67- aicr-nvke-v1-5-0-argocd/checksums.txt | xargs -I{} curl -fsSL -o aicr-nvke-v1-5-0-argocd/{} https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/nvke/argocd-rendered/{}"
+        },
+        {
+          "comment": "check every file against the inventory",
+          "command": "(cd aicr-nvke-v1-5-0-argocd && shasum -a 256 -c checksums.txt)"
+        },
+        {
+          "comment": "check the inventory against the listing digest",
+          "command": "shasum -a 256 aicr-nvke-v1-5-0-argocd/checksums.txt",
+          "expect": "74a15d232bb2bc4fcc7ecf83f1a0ade0125b76815b3502437d5b032a66531c9d  aicr-nvke-v1-5-0-argocd/checksums.txt"
+        },
+        {
+          "comment": "join the files into one for step 2",
+          "command": "cat aicr-nvke-v1-5-0-argocd/templates/*.yaml > aicr-nvke-v1-5-0-argocd.yaml"
+        }
+      ]
     },
     {
       "id": "compare",

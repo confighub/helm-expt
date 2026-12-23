@@ -747,6 +747,7 @@
   <main>
     <section class="at-a-glance" aria-label="At a glance">
       <p><strong>What it is.</strong> AICR recipe <code>aicr-mk8s-inference</code> v1.5.0, as 13 Argo CD Applications.</p>
+      <p><strong>Inspect YAML.</strong> <a href="https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/argocd-rendered">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Needs first.</strong> Apply the 12 component Applications in the 4 sync-waves they carry, from wave 1 to wave 13. The order is recorded as a route beside the bundle and no runtime has executed it. Plan below lists 3 more.</p>
       <p><strong>Install it.</strong> Apply its Applications on an Argo CD cluster. <a href="#use-in-confighub">Five steps below</a>.</p>
       
@@ -796,9 +797,26 @@ helm template aicr-argocd ./argocd-helm-bundle --namespace argocd \
         
         <p><a href="../../../../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
       </details>
-        <div class="entry-step" data-step="get-objects" data-state="not-available">
-          <h3>1. Get the exact objects <span class="status none">Not available yet</span></h3>
-          <p>The record does not hold rendered objects a reader can fetch for this entry. A retained object file or inventory for this entry would make this step available.</p>
+        <div class="entry-step" data-step="get-objects" data-state="run-for-this-entry">
+          <h3>1. Get the exact objects <span class="status good">Run for this entry</span></h3>
+          <p>The Catalog rendered this entry and retains its 13 Argo CD Applications as files that one inventory lists.</p>
+          <pre class="terminal-body"><code><span class="term-comment"># make the directories the inventory names</span>
+<span class="term-prompt">$</span> mkdir -p aicr-mk8s-inference-v1-5-0-argocd/templates
+
+<span class="term-comment"># fetch the inventory, then every file it lists</span>
+<span class="term-prompt">$</span> curl -fsSL -o aicr-mk8s-inference-v1-5-0-argocd/checksums.txt https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/mk8s-inference/argocd-rendered/checksums.txt
+
+<span class="term-prompt">$</span> cut -c67- aicr-mk8s-inference-v1-5-0-argocd/checksums.txt | xargs -I{} curl -fsSL -o aicr-mk8s-inference-v1-5-0-argocd/{} https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/mk8s-inference/argocd-rendered/{}
+
+<span class="term-comment"># check every file against the inventory</span>
+<span class="term-prompt">$</span> (cd aicr-mk8s-inference-v1-5-0-argocd &amp;&amp; shasum -a 256 -c checksums.txt)
+
+<span class="term-comment"># check the inventory against the listing digest</span>
+<span class="term-prompt">$</span> shasum -a 256 aicr-mk8s-inference-v1-5-0-argocd/checksums.txt
+57ba8459ba28e868cd4053c2549df8917778c6c5d9336cebe96b935329e9f821  aicr-mk8s-inference-v1-5-0-argocd/checksums.txt
+
+<span class="term-comment"># join the files into one for step 2</span>
+<span class="term-prompt">$</span> cat aicr-mk8s-inference-v1-5-0-argocd/templates/*.yaml &gt; aicr-mk8s-inference-v1-5-0-argocd.yaml</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-available">
           <h3>2. Compare with another version or base <span class="status none">Not available yet</span></h3>

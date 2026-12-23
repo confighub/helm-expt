@@ -613,15 +613,39 @@
       "id": "get-objects",
       "label": "Get the exact objects",
       "state": "run-for-this-entry",
-      "summary": "The Catalog retains this entry's 16 Argo CD Applications as files in the repository, with no single file or inventory to fetch.",
+      "summary": "The Catalog rendered this entry and retains its 16 Argo CD Applications as files that one inventory lists.",
       "basis": [
         "flattened.materializationStatus",
         "flattened.retainedObjects",
         "flattened.inventory",
         "flattened.digest"
       ],
-      "commands": [],
-      "link": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/aks-ubuntu/argocd-rendered"
+      "commands": [
+        {
+          "comment": "make the directories the inventory names",
+          "command": "mkdir -p aicr-aks-ubuntu-v1-5-0-argocd/templates"
+        },
+        {
+          "comment": "fetch the inventory, then every file it lists",
+          "command": "curl -fsSL -o aicr-aks-ubuntu-v1-5-0-argocd/checksums.txt https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/aks-ubuntu/argocd-rendered/checksums.txt"
+        },
+        {
+          "command": "cut -c67- aicr-aks-ubuntu-v1-5-0-argocd/checksums.txt | xargs -I{} curl -fsSL -o aicr-aks-ubuntu-v1-5-0-argocd/{} https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/aks-ubuntu/argocd-rendered/{}"
+        },
+        {
+          "comment": "check every file against the inventory",
+          "command": "(cd aicr-aks-ubuntu-v1-5-0-argocd && shasum -a 256 -c checksums.txt)"
+        },
+        {
+          "comment": "check the inventory against the listing digest",
+          "command": "shasum -a 256 aicr-aks-ubuntu-v1-5-0-argocd/checksums.txt",
+          "expect": "a7a3bae5fb92bf07540ccaab8b7b4c9f8f39e145d39f1c026b86c682d18831f4  aicr-aks-ubuntu-v1-5-0-argocd/checksums.txt"
+        },
+        {
+          "comment": "join the files into one for step 2",
+          "command": "cat aicr-aks-ubuntu-v1-5-0-argocd/templates/*.yaml > aicr-aks-ubuntu-v1-5-0-argocd.yaml"
+        }
+      ]
     },
     {
       "id": "compare",

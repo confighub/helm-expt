@@ -610,15 +610,39 @@
       "id": "get-objects",
       "label": "Get the exact objects",
       "state": "run-for-this-entry",
-      "summary": "The Catalog retains this entry's 18 Argo CD Applications as files in the repository, with no single file or inventory to fetch.",
+      "summary": "The Catalog rendered this entry and retains its 18 Argo CD Applications as files that one inventory lists.",
       "basis": [
         "flattened.materializationStatus",
         "flattened.retainedObjects",
         "flattened.inventory",
         "flattened.digest"
       ],
-      "commands": [],
-      "link": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/a100-gke-cos-training-kubeflow/argocd-rendered"
+      "commands": [
+        {
+          "comment": "make the directories the inventory names",
+          "command": "mkdir -p aicr-a100-gke-cos-training-kubeflow-v1-5-0-argocd/templates"
+        },
+        {
+          "comment": "fetch the inventory, then every file it lists",
+          "command": "curl -fsSL -o aicr-a100-gke-cos-training-kubeflow-v1-5-0-argocd/checksums.txt https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/a100-gke-cos-training-kubeflow/argocd-rendered/checksums.txt"
+        },
+        {
+          "command": "cut -c67- aicr-a100-gke-cos-training-kubeflow-v1-5-0-argocd/checksums.txt | xargs -I{} curl -fsSL -o aicr-a100-gke-cos-training-kubeflow-v1-5-0-argocd/{} https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/a100-gke-cos-training-kubeflow/argocd-rendered/{}"
+        },
+        {
+          "comment": "check every file against the inventory",
+          "command": "(cd aicr-a100-gke-cos-training-kubeflow-v1-5-0-argocd && shasum -a 256 -c checksums.txt)"
+        },
+        {
+          "comment": "check the inventory against the listing digest",
+          "command": "shasum -a 256 aicr-a100-gke-cos-training-kubeflow-v1-5-0-argocd/checksums.txt",
+          "expect": "50c216ad66a3f9a9cd1c0ab30c7fed51d87c42025a1e8426afd4e4bd236c93ba  aicr-a100-gke-cos-training-kubeflow-v1-5-0-argocd/checksums.txt"
+        },
+        {
+          "comment": "join the files into one for step 2",
+          "command": "cat aicr-a100-gke-cos-training-kubeflow-v1-5-0-argocd/templates/*.yaml > aicr-a100-gke-cos-training-kubeflow-v1-5-0-argocd.yaml"
+        }
+      ]
     },
     {
       "id": "compare",

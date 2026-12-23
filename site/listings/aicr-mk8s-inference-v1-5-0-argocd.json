@@ -37,17 +37,20 @@
     "version": "v1.5.0",
     "reference": "mk8s-inference@v1.5.0",
     "record": "examples/aicr/mk8s-inference/generation-receipt.yaml",
+    "recordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/generation-receipt.yaml",
     "selection": {
       "name": "mk8s-inference",
       "kind": "source-variant",
       "provider": "NVIDIA AICR",
-      "record": "examples/aicr/mk8s-inference/generation-receipt.yaml"
+      "record": "examples/aicr/mk8s-inference/generation-receipt.yaml",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/generation-receipt.yaml"
     },
     "pin": {
       "digest": "sha256:5155e1a039b0e6951190155c36378176a42ece927c2bea4ee4e72b0ef558751f",
       "role": "aicr-platform-index",
       "revision": "generated-v1.5.0",
-      "record": "examples/aicr/mk8s-inference/digest-index/platform-index.json"
+      "record": "examples/aicr/mk8s-inference/digest-index/platform-index.json",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/digest-index/platform-index.json"
     },
     "fixedAtBuildTime": [
       "accelerator=any",
@@ -80,9 +83,13 @@
       "The component Applications still reference their own sources, so those nested sources are processed later by Argo CD."
     ],
     "objects": "examples/aicr/mk8s-inference/argocd-rendered",
+    "objectsUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/argocd-rendered",
     "inventory": "examples/aicr/mk8s-inference/argocd-rendered/checksums.txt",
+    "inventoryUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/argocd-rendered/checksums.txt",
     "digestRecord": "examples/aicr/mk8s-inference/argocd-rendered/checksums.txt",
-    "verdictRecord": "data/aicr-flattening-verdicts/aicr-mk8s-inference/flattening-safety-verdict.yaml"
+    "digestRecordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/argocd-rendered/checksums.txt",
+    "verdictRecord": "data/aicr-flattening-verdicts/aicr-mk8s-inference/flattening-safety-verdict.yaml",
+    "verdictRecordUrl": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-mk8s-inference/flattening-safety-verdict.yaml"
   },
   "oci": {
     "sourcePackageRef": "",
@@ -325,7 +332,13 @@
         "orderHint": 4
       }
     ],
-    "records": []
+    "records": [
+      {
+        "name": "sync-wave-ordering.yaml",
+        "path": "data/aicr-flattening-verdicts/aicr-mk8s-inference/sync-wave-ordering.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-mk8s-inference/sync-wave-ordering.yaml"
+      }
+    ]
   },
   "lifecycle": {
     "installTimeStatus": "destination-facts-recorded-not-run",
@@ -429,7 +442,23 @@
         "requiredInputs": [
           "An AICR snapshot, recipe, generated bundle, or exact generated output"
         ],
-        "records": []
+        "records": [
+          {
+            "name": "generation-receipt.yaml",
+            "path": "examples/aicr/mk8s-inference/generation-receipt.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/generation-receipt.yaml"
+          },
+          {
+            "name": "argocd-rendered",
+            "path": "examples/aicr/mk8s-inference/argocd-rendered",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/argocd-rendered"
+          },
+          {
+            "name": "checksums.txt",
+            "path": "examples/aicr/mk8s-inference/argocd-rendered/checksums.txt",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/argocd-rendered/checksums.txt"
+          }
+        ]
       },
       {
         "id": "materialization",
@@ -443,7 +472,18 @@
         "requiredInputs": [
           "The selected provider-curated AICR leaf and its overlay choices; a recipe is needed for recipe-dependent generation or validation"
         ],
-        "records": []
+        "records": [
+          {
+            "name": "generation-receipt.yaml",
+            "path": "examples/aicr/mk8s-inference/generation-receipt.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/generation-receipt.yaml"
+          },
+          {
+            "name": "checksums.txt",
+            "path": "examples/aicr/mk8s-inference/argocd-rendered/checksums.txt",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/argocd-rendered/checksums.txt"
+          }
+        ]
       },
       {
         "id": "destination",
@@ -458,7 +498,13 @@
           "The exact candidate configuration",
           "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
         ],
-        "records": []
+        "records": [
+          {
+            "name": "sync-wave-ordering.yaml",
+            "path": "data/aicr-flattening-verdicts/aicr-mk8s-inference/sync-wave-ordering.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-mk8s-inference/sync-wave-ordering.yaml"
+          }
+        ]
       },
       {
         "id": "post-deployment",
@@ -480,6 +526,16 @@
   "evidence": {
     "links": [
       {
+        "name": "flatteningVerdict",
+        "path": "data/aicr-flattening-verdicts/aicr-mk8s-inference/flattening-safety-verdict.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-mk8s-inference/flattening-safety-verdict.yaml"
+      },
+      {
+        "name": "orderingRoute",
+        "path": "data/aicr-flattening-verdicts/aicr-mk8s-inference/sync-wave-ordering.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-mk8s-inference/sync-wave-ordering.yaml"
+      },
+      {
         "name": "literalConfigPlan",
         "path": "data/aicr-mirror-artifacts/mk8s-inference/literal-config-oci.yaml",
         "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-mirror-artifacts/mk8s-inference/literal-config-oci.yaml"
@@ -488,28 +544,52 @@
         "name": "sourcePackagePlan",
         "path": "data/aicr-mirror-artifacts/mk8s-inference/source-package-oci.yaml",
         "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-mirror-artifacts/mk8s-inference/source-package-oci.yaml"
+      },
+      {
+        "name": "entryPage",
+        "path": "docs/demo/aicr/mk8s-inference.md",
+        "url": "https://github.com/confighub/helm-expt/blob/main/docs/demo/aicr/mk8s-inference.md"
+      },
+      {
+        "name": "sourceBundle",
+        "path": "examples/aicr/mk8s-inference/argocd-helm-bundle",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/argocd-helm-bundle"
+      },
+      {
+        "name": "sourceBundleInventory",
+        "path": "examples/aicr/mk8s-inference/argocd-helm-bundle-checksums.txt",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/argocd-helm-bundle-checksums.txt"
+      },
+      {
+        "name": "argocd-rendered",
+        "path": "examples/aicr/mk8s-inference/argocd-rendered",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/argocd-rendered"
+      },
+      {
+        "name": "checksums.txt",
+        "path": "examples/aicr/mk8s-inference/argocd-rendered/checksums.txt",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/argocd-rendered/checksums.txt"
+      },
+      {
+        "name": "digestIndex",
+        "path": "examples/aicr/mk8s-inference/digest-index/platform-index.json",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/digest-index/platform-index.json"
+      },
+      {
+        "name": "sourceGenerationReceipt",
+        "path": "examples/aicr/mk8s-inference/generation-receipt.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/generation-receipt.yaml"
+      },
+      {
+        "name": "recipe",
+        "path": "examples/aicr/mk8s-inference/recipe.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/mk8s-inference/recipe.yaml"
       }
     ],
     "attributes": [
       {
         "name": "appliedOverlays",
         "value": "base > monitoring-hpa > mk8s > mk8s-inference"
-      },
-      {
-        "name": "digestIndex",
-        "value": "examples/aicr/mk8s-inference/digest-index/platform-index.json"
-      },
-      {
-        "name": "entryPage",
-        "value": "docs/demo/aicr/mk8s-inference.md"
-      },
-      {
-        "name": "flatteningVerdict",
-        "value": "data/aicr-flattening-verdicts/aicr-mk8s-inference/flattening-safety-verdict.yaml"
-      },
-      {
-        "name": "orderingRoute",
-        "value": "data/aicr-flattening-verdicts/aicr-mk8s-inference/sync-wave-ordering.yaml"
       },
       {
         "name": "overlayDependentEntryCount",
@@ -524,24 +604,8 @@
         "value": "base-overlay"
       },
       {
-        "name": "recipe",
-        "value": "examples/aicr/mk8s-inference/recipe.yaml"
-      },
-      {
         "name": "retention",
         "value": "retained-and-rendered-not-published-not-deployed"
-      },
-      {
-        "name": "sourceBundle",
-        "value": "examples/aicr/mk8s-inference/argocd-helm-bundle"
-      },
-      {
-        "name": "sourceBundleInventory",
-        "value": "examples/aicr/mk8s-inference/argocd-helm-bundle-checksums.txt"
-      },
-      {
-        "name": "sourceGenerationReceipt",
-        "value": "examples/aicr/mk8s-inference/generation-receipt.yaml"
       }
     ]
   },
@@ -549,16 +613,40 @@
     {
       "id": "get-objects",
       "label": "Get the exact objects",
-      "state": "not-available",
-      "summary": "The record does not hold rendered objects a reader can fetch for this entry.",
+      "state": "run-for-this-entry",
+      "summary": "The Catalog rendered this entry and retains its 13 Argo CD Applications as files that one inventory lists.",
       "basis": [
         "flattened.materializationStatus",
         "flattened.retainedObjects",
         "flattened.inventory",
         "flattened.digest"
       ],
-      "commands": [],
-      "unblock": "A retained object file or inventory for this entry would make this step available."
+      "commands": [
+        {
+          "comment": "make the directories the inventory names",
+          "command": "mkdir -p aicr-mk8s-inference-v1-5-0-argocd/templates"
+        },
+        {
+          "comment": "fetch the inventory, then every file it lists",
+          "command": "curl -fsSL -o aicr-mk8s-inference-v1-5-0-argocd/checksums.txt https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/mk8s-inference/argocd-rendered/checksums.txt"
+        },
+        {
+          "command": "cut -c67- aicr-mk8s-inference-v1-5-0-argocd/checksums.txt | xargs -I{} curl -fsSL -o aicr-mk8s-inference-v1-5-0-argocd/{} https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/mk8s-inference/argocd-rendered/{}"
+        },
+        {
+          "comment": "check every file against the inventory",
+          "command": "(cd aicr-mk8s-inference-v1-5-0-argocd && shasum -a 256 -c checksums.txt)"
+        },
+        {
+          "comment": "check the inventory against the listing digest",
+          "command": "shasum -a 256 aicr-mk8s-inference-v1-5-0-argocd/checksums.txt",
+          "expect": "57ba8459ba28e868cd4053c2549df8917778c6c5d9336cebe96b935329e9f821  aicr-mk8s-inference-v1-5-0-argocd/checksums.txt"
+        },
+        {
+          "comment": "join the files into one for step 2",
+          "command": "cat aicr-mk8s-inference-v1-5-0-argocd/templates/*.yaml > aicr-mk8s-inference-v1-5-0-argocd.yaml"
+        }
+      ]
     },
     {
       "id": "compare",

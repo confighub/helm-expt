@@ -619,15 +619,39 @@
       "id": "get-objects",
       "label": "Get the exact objects",
       "state": "run-for-this-entry",
-      "summary": "The Catalog retains this entry's 22 Argo CD Applications as files in the repository, with no single file or inventory to fetch.",
+      "summary": "The Catalog rendered this entry and retains its 22 Argo CD Applications as files that one inventory lists.",
       "basis": [
         "flattened.materializationStatus",
         "flattened.retainedObjects",
         "flattened.inventory",
         "flattened.digest"
       ],
-      "commands": [],
-      "link": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered"
+      "commands": [
+        {
+          "comment": "make the directories the inventory names",
+          "command": "mkdir -p aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-5-0-argocd/templates"
+        },
+        {
+          "comment": "fetch the inventory, then every file it lists",
+          "command": "curl -fsSL -o aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-5-0-argocd/checksums.txt https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/checksums.txt"
+        },
+        {
+          "command": "cut -c67- aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-5-0-argocd/checksums.txt | xargs -I{} curl -fsSL -o aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-5-0-argocd/{} https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/{}"
+        },
+        {
+          "comment": "check every file against the inventory",
+          "command": "(cd aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-5-0-argocd && shasum -a 256 -c checksums.txt)"
+        },
+        {
+          "comment": "check the inventory against the listing digest",
+          "command": "shasum -a 256 aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-5-0-argocd/checksums.txt",
+          "expect": "afa460dc9415f43bdebec8251aab468ed945ee9a51ff3b2cd4dc0e60b497dc31  aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-5-0-argocd/checksums.txt"
+        },
+        {
+          "comment": "join the files into one for step 2",
+          "command": "cat aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-5-0-argocd/templates/*.yaml > aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-5-0-argocd.yaml"
+        }
+      ]
     },
     {
       "id": "compare",

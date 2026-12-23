@@ -610,15 +610,39 @@
       "id": "get-objects",
       "label": "Get the exact objects",
       "state": "run-for-this-entry",
-      "summary": "The Catalog retains this entry's 18 Argo CD Applications as files in the repository, with no single file or inventory to fetch.",
+      "summary": "The Catalog rendered this entry and retains its 18 Argo CD Applications as files that one inventory lists.",
       "basis": [
         "flattened.materializationStatus",
         "flattened.retainedObjects",
         "flattened.inventory",
         "flattened.digest"
       ],
-      "commands": [],
-      "link": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h200-eks-training-kubeflow/argocd-rendered"
+      "commands": [
+        {
+          "comment": "make the directories the inventory names",
+          "command": "mkdir -p aicr-h200-eks-training-kubeflow-v1-5-0-argocd/templates"
+        },
+        {
+          "comment": "fetch the inventory, then every file it lists",
+          "command": "curl -fsSL -o aicr-h200-eks-training-kubeflow-v1-5-0-argocd/checksums.txt https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/h200-eks-training-kubeflow/argocd-rendered/checksums.txt"
+        },
+        {
+          "command": "cut -c67- aicr-h200-eks-training-kubeflow-v1-5-0-argocd/checksums.txt | xargs -I{} curl -fsSL -o aicr-h200-eks-training-kubeflow-v1-5-0-argocd/{} https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/h200-eks-training-kubeflow/argocd-rendered/{}"
+        },
+        {
+          "comment": "check every file against the inventory",
+          "command": "(cd aicr-h200-eks-training-kubeflow-v1-5-0-argocd && shasum -a 256 -c checksums.txt)"
+        },
+        {
+          "comment": "check the inventory against the listing digest",
+          "command": "shasum -a 256 aicr-h200-eks-training-kubeflow-v1-5-0-argocd/checksums.txt",
+          "expect": "6a91635681868af63fb5c812e1498906b8788ccbe31c5bd9aec9632f5c244356  aicr-h200-eks-training-kubeflow-v1-5-0-argocd/checksums.txt"
+        },
+        {
+          "comment": "join the files into one for step 2",
+          "command": "cat aicr-h200-eks-training-kubeflow-v1-5-0-argocd/templates/*.yaml > aicr-h200-eks-training-kubeflow-v1-5-0-argocd.yaml"
+        }
+      ]
     },
     {
       "id": "compare",

@@ -37,17 +37,20 @@
     "version": "v1.5.0",
     "reference": "h100-eks-amazonlinux-inference-dynamo@v1.5.0",
     "record": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml",
+    "recordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml",
     "selection": {
       "name": "h100-eks-amazonlinux-inference-dynamo",
       "kind": "source-variant",
       "provider": "NVIDIA AICR",
-      "record": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml"
+      "record": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml"
     },
     "pin": {
       "digest": "sha256:b1ab3e6b03f797c59426cc80cef20d1517930a6f6f93be9fb93ae64d5e7ea112",
       "role": "aicr-platform-index",
       "revision": "generated-v1.5.0",
-      "record": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/digest-index/platform-index.json"
+      "record": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/digest-index/platform-index.json",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/digest-index/platform-index.json"
     },
     "fixedAtBuildTime": [
       "accelerator=h100",
@@ -80,9 +83,13 @@
       "The component Applications still reference their own sources, so those nested sources are processed later by Argo CD."
     ],
     "objects": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered",
+    "objectsUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered",
     "inventory": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/checksums.txt",
+    "inventoryUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/checksums.txt",
     "digestRecord": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/checksums.txt",
-    "verdictRecord": "data/aicr-flattening-verdicts/aicr-h100-eks-amazonlinux-inference-dynamo/flattening-safety-verdict.yaml"
+    "digestRecordUrl": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/checksums.txt",
+    "verdictRecord": "data/aicr-flattening-verdicts/aicr-h100-eks-amazonlinux-inference-dynamo/flattening-safety-verdict.yaml",
+    "verdictRecordUrl": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-h100-eks-amazonlinux-inference-dynamo/flattening-safety-verdict.yaml"
   },
   "oci": {
     "sourcePackageRef": "",
@@ -325,7 +332,13 @@
         "orderHint": 4
       }
     ],
-    "records": []
+    "records": [
+      {
+        "name": "sync-wave-ordering.yaml",
+        "path": "data/aicr-flattening-verdicts/aicr-h100-eks-amazonlinux-inference-dynamo/sync-wave-ordering.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-h100-eks-amazonlinux-inference-dynamo/sync-wave-ordering.yaml"
+      }
+    ]
   },
   "lifecycle": {
     "installTimeStatus": "destination-facts-recorded-not-run",
@@ -429,7 +442,23 @@
         "requiredInputs": [
           "An AICR snapshot, recipe, generated bundle, or exact generated output"
         ],
-        "records": []
+        "records": [
+          {
+            "name": "generation-receipt.yaml",
+            "path": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml"
+          },
+          {
+            "name": "argocd-rendered",
+            "path": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered"
+          },
+          {
+            "name": "checksums.txt",
+            "path": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/checksums.txt",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/checksums.txt"
+          }
+        ]
       },
       {
         "id": "materialization",
@@ -443,7 +472,18 @@
         "requiredInputs": [
           "The selected provider-curated AICR leaf and its overlay choices; a recipe is needed for recipe-dependent generation or validation"
         ],
-        "records": []
+        "records": [
+          {
+            "name": "generation-receipt.yaml",
+            "path": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml"
+          },
+          {
+            "name": "checksums.txt",
+            "path": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/checksums.txt",
+            "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/checksums.txt"
+          }
+        ]
       },
       {
         "id": "destination",
@@ -458,7 +498,13 @@
           "The exact candidate configuration",
           "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
         ],
-        "records": []
+        "records": [
+          {
+            "name": "sync-wave-ordering.yaml",
+            "path": "data/aicr-flattening-verdicts/aicr-h100-eks-amazonlinux-inference-dynamo/sync-wave-ordering.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-h100-eks-amazonlinux-inference-dynamo/sync-wave-ordering.yaml"
+          }
+        ]
       },
       {
         "id": "post-deployment",
@@ -480,6 +526,16 @@
   "evidence": {
     "links": [
       {
+        "name": "flatteningVerdict",
+        "path": "data/aicr-flattening-verdicts/aicr-h100-eks-amazonlinux-inference-dynamo/flattening-safety-verdict.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-h100-eks-amazonlinux-inference-dynamo/flattening-safety-verdict.yaml"
+      },
+      {
+        "name": "orderingRoute",
+        "path": "data/aicr-flattening-verdicts/aicr-h100-eks-amazonlinux-inference-dynamo/sync-wave-ordering.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-flattening-verdicts/aicr-h100-eks-amazonlinux-inference-dynamo/sync-wave-ordering.yaml"
+      },
+      {
         "name": "literalConfigPlan",
         "path": "data/aicr-mirror-artifacts/h100-eks-amazonlinux-inference-dynamo/literal-config-oci.yaml",
         "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-mirror-artifacts/h100-eks-amazonlinux-inference-dynamo/literal-config-oci.yaml"
@@ -493,6 +549,46 @@
         "name": "attachedMembers",
         "path": "data/aicr-nim-model-profiles/platform-members.csv",
         "url": "https://github.com/confighub/helm-expt/blob/main/data/aicr-nim-model-profiles/platform-members.csv"
+      },
+      {
+        "name": "entryPage",
+        "path": "docs/demo/aicr/h100-eks-amazonlinux-inference-dynamo.md",
+        "url": "https://github.com/confighub/helm-expt/blob/main/docs/demo/aicr/h100-eks-amazonlinux-inference-dynamo.md"
+      },
+      {
+        "name": "sourceBundle",
+        "path": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-helm-bundle",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-helm-bundle"
+      },
+      {
+        "name": "sourceBundleInventory",
+        "path": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-helm-bundle-checksums.txt",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-helm-bundle-checksums.txt"
+      },
+      {
+        "name": "argocd-rendered",
+        "path": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered"
+      },
+      {
+        "name": "checksums.txt",
+        "path": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/checksums.txt",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/checksums.txt"
+      },
+      {
+        "name": "digestIndex",
+        "path": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/digest-index/platform-index.json",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/digest-index/platform-index.json"
+      },
+      {
+        "name": "sourceGenerationReceipt",
+        "path": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml"
+      },
+      {
+        "name": "recipe",
+        "path": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/recipe.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/recipe.yaml"
       }
     ],
     "attributes": [
@@ -505,22 +601,6 @@
         "value": "61 model profiles joined by criteria; none was executed"
       },
       {
-        "name": "digestIndex",
-        "value": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/digest-index/platform-index.json"
-      },
-      {
-        "name": "entryPage",
-        "value": "docs/demo/aicr/h100-eks-amazonlinux-inference-dynamo.md"
-      },
-      {
-        "name": "flatteningVerdict",
-        "value": "data/aicr-flattening-verdicts/aicr-h100-eks-amazonlinux-inference-dynamo/flattening-safety-verdict.yaml"
-      },
-      {
-        "name": "orderingRoute",
-        "value": "data/aicr-flattening-verdicts/aicr-h100-eks-amazonlinux-inference-dynamo/sync-wave-ordering.yaml"
-      },
-      {
         "name": "overlayParentEntries",
         "value": "aicr-h100-any-v1-5-0-argocd, aicr-eks-v1-5-0-argocd, aicr-eks-inference-v1-5-0-argocd, aicr-h100-eks-inference-v1-5-0-argocd, aicr-h100-eks-amazonlinux-inference-v1-5-0-argocd"
       },
@@ -529,24 +609,8 @@
         "value": "leaf-overlay"
       },
       {
-        "name": "recipe",
-        "value": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/recipe.yaml"
-      },
-      {
         "name": "retention",
         "value": "retained-and-rendered-not-published-not-deployed"
-      },
-      {
-        "name": "sourceBundle",
-        "value": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-helm-bundle"
-      },
-      {
-        "name": "sourceBundleInventory",
-        "value": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-helm-bundle-checksums.txt"
-      },
-      {
-        "name": "sourceGenerationReceipt",
-        "value": "examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml"
       }
     ]
   },
@@ -554,16 +618,40 @@
     {
       "id": "get-objects",
       "label": "Get the exact objects",
-      "state": "not-available",
-      "summary": "The record does not hold rendered objects a reader can fetch for this entry.",
+      "state": "run-for-this-entry",
+      "summary": "The Catalog rendered this entry and retains its 21 Argo CD Applications as files that one inventory lists.",
       "basis": [
         "flattened.materializationStatus",
         "flattened.retainedObjects",
         "flattened.inventory",
         "flattened.digest"
       ],
-      "commands": [],
-      "unblock": "A retained object file or inventory for this entry would make this step available."
+      "commands": [
+        {
+          "comment": "make the directories the inventory names",
+          "command": "mkdir -p aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd/templates"
+        },
+        {
+          "comment": "fetch the inventory, then every file it lists",
+          "command": "curl -fsSL -o aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd/checksums.txt https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/checksums.txt"
+        },
+        {
+          "command": "cut -c67- aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd/checksums.txt | xargs -I{} curl -fsSL -o aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd/{} https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/{}"
+        },
+        {
+          "comment": "check every file against the inventory",
+          "command": "(cd aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd && shasum -a 256 -c checksums.txt)"
+        },
+        {
+          "comment": "check the inventory against the listing digest",
+          "command": "shasum -a 256 aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd/checksums.txt",
+          "expect": "e3d063c3ae0e8ae4ddec753665d9a4e9ad7cfcfb801d143ce5097b42709ec520  aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd/checksums.txt"
+        },
+        {
+          "comment": "join the files into one for step 2",
+          "command": "cat aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd/templates/*.yaml > aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd.yaml"
+        }
+      ]
     },
     {
       "id": "compare",

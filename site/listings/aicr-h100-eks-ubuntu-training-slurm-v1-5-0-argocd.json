@@ -644,15 +644,39 @@
       "id": "get-objects",
       "label": "Get the exact objects",
       "state": "run-for-this-entry",
-      "summary": "The Catalog retains this entry's 20 Argo CD Applications as files in the repository, with no single file or inventory to fetch.",
+      "summary": "The Catalog rendered this entry and retains its 20 Argo CD Applications as files that one inventory lists.",
       "basis": [
         "flattened.materializationStatus",
         "flattened.retainedObjects",
         "flattened.inventory",
         "flattened.digest"
       ],
-      "commands": [],
-      "link": "https://github.com/confighub/helm-expt/blob/main/examples/aicr/h100-eks-ubuntu-training-slurm/argocd-rendered"
+      "commands": [
+        {
+          "comment": "make the directories the inventory names",
+          "command": "mkdir -p aicr-h100-eks-ubuntu-training-slurm-v1-5-0-argocd/templates"
+        },
+        {
+          "comment": "fetch the inventory, then every file it lists",
+          "command": "curl -fsSL -o aicr-h100-eks-ubuntu-training-slurm-v1-5-0-argocd/checksums.txt https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/h100-eks-ubuntu-training-slurm/argocd-rendered/checksums.txt"
+        },
+        {
+          "command": "cut -c67- aicr-h100-eks-ubuntu-training-slurm-v1-5-0-argocd/checksums.txt | xargs -I{} curl -fsSL -o aicr-h100-eks-ubuntu-training-slurm-v1-5-0-argocd/{} https://raw.githubusercontent.com/confighub/helm-expt/main/examples/aicr/h100-eks-ubuntu-training-slurm/argocd-rendered/{}"
+        },
+        {
+          "comment": "check every file against the inventory",
+          "command": "(cd aicr-h100-eks-ubuntu-training-slurm-v1-5-0-argocd && shasum -a 256 -c checksums.txt)"
+        },
+        {
+          "comment": "check the inventory against the listing digest",
+          "command": "shasum -a 256 aicr-h100-eks-ubuntu-training-slurm-v1-5-0-argocd/checksums.txt",
+          "expect": "a1d31009b6b06de21324d4bbd333bd77d49310b600e69191584cec0720e0ce8a  aicr-h100-eks-ubuntu-training-slurm-v1-5-0-argocd/checksums.txt"
+        },
+        {
+          "comment": "join the files into one for step 2",
+          "command": "cat aicr-h100-eks-ubuntu-training-slurm-v1-5-0-argocd/templates/*.yaml > aicr-h100-eks-ubuntu-training-slurm-v1-5-0-argocd.yaml"
+        }
+      ]
     },
     {
       "id": "compare",
