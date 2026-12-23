@@ -89,6 +89,62 @@
     margin: 0 0 1.5rem;
   }
 
+  /* Coder-style hero terminal box */
+  .hero-term {
+    background: #141312;
+    color: #ebe6e0;
+    border-radius: 6px;
+    border: 1px solid #2b2724;
+    margin: 1.65rem 0 2.25rem;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(20, 19, 18, 0.08);
+  }
+  .hero-term-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.9rem;
+    background: #1d1b19;
+    border-bottom: 1px solid #2b2724;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #9e968e;
+  }
+  .term-dots { display: inline-flex; gap: 0.35rem; align-items: center; }
+  .term-dots span { width: 8px; height: 8px; border-radius: 50%; background: #3b3632; display: inline-block; }
+  .term-tabs { display: inline-flex; gap: 0.25rem; flex-wrap: wrap; }
+  .term-tab {
+    appearance: none;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #9e968e;
+    font-family: var(--mono);
+    font-size: 0.69rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .term-tab:hover { color: #ebe6e0; }
+  .term-tab[aria-selected="true"] {
+    background: #2c2825;
+    border-color: #463f3a;
+    color: #fff;
+  }
+  .hero-term pre {
+    background: transparent;
+    margin: 0;
+    padding: 1.15rem 1.25rem;
+    font-size: 0.8rem;
+    line-height: 1.68;
+    border-radius: 0;
+  }
+  .t-dim { color: #8c847c; }
+  .t-prompt { color: #9ecbff; }
+  .t-cmd { color: #f7f4f0; font-weight: 500; }
+  .t-hold { color: #ff8c5a; font-weight: 600; }
+  .t-ok { color: #85d996; }
+
   .wins {
     margin: 2rem 0 2.2rem;
     padding: 0;
@@ -328,9 +384,39 @@
 
   <h1>Durable configuration for coding agents and the apps they build.</h1>
 
-  <p class="lede">Coding agents handle application code well because Git tracks every diff and commit. They break on live configuration — <code>.env</code>, YAML, TOML, <code>wrangler.jsonc</code>, and Kubernetes manifests — because operational reasons live in chat sessions and uncommitted files.</p>
+  <p class="lede">Git tracks code. ConfigHub tracks live configuration — <code>.env</code>, YAML, TOML, <code>wrangler.jsonc</code>, and Kubernetes — so agents remember <em>why</em> settings exist and stop before breaking them.</p>
 
-  <p class="lede">ConfigHub starts free and offline on your laptop (<strong>Zero Hub</strong> · MIT · ~7 MB · no account) with three immediate wins:</p>
+  <div class="hero-term" role="region" aria-label="ConfigHub terminal example">
+    <div class="hero-term-bar">
+      <span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      <div class="term-tabs" role="tablist" aria-label="Terminal scenarios">
+        <button type="button" class="term-tab" role="tab" aria-selected="true" data-term="solo">Local / nono</button>
+        <button type="button" class="term-tab" role="tab" aria-selected="false" data-term="coder">Coder multi-agent</button>
+        <button type="button" class="term-tab" role="tab" aria-selected="false" data-term="hub">Promote to Hub</button>
+      </div>
+    </div>
+    <pre data-pane="solo"><code><span class="t-prompt">$</span> <span class="t-cmd">cub agent claude --in nono</span>
+<span class="t-dim">ConfigHub: space "shop-staging" · sandbox nono · 2 locks armed</span>
+<span class="t-prompt">&gt;</span> fix the checkout timeout by raising DB_MAX_CONNS to 80
+<span class="t-dim">● Read(deploy-config.yaml)</span>
+<span class="t-dim">● Edit(deploy-config.yaml)</span>
+<span class="t-hold">  ⏸ ConfigHub held DB_MAX_CONNS=50 — locked by session-1 ("RDS db.t3.medium ceiling")</span>
+<span class="t-ok">● Edit(pgbouncer.yaml)</span>  <span class="t-dim"># adds connection pooling instead of breaking the DB</span></code></pre>
+    <pre data-pane="coder" hidden><code><span class="t-prompt">$</span> <span class="t-cmd">coder create agent-2 --template confighub-agent --yes</span>
+<span class="t-dim">Workspace agent-2 created · joined ConfigHub space "shop-staging" (2 active locks)</span>
+<span class="t-prompt">$</span> <span class="t-cmd">coder ssh agent-2 -- claude</span>
+<span class="t-prompt">&gt;</span> fix the checkout timeout by raising DB_MAX_CONNS to 80
+<span class="t-dim">● Edit(deploy-config.yaml)</span>
+<span class="t-hold">  ⏸ ConfigHub held DB_MAX_CONNS=50 — locked by agent-1 ("RDS connection ceiling")</span>
+<span class="t-ok">● Edit(pgbouncer.yaml)</span>  <span class="t-dim"># solves the timeout without colliding with agent-1</span></code></pre>
+    <pre data-pane="hub" hidden><code><span class="t-prompt">$</span> <span class="t-cmd">cub agent push --cloud --space shop-staging --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes</span>
+<span class="t-ok">✓ Promoted deploy-config.yaml + 2 server-enforced guards to Cloud Hub</span>
+<span class="t-dim">  Scoped agent keys: staging = write · production = HTTP 403 (human approval required)</span>
+<span class="t-prompt">$</span> <span class="t-cmd">cub variant approve --change-order shop-base/order-1 --note "Verified in staging"</span>
+<span class="t-ok">✓ Approved and delivered via OCI</span></code></pre>
+  </div>
+
+  <p class="lede">Starts free and offline on your laptop (<strong>Zero Hub</strong> · MIT · ~7 MB · no account) with three immediate wins:</p>
 
   <ol class="wins">
     <li><span class="win-n">01</span><span><strong>Shared memory for <em>why</em> settings exist.</strong> Every config edit keeps the request behind it across fresh chats, sibling worktrees, Claude Code, Codex CLI, and Antigravity.</span></li>
@@ -562,11 +648,21 @@ cub secret list -o wide   # ESO &amp; CSI secret refs via confighub/cub-secret (
 (function(){
   var btn = document.getElementById('copy-step0');
   var src = document.getElementById('step0-prompt');
-  if (!btn || !src || !navigator.clipboard) return;
-  btn.addEventListener('click', function(){
-    navigator.clipboard.writeText(src.textContent.trim()).then(function(){
-      btn.textContent = 'Copied';
-      setTimeout(function(){ btn.textContent = 'Copy'; }, 1400);
+  if (btn && src && navigator.clipboard) {
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(src.textContent.trim()).then(function(){
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = 'Copy'; }, 1400);
+      });
+    });
+  }
+  var tabs = document.querySelectorAll('.term-tab');
+  var panes = document.querySelectorAll('.hero-term pre[data-pane]');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var key = tab.getAttribute('data-term');
+      tabs.forEach(function(t){ t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      panes.forEach(function(p){ p.hidden = p.getAttribute('data-pane') !== key; });
     });
   });
 })();
