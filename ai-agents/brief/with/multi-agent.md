@@ -32,7 +32,7 @@ cub agent status --json
 
 ## 2. Shared Cross-Worktree & Space Locks (`v0.99.82`) & Upgrade to Cloud Hub
 
-- **Non-global durable Space (zero edits to `~/.claude` or `~/.codex`):** Launch separate harnesses against one named Space (`confighub agent run claude --space shop-staging --test` and `confighub agent run codex --space shop-staging --test`) so `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and `AppConfig/YAML` decisions and locks stay durable across sibling worktrees and containers.
+- **Non-global durable Space (zero edits to `~/.claude` or `~/.codex`):** Launch separate harnesses against one named Space (`cub agent claude --space shop-staging --test` and `cub agent codex --space shop-staging --test`) so `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and `AppConfig/YAML` decisions and locks stay durable across sibling worktrees and containers.
 - **Local 3-worktree autonomous adaptation (zero server, offline):** Field locks set in one Git worktree (`confighub agent lock db.max_connections --space shop-staging --reason "..."`) automatically protect sibling worktrees across Claude Code, Codex `apply_patch`, and Antigravity `--agy` hooks. When a blocked agent reads the lock reason, it can adapt autonomously without human interruption.
 - **Promote local history (`.env`, `.toml`, `AppConfig/YAML` incl. `configHub.configSchema`/`configName`, `.json`/`.jsonc`, `.ini`, K8s YAML) & locks into real server-enforced Hub guards:**
 
@@ -44,7 +44,7 @@ cub plugin install confighubai/confighub-mini-plugin
 cub auth login
 
 # Upload local Space journal + AppConfig files + materialize local locks as verified server-side Hub guards
-cub local to-hub --space shop-staging --apply-guards --guard-space <space> --guard-unit <unit> --yes
+cub agent push --cloud --space shop-staging --apply-guards --guard-space <space> --guard-unit <unit> --yes
 
 # Or push a full Local Hub app into Cloud Hub
 cub local push

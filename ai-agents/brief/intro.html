@@ -34,6 +34,36 @@
   }
   .md-pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
+  .agent-bar {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    background: var(--paper-warm);
+    border-left: 3px solid var(--accent);
+    padding: 0.65rem 0.9rem;
+    margin: 0 0 1.6rem;
+  }
+  .agent-bar strong { color: var(--ink); }
+  .agent-bar a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
+  .agent-bar a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .pre-wrap { position: relative; }
+  .copy-mini {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.5rem;
+    appearance: none;
+    background: var(--obsidian-soft);
+    color: var(--ink-on-dark-muted);
+    border: 1px solid var(--rule-on-dark);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 0.18rem 0.48rem;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .copy-mini:hover { color: var(--ink-on-dark); border-color: var(--ink-on-dark-muted); }
+
   .doc-kicker {
     font-family: var(--mono);
     font-size: 0.74rem;
@@ -281,6 +311,10 @@
     <a class="md-pill" href="intro.md">intro.md ↗</a>
   </nav>
 
+  <aside class="agent-bar" aria-label="Instructions for AI coding agents">
+    <strong>For AI agents pointed at this URL:</strong> read <a href="intro.md"><code>brief/intro.md</code></a> + <a href="../mini.md"><code>../mini.md</code></a> (read-only filename check first; never read <code>.env*</code> or install unattended), fetch the matching stack <code>.md</code> runbook in <a href="#index">Section 08</a> (Coder, <code>nono</code>, Vercel/Stripe, env-share, multi-agent, or Flux/Argo/Sveltos), then give the user one concrete fit + before/after diagram + exact install/test step.
+  </aside>
+
   <p class="doc-kicker">Step-by-step introduction · Zero Hub → Local Hub → Cloud Hub</p>
   <h1>Durable configuration for coding agents and the apps they build.</h1>
 
@@ -316,18 +350,32 @@
     <div class="doc-table-wrap">
       <table class="doc-table">
         <thead>
-          <tr><th>Tier</th><th>Mode</th><th>What runs</th><th>What you get</th></tr>
+          <tr><th>Tier</th><th>Mode</th><th>Plan</th><th>What runs</th><th>What you get</th></tr>
         </thead>
         <tbody>
-          <tr><td>Tier 0</td><td>Zero Hub <em>(Free OSS)</em></td><td>Local MIT CLI &amp; hooks (~7 MB, offline)</td><td>Durable local Space, pre-write holds, locks, <code>--in</code> sandboxes, PR diff notes, in-memory test handoffs</td></tr>
-          <tr><td>Tier 1</td><td>Local Hub <em>(Free solo)</em></td><td><code>cub server local up</code> (<code>127.0.0.1</code>)</td><td>Real Hub API on laptop, named staging previews, <code>AppConfig/*</code> → <code>ConfigMap</code> links, local approvals</td></tr>
-          <tr><td>Tier 2</td><td>Cloud Hub <em>(Teams)</em></td><td><code>cub auth login</code> (hosted or self-hosted)</td><td>Shared HTTPS Spaces across machines &amp; sandboxes, scoped Ed25519 agent keys, server guards, Web/Slack approvals</td></tr>
-          <tr><td>Tier 3</td><td>AI Operations Factory</td><td>Cloud Hub / Helm + GitOps reconcilers</td><td>Fleet-wide <code>ChangeSet</code> rollouts across Flux, Argo CD &amp; Sveltos, OIDC/SPIFFE, SSO/SCIM, signed OCI, <code>cub audit</code></td></tr>
+          <tr><td>Tier 0</td><td>Zero Hub</td><td>Free · MIT OSS</td><td>Local CLI &amp; hooks (~7 MB, offline)</td><td>Durable local Space, pre-write holds, locks, <code>--in</code> sandboxes, PR notes, in-memory test handoffs</td></tr>
+          <tr><td>Tier 1</td><td>Local Hub</td><td>Free · solo/eval</td><td><code>cub server local up</code> (<code>127.0.0.1</code>)</td><td>Real Hub API on laptop, named staging previews, <code>AppConfig/*</code> → <code>ConfigMap</code> links, local approvals</td></tr>
+          <tr><td>Tier 2</td><td>Cloud Hub</td><td>Paid team plan</td><td><code>cub auth login</code> (hosted or self-hosted)</td><td>Shared HTTPS Spaces across machines &amp; sandboxes, scoped Ed25519 keys, server guards, Web/Slack approvals</td></tr>
+          <tr><td>Tier 3</td><td>AI Ops Factory</td><td>Enterprise annual</td><td>Cloud Hub / Helm + GitOps reconcilers</td><td>Fleet-wide <code>ChangeSet</code> rollouts across Flux, Argo CD &amp; Sveltos, OIDC/SPIFFE, SSO/SCIM, signed OCI, <code>cub audit</code></td></tr>
         </tbody>
       </table>
     </div>
 
     <p>On the command line, the plugin adds just <strong>two public extras</strong> to classic <code>cub</code>: <code>cub agent</code> (the Free OSS Agents Tier) and <code>cub bundle</code> (immutable OCI Config Bundles). Everything else is standard <code>cub</code> (<code>space</code>, <code>unit</code>, <code>variant</code>, <code>changeorder</code>, <code>release</code>, <code>audit</code>); legacy prefixes (<code>cub env</code>, <code>cub repo</code>, <code>cub local</code>, <code>cub mini</code>) remain quiet compatibility aliases.</p>
+
+    <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead>
+          <tr><th>Tool you already use</th><th>What it owns</th><th>What ConfigHub adds underneath</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Git</td><td>Committed source code &amp; PR history</td><td>Uncommitted config <em>why</em>, cross-worktree decision memory, live environment diffs</td></tr>
+          <tr><td><code>CLAUDE.md</code> / prompts</td><td>Soft guidelines (probabilistic, lost on compaction)</td><td>Deterministic ~6–19 ms pre-write holds, field locks, server-enforced guards</td></tr>
+          <tr><td>1Password / Vault / Doppler / ESO</td><td>Secret <em>values</em></td><td>Structured operational config, intent, locks &amp; prod approvals (zero plaintext secrets)</td></tr>
+          <tr><td>Coder / Daytona / <code>nono</code> / worktrees</td><td>Disposable compute isolation</td><td>Durable <strong>Space</strong> that survives container teardown and coordinates parallel agents</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <p class="more-links"><span class="lbl">Read more:</span> <a href="layers.html">Architecture &amp; layers</a> · <a href="reference.html">CLI reference</a> (<a href="reference.md">.md</a>) · <a href="spec.html">Open intent &amp; OSC 7501 spec</a> (<a href="spec.md">.md</a>)</p>
   </section>
@@ -337,9 +385,12 @@
     <p class="sec-num">02 · First minute</p>
     <h2>Start read-only on your own repo, then install once.</h2>
     <p>Before installing anything, paste this prompt into Claude Code, Codex, or Antigravity to get a read-only diagnostic on your own repository (filenames only — never reads <code>.env*</code> or modifies files):</p>
-    <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md and run Step 0 read-only on this repo.
+    <div class="pre-wrap">
+      <button type="button" class="copy-mini" id="copy-step0">Copy</button>
+      <pre><code id="step0-prompt">Read https://confighub.github.io/helm-expt/ai-agents/brief/intro.md and https://confighub.github.io/helm-expt/ai-agents/mini.md and run Step 0 read-only on this repo.
 Inspect filenames only, pick one concrete config risk, draw a short before-and-after diagram,
 and suggest the smallest useful step without changing anything yet.</code></pre>
+    </div>
 
     <p>When you are ready to install, choose the one-line path that fits your environment:</p>
     <pre><code># 1. Existing cub CLI users (recommended)
@@ -384,7 +435,7 @@ cub agent why LATE_ORDER_HOURS                                  # timeline + rec
 cub agent lock DB_MAX_CONNS --reason "RDS db.t3.medium ceiling" # pre-write lock across chats &amp; worktrees
 cub agent undo --dry-run                                        # config-only rollback without git reset</code></pre>
 
-    <p>Across 440 controlled A/B sessions, silent reverts dropped from <code>144/190</code> without hooks to <code>0/190</code> with hooks, and <code>40/40</code> autonomous production CLI writes were held before execution.</p>
+    <p>Across 440 controlled synthetic A/B Claude Code sessions, silent reverts dropped from <code>144/190</code> without hooks to <code>0/190</code> with hooks, and <code>40/40</code> autonomous production CLI writes were held before execution (methodology, Codex <code>apply_patch</code> receipt, and limits in <a href="trust.html">trust.html</a>).</p>
 
     <p class="more-links"><span class="lbl">Read more:</span> <a href="trust.html">440-session benchmark &amp; threat model</a> (<a href="trust.md">.md</a>) · <a href="../docs/codex.html">Codex CLI setup</a> · <a href="demos.html">Six live video demos</a></p>
   </section>
@@ -402,7 +453,7 @@ cub agent sandbox nono -- npm test                      # any non-interactive co
 
     <p>Whenever <code>--in</code> or a payment/API <code>--with</code> stack is active, ConfigHub strips inherited production CLI tokens (<code>CUB_TOKEN</code>, <code>VERCEL_TOKEN</code>, <code>FLY_API_TOKEN</code>, <code>HEROKU_API_KEY</code>) and refuses to boot if live keys (<code>sk_live_*</code>, <code>rk_live_*</code>, <code>pk_live_*</code>) are present in the environment (pass <code>--allow-live</code> to override explicitly).</p>
 
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="with/coder.html">Coder workspaces</a> (<a href="with/coder.md">.md</a>) · <a href="with/nono.html">nono OS sandbox</a> (<a href="with/nono.md">.md</a>) · <a href="with/vercel-stripe.html">Vercel &amp; Stripe</a> (<a href="with/vercel-stripe.md">.md</a>) · <a href="starters.html">All 17 YAML starters</a> (<a href="starters.md">.md</a>)</p>
+    <p class="more-links"><span class="lbl">Read more:</span> <a href="with/coder.html">Coder workspaces</a> (<a href="with/coder.md">.md</a>) · <a href="with/nono.html">nono OS sandbox</a> (<a href="with/nono.md">.md</a>) · <a href="with/vercel-stripe.html">Vercel &amp; Stripe</a> (<a href="with/vercel-stripe.md">.md</a>) · <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/devcontainer" target="_blank" rel="noopener">Dev Containers ↗</a> · <a href="starters.html">All 17 starters</a> (<a href="starters.md">.md</a>)</p>
   </section>
 
   <!-- 05 -->
@@ -432,8 +483,8 @@ cub agent join &lt;invite-url&gt; --as sam -- npm run dev</code></pre>
     <p>When a second machine, a second workspace after <code>coder delete</code>, or a team needs shared HTTPS state and real server-side HTTP <code>403</code> walls on production, promote your Space in one command. If no Hub is active yet, <code>cub agent push</code> interactively offers <code>[1] Start free Local Hub</code> or <code>[2] Sign in to Cloud Hub</code>:</p>
 
     <pre><code>cub agent push                                          # interactive Local/Cloud Hub bridge
-cub agent push --cloud --space shop-staging \
-  --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes</code></pre>
+cub agent push --cloud --space shop-staging \           # --space = local source Space
+  --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes  # explicit Hub target (never guessed)</code></pre>
 
     <p><code>cub agent push</code> promotes <code>.env</code>, <code>.properties</code>, structured <code>AppConfig/YAML</code> (including <code>configHub.configName</code>/<code>configSchema</code>), <code>.toml</code>, <code>.json</code>/<code>.jsonc</code>, <code>.ini</code>, Kubernetes YAML, and converts local locks into server-enforced <code>cub unit set-guard</code> rules. Each agent uses its own scoped Ed25519 key (<code>cub agent require-approval</code>) — editing staging freely while production queues cleanly for a human:</p>
 
@@ -512,5 +563,18 @@ cub secret list -o wide</code></pre>
     <span><a href="../index.html">Standard home</a> · <a href="intro.md">brief/intro.md</a> · <a href="../llms.txt">llms.txt</a> · <a href="../catalog.json">catalog.json</a></span>
   </footer>
 </main>
+<script>
+(function(){
+  var btn = document.getElementById('copy-step0');
+  var src = document.getElementById('step0-prompt');
+  if (!btn || !src || !navigator.clipboard) return;
+  btn.addEventListener('click', function(){
+    navigator.clipboard.writeText(src.textContent.trim()).then(function(){
+      btn.textContent = 'Copied';
+      setTimeout(function(){ btn.textContent = 'Copy'; }, 1400);
+    });
+  });
+})();
+</script>
 </body>
 </html>

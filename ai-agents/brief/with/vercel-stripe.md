@@ -62,12 +62,12 @@ Automatically strips every detected credential while preserving non-secret setti
 
 ```bash
 # Owner creates a test-mode invite (live keys structurally refused):
-cub env share <app> --mode test --ttl 7200 --max-requests 50 \
+cub agent share <app> --mode test --ttl 7200 --max-requests 50 \
   --proxy openai=OPENAI_API_KEY \
   --proxy stripe=STRIPE_TEST_KEY
 
 # Teammate runs in memory (never writes secrets to disk):
-cub env join <invite-url> -- npm run dev
+cub agent join <invite-url> -- npm run dev
 ```
 
 ## 5. Verification Checklist
