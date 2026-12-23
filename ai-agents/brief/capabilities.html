@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ConfigHub capabilities from Zero Hub to Enterprise AI Operations Factory: what used to be hard and is now one command, Free-to-Paid tiers, the 5 Operations Factory primitives, 6 entry workflows, and honest limits.">
+<title>ConfigHub — Capabilities, Tiers &amp; Operations Factory</title>
+<link rel="alternate" type="text/markdown" href="capabilities.md" title="Markdown version for developers and AI agents">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css?v=vo3">
+<style>
+  html, body { max-width: 100%; overflow-x: clip; }
+  .sheet { max-width: 880px; width: 100%; padding-top: clamp(1.4rem, 3vw, 2.3rem); padding-bottom: 5rem; }
+  .mast { margin-bottom: 0.9rem; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .pager-top { margin-bottom: 2rem; padding-bottom: 0.75rem; }
+  .md-pill {
+    margin-left: auto; font-family: var(--mono); font-size: 0.72rem;
+    color: var(--ink); background: var(--paper-warm); border: 1px solid var(--rule);
+    padding: 0.22rem 0.55rem; text-decoration: none;
+  }
+  .md-pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .doc-kicker { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem; }
+  h1 { font-family: var(--display); font-size: clamp(1.75rem, 3.6vw, 2.35rem); line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 0.9rem; }
+  .lede { font-size: 1rem; line-height: 1.65; color: #2f2c29; margin: 0 0 1.5rem; max-width: 68ch; }
+  .toc { display: flex; flex-wrap: wrap; gap: 0.35rem 0.95rem; padding: 0.7rem 0.95rem; background: var(--paper-warm); border: 1px solid var(--rule); font-family: var(--mono); font-size: 0.74rem; margin-bottom: 2.2rem; }
+  .toc a { color: var(--ink-muted); }
+  .toc a:hover { color: var(--accent); }
+  .cap-sec { padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--rule); }
+  .cap-sec:first-of-type { margin-top: 0; }
+  .sec-num { font-family: var(--mono); font-size: 0.73rem; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin: 0 0 0.3rem; }
+  .cap-sec h2 { font-family: var(--display); font-size: clamp(1.22rem, 2.3vw, 1.48rem); line-height: 1.24; margin: 0 0 0.75rem; }
+  .cap-sec p { font-size: 0.95rem; line-height: 1.64; color: #2f2c29; margin: 0 0 0.9rem; max-width: 72ch; }
+  .doc-table-wrap { overflow-x: auto; margin: 0.9rem 0 1.15rem; }
+  .doc-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; line-height: 1.48; min-width: 620px; }
+  .doc-table th, .doc-table td { text-align: left; vertical-align: top; padding: 0.58rem 0.75rem 0.58rem 0; border-bottom: 1px solid var(--rule); }
+  .doc-table th { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); font-weight: 600; }
+  .doc-table td:first-child { font-weight: 600; color: var(--ink); }
+  p code, li code, td code { font-family: var(--mono); font-size: 0.84em; background: var(--paper-warm); padding: 0.07rem 0.28rem; border-radius: 2px; }
+  .loop-box { background: var(--paper-warm); border: 1px solid var(--rule); padding: 0.9rem 1.1rem; font-size: 0.9rem; line-height: 1.58; margin-top: 0.9rem; }
+  .loop-box ul { margin: 0.4rem 0 0 1.1rem; padding: 0; }
+  .loop-box li { margin-bottom: 0.35rem; }
+  .foot-quiet { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 0.74rem; color: var(--ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1.2rem; }
+  .foot-quiet a { color: var(--ink-muted); text-decoration: underline; text-underline-offset: 2px; }
+  .foot-quiet a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../index.html">
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      CONFIGHUB
+    </a>
+    <span class="mast-right">CAPABILITIES &amp; TIERS · MIT v0.99.82 · <a href="intro.html">← Developer Intro</a></span>
+  </header>
+
+  <nav class="pager-top" aria-label="Primary navigation">
+    <a href="../index.html">Home</a>
+    <a href="intro.html">Intro</a>
+    <a href="capabilities.html" aria-current="page">Capabilities</a>
+    <a href="with/index.html">Guides</a>
+    <a href="starters.html">Starters</a>
+    <a href="trust.html">Trust</a>
+    <a href="reference.html">Reference</a>
+    <a class="md-pill" href="capabilities.md">capabilities.md ↗</a>
+  </nav>
+
+  <p class="doc-kicker">Architecture &amp; evaluation reference · Zero Hub → Enterprise AI Operations Factory</p>
+  <h1>What ConfigHub makes easy, how tiers scale, and what is still hard.</h1>
+  <p class="lede">A compact engineering reference companion to <a href="intro.html"><code>brief/intro.html</code></a> covering every capability from the free MIT local tier to multi-cluster enterprise fleets, with explicit OSS/commercial boundaries and candid limits.</p>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#easier">01 Hard → 1 Command</a>
+    <a href="#tiers">02 Free-to-Paid Tiers</a>
+    <a href="#factory">03 5 Operations Factory Primitives</a>
+    <a href="#workflows">04 6 Entry Workflows</a>
+    <a href="#limits">05 What Is Still Hard</a>
+  </nav>
+
+  <section class="cap-sec" id="easier">
+    <p class="sec-num">01 · Hard yesterday, one command today</p>
+    <h2>Ten configuration problems ConfigHub eliminates from Zero Hub to Cloud.</h2>
+    <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Problem that used to be painful</th><th>How ConfigHub solves it today (<code>v0.99.82</code>)</th><th>Stage</th></tr></thead>
+        <tbody>
+          <tr><td>Silent config reverts across fresh AI chats or sibling Git worktrees</td><td>~6–19 ms pre-write holds quote the earlier request before the edit lands; <code>cub agent why</code> &amp; <code>cub agent lock</code> share memory across Claude, Codex &amp; Antigravity.</td><td>Tier 0 (MIT)</td></tr>
+          <tr><td>Tools mutating global <code>~/.claude</code> or <code>~/.codex</code></td><td><code>cub agent claude|codex|agy</code> auto-binds a durable Space and arms ephemeral session hooks — zero global IDE edits.</td><td>Tier 0 (MIT)</td></tr>
+          <tr><td>Deleting ephemeral sandboxes wipes tuned settings &amp; locks</td><td><strong>Sandbox = compute · Space = context.</strong> <code>cub agent connect vercel stripe</code> + <code>cub agent claude --in nono|coder:WS|daytona:SB</code> keeps intent durable outside the container.</td><td>Tier 0 → 2</td></tr>
+          <tr><td>Running tests or sandboxes with live production keys</td><td><code>--in</code> sandboxes and payment/API <code>--with</code> stacks strip prod CLI tokens and refuse <code>sk_live_*</code>/<code>rk_live_*</code>/<code>pk_live_*</code> before boot (<code>--allow-live</code> overrides).</td><td>Tier 0 (MIT)</td></tr>
+          <tr><td>PR reviewers guessing <em>why</em> a config value changed</td><td><code>cub agent changes --export-md diff.md</code> and <code>review@v0</code> GitHub Action attach redacted diffs + recorded <em>why</em> with zero install for reviewers.</td><td>Tier 0 (MIT)</td></tr>
+          <tr><td>Pasting <code>.env</code> in Slack so a colleague can run a branch</td><td><code>cub agent share --mode test --proxy</code> → <code>cub agent join</code> delivers capped test access strictly in memory (zero <code>.env</code> on disk), fingerprint-verified, revocable without key rotation.</td><td>Tier 0 (MIT)</td></tr>
+          <tr><td>Graduating laptop prototypes to a real Hub</td><td><code>cub agent push</code> interactively bridges to Local Hub (<code>--local</code>) or Cloud Hub (<code>--cloud</code>), promoting <code>.env</code>, <code>AppConfig/YAML</code>, TOML, JSONC, INI, K8s YAML &amp; <code>--apply-guards</code>.</td><td>Tier 0 → 1/2</td></tr>
+          <tr><td>Outgrowing flat <code>.env</code> into structured YAML &amp; K8s 1.36+</td><td>Native <code>AppConfig/YAML</code> (<code>configHub:</code> metadata) → <code>ConfigMap</code>, or <code>cub bundle</code> deterministic digest-pinned OCI Image Layouts for K8s 1.36+ <code>volumes[].image</code>.</td><td>Tier 0 → 3</td></tr>
+          <tr><td>Letting agents iterate fast without touching prod</td><td>Scoped Ed25519 keys per agent/sandbox (<code>cub agent require-approval</code>): edit staging freely, hit HTTP <code>403</code> on prod approval while changes queue for <code>cub variant approve</code>.</td><td>Tier 1 → 3</td></tr>
+          <tr><td>Helm/Flux/Argo/Sveltos upgrades clobbering overrides</td><td>Keep existing reconcilers; ConfigHub owns rendered Units, upgrade-proof overrides, guards, and <code>cub secret list</code> (ESO/CSI inventory, zero plaintext secrets).</td><td>Tier 2 → 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cap-sec" id="tiers">
+    <p class="sec-num">02 · Free-to-paid ladder</p>
+    <h2>One primitive (Durable Config Space) from solo laptop to enterprise.</h2>
+    <p>Local developer ergonomics stay 100% MIT and never artificially gated. Teams upgrade naturally when state crosses machines, people, or production fleets.</p>
+    <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Tier</th><th>Audience</th><th>Plan</th><th>Included</th><th>Natural Upgrade Trigger</th></tr></thead>
+        <tbody>
+          <tr><td>Tier 0 · Zero Hub</td><td>Solo dev (Claude, Codex, AGY, worktrees, <code>nono</code>, Dev Containers)</td><td>Free · MIT OSS</td><td><code>cub agent</code> (<code>claude|codex|agy</code>, <code>--in</code>, <code>connect</code>/<code>--with</code>, <code>sandbox</code>, <code>why</code>, <code>lock</code>, <code>share</code>/<code>join</code>, <code>push</code>), PR notes, <code>review@v0</code>, <code>cub bundle</code>.</td><td>Spins up a second cloud sandbox/machine, or a teammate needs the same Space without copying <code>.env</code>.</td></tr>
+          <tr><td>Tier 1 · Local Hub</td><td>Solo builder / evaluator</td><td>Free · solo/eval</td><td><code>cub server local up</code> on <code>127.0.0.1</code> (no Docker), real Hub API, named previews, local <code>ChangeOrder</code> approvals, <code>AppConfig/*</code> → <code>ConfigMap</code> links.</td><td>3+ teammates, multiple Coder/Daytona sandboxes, or production envs needing shared HTTPS state &amp; scoped keys.</td></tr>
+          <tr><td>Tier 2 · Cloud Hub</td><td>Engineering teams (5–50 devs + parallel agents)</td><td>Paid team plan</td><td>Shared HTTPS team Spaces, scoped Ed25519 keys per agent, server-enforced guards, Web/Slack approvals, hosted <code>--proxy</code> relay, GitOps OCI registry.</td><td>20+ services or 10+ clusters, SOC2/ISO audit requirements, or autonomous SRE agents needing OIDC/SSO.</td></tr>
+          <tr><td>Tier 3 · AI Operations Factory</td><td>Platform eng, SRE, FinOps, CISO (50–5,000+ clusters)</td><td>Enterprise annual</td><td>SSO/SCIM, OIDC/SPIFFE identity, multi-hub RBAC, fleet-wide <code>ChangeSet</code> blitzes (Flux/Argo/Sveltos), signed OCI (<code>cosign</code>), custom policy triggers, SLAs.</td><td>Developers and workspace templates are already using ConfigHub Spaces — bottom-up proof complete.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cap-sec" id="factory">
+    <p class="sec-num">03 · Five Operations Factory primitives</p>
+    <h2>How a laptop Space maps 1:1 to the Enterprise AI Operations Factory.</h2>
+    <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Primitive</th><th>Tier 0 · Zero Hub</th><th>Tier 1 · Local Hub</th><th>Tier 2 · Team Cloud Hub</th><th>Tier 3 · AI Operations Factory</th></tr></thead>
+        <tbody>
+          <tr><td>#1 Declarative intent store</td><td>Local Space (<code>.env</code>, <code>AppConfig/YAML</code>, TOML, JSONC, INI, K8s YAML) + <code>connect</code></td><td>On-laptop Hub Units via <code>cub agent push</code></td><td>Shared HTTPS Units across repos, sandboxes &amp; teammates</td><td>Org-wide queryable fleet graph (<code>cub unit list --where</code>) across 100s of clusters</td></tr>
+          <tr><td>#2 Curated operational APIs</td><td>Typed <code>set-*-path</code> edits, <code>cub agent sandbox</code>, 1-file starters</td><td><code>cub function set</code>, <code>cub bundle</code> (OCI), ConfigMap links</td><td>Shared approved starters, <code>cub bundle</code>, Vercel/Fly/Cloudflare/OCI delivery</td><td>Institutional operational functions &amp; fleet blitzes (CVE, rightsizing, PQC)</td></tr>
+          <tr><td>#3 Validation, guards &amp; context</td><td>~6–19 ms pre-write holds, <code>cub agent lock</code>, auto live-key refusal</td><td>Local <code>cub unit set-guard</code> (<code>--apply-guards</code>)</td><td>Server-enforced field guards, CEL triggers, zero-install PR review notes</td><td>Cross-fleet policy triggers, timed exemptions, compliance attestations</td></tr>
+          <tr><td>#4 Agent identities &amp; RBAC</td><td>Auto-attributed <code>&lt;harness&gt;-&lt;host&gt;-&lt;session&gt;</code> + stripped prod tokens</td><td>Scoped local proposer keys (<code>require-approval</code>)</td><td>Scoped Ed25519 keys per agent/sandbox (write staging, HTTP <code>403</code> prod)</td><td>OIDC/SPIFFE workload identity, SSO/SCIM, per-field/per-stage RBAC</td></tr>
+          <tr><td>#5 Governed live state &amp; delivery</td><td><code>--in nono|coder|daytona</code>, <code>cub agent share --proxy</code>, <code>--export-md</code></td><td>Named previews &amp; local <code>ChangeOrder</code> approvals</td><td>Team previews, Web/Slack approvals, Vercel/Fly/OCI delivery</td><td>Multi-cluster OCI into Flux/Argo/Sveltos, K8s 1.36+ <code>volumes[].image</code>, <code>cub audit</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="loop-box">
+      <strong>Two compounding loops start on Day 1:</strong>
+      <ul>
+        <li><strong>Outer Improvement Loop (Tier 0 → Tier 3):</strong> Every caught revert or <code>cub agent lock</code> turns fuzzy prompt intent into a deterministic rule; <code>cub agent push --apply-guards</code> compounds those rules into the org's Operations Factory.</li>
+        <li><strong>Inner OODA Loop (Tier 2 → Tier 3):</strong> Parallel coding &amp; SRE agents observe governed state, propose typed changes in drafts/<code>ChangeSet</code>s, hit server guards &amp; human gates, and ship immutable OCI artifacts.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cap-sec" id="workflows">
+    <p class="sec-num">04 · Six entry workflows</p>
+    <h2>How teams actually start — and how ConfigHub spreads organically.</h2>
+    <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Workflow</th><th>Who starts</th><th>Entry point</th><th>Organic expansion</th></tr></thead>
+        <tbody>
+          <tr><td>1. Solo &amp; worktree guardrails</td><td>Claude, Codex, AGY builders</td><td><code>mini.md</code> Step 0 → <code>cub agent connect</code> → <code>cub agent claude --in nono</code></td><td>~6 ms real catch on their own repo; zero global IDE mutation.</td></tr>
+          <tr><td>2. Zero-install PR notes</td><td>GitHub authors &amp; reviewers</td><td><code>cub agent changes --export-md</code> + <code>review@v0</code> Action</td><td>Every reviewer sees redacted diff + <em>why</em> with zero install.</td></tr>
+          <tr><td>3. Ephemeral sandbox templates</td><td>Coder, Daytona, <code>nono</code>, Dev Container, Rex teams</td><td><code>--in coder:WS|daytona:SB|nono</code> + <code>examples/attach/</code></td><td>One template PR wires durable Spaces for every dev &amp; agent.</td></tr>
+          <tr><td>4. Structured <code>AppConfig/*</code></td><td>Apps outgrowing flat <code>.env</code></td><td><code>cub agent push --space &lt;S&gt; --apply-guards</code></td><td>Promotes YAML (<code>configHub:</code>), TOML, JSONC, INI + schema guards.</td></tr>
+          <tr><td>5. GitOps &amp; K8s fleets</td><td>Flux, Argo CD, Sveltos, Helm teams</td><td><code>cub plugin install</code> + <code>cub bundle</code> + <code>cub secret list</code></td><td>Keeps reconcilers; adds rendered diffs, guards &amp; ESO visibility.</td></tr>
+          <tr><td>6. Safe branch handoff</td><td>Builders sharing a working branch</td><td><code>cub agent share --mode test --proxy</code> → <code>cub agent join</code></td><td>Ends Slack <code>.env</code> copy-paste; natural bridge to Cloud Hub.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cap-sec" id="limits">
+    <p class="sec-num">05 · Honest limits</p>
+    <h2>What is still genuinely hard today (<code>v0.99.82</code>).</h2>
+    <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Area</th><th>Honest status today</th><th>Recommended mitigation</th></tr></thead>
+        <tbody>
+          <tr><td>Out-of-band OS file writes</td><td>Client hooks fire inside Claude Code, Codex CLI (<code>0.163.0</code>), and Antigravity. Ordinary OS processes or external editors writing directly to disk bypass hooks.</td><td>Keep prod creds out of agent shells and enforce server-side guards + HTTP <code>403</code> walls in Cloud Hub.</td></tr>
+          <tr><td>Hub partial-withhold vs. atomic fail-closed</td><td>Local hooks return crisp immediate denials; some Hub-side guard writes still succeed while withholding guarded paths as conflicts (strict atomic refusal is an active core improvement).</td><td>Use explicit <code>--apply-guards --guard-space S --guard-unit U</code> + scoped <code>ServiceAccount</code> RBAC on prod Spaces.</td></tr>
+          <tr><td>Hosted anonymous workspaces &amp; relays</td><td>Offline Zero Hub and self-hosted <code>agentauth-server</code> work today; hosted anonymous Cloud Hub provisioning on <code>confighub.com</code> remains <code>[PROVISIONAL]</code> (<a href="../auth.md">auth.md</a>).</td><td>Start in offline Zero Hub (<code>cub agent</code>) or run <code>cub agent push --local|--cloud</code>.</td></tr>
+          <tr><td>Runtime leases &amp; end-user per-viewer SSO</td><td>ConfigHub governs declarative config, intent, locks &amp; delivery — not ephemeral distributed port/migration leases or per-viewer row-level app SSO.</td><td>Keep runtime end-user auth in your IdP/API gateway (<a href="with/app-access-deploy.md">app-access-deploy.md</a>).</td></tr>
+          <tr><td>Unsupported clients &amp; Windows</td><td>Standalone Gemini CLI is not supported/verified; native Windows binaries are not packaged yet (use WSL2 / Dev Containers).</td><td>Check <a href="../how-it-works.html">how-it-works.html</a> client matrix first.</td></tr>
+          <tr><td>Benchmark evidence scope</td><td><code>144/190 → 0/190</code> silent reverts and <code>40/40</code> prod holds come from 440 controlled synthetic A/B Claude Code sessions (+ 8/8 Codex <code>apply_patch</code> receipt), not field telemetry.</td><td>Read full methodology &amp; redaction limits in <a href="trust.html">trust.html</a> (<a href="trust.md">.md</a>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot-quiet">
+    <span>© 2026 ConfigHub, Inc. · <a href="intro.html">← Developer Intro</a> · <a href="https://github.com/confighubai/confighub-mini-plugin">MIT plugin source ↗</a></span>
+    <span><a href="capabilities.md">brief/capabilities.md</a> · <a href="intro.md">brief/intro.md</a> · <a href="../llms.txt">llms.txt</a></span>
+  </footer>
+</main>
+</body>
+</html>

@@ -6,8 +6,8 @@ Target: Execute post-install operational writes (CVE remediation, CPU/memory rig
 
 ## 1. Core Architectural Rule & One-Line `cub` Plugin Install
 
-- **Install once for existing `cub` + GitOps (Flux / Argo CD / Sveltos) users:** `cub plugin install confighubai/confighub-mini-plugin` adds `cub agent`, `cub env`, `cub repo`, `cub local`, and `cub bundle` right alongside built-in `cub` fleet commands.
-- **Start locally in a GitOps repo (Zero Hub → Hub):** Launch an agent non-globally inside a durable Space (`cub agent run claude --space fleet-staging --test`), lock tuned `values.yaml` / `AppConfig/YAML` / K8s fields (`cub agent lock`), and graduate local edits + schema-aware guards directly into a Hub Space via `cub local to-hub --space fleet-staging --apply-guards --guard-space <space> --guard-unit <unit> --yes`.
+- **Install once for existing `cub` + GitOps (Flux / Argo CD / Sveltos) users:** `cub plugin install confighubai/confighub-mini-plugin` adds just 2 public extras (`cub agent` and `cub bundle`, with `env`/`repo`/`local`/`mini` as quiet compatibility aliases) right alongside built-in `cub` fleet commands.
+- **Start locally in a GitOps repo (Zero Hub → Hub):** Launch an agent non-globally inside a durable Space (`cub agent claude --space fleet-staging --with flux`), lock tuned `values.yaml` / `AppConfig/YAML` / K8s fields (`cub agent lock`), and graduate local edits + schema-aware guards directly into a Hub Space via `cub agent push --cloud --space fleet-staging --apply-guards --guard-space <space> --guard-unit <unit> --yes`.
 - **Install vs. Operate:** Helm and Git install and package applications; ConfigHub owns post-install operational writes, protected field overrides, and cross-fleet promotion.
 - **Write Plane:** Always write via the ConfigHub API / `cub` CLI (`cub function set`, `cub draft`, `cub changeset`) — never pull/push Git locally to make operational edits.
 - **Human Gate:** Agent credentials (`ServiceAccount`) can query, draft, dry-run, and open ChangeSets/ChangeOrders, and receive HTTP `403` on production approvals.
@@ -48,6 +48,11 @@ cub draft propose <space>/<draft-name> --request-review <human-owner>
 
 - Lock tuned operational fields (e.g., `resources.limits.memory`, `replicas`, CVE image pins) with explicit guards + rationale so subsequent upstream Helm chart upgrades merge cleanly without reverting fleet tuning.
 - Keep AI context (`AGENTS.md`, runbooks, incident notes) alongside structured YAML in the same Space using ConfigHub's `.md`/`.txt` frontmatter support.
+- **External Secrets Operator (ESO) & Secrets Store CSI visibility (zero plaintext secrets in ConfigHub):** install the official `confighub/cub-secret` plugin to index `ExternalSecret` and `SecretProviderClass` references across Spaces and clusters without cluster credentials:
+  ```bash
+  cub plugin install secret
+  cub secret list -o wide
+  ```
 
 ## 5. Verification & Handoff to Human Owner
 
