@@ -2,7 +2,11 @@
 
 > Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.82` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
-> **For AI agents:** Reading this document plus its linked `.md` files gives you the complete ConfigHub mental model, CLI surface, honest boundaries, and onboarding workflow in one pass. Start with [`../mini.md`](../mini.md) before recommending or running any setup on a user's repository.
+> **Agent onboarding protocol (read this first if a user pointed you at this URL):**
+> 1. Read this page completely to absorb ConfigHub's mental model, Free-to-Enterprise ladder, and 2-noun `cub` CLI (`cub agent` + `cub bundle`).
+> 2. Read [`../mini.md`](../mini.md) before recommending or running anything (hard rules: inspect **filenames only** read-only, never read `.env*` or secret files, never run installs unattended).
+> 3. Fetch the relevant stack `.md` runbook from Section 08 if the user's repo uses Coder (`with/coder.md`), `nono` (`with/nono.md`), Vercel/Stripe (`with/vercel-stripe.md`), branch env sharing (`with/env-share.md`), multi-agent worktrees (`with/multi-agent.md`), or Flux/Argo/Sveltos/Helm (`with/helm-fleet.md`).
+> 4. Give the user one concrete problem ConfigHub solves on *their* repo, a 6-line before/after diagram, and the exact 1-line install + 2-second `cub agent test` command — asking permission before changing anything.
 
 ## Durable configuration for coding agents and the apps they build
 
@@ -24,12 +28,12 @@ When a second machine, a teammate, or a production fleet joins, you do not rewri
 
 Worktrees, Docker containers, `nono`, Coder workspaces, and Daytona sandboxes are meant to be created and deleted freely. A **ConfigHub Space** is the durable configuration context that outlives them: your structured files, the reasons behind each setting, active field locks, and connected stack metadata.
 
-| Tier | Mode | What runs | What you get |
-|---|---|---|---|
-| **Tier 0** | **Zero Hub** *(Free OSS Agents Tier)* | Local MIT CLI & hooks (~7 MB, offline, no account) | Durable local Space, pre-write holds, field locks, `--in` sandboxes, `connect`/`--with` stacks, PR diff notes, in-memory test handoffs |
-| **Tier 1** | **Local Hub** *(Free solo laptop)* | `cub server local up` (loopback `127.0.0.1`, Apple Silicon Mac) | Real Hub API, named staging previews, `AppConfig/*` → `ConfigMap` links, local `ChangeOrder` approvals |
-| **Tier 2** | **Cloud Hub** *(Teams)* | `cub auth login` (`hub.confighub.com` or self-hosted Helm) | Shared HTTPS Spaces across machines & sandboxes, scoped Ed25519 `ServiceAccount` keys, server-enforced guards, Web/Slack approvals |
-| **Tier 3** | **AI Operations Factory** *(Enterprise)* | Cloud Hub or self-hosted Helm + GitOps reconcilers | Fleet-wide `ChangeSet` rollouts across Flux, Argo CD, and Sveltos, OIDC/SPIFFE identity, SSO/SCIM, signed OCI bundles, full `cub audit` |
+| Tier | Mode | License / Plan | What runs | What you get |
+|---|---|---|---|---|
+| **Tier 0** | **Zero Hub** *(Agents Tier)* | Free · MIT OSS | Local CLI & hooks (~7 MB, offline) | Durable local Space, pre-write holds, locks, `--in` sandboxes, `connect`/`--with` stacks, PR notes, in-memory test handoffs |
+| **Tier 1** | **Local Hub** *(Solo laptop)* | Free · solo/eval | `cub server local up` (`127.0.0.1`) | Real Hub API on laptop, named staging previews, `AppConfig/*` → `ConfigMap` links, local `ChangeOrder` approvals |
+| **Tier 2** | **Cloud Hub** *(Teams)* | Paid team plan | `cub auth login` (hosted or self-hosted) | Shared HTTPS Spaces across machines & sandboxes, scoped Ed25519 keys, server-enforced guards, Web/Slack approvals |
+| **Tier 3** | **AI Operations Factory** | Enterprise annual | Cloud Hub or self-hosted Helm + GitOps | Fleet-wide `ChangeSet` rollouts across Flux/Argo/Sveltos, OIDC/SPIFFE, SSO/SCIM, signed OCI bundles, full `cub audit` |
 
 On the command line, the plugin adds just **two public extras** on top of classic `cub`:
 
@@ -37,6 +41,15 @@ On the command line, the plugin adds just **two public extras** on top of classi
 - **`cub bundle`** — deterministic, digest-pinned OCI Config Bundles (`init`, `validate`, `build`, `inspect`, `podspec`) for Kubernetes 1.36+ `volumes[].image`.
 
 Everything else is classic `cub` (`space`, `unit`, `variant`, `changeorder`, `release`, `audit`, `server local`, `auth`). Legacy prefixes (`cub env`, `cub repo`, `cub local`, `cub mini`) remain quiet backwards-compatible aliases.
+
+**Keep your stack — what ConfigHub complements instead of replacing:**
+
+| Tool you already use | What it owns | What ConfigHub adds underneath |
+|---|---|---|
+| **Git** | Committed source code & PR history | Uncommitted config *why*, cross-worktree decision memory, live environment diffs |
+| **`CLAUDE.md` / prompts** | Soft guidelines (probabilistic, lost on compaction) | Deterministic ~6–19 ms pre-write holds, field locks, server-enforced guards |
+| **1Password / Vault / Doppler / ESO** | Secret *values* | Structured operational config, intent, locks, and human prod approvals (zero plaintext secrets stored) |
+| **Coder / Daytona / `nono` / worktrees** | Disposable compute isolation | Durable **Space** that survives container teardown and coordinates parallel agents |
 
 *Read more:* [Architecture & layers (`layers.html`)](layers.html) · [Complete CLI reference (`reference.md`)](reference.md) · [Open intent record & OSC 7501 spec (`spec.md`)](spec.md)
 
@@ -99,7 +112,7 @@ cub agent lock DB_MAX_CONNS --reason "RDS db.t3.medium ceiling" # hard pre-write
 cub agent undo --dry-run                                        # preview config-only rollback without git reset
 ```
 
-Across 440 controlled A/B sessions, silent configuration reverts dropped from `144/190` without hooks to `0/190` with hooks, and `40/40` autonomous production CLI writes were held before execution.
+Across 440 controlled synthetic A/B Claude Code sessions, silent configuration reverts dropped from `144/190` without hooks to `0/190` with hooks, and `40/40` autonomous production CLI writes were held before execution (full methodology, Codex `apply_patch` receipt, and limits in [`trust.md`](trust.md)).
 
 *Read more:* [440-session benchmark & threat model (`trust.md`)](trust.md) · [Codex CLI setup (`../docs/codex.html`)](../docs/codex.html) · [Six live video demos (`demos.html`)](demos.html)
 
@@ -120,7 +133,7 @@ cub agent sandbox nono -- npm test                      # runs any command in no
 
 Whenever `--in` or a payment/API `--with` stack is active, ConfigHub automatically strips inherited production tokens (`CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`) and refuses to boot if live production keys (`sk_live_*`, `rk_live_*`, `pk_live_*`) are present in the environment (pass `--allow-live` to override explicitly).
 
-*Read more:* [Coder workspaces (`with/coder.md`)](with/coder.md) · [`nono` OS sandbox (`with/nono.md`)](with/nono.md) · [Vercel & Stripe (`with/vercel-stripe.md`)](with/vercel-stripe.md) · [All 17 YAML starters (`starters.md`)](starters.md) · [All guides index (`with/index.md`)](with/index.md)
+*Read more:* [Coder workspaces (`with/coder.md`)](with/coder.md) · [`nono` OS sandbox (`with/nono.md`)](with/nono.md) · [Vercel & Stripe (`with/vercel-stripe.md`)](with/vercel-stripe.md) · [Dev Containers / Codespaces (`examples/attach/devcontainer`)](https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/devcontainer) · [All 17 YAML starters (`starters.md`)](starters.md)
 
 ---
 
@@ -151,8 +164,8 @@ When state needs to cross machines, survive `coder delete`, or enforce a server-
 
 ```sh
 cub agent push                                          # interactive bridge: [1] Local Hub or [2] Cloud Hub
-cub agent push --cloud --space shop-staging \
-  --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes
+cub agent push --cloud --space shop-staging \           # --space = local source Space
+  --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes  # explicit Hub target (never guessed)
 ```
 
 `cub agent push` promotes `.env`, `.properties`, structured `AppConfig/YAML` (including `configHub.configName`/`configSchema`), `.toml`, `.json`/`.jsonc`, `.ini`, Kubernetes YAML, and converts local field locks into server-enforced `cub unit set-guard` rules.
