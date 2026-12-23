@@ -83,7 +83,7 @@ in the script holds what each family can do.
 | Family | Built by | Nightly |
 | --- | --- | --- |
 | `proof-kit` | `scripts/<chart>-proof.mjs` on `scripts/lib/proof-kit.mjs` | Updates. Generates against the exact upstream archive (URL and SHA-256), packages with the installer CI pins, syncs the packaged CRD bundle when a base declares target facts. |
-| `next80` | `scripts/generate-next80-full-proofs.mjs --only <ref>` | Updates a chart whose package has only the `default` base. Moves the chart's corpus row to the new version and regenerates that chart, its proof-index row and the corpus lock. |
+| `next80` | `scripts/generate-next80-full-proofs.mjs --only <ref>` | Updates a chart whose package has the `default` base, and any other base with a recorded plan. Moves the chart's corpus row to the new version and regenerates that chart, its proof-index row and the corpus lock. |
 | `successor-track` | `scripts/generate-successor-track.mjs --chart <ref>` | Updates the same way, including the row's `appVersion`. |
 | `kubara-catalog-3.0`, `kubara-catalog-1.1` | the Kubara coverage lists | Reported. The lists hold the versions a Kubara catalog pins; a newer version needs a proof declaration outside the list. |
 | `nvidia-gpu-stack`, `aicr-nested-charts` | `scripts/nvidia-gpu-stack-coverage.mjs` | Reported. Each version is a reviewed entry with chart-specific bases; an AICR list holds only versions an AICR entry pins. |
@@ -91,10 +91,29 @@ in the script holds what each family can do.
 
 The corpus generators build only the `default` base. Many corpus packages also
 carry bases another lane added (`no-crds`, `ha`, a reviewed controller base),
-and a new version built by the corpus generator alone would drop them, so those
-charts are reported as needing a person rather than attempted. For every
-family, `--verify-update` also refuses a new version that lacks a base the
-previous version has.
+and a new version built by the corpus generator alone would drop them.
+
+The nightly rebuilds such a base when its inputs are recorded. The record is
+the chart's entry in `data/variant-backlog/wave-plans/<wave>.json`, the plan
+`scripts/run-variant-wave.mjs` first built the base from. It is matched by
+chart and base name, and not by the version it was first run at. After the
+corpus generator builds `default`, the nightly runs
+`scripts/generate-variant-proof.mjs` once per extra base with the plan's
+`set`, `values`, `base` and `noIncludeCrds` inputs.
+
+A rebuilt base is refused in three cases.
+
+- It renders the same bytes as the base under it. Upstream renamed or removed
+  the value the plan sets, so the plan no longer changes the chart.
+- It is named `no-crds` and still renders a CustomResourceDefinition.
+- Its package has the namespace step and, set up into another namespace, it is
+  unlike the chart Helm renders into that namespace. This is the check the
+  `default` base gets.
+
+A chart with a base that has no plan is still reported as needing a person. To
+make one updatable, add its inputs to a wave plan. For every family,
+`--verify-update` also refuses a new version that lacks a base the previous
+version has.
 
 ### The namespace step
 
