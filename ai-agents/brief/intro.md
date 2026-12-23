@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.83` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.84` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (4-tier Free-to-Paid ladder, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
@@ -83,7 +83,7 @@ brew install confighub/tap/confighub-plugin && confighub local shim && cub agent
 
 | Where you are | What you type | Why |
 |---|---|---|
-| Inside Claude Code, Codex CLI, or Antigravity | Plain English (*"why is `DB_MAX_CONNS` 50?"*) or `/confighub:why` | Hooks fire automatically on every edit; the plugin skill runs `cub agent` under the hood. |
+| Inside Claude Code, Codex CLI, or Antigravity (CLI or Desktop apps) | Plain English (*"why is `DB_MAX_CONNS` 50?"*) or `/confighub:why` | Hooks fire automatically on every edit — including Claude Desktop (**Code** tab), Codex Desktop worktrees/Automations, and Antigravity Desktop with zero terminal wrapper or MCP server; active sessions signal `● ConfigHub ON` (`cub agent card` / `status` show `● ON` / `○ OFF` / `⛔ HALTED`). |
 | Inside a Coder, Daytona, or Dev Container workspace | Just `claude` or `codex` | The workspace template already binds `CONFIGHUB_SPACE` and wires hooks at boot. |
 | From a raw laptop terminal (non-global mode) | `cub agent claude ...` / `cub agent push` | Launches with ephemeral session hooks and zero edits to `~/.claude` or `~/.codex`. |
 
