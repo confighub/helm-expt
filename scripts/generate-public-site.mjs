@@ -5148,8 +5148,8 @@ function tryAicrHtml() {
     .map((record) => `<tr><td><code>${escapeHtml(record.name)}</code></td><td>${record.syncWave}</td></tr>`)
     .join("\n        ");
   const { v020SourceCatalog, v020Selection, v020Dimensions } = aicrV020SourceBits();
-  const aicrRecipesAtV100 = aicrListingFacts.filter((facts) => /-v1-0-0-argocd$/.test(facts.id)).length;
-  check(aicrRecipesAtV100 > 0, "the AICR starting page would say the Catalog holds no v1.0.0 recipe");
+  const aicrRecipesAtV150 = aicrListingFacts.filter((facts) => /-v1-5-0-argocd$/.test(facts.id)).length;
+  check(aicrRecipesAtV150 > 0, "the AICR starting page would say the Catalog holds no v1.5.0 recipe");
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -5162,7 +5162,7 @@ function tryAicrHtml() {
 <header class="hero human-hero">
   ${topNav(".")}
   <h1>Try NVIDIA AICR for GPUs</h1>
-  <p class="lead">NVIDIA AICR turns five choices into one recipe for a GPU cluster. The choices are the service, the accelerator, the operating system, the workload and the platform. The Catalog holds ${aicrRecipesAtV100} AICR recipes at v1.0.0, each kept as Argo CD Applications that you can read without a GPU.</p>
+  <p class="lead">NVIDIA AICR turns five choices into one recipe for a GPU cluster. The choices are the service, the accelerator, the operating system, the workload and the platform. The Catalog holds ${aicrRecipesAtV150} AICR recipes at v1.5.0, each kept as Argo CD Applications that you can read without a GPU.</p>
   <p><a href="./charts/index.html?format=ai-platform">Find your recipe in the Catalog</a> · <a href="./d/docs/demo/aicr/eks-h100-training-kubeflow-v1-0-0.html">Read one AICR v1.0.0 recipe</a></p>
   <p>Want a whole GPU inference platform on Amazon EKS rather than one recipe? <a href="./eks-inference.html">Try an EKS GPU inference platform on your laptop</a>. Running NVKE? <a href="./nvke.html">See GPU add-ons on NVKE clusters</a>.</p>
   <p>In <a href="./d/docs/user/model-and-vocabulary.html">the model</a>, AICR sits above Helm. It chooses many charts and their values, and the Catalog keeps the Argo CD Applications it produces. Argo CD renders the named charts on the cluster. AICR entries have no installer package.</p>
