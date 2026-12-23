@@ -40,7 +40,9 @@ const binaryBundlePath = join(versionRoot, "aicr-attestation.sigstore.json");
 const sbomPath = join(versionRoot, sbomName);
 const sbomBundlePath = join(versionRoot, `${sbomName}.sigstore.json`);
 const checksumListPath = join(versionRoot, "aicr_checksums.txt");
-const generationReceiptPath = join(retained.entryRoot, "generation-receipt.yaml");
+// The record that names the release bytes: the hand-retained entry's
+// generation receipt, or the release source record of a version without one.
+const generationReceiptPath = retained.releaseSourceFile;
 const receiptPath = join(repoRoot, "runs", `aicr-provenance-${versionSlug}`, "receipt.yaml");
 const summaryPath = join(repoRoot, "data", `aicr-provenance-${versionSlug}`, "summary.md");
 const expectedIdentity =
@@ -177,12 +179,12 @@ function staticFacts() {
   check(recipeSubject.sha256 === recomputed.sha256, "retained recipe-catalog bytes do not match the signed subject");
   check(
     binarySubject.sha256 === generation.spec?.source?.binary?.sha256,
-    "binary attestation differs from the generation receipt",
+    `binary attestation differs from ${retained.releaseSourcePath}`,
   );
   check(sbomSubject.sha256 === sha256(readFileSync(sbomPath)), "SBOM differs from its signed subject");
   check(
     sbomSubject.sha256 === generation.spec?.source?.sbom?.sha256,
-    "SBOM attestation differs from the generation receipt",
+    `SBOM attestation differs from ${retained.releaseSourcePath}`,
   );
   for (const signature of [recipeSignature, binarySignature, sbomSignature]) {
     check(
@@ -195,7 +197,7 @@ function staticFacts() {
   const archiveName = generation.spec?.source?.releaseAsset?.name ?? "";
   check(
     releaseChecksums.get(archiveName) === generation.spec?.source?.releaseAsset?.sha256,
-    "the retained release checksum list differs from the generation receipt",
+    `the retained release checksum list differs from ${retained.releaseSourcePath}`,
   );
   return {
     generation,
@@ -425,10 +427,15 @@ All three signatures identify the exact NVIDIA release workflow for \`${version}
 Verification used the pinned Cosign image with networking disabled. The same
 binary check refused an unrelated signer identity.
 
-This proves the source inputs used by the retained entry. It does not prove that
+${retained.hasRetainedEntry
+    ? `This proves the source inputs used by the retained entry. It does not prove that
 the generated platform ran on EKS or an H100, and it does not cover every AICR
 overlay. The [generation receipt](../../${retained.entryPath}/generation-receipt.yaml)
-and digest index bind the generated files separately.
+and digest index bind the generated files separately.`
+    : `This proves the release bytes that the
+[release source record](../../${retained.releaseSourcePath})
+names. The record generates no entry, and the check does not cover any AICR
+overlay or anything the release generates.`}
 
 Run \`npm run aicr-provenance-${retained.npmSuffix}:verify\` to check the committed receipt and
 retained bytes without Docker or network access.

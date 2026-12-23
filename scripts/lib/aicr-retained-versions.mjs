@@ -78,6 +78,17 @@ const versions = {
       },
     },
   },
+  "1.5.0": {
+    commit: "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e",
+    // v1.5.0 has no hand-retained EKS/H100/Kubeflow training entry. The
+    // release bytes are named by a release source record kept beside the
+    // signatures, and the provenance run binds to that record. The
+    // source-catalog and artifact scripts read an entry, so they refuse this
+    // version.
+    releaseSource: "examples/aicr/upstream-signatures/v1.5.0/release-source.yaml",
+    sourceCatalog: null,
+    artifacts: null,
+  },
 };
 
 export function aicrRetainedVersion(envName, fallback = "0.20.0") {
@@ -89,11 +100,17 @@ export function aicrRetainedVersion(envName, fallback = "0.20.0") {
   );
   const slug = `v${semver.replaceAll(".", "-")}`;
   const entryName = `eks-h100-training-kubeflow-${slug}`;
+  // The record that names the release bytes: the hand-retained entry's
+  // generation receipt, or the release source record of a version without one.
+  const releaseSourcePath = facts.releaseSource ?? `examples/aicr/${entryName}/generation-receipt.yaml`;
   return {
     ...facts,
     semver,
     version: `v${semver}`,
     slug,
+    hasRetainedEntry: !facts.releaseSource,
+    releaseSourcePath,
+    releaseSourceFile: join(repoRoot, ...releaseSourcePath.split("/")),
     entryName,
     entryPath: `examples/aicr/${entryName}`,
     entryRoot: join(repoRoot, "examples", "aicr", entryName),
