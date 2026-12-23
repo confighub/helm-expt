@@ -83,7 +83,9 @@ if (args.includes("--self-test")) {
 const baseIndex = args.indexOf("--base");
 check(baseIndex !== -1 && args[baseIndex + 1], "usage: node scripts/classify-content-change.mjs --base <ref> | --self-test");
 const base = args[baseIndex + 1];
-const diff = execFileSync("git", ["diff", "--name-status", "--no-renames", `${base}...HEAD`], { cwd: repoRoot, encoding: "utf8" });
+// A regenerated mirror changes tens of thousands of files, and the list of
+// them is larger than Node's default 1 MB buffer.
+const diff = execFileSync("git", ["diff", "--name-status", "--no-renames", `${base}...HEAD`], { cwd: repoRoot, encoding: "utf8", maxBuffer: 1024 * 1024 * 512 });
 const rows = diff.split("\n").filter(Boolean).map((line) => line.split("\t"));
 const { content, reasons } = classify(rows, contentPaths());
 console.log(`content=${content}`);
