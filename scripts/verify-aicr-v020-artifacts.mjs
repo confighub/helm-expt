@@ -36,6 +36,10 @@ import {
 } from "./lib/source-catalog-import.mjs";
 
 const retained = aicrRetainedVersion("AICR_ARTIFACTS_VERSION");
+check(
+  retained.hasRetainedEntry,
+  `AICR ${retained.version} has no hand-retained entry, so AICR_ARTIFACTS_VERSION cannot select it`,
+);
 const { version, semver } = retained;
 const facts = retained.artifacts;
 const root = retained.entryRoot;

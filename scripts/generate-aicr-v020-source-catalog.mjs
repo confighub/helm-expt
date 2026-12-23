@@ -36,6 +36,10 @@ const mode = process.argv[2] ?? "--verify";
 check(["--import", "--generate", "--verify"].includes(mode), "use --import, --generate, or --verify");
 
 const retained = aicrRetainedVersion("AICR_SOURCE_CATALOG_VERSION");
+check(
+  retained.hasRetainedEntry,
+  `AICR ${retained.version} has no hand-retained entry, so AICR_SOURCE_CATALOG_VERSION cannot select it`,
+);
 const facts = retained.sourceCatalog;
 const { version, semver } = retained;
 const expectedCommit = retained.commit;
