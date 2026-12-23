@@ -1,0 +1,196 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "h100-eks-amazonlinux-inference-dynamo"
+    entry: "examples/aicr/h100-eks-amazonlinux-inference-dynamo"
+    generationReceipt: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml"
+    platformDigest: "sha256:b1ab3e6b03f797c59426cc80cef20d1517930a6f6f93be9fb93ae64d5e7ea112"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:466a9d4dbe05fb64619b22c270d828ebd30432d3f3641f4ef2e589e45578b2c4"
+    layerDigest: "sha256:16391a154304b82d45a1abb1a8d6eb55ff9da2be67a74b8b1a63922a03cb8db5"
+    layerBytes: 94236
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 21
+    fileCount: 26
+    files:
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/agentgateway-crds-post.yaml"
+        stagedAs: "agentgateway-crds-post.yaml"
+        role: "argo-cd-application"
+        sha256: "d08e7ee12e67742e6192ac0a2df3b0ace36389065bbcbc00d59577f0d7f91b17"
+        bytes: 830
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/agentgateway-crds.yaml"
+        stagedAs: "agentgateway-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "5397a0e236e68066b224f546c7e895840c6c31d574f0cdf2d9a14509cf575797"
+        bytes: 753
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/agentgateway-post.yaml"
+        stagedAs: "agentgateway-post.yaml"
+        role: "argo-cd-application"
+        sha256: "5c65f00b4a8f4980eab78d67522abf3da1eaee57ccb5de019c1fef6e0c5c3853"
+        bytes: 816
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/agentgateway.yaml"
+        stagedAs: "agentgateway.yaml"
+        role: "argo-cd-application"
+        sha256: "02d3ad418cad6a193d6de85eaa5d666a8740c1aa430b40e46d943a6a7e56a826"
+        bytes: 1413
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "4d6d1b2bcc1676f2fd5c2d74d5dc06d19ad01e1392a5140b94cf632669700736"
+        bytes: 1182
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/aws-ebs-csi-driver.yaml"
+        stagedAs: "aws-ebs-csi-driver.yaml"
+        role: "argo-cd-application"
+        sha256: "515c747438139f18bdec4a18c39afe214d9b15de5fa4d0224e383384d3286ed5"
+        bytes: 3045
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/aws-efa.yaml"
+        stagedAs: "aws-efa.yaml"
+        role: "argo-cd-application"
+        sha256: "28cae6cca3926cfcda3d5845673b5aa52167acc7c4a70f55b0b074f81656a688"
+        bytes: 1837
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/dynamo-platform.yaml"
+        stagedAs: "dynamo-platform.yaml"
+        role: "argo-cd-application"
+        sha256: "62a7fa3d8f20d669a52f687678ab66c8772e88c39effe055bf6fdb91d34bdb12"
+        bytes: 1874
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/gpu-operator.yaml"
+        stagedAs: "gpu-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "3d8ccb438a8dc2adb3d0cbf5a3b10947eae10a8c81bda5e2bd96a6dd39004c29"
+        bytes: 8910
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/grove.yaml"
+        stagedAs: "grove.yaml"
+        role: "argo-cd-application"
+        sha256: "d633e91781939e478564894110628ace57d167374ca888dd9db5eaa6b717836e"
+        bytes: 846
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "017da37d0cf9abaaf90607185e63c38843d081afb71562afac349b0a781d6f05"
+        bytes: 1183
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "77887eaddc5d5b0dc144cf5ed6b3a44f884f828334c749decac1d48bf85bf1ba"
+        bytes: 4877
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/nfd.yaml"
+        stagedAs: "nfd.yaml"
+        role: "argo-cd-application"
+        sha256: "637267c67a911bc6aacbe514a8e177fffec5100992daebeddbdd4829a91dab38"
+        bytes: 2121
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "11b8f0f38a617833432af197ed0622473da47ff73eaa7189935bbcfcb7a991f0"
+        bytes: 8511
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "c62907c578fa3786d3b50980a4165de7871b53c9fbb4296b70cbfbdf42223dd0"
+        bytes: 1345
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
+        stagedAs: "nvidia-dra-driver-gpu.yaml"
+        role: "argo-cd-application"
+        sha256: "56a7c10fa541eb42d5be34caff1d6effa2394a27ce766e08c52fec138d5aa922"
+        bytes: 1723
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/nvsentinel.yaml"
+        stagedAs: "nvsentinel.yaml"
+        role: "argo-cd-application"
+        sha256: "a7a40712ad244cdb385f0c2de8fa0f38a300a979a7ffd3a1de5c6b5c417a37cf"
+        bytes: 4929
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/prometheus-adapter.yaml"
+        stagedAs: "prometheus-adapter.yaml"
+        role: "argo-cd-application"
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
+      -
+        path: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "data/aicr-mirror-artifacts/h100-eks-amazonlinux-inference-dynamo/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "077bf88ab6e2e5007ed3ca2bd00b48e7a6fc4b61b1000d02c7dddeca2bda63ae"
+        bytes: 4233
+      -
+        path: "data/aicr-mirror-artifacts/h100-eks-amazonlinux-inference-dynamo/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "b44a32373b96db6c5f37080f5924b271acec24d862eb8134b443e0d508390b14"
+        bytes: 1663
+      -
+        path: "data/aicr-mirror-artifacts/h100-eks-amazonlinux-inference-dynamo/routes/dra-plugin-eviction.yaml"
+        stagedAs: "routes/dra-plugin-eviction.yaml"
+        role: "route: dra-plugin-eviction"
+        sha256: "a6c6d59692db9009efd9eafcc09e6dfc42a57ca7cfa489b469e109d137ad5259"
+        bytes: 1989
+      -
+        path: "data/aicr-mirror-artifacts/h100-eks-amazonlinux-inference-dynamo/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "a5b7ac81c7d661bfdd4f876740baaec025725f67c9e99de23c42be6cd3b85229"
+        bytes: 5618
+      -
+        path: "data/aicr-mirror-artifacts/h100-eks-amazonlinux-inference-dynamo/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "a622e6d94459038d055d211fd7e538347c5b7e8939458a529cda7a28220d7b1b"
+        bytes: 4405
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-amazonlinux-inference-dynamo/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:a7bed801ca0b17890568913579af3ccb46cf8fba951cd44ff086f54d002ac39e"
+      plan: "data/aicr-mirror-artifacts/h100-eks-amazonlinux-inference-dynamo/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/h100-eks-amazonlinux-inference-dynamo/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

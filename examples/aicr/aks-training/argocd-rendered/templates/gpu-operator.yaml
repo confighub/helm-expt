@@ -4,7 +4,8 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
     annotations:
-        argocd.argoproj.io/sync-wave: "9"
+        aicr.run/sizing-node-count: '0'
+        argocd.argoproj.io/sync-wave: "13"
     name: 'gpu-operator'
     namespace: argocd
 spec:
@@ -23,9 +24,16 @@ spec:
                   enabled: true
                 daemonsets:
                   tolerations:
+                  - effect: NoSchedule
+                    key: nvsentinel.dgxc.nvidia.com/external-remediation
+                    operator: Exists
+                  - effect: NoSchedule
+                    key: nvidia.com/gpu
+                    operator: Exists
                   - operator: Exists
                 dcgm:
                   enabled: true
+                  version: 4.6.1-1-ubuntu24.04
                 dcgmExporter:
                   config:
                     create: true
@@ -43,8 +51,6 @@ spec:
                       DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION, counter, Total energy consumption since boot (in mJ).
                 
                       # PCIe,,
-                      DCGM_FI_PROF_PCIE_TX_BYTES,  counter, Total number of bytes transmitted through PCIe TX (in KB) via NVML.
-                      DCGM_FI_PROF_PCIE_RX_BYTES,  counter, Total number of bytes received through PCIe RX (in KB) via NVML.
                       DCGM_FI_DEV_PCIE_REPLAY_COUNTER, counter, Total number of PCIe retries.
                 
                       # Utilization (the sample period varies depending on the product),,
@@ -82,8 +88,8 @@ spec:
                       DCGM_FI_PROF_SM_OCCUPANCY,       gauge, The ratio of number of warps resident on an SM (in %).
                       DCGM_FI_PROF_PIPE_TENSOR_ACTIVE, gauge, Ratio of cycles the tensor (HMMA) pipe is active (in %).
                       DCGM_FI_PROF_DRAM_ACTIVE,        gauge, Ratio of cycles the device memory interface is active sending or receiving data (in %).
-                      DCGM_FI_PROF_PCIE_TX_BYTES,      counter, The number of bytes of active pcie tx data including both header and payload.
-                      DCGM_FI_PROF_PCIE_RX_BYTES,      counter, The number of bytes of active pcie rx data including both header and payload.
+                      DCGM_FI_PROF_PCIE_TX_BYTES,      gauge, The rate of active PCIe TX data including both header and payload in bytes per second.
+                      DCGM_FI_PROF_PCIE_RX_BYTES,      gauge, The rate of active PCIe RX data including both header and payload in bytes per second.
                 
                       # BCP Additional metrics
                       DCGM_FI_DEV_GPU_NVLINK_ERRORS,      gauge, Identifies a GPU NVLink error type returned by DCGM_FI_DEV_GPU_NVLINK_ERRORS.
@@ -108,6 +114,7 @@ spec:
                     enabled: true
                     honorLabels: true
                     interval: 30s
+                  version: 4.6.1-4.8.4-distroless
                 devicePlugin:
                   enabled: true
                   env:
@@ -115,6 +122,7 @@ spec:
                     value: "109"
                   - name: DEVICE_LIST_STRATEGY
                     value: cdi-cri,cdi-annotations,volume-mounts
+                  version: v0.20.1
                 driver:
                   enabled: false
                   kernelModuleType: auto
@@ -137,12 +145,10 @@ spec:
                 nfd:
                   enabled: false
                 operator:
-                  nodeSelector:
-                    nodeGroup: system-worker
                   resources:
                     limits:
                       cpu: 500m
-                      memory: 700Mi
+                      memory: 8Gi
                     requests:
                       cpu: 200m
                       memory: 300Mi
@@ -165,7 +171,7 @@ spec:
                     - name: WITH_WORKLOAD
                       value: "false"
         repoURL: https://helm.ngc.nvidia.com/nvidia
-        targetRevision: 26.7.1
+        targetRevision: 26.7.3
     syncPolicy:
         automated:
             prune: true

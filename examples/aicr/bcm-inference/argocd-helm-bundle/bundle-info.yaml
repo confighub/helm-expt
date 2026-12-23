@@ -2,9 +2,9 @@ apiVersion: aicr.run/v1
 build:
   deployer: argocd-helm
   recipe:
-    digest: sha256:f4845026d16a627baa896f4b7731f72993936b347cad6603a1184de92a2ce733
+    digest: sha256:6edb2d19fa140b7d2ee9973d06585d619cd75861799fa447a5f7042ba3c44925
     path: recipe.yaml
-    version: 1.0.0
+    version: 1.5.0
   settings:
     appName: aicr-stack
     attested: false
@@ -16,8 +16,6 @@ build:
         tolerations:
           - operator: Exists
       system:
-        selector:
-          nodeGroup: system-worker
         tolerations:
           - operator: Exists
     readinessHooks: false
@@ -38,75 +36,80 @@ layout:
       name: agentgateway-crds-post
       namespace: agentgateway-system
       path: 002-agentgateway-crds-post
-    - component: cert-manager
-      manifest: templates/cert-manager.yaml
-      name: cert-manager
-      namespace: cert-manager
-      path: 003-cert-manager
-    - component: agentgateway
-      manifest: templates/agentgateway.yaml
-      name: agentgateway
-      namespace: agentgateway-system
-      path: 004-agentgateway
-    - component: agentgateway
-      manifest: templates/agentgateway-post.yaml
-      name: agentgateway-post
-      namespace: agentgateway-system
-      path: 005-agentgateway-post
-    - component: nfd
-      manifest: templates/nfd.yaml
-      name: nfd
-      namespace: node-feature-discovery
-      path: 006-nfd
     - component: nodewright-operator
       manifest: templates/nodewright-operator.yaml
       name: nodewright-operator
       namespace: nodewright
-      path: 007-nodewright-operator
+      path: 003-nodewright-operator
     - component: nodewright-customizations
       manifest: templates/nodewright-customizations.yaml
       name: nodewright-customizations
       namespace: nodewright
-      path: 008-nodewright-customizations
+      path: 004-nodewright-customizations
     - component: prometheus-operator-crds
       manifest: templates/prometheus-operator-crds.yaml
       name: prometheus-operator-crds
       namespace: monitoring
-      path: 009-prometheus-operator-crds
+      path: 005-prometheus-operator-crds
+    - component: cert-manager
+      manifest: templates/cert-manager.yaml
+      name: cert-manager
+      namespace: cert-manager
+      path: 006-cert-manager
+    - component: agentgateway
+      manifest: templates/agentgateway.yaml
+      name: agentgateway
+      namespace: agentgateway-system
+      path: 007-agentgateway
+    - component: agentgateway
+      manifest: templates/agentgateway-post.yaml
+      name: agentgateway-post
+      namespace: agentgateway-system
+      path: 008-agentgateway-post
     - component: kube-prometheus-stack
       manifest: templates/kube-prometheus-stack.yaml
       name: kube-prometheus-stack
       namespace: monitoring
-      path: 010-kube-prometheus-stack
-    - component: gpu-operator
-      manifest: templates/gpu-operator.yaml
-      name: gpu-operator
-      namespace: gpu-operator
-      path: 011-gpu-operator
+      path: 009-kube-prometheus-stack
     - component: k8s-ephemeral-storage-metrics
       manifest: templates/k8s-ephemeral-storage-metrics.yaml
       name: k8s-ephemeral-storage-metrics
       namespace: monitoring
-      path: 012-k8s-ephemeral-storage-metrics
+      path: 010-k8s-ephemeral-storage-metrics
+    - component: nfd
+      manifest: templates/nfd.yaml
+      name: nfd
+      namespace: node-feature-discovery
+      path: 011-nfd
+    - component: gpu-operator
+      manifest: templates/gpu-operator.yaml
+      name: gpu-operator
+      namespace: gpu-operator
+      path: 012-gpu-operator
     - component: kai-scheduler
       manifest: templates/kai-scheduler.yaml
       name: kai-scheduler
       namespace: kai-scheduler
       path: 013-kai-scheduler
+    - component: nktp
+      manifest: templates/nktp.yaml
+      name: nktp
+      namespace: nktp
+      path: 014-nktp
     - component: nvidia-dra-driver-gpu
       manifest: templates/nvidia-dra-driver-gpu.yaml
       name: nvidia-dra-driver-gpu
       namespace: nvidia-dra-driver
-      path: 014-nvidia-dra-driver-gpu
+      path: 015-nvidia-dra-driver-gpu
     - component: nvsentinel
       manifest: templates/nvsentinel.yaml
       name: nvsentinel
       namespace: nvsentinel
-      path: 015-nvsentinel
+      path: 016-nvsentinel
     - component: prometheus-adapter
       manifest: templates/prometheus-adapter.yaml
       name: prometheus-adapter
       namespace: monitoring
-      path: 016-prometheus-adapter
+      path: 017-prometheus-adapter
 metadata:
-  version: 1.0.0
+  version: 1.5.0

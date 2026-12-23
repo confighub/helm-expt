@@ -21,14 +21,13 @@ spec:
                   createDefaultQueue: true
                   parentName: default-parent-queue
                 global:
-                  nodeSelector:
-                    nodeGroup: system-worker
+                  gpuSharingMode: Disabled
                   tolerations:
                   - operator: Exists
                 postCleanup:
                   enabled: false
         repoURL: oci://ghcr.io/kai-scheduler/kai-scheduler/kai-scheduler
-        targetRevision: v0.16.9
+        targetRevision: v0.18.8
     syncPolicy:
         automated:
             prune: true

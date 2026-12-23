@@ -6,6 +6,7 @@ daemonsets:
   tolerations: []
 dcgm:
   enabled: false
+  version: 4.6.1-1-ubuntu24.04
 dcgmExporter:
   config:
     create: false
@@ -15,6 +16,7 @@ dcgmExporter:
     enabled: true
     honorLabels: true
     interval: 30s
+  version: 4.6.1-4.8.4-distroless
 devicePlugin:
   enabled: true
   env: []
@@ -39,8 +41,6 @@ migManager:
 nfd:
   enabled: false
 operator:
-  nodeSelector:
-    nodeGroup: system-worker
   resources:
     limits:
       cpu: 500m

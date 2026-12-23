@@ -1,0 +1,59 @@
+---
+# Source: aicr-bundle/templates/network-operator.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+    annotations:
+        argocd.argoproj.io/sync-wave: "1"
+    name: 'network-operator'
+    namespace: argocd
+spec:
+    destination:
+        namespace: nvidia-network-operator
+        server: 'https://kubernetes.default.svc'
+    project: 'default'
+    source:
+        chart: network-operator
+        helm:
+            values: |-
+                deployCR: false
+                maintenance-operator-chart:
+                  operator:
+                    tolerations:
+                    - operator: Exists
+                nfd:
+                  deployNodeFeatureRules: true
+                  enabled: true
+                nicClusterPolicy:
+                  enabled: false
+                node-feature-discovery:
+                  gc:
+                    tolerations:
+                    - operator: Exists
+                  master:
+                    tolerations:
+                    - operator: Exists
+                nvIpam:
+                  enabled: false
+                operator:
+                  deployCR: false
+                  fullnameOverride: network-operator
+                  tolerations:
+                  - operator: Exists
+                secondaryNetwork:
+                  deploy: false
+                sriov-network-operator:
+                  operator:
+                    tolerations:
+                    - operator: Exists
+                sriovNetworkOperator:
+                  enabled: false
+        repoURL: oci://cr.eu-north1.nebius.cloud/marketplace/nebius/nvidia-network-operator/chart/network-operator
+        targetRevision: 25.7.0
+    syncPolicy:
+        automated:
+            prune: true
+            selfHeal: true
+        syncOptions:
+            - CreateNamespace=true
+            - ServerSideApply=true

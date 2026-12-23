@@ -2,9 +2,9 @@ apiVersion: aicr.run/v1
 build:
   deployer: argocd-helm
   recipe:
-    digest: sha256:3d2b39657d4d1299948f4eb8e4b0f3860525c1b1e9966d5debc033c595878a8a
+    digest: sha256:0c23cc3f1f4a182c64249ea11983d8b70969d013989942842f5e580b67584ee5
     path: recipe.yaml
-    version: 1.0.0
+    version: 1.5.0
   settings:
     appName: aicr-stack
     attested: false
@@ -16,8 +16,6 @@ build:
         tolerations:
           - operator: Exists
       system:
-        selector:
-          nodeGroup: system-worker
         tolerations:
           - operator: Exists
     readinessHooks: false
@@ -38,71 +36,71 @@ layout:
       name: agentgateway-crds-post
       namespace: agentgateway-system
       path: 002-agentgateway-crds-post
-    - component: aws-ebs-csi-driver
-      manifest: templates/aws-ebs-csi-driver.yaml
-      name: aws-ebs-csi-driver
-      namespace: kube-system
-      path: 003-aws-ebs-csi-driver
     - component: aws-efa
       manifest: templates/aws-efa.yaml
       name: aws-efa
       namespace: kube-system
-      path: 004-aws-efa
-    - component: cert-manager
-      manifest: templates/cert-manager.yaml
-      name: cert-manager
-      namespace: cert-manager
-      path: 005-cert-manager
-    - component: agentgateway
-      manifest: templates/agentgateway.yaml
-      name: agentgateway
-      namespace: agentgateway-system
-      path: 006-agentgateway
-    - component: agentgateway
-      manifest: templates/agentgateway-post.yaml
-      name: agentgateway-post
-      namespace: agentgateway-system
-      path: 007-agentgateway-post
-    - component: grove
-      manifest: templates/grove.yaml
-      name: grove
-      namespace: dynamo-system
-      path: 008-grove
-    - component: nfd
-      manifest: templates/nfd.yaml
-      name: nfd
-      namespace: node-feature-discovery
-      path: 009-nfd
+      path: 003-aws-efa
     - component: nodewright-operator
       manifest: templates/nodewright-operator.yaml
       name: nodewright-operator
       namespace: nodewright
-      path: 010-nodewright-operator
+      path: 004-nodewright-operator
     - component: nodewright-customizations
       manifest: templates/nodewright-customizations.yaml
       name: nodewright-customizations
       namespace: nodewright
-      path: 011-nodewright-customizations
+      path: 005-nodewright-customizations
     - component: prometheus-operator-crds
       manifest: templates/prometheus-operator-crds.yaml
       name: prometheus-operator-crds
       namespace: monitoring
-      path: 012-prometheus-operator-crds
+      path: 006-prometheus-operator-crds
+    - component: aws-ebs-csi-driver
+      manifest: templates/aws-ebs-csi-driver.yaml
+      name: aws-ebs-csi-driver
+      namespace: kube-system
+      path: 007-aws-ebs-csi-driver
+    - component: cert-manager
+      manifest: templates/cert-manager.yaml
+      name: cert-manager
+      namespace: cert-manager
+      path: 008-cert-manager
+    - component: agentgateway
+      manifest: templates/agentgateway.yaml
+      name: agentgateway
+      namespace: agentgateway-system
+      path: 009-agentgateway
+    - component: agentgateway
+      manifest: templates/agentgateway-post.yaml
+      name: agentgateway-post
+      namespace: agentgateway-system
+      path: 010-agentgateway-post
+    - component: grove
+      manifest: templates/grove.yaml
+      name: grove
+      namespace: dynamo-system
+      path: 011-grove
     - component: kube-prometheus-stack
       manifest: templates/kube-prometheus-stack.yaml
       name: kube-prometheus-stack
       namespace: monitoring
-      path: 013-kube-prometheus-stack
-    - component: gpu-operator
-      manifest: templates/gpu-operator.yaml
-      name: gpu-operator
-      namespace: gpu-operator
-      path: 014-gpu-operator
+      path: 012-kube-prometheus-stack
     - component: k8s-ephemeral-storage-metrics
       manifest: templates/k8s-ephemeral-storage-metrics.yaml
       name: k8s-ephemeral-storage-metrics
       namespace: monitoring
-      path: 015-k8s-ephemeral-storage-metrics
+      path: 013-k8s-ephemeral-storage-metrics
+    - component: nfd
+      manifest: templates/nfd.yaml
+      name: nfd
+      namespace: node-feature-discovery
+      path: 014-nfd
+    - component: gpu-operator
+      manifest: templates/gpu-operator.yaml
+      name: gpu-operator
+      namespace: gpu-operator
+      path: 015-gpu-operator
     - component: kai-scheduler
       manifest: templates/kai-scheduler.yaml
       name: kai-scheduler
@@ -113,20 +111,25 @@ layout:
       name: dynamo-platform
       namespace: dynamo-system
       path: 017-dynamo-platform
+    - component: nktp
+      manifest: templates/nktp.yaml
+      name: nktp
+      namespace: nktp
+      path: 018-nktp
     - component: nvidia-dra-driver-gpu
       manifest: templates/nvidia-dra-driver-gpu.yaml
       name: nvidia-dra-driver-gpu
       namespace: nvidia-dra-driver
-      path: 018-nvidia-dra-driver-gpu
+      path: 019-nvidia-dra-driver-gpu
     - component: nvsentinel
       manifest: templates/nvsentinel.yaml
       name: nvsentinel
       namespace: nvsentinel
-      path: 019-nvsentinel
+      path: 020-nvsentinel
     - component: prometheus-adapter
       manifest: templates/prometheus-adapter.yaml
       name: prometheus-adapter
       namespace: monitoring
-      path: 020-prometheus-adapter
+      path: 021-prometheus-adapter
 metadata:
-  version: 1.0.0
+  version: 1.5.0

@@ -10,19 +10,19 @@ whether it is recent. A delivery proof from months ago and one from this
 morning read the same on the page.
 
 Ages below are measured against the newest receipt in the repository,
-**2026-10-12**, rather than against the clock. That keeps this a
+**2026-12-23**, rather than against the clock. That keeps this a
 function of committed bytes, so it cannot go stale overnight, and it asks the
 more useful question: old compared to what else this repository knows. The
-oldest receipt is from 2026-05-26, so the evidence spans 139 days.
+oldest receipt is from 2026-05-26, so the evidence spans 211 days.
 
 ## The spread
 
 | Age | Receipts |
 | --- | --- |
-| 0 to 30 days | 317 |
-| 31 to 90 days | 428 |
-| 91 to 180 days | 1471 |
-| over 180 days | 0 |
+| 0 to 30 days | 1 |
+| 31 to 90 days | 303 |
+| 91 to 180 days | 447 |
+| over 180 days | 1466 |
 
 ## The largest families
 
@@ -32,18 +32,18 @@ receipt, and the full table is in the CSV for the rest.
 
 | Family | Dated receipts | Median age | Oldest | Undated |
 | --- | --- | --- | --- | --- |
-| `live-helm-confighub-compare` | 219 | 120 | 129 | none |
-| `certified-bundles` | 188 | 1 | 65 | none |
-| `installer-oci` | 180 | 47 | 47 | none |
-| `installer-oci-signatures` | 180 | 47 | 47 | none |
-| `live-kind-parity` | 179 | 119 | 128 | none |
-| `next80-local-kind` | 176 | 123 | 123 | none |
-| `catalog-literal-bundles` | 41 | 4 | 4 | none |
-| `latest-top20-refresh` | 40 | 139 | 139 | none |
-| `nimservice-variants` | 37 | 5 | 5 | none |
-| `derived-variant-execution` | 10 | 130 | 130 | none |
-| `derived-variant-target-bound` | 6 | 130 | 130 | none |
-| `prometheus-operator-minimal-candidate` | 6 | 19 | 19 | none |
+| `live-helm-confighub-compare` | 219 | 192 | 201 | none |
+| `certified-bundles` | 188 | 73 | 137 | none |
+| `installer-oci` | 180 | 120 | 120 | none |
+| `installer-oci-signatures` | 180 | 119 | 119 | none |
+| `live-kind-parity` | 179 | 191 | 200 | none |
+| `next80-local-kind` | 176 | 195 | 195 | none |
+| `catalog-literal-bundles` | 41 | 76 | 76 | none |
+| `latest-top20-refresh` | 40 | 211 | 211 | none |
+| `nimservice-variants` | 37 | 77 | 77 | none |
+| `derived-variant-execution` | 10 | 202 | 202 | none |
+| `derived-variant-target-bound` | 6 | 202 | 202 | none |
+| `prometheus-operator-minimal-candidate` | 6 | 91 | 91 | none |
 
 ## The oldest evidence, one family at a time
 
@@ -53,20 +53,20 @@ families whose evidence has aged furthest.
 
 | Family | Receipt | Recorded | Age in days |
 | --- | --- | --- | --- |
-| `alertmanager-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 139 |
-| `alertmanager-default-confighub-proof` | `variant-promotion-receipt.yaml` | 2026-05-27 | 139 |
-| `alertmanager-ha-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 139 |
-| `argo-cd-9517-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 139 |
-| `argo-cd-9517-default-confighub-proof` | `variant-promotion-receipt.yaml` | 2026-05-27 | 139 |
-| `argo-cd-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 139 |
-| `argo-cd-default-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 139 |
-| `argo-cd-no-crds-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 139 |
-| `argo-events-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 139 |
-| `argo-events-default-confighub-proof` | `variant-promotion-receipt.yaml` | 2026-05-27 | 139 |
+| `alertmanager-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 211 |
+| `alertmanager-default-confighub-proof` | `variant-promotion-receipt.yaml` | 2026-05-27 | 211 |
+| `alertmanager-ha-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 211 |
+| `argo-cd-9517-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 211 |
+| `argo-cd-9517-default-confighub-proof` | `variant-promotion-receipt.yaml` | 2026-05-27 | 211 |
+| `argo-cd-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 211 |
+| `argo-cd-default-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 211 |
+| `argo-cd-no-crds-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 211 |
+| `argo-events-confighub-proof` | `confighub-proof-receipt.yaml` | 2026-05-27 | 211 |
+| `argo-events-default-confighub-proof` | `variant-promotion-receipt.yaml` | 2026-05-27 | 211 |
 
 ## Receipts that cannot age
 
-Every one of the 2216 committed receipts records a date, so none of
+Every one of the 2217 committed receipts records a date, so none of
 this repository's evidence is beyond ageing. The count is still published and
 still ratcheted. A receipt that records no date raises it above the recorded
 baseline of zero and the lane refuses, which is why this section stays here now

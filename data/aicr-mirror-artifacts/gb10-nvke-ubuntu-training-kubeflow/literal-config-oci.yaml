@@ -1,0 +1,172 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-gb10-nvke-ubuntu-training-kubeflow-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-gb10-nvke-ubuntu-training-kubeflow-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "gb10-nvke-ubuntu-training-kubeflow"
+    entry: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow"
+    generationReceipt: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/generation-receipt.yaml"
+    platformDigest: "sha256:18094c8b31bf43362cd7a5405de1483710f35c01a7c5048550380361f60fcaeb"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-gb10-nvke-ubuntu-training-kubeflow-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:1657bcfb12da79a5e8ccad9cde8df947c86d9c5dbd0df010b2589b402ec4cd5a"
+    layerDigest: "sha256:c0645df0a44b6f01b33848d591a8daf3fcf31d24a5a785a3a5deed5259c6e2ac"
+    layerBytes: 85020
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 17
+    fileCount: 22
+    files:
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "fc99a62b54e8d28d654ced137c2d7c9ac4ea1eb575a545ae9ba0b553c88cad2c"
+        bytes: 1176
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/gpu-operator.yaml"
+        stagedAs: "gpu-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "baceb43d3144f1cbdcdc7cfcc41b28bed8b4cdb290c81a09aec8f3bc474e7331"
+        bytes: 9238
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "6ab821297f3a1611128c499a4bb87467754f0ae83cdef833c3d5496f217752cb"
+        bytes: 1076
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "0693db8d1e357ea8fe700673d95bd937ebd5c7bb97efb83b347de10324463268"
+        bytes: 4181
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/kubeflow-trainer-post.yaml"
+        stagedAs: "kubeflow-trainer-post.yaml"
+        role: "argo-cd-application"
+        sha256: "72c73707c266b2c539b4a76b30ce20e52722a92bb0008ac82b471cb961534867"
+        bytes: 814
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/kubeflow-trainer.yaml"
+        stagedAs: "kubeflow-trainer.yaml"
+        role: "argo-cd-application"
+        sha256: "c96f6c3d68835b5685164b7dc516c1cf83a8c9ec5c846f37e02acc92f8c18e4b"
+        bytes: 1684
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/network-operator-post.yaml"
+        stagedAs: "network-operator-post.yaml"
+        role: "argo-cd-application"
+        sha256: "1ccbb9a311e89cc352e8b6619703d966695ad4a5200f5b2b0d07182a1d30bb23"
+        bytes: 829
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/network-operator.yaml"
+        stagedAs: "network-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "8b4da2dfb10a9452c18aa5f20bbcdd728f68c9295ae3b9a0952757d86c5ead36"
+        bytes: 1764
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/nfd.yaml"
+        stagedAs: "nfd.yaml"
+        role: "argo-cd-application"
+        sha256: "55d20de93b06cac97190b5b5c9c6c9b4bea6ebec168022d35ee8b00c1435be12"
+        bytes: 2796
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "c6a1914245f9997558815c88f8266d6062fe1d78f53ff56c4b6816cd755b880b"
+        bytes: 8408
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "c62907c578fa3786d3b50980a4165de7871b53c9fbb4296b70cbfbdf42223dd0"
+        bytes: 1345
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
+        stagedAs: "nvidia-dra-driver-gpu.yaml"
+        role: "argo-cd-application"
+        sha256: "af69c95d08ffc9364a53d7b6fe597689c215d4cd402585e8676de4659ace7a1e"
+        bytes: 1656
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/nvsentinel.yaml"
+        stagedAs: "nvsentinel.yaml"
+        role: "argo-cd-application"
+        sha256: "37d9c7c7588ec5fcfef32fa90aadcba79f9301e325065a4f65959ce29b53cad6"
+        bytes: 5882
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/prometheus-adapter.yaml"
+        stagedAs: "prometheus-adapter.yaml"
+        role: "argo-cd-application"
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "data/aicr-mirror-artifacts/gb10-nvke-ubuntu-training-kubeflow/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "7551c07879aee643b2f1d8f506efb80b8031fd28f4c6ea908a395506b795370f"
+        bytes: 3714
+      -
+        path: "data/aicr-mirror-artifacts/gb10-nvke-ubuntu-training-kubeflow/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "5a7ea1539e45e652547fb28c155b32598c3b6cb5d21d8bf92665077013cb2f65"
+        bytes: 1464
+      -
+        path: "data/aicr-mirror-artifacts/gb10-nvke-ubuntu-training-kubeflow/routes/dra-plugin-eviction.yaml"
+        stagedAs: "routes/dra-plugin-eviction.yaml"
+        role: "route: dra-plugin-eviction"
+        sha256: "55e246cfb41a2587bb33e3dfcf52ce2b41b1778660ae353164de7abe8cc90fab"
+        bytes: 1980
+      -
+        path: "data/aicr-mirror-artifacts/gb10-nvke-ubuntu-training-kubeflow/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "481bf3b3d0eda969a22ed808a9858a4634939520362faba1d41d8d470f3b5ebd"
+        bytes: 4882
+      -
+        path: "data/aicr-mirror-artifacts/gb10-nvke-ubuntu-training-kubeflow/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "4807453d49a353409ed78272e05f651c89e8ecf7beaa679c09856e8e5dc64e51"
+        bytes: 3994
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb10-nvke-ubuntu-training-kubeflow/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:45143f1a14513b225c036d1f259274335601e2e9dff19fd2db18cd378815a82c"
+      plan: "data/aicr-mirror-artifacts/gb10-nvke-ubuntu-training-kubeflow/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/gb10-nvke-ubuntu-training-kubeflow/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

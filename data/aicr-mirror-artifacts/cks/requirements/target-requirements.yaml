@@ -1,0 +1,87 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "BundleTargetRequirements"
+metadata:
+  name: "aicr-cks-v1-5-0-argocd-target-requirements"
+spec:
+  subject:
+    catalogEntry: "aicr-cks-v1-5-0-argocd"
+    source: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "cks"
+    platformDigest: "sha256:58a4e0385a673aa407b014d21864c694261c81fae6a4fb2e4145404fa3ce45c1"
+  deliveryRuntime:
+    name: "Argo CD"
+    api: "argoproj.io/v1alpha1 Application"
+    namespace: "argocd"
+    statement: "All 8 objects in this bundle are Argo CD Applications in the argocd namespace. Argo CD and its Application API must exist on the destination before they are applied."
+  sourcePackage:
+    reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-cks/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:29fd97ca18ea7fa7cc3f9d2f6877cdfe37b31b7144a9a90de83a977f618eba29"
+    applications:
+      - "aicr-stack"
+    statement: "1 of the 8 Applications takes its source from this Helm chart package. Argo CD must be able to pull it at that reference, and the bytes this bundle was built against have that manifest digest."
+  upstreamCharts:
+    -
+      application: "cert-manager"
+      repoURL: "https://charts.jetstack.io"
+      chart: "cert-manager"
+      targetRevision: "1.20.5"
+    -
+      application: "k8s-ephemeral-storage-metrics"
+      repoURL: "https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart"
+      chart: "k8s-ephemeral-storage-metrics"
+      targetRevision: "1.21.3"
+    -
+      application: "kai-scheduler"
+      repoURL: "oci://ghcr.io/kai-scheduler/kai-scheduler/kai-scheduler"
+      chart: "kai-scheduler"
+      targetRevision: "v0.18.8"
+    -
+      application: "kube-prometheus-stack"
+      repoURL: "https://prometheus-community.github.io/helm-charts"
+      chart: "kube-prometheus-stack"
+      targetRevision: "88.6.5"
+    -
+      application: "nktp"
+      repoURL: "https://helm.ngc.nvidia.com/nvidia"
+      chart: "nktp"
+      targetRevision: "0.2.0"
+    -
+      application: "nodewright-operator"
+      repoURL: "oci://ghcr.io/nvidia/nodewright/charts/nodewright"
+      chart: "nodewright"
+      targetRevision: "v0.22.0"
+    -
+      application: "prometheus-operator-crds"
+      repoURL: "https://prometheus-community.github.io/helm-charts"
+      chart: "prometheus-operator-crds"
+      targetRevision: "31.0.1"
+  recipeCriteria:
+    accelerator: "any"
+    intent: "any"
+    os: "any"
+    platform: "any"
+    service: "cks"
+  generationInputs:
+    acceleratedNodeSelector: "nvidia.com/gpu.present=true"
+    repoURL: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-cks"
+    storageClass: "gp3"
+  componentsLeftOutOfBundle:
+    names:
+      - "dra-node-labeler"
+      - "gpu-operator"
+      - "nfd"
+      - "nvidia-dra-driver-gpu"
+      - "nvsentinel"
+      - "prometheus-adapter"
+    route: "routes/components-left-out-of-bundle.yaml"
+  automatedSync:
+    applications: 8
+    statement: "8 of the 8 Applications carry an automated sync policy with prune and self-heal. A destination has to accept that before they are applied."
+  checked: "No destination has been checked against these requirements."
+  provenance:
+    emittedBy: "scripts/generate-aicr-mirror-artifacts.mjs"
+    generatedFrom:
+      - "examples/aicr/cks/generation-receipt.yaml"
+      - "examples/aicr/cks/argocd-rendered/templates"
+      - "examples/aicr/cks/digest-index/platform-index.json"

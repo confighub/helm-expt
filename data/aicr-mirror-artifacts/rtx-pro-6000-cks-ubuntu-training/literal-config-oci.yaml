@@ -1,0 +1,112 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-rtx-pro-6000-cks-ubuntu-training-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-rtx-pro-6000-cks-ubuntu-training-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "rtx-pro-6000-cks-ubuntu-training"
+    entry: "examples/aicr/rtx-pro-6000-cks-ubuntu-training"
+    generationReceipt: "examples/aicr/rtx-pro-6000-cks-ubuntu-training/generation-receipt.yaml"
+    platformDigest: "sha256:5a48f0540286b620e9decea6dba3a503559718f69d490902426e3f827f6e0019"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-rtx-pro-6000-cks-ubuntu-training-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:ec809b950ada681952fee451c3953724a7368a9532b041f0ee69e0ac4617ad87"
+    layerDigest: "sha256:eac7097f33fb85e9c49dcfe04ee412417c3ef660c16875ef75126f0b5ed97d29"
+    layerBytes: 42007
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 8
+    fileCount: 12
+    files:
+      -
+        path: "examples/aicr/rtx-pro-6000-cks-ubuntu-training/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "ee4516ebaf5f65810147cc97a75f41019676f37f827bdc9796546f4969fa17d6"
+        bytes: 1172
+      -
+        path: "examples/aicr/rtx-pro-6000-cks-ubuntu-training/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/rtx-pro-6000-cks-ubuntu-training/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/rtx-pro-6000-cks-ubuntu-training/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "e96ed70d382296bd1311150ac0b13a0a0d0e4b390e8abdda38bbe20d37fc8fe0"
+        bytes: 1075
+      -
+        path: "examples/aicr/rtx-pro-6000-cks-ubuntu-training/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "feb3750d43e0ff27c0f9aa7922f5b889838b3c2b676405df42c9c280142a0b1b"
+        bytes: 3992
+      -
+        path: "examples/aicr/rtx-pro-6000-cks-ubuntu-training/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "cb80ce27c77314cb03dfe3ba716042002a3179a9511e56d253b9a245a70d4417"
+        bytes: 8503
+      -
+        path: "examples/aicr/rtx-pro-6000-cks-ubuntu-training/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "066412f04a8ee891237eefb8438829492d2e2489c12ca2884d820921c8732838"
+        bytes: 1416
+      -
+        path: "examples/aicr/rtx-pro-6000-cks-ubuntu-training/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "data/aicr-mirror-artifacts/rtx-pro-6000-cks-ubuntu-training/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "47dc5a215bff098fd8da5446754263a63388e4735a800009e9169cd82e2353c6"
+        bytes: 2817
+      -
+        path: "data/aicr-mirror-artifacts/rtx-pro-6000-cks-ubuntu-training/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "9fcbb23117076e081f084cf3265b810ff41886a6c4fe3f7d4eeb7cabaf599897"
+        bytes: 2163
+      -
+        path: "data/aicr-mirror-artifacts/rtx-pro-6000-cks-ubuntu-training/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "361e4fb6adb295bded605a1a524b16ca361678a41717db4b5a66174e5ae78f94"
+        bytes: 3731
+      -
+        path: "data/aicr-mirror-artifacts/rtx-pro-6000-cks-ubuntu-training/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "e8b5fd1a36fb33870918d696f0141786ee8ddb5239c06f60dd8754817c3028fb"
+        bytes: 2842
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-rtx-pro-6000-cks-ubuntu-training/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:b4a67be2f562ff4ee62d0e48fba84ffd56b99fe0b60efcea307548dab98eaf65"
+      plan: "data/aicr-mirror-artifacts/rtx-pro-6000-cks-ubuntu-training/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/rtx-pro-6000-cks-ubuntu-training/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

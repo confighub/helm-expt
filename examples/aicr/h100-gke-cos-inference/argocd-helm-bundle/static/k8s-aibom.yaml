@@ -10,11 +10,10 @@ config:
     level: info
   sinks: []
 image:
-  digest: sha256:7b02731563a5ec524ed3396a07a524b02e3f51e17c976e02e65fc680b51e8164
+  digest: sha256:87fa554f15727452be86b00819ddbe61205741a8a658bb52094afb60d5e38995
   repository: ghcr.io/googlecloudplatform/k8s-aibom
   tag: ""
-nodeSelector:
-  nodeGroup: system-worker
+nodeSelector: {}
 podSecurityContext:
   fsGroup: 2000
   runAsNonRoot: true

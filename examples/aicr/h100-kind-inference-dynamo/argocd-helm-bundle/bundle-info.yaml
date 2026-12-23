@@ -2,9 +2,9 @@ apiVersion: aicr.run/v1
 build:
   deployer: argocd-helm
   recipe:
-    digest: sha256:0201afd2166159a64d9f8e211dfa169a49071529164c818739c1e76e0a996347
+    digest: sha256:ed73e029e3b5ce2d9bc3aec826894f147b882517c46fd57ab15dbd47f64a6b58
     path: recipe.yaml
-    version: 1.0.0
+    version: 1.5.0
   settings:
     appName: aicr-stack
     attested: false
@@ -16,8 +16,6 @@ build:
         tolerations:
           - operator: Exists
       system:
-        selector:
-          nodeGroup: system-worker
         tolerations:
           - operator: Exists
     readinessHooks: false
@@ -38,85 +36,90 @@ layout:
       name: agentgateway-crds-post
       namespace: agentgateway-system
       path: 002-agentgateway-crds-post
-    - component: cert-manager
-      manifest: templates/cert-manager.yaml
-      name: cert-manager
-      namespace: cert-manager
-      path: 003-cert-manager
-    - component: agentgateway
-      manifest: templates/agentgateway.yaml
-      name: agentgateway
-      namespace: agentgateway-system
-      path: 004-agentgateway
-    - component: agentgateway
-      manifest: templates/agentgateway-post.yaml
-      name: agentgateway-post
-      namespace: agentgateway-system
-      path: 005-agentgateway-post
-    - component: grove
-      manifest: templates/grove.yaml
-      name: grove
-      namespace: dynamo-system
-      path: 006-grove
-    - component: nfd
-      manifest: templates/nfd.yaml
-      name: nfd
-      namespace: node-feature-discovery
-      path: 007-nfd
-    - component: network-operator
-      manifest: templates/network-operator.yaml
-      name: network-operator
-      namespace: nvidia-network-operator
-      path: 008-network-operator
     - component: nodewright-operator
       manifest: templates/nodewright-operator.yaml
       name: nodewright-operator
       namespace: nodewright
-      path: 009-nodewright-operator
+      path: 003-nodewright-operator
     - component: prometheus-operator-crds
       manifest: templates/prometheus-operator-crds.yaml
       name: prometheus-operator-crds
       namespace: monitoring
-      path: 010-prometheus-operator-crds
+      path: 004-prometheus-operator-crds
+    - component: cert-manager
+      manifest: templates/cert-manager.yaml
+      name: cert-manager
+      namespace: cert-manager
+      path: 005-cert-manager
+    - component: agentgateway
+      manifest: templates/agentgateway.yaml
+      name: agentgateway
+      namespace: agentgateway-system
+      path: 006-agentgateway
+    - component: agentgateway
+      manifest: templates/agentgateway-post.yaml
+      name: agentgateway-post
+      namespace: agentgateway-system
+      path: 007-agentgateway-post
+    - component: grove
+      manifest: templates/grove.yaml
+      name: grove
+      namespace: dynamo-system
+      path: 008-grove
     - component: kube-prometheus-stack
       manifest: templates/kube-prometheus-stack.yaml
       name: kube-prometheus-stack
       namespace: monitoring
-      path: 011-kube-prometheus-stack
+      path: 009-kube-prometheus-stack
+    - component: k8s-ephemeral-storage-metrics
+      manifest: templates/k8s-ephemeral-storage-metrics.yaml
+      name: k8s-ephemeral-storage-metrics
+      namespace: monitoring
+      path: 010-k8s-ephemeral-storage-metrics
+    - component: nfd
+      manifest: templates/nfd.yaml
+      name: nfd
+      namespace: node-feature-discovery
+      path: 011-nfd
     - component: gpu-operator
       manifest: templates/gpu-operator.yaml
       name: gpu-operator
       namespace: gpu-operator
       path: 012-gpu-operator
-    - component: k8s-ephemeral-storage-metrics
-      manifest: templates/k8s-ephemeral-storage-metrics.yaml
-      name: k8s-ephemeral-storage-metrics
-      namespace: monitoring
-      path: 013-k8s-ephemeral-storage-metrics
     - component: kai-scheduler
       manifest: templates/kai-scheduler.yaml
       name: kai-scheduler
       namespace: kai-scheduler
-      path: 014-kai-scheduler
+      path: 013-kai-scheduler
     - component: dynamo-platform
       manifest: templates/dynamo-platform.yaml
       name: dynamo-platform
       namespace: dynamo-system
-      path: 015-dynamo-platform
+      path: 014-dynamo-platform
+    - component: network-operator
+      manifest: templates/network-operator.yaml
+      name: network-operator
+      namespace: nvidia-network-operator
+      path: 015-network-operator
+    - component: nktp
+      manifest: templates/nktp.yaml
+      name: nktp
+      namespace: nktp
+      path: 016-nktp
     - component: nvidia-dra-driver-gpu
       manifest: templates/nvidia-dra-driver-gpu.yaml
       name: nvidia-dra-driver-gpu
       namespace: nvidia-dra-driver
-      path: 016-nvidia-dra-driver-gpu
+      path: 017-nvidia-dra-driver-gpu
     - component: nvsentinel
       manifest: templates/nvsentinel.yaml
       name: nvsentinel
       namespace: nvsentinel
-      path: 017-nvsentinel
+      path: 018-nvsentinel
     - component: prometheus-adapter
       manifest: templates/prometheus-adapter.yaml
       name: prometheus-adapter
       namespace: monitoring
-      path: 018-prometheus-adapter
+      path: 019-prometheus-adapter
 metadata:
-  version: 1.0.0
+  version: 1.5.0

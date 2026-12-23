@@ -1,0 +1,172 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-vera-rubin-nvl72-nvke-ubuntu-inference-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-vera-rubin-nvl72-nvke-ubuntu-inference-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "vera-rubin-nvl72-nvke-ubuntu-inference"
+    entry: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference"
+    generationReceipt: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/generation-receipt.yaml"
+    platformDigest: "sha256:cc194d6bced37e4aef02ee490d473e09e39ed879d1442f5fa037e8e94f868e08"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-vera-rubin-nvl72-nvke-ubuntu-inference-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:7765380b5bec5d168df6c6914a22c05a5eed62c33373bb5321d2965bcc11a589"
+    layerDigest: "sha256:1e3f886cd2eb051d2b8d01b3f84bbd685c615730962c2b7020305e07ba2ad33e"
+    layerBytes: 81948
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 17
+    fileCount: 22
+    files:
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/agentgateway-crds-post.yaml"
+        stagedAs: "agentgateway-crds-post.yaml"
+        role: "argo-cd-application"
+        sha256: "8c543020fae79bd0b0222b94a6a7b282733c67bac5f426e681ce65ee5c18ce76"
+        bytes: 831
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/agentgateway-crds.yaml"
+        stagedAs: "agentgateway-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "5397a0e236e68066b224f546c7e895840c6c31d574f0cdf2d9a14509cf575797"
+        bytes: 753
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/agentgateway-post.yaml"
+        stagedAs: "agentgateway-post.yaml"
+        role: "argo-cd-application"
+        sha256: "8fa962c1e5544ffc1e34ff792a3f384d67343ce12f0fce20973293fdde9c131e"
+        bytes: 817
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/agentgateway.yaml"
+        stagedAs: "agentgateway.yaml"
+        role: "argo-cd-application"
+        sha256: "02d3ad418cad6a193d6de85eaa5d666a8740c1aa430b40e46d943a6a7e56a826"
+        bytes: 1413
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "245c4d548e0c9e6a8475b8b3f36b0ce7e0f2f292e30f29a9f601e1ebaa61e72e"
+        bytes: 1184
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/gpu-operator.yaml"
+        stagedAs: "gpu-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "6970840014d93491d15ae9b002aa43b7197afe74a848259bda437572ea92987e"
+        bytes: 9201
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "6ab821297f3a1611128c499a4bb87467754f0ae83cdef833c3d5496f217752cb"
+        bytes: 1076
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "0693db8d1e357ea8fe700673d95bd937ebd5c7bb97efb83b347de10324463268"
+        bytes: 4181
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/nfd.yaml"
+        stagedAs: "nfd.yaml"
+        role: "argo-cd-application"
+        sha256: "c25afd5b506cdf8fcd9f19c144efabafa77f328bc1c1ee062d5b6edafa78332c"
+        bytes: 2121
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "c6a1914245f9997558815c88f8266d6062fe1d78f53ff56c4b6816cd755b880b"
+        bytes: 8408
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "c62907c578fa3786d3b50980a4165de7871b53c9fbb4296b70cbfbdf42223dd0"
+        bytes: 1345
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
+        stagedAs: "nvidia-dra-driver-gpu.yaml"
+        role: "argo-cd-application"
+        sha256: "ec0056b7c2dedcfbe7bb991e141e7a531b2ea0ca9e832f21e8e7f14d6e84e967"
+        bytes: 1673
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/nvsentinel.yaml"
+        stagedAs: "nvsentinel.yaml"
+        role: "argo-cd-application"
+        sha256: "29182ebe4a0bb84c9798ca9527b3e32e2c9dad41cb03aa33c01f96ddc2c1508f"
+        bytes: 4840
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/prometheus-adapter.yaml"
+        stagedAs: "prometheus-adapter.yaml"
+        role: "argo-cd-application"
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
+      -
+        path: "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "data/aicr-mirror-artifacts/vera-rubin-nvl72-nvke-ubuntu-inference/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "069533547c764e1086892b85b0364b54b4887101165d3c481ebd1ef3b2716340"
+        bytes: 3745
+      -
+        path: "data/aicr-mirror-artifacts/vera-rubin-nvl72-nvke-ubuntu-inference/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "a999812f7e1fbfc5ee6bba02657155136b4a9bb1cefd96d0e1124b91563895bb"
+        bytes: 1652
+      -
+        path: "data/aicr-mirror-artifacts/vera-rubin-nvl72-nvke-ubuntu-inference/routes/dra-plugin-eviction.yaml"
+        stagedAs: "routes/dra-plugin-eviction.yaml"
+        role: "route: dra-plugin-eviction"
+        sha256: "325efd751f43eb0749765209ba2477f38372de509e68f8e6ab70281fa67bab64"
+        bytes: 1992
+      -
+        path: "data/aicr-mirror-artifacts/vera-rubin-nvl72-nvke-ubuntu-inference/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "820df949aa6624de8786844d4e00015428d21a247231e485863f2d2b77262ffa"
+        bytes: 4966
+      -
+        path: "data/aicr-mirror-artifacts/vera-rubin-nvl72-nvke-ubuntu-inference/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "8582c6ddc1fc5011ec89d9015e67b46849e3159f677a2bbe18949d8c6329d10f"
+        bytes: 4031
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-nvke-ubuntu-inference/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:d47c7e2af1ad9fcd2c40f5356bcd14267daeac5e5e6793e4d41260a1179e30fb"
+      plan: "data/aicr-mirror-artifacts/vera-rubin-nvl72-nvke-ubuntu-inference/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/vera-rubin-nvl72-nvke-ubuntu-inference/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

@@ -1,65 +1,65 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-0-0-argocd-literal-config"
+  name: "aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-5-0-argocd-literal-config"
 spec:
-  catalogEntry: "aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-0-0-argocd"
+  catalogEntry: "aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "rtx-pro-6000-eks-ubuntu-inference-dynamo"
     entry: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo"
     generationReceipt: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/generation-receipt.yaml"
-    platformDigest: "sha256:426efb064c1cce94899fe4725702d432efa3908c216f7195f094f16024da99a0"
+    platformDigest: "sha256:bd05974410a5680c20b7add364cb55437acc1957969401edd71f1f9525ed0e24"
   artifact:
     role: "literal-config"
     format: "config-bundle-oci"
     artifactType: "application/vnd.confighub.config.bundle.v1"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-0-0-argocd:v1.0.0"
-    manifestDigest: "sha256:09f7215870dd1d4ada9cc18a5252fb0ba0f0b24a21cfd4465fc9162723765a5d"
-    layerDigest: "sha256:168d33acce2836fc262e5587470d648143bb8250c6b46bd69b422646589f1a09"
-    layerBytes: 90140
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:8b6cbd55500a411588ff29c29da2b057c26d5001bf4d3b9dc63a6866513006ef"
+    layerDigest: "sha256:c67818a280da00cb17ae92c3d7a12474c70e66e5bdeb3e36082473e21d412c59"
+    layerBytes: 95260
     layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
-    objectCount: 21
+    objectCount: 22
     fileCount: 27
     files:
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/agentgateway-crds-post.yaml"
         stagedAs: "agentgateway-crds-post.yaml"
         role: "argo-cd-application"
-        sha256: "7da21677ccbea53c1a02e2eea35b2c426d8126153224f2bdf60d03294959edb6"
+        sha256: "df1a21a0996f6d62cda2d884c67bf4bad77fb235021b48f3de03d0cb9af0f28a"
         bytes: 833
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/agentgateway-crds.yaml"
         stagedAs: "agentgateway-crds.yaml"
         role: "argo-cd-application"
-        sha256: "c9fe17c9daefff5bd6f6ebf6170e5b4097d1542e1338678853ad61c9e6f5cda6"
+        sha256: "5397a0e236e68066b224f546c7e895840c6c31d574f0cdf2d9a14509cf575797"
         bytes: 753
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/agentgateway-post.yaml"
         stagedAs: "agentgateway-post.yaml"
         role: "argo-cd-application"
-        sha256: "8b0402c13cbc2ee987bd2d9fc5cec7dd0a1911ca4a2fe0a46b2c02927c37bd2d"
-        bytes: 818
+        sha256: "9027939939821afd05c642579eed138020cb44d615466f8fcdc3f21cda2fac4a"
+        bytes: 819
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/agentgateway.yaml"
         stagedAs: "agentgateway.yaml"
         role: "argo-cd-application"
-        sha256: "9fc1f144cc5f9c4c41284ae99a62ae6e73212c39145e1f16db304594180bd7fd"
-        bytes: 1394
+        sha256: "02d3ad418cad6a193d6de85eaa5d666a8740c1aa430b40e46d943a6a7e56a826"
+        bytes: 1413
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/aicr-stack.yaml"
         stagedAs: "aicr-stack.yaml"
         role: "argo-cd-application"
-        sha256: "ccc9121b3a8fe4a81583b99971d04517695904d0f51c45da934fc186fb483748"
-        bytes: 1145
+        sha256: "26e3ad45e1c8e11b486b9f5f27e089e8605ee2333dc9023a05c0033791a95a5b"
+        bytes: 1188
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/aws-ebs-csi-driver.yaml"
         stagedAs: "aws-ebs-csi-driver.yaml"
         role: "argo-cd-application"
-        sha256: "e2f467b63c526cdd434f64e561bd3a33e5d7531feaddbb3508f4694ea40f5295"
-        bytes: 2902
+        sha256: "515c747438139f18bdec4a18c39afe214d9b15de5fa4d0224e383384d3286ed5"
+        bytes: 3045
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/aws-efa.yaml"
         stagedAs: "aws-efa.yaml"
@@ -70,127 +70,127 @@ spec:
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/cert-manager.yaml"
         stagedAs: "cert-manager.yaml"
         role: "argo-cd-application"
-        sha256: "f914e71520fa6035733258504500e2d5113ab598bec88223b16fadef07324e24"
-        bytes: 2210
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/dynamo-platform.yaml"
         stagedAs: "dynamo-platform.yaml"
         role: "argo-cd-application"
-        sha256: "8d3fbe390b2dde7f40d4f4f7f21783b7af1e4785df455934e237dc2fe407d523"
-        bytes: 1454
+        sha256: "62a7fa3d8f20d669a52f687678ab66c8772e88c39effe055bf6fdb91d34bdb12"
+        bytes: 1874
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/gpu-operator.yaml"
         stagedAs: "gpu-operator.yaml"
         role: "argo-cd-application"
-        sha256: "5c21f3e1b6e43c17452e5744a5b278743830e16d8872f0d7051df5afa0fe1755"
-        bytes: 8824
+        sha256: "864e8bd02abdac81c1736767a98d28d37b7f5b75639d54e62238438b801e32c8"
+        bytes: 8908
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/grove.yaml"
         stagedAs: "grove.yaml"
         role: "argo-cd-application"
-        sha256: "474c96502646defc6a2aa90b80775b5dc92df719f43430529d18395988ee09b9"
-        bytes: 826
+        sha256: "d633e91781939e478564894110628ace57d167374ca888dd9db5eaa6b717836e"
+        bytes: 846
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
         stagedAs: "k8s-ephemeral-storage-metrics.yaml"
         role: "argo-cd-application"
-        sha256: "cab5b4fa521c9717a2308e4514bf619b8b0e28e71835219c41e4fac0bbc1c444"
-        bytes: 1587
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/kai-scheduler.yaml"
         stagedAs: "kai-scheduler.yaml"
         role: "argo-cd-application"
-        sha256: "8ec1e2779f8d04bfc036c9bdee9d3804fc6ff1f73e4cb5dbbf19dc2c11b1c316"
-        bytes: 1110
+        sha256: "017da37d0cf9abaaf90607185e63c38843d081afb71562afac349b0a781d6f05"
+        bytes: 1183
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/kube-prometheus-stack.yaml"
         stagedAs: "kube-prometheus-stack.yaml"
         role: "argo-cd-application"
-        sha256: "f172a2f871b5a5af81ed96526c70550532d6511154f7582b50f7cff509b425b5"
-        bytes: 3953
+        sha256: "77887eaddc5d5b0dc144cf5ed6b3a44f884f828334c749decac1d48bf85bf1ba"
+        bytes: 4877
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/nfd.yaml"
         stagedAs: "nfd.yaml"
         role: "argo-cd-application"
-        sha256: "647155f8ee8ade656bc60fd824ab8189eb76b4fc51d10e1cb904ddda8cbe64e2"
-        bytes: 1630
+        sha256: "637267c67a911bc6aacbe514a8e177fffec5100992daebeddbdd4829a91dab38"
+        bytes: 2121
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "11b8f0f38a617833432af197ed0622473da47ff73eaa7189935bbcfcb7a991f0"
+        bytes: 8511
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/nodewright-customizations.yaml"
         stagedAs: "nodewright-customizations.yaml"
         role: "argo-cd-application"
-        sha256: "4ca9a7417bc15cc269fb17f2c8332dbf66ccf205c0c141349439045bbb8d7403"
+        sha256: "ebcf3edabb630b33f1e43d51cb938b1edb41f4d3ef789c0f33275a6dca2f4c10"
         bytes: 833
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/nodewright-operator.yaml"
         stagedAs: "nodewright-operator.yaml"
         role: "argo-cd-application"
-        sha256: "b71910aec41ec6bce183dcaa602f8617683396600031b992c963be1bb22c2cc0"
-        bytes: 1421
+        sha256: "c62907c578fa3786d3b50980a4165de7871b53c9fbb4296b70cbfbdf42223dd0"
+        bytes: 1345
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
         stagedAs: "nvidia-dra-driver-gpu.yaml"
         role: "argo-cd-application"
-        sha256: "e05caa4abbf313cfc2853c1c8fb1434ffcdcb4113958e1b088bcf5f75b7e163f"
-        bytes: 1817
+        sha256: "d83600f9e9ffd398c88b60f1e320eacdc4c5a7098494e3c67c326969ef9a6224"
+        bytes: 1740
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/nvsentinel.yaml"
         stagedAs: "nvsentinel.yaml"
         role: "argo-cd-application"
-        sha256: "512a45907869fa0a583c0b079c63ad42b8296c71112f461e83b4aba267548df4"
-        bytes: 3479
+        sha256: "ddf8845cee375665b5a0c08b3e59275642f4a63b3019b3d55a1163eddf07cff4"
+        bytes: 4685
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/prometheus-adapter.yaml"
         stagedAs: "prometheus-adapter.yaml"
         role: "argo-cd-application"
-        sha256: "9230caef29fd5778532a2f8bfc0e4a735d3202b6902236a64f376b14dc5f0fe9"
-        bytes: 4867
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo/argocd-rendered/templates/prometheus-operator-crds.yaml"
         stagedAs: "prometheus-operator-crds.yaml"
         role: "argo-cd-application"
-        sha256: "6af18219fe568259a3e26bec9558afe35e7cb9ef649ee9af57b48b234717fa94"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
         bytes: 765
       -
         path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-inference-dynamo/routes/sync-wave-ordering.yaml"
         stagedAs: "routes/sync-wave-ordering.yaml"
         role: "route: sync-wave-ordering"
-        sha256: "8ce39335635ad1bddcc877e329bf54f8fbc132032e8709d5e21075abda492460"
-        bytes: 4039
-      -
-        path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-inference-dynamo/routes/system-node-selector-placeholder.yaml"
-        stagedAs: "routes/system-node-selector-placeholder.yaml"
-        role: "route: system-node-selector-placeholder"
-        sha256: "886f096c8da3f1a7cbb6c1761197e3532a16fe73fe24e9d0dbd15107c1a012d1"
-        bytes: 6341
+        sha256: "55c4d07714b219bed14910433ecc00fe9cfddb4c71de2778cac7a5846c277a04"
+        bytes: 4062
       -
         path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-inference-dynamo/routes/components-left-out-of-bundle.yaml"
         stagedAs: "routes/components-left-out-of-bundle.yaml"
         role: "route: components-left-out-of-bundle"
-        sha256: "1408bdf1e70ae8e4e9e7c0d56f50c2457b82bf9488276e585a110d8ec6a7958c"
+        sha256: "332563cda36c63d4666d468903bb8f7b3c1fe00a03547cf1d6bcc02a7f412d3a"
         bytes: 1482
       -
         path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-inference-dynamo/routes/dra-plugin-eviction.yaml"
         stagedAs: "routes/dra-plugin-eviction.yaml"
         role: "route: dra-plugin-eviction"
-        sha256: "437779dff12d19d916a234c34180b5385141df7126afdafa8fa78da2bd586fbf"
+        sha256: "4f2f9edc3a57b5faef071cb02aa14de63cabb90726e0885771f207bd3cd619ee"
         bytes: 1998
       -
         path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-inference-dynamo/requirements/target-requirements.yaml"
         stagedAs: "requirements/target-requirements.yaml"
         role: "requirement: target"
-        sha256: "38dce476d1d8326793ad6d87bf22b4e1304a29a44dd369b8d95c6411013625f9"
-        bytes: 6096
+        sha256: "3782bf8084973866ac215472ebfb459e328caac04a97161bac9f4eee08c89ef1"
+        bytes: 5645
       -
         path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-inference-dynamo/space-guide.md"
         stagedAs: "README.md"
         role: "space-guide"
-        sha256: "dec6b4a4ab613aa2323483f520aa3aa0f71f4f08739ac574cd974eca4aed000f"
-        bytes: 4884
+        sha256: "22ab86efc9e2437e326701999e44eb6fc741101c6a5190f19677b333cb39bb68"
+        bytes: 4511
     reproducible: true
   needs:
     sourcePackage:
-      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo/aicr-bundle:1.0.0"
-      manifestDigest: "sha256:f3bf7b6cb477dafc535d755105fc4c446b93f279153dd1ea2ceb7281765f49f7"
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-rtx-pro-6000-eks-ubuntu-inference-dynamo/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:026e7c4605538ce33e6741b65467adbcc558dbce531fef307f62db17da08f3b4"
       plan: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-inference-dynamo/source-package-oci.yaml"
   contents:
     statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."

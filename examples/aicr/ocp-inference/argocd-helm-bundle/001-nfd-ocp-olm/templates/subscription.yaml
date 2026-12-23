@@ -16,7 +16,13 @@ kind: Subscription
 metadata:
   name: nfd
   namespace: openshift-nfd
-  annotations: {}
+  annotations:
+    # A release resource, not a Helm hook: Flux deletes and re-creates hooks
+    # on every upgrade, and OLM fails to resolve a new Subscription for an
+    # installed CSV held behind its channel head (#3660). The
+    # operators.coreos.com CRDs ship with OpenShift, so no hook is needed to
+    # order this after its CRD.
+    aicr/skip-hook-validation: "true"
   labels:
     app.kubernetes.io/managed-by: Helm
 spec:

@@ -6,7 +6,12 @@ operatorGroup:
   targetNamespaces: []
 subscription:
   channel: stable-v1
-  installPlanApproval: Automatic
   name: openshift-cert-manager-operator
+  pin:
+    channel: stable-v1
+    csv: cert-manager-operator.v1.20.1
+    package: openshift-cert-manager-operator
+    source: redhat-operators
+    sourceNamespace: openshift-marketplace
   source: redhat-operators
   sourceNamespace: openshift-marketplace

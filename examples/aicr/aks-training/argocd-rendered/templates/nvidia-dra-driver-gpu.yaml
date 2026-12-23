@@ -4,7 +4,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
     annotations:
-        argocd.argoproj.io/sync-wave: "13"
+        argocd.argoproj.io/sync-wave: "17"
     name: 'nvidia-dra-driver-gpu'
     namespace: argocd
 spec:
@@ -19,10 +19,8 @@ spec:
                 controller:
                   affinity:
                     nodeAffinity: null
-                  nodeSelector:
-                    nodeGroup: system-worker
                   podAnnotations:
-                    aicr.run/gpu-operator-chart-version: v26.7.1
+                    aicr.run/gpu-operator-chart-version: v26.7.3
                   priorityClassName: ""
                   tolerations:
                   - operator: Exists
@@ -32,7 +30,7 @@ spec:
                   nodeSelector:
                     nvidia.com/gpu.present: "true"
                   podAnnotations:
-                    aicr.run/gpu-operator-chart-version: v26.7.1
+                    aicr.run/gpu-operator-chart-version: v26.7.3
                   priorityClassName: ""
                   tolerations:
                   - operator: Exists
@@ -44,7 +42,7 @@ spec:
                   gpus:
                     enabled: false
         repoURL: oci://registry.k8s.io/dra-driver-nvidia/charts/dra-driver-nvidia-gpu
-        targetRevision: 0.5.0
+        targetRevision: 0.5.1
     syncPolicy:
         automated:
             prune: true

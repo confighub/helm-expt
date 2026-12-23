@@ -1,0 +1,118 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-b300-mk8s-ubuntu-inference-dynamo-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-b300-mk8s-ubuntu-inference-dynamo-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "b300-mk8s-ubuntu-inference-dynamo"
+    entry: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo"
+    generationReceipt: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/generation-receipt.yaml"
+    platformDigest: "sha256:71f75d3990d5e9df9e9d62ae74a447b0b6eb67dc647b3312af95a81a7e6bf87f"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-b300-mk8s-ubuntu-inference-dynamo-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:1c04acb74c5b07ccb65ed4e8182dbd3e3badda8ed4a42993b3efa592b7fa337e"
+    layerDigest: "sha256:4bf651760f79ffb8f0c4fe32a111937776c43caf95ff2ca03bb58c165763753c"
+    layerBytes: 45591
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 9
+    fileCount: 13
+    files:
+      -
+        path: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "a854d94b598b0cbee7bdb45a6eba4be0af9fd0fd95ed2b77eb0c4174a4fdb211"
+        bytes: 1174
+      -
+        path: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "42c30ce7a5cbfe6e6e71b626c3aa5956bd9a7e83e27b84d0ce9195a6cae6651f"
+        bytes: 1906
+      -
+        path: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-rendered/templates/dynamo-platform.yaml"
+        stagedAs: "dynamo-platform.yaml"
+        role: "argo-cd-application"
+        sha256: "64742af72389e7ef1ff37e1e17dbb323886b9f9dd39752e682643b6520d11b8e"
+        bytes: 2191
+      -
+        path: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-rendered/templates/gpu-operator.yaml"
+        stagedAs: "gpu-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "26ad475ae92569c168d97407426d7791058bc831a242d6d224e0ace79cc93f53"
+        bytes: 9285
+      -
+        path: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-rendered/templates/grove.yaml"
+        stagedAs: "grove.yaml"
+        role: "argo-cd-application"
+        sha256: "4075fb5ba267d434abb587c80e4386e629de0f36d801f3af05f7d2a706abc5b2"
+        bytes: 753
+      -
+        path: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "c00ff40314f1e7f6e4d2965e92abf10e79b1cdf989f554a626f80e4972db4031"
+        bytes: 1441
+      -
+        path: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-rendered/templates/network-operator-post.yaml"
+        stagedAs: "network-operator-post.yaml"
+        role: "argo-cd-application"
+        sha256: "dd8e55e04ac806589321775caac64e2257417cfafa822512eb771bcdfb242992"
+        bytes: 827
+      -
+        path: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-rendered/templates/network-operator.yaml"
+        stagedAs: "network-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "759bba62316f8a46cdce3d0c6461075f8fb449939f47717a67fa4edc47195187"
+        bytes: 1861
+      -
+        path: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
+        stagedAs: "nvidia-dra-driver-gpu.yaml"
+        role: "argo-cd-application"
+        sha256: "6de2d5a09af06157c2c40c81c081494db460f75646c8c674a8e017e2342c48f6"
+        bytes: 1672
+      -
+        path: "data/aicr-mirror-artifacts/b300-mk8s-ubuntu-inference-dynamo/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "9105e04e188fb9cc16116b02c733d9a8cba24f0d88abf276cf1ff227978e3fae"
+        bytes: 3821
+      -
+        path: "data/aicr-mirror-artifacts/b300-mk8s-ubuntu-inference-dynamo/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "44b371aaebd1fe5c7783143dac4ffdecff3685f172c46c1422a06d73f6ad8f93"
+        bytes: 2734
+      -
+        path: "data/aicr-mirror-artifacts/b300-mk8s-ubuntu-inference-dynamo/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "46ec0584ad800f92d6475b007305443e51165c7a9cfb383d3c2f2f615d7dfd7a"
+        bytes: 3871
+      -
+        path: "data/aicr-mirror-artifacts/b300-mk8s-ubuntu-inference-dynamo/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "3c28e580300044d6a25371e108e928335d7470747a40809efda98a2c849a5b9c"
+        bytes: 2973
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-b300-mk8s-ubuntu-inference-dynamo/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:17ae78c9a98d14d3f637a0a7dcd47d0273676fabfb18df518c78acde5961ba23"
+      plan: "data/aicr-mirror-artifacts/b300-mk8s-ubuntu-inference-dynamo/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/b300-mk8s-ubuntu-inference-dynamo/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

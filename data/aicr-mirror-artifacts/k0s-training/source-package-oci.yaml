@@ -1,30 +1,30 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-k0s-training-v1-0-0-argocd-source-package"
+  name: "aicr-k0s-training-v1-5-0-argocd-source-package"
 spec:
-  catalogEntry: "aicr-k0s-training-v1-0-0-argocd"
+  catalogEntry: "aicr-k0s-training-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "k0s-training"
     entry: "examples/aicr/k0s-training"
     generationReceipt: "examples/aicr/k0s-training/generation-receipt.yaml"
-    platformDigest: "sha256:deb6d856c9a6a1dadb482c2ef688577e6637222a9fd206f581b614ad6286d575"
+    platformDigest: "sha256:107392211b64bfc114ca99a6255202e708e5811f51189067a901a0d5711acd65"
   artifact:
     role: "source-package"
     format: "helm-chart-oci"
     artifactType: "application/vnd.cncf.helm.config.v1+json"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-k0s-training/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:868432c8716e5fe7ce63829cce0f3df86d143f5e5ede356a632759ca4f0cb5fc"
-    layerDigest: "sha256:820bb0e0a582b194f7c094bdf843ef7d88a627c7955951e57bb56001ca1e68fe"
-    layerBytes: 188961
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-k0s-training/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:7975677de25831385a2f198f7cb26cbf06854b40f700cfe5c8d567767c9edd3c"
+    layerDigest: "sha256:9a5357b2b84faf38293f77a282e0f8e953422af3a89b875c0c3182f8f286b55c"
+    layerBytes: 267307
     layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
-    fileCount: 42
+    fileCount: 47
     files:
       inventory: "examples/aicr/k0s-training/argocd-helm-bundle-checksums.txt"
-      inventorySha256: "d03da3c2e6945fc9360a6ab2184abfccfd72f4f6ef36c24bf5f8de1dd90985b6"
+      inventorySha256: "54d0c84d6967ccdcc36342bee4f461e78cdf7ef181cfa3f10f5d05af5ea2a844"
     reproducible: true
   contents:
     statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."

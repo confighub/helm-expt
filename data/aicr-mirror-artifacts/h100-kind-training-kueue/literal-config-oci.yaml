@@ -1,0 +1,172 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-h100-kind-training-kueue-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-h100-kind-training-kueue-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "h100-kind-training-kueue"
+    entry: "examples/aicr/h100-kind-training-kueue"
+    generationReceipt: "examples/aicr/h100-kind-training-kueue/generation-receipt.yaml"
+    platformDigest: "sha256:2179e907bada10aaca3d003e58803b64a5a82c9ac82b19a75454b9fcdae0113d"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-h100-kind-training-kueue-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:d0de872dc10ea283a3454487b0d13942b0298acf40ed13263cfbdc3a6a092cd2"
+    layerDigest: "sha256:d4b65b252ba8330f3fe09c64ba0215876564e92559646047549452df075c46d5"
+    layerBytes: 82972
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 17
+    fileCount: 22
+    files:
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "b1c70501eeeb4a8e2de060d1c8cac14702988a95e5e46f3ba961a1a99bb9988e"
+        bytes: 1156
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/gpu-operator.yaml"
+        stagedAs: "gpu-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "6ea352be89e3deba101de41ae63cc7bada4e2a7480eb0b4e1c4d080e7b3bf0d3"
+        bytes: 2567
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "6ab821297f3a1611128c499a4bb87467754f0ae83cdef833c3d5496f217752cb"
+        bytes: 1076
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "0a3fd9ebd4645bc6398c6980baadcc676446878abb5cc93984e06d2a24f8dd01"
+        bytes: 4727
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/kueue-post.yaml"
+        stagedAs: "kueue-post.yaml"
+        role: "argo-cd-application"
+        sha256: "d9f35f06107410af492c48f39d54592f89eb9b785f3601e36c9307b6d6561065"
+        bytes: 775
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/kueue.yaml"
+        stagedAs: "kueue.yaml"
+        role: "argo-cd-application"
+        sha256: "90797687f09c82684a1fa3903f1188583b4ce0e09c4eee42bdbc4fa27b93e0dc"
+        bytes: 4751
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/network-operator.yaml"
+        stagedAs: "network-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "7b2b68a189402cf90f1f86922d4c834b605e99c42636dba9ffb6d95e551eb54b"
+        bytes: 1761
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/nfd.yaml"
+        stagedAs: "nfd.yaml"
+        role: "argo-cd-application"
+        sha256: "55d20de93b06cac97190b5b5c9c6c9b4bea6ebec168022d35ee8b00c1435be12"
+        bytes: 2796
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "fe5a293397f318420dd1ae692b7256f1be95bfe1ca8eb500ac3c245ea6f38c20"
+        bytes: 8852
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "e4ccdf94d7bd6049ab8ab65861ff6b8c7bc7dbc08da69fecd5e60cc7f118435d"
+        bytes: 1341
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
+        stagedAs: "nvidia-dra-driver-gpu.yaml"
+        role: "argo-cd-application"
+        sha256: "af69c95d08ffc9364a53d7b6fe597689c215d4cd402585e8676de4659ace7a1e"
+        bytes: 1656
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/nvsentinel.yaml"
+        stagedAs: "nvsentinel.yaml"
+        role: "argo-cd-application"
+        sha256: "e91a87c2a608f2637290f9950c09178759d5ac54a604ce669dda9ea6eb2ca06d"
+        bytes: 6093
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/prometheus-adapter.yaml"
+        stagedAs: "prometheus-adapter.yaml"
+        role: "argo-cd-application"
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "examples/aicr/h100-kind-training-kueue/argocd-rendered/templates/topograph.yaml"
+        stagedAs: "topograph.yaml"
+        role: "argo-cd-application"
+        sha256: "05f1cbafcbefc27914a187615e744f501e26fb4117bbaa9d68f269fb93e99186"
+        bytes: 1876
+      -
+        path: "data/aicr-mirror-artifacts/h100-kind-training-kueue/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "18eba784680a10e1f48e318be61c9964d953ce4be2befd1f61a6ec52b6d9de2c"
+        bytes: 3423
+      -
+        path: "data/aicr-mirror-artifacts/h100-kind-training-kueue/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "22f8a0563534d0dd331ac16a53afcb085d22581a4b0fef86ec784bbe707711ae"
+        bytes: 1434
+      -
+        path: "data/aicr-mirror-artifacts/h100-kind-training-kueue/routes/dra-plugin-eviction.yaml"
+        stagedAs: "routes/dra-plugin-eviction.yaml"
+        role: "route: dra-plugin-eviction"
+        sha256: "5aa41c3b358e070076811c8f467e3f0ab90e2c5014c438c4b930b1e2522672de"
+        bytes: 1950
+      -
+        path: "data/aicr-mirror-artifacts/h100-kind-training-kueue/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "96a0250e8d5ac44ddef95a151c4058e08628ddd32abe29bf16d195e935b858e2"
+        bytes: 4881
+      -
+        path: "data/aicr-mirror-artifacts/h100-kind-training-kueue/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "6b4b35873a9d0966aa04afd4fc0a1dd17cd8bc266c3f90921800aad93480ec91"
+        bytes: 3890
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:1c9bda2cdf9f8fdca15b056062816031d9bf5c69c405710bb25b09dec5f6b64e"
+      plan: "data/aicr-mirror-artifacts/h100-kind-training-kueue/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/h100-kind-training-kueue/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

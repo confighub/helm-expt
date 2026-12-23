@@ -3,12 +3,10 @@
 deployCR: false
 maintenance-operator-chart:
   operator:
-    nodeSelector:
-      nodeGroup: system-worker
     resources:
       limits:
         cpu: 500m
-        memory: 1Gi
+        memory: 12Gi
       requests:
         cpu: 10m
         memory: 256Mi
@@ -20,17 +18,38 @@ nfd:
   deployNodeFeatureRules: true
   enabled: false
 nicClusterPolicy:
+  deploymentNodeAffinity: {}
+  deploymentTolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
   enabled: true
+  tolerations:
+    - key: nvidia.com/gpu
+      operator: Exists
+    - key: CriticalAddonsOnly
+      operator: Exists
+node-feature-discovery:
+  gc:
+    tolerations:
+      - operator: Exists
+  master:
+    tolerations:
+      - operator: Exists
 nvIpam:
   enabled: false
+ofedDriver:
+  repoConfig:
+    name: ""
+  upgradePolicy:
+    drain:
+      timeoutSeconds: 300
+    maxParallelUpgrades: 1
 operator:
   fullnameOverride: network-operator
-  nodeSelector:
-    nodeGroup: system-worker
   resources:
     limits:
       cpu: "1"
-      memory: 2Gi
+      memory: 12Gi
     requests:
       cpu: 500m
       memory: 2Gi
@@ -38,5 +57,9 @@ operator:
     - operator: Exists
 secondaryNetwork:
   deploy: false
+sriov-network-operator:
+  operator:
+    tolerations:
+      - operator: Exists
 sriovNetworkOperator:
   enabled: false

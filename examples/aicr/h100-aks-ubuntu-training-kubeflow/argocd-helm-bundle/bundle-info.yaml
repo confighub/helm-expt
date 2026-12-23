@@ -2,9 +2,9 @@ apiVersion: aicr.run/v1
 build:
   deployer: argocd-helm
   recipe:
-    digest: sha256:351b4b8d95f49e3d0c7df793e3caf2ebc3be716ca16ad54a583854d4db4f6825
+    digest: sha256:2a02fad89a3a43f4a1cbacdefa1d19efe44dd642e62add714e5b99a8a607edc7
     path: recipe.yaml
-    version: 1.0.0
+    version: 1.5.0
   settings:
     appName: aicr-stack
     attested: false
@@ -18,8 +18,6 @@ build:
             key: nvidia.com/gpu
             operator: Exists
       system:
-        selector:
-          nodeGroup: system-worker
         tolerations:
           - operator: Exists
     readinessHooks: false
@@ -30,90 +28,95 @@ kind: BundleInfo
 layout:
   entrypoint: Chart.yaml
   releases:
-    - component: cert-manager
-      manifest: templates/cert-manager.yaml
-      name: cert-manager
-      namespace: cert-manager
-      path: 001-cert-manager
-    - component: nfd
-      manifest: templates/nfd.yaml
-      name: nfd
-      namespace: node-feature-discovery
-      path: 002-nfd
-    - component: network-operator
-      manifest: templates/network-operator.yaml
-      name: network-operator
-      namespace: nvidia-network-operator
-      path: 003-network-operator
-    - component: network-operator
-      manifest: templates/network-operator-post.yaml
-      name: network-operator-post
-      namespace: nvidia-network-operator
-      path: 004-network-operator-post
     - component: nodewright-operator
       manifest: templates/nodewright-operator.yaml
       name: nodewright-operator
       namespace: nodewright
-      path: 005-nodewright-operator
+      path: 001-nodewright-operator
     - component: nodewright-customizations
       manifest: templates/nodewright-customizations.yaml
       name: nodewright-customizations
       namespace: nodewright
-      path: 006-nodewright-customizations
+      path: 002-nodewright-customizations
     - component: prometheus-operator-crds
       manifest: templates/prometheus-operator-crds.yaml
       name: prometheus-operator-crds
       namespace: monitoring
-      path: 007-prometheus-operator-crds
+      path: 003-prometheus-operator-crds
+    - component: cert-manager
+      manifest: templates/cert-manager.yaml
+      name: cert-manager
+      namespace: cert-manager
+      path: 004-cert-manager
     - component: kube-prometheus-stack
       manifest: templates/kube-prometheus-stack.yaml
       name: kube-prometheus-stack
       namespace: monitoring
-      path: 008-kube-prometheus-stack
-    - component: gpu-operator
-      manifest: templates/gpu-operator.yaml
-      name: gpu-operator
-      namespace: gpu-operator
-      path: 009-gpu-operator
-    - component: gpu-operator
-      manifest: templates/gpu-operator-post.yaml
-      name: gpu-operator-post
-      namespace: gpu-operator
-      path: 010-gpu-operator-post
+      path: 005-kube-prometheus-stack
     - component: k8s-ephemeral-storage-metrics
       manifest: templates/k8s-ephemeral-storage-metrics.yaml
       name: k8s-ephemeral-storage-metrics
       namespace: monitoring
-      path: 011-k8s-ephemeral-storage-metrics
+      path: 006-k8s-ephemeral-storage-metrics
+    - component: nfd
+      manifest: templates/nfd.yaml
+      name: nfd
+      namespace: node-feature-discovery
+      path: 007-nfd
+    - component: network-operator
+      manifest: templates/network-operator.yaml
+      name: network-operator
+      namespace: nvidia-network-operator
+      path: 008-network-operator
+    - component: network-operator
+      manifest: templates/network-operator-post.yaml
+      name: network-operator-post
+      namespace: nvidia-network-operator
+      path: 009-network-operator-post
+    - component: gpu-operator
+      manifest: templates/gpu-operator.yaml
+      name: gpu-operator
+      namespace: gpu-operator
+      path: 010-gpu-operator
     - component: kai-scheduler
       manifest: templates/kai-scheduler.yaml
       name: kai-scheduler
       namespace: kai-scheduler
-      path: 012-kai-scheduler
+      path: 011-kai-scheduler
     - component: kubeflow-trainer
       manifest: templates/kubeflow-trainer.yaml
       name: kubeflow-trainer
       namespace: kubeflow
-      path: 013-kubeflow-trainer
+      path: 012-kubeflow-trainer
     - component: kubeflow-trainer
       manifest: templates/kubeflow-trainer-post.yaml
       name: kubeflow-trainer-post
       namespace: kubeflow
-      path: 014-kubeflow-trainer-post
+      path: 013-kubeflow-trainer-post
+    - component: nktp
+      manifest: templates/nktp.yaml
+      name: nktp
+      namespace: nktp
+      path: 014-nktp
+    - component: nvcre
+      manifest: templates/nvcre.yaml
+      name: nvcre
+      namespace: nvcre
+      path: 015-nvcre
     - component: nvidia-dra-driver-gpu
       manifest: templates/nvidia-dra-driver-gpu.yaml
       name: nvidia-dra-driver-gpu
       namespace: nvidia-dra-driver
-      path: 015-nvidia-dra-driver-gpu
+      path: 016-nvidia-dra-driver-gpu
     - component: nvsentinel
       manifest: templates/nvsentinel.yaml
       name: nvsentinel
       namespace: nvsentinel
-      path: 016-nvsentinel
+      path: 017-nvsentinel
     - component: prometheus-adapter
       manifest: templates/prometheus-adapter.yaml
       name: prometheus-adapter
       namespace: monitoring
-      path: 017-prometheus-adapter
+      path: 018-prometheus-adapter
 metadata:
-  version: 1.0.0
+  version: 1.5.0

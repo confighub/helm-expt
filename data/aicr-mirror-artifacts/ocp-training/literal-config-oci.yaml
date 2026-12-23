@@ -1,25 +1,25 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-ocp-training-v1-0-0-argocd-literal-config"
+  name: "aicr-ocp-training-v1-5-0-argocd-literal-config"
 spec:
-  catalogEntry: "aicr-ocp-training-v1-0-0-argocd"
+  catalogEntry: "aicr-ocp-training-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "ocp-training"
     entry: "examples/aicr/ocp-training"
     generationReceipt: "examples/aicr/ocp-training/generation-receipt.yaml"
-    platformDigest: "sha256:bb067eecc7e7e40b1fdef75983186c2e6cecf3200b91dd2fd95f8c0f0b672bc1"
+    platformDigest: "sha256:dc3f1d0cd984079070915ad5d893a1e7ae53d6b8c15030fe7f7334fd5645779b"
   artifact:
     role: "literal-config"
     format: "config-bundle-oci"
     artifactType: "application/vnd.confighub.config.bundle.v1"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-ocp-training-v1-0-0-argocd:v1.0.0"
-    manifestDigest: "sha256:97f0fc8797e6b577f61352f5daafec3bcca93af2226a526ffcd5f8b98e108d0f"
-    layerDigest: "sha256:604a2c29624e335fe5ac801be411c013895c47ff00cf14bf461ca1ee5c52edeb"
-    layerBytes: 49687
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-ocp-training-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:499c8a6de1bdac8ffa5731b453815d872ef2a961e6b231d058096e49295ee4a0"
+    layerDigest: "sha256:4e9fe3cb03e37f66111f96db4b7c6be76f85b320b8280fab22b4c5689647aad7"
+    layerBytes: 50711
     layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
     objectCount: 14
     fileCount: 19
@@ -28,121 +28,121 @@ spec:
         path: "examples/aicr/ocp-training/argocd-rendered/templates/aicr-stack.yaml"
         stagedAs: "aicr-stack.yaml"
         role: "argo-cd-application"
-        sha256: "1f9b5e0b25bd735e5123eb6126f78afa7764f0ee1c535ce1a5ef391b2e398f00"
-        bytes: 1089
+        sha256: "88678081ddcd027069aeed29ed7ea23c348ab15deaef9b5d8083b04e1ae38d31"
+        bytes: 1132
       -
         path: "examples/aicr/ocp-training/argocd-rendered/templates/cert-manager-ocp-olm.yaml"
         stagedAs: "cert-manager-ocp-olm.yaml"
         role: "argo-cd-application"
-        sha256: "2d3dc928ca84280e3d51c301f79a8c1e0c6a43dcac4a0d0d6e540707d71383f4"
+        sha256: "fba308971309820bc52dcbe7a5d99ad1467a7c03d6405c436e104c5150ac02f4"
         bytes: 801
       -
         path: "examples/aicr/ocp-training/argocd-rendered/templates/cert-manager-ocp.yaml"
         stagedAs: "cert-manager-ocp.yaml"
         role: "argo-cd-application"
-        sha256: "f7e0d96e91c68f3797cb5a22e344553a5f064930511ca0bf70e23091306bebb9"
+        sha256: "7bf553e5596bbaff2c1652ea045822bccd502d65e0849dad6119af12e1435d2a"
         bytes: 790
       -
         path: "examples/aicr/ocp-training/argocd-rendered/templates/gpu-operator-ocp-olm.yaml"
         stagedAs: "gpu-operator-ocp-olm.yaml"
         role: "argo-cd-application"
-        sha256: "592bcae1e7718db68c423f02e7dcfc142f27897ad8c7939c6b93487557a9fb59"
+        sha256: "ffc7fbdb2b1a1b3955c59e9572788e1808028ddbf785597d6d0a5828e60ec2c5"
         bytes: 792
       -
         path: "examples/aicr/ocp-training/argocd-rendered/templates/gpu-operator-ocp.yaml"
         stagedAs: "gpu-operator-ocp.yaml"
         role: "argo-cd-application"
-        sha256: "c3221ebdb411be236388ea762b1fc1616bf6a096e602c9751b7db8bba805754a"
+        sha256: "6c553671bf0765b5e346dcc1130b47c259cd5a34b472a57fa7b339c8a855823a"
         bytes: 781
       -
         path: "examples/aicr/ocp-training/argocd-rendered/templates/network-operator-ocp-olm.yaml"
         stagedAs: "network-operator-ocp-olm.yaml"
         role: "argo-cd-application"
-        sha256: "2bfa0ebd9d3344d4e024726f73d6d35eb81254b62bd3c63465919097827bcf4d"
+        sha256: "3f38f7c4092239cc6e22a11ef5267cd77e472d2745fe579f819058e1893a63c9"
         bytes: 815
       -
         path: "examples/aicr/ocp-training/argocd-rendered/templates/network-operator-ocp.yaml"
         stagedAs: "network-operator-ocp.yaml"
         role: "argo-cd-application"
-        sha256: "916029308e37f454456f4f2fd9cc56f47285b5f02bf43263a2a8889de8468ed7"
+        sha256: "f568ceada6028f8b6de3d1ef68aef02f89e2a74e272706db58b46cab4bf8ef33"
         bytes: 804
       -
         path: "examples/aicr/ocp-training/argocd-rendered/templates/nfd-ocp-olm.yaml"
         stagedAs: "nfd-ocp-olm.yaml"
         role: "argo-cd-application"
-        sha256: "8962f540195916ab37fd4c6a35ffa92f951f2ee97c668dfba33429aa296378df"
+        sha256: "37679a76b954c7a4350536571a8650a463b42fbaaeabf1edd3c35ac11a674497"
         bytes: 766
       -
         path: "examples/aicr/ocp-training/argocd-rendered/templates/nfd-ocp.yaml"
         stagedAs: "nfd-ocp.yaml"
         role: "argo-cd-application"
-        sha256: "afca3fc0fab6785058a477bcdd3e56579e1313bab5ee890a25a31c3bbc47a116"
+        sha256: "7e04d9257ea5c29cdc46dbc5e4631403fd86d13613ba75325b275a8594a7838b"
         bytes: 754
       -
         path: "examples/aicr/ocp-training/argocd-rendered/templates/nvidia-dra-driver-gpu-ocp-pre.yaml"
         stagedAs: "nvidia-dra-driver-gpu-ocp-pre.yaml"
         role: "argo-cd-application"
-        sha256: "83bdf81a528a21f89b833fdd5472422233956f894c41d907a099e38427cf73ef"
+        sha256: "39145f6627386a7649b5ea0a5c15f69db268dc7467403882205277b5a51f8c3e"
         bytes: 825
       -
         path: "examples/aicr/ocp-training/argocd-rendered/templates/nvidia-dra-driver-gpu-ocp.yaml"
         stagedAs: "nvidia-dra-driver-gpu-ocp.yaml"
         role: "argo-cd-application"
-        sha256: "44f16daec467b58a6e2e2b9a01bccbfd35ed5af1ef95d03cc7952ed520655491"
+        sha256: "34440fad9ff3456544eddb3fc3acd701fd099d97f4a6d72fffbd3f1993c4e2b6"
         bytes: 1677
       -
         path: "examples/aicr/ocp-training/argocd-rendered/templates/prometheus-adapter-ocp-post.yaml"
         stagedAs: "prometheus-adapter-ocp-post.yaml"
         role: "argo-cd-application"
-        sha256: "2edcaeaf89859cc3c7e82b9d55abed4f18a0d0d5a80c69dd15bb1793654ec77c"
+        sha256: "d67c9a17476a60d23bf9b792030e8f2e7d3b79b7cccc2e20fec4e84921d17851"
         bytes: 811
       -
         path: "examples/aicr/ocp-training/argocd-rendered/templates/prometheus-adapter-ocp-pre.yaml"
         stagedAs: "prometheus-adapter-ocp-pre.yaml"
         role: "argo-cd-application"
-        sha256: "40b85831e5906172c53efc5a7a71c59b05a90b15046d0634a28bae8a5fc7557d"
+        sha256: "0d3cf1bddac495e6ca2247cb205e8c6a7664df5f5515dfb83907fb4752d9a48e"
         bytes: 808
       -
         path: "examples/aicr/ocp-training/argocd-rendered/templates/prometheus-adapter-ocp.yaml"
         stagedAs: "prometheus-adapter-ocp.yaml"
         role: "argo-cd-application"
-        sha256: "5b44d7d4cd525c41665fd19af41b19758e5ce746abf44f7b30c94c18bc895caa"
-        bytes: 5700
+        sha256: "6dc6279017baed0f8dacebcf64c71c04553cec5411446069443ee16bceb6d1b5"
+        bytes: 6829
       -
         path: "data/aicr-mirror-artifacts/ocp-training/routes/sync-wave-ordering.yaml"
         stagedAs: "routes/sync-wave-ordering.yaml"
         role: "route: sync-wave-ordering"
-        sha256: "340d19708396f66fb95bad9f384455166d2fe21adb41a1508f7746254f9d9107"
-        bytes: 4258
+        sha256: "42c504620832cc7084231e7fb5ee72d920f2a6e7d639881dbe446595ad4a1a40"
+        bytes: 4264
       -
         path: "data/aicr-mirror-artifacts/ocp-training/routes/components-left-out-of-bundle.yaml"
         stagedAs: "routes/components-left-out-of-bundle.yaml"
         role: "route: components-left-out-of-bundle"
-        sha256: "f328d2de3829d16370b4fe944eea9d74ea57283346631f0cdd6405c37949d46f"
-        bytes: 3179
+        sha256: "d49892e83f988a96fd164bf5933a27381827165c3628dcee4fed93392444fa43"
+        bytes: 3330
       -
         path: "data/aicr-mirror-artifacts/ocp-training/routes/dra-plugin-eviction.yaml"
         stagedAs: "routes/dra-plugin-eviction.yaml"
         role: "route: dra-plugin-eviction"
-        sha256: "0a668ec03d9a0ae447e0a8e9df6f92b63cf72824f091e7572436194f6f8afce9"
+        sha256: "c01d5d8f91814c2207ad7a612a4acd85596190901f4aadd780bafd1819acf7ab"
         bytes: 1835
       -
         path: "data/aicr-mirror-artifacts/ocp-training/requirements/target-requirements.yaml"
         stagedAs: "requirements/target-requirements.yaml"
         role: "requirement: target"
-        sha256: "e1a4cd0469fe160f2762f2055a14e568672e92f45f26389a73ae3a71bd973210"
-        bytes: 3259
+        sha256: "75d2090add903ed549dfbfa0084d19fad6ec148d8ade8187ed6580d69f4e681d"
+        bytes: 3274
       -
         path: "data/aicr-mirror-artifacts/ocp-training/space-guide.md"
         stagedAs: "README.md"
         role: "space-guide"
-        sha256: "735bdf98b1bc69060c34ce1c870d145d1541c531af722668275200fcb5b66f42"
-        bytes: 3912
+        sha256: "3672732235b13657d429801827ae9cf85e31195f43d8da0e6d46744247491c30"
+        bytes: 3918
     reproducible: true
   needs:
     sourcePackage:
-      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training/aicr-bundle:1.0.0"
-      manifestDigest: "sha256:3bf9b14a96502af769ea1607dc09f2eb648bf054c31d3469bf7ca99be213decd"
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:0f46cfec4c1d8720f43d8dbd771d3971c1e7fcc3059f757bc2ef765638565457"
       plan: "data/aicr-mirror-artifacts/ocp-training/source-package-oci.yaml"
   contents:
     statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."

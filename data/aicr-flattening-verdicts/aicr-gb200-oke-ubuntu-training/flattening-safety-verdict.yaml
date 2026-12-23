@@ -6,8 +6,8 @@ spec:
   subject:
     kind: "aicr-platform-shape"
     entry: "examples/aicr/gb200-oke-ubuntu-training"
-    platformDigest: "sha256:ea3ad8ad9d7178d7790a378734dcc38d5a11d295296f33662b7c4979f48834b2"
-    upstreamVersion: "v1.0.0"
+    platformDigest: "sha256:ff533912c5ae30336376bce18211ab6aa4d016b9b1ded58ab21baf591a0d4ceb"
+    upstreamVersion: "v1.5.0"
     note: "The subject is a platform shape rather than a chart. It is the rendered Argo CD Application set produced from AICR's argocd-helm bundle chart for the gb200-oke-ubuntu-training overlay. It is a base overlay, a shared substrate that 1 other retained entry builds on."
   dispositions:
     -
@@ -43,7 +43,7 @@ spec:
     -
       class: "crd-ordering"
       finding: "present"
-      detail: "14 Applications carry a sync-wave across 6 waves, and 14 recipe dependency edges between deployed components hold in them"
+      detail: "16 Applications carry a sync-wave across 6 waves, and 20 recipe dependency edges between deployed components hold in them"
       disposition: "route recorded beside this verdict at data/aicr-flattening-verdicts/aicr-gb200-oke-ubuntu-training/sync-wave-ordering.yaml; no runtime has executed it"
       companionRequired: "apply-ordering"
     -
@@ -76,12 +76,13 @@ spec:
       - "kai-scheduler"
       - "kube-prometheus-stack"
       - "network-operator"
+      - "nktp"
       - "node-feature-discovery"
       - "nodewright"
       - "nvsentinel"
       - "prometheus-adapter"
       - "prometheus-operator-crds"
-    statement: "Each Application points at a source that Argo CD renders at sync time. 12 Applications name 12 upstream charts, and 3 take a path inside the AICR bundle package. No chart is flattened by this shape, so no chart's flattening verdict is decided here. Those verdicts belong to the chart catalog and are read per chart."
+    statement: "Each Application points at a source that Argo CD renders at sync time. 13 Applications name 13 upstream charts, and 4 take a path inside the AICR bundle package. No chart is flattened by this shape, so no chart's flattening verdict is decided here. Those verdicts belong to the chart catalog and are read per chart."
   verdict:
     lane: "flatten-with-routes"
     rationale: "Flattened here means the Application wrapper only. The Application set is rendered output that carries an ordering declaration a delivery runtime would execute, and ordering declarations are what this lane covers. The nested charts are rendered by Argo CD at sync time and are outside this verdict."
@@ -89,11 +90,11 @@ spec:
       - "sync-wave ordering across the platform components, recorded and not executed"
   boundedness:
     - "This verdict decides the wrapper, not the components. A component chart can be unsafe-to-flatten and still sit inside this shape, because this shape does not flatten it."
-    - "The order is AICR's and not this project's. It is read from the sync-wave annotations on 14 rendered Applications, which fall into 6 waves. The recipe the bundle carries deploys 12 components, and 14 of the 14 dependency edges between them hold in those waves."
+    - "The order is AICR's and not this project's. It is read from the sync-wave annotations on 16 rendered Applications, which fall into 6 waves. The recipe the bundle carries deploys 14 components, and 20 of the 20 dependency edges between them hold in those waves."
     - "The selected recipe also names 1 component the bundle leaves out (dra-node-labeler), and the generation receipt records the reason AICR logged for it. The selected recipe makes nvidia-dra-driver-gpu depend on dra-node-labeler. The recipe the bundle carries declares no such edge, so no sync-wave was asked to hold it. A route records the decision a destination has to make."
-    - "2 waved Applications render without appearing in the recipe's deployment order (network-operator-post, gpu-operator-pre). They are companions of a component, and they are named here so the comparison does not drop them silently."
+    - "2 waved Applications render without appearing in the recipe's deployment order (gpu-operator-pre, network-operator-post). They are companions of a component, and they are named here so the comparison does not drop them silently."
     - "Every Application carries an automated sync policy. That is a delivery decision a destination has to accept, not a flattening hazard."
-    - "3 of the 15 Applications take their source from oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training/aicr-bundle at 1.0.0. The entry retains that bundle at examples/aicr/gb200-oke-ubuntu-training/argocd-helm-bundle, and the entry's Catalog record says whether the package is in the registry. Argo CD can resolve those sources only when it is."
+    - "4 of the 17 Applications take their source from oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training/aicr-bundle at 1.5.0. The entry retains that bundle at examples/aicr/gb200-oke-ubuntu-training/argocd-helm-bundle, and the entry's Catalog record says whether the package is in the registry. Argo CD can resolve those sources only when it is."
     - "This verdict says nothing about publication. The entry's Catalog record carries that state from tracked receipts. No ConfigHub Space holds the entry, and no cluster has synced it."
     - "No workload ran. This verdict is config-plane only and says nothing about any cloud, accelerator or model."
   provenance:

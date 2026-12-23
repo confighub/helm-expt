@@ -1,0 +1,190 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-gb300-eks-amazonlinux-inference-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-gb300-eks-amazonlinux-inference-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "gb300-eks-amazonlinux-inference"
+    entry: "examples/aicr/gb300-eks-amazonlinux-inference"
+    generationReceipt: "examples/aicr/gb300-eks-amazonlinux-inference/generation-receipt.yaml"
+    platformDigest: "sha256:ce543a9d5f14e6eeaca680207e5d25a58d807d52561a4f53c3b1d5b51943452d"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-gb300-eks-amazonlinux-inference-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:1ef1ec5ee36ae96ab3a8d53e9398a070a6a724fa4ced3b378a1e3a41e5677020"
+    layerDigest: "sha256:5343a55daaa00fc840b0dfa46afea428fca66797d2ceb40523beab0711633992"
+    layerBytes: 91164
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 20
+    fileCount: 25
+    files:
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/agentgateway-crds-post.yaml"
+        stagedAs: "agentgateway-crds-post.yaml"
+        role: "argo-cd-application"
+        sha256: "108e21ed23a2ee9a468c362179026c1153f697de0d25b67b57607e3aba1e4f8a"
+        bytes: 824
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/agentgateway-crds.yaml"
+        stagedAs: "agentgateway-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "5397a0e236e68066b224f546c7e895840c6c31d574f0cdf2d9a14509cf575797"
+        bytes: 753
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/agentgateway-post.yaml"
+        stagedAs: "agentgateway-post.yaml"
+        role: "argo-cd-application"
+        sha256: "e58c711f821345dbdf242783fb2501ce3f2bbba99898d06864f712b60949ac34"
+        bytes: 810
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/agentgateway.yaml"
+        stagedAs: "agentgateway.yaml"
+        role: "argo-cd-application"
+        sha256: "02d3ad418cad6a193d6de85eaa5d666a8740c1aa430b40e46d943a6a7e56a826"
+        bytes: 1413
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "80f508cb17b5ea5ead4de9fb1c490bb83550a4667c1436a26ee3b7e4ad05609d"
+        bytes: 1170
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/aws-ebs-csi-driver.yaml"
+        stagedAs: "aws-ebs-csi-driver.yaml"
+        role: "argo-cd-application"
+        sha256: "515c747438139f18bdec4a18c39afe214d9b15de5fa4d0224e383384d3286ed5"
+        bytes: 3045
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/aws-efa.yaml"
+        stagedAs: "aws-efa.yaml"
+        role: "argo-cd-application"
+        sha256: "28cae6cca3926cfcda3d5845673b5aa52167acc7c4a70f55b0b074f81656a688"
+        bytes: 1837
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/gpu-operator-pre.yaml"
+        stagedAs: "gpu-operator-pre.yaml"
+        role: "argo-cd-application"
+        sha256: "d048ab55a207501e61be818758346df9280e86f0bec9e702d856b387a9d596b7"
+        bytes: 799
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/gpu-operator.yaml"
+        stagedAs: "gpu-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "d66fdb936fb4bc67914fd6dd4787501ba84e86446fe32e5ffdfebc2317232a9f"
+        bytes: 9055
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "6ab821297f3a1611128c499a4bb87467754f0ae83cdef833c3d5496f217752cb"
+        bytes: 1076
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "0693db8d1e357ea8fe700673d95bd937ebd5c7bb97efb83b347de10324463268"
+        bytes: 4181
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/nfd.yaml"
+        stagedAs: "nfd.yaml"
+        role: "argo-cd-application"
+        sha256: "637267c67a911bc6aacbe514a8e177fffec5100992daebeddbdd4829a91dab38"
+        bytes: 2121
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "11b8f0f38a617833432af197ed0622473da47ff73eaa7189935bbcfcb7a991f0"
+        bytes: 8511
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "c62907c578fa3786d3b50980a4165de7871b53c9fbb4296b70cbfbdf42223dd0"
+        bytes: 1345
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
+        stagedAs: "nvidia-dra-driver-gpu.yaml"
+        role: "argo-cd-application"
+        sha256: "56a7c10fa541eb42d5be34caff1d6effa2394a27ce766e08c52fec138d5aa922"
+        bytes: 1723
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/nvsentinel.yaml"
+        stagedAs: "nvsentinel.yaml"
+        role: "argo-cd-application"
+        sha256: "a7a40712ad244cdb385f0c2de8fa0f38a300a979a7ffd3a1de5c6b5c417a37cf"
+        bytes: 4929
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/prometheus-adapter.yaml"
+        stagedAs: "prometheus-adapter.yaml"
+        role: "argo-cd-application"
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
+      -
+        path: "examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "data/aicr-mirror-artifacts/gb300-eks-amazonlinux-inference/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "f31183c20b2321d66e2d8b8de62886f5bd2dff073bf06d3270639e5565a4e6e6"
+        bytes: 4210
+      -
+        path: "data/aicr-mirror-artifacts/gb300-eks-amazonlinux-inference/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "47cc7c4824388f5262d0a3430e2c8134d629e1de1c68d3867a1025b7565c195d"
+        bytes: 1645
+      -
+        path: "data/aicr-mirror-artifacts/gb300-eks-amazonlinux-inference/routes/dra-plugin-eviction.yaml"
+        stagedAs: "routes/dra-plugin-eviction.yaml"
+        role: "route: dra-plugin-eviction"
+        sha256: "e5186099c653720ab7b79b6d6c0bd39e1488dbb6e876057c27ee1ea15b7e3cd3"
+        bytes: 1971
+      -
+        path: "data/aicr-mirror-artifacts/gb300-eks-amazonlinux-inference/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "ab3b59db0355041b38701fbe556c8647982327e6c5ac846a1a84437a1faff647"
+        bytes: 5268
+      -
+        path: "data/aicr-mirror-artifacts/gb300-eks-amazonlinux-inference/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "ea3707775a4309eec0e57d2d45144b24463d2f6536de3a45685cbd0ef65db7aa"
+        bytes: 4304
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-eks-amazonlinux-inference/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:36759220008714a754ae7f88e52683340f0963b39504baf3ac4971a9140149b4"
+      plan: "data/aicr-mirror-artifacts/gb300-eks-amazonlinux-inference/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/gb300-eks-amazonlinux-inference/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

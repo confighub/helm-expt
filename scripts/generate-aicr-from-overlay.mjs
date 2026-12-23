@@ -20,7 +20,7 @@
 // What one entry goes through, in order:
 //   1. A verified AICR binary. Nothing runs an unverified binary.
 //   2. `aicr recipe --criteria-strict` with the overlay's own criteria.
-//   3. `aicr bundle --deployer argocd-helm`. AICR v1.0.0 refuses a bundle that
+//   3. `aicr bundle --deployer argocd-helm`. AICR refuses a bundle that
 //      lacks an input it needs, and says which. Two refusals are answered
 //      here, each with a value that is recorded with the refusal that asked
 //      for it. A missing system node selector takes the placeholder
@@ -49,7 +49,8 @@
 // when no verified binary is given or cached.
 //
 // Whether the AICR commands themselves use the network was not observed for
-// v0.21.0. It was observed for v1.0.0, and NETWORK_OBSERVATION below records
+// v0.21.0. It was observed for v1.0.0 and again for v1.5.0, and
+// NETWORK_OBSERVATION below records
 // what was seen. To repeat it on macOS, run this script under
 // `sandbox-exec -f <profile>` with a profile of `(version 1)`,
 // `(allow default)` and `(deny network*)`, and pass --binary.
@@ -95,8 +96,8 @@ import {
 // ---------------------------------------------------------------------------
 const AICR_RELEASE = {
   name: "NVIDIA AICR",
-  version: "v1.0.0",
-  commit: "82bccef69855c70e151f8b5e6ed9d04d70a30f81",
+  version: "v1.5.0",
+  commit: "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e",
   repository: "https://github.com/NVIDIA/aicr",
 };
 
@@ -104,10 +105,10 @@ const AICR_RELEASE = {
 // receipt of their offline verification. The generator reads the receipt and
 // refuses to run when it names another binary than the pin below.
 const AICR_PROVENANCE = {
-  receipt: "runs/aicr-provenance-v1-0-0/receipt.yaml",
-  checksumList: "examples/aicr/upstream-signatures/v1.0.0/aicr_checksums.txt",
-  binaryAttestation: "examples/aicr/upstream-signatures/v1.0.0/aicr-attestation.sigstore.json",
-  recipeCatalogSignature: "examples/aicr/upstream-signatures/v1.0.0/recipe-catalog.sigstore.json",
+  receipt: "runs/aicr-provenance-v1-5-0/receipt.yaml",
+  checksumList: "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt",
+  binaryAttestation: "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json",
+  recipeCatalogSignature: "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json",
 };
 
 // One row per `${os.platform()}-${os.arch()}` this generator has actually
@@ -117,9 +118,9 @@ const AICR_PROVENANCE = {
 // than trust an unverified download.
 const PLATFORM_PINS = {
   "darwin-arm64": {
-    assetName: "aicr_1.0.0_darwin_arm64.tar.gz",
-    assetSha256: "cb85cce54a82deb88e826c3e735c26e11a0863173b8aa5ff3ba4ebc2dc6af8b2",
-    binarySha256: "972da08e016b3ea779cc5f51eafa3a0024a4f052fbdfbc5ea55cd6524766b8fc",
+    assetName: "aicr_1.5.0_darwin_arm64.tar.gz",
+    assetSha256: "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d",
+    binarySha256: "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9",
   },
 };
 
@@ -127,7 +128,7 @@ const PLATFORM_PINS = {
 // a dated observation of one platform, and it is written into the mirror's
 // summary so the claim travels with the data.
 const NETWORK_OBSERVATION =
-  "On 2026-10-08, on darwin-arm64, the whole mirror was generated three times with all network access denied to the generator, the AICR binary and Helm. `aicr recipe list`, `aicr recipe`, `aicr bundle --deployer argocd-helm` and `helm template` completed for every mirrored overlay, and the runs produced the same bytes. No AICR command needed the network. Other platforms and other AICR commands were not observed.";
+  "On 2026-12-23, on darwin-arm64, the whole mirror was generated twice with all network access denied to the generator, the AICR binary and Helm. `aicr recipe list`, `aicr recipe`, `aicr bundle --deployer argocd-helm` and `helm template` completed for every mirrored overlay, and the two runs produced the same bytes. No AICR command needed the network. Other platforms and other AICR commands were not observed.";
 
 const PLANNED_OCI_BASE = "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt";
 const BUNDLE_CHART_NAME = "aicr-bundle";
@@ -172,7 +173,23 @@ const CLUSTER_SPECIFIC_RECIPE_REFUSALS = [
   {
     pattern: /requires configuration\.gke\.tcpxoInterfaces/,
     reason:
-      "AICR v1.0.0 refuses to generate this recipe without --gke-tcpxo-interfaces, the mapping of eight GPU network interfaces to the destination cluster's own network names. AICR documents that mapping as cluster-specific and fails closed without it. No value has been confirmed for this Catalog, so the overlay is not mirrored at this version.",
+      `AICR ${AICR_RELEASE.version} refuses to generate this recipe without --gke-tcpxo-interfaces, the mapping of eight GPU network interfaces to the destination cluster's own network names. AICR documents that mapping as cluster-specific and fails closed without it. No value has been confirmed for this Catalog, so the overlay is not mirrored at this version.`,
+  },
+];
+
+// A bundle refusal that no input answers for the argocd-helm deployer this
+// mirror uses. The overlay is left out of the mirror and the refusal is
+// recorded. Nothing here changes the deployer or the recipe to get past it.
+const UNANSWERED_BUNDLE_REFUSALS = [
+  {
+    pattern: /is an install-time secret, which only the helm deployer supports/,
+    reason:
+      `AICR ${AICR_RELEASE.version} refuses to write an argocd-helm bundle for this recipe, because one of its components takes an install-time secret that only AICR's helm deployer handles. Every mirrored entry is an argocd-helm bundle, so the overlay is not mirrored at this version.`,
+  },
+  {
+    pattern: /nodewright-customizations is in the bundle but network-operator is not/,
+    reason:
+      `AICR ${AICR_RELEASE.version} refuses to write this bundle, because the recipe carries nodewright-customizations without network-operator. The refusal asks for network-operator to be re-enabled, which is a change to the recipe and not an input. This mirror does not change a recipe, so the overlay is not mirrored at this version.`,
   },
 ];
 
@@ -452,7 +469,7 @@ function runPipeline(binaryPath, overlay, entryId, work) {
   }
   const recipePath = join(work, "recipe.yaml");
   const recipe = readYaml(recipePath);
-  // AICR v1.0.0 writes aicr.run/v1 for most recipes and aicr.run/v1beta2 for
+  // AICR v1.0.0 and v1.5.0 write aicr.run/v1 for most recipes and aicr.run/v1beta2 for
   // the ones that use a feature it still calls beta, such as a profile. Both
   // are recorded. Anything else means the release changed under the pin.
   check(
@@ -500,7 +517,11 @@ function runPipeline(binaryPath, overlay, entryId, work) {
     const answer = [SYSTEM_NODE_SELECTOR, KEYED_TOLERATION].find(
       (candidate) => candidate.refusal.test(observed) && !answers.some((given) => given.input === candidate.input),
     );
-    check(answer, `${overlay.name}: aicr bundle refused with an error this generator does not answer: ${observed}`);
+    if (!answer) {
+      const unanswered = UNANSWERED_BUNDLE_REFUSALS.find((row) => row.pattern.test(observed));
+      check(unanswered, `${overlay.name}: aicr bundle refused with an error this generator does not answer: ${observed}`);
+      return { mirrored: false, stage: "bundle", reason: unanswered.reason, observed };
+    }
     answers.push({ input: answer.input, flag: answer.flag, value: answer.value, observed });
     bundleArgs = [...bundleArgs, answer.flag, answer.value];
   }

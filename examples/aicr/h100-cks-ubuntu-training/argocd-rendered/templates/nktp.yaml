@@ -1,0 +1,244 @@
+---
+# Source: aicr-bundle/templates/nktp.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+    annotations:
+        argocd.argoproj.io/sync-wave: "9"
+    name: 'nktp'
+    namespace: argocd
+spec:
+    destination:
+        namespace: nktp
+        server: 'https://kubernetes.default.svc'
+    project: 'default'
+    source:
+        chart: nktp
+        helm:
+            values: |-
+                cluster_events:
+                  kubernetes:
+                    resources:
+                      requests:
+                        cpu: 100m
+                    tolerations:
+                    - operator: Exists
+                daemonset:
+                  kubernetes:
+                    resources:
+                      requests:
+                        cpu: 100m
+                    targetAllocator:
+                      resources:
+                        requests:
+                          cpu: 100m
+                      tolerations:
+                      - operator: Exists
+                gateway_logs:
+                  kubernetes:
+                    autoscaler:
+                      targetCPUUtilization: 231
+                    resources:
+                      requests:
+                        cpu: 50m
+                    tolerations:
+                    - operator: Exists
+                    volumeClaimTemplates: []
+                    volumeMounts:
+                    - mountPath: /etc/nktp/internal-tls/server
+                      name: internal-tls-server
+                      readOnly: true
+                  otelcol:
+                    config:
+                      exporters:
+                        otlp_grpc:
+                          sending_queue:
+                            storage: null
+                      extensions:
+                        file_storage/queue: null
+                      service:
+                        extensions:
+                        - health_check
+                gateway_metrics:
+                  kubernetes:
+                    autoscaler:
+                      targetCPUUtilization: 231
+                    resources:
+                      requests:
+                        cpu: 50m
+                    tolerations:
+                    - operator: Exists
+                    volumeClaimTemplates: []
+                    volumeMounts:
+                    - mountPath: /etc/nktp/internal-tls/server
+                      name: internal-tls-server
+                      readOnly: true
+                  otelcol:
+                    config:
+                      exporters:
+                        otlp_grpc:
+                          sending_queue:
+                            storage: null
+                      extensions:
+                        file_storage/queue: null
+                      service:
+                        extensions:
+                        - health_check
+                gateway_traces:
+                  kubernetes:
+                    autoscaler:
+                      targetCPUUtilization: 231
+                    resources:
+                      requests:
+                        cpu: 50m
+                    tolerations:
+                    - operator: Exists
+                    volumeClaimTemplates: []
+                    volumeMounts:
+                    - mountPath: /etc/nktp/internal-tls/server
+                      name: internal-tls-server
+                      readOnly: true
+                  otelcol:
+                    config:
+                      exporters:
+                        otlp_grpc:
+                          sending_queue:
+                            storage: null
+                      extensions:
+                        file_storage/queue: null
+                      service:
+                        extensions:
+                        - health_check
+                kube-state-metrics:
+                  deployments:
+                    cluster:
+                      kubernetes:
+                        resources:
+                          requests:
+                            cpu: 100m
+                        tolerations:
+                        - operator: Exists
+                    configuration:
+                      kubernetes:
+                        resources:
+                          requests:
+                            cpu: 100m
+                        tolerations:
+                        - operator: Exists
+                    networking:
+                      kubernetes:
+                        resources:
+                          requests:
+                            cpu: 100m
+                        tolerations:
+                        - operator: Exists
+                    storage:
+                      kubernetes:
+                        resources:
+                          requests:
+                            cpu: 100m
+                        tolerations:
+                        - operator: Exists
+                    unscheduled-pods:
+                      kubernetes:
+                        resources:
+                          requests:
+                            cpu: 100m
+                        tolerations:
+                        - operator: Exists
+                    workloads:
+                      kubernetes:
+                        resources:
+                          requests:
+                            cpu: 100m
+                        tolerations:
+                        - operator: Exists
+                  kubernetes:
+                    resources:
+                      requests:
+                        cpu: 25m
+                large_target_metrics:
+                  kubernetes:
+                    autoscaler:
+                      targetCPUUtilization: 283
+                    resources:
+                      requests:
+                        cpu: 125m
+                    targetAllocator:
+                      resources:
+                        requests:
+                          cpu: 100m
+                      tolerations:
+                      - operator: Exists
+                    tolerations:
+                    - operator: Exists
+                metrics-server:
+                  enabled: true
+                  tolerations:
+                  - operator: Exists
+                node-exporter:
+                  service:
+                    port: 9110
+                    targetPort: 9110
+                  tolerations:
+                  - operator: Exists
+                opentelemetry-kube-stack:
+                  crds:
+                    installPrometheus: false
+                  opentelemetry-operator:
+                    manager:
+                      featureGatesMap:
+                        operator.networkpolicy: false
+                    tolerations:
+                    - operator: Exists
+                otel-lgtm:
+                  enabled: true
+                  image:
+                    registry: docker.io
+                  tolerations:
+                  - operator: Exists
+                otelcol_image:
+                  registry: docker.io
+                priorityClass:
+                  preemptionPolicy: Never
+                watchdog:
+                  kubernetes:
+                    autoscaler:
+                      targetCPUUtilization: 200
+                    resources:
+                      requests:
+                        cpu: 25m
+                    targetAllocator:
+                      resources:
+                        requests:
+                          cpu: 100m
+                      tolerations:
+                      - operator: Exists
+                    tolerations:
+                    - operator: Exists
+                    volumeClaimTemplates: []
+                    volumeMounts:
+                    - mountPath: /etc/nktp/internal-tls/server
+                      name: internal-tls-server
+                      readOnly: true
+                  otelcol:
+                    config:
+                      exporters:
+                        otlp_grpc:
+                          sending_queue:
+                            queue_size: 8388608
+                            storage: null
+                      extensions:
+                        file_storage/queue: null
+                      service:
+                        extensions:
+                        - health_check
+        repoURL: https://helm.ngc.nvidia.com/nvidia
+        targetRevision: 0.2.0
+    syncPolicy:
+        automated:
+            prune: true
+            selfHeal: true
+        syncOptions:
+            - CreateNamespace=true
+            - ServerSideApply=true

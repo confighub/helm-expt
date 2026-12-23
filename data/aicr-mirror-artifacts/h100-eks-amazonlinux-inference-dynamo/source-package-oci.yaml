@@ -1,0 +1,36 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd-source-package"
+spec:
+  catalogEntry: "aicr-h100-eks-amazonlinux-inference-dynamo-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "h100-eks-amazonlinux-inference-dynamo"
+    entry: "examples/aicr/h100-eks-amazonlinux-inference-dynamo"
+    generationReceipt: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml"
+    platformDigest: "sha256:b1ab3e6b03f797c59426cc80cef20d1517930a6f6f93be9fb93ae64d5e7ea112"
+  artifact:
+    role: "source-package"
+    format: "helm-chart-oci"
+    artifactType: "application/vnd.cncf.helm.config.v1+json"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-amazonlinux-inference-dynamo/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:a7bed801ca0b17890568913579af3ccb46cf8fba951cd44ff086f54d002ac39e"
+    layerDigest: "sha256:83886e16eda4bc24abb9028ef5afbd89b48996f5827122d99c4c2b6203286b15"
+    layerBytes: 1057383
+    layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    fileCount: 74
+    files:
+      inventory: "examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-helm-bundle-checksums.txt"
+      inventorySha256: "c15697387839bf93edb31a0b47eaa35225377d81c8d2fa716c92d70c6aca479b"
+    reproducible: true
+  contents:
+    statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/h100-eks-amazonlinux-inference-dynamo/source-package-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

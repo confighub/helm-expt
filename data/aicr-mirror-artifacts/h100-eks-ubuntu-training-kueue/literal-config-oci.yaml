@@ -1,0 +1,184 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-h100-eks-ubuntu-training-kueue-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-h100-eks-ubuntu-training-kueue-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "h100-eks-ubuntu-training-kueue"
+    entry: "examples/aicr/h100-eks-ubuntu-training-kueue"
+    generationReceipt: "examples/aicr/h100-eks-ubuntu-training-kueue/generation-receipt.yaml"
+    platformDigest: "sha256:153ac6c4280ea50ced06f12d5cc82b298d90c66b2685fc5da985ddc8afb14cb4"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-h100-eks-ubuntu-training-kueue-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:6e907bd8797c9e291ad739098e84da0678807f8e74247188aff31d2f0cd17462"
+    layerDigest: "sha256:2726ec1909489b179e60b99f9ed227ad126733e6d3b9c56c35d1e9fe9bc794d5"
+    layerBytes: 92700
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 19
+    fileCount: 24
+    files:
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "f19463844d3f95daf6b2bfdb5854b700a6dff05c2c46570efcd254d853dfdb31"
+        bytes: 1168
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/aws-ebs-csi-driver.yaml"
+        stagedAs: "aws-ebs-csi-driver.yaml"
+        role: "argo-cd-application"
+        sha256: "515c747438139f18bdec4a18c39afe214d9b15de5fa4d0224e383384d3286ed5"
+        bytes: 3045
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/aws-efa.yaml"
+        stagedAs: "aws-efa.yaml"
+        role: "argo-cd-application"
+        sha256: "28cae6cca3926cfcda3d5845673b5aa52167acc7c4a70f55b0b074f81656a688"
+        bytes: 1837
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/gpu-operator.yaml"
+        stagedAs: "gpu-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "93abc65385cb65b47d32faae624473b559b72621d443d3fe6e3d859985907cfd"
+        bytes: 8994
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "6ab821297f3a1611128c499a4bb87467754f0ae83cdef833c3d5496f217752cb"
+        bytes: 1076
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "0693db8d1e357ea8fe700673d95bd937ebd5c7bb97efb83b347de10324463268"
+        bytes: 4181
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/kueue-post.yaml"
+        stagedAs: "kueue-post.yaml"
+        role: "argo-cd-application"
+        sha256: "2a6ea74ec0180519aedbd030dffb3f85c0a1b62a12ddf17d9b735993d1b86c14"
+        bytes: 781
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/kueue.yaml"
+        stagedAs: "kueue.yaml"
+        role: "argo-cd-application"
+        sha256: "90797687f09c82684a1fa3903f1188583b4ce0e09c4eee42bdbc4fa27b93e0dc"
+        bytes: 4751
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/nfd.yaml"
+        stagedAs: "nfd.yaml"
+        role: "argo-cd-application"
+        sha256: "637267c67a911bc6aacbe514a8e177fffec5100992daebeddbdd4829a91dab38"
+        bytes: 2121
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "11b8f0f38a617833432af197ed0622473da47ff73eaa7189935bbcfcb7a991f0"
+        bytes: 8511
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/nodewright-customizations.yaml"
+        stagedAs: "nodewright-customizations.yaml"
+        role: "argo-cd-application"
+        sha256: "a8060083808b39ea0371b76068ab905e85c9dc523e8631733deaeeaa1a540160"
+        bytes: 823
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "c62907c578fa3786d3b50980a4165de7871b53c9fbb4296b70cbfbdf42223dd0"
+        bytes: 1345
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
+        stagedAs: "nvidia-dra-driver-gpu.yaml"
+        role: "argo-cd-application"
+        sha256: "d83600f9e9ffd398c88b60f1e320eacdc4c5a7098494e3c67c326969ef9a6224"
+        bytes: 1740
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/nvsentinel.yaml"
+        stagedAs: "nvsentinel.yaml"
+        role: "argo-cd-application"
+        sha256: "ddf8845cee375665b5a0c08b3e59275642f4a63b3019b3d55a1163eddf07cff4"
+        bytes: 4685
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/prometheus-adapter.yaml"
+        stagedAs: "prometheus-adapter.yaml"
+        role: "argo-cd-application"
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates/topograph.yaml"
+        stagedAs: "topograph.yaml"
+        role: "argo-cd-application"
+        sha256: "c7355e9ef9d0eda62afa691d7b7792ad64c3852e93ffe269472b6096fdedbd83"
+        bytes: 1647
+      -
+        path: "data/aicr-mirror-artifacts/h100-eks-ubuntu-training-kueue/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "cab266e92d6a660edd73f0d4e4eedef8e8176fb7fd8ae8cabcaee168254912e6"
+        bytes: 3509
+      -
+        path: "data/aicr-mirror-artifacts/h100-eks-ubuntu-training-kueue/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "26ba51dd8283766bb04e6abb26b6d34833f0abbb34a11a992e599ccc19f79815"
+        bytes: 1452
+      -
+        path: "data/aicr-mirror-artifacts/h100-eks-ubuntu-training-kueue/routes/dra-plugin-eviction.yaml"
+        stagedAs: "routes/dra-plugin-eviction.yaml"
+        role: "route: dra-plugin-eviction"
+        sha256: "f99d0f9f3400db46996e85955ea59b4b16ec3f0b274329d605ca69eb73f0081d"
+        bytes: 1968
+      -
+        path: "data/aicr-mirror-artifacts/h100-eks-ubuntu-training-kueue/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "5687c453e6b67f2a6dcdac7d816d2f8bf490bfb09a12639e80c32bff3885b5f5"
+        bytes: 5146
+      -
+        path: "data/aicr-mirror-artifacts/h100-eks-ubuntu-training-kueue/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "0359eb829090d7ba7ea098351b932a0fbda0d129df1d42c115e87a0072ef7f55"
+        bytes: 4124
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-kueue/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:f096d9d93423bf6e10ed68e49c91a3c4065e9d1f5d7e29e41452e2243a6842d3"
+      plan: "data/aicr-mirror-artifacts/h100-eks-ubuntu-training-kueue/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/h100-eks-ubuntu-training-kueue/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

@@ -6,6 +6,16 @@ the chart deployment as a whole. The bundle's `repoURL` defaults
 to the registry it was pushed to; override with `--set
 repoURL=oci://mirror` when deploying from a different registry.
 
+## Before You Upgrade
+
+Upgrading an existing installation? The components below need action before
+this bundle is applied over them. [UPGRADING.md](UPGRADING.md) has the steps
+for the `argocd-helm` deployer. A fresh install can skip this.
+
+| Component | Verdict | Applies when upgrading from |
+|-----------|---------|-----------------------------|
+| k8s-nim-operator-ocp | manual | `>=3.1.0 <3.1.4` |
+
 ## Deploy
 
 `<your-registry>/<path>` below is the **parent namespace** you
@@ -59,4 +69,5 @@ Child Application deployer options are install-time overridable:
   prune/selfHeal.
 
 `cascadeDelete` is bundle-time only (finalizers cannot round-trip as
-a template expression): `aicr bundle --set deployer:cascadeDelete=true`.
+a template expression): `aicr bundle --argocd-cascade-delete`. Child
+sync retry is bundle-time only too: `aicr bundle --argocd-sync-retry-limit`.

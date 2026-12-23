@@ -1,30 +1,30 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-kind-v1-0-0-argocd-source-package"
+  name: "aicr-kind-v1-5-0-argocd-source-package"
 spec:
-  catalogEntry: "aicr-kind-v1-0-0-argocd"
+  catalogEntry: "aicr-kind-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "kind"
     entry: "examples/aicr/kind"
     generationReceipt: "examples/aicr/kind/generation-receipt.yaml"
-    platformDigest: "sha256:043cf86d270dd456708fe623b6cf71eb7e3fec3e4580253f06a0c8e1c2d78306"
+    platformDigest: "sha256:2813fb5126ef67d551511e12a3b2e8de80a01052c0d86b19d13b4d6b53f079cb"
   artifact:
     role: "source-package"
     format: "helm-chart-oci"
     artifactType: "application/vnd.cncf.helm.config.v1+json"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-kind/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:7f799a67a3fb4171c4d3ce3f3bd1dce68ea765087ac73302d30751a9ccd6016e"
-    layerDigest: "sha256:68f2465d66bc0017a50cc06b3c587e321e65c6910bac664adf5a43e9eaf04576"
-    layerBytes: 191521
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-kind/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:9f942d7820a99b7fcfbd5d3ccbec362c0cb146095875bad5dbf0244c9490d71f"
+    layerDigest: "sha256:8dafe9319d3bcd629557ad8631d0f3fd96e054586d2ace55153ef5dd03a7bcc5"
+    layerBytes: 273451
     layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
-    fileCount: 45
+    fileCount: 49
     files:
       inventory: "examples/aicr/kind/argocd-helm-bundle-checksums.txt"
-      inventorySha256: "6b528a5e35c5719107db3966a65a6e74e1df9dc0a0f9baf8dffed08688286ff0"
+      inventorySha256: "1eac6d378836104af830a82d09fd5aa8a42a051a312115d6541f5f97167491e6"
     reproducible: true
   contents:
     statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."

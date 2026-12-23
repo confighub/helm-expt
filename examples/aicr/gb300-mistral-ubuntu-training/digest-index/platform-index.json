@@ -1,0 +1,143 @@
+{
+  "apiVersion": "catalog.confighub.com/v1alpha1",
+  "kind": "AICRPlatformDigestIndex",
+  "metadata": {
+    "name": "aicr-gb300-mistral-ubuntu-training-v1-5-0-digest-index"
+  },
+  "spec": {
+    "platformDigest": "sha256:bcd5d7601042c2bb02430cca039a32f61bd8b811cc508e41ccfd2275652c1ed8",
+    "source": {
+      "binarySha256": "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9",
+      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
+      "commit": "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e",
+      "name": "NVIDIA AICR",
+      "provenance": {
+        "binaryAttestation": "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json",
+        "checksumList": "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt",
+        "receipt": "runs/aicr-provenance-v1-5-0/receipt.yaml",
+        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
+      },
+      "releaseAsset": {
+        "name": "aicr_1.5.0_darwin_arm64.tar.gz",
+        "sha256": "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
+      },
+      "repository": "https://github.com/NVIDIA/aicr",
+      "version": "v1.5.0"
+    },
+    "criteria": {
+      "accelerator": "gb300",
+      "intent": "training",
+      "os": "ubuntu",
+      "platform": "any",
+      "service": "mistral"
+    },
+    "transports": [],
+    "members": [
+      {
+        "component": "aicr-stack",
+        "role": "platform-root",
+        "syncWave": null,
+        "payloadSha256": "22af5304918497c21686fd1981174663f29d71c02c182d43c14cfd240584c88e",
+        "payloadPath": "payloads/aicr-stack-22af5304918497c21686fd1981174663f29d71c02c182d43c14cfd240584c88e.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-mistral-ubuntu-training-components/aicr-stack:payload-22af5304918497c21686fd1981174663f29d71c02c182d43c14cfd240584c88e"
+      },
+      {
+        "component": "cert-manager",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075",
+        "payloadPath": "payloads/cert-manager-aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-mistral-ubuntu-training-components/cert-manager:payload-aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075"
+      },
+      {
+        "component": "k8s-ephemeral-storage-metrics",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620",
+        "payloadPath": "payloads/k8s-ephemeral-storage-metrics-8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-mistral-ubuntu-training-components/k8s-ephemeral-storage-metrics:payload-8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620"
+      },
+      {
+        "component": "kai-scheduler",
+        "role": "component-application",
+        "syncWave": 1,
+        "payloadSha256": "040762df0ad1e37e784d4ab52e369d36526f97385aa4f30a849f72c5caac2961",
+        "payloadPath": "payloads/kai-scheduler-040762df0ad1e37e784d4ab52e369d36526f97385aa4f30a849f72c5caac2961.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-mistral-ubuntu-training-components/kai-scheduler:payload-040762df0ad1e37e784d4ab52e369d36526f97385aa4f30a849f72c5caac2961"
+      },
+      {
+        "component": "kube-prometheus-stack",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "c10812d9bf4026da2aba7dd5e3b72dd0835a5c8aa6f0afa0d114782f123ea1b8",
+        "payloadPath": "payloads/kube-prometheus-stack-c10812d9bf4026da2aba7dd5e3b72dd0835a5c8aa6f0afa0d114782f123ea1b8.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-mistral-ubuntu-training-components/kube-prometheus-stack:payload-c10812d9bf4026da2aba7dd5e3b72dd0835a5c8aa6f0afa0d114782f123ea1b8"
+      },
+      {
+        "component": "nktp",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "1b27442d364193252b239af6339efa512e990b7a97aa92352cafa3d481366353",
+        "payloadPath": "payloads/nktp-1b27442d364193252b239af6339efa512e990b7a97aa92352cafa3d481366353.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-mistral-ubuntu-training-components/nktp:payload-1b27442d364193252b239af6339efa512e990b7a97aa92352cafa3d481366353"
+      },
+      {
+        "component": "nodewright-customizations",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "c2a4505b3adc59b89986b1718ede63ece4479d98e56ecc34f23532bcf1581e12",
+        "payloadPath": "payloads/nodewright-customizations-c2a4505b3adc59b89986b1718ede63ece4479d98e56ecc34f23532bcf1581e12.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-mistral-ubuntu-training-components/nodewright-customizations:payload-c2a4505b3adc59b89986b1718ede63ece4479d98e56ecc34f23532bcf1581e12"
+      },
+      {
+        "component": "nodewright-operator",
+        "role": "component-application",
+        "syncWave": 1,
+        "payloadSha256": "de90625afaacd78a6fa16ec75501cf399a3d81fc41505d95149afa507455e8ab",
+        "payloadPath": "payloads/nodewright-operator-de90625afaacd78a6fa16ec75501cf399a3d81fc41505d95149afa507455e8ab.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-mistral-ubuntu-training-components/nodewright-operator:payload-de90625afaacd78a6fa16ec75501cf399a3d81fc41505d95149afa507455e8ab"
+      },
+      {
+        "component": "nvidia-dra-driver-gpu",
+        "role": "component-application",
+        "syncWave": 1,
+        "payloadSha256": "b03bdb573b0d1b49f16c693287ae72b667d682f578b91e4209e6199835c6ed7f",
+        "payloadPath": "payloads/nvidia-dra-driver-gpu-b03bdb573b0d1b49f16c693287ae72b667d682f578b91e4209e6199835c6ed7f.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-mistral-ubuntu-training-components/nvidia-dra-driver-gpu:payload-b03bdb573b0d1b49f16c693287ae72b667d682f578b91e4209e6199835c6ed7f"
+      },
+      {
+        "component": "nvsentinel",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "87532a7d00694f50e47f5c9558695232ad9b0ae0eb298e1bc7a7c44b5371135b",
+        "payloadPath": "payloads/nvsentinel-87532a7d00694f50e47f5c9558695232ad9b0ae0eb298e1bc7a7c44b5371135b.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-mistral-ubuntu-training-components/nvsentinel:payload-87532a7d00694f50e47f5c9558695232ad9b0ae0eb298e1bc7a7c44b5371135b"
+      },
+      {
+        "component": "prometheus-operator-crds",
+        "role": "component-application",
+        "syncWave": 1,
+        "payloadSha256": "d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c",
+        "payloadPath": "payloads/prometheus-operator-crds-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-mistral-ubuntu-training-components/prometheus-operator-crds:payload-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c"
+      }
+    ],
+    "aggregate": {
+      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-mistral-ubuntu-training-digest-index:platform-bcd5d7601042c2bb02430cca039a32f61bd8b811cc508e41ccfd2275652c1ed8",
+      "type": "target-neutral-index-published-only-after-member-manifest-digests-are-observed"
+    },
+    "boundary": {
+      "configPlaneOnly": true,
+      "publication": "not-recorded-in-this-index",
+      "publicationReceipts": "runs/aicr-mirror-artifacts/gb300-mistral-ubuntu-training",
+      "gpuWorkloadsProven": false,
+      "secretValuesIncluded": false,
+      "liveRegistryPublicationClaimed": false,
+      "statement": "This index pins config-plane content by digest. No GPU workload ran to produce or verify it; workload-plane claims stay absent rather than implied."
+    }
+  },
+  "status": {
+    "result": "compiled-offline",
+    "liveRegistryPublicationClaimed": false
+  }
+}

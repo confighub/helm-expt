@@ -2,16 +2,15 @@
 ---
 gc:
   enable: true
-  nodeSelector:
-    nodeGroup: system-worker
   tolerations:
     - operator: Exists
 master:
   enable: true
-  nodeSelector:
-    nodeGroup: system-worker
   tolerations:
     - operator: Exists
+postDeleteCleanup: false
+prometheus:
+  enable: true
 topologyUpdater:
   createCRDs: true
   enable: true
@@ -27,8 +26,42 @@ topologyUpdater:
       key: nvidia.com/gpu
       operator: Exists
 worker:
+  config:
+    core:
+      noPublishFeatures:
+        - cpu.*
+        - kernel.config
+        - kernel.enabledmodule
+        - kernel.kvm
+        - kernel.selinux
+        - kernel.version
+        - local.*
+        - memory.*
+        - network.*
+        - pci.*
+        - storage.*
+        - system.*
+        - usb.*
+    sources:
+      custom:
+        - labels:
+            feature.node.kubernetes.io/pci-15b3.present: "true"
+          matchFeatures:
+            - feature: pci.device
+              matchExpressions:
+                device:
+                  op: In
+                  value:
+                    - 101c
+                    - 101e
+                vendor:
+                  op: In
+                  value:
+                    - 15b3
+          name: nvidia-ib-vfs
   enable: true
   tolerations:
+    - operator: Exists
     - effect: NoSchedule
       key: nvidia.com/gpu
       operator: Exists

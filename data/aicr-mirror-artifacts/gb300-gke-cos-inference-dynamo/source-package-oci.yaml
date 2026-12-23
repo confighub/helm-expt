@@ -1,0 +1,36 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-gb300-gke-cos-inference-dynamo-v1-5-0-argocd-source-package"
+spec:
+  catalogEntry: "aicr-gb300-gke-cos-inference-dynamo-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "gb300-gke-cos-inference-dynamo"
+    entry: "examples/aicr/gb300-gke-cos-inference-dynamo"
+    generationReceipt: "examples/aicr/gb300-gke-cos-inference-dynamo/generation-receipt.yaml"
+    platformDigest: "sha256:11d3f647847a5dd836939757bbafe62dff28aae7cb52fbb75719f3dfaab012c7"
+  artifact:
+    role: "source-package"
+    format: "helm-chart-oci"
+    artifactType: "application/vnd.cncf.helm.config.v1+json"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-inference-dynamo/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:7f7f96feaf0b9e87195256ee864508cef68f6b245746ad46d0389bf3b5242a83"
+    layerDigest: "sha256:c0b5d2dc7cb8969328a3ac0eed8a281ee8050f45df7d9be09dc897db36818bde"
+    layerBytes: 1077351
+    layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    fileCount: 80
+    files:
+      inventory: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-helm-bundle-checksums.txt"
+      inventorySha256: "e01c5ffb79a201cd366b24d892abcfdd2c1bd33d56e1748f729114d9c25c6b59"
+    reproducible: true
+  contents:
+    statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/gb300-gke-cos-inference-dynamo/source-package-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

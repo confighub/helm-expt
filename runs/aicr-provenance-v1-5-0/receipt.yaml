@@ -1,0 +1,89 @@
+apiVersion: "catalog.confighub.com/v1alpha1"
+kind: "AicrUpstreamProvenanceReceipt"
+metadata:
+  name: "aicr-v1-5-0-provenance"
+spec:
+  observedAt: "2026-12-23T19:45:58.543Z"
+  upstream:
+    project: "NVIDIA AICR"
+    version: "v1.5.0"
+    commit: "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e"
+    archive: "aicr_1.5.0_darwin_arm64.tar.gz"
+    archiveSha256: "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
+    checksumList: "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt"
+    checksumListSha256: "a8f95bba08b797e49867af94e9632f7591f6d40bd14598593f1f8be7c4ef2cdf"
+  toolchain:
+    verifier: "gcr.io/projectsigstore/cosign@sha256:d91bc4e7e95e8d2f549c747a72dc174f90579e410a1695f57f686674f84ce849"
+    execution: "container with network disabled"
+    trustedRoot: "examples/aicr/upstream-signatures/trusted_root.json"
+    trustedRootSha256: "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66"
+  recipeCatalog:
+    bundle: "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
+    bundleSha256: "0e57e4d4df9798bb2307528d796f49c99fdd109bc65c1b86daf1e162093301cd"
+    attestedSha256: "1d4fdcb14d233342c12aa5c3095d3cdeac88f8518340ffa2727d0949312bf79a"
+    recomputedSha256: "1d4fdcb14d233342c12aa5c3095d3cdeac88f8518340ffa2727d0949312bf79a"
+    retainedParts:
+      -
+        file: "registry.yaml"
+        sha256: "3c3426e3ace1bf964633f97465d8c994357d617b4a61357d7dcddebb137dd6b5"
+        bytes: 112896
+      -
+        file: "catalog.yaml"
+        sha256: "2e964f72b21891927c97469a15020f7375aa052e7046ba022ac9daa15acbc354"
+        bytes: 25158
+    algorithm: "sha256 over u64be(len(registry.yaml)) || registry.yaml || u64be(len(validators/catalog.yaml)) || validators/catalog.yaml"
+  binary:
+    bundle: "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json"
+    bundleSha256: "43883fc6d6ef489115a817fbb102d000ea13eddfa555bae1ead21beb34ec3b76"
+    attestedSha256: "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9"
+    downloadedBinarySha256: "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9"
+  sbom:
+    path: "examples/aicr/upstream-signatures/v1.5.0/aicr_1.5.0_darwin_arm64.sbom.json"
+    sha256: "8fa307eb0969e852dc332a4a4af6e789f52dc5d2402497e47314be8e5d05d7c3"
+    bundle: "examples/aicr/upstream-signatures/v1.5.0/aicr_1.5.0_darwin_arm64.sbom.json.sigstore.json"
+    bundleSha256: "79f4542d4114f0ba7cae949d7bbb2fb74f2a28c1f979be72e6f473fac80546c0"
+    attestedSha256: "8fa307eb0969e852dc332a4a4af6e789f52dc5d2402497e47314be8e5d05d7c3"
+  signature:
+    signerIdentity: "https://github.com/NVIDIA/aicr/.github/workflows/on-tag.yaml@refs/tags/v1.5.0"
+    oidcIssuer: "https://token.actions.githubusercontent.com"
+    recipeCatalog:
+      mediaType: "application/vnd.dev.sigstore.bundle.v0.3+json"
+      predicateType: "https://slsa.dev/provenance/v1"
+      transparencyLog:
+        kind: "hashedrekord"
+        version: "0.0.2"
+        carriesIntegratedTime: false
+      signedTimestampCount: 1
+    binary:
+      mediaType: "application/vnd.dev.sigstore.bundle.v0.3+json"
+      predicateType: "https://slsa.dev/provenance/v1"
+      transparencyLog:
+        kind: "hashedrekord"
+        version: "0.0.2"
+        carriesIntegratedTime: false
+      signedTimestampCount: 1
+    sbom:
+      mediaType: "application/vnd.dev.sigstore.bundle.v0.3+json"
+      predicateType: "https://slsa.dev/provenance/v1"
+      transparencyLog:
+        kind: "hashedrekord"
+        version: "0.0.2"
+        carriesIntegratedTime: false
+      signedTimestampCount: 1
+  result:
+    recipeCatalogSignature: "pass"
+    binaryAttestation: "pass"
+    sbomAttestation: "pass"
+    archiveChecksum: "pass"
+    networkDisabled: true
+    wrongIdentityRefused: true
+  limits:
+    - "The binary attestation covers the exact CLI binary, not the generated recipe or bundle."
+    - "The SBOM attestation covers the retained SBOM file, not the generated recipe or bundle."
+    - "The recipe-catalog signature covers the retained component registry and validator catalog, not every overlay in the AICR repository."
+    - "The retained output is bound separately by its checksums and digest index."
+    - "No cluster, cloud account, GPU, model, or ConfigHub organization was used by this provenance run."
+status:
+  result: "pass"
+  offlineSignatureVerification: "pass"
+  negativeControl: "pass"

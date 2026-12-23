@@ -1,0 +1,36 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-l4-any-v1-5-0-argocd-source-package"
+spec:
+  catalogEntry: "aicr-l4-any-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "l4-any"
+    entry: "examples/aicr/l4-any"
+    generationReceipt: "examples/aicr/l4-any/generation-receipt.yaml"
+    platformDigest: "sha256:49678d1c220736acd52bca27a755d90a7027efdecb28a1e70a559b1dd782f7ec"
+  artifact:
+    role: "source-package"
+    format: "helm-chart-oci"
+    artifactType: "application/vnd.cncf.helm.config.v1+json"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-l4-any/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:96ae0547346edd19fd6093adfdf5708e84f0edfd6bdc539737cfc6398b2be8f0"
+    layerDigest: "sha256:0aef20b271ae53590a2857c93132679a6f81c7250e51f3ae03a584b2c4275f64"
+    layerBytes: 266283
+    layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    fileCount: 47
+    files:
+      inventory: "examples/aicr/l4-any/argocd-helm-bundle-checksums.txt"
+      inventorySha256: "e46e5628fa84ad984639d1d191faf7d573a2ed8c9ee3f5e7c2072a59439f55e1"
+    reproducible: true
+  contents:
+    statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/l4-any/source-package-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

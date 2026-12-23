@@ -1,0 +1,202 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-gb300-gke-cos-inference-dynamo-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-gb300-gke-cos-inference-dynamo-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "gb300-gke-cos-inference-dynamo"
+    entry: "examples/aicr/gb300-gke-cos-inference-dynamo"
+    generationReceipt: "examples/aicr/gb300-gke-cos-inference-dynamo/generation-receipt.yaml"
+    platformDigest: "sha256:11d3f647847a5dd836939757bbafe62dff28aae7cb52fbb75719f3dfaab012c7"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-gb300-gke-cos-inference-dynamo-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:97a4559be24f8da9b867888c066fe38f609e112913f74badea3d02e165f44f82"
+    layerDigest: "sha256:7ad56de849e70b856b4800b16801fb0ddd1e6a65eeae213c0e350bd2b6819380"
+    layerBytes: 92188
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 22
+    fileCount: 27
+    files:
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/agentgateway-crds-post.yaml"
+        stagedAs: "agentgateway-crds-post.yaml"
+        role: "argo-cd-application"
+        sha256: "6d8a0c4c80d00afa68ad4e11fb676d05cd1cd293936468d71ba929ab801b8f48"
+        bytes: 823
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/agentgateway-crds.yaml"
+        stagedAs: "agentgateway-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "5397a0e236e68066b224f546c7e895840c6c31d574f0cdf2d9a14509cf575797"
+        bytes: 753
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/agentgateway-post.yaml"
+        stagedAs: "agentgateway-post.yaml"
+        role: "argo-cd-application"
+        sha256: "e631012394f466578a08894939843cfef50bc64452364c2663d6a7be518b767f"
+        bytes: 809
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/agentgateway.yaml"
+        stagedAs: "agentgateway.yaml"
+        role: "argo-cd-application"
+        sha256: "02d3ad418cad6a193d6de85eaa5d666a8740c1aa430b40e46d943a6a7e56a826"
+        bytes: 1413
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "65f3c6592b6a1148e99597d9e6491f27723645ce588e6cd96c77d75a0331cbf7"
+        bytes: 1168
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/dynamo-platform.yaml"
+        stagedAs: "dynamo-platform.yaml"
+        role: "argo-cd-application"
+        sha256: "62a7fa3d8f20d669a52f687678ab66c8772e88c39effe055bf6fdb91d34bdb12"
+        bytes: 1874
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/gcp-driver-installer.yaml"
+        stagedAs: "gcp-driver-installer.yaml"
+        role: "argo-cd-application"
+        sha256: "a30dd623514ead069fc6608d7b1967003c027c515a02c4beabddb6bf4a0224d9"
+        bytes: 809
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/gpu-operator-pre.yaml"
+        stagedAs: "gpu-operator-pre.yaml"
+        role: "argo-cd-application"
+        sha256: "0ac4371f3af574da37203b43c4b7165bd8824b8f0b1820faac09d7bad0246c70"
+        bytes: 798
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/gpu-operator.yaml"
+        stagedAs: "gpu-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "de6bd1cba5c771cbe050ec6ec699e12fd64a2693f037a3325823c2c2813311db"
+        bytes: 9162
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/grove.yaml"
+        stagedAs: "grove.yaml"
+        role: "argo-cd-application"
+        sha256: "d633e91781939e478564894110628ace57d167374ca888dd9db5eaa6b717836e"
+        bytes: 846
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "017da37d0cf9abaaf90607185e63c38843d081afb71562afac349b0a781d6f05"
+        bytes: 1183
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "77887eaddc5d5b0dc144cf5ed6b3a44f884f828334c749decac1d48bf85bf1ba"
+        bytes: 4877
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/nfd.yaml"
+        stagedAs: "nfd.yaml"
+        role: "argo-cd-application"
+        sha256: "637267c67a911bc6aacbe514a8e177fffec5100992daebeddbdd4829a91dab38"
+        bytes: 2121
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "0f1b53ef56d106645f0ce5ed4d1a620fe66272e00dba5ef59b2d54f2159e7b60"
+        bytes: 8409
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/nodewright-customizations.yaml"
+        stagedAs: "nodewright-customizations.yaml"
+        role: "argo-cd-application"
+        sha256: "e73cd32e3b98848e801acf2ceb952ee6c56087ba5cc909b97b82a39f43fc7ad2"
+        bytes: 823
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "0f01cca44a54c730e4f7fb86b42a3f9f92faabd7fabfba812c842f51d8c48f36"
+        bytes: 1467
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
+        stagedAs: "nvidia-dra-driver-gpu.yaml"
+        role: "argo-cd-application"
+        sha256: "2addb2439ed35c7e2ffc112c930107fa45180d1fccd961e432bbea8dfa586d06"
+        bytes: 1749
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/nvsentinel.yaml"
+        stagedAs: "nvsentinel.yaml"
+        role: "argo-cd-application"
+        sha256: "c7b03deb5c9bed99ae64a134a28b6d887d3e111fc29022a35fe7a14c02b92455"
+        bytes: 4731
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/prometheus-adapter.yaml"
+        stagedAs: "prometheus-adapter.yaml"
+        role: "argo-cd-application"
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
+      -
+        path: "examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "data/aicr-mirror-artifacts/gb300-gke-cos-inference-dynamo/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "13c7bc76f27a780065a64453520cc98d1e7c03b6ea40fdf7af24113162c7f5d7"
+        bytes: 4245
+      -
+        path: "data/aicr-mirror-artifacts/gb300-gke-cos-inference-dynamo/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "bba7338bb1e4a66525b400e1ff873926657e51f0b781436919fe0643db0f9cce"
+        bytes: 1452
+      -
+        path: "data/aicr-mirror-artifacts/gb300-gke-cos-inference-dynamo/routes/dra-plugin-eviction.yaml"
+        stagedAs: "routes/dra-plugin-eviction.yaml"
+        role: "route: dra-plugin-eviction"
+        sha256: "0aa436eb39c6e8c7fa108fef3fb5223c7205de7a9ed6f9f0ca311e084273a5a7"
+        bytes: 1968
+      -
+        path: "data/aicr-mirror-artifacts/gb300-gke-cos-inference-dynamo/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "cc421a83e11b0fee21932a1963b476e3871c3f940342dc55b473d57bc25ed72b"
+        bytes: 5275
+      -
+        path: "data/aicr-mirror-artifacts/gb300-gke-cos-inference-dynamo/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "eee45db81e9f662c58345a86fe24ada4e9f5a991285f0d15eab3e34a4f7855ff"
+        bytes: 4493
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-inference-dynamo/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:7f7f96feaf0b9e87195256ee864508cef68f6b245746ad46d0389bf3b5242a83"
+      plan: "data/aicr-mirror-artifacts/gb300-gke-cos-inference-dynamo/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/gb300-gke-cos-inference-dynamo/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

@@ -5,8 +5,13 @@ operatorGroup:
   name: network-operator-group
   targetNamespaces: []
 subscription:
-  channel: v24.7
-  installPlanApproval: Automatic
-  name: nvidia-network-operator-certified
+  channel: v26.7
+  name: nvidia-network-operator
+  pin:
+    channel: v26.7
+    csv: nvidia-network-operator.v26.7.1
+    package: nvidia-network-operator
+    source: certified-operators
+    sourceNamespace: openshift-marketplace
   source: certified-operators
   sourceNamespace: openshift-marketplace

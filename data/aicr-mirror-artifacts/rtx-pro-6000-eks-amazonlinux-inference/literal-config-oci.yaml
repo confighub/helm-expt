@@ -1,0 +1,184 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-rtx-pro-6000-eks-amazonlinux-inference-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-rtx-pro-6000-eks-amazonlinux-inference-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "rtx-pro-6000-eks-amazonlinux-inference"
+    entry: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference"
+    generationReceipt: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/generation-receipt.yaml"
+    platformDigest: "sha256:124e05c1dcfa1cd7abf6d76cc2551da41e8973bf079921974d7472541a6c0717"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-rtx-pro-6000-eks-amazonlinux-inference-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:abd0a7c428a861fceb1ab54562e77b45b49956839e4a555df9558b4b994a1f0b"
+    layerDigest: "sha256:37ddc0083dc3d0466a82d536bb07a71a3dd0b997448cea24327d6f364f78ed7f"
+    layerBytes: 89116
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 19
+    fileCount: 24
+    files:
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/agentgateway-crds-post.yaml"
+        stagedAs: "agentgateway-crds-post.yaml"
+        role: "argo-cd-application"
+        sha256: "5817f887f04537107ff74031bbde15605eafd6dc158fdd7d8327f0ff350bb6a0"
+        bytes: 831
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/agentgateway-crds.yaml"
+        stagedAs: "agentgateway-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "5397a0e236e68066b224f546c7e895840c6c31d574f0cdf2d9a14509cf575797"
+        bytes: 753
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/agentgateway-post.yaml"
+        stagedAs: "agentgateway-post.yaml"
+        role: "argo-cd-application"
+        sha256: "2c43281500ffa92aa9c2e98a27755e9773b9bb17259ee7302fcd89693ee12118"
+        bytes: 817
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/agentgateway.yaml"
+        stagedAs: "agentgateway.yaml"
+        role: "argo-cd-application"
+        sha256: "02d3ad418cad6a193d6de85eaa5d666a8740c1aa430b40e46d943a6a7e56a826"
+        bytes: 1413
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "f27c51249f3e0ac9edbf689aa535a96abd7d20f8c23e59cc4a05553210492d58"
+        bytes: 1184
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/aws-ebs-csi-driver.yaml"
+        stagedAs: "aws-ebs-csi-driver.yaml"
+        role: "argo-cd-application"
+        sha256: "515c747438139f18bdec4a18c39afe214d9b15de5fa4d0224e383384d3286ed5"
+        bytes: 3045
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/aws-efa.yaml"
+        stagedAs: "aws-efa.yaml"
+        role: "argo-cd-application"
+        sha256: "28cae6cca3926cfcda3d5845673b5aa52167acc7c4a70f55b0b074f81656a688"
+        bytes: 1837
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/gpu-operator.yaml"
+        stagedAs: "gpu-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "3d8ccb438a8dc2adb3d0cbf5a3b10947eae10a8c81bda5e2bd96a6dd39004c29"
+        bytes: 8910
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "6ab821297f3a1611128c499a4bb87467754f0ae83cdef833c3d5496f217752cb"
+        bytes: 1076
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "0693db8d1e357ea8fe700673d95bd937ebd5c7bb97efb83b347de10324463268"
+        bytes: 4181
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/nfd.yaml"
+        stagedAs: "nfd.yaml"
+        role: "argo-cd-application"
+        sha256: "637267c67a911bc6aacbe514a8e177fffec5100992daebeddbdd4829a91dab38"
+        bytes: 2121
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "11b8f0f38a617833432af197ed0622473da47ff73eaa7189935bbcfcb7a991f0"
+        bytes: 8511
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "c62907c578fa3786d3b50980a4165de7871b53c9fbb4296b70cbfbdf42223dd0"
+        bytes: 1345
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
+        stagedAs: "nvidia-dra-driver-gpu.yaml"
+        role: "argo-cd-application"
+        sha256: "56a7c10fa541eb42d5be34caff1d6effa2394a27ce766e08c52fec138d5aa922"
+        bytes: 1723
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/nvsentinel.yaml"
+        stagedAs: "nvsentinel.yaml"
+        role: "argo-cd-application"
+        sha256: "a7a40712ad244cdb385f0c2de8fa0f38a300a979a7ffd3a1de5c6b5c417a37cf"
+        bytes: 4929
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/prometheus-adapter.yaml"
+        stagedAs: "prometheus-adapter.yaml"
+        role: "argo-cd-application"
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-amazonlinux-inference/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "f35d25b65fdfe979fd205217b67aac225b4b808b9658a969a3e4edb80c726f00"
+        bytes: 3996
+      -
+        path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-amazonlinux-inference/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "cbb5272ea61805d7da38520a418c85f78fe3dd019d016ea5abcc9c3059c260ae"
+        bytes: 1666
+      -
+        path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-amazonlinux-inference/routes/dra-plugin-eviction.yaml"
+        stagedAs: "routes/dra-plugin-eviction.yaml"
+        role: "route: dra-plugin-eviction"
+        sha256: "cc210737d474db5402f4ee9d9a38c181812eb5266c0b832916f6213e3c209f7c"
+        bytes: 1992
+      -
+        path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-amazonlinux-inference/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "a4c4eb3117c6ef4d0db4c47a2ff16410285fef19683cea5e79c528b26980d65f"
+        bytes: 5304
+      -
+        path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-amazonlinux-inference/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "0ee81cb2e0ad03b8cd01479a026b0c626eb1395c2a33b261b98d16663b86f379"
+        bytes: 4227
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-rtx-pro-6000-eks-amazonlinux-inference/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:97622e44a03d8d5f7543edca51164433babf544234d27cc2924801139e107fe3"
+      plan: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-amazonlinux-inference/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/rtx-pro-6000-eks-amazonlinux-inference/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

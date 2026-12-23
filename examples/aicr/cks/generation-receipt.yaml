@@ -1,0 +1,128 @@
+apiVersion: "catalog.confighub.com/v1alpha1"
+kind: "SourceGenerationReceipt"
+metadata:
+  name: "aicr-cks-v1-5-0"
+spec:
+  purpose: "The cks overlay from NVIDIA AICR's recipe catalog, mirrored into a Catalog entry by scripts/generate-aicr-from-overlay.mjs so it can be reviewed the same way a Helm variant is: pinned source, retained bundle, checked render, one digest."
+  source:
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    commit: "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e"
+    repository: "https://github.com/NVIDIA/aicr"
+    releaseAsset:
+      name: "aicr_1.5.0_darwin_arm64.tar.gz"
+      sha256: "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
+    binarySha256: "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9"
+    binaryVerifiedBeforeUse: "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum."
+    provenance:
+      receipt: "runs/aicr-provenance-v1-5-0/receipt.yaml"
+      checksumList: "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt"
+      binaryAttestation: "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json"
+      recipeCatalogSignature: "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
+  overlay:
+    name: "cks"
+    leaf: false
+  criteria:
+    accelerator: "any"
+    intent: "any"
+    os: "any"
+    platform: "any"
+    service: "cks"
+  generationInputs:
+    storageClass: "gp3"
+    acceleratedNodeSelector: "nvidia.com/gpu.present=true"
+    repoURL: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-cks"
+  commands:
+    recipe:
+      - "aicr"
+      - "recipe"
+      - "--criteria-strict"
+      - "--service"
+      - "cks"
+      - "--output"
+      - "recipe.yaml"
+    bundle:
+      - "aicr"
+      - "bundle"
+      - "--recipe"
+      - "recipe.yaml"
+      - "--deployer"
+      - "argocd-helm"
+      - "--output"
+      - "./argocd-helm-bundle"
+      - "--storage-class"
+      - "gp3"
+      - "--accelerated-node-selector"
+      - "nvidia.com/gpu.present=true"
+    render:
+      - "helm"
+      - "template"
+      - "aicr-argocd"
+      - "./argocd-helm-bundle"
+      - "--namespace"
+      - "argocd"
+      - "--set"
+      - "repoURL=oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-cks"
+      - "--output-dir"
+      - "rendered"
+  toolchain:
+    helm: "v4.1.4+g05fa379"
+  result:
+    recipeApiVersion: "aicr.run/v1beta2"
+    componentCount: 7
+    bundledComponentCount: 7
+    componentsLeftOutOfBundle:
+      -
+        name: "dra-node-labeler"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
+        name: "gpu-operator"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
+        name: "nfd"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
+        name: "nvidia-dra-driver-gpu"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
+        name: "nvsentinel"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
+        name: "prometheus-adapter"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+    overlaysResolved: 3
+    renderedApplications: 8
+    argocdBundleFiles: 31
+    recipeDigests:
+      selectedRecipe: "sha256:c04e34d0c689b89087d9698f827ecf3305c7fc3c7e356cbd1498ad9bff1aeb85"
+      bundledRecipe: "sha256:f4f3327a9137a171c5f8deaeaee03cf37134bae9976414f92d81388ae9972235"
+      note: "The bundled recipe is the selected recipe without the components the bundle leaves out. bundle-info.yaml records its digest, and the rendered sync-waves are compared with it."
+    bundleNotes:
+      - "kai-scheduler requires manual steps when upgrading from >=0.17.1 <0.18.8; read UPGRADING.md before applying this bundle over an existing installation"
+      - "nodewright-operator requires manual steps when upgrading from <0.18.0; read UPGRADING.md before applying this bundle over an existing installation"
+      - "kube-prometheus-stack requires manual steps when upgrading from <84.5.0; read UPGRADING.md before applying this bundle over an existing installation"
+      - "nktp requires manual steps when upgrading from <0.2.0; read UPGRADING.md before applying this bundle over an existing installation"
+      - "Warning: kube-prometheus-stack is enabled but no enabled component declares telemetry.promql and the bundle sets no runtimeMetrics.series, so its Prometheus keeps no series"
+  retained:
+    recipe: "examples/aicr/cks/recipe.yaml"
+    sourceBundle: "examples/aicr/cks/argocd-helm-bundle"
+    sourceBundleInventory:
+      path: "examples/aicr/cks/argocd-helm-bundle-checksums.txt"
+      sha256: "f2354d1417c67b4d9c4f6374b2a913cc75fca429f9122927042cadc61dc932da"
+      files: 31
+    renderedApplications: "examples/aicr/cks/argocd-rendered"
+  plannedArtifacts:
+    sourcePackage:
+      role: "source-package"
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-cks/aicr-bundle:1.5.0"
+      statement: "The rendered Applications name this reference. It is the address a publication of the retained bundle uses."
+    publication: "This receipt records generation and retention. It does not say whether the source package or the literal configuration bundle of this entry is published. Each one counts as published only when a tracked receipt under runs/aicr-mirror-artifacts/cks/ records a push and an anonymous pull of the digest planned for it."
+  boundary:
+    configPlaneOnly: true
+    gpuWorkloadsProven: false
+    ngcContacted: false
+    imagesPulled: false
+    statement: "Config-plane only. No GPU workload ran, no container started, and no model was fetched to produce or verify this entry."
+status:
+  result: "retained-offline"
+  liveRegistryPublicationClaimed: false

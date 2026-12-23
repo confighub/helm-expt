@@ -5,12 +5,8 @@ certManager:
 crds:
   enabled: false
 operator:
-  nodeSelector:
-    nodeGroup: system-worker
   tolerations:
     - operator: Exists
 webhook:
-  nodeSelector:
-    nodeGroup: system-worker
   tolerations:
     - operator: Exists

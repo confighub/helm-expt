@@ -6,29 +6,15 @@ acceleratedTolerations:
   - effect: NoSchedule
     key: nvidia.com/gpu
     operator: Exists
-crds:
-  install: true
 fullnameOverride: kubeflow-trainer
 jobset:
   controller:
-    nodeSelector:
-      nodeGroup: system-worker
     tolerations:
       - operator: Exists
   install: true
+  prometheus:
+    enable: true
 manager:
-  leaderElection:
-    enabled: true
-  logging:
-    verbosity: 0
-  metrics:
-    enabled: true
-    serviceMonitor:
-      enabled: true
-  nodeSelector:
-    nodeGroup: system-worker
-  podSecurityContext:
-    runAsNonRoot: true
   resources:
     limits:
       cpu: 500m
@@ -42,12 +28,5 @@ manager:
       drop:
         - ALL
     readOnlyRootFilesystem: true
-  serviceAccount:
-    annotations: {}
-    create: true
-    name: ""
   tolerations:
     - operator: Exists
-webhook:
-  enabled: true
-  port: 9443

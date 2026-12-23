@@ -1,0 +1,223 @@
+{
+  "apiVersion": "catalog.confighub.com/v1alpha1",
+  "kind": "AICRPlatformDigestIndex",
+  "metadata": {
+    "name": "aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-v1-5-0-digest-index"
+  },
+  "spec": {
+    "platformDigest": "sha256:1139e0054343bca8ce3efbfb5ff00e8044a88d89711324ff949aa3bb71bc25ca",
+    "source": {
+      "binarySha256": "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9",
+      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
+      "commit": "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e",
+      "name": "NVIDIA AICR",
+      "provenance": {
+        "binaryAttestation": "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json",
+        "checksumList": "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt",
+        "receipt": "runs/aicr-provenance-v1-5-0/receipt.yaml",
+        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
+      },
+      "releaseAsset": {
+        "name": "aicr_1.5.0_darwin_arm64.tar.gz",
+        "sha256": "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
+      },
+      "repository": "https://github.com/NVIDIA/aicr",
+      "version": "v1.5.0"
+    },
+    "criteria": {
+      "accelerator": "vera-rubin-nvl72",
+      "intent": "inference",
+      "os": "ubuntu",
+      "platform": "dynamo",
+      "service": "rke2"
+    },
+    "transports": [],
+    "members": [
+      {
+        "component": "agentgateway-crds-post",
+        "role": "component-application",
+        "syncWave": 2,
+        "payloadSha256": "083036365827fa31f2c450224d32c5544beca02afa6a0c3462dae89c4c4bbb73",
+        "payloadPath": "payloads/agentgateway-crds-post-083036365827fa31f2c450224d32c5544beca02afa6a0c3462dae89c4c4bbb73.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/agentgateway-crds-post:payload-083036365827fa31f2c450224d32c5544beca02afa6a0c3462dae89c4c4bbb73"
+      },
+      {
+        "component": "agentgateway-crds",
+        "role": "component-application",
+        "syncWave": 1,
+        "payloadSha256": "ebade3c1027130be7030a1e38434e8613c3e6cf832eb9a541b708a5bb1fe1c7b",
+        "payloadPath": "payloads/agentgateway-crds-ebade3c1027130be7030a1e38434e8613c3e6cf832eb9a541b708a5bb1fe1c7b.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/agentgateway-crds:payload-ebade3c1027130be7030a1e38434e8613c3e6cf832eb9a541b708a5bb1fe1c7b"
+      },
+      {
+        "component": "agentgateway-post",
+        "role": "component-application",
+        "syncWave": 10,
+        "payloadSha256": "62da38b4c15975022d7d72530a6f518e6d6a593359ddff20f5470930a12ad618",
+        "payloadPath": "payloads/agentgateway-post-62da38b4c15975022d7d72530a6f518e6d6a593359ddff20f5470930a12ad618.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/agentgateway-post:payload-62da38b4c15975022d7d72530a6f518e6d6a593359ddff20f5470930a12ad618"
+      },
+      {
+        "component": "agentgateway",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "8ad3836d4f3883d45db3cfe52404cbdc506b9399c267b7a84e1d4a65517b87c7",
+        "payloadPath": "payloads/agentgateway-8ad3836d4f3883d45db3cfe52404cbdc506b9399c267b7a84e1d4a65517b87c7.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/agentgateway:payload-8ad3836d4f3883d45db3cfe52404cbdc506b9399c267b7a84e1d4a65517b87c7"
+      },
+      {
+        "component": "aicr-stack",
+        "role": "platform-root",
+        "syncWave": null,
+        "payloadSha256": "bd449bfaa50b9e6012937c139c483570504ea1f99184b8374e6cc45aaf477d77",
+        "payloadPath": "payloads/aicr-stack-bd449bfaa50b9e6012937c139c483570504ea1f99184b8374e6cc45aaf477d77.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/aicr-stack:payload-bd449bfaa50b9e6012937c139c483570504ea1f99184b8374e6cc45aaf477d77"
+      },
+      {
+        "component": "cert-manager",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075",
+        "payloadPath": "payloads/cert-manager-aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/cert-manager:payload-aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075"
+      },
+      {
+        "component": "dranet",
+        "role": "component-application",
+        "syncWave": 1,
+        "payloadSha256": "f11fc30f5c795bcc6bf5bc334c6549c0f1f5a43799fa758fc7fd64170740fa78",
+        "payloadPath": "payloads/dranet-f11fc30f5c795bcc6bf5bc334c6549c0f1f5a43799fa758fc7fd64170740fa78.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/dranet:payload-f11fc30f5c795bcc6bf5bc334c6549c0f1f5a43799fa758fc7fd64170740fa78"
+      },
+      {
+        "component": "dynamo-platform",
+        "role": "component-application",
+        "syncWave": 17,
+        "payloadSha256": "e8640dab9bde9d6efbe7095dccb52178d1f0887bf3051a2e0094a18fcf43def6",
+        "payloadPath": "payloads/dynamo-platform-e8640dab9bde9d6efbe7095dccb52178d1f0887bf3051a2e0094a18fcf43def6.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/dynamo-platform:payload-e8640dab9bde9d6efbe7095dccb52178d1f0887bf3051a2e0094a18fcf43def6"
+      },
+      {
+        "component": "gpu-operator",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "3cd1b917fcf0c6cf9c9065f0ae2080b76b261d3c6aceee00c8d090000d64d9a5",
+        "payloadPath": "payloads/gpu-operator-3cd1b917fcf0c6cf9c9065f0ae2080b76b261d3c6aceee00c8d090000d64d9a5.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/gpu-operator:payload-3cd1b917fcf0c6cf9c9065f0ae2080b76b261d3c6aceee00c8d090000d64d9a5"
+      },
+      {
+        "component": "grove",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "0e1a20858f69b7352bd9d413a96910a49112f0c47468de20ed9a92b35c121fcd",
+        "payloadPath": "payloads/grove-0e1a20858f69b7352bd9d413a96910a49112f0c47468de20ed9a92b35c121fcd.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/grove:payload-0e1a20858f69b7352bd9d413a96910a49112f0c47468de20ed9a92b35c121fcd"
+      },
+      {
+        "component": "k8s-ephemeral-storage-metrics",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620",
+        "payloadPath": "payloads/k8s-ephemeral-storage-metrics-8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/k8s-ephemeral-storage-metrics:payload-8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620"
+      },
+      {
+        "component": "kai-scheduler",
+        "role": "component-application",
+        "syncWave": 13,
+        "payloadSha256": "e0329a4aedbf031cd8f768fcfa86b56a67fa4666964eecc1d2b4e5783834e470",
+        "payloadPath": "payloads/kai-scheduler-e0329a4aedbf031cd8f768fcfa86b56a67fa4666964eecc1d2b4e5783834e470.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/kai-scheduler:payload-e0329a4aedbf031cd8f768fcfa86b56a67fa4666964eecc1d2b4e5783834e470"
+      },
+      {
+        "component": "kube-prometheus-stack",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "31d442b11075eca81c9cbba8ab22b27a2d4392f86867091dbc344e6e41c04292",
+        "payloadPath": "payloads/kube-prometheus-stack-31d442b11075eca81c9cbba8ab22b27a2d4392f86867091dbc344e6e41c04292.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/kube-prometheus-stack:payload-31d442b11075eca81c9cbba8ab22b27a2d4392f86867091dbc344e6e41c04292"
+      },
+      {
+        "component": "nfd",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "8bf05cbd0f116e2344e94ada09d48bb97d3c81c3469cdbf272baf033f251595e",
+        "payloadPath": "payloads/nfd-8bf05cbd0f116e2344e94ada09d48bb97d3c81c3469cdbf272baf033f251595e.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/nfd:payload-8bf05cbd0f116e2344e94ada09d48bb97d3c81c3469cdbf272baf033f251595e"
+      },
+      {
+        "component": "nktp",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "e5be6b0ea782224743056e1bf337fac5d84f9330691b1bdd886147e7b3cb3902",
+        "payloadPath": "payloads/nktp-e5be6b0ea782224743056e1bf337fac5d84f9330691b1bdd886147e7b3cb3902.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/nktp:payload-e5be6b0ea782224743056e1bf337fac5d84f9330691b1bdd886147e7b3cb3902"
+      },
+      {
+        "component": "nodewright-customizations",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "b2aa5df7060585cf65d821a1c1da7dd2b2cf34763d0c19a0baaccb21dd96d1a1",
+        "payloadPath": "payloads/nodewright-customizations-b2aa5df7060585cf65d821a1c1da7dd2b2cf34763d0c19a0baaccb21dd96d1a1.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/nodewright-customizations:payload-b2aa5df7060585cf65d821a1c1da7dd2b2cf34763d0c19a0baaccb21dd96d1a1"
+      },
+      {
+        "component": "nodewright-operator",
+        "role": "component-application",
+        "syncWave": 1,
+        "payloadSha256": "de90625afaacd78a6fa16ec75501cf399a3d81fc41505d95149afa507455e8ab",
+        "payloadPath": "payloads/nodewright-operator-de90625afaacd78a6fa16ec75501cf399a3d81fc41505d95149afa507455e8ab.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/nodewright-operator:payload-de90625afaacd78a6fa16ec75501cf399a3d81fc41505d95149afa507455e8ab"
+      },
+      {
+        "component": "nvidia-dra-driver-gpu",
+        "role": "component-application",
+        "syncWave": 13,
+        "payloadSha256": "4521197d1aa022fc43228633756b7a1e4afd10f6ca5642bc42a15bb361fcca79",
+        "payloadPath": "payloads/nvidia-dra-driver-gpu-4521197d1aa022fc43228633756b7a1e4afd10f6ca5642bc42a15bb361fcca79.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/nvidia-dra-driver-gpu:payload-4521197d1aa022fc43228633756b7a1e4afd10f6ca5642bc42a15bb361fcca79"
+      },
+      {
+        "component": "nvsentinel",
+        "role": "component-application",
+        "syncWave": 13,
+        "payloadSha256": "e9412c4628f3f7a2ea2bf1f7f5137d39429d07ce3c290b7168d980c5d4f75d4e",
+        "payloadPath": "payloads/nvsentinel-e9412c4628f3f7a2ea2bf1f7f5137d39429d07ce3c290b7168d980c5d4f75d4e.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/nvsentinel:payload-e9412c4628f3f7a2ea2bf1f7f5137d39429d07ce3c290b7168d980c5d4f75d4e"
+      },
+      {
+        "component": "prometheus-adapter",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68",
+        "payloadPath": "payloads/prometheus-adapter-2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/prometheus-adapter:payload-2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68"
+      },
+      {
+        "component": "prometheus-operator-crds",
+        "role": "component-application",
+        "syncWave": 1,
+        "payloadSha256": "d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c",
+        "payloadPath": "payloads/prometheus-operator-crds-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components/prometheus-operator-crds:payload-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c"
+      }
+    ],
+    "aggregate": {
+      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-digest-index:platform-1139e0054343bca8ce3efbfb5ff00e8044a88d89711324ff949aa3bb71bc25ca",
+      "type": "target-neutral-index-published-only-after-member-manifest-digests-are-observed"
+    },
+    "boundary": {
+      "configPlaneOnly": true,
+      "publication": "not-recorded-in-this-index",
+      "publicationReceipts": "runs/aicr-mirror-artifacts/vera-rubin-nvl72-rke2-ubuntu-inference-dynamo",
+      "gpuWorkloadsProven": false,
+      "secretValuesIncluded": false,
+      "liveRegistryPublicationClaimed": false,
+      "statement": "This index pins config-plane content by digest. No GPU workload ran to produce or verify it; workload-plane claims stay absent rather than implied."
+    }
+  },
+  "status": {
+    "result": "compiled-offline",
+    "liveRegistryPublicationClaimed": false
+  }
+}

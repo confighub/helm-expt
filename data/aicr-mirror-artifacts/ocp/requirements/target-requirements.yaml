@@ -1,22 +1,22 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "BundleTargetRequirements"
 metadata:
-  name: "aicr-ocp-v1-0-0-argocd-target-requirements"
+  name: "aicr-ocp-v1-5-0-argocd-target-requirements"
 spec:
   subject:
-    catalogEntry: "aicr-ocp-v1-0-0-argocd"
+    catalogEntry: "aicr-ocp-v1-5-0-argocd"
     source: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "ocp"
-    platformDigest: "sha256:34571d30ef58e8a1d0916a2ebaba3c2094ca222d161576ca48f1e1e78f6bc238"
+    platformDigest: "sha256:6186a05bf20415edf5deb80d354d434a30189504529cafe478be94b734dea705"
   deliveryRuntime:
     name: "Argo CD"
     api: "argoproj.io/v1alpha1 Application"
     namespace: "argocd"
     statement: "All 14 objects in this bundle are Argo CD Applications in the argocd namespace. Argo CD and its Application API must exist on the destination before they are applied."
   sourcePackage:
-    reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:edb6527a35c2757363deebda2a377e54f6b4756b5aad0189a6ff07641b9ef4b2"
+    reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:6c064989ee9a3596250becbccdbb047d01157d88391249a6122753003f19589c"
     applications:
       - "aicr-stack"
       - "cert-manager-ocp-olm"
@@ -36,12 +36,12 @@ spec:
       application: "nvidia-dra-driver-gpu-ocp"
       repoURL: "oci://registry.k8s.io/dra-driver-nvidia/charts/dra-driver-nvidia-gpu"
       chart: "dra-driver-nvidia-gpu"
-      targetRevision: "0.5.0"
+      targetRevision: "0.5.1"
     -
       application: "prometheus-adapter-ocp"
       repoURL: "https://prometheus-community.github.io/helm-charts"
       chart: "prometheus-adapter"
-      targetRevision: "5.3.0"
+      targetRevision: "5.4.3"
   recipeCriteria:
     accelerator: "any"
     intent: "any"
@@ -61,6 +61,7 @@ spec:
       - "kai-scheduler"
       - "kube-prometheus-stack"
       - "nfd"
+      - "nktp"
       - "nodewright-operator"
       - "nvidia-dra-driver-gpu"
       - "nvsentinel"

@@ -2,54 +2,71 @@
 {{- if hasKey .Values "gpuoperator" -}}
 {{- $aicrProfile0_0_3 := index .Values "gpuoperator" -}}
 {{- if kindIs "map" $aicrProfile0_0_3 -}}
-{{- if hasKey $aicrProfile0_0_3 "driver" -}}
-{{- $aicrProfile0_0_2 := index $aicrProfile0_0_3 "driver" -}}
+{{- if hasKey $aicrProfile0_0_3 "devicePlugin" -}}
+{{- $aicrProfile0_0_2 := index $aicrProfile0_0_3 "devicePlugin" -}}
 {{- if kindIs "map" $aicrProfile0_0_2 -}}
-{{- if hasKey $aicrProfile0_0_2 "enabled" -}}
-{{- fail "install-time value intersects profile-owned path gpu-operator.driver.enabled" -}}
+{{- if hasKey $aicrProfile0_0_2 "version" -}}
+{{- fail "install-time value intersects profile-owned path gpu-operator.devicePlugin.version" -}}
 {{- end -}}
 {{- else -}}
-{{- fail "install-time value intersects profile-owned path gpu-operator.driver.enabled" -}}
+{{- fail "install-time value intersects profile-owned path gpu-operator.devicePlugin.version" -}}
 {{- end -}}
 {{- end -}}
 {{- else -}}
-{{- fail "install-time value intersects profile-owned path gpu-operator.driver.enabled" -}}
+{{- fail "install-time value intersects profile-owned path gpu-operator.devicePlugin.version" -}}
 {{- end -}}
 {{- end -}}
 {{- if hasKey .Values "gpuoperator" -}}
-{{- $aicrProfile0_1_2 := index .Values "gpuoperator" -}}
+{{- $aicrProfile0_1_3 := index .Values "gpuoperator" -}}
+{{- if kindIs "map" $aicrProfile0_1_3 -}}
+{{- if hasKey $aicrProfile0_1_3 "driver" -}}
+{{- $aicrProfile0_1_2 := index $aicrProfile0_1_3 "driver" -}}
 {{- if kindIs "map" $aicrProfile0_1_2 -}}
 {{- if hasKey $aicrProfile0_1_2 "enabled" -}}
-{{- fail "install-time value intersects profile-owned path gpu-operator.enabled" -}}
+{{- fail "install-time value intersects profile-owned path gpu-operator.driver.enabled" -}}
 {{- end -}}
 {{- else -}}
-{{- fail "install-time value intersects profile-owned path gpu-operator.enabled" -}}
+{{- fail "install-time value intersects profile-owned path gpu-operator.driver.enabled" -}}
+{{- end -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path gpu-operator.driver.enabled" -}}
 {{- end -}}
 {{- end -}}
 {{- if hasKey .Values "gpuoperator" -}}
-{{- $aicrProfile0_2_3 := index .Values "gpuoperator" -}}
-{{- if kindIs "map" $aicrProfile0_2_3 -}}
-{{- if hasKey $aicrProfile0_2_3 "operator" -}}
-{{- $aicrProfile0_2_2 := index $aicrProfile0_2_3 "operator" -}}
+{{- $aicrProfile0_2_2 := index .Values "gpuoperator" -}}
 {{- if kindIs "map" $aicrProfile0_2_2 -}}
-{{- if hasKey $aicrProfile0_2_2 "runtimeClass" -}}
-{{- fail "install-time value intersects profile-owned path gpu-operator.operator.runtimeClass" -}}
+{{- if hasKey $aicrProfile0_2_2 "enabled" -}}
+{{- fail "install-time value intersects profile-owned path gpu-operator.enabled" -}}
 {{- end -}}
 {{- else -}}
-{{- fail "install-time value intersects profile-owned path gpu-operator.operator.runtimeClass" -}}
-{{- end -}}
-{{- end -}}
-{{- else -}}
-{{- fail "install-time value intersects profile-owned path gpu-operator.operator.runtimeClass" -}}
+{{- fail "install-time value intersects profile-owned path gpu-operator.enabled" -}}
 {{- end -}}
 {{- end -}}
 {{- if hasKey .Values "gpuoperator" -}}
 {{- $aicrProfile0_3_3 := index .Values "gpuoperator" -}}
 {{- if kindIs "map" $aicrProfile0_3_3 -}}
-{{- if hasKey $aicrProfile0_3_3 "toolkit" -}}
-{{- $aicrProfile0_3_2 := index $aicrProfile0_3_3 "toolkit" -}}
+{{- if hasKey $aicrProfile0_3_3 "operator" -}}
+{{- $aicrProfile0_3_2 := index $aicrProfile0_3_3 "operator" -}}
 {{- if kindIs "map" $aicrProfile0_3_2 -}}
-{{- if hasKey $aicrProfile0_3_2 "enabled" -}}
+{{- if hasKey $aicrProfile0_3_2 "runtimeClass" -}}
+{{- fail "install-time value intersects profile-owned path gpu-operator.operator.runtimeClass" -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path gpu-operator.operator.runtimeClass" -}}
+{{- end -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path gpu-operator.operator.runtimeClass" -}}
+{{- end -}}
+{{- end -}}
+{{- if hasKey .Values "gpuoperator" -}}
+{{- $aicrProfile0_4_3 := index .Values "gpuoperator" -}}
+{{- if kindIs "map" $aicrProfile0_4_3 -}}
+{{- if hasKey $aicrProfile0_4_3 "toolkit" -}}
+{{- $aicrProfile0_4_2 := index $aicrProfile0_4_3 "toolkit" -}}
+{{- if kindIs "map" $aicrProfile0_4_2 -}}
+{{- if hasKey $aicrProfile0_4_2 "enabled" -}}
 {{- fail "install-time value intersects profile-owned path gpu-operator.toolkit.enabled" -}}
 {{- end -}}
 {{- else -}}
@@ -91,12 +108,102 @@
 {{- end -}}
 {{- end -}}
 {{- if hasKey .Values "nv-sentinel" -}}
-{{- $aicrProfile2_1_3 := index .Values "nv-sentinel" -}}
+{{- $aicrProfile2_1_7 := index .Values "nv-sentinel" -}}
+{{- if kindIs "map" $aicrProfile2_1_7 -}}
+{{- if hasKey $aicrProfile2_1_7 "janitor" -}}
+{{- $aicrProfile2_1_6 := index $aicrProfile2_1_7 "janitor" -}}
+{{- if kindIs "map" $aicrProfile2_1_6 -}}
+{{- if hasKey $aicrProfile2_1_6 "config" -}}
+{{- $aicrProfile2_1_5 := index $aicrProfile2_1_6 "config" -}}
+{{- if kindIs "map" $aicrProfile2_1_5 -}}
+{{- if hasKey $aicrProfile2_1_5 "controllers" -}}
+{{- $aicrProfile2_1_4 := index $aicrProfile2_1_5 "controllers" -}}
+{{- if kindIs "map" $aicrProfile2_1_4 -}}
+{{- if hasKey $aicrProfile2_1_4 "gpuReset" -}}
+{{- $aicrProfile2_1_3 := index $aicrProfile2_1_4 "gpuReset" -}}
 {{- if kindIs "map" $aicrProfile2_1_3 -}}
-{{- if hasKey $aicrProfile2_1_3 "labeler" -}}
-{{- $aicrProfile2_1_2 := index $aicrProfile2_1_3 "labeler" -}}
+{{- if hasKey $aicrProfile2_1_3 "resetJob" -}}
+{{- $aicrProfile2_1_2 := index $aicrProfile2_1_3 "resetJob" -}}
 {{- if kindIs "map" $aicrProfile2_1_2 -}}
-{{- if hasKey $aicrProfile2_1_2 "assumeDriverInstalled" -}}
+{{- if hasKey $aicrProfile2_1_2 "hostDriverRootPath" -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.hostDriverRootPath" -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.hostDriverRootPath" -}}
+{{- end -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.hostDriverRootPath" -}}
+{{- end -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.hostDriverRootPath" -}}
+{{- end -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.hostDriverRootPath" -}}
+{{- end -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.hostDriverRootPath" -}}
+{{- end -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.hostDriverRootPath" -}}
+{{- end -}}
+{{- end -}}
+{{- if hasKey .Values "nv-sentinel" -}}
+{{- $aicrProfile2_2_7 := index .Values "nv-sentinel" -}}
+{{- if kindIs "map" $aicrProfile2_2_7 -}}
+{{- if hasKey $aicrProfile2_2_7 "janitor" -}}
+{{- $aicrProfile2_2_6 := index $aicrProfile2_2_7 "janitor" -}}
+{{- if kindIs "map" $aicrProfile2_2_6 -}}
+{{- if hasKey $aicrProfile2_2_6 "config" -}}
+{{- $aicrProfile2_2_5 := index $aicrProfile2_2_6 "config" -}}
+{{- if kindIs "map" $aicrProfile2_2_5 -}}
+{{- if hasKey $aicrProfile2_2_5 "controllers" -}}
+{{- $aicrProfile2_2_4 := index $aicrProfile2_2_5 "controllers" -}}
+{{- if kindIs "map" $aicrProfile2_2_4 -}}
+{{- if hasKey $aicrProfile2_2_4 "gpuReset" -}}
+{{- $aicrProfile2_2_3 := index $aicrProfile2_2_4 "gpuReset" -}}
+{{- if kindIs "map" $aicrProfile2_2_3 -}}
+{{- if hasKey $aicrProfile2_2_3 "resetJob" -}}
+{{- $aicrProfile2_2_2 := index $aicrProfile2_2_3 "resetJob" -}}
+{{- if kindIs "map" $aicrProfile2_2_2 -}}
+{{- if hasKey $aicrProfile2_2_2 "runtimeClassName" -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.runtimeClassName" -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.runtimeClassName" -}}
+{{- end -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.runtimeClassName" -}}
+{{- end -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.runtimeClassName" -}}
+{{- end -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.runtimeClassName" -}}
+{{- end -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.runtimeClassName" -}}
+{{- end -}}
+{{- end -}}
+{{- else -}}
+{{- fail "install-time value intersects profile-owned path nvsentinel.janitor.config.controllers.gpuReset.resetJob.runtimeClassName" -}}
+{{- end -}}
+{{- end -}}
+{{- if hasKey .Values "nv-sentinel" -}}
+{{- $aicrProfile2_3_3 := index .Values "nv-sentinel" -}}
+{{- if kindIs "map" $aicrProfile2_3_3 -}}
+{{- if hasKey $aicrProfile2_3_3 "labeler" -}}
+{{- $aicrProfile2_3_2 := index $aicrProfile2_3_3 "labeler" -}}
+{{- if kindIs "map" $aicrProfile2_3_2 -}}
+{{- if hasKey $aicrProfile2_3_2 "assumeDriverInstalled" -}}
 {{- fail "install-time value intersects profile-owned path nvsentinel.labeler.assumeDriverInstalled" -}}
 {{- end -}}
 {{- else -}}
@@ -108,12 +215,12 @@
 {{- end -}}
 {{- end -}}
 {{- if hasKey .Values "nv-sentinel" -}}
-{{- $aicrProfile2_2_3 := index .Values "nv-sentinel" -}}
-{{- if kindIs "map" $aicrProfile2_2_3 -}}
-{{- if hasKey $aicrProfile2_2_3 "metadata-collector" -}}
-{{- $aicrProfile2_2_2 := index $aicrProfile2_2_3 "metadata-collector" -}}
-{{- if kindIs "map" $aicrProfile2_2_2 -}}
-{{- if hasKey $aicrProfile2_2_2 "runtimeClassName" -}}
+{{- $aicrProfile2_4_3 := index .Values "nv-sentinel" -}}
+{{- if kindIs "map" $aicrProfile2_4_3 -}}
+{{- if hasKey $aicrProfile2_4_3 "metadata-collector" -}}
+{{- $aicrProfile2_4_2 := index $aicrProfile2_4_3 "metadata-collector" -}}
+{{- if kindIs "map" $aicrProfile2_4_2 -}}
+{{- if hasKey $aicrProfile2_4_2 "runtimeClassName" -}}
 {{- fail "install-time value intersects profile-owned path nvsentinel.metadata-collector.runtimeClassName" -}}
 {{- end -}}
 {{- else -}}

@@ -1,0 +1,36 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-gb10-nvke-ubuntu-training-kubeflow-v1-5-0-argocd-source-package"
+spec:
+  catalogEntry: "aicr-gb10-nvke-ubuntu-training-kubeflow-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "gb10-nvke-ubuntu-training-kubeflow"
+    entry: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow"
+    generationReceipt: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/generation-receipt.yaml"
+    platformDigest: "sha256:18094c8b31bf43362cd7a5405de1483710f35c01a7c5048550380361f60fcaeb"
+  artifact:
+    role: "source-package"
+    format: "helm-chart-oci"
+    artifactType: "application/vnd.cncf.helm.config.v1+json"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb10-nvke-ubuntu-training-kubeflow/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:45143f1a14513b225c036d1f259274335601e2e9dff19fd2db18cd378815a82c"
+    layerDigest: "sha256:170019f9b29f31a9da2f6167a1fe13c81d36c9ea5f6361d405f7532f7675451e"
+    layerBytes: 326699
+    layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    fileCount: 61
+    files:
+      inventory: "examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-helm-bundle-checksums.txt"
+      inventorySha256: "e9ae7379cf9bc6fe50773ecd30a8fb1d3517aab9472a7528a786afb61ba53c5b"
+    reproducible: true
+  contents:
+    statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/gb10-nvke-ubuntu-training-kubeflow/source-package-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

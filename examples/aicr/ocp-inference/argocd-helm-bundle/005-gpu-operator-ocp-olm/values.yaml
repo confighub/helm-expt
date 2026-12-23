@@ -7,7 +7,12 @@ operatorGroup:
     - gpu-operator
 subscription:
   channel: v26.7
-  installPlanApproval: Automatic
   name: gpu-operator-certified
+  pin:
+    channel: v26.7
+    csv: gpu-operator-certified.v26.7.3
+    package: gpu-operator-certified
+    source: certified-operators
+    sourceNamespace: openshift-marketplace
   source: certified-operators
   sourceNamespace: openshift-marketplace

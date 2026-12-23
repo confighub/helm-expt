@@ -1,0 +1,112 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-cks-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-cks-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "cks"
+    entry: "examples/aicr/cks"
+    generationReceipt: "examples/aicr/cks/generation-receipt.yaml"
+    platformDigest: "sha256:58a4e0385a673aa407b014d21864c694261c81fae6a4fb2e4145404fa3ce45c1"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-cks-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:52f066fb94fe3a72bc864299e6425be78cd192040416eff5ac1bc0054290c910"
+    layerDigest: "sha256:5b14f532c60105b6c2638b4dd67cafaecfc454d16cceedefea26be4aebb2a2e6"
+    layerBytes: 41495
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 8
+    fileCount: 12
+    files:
+      -
+        path: "examples/aicr/cks/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "15f15bdd5038f48ba5ad76ba6cb0ef85577c8ada4edcd05893b5565df231906f"
+        bytes: 1114
+      -
+        path: "examples/aicr/cks/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/cks/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/cks/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "e96ed70d382296bd1311150ac0b13a0a0d0e4b390e8abdda38bbe20d37fc8fe0"
+        bytes: 1075
+      -
+        path: "examples/aicr/cks/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "feb3750d43e0ff27c0f9aa7922f5b889838b3c2b676405df42c9c280142a0b1b"
+        bytes: 3992
+      -
+        path: "examples/aicr/cks/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "cb80ce27c77314cb03dfe3ba716042002a3179a9511e56d253b9a245a70d4417"
+        bytes: 8503
+      -
+        path: "examples/aicr/cks/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "066412f04a8ee891237eefb8438829492d2e2489c12ca2884d820921c8732838"
+        bytes: 1416
+      -
+        path: "examples/aicr/cks/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "data/aicr-mirror-artifacts/cks/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "f3916ce20c3ba4116f084a8331cbabc9f78bade18e0c93cef6ee20df2c1b6532"
+        bytes: 2730
+      -
+        path: "data/aicr-mirror-artifacts/cks/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "bb6d432ef0e9705bab95794cccd18fde04c77322d316b30fd105171cf614922e"
+        bytes: 2076
+      -
+        path: "data/aicr-mirror-artifacts/cks/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "f3054347931283a653a5718004e1f1e002f35f516d79f74fb813f961799424c5"
+        bytes: 3423
+      -
+        path: "data/aicr-mirror-artifacts/cks/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "e200a147a4929eb11fd784c3f914b904743588bc6d509a388e09d395b0f4c0c9"
+        bytes: 2738
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-cks/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:29fd97ca18ea7fa7cc3f9d2f6877cdfe37b31b7144a9a90de83a977f618eba29"
+      plan: "data/aicr-mirror-artifacts/cks/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/cks/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

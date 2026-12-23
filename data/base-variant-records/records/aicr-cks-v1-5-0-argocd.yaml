@@ -1,0 +1,336 @@
+apiVersion: "catalog.confighub.com/v1alpha1"
+kind: "BaseVariantRecord"
+metadata:
+  name: "aicr-cks-v1-5-0-argocd"
+  labels:
+    sourceType: "aicr"
+    component: "aicr-cks"
+    sourceVersion: "v1.5.0"
+    base: "argocd"
+spec:
+  source:
+    type: "aicr"
+    name: "cks"
+    version: "v1.5.0"
+    record: "examples/aicr/cks/generation-receipt.yaml"
+    packageOciRef: ""
+    selection:
+      name: "cks"
+      kind: "source-variant"
+      provider: "NVIDIA AICR"
+      record: "examples/aicr/cks/generation-receipt.yaml"
+  baseVariant:
+    name: "argocd"
+    revision: "generated-v1.5.0"
+    digest: "58a4e0385a673aa407b014d21864c694261c81fae6a4fb2e4145404fa3ce45c1"
+    digestRole: "aicr-platform-index"
+    digestRecord: "examples/aicr/cks/digest-index/platform-index.json"
+  configuration:
+    format: "argocd-application-yaml"
+    objects: "examples/aicr/cks/argocd-rendered"
+    inventory: "examples/aicr/cks/argocd-rendered/checksums.txt"
+    objectCount: 8
+    digest: "b60490987f2be997ac5db65c8eb413de9ab6c4260b74797ee16f23ad42e55070"
+    digestRole: "inventory-file"
+    digestRecord: "examples/aicr/cks/argocd-rendered/checksums.txt"
+  processing:
+    sourceIntent:
+      status: "recorded"
+      record: "examples/aicr/cks/generation-receipt.yaml"
+    materialization:
+      method: "aicr-compose-then-helm-render"
+      status: "captured"
+      outputDigest: "b60490987f2be997ac5db65c8eb413de9ab6c4260b74797ee16f23ad42e55070"
+      record: "examples/aicr/cks/argocd-rendered/checksums.txt"
+    flattening:
+      status: "decided"
+      verdict: "flatten-with-routes"
+      action: "retain-exact-objects-with-routes"
+      scope: "cks@v1.5.0/argocd; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes"
+      record: "data/aicr-flattening-verdicts/aicr-cks/flattening-safety-verdict.yaml"
+    boundaries:
+      - "AICR composed the platform and generated an Argo CD app-of-apps chart; Helm rendered that wrapper into exact Application objects."
+      - "The component Applications still reference their own sources, so those nested sources are processed later by Argo CD."
+  assessment:
+    stages:
+      -
+        id: "inspection"
+        question: "What do I have?"
+        answer: "Inspect or compare AICR snapshots without selecting a recipe. The diff reports observed differences; select the intended provider-curated source variant before deciding whether a difference is a fault."
+        requiredInputs:
+          - "An AICR snapshot, recipe, generated bundle, or exact generated output"
+        catalogMatchRequired: false
+        sourceIntentRequired: false
+        destinationAccessRequired: false
+        deploymentRequired: false
+        evidenceState: "completed"
+        resultState: "available"
+        records:
+          - "examples/aicr/cks/generation-receipt.yaml"
+          - "examples/aicr/cks/argocd-rendered"
+          - "examples/aicr/cks/argocd-rendered/checksums.txt"
+        nextAction: "Inspect or compare the source and exact files before choosing a destination."
+      -
+        id: "materialization"
+        question: "What will it produce?"
+        answer: "The selected recipe makes kai-scheduler depend on gpu-operator and the bundle does not deploy it, and nothing here shows who provides it."
+        requiredInputs:
+          - "The selected provider-curated AICR leaf and its overlay choices; a recipe is needed for recipe-dependent generation or validation"
+        catalogMatchRequired: false
+        sourceIntentRequired: true
+        destinationAccessRequired: false
+        deploymentRequired: false
+        evidenceState: "completed"
+        resultState: "watch"
+        records:
+          - "examples/aicr/cks/generation-receipt.yaml"
+          - "examples/aicr/cks/argocd-rendered/checksums.txt"
+        nextAction: "Review the exact object set and its digest, and settle the open question before relying on the recorded order."
+      -
+        id: "destination"
+        question: "Can this destination accept it?"
+        answer: "The destination has not been checked for this exact configuration. A recorded source or render result is not a destination pass."
+        requiredInputs:
+          - "The exact candidate configuration"
+          - "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+        catalogMatchRequired: false
+        sourceIntentRequired: true
+        destinationAccessRequired: true
+        deploymentRequired: false
+        evidenceState: "not-run"
+        resultState: "not-run"
+        records:
+          - "data/aicr-flattening-verdicts/aicr-cks/sync-wave-ordering.yaml"
+        nextAction: "Choose a destination and check its APIs, prerequisites, policies, credentials, controllers, and hardware before apply."
+      -
+        id: "post-deployment"
+        question: "Did it work?"
+        answer: "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly."
+        requiredInputs:
+          - "The exact delivered revision and destination"
+          - "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+        catalogMatchRequired: false
+        sourceIntentRequired: true
+        destinationAccessRequired: true
+        deploymentRequired: true
+        evidenceState: "not-run"
+        resultState: "not-run"
+        records:
+          []
+        nextAction: "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+  inputs:
+    fixedAtBuildTime:
+      - "accelerator=any"
+      - "intent=any"
+      - "os=any"
+      - "platform=any"
+      - "service=cks"
+      - "acceleratedNodeSelector=nvidia.com/gpu.present=true"
+      - "repoURL=oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-cks"
+      - "storageClass=gp3"
+      - "deployer=argocd-helm"
+      - "selectedOverlay=cks"
+      - "appliedOverlays=base>monitoring-hpa>cks"
+    installTime:
+      -
+        category: "delivery-runtime"
+        name: "argo-cd-application-api"
+        purpose: "Argo CD and its Application API must exist on the destination, with the argocd namespace, because every object in this base is an Argo CD Application in that namespace."
+      -
+        category: "source-package-oci"
+        name: "aicr-bundle-source-package"
+        purpose: "1 of the 8 Applications takes its source from oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-cks/aicr-bundle at 1.5.0. That package is not published, so a destination needs a reachable copy before Argo CD can resolve it."
+      -
+        category: "target-fact"
+        name: "recipe-criteria"
+        purpose: "AICR generated this recipe for accelerator=any, intent=any, os=any, platform=any, service=cks. A destination has to match those criteria, and nothing here has checked one."
+    installTimeStatus: "destination-facts-recorded-not-run"
+  lifecycle:
+    requirements:
+      status: "recorded"
+      items:
+        -
+          id: "argocd-sync-wave-ordering"
+          origin: "base"
+          type: "lifecycle-action"
+          detail: "Apply the 7 component Applications in the 3 sync-waves they carry, from wave 1 to wave 9. The order is recorded as a route beside the bundle and no runtime has executed it."
+        -
+          id: "nested-source-lifecycle"
+          origin: "base"
+          type: "lifecycle-action"
+          detail: "Argo CD renders 7 upstream charts and 1 AICR bundle path at sync time. Their CRDs, hooks, certificates and operators are handled there, and this entry has not rendered or assessed them."
+        -
+          id: "components-left-out-of-bundle"
+          origin: "base"
+          type: "lifecycle-action"
+          detail: "Decide whether the destination needs dra-node-labeler, gpu-operator, nfd, nvidia-dra-driver-gpu, nvsentinel, prometheus-adapter, which the selected recipe names and the bundle does not deploy. Including one means regenerating the bundle with the input AICR names for it."
+        -
+          id: "argo-cd-application-api"
+          origin: "base"
+          type: "target-fact"
+          detail: "Argo CD and its Application API must exist on the destination, with the argocd namespace, because every object in this base is an Argo CD Application in that namespace."
+        -
+          id: "aicr-bundle-source-package"
+          origin: "base"
+          type: "target-fact"
+          detail: "1 of the 8 Applications takes its source from oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-cks/aicr-bundle at 1.5.0. That package is not published, so a destination needs a reachable copy before Argo CD can resolve it."
+        -
+          id: "recipe-criteria"
+          origin: "base"
+          type: "target-fact"
+          detail: "AICR generated this recipe for accelerator=any, intent=any, os=any, platform=any, service=cks. A destination has to match those criteria, and nothing here has checked one."
+      records:
+        - "data/aicr-flattening-verdicts/aicr-cks/sync-wave-ordering.yaml"
+    routeIntent:
+      status: "recorded"
+      routes:
+        -
+          id: "argocd-sync-wave-ordering"
+          requirementRefs:
+            - "argocd-sync-wave-ordering"
+          phase: "destination-resolution"
+          proposedActor: "Argo CD on the selected destination"
+          proposedMechanism: "Apply the 7 component Applications in the 3 sync-waves they carry, from wave 1 to wave 9. The order is recorded as a route beside the bundle and no runtime has executed it."
+          automatic: false
+          status: "requires-destination-resolution"
+          sourceStatus: "generated-not-live"
+          supportedRuntimes:
+            - "Argo CD"
+          checks:
+            - "A recorded Argo CD sync of this exact Application set on a named destination."
+          evidence:
+            - "data/aicr-flattening-verdicts/aicr-cks/sync-wave-ordering.yaml"
+          orderHint: 1
+        -
+          id: "nested-source-lifecycle"
+          requirementRefs:
+            - "nested-source-lifecycle"
+          phase: "destination-resolution"
+          proposedActor: "Argo CD on the selected destination"
+          proposedMechanism: "Argo CD renders 7 upstream charts and 1 AICR bundle path at sync time. Their CRDs, hooks, certificates and operators are handled there, and this entry has not rendered or assessed them."
+          automatic: false
+          status: "requires-destination-resolution"
+          sourceStatus: "not-evaluated"
+          supportedRuntimes:
+            - "Argo CD"
+          checks:
+            - "A flattening verdict or a recorded sync for each nested source on the selected destination."
+          evidence:
+            - "data/aicr-flattening-verdicts/aicr-cks/flattening-safety-verdict.yaml"
+          orderHint: 2
+        -
+          id: "components-left-out-of-bundle"
+          requirementRefs:
+            - "components-left-out-of-bundle"
+          phase: "destination-resolution"
+          proposedActor: "platform operator"
+          proposedMechanism: "Decide whether the destination needs dra-node-labeler, gpu-operator, nfd, nvidia-dra-driver-gpu, nvsentinel, prometheus-adapter, which the selected recipe names and the bundle does not deploy. Including one means regenerating the bundle with the input AICR names for it."
+          automatic: false
+          status: "requires-destination-resolution"
+          sourceStatus: "recorded-not-run"
+          supportedRuntimes:
+            []
+          checks:
+            - "A recorded decision for each component, and a regenerated bundle with its new digests when one is included."
+          evidence:
+            - "data/aicr-mirror-artifacts/cks/routes/components-left-out-of-bundle.yaml"
+            - "examples/aicr/cks/generation-receipt.yaml"
+          orderHint: 3
+      records:
+        - "data/aicr-flattening-verdicts/aicr-cks/sync-wave-ordering.yaml"
+    targetFacts:
+      status: "recorded"
+      declared:
+        recipeCriteria:
+          accelerator: "any"
+          intent: "any"
+          os: "any"
+          platform: "any"
+          service: "cks"
+        argoCd:
+          required: true
+          applicationNamespace: "argocd"
+          ociHelmSourceRequired: true
+      requirementRefs:
+        - "argo-cd-application-api"
+        - "aicr-bundle-source-package"
+        - "recipe-criteria"
+      records:
+        - "data/aicr-flattening-verdicts/aicr-cks/sync-wave-ordering.yaml"
+    resolution:
+      status: "awaits-variant-and-target"
+      rule: "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest."
+      records:
+        []
+  ownership:
+    status: "partly-declared"
+    sourceControlled:
+      - "Choices fixed by the recorded source configuration"
+    variantControlled:
+      - "Exact object changes retained after the base"
+    targetSupplied:
+      - "argo-cd-application-api"
+      - "aicr-bundle-source-package"
+      - "recipe-criteria"
+    deliveryProtected:
+      []
+    records:
+      - "examples/aicr/cks/generation-receipt.yaml"
+    rule: "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+  delivery:
+    sourcePackageOci:
+      status: "not-published"
+      plannedRef: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-cks/aicr-bundle:1.5.0"
+      plannedDigest: "sha256:29fd97ca18ea7fa7cc3f9d2f6877cdfe37b31b7144a9a90de83a977f618eba29"
+      plan: "data/aicr-mirror-artifacts/cks/source-package-oci.yaml"
+      retainedBundle: "examples/aicr/cks/argocd-helm-bundle"
+      note: "The retained bundle builds this digest. Nothing has been pushed to the reference, which 1 of the 8 Applications name."
+    literalConfigOci:
+      status: "not-published"
+      plannedRef: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-cks-v1-5-0-argocd:v1.5.0"
+      plannedDigest: "sha256:52f066fb94fe3a72bc864299e6425be78cd192040416eff5ac1bc0054290c910"
+      plan: "data/aicr-mirror-artifacts/cks/literal-config-oci.yaml"
+      note: "The rendered Applications and their companion files build this digest. Nothing has been pushed."
+    configHubUpload:
+      status: "not-run"
+    configHubReleaseOci:
+      status: "not-run"
+    argoCd: "not-run"
+    flux: "not-run-for-argo-application-wrapper"
+    direct: "not-run"
+  policy:
+    profile: "catalog-standard"
+    productionAdds:
+      - "workflow-approval"
+    normalSet: "approvalRequired"
+    approvalReason: "system-configuration"
+  evidence:
+    sourceGenerationReceipt: "examples/aicr/cks/generation-receipt.yaml"
+    recipe: "examples/aicr/cks/recipe.yaml"
+    digestIndex: "examples/aicr/cks/digest-index/platform-index.json"
+    flatteningVerdict: "data/aicr-flattening-verdicts/aicr-cks/flattening-safety-verdict.yaml"
+    orderingRoute: "data/aicr-flattening-verdicts/aicr-cks/sync-wave-ordering.yaml"
+    entryPage: "docs/demo/aicr/cks.md"
+    sourceBundle: "examples/aicr/cks/argocd-helm-bundle"
+    sourceBundleInventory: "examples/aicr/cks/argocd-helm-bundle-checksums.txt"
+    sourcePackagePlan: "data/aicr-mirror-artifacts/cks/source-package-oci.yaml"
+    literalConfigPlan: "data/aicr-mirror-artifacts/cks/literal-config-oci.yaml"
+    retention: "retained-and-rendered-not-published-not-deployed"
+    overlayRole: "base-overlay"
+    appliedOverlays: "base > monitoring-hpa > cks"
+    overlayDependentEntryCount: "2"
+  operations:
+    resourceClass: "system-configuration"
+    ownerClass: "platform-team"
+    changeCadence: "planned-platform-release"
+status:
+  level: "partial"
+  claim: "AICR v1.5.0 generated the cks overlay as 8 Argo CD Applications. It is a base overlay, a shared substrate that 2 other retained entries build on. They are retained and rendered with the bundle AICR generated, not published, not deployed."
+  limits:
+    - "Flattened covers the Application wrapper only. Argo CD renders the nested charts at sync time, and their flattening verdicts are outside this record."
+    - "1 of the 8 Applications takes its source from oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-cks/aicr-bundle, which is not published. This entry cannot be delivered until that package and its literal configuration bundle are."
+    - "Both artifacts are built from committed bytes and planned by digest in data/aicr-mirror-artifacts/cks/source-package-oci.yaml and data/aicr-mirror-artifacts/cks/literal-config-oci.yaml. No OCI artifact is published for this entry."
+    - "Nothing was uploaded to ConfigHub, and no variant, promotion or release exists for this entry."
+    - "The sync-wave order is recorded as a route. No Argo CD instance has executed it."
+    - "The selected recipe also names 6 components the bundle leaves out (dra-node-labeler, gpu-operator, nfd, nvidia-dra-driver-gpu, nvsentinel, prometheus-adapter), and the generation receipt records the reason AICR logged for each. The selected recipe makes kai-scheduler depend on gpu-operator. The recipe the bundle carries declares no such edge, so no sync-wave was asked to hold it. That edge is recorded and not checked, and no route of this entry decides it, so the entry is flagged. The route that lists the omitted components records the decision a destination has to make."
+    - "The recipe criteria are accelerator=any, intent=any, os=any, platform=any, service=cks. No cluster, cloud service, accelerator, model or workload was contacted or run for this entry."

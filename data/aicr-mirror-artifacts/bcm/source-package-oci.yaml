@@ -1,30 +1,30 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-bcm-v1-0-0-argocd-source-package"
+  name: "aicr-bcm-v1-5-0-argocd-source-package"
 spec:
-  catalogEntry: "aicr-bcm-v1-0-0-argocd"
+  catalogEntry: "aicr-bcm-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "bcm"
     entry: "examples/aicr/bcm"
     generationReceipt: "examples/aicr/bcm/generation-receipt.yaml"
-    platformDigest: "sha256:4905d62e6486dcdfdc1aea7787d76b4e2f37c65bdc23de3ab8a0e506b5c51f9d"
+    platformDigest: "sha256:f6c651fd1eb5c11e95764cbbc41adbf307a93979b77c759ff1a3b3114ae88295"
   artifact:
     role: "source-package"
     format: "helm-chart-oci"
     artifactType: "application/vnd.cncf.helm.config.v1+json"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-bcm/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:c70bd126f8dce3ecdb15f688c99e104662bf59d3062501d2aef3f83044f6e417"
-    layerDigest: "sha256:c65adf2f8ab838b6c26723c41d343ad7a9e595d2f769b4cb4347dc1fa523ed64"
-    layerBytes: 202790
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-bcm/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:ff2bb7e2c5c47519cde5eff02a6697f7c4d94f61330214b00db21cf0ec77ca62"
+    layerDigest: "sha256:c3f759935421e7db4e4d45b3300c45a08f8af94653e3ccb725f6ce6a73da565d"
+    layerBytes: 282155
     layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
-    fileCount: 46
+    fileCount: 51
     files:
       inventory: "examples/aicr/bcm/argocd-helm-bundle-checksums.txt"
-      inventorySha256: "a4b4d8cc8268b488dbd30c39dcf37a7fe24b23096d441b6aaafd254ad1a1e836"
+      inventorySha256: "3b3ad9b8933394052b524b41565a546794ffd4dc45db31f747c1f07ddb8e19e7"
     reproducible: true
   contents:
     statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."

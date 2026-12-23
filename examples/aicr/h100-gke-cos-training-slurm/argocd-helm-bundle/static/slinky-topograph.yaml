@@ -40,5 +40,7 @@ service:
 serviceAccount:
   create: true
   name: slinky-topograph
+serviceMonitor:
+  enabled: true
 tolerations:
   - operator: Exists
