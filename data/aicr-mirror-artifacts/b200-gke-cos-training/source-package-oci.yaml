@@ -1,30 +1,30 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-b200-gke-cos-training-v1-0-0-argocd-source-package"
+  name: "aicr-b200-gke-cos-training-v1-5-0-argocd-source-package"
 spec:
-  catalogEntry: "aicr-b200-gke-cos-training-v1-0-0-argocd"
+  catalogEntry: "aicr-b200-gke-cos-training-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "b200-gke-cos-training"
     entry: "examples/aicr/b200-gke-cos-training"
     generationReceipt: "examples/aicr/b200-gke-cos-training/generation-receipt.yaml"
-    platformDigest: "sha256:1f05042e99dee20193a3f674bfbe133de38770724526c0807dfe2712f882aff1"
+    platformDigest: "sha256:5b37aa32deeace8242fe401c8bdef15ce1de065368328777d6be769d4fdc471f"
   artifact:
     role: "source-package"
     format: "helm-chart-oci"
     artifactType: "application/vnd.cncf.helm.config.v1+json"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-b200-gke-cos-training/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:451dff67af35c8e0fba479899c8691c954013cf1db9bab6d413bb385dd3f5b42"
-    layerDigest: "sha256:0b65a7bf7263994e21ccf64af8cce773eaca36e29d8199e51a09d35bc6202566"
-    layerBytes: 235046
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-b200-gke-cos-training/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:c78c84a3295e5d782e2a67b6902f6ef7b5d83bdff1a085e2e8ec9c9e16210c2d"
+    layerDigest: "sha256:b121ed1508319d0dd61c5d5701bcc691e0f278cf51996ad9715aecca7aaee91e"
+    layerBytes: 314411
     layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
-    fileCount: 54
+    fileCount: 59
     files:
       inventory: "examples/aicr/b200-gke-cos-training/argocd-helm-bundle-checksums.txt"
-      inventorySha256: "5f246e56ff5fab4814132bdb12ef6cf4728f08838fa256f43f74291441720060"
+      inventorySha256: "e02ef4d2e96ac87712e15e4b1bf019e2946e8ba1f6a1c90b15a6ddd9fe43890d"
     reproducible: true
   contents:
     statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."

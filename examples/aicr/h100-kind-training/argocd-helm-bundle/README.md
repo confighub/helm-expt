@@ -15,7 +15,13 @@ for the `argocd-helm` deployer. A fresh install can skip this.
 | Component | Verdict | Applies when upgrading from |
 |-----------|---------|-----------------------------|
 | nodewright-operator | manual | `<0.18.0` |
-| nvsentinel | manual | `>=1.22.0 <1.25.0` |
+| kube-prometheus-stack | manual | `<84.5.0` |
+| nfd | manual | `>=0.19.0 <0.20.1` |
+| gpu-operator | manual | `>=26.7.2 <26.7.3` |
+| kai-scheduler | manual | `>=0.17.1 <0.18.8` |
+| network-operator | manual | `>=26.4.1 <26.7.0` |
+| nktp | manual | `<0.2.0` |
+| nvsentinel | manual | `>=1.34.0 <1.36.0` |
 
 ## Deploy
 
@@ -70,4 +76,5 @@ Child Application deployer options are install-time overridable:
   prune/selfHeal.
 
 `cascadeDelete` is bundle-time only (finalizers cannot round-trip as
-a template expression): `aicr bundle --set deployer:cascadeDelete=true`.
+a template expression): `aicr bundle --argocd-cascade-delete`. Child
+sync retry is bundle-time only too: `aicr bundle --argocd-sync-retry-limit`.

@@ -16,15 +16,25 @@ kind: Subscription
 metadata:
   name: gpu-operator-certified
   namespace: gpu-operator
-  annotations: {}
+  annotations:
+    # A release resource, not a Helm hook: Flux deletes and re-creates hooks
+    # on every upgrade, and OLM fails to resolve a new Subscription for an
+    # installed CSV held behind its channel head (#3660). The
+    # operators.coreos.com CRDs ship with OpenShift, so no hook is needed to
+    # order this after its CRD.
+    aicr/skip-hook-validation: "true"
+    # Manual approval keeps the next version waiting for approval, which
+    # Argo CD reports as Progressing for as long as it waits.
+    argocd.argoproj.io/ignore-healthcheck: "true"
   labels:
     app.kubernetes.io/managed-by: Helm
 spec:
   channel: v26.7
+  startingCSV: "gpu-operator-certified.v26.7.3"
   name: gpu-operator-certified
   source: certified-operators
   sourceNamespace: openshift-marketplace
-  installPlanApproval: Automatic
+  installPlanApproval: Manual
   # OLM does not inject the operator's namespace into the container env by
   # default. Without OPERATOR_NAMESPACE the GPU Operator falls back to a
   # hard-coded namespace and fails to reconcile resources in the actual

@@ -1,0 +1,81 @@
+---
+# Source: aicr-bundle/templates/network-operator.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+    annotations:
+        argocd.argoproj.io/sync-wave: "9"
+    name: 'network-operator'
+    namespace: argocd
+spec:
+    destination:
+        namespace: nvidia-network-operator
+        server: 'https://kubernetes.default.svc'
+    project: 'default'
+    source:
+        chart: network-operator
+        helm:
+            values: |-
+                deployCR: false
+                maintenance-operator-chart:
+                  operator:
+                    tolerations:
+                    - operator: Exists
+                  operatorConfig:
+                    deploy: true
+                    maxNodeMaintenanceTimeSeconds: "3600"
+                    maxParallelOperations: "1"
+                    maxUnavailable: "1"
+                maintenanceOperator:
+                  enabled: true
+                nfd:
+                  deployNodeFeatureRules: true
+                  enabled: false
+                nicClusterPolicy:
+                  enabled: true
+                node-feature-discovery:
+                  gc:
+                    tolerations:
+                    - operator: Exists
+                  master:
+                    tolerations:
+                    - operator: Exists
+                nvIpam:
+                  enabled: false
+                operator:
+                  fullnameOverride: network-operator
+                  maintenanceOperator:
+                    useDrainControllerRequestor: true
+                    useRequestor: true
+                  resources:
+                    limits:
+                      cpu: "1"
+                      memory: 2Gi
+                    requests:
+                      cpu: 500m
+                      memory: 2Gi
+                  tolerations:
+                  - operator: Exists
+                secondaryNetwork:
+                  deploy: false
+                sriov-network-operator:
+                  operator:
+                    externalDrainer:
+                      enabled: true
+                    tolerations:
+                    - operator: Exists
+                  sriovOperatorConfig:
+                    deploy: true
+                    disablePlugins:
+                    - mellanox
+                sriovNetworkOperator:
+                  enabled: true
+        repoURL: https://helm.ngc.nvidia.com/nvidia
+        targetRevision: 26.10.0
+    syncPolicy:
+        automated:
+            prune: true
+            selfHeal: true
+        syncOptions:
+            - CreateNamespace=true
+            - ServerSideApply=true

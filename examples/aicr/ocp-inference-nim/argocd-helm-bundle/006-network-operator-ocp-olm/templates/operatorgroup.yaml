@@ -16,6 +16,14 @@ kind: OperatorGroup
 metadata:
   name: network-operator-group
   namespace: nvidia-network-operator
-  annotations: {}
+  annotations:
+    # A release resource, not a Helm hook, like the Subscription; see there.
+    aicr/skip-hook-validation: "true"
   labels:
     app.kubernetes.io/managed-by: Helm
+spec:
+  # The operator supports only the OwnNamespace and SingleNamespace install
+  # modes, so the group always targets a namespace: the configured ones, or
+  # else the component's own.
+  targetNamespaces:
+    - nvidia-network-operator

@@ -1,41 +1,41 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-rtx-pro-6000-eks-ubuntu-training-kubeflow-v1-0-0-argocd-literal-config"
+  name: "aicr-rtx-pro-6000-eks-ubuntu-training-kubeflow-v1-5-0-argocd-literal-config"
 spec:
-  catalogEntry: "aicr-rtx-pro-6000-eks-ubuntu-training-kubeflow-v1-0-0-argocd"
+  catalogEntry: "aicr-rtx-pro-6000-eks-ubuntu-training-kubeflow-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "rtx-pro-6000-eks-ubuntu-training-kubeflow"
     entry: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow"
     generationReceipt: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/generation-receipt.yaml"
-    platformDigest: "sha256:bf409f4bd549335cdf74804609eb00d00114219e4bcd67f0f2d43ffb545a61a0"
+    platformDigest: "sha256:3047f9e6a12c0862b944e99ef88ca3139f7bee61645e021d9410489bc4c13b71"
   artifact:
     role: "literal-config"
     format: "config-bundle-oci"
     artifactType: "application/vnd.confighub.config.bundle.v1"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-rtx-pro-6000-eks-ubuntu-training-kubeflow-v1-0-0-argocd:v1.0.0"
-    manifestDigest: "sha256:137623a9ae68d99be9b8a6c42e415899665b624f26efde7d30929901b7622fe5"
-    layerDigest: "sha256:cc0bc6eb41605ca2dade8a702560a6553d49b08de0e69983f0966b83513133d6"
-    layerBytes: 82460
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-rtx-pro-6000-eks-ubuntu-training-kubeflow-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:f7ac22fcc0aa30bb65259713aba7c597756d53cedba46815d476de0ed2b61b80"
+    layerDigest: "sha256:adba24f23bce07895e4faeac242fcd875806a0216a059861d9f6275c4a3dd898"
+    layerBytes: 87068
     layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
-    objectCount: 17
+    objectCount: 18
     fileCount: 23
     files:
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/aicr-stack.yaml"
         stagedAs: "aicr-stack.yaml"
         role: "argo-cd-application"
-        sha256: "552db9cf0f82f9355afcfdf7dd830400fb258d7932ea2c5c997bf7af8f2cebe3"
-        bytes: 1147
+        sha256: "8efa497172b5cff2e34b9e53524575444d0c0632a126294726bdf7c4ad34830a"
+        bytes: 1190
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/aws-ebs-csi-driver.yaml"
         stagedAs: "aws-ebs-csi-driver.yaml"
         role: "argo-cd-application"
-        sha256: "e2f467b63c526cdd434f64e561bd3a33e5d7531feaddbb3508f4694ea40f5295"
-        bytes: 2902
+        sha256: "515c747438139f18bdec4a18c39afe214d9b15de5fa4d0224e383384d3286ed5"
+        bytes: 3045
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/aws-efa.yaml"
         stagedAs: "aws-efa.yaml"
@@ -46,127 +46,127 @@ spec:
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/cert-manager.yaml"
         stagedAs: "cert-manager.yaml"
         role: "argo-cd-application"
-        sha256: "f914e71520fa6035733258504500e2d5113ab598bec88223b16fadef07324e24"
-        bytes: 2210
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/gpu-operator.yaml"
         stagedAs: "gpu-operator.yaml"
         role: "argo-cd-application"
-        sha256: "4c8be5b93ead3869eed4d71d7f1945c2c739eb7fcf06d83047039c1fc0d47757"
-        bytes: 8910
+        sha256: "93abc65385cb65b47d32faae624473b559b72621d443d3fe6e3d859985907cfd"
+        bytes: 8994
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
         stagedAs: "k8s-ephemeral-storage-metrics.yaml"
         role: "argo-cd-application"
-        sha256: "cab5b4fa521c9717a2308e4514bf619b8b0e28e71835219c41e4fac0bbc1c444"
-        bytes: 1587
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/kai-scheduler.yaml"
         stagedAs: "kai-scheduler.yaml"
         role: "argo-cd-application"
-        sha256: "8ec1e2779f8d04bfc036c9bdee9d3804fc6ff1f73e4cb5dbbf19dc2c11b1c316"
-        bytes: 1110
+        sha256: "6ab821297f3a1611128c499a4bb87467754f0ae83cdef833c3d5496f217752cb"
+        bytes: 1076
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/kube-prometheus-stack.yaml"
         stagedAs: "kube-prometheus-stack.yaml"
         role: "argo-cd-application"
-        sha256: "f172a2f871b5a5af81ed96526c70550532d6511154f7582b50f7cff509b425b5"
-        bytes: 3953
+        sha256: "0693db8d1e357ea8fe700673d95bd937ebd5c7bb97efb83b347de10324463268"
+        bytes: 4181
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/kubeflow-trainer-post.yaml"
         stagedAs: "kubeflow-trainer-post.yaml"
         role: "argo-cd-application"
-        sha256: "3d6372bfef5e188fcce73d96ed94b68cb67dab82e66d8f961dccb04835e692a7"
+        sha256: "095d40c11076010340b6f1f6c6f9626310f63298c1983ccbda6ca246d968b3a7"
         bytes: 821
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/kubeflow-trainer.yaml"
         stagedAs: "kubeflow-trainer.yaml"
         role: "argo-cd-application"
-        sha256: "75fb206e91a3dbeb928c8fa5fe6ef00450e80dc1b8315cd2a5575a47a3dae6fe"
-        bytes: 2389
+        sha256: "c96f6c3d68835b5685164b7dc516c1cf83a8c9ec5c846f37e02acc92f8c18e4b"
+        bytes: 1684
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/nfd.yaml"
         stagedAs: "nfd.yaml"
         role: "argo-cd-application"
-        sha256: "647155f8ee8ade656bc60fd824ab8189eb76b4fc51d10e1cb904ddda8cbe64e2"
-        bytes: 1630
+        sha256: "637267c67a911bc6aacbe514a8e177fffec5100992daebeddbdd4829a91dab38"
+        bytes: 2121
+      -
+        path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "11b8f0f38a617833432af197ed0622473da47ff73eaa7189935bbcfcb7a991f0"
+        bytes: 8511
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/nodewright-customizations.yaml"
         stagedAs: "nodewright-customizations.yaml"
         role: "argo-cd-application"
-        sha256: "de12efe5a8dd90b838fa13c8f56008491f3dbc9bc2c5b6119a35b58699da0612"
+        sha256: "6183815e8365bd6a3239b26264e17027b08eb7c294a018f5176941b174597921"
         bytes: 834
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/nodewright-operator.yaml"
         stagedAs: "nodewright-operator.yaml"
         role: "argo-cd-application"
-        sha256: "b71910aec41ec6bce183dcaa602f8617683396600031b992c963be1bb22c2cc0"
-        bytes: 1421
+        sha256: "c62907c578fa3786d3b50980a4165de7871b53c9fbb4296b70cbfbdf42223dd0"
+        bytes: 1345
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
         stagedAs: "nvidia-dra-driver-gpu.yaml"
         role: "argo-cd-application"
-        sha256: "e05caa4abbf313cfc2853c1c8fb1434ffcdcb4113958e1b088bcf5f75b7e163f"
-        bytes: 1817
+        sha256: "d83600f9e9ffd398c88b60f1e320eacdc4c5a7098494e3c67c326969ef9a6224"
+        bytes: 1740
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/nvsentinel.yaml"
         stagedAs: "nvsentinel.yaml"
         role: "argo-cd-application"
-        sha256: "512a45907869fa0a583c0b079c63ad42b8296c71112f461e83b4aba267548df4"
-        bytes: 3479
+        sha256: "ddf8845cee375665b5a0c08b3e59275642f4a63b3019b3d55a1163eddf07cff4"
+        bytes: 4685
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/prometheus-adapter.yaml"
         stagedAs: "prometheus-adapter.yaml"
         role: "argo-cd-application"
-        sha256: "9230caef29fd5778532a2f8bfc0e4a735d3202b6902236a64f376b14dc5f0fe9"
-        bytes: 4867
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
       -
         path: "examples/aicr/rtx-pro-6000-eks-ubuntu-training-kubeflow/argocd-rendered/templates/prometheus-operator-crds.yaml"
         stagedAs: "prometheus-operator-crds.yaml"
         role: "argo-cd-application"
-        sha256: "6af18219fe568259a3e26bec9558afe35e7cb9ef649ee9af57b48b234717fa94"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
         bytes: 765
       -
         path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-training-kubeflow/routes/sync-wave-ordering.yaml"
         stagedAs: "routes/sync-wave-ordering.yaml"
         role: "route: sync-wave-ordering"
-        sha256: "d2efebb38f4913996f3142d92ad2bcdb9b75f7c1fabeadb928b07b9287b41877"
-        bytes: 3528
-      -
-        path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-training-kubeflow/routes/system-node-selector-placeholder.yaml"
-        stagedAs: "routes/system-node-selector-placeholder.yaml"
-        role: "route: system-node-selector-placeholder"
-        sha256: "0151b08fa225a88bfc0129c90a083ffd1c3d25b324f5b5e7309ec8d798ad0887"
-        bytes: 5839
+        sha256: "7d7305c6337bf6e96318a55107ab0dadd30578c2c119755ebb3621541afdbc45"
+        bytes: 3549
       -
         path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-training-kubeflow/routes/components-left-out-of-bundle.yaml"
         stagedAs: "routes/components-left-out-of-bundle.yaml"
         role: "route: components-left-out-of-bundle"
-        sha256: "935d224261f6817c39f7f16a29b53d6fbdc213ddf515f526f11b56c14c1c8c5a"
+        sha256: "2f9b68a0256ba54a994933dbff47aa6089e9e34ae6e6a4e2b69f0147cc523a74"
         bytes: 1485
       -
         path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-training-kubeflow/routes/dra-plugin-eviction.yaml"
         stagedAs: "routes/dra-plugin-eviction.yaml"
         role: "route: dra-plugin-eviction"
-        sha256: "2ddff58bf5d03f98fdafb9d40599d0c6c1558bc2b0433e006eca36eafd4cfbdb"
+        sha256: "bf32c60dc091185e1ae3a80f93c0be54c08ed440a80d805faf52a039c9372d06"
         bytes: 2001
       -
         path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-training-kubeflow/requirements/target-requirements.yaml"
         stagedAs: "requirements/target-requirements.yaml"
         role: "requirement: target"
-        sha256: "c99e29b4beb1d8df9438b09cfc059d122a367e117452314f4d9a8460d5deb79b"
-        bytes: 5579
+        sha256: "9b3450c1a63e635097704cb528a57e48ff274cf0ffcd48bada455d80f059dfb5"
+        bytes: 5128
       -
         path: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-training-kubeflow/space-guide.md"
         stagedAs: "README.md"
         role: "space-guide"
-        sha256: "a3b76cc8538b1061bd7814bb7a08aaffdba35486ea3496d188a3a39df4a237d1"
-        bytes: 4494
+        sha256: "0bbfdca3b0424a8db757b5e687fc653d98ea01cec1754fa0bd5e8d915570ccf5"
+        bytes: 4121
     reproducible: true
   needs:
     sourcePackage:
-      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-rtx-pro-6000-eks-ubuntu-training-kubeflow/aicr-bundle:1.0.0"
-      manifestDigest: "sha256:47cc7f540fd2ad96bd6f1c2a84083358cf88287fb7b12aa19ffe425c50b143a3"
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-rtx-pro-6000-eks-ubuntu-training-kubeflow/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:5a584d99742990d3d0501265f81066f16dc4349594b974c99ff8759a1612a07b"
       plan: "data/aicr-mirror-artifacts/rtx-pro-6000-eks-ubuntu-training-kubeflow/source-package-oci.yaml"
   contents:
     statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."

@@ -59,4 +59,5 @@ Child Application deployer options are install-time overridable:
   prune/selfHeal.
 
 `cascadeDelete` is bundle-time only (finalizers cannot round-trip as
-a template expression): `aicr bundle --set deployer:cascadeDelete=true`.
+a template expression): `aicr bundle --argocd-cascade-delete`. Child
+sync retry is bundle-time only too: `aicr bundle --argocd-sync-retry-limit`.

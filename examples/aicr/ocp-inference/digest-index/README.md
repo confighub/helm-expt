@@ -7,11 +7,11 @@ UNOFFICIAL/EXPERIMENTAL. This directory is compiled by
 The platform digest is:
 
 ```
-sha256:03b1c58489636eef1ccf2f35a2ea1df31539b68368d0b23d5c111793a7650916
+sha256:5e90411c0e3f31ab0d08a82659835c2ba7abe9fcc516c6065ec11b0d18917b98
 ```
 
-That one value pins the exact upstream source (NVIDIA AICR v1.0.0,
-commit `82bccef69855c70e151f8b5e6ed9d04d70a30f81`), the recipe criteria, the planned OCI member references,
+That one value pins the exact upstream source (NVIDIA AICR v1.5.0,
+commit `aefcc3d2fd72a6d5b64dae35682c8f12be917a7e`), the recipe criteria, the planned OCI member references,
 and one immutable payload per rendered Argo CD Application:
 13 waved components plus the `aicr-stack` root. Change any rendered byte
 anywhere in the shape and the digest changes.

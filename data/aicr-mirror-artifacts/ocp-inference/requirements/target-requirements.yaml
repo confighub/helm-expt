@@ -1,22 +1,22 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "BundleTargetRequirements"
 metadata:
-  name: "aicr-ocp-inference-v1-0-0-argocd-target-requirements"
+  name: "aicr-ocp-inference-v1-5-0-argocd-target-requirements"
 spec:
   subject:
-    catalogEntry: "aicr-ocp-inference-v1-0-0-argocd"
+    catalogEntry: "aicr-ocp-inference-v1-5-0-argocd"
     source: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "ocp-inference"
-    platformDigest: "sha256:03b1c58489636eef1ccf2f35a2ea1df31539b68368d0b23d5c111793a7650916"
+    platformDigest: "sha256:5e90411c0e3f31ab0d08a82659835c2ba7abe9fcc516c6065ec11b0d18917b98"
   deliveryRuntime:
     name: "Argo CD"
     api: "argoproj.io/v1alpha1 Application"
     namespace: "argocd"
     statement: "All 14 objects in this bundle are Argo CD Applications in the argocd namespace. Argo CD and its Application API must exist on the destination before they are applied."
   sourcePackage:
-    reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-inference/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:a806e1b33a89fa7f8cebc14953c0d2f6b25d846896b9d108c597714d9ef5e072"
+    reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-inference/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:0f5d1e4156fd7527f2471e4805233102478e8adf5062353fc98f1b9201828ca1"
     applications:
       - "aicr-stack"
       - "cert-manager-ocp-olm"
@@ -36,12 +36,12 @@ spec:
       application: "nvidia-dra-driver-gpu-ocp"
       repoURL: "oci://registry.k8s.io/dra-driver-nvidia/charts/dra-driver-nvidia-gpu"
       chart: "dra-driver-nvidia-gpu"
-      targetRevision: "0.5.0"
+      targetRevision: "0.5.1"
     -
       application: "prometheus-adapter-ocp"
       repoURL: "https://prometheus-community.github.io/helm-charts"
       chart: "prometheus-adapter"
-      targetRevision: "5.3.0"
+      targetRevision: "5.4.3"
   recipeCriteria:
     accelerator: "any"
     intent: "inference"
@@ -62,6 +62,7 @@ spec:
       - "kai-scheduler"
       - "kube-prometheus-stack"
       - "nfd"
+      - "nktp"
       - "nodewright-operator"
       - "nvidia-dra-driver-gpu"
       - "nvsentinel"

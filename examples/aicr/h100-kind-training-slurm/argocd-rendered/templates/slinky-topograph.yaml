@@ -4,7 +4,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
     annotations:
-        argocd.argoproj.io/sync-wave: "13"
+        argocd.argoproj.io/sync-wave: "17"
     name: 'slinky-topograph'
     namespace: argocd
 spec:
@@ -39,8 +39,6 @@ spec:
                   tolerations:
                   - operator: Exists
                 nodeObserver:
-                  nodeSelector:
-                    nodeGroup: system-worker
                   tolerations:
                   - operator: Exists
                   topograph:
@@ -50,8 +48,6 @@ spec:
                       podSelector:
                         matchLabels:
                           app.kubernetes.io/name: slurmd
-                nodeSelector:
-                  nodeGroup: system-worker
                 provider:
                   name: dra
                   params:
@@ -65,11 +61,13 @@ spec:
                 serviceAccount:
                   create: true
                   name: slinky-topograph
+                serviceMonitor:
+                  enabled: true
                 tolerations:
                 - operator: Exists
                 verbosity: 4
-        repoURL: https://dsx-ai-factory.github.io/topograph
-        targetRevision: 1.0.0
+        repoURL: https://helm.ngc.nvidia.com/nvidia/topograph
+        targetRevision: 1.2.0
     syncPolicy:
         automated:
             prune: true

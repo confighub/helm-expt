@@ -11,8 +11,8 @@ and the entry has never run on a cluster.
 
 ## What it is
 
-Criteria `--service lke --intent inference` resolves four overlays into 14 components,
-and the Argo CD bundle renders into 16 Applications (one platform root plus one
+Criteria `--service lke --intent inference` resolves four overlays into 15 components,
+and the Argo CD bundle renders into 17 Applications (one platform root plus one
 Application per rendered component, and some components render more than one
 Application for their own pre- or post-install step).
 
@@ -24,28 +24,15 @@ aicr recipe --criteria-strict --service lke --intent inference --output recipe.y
 aicr bundle --recipe recipe.yaml --deployer argocd-helm --output ./argocd-helm-bundle \
   --storage-class gp3 \
   --accelerated-node-selector nvidia.com/gpu.present=true \
-  --workload-selector app.kubernetes.io/part-of=inference \
-  --system-node-selector nodeGroup=system-worker
+  --workload-selector app.kubernetes.io/part-of=inference
 helm template aicr-argocd ./argocd-helm-bundle --namespace argocd \
   --set repoURL=oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-lke-inference --output-dir rendered
 ```
 
 The [generation receipt](../../../examples/aicr/lke-inference/generation-receipt.yaml)
 records the exact commands, the criteria, and the release binary this entry
-was built with. That binary is AICR v1.0.0, and it was checked against a
+was built with. That binary is AICR v1.5.0, and it was checked against a
 pinned SHA-256 before it ran.
-
-## Inputs you have to check
-
-AICR v1.0.0 refuses to write this bundle without a system node selector. The
-entry carries `nodeGroup=system-worker` as a placeholder. It stands in for the
-label on your own cluster's system node group, and it is not a claim about any
-cluster. The
-[generation receipt](../../../examples/aicr/lke-inference/generation-receipt.yaml)
-lists every place it lands in the rendered Applications and in the bundle. A
-different value changes the bundle bytes and every digest in this entry, so
-the entry has to be regenerated with your value, or a variant has to be made
-from it.
 
 ## What the entry retains
 
@@ -53,7 +40,7 @@ The [retained bundle](../../../examples/aicr/lke-inference/argocd-helm-bundle) i
 Helm chart AICR generated, byte for byte, and
 [its checksum list](../../../examples/aicr/lke-inference/argocd-helm-bundle-checksums.txt)
 names every file in it. The rendered Applications take their source from
-`oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-lke-inference/aicr-bundle:1.0.0`,
+`oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-lke-inference/aicr-bundle:1.5.0`,
 which is the address a publication of that bundle uses.
 
 ## One digest pins this entry too
@@ -63,7 +50,7 @@ node scripts/generate-aicr-digest-index.mjs --verify --example lke-inference
 ```
 
 The [digest index](../../../examples/aicr/lke-inference/digest-index/README.md)
-pins the upstream source, the recipe criteria, and all 16 Applications
+pins the upstream source, the recipe criteria, and all 17 Applications
 under one platform digest. The compiler is a generic one shared by every
 entry in this catalog, not something built new for this one.
 

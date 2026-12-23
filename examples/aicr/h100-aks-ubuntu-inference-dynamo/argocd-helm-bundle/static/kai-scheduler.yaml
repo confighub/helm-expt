@@ -5,9 +5,11 @@ defaultQueue:
   createDefaultQueue: true
   parentName: default-parent-queue
 global:
-  nodeSelector:
-    nodeGroup: system-worker
+  gpuSharingMode: Disabled
   tolerations:
     - operator: Exists
 postCleanup:
   enabled: false
+scheduler:
+  args:
+    default-staleness-grace-period: -1s

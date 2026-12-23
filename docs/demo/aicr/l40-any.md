@@ -11,8 +11,8 @@ and the entry has never run on a cluster.
 
 ## What it is
 
-Criteria `--accelerator l40` resolves three overlays into 12 components,
-and the Argo CD bundle renders into 12 Applications (one platform root plus one
+Criteria `--accelerator l40` resolves three overlays into 13 components,
+and the Argo CD bundle renders into 13 Applications (one platform root plus one
 Application per rendered component, and some components render more than one
 Application for their own pre- or post-install step).
 
@@ -23,28 +23,15 @@ generation receipt records the reason AICR logged for it.
 aicr recipe --criteria-strict --accelerator l40 --output recipe.yaml
 aicr bundle --recipe recipe.yaml --deployer argocd-helm --output ./argocd-helm-bundle \
   --storage-class gp3 \
-  --accelerated-node-selector nvidia.com/gpu.present=true \
-  --system-node-selector nodeGroup=system-worker
+  --accelerated-node-selector nvidia.com/gpu.present=true
 helm template aicr-argocd ./argocd-helm-bundle --namespace argocd \
   --set repoURL=oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-l40-any --output-dir rendered
 ```
 
 The [generation receipt](../../../examples/aicr/l40-any/generation-receipt.yaml)
 records the exact commands, the criteria, and the release binary this entry
-was built with. That binary is AICR v1.0.0, and it was checked against a
+was built with. That binary is AICR v1.5.0, and it was checked against a
 pinned SHA-256 before it ran.
-
-## Inputs you have to check
-
-AICR v1.0.0 refuses to write this bundle without a system node selector. The
-entry carries `nodeGroup=system-worker` as a placeholder. It stands in for the
-label on your own cluster's system node group, and it is not a claim about any
-cluster. The
-[generation receipt](../../../examples/aicr/l40-any/generation-receipt.yaml)
-lists every place it lands in the rendered Applications and in the bundle. A
-different value changes the bundle bytes and every digest in this entry, so
-the entry has to be regenerated with your value, or a variant has to be made
-from it.
 
 ## What the entry retains
 
@@ -52,7 +39,7 @@ The [retained bundle](../../../examples/aicr/l40-any/argocd-helm-bundle) is the
 Helm chart AICR generated, byte for byte, and
 [its checksum list](../../../examples/aicr/l40-any/argocd-helm-bundle-checksums.txt)
 names every file in it. The rendered Applications take their source from
-`oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-l40-any/aicr-bundle:1.0.0`,
+`oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-l40-any/aicr-bundle:1.5.0`,
 which is the address a publication of that bundle uses.
 
 ## One digest pins this entry too
@@ -62,7 +49,7 @@ node scripts/generate-aicr-digest-index.mjs --verify --example l40-any
 ```
 
 The [digest index](../../../examples/aicr/l40-any/digest-index/README.md)
-pins the upstream source, the recipe criteria, and all 12 Applications
+pins the upstream source, the recipe criteria, and all 13 Applications
 under one platform digest. The compiler is a generic one shared by every
 entry in this catalog, not something built new for this one.
 

@@ -2,27 +2,27 @@
   "apiVersion": "catalog.confighub.com/v1alpha1",
   "kind": "AICRPlatformDigestIndex",
   "metadata": {
-    "name": "aicr-ocp-training-v1-0-0-digest-index"
+    "name": "aicr-ocp-training-v1-5-0-digest-index"
   },
   "spec": {
-    "platformDigest": "sha256:bb067eecc7e7e40b1fdef75983186c2e6cecf3200b91dd2fd95f8c0f0b672bc1",
+    "platformDigest": "sha256:dc3f1d0cd984079070915ad5d893a1e7ae53d6b8c15030fe7f7334fd5645779b",
     "source": {
-      "binarySha256": "972da08e016b3ea779cc5f51eafa3a0024a4f052fbdfbc5ea55cd6524766b8fc",
-      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.0.0 attestation names, and runs/aicr-provenance-v1-0-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
-      "commit": "82bccef69855c70e151f8b5e6ed9d04d70a30f81",
+      "binarySha256": "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9",
+      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
+      "commit": "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e",
       "name": "NVIDIA AICR",
       "provenance": {
-        "binaryAttestation": "examples/aicr/upstream-signatures/v1.0.0/aicr-attestation.sigstore.json",
-        "checksumList": "examples/aicr/upstream-signatures/v1.0.0/aicr_checksums.txt",
-        "receipt": "runs/aicr-provenance-v1-0-0/receipt.yaml",
-        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.0.0/recipe-catalog.sigstore.json"
+        "binaryAttestation": "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json",
+        "checksumList": "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt",
+        "receipt": "runs/aicr-provenance-v1-5-0/receipt.yaml",
+        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
       },
       "releaseAsset": {
-        "name": "aicr_1.0.0_darwin_arm64.tar.gz",
-        "sha256": "cb85cce54a82deb88e826c3e735c26e11a0863173b8aa5ff3ba4ebc2dc6af8b2"
+        "name": "aicr_1.5.0_darwin_arm64.tar.gz",
+        "sha256": "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
       },
       "repository": "https://github.com/NVIDIA/aicr",
-      "version": "v1.0.0"
+      "version": "v1.5.0"
     },
     "criteria": {
       "accelerator": "any",
@@ -37,117 +37,117 @@
         "component": "aicr-stack",
         "role": "platform-root",
         "syncWave": null,
-        "payloadSha256": "fe71c4e0ae58ca41d73a2a4a1f6da1d81367d9bfcc8f5a61d645076ab3cd7987",
-        "payloadPath": "payloads/aicr-stack-fe71c4e0ae58ca41d73a2a4a1f6da1d81367d9bfcc8f5a61d645076ab3cd7987.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/aicr-stack:payload-fe71c4e0ae58ca41d73a2a4a1f6da1d81367d9bfcc8f5a61d645076ab3cd7987"
+        "payloadSha256": "2bf3771be05fba30b0b665e5cdef66844b799106d3bf112d6d699511b2110296",
+        "payloadPath": "payloads/aicr-stack-2bf3771be05fba30b0b665e5cdef66844b799106d3bf112d6d699511b2110296.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/aicr-stack:payload-2bf3771be05fba30b0b665e5cdef66844b799106d3bf112d6d699511b2110296"
       },
       {
         "component": "cert-manager-ocp-olm",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "ac3c9007009f0194ae9b93185a9e058d5dee4bd988725fa1ca751f875ef8269e",
-        "payloadPath": "payloads/cert-manager-ocp-olm-ac3c9007009f0194ae9b93185a9e058d5dee4bd988725fa1ca751f875ef8269e.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/cert-manager-ocp-olm:payload-ac3c9007009f0194ae9b93185a9e058d5dee4bd988725fa1ca751f875ef8269e"
+        "payloadSha256": "d22e8f0651b4b9a6ee7df9c36102796ff694fb37c848f9bbce19cd228b1a7ee3",
+        "payloadPath": "payloads/cert-manager-ocp-olm-d22e8f0651b4b9a6ee7df9c36102796ff694fb37c848f9bbce19cd228b1a7ee3.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/cert-manager-ocp-olm:payload-d22e8f0651b4b9a6ee7df9c36102796ff694fb37c848f9bbce19cd228b1a7ee3"
       },
       {
         "component": "cert-manager-ocp",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "f11f9fc65c6bab826f20c76270c95f450c09207005392ebb34265b64e3b2e289",
-        "payloadPath": "payloads/cert-manager-ocp-f11f9fc65c6bab826f20c76270c95f450c09207005392ebb34265b64e3b2e289.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/cert-manager-ocp:payload-f11f9fc65c6bab826f20c76270c95f450c09207005392ebb34265b64e3b2e289"
+        "payloadSha256": "282c1300a9269a7859376a1d2eb147b6182db13a080f1521ce48a0e690e5d575",
+        "payloadPath": "payloads/cert-manager-ocp-282c1300a9269a7859376a1d2eb147b6182db13a080f1521ce48a0e690e5d575.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/cert-manager-ocp:payload-282c1300a9269a7859376a1d2eb147b6182db13a080f1521ce48a0e690e5d575"
       },
       {
         "component": "gpu-operator-ocp-olm",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "7284eb380dab70a073d83b9698e28ab3ebe2d90a338bb7c7817df3c32cd611ef",
-        "payloadPath": "payloads/gpu-operator-ocp-olm-7284eb380dab70a073d83b9698e28ab3ebe2d90a338bb7c7817df3c32cd611ef.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/gpu-operator-ocp-olm:payload-7284eb380dab70a073d83b9698e28ab3ebe2d90a338bb7c7817df3c32cd611ef"
+        "payloadSha256": "8c64035d006c287cce7487682bb95aa1eac10a518242f11f73c0f1d4e9df9794",
+        "payloadPath": "payloads/gpu-operator-ocp-olm-8c64035d006c287cce7487682bb95aa1eac10a518242f11f73c0f1d4e9df9794.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/gpu-operator-ocp-olm:payload-8c64035d006c287cce7487682bb95aa1eac10a518242f11f73c0f1d4e9df9794"
       },
       {
         "component": "gpu-operator-ocp",
         "role": "component-application",
         "syncWave": 17,
-        "payloadSha256": "060908502cb1788abef12888e6d94d39427e986ca63f03d285fcc6450098a507",
-        "payloadPath": "payloads/gpu-operator-ocp-060908502cb1788abef12888e6d94d39427e986ca63f03d285fcc6450098a507.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/gpu-operator-ocp:payload-060908502cb1788abef12888e6d94d39427e986ca63f03d285fcc6450098a507"
+        "payloadSha256": "8784fc535a42ff0b115d6659a6d3a42740f7a68e93c31821ce4b760c03296ad7",
+        "payloadPath": "payloads/gpu-operator-ocp-8784fc535a42ff0b115d6659a6d3a42740f7a68e93c31821ce4b760c03296ad7.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/gpu-operator-ocp:payload-8784fc535a42ff0b115d6659a6d3a42740f7a68e93c31821ce4b760c03296ad7"
       },
       {
         "component": "network-operator-ocp-olm",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "2a875dcb625fd6b6de4993da10435ab363d6b8c5cbd96dc2ddfaceed07933245",
-        "payloadPath": "payloads/network-operator-ocp-olm-2a875dcb625fd6b6de4993da10435ab363d6b8c5cbd96dc2ddfaceed07933245.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/network-operator-ocp-olm:payload-2a875dcb625fd6b6de4993da10435ab363d6b8c5cbd96dc2ddfaceed07933245"
+        "payloadSha256": "76157c1616c652a0c0d42ef22d9e4a604263b1fe7e3a13bbbeac5d402b81ce0c",
+        "payloadPath": "payloads/network-operator-ocp-olm-76157c1616c652a0c0d42ef22d9e4a604263b1fe7e3a13bbbeac5d402b81ce0c.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/network-operator-ocp-olm:payload-76157c1616c652a0c0d42ef22d9e4a604263b1fe7e3a13bbbeac5d402b81ce0c"
       },
       {
         "component": "network-operator-ocp",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "a567a6ef78a9c4c54faf1097dc4343b19dec0cdf0bbde891457465ad06520807",
-        "payloadPath": "payloads/network-operator-ocp-a567a6ef78a9c4c54faf1097dc4343b19dec0cdf0bbde891457465ad06520807.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/network-operator-ocp:payload-a567a6ef78a9c4c54faf1097dc4343b19dec0cdf0bbde891457465ad06520807"
+        "payloadSha256": "88541748c5871eeee3975d82493a4a126074b22ea7fab9e350a990472beefccb",
+        "payloadPath": "payloads/network-operator-ocp-88541748c5871eeee3975d82493a4a126074b22ea7fab9e350a990472beefccb.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/network-operator-ocp:payload-88541748c5871eeee3975d82493a4a126074b22ea7fab9e350a990472beefccb"
       },
       {
         "component": "nfd-ocp-olm",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "4a141272107bbf61469f7e88417d1023bc0e85556b811c3a3c7b746fd97b5ffb",
-        "payloadPath": "payloads/nfd-ocp-olm-4a141272107bbf61469f7e88417d1023bc0e85556b811c3a3c7b746fd97b5ffb.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/nfd-ocp-olm:payload-4a141272107bbf61469f7e88417d1023bc0e85556b811c3a3c7b746fd97b5ffb"
+        "payloadSha256": "1126b81537097e015d335c5773367a59a1d2efdc2c451ad03263c96fff76c855",
+        "payloadPath": "payloads/nfd-ocp-olm-1126b81537097e015d335c5773367a59a1d2efdc2c451ad03263c96fff76c855.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/nfd-ocp-olm:payload-1126b81537097e015d335c5773367a59a1d2efdc2c451ad03263c96fff76c855"
       },
       {
         "component": "nfd-ocp",
         "role": "component-application",
         "syncWave": 5,
-        "payloadSha256": "178cdb2b7e2de7e798463dd14990437c18babdaee18d9d76604851d179715d56",
-        "payloadPath": "payloads/nfd-ocp-178cdb2b7e2de7e798463dd14990437c18babdaee18d9d76604851d179715d56.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/nfd-ocp:payload-178cdb2b7e2de7e798463dd14990437c18babdaee18d9d76604851d179715d56"
+        "payloadSha256": "67e36f339923d9b0ff5796db381fe3bbc85eab8d395f841ad01c64a98a3e0801",
+        "payloadPath": "payloads/nfd-ocp-67e36f339923d9b0ff5796db381fe3bbc85eab8d395f841ad01c64a98a3e0801.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/nfd-ocp:payload-67e36f339923d9b0ff5796db381fe3bbc85eab8d395f841ad01c64a98a3e0801"
       },
       {
         "component": "nvidia-dra-driver-gpu-ocp-pre",
         "role": "component-application",
         "syncWave": 20,
-        "payloadSha256": "e0be676d0cb8c5bcbee12edd3f3b3a54f1cce8dc898c92d70c88dd88783729e2",
-        "payloadPath": "payloads/nvidia-dra-driver-gpu-ocp-pre-e0be676d0cb8c5bcbee12edd3f3b3a54f1cce8dc898c92d70c88dd88783729e2.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/nvidia-dra-driver-gpu-ocp-pre:payload-e0be676d0cb8c5bcbee12edd3f3b3a54f1cce8dc898c92d70c88dd88783729e2"
+        "payloadSha256": "fca2619d228f2d02278c1be43b389b75ef54aa3f5ab6d8a7e07c730ad3054219",
+        "payloadPath": "payloads/nvidia-dra-driver-gpu-ocp-pre-fca2619d228f2d02278c1be43b389b75ef54aa3f5ab6d8a7e07c730ad3054219.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/nvidia-dra-driver-gpu-ocp-pre:payload-fca2619d228f2d02278c1be43b389b75ef54aa3f5ab6d8a7e07c730ad3054219"
       },
       {
         "component": "nvidia-dra-driver-gpu-ocp",
         "role": "component-application",
         "syncWave": 21,
-        "payloadSha256": "f2c79fc5eb040d136689b193e51beec6ee6bae0025f536b85d38c89a9dbf1bbd",
-        "payloadPath": "payloads/nvidia-dra-driver-gpu-ocp-f2c79fc5eb040d136689b193e51beec6ee6bae0025f536b85d38c89a9dbf1bbd.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/nvidia-dra-driver-gpu-ocp:payload-f2c79fc5eb040d136689b193e51beec6ee6bae0025f536b85d38c89a9dbf1bbd"
+        "payloadSha256": "caaf6ab766bec18e6890d62247fef446981932bab918879c199c1fdcb3710f29",
+        "payloadPath": "payloads/nvidia-dra-driver-gpu-ocp-caaf6ab766bec18e6890d62247fef446981932bab918879c199c1fdcb3710f29.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/nvidia-dra-driver-gpu-ocp:payload-caaf6ab766bec18e6890d62247fef446981932bab918879c199c1fdcb3710f29"
       },
       {
         "component": "prometheus-adapter-ocp-post",
         "role": "component-application",
         "syncWave": 2,
-        "payloadSha256": "0421646ec41cd0d0be63ef03802486d3d45b590974772b30819de5c33084ba9c",
-        "payloadPath": "payloads/prometheus-adapter-ocp-post-0421646ec41cd0d0be63ef03802486d3d45b590974772b30819de5c33084ba9c.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/prometheus-adapter-ocp-post:payload-0421646ec41cd0d0be63ef03802486d3d45b590974772b30819de5c33084ba9c"
+        "payloadSha256": "feae55f639be295c83470b94eb685fc64b32fce11c2bde50e14ede2a69a77b5d",
+        "payloadPath": "payloads/prometheus-adapter-ocp-post-feae55f639be295c83470b94eb685fc64b32fce11c2bde50e14ede2a69a77b5d.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/prometheus-adapter-ocp-post:payload-feae55f639be295c83470b94eb685fc64b32fce11c2bde50e14ede2a69a77b5d"
       },
       {
         "component": "prometheus-adapter-ocp-pre",
         "role": "component-application",
         "syncWave": 0,
-        "payloadSha256": "b3079b769844ef06104b4425f6747176dd1adebdacb19dc7d5b6501f3dffbb6c",
-        "payloadPath": "payloads/prometheus-adapter-ocp-pre-b3079b769844ef06104b4425f6747176dd1adebdacb19dc7d5b6501f3dffbb6c.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/prometheus-adapter-ocp-pre:payload-b3079b769844ef06104b4425f6747176dd1adebdacb19dc7d5b6501f3dffbb6c"
+        "payloadSha256": "aff867b6515b40059c74494a45687bf51e11e29853d71b28d177e19224b3456e",
+        "payloadPath": "payloads/prometheus-adapter-ocp-pre-aff867b6515b40059c74494a45687bf51e11e29853d71b28d177e19224b3456e.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/prometheus-adapter-ocp-pre:payload-aff867b6515b40059c74494a45687bf51e11e29853d71b28d177e19224b3456e"
       },
       {
         "component": "prometheus-adapter-ocp",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "b4341ff5b223d99ad9e148b92febd3766a00987e5cf027f6c0750854f1082c09",
-        "payloadPath": "payloads/prometheus-adapter-ocp-b4341ff5b223d99ad9e148b92febd3766a00987e5cf027f6c0750854f1082c09.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/prometheus-adapter-ocp:payload-b4341ff5b223d99ad9e148b92febd3766a00987e5cf027f6c0750854f1082c09"
+        "payloadSha256": "64b1af21872eb5b7cec6df021faf1698b8aaf1fe4343211eb033185e0a39f32a",
+        "payloadPath": "payloads/prometheus-adapter-ocp-64b1af21872eb5b7cec6df021faf1698b8aaf1fe4343211eb033185e0a39f32a.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-components/prometheus-adapter-ocp:payload-64b1af21872eb5b7cec6df021faf1698b8aaf1fe4343211eb033185e0a39f32a"
       }
     ],
     "aggregate": {
-      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-digest-index:platform-bb067eecc7e7e40b1fdef75983186c2e6cecf3200b91dd2fd95f8c0f0b672bc1",
+      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training-digest-index:platform-dc3f1d0cd984079070915ad5d893a1e7ae53d6b8c15030fe7f7334fd5645779b",
       "type": "target-neutral-index-published-only-after-member-manifest-digests-are-observed"
     },
     "boundary": {

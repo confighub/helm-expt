@@ -1,0 +1,70 @@
+apiVersion: aicr.run/v1
+build:
+  deployer: argocd-helm
+  recipe:
+    digest: sha256:3b3d9ac20337e7d8401a8ed4656bab4eaf6185b2e625e1d287052cd5074bc3fb
+    path: recipe.yaml
+    version: 1.5.0
+  settings:
+    appName: aicr-stack
+    attested: false
+    checksums: true
+    nodeScheduling:
+      accelerated:
+        selector:
+          nvidia.com/gpu.present: "true"
+        tolerations:
+          - operator: Exists
+      system:
+        tolerations:
+          - operator: Exists
+    readinessHooks: false
+    serial: false
+    storageClass: gp3
+    vendorCharts: false
+kind: BundleInfo
+layout:
+  entrypoint: Chart.yaml
+  releases:
+    - component: cert-manager
+      manifest: templates/cert-manager.yaml
+      name: cert-manager
+      namespace: cert-manager
+      path: 001-cert-manager
+    - component: grove
+      manifest: templates/grove.yaml
+      name: grove
+      namespace: dynamo-system
+      path: 002-grove
+    - component: network-operator
+      manifest: templates/network-operator.yaml
+      name: network-operator
+      namespace: nvidia-network-operator
+      path: 003-network-operator
+    - component: network-operator
+      manifest: templates/network-operator-post.yaml
+      name: network-operator-post
+      namespace: nvidia-network-operator
+      path: 004-network-operator-post
+    - component: gpu-operator
+      manifest: templates/gpu-operator.yaml
+      name: gpu-operator
+      namespace: gpu-operator
+      path: 005-gpu-operator
+    - component: nvidia-dra-driver-gpu
+      manifest: templates/nvidia-dra-driver-gpu.yaml
+      name: nvidia-dra-driver-gpu
+      namespace: nvidia-dra-driver
+      path: 006-nvidia-dra-driver-gpu
+    - component: kai-scheduler
+      manifest: templates/kai-scheduler.yaml
+      name: kai-scheduler
+      namespace: kai-scheduler
+      path: 007-kai-scheduler
+    - component: dynamo-platform
+      manifest: templates/dynamo-platform.yaml
+      name: dynamo-platform
+      namespace: dynamo-system
+      path: 008-dynamo-platform
+metadata:
+  version: 1.5.0

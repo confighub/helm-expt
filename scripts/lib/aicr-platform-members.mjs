@@ -34,7 +34,7 @@
 // outright rather than produce a quietly wrong contract.
 //
 // The retained Dynamo corpus (scripts/lib/aicr-dynamo-models.mjs) attaches
-// to the ten platform=dynamo inference platforms by an accelerator match
+// to the eighteen platform=dynamo inference platforms by an accelerator match
 // rather than a blanket join: that corpus is NOT accelerator-generic (see
 // its own module header), so a recipe with no accelerator pin (generic)
 // reaches every platform=dynamo platform, and a recipe pinned to a GPU
@@ -66,23 +66,30 @@ const KSERVE_PROFILE_PATH = join(AICR_DIR, KSERVE_ENTRY, "profile", "model-profi
 const NIM_HOME_PLATFORM = "eks-h100-inference-nim";
 const NIM_AUTHORED_FILE = join(AICR_DIR, NIM_HOME_PLATFORM, "authored", "nimservice-llama-3-1-8b.yaml");
 
-// The eleven platform=dynamo inference platforms, each carrying a fixed
+// The eighteen platform=dynamo inference platforms, each carrying a fixed
 // criteria.accelerator token read from its own recipe.yaml. Hand-named here
 // (not only discovered) so a future recipe.yaml edit that changed, added,
 // or removed one of these platforms fails buildReport() outright instead of
 // silently reshaping the accelerator join below.
 const DYNAMO_PLATFORM_ACCELERATORS = {
   "b200-gke-cos-inference-dynamo": "b200",
+  "b300-mk8s-ubuntu-inference-dynamo": "b300",
+  "gb10-nvke-ubuntu-inference-dynamo": "gb10",
   "gb200-eks-ubuntu-inference-dynamo": "gb200",
   "gb200-gke-cos-inference-dynamo": "gb200",
+  "gb200-nvke-ubuntu-inference-dynamo": "gb200",
   "gb200-oke-ubuntu-inference-dynamo": "gb200",
   "gb300-eks-ubuntu-inference-dynamo": "gb300",
+  "gb300-gke-cos-inference-dynamo": "gb300",
+  "gb300-nvke-ubuntu-inference-dynamo": "gb300",
   "h100-aks-ubuntu-inference-dynamo": "h100",
+  "h100-eks-amazonlinux-inference-dynamo": "h100",
   "h100-eks-ubuntu-inference-dynamo": "h100",
   "h100-gke-cos-inference-dynamo": "h100",
   "h100-kind-inference-dynamo": "h100",
   "rtx-pro-6000-eks-ubuntu-inference-dynamo": "rtx-pro-6000",
-  "vr200-rke2-ubuntu-inference-dynamo": "vr200",
+  "vera-rubin-nvl72-nvke-ubuntu-inference-dynamo": "vera-rubin-nvl72",
+  "vera-rubin-nvl72-rke2-ubuntu-inference-dynamo": "vera-rubin-nvl72",
 };
 
 // Raw GPU-product strings the retained Dynamo corpus's `accelerator` field
@@ -188,12 +195,12 @@ function discoverPlatforms(root) {
     platforms.push({ platformId: name, delivery, accelerator });
   }
   check(
-    platforms.length === 45,
-    `expected 45 examples/aicr/*/recipe.yaml entries with criteria.intent: inference, found ${platforms.length}`,
+    platforms.length === 63,
+    `expected 63 examples/aicr/*/recipe.yaml entries with criteria.intent: inference, found ${platforms.length}`,
   );
 
   platforms.push({ platformId: KSERVE_ENTRY, delivery: "kserve", accelerator: "any" });
-  check(platforms.length === 46, `expected 46 inference platforms after adding ${KSERVE_ENTRY}, found ${platforms.length}`);
+  check(platforms.length === 64, `expected 64 inference platforms after adding ${KSERVE_ENTRY}, found ${platforms.length}`);
 
   const seen = new Set();
   for (const platform of platforms) {
@@ -634,7 +641,7 @@ export function buildReport(root = repoRoot) {
   check(nimPlatforms.length === 4, `expected 4 platform=nim inference platforms, found ${nimPlatforms.length}`);
 
   const dynamoPlatforms = sortedPlatforms.filter((platform) => platform.delivery === "dynamo");
-  check(dynamoPlatforms.length === 11, `expected 11 platform=dynamo inference platforms, found ${dynamoPlatforms.length}`);
+  check(dynamoPlatforms.length === 18, `expected 18 platform=dynamo inference platforms, found ${dynamoPlatforms.length}`);
   check(
     Object.keys(DYNAMO_PLATFORM_ACCELERATORS).length === dynamoPlatforms.length,
     `DYNAMO_PLATFORM_ACCELERATORS names ${Object.keys(DYNAMO_PLATFORM_ACCELERATORS).length} platform id(s) but discovery found ${dynamoPlatforms.length}`,
@@ -652,7 +659,7 @@ export function buildReport(root = repoRoot) {
   const authoredNimMember = buildNimServiceMember(root, nimHomePlatform);
   const retainedNimMembers = buildRetainedNimServiceMembers(root, nimPlatforms);
   const dynamoMembers = buildDynamoMembers(root, dynamoPlatforms);
-  check(dynamoMembers.length === 733, `expected 733 total Dynamo member rows, found ${dynamoMembers.length}`);
+  check(dynamoMembers.length === 1155, `expected 1155 total Dynamo member rows, found ${dynamoMembers.length}`);
 
   const allRows = [...kserveMembers, authoredNimMember, ...retainedNimMembers, ...dynamoMembers];
   assertJoinRule(allRows);
@@ -703,7 +710,7 @@ export function buildReport(root = repoRoot) {
   }
 
   const csvRows = sortedPlatforms.flatMap((platform) => membersByPlatform.get(platform.platformId) ?? []);
-  check(csvRows.length === 902, `expected 902 total member rows, found ${csvRows.length}`);
+  check(csvRows.length === 1324, `expected 1324 total member rows, found ${csvRows.length}`);
 
   const populatedPlatforms = sortedPlatforms.filter((platform) => (membersByPlatform.get(platform.platformId) ?? []).length > 0).length;
   const counts = {
@@ -712,8 +719,8 @@ export function buildReport(root = repoRoot) {
     emptyPlatforms: sortedPlatforms.length - populatedPlatforms,
     totalMemberRows: csvRows.length,
   };
-  check(counts.populatedPlatforms === 16, `expected 16 populated platforms, found ${counts.populatedPlatforms}`);
-  check(counts.emptyPlatforms === 30, `expected 30 empty platforms, found ${counts.emptyPlatforms}`);
+  check(counts.populatedPlatforms === 23, `expected 23 populated platforms, found ${counts.populatedPlatforms}`);
+  check(counts.emptyPlatforms === 41, `expected 41 empty platforms, found ${counts.emptyPlatforms}`);
 
   const emptyByDelivery = Object.fromEntries(
     DELIVERY_ORDER.map((delivery) => [

@@ -23,8 +23,6 @@ nodeDataBroker:
   tolerations:
     - operator: Exists
 nodeObserver:
-  nodeSelector:
-    nodeGroup: system-worker
   tolerations:
     - operator: Exists
   topograph:
@@ -34,8 +32,6 @@ nodeObserver:
       podSelector:
         matchLabels:
           app.kubernetes.io/name: slurmd
-nodeSelector:
-  nodeGroup: system-worker
 provider:
   name: dra
   params:
@@ -49,6 +45,8 @@ service:
 serviceAccount:
   create: true
   name: slinky-topograph
+serviceMonitor:
+  enabled: true
 tolerations:
   - operator: Exists
 verbosity: 4

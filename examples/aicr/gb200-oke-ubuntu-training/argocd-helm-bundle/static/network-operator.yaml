@@ -3,8 +3,6 @@
 deployCR: false
 maintenance-operator-chart:
   operator:
-    nodeSelector:
-      nodeGroup: system-worker
     tolerations:
       - operator: Exists
 nfd:
@@ -12,12 +10,17 @@ nfd:
   enabled: false
 nicClusterPolicy:
   enabled: true
+node-feature-discovery:
+  gc:
+    tolerations:
+      - operator: Exists
+  master:
+    tolerations:
+      - operator: Exists
 nvIpam:
   enabled: false
 operator:
   fullnameOverride: network-operator
-  nodeSelector:
-    nodeGroup: system-worker
   resources:
     limits:
       cpu: "1"
@@ -29,5 +32,9 @@ operator:
     - operator: Exists
 secondaryNetwork:
   deploy: false
+sriov-network-operator:
+  operator:
+    tolerations:
+      - operator: Exists
 sriovNetworkOperator:
   enabled: false

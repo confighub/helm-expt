@@ -1,0 +1,199 @@
+{
+  "apiVersion": "catalog.confighub.com/v1alpha1",
+  "kind": "AICRPlatformDigestIndex",
+  "metadata": {
+    "name": "aicr-gb300-gke-cos-training-kubeflow-v1-5-0-digest-index"
+  },
+  "spec": {
+    "platformDigest": "sha256:d7ded40c0d1b8c2a2579e15ef94e8e7335820d85e060360f840b1cf8be86afbc",
+    "source": {
+      "binarySha256": "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9",
+      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
+      "commit": "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e",
+      "name": "NVIDIA AICR",
+      "provenance": {
+        "binaryAttestation": "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json",
+        "checksumList": "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt",
+        "receipt": "runs/aicr-provenance-v1-5-0/receipt.yaml",
+        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
+      },
+      "releaseAsset": {
+        "name": "aicr_1.5.0_darwin_arm64.tar.gz",
+        "sha256": "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
+      },
+      "repository": "https://github.com/NVIDIA/aicr",
+      "version": "v1.5.0"
+    },
+    "criteria": {
+      "accelerator": "gb300",
+      "intent": "training",
+      "os": "cos",
+      "platform": "kubeflow",
+      "service": "gke"
+    },
+    "transports": [],
+    "members": [
+      {
+        "component": "aicr-stack",
+        "role": "platform-root",
+        "syncWave": null,
+        "payloadSha256": "3e976db0604d3875d64b3163731bcea856c2bc309af0feb3eefed8ae5b3793cc",
+        "payloadPath": "payloads/aicr-stack-3e976db0604d3875d64b3163731bcea856c2bc309af0feb3eefed8ae5b3793cc.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/aicr-stack:payload-3e976db0604d3875d64b3163731bcea856c2bc309af0feb3eefed8ae5b3793cc"
+      },
+      {
+        "component": "cert-manager",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075",
+        "payloadPath": "payloads/cert-manager-aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/cert-manager:payload-aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075"
+      },
+      {
+        "component": "gcp-driver-installer",
+        "role": "component-application",
+        "syncWave": 1,
+        "payloadSha256": "742df8ba0b3cf00e74935d23e9db37515b511c3dcb53800dc0b2834500972ebb",
+        "payloadPath": "payloads/gcp-driver-installer-742df8ba0b3cf00e74935d23e9db37515b511c3dcb53800dc0b2834500972ebb.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/gcp-driver-installer:payload-742df8ba0b3cf00e74935d23e9db37515b511c3dcb53800dc0b2834500972ebb"
+      },
+      {
+        "component": "gpu-operator-pre",
+        "role": "component-application",
+        "syncWave": 8,
+        "payloadSha256": "d8313c5a4b9f4520d9fb0c2f16cb862aa9e7be10fc22e57354bf2a0830091679",
+        "payloadPath": "payloads/gpu-operator-pre-d8313c5a4b9f4520d9fb0c2f16cb862aa9e7be10fc22e57354bf2a0830091679.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/gpu-operator-pre:payload-d8313c5a4b9f4520d9fb0c2f16cb862aa9e7be10fc22e57354bf2a0830091679"
+      },
+      {
+        "component": "gpu-operator",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "c1870673649a67b5dfde408e6b5a6a1a7145e2c74b632c4c38ae4f03526976d3",
+        "payloadPath": "payloads/gpu-operator-c1870673649a67b5dfde408e6b5a6a1a7145e2c74b632c4c38ae4f03526976d3.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/gpu-operator:payload-c1870673649a67b5dfde408e6b5a6a1a7145e2c74b632c4c38ae4f03526976d3"
+      },
+      {
+        "component": "k8s-ephemeral-storage-metrics",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620",
+        "payloadPath": "payloads/k8s-ephemeral-storage-metrics-8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/k8s-ephemeral-storage-metrics:payload-8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620"
+      },
+      {
+        "component": "kai-scheduler",
+        "role": "component-application",
+        "syncWave": 13,
+        "payloadSha256": "3dcadae5e0b9babf942bd95d770510424377576ecb69bb641e2e3d7a7469bc95",
+        "payloadPath": "payloads/kai-scheduler-3dcadae5e0b9babf942bd95d770510424377576ecb69bb641e2e3d7a7469bc95.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/kai-scheduler:payload-3dcadae5e0b9babf942bd95d770510424377576ecb69bb641e2e3d7a7469bc95"
+      },
+      {
+        "component": "kube-prometheus-stack",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "bf47c7dbb87c54d23081473c648f0c788bb1444f66fa498e7175491db3c39034",
+        "payloadPath": "payloads/kube-prometheus-stack-bf47c7dbb87c54d23081473c648f0c788bb1444f66fa498e7175491db3c39034.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/kube-prometheus-stack:payload-bf47c7dbb87c54d23081473c648f0c788bb1444f66fa498e7175491db3c39034"
+      },
+      {
+        "component": "kubeflow-trainer-post",
+        "role": "component-application",
+        "syncWave": 14,
+        "payloadSha256": "7ce1d949fd28bee0d1e5188ac21e40223e24428c6d8df56e6a9e700fcec571bc",
+        "payloadPath": "payloads/kubeflow-trainer-post-7ce1d949fd28bee0d1e5188ac21e40223e24428c6d8df56e6a9e700fcec571bc.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/kubeflow-trainer-post:payload-7ce1d949fd28bee0d1e5188ac21e40223e24428c6d8df56e6a9e700fcec571bc"
+      },
+      {
+        "component": "kubeflow-trainer",
+        "role": "component-application",
+        "syncWave": 13,
+        "payloadSha256": "a66def557197b71fbe39be2d0a6d1aa9e7063e53adc637ce7b96249aad1730f5",
+        "payloadPath": "payloads/kubeflow-trainer-a66def557197b71fbe39be2d0a6d1aa9e7063e53adc637ce7b96249aad1730f5.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/kubeflow-trainer:payload-a66def557197b71fbe39be2d0a6d1aa9e7063e53adc637ce7b96249aad1730f5"
+      },
+      {
+        "component": "nfd",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "583d7cba51794b08781c76ddcc19822d9364da1dd0548f9427fae31c33214931",
+        "payloadPath": "payloads/nfd-583d7cba51794b08781c76ddcc19822d9364da1dd0548f9427fae31c33214931.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/nfd:payload-583d7cba51794b08781c76ddcc19822d9364da1dd0548f9427fae31c33214931"
+      },
+      {
+        "component": "nktp",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "25f7ad74cc704c24d38b562ffbf641d186e63a1163d0b404eaf37e338d555db8",
+        "payloadPath": "payloads/nktp-25f7ad74cc704c24d38b562ffbf641d186e63a1163d0b404eaf37e338d555db8.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/nktp:payload-25f7ad74cc704c24d38b562ffbf641d186e63a1163d0b404eaf37e338d555db8"
+      },
+      {
+        "component": "nodewright-customizations",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "723bfefa7601e9d4fe65751e7742ba9ad21e05a03d4e110c201c2f26e4973de5",
+        "payloadPath": "payloads/nodewright-customizations-723bfefa7601e9d4fe65751e7742ba9ad21e05a03d4e110c201c2f26e4973de5.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/nodewright-customizations:payload-723bfefa7601e9d4fe65751e7742ba9ad21e05a03d4e110c201c2f26e4973de5"
+      },
+      {
+        "component": "nodewright-operator",
+        "role": "component-application",
+        "syncWave": 1,
+        "payloadSha256": "d6bd27f8b4dc95328c7deae5596ffb438bd654d4b16ec1df384763441ea27c30",
+        "payloadPath": "payloads/nodewright-operator-d6bd27f8b4dc95328c7deae5596ffb438bd654d4b16ec1df384763441ea27c30.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/nodewright-operator:payload-d6bd27f8b4dc95328c7deae5596ffb438bd654d4b16ec1df384763441ea27c30"
+      },
+      {
+        "component": "nvidia-dra-driver-gpu",
+        "role": "component-application",
+        "syncWave": 13,
+        "payloadSha256": "14880c33d0b7d35975cb1f8f38a1e68a35604b27170733b9b6b99f2f9108f5a8",
+        "payloadPath": "payloads/nvidia-dra-driver-gpu-14880c33d0b7d35975cb1f8f38a1e68a35604b27170733b9b6b99f2f9108f5a8.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/nvidia-dra-driver-gpu:payload-14880c33d0b7d35975cb1f8f38a1e68a35604b27170733b9b6b99f2f9108f5a8"
+      },
+      {
+        "component": "nvsentinel",
+        "role": "component-application",
+        "syncWave": 13,
+        "payloadSha256": "ba76919cd83ce75cd9a2a340dd26f055708c7f4502cacff1b05f3ac2d476bd0b",
+        "payloadPath": "payloads/nvsentinel-ba76919cd83ce75cd9a2a340dd26f055708c7f4502cacff1b05f3ac2d476bd0b.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/nvsentinel:payload-ba76919cd83ce75cd9a2a340dd26f055708c7f4502cacff1b05f3ac2d476bd0b"
+      },
+      {
+        "component": "prometheus-adapter",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68",
+        "payloadPath": "payloads/prometheus-adapter-2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/prometheus-adapter:payload-2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68"
+      },
+      {
+        "component": "prometheus-operator-crds",
+        "role": "component-application",
+        "syncWave": 1,
+        "payloadSha256": "d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c",
+        "payloadPath": "payloads/prometheus-operator-crds-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-components/prometheus-operator-crds:payload-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c"
+      }
+    ],
+    "aggregate": {
+      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training-kubeflow-digest-index:platform-d7ded40c0d1b8c2a2579e15ef94e8e7335820d85e060360f840b1cf8be86afbc",
+      "type": "target-neutral-index-published-only-after-member-manifest-digests-are-observed"
+    },
+    "boundary": {
+      "configPlaneOnly": true,
+      "publication": "not-recorded-in-this-index",
+      "publicationReceipts": "runs/aicr-mirror-artifacts/gb300-gke-cos-training-kubeflow",
+      "gpuWorkloadsProven": false,
+      "secretValuesIncluded": false,
+      "liveRegistryPublicationClaimed": false,
+      "statement": "This index pins config-plane content by digest. No GPU workload ran to produce or verify it; workload-plane claims stay absent rather than implied."
+    }
+  },
+  "status": {
+    "result": "compiled-offline",
+    "liveRegistryPublicationClaimed": false
+  }
+}

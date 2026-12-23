@@ -2,27 +2,27 @@
   "apiVersion": "catalog.confighub.com/v1alpha1",
   "kind": "AICRPlatformDigestIndex",
   "metadata": {
-    "name": "aicr-gb200-gke-cos-training-slurm-v1-0-0-digest-index"
+    "name": "aicr-gb200-gke-cos-training-slurm-v1-5-0-digest-index"
   },
   "spec": {
-    "platformDigest": "sha256:5fca2df598dee0303d186dd69592044ca98e265fc8d3275c099964081607c421",
+    "platformDigest": "sha256:a751a2b844edce5517b9735083db0f03c3a5c1fc917fa1bf1752959eec5bd784",
     "source": {
-      "binarySha256": "972da08e016b3ea779cc5f51eafa3a0024a4f052fbdfbc5ea55cd6524766b8fc",
-      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.0.0 attestation names, and runs/aicr-provenance-v1-0-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
-      "commit": "82bccef69855c70e151f8b5e6ed9d04d70a30f81",
+      "binarySha256": "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9",
+      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
+      "commit": "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e",
       "name": "NVIDIA AICR",
       "provenance": {
-        "binaryAttestation": "examples/aicr/upstream-signatures/v1.0.0/aicr-attestation.sigstore.json",
-        "checksumList": "examples/aicr/upstream-signatures/v1.0.0/aicr_checksums.txt",
-        "receipt": "runs/aicr-provenance-v1-0-0/receipt.yaml",
-        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.0.0/recipe-catalog.sigstore.json"
+        "binaryAttestation": "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json",
+        "checksumList": "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt",
+        "receipt": "runs/aicr-provenance-v1-5-0/receipt.yaml",
+        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
       },
       "releaseAsset": {
-        "name": "aicr_1.0.0_darwin_arm64.tar.gz",
-        "sha256": "cb85cce54a82deb88e826c3e735c26e11a0863173b8aa5ff3ba4ebc2dc6af8b2"
+        "name": "aicr_1.5.0_darwin_arm64.tar.gz",
+        "sha256": "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
       },
       "repository": "https://github.com/NVIDIA/aicr",
-      "version": "v1.0.0"
+      "version": "v1.5.0"
     },
     "criteria": {
       "accelerator": "gb200",
@@ -37,165 +37,173 @@
         "component": "aicr-stack",
         "role": "platform-root",
         "syncWave": null,
-        "payloadSha256": "eda41312037ae0b67b1a8141a945dc24d4d97e739457cbe9cfd720e9b0d9a8f9",
-        "payloadPath": "payloads/aicr-stack-eda41312037ae0b67b1a8141a945dc24d4d97e739457cbe9cfd720e9b0d9a8f9.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/aicr-stack:payload-eda41312037ae0b67b1a8141a945dc24d4d97e739457cbe9cfd720e9b0d9a8f9"
+        "payloadSha256": "8c12d453b1fc2b75936a0a7d189d94ae5043d0ad89f0367d8a670bcc7390782b",
+        "payloadPath": "payloads/aicr-stack-8c12d453b1fc2b75936a0a7d189d94ae5043d0ad89f0367d8a670bcc7390782b.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/aicr-stack:payload-8c12d453b1fc2b75936a0a7d189d94ae5043d0ad89f0367d8a670bcc7390782b"
       },
       {
         "component": "cert-manager",
         "role": "component-application",
-        "syncWave": 1,
-        "payloadSha256": "c75594610d836bf92b764370b7586e5d7758188213d5c40d5e60784ad68d3c00",
-        "payloadPath": "payloads/cert-manager-c75594610d836bf92b764370b7586e5d7758188213d5c40d5e60784ad68d3c00.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/cert-manager:payload-c75594610d836bf92b764370b7586e5d7758188213d5c40d5e60784ad68d3c00"
+        "syncWave": 5,
+        "payloadSha256": "ce4c85446053df5b9d673642b3670a771a1423077baf1efe63d4ea0088b0c0d2",
+        "payloadPath": "payloads/cert-manager-ce4c85446053df5b9d673642b3670a771a1423077baf1efe63d4ea0088b0c0d2.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/cert-manager:payload-ce4c85446053df5b9d673642b3670a771a1423077baf1efe63d4ea0088b0c0d2"
       },
       {
         "component": "gcp-driver-installer",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "97d815e73da92a5ac59fd0485ba83695533797d5c2d0d5b6b77c7ecc0b0fb39c",
-        "payloadPath": "payloads/gcp-driver-installer-97d815e73da92a5ac59fd0485ba83695533797d5c2d0d5b6b77c7ecc0b0fb39c.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/gcp-driver-installer:payload-97d815e73da92a5ac59fd0485ba83695533797d5c2d0d5b6b77c7ecc0b0fb39c"
+        "payloadSha256": "6b1082cfaecc71f263eaf07858f5c65407879a6cc74326c996e9521d33486e92",
+        "payloadPath": "payloads/gcp-driver-installer-6b1082cfaecc71f263eaf07858f5c65407879a6cc74326c996e9521d33486e92.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/gcp-driver-installer:payload-6b1082cfaecc71f263eaf07858f5c65407879a6cc74326c996e9521d33486e92"
       },
       {
         "component": "gke-gb200-rdma",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "984e16d6e5e859d21b8f51019634258b0f74da87410918f83e42a6f78c3932f6",
-        "payloadPath": "payloads/gke-gb200-rdma-984e16d6e5e859d21b8f51019634258b0f74da87410918f83e42a6f78c3932f6.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/gke-gb200-rdma:payload-984e16d6e5e859d21b8f51019634258b0f74da87410918f83e42a6f78c3932f6"
+        "payloadSha256": "017ce3b643d9e267f8e531f1154f791fc8c024986e0ef349c250f019938fc9db",
+        "payloadPath": "payloads/gke-gb200-rdma-017ce3b643d9e267f8e531f1154f791fc8c024986e0ef349c250f019938fc9db.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/gke-gb200-rdma:payload-017ce3b643d9e267f8e531f1154f791fc8c024986e0ef349c250f019938fc9db"
       },
       {
         "component": "gpu-operator-pre",
         "role": "component-application",
         "syncWave": 8,
-        "payloadSha256": "ae057135d9e156697c50e5e9babc8d489c474d0a5b41d557421062ea8989f199",
-        "payloadPath": "payloads/gpu-operator-pre-ae057135d9e156697c50e5e9babc8d489c474d0a5b41d557421062ea8989f199.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/gpu-operator-pre:payload-ae057135d9e156697c50e5e9babc8d489c474d0a5b41d557421062ea8989f199"
+        "payloadSha256": "af257d997f4c5f1bf43b23935d039b032c1aab280178851ad1a5fed156c04df9",
+        "payloadPath": "payloads/gpu-operator-pre-af257d997f4c5f1bf43b23935d039b032c1aab280178851ad1a5fed156c04df9.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/gpu-operator-pre:payload-af257d997f4c5f1bf43b23935d039b032c1aab280178851ad1a5fed156c04df9"
       },
       {
         "component": "gpu-operator",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "45b711463462dd642cae1b40e8426384243daaa2050afa189867a9cf73d4c993",
-        "payloadPath": "payloads/gpu-operator-45b711463462dd642cae1b40e8426384243daaa2050afa189867a9cf73d4c993.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/gpu-operator:payload-45b711463462dd642cae1b40e8426384243daaa2050afa189867a9cf73d4c993"
+        "payloadSha256": "a76abb18d9a6bd251b1346c61f767a28978020c497d8598dd13429a367a9e915",
+        "payloadPath": "payloads/gpu-operator-a76abb18d9a6bd251b1346c61f767a28978020c497d8598dd13429a367a9e915.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/gpu-operator:payload-a76abb18d9a6bd251b1346c61f767a28978020c497d8598dd13429a367a9e915"
       },
       {
         "component": "k8s-ephemeral-storage-metrics",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "a7f25c831d1e38c77f1677ce21fdd40f322692a1ff32fc1c1b222b9b2b48a329",
-        "payloadPath": "payloads/k8s-ephemeral-storage-metrics-a7f25c831d1e38c77f1677ce21fdd40f322692a1ff32fc1c1b222b9b2b48a329.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/k8s-ephemeral-storage-metrics:payload-a7f25c831d1e38c77f1677ce21fdd40f322692a1ff32fc1c1b222b9b2b48a329"
+        "payloadSha256": "8c79cf86148f793f0f6dd9b3a20296394375d9b0e1cc912a1b609b34d308d255",
+        "payloadPath": "payloads/k8s-ephemeral-storage-metrics-8c79cf86148f793f0f6dd9b3a20296394375d9b0e1cc912a1b609b34d308d255.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/k8s-ephemeral-storage-metrics:payload-8c79cf86148f793f0f6dd9b3a20296394375d9b0e1cc912a1b609b34d308d255"
       },
       {
         "component": "kai-scheduler",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "500eeeb83c04cc34250528afc954d5b6915881dfba07f5006cff594a4038bbdc",
-        "payloadPath": "payloads/kai-scheduler-500eeeb83c04cc34250528afc954d5b6915881dfba07f5006cff594a4038bbdc.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/kai-scheduler:payload-500eeeb83c04cc34250528afc954d5b6915881dfba07f5006cff594a4038bbdc"
+        "payloadSha256": "fd201a472b5222b3bc23dd54bcbb785da282aa90ddac164dc6935a5f027c8aa3",
+        "payloadPath": "payloads/kai-scheduler-fd201a472b5222b3bc23dd54bcbb785da282aa90ddac164dc6935a5f027c8aa3.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/kai-scheduler:payload-fd201a472b5222b3bc23dd54bcbb785da282aa90ddac164dc6935a5f027c8aa3"
       },
       {
         "component": "kube-prometheus-stack",
         "role": "component-application",
         "syncWave": 5,
-        "payloadSha256": "e37a6c96c9a67d0e8578070629a87d982741c5a9d63428125aea5cb79f1515cb",
-        "payloadPath": "payloads/kube-prometheus-stack-e37a6c96c9a67d0e8578070629a87d982741c5a9d63428125aea5cb79f1515cb.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/kube-prometheus-stack:payload-e37a6c96c9a67d0e8578070629a87d982741c5a9d63428125aea5cb79f1515cb"
+        "payloadSha256": "e7130ce3068254e28d9e58970dd191d61ee624ed0fe5626a4420a760efff8dcd",
+        "payloadPath": "payloads/kube-prometheus-stack-e7130ce3068254e28d9e58970dd191d61ee624ed0fe5626a4420a760efff8dcd.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/kube-prometheus-stack:payload-e7130ce3068254e28d9e58970dd191d61ee624ed0fe5626a4420a760efff8dcd"
       },
       {
         "component": "nfd",
         "role": "component-application",
-        "syncWave": 1,
-        "payloadSha256": "a03aa7c43df5768513ddeefc281823832f745db837e6f48101ea97e20b5b17b4",
-        "payloadPath": "payloads/nfd-a03aa7c43df5768513ddeefc281823832f745db837e6f48101ea97e20b5b17b4.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/nfd:payload-a03aa7c43df5768513ddeefc281823832f745db837e6f48101ea97e20b5b17b4"
+        "syncWave": 5,
+        "payloadSha256": "6f23e3637004d1e8386702592abc1107c27dc6e13c823e852def5f84f2ff686b",
+        "payloadPath": "payloads/nfd-6f23e3637004d1e8386702592abc1107c27dc6e13c823e852def5f84f2ff686b.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/nfd:payload-6f23e3637004d1e8386702592abc1107c27dc6e13c823e852def5f84f2ff686b"
+      },
+      {
+        "component": "nktp",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "3c0d7fb1761dbfa2cdec5b710c388ffc0ebb9ba1ada56442ec798c9b92759386",
+        "payloadPath": "payloads/nktp-3c0d7fb1761dbfa2cdec5b710c388ffc0ebb9ba1ada56442ec798c9b92759386.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/nktp:payload-3c0d7fb1761dbfa2cdec5b710c388ffc0ebb9ba1ada56442ec798c9b92759386"
       },
       {
         "component": "nodewright-customizations",
         "role": "component-application",
         "syncWave": 5,
-        "payloadSha256": "6034af48fd19146edb228029240002a7e47414a1212224a5559bab40279ae8b3",
-        "payloadPath": "payloads/nodewright-customizations-6034af48fd19146edb228029240002a7e47414a1212224a5559bab40279ae8b3.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/nodewright-customizations:payload-6034af48fd19146edb228029240002a7e47414a1212224a5559bab40279ae8b3"
+        "payloadSha256": "5d9555a799beacc372b79192efe3e58757a8655ef76a463cd42bf69039af91f5",
+        "payloadPath": "payloads/nodewright-customizations-5d9555a799beacc372b79192efe3e58757a8655ef76a463cd42bf69039af91f5.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/nodewright-customizations:payload-5d9555a799beacc372b79192efe3e58757a8655ef76a463cd42bf69039af91f5"
       },
       {
         "component": "nodewright-operator",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "7a9a5eafd255d38a6a665f984a267bc94a44e1ff70fc6f20af634df2912870ce",
-        "payloadPath": "payloads/nodewright-operator-7a9a5eafd255d38a6a665f984a267bc94a44e1ff70fc6f20af634df2912870ce.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/nodewright-operator:payload-7a9a5eafd255d38a6a665f984a267bc94a44e1ff70fc6f20af634df2912870ce"
+        "payloadSha256": "2bf40f8df8dd8728712bc5c7aa7c417db078983fd9ab27d0c0b9b3e0cda99181",
+        "payloadPath": "payloads/nodewright-operator-2bf40f8df8dd8728712bc5c7aa7c417db078983fd9ab27d0c0b9b3e0cda99181.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/nodewright-operator:payload-2bf40f8df8dd8728712bc5c7aa7c417db078983fd9ab27d0c0b9b3e0cda99181"
       },
       {
         "component": "nvidia-dra-driver-gpu",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "68ff78d7cee090e6cbcb9a9fd4426cd04c24e9efeb446ae0778ed6d1a02095db",
-        "payloadPath": "payloads/nvidia-dra-driver-gpu-68ff78d7cee090e6cbcb9a9fd4426cd04c24e9efeb446ae0778ed6d1a02095db.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/nvidia-dra-driver-gpu:payload-68ff78d7cee090e6cbcb9a9fd4426cd04c24e9efeb446ae0778ed6d1a02095db"
+        "payloadSha256": "15f8d3cd937c16acdb38feebbf1cff2f98f2f359b6c05c2f1d463b2173466810",
+        "payloadPath": "payloads/nvidia-dra-driver-gpu-15f8d3cd937c16acdb38feebbf1cff2f98f2f359b6c05c2f1d463b2173466810.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/nvidia-dra-driver-gpu:payload-15f8d3cd937c16acdb38feebbf1cff2f98f2f359b6c05c2f1d463b2173466810"
       },
       {
         "component": "nvsentinel",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "759855ef19f57f25d3c1b4acc3a0993c0b5f9db6a3d350d070098af8be2694eb",
-        "payloadPath": "payloads/nvsentinel-759855ef19f57f25d3c1b4acc3a0993c0b5f9db6a3d350d070098af8be2694eb.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/nvsentinel:payload-759855ef19f57f25d3c1b4acc3a0993c0b5f9db6a3d350d070098af8be2694eb"
+        "payloadSha256": "98ee75fce95de92114cbdab8e767d43d881620e28207b757b953abbb175e268a",
+        "payloadPath": "payloads/nvsentinel-98ee75fce95de92114cbdab8e767d43d881620e28207b757b953abbb175e268a.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/nvsentinel:payload-98ee75fce95de92114cbdab8e767d43d881620e28207b757b953abbb175e268a"
       },
       {
         "component": "prometheus-adapter",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "5a994c6da9add7f958c10831b0beef84282a12de8de1aabe6efaf20aeb6d63e3",
-        "payloadPath": "payloads/prometheus-adapter-5a994c6da9add7f958c10831b0beef84282a12de8de1aabe6efaf20aeb6d63e3.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/prometheus-adapter:payload-5a994c6da9add7f958c10831b0beef84282a12de8de1aabe6efaf20aeb6d63e3"
+        "payloadSha256": "9b6291214bac8a01c1fee9c5b2e3d5192a8073ac26e73f7b3dbb47b54a493763",
+        "payloadPath": "payloads/prometheus-adapter-9b6291214bac8a01c1fee9c5b2e3d5192a8073ac26e73f7b3dbb47b54a493763.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/prometheus-adapter:payload-9b6291214bac8a01c1fee9c5b2e3d5192a8073ac26e73f7b3dbb47b54a493763"
       },
       {
         "component": "prometheus-operator-crds",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "110cd89a793de8c7b2ffb23a7c4c86b1197eef4e587cc88da11995e3a175bdbb",
-        "payloadPath": "payloads/prometheus-operator-crds-110cd89a793de8c7b2ffb23a7c4c86b1197eef4e587cc88da11995e3a175bdbb.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/prometheus-operator-crds:payload-110cd89a793de8c7b2ffb23a7c4c86b1197eef4e587cc88da11995e3a175bdbb"
+        "payloadSha256": "d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c",
+        "payloadPath": "payloads/prometheus-operator-crds-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/prometheus-operator-crds:payload-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c"
       },
       {
         "component": "slinky-slurm-operator-crds",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "02c4fcdf8c0c1701d45093de89a1b87a2079a7199b1d3ac1969bb666a8af4d98",
-        "payloadPath": "payloads/slinky-slurm-operator-crds-02c4fcdf8c0c1701d45093de89a1b87a2079a7199b1d3ac1969bb666a8af4d98.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/slinky-slurm-operator-crds:payload-02c4fcdf8c0c1701d45093de89a1b87a2079a7199b1d3ac1969bb666a8af4d98"
+        "payloadSha256": "f915ebf1986a74cf3bc716492821fd5d6790f42e3f11881e290d76f41c39e8d1",
+        "payloadPath": "payloads/slinky-slurm-operator-crds-f915ebf1986a74cf3bc716492821fd5d6790f42e3f11881e290d76f41c39e8d1.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/slinky-slurm-operator-crds:payload-f915ebf1986a74cf3bc716492821fd5d6790f42e3f11881e290d76f41c39e8d1"
       },
       {
         "component": "slinky-slurm-operator",
         "role": "component-application",
-        "syncWave": 5,
-        "payloadSha256": "56900c9ac375edba19e2a86d9f7081a8743e6164b7b300f7e501d635c695df08",
-        "payloadPath": "payloads/slinky-slurm-operator-56900c9ac375edba19e2a86d9f7081a8743e6164b7b300f7e501d635c695df08.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/slinky-slurm-operator:payload-56900c9ac375edba19e2a86d9f7081a8743e6164b7b300f7e501d635c695df08"
+        "syncWave": 9,
+        "payloadSha256": "1b4d7d83922c2e3eec1eda7a1d28a7e3f500d795d511e7d2bf66090f49111e6d",
+        "payloadPath": "payloads/slinky-slurm-operator-1b4d7d83922c2e3eec1eda7a1d28a7e3f500d795d511e7d2bf66090f49111e6d.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/slinky-slurm-operator:payload-1b4d7d83922c2e3eec1eda7a1d28a7e3f500d795d511e7d2bf66090f49111e6d"
       },
       {
         "component": "slinky-slurm-pre",
         "role": "component-application",
         "syncWave": 16,
-        "payloadSha256": "c225e1c26e8a456d9f86316d62176287038e272c278e3dcfcd8c34d879b66e66",
-        "payloadPath": "payloads/slinky-slurm-pre-c225e1c26e8a456d9f86316d62176287038e272c278e3dcfcd8c34d879b66e66.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/slinky-slurm-pre:payload-c225e1c26e8a456d9f86316d62176287038e272c278e3dcfcd8c34d879b66e66"
+        "payloadSha256": "4da0c8dd26bd7579b4ff8a7c015c84957ad0e2aea76fe266c31bfc7380a2e757",
+        "payloadPath": "payloads/slinky-slurm-pre-4da0c8dd26bd7579b4ff8a7c015c84957ad0e2aea76fe266c31bfc7380a2e757.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/slinky-slurm-pre:payload-4da0c8dd26bd7579b4ff8a7c015c84957ad0e2aea76fe266c31bfc7380a2e757"
       },
       {
         "component": "slinky-slurm",
         "role": "component-application",
         "syncWave": 17,
-        "payloadSha256": "fe8b52aad1283f6ac272ee8e72c091ad1bf21bcade3ebd8a2fa8941782e71244",
-        "payloadPath": "payloads/slinky-slurm-fe8b52aad1283f6ac272ee8e72c091ad1bf21bcade3ebd8a2fa8941782e71244.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/slinky-slurm:payload-fe8b52aad1283f6ac272ee8e72c091ad1bf21bcade3ebd8a2fa8941782e71244"
+        "payloadSha256": "7c0a17b0ae2a4abdc64cb0456c2b3c1406e6b4d584f19f819339262be6f466aa",
+        "payloadPath": "payloads/slinky-slurm-7c0a17b0ae2a4abdc64cb0456c2b3c1406e6b4d584f19f819339262be6f466aa.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-components/slinky-slurm:payload-7c0a17b0ae2a4abdc64cb0456c2b3c1406e6b4d584f19f819339262be6f466aa"
       }
     ],
     "aggregate": {
-      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-digest-index:platform-5fca2df598dee0303d186dd69592044ca98e265fc8d3275c099964081607c421",
+      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-training-slurm-digest-index:platform-a751a2b844edce5517b9735083db0f03c3a5c1fc917fa1bf1752959eec5bd784",
       "type": "target-neutral-index-published-only-after-member-manifest-digests-are-observed"
     },
     "boundary": {

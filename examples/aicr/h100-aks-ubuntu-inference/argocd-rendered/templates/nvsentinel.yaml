@@ -4,7 +4,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
     annotations:
-        argocd.argoproj.io/sync-wave: "13"
+        argocd.argoproj.io/sync-wave: "17"
     name: 'nvsentinel'
     namespace: argocd
 spec:
@@ -20,20 +20,51 @@ spec:
                 global:
                   initContainerImage:
                     repository: docker.io/library/busybox
-                    tag: 1.38.0@sha256:fd7dc98638c8e305f4dc34e979f1c0fdfdcaeb0fbf8fcff77ae834b6da3d7e6e
+                    tag: 1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
                   nicHealthMonitor:
                     enabled: true
-                  systemNodeSelector:
-                    nodeGroup: system-worker
                   systemNodeTolerations:
                   - operator: Exists
                   tolerations:
                   - operator: Exists
+                incluster-file-server:
+                  persistence:
+                    storageClassName: gp3
+                janitor:
+                  config:
+                    controllers:
+                      gpuReset:
+                        resetJob:
+                          hostDriverRootPath: /
+                          runtimeClassName: nvidia-container-runtime
                 janitor-provider:
                   csp:
                     provider: generic
                 labeler:
                   assumeDriverInstalled: true
+                  expectedDeviceCounts:
+                    classes:
+                    - currentExpression: |
+                        int(node.metadata.labels['nvidia.com/gpu.count'])
+                      enabled: true
+                      expectedCountOverrides: []
+                      groupingLabels:
+                      - node.kubernetes.io/instance-type
+                      - nvidia.com/gpu.product
+                      labels:
+                        current: nvsentinel.dgxc.nvidia.com/gpu.count.current
+                        expected: nvsentinel.dgxc.nvidia.com/gpu.count.expected
+                      name: gpu
+                    - currentExpression: |
+                        int(node.status.allocatable['nvidia.com/mlnxnics'])
+                      enabled: true
+                      expectedCountOverrides: []
+                      groupingLabels:
+                      - node.kubernetes.io/instance-type
+                      labels:
+                        current: nvsentinel.dgxc.nvidia.com/nic.count.current
+                        expected: nvsentinel.dgxc.nvidia.com/nic.count.expected
+                      name: nic
                 metadata-collector:
                   runtimeClassName: nvidia-container-runtime
                 networkPolicy:
@@ -92,7 +123,7 @@ spec:
                       name: mlx5_napi_soft_lockup
                       processingStrategy: STORE_ONLY
         repoURL: oci://ghcr.io/nvidia/nvsentinel
-        targetRevision: v1.25.0
+        targetRevision: v1.36.0
     syncPolicy:
         automated:
             prune: true

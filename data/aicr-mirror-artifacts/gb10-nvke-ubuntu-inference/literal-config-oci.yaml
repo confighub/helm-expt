@@ -1,0 +1,172 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-gb10-nvke-ubuntu-inference-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-gb10-nvke-ubuntu-inference-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "gb10-nvke-ubuntu-inference"
+    entry: "examples/aicr/gb10-nvke-ubuntu-inference"
+    generationReceipt: "examples/aicr/gb10-nvke-ubuntu-inference/generation-receipt.yaml"
+    platformDigest: "sha256:c3b84f51901dacecdcc43d3b5a8a7e606fbfe349fe53cfcf451ba40ca05f42ea"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-gb10-nvke-ubuntu-inference-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:4679749af455ca23577928cdddfd069df48bff269bdf45fb755b1c3b6b1082ad"
+    layerDigest: "sha256:726ec5df52dbd78a6018c0163e33ab713454e31727a8267ec7ea0c43768c3f3d"
+    layerBytes: 82972
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 17
+    fileCount: 22
+    files:
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/agentgateway-crds-post.yaml"
+        stagedAs: "agentgateway-crds-post.yaml"
+        role: "argo-cd-application"
+        sha256: "da9c0329edcff804cd24e32038a1d5434fca191d334122e9056a7fa218cd224b"
+        bytes: 819
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/agentgateway-crds.yaml"
+        stagedAs: "agentgateway-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "5397a0e236e68066b224f546c7e895840c6c31d574f0cdf2d9a14509cf575797"
+        bytes: 753
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/agentgateway-post.yaml"
+        stagedAs: "agentgateway-post.yaml"
+        role: "argo-cd-application"
+        sha256: "8d4aa95246dcaa12972836d66c35780de1f7a0f8bb6bc1634a7f4b363b743521"
+        bytes: 805
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/agentgateway.yaml"
+        stagedAs: "agentgateway.yaml"
+        role: "argo-cd-application"
+        sha256: "02d3ad418cad6a193d6de85eaa5d666a8740c1aa430b40e46d943a6a7e56a826"
+        bytes: 1413
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "bb9d6a1e1600ff08a6233db8ce849376fb2632240aa09add37b2723a44570763"
+        bytes: 1160
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/gpu-operator.yaml"
+        stagedAs: "gpu-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "baceb43d3144f1cbdcdc7cfcc41b28bed8b4cdb290c81a09aec8f3bc474e7331"
+        bytes: 9238
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "6ab821297f3a1611128c499a4bb87467754f0ae83cdef833c3d5496f217752cb"
+        bytes: 1076
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "0693db8d1e357ea8fe700673d95bd937ebd5c7bb97efb83b347de10324463268"
+        bytes: 4181
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/nfd.yaml"
+        stagedAs: "nfd.yaml"
+        role: "argo-cd-application"
+        sha256: "631552f1da253bf81b7902029dc47fefc8bebd9d4623a0fa4890c364530c8a23"
+        bytes: 2122
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "c6a1914245f9997558815c88f8266d6062fe1d78f53ff56c4b6816cd755b880b"
+        bytes: 8408
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "c62907c578fa3786d3b50980a4165de7871b53c9fbb4296b70cbfbdf42223dd0"
+        bytes: 1345
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
+        stagedAs: "nvidia-dra-driver-gpu.yaml"
+        role: "argo-cd-application"
+        sha256: "af69c95d08ffc9364a53d7b6fe597689c215d4cd402585e8676de4659ace7a1e"
+        bytes: 1656
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/nvsentinel.yaml"
+        stagedAs: "nvsentinel.yaml"
+        role: "argo-cd-application"
+        sha256: "37d9c7c7588ec5fcfef32fa90aadcba79f9301e325065a4f65959ce29b53cad6"
+        bytes: 5882
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/prometheus-adapter.yaml"
+        stagedAs: "prometheus-adapter.yaml"
+        role: "argo-cd-application"
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
+      -
+        path: "examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "data/aicr-mirror-artifacts/gb10-nvke-ubuntu-inference/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "89fd6baf367a7a847f446b3184ddf4f799ac566a565bd2b46dac3e5d1461ff7e"
+        bytes: 3679
+      -
+        path: "data/aicr-mirror-artifacts/gb10-nvke-ubuntu-inference/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "f100f85b8bcdcb900610321f5db40c51e22baf1d2936677153d6cc5cf60a8440"
+        bytes: 1440
+      -
+        path: "data/aicr-mirror-artifacts/gb10-nvke-ubuntu-inference/routes/dra-plugin-eviction.yaml"
+        stagedAs: "routes/dra-plugin-eviction.yaml"
+        role: "route: dra-plugin-eviction"
+        sha256: "f4f6488163bf6c186b1b94afdffbecbda8a9835880f44dc8cf20c894c3238c86"
+        bytes: 1956
+      -
+        path: "data/aicr-mirror-artifacts/gb10-nvke-ubuntu-inference/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "e45c1cc0ec6fb7e4272ea9e8007b3e124a1931a49ac35c6719bec16401287d4f"
+        bytes: 4822
+      -
+        path: "data/aicr-mirror-artifacts/gb10-nvke-ubuntu-inference/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "ee85d060263f5664b46ef82c62f0b276a8eb42fa855df0371a0b3d4cd534e968"
+        bytes: 3954
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb10-nvke-ubuntu-inference/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:3593a6d2d35953fe7f4e08269bbe31e7f8cd0a38087815755fcd4ef100fc90de"
+      plan: "data/aicr-mirror-artifacts/gb10-nvke-ubuntu-inference/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/gb10-nvke-ubuntu-inference/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

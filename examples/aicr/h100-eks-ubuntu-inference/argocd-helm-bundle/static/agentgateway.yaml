@@ -7,8 +7,8 @@ allowedSourceRanges:
 fullnameOverride: agentgateway
 inferenceExtension:
   enabled: true
-nodeSelector:
-  nodeGroup: system-worker
+monitoring:
+  enabled: true
 rbac:
   gatewayNamespaces:
     - agentgateway-system
@@ -19,5 +19,6 @@ resources:
   requests:
     cpu: 100m
     memory: 128Mi
+serviceType: ""
 tolerations:
   - operator: Exists

@@ -1,6 +1,6 @@
 # Container images in the catalog
 
-Read from the committed rendered objects of 410 of 549 entries. 139 entry(s) retain no single object file to read.
+Read from the committed rendered objects of 410 of 588 entries. 178 entry(s) retain no single object file to read.
 
 - 326 distinct images across 773 references.
 - 62 references are pinned by digest.

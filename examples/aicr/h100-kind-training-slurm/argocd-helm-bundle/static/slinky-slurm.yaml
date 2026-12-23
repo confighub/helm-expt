@@ -44,6 +44,8 @@ controller:
       tag: 3.23.3
   metrics:
     enabled: true
+    serviceMonitor:
+      enabled: true
   persistence:
     accessModes:
       - ReadWriteOnce

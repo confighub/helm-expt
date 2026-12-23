@@ -1,0 +1,62 @@
+---
+# Source: aicr-bundle/templates/topograph.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+    annotations:
+        argocd.argoproj.io/sync-wave: "5"
+    name: 'topograph'
+    namespace: argocd
+spec:
+    destination:
+        namespace: topograph
+        server: 'https://kubernetes.default.svc'
+    project: 'default'
+    source:
+        chart: topograph
+        helm:
+            values: |-
+                config:
+                  requestAggregationDelay: 15s
+                engine:
+                  name: k8s
+                fullnameOverride: topograph
+                nodeDataBroker:
+                  enabled: false
+                  nodeSelector:
+                    nvidia.com/gpu.present: "true"
+                  tolerations:
+                  - operator: Exists
+                nodeObserver:
+                  tolerations:
+                  - operator: Exists
+                  topograph:
+                    trigger:
+                      nodeSelector:
+                        nvidia.com/gpu.present: "true"
+                provider:
+                  name: dra
+                  params:
+                    accelerator:
+                      kubernetesLabel:
+                        key: nvidia.com/gpu.clique
+                      source: kubernetes-label
+                service:
+                  port: 49021
+                  type: ClusterIP
+                serviceAccount:
+                  create: true
+                  name: topograph
+                serviceMonitor:
+                  enabled: true
+                tolerations:
+                - operator: Exists
+        repoURL: https://helm.ngc.nvidia.com/nvidia/topograph
+        targetRevision: 1.2.0
+    syncPolicy:
+        automated:
+            prune: true
+            selfHeal: true
+        syncOptions:
+            - CreateNamespace=true
+            - ServerSideApply=true

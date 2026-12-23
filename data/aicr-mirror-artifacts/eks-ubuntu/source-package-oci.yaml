@@ -1,30 +1,30 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-eks-ubuntu-v1-0-0-argocd-source-package"
+  name: "aicr-eks-ubuntu-v1-5-0-argocd-source-package"
 spec:
-  catalogEntry: "aicr-eks-ubuntu-v1-0-0-argocd"
+  catalogEntry: "aicr-eks-ubuntu-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "eks-ubuntu"
     entry: "examples/aicr/eks-ubuntu"
     generationReceipt: "examples/aicr/eks-ubuntu/generation-receipt.yaml"
-    platformDigest: "sha256:8f415fb1c49e934548bee4c7f912d5e69600ddd2762eca011ff0cb5547f3a679"
+    platformDigest: "sha256:c3047ca8a9ef19f9082842c568599812ba5d0a10a75f929d8daf1702562c9cfe"
   artifact:
     role: "source-package"
     format: "helm-chart-oci"
     artifactType: "application/vnd.cncf.helm.config.v1+json"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-eks-ubuntu/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:d3431bf9dc4901e5e3350692c7c8bb17fb8e0d8d323b32776131bcb6c97acb54"
-    layerDigest: "sha256:0769d6ccfe7cf4584d541a860d69928c2ecba10dc31b13a654c222845b096176"
-    layerBytes: 212006
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-eks-ubuntu/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:5bd7f645007191fa18d25277f81c6afab830e76e4ba5670bcdfdd6c0acbbd50f"
+    layerDigest: "sha256:d5ee3d648d5e81de465253effd444f5cd463475c531fb973e80f585634085ed3"
+    layerBytes: 293931
     layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
-    fileCount: 48
+    fileCount: 53
     files:
       inventory: "examples/aicr/eks-ubuntu/argocd-helm-bundle-checksums.txt"
-      inventorySha256: "e21ac18a819d37b7a8adfbfa43cfa86fbd74288ddb70c84152a5b2ce3227b807"
+      inventorySha256: "b95f99c0d130dfaca778408a95eab101f3060cfe0db38ae8e795ab0f26e751c4"
     reproducible: true
   contents:
     statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."

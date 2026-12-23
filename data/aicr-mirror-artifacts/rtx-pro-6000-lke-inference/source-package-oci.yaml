@@ -1,30 +1,30 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-rtx-pro-6000-lke-inference-v1-0-0-argocd-source-package"
+  name: "aicr-rtx-pro-6000-lke-inference-v1-5-0-argocd-source-package"
 spec:
-  catalogEntry: "aicr-rtx-pro-6000-lke-inference-v1-0-0-argocd"
+  catalogEntry: "aicr-rtx-pro-6000-lke-inference-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "rtx-pro-6000-lke-inference"
     entry: "examples/aicr/rtx-pro-6000-lke-inference"
     generationReceipt: "examples/aicr/rtx-pro-6000-lke-inference/generation-receipt.yaml"
-    platformDigest: "sha256:d91e989d3565bb7f9f69014d285491e1c84f211819780e8c845e91918e225b20"
+    platformDigest: "sha256:8cfcbb4dde640e15026b2c30f743c4830e43e47c3fc5b9aed8caba62b1a3734a"
   artifact:
     role: "source-package"
     format: "helm-chart-oci"
     artifactType: "application/vnd.cncf.helm.config.v1+json"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-rtx-pro-6000-lke-inference/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:405fcf4201d1bac59792c07bf2203c15c7634c09b7da6b7ba79d9bcfaa9476ce"
-    layerDigest: "sha256:f007763b3e9766cd04c055ed339b778418d863cf4c7a1abf8afff1b0b295aa62"
-    layerBytes: 903768
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-rtx-pro-6000-lke-inference/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:3d4e2318a1d83d6e29b00d65d7f51079f2b6755bac0b48d622674abdce575ecd"
+    layerDigest: "sha256:ae9c9366baa9745d21f4115e230970778a5855486527347b1e591d5a529ba8d6"
+    layerBytes: 996450
     layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
-    fileCount: 57
+    fileCount: 62
     files:
       inventory: "examples/aicr/rtx-pro-6000-lke-inference/argocd-helm-bundle-checksums.txt"
-      inventorySha256: "d1685d3fb3e76e39aa71f6a73b1751f3a6e36987fcea777836b51d63d6f66c1a"
+      inventorySha256: "394fac73c8688484510a9a860c520e6380be877b8b621bfbadfc4d7632e7bf48"
     reproducible: true
   contents:
     statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."

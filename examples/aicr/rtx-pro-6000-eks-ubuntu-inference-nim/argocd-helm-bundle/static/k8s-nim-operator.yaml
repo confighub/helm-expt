@@ -10,7 +10,5 @@ operator:
         issuerType: selfsigned
       mode: cert-manager
   affinity: {}
-  nodeSelector:
-    nodeGroup: system-worker
   tolerations:
     - operator: Exists

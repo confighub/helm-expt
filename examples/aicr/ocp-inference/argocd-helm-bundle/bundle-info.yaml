@@ -2,9 +2,9 @@ apiVersion: aicr.run/v1
 build:
   deployer: argocd-helm
   recipe:
-    digest: sha256:2caa3bc7f91e3a45afac4f7c9f447aa0ac616621b2d4a2eca4a8bb08f6594f85
+    digest: sha256:a2000c11e8602fd289a1a16b4c7916fa05c909a5bc4151be5fc12fe512869baa
     path: recipe.yaml
-    version: 1.0.0
+    version: 1.5.0
   settings:
     appName: aicr-stack
     attested: false
@@ -92,4 +92,4 @@ layout:
       namespace: monitoring
       path: 013-prometheus-adapter-ocp-post
 metadata:
-  version: 1.0.0
+  version: 1.5.0

@@ -1,95 +1,104 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "BundleTargetRequirements"
 metadata:
-  name: "aicr-h100-aks-ubuntu-training-kubeflow-v1-0-0-argocd-target-requirements"
+  name: "aicr-h100-aks-ubuntu-training-kubeflow-v1-5-0-argocd-target-requirements"
 spec:
   subject:
-    catalogEntry: "aicr-h100-aks-ubuntu-training-kubeflow-v1-0-0-argocd"
+    catalogEntry: "aicr-h100-aks-ubuntu-training-kubeflow-v1-5-0-argocd"
     source: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "h100-aks-ubuntu-training-kubeflow"
-    platformDigest: "sha256:7bc07d0d30a08be0498dff35b8a4b1649160baca2b6160b2598398237061e95a"
+    platformDigest: "sha256:2f38e80c7b1f7a913aee1f3d05156dc277268a32f831178b6b2a8e1f70e5395a"
   deliveryRuntime:
     name: "Argo CD"
     api: "argoproj.io/v1alpha1 Application"
     namespace: "argocd"
-    statement: "All 18 objects in this bundle are Argo CD Applications in the argocd namespace. Argo CD and its Application API must exist on the destination before they are applied."
+    statement: "All 19 objects in this bundle are Argo CD Applications in the argocd namespace. Argo CD and its Application API must exist on the destination before they are applied."
   sourcePackage:
-    reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-aks-ubuntu-training-kubeflow/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:a8f74d8979b186e7dc3c7193bbf5b8c85520faf5c9e4e2f40ac7b68b90d10283"
+    reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-aks-ubuntu-training-kubeflow/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:f1d9a3730e72967424b311dedba6a889518cf419d0c02966b4671e58302cebab"
     applications:
       - "aicr-stack"
-      - "gpu-operator-post"
       - "kubeflow-trainer-post"
       - "network-operator-post"
       - "nodewright-customizations"
-    statement: "5 of the 18 Applications take their source from this Helm chart package. Argo CD must be able to pull it at that reference, and the bytes this bundle was built against have that manifest digest."
+    statement: "4 of the 19 Applications take their source from this Helm chart package. Argo CD must be able to pull it at that reference, and the bytes this bundle was built against have that manifest digest."
   upstreamCharts:
     -
       application: "cert-manager"
       repoURL: "https://charts.jetstack.io"
       chart: "cert-manager"
-      targetRevision: "1.20.2"
+      targetRevision: "1.20.5"
     -
       application: "gpu-operator"
       repoURL: "https://helm.ngc.nvidia.com/nvidia"
       chart: "gpu-operator"
-      targetRevision: "26.7.1"
+      targetRevision: "26.7.3"
     -
       application: "k8s-ephemeral-storage-metrics"
       repoURL: "https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart"
       chart: "k8s-ephemeral-storage-metrics"
-      targetRevision: "1.19.2"
+      targetRevision: "1.21.3"
     -
       application: "kai-scheduler"
       repoURL: "oci://ghcr.io/kai-scheduler/kai-scheduler/kai-scheduler"
       chart: "kai-scheduler"
-      targetRevision: "v0.16.9"
+      targetRevision: "v0.18.8"
     -
       application: "kube-prometheus-stack"
       repoURL: "https://prometheus-community.github.io/helm-charts"
       chart: "kube-prometheus-stack"
-      targetRevision: "83.7.0"
+      targetRevision: "88.6.5"
     -
       application: "kubeflow-trainer"
       repoURL: "oci://ghcr.io/kubeflow/charts/kubeflow-trainer"
       chart: "kubeflow-trainer"
-      targetRevision: "2.2.0"
+      targetRevision: "2.4.0"
     -
       application: "network-operator"
       repoURL: "https://helm.ngc.nvidia.com/nvidia"
       chart: "network-operator"
-      targetRevision: "26.4.1"
+      targetRevision: "26.7.1"
     -
       application: "nfd"
       repoURL: "https://kubernetes-sigs.github.io/node-feature-discovery/charts"
       chart: "node-feature-discovery"
-      targetRevision: "0.19.0"
+      targetRevision: "0.20.1"
+    -
+      application: "nktp"
+      repoURL: "https://helm.ngc.nvidia.com/nvidia"
+      chart: "nktp"
+      targetRevision: "0.2.0"
     -
       application: "nodewright-operator"
       repoURL: "oci://ghcr.io/nvidia/nodewright/charts/nodewright"
       chart: "nodewright"
-      targetRevision: "v0.19.0"
+      targetRevision: "v0.22.0"
+    -
+      application: "nvcre"
+      repoURL: "oci://ghcr.io/nvidia/cluster-readiness-engine"
+      chart: "cluster-readiness-engine"
+      targetRevision: "v0.12.0"
     -
       application: "nvidia-dra-driver-gpu"
       repoURL: "oci://registry.k8s.io/dra-driver-nvidia/charts/dra-driver-nvidia-gpu"
       chart: "dra-driver-nvidia-gpu"
-      targetRevision: "0.5.0"
+      targetRevision: "0.5.1"
     -
       application: "nvsentinel"
       repoURL: "oci://ghcr.io/nvidia/nvsentinel"
       chart: "nvsentinel"
-      targetRevision: "v1.25.0"
+      targetRevision: "v1.36.0"
     -
       application: "prometheus-adapter"
       repoURL: "https://prometheus-community.github.io/helm-charts"
       chart: "prometheus-adapter"
-      targetRevision: "5.3.0"
+      targetRevision: "5.4.3"
     -
       application: "prometheus-operator-crds"
       repoURL: "https://prometheus-community.github.io/helm-charts"
       chart: "prometheus-operator-crds"
-      targetRevision: "28.0.1"
+      targetRevision: "31.0.1"
   recipeCriteria:
     accelerator: "h100"
     intent: "training"
@@ -101,14 +110,7 @@ spec:
     acceleratedNodeToleration: "nvidia.com/gpu:NoSchedule"
     repoURL: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-aks-ubuntu-training-kubeflow"
     storageClass: "gp3"
-    systemNodeSelector: "nodeGroup=system-worker"
     workloadSelector: "app.kubernetes.io/part-of=training"
-  placeholders:
-    -
-      input: "systemNodeSelector"
-      value: "nodeGroup=system-worker"
-      changeTo: "the label on your own cluster's system node group"
-      route: "routes/system-node-selector-placeholder.yaml"
   answeredRefusals:
     -
       input: "acceleratedNodeToleration"
@@ -118,16 +120,9 @@ spec:
     names:
       - "dra-node-labeler"
     route: "routes/components-left-out-of-bundle.yaml"
-  literalCredentials:
-    -
-      application: "kube-prometheus-stack"
-      file: "kube-prometheus-stack.yaml"
-      key: "adminPassword"
-      value: "admin"
-      statement: "kube-prometheus-stack.yaml sets adminPassword to the literal admin in its chart values. Replace it for any destination that matters."
   automatedSync:
-    applications: 18
-    statement: "18 of the 18 Applications carry an automated sync policy with prune and self-heal. A destination has to accept that before they are applied."
+    applications: 19
+    statement: "19 of the 19 Applications carry an automated sync policy with prune and self-heal. A destination has to accept that before they are applied."
   checked: "No destination has been checked against these requirements."
   provenance:
     emittedBy: "scripts/generate-aicr-mirror-artifacts.mjs"

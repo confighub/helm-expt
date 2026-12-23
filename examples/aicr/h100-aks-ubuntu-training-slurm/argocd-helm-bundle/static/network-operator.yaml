@@ -12,6 +12,17 @@ nfd:
   enabled: false
 nicClusterPolicy:
   enabled: true
+node-feature-discovery:
+  gc:
+    nodeSelector:
+      nodeGroup: system-worker
+    tolerations:
+      - operator: Exists
+  master:
+    nodeSelector:
+      nodeGroup: system-worker
+    tolerations:
+      - operator: Exists
 nvIpam:
   enabled: true
 operator:
@@ -22,5 +33,11 @@ operator:
     - operator: Exists
 secondaryNetwork:
   deploy: true
+sriov-network-operator:
+  operator:
+    nodeSelector:
+      nodeGroup: system-worker
+    tolerations:
+      - operator: Exists
 sriovNetworkOperator:
   enabled: false

@@ -20,6 +20,8 @@ spec:
                   enabled: false
                 fullnameOverride: k8s-nim-operator
                 nameOverride: k8s-nim-operator
+                openshift:
+                  enabled: true
                 operator:
                   admissionController:
                     enabled: true
@@ -30,7 +32,7 @@ spec:
                   tolerations:
                   - operator: Exists
         repoURL: https://helm.ngc.nvidia.com/nvidia
-        targetRevision: 3.1.0
+        targetRevision: 3.1.4
     syncPolicy:
         automated:
             prune: true

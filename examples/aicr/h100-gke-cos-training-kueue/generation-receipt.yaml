@@ -1,0 +1,127 @@
+apiVersion: "catalog.confighub.com/v1alpha1"
+kind: "SourceGenerationReceipt"
+metadata:
+  name: "aicr-h100-gke-cos-training-kueue-v1-5-0"
+spec:
+  purpose: "The h100-gke-cos-training-kueue overlay from NVIDIA AICR's recipe catalog, mirrored into a Catalog entry by scripts/generate-aicr-from-overlay.mjs so it can be reviewed the same way a Helm variant is: pinned source, retained bundle, checked render, one digest."
+  source:
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    commit: "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e"
+    repository: "https://github.com/NVIDIA/aicr"
+    releaseAsset:
+      name: "aicr_1.5.0_darwin_arm64.tar.gz"
+      sha256: "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
+    binarySha256: "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9"
+    binaryVerifiedBeforeUse: "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum."
+    provenance:
+      receipt: "runs/aicr-provenance-v1-5-0/receipt.yaml"
+      checksumList: "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt"
+      binaryAttestation: "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json"
+      recipeCatalogSignature: "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
+  overlay:
+    name: "h100-gke-cos-training-kueue"
+    leaf: true
+  criteria:
+    accelerator: "h100"
+    intent: "training"
+    os: "cos"
+    platform: "kueue"
+    service: "gke"
+  generationInputs:
+    storageClass: "gp3"
+    acceleratedNodeSelector: "nvidia.com/gpu.present=true"
+    workloadSelector: "app.kubernetes.io/part-of=training"
+    repoURL: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-training-kueue"
+  commands:
+    recipe:
+      - "aicr"
+      - "recipe"
+      - "--criteria-strict"
+      - "--service"
+      - "gke"
+      - "--accelerator"
+      - "h100"
+      - "--os"
+      - "cos"
+      - "--intent"
+      - "training"
+      - "--platform"
+      - "kueue"
+      - "--output"
+      - "recipe.yaml"
+    bundle:
+      - "aicr"
+      - "bundle"
+      - "--recipe"
+      - "recipe.yaml"
+      - "--deployer"
+      - "argocd-helm"
+      - "--output"
+      - "./argocd-helm-bundle"
+      - "--storage-class"
+      - "gp3"
+      - "--accelerated-node-selector"
+      - "nvidia.com/gpu.present=true"
+      - "--workload-selector"
+      - "app.kubernetes.io/part-of=training"
+    render:
+      - "helm"
+      - "template"
+      - "aicr-argocd"
+      - "./argocd-helm-bundle"
+      - "--namespace"
+      - "argocd"
+      - "--set"
+      - "repoURL=oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-training-kueue"
+      - "--output-dir"
+      - "rendered"
+  toolchain:
+    helm: "v4.1.4+g05fa379"
+  result:
+    recipeApiVersion: "aicr.run/v1beta2"
+    componentCount: 18
+    bundledComponentCount: 17
+    componentsLeftOutOfBundle:
+      -
+        name: "dra-node-labeler"
+        reason: "AICR skipped it and logged the reason: DRA eviction is not opted in (--dra-eviction-node-label unset), so the eviction label it would apply is not selected on"
+    overlaysResolved: 7
+    renderedApplications: 20
+    argocdBundleFiles: 77
+    recipeDigests:
+      selectedRecipe: "sha256:7116dda0cc765a41b1fd4ff8a4e01a8683940e74ca634991ef54a1c9efe2b63e"
+      bundledRecipe: "sha256:da828ea80f6b91b12043e43c264bc29f7540787480e792777e73c78cff3d7786"
+      note: "The bundled recipe is the selected recipe without the components the bundle leaves out. bundle-info.yaml records its digest, and the rendered sync-waves are compared with it."
+    bundleNotes:
+      - "nodewright-operator requires manual steps when upgrading from <0.18.0; read UPGRADING.md before applying this bundle over an existing installation"
+      - "kube-prometheus-stack requires manual steps when upgrading from <84.5.0; read UPGRADING.md before applying this bundle over an existing installation"
+      - "nfd requires manual steps when upgrading from >=0.19.0 <0.20.1; read UPGRADING.md before applying this bundle over an existing installation"
+      - "gpu-operator requires manual steps when upgrading from >=26.7.2 <26.7.3; read UPGRADING.md before applying this bundle over an existing installation"
+      - "kai-scheduler requires manual steps when upgrading from >=0.17.1 <0.18.8; read UPGRADING.md before applying this bundle over an existing installation"
+      - "nktp requires manual steps when upgrading from <0.2.0; read UPGRADING.md before applying this bundle over an existing installation"
+      - "nvsentinel requires manual steps when upgrading from >=1.34.0 <1.36.0; read UPGRADING.md before applying this bundle over an existing installation"
+      - "kueue requires manual steps when upgrading from >=0.19.13 <0.19.14; read UPGRADING.md before applying this bundle over an existing installation"
+  retained:
+    recipe: "examples/aicr/h100-gke-cos-training-kueue/recipe.yaml"
+    sourceBundle: "examples/aicr/h100-gke-cos-training-kueue/argocd-helm-bundle"
+    sourceBundleInventory:
+      path: "examples/aicr/h100-gke-cos-training-kueue/argocd-helm-bundle-checksums.txt"
+      sha256: "3f30a526e82370441ed2f6b5624f9d6764dd7e3fbe5a617962c0cdd183d25f0a"
+      files: 77
+    renderedApplications: "examples/aicr/h100-gke-cos-training-kueue/argocd-rendered"
+  plannedArtifacts:
+    sourcePackage:
+      role: "source-package"
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-training-kueue/aicr-bundle:1.5.0"
+      statement: "The rendered Applications name this reference. It is the address a publication of the retained bundle uses."
+    publication: "This receipt records generation and retention. It does not say whether the source package or the literal configuration bundle of this entry is published. Each one counts as published only when a tracked receipt under runs/aicr-mirror-artifacts/h100-gke-cos-training-kueue/ records a push and an anonymous pull of the digest planned for it."
+  boundary:
+    configPlaneOnly: true
+    gpuWorkloadsProven: false
+    ngcContacted: false
+    imagesPulled: false
+    statement: "Config-plane only. No GPU workload ran, no container started, and no model was fetched to produce or verify this entry."
+status:
+  result: "retained-offline"
+  liveRegistryPublicationClaimed: false

@@ -1,0 +1,92 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "BundleTargetRequirements"
+metadata:
+  name: "aicr-b300-mk8s-ubuntu-inference-dynamo-v1-5-0-argocd-target-requirements"
+spec:
+  subject:
+    catalogEntry: "aicr-b300-mk8s-ubuntu-inference-dynamo-v1-5-0-argocd"
+    source: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "b300-mk8s-ubuntu-inference-dynamo"
+    platformDigest: "sha256:71f75d3990d5e9df9e9d62ae74a447b0b6eb67dc647b3312af95a81a7e6bf87f"
+  deliveryRuntime:
+    name: "Argo CD"
+    api: "argoproj.io/v1alpha1 Application"
+    namespace: "argocd"
+    statement: "All 9 objects in this bundle are Argo CD Applications in the argocd namespace. Argo CD and its Application API must exist on the destination before they are applied."
+  sourcePackage:
+    reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-b300-mk8s-ubuntu-inference-dynamo/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:17ae78c9a98d14d3f637a0a7dcd47d0273676fabfb18df518c78acde5961ba23"
+    applications:
+      - "aicr-stack"
+      - "network-operator-post"
+    statement: "2 of the 9 Applications take their source from this Helm chart package. Argo CD must be able to pull it at that reference, and the bytes this bundle was built against have that manifest digest."
+  upstreamCharts:
+    -
+      application: "cert-manager"
+      repoURL: "https://charts.jetstack.io"
+      chart: "cert-manager"
+      targetRevision: "1.20.5"
+    -
+      application: "dynamo-platform"
+      repoURL: "https://helm.ngc.nvidia.com/nvidia/ai-dynamo"
+      chart: "dynamo-platform"
+      targetRevision: "1.6.2"
+    -
+      application: "gpu-operator"
+      repoURL: "https://helm.ngc.nvidia.com/nvidia"
+      chart: "gpu-operator"
+      targetRevision: "26.7.3"
+    -
+      application: "grove"
+      repoURL: "oci://ghcr.io/ai-dynamo/grove/grove-charts"
+      chart: "grove-charts"
+      targetRevision: "v0.1.0-alpha.17"
+    -
+      application: "kai-scheduler"
+      repoURL: "oci://ghcr.io/kai-scheduler/kai-scheduler/kai-scheduler"
+      chart: "kai-scheduler"
+      targetRevision: "v0.18.8"
+    -
+      application: "network-operator"
+      repoURL: "oci://cr.eu-north1.nebius.cloud/marketplace/nebius/nvidia-network-operator/chart/network-operator"
+      chart: "network-operator"
+      targetRevision: "25.7.0"
+    -
+      application: "nvidia-dra-driver-gpu"
+      repoURL: "oci://registry.k8s.io/dra-driver-nvidia/charts/dra-driver-nvidia-gpu"
+      chart: "dra-driver-nvidia-gpu"
+      targetRevision: "0.5.1"
+  recipeCriteria:
+    accelerator: "b300"
+    intent: "inference"
+    os: "ubuntu"
+    platform: "dynamo"
+    service: "mk8s"
+  generationInputs:
+    acceleratedNodeSelector: "nvidia.com/gpu.present=true"
+    repoURL: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-b300-mk8s-ubuntu-inference-dynamo"
+    storageClass: "gp3"
+    workloadSelector: "app.kubernetes.io/part-of=inference"
+  componentsLeftOutOfBundle:
+    names:
+      - "dra-node-labeler"
+      - "k8s-ephemeral-storage-metrics"
+      - "kube-prometheus-stack"
+      - "nfd"
+      - "nktp"
+      - "nodewright-operator"
+      - "nvsentinel"
+      - "prometheus-adapter"
+      - "prometheus-operator-crds"
+    route: "routes/components-left-out-of-bundle.yaml"
+  automatedSync:
+    applications: 9
+    statement: "9 of the 9 Applications carry an automated sync policy with prune and self-heal. A destination has to accept that before they are applied."
+  checked: "No destination has been checked against these requirements."
+  provenance:
+    emittedBy: "scripts/generate-aicr-mirror-artifacts.mjs"
+    generatedFrom:
+      - "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/generation-receipt.yaml"
+      - "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-rendered/templates"
+      - "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/digest-index/platform-index.json"

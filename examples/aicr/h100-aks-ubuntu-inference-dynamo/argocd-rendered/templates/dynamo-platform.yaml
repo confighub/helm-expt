@@ -4,7 +4,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
     annotations:
-        argocd.argoproj.io/sync-wave: "17"
+        argocd.argoproj.io/sync-wave: "21"
     name: 'dynamo-platform'
     namespace: argocd
 spec:
@@ -18,14 +18,14 @@ spec:
             values: |-
                 dynamo-operator:
                   controllerManager:
-                    nodeSelector:
-                      nodeGroup: system-worker
                     tolerations:
                     - operator: Exists
                   discoveryBackend: kubernetes
                   dynamo:
                     metrics:
                       prometheusEndpoint: http://kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
+                  grovePreflight:
+                    image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
                   upgradeCRD: true
                 global:
                   etcd:
@@ -36,12 +36,24 @@ spec:
                   kai-scheduler:
                     enabled: true
                     install: false
+                nats:
+                  podTemplate:
+                    merge:
+                      spec:
+                        tolerations:
+                        - operator: Exists
         repoURL: https://helm.ngc.nvidia.com/nvidia/ai-dynamo
-        targetRevision: 1.4.2
+        targetRevision: 1.6.2
     syncPolicy:
         automated:
             prune: true
             selfHeal: true
+        retry:
+            backoff:
+                duration: 30s
+                factor: 2
+                maxDuration: 3m
+            limit: 5
         syncOptions:
             - CreateNamespace=true
             - ServerSideApply=true

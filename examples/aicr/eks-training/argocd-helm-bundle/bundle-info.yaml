@@ -2,9 +2,9 @@ apiVersion: aicr.run/v1
 build:
   deployer: argocd-helm
   recipe:
-    digest: sha256:5821e45a6b82b59d78c945ce7f8c15c10bb1962469d905b69097b965d3c23fb4
+    digest: sha256:a1b1f090bccd1bb9520a7a31d8912cabaa00a3991fe7840a518f4453e0f0f119
     path: recipe.yaml
-    version: 1.0.0
+    version: 1.5.0
   settings:
     appName: aicr-stack
     attested: false
@@ -16,8 +16,6 @@ build:
         tolerations:
           - operator: Exists
       system:
-        selector:
-          nodeGroup: system-worker
         tolerations:
           - operator: Exists
     readinessHooks: false
@@ -28,70 +26,75 @@ kind: BundleInfo
 layout:
   entrypoint: Chart.yaml
   releases:
-    - component: aws-ebs-csi-driver
-      manifest: templates/aws-ebs-csi-driver.yaml
-      name: aws-ebs-csi-driver
-      namespace: kube-system
-      path: 001-aws-ebs-csi-driver
     - component: aws-efa
       manifest: templates/aws-efa.yaml
       name: aws-efa
       namespace: kube-system
-      path: 002-aws-efa
-    - component: cert-manager
-      manifest: templates/cert-manager.yaml
-      name: cert-manager
-      namespace: cert-manager
-      path: 003-cert-manager
-    - component: nfd
-      manifest: templates/nfd.yaml
-      name: nfd
-      namespace: node-feature-discovery
-      path: 004-nfd
+      path: 001-aws-efa
     - component: nodewright-operator
       manifest: templates/nodewright-operator.yaml
       name: nodewright-operator
       namespace: nodewright
-      path: 005-nodewright-operator
+      path: 002-nodewright-operator
     - component: prometheus-operator-crds
       manifest: templates/prometheus-operator-crds.yaml
       name: prometheus-operator-crds
       namespace: monitoring
-      path: 006-prometheus-operator-crds
+      path: 003-prometheus-operator-crds
+    - component: aws-ebs-csi-driver
+      manifest: templates/aws-ebs-csi-driver.yaml
+      name: aws-ebs-csi-driver
+      namespace: kube-system
+      path: 004-aws-ebs-csi-driver
+    - component: cert-manager
+      manifest: templates/cert-manager.yaml
+      name: cert-manager
+      namespace: cert-manager
+      path: 005-cert-manager
     - component: kube-prometheus-stack
       manifest: templates/kube-prometheus-stack.yaml
       name: kube-prometheus-stack
       namespace: monitoring
-      path: 007-kube-prometheus-stack
-    - component: gpu-operator
-      manifest: templates/gpu-operator.yaml
-      name: gpu-operator
-      namespace: gpu-operator
-      path: 008-gpu-operator
+      path: 006-kube-prometheus-stack
     - component: k8s-ephemeral-storage-metrics
       manifest: templates/k8s-ephemeral-storage-metrics.yaml
       name: k8s-ephemeral-storage-metrics
       namespace: monitoring
-      path: 009-k8s-ephemeral-storage-metrics
+      path: 007-k8s-ephemeral-storage-metrics
+    - component: nfd
+      manifest: templates/nfd.yaml
+      name: nfd
+      namespace: node-feature-discovery
+      path: 008-nfd
+    - component: gpu-operator
+      manifest: templates/gpu-operator.yaml
+      name: gpu-operator
+      namespace: gpu-operator
+      path: 009-gpu-operator
     - component: kai-scheduler
       manifest: templates/kai-scheduler.yaml
       name: kai-scheduler
       namespace: kai-scheduler
       path: 010-kai-scheduler
+    - component: nktp
+      manifest: templates/nktp.yaml
+      name: nktp
+      namespace: nktp
+      path: 011-nktp
     - component: nvidia-dra-driver-gpu
       manifest: templates/nvidia-dra-driver-gpu.yaml
       name: nvidia-dra-driver-gpu
       namespace: nvidia-dra-driver
-      path: 011-nvidia-dra-driver-gpu
+      path: 012-nvidia-dra-driver-gpu
     - component: nvsentinel
       manifest: templates/nvsentinel.yaml
       name: nvsentinel
       namespace: nvsentinel
-      path: 012-nvsentinel
+      path: 013-nvsentinel
     - component: prometheus-adapter
       manifest: templates/prometheus-adapter.yaml
       name: prometheus-adapter
       namespace: monitoring
-      path: 013-prometheus-adapter
+      path: 014-prometheus-adapter
 metadata:
-  version: 1.0.0
+  version: 1.5.0

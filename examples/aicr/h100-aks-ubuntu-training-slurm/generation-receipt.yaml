@@ -1,24 +1,24 @@
 apiVersion: "catalog.confighub.com/v1alpha1"
 kind: "SourceGenerationReceipt"
 metadata:
-  name: "aicr-h100-aks-ubuntu-training-slurm-v1-0-0"
+  name: "aicr-h100-aks-ubuntu-training-slurm-v1-5-0"
 spec:
   purpose: "The h100-aks-ubuntu-training-slurm overlay from NVIDIA AICR's recipe catalog, mirrored into a Catalog entry by scripts/generate-aicr-from-overlay.mjs so it can be reviewed the same way a Helm variant is: pinned source, retained bundle, checked render, one digest."
   source:
     name: "NVIDIA AICR"
-    version: "v1.0.0"
-    commit: "82bccef69855c70e151f8b5e6ed9d04d70a30f81"
+    version: "v1.5.0"
+    commit: "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e"
     repository: "https://github.com/NVIDIA/aicr"
     releaseAsset:
-      name: "aicr_1.0.0_darwin_arm64.tar.gz"
-      sha256: "cb85cce54a82deb88e826c3e735c26e11a0863173b8aa5ff3ba4ebc2dc6af8b2"
-    binarySha256: "972da08e016b3ea779cc5f51eafa3a0024a4f052fbdfbc5ea55cd6524766b8fc"
-    binaryVerifiedBeforeUse: "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.0.0 attestation names, and runs/aicr-provenance-v1-0-0/receipt.yaml records the offline check of that attestation and of the release archive checksum."
+      name: "aicr_1.5.0_darwin_arm64.tar.gz"
+      sha256: "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
+    binarySha256: "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9"
+    binaryVerifiedBeforeUse: "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum."
     provenance:
-      receipt: "runs/aicr-provenance-v1-0-0/receipt.yaml"
-      checksumList: "examples/aicr/upstream-signatures/v1.0.0/aicr_checksums.txt"
-      binaryAttestation: "examples/aicr/upstream-signatures/v1.0.0/aicr-attestation.sigstore.json"
-      recipeCatalogSignature: "examples/aicr/upstream-signatures/v1.0.0/recipe-catalog.sigstore.json"
+      receipt: "runs/aicr-provenance-v1-5-0/receipt.yaml"
+      checksumList: "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt"
+      binaryAttestation: "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json"
+      recipeCatalogSignature: "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
   overlay:
     name: "h100-aks-ubuntu-training-slurm"
     leaf: true
@@ -43,7 +43,7 @@ spec:
       valueStatus: "confirmed-placeholder"
       confirmedOn: "2026-10-07"
       confirmation: "The maintainer confirmed on 2026-10-07 that the hand-retained v1.0.0 entry carries nodeGroup=system-worker as a placeholder, and chose on 2026-10-08 that every mirrored v1.0.0 entry whose bundle needs a system node selector carries the same placeholder. The entry does not claim that any destination labels its system nodes this way. The value is recorded, named and given a route, and it is resolved for the destination like any other install-time requirement."
-      observed: "With --storage-class gp3 and no system node selector, AICR v1.0.0 refuses to write this bundle. Its refusal reads: [INVALID_REQUEST] component \"kube-prometheus-stack\" requires --system-node-selector to be set (paths: prometheus.prometheusSpec.nodeSelector, alertmanager.alertmanagerSpec.nodeSelector, grafana.nodeSelector, prometheusOperator.nodeSelector, prometheusOperator.admissionWebhooks.patch.nodeSelector, kube-state-metrics.nodeSelector, prometheus-node-exporter.nodeSelector, thanosRuler.thanosRulerSpec.nodeSelector); pass a selector, opt this component's paths out with an explicit empty overlay override, or check whether a later --set-json/--set-file override cleared it"
+      observed: "With --storage-class gp3 and no system node selector, AICR v1.5.0 refuses to write this bundle. Its refusal reads: [INVALID_REQUEST] component \"slinky-slurm\" requires --system-node-selector to be set (paths: controller.podSpec.nodeSelector, restapi.podSpec.nodeSelector, loginsets.slinky.podSpec.nodeSelector, accounting.podSpec.nodeSelector); pass a selector, opt this component's paths out with an explicit empty overlay override, or check whether a later --set-json/--set-file override cleared it"
       valueOrigin: "It is the value upstream's own v1.0.0 EKS training demo uses for its reference clusters (demos/cuj1-training.md in NVIDIA/aicr at tag v1.0.0), and that demo says its selector values are examples to be updated to match the cluster. The demo file is not retained in this repository. The value was not chosen from a real cluster, and it is carried for every service this mirror covers because it is a placeholder and not a claim about any of them."
       effect: "The value is written into the generated system-component node selectors, so a different value changes the bundle bytes and every digest derived from them."
       placeholder:
@@ -53,8 +53,8 @@ spec:
         route: "system-node-selector-placeholder"
         renderedIn: "examples/aicr/h100-aks-ubuntu-training-slurm/argocd-rendered/templates"
         container: "spec.source.helm.values"
-        applications: 13
-        fieldPaths: 29
+        applications: 14
+        fieldPaths: 44
         appearsIn:
           -
             application: "cert-manager"
@@ -78,24 +78,42 @@ spec:
           -
             application: "kube-prometheus-stack"
             valuesPaths:
-              - "alertmanager.alertmanagerSpec.nodeSelector"
-              - "grafana.nodeSelector"
-              - "kube-state-metrics.nodeSelector"
-              - "prometheus-node-exporter.nodeSelector"
               - "prometheus.prometheusSpec.nodeSelector"
-              - "prometheusOperator.admissionWebhooks.patch.nodeSelector"
               - "prometheusOperator.nodeSelector"
-              - "thanosRuler.thanosRulerSpec.nodeSelector"
           -
             application: "network-operator"
             valuesPaths:
               - "maintenance-operator-chart.operator.nodeSelector"
+              - "node-feature-discovery.gc.nodeSelector"
+              - "node-feature-discovery.master.nodeSelector"
               - "operator.nodeSelector"
+              - "sriov-network-operator.operator.nodeSelector"
           -
             application: "nfd"
             valuesPaths:
               - "gc.nodeSelector"
               - "master.nodeSelector"
+          -
+            application: "nktp"
+            valuesPaths:
+              - "cluster_events.kubernetes.nodeSelector"
+              - "daemonset.kubernetes.targetAllocator.nodeSelector"
+              - "gateway_logs.kubernetes.nodeSelector"
+              - "gateway_metrics.kubernetes.nodeSelector"
+              - "gateway_traces.kubernetes.nodeSelector"
+              - "kube-state-metrics.deployments.cluster.kubernetes.nodeSelector"
+              - "kube-state-metrics.deployments.configuration.kubernetes.nodeSelector"
+              - "kube-state-metrics.deployments.networking.kubernetes.nodeSelector"
+              - "kube-state-metrics.deployments.storage.kubernetes.nodeSelector"
+              - "kube-state-metrics.deployments.unscheduled-pods.kubernetes.nodeSelector"
+              - "kube-state-metrics.deployments.workloads.kubernetes.nodeSelector"
+              - "large_target_metrics.kubernetes.nodeSelector"
+              - "large_target_metrics.kubernetes.targetAllocator.nodeSelector"
+              - "metrics-server.nodeSelector"
+              - "opentelemetry-kube-stack.opentelemetry-operator.nodeSelector"
+              - "otel-lgtm.nodeSelector"
+              - "watchdog.kubernetes.nodeSelector"
+              - "watchdog.kubernetes.targetAllocator.nodeSelector"
           -
             application: "nodewright-operator"
             valuesPaths:
@@ -125,16 +143,16 @@ spec:
               - "operator.nodeSelector"
               - "webhook.nodeSelector"
         bundleFiles:
-          - "argocd-helm-bundle/001-cert-manager/values.yaml"
-          - "argocd-helm-bundle/002-nfd/values.yaml"
-          - "argocd-helm-bundle/003-network-operator/values.yaml"
-          - "argocd-helm-bundle/004-network-operator-post/values.yaml"
-          - "argocd-helm-bundle/005-nodewright-operator/values.yaml"
-          - "argocd-helm-bundle/008-kube-prometheus-stack/values.yaml"
-          - "argocd-helm-bundle/009-gpu-operator/values.yaml"
-          - "argocd-helm-bundle/010-gpu-operator-post/values.yaml"
-          - "argocd-helm-bundle/011-k8s-ephemeral-storage-metrics/values.yaml"
-          - "argocd-helm-bundle/012-kai-scheduler/values.yaml"
+          - "argocd-helm-bundle/001-nodewright-operator/values.yaml"
+          - "argocd-helm-bundle/004-cert-manager/values.yaml"
+          - "argocd-helm-bundle/005-kube-prometheus-stack/values.yaml"
+          - "argocd-helm-bundle/006-k8s-ephemeral-storage-metrics/values.yaml"
+          - "argocd-helm-bundle/007-nfd/values.yaml"
+          - "argocd-helm-bundle/008-network-operator/values.yaml"
+          - "argocd-helm-bundle/009-network-operator-post/values.yaml"
+          - "argocd-helm-bundle/010-gpu-operator/values.yaml"
+          - "argocd-helm-bundle/011-kai-scheduler/values.yaml"
+          - "argocd-helm-bundle/012-nktp/values.yaml"
           - "argocd-helm-bundle/013-nvidia-dra-driver-gpu/values.yaml"
           - "argocd-helm-bundle/014-nvsentinel/values.yaml"
           - "argocd-helm-bundle/015-prometheus-adapter/values.yaml"
@@ -149,6 +167,7 @@ spec:
           - "argocd-helm-bundle/static/kube-prometheus-stack.yaml"
           - "argocd-helm-bundle/static/network-operator.yaml"
           - "argocd-helm-bundle/static/nfd.yaml"
+          - "argocd-helm-bundle/static/nktp.yaml"
           - "argocd-helm-bundle/static/nodewright-operator.yaml"
           - "argocd-helm-bundle/static/nvidia-dra-driver-gpu.yaml"
           - "argocd-helm-bundle/static/nvsentinel.yaml"
@@ -213,8 +232,8 @@ spec:
     helm: "v4.1.4+g05fa379"
   result:
     recipeApiVersion: "aicr.run/v1beta2"
-    componentCount: 17
-    bundledComponentCount: 16
+    componentCount: 18
+    bundledComponentCount: 17
     componentsLeftOutOfBundle:
       -
         name: "dra-node-labeler"
@@ -230,26 +249,34 @@ spec:
         reason: "AICR logged this component as disabled in the recipe and skipped it."
     overlaysResolved: 9
     renderedApplications: 20
-    argocdBundleFiles: 73
+    argocdBundleFiles: 75
     recipeDigests:
-      selectedRecipe: "sha256:9b32ca7f70335836e396e9134093e37325ef5760fd055f9fe8f9aace82417ccf"
-      bundledRecipe: "sha256:9c0cfd2681b74adc6406a2bdab66f876b82bff7c28d95d537662180b9256f018"
+      selectedRecipe: "sha256:0f1616d00f3c0f4b0f962019eb293eeddff2253bca748ce2d03f16d148578e5f"
+      bundledRecipe: "sha256:1af01e9442fe78174d48d4634f30bfdbb8c4e4fda07cb25fca6e3cd8dde29ff3"
       note: "The bundled recipe is the selected recipe without the components the bundle leaves out. bundle-info.yaml records its digest, and the rendered sync-waves are compared with it."
     bundleNotes:
       - "nodewright-operator requires manual steps when upgrading from <0.18.0; read UPGRADING.md before applying this bundle over an existing installation"
-      - "nvsentinel requires manual steps when upgrading from >=1.22.0 <1.25.0; read UPGRADING.md before applying this bundle over an existing installation"
+      - "kube-prometheus-stack requires manual steps when upgrading from <84.5.0; read UPGRADING.md before applying this bundle over an existing installation"
+      - "nfd requires manual steps when upgrading from >=0.19.0 <0.20.1; read UPGRADING.md before applying this bundle over an existing installation"
+      - "network-operator requires manual steps when upgrading from >=26.4.1 <26.7.0; read UPGRADING.md before applying this bundle over an existing installation"
+      - "gpu-operator requires manual steps when upgrading from >=26.7.2 <26.7.3; read UPGRADING.md before applying this bundle over an existing installation"
+      - "kai-scheduler requires manual steps when upgrading from >=0.17.1 <0.18.8; read UPGRADING.md before applying this bundle over an existing installation"
+      - "nktp requires manual steps when upgrading from <0.2.0; read UPGRADING.md before applying this bundle over an existing installation"
+      - "nvsentinel requires manual steps when upgrading from >=1.34.0 <1.36.0; read UPGRADING.md before applying this bundle over an existing installation"
+      - "slinky-slurm-operator requires manual steps when upgrading from >=1.2.2 <1.2.4; read UPGRADING.md before applying this bundle over an existing installation"
+      - "slinky-slurm requires manual steps when upgrading from >=1.2.0 <1.2.5; read UPGRADING.md before applying this bundle over an existing installation"
   retained:
     recipe: "examples/aicr/h100-aks-ubuntu-training-slurm/recipe.yaml"
     sourceBundle: "examples/aicr/h100-aks-ubuntu-training-slurm/argocd-helm-bundle"
     sourceBundleInventory:
       path: "examples/aicr/h100-aks-ubuntu-training-slurm/argocd-helm-bundle-checksums.txt"
-      sha256: "76d486ff8266086e59e03dd40a0660adebff916710daf966380bfe25c43bfa22"
-      files: 73
+      sha256: "f9e04e89fbcbea990fd18e51e7496f12912a9b8ed2ec6c1503bb58e4d63149fa"
+      files: 75
     renderedApplications: "examples/aicr/h100-aks-ubuntu-training-slurm/argocd-rendered"
   plannedArtifacts:
     sourcePackage:
       role: "source-package"
-      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-aks-ubuntu-training-slurm/aicr-bundle:1.0.0"
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-aks-ubuntu-training-slurm/aicr-bundle:1.5.0"
       statement: "The rendered Applications name this reference. It is the address a publication of the retained bundle uses."
     publication: "This receipt records generation and retention. It does not say whether the source package or the literal configuration bundle of this entry is published. Each one counts as published only when a tracked receipt under runs/aicr-mirror-artifacts/h100-aks-ubuntu-training-slurm/ records a push and an anonymous pull of the digest planned for it."
   boundary:

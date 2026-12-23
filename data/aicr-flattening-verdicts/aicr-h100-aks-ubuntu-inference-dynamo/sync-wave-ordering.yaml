@@ -12,15 +12,12 @@ spec:
         order: 1
         name: "sync-wave-1"
         observedSyncWave: 1
-        objectCount: 6
+        objectCount: 3
         selector:
           kinds:
             - "Application"
           names:
             - "agentgateway-crds"
-            - "cert-manager"
-            - "grove"
-            - "nfd"
             - "nodewright-operator"
             - "prometheus-operator-crds"
       -
@@ -37,19 +34,34 @@ spec:
         order: 3
         name: "sync-wave-5"
         observedSyncWave: 5
-        objectCount: 4
+        objectCount: 5
+        selector:
+          kinds:
+            - "Application"
+          names:
+            - "cert-manager"
+            - "grove"
+            - "kube-prometheus-stack"
+            - "nfd"
+            - "nodewright-customizations"
+      -
+        order: 4
+        name: "sync-wave-9"
+        observedSyncWave: 9
+        objectCount: 5
         selector:
           kinds:
             - "Application"
           names:
             - "agentgateway"
-            - "kube-prometheus-stack"
+            - "k8s-ephemeral-storage-metrics"
             - "network-operator"
-            - "nodewright-customizations"
+            - "nktp"
+            - "prometheus-adapter"
       -
-        order: 4
-        name: "sync-wave-6"
-        observedSyncWave: 6
+        order: 5
+        name: "sync-wave-10"
+        observedSyncWave: 10
         objectCount: 2
         selector:
           kinds:
@@ -58,31 +70,19 @@ spec:
             - "agentgateway-post"
             - "network-operator-post"
       -
-        order: 5
-        name: "sync-wave-9"
-        observedSyncWave: 9
-        objectCount: 3
-        selector:
-          kinds:
-            - "Application"
-          names:
-            - "gpu-operator"
-            - "k8s-ephemeral-storage-metrics"
-            - "prometheus-adapter"
-      -
         order: 6
-        name: "sync-wave-10"
-        observedSyncWave: 10
+        name: "sync-wave-13"
+        observedSyncWave: 13
         objectCount: 1
         selector:
           kinds:
             - "Application"
           names:
-            - "gpu-operator-post"
+            - "gpu-operator"
       -
         order: 7
-        name: "sync-wave-13"
-        observedSyncWave: 13
+        name: "sync-wave-17"
+        observedSyncWave: 17
         objectCount: 3
         selector:
           kinds:
@@ -93,8 +93,8 @@ spec:
             - "nvsentinel"
       -
         order: 8
-        name: "sync-wave-17"
-        observedSyncWave: 17
+        name: "sync-wave-21"
+        observedSyncWave: 21
         objectCount: 1
         selector:
           kinds:
@@ -109,12 +109,12 @@ spec:
         proven: false
     automatic: false
   boundedness:
-    - "The order is AICR's and not this project's. It is read from the sync-wave annotations on 21 rendered Applications, which fall into 8 waves. The recipe the bundle carries deploys 17 components, and 23 of the 23 dependency edges between them hold in those waves."
+    - "The order is AICR's and not this project's. It is read from the sync-wave annotations on 21 rendered Applications, which fall into 8 waves. The recipe the bundle carries deploys 18 components, and 30 of the 30 dependency edges between them hold in those waves."
     - "The selected recipe also names 1 component the bundle leaves out (dra-node-labeler), and the generation receipt records the reason AICR logged for it. The selected recipe makes nvidia-dra-driver-gpu depend on dra-node-labeler. The recipe the bundle carries declares no such edge, so no sync-wave was asked to hold it. A route records the decision a destination has to make."
-    - "4 waved Applications render without appearing in the recipe's deployment order (agentgateway-crds-post, agentgateway-post, network-operator-post, gpu-operator-post). They are companions of a component, and they are named here so the comparison does not drop them silently."
+    - "3 waved Applications render without appearing in the recipe's deployment order (agentgateway-crds-post, agentgateway-post, network-operator-post). They are companions of a component, and they are named here so the comparison does not drop them silently."
     - "The ordering-parity lane in data/aicr-ordering-parity/summary.md covers four hand-retained entries and does not cover this one. The comparison above applies the same dependency-edge rule to this entry's own recipe."
     - "No runtime has executed this route. Nothing in this repository has synced this Application set on any cluster."
-    - "6 of the 22 Applications take their source from oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-aks-ubuntu-inference-dynamo/aicr-bundle at 1.0.0. The entry retains that bundle at examples/aicr/h100-aks-ubuntu-inference-dynamo/argocd-helm-bundle, and the entry's Catalog record says whether the package is in the registry. Argo CD can resolve those sources only when it is."
+    - "5 of the 22 Applications take their source from oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-aks-ubuntu-inference-dynamo/aicr-bundle at 1.5.0. The entry retains that bundle at examples/aicr/h100-aks-ubuntu-inference-dynamo/argocd-helm-bundle, and the entry's Catalog record says whether the package is in the registry. Argo CD can resolve those sources only when it is."
   provenance:
     emittedBy: "scripts/generate-certified-bundle-receipts.mjs"
     generatedFrom:

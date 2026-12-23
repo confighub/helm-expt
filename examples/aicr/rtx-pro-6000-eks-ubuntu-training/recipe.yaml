@@ -1,6 +1,8 @@
 apiVersion: aicr.run/v1
 componentRefs:
   - chart: aws-ebs-csi-driver
+    dependencyRefs:
+      - prometheus-operator-crds
     healthCheckAsserts: |
       # Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
       #
@@ -117,7 +119,7 @@ componentRefs:
     source: https://kubernetes-sigs.github.io/aws-ebs-csi-driver
     type: Helm
     valuesFile: components/aws-ebs-csi-driver/values.yaml
-    version: 2.59.0
+    version: 2.68.1
   - chart: aws-efa-k8s-device-plugin
     healthCheckAsserts: |
       # Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
@@ -237,6 +239,8 @@ componentRefs:
     valuesFile: components/aws-efa/values.yaml
     version: v0.5.29
   - chart: cert-manager
+    dependencyRefs:
+      - prometheus-operator-crds
     healthCheckAsserts: |
       # Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
       #
@@ -394,7 +398,7 @@ componentRefs:
     source: https://charts.jetstack.io
     type: Helm
     valuesFile: components/cert-manager/values.yaml
-    version: v1.20.2
+    version: v1.20.5
   - dependencyRefs:
       - gpu-operator
     healthCheckAsserts: |
@@ -511,7 +515,7 @@ componentRefs:
     dependencyRefs:
       - nfd
       - cert-manager
-      - kube-prometheus-stack
+      - prometheus-operator-crds
       - nodewright-customizations
     healthCheckAsserts: |
       # Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
@@ -647,10 +651,19 @@ componentRefs:
                       ((initContainerStatuses || `[]`)[?state.waiting.reason == 'CrashLoopBackOff' || state.waiting.reason == 'ImagePullBackOff' || state.waiting.reason == 'ErrImagePull' || state.waiting.reason == 'CreateContainerConfigError'] | length(@) > `0`): true
     name: gpu-operator
     namespace: gpu-operator
+    overrides:
+      daemonsets:
+        tolerations:
+          - effect: NoSchedule
+            key: nvsentinel.dgxc.nvidia.com/external-remediation
+            operator: Exists
+          - effect: NoSchedule
+            key: nvidia.com/gpu
+            operator: Exists
     source: https://helm.ngc.nvidia.com/nvidia
     type: Helm
     valuesFile: components/gpu-operator/values-eks-training.yaml
-    version: v26.7.1
+    version: v26.7.3
   - chart: k8s-ephemeral-storage-metrics
     dependencyRefs:
       - kube-prometheus-stack
@@ -771,7 +784,7 @@ componentRefs:
     source: https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart
     type: Helm
     valuesFile: components/k8s-ephemeral-storage-metrics/values.yaml
-    version: 1.19.2
+    version: 1.21.3
   - chart: kai-scheduler
     dependencyRefs:
       - gpu-operator
@@ -795,7 +808,8 @@ componentRefs:
       # Validates that the KAI Scheduler is running and healthy in the kai-scheduler
       # namespace. Checks that the kai-operator deployment has at least one
       # available replica and that no pods in the namespace are stuck in Pending,
-      # Failed, or Unknown phases.
+      # Failed, or Unknown phases. Also asserts every CRD the chart installs is
+      # Established.
       apiVersion: chainsaw.kyverno.io/v1alpha1
       kind: Test
       metadata:
@@ -804,6 +818,64 @@ componentRefs:
         timeouts:
           assert: 5m
         steps:
+          - name: validate-crds-established
+            # Verified against chart v0.18.8, which installs these six CRDs from
+            # crds/.
+            try:
+              - assert:
+                  resource:
+                    apiVersion: apiextensions.k8s.io/v1
+                    kind: CustomResourceDefinition
+                    metadata:
+                      name: bindrequests.scheduling.run.ai
+                    status:
+                      (conditions[?type == 'Established']):
+                        - status: "True"
+              - assert:
+                  resource:
+                    apiVersion: apiextensions.k8s.io/v1
+                    kind: CustomResourceDefinition
+                    metadata:
+                      name: podgroups.scheduling.run.ai
+                    status:
+                      (conditions[?type == 'Established']):
+                        - status: "True"
+              - assert:
+                  resource:
+                    apiVersion: apiextensions.k8s.io/v1
+                    kind: CustomResourceDefinition
+                    metadata:
+                      name: queues.scheduling.run.ai
+                    status:
+                      (conditions[?type == 'Established']):
+                        - status: "True"
+              - assert:
+                  resource:
+                    apiVersion: apiextensions.k8s.io/v1
+                    kind: CustomResourceDefinition
+                    metadata:
+                      name: configs.kai.scheduler
+                    status:
+                      (conditions[?type == 'Established']):
+                        - status: "True"
+              - assert:
+                  resource:
+                    apiVersion: apiextensions.k8s.io/v1
+                    kind: CustomResourceDefinition
+                    metadata:
+                      name: schedulingshards.kai.scheduler
+                    status:
+                      (conditions[?type == 'Established']):
+                        - status: "True"
+              - assert:
+                  resource:
+                    apiVersion: apiextensions.k8s.io/v1
+                    kind: CustomResourceDefinition
+                    metadata:
+                      name: topologies.kai.scheduler
+                    status:
+                      (conditions[?type == 'Established']):
+                        - status: "True"
           - name: validate-deployment-exists
             try:
               # Guard against vacuous pass on empty namespace: verify the
@@ -879,7 +951,7 @@ componentRefs:
     source: oci://ghcr.io/kai-scheduler/kai-scheduler
     type: Helm
     valuesFile: components/kai-scheduler/values.yaml
-    version: v0.16.9
+    version: v0.18.8
   - chart: kube-prometheus-stack
     dependencyRefs:
       - prometheus-operator-crds
@@ -907,13 +979,10 @@ componentRefs:
       # 2. The Prometheus CR (kube-prometheus-prometheus) reports Available=True.
       #    This explicitly catches operator-level reconcile stalls (e.g., webhook
       #    rejections) where a target StatefulSet might never be created at all.
-      # 3. The Alertmanager CR (kube-prometheus-alertmanager) reports Available=True.
-      # 4. The Prometheus StatefulSet (prometheus-kube-prometheus-prometheus) has
+      # 3. The Prometheus StatefulSet (prometheus-kube-prometheus-prometheus) has
       #    reached full rollout: readyReplicas >= replicas, with a replicas > 0
       #    vacuous-pass guard so a missing StatefulSet does not silently pass.
-      # 5. The Alertmanager StatefulSet (alertmanager-kube-prometheus-alertmanager)
-      #    reaches the same full-rollout threshold.
-      # 6. No stack operator pods (label-scoped to app.kubernetes.io/name:
+      # 4. No stack operator pods (label-scoped to app.kubernetes.io/name:
       #    kube-prometheus-stack) are stuck in Pending, Failed, Unknown, or a
       #    known-bad container-waiting reason (CrashLoopBackOff, ImagePullBackOff,
       #    ErrImagePull, CreateContainerConfigError).
@@ -964,21 +1033,6 @@ componentRefs:
                     status:
                       (conditions[?type == 'Available']):
                         - status: "True"
-          - name: validate-alertmanager-cr-available
-            try:
-              # Assert the Alertmanager CR has been reconciled by the operator.
-              # CR name kube-prometheus-alertmanager derives from the chart's
-              # fullnameOverride=kube-prometheus + the chart's -alertmanager suffix.
-              - assert:
-                  resource:
-                    apiVersion: monitoring.coreos.com/v1
-                    kind: Alertmanager
-                    metadata:
-                      name: kube-prometheus-alertmanager
-                      namespace: monitoring
-                    status:
-                      (conditions[?type == 'Available']):
-                        - status: "True"
           - name: validate-prometheus-statefulset-ready
             try:
               # Assert the Prometheus StatefulSet created by the operator has
@@ -994,23 +1048,6 @@ componentRefs:
                     kind: StatefulSet
                     metadata:
                       name: prometheus-kube-prometheus-prometheus
-                      namespace: monitoring
-                    status:
-                      (replicas > `0`): true
-                      (readyReplicas >= replicas): true
-          - name: validate-alertmanager-statefulset-ready
-            try:
-              # Assert the Alertmanager StatefulSet has reached full rollout.
-              # Same pattern as Prometheus above. StatefulSet name
-              # alertmanager-kube-prometheus-alertmanager is <workload>-<cr-name>
-              # per prometheus-operator convention, verified from
-              # tests/chainsaw/ai-conformance/common/assert-monitoring.yaml.
-              - assert:
-                  resource:
-                    apiVersion: apps/v1
-                    kind: StatefulSet
-                    metadata:
-                      name: alertmanager-kube-prometheus-alertmanager
                       namespace: monitoring
                     status:
                       (replicas > `0`): true
@@ -1085,23 +1122,13 @@ componentRefs:
                       ((initContainerStatuses || `[]`)[?state.waiting.reason == 'CrashLoopBackOff' || state.waiting.reason == 'ImagePullBackOff' || state.waiting.reason == 'ErrImagePull' || state.waiting.reason == 'CreateContainerConfigError'] | length(@) > `0`): true
     name: kube-prometheus-stack
     namespace: monitoring
-    overrides:
-      prometheus:
-        prometheusSpec:
-          storageSpec:
-            emptyDir: null
-            volumeClaimTemplate:
-              spec:
-                accessModes:
-                  - ReadWriteOnce
-                resources:
-                  requests:
-                    storage: 50Gi
     source: https://prometheus-community.github.io/helm-charts
     type: Helm
     valuesFile: components/kube-prometheus-stack/values.yaml
-    version: 84.4.0
+    version: 88.6.5
   - chart: node-feature-discovery
+    dependencyRefs:
+      - prometheus-operator-crds
     healthCheckAsserts: |
       # Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
       #
@@ -1256,7 +1283,414 @@ componentRefs:
     source: https://kubernetes-sigs.github.io/node-feature-discovery/charts
     type: Helm
     valuesFile: components/nfd/values.yaml
-    version: 0.19.0
+    version: 0.20.1
+  - chart: nktp
+    dependencyRefs:
+      - cert-manager
+      - prometheus-operator-crds
+      - kube-prometheus-stack
+    healthCheckAsserts: |
+      # Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+      #
+      # Licensed under the Apache License, Version 2.0 (the "License");
+      # you may not use this file except in compliance with the License.
+      # You may obtain a copy of the License at
+      #
+      #     http://www.apache.org/licenses/LICENSE-2.0
+      #
+      # Unless required by applicable law or agreed to in writing, software
+      # distributed under the License is distributed on an "AS IS" BASIS,
+      # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+      # See the License for the specific language governing permissions and
+      # limitations under the License.
+
+      # NKTP Health Check (ADR-026)
+      #
+      # Nothing inside the release is sequenced, and the operator builds the
+      # collectors only once it runs, so a deployer can report the release ready
+      # before any collector exists. This check, not the deployer, confirms the
+      # pipeline is up.
+      #
+      # A check cannot read the recipe's values, so otel-lgtm counts as enabled when
+      # its lgtm Service exists, which the chart renders only then. Deleting both
+      # that Service and its Deployment by hand passes.
+      #
+      # Names assume release and namespace nktp, chart 0.2.0. A recipe that
+      # relocates the namespace, renames workloads, or disables a bundled exporter
+      # must supply matching healthCheckAsserts.
+      #
+      # Each rollout predicate mirrors Kubernetes' completion condition for its
+      # kind, with a desired-count floor so an empty workload cannot pass; the
+      # updated counts and revision pair rule out pods of the previous revision
+      # mid-upgrade. Omitempty status fields default to zero so their absence fails.
+      # Each condition is its own expression so a failure names it.
+      apiVersion: chainsaw.kyverno.io/v1alpha1
+      kind: Test
+      metadata:
+        name: nktp-health-check
+      spec:
+        timeouts:
+          assert: 5m
+        steps:
+          - name: validate-collector-crd-established
+            try:
+              - assert:
+                  resource:
+                    apiVersion: apiextensions.k8s.io/v1
+                    kind: CustomResourceDefinition
+                    metadata:
+                      name: opentelemetrycollectors.opentelemetry.io
+                    ((status.conditions || `[]`)[?type == 'Established' && status == 'True'] | length(@) > `0`): true
+          - name: validate-operator
+            try:
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-operator
+                      namespace: nktp
+                    <<: &deployment-rollout
+                      ((spec.replicas || `0`) > `0`): true
+                      ((status.replicas || `0`) == spec.replicas): true
+                      ((status.availableReplicas || `0`) == spec.replicas): true
+                      ((status.updatedReplicas || `0`) == spec.replicas): true
+                      ((status.observedGeneration || `0`) == metadata.generation): true
+          - name: validate-collector-statefulsets
+            try:
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: StatefulSet
+                    metadata:
+                      name: nktp-gateway-metrics-collector
+                      namespace: nktp
+                    <<: &statefulset-rollout
+                      ((spec.replicas || `0`) > `0`): true
+                      ((status.readyReplicas || `0`) == spec.replicas): true
+                      ((status.updatedReplicas || `0`) == spec.replicas): true
+                      (status.currentRevision == status.updateRevision): true
+                      ((status.observedGeneration || `0`) == metadata.generation): true
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: StatefulSet
+                    metadata:
+                      name: nktp-gateway-logs-collector
+                      namespace: nktp
+                    <<: *statefulset-rollout
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: StatefulSet
+                    metadata:
+                      name: nktp-gateway-traces-collector
+                      namespace: nktp
+                    <<: *statefulset-rollout
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: StatefulSet
+                    metadata:
+                      name: nktp-watchdog-collector
+                      namespace: nktp
+                    <<: *statefulset-rollout
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: StatefulSet
+                    metadata:
+                      name: nktp-large-target-metrics-collector
+                      namespace: nktp
+                    <<: *statefulset-rollout
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: StatefulSet
+                    metadata:
+                      name: nktp-cluster-events-collector
+                      namespace: nktp
+                    <<: *statefulset-rollout
+          - name: validate-node-collector-daemonset
+            try:
+              # desiredNumberScheduled and numberReady are always serialized;
+              # updatedNumberScheduled and observedGeneration are omitempty.
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: DaemonSet
+                    metadata:
+                      name: nktp-daemonset-collector
+                      namespace: nktp
+                    <<: &daemonset-rollout
+                      (status.desiredNumberScheduled > `0`): true
+                      (status.numberReady == status.desiredNumberScheduled): true
+                      ((status.updatedNumberScheduled || `0`) == status.desiredNumberScheduled): true
+                      ((status.observedGeneration || `0`) == metadata.generation): true
+          - name: validate-target-allocators
+            try:
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-daemonset-targetallocator
+                      namespace: nktp
+                    <<: *deployment-rollout
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-large-target-metrics-targetallocator
+                      namespace: nktp
+                    <<: *deployment-rollout
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-watchdog-targetallocator
+                      namespace: nktp
+                    <<: *deployment-rollout
+          - name: validate-kube-state-metrics
+            try:
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: DaemonSet
+                    metadata:
+                      name: nktp-ksm-pods
+                      namespace: nktp
+                    <<: *daemonset-rollout
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-ksm-unscheduled-pods-0
+                      namespace: nktp
+                    <<: *deployment-rollout
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-ksm-workloads-0
+                      namespace: nktp
+                    <<: *deployment-rollout
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-ksm-networking-0
+                      namespace: nktp
+                    <<: *deployment-rollout
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-ksm-storage-0
+                      namespace: nktp
+                    <<: *deployment-rollout
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-ksm-configuration-0
+                      namespace: nktp
+                    <<: *deployment-rollout
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-ksm-cluster-0
+                      namespace: nktp
+                    <<: *deployment-rollout
+          - name: validate-node-exporter
+            try:
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: DaemonSet
+                    metadata:
+                      name: nktp-node-exporter
+                      namespace: nktp
+                    <<: *daemonset-rollout
+          - name: validate-resource-metrics-api
+            try:
+              - assert:
+                  resource:
+                    apiVersion: apiregistration.k8s.io/v1
+                    kind: APIService
+                    metadata:
+                      name: v1beta1.metrics.k8s.io
+                    ((status.conditions || `[]`)[?type == 'Available' && status == 'True'] | length(@) > `0`): true
+          - name: validate-otel-lgtm-serving
+            try:
+              # Selected by label because the slice name is generated; no slice
+              # (otel-lgtm disabled) passes. An absent ready condition counts as
+              # ready, as the EndpointSlice API defines.
+              - error:
+                  resource:
+                    apiVersion: discovery.k8s.io/v1
+                    kind: EndpointSlice
+                    metadata:
+                      namespace: nktp
+                      labels:
+                        kubernetes.io/service-name: lgtm
+                    ((endpoints || `[]`)[?conditions.ready != `false`] | length(@) > `0`): false
+          - name: validate-optional-workloads
+            try:
+              # Both are optional, so each uses the error op: NotFound passes, and the
+              # executor fails closed on any other fetch error. `> `0`: false`
+              # because JMESPath equality between an int64 field and a numeric
+              # literal is type-strict and never matches.
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: lgtm
+                      namespace: nktp
+                    <<: &optional-scaled-to-zero
+                      ((spec.replicas || `0`) > `0`): false
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: lgtm
+                      namespace: nktp
+                    <<: &optional-unavailable
+                      ((status.availableReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: lgtm
+                      namespace: nktp
+                    <<: &optional-not-updated
+                      ((status.updatedReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: lgtm
+                      namespace: nktp
+                    <<: &optional-leftover-pods
+                      ((status.replicas || `0`) > spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: lgtm
+                      namespace: nktp
+                    <<: &optional-stale-generation
+                      ((status.observedGeneration || `0`) < metadata.generation): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-metrics-server
+                      namespace: nktp
+                    <<: *optional-scaled-to-zero
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-metrics-server
+                      namespace: nktp
+                    <<: *optional-unavailable
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-metrics-server
+                      namespace: nktp
+                    <<: *optional-not-updated
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-metrics-server
+                      namespace: nktp
+                    <<: *optional-leftover-pods
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nktp-metrics-server
+                      namespace: nktp
+                    <<: *optional-stale-generation
+          - name: validate-all-pods-healthy
+            try:
+              # The namespace holds only this release. Collector sidecars are native
+              # sidecars, so a crashing one shows only in initContainerStatuses.
+              - error:
+                  resource:
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                      namespace: nktp
+                    status:
+                      phase: Pending
+              - error:
+                  resource:
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                      namespace: nktp
+                    status:
+                      phase: Failed
+              - error:
+                  resource:
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                      namespace: nktp
+                    status:
+                      phase: Unknown
+              - error:
+                  resource:
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                      namespace: nktp
+                    status:
+                      ((containerStatuses || `[]`)[?state.waiting.reason == 'CrashLoopBackOff' || state.waiting.reason == 'ImagePullBackOff' || state.waiting.reason == 'ErrImagePull' || state.waiting.reason == 'CreateContainerConfigError'] | length(@) > `0`): true
+              - error:
+                  resource:
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                      namespace: nktp
+                    status:
+                      ((initContainerStatuses || `[]`)[?state.waiting.reason == 'CrashLoopBackOff' || state.waiting.reason == 'ImagePullBackOff' || state.waiting.reason == 'ErrImagePull' || state.waiting.reason == 'CreateContainerConfigError'] | length(@) > `0`): true
+    name: nktp
+    namespace: nktp
+    overrides:
+      metrics-server:
+        containerPort: 4443
+        enabled: true
+        hostNetwork:
+          enabled: true
+    source: https://helm.ngc.nvidia.com/nvidia
+    type: Helm
+    valuesFile: components/nktp/values.yaml
+    version: 0.2.0
   - dependencyRefs:
       - nodewright-operator
     healthCheckAsserts: |
@@ -1300,10 +1734,11 @@ componentRefs:
       # Value-gate awareness (#1844): this static assert cannot see the component's
       # effective Helm values, so it would fail when the whole `tuning` CR is
       # deliberately suppressed — e.g. `--set nodewrightcustomizations:tuningEnabled=false`
-      # on a single-package tuning manifest (tuning-gke.yaml / tuning-generic.yaml). The
-      # deployment validator therefore renders the component's manifests with the
-      # effective values and skips this assert when they yield no Nodewright CR (see
-      # nodewrightHealthCheckSuppressed in validators/deployment/expected_resources.go).
+      # on a single-package tuning manifest (tuning-gke.yaml / tuning-generic.yaml). So
+      # `aicr validate` renders the component's manifests with the effective values
+      # before the validator Job runs (derive.NodewrightCRNames in
+      # pkg/validator/derive), and the deployment validator skips this assert when
+      # they yield no Nodewright CR.
       # The skip is fail-closed: whenever the values keep the CR, the render still lists
       # it and this assert runs — only an intentionally-absent CR is tolerated. The
       # render-aware Go readiness check (verifyNodewrightReady) enforces the same
@@ -1311,8 +1746,8 @@ componentRefs:
       # nodewright readiness is never left unverified.
       #
       # Boundary: the suppression must be in the recipe (an overlay-declared or inline
-      # `overrides:`, e.g. the AKS tuningEnabled: false default), because the in-cluster
-      # validator Job renders from the recipe it is handed. A bundle-time-only
+      # `overrides:`, e.g. the AKS tuningEnabled: false default), because `aicr validate`
+      # renders from the recipe it is given. A bundle-time-only
       # `--set` is NOT persisted to the recipe and `aicr validate` has no `--set`, so
       # it does not reach this render. See docs/contributor/validator.md
       # ("Value-gate awareness").
@@ -1339,12 +1774,12 @@ componentRefs:
               # non-terminating NodeWright reports complete.
               #
               # Per-CR completeness is not weakened by this: the render-aware Go
-              # readiness check (verifyNodewrightReady) derives the expected CR names
-              # from the component's rendered manifests and requires every one of
-              # them to be live (not Terminating) and complete, reporting each failure
-              # by name. That per-name gate is what binds readiness to the CRs the
-              # recipe declared — this assert alone would accept a stale or unrelated
-              # complete NodeWright.
+              # readiness check (verifyNodewrightReady) reads the expected CR names
+              # that `aicr validate` derives before the Job runs
+              # (derive.NodewrightCRNames) and requires every one of them to be live
+              # (not Terminating) and complete, reporting each failure by name. That
+              # per-name gate is what binds readiness to the CRs the recipe declared —
+              # this assert alone would accept a stale or unrelated complete NodeWright.
               - assert:
                   resource:
                     apiVersion: nodewright.nvidia.com/v1alpha1
@@ -1493,7 +1928,7 @@ componentRefs:
     source: oci://ghcr.io/nvidia/nodewright/charts
     type: Helm
     valuesFile: components/nodewright-operator/values.yaml
-    version: v0.19.0
+    version: v0.22.0
   - chart: dra-driver-nvidia-gpu
     dependencyRefs:
       - gpu-operator
@@ -1516,7 +1951,8 @@ componentRefs:
       # NVIDIA DRA Driver GPU Health Check
       #
       # Validates that the NVIDIA DRA (Dynamic Resource Allocation) GPU driver
-      # is running and healthy in the nvidia-dra-driver namespace. The
+      # is running and healthy in the nvidia-dra-driver namespace, and that the
+      # ComputeDomain CRDs the chart installs are Established. The
       # kubelet-plugin DaemonSet must roll out fully — numberReady ==
       # desiredNumberScheduled (with desiredNumberScheduled > 0 as a guard).
       # Previous check gated only on numberReady > 0, passing on partial
@@ -1541,6 +1977,27 @@ componentRefs:
         timeouts:
           assert: 5m
         steps:
+          - name: validate-crds-established
+            # Verified against chart 0.5.1, which installs these two CRDs from crds/.
+            try:
+              - assert:
+                  resource:
+                    apiVersion: apiextensions.k8s.io/v1
+                    kind: CustomResourceDefinition
+                    metadata:
+                      name: computedomains.resource.nvidia.com
+                    status:
+                      (conditions[?type == 'Established']):
+                        - status: "True"
+              - assert:
+                  resource:
+                    apiVersion: apiextensions.k8s.io/v1
+                    kind: CustomResourceDefinition
+                    metadata:
+                      name: computedomaincliques.resource.nvidia.com
+                    status:
+                      (conditions[?type == 'Established']):
+                        - status: "True"
           - name: validate-kubelet-plugin-daemonset-fully-rolled-out
             try:
               - assert:
@@ -1613,7 +2070,7 @@ componentRefs:
     source: oci://registry.k8s.io/dra-driver-nvidia/charts
     type: Helm
     valuesFile: components/nvidia-dra-driver-gpu/values.yaml
-    version: 0.5.0
+    version: 0.5.1
   - chart: nvsentinel
     dependencyRefs:
       - cert-manager
@@ -1637,9 +2094,9 @@ componentRefs:
       # NVSentinel Health Check
       #
       # Validates that NVSentinel is running and healthy in the nvsentinel
-      # namespace. Checks that the labeler deployment has at least one
-      # available replica, that the required DaemonSets gated on the labeler's
-      # driver.installed node label (metadata-collector,
+      # namespace. Checks that the labeler and nvidia-labeler deployments have at
+      # least one available replica, that the required DaemonSets gated on
+      # nvidia-labeler's driver.installed node label (nvidia-metadata-collector,
       # syslog-health-monitor-regular; the optional syslog-health-monitor-kata
       # legitimately has 0 desired without Kata nodes and is excluded) are
       # actually rolled out, and that no pods
@@ -1680,16 +2137,29 @@ componentRefs:
                       namespace: nvsentinel
                     status:
                       (availableReplicas > `0`): true
+              # nvidia-labeler writes driver.installed and dcgm.version; labeler
+              # (kata.enabled and the device counts) being available says nothing
+              # about it. The chart refuses to disable it while any label consumer
+              # below is enabled, so a positive assert holds wherever they run.
+              - assert:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nvidia-labeler
+                      namespace: nvsentinel
+                    status:
+                      (availableReplicas > `0`): true
           - name: validate-driver-labeled-daemonsets-rolled-out
             try:
-              # metadata-collector and syslog-health-monitor-regular select on
-              # the nvsentinel.dgxc.nvidia.com/driver.installed node label, which
-              # the labeler applies only when it can observe a GPU driver pod.
+              # nvidia-metadata-collector and syslog-health-monitor-regular select
+              # on the nvsentinel.dgxc.nvidia.com/driver.installed node label, which
+              # nvidia-labeler applies only when it can observe a GPU driver pod.
               # Where the driver ships in the node image (AKS azure-managed, GKE
               # COS gke-default, OKE) the label is never applied and both
               # DaemonSets sit at 0 desired pods. That state is invisible to the
               # assertions in the surrounding steps: pods that are never created
-              # cannot be Pending, Failed, or CrashLooping, and the labeler
+              # cannot be Pending, Failed, or CrashLooping, and the nvidia-labeler
               # Deployment itself stays available — which is how issue #2175
               # shipped unnoticed.
               #
@@ -1699,10 +2169,9 @@ componentRefs:
               # DaemonSet too. desiredNumberScheduled and numberReady are always
               # serialized, so the pair below fails closed on 0 desired.
               #
-              # syslog-health-monitor-kata and gpu-health-monitor-dcgm-3.x are
-              # deliberately NOT asserted: both legitimately have 0 desired pods
-              # on clusters without Kata nodes / DCGM 3.x GPUs.
-              # metadata-collector uses the NEGATIVE (error-op) form, not a
+              # syslog-health-monitor-kata legitimately has 0 desired pods on
+              # clusters without Kata nodes.
+              # nvidia-metadata-collector uses the NEGATIVE (error-op) form, not a
               # positive assert: the bundle-time RuntimeClass gate explicitly
               # permits disabling the subchart (global.metadataCollector.enabled
               # =false renders no DaemonSet), so a positive existence assert
@@ -1721,7 +2190,7 @@ componentRefs:
                     apiVersion: apps/v1
                     kind: DaemonSet
                     metadata:
-                      name: metadata-collector
+                      name: nvidia-metadata-collector
                       namespace: nvsentinel
                     status:
                       # `> `0`: false` rather than `== `0`: true`: kyverno-json's
@@ -1737,7 +2206,7 @@ componentRefs:
                     apiVersion: apps/v1
                     kind: DaemonSet
                     metadata:
-                      name: metadata-collector
+                      name: nvidia-metadata-collector
                       namespace: nvsentinel
                     status:
                       (numberReady < desiredNumberScheduled): true
@@ -1754,7 +2223,7 @@ componentRefs:
                     apiVersion: apps/v1
                     kind: DaemonSet
                     metadata:
-                      name: metadata-collector
+                      name: nvidia-metadata-collector
                       namespace: nvsentinel
                     ((status.updatedNumberScheduled || `0`) < status.desiredNumberScheduled): true
               - error:
@@ -1762,7 +2231,7 @@ componentRefs:
                     apiVersion: apps/v1
                     kind: DaemonSet
                     metadata:
-                      name: metadata-collector
+                      name: nvidia-metadata-collector
                       namespace: nvsentinel
                     ((status.observedGeneration || `0`) < metadata.generation): true
               # syslog-health-monitor-regular: same negative form — the
@@ -1852,6 +2321,343 @@ componentRefs:
                       name: nic-health-monitor
                       namespace: nvsentinel
                     ((status.observedGeneration || `0`) < metadata.generation): true
+          - name: validate-remediation-pipeline-rolled-out
+            try:
+              # The remediation workloads the nvsentinel-observe, -quarantine and
+              # -remediation mixins turn on, the health-events-analyzer the
+              # nvsentinel-health-events-analyzer mixin adds, the event-exporter the
+              # nvsentinel-event-exporter mixin adds, the in-cluster file server the
+              # nvsentinel-log-collector mixin adds, the lifecycle-manager the
+              # nvsentinel-node-validation mixin adds, and the csp-health-monitor the
+              # nvsentinel-csp-health-monitor-aws and -gcp mixins add; the datastore
+              # the others read is checked by nvsentinel-mongodb's own health check.
+              # Negative form, as above: off in every shipped recipe, so each op
+              # passes on a 404 and fails only when the workload renders without a
+              # complete rollout.
+              # The status counters are omitempty, hence the `|| 0`.
+              # updatedReplicas catches pods still on the previous revision, and
+              # replicas above spec a Deployment whose old ReplicaSet has not
+              # scaled down.
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: fault-quarantine
+                      namespace: nvsentinel
+                    ((status.readyReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: fault-quarantine
+                      namespace: nvsentinel
+                    ((status.updatedReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: fault-quarantine
+                      namespace: nvsentinel
+                    ((status.replicas || `0`) > spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: fault-quarantine
+                      namespace: nvsentinel
+                    ((status.observedGeneration || `0`) < metadata.generation): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: node-drainer
+                      namespace: nvsentinel
+                    ((status.readyReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: node-drainer
+                      namespace: nvsentinel
+                    ((status.updatedReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: node-drainer
+                      namespace: nvsentinel
+                    ((status.replicas || `0`) > spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: node-drainer
+                      namespace: nvsentinel
+                    ((status.observedGeneration || `0`) < metadata.generation): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: fault-remediation
+                      namespace: nvsentinel
+                    ((status.readyReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: fault-remediation
+                      namespace: nvsentinel
+                    ((status.updatedReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: fault-remediation
+                      namespace: nvsentinel
+                    ((status.replicas || `0`) > spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: fault-remediation
+                      namespace: nvsentinel
+                    ((status.observedGeneration || `0`) < metadata.generation): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: janitor
+                      namespace: nvsentinel
+                    ((status.readyReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: janitor
+                      namespace: nvsentinel
+                    ((status.updatedReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: janitor
+                      namespace: nvsentinel
+                    ((status.replicas || `0`) > spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: janitor
+                      namespace: nvsentinel
+                    ((status.observedGeneration || `0`) < metadata.generation): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: janitor-provider
+                      namespace: nvsentinel
+                    ((status.readyReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: janitor-provider
+                      namespace: nvsentinel
+                    ((status.updatedReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: janitor-provider
+                      namespace: nvsentinel
+                    ((status.replicas || `0`) > spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: janitor-provider
+                      namespace: nvsentinel
+                    ((status.observedGeneration || `0`) < metadata.generation): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: health-events-analyzer
+                      namespace: nvsentinel
+                    ((status.readyReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: health-events-analyzer
+                      namespace: nvsentinel
+                    ((status.updatedReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: health-events-analyzer
+                      namespace: nvsentinel
+                    ((status.replicas || `0`) > spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: health-events-analyzer
+                      namespace: nvsentinel
+                    ((status.observedGeneration || `0`) < metadata.generation): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: event-exporter
+                      namespace: nvsentinel
+                    ((status.readyReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: event-exporter
+                      namespace: nvsentinel
+                    ((status.updatedReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: event-exporter
+                      namespace: nvsentinel
+                    ((status.replicas || `0`) > spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: event-exporter
+                      namespace: nvsentinel
+                    ((status.observedGeneration || `0`) < metadata.generation): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nvsentinel-incluster-file-server
+                      namespace: nvsentinel
+                    ((status.readyReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nvsentinel-incluster-file-server
+                      namespace: nvsentinel
+                    ((status.updatedReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nvsentinel-incluster-file-server
+                      namespace: nvsentinel
+                    ((status.replicas || `0`) > spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: nvsentinel-incluster-file-server
+                      namespace: nvsentinel
+                    ((status.observedGeneration || `0`) < metadata.generation): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: lifecycle-manager
+                      namespace: nvsentinel
+                    ((status.readyReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: lifecycle-manager
+                      namespace: nvsentinel
+                    ((status.updatedReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: lifecycle-manager
+                      namespace: nvsentinel
+                    ((status.replicas || `0`) > spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: lifecycle-manager
+                      namespace: nvsentinel
+                    ((status.observedGeneration || `0`) < metadata.generation): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: csp-health-monitor
+                      namespace: nvsentinel
+                    ((status.readyReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: csp-health-monitor
+                      namespace: nvsentinel
+                    ((status.updatedReplicas || `0`) < spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: csp-health-monitor
+                      namespace: nvsentinel
+                    ((status.replicas || `0`) > spec.replicas): true
+              - error:
+                  resource:
+                    apiVersion: apps/v1
+                    kind: Deployment
+                    metadata:
+                      name: csp-health-monitor
+                      namespace: nvsentinel
+                    ((status.observedGeneration || `0`) < metadata.generation): true
           - name: validate-all-pods-healthy
             try:
               # Assert no pods are in unhealthy phases (Pending / Failed /
@@ -1914,7 +2720,7 @@ componentRefs:
     source: oci://ghcr.io/nvidia
     type: Helm
     valuesFile: components/nvsentinel/values.yaml
-    version: v1.25.0
+    version: v1.36.0
   - chart: prometheus-adapter
     dependencyRefs:
       - kube-prometheus-stack
@@ -2034,7 +2840,7 @@ componentRefs:
     source: https://prometheus-community.github.io/helm-charts
     type: Helm
     valuesFile: components/prometheus-adapter/values.yaml
-    version: 5.3.0
+    version: 5.4.3
   - chart: prometheus-operator-crds
     healthCheckAsserts: |
       # Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
@@ -2058,7 +2864,7 @@ componentRefs:
       # apiserver will accept CRs of those kinds).
       #
       # CRDs come from the upstream prometheus-community/prometheus-operator-crds
-      # chart pinned to 28.0.1 in recipes/registry.yaml. The 8 kinds under
+      # chart pinned to 31.0.1 in recipes/registry.yaml. The 8 kinds under
       # monitoring.coreos.com/v1 are enumerated in
       # recipes/components/prometheus-operator-crds/values.yaml header:
       # Alertmanager, AlertmanagerConfig, PodMonitor, Probe, Prometheus,
@@ -2151,7 +2957,7 @@ componentRefs:
     source: https://prometheus-community.github.io/helm-charts
     type: Helm
     valuesFile: components/prometheus-operator-crds/values.yaml
-    version: 28.0.1
+    version: 31.0.1
 constraints:
   - name: K8s.server.version
     value: '>= 1.32.4'
@@ -2168,18 +2974,19 @@ criteria:
   platform: any
   service: eks
 deploymentOrder:
-  - aws-ebs-csi-driver
   - aws-efa
-  - cert-manager
-  - nfd
   - nodewright-operator
   - nodewright-customizations
   - prometheus-operator-crds
+  - aws-ebs-csi-driver
+  - cert-manager
   - kube-prometheus-stack
+  - k8s-ephemeral-storage-metrics
+  - nfd
   - gpu-operator
   - dra-node-labeler
-  - k8s-ephemeral-storage-metrics
   - kai-scheduler
+  - nktp
   - nvidia-dra-driver-gpu
   - nvsentinel
   - prometheus-adapter
@@ -2194,7 +3001,10 @@ metadata:
     - eks-training
     - rtx-pro-6000-eks-training
     - rtx-pro-6000-eks-ubuntu-training
-  version: 1.0.0
+  catalog:
+    digest: sha256:2e1f29e921cef1964f35c9b282f77a2a619ab57a5006686db3ca241f156b3b5c
+    mode: embedded
+  version: 1.5.0
 validation:
   conformance:
     checks:

@@ -1,30 +1,30 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-h100-eks-inference-v1-0-0-argocd-source-package"
+  name: "aicr-h100-eks-inference-v1-5-0-argocd-source-package"
 spec:
-  catalogEntry: "aicr-h100-eks-inference-v1-0-0-argocd"
+  catalogEntry: "aicr-h100-eks-inference-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "h100-eks-inference"
     entry: "examples/aicr/h100-eks-inference"
     generationReceipt: "examples/aicr/h100-eks-inference/generation-receipt.yaml"
-    platformDigest: "sha256:6d2154a7ccc9e3834b2e4ea9018c19d7ab76fa9840291007465117f6839310ad"
+    platformDigest: "sha256:43cb00a17f95102096a0ca56eaa8e23a4f4198b27bd53c25af14344a8d5844f3"
   artifact:
     role: "source-package"
     format: "helm-chart-oci"
     artifactType: "application/vnd.cncf.helm.config.v1+json"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-inference/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:149ff22fa1e4fe62fd4872d09d60f89681f794a5c25ea21d4eccac5cb01e3109"
-    layerDigest: "sha256:5bb9982f1b6832653bc36017d307cbcbcd1a449ff73d780b350711feabd03e06"
-    layerBytes: 946781
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-inference/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:529e24739ae8cd90ce4350bd86dcbf8f953cd4815a3cd50436595cd4b988f5c1"
+    layerDigest: "sha256:049fb299224e5583b1293ca310fd216e0ac74ea3773f3047c0175ecc5e0f12f5"
+    layerBytes: 1045090
     layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
-    fileCount: 67
+    fileCount: 72
     files:
       inventory: "examples/aicr/h100-eks-inference/argocd-helm-bundle-checksums.txt"
-      inventorySha256: "793d51a269d44c98739380cdf5e8cc8f0b40ba60d357790c1918e94b5fc6fbc3"
+      inventorySha256: "91f7f55334a7f56f69bb175f421495a59c32388722eda4ee8e18a44f86dc613a"
     reproducible: true
   contents:
     statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."

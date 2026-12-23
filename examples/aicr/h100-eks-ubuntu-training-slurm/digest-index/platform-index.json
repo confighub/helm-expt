@@ -2,27 +2,27 @@
   "apiVersion": "catalog.confighub.com/v1alpha1",
   "kind": "AICRPlatformDigestIndex",
   "metadata": {
-    "name": "aicr-h100-eks-ubuntu-training-slurm-v1-0-0-digest-index"
+    "name": "aicr-h100-eks-ubuntu-training-slurm-v1-5-0-digest-index"
   },
   "spec": {
-    "platformDigest": "sha256:b9c8c89175271e4677109da3e6f51383138d8208729dac8ffc8fdbb1b28ff216",
+    "platformDigest": "sha256:67f5c3b4c431af1b014cdaf9bce71d1f19c43995cbc629d0aaaa6a5a0abe718d",
     "source": {
-      "binarySha256": "972da08e016b3ea779cc5f51eafa3a0024a4f052fbdfbc5ea55cd6524766b8fc",
-      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.0.0 attestation names, and runs/aicr-provenance-v1-0-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
-      "commit": "82bccef69855c70e151f8b5e6ed9d04d70a30f81",
+      "binarySha256": "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9",
+      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
+      "commit": "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e",
       "name": "NVIDIA AICR",
       "provenance": {
-        "binaryAttestation": "examples/aicr/upstream-signatures/v1.0.0/aicr-attestation.sigstore.json",
-        "checksumList": "examples/aicr/upstream-signatures/v1.0.0/aicr_checksums.txt",
-        "receipt": "runs/aicr-provenance-v1-0-0/receipt.yaml",
-        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.0.0/recipe-catalog.sigstore.json"
+        "binaryAttestation": "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json",
+        "checksumList": "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt",
+        "receipt": "runs/aicr-provenance-v1-5-0/receipt.yaml",
+        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
       },
       "releaseAsset": {
-        "name": "aicr_1.0.0_darwin_arm64.tar.gz",
-        "sha256": "cb85cce54a82deb88e826c3e735c26e11a0863173b8aa5ff3ba4ebc2dc6af8b2"
+        "name": "aicr_1.5.0_darwin_arm64.tar.gz",
+        "sha256": "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
       },
       "repository": "https://github.com/NVIDIA/aicr",
-      "version": "v1.0.0"
+      "version": "v1.5.0"
     },
     "criteria": {
       "accelerator": "h100",
@@ -37,157 +37,165 @@
         "component": "aicr-stack",
         "role": "platform-root",
         "syncWave": null,
-        "payloadSha256": "246295e528d32295b350edf98467b0efbac3131c9ab837c1c6d2dec4e2136d75",
-        "payloadPath": "payloads/aicr-stack-246295e528d32295b350edf98467b0efbac3131c9ab837c1c6d2dec4e2136d75.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/aicr-stack:payload-246295e528d32295b350edf98467b0efbac3131c9ab837c1c6d2dec4e2136d75"
+        "payloadSha256": "a938e5f0666cbc0ace13dfce97a4d1ae1726fc9d9e1fb9c2fb2a240b8ef056dd",
+        "payloadPath": "payloads/aicr-stack-a938e5f0666cbc0ace13dfce97a4d1ae1726fc9d9e1fb9c2fb2a240b8ef056dd.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/aicr-stack:payload-a938e5f0666cbc0ace13dfce97a4d1ae1726fc9d9e1fb9c2fb2a240b8ef056dd"
       },
       {
         "component": "aws-ebs-csi-driver",
         "role": "component-application",
-        "syncWave": 1,
-        "payloadSha256": "d37c6be17332dd37860b3f043778cc8dd933cc66b46d81fd680d6e1ffd84b37b",
-        "payloadPath": "payloads/aws-ebs-csi-driver-d37c6be17332dd37860b3f043778cc8dd933cc66b46d81fd680d6e1ffd84b37b.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/aws-ebs-csi-driver:payload-d37c6be17332dd37860b3f043778cc8dd933cc66b46d81fd680d6e1ffd84b37b"
+        "syncWave": 5,
+        "payloadSha256": "fb3d05b2876c3233fd8550a4d3880071065d80a9975e935c0e12ad6f2ba5c4ad",
+        "payloadPath": "payloads/aws-ebs-csi-driver-fb3d05b2876c3233fd8550a4d3880071065d80a9975e935c0e12ad6f2ba5c4ad.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/aws-ebs-csi-driver:payload-fb3d05b2876c3233fd8550a4d3880071065d80a9975e935c0e12ad6f2ba5c4ad"
       },
       {
         "component": "aws-efa",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "88080f38f6e3610f0585f0ef363a9e71777892bb28f8974d9452f0273614bb02",
-        "payloadPath": "payloads/aws-efa-88080f38f6e3610f0585f0ef363a9e71777892bb28f8974d9452f0273614bb02.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/aws-efa:payload-88080f38f6e3610f0585f0ef363a9e71777892bb28f8974d9452f0273614bb02"
+        "payloadSha256": "093689a229b37b61fde3aafa660ed528b2f0b36b4614b1117827263101a8311e",
+        "payloadPath": "payloads/aws-efa-093689a229b37b61fde3aafa660ed528b2f0b36b4614b1117827263101a8311e.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/aws-efa:payload-093689a229b37b61fde3aafa660ed528b2f0b36b4614b1117827263101a8311e"
       },
       {
         "component": "cert-manager",
         "role": "component-application",
-        "syncWave": 1,
-        "payloadSha256": "c75594610d836bf92b764370b7586e5d7758188213d5c40d5e60784ad68d3c00",
-        "payloadPath": "payloads/cert-manager-c75594610d836bf92b764370b7586e5d7758188213d5c40d5e60784ad68d3c00.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/cert-manager:payload-c75594610d836bf92b764370b7586e5d7758188213d5c40d5e60784ad68d3c00"
+        "syncWave": 5,
+        "payloadSha256": "ce4c85446053df5b9d673642b3670a771a1423077baf1efe63d4ea0088b0c0d2",
+        "payloadPath": "payloads/cert-manager-ce4c85446053df5b9d673642b3670a771a1423077baf1efe63d4ea0088b0c0d2.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/cert-manager:payload-ce4c85446053df5b9d673642b3670a771a1423077baf1efe63d4ea0088b0c0d2"
       },
       {
         "component": "gpu-operator",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "c668dc47976cab9fb53ed28ee8b92becd262979c72abae841a06fe1b496208df",
-        "payloadPath": "payloads/gpu-operator-c668dc47976cab9fb53ed28ee8b92becd262979c72abae841a06fe1b496208df.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/gpu-operator:payload-c668dc47976cab9fb53ed28ee8b92becd262979c72abae841a06fe1b496208df"
+        "payloadSha256": "c723569a6c492c248862e80dd33f6a946adb908d8bd2a4207ab50d5d6b39cf6d",
+        "payloadPath": "payloads/gpu-operator-c723569a6c492c248862e80dd33f6a946adb908d8bd2a4207ab50d5d6b39cf6d.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/gpu-operator:payload-c723569a6c492c248862e80dd33f6a946adb908d8bd2a4207ab50d5d6b39cf6d"
       },
       {
         "component": "k8s-ephemeral-storage-metrics",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "a7f25c831d1e38c77f1677ce21fdd40f322692a1ff32fc1c1b222b9b2b48a329",
-        "payloadPath": "payloads/k8s-ephemeral-storage-metrics-a7f25c831d1e38c77f1677ce21fdd40f322692a1ff32fc1c1b222b9b2b48a329.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/k8s-ephemeral-storage-metrics:payload-a7f25c831d1e38c77f1677ce21fdd40f322692a1ff32fc1c1b222b9b2b48a329"
+        "payloadSha256": "8c79cf86148f793f0f6dd9b3a20296394375d9b0e1cc912a1b609b34d308d255",
+        "payloadPath": "payloads/k8s-ephemeral-storage-metrics-8c79cf86148f793f0f6dd9b3a20296394375d9b0e1cc912a1b609b34d308d255.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/k8s-ephemeral-storage-metrics:payload-8c79cf86148f793f0f6dd9b3a20296394375d9b0e1cc912a1b609b34d308d255"
       },
       {
         "component": "kai-scheduler",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "500eeeb83c04cc34250528afc954d5b6915881dfba07f5006cff594a4038bbdc",
-        "payloadPath": "payloads/kai-scheduler-500eeeb83c04cc34250528afc954d5b6915881dfba07f5006cff594a4038bbdc.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/kai-scheduler:payload-500eeeb83c04cc34250528afc954d5b6915881dfba07f5006cff594a4038bbdc"
+        "payloadSha256": "fd201a472b5222b3bc23dd54bcbb785da282aa90ddac164dc6935a5f027c8aa3",
+        "payloadPath": "payloads/kai-scheduler-fd201a472b5222b3bc23dd54bcbb785da282aa90ddac164dc6935a5f027c8aa3.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/kai-scheduler:payload-fd201a472b5222b3bc23dd54bcbb785da282aa90ddac164dc6935a5f027c8aa3"
       },
       {
         "component": "kube-prometheus-stack",
         "role": "component-application",
         "syncWave": 5,
-        "payloadSha256": "e37a6c96c9a67d0e8578070629a87d982741c5a9d63428125aea5cb79f1515cb",
-        "payloadPath": "payloads/kube-prometheus-stack-e37a6c96c9a67d0e8578070629a87d982741c5a9d63428125aea5cb79f1515cb.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/kube-prometheus-stack:payload-e37a6c96c9a67d0e8578070629a87d982741c5a9d63428125aea5cb79f1515cb"
+        "payloadSha256": "e7130ce3068254e28d9e58970dd191d61ee624ed0fe5626a4420a760efff8dcd",
+        "payloadPath": "payloads/kube-prometheus-stack-e7130ce3068254e28d9e58970dd191d61ee624ed0fe5626a4420a760efff8dcd.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/kube-prometheus-stack:payload-e7130ce3068254e28d9e58970dd191d61ee624ed0fe5626a4420a760efff8dcd"
       },
       {
         "component": "nfd",
         "role": "component-application",
-        "syncWave": 1,
-        "payloadSha256": "a03aa7c43df5768513ddeefc281823832f745db837e6f48101ea97e20b5b17b4",
-        "payloadPath": "payloads/nfd-a03aa7c43df5768513ddeefc281823832f745db837e6f48101ea97e20b5b17b4.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/nfd:payload-a03aa7c43df5768513ddeefc281823832f745db837e6f48101ea97e20b5b17b4"
+        "syncWave": 5,
+        "payloadSha256": "6f23e3637004d1e8386702592abc1107c27dc6e13c823e852def5f84f2ff686b",
+        "payloadPath": "payloads/nfd-6f23e3637004d1e8386702592abc1107c27dc6e13c823e852def5f84f2ff686b.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/nfd:payload-6f23e3637004d1e8386702592abc1107c27dc6e13c823e852def5f84f2ff686b"
+      },
+      {
+        "component": "nktp",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "fc90130f8af7532faa32bd8b1a5e4abcb56584a530495df54a33c9fc6d1d1676",
+        "payloadPath": "payloads/nktp-fc90130f8af7532faa32bd8b1a5e4abcb56584a530495df54a33c9fc6d1d1676.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/nktp:payload-fc90130f8af7532faa32bd8b1a5e4abcb56584a530495df54a33c9fc6d1d1676"
       },
       {
         "component": "nodewright-customizations",
         "role": "component-application",
         "syncWave": 5,
-        "payloadSha256": "b997baeca54ed62520f5e4cb5d4bf57cb4bcc07e3db72ab91fdaf96f6da8683b",
-        "payloadPath": "payloads/nodewright-customizations-b997baeca54ed62520f5e4cb5d4bf57cb4bcc07e3db72ab91fdaf96f6da8683b.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/nodewright-customizations:payload-b997baeca54ed62520f5e4cb5d4bf57cb4bcc07e3db72ab91fdaf96f6da8683b"
+        "payloadSha256": "a4171c76563ac2ddd227609be00d6acb60e5d942b2cc6a5748f4bb63c1dcf650",
+        "payloadPath": "payloads/nodewright-customizations-a4171c76563ac2ddd227609be00d6acb60e5d942b2cc6a5748f4bb63c1dcf650.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/nodewright-customizations:payload-a4171c76563ac2ddd227609be00d6acb60e5d942b2cc6a5748f4bb63c1dcf650"
       },
       {
         "component": "nodewright-operator",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "d3cabfad44a660bda516963a44d489f06bd2a7f332efdfe591b6dc2cf80568eb",
-        "payloadPath": "payloads/nodewright-operator-d3cabfad44a660bda516963a44d489f06bd2a7f332efdfe591b6dc2cf80568eb.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/nodewright-operator:payload-d3cabfad44a660bda516963a44d489f06bd2a7f332efdfe591b6dc2cf80568eb"
+        "payloadSha256": "c1ccdef13d59c09fc6114b62d395408f66a8d40952cb63f020c275bd7b930b45",
+        "payloadPath": "payloads/nodewright-operator-c1ccdef13d59c09fc6114b62d395408f66a8d40952cb63f020c275bd7b930b45.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/nodewright-operator:payload-c1ccdef13d59c09fc6114b62d395408f66a8d40952cb63f020c275bd7b930b45"
       },
       {
         "component": "nvidia-dra-driver-gpu",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "bdec3f0c1104120e1a8a30ae946949ef1f0fd33c143675bfdae66155afb9f6dd",
-        "payloadPath": "payloads/nvidia-dra-driver-gpu-bdec3f0c1104120e1a8a30ae946949ef1f0fd33c143675bfdae66155afb9f6dd.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/nvidia-dra-driver-gpu:payload-bdec3f0c1104120e1a8a30ae946949ef1f0fd33c143675bfdae66155afb9f6dd"
+        "payloadSha256": "cd6fd05c645ab25308a2dbd0091731d61a11d53c01ab01885ddf94428513961b",
+        "payloadPath": "payloads/nvidia-dra-driver-gpu-cd6fd05c645ab25308a2dbd0091731d61a11d53c01ab01885ddf94428513961b.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/nvidia-dra-driver-gpu:payload-cd6fd05c645ab25308a2dbd0091731d61a11d53c01ab01885ddf94428513961b"
       },
       {
         "component": "nvsentinel",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "948c94d84adcce6680957a10e97d5913202e10beda2a68498e85040eb2d661b6",
-        "payloadPath": "payloads/nvsentinel-948c94d84adcce6680957a10e97d5913202e10beda2a68498e85040eb2d661b6.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/nvsentinel:payload-948c94d84adcce6680957a10e97d5913202e10beda2a68498e85040eb2d661b6"
+        "payloadSha256": "56a3d063f1909bb0ca4cefa4a188cb2f8c0656385c2312b9460679882203430d",
+        "payloadPath": "payloads/nvsentinel-56a3d063f1909bb0ca4cefa4a188cb2f8c0656385c2312b9460679882203430d.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/nvsentinel:payload-56a3d063f1909bb0ca4cefa4a188cb2f8c0656385c2312b9460679882203430d"
       },
       {
         "component": "prometheus-adapter",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "5a994c6da9add7f958c10831b0beef84282a12de8de1aabe6efaf20aeb6d63e3",
-        "payloadPath": "payloads/prometheus-adapter-5a994c6da9add7f958c10831b0beef84282a12de8de1aabe6efaf20aeb6d63e3.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/prometheus-adapter:payload-5a994c6da9add7f958c10831b0beef84282a12de8de1aabe6efaf20aeb6d63e3"
+        "payloadSha256": "9b6291214bac8a01c1fee9c5b2e3d5192a8073ac26e73f7b3dbb47b54a493763",
+        "payloadPath": "payloads/prometheus-adapter-9b6291214bac8a01c1fee9c5b2e3d5192a8073ac26e73f7b3dbb47b54a493763.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/prometheus-adapter:payload-9b6291214bac8a01c1fee9c5b2e3d5192a8073ac26e73f7b3dbb47b54a493763"
       },
       {
         "component": "prometheus-operator-crds",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "110cd89a793de8c7b2ffb23a7c4c86b1197eef4e587cc88da11995e3a175bdbb",
-        "payloadPath": "payloads/prometheus-operator-crds-110cd89a793de8c7b2ffb23a7c4c86b1197eef4e587cc88da11995e3a175bdbb.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/prometheus-operator-crds:payload-110cd89a793de8c7b2ffb23a7c4c86b1197eef4e587cc88da11995e3a175bdbb"
+        "payloadSha256": "d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c",
+        "payloadPath": "payloads/prometheus-operator-crds-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/prometheus-operator-crds:payload-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c"
       },
       {
         "component": "slinky-slurm-operator-crds",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "02c4fcdf8c0c1701d45093de89a1b87a2079a7199b1d3ac1969bb666a8af4d98",
-        "payloadPath": "payloads/slinky-slurm-operator-crds-02c4fcdf8c0c1701d45093de89a1b87a2079a7199b1d3ac1969bb666a8af4d98.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/slinky-slurm-operator-crds:payload-02c4fcdf8c0c1701d45093de89a1b87a2079a7199b1d3ac1969bb666a8af4d98"
+        "payloadSha256": "f915ebf1986a74cf3bc716492821fd5d6790f42e3f11881e290d76f41c39e8d1",
+        "payloadPath": "payloads/slinky-slurm-operator-crds-f915ebf1986a74cf3bc716492821fd5d6790f42e3f11881e290d76f41c39e8d1.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/slinky-slurm-operator-crds:payload-f915ebf1986a74cf3bc716492821fd5d6790f42e3f11881e290d76f41c39e8d1"
       },
       {
         "component": "slinky-slurm-operator",
         "role": "component-application",
-        "syncWave": 5,
-        "payloadSha256": "56900c9ac375edba19e2a86d9f7081a8743e6164b7b300f7e501d635c695df08",
-        "payloadPath": "payloads/slinky-slurm-operator-56900c9ac375edba19e2a86d9f7081a8743e6164b7b300f7e501d635c695df08.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/slinky-slurm-operator:payload-56900c9ac375edba19e2a86d9f7081a8743e6164b7b300f7e501d635c695df08"
+        "syncWave": 9,
+        "payloadSha256": "1b4d7d83922c2e3eec1eda7a1d28a7e3f500d795d511e7d2bf66090f49111e6d",
+        "payloadPath": "payloads/slinky-slurm-operator-1b4d7d83922c2e3eec1eda7a1d28a7e3f500d795d511e7d2bf66090f49111e6d.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/slinky-slurm-operator:payload-1b4d7d83922c2e3eec1eda7a1d28a7e3f500d795d511e7d2bf66090f49111e6d"
       },
       {
         "component": "slinky-slurm-pre",
         "role": "component-application",
-        "syncWave": 8,
-        "payloadSha256": "7560de2d69bcc5c2a1ba2b85713bba5a5efe8a6ffced6d9f3b972620dd9b93ce",
-        "payloadPath": "payloads/slinky-slurm-pre-7560de2d69bcc5c2a1ba2b85713bba5a5efe8a6ffced6d9f3b972620dd9b93ce.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/slinky-slurm-pre:payload-7560de2d69bcc5c2a1ba2b85713bba5a5efe8a6ffced6d9f3b972620dd9b93ce"
+        "syncWave": 12,
+        "payloadSha256": "4acefbef071d765ffec2d96202cc96205cbd02f722e3b2cd85753b013eab47c3",
+        "payloadPath": "payloads/slinky-slurm-pre-4acefbef071d765ffec2d96202cc96205cbd02f722e3b2cd85753b013eab47c3.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/slinky-slurm-pre:payload-4acefbef071d765ffec2d96202cc96205cbd02f722e3b2cd85753b013eab47c3"
       },
       {
         "component": "slinky-slurm",
         "role": "component-application",
-        "syncWave": 9,
-        "payloadSha256": "37b320407ec8f5139fb6dbee7151ffd4edac5a3b8c19f409a029dc8a2b181c97",
-        "payloadPath": "payloads/slinky-slurm-37b320407ec8f5139fb6dbee7151ffd4edac5a3b8c19f409a029dc8a2b181c97.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/slinky-slurm:payload-37b320407ec8f5139fb6dbee7151ffd4edac5a3b8c19f409a029dc8a2b181c97"
+        "syncWave": 13,
+        "payloadSha256": "94b706e943d7060f7927a2f19fc5870f48c3bd27724c8e3352fe48119d86158c",
+        "payloadPath": "payloads/slinky-slurm-94b706e943d7060f7927a2f19fc5870f48c3bd27724c8e3352fe48119d86158c.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-components/slinky-slurm:payload-94b706e943d7060f7927a2f19fc5870f48c3bd27724c8e3352fe48119d86158c"
       }
     ],
     "aggregate": {
-      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-digest-index:platform-b9c8c89175271e4677109da3e6f51383138d8208729dac8ffc8fdbb1b28ff216",
+      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm-digest-index:platform-67f5c3b4c431af1b014cdaf9bce71d1f19c43995cbc629d0aaaa6a5a0abe718d",
       "type": "target-neutral-index-published-only-after-member-manifest-digests-are-observed"
     },
     "boundary": {

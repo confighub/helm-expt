@@ -9,7 +9,7 @@ spec:
   project: default
   source:
     repoURL: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-inference/aicr-bundle"
-    targetRevision: "1.0.0"
+    targetRevision: "1.5.0"
     path: "."
     helm:
       valuesObject:
@@ -18,6 +18,8 @@ spec:
           includeRootApp: true
           namePrefix: ""
           project: default
+          sizing:
+            nodeCount: 0
         repoURL: oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-inference
         targetRevision: ""
   destination:

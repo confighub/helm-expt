@@ -1,0 +1,69 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "BundleRoute"
+metadata:
+  name: "aicr-b300-mk8s-ubuntu-inference-dynamo-v1-5-0-argocd-components-left-out-of-bundle"
+spec:
+  quirkClass: "omitted-component"
+  routeKind: "destination-decision"
+  discharges: "The recipe AICR selected names 9 components that the bundle does not deploy. No Application exists for them, so a destination that needs one has to decide that before delivery."
+  declaration:
+    components:
+      -
+        name: "dra-node-labeler"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+        dependedOnBy:
+          - "nvidia-dra-driver-gpu"
+      -
+        name: "k8s-ephemeral-storage-metrics"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+        dependedOnBy:
+          []
+      -
+        name: "kube-prometheus-stack"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+        dependedOnBy:
+          []
+      -
+        name: "nfd"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+        dependedOnBy:
+          - "gpu-operator"
+      -
+        name: "nktp"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+        dependedOnBy:
+          []
+      -
+        name: "nodewright-operator"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+        dependedOnBy:
+          []
+      -
+        name: "nvsentinel"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+        dependedOnBy:
+          []
+      -
+        name: "prometheus-adapter"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+        dependedOnBy:
+          []
+      -
+        name: "prometheus-operator-crds"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+        dependedOnBy:
+          - "cert-manager"
+          - "gpu-operator"
+    inThisBundle: false
+  executedBy:
+    invokedBy: "the platform operator, before the first sync on a destination"
+    automatic: false
+    evidenceState: "not-run"
+  boundedness:
+    - "The reasons are the ones AICR logged when it wrote the bundle. They were not checked against a cluster."
+    - "Including one of these components means regenerating the bundle with the input AICR names, which changes the bundle bytes and every digest of this entry."
+  provenance:
+    emittedBy: "scripts/generate-aicr-mirror-artifacts.mjs"
+    generatedFrom:
+      - "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/generation-receipt.yaml"
+      - "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-helm-bundle/recipe.yaml"

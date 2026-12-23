@@ -14,14 +14,24 @@
 apiVersion: operators.coreos.com/v1alpha1
 kind: Subscription
 metadata:
-  name: nvidia-network-operator-certified
+  name: nvidia-network-operator
   namespace: nvidia-network-operator
-  annotations: {}
+  annotations:
+    # A release resource, not a Helm hook: Flux deletes and re-creates hooks
+    # on every upgrade, and OLM fails to resolve a new Subscription for an
+    # installed CSV held behind its channel head (#3660). The
+    # operators.coreos.com CRDs ship with OpenShift, so no hook is needed to
+    # order this after its CRD.
+    aicr/skip-hook-validation: "true"
+    # Manual approval keeps the next version waiting for approval, which
+    # Argo CD reports as Progressing for as long as it waits.
+    argocd.argoproj.io/ignore-healthcheck: "true"
   labels:
     app.kubernetes.io/managed-by: Helm
 spec:
-  channel: v24.7
-  name: nvidia-network-operator-certified
+  channel: v26.7
+  startingCSV: "nvidia-network-operator.v26.7.1"
+  name: nvidia-network-operator
   source: certified-operators
   sourceNamespace: openshift-marketplace
-  installPlanApproval: Automatic
+  installPlanApproval: Manual

@@ -1,11 +1,16 @@
 {{- $childName := printf "%s%s" ((.Values.deployer | default dict).namePrefix | default "") "network-operator-post" -}}
 {{- if gt (len $childName) 53 }}{{ fail (printf "deployer.namePrefix produces child Application name %q (%d chars): child Application names are capped at 53 characters because Argo CD derives the Helm release name from the Application name for Helm-rendered children" $childName (len $childName)) }}{{ end -}}
 {{- if eq $childName (.Values.appName | default "aicr-stack" | toString) }}{{ fail (printf "child Application name %q collides with the parent Application name: choose a different deployer.namePrefix or appName" $childName) }}{{ end -}}
+{{- $aicrSizingRawCount := ((.Values.deployer | default dict).sizing | default dict).nodeCount -}}
+{{- if kindIs "invalid" $aicrSizingRawCount }}{{ $aicrSizingRawCount = 0 }}{{ end -}}
+{{- if not (or (kindIs "int64" $aicrSizingRawCount) (kindIs "float64" $aicrSizingRawCount) (kindIs "int" $aicrSizingRawCount)) }}{{ fail (printf "deployer.sizing.nodeCount must be a whole number, zero or positive, got %v (%s)" $aicrSizingRawCount (kindOf $aicrSizingRawCount)) }}{{ end -}}
+{{- $aicrSizingNodeCount := int64 $aicrSizingRawCount -}}
+{{- if or (lt $aicrSizingNodeCount 0) (ne (float64 $aicrSizingRawCount) (float64 $aicrSizingNodeCount)) }}{{ fail (printf "deployer.sizing.nodeCount must be a whole number, zero or positive, got %v" $aicrSizingRawCount) }}{{ end -}}
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
     annotations:
-        argocd.argoproj.io/sync-wave: "6"
+        argocd.argoproj.io/sync-wave: "10"
     name: '{{ (.Values.deployer | default dict).namePrefix | default "" }}network-operator-post'
     namespace: argocd
 spec:
@@ -18,7 +23,7 @@ spec:
             values: |-
                 {{- $dynamic := index .Values "networkoperator" | default dict -}}
                 {{- toYaml $dynamic | nindent 16 }}
-        path: 004-network-operator-post
+        path: 011-network-operator-post
         repoURL: '{{ required "repoURL is required: pass --set repoURL=<parent namespace> (e.g., oci://<registry>/<path>) — do NOT include the chart name; this template appends .Chart.Name to assemble the full OCI artifact reference" .Values.repoURL | trimSuffix "/" }}/{{ .Chart.Name }}'
         targetRevision: '{{ .Values.targetRevision | default .Chart.Version }}'
     syncPolicy:

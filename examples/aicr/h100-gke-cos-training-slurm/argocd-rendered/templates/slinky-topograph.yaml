@@ -4,7 +4,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
     annotations:
-        argocd.argoproj.io/sync-wave: "13"
+        argocd.argoproj.io/sync-wave: "17"
     name: 'slinky-topograph'
     namespace: argocd
 spec:
@@ -56,10 +56,12 @@ spec:
                 serviceAccount:
                   create: true
                   name: slinky-topograph
+                serviceMonitor:
+                  enabled: true
                 tolerations:
                 - operator: Exists
-        repoURL: https://dsx-ai-factory.github.io/topograph
-        targetRevision: 1.0.0
+        repoURL: https://helm.ngc.nvidia.com/nvidia/topograph
+        targetRevision: 1.2.0
     syncPolicy:
         automated:
             prune: true

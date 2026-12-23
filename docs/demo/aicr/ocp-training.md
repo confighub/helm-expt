@@ -18,9 +18,9 @@ Application for their own pre- or post-install step).
 
 The bundle leaves out cert-manager, dra-node-labeler, gpu-operator,
 k8s-ephemeral-storage-metrics, kai-scheduler, kube-prometheus-stack, nfd,
-nodewright-operator, nvidia-dra-driver-gpu, nvsentinel, prometheus-adapter,
-prometheus-operator-crds, which the recipe selects, and the generation receipt
-records the reason AICR logged for each of them.
+nktp, nodewright-operator, nvidia-dra-driver-gpu, nvsentinel,
+prometheus-adapter, prometheus-operator-crds, which the recipe selects, and
+the generation receipt records the reason AICR logged for each of them.
 
 ```bash
 aicr recipe --criteria-strict --service ocp --intent training --output recipe.yaml
@@ -34,7 +34,7 @@ helm template aicr-argocd ./argocd-helm-bundle --namespace argocd \
 
 The [generation receipt](../../../examples/aicr/ocp-training/generation-receipt.yaml)
 records the exact commands, the criteria, and the release binary this entry
-was built with. That binary is AICR v1.0.0, and it was checked against a
+was built with. That binary is AICR v1.5.0, and it was checked against a
 pinned SHA-256 before it ran.
 
 ## What the entry retains
@@ -43,7 +43,7 @@ The [retained bundle](../../../examples/aicr/ocp-training/argocd-helm-bundle) is
 Helm chart AICR generated, byte for byte, and
 [its checksum list](../../../examples/aicr/ocp-training/argocd-helm-bundle-checksums.txt)
 names every file in it. The rendered Applications take their source from
-`oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training/aicr-bundle:1.0.0`,
+`oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-training/aicr-bundle:1.5.0`,
 which is the address a publication of that bundle uses.
 
 ## One digest pins this entry too
