@@ -1,0 +1,36 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-v1-5-0-argocd-source-package"
+spec:
+  catalogEntry: "aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "vera-rubin-nvl72-rke2-ubuntu-inference-dynamo"
+    entry: "examples/aicr/vera-rubin-nvl72-rke2-ubuntu-inference-dynamo"
+    generationReceipt: "examples/aicr/vera-rubin-nvl72-rke2-ubuntu-inference-dynamo/generation-receipt.yaml"
+    platformDigest: "sha256:1139e0054343bca8ce3efbfb5ff00e8044a88d89711324ff949aa3bb71bc25ca"
+  artifact:
+    role: "source-package"
+    format: "helm-chart-oci"
+    artifactType: "application/vnd.cncf.helm.config.v1+json"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference-dynamo/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:079c1c0d6197251271860b84d4d4bb5ac610220011a9c751d746d631944cc7f8"
+    layerDigest: "sha256:7047dead527cc35db9dad19f89fc24c326ae7e1226bc25d5956930b3d9d2b8c6"
+    layerBytes: 1117804
+    layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    fileCount: 77
+    files:
+      inventory: "examples/aicr/vera-rubin-nvl72-rke2-ubuntu-inference-dynamo/argocd-helm-bundle-checksums.txt"
+      inventorySha256: "20254e69e23d39a0c92a38934e666f6b19b01d55f7e2e0271a4bcf2cd0148c0a"
+    reproducible: true
+  contents:
+    statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/vera-rubin-nvl72-rke2-ubuntu-inference-dynamo/source-package-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

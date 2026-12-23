@@ -1,7 +1,7 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "BundleRoute"
 metadata:
-  name: "aicr-gb200-gke-cos-training-v1-0-0-argocd-sync-wave-ordering"
+  name: "aicr-gb200-gke-cos-training-v1-5-0-argocd-sync-wave-ordering"
 spec:
   quirkClass: "crd-ordering"
   routeKind: "apply-ordering"
@@ -16,27 +16,27 @@ spec:
         order: 1
         name: "sync-wave-1"
         observedSyncWave: 1
-        objectCount: 6
+        objectCount: 4
         selector:
           kinds:
             - "Application"
           names:
-            - "cert-manager"
             - "gcp-driver-installer"
             - "gke-gb200-rdma"
-            - "nfd"
             - "nodewright-operator"
             - "prometheus-operator-crds"
       -
         order: 2
         name: "sync-wave-5"
         observedSyncWave: 5
-        objectCount: 2
+        objectCount: 4
         selector:
           kinds:
             - "Application"
           names:
+            - "cert-manager"
             - "kube-prometheus-stack"
+            - "nfd"
             - "nodewright-customizations"
       -
         order: 3
@@ -52,13 +52,14 @@ spec:
         order: 4
         name: "sync-wave-9"
         observedSyncWave: 9
-        objectCount: 3
+        objectCount: 4
         selector:
           kinds:
             - "Application"
           names:
             - "gpu-operator"
             - "k8s-ephemeral-storage-metrics"
+            - "nktp"
             - "prometheus-adapter"
       -
         order: 5
@@ -81,7 +82,7 @@ spec:
     automatic: false
     evidenceState: "not-run"
   boundedness:
-    - "The order is AICR's and not this project's. It is read from the sync-wave annotations on 15 rendered Applications, which fall into 5 waves. The recipe the bundle carries deploys 14 components, and 15 of the 15 dependency edges between them hold in those waves."
+    - "The order is AICR's and not this project's. It is read from the sync-wave annotations on 16 rendered Applications, which fall into 5 waves. The recipe the bundle carries deploys 15 components, and 20 of the 20 dependency edges between them hold in those waves."
     - "The selected recipe also names 1 component the bundle leaves out (dra-node-labeler), and the generation receipt records the reason AICR logged for it. The selected recipe makes nvidia-dra-driver-gpu depend on dra-node-labeler. The recipe the bundle carries declares no such edge, so no sync-wave was asked to hold it. A route records the decision a destination has to make."
     - "1 waved Application renders without appearing in the recipe's deployment order (gpu-operator-pre). It is a companion of a component, and it is named here so the comparison does not drop it silently."
     - "No runtime has executed this route. Nothing in the Catalog has synced this Application set on any cluster."

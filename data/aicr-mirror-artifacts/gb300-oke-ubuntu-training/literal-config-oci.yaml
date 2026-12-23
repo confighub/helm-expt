@@ -1,0 +1,166 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-gb300-oke-ubuntu-training-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-gb300-oke-ubuntu-training-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "gb300-oke-ubuntu-training"
+    entry: "examples/aicr/gb300-oke-ubuntu-training"
+    generationReceipt: "examples/aicr/gb300-oke-ubuntu-training/generation-receipt.yaml"
+    platformDigest: "sha256:55b2256dec5028038d3bf6b16703e627d935da8ced6c5ae2e45161a08e31f3aa"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-gb300-oke-ubuntu-training-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:7e35d30b6a3aa9423c439222f1a82a4c2f3a1975a283087c5e24b3114784eca2"
+    layerDigest: "sha256:605bee2457a9cc346c5afb44bdf4ec3e881023ea0ded4c5ca0188d2adc366adb"
+    layerBytes: 82972
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 16
+    fileCount: 21
+    files:
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "3d5835c3efb882840259aa43b9ebe60befff4d9bd6c352428190fc4812109b0b"
+        bytes: 1158
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/gpu-operator.yaml"
+        stagedAs: "gpu-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "398fb2adf3046c03c37505a7b0581e7902d71afeebaa86addeca99c5142a3c82"
+        bytes: 9481
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "cbbc6c611a33753b5d99d62b064d16d9f45b5ec1b83bea1d9eb1507fb49f1d28"
+        bytes: 1076
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "0693db8d1e357ea8fe700673d95bd937ebd5c7bb97efb83b347de10324463268"
+        bytes: 4181
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/network-operator-post.yaml"
+        stagedAs: "network-operator-post.yaml"
+        role: "argo-cd-application"
+        sha256: "6db8968e499262bdec2b0488588fa50ae2b32638c0860ba9ffc12445a8ac4dbe"
+        bytes: 820
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/network-operator.yaml"
+        stagedAs: "network-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "64d649f930959e8ac8cb248e2ada596a615e6146898b2d71eb5cd37ecd4445ad"
+        bytes: 2040
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/nfd.yaml"
+        stagedAs: "nfd.yaml"
+        role: "argo-cd-application"
+        sha256: "5113e6bdf4447602521e277f4ead13724cda1a8ea60de31003391cea1a3de3ce"
+        bytes: 2795
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "c6a1914245f9997558815c88f8266d6062fe1d78f53ff56c4b6816cd755b880b"
+        bytes: 8408
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/nodewright-customizations.yaml"
+        stagedAs: "nodewright-customizations.yaml"
+        role: "argo-cd-application"
+        sha256: "e3c54dfcff0eb058a0ab669c000de53c6ffd98eb7cd6e17b1fb8d2a76a86afde"
+        bytes: 819
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "c62907c578fa3786d3b50980a4165de7871b53c9fbb4296b70cbfbdf42223dd0"
+        bytes: 1345
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
+        stagedAs: "nvidia-dra-driver-gpu.yaml"
+        role: "argo-cd-application"
+        sha256: "949731f478faeb57804e766b8fad41f35e3109705935717c0b6c55587aa184e1"
+        bytes: 1723
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/nvsentinel.yaml"
+        stagedAs: "nvsentinel.yaml"
+        role: "argo-cd-application"
+        sha256: "3abead920f54600b35394cc9f44050ece5f66cd6fb0b3ad799a1b1583c00996a"
+        bytes: 6346
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/prometheus-adapter.yaml"
+        stagedAs: "prometheus-adapter.yaml"
+        role: "argo-cd-application"
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
+      -
+        path: "examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "data/aicr-mirror-artifacts/gb300-oke-ubuntu-training/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "1cf5a807fa1eca242a12df76b4fd97fdf70014784af8e6ff1c7a28bc2a52ec90"
+        bytes: 3814
+      -
+        path: "data/aicr-mirror-artifacts/gb300-oke-ubuntu-training/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "8324e2824c6dc5c09a0b8af9ae7c3dd8fd9fccbf3bcd9cbf85a3e3de54fae7cb"
+        bytes: 1437
+      -
+        path: "data/aicr-mirror-artifacts/gb300-oke-ubuntu-training/routes/dra-plugin-eviction.yaml"
+        stagedAs: "routes/dra-plugin-eviction.yaml"
+        role: "route: dra-plugin-eviction"
+        sha256: "23f261b49572b07f11915af71ae7c4b0a2c0cfe4baf7c46189853345e9980b9c"
+        bytes: 1953
+      -
+        path: "data/aicr-mirror-artifacts/gb300-oke-ubuntu-training/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "4af69b399e3700784654f2142e2438b88c71c3d27b781a3af67ade513b607c30"
+        bytes: 4639
+      -
+        path: "data/aicr-mirror-artifacts/gb300-oke-ubuntu-training/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "9e872cd2fb84644e55ba66e0e2f109ac255f39ef8350013a71ecf12db2b408e5"
+        bytes: 3865
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-oke-ubuntu-training/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:09176c19ea0907e7a320caaefc4bb308e1249a0bc02d906e30a32d8934594b82"
+      plan: "data/aicr-mirror-artifacts/gb300-oke-ubuntu-training/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/gb300-oke-ubuntu-training/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

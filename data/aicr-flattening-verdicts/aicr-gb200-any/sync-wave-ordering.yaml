@@ -12,36 +12,37 @@ spec:
         order: 1
         name: "sync-wave-1"
         observedSyncWave: 1
-        objectCount: 4
+        objectCount: 2
         selector:
           kinds:
             - "Application"
           names:
-            - "cert-manager"
-            - "nfd"
             - "nodewright-operator"
             - "prometheus-operator-crds"
       -
         order: 2
         name: "sync-wave-5"
         observedSyncWave: 5
-        objectCount: 1
+        objectCount: 3
         selector:
           kinds:
             - "Application"
           names:
+            - "cert-manager"
             - "kube-prometheus-stack"
+            - "nfd"
       -
         order: 3
         name: "sync-wave-9"
         observedSyncWave: 9
-        objectCount: 3
+        objectCount: 4
         selector:
           kinds:
             - "Application"
           names:
             - "gpu-operator"
             - "k8s-ephemeral-storage-metrics"
+            - "nktp"
             - "prometheus-adapter"
       -
         order: 4
@@ -63,11 +64,11 @@ spec:
         proven: false
     automatic: false
   boundedness:
-    - "The order is AICR's and not this project's. It is read from the sync-wave annotations on 11 rendered Applications, which fall into 4 waves. The recipe the bundle carries deploys 11 components, and 12 of the 12 dependency edges between them hold in those waves."
+    - "The order is AICR's and not this project's. It is read from the sync-wave annotations on 12 rendered Applications, which fall into 4 waves. The recipe the bundle carries deploys 12 components, and 17 of the 17 dependency edges between them hold in those waves."
     - "The selected recipe also names 1 component the bundle leaves out (dra-node-labeler), and the generation receipt records the reason AICR logged for it. The selected recipe makes nvidia-dra-driver-gpu depend on dra-node-labeler. The recipe the bundle carries declares no such edge, so no sync-wave was asked to hold it. A route records the decision a destination has to make."
     - "The ordering-parity lane in data/aicr-ordering-parity/summary.md covers four hand-retained entries and does not cover this one. The comparison above applies the same dependency-edge rule to this entry's own recipe."
     - "No runtime has executed this route. Nothing in this repository has synced this Application set on any cluster."
-    - "1 of the 12 Applications takes its source from oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-any/aicr-bundle at 1.0.0. The entry retains that bundle at examples/aicr/gb200-any/argocd-helm-bundle, and the entry's Catalog record says whether the package is in the registry. Argo CD can resolve that source only when it is."
+    - "1 of the 13 Applications takes its source from oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-any/aicr-bundle at 1.5.0. The entry retains that bundle at examples/aicr/gb200-any/argocd-helm-bundle, and the entry's Catalog record says whether the package is in the registry. Argo CD can resolve that source only when it is."
   provenance:
     emittedBy: "scripts/generate-certified-bundle-receipts.mjs"
     generatedFrom:

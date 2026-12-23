@@ -1,30 +1,30 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-rke2-inference-v1-0-0-argocd-source-package"
+  name: "aicr-rke2-inference-v1-5-0-argocd-source-package"
 spec:
-  catalogEntry: "aicr-rke2-inference-v1-0-0-argocd"
+  catalogEntry: "aicr-rke2-inference-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "rke2-inference"
     entry: "examples/aicr/rke2-inference"
     generationReceipt: "examples/aicr/rke2-inference/generation-receipt.yaml"
-    platformDigest: "sha256:3600061486c1885031a58c0d39b0d7c1b8bf8e0e1e0dce8a212831992b71b14a"
+    platformDigest: "sha256:950ff0bc4aea7acd08d954ade8c9ade7ce72ff6420d39753fcd2d2ceef50daf7"
   artifact:
     role: "source-package"
     format: "helm-chart-oci"
     artifactType: "application/vnd.cncf.helm.config.v1+json"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-rke2-inference/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:f2eb6c676f545ef39731614b5fffcabca95abb8c2bca914f5f8144c66ab12aba"
-    layerDigest: "sha256:c9e685657cde764e1f37c9ec8704c78957b653b3c2dfd3b23153e6664d3ecfa0"
-    layerBytes: 950365
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-rke2-inference/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:d4ea3e6c30ff6e2dcf1d097f13cc967dce4e3e492d55049918b8c1402791ec6e"
+    layerDigest: "sha256:f4b8d6fb19302dde911675ef837dcede09b825f7343a67c1a0e1eb625d826d14"
+    layerBytes: 1044066
     layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
-    fileCount: 58
+    fileCount: 63
     files:
       inventory: "examples/aicr/rke2-inference/argocd-helm-bundle-checksums.txt"
-      inventorySha256: "0769918083eaa2b56351b7205e3d64725949bb2b14e4035cc14bcdd3107b022d"
+      inventorySha256: "370740014b10ea695d0ceda3fac69d33b6efaa299e55483515e7915c718b2085"
     reproducible: true
   contents:
     statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."

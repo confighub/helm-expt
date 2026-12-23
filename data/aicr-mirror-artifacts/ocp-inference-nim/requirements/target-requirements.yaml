@@ -1,22 +1,22 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "BundleTargetRequirements"
 metadata:
-  name: "aicr-ocp-inference-nim-v1-0-0-argocd-target-requirements"
+  name: "aicr-ocp-inference-nim-v1-5-0-argocd-target-requirements"
 spec:
   subject:
-    catalogEntry: "aicr-ocp-inference-nim-v1-0-0-argocd"
+    catalogEntry: "aicr-ocp-inference-nim-v1-5-0-argocd"
     source: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "ocp-inference-nim"
-    platformDigest: "sha256:86f87ce335aba1e0f3a866e069bd4dce029a5defd803345bc05c759e27670826"
+    platformDigest: "sha256:b55678717c0c3482f45c5e9cb140d3da70dc062857df067b0e801a0fc2633f84"
   deliveryRuntime:
     name: "Argo CD"
     api: "argoproj.io/v1alpha1 Application"
     namespace: "argocd"
     statement: "All 16 objects in this bundle are Argo CD Applications in the argocd namespace. Argo CD and its Application API must exist on the destination before they are applied."
   sourcePackage:
-    reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-inference-nim/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:cf6e2e4b5f58db65d6f903ddff2a2479ed8bc347a97ae4e7a0bd879e70799b1a"
+    reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-inference-nim/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:898bc682aa0c6b8aefcf319c5a07b3b7ade0398e9bdf5dfe01de6c6c98fe9d77"
     applications:
       - "aicr-stack"
       - "cert-manager-ocp-olm"
@@ -37,17 +37,17 @@ spec:
       application: "k8s-nim-operator-ocp"
       repoURL: "https://helm.ngc.nvidia.com/nvidia"
       chart: "k8s-nim-operator"
-      targetRevision: "3.1.0"
+      targetRevision: "3.1.4"
     -
       application: "nvidia-dra-driver-gpu-ocp"
       repoURL: "oci://registry.k8s.io/dra-driver-nvidia/charts/dra-driver-nvidia-gpu"
       chart: "dra-driver-nvidia-gpu"
-      targetRevision: "0.5.0"
+      targetRevision: "0.5.1"
     -
       application: "prometheus-adapter-ocp"
       repoURL: "https://prometheus-community.github.io/helm-charts"
       chart: "prometheus-adapter"
-      targetRevision: "5.3.0"
+      targetRevision: "5.4.3"
   recipeCriteria:
     accelerator: "any"
     intent: "inference"
@@ -68,6 +68,7 @@ spec:
       - "kai-scheduler"
       - "kube-prometheus-stack"
       - "nfd"
+      - "nktp"
       - "nodewright-operator"
       - "nvidia-dra-driver-gpu"
       - "nvsentinel"

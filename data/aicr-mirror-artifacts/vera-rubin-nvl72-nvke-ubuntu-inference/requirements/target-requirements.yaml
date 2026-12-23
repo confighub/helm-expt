@@ -1,0 +1,121 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "BundleTargetRequirements"
+metadata:
+  name: "aicr-vera-rubin-nvl72-nvke-ubuntu-inference-v1-5-0-argocd-target-requirements"
+spec:
+  subject:
+    catalogEntry: "aicr-vera-rubin-nvl72-nvke-ubuntu-inference-v1-5-0-argocd"
+    source: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "vera-rubin-nvl72-nvke-ubuntu-inference"
+    platformDigest: "sha256:cc194d6bced37e4aef02ee490d473e09e39ed879d1442f5fa037e8e94f868e08"
+  deliveryRuntime:
+    name: "Argo CD"
+    api: "argoproj.io/v1alpha1 Application"
+    namespace: "argocd"
+    statement: "All 17 objects in this bundle are Argo CD Applications in the argocd namespace. Argo CD and its Application API must exist on the destination before they are applied."
+  sourcePackage:
+    reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-nvke-ubuntu-inference/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:d47c7e2af1ad9fcd2c40f5356bcd14267daeac5e5e6793e4d41260a1179e30fb"
+    applications:
+      - "agentgateway-crds-post"
+      - "agentgateway-post"
+      - "aicr-stack"
+    statement: "3 of the 17 Applications take their source from this Helm chart package. Argo CD must be able to pull it at that reference, and the bytes this bundle was built against have that manifest digest."
+  upstreamCharts:
+    -
+      application: "agentgateway-crds"
+      repoURL: "oci://cr.agentgateway.dev/charts/agentgateway-crds"
+      chart: "agentgateway-crds"
+      targetRevision: "v1.7.0"
+    -
+      application: "agentgateway"
+      repoURL: "oci://cr.agentgateway.dev/charts/agentgateway"
+      chart: "agentgateway"
+      targetRevision: "v1.7.0"
+    -
+      application: "cert-manager"
+      repoURL: "https://charts.jetstack.io"
+      chart: "cert-manager"
+      targetRevision: "1.20.5"
+    -
+      application: "gpu-operator"
+      repoURL: "https://helm.ngc.nvidia.com/nvidia"
+      chart: "gpu-operator"
+      targetRevision: "26.7.3"
+    -
+      application: "k8s-ephemeral-storage-metrics"
+      repoURL: "https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart"
+      chart: "k8s-ephemeral-storage-metrics"
+      targetRevision: "1.21.3"
+    -
+      application: "kai-scheduler"
+      repoURL: "oci://ghcr.io/kai-scheduler/kai-scheduler/kai-scheduler"
+      chart: "kai-scheduler"
+      targetRevision: "v0.18.8"
+    -
+      application: "kube-prometheus-stack"
+      repoURL: "https://prometheus-community.github.io/helm-charts"
+      chart: "kube-prometheus-stack"
+      targetRevision: "88.6.5"
+    -
+      application: "nfd"
+      repoURL: "https://kubernetes-sigs.github.io/node-feature-discovery/charts"
+      chart: "node-feature-discovery"
+      targetRevision: "0.20.1"
+    -
+      application: "nktp"
+      repoURL: "https://helm.ngc.nvidia.com/nvidia"
+      chart: "nktp"
+      targetRevision: "0.2.0"
+    -
+      application: "nodewright-operator"
+      repoURL: "oci://ghcr.io/nvidia/nodewright/charts/nodewright"
+      chart: "nodewright"
+      targetRevision: "v0.22.0"
+    -
+      application: "nvidia-dra-driver-gpu"
+      repoURL: "oci://registry.k8s.io/dra-driver-nvidia/charts/dra-driver-nvidia-gpu"
+      chart: "dra-driver-nvidia-gpu"
+      targetRevision: "0.5.1"
+    -
+      application: "nvsentinel"
+      repoURL: "oci://ghcr.io/nvidia/nvsentinel"
+      chart: "nvsentinel"
+      targetRevision: "v1.36.0"
+    -
+      application: "prometheus-adapter"
+      repoURL: "https://prometheus-community.github.io/helm-charts"
+      chart: "prometheus-adapter"
+      targetRevision: "5.4.3"
+    -
+      application: "prometheus-operator-crds"
+      repoURL: "https://prometheus-community.github.io/helm-charts"
+      chart: "prometheus-operator-crds"
+      targetRevision: "31.0.1"
+  recipeCriteria:
+    accelerator: "vera-rubin-nvl72"
+    intent: "inference"
+    os: "ubuntu"
+    platform: "any"
+    service: "nvke"
+  generationInputs:
+    acceleratedNodeSelector: "nvidia.com/gpu.present=true"
+    repoURL: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-nvke-ubuntu-inference"
+    storageClass: "gp3"
+    workloadSelector: "app.kubernetes.io/part-of=inference"
+  componentsLeftOutOfBundle:
+    names:
+      - "dra-node-labeler"
+      - "nodewright-customizations"
+    route: "routes/components-left-out-of-bundle.yaml"
+  automatedSync:
+    applications: 17
+    statement: "17 of the 17 Applications carry an automated sync policy with prune and self-heal. A destination has to accept that before they are applied."
+  checked: "No destination has been checked against these requirements."
+  provenance:
+    emittedBy: "scripts/generate-aicr-mirror-artifacts.mjs"
+    generatedFrom:
+      - "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/generation-receipt.yaml"
+      - "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates"
+      - "examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/digest-index/platform-index.json"

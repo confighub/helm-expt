@@ -1,0 +1,36 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-gb300-nvke-ubuntu-inference-v1-5-0-argocd-source-package"
+spec:
+  catalogEntry: "aicr-gb300-nvke-ubuntu-inference-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "gb300-nvke-ubuntu-inference"
+    entry: "examples/aicr/gb300-nvke-ubuntu-inference"
+    generationReceipt: "examples/aicr/gb300-nvke-ubuntu-inference/generation-receipt.yaml"
+    platformDigest: "sha256:0225e905679dcf5150a2269a1caeee0dc939ffa2686a496ba63fcdf2b7136067"
+  artifact:
+    role: "source-package"
+    format: "helm-chart-oci"
+    artifactType: "application/vnd.cncf.helm.config.v1+json"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-nvke-ubuntu-inference/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:2be3e99e7c125b97c7df515f443685341fa5fbe8ca3aead770e15fa98c03817e"
+    layerDigest: "sha256:3be589656cb300bb1ef463fed1c390c3ea10166cf56989d14555a3b4cc774461"
+    layerBytes: 997986
+    layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    fileCount: 62
+    files:
+      inventory: "examples/aicr/gb300-nvke-ubuntu-inference/argocd-helm-bundle-checksums.txt"
+      inventorySha256: "43db4d2a7b05dadcddc7f68bcd7279e7b2bbe04da984121a55e320af07becce4"
+    reproducible: true
+  contents:
+    statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/gb300-nvke-ubuntu-inference/source-package-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

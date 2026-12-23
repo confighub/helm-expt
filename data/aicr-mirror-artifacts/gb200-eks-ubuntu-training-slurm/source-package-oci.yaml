@@ -1,30 +1,30 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-gb200-eks-ubuntu-training-slurm-v1-0-0-argocd-source-package"
+  name: "aicr-gb200-eks-ubuntu-training-slurm-v1-5-0-argocd-source-package"
 spec:
-  catalogEntry: "aicr-gb200-eks-ubuntu-training-slurm-v1-0-0-argocd"
+  catalogEntry: "aicr-gb200-eks-ubuntu-training-slurm-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "gb200-eks-ubuntu-training-slurm"
     entry: "examples/aicr/gb200-eks-ubuntu-training-slurm"
     generationReceipt: "examples/aicr/gb200-eks-ubuntu-training-slurm/generation-receipt.yaml"
-    platformDigest: "sha256:317aab37f5996ca54fd6c1abf280b9043d46d6606bfb2ad6845bb71a587d925f"
+    platformDigest: "sha256:54d3ee61983df73bee47d3aac9c471f1bb84527abb60e4db9eeb3578622c3c0b"
   artifact:
     role: "source-package"
     format: "helm-chart-oci"
     artifactType: "application/vnd.cncf.helm.config.v1+json"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-eks-ubuntu-training-slurm/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:bccf33d47e612ab8d486ebae8fe2790c736a5418df2b87ebc4b89e83e764924a"
-    layerDigest: "sha256:7e420cc02a9ed576c3f5cd585a224bea2681e4d185bb828d56148f2aee8975a0"
-    layerBytes: 302123
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-eks-ubuntu-training-slurm/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:08e0f583ca4ba0bea1b4e1d88721c561f8bf925a54f3e6e2ea4e93601216d579"
+    layerDigest: "sha256:7c169ba74356f2567b48c5259f7c44a1e22b0d17eb1b2822c786c8b5ca626054"
+    layerBytes: 398389
     layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
-    fileCount: 70
+    fileCount: 75
     files:
       inventory: "examples/aicr/gb200-eks-ubuntu-training-slurm/argocd-helm-bundle-checksums.txt"
-      inventorySha256: "b16b026325f1a87462981d50828b481ddf6508daf68cc1f3cc05d5dd8c239384"
+      inventorySha256: "08b3bc0019967258e56dfbc0786b9e76653f6023798c1c5e741068cf56cb3140"
     reproducible: true
   contents:
     statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."

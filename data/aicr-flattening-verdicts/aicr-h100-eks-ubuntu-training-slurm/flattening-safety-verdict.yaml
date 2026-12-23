@@ -6,8 +6,8 @@ spec:
   subject:
     kind: "aicr-platform-shape"
     entry: "examples/aicr/h100-eks-ubuntu-training-slurm"
-    platformDigest: "sha256:b9c8c89175271e4677109da3e6f51383138d8208729dac8ffc8fdbb1b28ff216"
-    upstreamVersion: "v1.0.0"
+    platformDigest: "sha256:67f5c3b4c431af1b014cdaf9bce71d1f19c43995cbc629d0aaaa6a5a0abe718d"
+    upstreamVersion: "v1.5.0"
     note: "The subject is a platform shape rather than a chart. It is the rendered Argo CD Application set produced from AICR's argocd-helm bundle chart for the h100-eks-ubuntu-training-slurm overlay. It is a leaf overlay. No other retained entry builds on it."
   dispositions:
     -
@@ -43,7 +43,7 @@ spec:
     -
       class: "crd-ordering"
       finding: "present"
-      detail: "18 Applications carry a sync-wave across 5 waves, and 18 recipe dependency edges between deployed components hold in them"
+      detail: "19 Applications carry a sync-wave across 5 waves, and 24 recipe dependency edges between deployed components hold in them"
       disposition: "route recorded beside this verdict at data/aicr-flattening-verdicts/aicr-h100-eks-ubuntu-training-slurm/sync-wave-ordering.yaml; no runtime has executed it"
       companionRequired: "apply-ordering"
     -
@@ -77,6 +77,7 @@ spec:
       - "k8s-ephemeral-storage-metrics"
       - "kai-scheduler"
       - "kube-prometheus-stack"
+      - "nktp"
       - "node-feature-discovery"
       - "nodewright"
       - "nvsentinel"
@@ -85,7 +86,7 @@ spec:
       - "slurm"
       - "slurm-operator"
       - "slurm-operator-crds"
-    statement: "Each Application points at a source that Argo CD renders at sync time. 16 Applications name 16 upstream charts, and 3 take a path inside the AICR bundle package. No chart is flattened by this shape, so no chart's flattening verdict is decided here. Those verdicts belong to the chart catalog and are read per chart."
+    statement: "Each Application points at a source that Argo CD renders at sync time. 17 Applications name 17 upstream charts, and 3 take a path inside the AICR bundle package. No chart is flattened by this shape, so no chart's flattening verdict is decided here. Those verdicts belong to the chart catalog and are read per chart."
   verdict:
     lane: "flatten-with-routes"
     rationale: "Flattened here means the Application wrapper only. The Application set is rendered output that carries an ordering declaration a delivery runtime would execute, and ordering declarations are what this lane covers. The nested charts are rendered by Argo CD at sync time and are outside this verdict."
@@ -93,11 +94,11 @@ spec:
       - "sync-wave ordering across the platform components, recorded and not executed"
   boundedness:
     - "This verdict decides the wrapper, not the components. A component chart can be unsafe-to-flatten and still sit inside this shape, because this shape does not flatten it."
-    - "The order is AICR's and not this project's. It is read from the sync-wave annotations on 18 rendered Applications, which fall into 5 waves. The recipe the bundle carries deploys 17 components, and 18 of the 18 dependency edges between them hold in those waves."
+    - "The order is AICR's and not this project's. It is read from the sync-wave annotations on 19 rendered Applications, which fall into 5 waves. The recipe the bundle carries deploys 18 components, and 24 of the 24 dependency edges between them hold in those waves."
     - "The selected recipe also names 4 components the bundle leaves out (dra-node-labeler, mariadb-operator, mariadb-operator-crds, slurm-accounting-mariadb), and the generation receipt records the reason AICR logged for each. The selected recipe makes nvidia-dra-driver-gpu depend on dra-node-labeler and slinky-slurm depend on slurm-accounting-mariadb. The recipe the bundle carries declares no such edge, so no sync-wave was asked to hold it. That edge is recorded and not checked, and no route of this entry decides it, so the entry is flagged. The route that lists the omitted components records the decision a destination has to make."
     - "1 waved Application renders without appearing in the recipe's deployment order (slinky-slurm-pre). It is a companion of a component, and it is named here so the comparison does not drop it silently."
     - "Every Application carries an automated sync policy. That is a delivery decision a destination has to accept, not a flattening hazard."
-    - "3 of the 19 Applications take their source from oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm/aicr-bundle at 1.0.0. The entry retains that bundle at examples/aicr/h100-eks-ubuntu-training-slurm/argocd-helm-bundle, and the entry's Catalog record says whether the package is in the registry. Argo CD can resolve those sources only when it is."
+    - "3 of the 20 Applications take their source from oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm/aicr-bundle at 1.5.0. The entry retains that bundle at examples/aicr/h100-eks-ubuntu-training-slurm/argocd-helm-bundle, and the entry's Catalog record says whether the package is in the registry. Argo CD can resolve those sources only when it is."
     - "This verdict says nothing about publication. The entry's Catalog record carries that state from tracked receipts. No ConfigHub Space holds the entry, and no cluster has synced it."
     - "No workload ran. This verdict is config-plane only and says nothing about any cloud, accelerator or model."
   provenance:

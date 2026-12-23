@@ -1,0 +1,178 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-gb200-nvke-ubuntu-training-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-gb200-nvke-ubuntu-training-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "gb200-nvke-ubuntu-training"
+    entry: "examples/aicr/gb200-nvke-ubuntu-training"
+    generationReceipt: "examples/aicr/gb200-nvke-ubuntu-training/generation-receipt.yaml"
+    platformDigest: "sha256:69092e5b1c1a371d1449fc6f422df76ba35d4048af2e292e34678251ca36b6a6"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-gb200-nvke-ubuntu-training-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:b12267370e28221d6be29d39b94600df4ec5df9aef513b8880324af018ff0e07"
+    layerDigest: "sha256:32cc042d56f8cc26269b1c35294bcf2be397702a5928163105fd2a6e68ed5fd1"
+    layerBytes: 85532
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 18
+    fileCount: 23
+    files:
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "b0f121f9a569e5374bb61717dcf9b10e807f0d6df2c5487e3f6cbf5ddb2f2584"
+        bytes: 1160
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/gpu-operator-pre.yaml"
+        stagedAs: "gpu-operator-pre.yaml"
+        role: "argo-cd-application"
+        sha256: "22c1945e4fb55161627099f41df429cc045a8336f8e14e16718e8c304f785322"
+        bytes: 794
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/gpu-operator.yaml"
+        stagedAs: "gpu-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "1937ae5f78e16269df65d1074de2165d2a4d28debcb90a4e704947e265a1aa82"
+        bytes: 9294
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "6ab821297f3a1611128c499a4bb87467754f0ae83cdef833c3d5496f217752cb"
+        bytes: 1076
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "0693db8d1e357ea8fe700673d95bd937ebd5c7bb97efb83b347de10324463268"
+        bytes: 4181
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/network-operator-post.yaml"
+        stagedAs: "network-operator-post.yaml"
+        role: "argo-cd-application"
+        sha256: "14156bfc658db2da964d420a9a0d40e355f1533b07cec601799857608d568933"
+        bytes: 821
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/network-operator.yaml"
+        stagedAs: "network-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "fbdcf68181d8148a6f986eb4e7d2f1cd6e8034d9c6f611b62f41e48a4f14ad18"
+        bytes: 2607
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/nfd.yaml"
+        stagedAs: "nfd.yaml"
+        role: "argo-cd-application"
+        sha256: "5113e6bdf4447602521e277f4ead13724cda1a8ea60de31003391cea1a3de3ce"
+        bytes: 2795
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "c6a1914245f9997558815c88f8266d6062fe1d78f53ff56c4b6816cd755b880b"
+        bytes: 8408
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "c62907c578fa3786d3b50980a4165de7871b53c9fbb4296b70cbfbdf42223dd0"
+        bytes: 1345
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
+        stagedAs: "nvidia-dra-driver-gpu.yaml"
+        role: "argo-cd-application"
+        sha256: "ec0056b7c2dedcfbe7bb991e141e7a531b2ea0ca9e832f21e8e7f14d6e84e967"
+        bytes: 1673
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/nvsentinel.yaml"
+        stagedAs: "nvsentinel.yaml"
+        role: "argo-cd-application"
+        sha256: "29182ebe4a0bb84c9798ca9527b3e32e2c9dad41cb03aa33c01f96ddc2c1508f"
+        bytes: 4840
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/prometheus-adapter.yaml"
+        stagedAs: "prometheus-adapter.yaml"
+        role: "argo-cd-application"
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/rdma-modules.yaml"
+        stagedAs: "rdma-modules.yaml"
+        role: "argo-cd-application"
+        sha256: "839b6c6c65105838c03c09b215d356976f9042ce4156b6f932083bd69e3c76f9"
+        bytes: 780
+      -
+        path: "examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates/sriov-ib-networks.yaml"
+        stagedAs: "sriov-ib-networks.yaml"
+        role: "argo-cd-application"
+        sha256: "f83d0d856e8c74ed0f7893c2f23e1999da3bbdea97c12e268bf37dfaf530362a"
+        bytes: 809
+      -
+        path: "data/aicr-mirror-artifacts/gb200-nvke-ubuntu-training/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "4f36daabf120714ee75222c85a41a361280f3624fc5b8220cf85e3c7e407ce43"
+        bytes: 3708
+      -
+        path: "data/aicr-mirror-artifacts/gb200-nvke-ubuntu-training/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "907fd9da5256be3d945c3aef448c4ed27f68cbb7d9d70f0c190c52a8d37286a6"
+        bytes: 1440
+      -
+        path: "data/aicr-mirror-artifacts/gb200-nvke-ubuntu-training/routes/dra-plugin-eviction.yaml"
+        stagedAs: "routes/dra-plugin-eviction.yaml"
+        role: "route: dra-plugin-eviction"
+        sha256: "30f90ad33c0a84abbcdb45b8e66848b79c0c323ad135e95e9fdc459048a4b1f9"
+        bytes: 1956
+      -
+        path: "data/aicr-mirror-artifacts/gb200-nvke-ubuntu-training/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "a7293e382289a8d0848fba4f4df21266f081c20004b31513b2ac5c4a87a1986d"
+        bytes: 4691
+      -
+        path: "data/aicr-mirror-artifacts/gb200-nvke-ubuntu-training/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "ae65188ca42ebdad651bebe6e9814caf625f1eaf05016ad61f53d8604cc9982a"
+        bytes: 4055
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-nvke-ubuntu-training/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:f6318dccdc8091abbd9621dad155539d6e57e17e83bfe5b938985e42ad9c1c9b"
+      plan: "data/aicr-mirror-artifacts/gb200-nvke-ubuntu-training/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/gb200-nvke-ubuntu-training/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

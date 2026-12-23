@@ -1,30 +1,30 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-a100-any-v1-0-0-argocd-source-package"
+  name: "aicr-a100-any-v1-5-0-argocd-source-package"
 spec:
-  catalogEntry: "aicr-a100-any-v1-0-0-argocd"
+  catalogEntry: "aicr-a100-any-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "a100-any"
     entry: "examples/aicr/a100-any"
     generationReceipt: "examples/aicr/a100-any/generation-receipt.yaml"
-    platformDigest: "sha256:8ce3bf568de91a8824020e19f84b9873d588c30efa26bc0f6afbbcaf2fab226e"
+    platformDigest: "sha256:b01dfafac83017e328ab4fbf6136dbf6b19dd0eeb9a72a99680f2878ccb51227"
   artifact:
     role: "source-package"
     format: "helm-chart-oci"
     artifactType: "application/vnd.cncf.helm.config.v1+json"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-a100-any/aicr-bundle:1.0.0"
-    manifestDigest: "sha256:4ed47fd9c2fbfb48a8e6e0714c50585dc770d7c352b32781a0d064fd84d2ef5d"
-    layerDigest: "sha256:37442b50d6702b3aa127ac3602e4e81178880047e4ee5cc749cb0cd71dede5f1"
-    layerBytes: 187425
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-a100-any/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:ba4d67853c185a83602a93a966224f714fbd63ea6aa79aa969fe5bd35159642f"
+    layerDigest: "sha256:af3f7be76991473d3a90223da636f93b9eebb80010c927ebc55be6a90405837c"
+    layerBytes: 266283
     layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
-    fileCount: 42
+    fileCount: 47
     files:
       inventory: "examples/aicr/a100-any/argocd-helm-bundle-checksums.txt"
-      inventorySha256: "96a47ed9d192743668b43b2ffc4193f4799cc09c21649e612460252797cd3cbd"
+      inventorySha256: "92f5beac3734a6bc2286d52b4949d2a9c76d055297d96b9a254de4236451e8ed"
     reproducible: true
   contents:
     statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."

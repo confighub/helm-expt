@@ -1,0 +1,166 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-gb300-gke-cos-training-v1-5-0-argocd-literal-config"
+spec:
+  catalogEntry: "aicr-gb300-gke-cos-training-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "gb300-gke-cos-training"
+    entry: "examples/aicr/gb300-gke-cos-training"
+    generationReceipt: "examples/aicr/gb300-gke-cos-training/generation-receipt.yaml"
+    platformDigest: "sha256:012861fdca57577551c9d5f426ea76e4993bc8cd8b0a12f9112f1a8c68bf49c5"
+  artifact:
+    role: "literal-config"
+    format: "config-bundle-oci"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-gb300-gke-cos-training-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:4307c059ad28cd1c3dda885c53880b3e4acf0c9c53902ff2a56b7dbd1c0037b4"
+    layerDigest: "sha256:0c0938bc7901d2c85217b845246e22cc44b8f60c983a58ad89b1dd84850d255e"
+    layerBytes: 78364
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 16
+    fileCount: 21
+    files:
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/aicr-stack.yaml"
+        stagedAs: "aicr-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "c6b365da0da9af89404266008ece559a3a69a6a69ec85840ec825a0462593896"
+        bytes: 1152
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/cert-manager.yaml"
+        stagedAs: "cert-manager.yaml"
+        role: "argo-cd-application"
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/gcp-driver-installer.yaml"
+        stagedAs: "gcp-driver-installer.yaml"
+        role: "argo-cd-application"
+        sha256: "9f6dcd922e88a355bd9d8cdb50c36ec9ca46586b7ec5e7ca30bbc258bf95d539"
+        bytes: 801
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/gpu-operator-pre.yaml"
+        stagedAs: "gpu-operator-pre.yaml"
+        role: "argo-cd-application"
+        sha256: "86bf79b9564359d711c3bc6ba43f6cecb97fd1cc8f878ee0559e9e38f9d62990"
+        bytes: 790
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/gpu-operator.yaml"
+        stagedAs: "gpu-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "de6bd1cba5c771cbe050ec6ec699e12fd64a2693f037a3325823c2c2813311db"
+        bytes: 9162
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
+        stagedAs: "k8s-ephemeral-storage-metrics.yaml"
+        role: "argo-cd-application"
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/kai-scheduler.yaml"
+        stagedAs: "kai-scheduler.yaml"
+        role: "argo-cd-application"
+        sha256: "6ab821297f3a1611128c499a4bb87467754f0ae83cdef833c3d5496f217752cb"
+        bytes: 1076
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/kube-prometheus-stack.yaml"
+        stagedAs: "kube-prometheus-stack.yaml"
+        role: "argo-cd-application"
+        sha256: "0693db8d1e357ea8fe700673d95bd937ebd5c7bb97efb83b347de10324463268"
+        bytes: 4181
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/nfd.yaml"
+        stagedAs: "nfd.yaml"
+        role: "argo-cd-application"
+        sha256: "637267c67a911bc6aacbe514a8e177fffec5100992daebeddbdd4829a91dab38"
+        bytes: 2121
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "0f1b53ef56d106645f0ce5ed4d1a620fe66272e00dba5ef59b2d54f2159e7b60"
+        bytes: 8409
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/nodewright-customizations.yaml"
+        stagedAs: "nodewright-customizations.yaml"
+        role: "argo-cd-application"
+        sha256: "af76a79f7ffc41cabed61761c920ef77bc2b2fa3a1efe1d827213f060a84ba66"
+        bytes: 815
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/nodewright-operator.yaml"
+        stagedAs: "nodewright-operator.yaml"
+        role: "argo-cd-application"
+        sha256: "0f01cca44a54c730e4f7fb86b42a3f9f92faabd7fabfba812c842f51d8c48f36"
+        bytes: 1467
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
+        stagedAs: "nvidia-dra-driver-gpu.yaml"
+        role: "argo-cd-application"
+        sha256: "2addb2439ed35c7e2ffc112c930107fa45180d1fccd961e432bbea8dfa586d06"
+        bytes: 1749
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/nvsentinel.yaml"
+        stagedAs: "nvsentinel.yaml"
+        role: "argo-cd-application"
+        sha256: "c7b03deb5c9bed99ae64a134a28b6d887d3e111fc29022a35fe7a14c02b92455"
+        bytes: 4731
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/prometheus-adapter.yaml"
+        stagedAs: "prometheus-adapter.yaml"
+        role: "argo-cd-application"
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
+      -
+        path: "examples/aicr/gb300-gke-cos-training/argocd-rendered/templates/prometheus-operator-crds.yaml"
+        stagedAs: "prometheus-operator-crds.yaml"
+        role: "argo-cd-application"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
+        bytes: 765
+      -
+        path: "data/aicr-mirror-artifacts/gb300-gke-cos-training/routes/sync-wave-ordering.yaml"
+        stagedAs: "routes/sync-wave-ordering.yaml"
+        role: "route: sync-wave-ordering"
+        sha256: "5b9d06e162c4d2c5bd24b77b71c653d15df229d67b32ada5dbe537e5082f76db"
+        bytes: 3425
+      -
+        path: "data/aicr-mirror-artifacts/gb300-gke-cos-training/routes/components-left-out-of-bundle.yaml"
+        stagedAs: "routes/components-left-out-of-bundle.yaml"
+        role: "route: components-left-out-of-bundle"
+        sha256: "6f44e3bf38a2e11bb93271ab625043cbec8bc8d194d929522d81bd2ee32e47cd"
+        bytes: 1428
+      -
+        path: "data/aicr-mirror-artifacts/gb300-gke-cos-training/routes/dra-plugin-eviction.yaml"
+        stagedAs: "routes/dra-plugin-eviction.yaml"
+        role: "route: dra-plugin-eviction"
+        sha256: "38b2b9612befe261ee13b866b114b6609954136e40a29cade745762a62c3127d"
+        bytes: 1944
+      -
+        path: "data/aicr-mirror-artifacts/gb300-gke-cos-training/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "07fe526ddca3ae8ca91bf3a0fa260ce3a0057f68869526132400eb6aee374b50"
+        bytes: 4479
+      -
+        path: "data/aicr-mirror-artifacts/gb300-gke-cos-training/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "7914538e0d198df276b4023aa22eb9a1dc9e2e4e2bbd10d84fddfcc7b4922e03"
+        bytes: 3851
+    reproducible: true
+  needs:
+    sourcePackage:
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb300-gke-cos-training/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:6f1673335dbd74378008daa35d77d792beb65f20f4a6ef0c02e3ca6d27373a0d"
+      plan: "data/aicr-mirror-artifacts/gb300-gke-cos-training/source-package-oci.yaml"
+  contents:
+    statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/gb300-gke-cos-training/literal-config-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

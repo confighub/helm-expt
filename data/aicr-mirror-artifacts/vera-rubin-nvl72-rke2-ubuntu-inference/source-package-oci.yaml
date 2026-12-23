@@ -1,0 +1,36 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "AicrMirrorArtifactPlan"
+metadata:
+  name: "aicr-vera-rubin-nvl72-rke2-ubuntu-inference-v1-5-0-argocd-source-package"
+spec:
+  catalogEntry: "aicr-vera-rubin-nvl72-rke2-ubuntu-inference-v1-5-0-argocd"
+  source:
+    kind: "aicr-overlay"
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    overlay: "vera-rubin-nvl72-rke2-ubuntu-inference"
+    entry: "examples/aicr/vera-rubin-nvl72-rke2-ubuntu-inference"
+    generationReceipt: "examples/aicr/vera-rubin-nvl72-rke2-ubuntu-inference/generation-receipt.yaml"
+    platformDigest: "sha256:325473373ce082924f4b4b9d66971bd00f11e13d386eb5270463087a3d3a4f20"
+  artifact:
+    role: "source-package"
+    format: "helm-chart-oci"
+    artifactType: "application/vnd.cncf.helm.config.v1+json"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-vera-rubin-nvl72-rke2-ubuntu-inference/aicr-bundle:1.5.0"
+    manifestDigest: "sha256:fb69c1fed1fb82ce21b60581aa0e2733fffef57c384ebe1cc35bcbe88cde4a40"
+    layerDigest: "sha256:de5ea4119a8f355befbe21132e06ad421d14e0d2228e4fe34bc7bd8d0f26976f"
+    layerBytes: 1085543
+    layerMediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    fileCount: 71
+    files:
+      inventory: "examples/aicr/vera-rubin-nvl72-rke2-ubuntu-inference/argocd-helm-bundle-checksums.txt"
+      inventorySha256: "e758cf549ccd5f8a897422cbad2c0f42900c9ee507cd6f41b6032633f64658c4"
+    reproducible: true
+  contents:
+    statement: "The artifact is the Helm chart AICR generated for this overlay, file for file as the entry retains it. It holds no container image and no Secret object."
+    containerImages: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/aicr-mirror-artifacts/vera-rubin-nvl72-rke2-ubuntu-inference/source-package-receipt.yaml"
+    rule: "The artifact counts as present in the registry only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-aicr-mirror-artifacts.mjs"

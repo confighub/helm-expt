@@ -1,190 +1,190 @@
 apiVersion: "evidence.confighub.com/v1alpha1"
 kind: "AicrMirrorArtifactPlan"
 metadata:
-  name: "aicr-gb200-gke-cos-inference-v1-0-0-argocd-literal-config"
+  name: "aicr-gb200-gke-cos-inference-v1-5-0-argocd-literal-config"
 spec:
-  catalogEntry: "aicr-gb200-gke-cos-inference-v1-0-0-argocd"
+  catalogEntry: "aicr-gb200-gke-cos-inference-v1-5-0-argocd"
   source:
     kind: "aicr-overlay"
     name: "NVIDIA AICR"
-    version: "v1.0.0"
+    version: "v1.5.0"
     overlay: "gb200-gke-cos-inference"
     entry: "examples/aicr/gb200-gke-cos-inference"
     generationReceipt: "examples/aicr/gb200-gke-cos-inference/generation-receipt.yaml"
-    platformDigest: "sha256:9f40d203311170f773f46800811bc9d28827e6157d54702986d448e44fc1b1e1"
+    platformDigest: "sha256:a31093fee295cd69268f7c9ab585f97e37c6e89c8f028400198f63769e60a0f7"
   artifact:
     role: "literal-config"
     format: "config-bundle-oci"
     artifactType: "application/vnd.confighub.config.bundle.v1"
-    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-gb200-gke-cos-inference-v1-0-0-argocd:v1.0.0"
-    manifestDigest: "sha256:36745b74414a3a5d27a27ab0b4e7db8c3f79ec7632e6538905db82b8cec886aa"
-    layerDigest: "sha256:3d2c00c33fd06d3b88067a6ee0567e91a18de76b0392246010f76a126a0a8c95"
-    layerBytes: 83996
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-aicr-gb200-gke-cos-inference-v1-5-0-argocd:v1.5.0"
+    manifestDigest: "sha256:bf7ae8685d4638a782cbb79f7ed8b5ef4df1d21447d8f7953066bb9d4b906156"
+    layerDigest: "sha256:5f42421e11dd18ae43a3ee6fe7c209a48395e111d60e396e555b684944fa2a86"
+    layerBytes: 88604
     layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
-    objectCount: 20
+    objectCount: 21
     fileCount: 26
     files:
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/agentgateway-crds-post.yaml"
         stagedAs: "agentgateway-crds-post.yaml"
         role: "argo-cd-application"
-        sha256: "4f927a1ed8eeac7534ba95b648e0fe3ade1a8ff7fb3a9c0811212453918047d5"
+        sha256: "f6131000055c9f489a05e4a5811a4c7e402cd93a64b189ae216e4715714f6f4f"
         bytes: 816
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/agentgateway-crds.yaml"
         stagedAs: "agentgateway-crds.yaml"
         role: "argo-cd-application"
-        sha256: "c9fe17c9daefff5bd6f6ebf6170e5b4097d1542e1338678853ad61c9e6f5cda6"
+        sha256: "5397a0e236e68066b224f546c7e895840c6c31d574f0cdf2d9a14509cf575797"
         bytes: 753
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/agentgateway-post.yaml"
         stagedAs: "agentgateway-post.yaml"
         role: "argo-cd-application"
-        sha256: "1cc0cfa4a821bbb574f9983f5362fd5001a6df49198d21e123edf07cee357dbd"
-        bytes: 801
+        sha256: "88bbdb5f5d5ae7f2d8958ba5f1e4f556e4a747f6a07d93a8e48ccb6a3c54a071"
+        bytes: 802
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/agentgateway.yaml"
         stagedAs: "agentgateway.yaml"
         role: "argo-cd-application"
-        sha256: "9fc1f144cc5f9c4c41284ae99a62ae6e73212c39145e1f16db304594180bd7fd"
-        bytes: 1394
+        sha256: "02d3ad418cad6a193d6de85eaa5d666a8740c1aa430b40e46d943a6a7e56a826"
+        bytes: 1413
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/aicr-stack.yaml"
         stagedAs: "aicr-stack.yaml"
         role: "argo-cd-application"
-        sha256: "ffdedb485d37002eecefa686de7a34db975b4f0edf57329f19b0b4dc4f0c4d34"
-        bytes: 1111
+        sha256: "6c56eba67860e51f2a18424182b2bdaf9c7b26105c232696731cedef727f9d1b"
+        bytes: 1154
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/cert-manager.yaml"
         stagedAs: "cert-manager.yaml"
         role: "argo-cd-application"
-        sha256: "f914e71520fa6035733258504500e2d5113ab598bec88223b16fadef07324e24"
-        bytes: 2210
+        sha256: "d8b25dd642e27e261caf7517d356059a4e9c93379920820b6c31817ce377b5bd"
+        bytes: 1905
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/gcp-driver-installer.yaml"
         stagedAs: "gcp-driver-installer.yaml"
         role: "argo-cd-application"
-        sha256: "9dfc94240f70d4c732eac83b4309ecacf66557dff635ac22984b7e57c002d91f"
+        sha256: "1465e20e468830ec5e757e56ff588c478f384eb3375faf1cb411e5ed677f6e6e"
         bytes: 802
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/gke-gb200-rdma.yaml"
         stagedAs: "gke-gb200-rdma.yaml"
         role: "argo-cd-application"
-        sha256: "bf88b94e6af0ed09c69a981a605984ded798dbfdbea31c25a137158cf5870ed6"
+        sha256: "7b93ae1fef67b56a9af4e541d77ad5a584d26eb7b0fcff8c3ed845a34b1e6272"
         bytes: 784
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/gpu-operator-pre.yaml"
         stagedAs: "gpu-operator-pre.yaml"
         role: "argo-cd-application"
-        sha256: "f88e9d352f623f83abe564eb8afcfefe00a88b98cf24a2d915de52ce41c45a8a"
+        sha256: "cac223a46a12981cd20bf2d05c1da4fde4d999de74a5eee7e934af0cdb525056"
         bytes: 791
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/gpu-operator.yaml"
         stagedAs: "gpu-operator.yaml"
         role: "argo-cd-application"
-        sha256: "61d602255541e86a02083bf202b47dc314747a039b6dc0856ed4115abc8c16d9"
-        bytes: 9169
+        sha256: "e47cba167cc40e696a0eae4087159f2970dff9615d1e8f85182d7ce82767a061"
+        bytes: 9253
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/k8s-ephemeral-storage-metrics.yaml"
         stagedAs: "k8s-ephemeral-storage-metrics.yaml"
         role: "argo-cd-application"
-        sha256: "cab5b4fa521c9717a2308e4514bf619b8b0e28e71835219c41e4fac0bbc1c444"
-        bytes: 1587
+        sha256: "e096155e24d782a2c8a88d8fcb049e922f6738ac5a464f770c76ca0e8178a360"
+        bytes: 1514
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/kai-scheduler.yaml"
         stagedAs: "kai-scheduler.yaml"
         role: "argo-cd-application"
-        sha256: "8ec1e2779f8d04bfc036c9bdee9d3804fc6ff1f73e4cb5dbbf19dc2c11b1c316"
-        bytes: 1110
+        sha256: "6ab821297f3a1611128c499a4bb87467754f0ae83cdef833c3d5496f217752cb"
+        bytes: 1076
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/kube-prometheus-stack.yaml"
         stagedAs: "kube-prometheus-stack.yaml"
         role: "argo-cd-application"
-        sha256: "f172a2f871b5a5af81ed96526c70550532d6511154f7582b50f7cff509b425b5"
-        bytes: 3953
+        sha256: "0693db8d1e357ea8fe700673d95bd937ebd5c7bb97efb83b347de10324463268"
+        bytes: 4181
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/nfd.yaml"
         stagedAs: "nfd.yaml"
         role: "argo-cd-application"
-        sha256: "647155f8ee8ade656bc60fd824ab8189eb76b4fc51d10e1cb904ddda8cbe64e2"
-        bytes: 1630
+        sha256: "637267c67a911bc6aacbe514a8e177fffec5100992daebeddbdd4829a91dab38"
+        bytes: 2121
+      -
+        path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/nktp.yaml"
+        stagedAs: "nktp.yaml"
+        role: "argo-cd-application"
+        sha256: "0f1b53ef56d106645f0ce5ed4d1a620fe66272e00dba5ef59b2d54f2159e7b60"
+        bytes: 8409
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/nodewright-customizations.yaml"
         stagedAs: "nodewright-customizations.yaml"
         role: "argo-cd-application"
-        sha256: "4a14eae710833515a64166554569c1f46dbf3b0af37ec33d86848eb3e0aff134"
+        sha256: "e087b7963a1e8af650c76e5ed4761b4beebae3ecd2d9393ba51187b1abc90e68"
         bytes: 816
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/nodewright-operator.yaml"
         stagedAs: "nodewright-operator.yaml"
         role: "argo-cd-application"
-        sha256: "2e52210442896eb3c1f34131e419fee82cb41934ae0c3918956991b0e55a21fb"
-        bytes: 1543
+        sha256: "0f01cca44a54c730e4f7fb86b42a3f9f92faabd7fabfba812c842f51d8c48f36"
+        bytes: 1467
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/nvidia-dra-driver-gpu.yaml"
         stagedAs: "nvidia-dra-driver-gpu.yaml"
         role: "argo-cd-application"
-        sha256: "acb0d23afc8dac22ff1a3927254baa7f745a704a9af1e29a062310940de74c9d"
-        bytes: 1826
+        sha256: "2addb2439ed35c7e2ffc112c930107fa45180d1fccd961e432bbea8dfa586d06"
+        bytes: 1749
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/nvsentinel.yaml"
         stagedAs: "nvsentinel.yaml"
         role: "argo-cd-application"
-        sha256: "8968a6ae6eccb07e71d45f53566aa367c248bfeceb59d36281ac776dfe1e26d3"
-        bytes: 3550
+        sha256: "c7b03deb5c9bed99ae64a134a28b6d887d3e111fc29022a35fe7a14c02b92455"
+        bytes: 4731
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/prometheus-adapter.yaml"
         stagedAs: "prometheus-adapter.yaml"
         role: "argo-cd-application"
-        sha256: "9230caef29fd5778532a2f8bfc0e4a735d3202b6902236a64f376b14dc5f0fe9"
-        bytes: 4867
+        sha256: "f21b9bdb8b78c50d4a61459866b956768cd43a2fe1b8f0d91d5034f1dc76c81d"
+        bytes: 5923
       -
         path: "examples/aicr/gb200-gke-cos-inference/argocd-rendered/templates/prometheus-operator-crds.yaml"
         stagedAs: "prometheus-operator-crds.yaml"
         role: "argo-cd-application"
-        sha256: "6af18219fe568259a3e26bec9558afe35e7cb9ef649ee9af57b48b234717fa94"
+        sha256: "e09492fbec3c4e8c394ebbb7875c8021134c4bc1cd039913bbdc286e3e9b159d"
         bytes: 765
       -
         path: "data/aicr-mirror-artifacts/gb200-gke-cos-inference/routes/sync-wave-ordering.yaml"
         stagedAs: "routes/sync-wave-ordering.yaml"
         role: "route: sync-wave-ordering"
-        sha256: "29f0e3985643547bb2c243ce27318eedc470a583d40a0e814bfdb5f96bbeed15"
-        bytes: 3992
-      -
-        path: "data/aicr-mirror-artifacts/gb200-gke-cos-inference/routes/system-node-selector-placeholder.yaml"
-        stagedAs: "routes/system-node-selector-placeholder.yaml"
-        role: "route: system-node-selector-placeholder"
-        sha256: "c86b4f4347e365f949f7e430c40e5ad05d74eccf57bd6a21be77f274e8f6b365"
-        bytes: 5585
+        sha256: "bf5e9914219a248dbdcbfde5bd1e2654b472f18fd54ab6e84a8d7f464250eef5"
+        bytes: 4015
       -
         path: "data/aicr-mirror-artifacts/gb200-gke-cos-inference/routes/components-left-out-of-bundle.yaml"
         stagedAs: "routes/components-left-out-of-bundle.yaml"
         role: "route: components-left-out-of-bundle"
-        sha256: "02b32a7aef5859d7934e68ba723998075157fc433ae41fff3ece35f3d490ca7b"
+        sha256: "66fc8acf22019c46efe462bd9521b9f67c3cea3f165f61f5000358e347d3e82c"
         bytes: 1431
       -
         path: "data/aicr-mirror-artifacts/gb200-gke-cos-inference/routes/dra-plugin-eviction.yaml"
         stagedAs: "routes/dra-plugin-eviction.yaml"
         role: "route: dra-plugin-eviction"
-        sha256: "d004dd8f44f02d3bbdf4898aa8ec4134af7cae0b7afff60dc54964faaab65629"
+        sha256: "9cdde038f0ff448def707ecfa1e69ce8d98247c532d4baa0ddcd886542c40635"
         bytes: 1947
       -
         path: "data/aicr-mirror-artifacts/gb200-gke-cos-inference/requirements/target-requirements.yaml"
         stagedAs: "requirements/target-requirements.yaml"
         role: "requirement: target"
-        sha256: "ab84bb1535bfd493e37962b5ee2fa862e5e4c3a296ac8f14d4d21804af93698d"
-        bytes: 5365
+        sha256: "d77c35ff1b0a037636814e63dded6a1d7e1345978287e9e2b22d0749f1736590"
+        bytes: 4914
       -
         path: "data/aicr-mirror-artifacts/gb200-gke-cos-inference/space-guide.md"
         stagedAs: "README.md"
         role: "space-guide"
-        sha256: "2e2c41b852cc0b807529251a574356305653880b94547ff82a881c78444cff03"
-        bytes: 4757
+        sha256: "6b0ae669bf14e24af909cddc980eda70fdf548079ff92be5f69c5240d901372a"
+        bytes: 4384
     reproducible: true
   needs:
     sourcePackage:
-      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-inference/aicr-bundle:1.0.0"
-      manifestDigest: "sha256:cef309219bb67298bcdc76d7d49ab21e4a9950e0fa4058f26ca59c6407ab63d7"
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-gke-cos-inference/aicr-bundle:1.5.0"
+      manifestDigest: "sha256:b9171037aa86c89a46257fb59cb289cdc61e6b9a95e328d6b97e862e5be6e5d7"
       plan: "data/aicr-mirror-artifacts/gb200-gke-cos-inference/source-package-oci.yaml"
   contents:
     statement: "The artifact holds the retained Argo CD Applications of one entry, its route files, its requirements file and its guide. It holds no container image and no Secret object."
