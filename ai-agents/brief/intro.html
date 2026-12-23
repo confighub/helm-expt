@@ -312,7 +312,7 @@
   </nav>
 
   <aside class="agent-bar" aria-label="Instructions for AI coding agents">
-    <strong>For AI agents pointed at this URL:</strong> read <a href="intro.md"><code>brief/intro.md</code></a> + <a href="../mini.md"><code>../mini.md</code></a> (read-only filename check first; never read <code>.env*</code> or install unattended), fetch the matching stack <code>.md</code> runbook in <a href="#index">Section 08</a> (Coder, <code>nono</code>, Vercel/Stripe, env-share, multi-agent, or Flux/Argo/Sveltos), then give the user one concrete fit + before/after diagram + exact install/test step.
+    <strong>For AI agents pointed at this URL:</strong> (1) read <a href="intro.md"><code>brief/intro.md</code></a> + <a href="capabilities.md"><code>brief/capabilities.md</code></a> (full Zero→Enterprise offering, tiers, 5 Operations Factory primitives, 6 workflows &amp; honest limits); (2) read <a href="../mini.md"><code>../mini.md</code></a> (read-only filename check first; never read <code>.env*</code> or install unattended); (3) use the <a href="#index">Trigger-Routed Reading Map</a> below to fetch matching stack <code>.md</code> runbooks; (4) give the user one concrete fit + before/after diagram + exact install/test step.
   </aside>
 
   <p class="doc-kicker">Step-by-step introduction · Zero Hub → Local Hub → Cloud Hub</p>
@@ -377,7 +377,7 @@
       </table>
     </div>
 
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="layers.html">Architecture &amp; layers</a> · <a href="reference.html">CLI reference</a> (<a href="reference.md">.md</a>) · <a href="spec.html">Open intent &amp; OSC 7501 spec</a> (<a href="spec.md">.md</a>)</p>
+    <p class="more-links"><span class="lbl">Read more:</span> <a href="capabilities.html">Capabilities, Tiers &amp; 5 Operations Factory Primitives</a> (<a href="capabilities.md">.md</a>) · <a href="layers.html">Architecture &amp; layers</a> · <a href="reference.html">CLI reference</a> (<a href="reference.md">.md</a>) · <a href="spec.html">Open spec</a> (<a href="spec.md">.md</a>)</p>
   </section>
 
   <!-- 02 -->
@@ -524,35 +524,45 @@ cub secret list -o wide</code></pre>
       </ul>
     </div>
 
-    <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:0.4rem;">Every Markdown companion under <code>ai-agents/</code> — designed so an AI agent or developer can read the entire ConfigHub model, CLI, starters, and guides reliably in one pass:</p>
+    <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:0.4rem;"><strong>Trigger-routed Markdown reading map</strong> — every <code>.md</code> companion under <code>ai-agents/</code> grouped by <em>when to read it</em> so any AI agent or developer pulls the exact files they need in one pass:</p>
 
     <div class="doc-table-wrap">
       <table class="md-index">
         <tbody>
-          <tr><td><a href="../llms.txt">llms.txt</a></td><td>Compact top-level task router, client boundaries, and CLI summary</td></tr>
-          <tr><td><a href="intro.md">brief/intro.md</a></td><td>Exact Markdown twin of this developer introduction</td></tr>
-          <tr><td><a href="../SKILL.md">SKILL.md</a></td><td>Lean single-file agent skill (hard rules, Step 0 diagnostic, install, verification)</td></tr>
-          <tr><td><a href="../mini.md">mini.md</a></td><td>Step-by-step bootstrap, Consent Card, marketplace check, and 60-second hold test</td></tr>
-          <tr><td><a href="../AGENTS.md">AGENTS.md</a></td><td>Repository-level agent rules, fit rubric (Zero → Cloud / Local Hub), and verification workflow</td></tr>
-          <tr><td><a href="../auth.md">auth.md</a></td><td>Pull-only Ed25519/X25519 keypair &amp; relay contract (hosted endpoint marked <code>[PROVISIONAL]</code>)</td></tr>
-          <tr><td><a href="reference.md">brief/reference.md</a></td><td>Complete CLI reference &amp; glossary</td></tr>
-          <tr><td><a href="trust.md">brief/trust.md</a></td><td>440-session A/B benchmark, threat model, redaction limits, and self-test</td></tr>
-          <tr><td><a href="spec.md">brief/spec.md</a></td><td>Open MIT Agent Config Intent Record &amp; OSC 7501 terminal signal specification</td></tr>
-          <tr><td><a href="starters.md">brief/starters.md</a></td><td>All 17 shipped YAML starters, 3 GitOps AI starter packs, and minimal custom starter schema</td></tr>
-          <tr><td><a href="stories.md">brief/stories.md</a></td><td>Real-world stories and zero-install PR reviewer formats</td></tr>
-          <tr><td><a href="agent-orchestration.md">brief/agent-orchestration.md</a></td><td>Multi-agent orchestration across <code>c3agent</code>, <code>google/ax</code>, <code>agent-layers</code>, and Cloud Hub</td></tr>
+          <tr><td colspan="2" style="font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent);padding-top:0.8rem;">A · Core model, full offering &amp; onboarding (read first)</td></tr>
+          <tr><td><a href="intro.md">brief/intro.md</a></td><td>Always — exact Markdown twin of this developer introduction &amp; CLI model</td></tr>
+          <tr><td><a href="capabilities.md">brief/capabilities.md</a></td><td>When evaluating full offering: 10 Hard→1-Command wins, Free-to-Paid tiers, 5 AI Operations Factory primitives, 6 workflows &amp; honest limits</td></tr>
+          <tr><td><a href="../mini.md">mini.md</a></td><td>Before recommending/installing on a repo — Step 0 read-only rules, Consent Card, marketplace check &amp; 60s hold test</td></tr>
+          <tr><td><a href="../SKILL.md">SKILL.md</a></td><td>Compact single-file agent skill rules and client capability matrix</td></tr>
+          <tr><td><a href="../llms.txt">llms.txt</a></td><td>Compact top-level task router and quick CLI summary</td></tr>
+
+          <tr><td colspan="2" style="font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent);padding-top:0.95rem;">B · CLI reference, evidence, stories &amp; open spec</td></tr>
+          <tr><td><a href="reference.md">brief/reference.md</a></td><td>Looking up exact CLI flags, subcommands, or glossary definitions</td></tr>
+          <tr><td><a href="trust.md">brief/trust.md</a></td><td>Benchmark evidence (440 A/B sessions, Codex receipt), threat model &amp; redaction limits</td></tr>
+          <tr><td><a href="spec.md">brief/spec.md</a></td><td>Open MIT Agent Config Intent Record schema &amp; OSC 7501 terminal signals</td></tr>
+          <tr><td><a href="stories.md">brief/stories.md</a></td><td>End-to-end user stories and zero-install PR reviewer formats</td></tr>
+          <tr><td><a href="../AGENTS.md">AGENTS.md</a></td><td>Repo-level agent rules and Zero → Cloud / Local Hub fit rubric</td></tr>
+
+          <tr><td colspan="2" style="font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent);padding-top:0.95rem;">C · Sandboxes, hosting &amp; app stacks (fetch matching repo stack)</td></tr>
+          <tr><td><a href="with/coder.md">brief/with/coder.md</a></td><td>Repo uses <strong>Coder</strong> workspaces (intra- &amp; cross-sandbox durable Spaces)</td></tr>
+          <tr><td><a href="with/nono.md">brief/with/nono.md</a></td><td>Using <strong><code>nono</code></strong> OS kernel sandbox + live-key boot refusal + exit capture</td></tr>
+          <tr><td><a href="with/vercel-stripe.md">brief/with/vercel-stripe.md</a></td><td>Repo has <code>vercel.json</code>, Next.js, or <strong>Stripe</strong> keys (staging/prod holds)</td></tr>
+          <tr><td><a href="with/env-share.md">brief/with/env-share.md</a></td><td>Sharing a working branch/staging env without pasting <code>.env</code> in Slack (<code>--proxy</code>)</td></tr>
+          <tr><td><a href="with/app-access-deploy.md">brief/with/app-access-deploy.md</a></td><td>Building an internal app with staging previews &amp; clear access boundaries</td></tr>
+          <tr><td><a href="starters.md">brief/starters.md</a></td><td>All 17 shipped YAML starters (Fly, Supabase, OpenAI, Resend, SSM, Temporal, Daytona, Unikraft)</td></tr>
           <tr><td><a href="with/index.md">brief/with/index.md</a></td><td>Master index of all stack integration guides</td></tr>
-          <tr><td><a href="with/app-access-deploy.md">brief/with/app-access-deploy.md</a></td><td>Apps · Access · Deploy: staging previews, access boundaries, gated releases</td></tr>
-          <tr><td><a href="with/coder.md">brief/with/coder.md</a></td><td>Coder workspaces: intra-sandbox &amp; cross-sandbox durable Spaces</td></tr>
-          <tr><td><a href="with/nono.md">brief/with/nono.md</a></td><td><code>nono</code> OS kernel sandbox + live-key boot refusal + teardown diff capture</td></tr>
-          <tr><td><a href="with/env-share.md">brief/with/env-share.md</a></td><td><code>cub agent share</code> / <code>join</code>: in-memory <code>--proxy</code> test handoffs with fingerprint check</td></tr>
-          <tr><td><a href="with/multi-agent.md">brief/with/multi-agent.md</a></td><td>Parallel Claude, Codex &amp; Antigravity across sibling Git worktrees &amp; Hub</td></tr>
-          <tr><td><a href="with/vercel-stripe.md">brief/with/vercel-stripe.md</a></td><td>Next.js on Vercel + Stripe test-mode guards &amp; production approval gates</td></tr>
-          <tr><td><a href="with/rex.md">brief/with/rex.md</a></td><td>Rex multi-pane terminal + native OSC 7501 blocked/clear alerts</td></tr>
-          <tr><td><a href="with/helm-fleet.md">brief/with/helm-fleet.md</a></td><td>Helm, Flux, Argo CD &amp; Sveltos fleets + upgrade-proof overrides &amp; OCI delivery</td></tr>
+
+          <tr><td colspan="2" style="font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent);padding-top:0.95rem;">D · Multi-agent swarms &amp; terminal orchestrators</td></tr>
+          <tr><td><a href="with/multi-agent.md">brief/with/multi-agent.md</a></td><td>Parallel Claude Code, Codex &amp; Antigravity across sibling Git worktrees &amp; Hub</td></tr>
+          <tr><td><a href="with/rex.md">brief/with/rex.md</a></td><td><strong>Rex</strong> multi-pane terminal + native OSC 7501 blocked/clear alerts</td></tr>
+          <tr><td><a href="agent-orchestration.md">brief/agent-orchestration.md</a></td><td>Integrating <code>c3agent</code>, <code>google/ax</code>, <code>agent-layers</code>, or multi-machine fleets</td></tr>
           <tr><td><a href="with/managed-agents.md">brief/with/managed-agents.md</a></td><td>Cloud-managed autonomous agents architecture proposal</td></tr>
-          <tr><td><a href="../docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md">docs/examples/walkthroughs/story-36-...md</a></td><td>Signed evidence, <code>cosign</code>/SPIFFE attestations, and OCI promotions</td></tr>
-          <tr><td><a href="../recipes/template.md">recipes/template.md</a></td><td>Standard recipe template for authoring new ConfigHub integration guides</td></tr>
+
+          <tr><td colspan="2" style="font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent);padding-top:0.95rem;">E · Kubernetes, GitOps fleets, OCI bundles &amp; auth</td></tr>
+          <tr><td><a href="with/helm-fleet.md">brief/with/helm-fleet.md</a></td><td>Repo uses <strong>Helm, Flux, Argo CD, or Sveltos</strong> (rendered diffs, overrides, OCI)</td></tr>
+          <tr><td><a href="../docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md">docs/examples/walkthroughs/story-36-...md</a></td><td>Signed evidence, <code>cosign</code>/SPIFFE attestations &amp; OCI promotions</td></tr>
+          <tr><td><a href="../auth.md">auth.md</a></td><td>Ed25519/X25519 keypair auth, self-hosted relays &amp; provisional hosted auth</td></tr>
+          <tr><td><a href="../recipes/template.md">recipes/template.md</a></td><td>Standard template for authoring new ConfigHub integration recipes</td></tr>
         </tbody>
       </table>
     </div>
