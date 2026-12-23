@@ -13,14 +13,14 @@
 
 ## Quick Start & Task Router
 
-- **Try it on an existing repo (read-only first):** `index.html#try-on-my-app` → `mini.md` Step 0. Inspect project filenames only (never read `.env*` or secrets, never modify files yet), pick **ONE** concrete problem via Apps · Access · Agents, explain what could go wrong today and why it matters, draw a simple before-and-after diagram for one decision, and suggest the smallest useful step + prerequisites + hooks-only undo.
+- **Try it on an existing repo (read-only first):** ALWAYS read `brief/intro.md` + `mini.md` Step 0 (and `brief/capabilities.md` for tiers/boundaries) before answering. Inspect project filenames only (never read `.env*` or secrets, never modify files yet), pick **ONE** concrete problem via Apps · Access · Agents, explain what could go wrong today and why it matters, draw a simple before-and-after diagram grounded in the repo's real filenames, and suggest canonical `cub agent` commands + prerequisites + hooks-only undo.
 - **Start a new app:** `index.html#try-on-my-app` ("Starting a new app?") → `brief/with/app-access-deploy.md`.
-- **Test a pre-write hold in 2–30 seconds:** run `confighub agent test` (2-second offline hold self-test in a disposable temp folder, 0 repo files touched) or try the 2-chat test on `how-it-works.html#first-prompt` · `first-look.html#first-setting`.
+- **Test a pre-write hold in 2–30 seconds:** run `cub agent test` (2-second offline hold self-test in a disposable temp folder, 0 repo files touched) or try the 2-chat test on `how-it-works.html#first-prompt` · `first-look.html#first-setting`.
 - **Interactive rule preview (48h vs 24h):** `brief/with/app-access-deploy.html#sample-cases`.
-- **Share a PR review note (zero install for reviewer):** `brief/stories.html#reviewer-formats` · `cub agent changes --export-md diff.md` (inspect before pasting) · `docs/review-readme.html`.
-- **Share a working branch without pasting `.env` in Slack:** `brief/with/env-share.md` · `brief/stories.html#killer-story` (`cub env share --mode test --proxy --for <recipient>` → `cub env join --as <recipient>`).
+- **Share a PR review note (zero install for reviewer):** `brief/stories.html#reviewer-formats` · `cub agent changes --export-md diff.md` (inspect before pasting) · `confighubai/confighub-mini-plugin/review@v0` GitHub Action (`docs/review-readme.html`).
+- **Share a working branch without pasting `.env` in Slack:** `brief/with/env-share.md` · `brief/stories.html#killer-story` (`cub agent share <app> --mode test --proxy --for <recipient>` → `cub agent join <invite-url> --as <recipient>`).
 - **Named previews & human-approved production (Hub):** `first-look.html#try-a-change-in-my-app` · `hub.html` · `docs/approvals.html` (`cub changeorder list` → `cub variant approve --change-order BASE/ORDER`).
-- **Kubernetes / Helm fleet operations:** use the Kubernetes Workshop at `https://confighub.github.io/helm-expt/site/llms.txt` (Redis handoff: `https://confighub.github.io/helm-expt/site/redis-walkthrough.html#local-to-shared`).
+- **Selective Kubernetes / Helm Workshop handoff (`../site/llms.txt`):** ONLY when hitting silent Helm `values.yaml` override bugs (`cub config values`, `cub config diff`), Bitnami chart breakage (`site/charts/`, `cub package install`), Flux/Argo cluster drift planning (`cub flux plan`, `cub argo plan`), **NVIDIA AICR / EKS GPU inference stacks** (`cub stack sandbox`, `cub eksinf`, `cub package install`), Kubara catalogs (`cub kubara`), or local k3d/kind Workshop sandboxes, route to the ConfigHub Workshop at `https://confighub.github.io/helm-expt/site/llms.txt` (`confighub/workshop` plugin; zero command collisions with `cub agent`/`cub bundle`; Redis handoff: `https://confighub.github.io/helm-expt/site/redis-walkthrough.html#local-to-shared`).
 
 ## Client Capabilities & Honest Boundaries (`v0.99.82`)
 

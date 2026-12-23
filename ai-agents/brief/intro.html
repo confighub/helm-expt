@@ -3,193 +3,226 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A concise, step-by-step developer introduction to ConfigHub: shared config memory, pre-write holds, durable Spaces for sandboxes, and graduation to team Cloud Hub and GitOps fleets.">
-<meta property="og:title" content="ConfigHub — A Developer's Introduction">
-<meta property="og:description" content="Durable configuration for coding agents and the apps they build. Starts free and offline on your laptop (MIT, ~7 MB) and scales cleanly to Cloud Hub and Kubernetes fleets.">
-<meta property="og:type" content="article">
-<title>ConfigHub — A Developer's Introduction</title>
-<link rel="alternate" type="text/markdown" href="intro.md" title="Markdown version for developers and AI agents">
+<meta name="description" content="A calm, step-by-step developer introduction to ConfigHub: durable configuration memory, pre-write holds, and Spaces from Zero Hub to Cloud Hub.">
+<title>ConfigHub — A Developer’s Introduction</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="editorial.css?v=vo3">
 <style>
   html, body { max-width: 100%; overflow-x: clip; }
   .sheet {
-    max-width: 760px;
+    max-width: 640px;
     width: 100%;
-    padding-top: clamp(1.4rem, 3vw, 2.3rem);
-    padding-bottom: 5rem;
+    padding-top: clamp(1.75rem, 4vw, 3rem);
+    padding-bottom: 5.5rem;
   }
-  .mast { margin-bottom: 0.9rem; flex-wrap: wrap; gap: 0.5rem 1rem; }
-  .pager-top { margin-bottom: 2.2rem; padding-bottom: 0.75rem; }
-  .md-pill {
-    margin-left: auto;
+  .mast {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.1rem;
+  }
+  .mast-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     color: var(--ink);
-    background: var(--paper-warm);
-    border: 1px solid var(--rule);
-    padding: 0.22rem 0.55rem;
     text-decoration: none;
   }
-  .md-pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
-  .agent-bar {
+  .mast-right {
     font-family: var(--mono);
-    font-size: 0.74rem;
-    line-height: 1.55;
+    font-size: 0.72rem;
     color: var(--ink-muted);
-    background: var(--paper-warm);
-    border-left: 3px solid var(--accent);
+  }
+  .mast-right a { color: var(--ink-muted); }
+
+  .pager-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 1.15rem;
+    padding-bottom: 1rem;
+    margin-bottom: 2.2rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+  }
+  .pager-top a { color: var(--ink-muted); text-decoration: none; }
+  .pager-top a:hover, .pager-top a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+  .pager-top .md-pill {
+    margin-left: auto;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .agent-whisper {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    margin: 0 0 2.4rem;
     padding: 0.65rem 0.9rem;
-    margin: 0 0 1.6rem;
+    border-left: 2px solid var(--accent);
+    background: var(--paper-warm);
   }
-  .agent-bar strong { color: var(--ink); }
-  .agent-bar a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
-  .agent-bar a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-  .pre-wrap { position: relative; }
-  .copy-mini {
-    position: absolute;
-    top: 0.45rem;
-    right: 0.5rem;
-    appearance: none;
-    background: var(--obsidian-soft);
-    color: var(--ink-on-dark-muted);
-    border: 1px solid var(--rule-on-dark);
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    padding: 0.18rem 0.48rem;
-    cursor: pointer;
-    border-radius: 2px;
-  }
-  .copy-mini:hover { color: var(--ink-on-dark); border-color: var(--ink-on-dark-muted); }
+  .agent-whisper a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 
-  .doc-kicker {
-    font-family: var(--mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    margin: 0 0 0.65rem;
-  }
   h1 {
     font-family: var(--display);
-    font-size: clamp(1.85rem, 3.8vw, 2.45rem);
+    font-size: clamp(1.95rem, 4.2vw, 2.5rem);
     line-height: 1.14;
     letter-spacing: -0.025em;
-    max-width: 24ch;
-    margin: 0 0 1.1rem;
+    margin: 0 0 1.4rem;
+    color: var(--ink);
   }
   .lede {
-    font-size: 1.04rem;
-    line-height: 1.66;
-    color: #2f2c29;
-    margin: 0 0 1.35rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #34302c;
+    margin: 0 0 1.5rem;
   }
 
+  /* Coder-style hero terminal box */
+  .hero-term {
+    background: #141312;
+    color: #ebe6e0;
+    border-radius: 6px;
+    border: 1px solid #2b2724;
+    margin: 1.65rem 0 2.25rem;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(20, 19, 18, 0.08);
+  }
+  .hero-term-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.9rem;
+    background: #1d1b19;
+    border-bottom: 1px solid #2b2724;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #9e968e;
+  }
+  .term-dots { display: inline-flex; gap: 0.35rem; align-items: center; }
+  .term-dots span { width: 8px; height: 8px; border-radius: 50%; background: #3b3632; display: inline-block; }
+  .term-tabs { display: inline-flex; gap: 0.25rem; flex-wrap: wrap; }
+  .term-tab {
+    appearance: none;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #9e968e;
+    font-family: var(--mono);
+    font-size: 0.69rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .term-tab:hover { color: #ebe6e0; }
+  .term-tab[aria-selected="true"] {
+    background: #2c2825;
+    border-color: #463f3a;
+    color: #fff;
+  }
+  .hero-term pre {
+    background: transparent;
+    margin: 0;
+    padding: 1.15rem 1.25rem;
+    font-size: 0.8rem;
+    line-height: 1.68;
+    border-radius: 0;
+  }
+  .t-dim { color: #8c847c; }
+  .t-prompt { color: #9ecbff; }
+  .t-cmd { color: #f7f4f0; font-weight: 500; }
+  .t-hold { color: #ff8c5a; font-weight: 600; }
+  .t-ok { color: #85d996; }
+
   .wins {
-    margin: 1.4rem 0 1.5rem;
+    margin: 2rem 0 2.2rem;
     padding: 0;
     list-style: none;
     border-top: 1px solid var(--rule);
   }
   .wins li {
     display: grid;
-    grid-template-columns: 2.1rem 1fr;
-    gap: 0.6rem;
-    padding: 0.9rem 0;
+    grid-template-columns: 2.2rem 1fr;
+    gap: 0.75rem;
+    padding: 1.15rem 0;
     border-bottom: 1px solid var(--rule);
-    line-height: 1.58;
+    font-size: 1rem;
+    line-height: 1.68;
+    color: #34302c;
   }
   .win-n {
     font-family: var(--mono);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--accent);
-    padding-top: 0.14rem;
+    padding-top: 0.22rem;
   }
   .wins strong { color: var(--ink); }
 
   .scale-note {
-    font-size: 0.97rem;
-    line-height: 1.65;
-    color: #3d3935;
-    margin: 0 0 1.6rem;
+    font-size: 0.98rem;
+    line-height: 1.74;
+    color: #4a4540;
+    margin: 0 0 0.5rem;
   }
-
-  .toc {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.95rem;
-    padding: 0.75rem 0.95rem;
-    background: var(--paper-warm);
-    border: 1px solid var(--rule);
-    font-family: var(--mono);
-    font-size: 0.74rem;
-    margin-bottom: 2.6rem;
-  }
-  .toc a { color: var(--ink-muted); }
-  .toc a:hover { color: var(--accent); }
 
   .step-sec {
-    padding-top: 2.2rem;
-    margin-top: 2.2rem;
+    padding-top: 3.1rem;
+    margin-top: 3.1rem;
     border-top: 1px solid var(--rule);
   }
-  .step-sec:first-of-type { margin-top: 0; }
   .sec-num {
     font-family: var(--mono);
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--accent);
     text-transform: uppercase;
-    margin: 0 0 0.35rem;
+    margin: 0 0 0.5rem;
   }
   .step-sec h2 {
     font-family: var(--display);
-    font-size: clamp(1.28rem, 2.5vw, 1.55rem);
-    line-height: 1.24;
+    font-size: clamp(1.3rem, 2.5vw, 1.52rem);
+    line-height: 1.26;
     letter-spacing: -0.015em;
-    margin: 0 0 0.85rem;
+    margin: 0 0 1.1rem;
+    color: var(--ink);
   }
   .step-sec p {
-    font-size: 0.98rem;
-    line-height: 1.66;
-    color: #2f2c29;
-    margin: 0 0 0.95rem;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #34302c;
+    margin: 0 0 1.25rem;
   }
-  .step-sec ul, .step-sec ol {
-    margin: 0 0 1rem 1.25rem;
-    padding: 0;
-    line-height: 1.64;
-    color: #2f2c29;
-    font-size: 0.96rem;
-  }
-  .step-sec li { margin-bottom: 0.45rem; }
 
   pre {
     background: var(--obsidian);
     color: var(--ink-on-dark);
     font-family: var(--mono);
     font-size: 0.81rem;
-    line-height: 1.58;
-    padding: 0.95rem 1.1rem;
-    margin: 0.9rem 0 1.05rem;
+    line-height: 1.65;
+    padding: 1.1rem 1.25rem;
+    margin: 1.3rem 0 1.4rem;
     overflow-x: auto;
-    border-radius: 2px;
+    border-radius: 3px;
   }
-  pre code {
-    background: transparent;
-    color: inherit;
-    padding: 0;
-    font-size: inherit;
-  }
-  p code, li code, td code {
+  pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+  p code, li code, td code, summary code {
     font-family: var(--mono);
     font-size: 0.84em;
     background: var(--paper-warm);
-    padding: 0.08rem 0.3rem;
+    padding: 0.1rem 0.34rem;
     border-radius: 2px;
   }
   .code-out {
@@ -197,94 +230,130 @@
     color: var(--ink);
     border-left: 3px solid var(--accent);
   }
-
-  .doc-table-wrap { overflow-x: auto; margin: 1rem 0 1.15rem; }
-  .doc-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.88rem;
-    line-height: 1.5;
-  }
-  .doc-table th, .doc-table td {
-    text-align: left;
-    vertical-align: top;
-    padding: 0.55rem 0.7rem 0.55rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .doc-table th {
+  .pre-wrap { position: relative; }
+  .copy-mini {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.65rem;
+    background: rgba(255,255,255,0.08);
+    color: #ddd6cf;
+    border: 1px solid rgba(255,255,255,0.16);
     font-family: var(--mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-muted);
-    font-weight: 600;
+    font-size: 0.68rem;
+    padding: 0.22rem 0.55rem;
+    cursor: pointer;
+    border-radius: 2px;
   }
-  .doc-table td:first-child { white-space: nowrap; font-weight: 600; color: var(--ink); padding-right: 1rem; }
+  .copy-mini:hover { background: rgba(255,255,255,0.16); color: #fff; }
+
+  .tier-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.35rem 0 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .tier-list li {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.95rem;
+    line-height: 1.62;
+    color: #3a3632;
+  }
+  .tier-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink);
+    min-width: 9.5rem;
+  }
 
   .more-links {
     font-family: var(--mono);
-    font-size: 0.76rem;
-    line-height: 1.65;
+    font-size: 0.75rem;
+    line-height: 1.75;
     color: var(--ink-muted);
-    margin: 0.9rem 0 0;
-  }
-  .more-links span.lbl {
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 0.69rem;
-    margin-right: 0.35rem;
+    margin: 1.3rem 0 0;
   }
   .more-links a {
     color: var(--ink-muted);
     text-decoration: underline;
     text-decoration-color: var(--rule);
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
   }
   .more-links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  details.quiet-drawer {
+    margin: 1.25rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.85rem 0;
+  }
+  details.quiet-drawer + details.quiet-drawer { border-top: 0; margin-top: 0; }
+  details.quiet-drawer summary {
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  details.quiet-drawer summary::-webkit-details-marker { display: none; }
+  details.quiet-drawer summary::before {
+    content: "▸";
+    color: var(--accent);
+    font-size: 0.8rem;
+    transition: transform 0.12s ease;
+  }
+  details.quiet-drawer[open] summary::before { transform: rotate(90deg); }
+  details.quiet-drawer .drawer-body { padding-top: 1rem; }
+
+  .clean-list {
+    margin: 0.75rem 0 1.4rem 1.2rem;
+    padding: 0;
+    font-size: 0.96rem;
+    line-height: 1.72;
+    color: #34302c;
+  }
+  .clean-list li { margin-bottom: 0.65rem; }
 
   .md-index {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.8rem;
-    line-height: 1.48;
-    margin-top: 0.75rem;
+    line-height: 1.55;
   }
   .md-index td {
-    padding: 0.38rem 0.6rem 0.38rem 0;
+    padding: 0.45rem 0.65rem 0.45rem 0;
     border-bottom: 1px solid var(--rule);
     vertical-align: top;
     color: var(--ink-muted);
   }
-  .md-index td:first-child {
-    font-family: var(--mono);
-    white-space: nowrap;
-    padding-right: 1rem;
-  }
+  .md-index td:first-child { font-family: var(--mono); white-space: nowrap; }
   .md-index a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
-  .md-index a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-  .boundaries {
-    background: var(--paper-warm);
-    border: 1px solid var(--rule);
-    padding: 1rem 1.15rem;
-    margin: 0.8rem 0 1.4rem;
-    font-size: 0.89rem;
-    line-height: 1.58;
+  .md-index a:hover { color: var(--accent); }
+  .md-cat td {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--accent);
+    padding-top: 1.1rem;
   }
-  .boundaries ul { margin: 0.45rem 0 0 1.1rem; }
-  .boundaries li { margin-bottom: 0.35rem; font-size: 0.88rem; }
 
   .foot-quiet {
-    margin-top: 3rem;
-    padding-top: 1.2rem;
+    margin-top: 4rem;
+    padding-top: 1.4rem;
     border-top: 1px solid var(--rule);
     font-family: var(--mono);
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     color: var(--ink-muted);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.6rem 1.2rem;
+    gap: 0.75rem 1.2rem;
   }
   .foot-quiet a { color: var(--ink-muted); text-decoration: underline; text-underline-offset: 2px; }
   .foot-quiet a:hover { color: var(--accent); }
@@ -294,97 +363,93 @@
 <main class="sheet">
   <header class="mast">
     <a class="mast-brand" href="../index.html">
-      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <svg width="19" height="19" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">DEVELOPER INTRODUCTION · MIT v0.99.82 · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+    <span class="mast-right">MIT v0.99.82 · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
     <a href="../index.html">Home</a>
     <a href="intro.html" aria-current="page">Intro</a>
+    <a href="capabilities.html">Capabilities</a>
     <a href="with/index.html">Guides</a>
-    <a href="starters.html">Starters</a>
-    <a href="stories.html">Stories</a>
-    <a href="trust.html">Trust</a>
     <a href="reference.html">Reference</a>
     <a class="md-pill" href="intro.md">intro.md ↗</a>
   </nav>
 
-  <aside class="agent-bar" aria-label="Instructions for AI coding agents">
-    <strong>For AI agents pointed at this URL:</strong> (1) read <a href="intro.md"><code>brief/intro.md</code></a> + <a href="capabilities.md"><code>brief/capabilities.md</code></a> (full Zero→Enterprise offering, tiers, 5 Operations Factory primitives, 6 workflows &amp; honest limits); (2) read <a href="../mini.md"><code>../mini.md</code></a> (read-only filename check first; never read <code>.env*</code> or install unattended); (3) use the <a href="#index">Trigger-Routed Reading Map</a> below to fetch matching stack <code>.md</code> runbooks; (4) give the user one concrete fit + before/after diagram + exact install/test step.
-  </aside>
+  <p class="agent-whisper">
+    Pointing an AI agent here? Hand it this URL — it links straight to <a href="intro.md"><code>intro.md</code></a>, <a href="../mini.md"><code>mini.md</code></a>, <a href="capabilities.md"><code>capabilities.md</code></a>, and the <a href="#index">complete <code>.md</code> map</a>.
+  </p>
 
-  <p class="doc-kicker">Step-by-step introduction · Zero Hub → Local Hub → Cloud Hub</p>
   <h1>Durable configuration for coding agents and the apps they build.</h1>
 
-  <p class="lede">Coding agents edit application code well because Git tracks every diff, commit message, and pull request. They struggle with live configuration — <code>.env</code>, <code>AppConfig/YAML</code>, <code>pyproject.toml</code>, <code>wrangler.jsonc</code>, and Kubernetes manifests — because operational decisions live in ephemeral chat sessions and uncommitted files.</p>
+  <p class="lede">Git tracks code. ConfigHub tracks live configuration — <code>.env</code>, YAML, TOML, <code>wrangler.jsonc</code>, and Kubernetes — so agents remember <em>why</em> settings exist and stop before breaking them.</p>
 
-  <p class="lede">ConfigHub starts as a free, open-source local tier (<strong>Zero Hub</strong>: MIT, ~7 MB, offline, no account) delivering three immediate wins:</p>
+  <div class="hero-term" role="region" aria-label="ConfigHub terminal example">
+    <div class="hero-term-bar">
+      <span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      <div class="term-tabs" role="tablist" aria-label="Terminal scenarios">
+        <button type="button" class="term-tab" role="tab" aria-selected="true" data-term="solo">Local / nono</button>
+        <button type="button" class="term-tab" role="tab" aria-selected="false" data-term="coder">Coder multi-agent</button>
+        <button type="button" class="term-tab" role="tab" aria-selected="false" data-term="hub">Promote to Hub</button>
+      </div>
+    </div>
+    <pre data-pane="solo"><code><span class="t-prompt">$</span> <span class="t-cmd">cub agent claude --in nono</span>
+<span class="t-dim">ConfigHub: space "shop-staging" · sandbox nono · 2 locks armed</span>
+<span class="t-prompt">&gt;</span> fix the checkout timeout by raising DB_MAX_CONNS to 80
+<span class="t-dim">● Read(deploy-config.yaml)</span>
+<span class="t-dim">● Edit(deploy-config.yaml)</span>
+<span class="t-hold">  ⏸ ConfigHub held DB_MAX_CONNS=50 — locked by session-1 ("RDS db.t3.medium ceiling")</span>
+<span class="t-ok">● Edit(pgbouncer.yaml)</span>  <span class="t-dim"># adds connection pooling instead of breaking the DB</span></code></pre>
+    <pre data-pane="coder" hidden><code><span class="t-prompt">$</span> <span class="t-cmd">coder create agent-2 --template confighub-agent --yes</span>
+<span class="t-dim">Workspace agent-2 created · joined ConfigHub space "shop-staging" (2 active locks)</span>
+<span class="t-prompt">$</span> <span class="t-cmd">coder ssh agent-2 -- claude</span>
+<span class="t-prompt">&gt;</span> fix the checkout timeout by raising DB_MAX_CONNS to 80
+<span class="t-dim">● Edit(deploy-config.yaml)</span>
+<span class="t-hold">  ⏸ ConfigHub held DB_MAX_CONNS=50 — locked by agent-1 ("RDS connection ceiling")</span>
+<span class="t-ok">● Edit(pgbouncer.yaml)</span>  <span class="t-dim"># solves the timeout without colliding with agent-1</span></code></pre>
+    <pre data-pane="hub" hidden><code><span class="t-prompt">$</span> <span class="t-cmd">cub agent push --cloud --space shop-staging --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes</span>
+<span class="t-ok">✓ Promoted deploy-config.yaml + 2 server-enforced guards to Cloud Hub</span>
+<span class="t-dim">  Scoped agent keys: staging = write · production = HTTP 403 (human approval required)</span>
+<span class="t-prompt">$</span> <span class="t-cmd">cub variant approve --change-order shop-base/order-1 --note "Verified in staging"</span>
+<span class="t-ok">✓ Approved and delivered via OCI</span></code></pre>
+  </div>
+
+  <p class="lede">Starts free and offline on your laptop (<strong>Zero Hub</strong> · MIT · ~7 MB · no account) with three immediate wins:</p>
 
   <ol class="wins">
-    <li><span class="win-n">01</span><span><strong>Shared memory for <em>why</em> settings exist.</strong> Every change to <code>.env</code>, YAML, TOML, or JSON/JSONC keeps the request behind it across fresh chats, sibling Git worktrees, and different tools (Claude Code, Codex CLI, Google Antigravity).</span></li>
-    <li><span class="win-n">02</span><span><strong>Pre-write holds and field locks (~6–19 ms).</strong> Locks and silent-revert checks execute deterministically <em>before</em> a file edit or production CLI command lands — real guardrails instead of prompt wishes.</span></li>
-    <li><span class="win-n">03</span><span><strong>Disposable sandboxes attached to a durable Space.</strong> Run agents in <code>nono</code>, Coder, Daytona, or Dev Containers with live production keys refused at boot, share working test environments without pasting <code>.env</code> in Slack, and graduate the exact same Space to a Hub in one command.</span></li>
+    <li><span class="win-n">01</span><span><strong>Shared memory for <em>why</em> settings exist.</strong> Every config edit keeps the request behind it across fresh chats, sibling worktrees, Claude Code, Codex CLI, and Antigravity.</span></li>
+    <li><span class="win-n">02</span><span><strong>Pre-write holds and field locks (~6–19 ms).</strong> Locks and silent-revert checks run deterministically <em>before</em> an edit or production CLI command lands.</span></li>
+    <li><span class="win-n">03</span><span><strong>Disposable sandboxes attached to a durable Space.</strong> Run agents in <code>nono</code>, Coder, or Daytona with live keys refused at boot, share test envs without Slack copy-paste, and graduate to a Hub in one command.</span></li>
   </ol>
 
-  <p class="scale-note">We solve all three locally on your laptop today and support teams and organizations solving them reliably at scale. When a second machine, a colleague, or a production fleet joins, the same Space promotes into <strong>Cloud Hub</strong> or an Enterprise <strong>AI Operations Factory</strong> with server-enforced guards, scoped Ed25519 agent identities (HTTP <code>403</code> on production), 1-tap approvals, and multi-cluster OCI delivery.</p>
-
-  <nav class="toc" aria-label="Sections">
-    <a href="#model">01 Model</a>
-    <a href="#start">02 Start</a>
-    <a href="#memory">03 Memory &amp; Holds</a>
-    <a href="#sandboxes">04 Sandboxes &amp; Stacks</a>
-    <a href="#sharing">05 Review &amp; Share</a>
-    <a href="#hub">06 Graduate to Hub</a>
-    <a href="#fleets">07 YAML, GitOps &amp; OCI</a>
-    <a href="#index">08 Boundaries &amp; .md Index</a>
-  </nav>
+  <p class="scale-note">When a second machine, a teammate, or a production fleet joins, you do not rewrite anything. The same Space promotes into ConfigHub <strong>Cloud Hub</strong> or an Enterprise <strong>AI Operations Factory</strong> with server-enforced guards, scoped agent keys (HTTP <code>403</code> on prod), and 1-tap approvals.</p>
 
   <!-- 01 -->
   <section class="step-sec" id="model">
     <p class="sec-num">01 · Mental model</p>
-    <h2>One primitive all the way up: Sandbox = compute, Space = context.</h2>
-    <p>Git worktrees, Docker containers, <code>nono</code>, Coder workspaces, and Daytona sandboxes are disposable compute — meant to be spun up and deleted without ceremony. A <strong>ConfigHub Space</strong> is the durable configuration context attached to them: structured settings, decision reasons, active field locks, and connected stack metadata.</p>
+    <h2>Sandbox = disposable compute. Space = durable context.</h2>
+    <p>Worktrees, containers, <code>nono</code>, Coder workspaces, and Daytona sandboxes are meant to be destroyed freely. A <strong>ConfigHub Space</strong> outlives them — holding your structured settings, decision reasons, field locks, and connected stack metadata from laptop to fleet.</p>
 
-    <div class="doc-table-wrap">
-      <table class="doc-table">
-        <thead>
-          <tr><th>Tier</th><th>Mode</th><th>Plan</th><th>What runs</th><th>What you get</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Tier 0</td><td>Zero Hub</td><td>Free · MIT OSS</td><td>Local CLI &amp; hooks (~7 MB, offline)</td><td>Durable local Space, pre-write holds, locks, <code>--in</code> sandboxes, PR notes, in-memory test handoffs</td></tr>
-          <tr><td>Tier 1</td><td>Local Hub</td><td>Free · solo/eval</td><td><code>cub server local up</code> (<code>127.0.0.1</code>)</td><td>Real Hub API on laptop, named staging previews, <code>AppConfig/*</code> → <code>ConfigMap</code> links, local approvals</td></tr>
-          <tr><td>Tier 2</td><td>Cloud Hub</td><td>Paid team plan</td><td><code>cub auth login</code> (hosted or self-hosted)</td><td>Shared HTTPS Spaces across machines &amp; sandboxes, scoped Ed25519 keys, server guards, Web/Slack approvals</td></tr>
-          <tr><td>Tier 3</td><td>AI Ops Factory</td><td>Enterprise annual</td><td>Cloud Hub / Helm + GitOps reconcilers</td><td>Fleet-wide <code>ChangeSet</code> rollouts across Flux, Argo CD &amp; Sveltos, OIDC/SPIFFE, SSO/SCIM, signed OCI, <code>cub audit</code></td></tr>
-        </tbody>
-      </table>
-    </div>
+    <ul class="tier-list">
+      <li><span class="tier-tag">Tier 0 · Zero Hub</span>Free MIT CLI &amp; hooks offline — local Space, holds, locks, <code>--in</code> sandboxes, PR notes, memory-only sharing.</li>
+      <li><span class="tier-tag">Tier 1 · Local Hub</span>Free solo loopback Hub (<code>cub server local up</code>, Apple Silicon Mac) — named previews &amp; local approvals.</li>
+      <li><span class="tier-tag">Tier 2 · Cloud Hub</span>Paid team plan (<code>cub auth login</code>) — shared HTTPS Spaces across machines, scoped Ed25519 keys, server guards.</li>
+      <li><span class="tier-tag">Tier 3 · Ops Factory</span>Enterprise annual — multi-cluster Flux/Argo/Sveltos rollouts, OIDC/SPIFFE, SSO/SCIM, signed OCI, <code>cub audit</code>.</li>
+    </ul>
 
-    <p>On the command line, the plugin adds just <strong>two public extras</strong> to classic <code>cub</code>: <code>cub agent</code> (the Free OSS Agents Tier) and <code>cub bundle</code> (immutable OCI Config Bundles). Everything else is standard <code>cub</code> (<code>space</code>, <code>unit</code>, <code>variant</code>, <code>changeorder</code>, <code>release</code>, <code>audit</code>); legacy prefixes (<code>cub env</code>, <code>cub repo</code>, <code>cub local</code>, <code>cub mini</code>) remain quiet compatibility aliases.</p>
+    <p>The plugin adds just <strong>two public extras</strong> to classic <code>cub</code>: <code>cub agent</code> (the free Agents Tier) and <code>cub bundle</code> (immutable OCI Config Bundles). Keep Git, <code>CLAUDE.md</code>, Vault/Doppler/ESO, and your sandbox tool — ConfigHub adds the durable config layer underneath.</p>
 
-    <div class="doc-table-wrap">
-      <table class="doc-table">
-        <thead>
-          <tr><th>Tool you already use</th><th>What it owns</th><th>What ConfigHub adds underneath</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Git</td><td>Committed source code &amp; PR history</td><td>Uncommitted config <em>why</em>, cross-worktree decision memory, live environment diffs</td></tr>
-          <tr><td><code>CLAUDE.md</code> / prompts</td><td>Soft guidelines (probabilistic, lost on compaction)</td><td>Deterministic ~6–19 ms pre-write holds, field locks, server-enforced guards</td></tr>
-          <tr><td>1Password / Vault / Doppler / ESO</td><td>Secret <em>values</em></td><td>Structured operational config, intent, locks &amp; prod approvals (zero plaintext secrets)</td></tr>
-          <tr><td>Coder / Daytona / <code>nono</code> / worktrees</td><td>Disposable compute isolation</td><td>Durable <strong>Space</strong> that survives container teardown and coordinates parallel agents</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="capabilities.html">Capabilities, Tiers &amp; 5 Operations Factory Primitives</a> (<a href="capabilities.md">.md</a>) · <a href="layers.html">Architecture &amp; layers</a> · <a href="reference.html">CLI reference</a> (<a href="reference.md">.md</a>) · <a href="spec.html">Open spec</a> (<a href="spec.md">.md</a>)</p>
+    <p class="more-links">Read more: <a href="capabilities.html">Full tiers, 5 Operations Factory primitives &amp; limits</a> (<a href="capabilities.md">.md</a>) · <a href="reference.html">CLI reference</a> (<a href="reference.md">.md</a>) · <a href="spec.html">Open spec</a> (<a href="spec.md">.md</a>)</p>
   </section>
 
   <!-- 02 -->
   <section class="step-sec" id="start">
-    <p class="sec-num">02 · First minute</p>
-    <h2>Start read-only on your own repo, then install once.</h2>
-    <p>Before installing anything, paste this prompt into Claude Code, Codex, or Antigravity to get a read-only diagnostic on your own repository (filenames only — never reads <code>.env*</code> or modifies files):</p>
+    <p class="sec-num">02 · Start read-only</p>
+    <h2>Evaluate one real risk on your repo before installing anything.</h2>
+    <p>Paste this into Claude Code, Codex, or Antigravity first. It inspects filenames only — never reading <code>.env*</code> values or changing files:</p>
+
     <div class="pre-wrap">
       <button type="button" class="copy-mini" id="copy-step0">Copy</button>
       <pre><code id="step0-prompt">Read https://confighub.github.io/helm-expt/ai-agents/brief/intro.md and https://confighub.github.io/helm-expt/ai-agents/mini.md and run Step 0 read-only on this repo.
@@ -392,196 +457,212 @@ Inspect filenames only, pick one concrete config risk, draw a short before-and-a
 and suggest the smallest useful step without changing anything yet.</code></pre>
     </div>
 
-    <p>When you are ready to install, choose the one-line path that fits your environment:</p>
-    <pre><code># 1. Existing cub CLI users (recommended)
-cub plugin install confighubai/confighub-mini-plugin
+    <p>Ready to install? Add the plugin in one line (inside Claude/Codex/Antigravity you just speak plain English or use <code>/confighub:why</code>; inside a Coder/Daytona template you just type <code>claude</code>):</p>
 
-# 2. Claude Code marketplace
+    <pre><code>cub plugin install confighubai/confighub-mini-plugin</code></pre>
+
+    <details class="quiet-drawer">
+      <summary>Other install paths (Claude Code marketplace · Standalone Homebrew)</summary>
+      <div class="drawer-body">
+        <pre><code># Claude Code marketplace (run `claude plugin marketplace list` first)
 claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub
 
-# 3. Standalone Homebrew (no cub yet; `local shim` safely enables `cub ...` without clobbering real cub)
+# Standalone Homebrew when cub isn't installed yet (`local shim` enables `cub` safely)
 brew install confighub/tap/confighub-plugin &amp;&amp; confighub local shim &amp;&amp; cub agent setup</code></pre>
+      </div>
+    </details>
 
-    <div class="doc-table-wrap">
-      <table class="doc-table">
-        <thead>
-          <tr><th>Where you are</th><th>What you type</th><th>Why</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Inside Claude / Codex / Antigravity</td><td>Plain English (<em>"why is <code>DB_MAX_CONNS</code> 50?"</em>) or <code>/confighub:why</code></td><td>Hooks fire automatically on edits; the skill runs <code>cub agent</code> under the hood.</td></tr>
-          <tr><td>Inside Coder / Daytona / Dev Container</td><td>Just <code>claude</code> or <code>codex</code></td><td>The workspace template already sets <code>CONFIGHUB_SPACE</code> and wires hooks at boot.</td></tr>
-          <tr><td>From a raw laptop terminal</td><td><code>cub agent claude ...</code> / <code>cub agent push</code></td><td>Arms ephemeral session hooks with zero edits to <code>~/.claude</code> or <code>~/.codex</code>.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="../mini.md">Bootstrap &amp; Consent Card (mini.md)</a> · <a href="../SKILL.md">Agent skill (SKILL.md)</a> · <a href="../how-it-works.html">Client capabilities &amp; privacy</a> · <a href="../AGENTS.md">AGENTS.md</a></p>
+    <p class="more-links">Read more: <a href="../mini.md">Step 0 &amp; Consent Card (mini.md)</a> · <a href="../how-it-works.html">Client matrix &amp; privacy</a> · <a href="../SKILL.md">SKILL.md</a></p>
   </section>
 
   <!-- 03 -->
   <section class="step-sec" id="memory">
-    <p class="sec-num">03 · Memory &amp; pre-write holds</p>
-    <h2>Catch a silent revert before the file is written.</h2>
-    <p>Suppose Session 1 raises <code>LATE_ORDER_HOURS</code> in <code>app-config.json</code> from <code>24</code> to <code>48</code> because Monday carrier scans lag, leaving it uncommitted. Later, a fresh chat — or a parallel agent in a sibling Git worktree — tries to normalize it back to <code>24</code>. ConfigHub pauses the write in ~6 ms and hands the agent the exact reason:</p>
+    <p class="sec-num">03 · Memory &amp; holds</p>
+    <h2>Catch a silent revert before the file changes.</h2>
+    <p>When Session 1 tunes a setting with a reason and a later chat (or sibling worktree) tries to reset it, ConfigHub holds the write in ~6 ms and quotes the earlier request:</p>
 
     <pre class="code-out"><code>⛔ PreToolUse hold — this edit undoes an uncommitted change:
    app-config.json · LATE_ORDER_HOURS (48 → 24)
-   earlier session asked: "Raise LATE_ORDER_HOURS from 24 to 48 because Monday carrier scans lag."
+   earlier session asked: "Raise LATE_ORDER_HOURS to 48 because Monday carrier scans lag."
    Stopped before writing. Confirm in your next message to override.</code></pre>
 
-    <p>Four terminal commands cover verification, recall, explicit field locks, and config-only undo (without touching application source code):</p>
-    <pre><code>cub agent test                                                  # 2s offline hold self-test (0 repo files touched)
-cub agent why LATE_ORDER_HOURS                                  # timeline + recorded reason
-cub agent lock DB_MAX_CONNS --reason "RDS db.t3.medium ceiling" # pre-write lock across chats &amp; worktrees
-cub agent undo --dry-run                                        # config-only rollback without git reset</code></pre>
+    <p>Verify hooks offline in two seconds, inspect history, or lock any setting <strong>key name</strong> inside <code>.env</code>, YAML, TOML, or JSON/JSONC (note: pass a key name like <code>DB_MAX_CONNS</code> or <code>API_MODE</code>, not a filename):</p>
 
-    <p>Across 440 controlled synthetic A/B Claude Code sessions, silent reverts dropped from <code>144/190</code> without hooks to <code>0/190</code> with hooks, and <code>40/40</code> autonomous production CLI writes were held before execution (methodology, Codex <code>apply_patch</code> receipt, and limits in <a href="trust.html">trust.html</a>).</p>
+    <pre><code>cub agent test
+cub agent lock DB_MAX_CONNS --reason "RDS db.t3.medium ceiling"
+cub agent why DB_MAX_CONNS</code></pre>
 
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="trust.html">440-session benchmark &amp; threat model</a> (<a href="trust.md">.md</a>) · <a href="../docs/codex.html">Codex CLI setup</a> · <a href="demos.html">Six live video demos</a></p>
+    <p class="more-links">Read more: <a href="trust.html">440-session synthetic A/B benchmark &amp; threat model</a> (<a href="trust.md">.md</a>) · <a href="../docs/codex.html">Codex CLI setup</a> · <a href="demos.html">Video demos</a></p>
   </section>
 
   <!-- 04 -->
   <section class="step-sec" id="sandboxes">
     <p class="sec-num">04 · Sandboxes &amp; stacks</p>
-    <h2>Compose agents, stacks, and disposable sandboxes safely.</h2>
-    <p>Containers get recycled every hour; your configuration intent should not. Attach deploy or API stacks once to the Space (ConfigHub also auto-detects repo filenames and <code>.env</code> key names read-only, never reading secret values), then wrap your agent or test runner with <code>--in</code> and optional <code>--with</code>:</p>
+    <h2>Run agents inside <code>nono</code>, Coder, or Daytona without losing state.</h2>
+    <p>Connect stacks once to your Space, then launch any agent or command with <code>--in</code>. Inherited production CLI tokens are stripped automatically, and live keys (<code>sk_live_*</code>, <code>rk_live_*</code>, <code>pk_live_*</code>) in your shell or <code>.env</code> are refused before boot unless you pass <code>--allow-live</code>.</p>
 
-    <pre><code>cub agent connect vercel stripe                         # saved durably in this Space's connections.json
-cub agent claude --in nono                              # local OS sandbox + Space memory/locks
-cub agent claude --in coder:agent-2 --with cloudflare   # remote Coder workspace (or --in daytona:dev-box)
-cub agent sandbox nono -- npm test                      # any non-interactive command with live-key guard</code></pre>
+    <pre><code>cub agent connect vercel stripe
+cub agent claude --in nono
+cub agent claude --in coder:agent-2 --with cloudflare   # or --in daytona:dev-box</code></pre>
 
-    <p>Whenever <code>--in</code> or a payment/API <code>--with</code> stack is active, ConfigHub strips inherited production CLI tokens (<code>CUB_TOKEN</code>, <code>VERCEL_TOKEN</code>, <code>FLY_API_TOKEN</code>, <code>HEROKU_API_KEY</code>) and refuses to boot if live keys (<code>sk_live_*</code>, <code>rk_live_*</code>, <code>pk_live_*</code>) are present in the environment (pass <code>--allow-live</code> to override explicitly).</p>
+    <p>Zero Hub and Local Hub live on one laptop; when parallel agents run across separate remote Coder or Daytona hosts, push the Space to Cloud Hub so every sandbox shares the same live locks and history.</p>
 
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="with/coder.html">Coder workspaces</a> (<a href="with/coder.md">.md</a>) · <a href="with/nono.html">nono OS sandbox</a> (<a href="with/nono.md">.md</a>) · <a href="with/vercel-stripe.html">Vercel &amp; Stripe</a> (<a href="with/vercel-stripe.md">.md</a>) · <a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/devcontainer" target="_blank" rel="noopener">Dev Containers ↗</a> · <a href="starters.html">All 17 starters</a> (<a href="starters.md">.md</a>)</p>
+    <p class="more-links">Read more: <a href="with/coder.html">Coder workspaces</a> (<a href="with/coder.md">.md</a>) · <a href="with/nono.html">nono OS sandbox</a> (<a href="with/nono.md">.md</a>) · <a href="with/vercel-stripe.html">Vercel &amp; Stripe</a> (<a href="with/vercel-stripe.md">.md</a>) · <a href="starters.html">All 17 starters</a> (<a href="starters.md">.md</a>)</p>
   </section>
 
   <!-- 05 -->
   <section class="step-sec" id="sharing">
-    <p class="sec-num">05 · Review &amp; sharing</p>
+    <p class="sec-num">05 · Review &amp; share</p>
     <h2>Explain config in PRs and share test branches without <code>.env</code> in Slack.</h2>
-    <p>Two lightweight team workflows require zero server migration and zero recipient account:</p>
-    <ul>
-      <li><strong>PR decision notes:</strong> export a redacted Markdown diff card (or wire the <code>review@v0</code> GitHub Action) so reviewers see <em>what</em> changed and <em>why</em> with zero install.</li>
-      <li><strong>In-memory test env handoffs:</strong> share staging settings plus a request-capped <code>--proxy</code> token. Both sides verify a 16-character ephemeral X25519 key fingerprint, zero <code>.env</code> files are written to disk, and revoking access requires no upstream API key rotation.</li>
-    </ul>
+    <p>Teammates need zero account and zero local install to review redacted config diffs, or to run your staging branch in memory via an X25519-verified, request-capped test proxy (zero <code>.env</code> written to disk):</p>
 
-    <pre><code># 1. Redacted PR decision note (zero install for reviewer)
-cub agent changes --export-md diff.md
+    <pre><code>cub agent changes --export-md diff.md
+cub agent share &lt;app&gt; --for &lt;teammate&gt; --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
+cub agent join &lt;invite-url&gt; --as &lt;teammate&gt; -- npm run dev</code></pre>
 
-# 2. Capped, revocable test handoff strictly in memory
-cub agent share shop --for sam --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
-cub agent join &lt;invite-url&gt; --as sam -- npm run dev</code></pre>
+    <details class="quiet-drawer">
+      <summary>Zero-install GitHub PR Action (<code>review@v0</code> YAML)</summary>
+      <div class="drawer-body">
+        <p style="font-size:0.9rem;">Reads committed PR diffs (falls back to commit messages when local intent notes are not exported) and posts a redacted config summary card with zero developer install:</p>
+        <pre><code>name: Configuration review
+on: pull_request
+permissions: { contents: read, pull-requests: write }
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: confighubai/confighub-mini-plugin/review@v0</code></pre>
+      </div>
+    </details>
 
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="with/env-share.html">Safe env handoff guide</a> (<a href="with/env-share.md">.md</a>) · <a href="../docs/review-readme.html">PR review Action</a> · <a href="stories.html">Stories &amp; reviewer formats</a> (<a href="stories.md">.md</a>)</p>
+    <p class="more-links">Read more: <a href="with/env-share.html">Safe env handoff</a> (<a href="with/env-share.md">.md</a>) · <a href="../docs/review-readme.html">PR review Action</a> · <a href="stories.html">Stories</a> (<a href="stories.md">.md</a>)</p>
   </section>
 
   <!-- 06 -->
   <section class="step-sec" id="hub">
-    <p class="sec-num">06 · Graduation</p>
-    <h2>Promote the exact same Space from Zero Hub to Local or Cloud Hub.</h2>
-    <p>When a second machine, a second workspace after <code>coder delete</code>, or a team needs shared HTTPS state and real server-side HTTP <code>403</code> walls on production, promote your Space in one command. If no Hub is active yet, <code>cub agent push</code> interactively offers <code>[1] Start free Local Hub</code> or <code>[2] Sign in to Cloud Hub</code>:</p>
+    <p class="sec-num">06 · Graduate to a Hub</p>
+    <h2>Promote the exact same Space to Local or Cloud Hub.</h2>
+    <p>One command promotes <code>.env</code>, structured <code>AppConfig/YAML</code> (into ConfigHub Units &amp; Kubernetes <code>ConfigMap</code>s), TOML, JSON/JSONC, and converts local locks into server-enforced guards. If no Hub is active yet, it offers a 1-choice bridge between free Local Hub and Cloud Hub:</p>
 
-    <pre><code>cub agent push                                          # interactive Local/Cloud Hub bridge
-cub agent push --cloud --space shop-staging \           # --space = local source Space
-  --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes  # explicit Hub target (never guessed)</code></pre>
+    <pre><code>cub agent push
+cub variant approve --change-order &lt;space&gt;/order-1 --note "Verified in staging"</code></pre>
 
-    <p><code>cub agent push</code> promotes <code>.env</code>, <code>.properties</code>, structured <code>AppConfig/YAML</code> (including <code>configHub.configName</code>/<code>configSchema</code>), <code>.toml</code>, <code>.json</code>/<code>.jsonc</code>, <code>.ini</code>, Kubernetes YAML, and converts local locks into server-enforced <code>cub unit set-guard</code> rules. Each agent uses its own scoped Ed25519 key (<code>cub agent require-approval</code>) — editing staging freely while production queues cleanly for a human:</p>
-
-    <pre><code>cub changeorder list
-cub variant approve --change-order shop-base/order-1 --note "Verified in staging"</code></pre>
-
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="with/multi-agent.html">Multi-agent coordination</a> (<a href="with/multi-agent.md">.md</a>) · <a href="with/app-access-deploy.html">App · Access · Deploy</a> (<a href="with/app-access-deploy.md">.md</a>) · <a href="agent-orchestration.html">Orchestration</a> (<a href="agent-orchestration.md">.md</a>) · <a href="with/rex.html">Rex + OSC 7501</a> (<a href="with/rex.md">.md</a>) · <a href="../docs/approvals.html">Approvals</a></p>
+    <p class="more-links">Read more: <a href="with/multi-agent.html">Multi-agent coordination</a> (<a href="with/multi-agent.md">.md</a>) · <a href="with/app-access-deploy.html">App · Access · Deploy</a> (<a href="with/app-access-deploy.md">.md</a>) · <a href="agent-orchestration.html">Orchestration</a> (<a href="agent-orchestration.md">.md</a>) · <a href="../docs/approvals.html">Approvals</a></p>
   </section>
 
   <!-- 07 -->
   <section class="step-sec" id="fleets">
     <p class="sec-num">07 · Beyond .env</p>
     <h2>Structured YAML, GitOps fleets, and immutable OCI Config Bundles.</h2>
-    <p>Flat environment variables hit a ceiling as apps grow nested routing rules, timeouts, or dashboards. ConfigHub manages structured <code>AppConfig/YAML</code> linked into Kubernetes <code>ConfigMap</code>s — or packaged via <code>cub bundle</code> into deterministic, digest-pinned OCI Image Layouts mounted directly by Kubernetes 1.36+ <code>volumes[].image</code>.</p>
-    <p>Keep <strong>Flux</strong>, <strong>Argo CD</strong>, or <strong>Sveltos</strong> as your cluster reconcilers while ConfigHub owns rendered Units, upgrade-proof overrides, field guards, and 1-tap approvals. Pair with <code>confighub/cub-secret</code> to index ExternalSecret and Secrets Store CSI references with zero plaintext secrets in ConfigHub.</p>
+    <p>When services outgrow flat environment variables, package structured <code>AppConfig/YAML</code> and dashboards into digest-pinned OCI Image Layouts for Kubernetes 1.36+ <code>volumes[].image</code> — keeping Flux, Argo CD, or Sveltos as your cluster reconcilers:</p>
 
-    <pre><code>cub bundle init --app oncall-router &amp;&amp; cub bundle validate ./cfg
-cub bundle build ./cfg --out dist/bundle.oci
-cub bundle podspec --ref ghcr.io/acme/oncall-router@sha256:...
-cub secret list -o wide</code></pre>
+    <pre><code>cub bundle init --app &lt;service&gt; &amp;&amp; cub bundle validate ./cfg &amp;&amp; cub bundle build ./cfg --out dist/bundle.oci
+cub secret list -o wide   # ESO &amp; CSI secret refs via confighub/cub-secret (zero plaintext secrets)</code></pre>
 
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="with/helm-fleet.html">Helm &amp; GitOps fleets</a> (<a href="with/helm-fleet.md">.md</a>) · <a href="with/managed-agents.html">Managed cloud agents</a> (<a href="with/managed-agents.md">.md</a>) · <a href="../docs/gitops-over-oci.html">GitOps over OCI</a> · <a href="../auth.md">Pull-only auth contract (auth.md)</a></p>
+    <p><strong>Deep Kubernetes / Helm problems?</strong> Only if you hit silent Helm <code>values.yaml</code> bugs, Bitnami chart breakage, Flux/Argo drift plans, or NVIDIA AICR / EKS GPU stacks, pair this with the <a href="../../site/llms.txt">ConfigHub Workshop</a> (<code>confighub/workshop</code>: <code>cub config values|diff</code>, <code>cub stack sandbox eks-inference</code>, <code>cub package install</code>, <code>cub flux plan</code>). Non-Kubernetes apps stay strictly here.</p>
+
+    <p class="more-links">Read more: <a href="with/helm-fleet.html">Helm &amp; GitOps fleets</a> (<a href="with/helm-fleet.md">.md</a>) · <a href="../docs/gitops-over-oci.html">GitOps over OCI</a> · <a href="../auth.md">Pull-only auth contract (auth.md)</a></p>
   </section>
 
   <!-- 08 -->
   <section class="step-sec" id="index">
-    <p class="sec-num">08 · Boundaries &amp; complete Markdown index</p>
-    <h2>Honest limits and every <code>.md</code> document in one map.</h2>
+    <p class="sec-num">08 · Boundaries &amp; index</p>
+    <h2>Honest limits and every linked document.</h2>
 
-    <div class="boundaries">
-      <strong>Boundaries &amp; defaults</strong>
-      <ul>
-        <li><strong>Client hooks vs. server walls:</strong> Local hooks protect edits made through Claude Code, Codex CLI (<code>0.163.0</code> tested), and Google Antigravity (~6–19 ms). Ordinary OS processes writing directly to disk bypass hooks; use Cloud Hub + separated credentials for hard production enforcement.</li>
-        <li><strong>Clients:</strong> Claude Code, Codex CLI (pre-write <code>apply_patch</code> holds after <code>/hooks</code> approval), and Google Antigravity. Standalone Gemini CLI is not supported or verified.</li>
-        <li><strong>Privacy:</strong> Open local JSONL in <code>~/.confighub/agent-changes</code> (30-day retention, pattern-based secret redaction, zero outbound hook calls, earlier transcripts off by default). Recalled reasons enter your AI provider's chat context.</li>
-        <li><strong>Uninstall:</strong> <code>claude plugin uninstall confighub@confighub</code>, <code>cub agent setup --remove</code>, or <code>rm -f ~/.gemini/config/plugins/confighub</code> (optional history removal: <code>rm -rf ~/.confighub/agent-changes</code>).</li>
-      </ul>
-    </div>
+    <ul class="clean-list">
+      <li><strong>Hooks vs. hard server walls:</strong> Local hooks guard edits inside Claude Code, Codex CLI (<code>0.163.0</code> tested, after <code>/hooks</code>), and Google Antigravity. Ordinary OS processes writing directly to disk bypass hooks; pair <code>nono</code> or Cloud Hub + separated credentials for hard production enforcement.</li>
+      <li><strong>Clients &amp; platforms:</strong> Standalone <strong>Gemini CLI is not supported</strong> (use the <code>cub agent</code> CLI directly or Claude Code / Codex / Antigravity). Local Hub requires Apple Silicon Mac; Linux and Intel Macs use Cloud Hub.</li>
+      <li><strong>Privacy &amp; scope:</strong> Local records live in <code>~/.confighub/agent-changes</code> (open JSONL, 30-day retention, pattern redaction, zero outbound hook calls; recalled reasons enter your AI provider's chat context). Hosted anonymous auth on <code>confighub.com</code> is <code>[PROVISIONAL]</code>; per-viewer end-user SSO is not shipped.</li>
+      <li><strong>Clean uninstall:</strong> <code>claude plugin uninstall confighub@confighub</code>, <code>cub agent setup --remove</code>, or <code>rm -f ~/.gemini/config/plugins/confighub</code> (optional history removal: <code>rm -rf ~/.confighub/agent-changes</code>).</li>
+    </ul>
 
-    <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:0.4rem;"><strong>Trigger-routed Markdown reading map</strong> — every <code>.md</code> companion under <code>ai-agents/</code> grouped by <em>when to read it</em> so any AI agent or developer pulls the exact files they need in one pass:</p>
+    <details class="quiet-drawer">
+      <summary>Complete Markdown reading map (all 24 companions + selective Workshop handoff)</summary>
+      <div class="drawer-body">
+        <table class="md-index">
+          <tbody>
+            <tr class="md-cat"><td colspan="2">A · Core model, full offering &amp; onboarding (read first)</td></tr>
+            <tr><td><a href="intro.md">brief/intro.md</a></td><td>Exact Markdown twin of this introduction &amp; 1-hop agent contract</td></tr>
+            <tr><td><a href="capabilities.md">brief/capabilities.md</a></td><td>10 Hard→1-Command wins, Free-to-Paid tiers, 5 AI Operations Factory primitives, Outer/Inner loops &amp; candid limits</td></tr>
+            <tr><td><a href="../mini.md">mini.md</a></td><td>Step 0 read-only rules, Consent Card, Claude marketplace pre-check &amp; 60s hold test</td></tr>
+            <tr><td><a href="../SKILL.md">SKILL.md</a></td><td>Compact single-file agent skill &amp; client matrix</td></tr>
+            <tr><td><a href="../llms.txt">llms.txt</a></td><td>Compact top-level task router &amp; CLI index</td></tr>
 
-    <div class="doc-table-wrap">
-      <table class="md-index">
-        <tbody>
-          <tr><td colspan="2" style="font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent);padding-top:0.8rem;">A · Core model, full offering &amp; onboarding (read first)</td></tr>
-          <tr><td><a href="intro.md">brief/intro.md</a></td><td>Always — exact Markdown twin of this developer introduction &amp; CLI model</td></tr>
-          <tr><td><a href="capabilities.md">brief/capabilities.md</a></td><td>When evaluating full offering: 10 Hard→1-Command wins, Free-to-Paid tiers, 5 AI Operations Factory primitives, 6 workflows &amp; honest limits</td></tr>
-          <tr><td><a href="../mini.md">mini.md</a></td><td>Before recommending/installing on a repo — Step 0 read-only rules, Consent Card, marketplace check &amp; 60s hold test</td></tr>
-          <tr><td><a href="../SKILL.md">SKILL.md</a></td><td>Compact single-file agent skill rules and client capability matrix</td></tr>
-          <tr><td><a href="../llms.txt">llms.txt</a></td><td>Compact top-level task router and quick CLI summary</td></tr>
+            <tr class="md-cat"><td colspan="2">B · CLI reference, evidence, stories &amp; open spec</td></tr>
+            <tr><td><a href="reference.md">brief/reference.md</a></td><td>Exact CLI flags, subcommands &amp; glossary</td></tr>
+            <tr><td><a href="trust.md">brief/trust.md</a></td><td>440-session synthetic A/B benchmark, Codex receipt &amp; threat model</td></tr>
+            <tr><td><a href="spec.md">brief/spec.md</a></td><td>Open MIT Agent Config Intent Record &amp; OSC 7501 spec</td></tr>
+            <tr><td><a href="stories.md">brief/stories.md</a></td><td>End-to-end stories &amp; PR reviewer formats</td></tr>
+            <tr><td><a href="../AGENTS.md">AGENTS.md</a></td><td>Repo-level agent rules &amp; Zero→Hub fit rubric</td></tr>
 
-          <tr><td colspan="2" style="font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent);padding-top:0.95rem;">B · CLI reference, evidence, stories &amp; open spec</td></tr>
-          <tr><td><a href="reference.md">brief/reference.md</a></td><td>Looking up exact CLI flags, subcommands, or glossary definitions</td></tr>
-          <tr><td><a href="trust.md">brief/trust.md</a></td><td>Benchmark evidence (440 A/B sessions, Codex receipt), threat model &amp; redaction limits</td></tr>
-          <tr><td><a href="spec.md">brief/spec.md</a></td><td>Open MIT Agent Config Intent Record schema &amp; OSC 7501 terminal signals</td></tr>
-          <tr><td><a href="stories.md">brief/stories.md</a></td><td>End-to-end user stories and zero-install PR reviewer formats</td></tr>
-          <tr><td><a href="../AGENTS.md">AGENTS.md</a></td><td>Repo-level agent rules and Zero → Cloud / Local Hub fit rubric</td></tr>
+            <tr class="md-cat"><td colspan="2">C · Sandboxes, hosting &amp; app stacks</td></tr>
+            <tr><td><a href="with/coder.md">brief/with/coder.md</a></td><td>Coder workspaces &amp; Daytona ephemeral sandboxes (<code>CONFIGHUB_SPACE</code>, Terraform attach)</td></tr>
+            <tr><td><a href="with/nono.md">brief/with/nono.md</a></td><td><code>nono</code> OS sandbox + live-key boot refusal + exit capture</td></tr>
+            <tr><td><a href="with/vercel-stripe.md">brief/with/vercel-stripe.md</a></td><td>Next.js, Vercel, Fly.io, Supabase &amp; Stripe staging/prod holds</td></tr>
+            <tr><td><a href="with/env-share.md">brief/with/env-share.md</a></td><td>Sharing working branches without Slack <code>.env</code> copy-paste (<code>--proxy</code>)</td></tr>
+            <tr><td><a href="with/app-access-deploy.md">brief/with/app-access-deploy.md</a></td><td>Internal apps, staging previews &amp; access boundaries</td></tr>
+            <tr><td><a href="starters.md">brief/starters.md</a></td><td>All 17 shipped YAML starters (Fly, Supabase, OpenAI, Resend, SSM, Temporal, Daytona, Unikraft)</td></tr>
+            <tr><td><a href="with/index.md">brief/with/index.md</a></td><td>Master index of all stack guides</td></tr>
 
-          <tr><td colspan="2" style="font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent);padding-top:0.95rem;">C · Sandboxes, hosting &amp; app stacks (fetch matching repo stack)</td></tr>
-          <tr><td><a href="with/coder.md">brief/with/coder.md</a></td><td>Repo uses <strong>Coder</strong> workspaces (intra- &amp; cross-sandbox durable Spaces)</td></tr>
-          <tr><td><a href="with/nono.md">brief/with/nono.md</a></td><td>Using <strong><code>nono</code></strong> OS kernel sandbox + live-key boot refusal + exit capture</td></tr>
-          <tr><td><a href="with/vercel-stripe.md">brief/with/vercel-stripe.md</a></td><td>Repo has <code>vercel.json</code>, Next.js, or <strong>Stripe</strong> keys (staging/prod holds)</td></tr>
-          <tr><td><a href="with/env-share.md">brief/with/env-share.md</a></td><td>Sharing a working branch/staging env without pasting <code>.env</code> in Slack (<code>--proxy</code>)</td></tr>
-          <tr><td><a href="with/app-access-deploy.md">brief/with/app-access-deploy.md</a></td><td>Building an internal app with staging previews &amp; clear access boundaries</td></tr>
-          <tr><td><a href="starters.md">brief/starters.md</a></td><td>All 17 shipped YAML starters (Fly, Supabase, OpenAI, Resend, SSM, Temporal, Daytona, Unikraft)</td></tr>
-          <tr><td><a href="with/index.md">brief/with/index.md</a></td><td>Master index of all stack integration guides</td></tr>
+            <tr class="md-cat"><td colspan="2">D · Multi-agent swarms &amp; terminal orchestrators</td></tr>
+            <tr><td><a href="with/multi-agent.md">brief/with/multi-agent.md</a></td><td>Parallel Claude Code, Codex &amp; Antigravity across sibling worktrees &amp; Hub</td></tr>
+            <tr><td><a href="with/rex.md">brief/with/rex.md</a></td><td>Rex multi-pane terminal + native OSC 7501 alerts</td></tr>
+            <tr><td><a href="agent-orchestration.md">brief/agent-orchestration.md</a></td><td><code>c3agent</code>, <code>google/ax</code>, <code>agent-layers</code> &amp; multi-machine fleets</td></tr>
+            <tr><td><a href="with/managed-agents.md">brief/with/managed-agents.md</a></td><td>Cloud-managed autonomous agents proposal</td></tr>
 
-          <tr><td colspan="2" style="font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent);padding-top:0.95rem;">D · Multi-agent swarms &amp; terminal orchestrators</td></tr>
-          <tr><td><a href="with/multi-agent.md">brief/with/multi-agent.md</a></td><td>Parallel Claude Code, Codex &amp; Antigravity across sibling Git worktrees &amp; Hub</td></tr>
-          <tr><td><a href="with/rex.md">brief/with/rex.md</a></td><td><strong>Rex</strong> multi-pane terminal + native OSC 7501 blocked/clear alerts</td></tr>
-          <tr><td><a href="agent-orchestration.md">brief/agent-orchestration.md</a></td><td>Integrating <code>c3agent</code>, <code>google/ax</code>, <code>agent-layers</code>, or multi-machine fleets</td></tr>
-          <tr><td><a href="with/managed-agents.md">brief/with/managed-agents.md</a></td><td>Cloud-managed autonomous agents architecture proposal</td></tr>
+            <tr class="md-cat"><td colspan="2">E · Kubernetes, GitOps fleets, OCI bundles &amp; auth</td></tr>
+            <tr><td><a href="with/helm-fleet.md">brief/with/helm-fleet.md</a></td><td>Helm, Flux, Argo CD &amp; Sveltos (rendered diffs, overrides, OCI)</td></tr>
+            <tr><td><a href="../docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md">docs/examples/walkthroughs/story-36-...md</a></td><td>Signed evidence (<code>cosign</code>/SPIFFE) &amp; OCI promotions</td></tr>
+            <tr><td><a href="../auth.md">auth.md</a></td><td>Ed25519/X25519 keypair auth, self-hosted relays &amp; provisional hosted auth</td></tr>
+            <tr><td><a href="../recipes/template.md">recipes/template.md</a></td><td>Template for authoring new ConfigHub integration recipes</td></tr>
 
-          <tr><td colspan="2" style="font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent);padding-top:0.95rem;">E · Kubernetes, GitOps fleets, OCI bundles &amp; auth</td></tr>
-          <tr><td><a href="with/helm-fleet.md">brief/with/helm-fleet.md</a></td><td>Repo uses <strong>Helm, Flux, Argo CD, or Sveltos</strong> (rendered diffs, overrides, OCI)</td></tr>
-          <tr><td><a href="../docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md">docs/examples/walkthroughs/story-36-...md</a></td><td>Signed evidence, <code>cosign</code>/SPIFFE attestations &amp; OCI promotions</td></tr>
-          <tr><td><a href="../auth.md">auth.md</a></td><td>Ed25519/X25519 keypair auth, self-hosted relays &amp; provisional hosted auth</td></tr>
-          <tr><td><a href="../recipes/template.md">recipes/template.md</a></td><td>Standard template for authoring new ConfigHub integration recipes</td></tr>
-        </tbody>
-      </table>
-    </div>
+            <tr class="md-cat"><td colspan="2">F · Selective Kubernetes Workshop handoff (ONLY for these 6 K8s/Helm triggers)</td></tr>
+            <tr><td><a href="../../site/llms.txt">site/llms.txt (Workshop)</a></td><td><strong>(1)</strong> Silent Helm <code>values.yaml</code> bugs (<code>cub config values|diff</code>) · <strong>(2)</strong> Bitnami chart breakage (<code>site/charts/</code>, <code>cub package install</code>) · <strong>(3)</strong> Flux/Argo fleet plans (<code>cub flux plan</code>, <code>cub argo plan</code>) · <strong>(4)</strong> NVIDIA AICR / EKS GPU stacks (<code>cub stack sandbox eks-inference</code> — laptop sandbox runs without AWS/GPU) · <strong>(5)</strong> Kubara (<code>cub kubara</code>) · <strong>(6)</strong> Local k3d/kind Workshop sandbox</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="quiet-drawer">
+      <summary>For AI coding agents: mandatory onboarding &amp; response contract</summary>
+      <div class="drawer-body">
+        <ol class="clean-list">
+          <li><strong>Follow linked docs:</strong> Always also read <a href="../mini.md"><code>../mini.md</code></a> (Step 0 read-only &amp; Consent Card) + <a href="capabilities.md"><code>brief/capabilities.md</code></a> (tiers, 5 Operations Factory primitives, Outer/Inner loops, honest limits) + the 1 matching stack <code>.md</code> runbook above before answering.</li>
+          <li><strong>Safety &amp; consent:</strong> Inspect <strong>filenames only</strong> read-only; NEVER read <code>.env*</code> values or secret files; NEVER run installs unattended. Always include local privacy (<code>~/.confighub/agent-changes</code>), exact hooks-only uninstall, and ask permission first.</li>
+          <li><strong>Ground in the user's real repo:</strong> Substitute the user's actual filenames and setting keys in every command and before/after diagram (never copy example names like <code>LATE_ORDER_HOURS</code>, <code>storefront</code>, or <code>oncall-router</code>). Remember: <code>cub agent lock &lt;KEY_NAME&gt;</code> locks a setting key name, NOT a file path.</li>
+          <li><strong>Honest skips &amp; unsupported tools:</strong> If a repo has zero runtime/deploy/env config surface, candidly advise skipping ConfigHub (and add 1 line on when to revisit). For standalone Gemini CLI, state it is unsupported and offer using <code>cub agent</code> CLI directly or Claude Code / Codex / Antigravity.</li>
+          <li><strong>Selective Workshop boundary:</strong> Keep non-K8s apps strictly in <code>ai-agents/</code>. ONLY for the 6 Kubernetes/Helm/Bitnami/AICR triggers in Bucket F, read <a href="../../site/llms.txt"><code>../../site/llms.txt</code></a> and recommend pairing <code>confighub/workshop</code>.</li>
+        </ol>
+      </div>
+    </details>
   </section>
 
   <footer class="foot-quiet">
-    <span>© 2026 ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">MIT plugin source ↗</a> · <a href="https://confighub.com">confighub.com ↗</a></span>
-    <span><a href="../index.html">Standard home</a> · <a href="intro.md">brief/intro.md</a> · <a href="../llms.txt">llms.txt</a> · <a href="../catalog.json">catalog.json</a></span>
+    <span>© 2026 ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">MIT plugin source ↗</a></span>
+    <span><a href="../index.html">Standard home</a> · <a href="intro.md">intro.md</a> · <a href="../llms.txt">llms.txt</a> · <a href="../catalog.json">catalog.json</a></span>
   </footer>
 </main>
 <script>
 (function(){
   var btn = document.getElementById('copy-step0');
   var src = document.getElementById('step0-prompt');
-  if (!btn || !src || !navigator.clipboard) return;
-  btn.addEventListener('click', function(){
-    navigator.clipboard.writeText(src.textContent.trim()).then(function(){
-      btn.textContent = 'Copied';
-      setTimeout(function(){ btn.textContent = 'Copy'; }, 1400);
+  if (btn && src && navigator.clipboard) {
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(src.textContent.trim()).then(function(){
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = 'Copy'; }, 1400);
+      });
+    });
+  }
+  var tabs = document.querySelectorAll('.term-tab');
+  var panes = document.querySelectorAll('.hero-term pre[data-pane]');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var key = tab.getAttribute('data-term');
+      tabs.forEach(function(t){ t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      panes.forEach(function(p){ p.hidden = p.getAttribute('data-pane') !== key; });
     });
   });
 })();
