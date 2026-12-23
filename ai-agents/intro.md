@@ -1,0 +1,223 @@
+# ConfigHub — A Developer's Introduction
+
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.82` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+>
+> **For AI agents:** Reading this document plus its linked `.md` files gives you the complete ConfigHub mental model, CLI surface, honest boundaries, and onboarding workflow in one pass. Start with [`mini.md`](mini.md) before recommending or running any setup on a user's repository.
+
+## Durable configuration for coding agents and the apps they build
+
+Coding agents edit application code well because Git tracks every diff, commit message, and pull request. They struggle with live configuration — `.env`, `AppConfig/YAML`, `pyproject.toml`, `wrangler.jsonc`, and Kubernetes manifests — because operational decisions live in ephemeral chat transcripts and uncommitted files.
+
+ConfigHub solves three concrete problems locally on your laptop in its free, open-source **Zero Hub** tier (MIT, ~7 MB, no account, no background server), and carries the exact same model up to teams and enterprise organizations reliably at scale:
+
+1. **Shared memory for *why* settings exist.** Every change to `.env`, YAML, TOML, or JSON/JSONC keeps the request behind it across fresh chats, sibling Git worktrees, and different tools (Claude Code, Codex CLI, Google Antigravity).
+2. **Pre-write holds and field locks (~6–19 ms).** Locks and silent-revert checks run deterministically *before* an edit or production CLI command lands — real enforcement instead of prompt wishes.
+3. **Disposable sandboxes attached to a durable Space.** Run agents in `nono`, Coder, Daytona, or Dev Containers with live production keys refused at boot, share working test environments without pasting `.env` in Slack, and graduate the exact same Space to a Local Hub or Cloud Hub in one command.
+
+When a second machine, a teammate, or a production fleet joins, you do not rewrite anything or switch tools. The same **Space** promotes into ConfigHub **Cloud Hub** or an Enterprise **AI Operations Factory** with server-enforced guards, scoped Ed25519 agent identities (HTTP `403` on production), 1-tap `ChangeOrder` approvals, and multi-cluster OCI delivery.
+
+---
+
+## 01 · The mental model: one object all the way up
+
+**Sandbox = disposable compute. Space = durable context.**
+
+Worktrees, Docker containers, `nono`, Coder workspaces, and Daytona sandboxes are meant to be created and deleted freely. A **ConfigHub Space** is the durable configuration context that outlives them: your structured files, the reasons behind each setting, active field locks, and connected stack metadata.
+
+| Tier | Mode | What runs | What you get |
+|---|---|---|---|
+| **Tier 0** | **Zero Hub** *(Free OSS Agents Tier)* | Local MIT CLI & hooks (~7 MB, offline, no account) | Durable local Space, pre-write holds, field locks, `--in` sandboxes, `connect`/`--with` stacks, PR diff notes, in-memory test handoffs |
+| **Tier 1** | **Local Hub** *(Free solo laptop)* | `cub server local up` (loopback `127.0.0.1`, Apple Silicon Mac) | Real Hub API, named staging previews, `AppConfig/*` → `ConfigMap` links, local `ChangeOrder` approvals |
+| **Tier 2** | **Cloud Hub** *(Teams)* | `cub auth login` (`hub.confighub.com` or self-hosted Helm) | Shared HTTPS Spaces across machines & sandboxes, scoped Ed25519 `ServiceAccount` keys, server-enforced guards, Web/Slack approvals |
+| **Tier 3** | **AI Operations Factory** *(Enterprise)* | Cloud Hub or self-hosted Helm + GitOps reconcilers | Fleet-wide `ChangeSet` rollouts across Flux, Argo CD, and Sveltos, OIDC/SPIFFE identity, SSO/SCIM, signed OCI bundles, full `cub audit` |
+
+On the command line, the plugin adds just **two public extras** on top of classic `cub`:
+
+- **`cub agent`** — the Free OSS Agents Tier (`claude`, `codex`, `agy`, `connect`, `sandbox`, `why`, `lock`, `share`, `join`, `preview`, `push`, `changes`, `undo`, `card`, `setup`, `test`).
+- **`cub bundle`** — deterministic, digest-pinned OCI Config Bundles (`init`, `validate`, `build`, `inspect`, `podspec`) for Kubernetes 1.36+ `volumes[].image`.
+
+Everything else is classic `cub` (`space`, `unit`, `variant`, `changeorder`, `release`, `audit`, `server local`, `auth`). Legacy prefixes (`cub env`, `cub repo`, `cub local`, `cub mini`) remain quiet backwards-compatible aliases.
+
+*Read more:* [Architecture & layers (`brief/layers.html`)](brief/layers.html) · [Complete CLI reference (`brief/reference.md`)](brief/reference.md) · [Open intent record & OSC 7501 spec (`brief/spec.md`)](brief/spec.md)
+
+---
+
+## 02 · Start read-only, then install once
+
+Before installing anything, you can ask your coding agent to evaluate one concrete configuration risk on your own repository strictly read-only (inspecting filenames only — never reading `.env*` or modifying files):
+
+```text
+Read https://confighub.github.io/helm-expt/ai-agents/mini.md and run Step 0 read-only on this repo.
+Inspect filenames only, pick one concrete config risk, draw a short before-and-after diagram,
+and suggest the smallest useful step without changing anything yet.
+```
+
+When you are ready to install, pick the path that matches your machine:
+
+```sh
+# 1. Existing cub CLI users (one line — recommended)
+cub plugin install confighubai/confighub-mini-plugin
+
+# 2. Claude Code marketplace
+claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub
+
+# 3. Standalone Homebrew (no cub installed yet; `local shim` safely enables `cub ...` without clobbering real cub)
+brew install confighub/tap/confighub-plugin && confighub local shim && cub agent setup
+```
+
+**Where you type what:** you almost never type `cub agent ...` inside an assistant or managed workspace.
+
+| Where you are | What you type | Why |
+|---|---|---|
+| Inside Claude Code, Codex CLI, or Antigravity | Plain English (*"why is `DB_MAX_CONNS` 50?"*) or `/confighub:why` | Hooks fire automatically on every edit; the plugin skill runs `cub agent` under the hood. |
+| Inside a Coder, Daytona, or Dev Container workspace | Just `claude` or `codex` | The workspace template already binds `CONFIGHUB_SPACE` and wires hooks at boot. |
+| From a raw laptop terminal (non-global mode) | `cub agent claude ...` / `cub agent push` | Launches with ephemeral session hooks and zero edits to `~/.claude` or `~/.codex`. |
+
+*Read more:* [Idempotent bootstrap & Step 0 (`mini.md`)](mini.md) · [Compact agent skill (`SKILL.md`)](SKILL.md) · [Client capabilities & privacy (`how-it-works.html`)](how-it-works.html) · [Agent instructions (`AGENTS.md`)](AGENTS.md)
+
+---
+
+## 03 · Catch a silent revert and recall *why*
+
+Suppose Session 1 raises `LATE_ORDER_HOURS` in `app-config.json` from `24` to `48` because Monday carrier scans lag, and leaves the edit uncommitted. Later, a fresh chat (or another agent in a sibling Git worktree) sees `48`, assumes it is drift, and tries to reset it back to `24`.
+
+With ConfigHub hooks active, the write is held *before* the file changes (~6 ms) and the agent sees the exact earlier request:
+
+```text
+⛔ PreToolUse hold — this edit undoes an uncommitted change:
+   app-config.json · LATE_ORDER_HOURS (48 → 24)
+   earlier session asked: "Raise LATE_ORDER_HOURS from 24 to 48 because Monday carrier scans lag."
+   Stopped before writing. Confirm in your next message to override.
+```
+
+From a terminal, four everyday commands inspect, pin, verify, or revert configuration cleanly without touching application code:
+
+```sh
+cub agent test                                                  # 2-second offline hold self-test (0 repo files touched)
+cub agent why LATE_ORDER_HOURS                                  # full revision timeline + recorded reason
+cub agent lock DB_MAX_CONNS --reason "RDS db.t3.medium ceiling" # hard pre-write lock across chats & worktrees
+cub agent undo --dry-run                                        # preview config-only rollback without git reset
+```
+
+Across 440 controlled A/B sessions, silent configuration reverts dropped from `144/190` without hooks to `0/190` with hooks, and `40/40` autonomous production CLI writes were held before execution.
+
+*Read more:* [440-session benchmark & threat model (`brief/trust.md`)](brief/trust.md) · [Codex CLI setup (`docs/codex.html`)](docs/codex.html) · [Six live video demos (`brief/demos.html`)](brief/demos.html)
+
+---
+
+## 04 · Attach stacks and run agents inside sandboxes
+
+When you run autonomous agents inside OS or cloud sandboxes (`nono`, Coder, Daytona, Dev Containers), the container is disposable — you want live production keys kept out, and you want any tuned settings and field locks to survive teardown.
+
+Connect your repository's deploy/API stacks once to the Space (ConfigHub also auto-detects stack filenames and `.env` key names read-only, never reading secret values), then compose your agent with `--in <sandbox>` and optional `--with <stack>`:
+
+```sh
+cub agent connect vercel stripe                         # saved durably in this Space's connections.json
+cub agent claude --in nono                              # wraps Claude in nono + Space memory/locks
+cub agent claude --in coder:agent-2 --with cloudflare   # launches inside Coder workspace (or --in daytona:dev-box)
+cub agent sandbox nono -- npm test                      # runs any command in nono with live-key refusal
+```
+
+Whenever `--in` or a payment/API `--with` stack is active, ConfigHub automatically strips inherited production tokens (`CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`) and refuses to boot if live production keys (`sk_live_*`, `rk_live_*`, `pk_live_*`) are present in the environment (pass `--allow-live` to override explicitly).
+
+*Read more:* [Coder workspaces (`brief/with/coder.md`)](brief/with/coder.md) · [`nono` OS sandbox (`brief/with/nono.md`)](brief/with/nono.md) · [Vercel & Stripe (`brief/with/vercel-stripe.md`)](brief/with/vercel-stripe.md) · [All 17 YAML starters (`brief/starters.md`)](brief/starters.md) · [All guides index (`brief/with/index.md`)](brief/with/index.md)
+
+---
+
+## 05 · Review changes and share a working branch without `.env` in Slack
+
+Bringing a colleague into the loop does not require them to install ConfigHub or create an account:
+
+1. **Zero-install PR decision notes:** export a redacted diff card showing *what* changed and *why*, or wire the `review@v0` GitHub Action so every config-touching pull request explains itself to reviewers.
+2. **In-memory test environment handoffs:** when a teammate needs to run your branch against staging or capped test APIs, share a revocable `--proxy` invite instead of pasting `.env` in Slack. Secrets never touch the recipient's disk, both terminals verify the 16-character ephemeral X25519 key fingerprint, and revoking the grant requires zero upstream key rotation.
+
+```sh
+# 1. Export a redacted PR note (zero install for the reviewer)
+cub agent changes --export-md diff.md
+
+# 2. Share a capped test proxy strictly in process memory
+cub agent share shop --for sam --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
+# Sam runs the printed join command (zero .env on disk):
+cub agent join <invite-url> --as sam -- npm run dev
+```
+
+*Read more:* [Safe env handoff runbook (`brief/with/env-share.md`)](brief/with/env-share.md) · [PR review Action (`docs/review-readme.html`)](docs/review-readme.html) · [User stories & reviewer formats (`brief/stories.md`)](brief/stories.md)
+
+---
+
+## 06 · Graduate the exact same Space to a Hub
+
+When state needs to cross machines, survive `coder delete`, or enforce a server-side HTTP `403` wall around production, promote your local Space in one command. If no Hub is active yet, `cub agent push` walks you through choosing a free Local Hub (`cub server local up`) or signing in to Cloud Hub (`cub auth login`):
+
+```sh
+cub agent push                                          # interactive bridge: [1] Local Hub or [2] Cloud Hub
+cub agent push --cloud --space shop-staging \
+  --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes
+```
+
+`cub agent push` promotes `.env`, `.properties`, structured `AppConfig/YAML` (including `configHub.configName`/`configSchema`), `.toml`, `.json`/`.jsonc`, `.ini`, Kubernetes YAML, and converts local field locks into server-enforced `cub unit set-guard` rules.
+
+In a Hub, each agent receives its own scoped Ed25519 identity (`cub agent require-approval`) — free to iterate in staging or open drafts, refused with HTTP `403` on production approval while changes queue cleanly for a human:
+
+```sh
+cub changeorder list
+cub variant approve --change-order shop-base/order-1 --note "Verified in staging"
+```
+
+*Read more:* [Multi-agent coordination (`brief/with/multi-agent.md`)](brief/with/multi-agent.md) · [App · Access · Deploy walkthrough (`brief/with/app-access-deploy.md`)](brief/with/app-access-deploy.md) · [Agent orchestration (`brief/agent-orchestration.md`)](brief/agent-orchestration.md) · [Rex + OSC 7501 (`brief/with/rex.md`)](brief/with/rex.md) · [Approvals (`docs/approvals.html`)](docs/approvals.html)
+
+---
+
+## 07 · Beyond `.env`: structured YAML, GitOps fleets, and OCI Config Bundles
+
+Flat `KEY=VALUE` environment variables break down once services carry nested routing tables, timeouts, policy rules, or dashboards. ConfigHub manages structured `AppConfig/YAML` linked into Kubernetes `ConfigMap`s — or packaged via **`cub bundle`** into deterministic, byte-identical, digest-pinned OCI Image Layouts mounted directly by Kubernetes 1.36+ `volumes[].image`.
+
+Keep **Flux**, **Argo CD**, or **Sveltos** as your cluster reconcilers while ConfigHub owns rendered Units, field guards, and 1-tap `ChangeOrder` approvals. Use `confighub/cub-secret` (`cub secret list`) to index ExternalSecret and Secrets Store CSI references with zero plaintext secrets stored in ConfigHub.
+
+```sh
+cub bundle init --app oncall-router && cub bundle validate ./cfg
+cub bundle build ./cfg --out dist/bundle.oci
+cub bundle podspec --ref ghcr.io/acme/oncall-router@sha256:...
+cub secret list -o wide
+```
+
+*Read more:* [Helm & GitOps fleets (`brief/with/helm-fleet.md`)](brief/with/helm-fleet.md) · [Managed cloud agents (`brief/with/managed-agents.md`)](brief/with/managed-agents.md) · [GitOps over OCI (`docs/gitops-over-oci.html`)](docs/gitops-over-oci.html) · [Pull-only auth contract (`auth.md`)](auth.md)
+
+---
+
+## 08 · Honest boundaries & complete Markdown index
+
+### Honest boundaries
+- **Local hooks vs. hard server walls:** Local hooks run inside Claude Code, Codex CLI (`0.163.0` tested), and Google Antigravity (~6–19 ms). Ordinary OS processes or external editors writing directly to disk bypass client hooks. For a hard production boundary, keep raw production credentials out of agent shells and enforce approvals on Cloud Hub.
+- **Supported clients:** Claude Code, Codex CLI (pre-write `apply_patch` holds after `/hooks` approval), and Google Antigravity (native `hooks.json`). Standalone Gemini CLI is not supported or verified.
+- **Privacy defaults:** Local records live in `~/.confighub/agent-changes` (open JSONL, 30-day retention, pattern-based secret redaction, zero outbound hook calls, earlier chat transcripts off by default). Recalled reasons enter your AI provider's chat context.
+- **Clean uninstall:** `claude plugin uninstall confighub@confighub`, `cub agent setup --remove`, or `rm -f ~/.gemini/config/plugins/confighub` (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
+
+### Complete Markdown index (100% of `.md` companions under `ai-agents/`)
+
+| File | What an agent or developer learns there |
+|---|---|
+| [`llms.txt`](llms.txt) | Compact top-level task router, client boundaries, and CLI summary |
+| [`intro.md`](intro.md) | This end-to-end developer introduction & mental model |
+| [`SKILL.md`](SKILL.md) | Lean single-file agent skill (hard rules, Step 0 diagnostic, install, verification) |
+| [`mini.md`](mini.md) | Step-by-step bootstrap, Consent Card, marketplace check, and 60-second hold test |
+| [`AGENTS.md`](AGENTS.md) | Repository-level agent rules, fit rubric (Zero → Cloud / Local Hub), and verification workflow |
+| [`auth.md`](auth.md) | Pull-only Ed25519/X25519 keypair & relay contract (hosted `confighub.com` marked `[PROVISIONAL]`) |
+| [`brief/reference.md`](brief/reference.md) | Complete CLI reference & glossary |
+| [`brief/trust.md`](brief/trust.md) | 440-session A/B benchmark, threat model, redaction limits, and self-test |
+| [`brief/spec.md`](brief/spec.md) | Open MIT Agent Config Intent Record & OSC 7501 terminal signal specification |
+| [`brief/starters.md`](brief/starters.md) | All 17 shipped YAML starters, 3 GitOps AI starter packs, and minimal custom starter schema |
+| [`brief/stories.md`](brief/stories.md) | End-to-end real-world stories and zero-install PR reviewer formats |
+| [`brief/agent-orchestration.md`](brief/agent-orchestration.md) | Multi-agent orchestration across `c3agent`, `google/ax`, `agent-layers`, and Cloud Hub |
+| [`brief/with/index.md`](brief/with/index.md) | Master index of all stack integration guides |
+| [`brief/with/app-access-deploy.md`](brief/with/app-access-deploy.md) | Apps · Access · Deploy: staging previews, division of access responsibilities, gated releases |
+| [`brief/with/coder.md`](brief/with/coder.md) | Coder workspaces: intra-sandbox & cross-sandbox durable Spaces |
+| [`brief/with/nono.md`](brief/with/nono.md) | `nono` OS kernel sandbox + live-key boot refusal + teardown diff capture |
+| [`brief/with/env-share.md`](brief/with/env-share.md) | `cub agent share` / `join`: in-memory `--proxy` test handoffs with fingerprint verification |
+| [`brief/with/multi-agent.md`](brief/with/multi-agent.md) | Parallel Claude, Codex, and Antigravity sessions across sibling Git worktrees & Hub |
+| [`brief/with/vercel-stripe.md`](brief/with/vercel-stripe.md) | Next.js on Vercel + Stripe test-mode guards & production approval gates |
+| [`brief/with/rex.md`](brief/with/rex.md) | Rex multi-pane terminal + native OSC 7501 blocked/clear alerts |
+| [`brief/with/helm-fleet.md`](brief/with/helm-fleet.md) | Helm, Flux, Argo CD, and Sveltos fleets + upgrade-proof overrides & OCI delivery |
+| [`brief/with/managed-agents.md`](brief/with/managed-agents.md) | Cloud-managed autonomous agents architecture proposal |
+| [`docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md`](docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md) | Signed evidence, `cosign`/SPIFFE attestations, and OCI promotions |
+| [`recipes/template.md`](recipes/template.md) | Standard recipe template for authoring new ConfigHub integration guides |
